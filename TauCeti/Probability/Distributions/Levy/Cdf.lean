@@ -12,16 +12,19 @@ import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Basic
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.InverseGamma.Cdf
 
+set_option doc.verso true
+
 /-!
 # Cumulative distribution function of the Lévy distribution
 
-The Lévy law with location `m` and scale `c > 0` has cdf
+The Lévy law with location $`m` and scale $`c > 0` has cdf
 
-`F(x) = erfc (√(c / (2 (x - m))))`
+$`F(x) = \operatorname{erfc}\left(\sqrt{c / (2 (x - m))}\right)`
 
 above its location and zero at or below it. This file derives it from the inverse-gamma cdf: at
-shape `1 / 2`, the regularized lower incomplete Gamma function is the error function of the
-square root, `Real.erf_eq_regularizedGamma_half_sq`.
+shape $`1 / 2`, the regularized lower incomplete Gamma function is the error function of the square
+root,
+{name (full := TauCeti.Real.erf_eq_regularizedGamma_half_sq)}`Real.erf_eq_regularizedGamma_half_sq`.
 -/
 
 public section
@@ -36,8 +39,8 @@ namespace Probability
 
 variable {m c : ℝ}
 
-/-- **The cdf of a Lévy law** with positive scale is `erfc (√(c / (2 (x - m))))` above the
-location `m` and zero at or below it. -/
+/-- *The cdf of a Lévy law* with positive scale is {lean}`Real.erfc (√(c / (2 * (x - m))))` above
+the location {lean}`m` and zero at or below it. -/
 @[simp]
 theorem cdf_levyMeasure_eq (hc : 0 < c) (m x : ℝ) :
     cdf (levyMeasure m c) x = if x ≤ m then 0 else Real.erfc (√(c / (2 * (x - m)))) := by

@@ -11,11 +11,13 @@ public import TauCeti.Probability.Distributions.BetaPrime.Basic
 import TauCeti.Probability.Distributions.Cauchy.Affine
 import TauCeti.Probability.Distributions.StudentT.ChiSquared
 
+set_option doc.verso true
+
 /-!
 # Half-Student t and half-Cauchy distributions
 
-The half-Student t law of degree `ν` and scale `s` is the law of `s * |T|` for a Student t
-variable `T`. Positive degrees and scale give a probability law; other parameters give zero.
+The half-Student t law of degree $`\nu` and scale $`s` is the law of $`s \cdot |T|` for a Student t
+variable $`T`. Positive degrees and scale give a probability law; other parameters give zero.
 Degree one is the half-Cauchy law. These distributions model positive magnitudes with polynomial
 tails.
 
@@ -27,7 +29,7 @@ The square-root beta-prime representation transfers sharp real-power moments to 
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 28.
 -/
 
@@ -42,8 +44,8 @@ namespace TauCeti.Probability
 
 variable {ν s c x : ℝ}
 
-/-- The law of `s * |T|` for `T` with Student t law of degree `ν`, when both parameters are
-positive. Invalid parameters give the zero measure. -/
+/-- The law of $`s \cdot |T|` for $`T` with Student t law of degree {lean}`ν`, when both parameters
+are positive. Invalid parameters give the zero measure. -/
 def halfStudentTMeasure (ν s : ℝ) : Measure ℝ :=
   if 0 < ν ∧ 0 < s then (studentTMeasure ν).map (fun x ↦ s * |x|) else 0
 
@@ -56,7 +58,7 @@ theorem halfStudentTMeasure_of_pos (hs : 0 < s) :
   · simp [halfStudentTMeasure, not_lt.mpr hν, studentTMeasure_of_nonpos hν]
 
 /-- A half-Student t law is the scaled square-root image of a beta-prime law with shapes
-`1 / 2` and `ν / 2`. -/
+$`1 / 2` and $`\nu / 2`. -/
 theorem halfStudentTMeasure_eq_map_betaPrimeMeasure (hν : 0 < ν) (hs : 0 < s) :
     halfStudentTMeasure ν s =
       (betaPrimeMeasure (1 / 2) (ν / 2)).map (fun x ↦ s * √(ν * x)) := by
@@ -123,7 +125,7 @@ theorem halfStudentTPDFReal_pos_iff (hν : 0 < ν) (hs : 0 < s) :
     exact iff_of_true (div_pos (mul_pos two_pos (studentTPDFReal_pos hν _)) hs) hx
   · simp [halfStudentTPDFReal, hx]
 
-/-- The extended density is obtained from its real companion by `ENNReal.ofReal`. -/
+/-- The extended density is obtained from its real companion by {name}`ENNReal.ofReal`. -/
 theorem halfStudentTPDF_eq_ofReal (ν s x : ℝ) :
     halfStudentTPDF ν s x = ENNReal.ofReal (halfStudentTPDFReal ν s x) := (rfl)
 

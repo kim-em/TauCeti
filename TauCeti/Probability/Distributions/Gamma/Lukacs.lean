@@ -14,45 +14,50 @@ import TauCeti.Analysis.ODE.Riccati
 import TauCeti.Probability.Independence.Basic
 import TauCeti.Probability.Moments.Convex
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lukacs' characterization of the gamma law
 
-For independent, almost surely positive random variables `X` and `Y`, with `X` not almost surely
-constant, the ratio `X / (X + Y)` is independent of the sum `X + Y` if and only if `X` and `Y` are
-gamma distributed with a common rate (`TauCeti.Probability.indepFun_div_add_add_iff`). The
-backward direction is the gamma–beta factorization
-`TauCeti.Probability.indepFun_div_add_of_hasLaw_gammaMeasure`; this file proves the forward
-direction, `TauCeti.Probability.exists_hasLaw_gammaMeasure_of_indepFun_div_add`.
+For independent, almost surely positive random variables $`X` and $`Y`, with $`X` not almost surely
+constant, the ratio $`X / (X + Y)` is independent of the sum $`X + Y` if and only if $`X` and $`Y`
+are gamma distributed with a common rate ({forward}`TauCeti.Probability.indepFun_div_add_add_iff`).
+The backward direction is the gamma–beta factorization
+{name}`TauCeti.Probability.indepFun_div_add_of_hasLaw_gammaMeasure`; this file proves the forward
+direction, {forward}`TauCeti.Probability.exists_hasLaw_gammaMeasure_of_indepFun_div_add`.
 
-Only `X` is assumed non-degenerate. If both variables are constant the ratio is constant, hence
-independent of everything; if `X` is not constant, neither is the ratio, and this is all the proof
+Only $`X` is assumed non-degenerate. If both variables are constant the ratio is constant, hence
+independent of everything; if $`X` is not constant, neither is the ratio, and this is all the proof
 uses.
 
 ## Proof
 
-Write `U = X + Y`, `V = X / U`, `c = E V` and `d = E V²`. For `t < 0` all exponential moments
-`E[Zⁿ exp (t Z)]` of `Z ∈ {X, Y, U}` are finite. Since `Xⁿ exp (t U) = Vⁿ · Uⁿ exp (t U)`, the
-independence of `V` and `U` and of `X` and `Y` give
-`E[Xⁿ exp (t X)] · E[exp (t Y)] = E[Vⁿ] · E[Uⁿ exp (t U)]`.
-Dividing by the moment-generating function `E[exp (t U)] = E[exp (t X)] E[exp (t Y)]`, the cases
-`n = 1, 2` express the first two derivatives of the cumulant-generating functions
-`x = cgf X` and `w = cgf U` on `(-∞, 0)`:
-`x' = c w'` and `x'' + x'² = d (w'' + w'²)`. Differentiating the first, `x'' = c w''`, so
-`(c - d) w'' = (d - c²) w'²`. Here `c - d = E[V (1 - V)] > 0`, and `d - c² = Var V > 0` because a
-constant ratio would make `X` a multiple of the independent `Y`, hence constant. So
-`w'' = κ w'²` with `κ > 0`, and `1 / w'` is affine: `1 / w'(t) = α - κ t`. The case `α = 0` would
-make `w` unbounded above near `0`, against `w ≤ 0`; so `α > 0`, and with `w(0⁻) = 0` this gives
-`w(t) = -κ⁻¹ log (1 - t / r)` for `r = α / κ` (`TauCeti.exists_eq_neg_mul_log_of_deriv_deriv_eq`).
-Then `cgf X = c w` and `cgf Y = (1 - c) w` are the cumulant-generating functions of gamma laws of
-rate `r`, and a finite measure on `[0, ∞)` is determined by its moment-generating function on
-`(-∞, 0)` (`TauCeti.Probability.hasLaw_gammaMeasure_of_cgf_eq`).
+Write $`U = X + Y`, $`V = X / U`, $`c = E V` and $`d = E V^2`. For $`t < 0` all exponential moments
+$`E[Z^n \exp (t Z)]` of $`Z \in \{X, Y, U\}` are finite. Since
+$`X^n \exp (t U) = V^n \cdot U^n \exp (t U)`, the independence of $`V` and $`U` and of $`X` and $`Y`
+give $`E[X^n \exp (t X)] \cdot E[\exp (t Y)] = E[V^n] \cdot E[U^n \exp (t U)]`. Dividing by the
+moment-generating function $`E[\exp (t U)] = E[\exp (t X)] E[\exp (t Y)]`, the cases $`n = 1, 2`
+express the first two derivatives of the cumulant-generating functions $`x = \operatorname{cgf}(X)`
+and $`w = \operatorname{cgf}(U)` on $`(-\infty, 0)`: $`x' = c w'` and
+$`x'' + x'^2 = d (w'' + w'^2)`. Differentiating the first, $`x'' = c w''`, so
+$`(c - d) w'' = (d - c^2) w'^2`. Here $`c - d = E[V(1 - V)] > 0`, and
+$`d - c^2 = \operatorname{Var} V > 0` because a constant ratio would make $`X` a multiple of the
+independent $`Y`, hence constant. So $`w'' = \kappa w'^2` with $`\kappa > 0`, and $`1 / w'` is
+affine: $`1 / w'(t) = \alpha - \kappa t`. The case $`\alpha = 0` would make $`w` unbounded above
+near $`0`, against $`w \le 0`; so $`\alpha > 0`, and with $`w(0^-) = 0` this gives
+$`w(t) = -\kappa^{-1} \log (1 - t / r)` for $`r = \alpha / \kappa`
+({name}`TauCeti.exists_eq_neg_mul_log_of_deriv_deriv_eq`). Then $`\operatorname{cgf}(X) = c(w)` and
+$`\operatorname{cgf}(Y) = (1 - c)(w)` are the cumulant-generating functions of gamma laws of rate
+$`r`, and a finite measure on $`[0, \infty)` is determined by its moment-generating function on
+$`(-\infty, 0)` ({name}`TauCeti.Probability.hasLaw_gammaMeasure_of_cgf_eq`).
 
 ## References
 
-* E. Lukacs, *A characterization of the gamma distribution*, Ann. Math. Statist. 26 (1955),
+* E. Lukacs, _A characterization of the gamma distribution_, Ann. Math. Statist. 26 (1955),
   319–324.
-* R. Ger, J. Misiewicz, J. Wesołowski, *The Lukacs theorem and the Olkin–Baker equation*,
+* R. Ger, J. Misiewicz, J. Wesołowski, _The Lukacs theorem and the Olkin–Baker equation_,
   arXiv:1112.1226 (2012), §1.
 -/
 
@@ -71,10 +76,11 @@ variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbability
   {X Y : Ω → ℝ}
 
 omit [IsProbabilityMeasure P] in
-/-- **The moment identity behind Lukacs' theorem.** If `X ⟂ Y`, `X / (X + Y) ⟂ X + Y` and
-`X + Y ≠ 0` almost surely, then
-`E[Xⁿ exp (t X)] · E[exp (t Y)] = E[(X / (X + Y))ⁿ] · E[(X + Y)ⁿ exp (t (X + Y))]`. No
-integrability is needed: both sides are Bochner integrals of products of independent factors. -/
+/-- *The moment identity behind Lukacs' theorem.* If {lean}`IndepFun X Y P`,
+{lean}`IndepFun (fun ω ↦ X ω / (X ω + Y ω)) (fun ω ↦ X ω + Y ω) P` and $`X + Y \ne 0` almost surely,
+then
+$`E[X^n \exp (t X)] \cdot E[\exp (t Y)] = E[(X / (X + Y))^n] \cdot E[(X + Y)^n \exp (t (X + Y))]`.
+No integrability is needed: both sides are Bochner integrals of products of independent factors. -/
 private lemma integral_pow_mul_exp_mul_mgf_eq (hX : AEMeasurable X P) (hY : AEMeasurable Y P)
     (hXY : IndepFun X Y P)
     (hind : IndepFun (fun ω ↦ X ω / (X ω + Y ω)) (fun ω ↦ X ω + Y ω) P)
@@ -93,8 +99,8 @@ private lemma integral_pow_mul_exp_mul_mgf_eq (hX : AEMeasurable X P) (hY : AEMe
   field_simp
 
 /-- After division by the moment-generating functions, the moment identity reads
-`E[Xⁿ exp (t X)] / E[exp (t X)] = E[(X / (X + Y))ⁿ] · E[Uⁿ exp (t U)] / E[exp (t U)]` for
-`U = X + Y` and `t < 0`. -/
+$`E[X^n \exp (t X)] / E[\exp (t X)] = E[(X / (X + Y))^n] \cdot E[U^n \exp (t U)] / E[\exp (t U)]`
+for $`U = X + Y` and $`t < 0`. -/
 private lemma integral_pow_mul_exp_div_mgf_eq (hX : AEMeasurable X P) (hY : AEMeasurable Y P)
     (hXY : IndepFun X Y P)
     (hind : IndepFun (fun ω ↦ X ω / (X ω + Y ω)) (fun ω ↦ X ω + Y ω) P)
@@ -114,9 +120,9 @@ private lemma integral_pow_mul_exp_div_mgf_eq (hX : AEMeasurable X P) (hY : AEMe
     ← mul_div_assoc, div_mul_eq_mul_div, eq_div_iff (mul_pos hmX hmY).ne', ← key]
   ring
 
-/-- The first two moments `c = E V` and `d = E V²` of the ratio `V = X / (X + Y)` of independent
-positive variables, `X` not almost surely constant, satisfy `0 < c < 1` and `c² < d < c`. The
-strict inequality `c² < d` says that `V` is not almost surely constant. -/
+/-- The first two moments $`c = E V` and $`d = E V^2` of the ratio $`V = X / (X + Y)` of independent
+positive variables, {lean}`X` not almost surely constant, satisfy $`0 < c < 1` and $`c^2 < d < c`.
+The strict inequality $`c^2 < d` says that $`V` is not almost surely constant. -/
 private lemma moments_div_add (hX : AEMeasurable X P) (hY : AEMeasurable Y P)
     (hXY : IndepFun X Y P) (hXpos : ∀ᵐ ω ∂P, 0 < X ω) (hYpos : ∀ᵐ ω ∂P, 0 < Y ω)
     (hXc : ∀ c, ¬X =ᵐ[P] fun _ ↦ c) :
@@ -160,8 +166,8 @@ private lemma moments_div_add (hX : AEMeasurable X P) (hY : AEMeasurable Y P)
     obtain ⟨a, ha⟩ := hself.exists_ae_eq_const
     exact hXc a ha
 
-/-- **The first-order equation.** Under the hypotheses of Lukacs' theorem, on `(-∞, 0)` the
-derivative of `cgf X` is `E[X / (X + Y)]` times that of `cgf (X + Y)`. -/
+/-- *The first-order equation.* Under the hypotheses of Lukacs' theorem, on $`(-\infty, 0)` the
+derivative of {lean}`cgf X` is $`E[X / (X + Y)]` times that of {lean}`cgf (X + Y)`. -/
 private lemma deriv_cgf_eq_mul (hX : AEMeasurable X P) (hY : AEMeasurable Y P)
     (hXY : IndepFun X Y P)
     (hind : IndepFun (fun ω ↦ X ω / (X ω + Y ω)) (fun ω ↦ X ω + Y ω) P)
@@ -174,9 +180,9 @@ private lemma deriv_cgf_eq_mul (hX : AEMeasurable X P) (hY : AEMeasurable Y P)
       ((hXpos.and hYpos).mono fun _ h ↦ (add_pos h.1 h.2).le) ht), h]
   simp only [Pi.add_apply]
 
-/-- **The Riccati equation for `cgf (X + Y)`.** Under the hypotheses of Lukacs' theorem, with
-`c = E V` and `d = E V²` for `V = X / (X + Y)`, the function `w = cgf (X + Y)` satisfies
-`(c - d) w'' = (d - c²) w'²` on `(-∞, 0)`. -/
+/-- *The Riccati equation for {lean}`cgf (X + Y)`.* Under the hypotheses of Lukacs' theorem, with
+$`c = E V` and $`d = E V^2` for $`V = X / (X + Y)`, the function {forward_lean}`w = cgf (X + Y)`
+satisfies $`(c - d) w'' = (d - c^2) w'^2` on $`(-\infty, 0)`. -/
 private lemma deriv_deriv_cgf_add_eq (hX : AEMeasurable X P) (hY : AEMeasurable Y P)
     (hXY : IndepFun X Y P)
     (hind : IndepFun (fun ω ↦ X ω / (X ω + Y ω)) (fun ω ↦ X ω + Y ω) P)
@@ -209,9 +215,10 @@ private lemma deriv_deriv_cgf_add_eq (hX : AEMeasurable X P) (hY : AEMeasurable 
   linear_combination (-1) * hx2 + ex + h2 - d * eu -
     (deriv (cgf X P) t + c * deriv (cgf (X + Y) P) t) * h1
 
-/-- **Lukacs' characterization of the gamma law, forward direction.** Let `X` and `Y` be
-independent and almost surely positive, with `X` not almost surely constant. If `X / (X + Y)` is
-independent of `X + Y`, then `X` and `Y` are gamma distributed with a common rate. -/
+/-- *Lukacs' characterization of the gamma law, forward direction.* Let {lean}`X` and {lean}`Y` be
+independent and almost surely positive, with {lean}`X` not almost surely constant. If $`X / (X + Y)`
+is independent of $`X + Y`, then {lean}`X` and {lean}`Y` are gamma distributed with a common rate.
+-/
 theorem exists_hasLaw_gammaMeasure_of_indepFun_div_add (hX : AEMeasurable X P)
     (hY : AEMeasurable Y P) (hXY : IndepFun X Y P) (hXpos : ∀ᵐ ω ∂P, 0 < X ω)
     (hYpos : ∀ᵐ ω ∂P, 0 < Y ω) (hXc : ∀ c, ¬X =ᵐ[P] fun _ ↦ c)
@@ -265,9 +272,10 @@ theorem exists_hasLaw_gammaMeasure_of_indepFun_div_add (hX : AEMeasurable X P)
   · rw [hy t ht, hwr t ht]
     ring
 
-/-- **Lukacs' characterization of the gamma law** (E. Lukacs, 1955). Let `X` and `Y` be
-independent and almost surely positive, with `X` not almost surely constant. Then `X / (X + Y)`
-is independent of `X + Y` if and only if `X` and `Y` are gamma distributed with a common rate. -/
+/-- *Lukacs' characterization of the gamma law* (E. Lukacs, 1955). Let {lean}`X` and {lean}`Y` be
+independent and almost surely positive, with {lean}`X` not almost surely constant. Then
+$`X / (X + Y)` is independent of $`X + Y` if and only if {lean}`X` and {lean}`Y` are gamma
+distributed with a common rate. -/
 theorem indepFun_div_add_add_iff (hX : AEMeasurable X P) (hY : AEMeasurable Y P)
     (hXY : IndepFun X Y P) (hXpos : ∀ᵐ ω ∂P, 0 < X ω) (hYpos : ∀ᵐ ω ∂P, 0 < Y ω)
     (hXc : ∀ c, ¬X =ᵐ[P] fun _ ↦ c) :

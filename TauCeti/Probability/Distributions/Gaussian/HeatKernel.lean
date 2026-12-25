@@ -11,52 +11,61 @@ public import TauCeti.Probability.Distributions.Gaussian.Density
 
 import TauCeti.Analysis.PDE.HeatKernel.Bounds
 import TauCeti.Analysis.PDE.HeatKernel.Derivatives
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotropic Gaussian density is the heat kernel
 
-For `v > 0` the isotropic Gaussian law `N(m, v • 1)` on `EuclideanSpace ℝ ι` has density
-`(2πv)^(-d/2) exp(-‖y - m‖² / (2v))`, which is the heat kernel at time `v / 2` evaluated at
-`y - m`. Through this identification the heat-kernel results apply to Gaussian densities: the
-density is smooth and all of its derivatives are bounded. Its gradient is `-v⁻¹ φ(y) (y - m)`,
-so the score of `N(m, v • 1)` is `-(y - m) / v`.
+For $`v > 0` the isotropic Gaussian law $`N(m, v \cdot 1)` on {forward_lean}`EuclideanSpace ℝ ι` has
+density $`(2\pi v)^{-d/2} \exp(-\|y - m\|^2 / (2v))`, which is the heat kernel at time $`v / 2`
+evaluated at $`y - m`. Through this identification the heat-kernel results apply to Gaussian
+densities: the density is smooth and all of its derivatives are bounded. Its gradient is
+$`-v^{-1} \varphi(y) (y - m)`, so the score of $`N(m, v \cdot 1)` is $`-(y - m) / v`.
 
 ## Main results
 
-* `TauCeti.Probability.multivariateGaussianPDFReal_smul_one`: the density of `N(m, v • 1)` at `y`
-  is `heatKernel (v / 2) (y - m)`.
-* `TauCeti.Probability.multivariateGaussianPDFReal_zero_smul_one`: the density of `N(0, v • 1)` is
-  `heatKernel (v / 2)`.
-* `TauCeti.Probability.multivariateGaussianPDFReal_zero_smul_one_sub_eq_exp_mul_add`: the density
-  `φ` of `N(0, v • 1)` satisfies `φ(z - w) = exp (2 ⟪z, w⟫ / v) φ(z + w)`.
-* `TauCeti.Probability.multivariateGaussian_smul_one_eq_withDensity_heatKernel`: `N(m, v • 1)` is
-  Lebesgue measure weighted by this translated heat kernel.
-* `TauCeti.Probability.multivariateGaussian_smul_one_eq_withDensity_sub`: equivalently,
-  `N(m, v • 1)` is Lebesgue measure weighted by `y ↦ φ(y - m)`, for `φ` the density of
-  `N(0, v • 1)`.
-* `TauCeti.Probability.contDiff_multivariateGaussianPDFReal_smul_one` and
-  `TauCeti.Probability.exists_norm_iteratedFDeriv_multivariateGaussianPDFReal_smul_one_le`: the
-  density of `N(m, v • 1)` is smooth and all of its derivatives are bounded.
-* `TauCeti.Probability.exists_eventually_norm_multivariateGaussianPDFReal_smul_one_le` and
-  `TauCeti.Probability.continuousAt_multivariateGaussianPDFReal_smul_one`: near a variance
-  `v₀ > 0` the densities of `N(m, v • 1)` are uniformly bounded, and the density at `z` is jointly
-  continuous in `(v, z)` there. The Gaussian weight `(c, s, y) ↦ φ_{s²}(y - c • x)` of a data
-  point `x` is then jointly continuous where `s ≠ 0`
-  (`TauCeti.Probability.continuousAt_multivariateGaussianPDFReal_sq_smul_one_sub_smul`).
-* `TauCeti.Probability.exists_one_add_norm_pow_mul_multivariateGaussianPDFReal_smul_one_le`: the
-  density of `N(0, v • 1)` absorbs every polynomial weight `(1 + ‖z‖)^k`.
-* `TauCeti.Probability.integrable_multivariateGaussianPDFReal_sub_smul` and
-  `TauCeti.Probability.integrable_multivariateGaussianPDFReal_sub_smul_smul`: against a finite
-  measure, `x ↦ φ(y - c • x)`, also times any continuous function of at most polynomial growth of
-  `y - c • x`, is integrable, for `φ` the density of `N(0, s² • 1)`.
-* `TauCeti.Probability.hasGradientAt_multivariateGaussianPDFReal_smul_one`: the density `φ` of
-  `N(m, v • 1)` has gradient `-v⁻¹ φ(y) (y - m)`, so its score is `-(y - m) / v`.
-* `TauCeti.Probability.hasFDerivAt_multivariateGaussianPDFReal_smul_one_smul_self`: for the density
-  `φ` of `N(0, v • 1)`, the derivative of `z ↦ φ(z) z` is `φ(z) (1 - z ⊗ z / v)`.
-* `TauCeti.Probability.norm_fderiv_multivariateGaussianPDFReal_smul_one_smul_self_le`: the norm of
-  that derivative is at most `(1 + v⁻¹) (1 + ‖z‖)² φ(z)`.
-* `TauCeti.Probability.integral_multivariateGaussian_smul_one_eq_heatKernel_convolution`: the
-  expectation of `g` under `N(m, v • 1)` is the heat-kernel convolution `(K_{v/2} ⋆ g)(m)`.
+* {forward}`TauCeti.Probability.multivariateGaussianPDFReal_smul_one`: the density of
+  $`N(m, v \cdot 1)` at $`y` is $`\operatorname{heatKernel}(v / 2, y - m)`.
+* {forward}`TauCeti.Probability.multivariateGaussianPDFReal_zero_smul_one`: the density of
+  $`N(0, v \cdot 1)` is $`\operatorname{heatKernel}(v / 2)`.
+* {forward}`TauCeti.Probability.multivariateGaussianPDFReal_zero_smul_one_sub_eq_exp_mul_add`: the
+  density $`\varphi` of $`N(0, v \cdot 1)` satisfies
+  $`\varphi(z - w) = \exp(2 \langle z, w \rangle / v) \varphi(z + w)`.
+* {forward}`TauCeti.Probability.multivariateGaussian_smul_one_eq_withDensity_heatKernel`:
+  $`N(m, v \cdot 1)` is Lebesgue measure weighted by this translated heat kernel.
+* {forward}`TauCeti.Probability.multivariateGaussian_smul_one_eq_withDensity_sub`: equivalently,
+  $`N(m, v \cdot 1)` is Lebesgue measure weighted by $`y \mapsto \varphi(y - m)`, for $`\varphi` the
+  density of $`N(0, v \cdot 1)`.
+* {forward}`TauCeti.Probability.contDiff_multivariateGaussianPDFReal_smul_one` and
+  {forward}`TauCeti.Probability.exists_norm_iteratedFDeriv_multivariateGaussianPDFReal_smul_one_le`:
+  the density of $`N(m, v \cdot 1)` is smooth and all of its derivatives are bounded.
+* {forward}`TauCeti.Probability.exists_eventually_norm_multivariateGaussianPDFReal_smul_one_le` and
+  {forward}`TauCeti.Probability.continuousAt_multivariateGaussianPDFReal_smul_one`: near a variance
+  $`v_0 > 0` the densities of $`N(m, v \cdot 1)` are uniformly bounded, and the density at $`z` is
+  jointly continuous in $`(v, z)` there. The Gaussian weight
+  $`(c, s, y) \mapsto \varphi_{s^2}(y - c \cdot x)` of a data point $`x` is then jointly continuous
+  where $`s \ne 0`
+  ({forward}`TauCeti.Probability.continuousAt_multivariateGaussianPDFReal_sq_smul_one_sub_smul`).
+* {forward}`TauCeti.Probability.exists_one_add_norm_pow_mul_multivariateGaussianPDFReal_smul_one_le`:
+  the density of $`N(0, v \cdot 1)` absorbs every polynomial weight $`(1 + \|z\|)^k`.
+* {forward}`TauCeti.Probability.integrable_multivariateGaussianPDFReal_sub_smul` and
+  {forward}`TauCeti.Probability.integrable_multivariateGaussianPDFReal_sub_smul_smul`: against a
+  finite measure, $`x \mapsto \varphi(y - c \cdot x)`, also times any continuous function of at most
+  polynomial growth of $`y - c \cdot x`, is integrable, for $`\varphi` the density of
+  $`N(0, s^2 \cdot 1)`.
+* {forward}`TauCeti.Probability.hasGradientAt_multivariateGaussianPDFReal_smul_one`: the density
+  $`\varphi` of $`N(m, v \cdot 1)` has gradient $`-v^{-1} \varphi(y) (y - m)`, so its score is
+  $`-(y - m) / v`.
+* {forward}`TauCeti.Probability.hasFDerivAt_multivariateGaussianPDFReal_smul_one_smul_self`: for the
+  density $`\varphi` of $`N(0, v \cdot 1)`, the derivative of $`z \mapsto \varphi(z) z` is
+  $`\varphi(z) (1 - z \otimes z / v)`.
+* {forward}`TauCeti.Probability.norm_fderiv_multivariateGaussianPDFReal_smul_one_smul_self_le`: the
+  norm of that derivative is at most $`(1 + v^{-1}) (1 + \|z\|)^2 \varphi(z)`.
+* {forward}`TauCeti.Probability.integral_multivariateGaussian_smul_one_eq_heatKernel_convolution`:
+  the expectation of $`g` under $`N(m, v \cdot 1)` is the heat-kernel convolution
+  $`(K_{v/2} \star g)(m)`.
 -/
 
 public section
@@ -68,8 +77,10 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- For `v > 0`, the density of the isotropic Gaussian law `N(m, v • 1)` at `y` is the heat kernel
-at time `v / 2` evaluated at `y - m`; both equal `(2πv)^(-d/2) exp(-‖y - m‖² / (2v))`. -/
+/-- For $`v > 0`, the density of the isotropic Gaussian law $`N(m, v \cdot 1)` at {lean}`y` is the
+heat kernel at time $`v / 2` evaluated at $`y - m`; both equal
+$`(2\pi v)^{-d/2} \exp(-\|y - m\|^2 / (2v))`.
+-/
 theorem multivariateGaussianPDFReal_smul_one {v : ℝ} (hv : 0 < v) (m y : EuclideanSpace ℝ ι) :
     multivariateGaussianPDFReal m (v • 1) y = heatKernel (v / 2) (y - m) := by
   have hinv : (v • (1 : Matrix ι ι ℝ))⁻¹ = v⁻¹ • 1 := by
@@ -89,14 +100,14 @@ theorem multivariateGaussianPDFReal_smul_one {v : ℝ} (hv : 0 < v) (m y : Eucli
   field_simp
   ring
 
-/-- For `v > 0`, the density of the centred isotropic Gaussian law `N(0, v • 1)` is the heat kernel
-at time `v / 2`. -/
+/-- For $`v > 0`, the density of the centred isotropic Gaussian law $`N(0, v \cdot 1)` is the heat
+kernel at time $`v / 2`. -/
 theorem multivariateGaussianPDFReal_zero_smul_one {v : ℝ} (hv : 0 < v) :
     multivariateGaussianPDFReal (0 : EuclideanSpace ℝ ι) (v • 1) = heatKernel (v / 2) :=
   funext fun y ↦ by rw [multivariateGaussianPDFReal_smul_one hv, sub_zero]
 
-/-- **Reflecting a displacement.** For the density `φ` of `N(0, v • 1)` with `v > 0`,
-`φ(z - w) = exp (2 ⟪z, w⟫ / v) φ(z + w)`. -/
+/-- *Reflecting a displacement.* For the density $`\varphi` of $`N(0, v \cdot 1)` with $`v > 0`,
+$`\varphi(z - w) = \exp(2 \langle z, w \rangle / v) \varphi(z + w)`. -/
 theorem multivariateGaussianPDFReal_zero_smul_one_sub_eq_exp_mul_add {v : ℝ} (hv : 0 < v)
     (z w : EuclideanSpace ℝ ι) :
     multivariateGaussianPDFReal 0 (v • 1) (z - w) =
@@ -107,15 +118,15 @@ theorem multivariateGaussianPDFReal_zero_smul_one_sub_eq_exp_mul_add {v : ℝ} (
   field_simp
   ring
 
-/-- For `v > 0`, the density of the isotropic Gaussian law `N(m, v • 1)` is smooth. -/
+/-- For $`v > 0`, the density of the isotropic Gaussian law $`N(m, v \cdot 1)` is smooth. -/
 theorem contDiff_multivariateGaussianPDFReal_smul_one {v : ℝ} (hv : 0 < v)
     (m : EuclideanSpace ℝ ι) {n : WithTop ℕ∞} :
     ContDiff ℝ n (multivariateGaussianPDFReal m (v • 1)) := by
   rw [funext (multivariateGaussianPDFReal_smul_one hv m)]
   exact (contDiff_heatKernel _).comp (contDiff_id.sub contDiff_const)
 
-/-- For `v > 0`, every derivative of the density of the isotropic Gaussian law `N(m, v • 1)` is
-bounded. -/
+/-- For $`v > 0`, every derivative of the density of the isotropic Gaussian law $`N(m, v \cdot 1)`
+is bounded. -/
 theorem exists_norm_iteratedFDeriv_multivariateGaussianPDFReal_smul_one_le {v : ℝ} (hv : 0 < v)
     (m : EuclideanSpace ℝ ι) (k : ℕ) :
     ∃ C, ∀ y, ‖iteratedFDeriv ℝ k (multivariateGaussianPDFReal m (v • 1)) y‖ ≤ C := by
@@ -125,7 +136,7 @@ theorem exists_norm_iteratedFDeriv_multivariateGaussianPDFReal_smul_one_le {v : 
   rw [funext (multivariateGaussianPDFReal_smul_one hv m), iteratedFDeriv_comp_sub]
   exact hC _
 
-/-- Near a variance `v₀ > 0`, the densities of the isotropic Gaussian laws `N(m, v • 1)` are
+/-- Near a variance $`v_0 > 0`, the densities of the isotropic Gaussian laws $`N(m, v \cdot 1)` are
 bounded uniformly in space. -/
 theorem exists_eventually_norm_multivariateGaussianPDFReal_smul_one_le {v₀ : ℝ} (hv₀ : 0 < v₀)
     (m : EuclideanSpace ℝ ι) :
@@ -139,8 +150,8 @@ theorem exists_eventually_norm_multivariateGaussianPDFReal_smul_one_le {v₀ : �
   rw [multivariateGaussianPDFReal_smul_one hv₀]
   simpa only [norm_iteratedFDeriv_zero, rpow_zero, mul_one] using hv (z - m)
 
-/-- The density of the isotropic Gaussian law `N(m, v • 1)` at `z` is jointly continuous in
-`(v, z)` at every point with `v > 0`. -/
+/-- The density of the isotropic Gaussian law $`N(m, v \cdot 1)` at $`z` is jointly continuous in
+$`(v, z)` at every point with $`v > 0`. -/
 theorem continuousAt_multivariateGaussianPDFReal_smul_one (m : EuclideanSpace ℝ ι)
     {q : ℝ × EuclideanSpace ℝ ι} (hq : 0 < q.1) :
     ContinuousAt (fun q : ℝ × EuclideanSpace ℝ ι ↦
@@ -154,8 +165,9 @@ theorem continuousAt_multivariateGaussianPDFReal_smul_one (m : EuclideanSpace �
   filter_upwards [continuousAt_fst.eventually (lt_mem_nhds hq)] with r hr
   rw [multivariateGaussianPDFReal_smul_one hr]
 
-/-- The Gaussian weight `φ_{s²}(y - c • x)` of a fixed data point `x` is jointly continuous in the
-signal level `c`, the noise level `s` and the observation `y` at every point with `s ≠ 0`. -/
+/-- The Gaussian weight $`\varphi_{s^2}(y - c \cdot x)` of a fixed data point {lean}`x` is jointly
+continuous in the signal level $`c`, the noise level $`s` and the observation $`y` at every point
+with $`s \ne 0`. -/
 theorem continuousAt_multivariateGaussianPDFReal_sq_smul_one_sub_smul (x : EuclideanSpace ℝ ι)
     {p : ℝ × ℝ × EuclideanSpace ℝ ι} (hp : p.2.1 ≠ 0) :
     ContinuousAt (fun p : ℝ × ℝ × EuclideanSpace ℝ ι ↦
@@ -164,8 +176,8 @@ theorem continuousAt_multivariateGaussianPDFReal_sq_smul_one_sub_smul (x : Eucli
     (q := (p.2.1 ^ 2, p.2.2 - p.1 • x)) (sq_pos_of_ne_zero hp)).comp
       (f := fun p : ℝ × ℝ × EuclideanSpace ℝ ι ↦ (p.2.1 ^ 2, p.2.2 - p.1 • x)) (by fun_prop)
 
-/-- For `v > 0`, the density of the centred isotropic Gaussian law `N(0, v • 1)` decays fast enough
-to absorb every polynomial weight: `(1 + ‖z‖)^k φ(z)` is bounded. -/
+/-- For $`v > 0`, the density of the centred isotropic Gaussian law $`N(0, v \cdot 1)` decays fast
+enough to absorb every polynomial weight: $`(1 + \|z\|)^k \varphi(z)` is bounded. -/
 theorem exists_one_add_norm_pow_mul_multivariateGaussianPDFReal_smul_one_le {v : ℝ} (hv : 0 < v)
     (k : ℕ) :
     ∃ C, ∀ z : EuclideanSpace ℝ ι,
@@ -177,8 +189,9 @@ theorem exists_one_add_norm_pow_mul_multivariateGaussianPDFReal_smul_one_le {v :
   rw [multivariateGaussianPDFReal_zero_smul_one hv]
   exact (hC z).trans (mul_le_mul_of_nonneg_left (heatKernel_le (by positivity) z) hC0.le)
 
-/-- Against a finite measure, `x ↦ φ_{s²}(y - c • x) • g(y - c • x)` is integrable for every
-continuous `g` of at most polynomial growth, since `φ_{s²}` absorbs every polynomial weight. -/
+/-- Against a finite measure, $`x \mapsto \varphi_{s^2}(y - c \cdot x) \cdot g(y - c \cdot x)` is
+integrable for every continuous {lean}`g` of at most polynomial growth, since $`\varphi_{s^2}`
+absorbs every polynomial weight. -/
 theorem integrable_multivariateGaussianPDFReal_sub_smul_smul
     {μ₀ : Measure (EuclideanSpace ℝ ι)} [IsFiniteMeasure μ₀] {c s : ℝ} (hs : s ≠ 0)
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {g : EuclideanSpace ℝ ι → F}
@@ -203,16 +216,17 @@ theorem integrable_multivariateGaussianPDFReal_sub_smul_smul
     _ = K * ((1 + ‖z‖) ^ k * multivariateGaussianPDFReal 0 (s ^ 2 • 1) z) := by ring
     _ ≤ K * C := mul_le_mul_of_nonneg_left (hC z) hK
 
-/-- Against a finite measure `μ₀`, for `s ≠ 0`, the function `x ↦ φ_{s²}(y - c • x)` is integrable,
-where `φ_{s²}` is the density of `N(0, s² • 1)`. -/
+/-- Against a finite measure {lean}`μ₀`, for $`s \ne 0`, the function
+$`x \mapsto \varphi_{s^2}(y - c \cdot x)` is integrable, where $`\varphi_{s^2}` is the density of
+$`N(0, s^2 \cdot 1)`. -/
 theorem integrable_multivariateGaussianPDFReal_sub_smul {μ₀ : Measure (EuclideanSpace ℝ ι)}
     [IsFiniteMeasure μ₀] {c s : ℝ} (hs : s ≠ 0) (y : EuclideanSpace ℝ ι) :
     Integrable (fun x ↦ multivariateGaussianPDFReal 0 (s ^ 2 • 1) (y - c • x)) μ₀ := by
   simpa using integrable_multivariateGaussianPDFReal_sub_smul_smul (μ₀ := μ₀) (c := c) hs
     (g := fun _ ↦ (1 : ℝ)) continuous_const (K := 1) 0 (fun _ ↦ by simp) y
 
-/-- For `v > 0`, the isotropic Gaussian law `N(m, v • 1)` is Lebesgue measure weighted by the
-heat kernel at time `v / 2`, translated to `m`. -/
+/-- For $`v > 0`, the isotropic Gaussian law $`N(m, v \cdot 1)` is Lebesgue measure weighted by the
+heat kernel at time $`v / 2`, translated to {lean}`m`. -/
 theorem multivariateGaussian_smul_one_eq_withDensity_heatKernel {v : ℝ} (hv : 0 < v)
     (m : EuclideanSpace ℝ ι) :
     multivariateGaussian m (v • 1) =
@@ -222,8 +236,8 @@ theorem multivariateGaussian_smul_one_eq_withDensity_heatKernel {v : ℝ} (hv : 
   funext y
   rw [multivariateGaussianPDF_def, ← multivariateGaussianPDFReal_smul_one hv]
 
-/-- For `v > 0`, the isotropic Gaussian law `N(m, v • 1)` is Lebesgue measure weighted by
-`y ↦ φ(y - m)`, where `φ` is the density of `N(0, v • 1)`. -/
+/-- For $`v > 0`, the isotropic Gaussian law $`N(m, v \cdot 1)` is Lebesgue measure weighted by
+$`y \mapsto \varphi(y - m)`, where $`\varphi` is the density of $`N(0, v \cdot 1)`. -/
 theorem multivariateGaussian_smul_one_eq_withDensity_sub {v : ℝ} (hv : 0 < v)
     (m : EuclideanSpace ℝ ι) :
     multivariateGaussian m (v • 1) = volume.withDensity fun y ↦
@@ -231,9 +245,9 @@ theorem multivariateGaussian_smul_one_eq_withDensity_sub {v : ℝ} (hv : 0 < v)
   rw [multivariateGaussian_smul_one_eq_withDensity_heatKernel hv,
     multivariateGaussianPDFReal_zero_smul_one hv]
 
-/-- For `v > 0`, the density `φ` of the isotropic Gaussian law `N(m, v • 1)` has gradient
-`-v⁻¹ φ(y) (y - m)` at `y`; equivalently, the score `∇ log φ` of `N(m, v • 1)` is
-`-(y - m) / v`. -/
+/-- For $`v > 0`, the density $`\varphi` of the isotropic Gaussian law $`N(m, v \cdot 1)` has
+gradient $`-v^{-1} \varphi(y) (y - m)` at {lean}`y`; equivalently, the score $`\nabla \log \varphi`
+of $`N(m, v \cdot 1)` is $`-(y - m) / v`. -/
 theorem hasGradientAt_multivariateGaussianPDFReal_smul_one {v : ℝ} (hv : 0 < v)
     (m y : EuclideanSpace ℝ ι) :
     HasGradientAt (multivariateGaussianPDFReal m (v • 1))
@@ -244,9 +258,10 @@ theorem hasGradientAt_multivariateGaussianPDFReal_smul_one {v : ℝ} (hv : 0 < v
   rw [funext (multivariateGaussianPDFReal_smul_one hv m), hasGradientAt_iff_hasFDerivAt]
   exact h
 
-/-- For `v > 0` and the density `φ` of the centred isotropic Gaussian law `N(0, v • 1)`, the
-derivative of `z ↦ φ(z) z` at `z` is `φ(z) (1 - z ⊗ z / v)`, where `z ⊗ z = rankOne ℝ z z` is the
-operator `w ↦ ⟪z, w⟫ • z`. -/
+/-- For $`v > 0` and the density $`\varphi` of the centred isotropic Gaussian law
+$`N(0, v \cdot 1)`, the derivative of $`z \mapsto \varphi(z) z` at {lean}`z` is
+$`\varphi(z) (1 - z \otimes z / v)`, where $`z \otimes z = \operatorname{rankOne}(\mathbb{R}, z, z)`
+is the operator $`w \mapsto \langle z, w \rangle \cdot z`. -/
 theorem hasFDerivAt_multivariateGaussianPDFReal_smul_one_smul_self {v : ℝ} (hv : 0 < v)
     (z : EuclideanSpace ℝ ι) :
     HasFDerivAt (fun z ↦ multivariateGaussianPDFReal 0 (v • 1) z • z)
@@ -261,8 +276,9 @@ theorem hasFDerivAt_multivariateGaussianPDFReal_smul_one_smul_self {v : ℝ} (hv
     InnerProductSpace.rankOne_apply, real_inner_smul_left, mul_smul, id_eq]
   module
 
-/-- For `v > 0` and the density `φ` of the centred isotropic Gaussian law `N(0, v • 1)`, the norm
-of the derivative of `z ↦ φ(z) z` at `z` is at most `(1 + v⁻¹) (1 + ‖z‖)² φ(z)`. -/
+/-- For $`v > 0` and the density $`\varphi` of the centred isotropic Gaussian law
+$`N(0, v \cdot 1)`, the norm of the derivative of $`z \mapsto \varphi(z) z` at {lean}`z` is at most
+$`(1 + v^{-1}) (1 + \|z\|)^2 \varphi(z)`. -/
 theorem norm_fderiv_multivariateGaussianPDFReal_smul_one_smul_self_le {v : ℝ} (hv : 0 < v)
     (z : EuclideanSpace ℝ ι) :
     ‖fderiv ℝ (fun z ↦ multivariateGaussianPDFReal 0 (v • 1) z • z) z‖ ≤
@@ -284,10 +300,10 @@ theorem norm_fderiv_multivariateGaussianPDFReal_smul_one_smul_self_le {v : ℝ} 
         exact hid.trans h1
     _ = _ := by ring
 
-/-- **Expectation under an isotropic Gaussian as a heat-kernel convolution.** For `v > 0` and
-`g : EuclideanSpace ℝ ι → F`, the integral `∫ y, g y ∂N(m, v • 1)` equals `(K_{v/2} ⋆ g)(m)`. No
-integrability assumption on `g` is needed: both sides vanish when `g` is not integrable against
-the Gaussian weight. -/
+/-- *Expectation under an isotropic Gaussian as a heat-kernel convolution.* For $`v > 0` and
+{lean}`g : EuclideanSpace ℝ ι → F`, the integral $`\int g(y) \, dN(m, v \cdot 1)(y)` equals
+$`(K_{v/2} \star g)(m)`. No integrability assumption on {lean}`g` is needed: both sides vanish when
+{lean}`g` is not integrable against the Gaussian weight. -/
 theorem integral_multivariateGaussian_smul_one_eq_heatKernel_convolution
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {v : ℝ} (hv : 0 < v)
     (m : EuclideanSpace ℝ ι) (g : EuclideanSpace ℝ ι → F) :

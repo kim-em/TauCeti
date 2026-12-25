@@ -8,10 +8,12 @@ module
 public import Mathlib.LinearAlgebra.FixedSubmodule
 public import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 
-/-!
-# Fixed points of a measure-preserving transformation on `Lᵖ`
+set_option doc.verso true
 
-This file relates membership in Mathlib's fixed submodule for the `Lᵖ` composition isometry to
+/-!
+# Fixed points of a measure-preserving transformation on $`L^p`
+
+This file relates membership in Mathlib's fixed submodule for the $`L^p` composition isometry to
 almost-everywhere invariance of representatives. This is the closed subspace onto which the mean
 ergodic projection in the Koopman route to de Finetti's theorem will project.
 -/
@@ -31,7 +33,7 @@ variable {Ω 𝕜 E : Type*} [MeasurableSpace Ω] [NormedRing 𝕜] [NormedAddCo
   [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 variable {p : ℝ≥0∞} {μ : Measure Ω}
 
-/-- The submodule of `Lᵖ` observables fixed by composition with a measure-preserving
+/-- The submodule of $`L^p` observables fixed by composition with a measure-preserving
 transformation. -/
 def fixedSpace (T : Ω → Ω) (hT : MeasurePreserving T μ μ) : Submodule 𝕜 (Lp E p μ) :=
   (Lp.compMeasurePreservingₗ 𝕜 T hT).fixedSubmodule
@@ -43,7 +45,7 @@ theorem mem_fixedSpace_iff {T : Ω → Ω} (hT : MeasurePreserving T μ μ) (g :
   simp only [fixedSpace, LinearMap.mem_fixedSubmodule_iff, Lp.compMeasurePreservingₗ_apply,
     ZeroHom.toFun_eq_coe, AddMonoidHom.toZeroHom_coe]
 
-/-- Characterization of fixed points of the `Lᵖ` composition isometry using representatives. -/
+/-- Characterization of fixed points of the $`L^p` composition isometry using representatives. -/
 @[simp]
 theorem compMeasurePreserving_eq_self_iff {T : Ω → Ω}
     (hT : MeasurePreserving T μ μ) (g : Lp E p μ) :
@@ -55,14 +57,14 @@ theorem compMeasurePreserving_eq_self_iff {T : Ω → Ω}
     apply Lp.ext
     exact (Lp.coeFn_compMeasurePreserving g hT).trans hg
 
-/-- The fixed space of the identity transformation is all of `Lᵖ`. -/
+/-- The fixed space of the identity transformation is all of $`L^p`. -/
 @[simp]
 theorem fixedSpace_id :
     fixedSpace (μ := μ) (𝕜 := 𝕜) (E := E) (p := p) id (MeasurePreserving.id μ) = ⊤ := by
   ext g
   simp
 
-/-- Every observable fixed by `T` is fixed by every iterate of `T`. -/
+/-- Every observable fixed by {lean}`T` is fixed by every iterate of {lean}`T`. -/
 theorem mem_fixedSpace_iterate {T : Ω → Ω} (hT : MeasurePreserving T μ μ)
     {g : Lp E p μ} (hg : g ∈ fixedSpace (𝕜 := 𝕜) T hT) (n : ℕ) :
     g ∈ fixedSpace (𝕜 := 𝕜) (T^[n]) (hT.iterate n) := by
@@ -78,7 +80,7 @@ variable {Ω 𝕜 E : Type*} [MeasurableSpace Ω] [NormedRing 𝕜]
   [NormedAddCommGroup E] [Module 𝕜 E] [IsBoundedSMul 𝕜 E]
 variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {μ : Measure Ω}
 
-/-- The fixed space is the equalizer of the continuous `Lᵖ` composition operator and the
+/-- The fixed space is the equalizer of the continuous $`L^p` composition operator and the
 identity. -/
 theorem fixedSpace_eq_eqLocus (T : Ω → Ω) (hT : MeasurePreserving T μ μ) :
     fixedSpace (𝕜 := 𝕜) (E := E) (p := p) T hT =
@@ -89,7 +91,7 @@ theorem fixedSpace_eq_eqLocus (T : Ω → Ω) (hT : MeasurePreserving T μ μ) :
   simp only [ContinuousLinearMap.coe_coe, LinearIsometry.coe_toContinuousLinearMap,
     Lp.coe_compMeasurePreservingₗᵢ, one_apply_eq_self]
 
-/-- The fixed space is closed in `Lᵖ`. -/
+/-- The fixed space is closed in $`L^p`. -/
 theorem isClosed_fixedSpace (T : Ω → Ω) (hT : MeasurePreserving T μ μ) :
     IsClosed (fixedSpace (𝕜 := 𝕜) (E := E) (p := p) T hT : Set (Lp E p μ)) := by
   rw [fixedSpace_eq_eqLocus]

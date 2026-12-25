@@ -10,25 +10,29 @@ public import TauCeti.Probability.Distributions.Multinomial.Basic
 public import TauCeti.Probability.Moments.Covariance.Basic
 import TauCeti.Probability.Distributions.NegativeMultinomial.FactorialMoments
 import Mathlib.Data.Nat.Factorial.Cast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean and covariance of negative-multinomial laws
 
-For shape `r`, success weight `p₀`, and category weights `p`, the coordinate mean is
-`r * p i / p₀`. The covariance is the sum of a diagonal matrix with these means and
-the rank-one matrix with entries `r * p i * p j / p₀ ^ 2`.
+For shape $`r`, success weight $`p_0`, and category weights $`p`, the coordinate mean is
+$`r \cdot p(i) / p_0`. The covariance is the sum of a diagonal matrix with these means and
+the rank-one matrix with entries $`r \cdot p(i) \cdot p(j) / p_0^2`.
 
 The formulas include shape zero, inactive categories, and empty coordinate types. Finite
 second moments are established for every parameter, including the invalid zero-measure
 branches. The Euclidean mean, covariance matrix, and covariance bilinear form use the
-existing coordinate cast `multinomialToEuclidean`.
+existing coordinate cast {forward_lean (ns := TauCeti.Probability)}`multinomialToEuclidean`.
 
-The calculations specialize `integral_prod_descFactorial_negativeMultinomialMeasure`
+The calculations specialize
+{name (full := TauCeti.Probability.integral_prod_descFactorial_negativeMultinomialMeasure)}`integral_prod_descFactorial_negativeMultinomialMeasure`
 to total orders one and two, then subtract the product of the means.
 
 ## References
 
-* F. Ouimet, *Moments of the negative multinomial distribution*, 2022.
+* F. Ouimet, _Moments of the negative multinomial distribution_, 2022.
 -/
 
 public section
@@ -61,7 +65,7 @@ private theorem integral_descFactorial_cast_apply {r p₀ : ℝ}
     integral_prod_descFactorial_negativeMultinomialMeasure hr hp₀ hp
       (fun j => if j = i then n else 0)
 
-/-- The mean of the real-cast count in category `i` is `r pᵢ / p₀`. -/
+/-- The mean of the real-cast count in category {lean}`i` is $`r p_i / p_0`. -/
 @[simp]
 theorem integral_cast_apply_negativeMultinomialMeasure {r p₀ : ℝ}
     (hr : 0 ≤ r) (hp₀ : 0 < p₀) {p : ι → ℝ≥0}
@@ -136,7 +140,7 @@ theorem covariance_cast_apply_negativeMultinomialMeasure {r p₀ : ℝ}
     integral_cast_apply_negativeMultinomialMeasure hr hp₀ hp]
   ring
 
-/-- The real-cast count in category `i` has variance `r pᵢ (p₀ + pᵢ) / p₀²`. -/
+/-- The real-cast count in category {lean}`i` has variance $`r p_i (p_0 + p_i) / p_0^2`. -/
 @[simp]
 theorem variance_cast_apply_negativeMultinomialMeasure {r p₀ : ℝ}
     (hr : 0 ≤ r) (hp₀ : 0 < p₀) {p : ι → ℝ≥0}
@@ -159,7 +163,7 @@ theorem memLp_id_map_multinomialToEuclidean_negativeMultinomialMeasure
   simpa only [Function.comp_apply, id_eq, multinomialToEuclidean_apply] using
     memLp_cast_apply_negativeMultinomialMeasure r p₀ p i
 
-/-- The Euclidean negative-multinomial mean has coordinates `r pᵢ / p₀`. -/
+/-- The Euclidean negative-multinomial mean has coordinates $`r p_i / p_0`. -/
 @[simp]
 theorem integral_id_map_multinomialToEuclidean_negativeMultinomialMeasure {r p₀ : ℝ}
     (hr : 0 ≤ r) (hp₀ : 0 < p₀) {p : ι → ℝ≥0}
@@ -176,7 +180,7 @@ theorem integral_id_map_multinomialToEuclidean_negativeMultinomialMeasure {r p�
 
 open scoped Classical in
 /-- The covariance matrix of the Euclidean negative-multinomial law is
-`diag(r p / p₀) + (r / p₀²) p pᵀ`. -/
+$`\operatorname{diag}(r(p) / p_0) + (r / p_0^2)(p, p^T)`. -/
 @[simp]
 theorem covMatrix_map_multinomialToEuclidean_negativeMultinomialMeasure {r p₀ : ℝ}
     (hr : 0 ≤ r) (hp₀ : 0 < p₀) {p : ι → ℝ≥0}

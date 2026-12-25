@@ -13,55 +13,67 @@ import TauCeti.Probability.Distributions.Uniform.Sphere.Coordinate
 import TauCeti.Probability.Distributions.Uniform.Sphere.OneDimensional
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The von Mises–Fisher normalizer
 
-On a real inner product space `E` of dimension `d`, the von Mises–Fisher normalizer is the
-surface integral of `x ↦ exp ⟪η, x⟫` over the unit sphere. For `d ≥ 2` it is a modified Bessel
-function of the first kind of order `d / 2 - 1`: for `η ≠ 0` and `κ = ‖η‖`,
+On a real inner product space $`E` of dimension $`d`, the von Mises–Fisher normalizer is the surface
+integral of $`x \mapsto \exp \langle \eta, x \rangle` over the unit sphere. For $`d \ge 2` it is a
+modified Bessel function of the first kind of order $`d / 2 - 1`: for $`\eta \ne 0` and
+$`\kappa = \|\eta\|`,
 
-`∫ exp ⟪η, x⟫ dS(x) = (2 π) ^ (d / 2) * κ ^ (1 - d / 2) * I_{d/2-1}(κ)`.
+$`\int \exp \langle \eta, x \rangle \, dS(x) = (2 \pi)^{d / 2} \cdot \kappa^{1 - d / 2} \cdot I_{d/2-1}(\kappa)`.
 
-Against the uniform sphere probability `σ`, which divides the surface measure by its total mass
-`2 π ^ (d / 2) / Γ(d / 2)`, the same identity reads
-`∫ exp ⟪η, x⟫ dσ(x) = Γ(d / 2) * (κ / 2) ^ (1 - d / 2) * I_{d/2-1}(κ)`. At `η = 0` the integrand is
-`1`, and the normalizers are the total masses `1` and `2 π ^ (d / 2) / Γ(d / 2)` instead.
+Against the uniform sphere probability $`\sigma`, which divides the surface measure by its total
+mass $`2 \pi^{d / 2} / \Gamma(d / 2)`, the same identity reads
+$`\int \exp \langle \eta, x \rangle \, d\sigma(x) = \Gamma(d / 2) \cdot (\kappa / 2)^{1 - d / 2} \cdot I_{d/2-1}(\kappa)`.
+At $`\eta = 0` the integrand is $`1`, and the normalizers are the total masses $`1` and
+$`2 \pi^{d / 2} / \Gamma(d / 2)` instead.
 
-This makes the density of the direction/concentration law `vonMisesFisherMeasure m κ` explicit:
-for `κ > 0` it is `exp (κ ⟪m, x⟫) / (Γ(d / 2) (κ / 2) ^ (1 - d / 2) I_{d/2-1}(κ))` relative to
-`σ`.
+This makes the density of the direction/concentration law
+$`\operatorname{vonMisesFisherMeasure}(m, \kappa)` explicit: for $`\kappa > 0` it is
+$`\exp(\kappa \langle m, x \rangle) / (\Gamma(d / 2) (\kappa / 2)^{1 - d / 2} I_{d/2-1}(\kappa))`
+relative to $`\sigma`.
 
-In regularized hypergeometric form, `∫ exp ⟪η, x⟫ dσ(x) = Γ(d / 2) ₀F₁(; d / 2; ‖η‖² / 4)`, the
-normalizer identity holds in every dimension, `d = 0` and `d = 1` included; in dimension one the
-normalizer is `cosh ‖η‖`.
+In regularized hypergeometric form,
+$`\int \exp \langle \eta, x \rangle \, d\sigma(x) = \Gamma(d / 2) \, {}_0F_1(; d / 2; \|\eta\|^2 / 4)`,
+the normalizer identity holds in every dimension, $`d = 0` and $`d = 1` included; in dimension one
+the normalizer is $`\cosh \|\eta\|`.
 
-The proof of the Bessel identity reduces to one dimension. The observable `⟪η, x⟫` has the same
-law as `⟪-η, x⟫`, so the exponential can be replaced by
-`cosh ⟪η, x⟫ = ∑ⱼ ⟪η, x⟫ ^ (2 j) / (2 j)!`, and `⟪η, x⟫ ^ 2 / κ ^ 2` has the Beta law with
-shapes `1 / 2` and `(d - 1) / 2` (`map_sq_inner_uniformSphereMeasure`). Integrating the series
-termwise against the Beta moments and simplifying `Γ(j + 1 / 2)` by Legendre's duplication formula
-gives the power series of the Bessel function `Real.hasSum_besselI`.
+The proof of the Bessel identity reduces to one dimension. The observable $`\langle \eta, x \rangle`
+has the same law as $`\langle -\eta, x \rangle`, so the exponential can be replaced by
+$`\cosh \langle \eta, x \rangle = \sum_j \langle \eta, x \rangle^{2 j} / (2 j)!`, and
+$`\langle \eta, x \rangle^2 / \kappa^2` has the Beta law with shapes $`1 / 2` and $`(d - 1) / 2`
+({name (full := TauCeti.Probability.map_sq_inner_uniformSphereMeasure)}`map_sq_inner_uniformSphereMeasure`).
+Integrating the series termwise against the Beta moments and simplifying $`\Gamma(j + 1 / 2)` by
+Legendre's duplication formula gives the power series of the Bessel function
+{name}`Real.hasSum_besselI`.
 
 ## Main results
 
-* `integral_exp_inner_uniformSphereMeasure_eq_besselI` — the normalizer relative to the uniform
-  sphere probability;
-* `integral_exp_inner_uniformSphereMeasure_eq_cosh_norm` — in dimension one the normalizer
-  is `cosh ‖η‖`;
-* `integral_exp_inner_uniformSphereMeasure_eq_regularizedHGFun` — the same normalizer as
-  `Γ(d / 2) ₀F₁(; d / 2; ‖η‖² / 4)`, in every dimension `d`: in dimension one it is
-  `cosh ‖η‖` (the coordinate has a scaled Rademacher law), and in dimension zero both sides
-  vanish (the sphere is empty, and `Γ(0) = 0` by Mathlib's convention);
-* `integral_exp_inner_toSphere_eq_besselI` — the normalizer relative to the surface measure
-  `volume.toSphere`;
-* `vonMisesFisherMeasure_eq_withDensity_besselI` — the density of the direction/concentration law
-  relative to the uniform sphere probability.
+* {forward (full := TauCeti.Probability.integral_exp_inner_uniformSphereMeasure_eq_besselI)}`integral_exp_inner_uniformSphereMeasure_eq_besselI`
+  — the normalizer relative to the uniform sphere probability;
+* {forward (full := TauCeti.Probability.integral_exp_inner_uniformSphereMeasure_eq_cosh_norm)}`integral_exp_inner_uniformSphereMeasure_eq_cosh_norm`
+  — in dimension one the normalizer is $`\cosh \|\eta\|`;
+* {forward (full := TauCeti.Probability.integral_exp_inner_uniformSphereMeasure_eq_regularizedHGFun)}`integral_exp_inner_uniformSphereMeasure_eq_regularizedHGFun`
+  — the same normalizer as $`\Gamma(d / 2) \, {}_0F_1(; d / 2; \|\eta\|^2 / 4)`, in every dimension
+  $`d`: in dimension one it is $`\cosh \|\eta\|` (the coordinate has a scaled Rademacher law), and
+  in dimension zero both sides vanish (the sphere is empty, and $`\Gamma(0) = 0` by Mathlib's
+  convention);
+* {forward (full := TauCeti.Probability.integral_exp_inner_toSphere_eq_besselI)}`integral_exp_inner_toSphere_eq_besselI`
+  — the normalizer relative to the surface measure
+  {name (scope := "Mathlib.MeasureTheory.Constructions.HaarToSphere")}`MeasureTheory.Measure.toSphere`
+  of {name (full := MeasureTheory.MeasureSpace.volume)}`volume`;
+* {forward (full := TauCeti.Probability.vonMisesFisherMeasure_eq_withDensity_besselI)}`vonMisesFisherMeasure_eq_withDensity_besselI`
+  — the density of the direction/concentration law relative to the uniform sphere probability.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), §9.3.2.
-* *NIST Digital Library of Mathematical Functions*, §10.32.2 (Poisson's integral for `I_ν`, the
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), §9.3.2.
+* _NIST Digital Library of Mathematical Functions_, §10.32.2 (Poisson's integral for $`I_{\nu}`, the
   one-dimensional form of the normalizer identity).
 -/
 
@@ -77,9 +89,10 @@ namespace TauCeti.Probability
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The `j`th term `⟪η, x⟫ ^ (2 j) / (2 j)!` of the series of `cosh ⟪η, x⟫` integrates against
-the uniform sphere law to `Γ(d / 2) (κ / 2) ^ (1 - d / 2)` times the `j`th term of the series of
-`I_{d/2-1}(κ)`, where `κ = ‖η‖`. -/
+/-- The {lean}`j`th term $`\langle \eta, x \rangle^{2 j} / (2 j)!` of the series of
+$`\cosh \langle \eta, x \rangle` integrates against the uniform sphere law to
+$`\Gamma(d / 2) (\kappa / 2)^{1 - d / 2}` times the {lean}`j`th term of the series of
+$`I_{d/2-1}(\kappa)`, where $`\kappa = \|\eta\|`. -/
 private lemma integral_inner_pow_div_uniformSphereMeasure (hd : 2 ≤ Module.finrank ℝ E) {η : E}
     (hη : η ≠ 0) (j : ℕ) :
     ∫ x : sphere (0 : E) 1, ⟪η, (x : E)⟫ ^ (2 * j) / (2 * j)! ∂uniformSphereMeasure E =
@@ -115,10 +128,11 @@ private lemma integral_inner_pow_div_uniformSphereMeasure (hd : 2 ≤ Module.fin
     Gamma_one_half_eq, hexp, hidx]
   field_simp
 
-/-- **The von Mises–Fisher normalizer.** In dimension `d ≥ 2`, the exponential moment of the
-linear observable `⟪η, x⟫` of a uniform sphere point is
-`Γ(d / 2) * ((‖η‖ / 2) ^ (-ν) * I_ν(‖η‖))`, where `ν = d / 2 - 1`, for every `η ≠ 0`.
-The normalized Bessel factor is grouped for differentiation in `‖η‖`. -/
+/-- *The von Mises–Fisher normalizer.* In dimension $`d \ge 2`, the exponential moment of the linear
+observable $`\langle \eta, x \rangle` of a uniform sphere point is
+$`\Gamma(d / 2) \cdot ((\|\eta\| / 2)^{-\nu} \cdot I_{\nu}(\|\eta\|))`, where $`\nu = d / 2 - 1`,
+for every $`\eta \ne 0`. The normalized Bessel factor is grouped for differentiation in $`\|\eta\|`.
+-/
 theorem integral_exp_inner_uniformSphereMeasure_eq_besselI (hd : 2 ≤ Module.finrank ℝ E)
     {η : E} (hη : η ≠ 0) :
     ∫ x : sphere (0 : E) 1, exp ⟪η, (x : E)⟫ ∂uniformSphereMeasure E =
@@ -162,7 +176,7 @@ theorem integral_exp_inner_uniformSphereMeasure_eq_besselI (hd : 2 ≤ Module.fi
   simp_rw [hF, ← cosh_eq_tsum, ← hcosh, integral_inner_pow_div_uniformSphereMeasure hd hη] at hsum
   simpa only [neg_sub, mul_assoc] using hsum.unique hseries
 
-/-- In dimension one, `∫ exp ⟪η, x⟫ dσ(x) = cosh ‖η‖`. -/
+/-- In dimension one, $`\int \exp \langle \eta, x \rangle \, d\sigma(x) = \cosh \|\eta\|`. -/
 theorem integral_exp_inner_uniformSphereMeasure_eq_cosh_norm
     (h : Module.finrank ℝ E = 1) (η : E) :
     ∫ x : sphere (0 : E) 1, exp ⟪η, (x : E)⟫ ∂uniformSphereMeasure E = cosh ‖η‖ := by
@@ -183,11 +197,11 @@ theorem integral_exp_inner_uniformSphereMeasure_eq_cosh_norm
   congr 1
   field_simp
 
-/-- The sphere normalizer in regularized hypergeometric form, in every dimension `d`:
-`∫ exp ⟪η, x⟫ dσ(x) = Γ(d / 2) ₀F₁(; d / 2; ‖η‖² / 4)`. Its argument is the squared norm divided
-by four, which permits differentiation without differentiating the norm. In dimension one both
-sides are `cosh ‖η‖`; in dimension zero both sides vanish (the sphere is empty, and `Γ(0) = 0`
-by Mathlib's convention). -/
+/-- The sphere normalizer in regularized hypergeometric form, in every dimension $`d`:
+$`\int \exp \langle \eta, x \rangle \, d\sigma(x) = \Gamma(d / 2) \, {}_0F_1(; d / 2; \|\eta\|^2 / 4)`.
+Its argument is the squared norm divided by four, which permits differentiation without
+differentiating the norm. In dimension one both sides are {lean}`cosh ‖η‖`; in dimension zero both
+sides vanish (the sphere is empty, and $`\Gamma(0) = 0` by Mathlib's convention). -/
 theorem integral_exp_inner_uniformSphereMeasure_eq_regularizedHGFun (η : E) :
     ∫ x : sphere (0 : E) 1, exp ⟪η, (x : E)⟫ ∂uniformSphereMeasure E =
       Gamma ((Module.finrank ℝ E : ℝ) / 2) *
@@ -222,9 +236,9 @@ theorem integral_exp_inner_uniformSphereMeasure_eq_regularizedHGFun (η : E) :
   rw [integral_exp_inner_uniformSphereMeasure_eq_besselI hd hη,
     regularizedHGFun_zero_singleton_ofReal_re_eq_rpow_mul_besselI _ (norm_pos_iff.mpr hη), neg_sub]
 
-/-- **The von Mises–Fisher normalizer on the surface measure.** In dimension `d ≥ 2`, the surface
-integral of `exp ⟪η, x⟫` over the unit sphere is `(2 π) ^ (d / 2) * ‖η‖ ^ (1 - d / 2) *
-I_{d/2-1}(‖η‖)` for every `η ≠ 0`. -/
+/-- *The von Mises–Fisher normalizer on the surface measure.* In dimension $`d \ge 2`, the surface
+integral of $`\exp \langle \eta, x \rangle` over the unit sphere is
+$`(2 \pi)^{d / 2} \cdot \|\eta\|^{1 - d / 2} \cdot I_{d/2-1}(\|\eta\|)` for every $`\eta \ne 0`. -/
 theorem integral_exp_inner_toSphere_eq_besselI (hd : 2 ≤ Module.finrank ℝ E) {η : E}
     (hη : η ≠ 0) :
     ∫ x : sphere (0 : E) 1, exp ⟪η, (x : E)⟫ ∂(volume : Measure E).toSphere =
@@ -244,10 +258,10 @@ theorem integral_exp_inner_toSphere_eq_besselI (hd : 2 ≤ Module.finrank ℝ E)
     rpow_sub two_pos, rpow_one]
   field_simp
 
-/-- **The von Mises–Fisher density.** In dimension `d ≥ 2`, the von Mises–Fisher law with unit
-direction `m` and concentration `κ > 0` has density
-`exp (κ ⟪m, x⟫) / (Γ(d / 2) (κ / 2) ^ (1 - d / 2) I_{d/2-1}(κ))` relative to the uniform sphere
-law. -/
+/-- *The von Mises–Fisher density.* In dimension $`d \ge 2`, the von Mises–Fisher law with unit
+direction {lean}`m` and concentration $`\kappa > 0` has density
+$`\exp(\kappa \langle m, x \rangle) / (\Gamma(d / 2) (\kappa / 2)^{1 - d / 2} I_{d/2-1}(\kappa))`
+relative to the uniform sphere law. -/
 theorem vonMisesFisherMeasure_eq_withDensity_besselI (hd : 2 ≤ Module.finrank ℝ E)
     (m : sphere (0 : E) 1) {κ : ℝ} (hκ : 0 < κ) :
     vonMisesFisherMeasure m κ = (uniformSphereMeasure E).withDensity fun x ↦

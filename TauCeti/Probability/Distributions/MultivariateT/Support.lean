@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.MultivariateT.Basic
 import TauCeti.Probability.Distributions.ChiSquared.Support
 
+set_option doc.verso true
+
 /-!
 # Support and singularity of multivariate t laws
 
@@ -16,13 +18,14 @@ multivariate t law is the affine range of its scale matrix. Thus singular scales
 singular with respect to ambient Euclidean volume. In positive dimension this includes the
 point mass at zero scale; the support formula also applies to empty coordinate types.
 
-The affine carrier is `m + range S`. For a positive semidefinite scale that is not positive
-definite, this is a proper affine subspace of zero ambient volume. The ambient Radon--Nikodym
-derivative therefore vanishes almost everywhere, even when the law has total mass one.
+The affine carrier is $`m + \operatorname{range}(S)`. For a positive semidefinite scale that is not
+positive definite, this is a proper affine subspace of zero ambient volume. The ambient
+Radon--Nikodym derivative therefore vanishes almost everywhere, even when the law has total mass
+one.
 
 ## References
 
-* S. Kotz and S. Nadarajah, *Multivariate t Distributions and Their Applications*, Cambridge
+* S. Kotz and S. Nadarajah, _Multivariate t Distributions and Their Applications_, Cambridge
   University Press, 2004, chapter 1.
 -/
 

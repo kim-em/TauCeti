@@ -8,22 +8,24 @@ module
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Transforms
 public import TauCeti.Probability.Moments.ComplexMGF
 
+set_option doc.verso true
+
 /-!
 # Characteristic function of the noncentral chi-squared distribution
 
-For nonnegative degree `k` and noncentrality `l`, the characteristic function is
-`(1 - 2 * I * t) ^ (-k / 2) * exp (l * I * t / (1 - 2 * I * t))`.
+For nonnegative degree $`k` and noncentrality $`l`, the characteristic function is
+$`(1 - 2 \cdot I \cdot t)^{-k / 2} \cdot \exp (l \cdot I \cdot t / (1 - 2 \cdot I \cdot t))`.
 This includes the mixed degree-zero laws and the point mass at zero when both parameters vanish.
 The power is the principal complex power: its base has real part one, so it avoids the branch cut.
 
-The formula supplies a transform for identifying squared Gaussian norms with noncentral
-chi-squared laws. We use `TauCeti.eqOn_complexMGF_of_eqOn_mgf`, as in
-`TauCeti.Probability.charFun_gammaMeasure`, to continue the existing real mgf to the half-plane
-`re z < 1 / 2` and evaluate it on the imaginary axis.
+The formula supplies a transform for identifying squared Gaussian norms with noncentral chi-squared
+laws. We use {name}`TauCeti.eqOn_complexMGF_of_eqOn_mgf`, as in
+{name}`TauCeti.Probability.charFun_gammaMeasure`, to continue the existing real mgf to the
+half-plane {lean}`∀ z : ℂ, z.re < 1 / 2` and evaluate it on the imaginary axis.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 

@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Probability.Distributions.LogisticNormal.Basic
 import TauCeti.Probability.Distributions.Gaussian.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the reference category of a logistic-normal law
 
-Additive log ratios with reference category `r` become log ratios with reference `s` by
-subtracting the log ratio of `s` from every coordinate, after restoring the omitted coordinate
+Additive log ratios with reference category $`r` become log ratios with reference $`s` by
+subtracting the log ratio of $`s` from every coordinate, after restoring the omitted coordinate
 as zero. This is a linear equivalence, with inverse given by exchanging the references.
 
-`logisticNormalReferenceEquiv` bundles this change of coordinates, and
-`logisticNormalReferenceMatrix` gives its matrix for transforming Gaussian covariances.
-The logistic charts intertwine this equivalence, so changing reference and transforming the
-Gaussian mean and covariance leaves the simplex law unchanged. The measure identity holds for
-every covariance: invertibility preserves positive semidefiniteness, including its failure,
-and hence also preserves the Gaussian point-mass fallback.
+{forward (full := TauCeti.Probability.logisticNormalReferenceEquiv)}`logisticNormalReferenceEquiv`
+bundles this change of coordinates, and
+{forward (full := TauCeti.Probability.logisticNormalReferenceMatrix)}`logisticNormalReferenceMatrix`
+gives its matrix for transforming Gaussian covariances. The logistic charts intertwine this
+equivalence, so changing reference and transforming the Gaussian mean and covariance leaves the
+simplex law unchanged. The measure identity holds for every covariance: invertibility preserves
+positive semidefiniteness, including its failure, and hence also preserves the Gaussian point-mass
+fallback.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 
-The Gaussian transport uses `TauCeti.Probability.map_affine_multivariateGaussian`.
+The Gaussian transport uses {name}`TauCeti.Probability.map_affine_multivariateGaussian`.
 -/
 
 public section
@@ -41,8 +46,8 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 omit [Fintype ι] in
-/-- The linear change from additive log ratios relative to `r` to those relative to `s`.
-Restore the missing `r` coordinate as zero, then subtract the `s` coordinate. -/
+/-- The linear change from additive log ratios relative to {lean}`r` to those relative to {lean}`s`.
+Restore the missing {lean}`r` coordinate as zero, then subtract the {lean}`s` coordinate. -/
 def logisticNormalReferenceEquiv (r s : ι) :
     EuclideanSpace ℝ {i // i ≠ r} ≃ₗ[ℝ] EuclideanSpace ℝ {i // i ≠ s} where
   toFun z := WithLp.toLp 2 (fun j ↦
@@ -124,8 +129,8 @@ theorem logisticNormalChart_reference (r s : ι)
   exact logisticNormalChart_logRatio s (logisticNormalChart_pos r z)
     (sum_logisticNormalChart r z)
 
-/-- The matrix of the linear log-ratio reference change. It sends Gaussian covariance `S` to
-`B * S * B.transpose`. -/
+/-- The matrix of the linear log-ratio reference change. It sends Gaussian covariance $`S` to
+$`B S B^{\top}`. -/
 def logisticNormalReferenceMatrix (r s : ι) : Matrix {i // i ≠ s} {i // i ≠ r} ℝ :=
   Matrix.toEuclideanLin.symm (logisticNormalReferenceEquiv r s).toLinearMap
 

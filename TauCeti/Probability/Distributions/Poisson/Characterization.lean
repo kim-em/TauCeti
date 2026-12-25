@@ -8,18 +8,20 @@ module
 public import TauCeti.Analysis.SpecificLimits.Multiplicative
 public import TauCeti.Probability.Distributions.Poisson.Basic
 
+set_option doc.verso true
+
 /-!
 # Poisson laws from microscopic probabilities
 
-A convolution semigroup of probability laws on `ℕ` is Poisson if its one-occurrence
-probability is `λh + o(h)` and its multiple-occurrence probability is `o(h)` at zero.
+A convolution semigroup of probability laws on $`\mathbb{N}` is Poisson if its one-occurrence
+probability is $`\lambda h + o(h)` and its multiple-occurrence probability is $`o(h)` at zero.
 We state these conditions as limits of probabilities divided by positive elapsed time.
 The proof bounds the error in the probability-generating function by the multiple-occurrence
 probability and subdivides time using the convolution law.
 
 ## References
 
-* Vincent Tassion, *Applied Stochastic Processes*, ETH Zürich, Spring 2025, Chapter 6,
+* Vincent Tassion, _Applied Stochastic Processes_, ETH Zürich, Spring 2025, Chapter 6,
   microscopic characterization of the Poisson process.
 -/
 
@@ -30,8 +32,9 @@ open scoped NNReal ENNReal
 
 namespace TauCeti.Probability
 
-/-- The microscopic one- and multiple-occurrence probabilities determine a convolution
-semigroup on `ℕ`: its time-`t` law is Poisson with parameter `λt`. Zero rate is allowed. -/
+/-- The microscopic one- and multiple-occurrence probabilities determine a convolution semigroup on
+$`\mathbb{N}`: its time-{lean}`t` law is Poisson with parameter $`\lambda t`. Zero rate is allowed.
+-/
 theorem eq_poissonMeasure_of_small_time (μ : ℝ≥0 → Measure ℕ)
     [∀ t, IsProbabilityMeasure (μ t)] (r : ℝ≥0)
     (h0 : μ 0 = Measure.dirac 0)

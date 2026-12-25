@@ -10,23 +10,28 @@ import Mathlib.Algebra.Order.GroupWithZero.Finset
 import TauCeti.Probability.Distributions.Gaussian.Isotropic
 import TauCeti.Probability.Distributions.Gaussian.Maximum
 import TauCeti.Probability.Distributions.Gaussian.SudakovFernique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sudakov's minoration
 
-If the coordinates of a centred Gaussian vector in `ℝⁿ` are pairwise at `L²` distance at least
-`ε`, its expected maximum is at least `c ε √(log n)` for an absolute constant `c > 0`
-(`Matrix.PosSemidef.sudakov_minoration`, with `c = 1 / 156`). This is a lower counterpart of
-the `√(2 log n)` upper bound for maxima of `n` sub-Gaussian variables.
+If the coordinates of a centred Gaussian vector in $`\mathbb{R}^n` are pairwise at $`L^2` distance
+at least $`\varepsilon`, its expected maximum is at least $`c \varepsilon \sqrt{\log n}` for an
+absolute constant $`c > 0` ({forward}`Matrix.PosSemidef.sudakov_minoration`, with $`c = 1 / 156`).
+This is a lower counterpart of the $`\sqrt{2 \log n}` upper bound for maxima of $`n` sub-Gaussian
+variables.
 
-The proof compares the vector with `N(0, (ε² / 2) I)`, whose increments are exactly `ε²`, by the
-Sudakov–Fernique inequality (`Matrix.PosSemidef.sudakov_fernique`). This reduces the statement to
-the lower bound `√(log n) / 110` on the expected maximum of `n` independent standard Gaussians
-(`TauCeti.Probability.sqrt_log_card_div_le_integral_sup'_stdGaussian`).
+The proof compares the vector with $`N(0, (\varepsilon^2 / 2) I)`, whose increments are exactly
+$`\varepsilon^2`, by the Sudakov–Fernique inequality ({name}`Matrix.PosSemidef.sudakov_fernique`).
+This reduces the statement to the lower bound $`\sqrt{\log n} / 110` on the expected maximum of $`n`
+independent standard Gaussians
+({name}`TauCeti.Probability.sqrt_log_card_div_le_integral_sup'_stdGaussian`).
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press, 2018,
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press, 2018,
   Theorem 7.4.1 (Sudakov's minoration inequality).
 -/
 
@@ -40,10 +45,11 @@ open TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Sudakov's minoration** (Vershynin, Theorem 7.4.1). If the increments
-`S i i + S j j - 2 * S i j` of a centred Gaussian vector with positive semidefinite covariance
-`S`, indexed by a nonempty finite type of cardinality `n`, are at least `ε ^ 2` for all `i ≠ j`,
-then its expected maximum is at least `ε √(log n) / 156`. -/
+/-- *Sudakov's minoration* (Vershynin, Theorem 7.4.1). If the increments
+$`S(i, i) + S(j, j) - 2 \cdot S(i, j)` of a centred Gaussian vector with positive semidefinite
+covariance {lean}`S`, indexed by a nonempty finite type of cardinality $`n`, are at least
+$`\varepsilon^2` for all $`i \ne j`, then its expected maximum is at least
+$`\varepsilon \sqrt{\log n} / 156`. -/
 theorem Matrix.PosSemidef.sudakov_minoration [Nonempty ι] {S : Matrix ι ι ℝ}
     (hS : S.PosSemidef) {ε : ℝ} (h : ∀ i j, i ≠ j → ε ^ 2 ≤ S i i + S j j - 2 * S i j) :
     ε * √(Real.log (Fintype.card ι)) / 156 ≤

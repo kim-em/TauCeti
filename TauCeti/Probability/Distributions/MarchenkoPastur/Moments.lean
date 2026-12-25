@@ -16,59 +16,69 @@ import TauCeti.Analysis.RCLike.AtInfinity
 import TauCeti.Basic.Complex.OfRealSub
 import TauCeti.Combinatorics.NoncrossingPartition.PowerSeries
 import TauCeti.Probability.Distributions.MarchenkoPastur.ResolventTransform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the Marchenko–Pastur law
 
-For an aspect ratio `y ≥ 0` and `k : ℕ`, the `k`-th moment of `marchenkoPastur y` is the sum over
-all noncrossing partitions of `k` ordered positions, weighting a partition `π` by `y ^ (k - |π|)`:
+For an aspect ratio $`y \ge 0` and $`k : \mathbb{N}`, the $`k`-th moment of
+{forward_lean (ns := TauCeti.Probability)}`marchenkoPastur y` is the sum over all noncrossing
+partitions of $`k` ordered positions, weighting a partition $`\pi` by $`y^{k - |\pi|}`:
 
-`∫ x ^ k d(marchenkoPastur y)(x) = ∑_{π ∈ NC(k)} y ^ (k - |π|)`.
+$`\int x^k \, d\operatorname{marchenkoPastur}(y)(x) = \sum_{\pi \in NC(k)} y^{k - |\pi|}`.
 
-Equivalently, each block `B ∈ π` receives the free cumulant weight `y ^ (|B| - 1)`. Grouping by the
-number of blocks via the Narayana numbers gives the explicit polynomial formula for `k + 1 ≥ 1`:
+Equivalently, each block $`B \in \pi` receives the free cumulant weight $`y^{|B| - 1}`. Grouping by
+the number of blocks via the Narayana numbers gives the explicit polynomial formula for
+$`k + 1 \ge 1`:
 
-`∫ x ^ (k + 1) d(marchenkoPastur y)(x) = ∑_{i = 0}^k (C(k + 1, i + 1) C(k + 1, i) / (k + 1)) y ^ i`.
+$`\int x^{k + 1} \, d\operatorname{marchenkoPastur}(y)(x) = \sum_{i = 0}^k \frac{C(k + 1, i + 1) \, C(k + 1, i)}{k + 1} y^i`.
 
-At `y = 1` every noncrossing partition has weight `1`, so the `k`-th moment of `marchenkoPastur 1`
-is the Catalan number `catalan k`.
+At $`y = 1` every noncrossing partition has weight $`1`, so the $`k`-th moment of
+{forward_lean (ns := TauCeti.Probability)}`marchenkoPastur 1` is the Catalan number
+{forward_lean}`catalan k`.
 
 ## Main results
 
-* `TauCeti.Probability.mk_integral_pow_marchenkoPastur_quadratic_eq_zero`: the moment series
-  `M` of `MP_y` satisfies `y X M² + ((1 - y) X - 1) M + 1 = 0`.
-* `TauCeti.Probability.integral_pow_succ_marchenkoPastur_eq_add`: the quadratic convolution
-  recurrence `m_{n + 1} = y ∑_{i + j = n} m_i m_j + (1 - y) m_n` for the moments of `MP_y`.
-* `TauCeti.Probability.integral_pow_card_marchenkoPastur_eq_sum_prod`: for any finite set `s` in a
-  linear order, `∫ x ^ |s| dMP_y = ∑_{π ∈ NC(s)} ∏_{B ∈ π} y ^ (|B| - 1)`.
-* `TauCeti.Probability.integral_pow_card_marchenkoPastur`: for any finite set `s` in a linear
-  order, `∫ x ^ |s| dMP_y = ∑_{π ∈ NC(s)} y ^ (|s| - |π|)`.
-* `TauCeti.Probability.integral_pow_marchenkoPastur`: for `k : ℕ`,
-  `∫ x ^ k dMP_y = ∑_{π ∈ NC(Fin k)} y ^ (k - |π|)`.
-* `TauCeti.Probability.integral_pow_succ_marchenkoPastur_eq_sum_range`: the explicit Narayana
-  polynomial formula in ascending powers of `y`.
-* `TauCeti.Probability.integral_pow_marchenkoPastur_one`: `∫ x ^ k dMP_1 = catalan k`.
-* `TauCeti.Probability.integral_pow_three_marchenkoPastur`: the third moment `1 + 3 y + y²`.
+* {forward}`TauCeti.Probability.mk_integral_pow_marchenkoPastur_quadratic_eq_zero`: the moment
+  series $`M` of $`MP_y` satisfies $`y X M^2 + ((1 - y) X - 1) M + 1 = 0`.
+* {forward}`TauCeti.Probability.integral_pow_succ_marchenkoPastur_eq_add`: the quadratic convolution
+  recurrence $`m_{n + 1} = y \sum_{i + j = n} m_i m_j + (1 - y) m_n` for the moments of $`MP_y`.
+* {forward}`TauCeti.Probability.integral_pow_card_marchenkoPastur_eq_sum_prod`: for any finite set
+  $`s` in a linear order,
+  $`\int x^{|s|} \, dMP_y = \sum_{\pi \in NC(s)} \prod_{B \in \pi} y^{|B| - 1}`.
+* {forward}`TauCeti.Probability.integral_pow_card_marchenkoPastur`: for any finite set $`s` in a
+  linear order, $`\int x^{|s|} \, dMP_y = \sum_{\pi \in NC(s)} y^{|s| - |\pi|}`.
+* {forward}`TauCeti.Probability.integral_pow_marchenkoPastur`: for $`k : \mathbb{N}`,
+  $`\int x^k \, dMP_y = \sum_{\pi \in NC(\operatorname{Fin}(k))} y^{k - |\pi|}`.
+* {forward}`TauCeti.Probability.integral_pow_succ_marchenkoPastur_eq_sum_range`: the explicit
+  Narayana polynomial formula in ascending powers of $`y`.
+* {forward}`TauCeti.Probability.integral_pow_marchenkoPastur_one`:
+  $`\int x^k \, dMP_1 = \operatorname{catalan}(k)`.
+* {forward}`TauCeti.Probability.integral_pow_three_marchenkoPastur`: the third moment
+  $`1 + 3 y + y^2`.
 
 ## Implementation notes
 
-We deduce the formal quadratic equation
-`y X M(X)² + ((1 - y) X - 1) M(X) + 1 = 0`
-for the moment generating series `M(X) = ∑_{k ≥ 0} m_k X^k` by comparing its polynomial truncations
-along the imaginary axis `z = i t` (`t → +∞`) with the quadratic equation of the resolvent
-transform (`resolventTransform_marchenkoPastur_quadratic_eq_zero`) using the sharp asymptotic
-expansion `tendsto_mul_I_pow_mul_resolventTransform_add_sum`. Rewriting this quadratic equation as
-`M(X) = C(X M(X))` for the geometric cumulant series `C(X) = 1 + ∑_{k ≥ 1} y^(k - 1) X^k` and
-applying `TauCeti.NoncrossingPartition.sum_prod_coeff_eq_coeff_of_subst_eq` yields the noncrossing
+We deduce the formal quadratic equation $`y X M(X)^2 + ((1 - y) X - 1) M(X) + 1 = 0` for the moment
+generating series $`M(X) = \sum_{k \ge 0} m_k X^k` by comparing its polynomial truncations along the
+imaginary axis $`z = i t` ($`t \to +\infty`) with the quadratic equation of the resolvent transform
+({name (full := TauCeti.Probability.resolventTransform_marchenkoPastur_quadratic_eq_zero)}`resolventTransform_marchenkoPastur_quadratic_eq_zero`)
+using the sharp asymptotic expansion
+{name (full := MeasureTheory.tendsto_mul_I_pow_mul_resolventTransform_add_sum)}`tendsto_mul_I_pow_mul_resolventTransform_add_sum`.
+Rewriting this quadratic equation as $`M(X) = C(X M(X))` for the geometric cumulant series
+$`C(X) = 1 + \sum_{k \ge 1} y^{k - 1} X^k` and applying
+{name}`TauCeti.NoncrossingPartition.sum_prod_coeff_eq_coeff_of_subst_eq` yields the noncrossing
 partition formula directly, without binomial manipulations of shifted semicircle moments.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Cambridge University
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Cambridge University
   Press, 2006, Proposition 12.11 and Lecture 16.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.1 and Exercise 2.1.18.
-* Z. D. Bai, J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. D. Bai, J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   2nd ed., Springer, 2010, Lemma 3.1.
 -/
 
@@ -81,17 +91,19 @@ open scoped NNReal Topology PowerSeries Polynomial
 
 namespace TauCeti.Probability
 
-/-- The ordinary moment generating series `∑_{k ≥ 0} (∫ x ^ k dMP_y) X ^ k` of `marchenkoPastur y`.
+/-- The ordinary moment generating series $`\sum_{k \ge 0} \left(\int x^k \, dMP_y\right) X^k` of
+{lean}`marchenkoPastur y`.
 -/
 private def momentSeries (y : ℝ≥0) : ℝ⟦X⟧ :=
   PowerSeries.mk fun k ↦ ∫ x, x ^ k ∂marchenkoPastur y
 
-/-- The cumulant series `1 + ∑_{k ≥ 1} y ^ (k - 1) X ^ k` of `marchenkoPastur y`. -/
+/-- The cumulant series $`1 + \sum_{k \ge 1} y^{k - 1} X^k` of {lean}`marchenkoPastur y`. -/
 private def cumulantSeries (y : ℝ≥0) : ℝ⟦X⟧ :=
   PowerSeries.mk fun k ↦ if k = 0 then 1 else (y : ℝ) ^ (k - 1)
 
-/-- Along the imaginary axis `z = i t` (`t → +∞`), the `(n + 1)`-truncation of `momentSeries y`
-evaluated at `(i t)⁻¹` agrees with `-i t m(i t)` to order `o(t⁻ⁿ)`. -/
+/-- Along the imaginary axis $`z = i t` ($`t \to +\infty`), the $`(n + 1)`-truncation of
+{lean}`momentSeries y` evaluated at $`(i t)^{-1}` agrees with $`-i t m(i t)` to order $`o(t^{-n})`.
+-/
 private lemma tendsto_mul_I_pow_mul_aeval_trunc_momentSeries (y : ℝ≥0) (n : ℕ) :
     Tendsto (fun t : ℝ ↦ ((t : ℂ) * I) ^ n *
       (Polynomial.aeval ((t : ℂ) * I)⁻¹ (PowerSeries.trunc (n + 1) (momentSeries y)) -
@@ -125,8 +137,8 @@ private lemma tendsto_mul_I_pow_mul_aeval_trunc_momentSeries (y : ℝ≥0) (n : 
     ((t : ℂ) * I) ^ n * S t * (w t * ((t : ℂ) * I))) * hwt +
     ((t : ℂ) * I) ^ n * S t * hwt
 
-/-- Replacing `momentSeries y` by its `(n + 1)`-truncation in the Marchenko–Pastur quadratic
-expression leaves every coefficient of degree `< n + 1` unchanged. -/
+/-- Replacing {lean}`momentSeries y` by its $`(n + 1)`-truncation in the Marchenko–Pastur quadratic
+expression leaves every coefficient of degree $`< n + 1` unchanged. -/
 private lemma coeff_quadratic_trunc_momentSeries (y : ℝ≥0) {n d : ℕ} (hd : d < n + 1) :
     (Polynomial.C (y : ℝ) * Polynomial.X * PowerSeries.trunc (n + 1) (momentSeries y) ^ 2 +
       (Polynomial.C (1 - (y : ℝ)) * Polynomial.X - 1) *
@@ -154,8 +166,8 @@ private lemma coeff_quadratic_trunc_momentSeries (y : ℝ≥0) {n d : ℕ} (hd :
   rw [← Polynomial.coeff_coe, ← PowerSeries.coeff_coe_trunc_of_lt hd, htrunc,
     PowerSeries.coeff_coe_trunc_of_lt hd]
 
-/-- For nonzero real `t`, the rescaled resolvent quantity `Q = -i t m_{MP_y}(i t)` satisfies the
-quadratic equation `y w Q² + ((1 - y) w - 1) Q + 1 = 0` at `w = (i t)⁻¹`. -/
+/-- For nonzero real {lean}`t`, the rescaled resolvent quantity $`Q = -i t m_{MP_y}(i t)` satisfies
+the quadratic equation $`y w Q^2 + ((1 - y) w - 1) Q + 1 = 0` at $`w = (i t)^{-1}`. -/
 private lemma neg_mul_I_mul_resolventTransform_quadratic_eq_zero (y : ℝ≥0) {t : ℝ} (ht : t ≠ 0) :
     (y : ℂ) * ((t : ℂ) * I)⁻¹ *
         (-((t : ℂ) * I * resolventTransform (marchenkoPastur y) ((t : ℂ) * I))) ^ 2 +
@@ -172,9 +184,9 @@ private lemma neg_mul_I_mul_resolventTransform_quadratic_eq_zero (y : ℝ≥0) {
   rw [hmQ] at hq
   linear_combination hq + (-(y : ℂ) * w * Q ^ 2 + Q) * hwt
 
-/-- If the quadratic polynomial built from `P` equals `X ^ n * G` and the truncation error
-`(i t) ^ n * (P(w(t)) - Q(t))` tends to `0`, then `G(w(t))` tends to `0` along
-`w(t) = (i t)⁻¹` as `t → +∞`: subtract the resolvent quadratic equation. -/
+/-- If the quadratic polynomial built from {lean}`P` equals $`X^n \cdot G` and the truncation error
+$`(i t)^n \cdot (P(w(t)) - Q(t))` tends to $`0`, then $`G(w(t))` tends to $`0` along
+$`w(t) = (i t)^{-1}` as $`t \to +\infty`: subtract the resolvent quadratic equation. -/
 private theorem tendsto_aeval_inv_mul_I_atTop_zero (y : ℝ≥0) (n : ℕ) (P G : ℝ[X])
     (hFG : Polynomial.C (y : ℝ) * Polynomial.X * P ^ 2 +
       (Polynomial.C (1 - (y : ℝ)) * Polynomial.X - 1) * P + 1 = Polynomial.X ^ n * G)
@@ -213,8 +225,9 @@ private theorem tendsto_aeval_inv_mul_I_atTop_zero (y : ℝ≥0) (n : ℕ) (P G 
   linear_combination -((t : ℂ) * I) ^ n * hFeval + ((t : ℂ) * I) ^ n * hFG_eval -
     ((t : ℂ) * I) ^ n * hQeq + Polynomial.aeval (w t) G * hwn
 
-/-- The moment generating series `M = ∑_{k ≥ 0} (∫ x ^ k dMP_y) X ^ k` of `marchenkoPastur y`
-satisfies the formal quadratic equation `y X M² + ((1 - y) X - 1) M + 1 = 0`. -/
+/-- The moment generating series $`M = \sum_{k \ge 0} \left(\int x^k \, dMP_y\right) X^k` of
+{lean}`marchenkoPastur y` satisfies the formal quadratic equation
+$`y X M^2 + ((1 - y) X - 1) M + 1 = 0`. -/
 theorem mk_integral_pow_marchenkoPastur_quadratic_eq_zero (y : ℝ≥0) :
     PowerSeries.C (y : ℝ) * PowerSeries.X *
         (PowerSeries.mk fun k ↦ ∫ x, x ^ k ∂marchenkoPastur y) ^ 2 +
@@ -258,8 +271,8 @@ theorem mk_integral_pow_marchenkoPastur_quadratic_eq_zero (y : ℝ≥0) :
   rw [hEG]
   exact ofReal_eq_zero.1 (tendsto_nhds_unique hG_lim hG_zero)
 
-/-- The quadratic convolution recurrence for the moments of `marchenkoPastur y`:
-`m_{n + 1} = y ∑_{i + j = n} m_i m_j + (1 - y) m_n`. -/
+/-- The quadratic convolution recurrence for the moments of {lean}`marchenkoPastur y`:
+$`m_{n + 1} = y \sum_{i + j = n} m_i m_j + (1 - y) m_n`. -/
 theorem integral_pow_succ_marchenkoPastur_eq_add (y : ℝ≥0) (n : ℕ) :
     ∫ x, x ^ (n + 1) ∂marchenkoPastur y =
       (y : ℝ) * (∑ ij ∈ antidiagonal n,
@@ -276,7 +289,7 @@ theorem integral_pow_succ_marchenkoPastur_eq_add (y : ℝ≥0) (n : ℕ) :
   simp only [momentSeries, PowerSeries.coeff_mk] at h
   exact h.symm
 
-/-- The moment generating series `M` satisfies `C(X * M) = M` for the cumulant series `C`. -/
+/-- The moment generating series $`M` satisfies $`C(X \cdot M) = M` for the cumulant series $`C`. -/
 private theorem subst_cumulantSeries_eq_momentSeries (y : ℝ≥0) :
     (cumulantSeries y).subst (PowerSeries.X * momentSeries y) = momentSeries y := by
   have hlin : (1 - (y : ℝ) • PowerSeries.X) * cumulantSeries y =
@@ -300,9 +313,9 @@ private theorem subst_cumulantSeries_eq_momentSeries (y : ℝ≥0) :
     PowerSeries.isUnit_iff_constantCoeff.2 (by simp)
   exact hunit.mul_left_cancel (hsub.trans hM.symm)
 
-/-- **Moment–cumulant formula for the Marchenko–Pastur law.** For any finite set `s` in a linear
-order, `∫ x ^ |s| d(marchenkoPastur y)` equals the sum over noncrossing partitions `π` of `s` of
-`∏_{B ∈ π} y ^ (|B| - 1)`. -/
+/-- *Moment–cumulant formula for the Marchenko–Pastur law.* For any finite set {lean}`s` in a linear
+order, $`\int x^{|s|} \, d\operatorname{marchenkoPastur}(y)` equals the sum over noncrossing
+partitions $`\pi` of {lean}`s` of $`\prod_{B \in \pi} y^{|B| - 1}`. -/
 theorem integral_pow_card_marchenkoPastur_eq_sum_prod {α : Type*} [LinearOrder α]
     (y : ℝ≥0) (s : Finset α) :
     ∫ x, x ^ #s ∂marchenkoPastur y =
@@ -315,8 +328,9 @@ theorem integral_pow_card_marchenkoPastur_eq_sum_prod {α : Type*} [LinearOrder 
   have hne : #B ≠ 0 := (π.val.nonempty_of_mem_parts hB).card_pos.ne'
   simp [cumulantSeries, hne]
 
-/-- For any finite set `s` in a linear order, `∫ x ^ |s| d(marchenkoPastur y)` is the sum over
-noncrossing partitions `π` of `s` of `y ^ (|s| - |π|)`. -/
+/-- For any finite set {lean}`s` in a linear order,
+$`\int x^{|s|} \, d\operatorname{marchenkoPastur}(y)` is the sum over noncrossing partitions $`\pi`
+of {lean}`s` of $`y^{|s| - |\pi|}`. -/
 theorem integral_pow_card_marchenkoPastur {α : Type*} [LinearOrder α] (y : ℝ≥0) (s : Finset α) :
     ∫ x, x ^ #s ∂marchenkoPastur y =
       ∑ π : NoncrossingPartition s, (y : ℝ) ^ (#s - #π.val.parts) := by
@@ -333,16 +347,18 @@ theorem integral_pow_card_marchenkoPastur {α : Type*} [LinearOrder α] (y : ℝ
             Nat.sub_add_cancel (π.val.nonempty_of_mem_parts hB).card_pos).trans π.val.sum_card_parts
   omega
 
-/-- **Noncrossing-partition moment formula for the Marchenko–Pastur law.** For every `k : ℕ`,
-`∫ x ^ k d(marchenkoPastur y) = ∑_{π ∈ NC(Fin k)} y ^ (k - |π|)`. -/
+/-- *Noncrossing-partition moment formula for the Marchenko–Pastur law.* For every
+$`k : \mathbb{N}`,
+$`\int x^k \, d\operatorname{marchenkoPastur}(y) = \sum_{\pi \in NC(\operatorname{Fin}(k))} y^{k - |\pi|}`.
+-/
 theorem integral_pow_marchenkoPastur (y : ℝ≥0) (k : ℕ) :
     ∫ x, x ^ k ∂marchenkoPastur y =
       ∑ π : NoncrossingPartition (univ : Finset (Fin k)), (y : ℝ) ^ (k - #π.val.parts) := by
   simpa using integral_pow_card_marchenkoPastur y (univ : Finset (Fin k))
 
-/-- **Narayana polynomial formula for the Marchenko–Pastur moments.** For `k : ℕ`, the `(k + 1)`-th
-moment of `marchenkoPastur y` is
-`∑_{i = 0}^k (C(k + 1, i + 1) C(k + 1, i) / (k + 1)) y ^ i`. -/
+/-- *Narayana polynomial formula for the Marchenko–Pastur moments.* For $`k : \mathbb{N}`, the
+$`(k + 1)`-th moment of {lean}`marchenkoPastur y` is
+$`\sum_{i = 0}^k (C(k + 1, i + 1) C(k + 1, i) / (k + 1)) y^i`. -/
 theorem integral_pow_succ_marchenkoPastur_eq_sum_range (y : ℝ≥0) (k : ℕ) :
     ∫ x, x ^ (k + 1) ∂marchenkoPastur y =
       ∑ i ∈ range (k + 1),
@@ -388,13 +404,13 @@ theorem integral_pow_succ_marchenkoPastur_eq_sum_range (y : ℝ≥0) (k : ℕ) :
           exact Nat.choose_symm (by omega)
         rw [hc1, hc2, mul_comm]
 
-/-- The `k`-th moment of `marchenkoPastur 1` is the Catalan number `catalan k`. -/
+/-- The {lean}`k`-th moment of {lean}`marchenkoPastur 1` is the Catalan number {lean}`catalan k`. -/
 @[simp]
 theorem integral_pow_marchenkoPastur_one (k : ℕ) :
     ∫ x, x ^ k ∂marchenkoPastur 1 = catalan k := by
   simp [integral_pow_marchenkoPastur, TauCeti.NoncrossingPartition.card_fin_eq_catalan]
 
-/-- The third moment of `marchenkoPastur y` is `1 + 3 y + y²`. -/
+/-- The third moment of {lean}`marchenkoPastur y` is $`1 + 3 y + y^2`. -/
 @[simp]
 theorem integral_pow_three_marchenkoPastur (y : ℝ≥0) :
     ∫ x, x ^ 3 ∂marchenkoPastur y = 1 + 3 * (y : ℝ) + (y : ℝ) ^ 2 := by

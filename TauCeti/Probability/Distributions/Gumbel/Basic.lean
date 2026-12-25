@@ -8,43 +8,50 @@ module
 public import TauCeti.Probability.Distributions.Exponential.Basic
 public import TauCeti.Probability.Quantile
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gumbel distribution
 
-The Gumbel law in the maximum convention, with location `m` and scale `s > 0`, is the law of
-`m - s * log E` for a rate-one exponential variable `E`. Its cumulative distribution function is
+The Gumbel law in the maximum convention, with location $`m` and scale $`s > 0`, is the law of
+$`m - s \cdot \log E` for a rate-one exponential variable $`E`. Its cumulative distribution function
+is
 
-`F(x) = exp (-exp (-(x - m) / s))`,
+$`F(x) = \exp (-\exp (-(x - m) / s))`,
 
-and its quantile at `0 < u < 1` is `m - s * log (-log u)`.
+and its quantile at $`0 < u < 1` is $`m - s \cdot \log(-\log u)`.
 
-For a nonpositive scale there is no Gumbel law: `gumbelMeasure m s` is the zero measure. The
-construction in this file is the starting point for its density, moments and transforms, and for
-the representation of a logistic variable as a difference of independent Gumbel variables.
+For a nonpositive scale there is no Gumbel law:
+{forward_lean (ns := TauCeti.Probability)}`gumbelMeasure m s` is the zero measure. The construction
+in this file is the starting point for its density, moments and transforms, and for the
+representation of a logistic variable as a difference of independent Gumbel variables.
 
 ## Main results
 
-* `TauCeti.Probability.gumbelMeasure` defines the law as an exponential pushforward;
-* `TauCeti.Probability.isProbabilityMeasure_gumbelMeasure` proves normalization for positive scale;
-* `TauCeti.Probability.hasLaw_gumbelMeasure_of_hasLaw_expMeasure` gives the random-variable
+* {forward}`TauCeti.Probability.gumbelMeasure` defines the law as an exponential pushforward;
+* {forward}`TauCeti.Probability.isProbabilityMeasure_gumbelMeasure` proves normalization for
+  positive scale;
+* {forward}`TauCeti.Probability.hasLaw_gumbelMeasure_of_hasLaw_expMeasure` gives the random-variable
   construction;
-* `TauCeti.Probability.map_affine_gumbelMeasure` gives positive affine transport, with the
-  random-variable form `TauCeti.Probability.hasLaw_affine_gumbelMeasure`;
-* `TauCeti.Probability.measurable_gumbelMeasure` proves measurability in the parameters;
-* `TauCeti.Probability.cdf_gumbelMeasure_eq` computes the cdf;
-* `TauCeti.Probability.measureReal_le_of_hasLaw_gumbelMeasure` gives the corresponding event
-  probability for a random variable with the Gumbel law;
-* `TauCeti.Probability.support_gumbelMeasure` identifies its topological support;
-* `TauCeti.Probability.quantile_gumbelMeasure` computes the quantile, and
-  `TauCeti.Probability.upperQuantile_gumbelMeasure` shows that the upper quantile agrees with it;
-* `TauCeti.Probability.tendsto_quantile_gumbelMeasure_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_gumbelMeasure_nhdsLT_one` give the one-sided endpoint
-  limits of the quantile.
+* {forward}`TauCeti.Probability.map_affine_gumbelMeasure` gives positive affine transport, with the
+  random-variable form {forward}`TauCeti.Probability.hasLaw_affine_gumbelMeasure`;
+* {forward}`TauCeti.Probability.measurable_gumbelMeasure` proves measurability in the parameters;
+* {forward}`TauCeti.Probability.cdf_gumbelMeasure_eq` computes the cdf;
+* {forward}`TauCeti.Probability.measureReal_le_of_hasLaw_gumbelMeasure` gives the corresponding
+  event probability for a random variable with the Gumbel law;
+* {forward}`TauCeti.Probability.support_gumbelMeasure` identifies its topological support;
+* {forward}`TauCeti.Probability.quantile_gumbelMeasure` computes the quantile, and
+  {forward}`TauCeti.Probability.upperQuantile_gumbelMeasure` shows that the upper quantile agrees
+  with it;
+* {forward}`TauCeti.Probability.tendsto_quantile_gumbelMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_gumbelMeasure_nhdsLT_one` give the one-sided
+  endpoint limits of the quantile.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 22.
 -/
 
@@ -62,10 +69,11 @@ namespace Probability
 
 variable {m s x : ℝ}
 
-/-- The Gumbel probability measure in the maximum convention, with location `m` and scale `s`.
+/-- The Gumbel probability measure in the maximum convention, with location {lean}`m` and scale
+{lean}`s`.
 
-For `s > 0`, this is the image of a rate-one exponential law under `e ↦ m - s * log e`. For
-`s ≤ 0`, it is the zero measure. -/
+For $`s > 0`, this is the image of a rate-one exponential law under $`e \mapsto m - s \cdot \log e`.
+For $`s \le 0`, it is the zero measure. -/
 def gumbelMeasure (m s : ℝ) : Measure ℝ :=
   if 0 < s then (expMeasure 1).map fun e => m - s * Real.log e else 0
 
@@ -86,8 +94,8 @@ theorem isProbabilityMeasure_gumbelMeasure (hs : 0 < s) (m : ℝ) :
   let _ : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure one_pos
   infer_instance
 
-/-- If `E` has the rate-one exponential law, then `m - s * log E` has the Gumbel law with
-location `m` and positive scale `s`. -/
+/-- If {lean}`E` has the rate-one exponential law, then $`m - s \cdot \log E` has the Gumbel law
+with location {lean}`m` and positive scale {lean}`s`. -/
 theorem hasLaw_gumbelMeasure_of_hasLaw_expMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {E : Ω → ℝ} (hs : 0 < s) (m : ℝ) (hE : HasLaw E (expMeasure 1) P) :
     HasLaw (fun ω => m - s * Real.log (E ω)) (gumbelMeasure m s) P := by
@@ -95,8 +103,8 @@ theorem hasLaw_gumbelMeasure_of_hasLaw_expMeasure {Ω : Type*} [MeasurableSpace 
   exact (hasLaw_map
     (measurable_const.sub (measurable_const.mul Real.measurable_log)).aemeasurable).comp hE
 
-/-- A positive affine change of a Gumbel variable changes its location to `a + b * m` and its
-scale to `b * s`. The identity also respects the nonpositive-scale zero-measure branch. -/
+/-- A positive affine change of a Gumbel variable changes its location to $`a + b \cdot m` and its
+scale to $`b \cdot s`. The identity also respects the nonpositive-scale zero-measure branch. -/
 theorem map_affine_gumbelMeasure {b : ℝ} (hb : 0 < b) (a m s : ℝ) :
     (gumbelMeasure m s).map (fun x => a + b * x) =
       gumbelMeasure (a + b * m) (b * s) := by
@@ -130,7 +138,7 @@ theorem measurable_gumbelMeasure : Measurable fun p : ℝ × ℝ => gumbelMeasur
       (ν := expMeasure 1) (f := fun p : ℝ × ℝ => fun e => p.1 - p.2 * Real.log e) (by fun_prop)
   · exact measurable_const
 
-/-- The mass of a Gumbel law below `x` is `exp (-exp (-(x - m) / s))`. -/
+/-- The mass of a Gumbel law below {lean}`x` is $`\exp (-\exp (-(x - m) / s))`. -/
 theorem gumbelMeasure_Iic (hs : 0 < s) (m x : ℝ) :
     gumbelMeasure m s (Iic x) = ENNReal.ofReal (Real.exp (-Real.exp (-((x - m) / s)))) := by
   have hpre :
@@ -151,7 +159,7 @@ theorem gumbelMeasure_Iic (hs : 0 < s) (m x : ℝ) :
     measure_congr hpre, ← measure_congr (Ioi_ae_eq_Ici' hsingleton),
     measure_Ioi_expMeasure one_pos, ite_eq_left (Real.exp_pos _).le, one_mul]
 
-/-- The cdf of the Gumbel law is `exp (-exp (-(x - m) / s))`. -/
+/-- The cdf of the Gumbel law is $`\exp (-\exp (-(x - m) / s))`. -/
 theorem cdf_gumbelMeasure_eq (hs : 0 < s) (m x : ℝ) :
     cdf (gumbelMeasure m s) x = Real.exp (-Real.exp (-((x - m) / s))) := by
   have := isProbabilityMeasure_gumbelMeasure hs m
@@ -159,7 +167,7 @@ theorem cdf_gumbelMeasure_eq (hs : 0 < s) (m x : ℝ) :
     ENNReal.toReal_ofReal (Real.exp_nonneg _)]
 
 /-- A random variable with positive-scale Gumbel law has cumulative probability
-`P(X ≤ x) = exp (-exp (-(x - m) / s))`. -/
+$`P(X \le x) = \exp (-\exp (-(x - m) / s))`. -/
 theorem measureReal_le_of_hasLaw_gumbelMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℝ} (hs : 0 < s) (hX : HasLaw X (gumbelMeasure m s) P)
     (x : ℝ) :
@@ -200,8 +208,8 @@ private theorem cdf_gumbelQuantileFormula (hs : 0 < s) (m : ℝ) {u : ℝ}
     ring
   rw [cdf_gumbelMeasure_eq hs, hstandard, Real.exp_log hlog, neg_neg, Real.exp_log hu.1]
 
-/-- The quantile of a positive-scale Gumbel law is `m - s * log (-log u)` for every interior
-level `u`. -/
+/-- The quantile of a positive-scale Gumbel law is $`m - s \cdot \log(-\log u)` for every interior
+level {lean}`u`. -/
 theorem quantile_gumbelMeasure (hs : 0 < s) (m : ℝ) {u : ℝ} (hu : u ∈ Ioo 0 1) :
     (gumbelMeasure m s).quantile u = m - s * Real.log (-Real.log u) :=
   Measure.quantile_eq_of_cdf_eq _ ((strictMono_cdf_gumbelMeasure hs m).strictMonoOn _)
@@ -214,7 +222,7 @@ theorem upperQuantile_gumbelMeasure (hs : 0 < s) (m : ℝ) {u : ℝ} (hu : u ∈
   Measure.upperQuantile_eq_of_cdf_eq _ ((strictMono_cdf_gumbelMeasure hs m).strictMonoOn _)
     (cdf_gumbelQuantileFormula hs m hu) hu
 
-/-- The Gumbel quantile tends to the lower endpoint `-∞` as the level tends to zero from
+/-- The Gumbel quantile tends to the lower endpoint $`-\infty` as the level tends to zero from
 above. -/
 theorem tendsto_quantile_gumbelMeasure_nhdsGT_zero (hs : 0 < s) (m : ℝ) :
     Tendsto (fun u => ((gumbelMeasure m s).quantile u : EReal)) (𝓝[>] 0) (𝓝 ⊥) := by
@@ -227,7 +235,7 @@ theorem tendsto_quantile_gumbelMeasure_nhdsGT_zero (hs : 0 < s) (m : ℝ) :
   exact (Measure.quantile_le_iff _ hu.1
     (hu.2.trans_le (cdf_le_one (gumbelMeasure m s) b))).2 hu.2.le
 
-/-- The Gumbel quantile tends to the upper endpoint `+∞` as the level tends to one from
+/-- The Gumbel quantile tends to the upper endpoint $`+\infty` as the level tends to one from
 below. -/
 theorem tendsto_quantile_gumbelMeasure_nhdsLT_one (hs : 0 < s) (m : ℝ) :
     Tendsto (fun u => ((gumbelMeasure m s).quantile u : EReal)) (𝓝[<] 1) (𝓝 ⊤) := by

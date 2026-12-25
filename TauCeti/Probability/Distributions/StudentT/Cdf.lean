@@ -13,28 +13,37 @@ import TauCeti.MeasureTheory.Measure.Interval
 import TauCeti.Probability.Cdf.Density
 import TauCeti.Probability.Distributions.StudentT.WeightedIntegral
 import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cumulative distribution function of Student's t law
 
 This file computes the cumulative distribution function of the Student t distribution defined in
-`TauCeti/Probability/Distributions/StudentT/Basic.lean`. On the positive half-line the substitution
-`w = x ^ 2 / ν` turns the tail integral into Euler's second beta integral, and the substitution
-`u = w / (1 + w)` then turns it into the regularized incomplete beta function.
+{module}`TauCeti.Probability.Distributions.StudentT.Basic`. On the positive half-line the
+substitution $`w = x^2 / \nu` turns the tail integral into Euler's second beta integral, and the
+substitution $`u = w / (1 + w)` then turns it into the regularized incomplete beta function.
 
 ## Main results
 
-* `cdf_studentTMeasure_eq` — writing `z = ν / (ν + x ^ 2)`, the cdf is
-  `regularizedIncompleteBeta (ν / 2) (1 / 2) z / 2` for `x < 0` and
-  `1 - regularizedIncompleteBeta (ν / 2) (1 / 2) z / 2` for `0 ≤ x`.
-* `strictMono_cdf_studentTMeasure` and `continuous_cdf_studentTMeasure` — the cdf is strictly
-  increasing and continuous, so each interior cumulative level has a unique crossing.
-* `measureReal_le_of_hasLaw_studentTMeasure` — the corresponding event probability for a random
-  variable with the Student t law.
+* {forward (full := TauCeti.Probability.cdf_studentTMeasure_eq)}`cdf_studentTMeasure_eq` — writing
+  $`z = \nu / (\nu + x^2)`, the cdf is
+  {forward_lean (ns := TauCeti.Probability)}`regularizedIncompleteBeta (ν / 2) (1 / 2) z / 2` for
+  $`x < 0` and
+  {forward_lean (ns := TauCeti.Probability)}`1 - regularizedIncompleteBeta (ν / 2) (1 / 2) z / 2`
+  for $`0 \le x`.
+* {forward (full := TauCeti.Probability.strictMono_cdf_studentTMeasure)}`strictMono_cdf_studentTMeasure`
+  and
+  {forward (full := TauCeti.Probability.continuous_cdf_studentTMeasure)}`continuous_cdf_studentTMeasure`
+  — the cdf is strictly increasing and continuous, so each interior cumulative level has a unique
+  crossing.
+* {forward (full := TauCeti.Probability.measureReal_le_of_hasLaw_studentTMeasure)}`measureReal_le_of_hasLaw_studentTMeasure`
+  — the corresponding event probability for a random variable with the Student t law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 28.
 -/
 
@@ -98,7 +107,7 @@ private lemma integral_Ioi_studentTPDFReal_eq_betaKernel_tail (hν : 0 < ν) {y 
   rw [h1]
   rw [hg1]
 
-/-- The Student t normalizing constant times the beta-tail normalizer is `1 / 2`. -/
+/-- The Student t normalizing constant times the beta-tail normalizer is $`1 / 2`. -/
 private lemma studentT_tail_normalizing_const (hν : 0 < ν) :
     Real.Gamma ((ν + 1) / 2) / (Real.sqrt (ν * Real.pi) * Real.Gamma (ν / 2)) *
         Real.rpow ν (1 / 2 : ℝ) / 2 * beta (1 / 2) (ν / 2) = 1 / 2 := by
@@ -126,8 +135,8 @@ private lemma studentT_tail_normalizing_const (hν : 0 < ν) :
       field_simp [hGnuv2, (Real.Gamma_pos_of_pos hspos).ne',
         Real.sqrt_ne_zero'.mpr hν, Real.sqrt_ne_zero'.mpr Real.pi_pos]
 
-/-- The upper-tail integral of a valid Student t density: for `0 ≤ y`,
-`P(y < T) = (1 - I_{y²/(ν+y²)}(1/2, ν/2)) / 2`. -/
+/-- The upper-tail integral of a valid Student t density: for $`0 \le y`,
+$`P(y < T) = (1 - I_{y^2/(\nu+y^2)}(1/2, \nu/2)) / 2`. -/
 private lemma integral_Ioi_studentTPDFReal_tail (hν : 0 < ν) {y : ℝ} (hy : 0 ≤ y) :
     ∫ z in Ioi y, studentTPDFReal ν z =
       (1 / 2 : ℝ) * (1 - regularizedIncompleteBeta (1 / 2) (ν / 2) (y ^ 2 / (ν + y ^ 2))) := by
@@ -156,9 +165,9 @@ private lemma integral_Ioi_studentTPDFReal_tail (hν : 0 < ν) {y : ℝ} (hy : 0
     hbeta_tail]
   rw [← mul_assoc, studentT_tail_normalizing_const hν]
 
-/-- **The cumulative distribution function of a Student t law.** Writing
-`z = ν / (ν + x ^ 2)`, it is `regularizedIncompleteBeta (ν / 2) (1 / 2) z / 2` for `x < 0` and
-`1 - regularizedIncompleteBeta (ν / 2) (1 / 2) z / 2` for `0 ≤ x`. -/
+/-- *The cumulative distribution function of a Student t law.* Writing $`z = \nu / (\nu + x^2)`, it
+is {forward_lean}`regularizedIncompleteBeta (ν / 2) (1 / 2) z / 2` for $`x < 0` and
+{forward_lean}`1 - regularizedIncompleteBeta (ν / 2) (1 / 2) z / 2` for $`0 \le x`. -/
 @[simp]
 theorem cdf_studentTMeasure_eq (hν : 0 < ν) (x : ℝ) :
     cdf (studentTMeasure ν) x =

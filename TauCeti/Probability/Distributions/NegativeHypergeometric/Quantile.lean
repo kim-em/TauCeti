@@ -8,20 +8,22 @@ module
 public import TauCeti.Probability.Distributions.NegativeHypergeometric.Cdf
 public import TauCeti.Probability.Quantile.Discrete
 
+set_option doc.verso true
+
 /-!
 # Quantiles of negative hypergeometric laws
 
-Interior quantiles of the failure count before the `r`th success are the least natural
+Interior quantiles of the failure count before the $`r`th success are the least natural
 crossings of its explicit cumulative sum. Their lower endpoint is zero; the upper endpoint
-is `N - K` when a positive number of successes is awaited, and zero when no draw is needed.
+is $`N - K` when a positive number of successes is awaited, and zero when no draw is needed.
 Both endpoint limits include degenerate populations.
 
 The least-crossing and endpoint arguments use the natural-cast quantile interface from
-`TauCeti.Probability.Quantile.Discrete`, following the hypergeometric quantile API.
+{module}`TauCeti.Probability.Quantile.Discrete`, following the hypergeometric quantile API.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Section 6.2.2.
 -/
 
@@ -49,8 +51,8 @@ theorem quantile_map_cast_negativeHypergeometricMeasure_eq_iff
   rw [Measure.quantile_map_natCast_eq_iff _ hu]
   simp only [negativeHypergeometricMeasure_real_Iic_eq_sum hr]
 
-/-- The quantile is zero precisely through the probability of drawing `r` consecutive
-successes before the first failure. This also covers the Dirac boundary `r = 0`. -/
+/-- The quantile is zero precisely through the probability of drawing {lean}`r` consecutive
+successes before the first failure. This also covers the Dirac boundary $`r = 0`. -/
 @[simp]
 theorem quantile_map_cast_negativeHypergeometricMeasure_eq_zero_iff
     (hr : r ≤ K) (hK : K ≤ N) (hu : u ∈ Ioo 0 1) :
@@ -64,8 +66,8 @@ theorem quantile_map_cast_negativeHypergeometricMeasure_eq_zero_iff
   simpa [IsLeast, lowerBounds, hzero] using
     (Measure.quantile_map_natCast_eq_iff (negativeHypergeometricMeasure N K r) hu 0)
 
-/-- Above one minus the mass at the largest possible failure count, the quantile is `N - K`.
-For `r = 0 < N - K`, the level hypothesis cannot hold. -/
+/-- Above one minus the mass at the largest possible failure count, the quantile is $`N - K`.
+For $`r = 0 < N - K`, the level hypothesis cannot hold. -/
 theorem quantile_map_cast_negativeHypergeometricMeasure_eq_upper
     (hr : r ≤ K) (hK : K ≤ N) (hu : u ∈ Ioo 0 1)
     (hlevel : 1 - (negativeHypergeometricMeasure N K r).real {N - K} < u) :

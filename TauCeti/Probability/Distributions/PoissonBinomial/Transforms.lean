@@ -8,25 +8,31 @@ module
 public import Mathlib.Probability.Moments.IntegrableExpMul
 public import TauCeti.Probability.Distributions.PoissonBinomial.Moments
 import TauCeti.Probability.Distributions.Bernoulli.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transforms of the Poisson-binomial distribution
 
 This file computes the moment-generating and characteristic functions of the real cast of a
 Poisson-binomial count. Both factor as products of the corresponding Bernoulli transforms, and
-the exponential-integrability domain is all of `ℝ` because the law has finite support.
+the exponential-integrability domain is all of $`\mathbb{R}` because the law has finite support.
 
 ## Main results
 
-* `integrableExpSet_id_map_cast_poissonBinomialMeasure` gives the exact exponential-integrability
-  domain;
-* `mgf_id_map_cast_poissonBinomialMeasure` gives the moment-generating function;
-* `cgf_id_map_cast_poissonBinomialMeasure` gives the cumulant-generating function;
-* `charFun_map_cast_poissonBinomialMeasure` gives the characteristic function.
+* {forward (full := TauCeti.Probability.integrableExpSet_id_map_cast_poissonBinomialMeasure)}`integrableExpSet_id_map_cast_poissonBinomialMeasure`
+  gives the exact exponential-integrability domain;
+* {forward (full := TauCeti.Probability.mgf_id_map_cast_poissonBinomialMeasure)}`mgf_id_map_cast_poissonBinomialMeasure`
+  gives the moment-generating function;
+* {forward (full := TauCeti.Probability.cgf_id_map_cast_poissonBinomialMeasure)}`cgf_id_map_cast_poissonBinomialMeasure`
+  gives the cumulant-generating function;
+* {forward (full := TauCeti.Probability.charFun_map_cast_poissonBinomialMeasure)}`charFun_map_cast_poissonBinomialMeasure`
+  gives the characteristic function.
 
 ## References
 
-* Y. H. Wang, “On the number of successes in independent trials”, *Statistica Sinica* 3 (1993),
+* Y. H. Wang, “On the number of successes in independent trials”, _Statistica Sinica_ 3 (1993),
   295–312.
 -/
 

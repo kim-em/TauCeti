@@ -7,32 +7,38 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.DvoretzkyRogers
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean of a norm in John's position on a half-dimensional section
 
-Let `T : E ≃L[ℝ] F` be a maximal-volume ellipsoid from an `n`-dimensional real inner product space
-`E`, so that the norm `x ↦ ‖T x‖` on `E` is in John's position. By the Dvoretzky–Rogers lemma
-(`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_orthonormalBasis_forall_le_norm_apply`) there
-are `m = ⌊n / 2⌋` orthonormal vectors `v₀, …, vₘ₋₁` with `‖T vᵢ‖ ≥ 1 / 2`. On their span `Y`,
-identified with `ℓ²ₘ` through `u ↦ ∑ uᵢ vᵢ`, the mean of the norm over the Euclidean unit sphere is
-therefore at least `√(log m / m) / 64`, by the Gaussian lower bound for spherical means of
-`TauCeti.Probability.Distributions.Uniform.Sphere.Norm`.
+Let $`T` a continuous real-linear equivalence from $`E` to $`F` be a maximal-volume ellipsoid from
+an $`n`-dimensional real inner product space $`E`, so that the norm $`x \mapsto \|T x\|` on $`E` is
+in John's position. By the Dvoretzky–Rogers lemma
+({name}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_orthonormalBasis_forall_le_norm_apply`)
+there are $`m = \lfloor n / 2\rfloor` orthonormal vectors $`v_0, \ldots, v_{m-1}` with
+$`\|T v_i\| \ge 1 / 2`. On their span $`Y`, identified with $`\mathcal{l}^2_m` through
+$`u \mapsto \sum u_i v_i`, the mean of the norm over the Euclidean unit sphere is therefore at least
+$`\sqrt{\log m / m} / 64`, by the Gaussian lower bound for spherical means of
+{module}`TauCeti.Probability.Distributions.Uniform.Sphere.Norm`.
 
-This is the lower bound on `θ_Y = ∫ ‖x‖ dσ(x)` used in the proof of Dvoretzky's theorem: a
-random `k`-dimensional subspace of `Y` is close to Euclidean for every `k` up to a small multiple
-of `m θ_Y²`, which by this bound is at least a constant multiple of `log m`.
+This is the lower bound on $`\theta_Y = \int \|x\| \, d\sigma(x)` used in the proof of Dvoretzky's
+theorem: a random $`k`-dimensional subspace of $`Y` is close to Euclidean for every $`k` up to a
+small multiple of $`m \theta_Y^2`, which by this bound is at least a constant multiple of $`\log m`.
 
 ## Main declarations
 
-* `exists_orthonormal_sqrt_log_div_le_integral_norm_apply`, in the namespace
-  `ContinuousLinearEquiv.IsMaxVolumeEllipsoid`: there are `m = ⌊n / 2⌋` orthonormal
-  vectors `vᵢ` with `‖T vᵢ‖ ≥ 1 / 2` and `√(log m / m) / 64 ≤ ∫ u, ‖T (∑ uᵢ • vᵢ)‖ dσ(u)` over the
-  unit sphere of `ℓ²ₘ`.
+* {forward (full := ContinuousLinearEquiv.IsMaxVolumeEllipsoid.exists_orthonormal_sqrt_log_div_le_integral_norm_apply)}`exists_orthonormal_sqrt_log_div_le_integral_norm_apply`,
+  in the namespace {name}`ContinuousLinearEquiv.IsMaxVolumeEllipsoid`: there are
+  $`m = \lfloor n / 2\rfloor` orthonormal vectors $`v_i` with $`\|T v_i\| \ge 1 / 2` and
+  $`\sqrt{\log m / m} / 64 \le \int \|T (\sum u_i v_i)\| \, d\sigma(u)` over the unit sphere of
+  $`\mathcal{l}^2_m`.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Lemma 13.3.5 and Theorem 13.3.7.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Lemma 13.3.5 and Theorem 13.3.7.
 -/
 
 public section
@@ -44,11 +50,11 @@ namespace ContinuousLinearEquiv.IsMaxVolumeEllipsoid
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] {T : E ≃L[ℝ] F}
 
-/-- **The mean norm on a Dvoretzky–Rogers section.** If `T` is a maximal-volume ellipsoid on a real
-inner product space of dimension `n`, there are `m = ⌊n / 2⌋` orthonormal vectors `vᵢ` with
-`1 / 2 ≤ ‖T vᵢ‖` such that the mean of `u ↦ ‖T (∑ uᵢ • vᵢ)‖` over the unit sphere of
-`EuclideanSpace ℝ (Fin m)` is at least `√(log m / m) / 64`. For `n < 2` this is vacuous: then
-`m = 0` and the bound is `0`. -/
+/-- *The mean norm on a Dvoretzky–Rogers section.* If {lean}`T` is a maximal-volume ellipsoid on a
+real inner product space of dimension $`n`, there are $`m = \lfloor n / 2\rfloor` orthonormal
+vectors $`v_i` with $`1 / 2 \le \|T v_i\|` such that the mean of $`u \mapsto \|T (\sum u_i v_i)\|`
+over the unit sphere of {forward_lean}`EuclideanSpace ℝ (Fin m)` is at least
+$`\sqrt{\log m / m} / 64`. For $`n < 2` this is vacuous: then $`m = 0` and the bound is $`0`. -/
 theorem exists_orthonormal_sqrt_log_div_le_integral_norm_apply (hT : T.IsMaxVolumeEllipsoid) :
     ∃ v : Fin (finrank ℝ E / 2) → E, Orthonormal ℝ v ∧ (∀ i, 1 / 2 ≤ ‖T (v i)‖) ∧
       √(Real.log (finrank ℝ E / 2 : ℕ) / (finrank ℝ E / 2 : ℕ)) / 64 ≤

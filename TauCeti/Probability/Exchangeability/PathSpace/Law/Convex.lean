@@ -7,23 +7,33 @@ module
 
 public import TauCeti.Probability.Exchangeability.PathSpace.Law.Basic
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Convex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convex structure on exchangeable path laws
 
-Exchangeable probability laws on `ℕ → α` are closed under convex combination
-(`ExchangeableLaw.smul_add_smul`), so the subtype they form carries the convex structure of
-`ProbabilityMeasure`. This file names that combination.
+Exchangeable probability laws on $`\mathbb{N} \to \alpha` are closed under convex combination
+({forward (full := TauCeti.Probability.ExchangeableLaw.smul_add_smul)}`ExchangeableLaw.smul_add_smul`),
+so the subtype they form carries the convex structure of
+{name (full := MeasureTheory.ProbabilityMeasure)}`ProbabilityMeasure`. This file names that
+combination.
 
 It is generic path-law API: nothing here mentions the de Finetti representation. Keeping it out of
-`DeFinetti/Correspondence.lean` is what lets a client use the convex structure without depending on
-the correspondence theory, even though the affinity of `deFinettiEquiv` is what it was built for.
+{module -checked}`TauCeti.Probability.DeFinetti.Correspondence` is what lets a client use the convex
+structure without depending on the correspondence theory, even though the affinity of
+{name (scope := "TauCeti.Probability.DeFinetti.Correspondence")}`TauCeti.Probability.deFinettiEquiv`
+is what it was built for.
 
 ## Main results
 
-* `ExchangeableLaw.smul_add_smul` — the unbundled closure of exchangeability under nonnegative
-  linear combination, the prerequisite for the bundling.
-* `exchangeableLawConvexComb` — the combination, with `toMeasure_exchangeableLawConvexComb`
+* {forward (full := TauCeti.Probability.ExchangeableLaw.smul_add_smul)}`ExchangeableLaw.smul_add_smul`
+  — the unbundled closure of exchangeability under nonnegative linear combination, the prerequisite
+  for the bundling.
+* {forward (full := TauCeti.Probability.exchangeableLawConvexComb)}`exchangeableLawConvexComb` — the
+  combination, with
+  {forward (full := TauCeti.Probability.toMeasure_exchangeableLawConvexComb)}`toMeasure_exchangeableLawConvexComb`
   exposing its underlying measure.
 -/
 
@@ -41,9 +51,9 @@ namespace Probability
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **Exchangeable laws are closed under convex combination**, and more generally under any
+/-- *Exchangeable laws are closed under convex combination*, and more generally under any
 nonnegative linear combination: the defining invariance is an equation between pushforwards, and
-`Measure.map` along the (measurable) reindexing is additive and homogeneous. -/
+{name}`Measure.map` along the (measurable) reindexing is additive and homogeneous. -/
 theorem ExchangeableLaw.smul_add_smul {ρ₁ ρ₂ : Measure (ℕ → α)} (h₁ : ExchangeableLaw ρ₁)
     (h₂ : ExchangeableLaw ρ₂) (a b : ℝ≥0∞) : ExchangeableLaw (a • ρ₁ + b • ρ₂) :=
   .intro fun π => by
@@ -51,9 +61,9 @@ theorem ExchangeableLaw.smul_add_smul {ρ₁ ρ₂ : Measure (ℕ → α)} (h₁
     rw [Measure.map_add _ _ hmeas, Measure.map_smul _ hmeas.aemeasurable,
       Measure.map_smul _ hmeas.aemeasurable, h₁.map_permReindex π, h₂.map_permReindex π]
 
-/-- The **convex combination of two exchangeable path laws**, in the subtype of exchangeable
-probability measures on `ℕ → α`. Exchangeability is preserved because the defining permutation
-invariance is linear (`ExchangeableLaw.smul_add_smul`). -/
+/-- The *convex combination of two exchangeable path laws*, in the subtype of exchangeable
+probability measures on $`\mathbb{N} \to \alpha`. Exchangeability is preserved because the defining
+permutation invariance is linear ({name}`ExchangeableLaw.smul_add_smul`). -/
 def exchangeableLawConvexComb {a b : ℝ≥0∞} (hab : a + b = 1)
     (ρ₁ ρ₂ : {ρ : ProbabilityMeasure (ℕ → α) // ExchangeableLaw (ρ : Measure (ℕ → α))}) :
     {ρ : ProbabilityMeasure (ℕ → α) // ExchangeableLaw (ρ : Measure (ℕ → α))} :=

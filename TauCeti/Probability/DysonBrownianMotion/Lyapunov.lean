@@ -18,49 +18,58 @@ import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Algebra.BigOperators.Field
 import TauCeti.Analysis.Calculus.FDeriv.DiagonalQuadratic
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dyson generator and the logarithmic Lyapunov function
 
-The Dyson system `dX_t(i) = √(2 / (β n)) dB_t(i) + dysonDrift n X_t i dt` has the second-order
-generator
-`dysonGenerator β n f x = (β n)⁻¹ ∑ᵢ ∂ᵢ² f x + ∑ᵢ dysonDrift n x i ∂ᵢ f x`,
-the drift term that Itô's formula attaches to `f (X_t)`. This file computes it on the two
-functions that control the particles: the squared norm `∑ᵢ xᵢ²` and the logarithmic Vandermonde
-potential `logVandermonde n x = ∑_{i < j} log (xᵢ - xⱼ)`, which for distinct coordinates is the
-logarithm of the absolute value of the Vandermonde determinant. Off the collision hyperplanes, the
-gradient of `logVandermonde n` is `n • dysonDrift n`, and the Calogero–Moser identity
-`sum_dysonDrift_sq` gives
-* `dysonGenerator β n (fun y ↦ ∑ i, y i ^ 2) x = n - 1 + 2 / β`;
-* `dysonGenerator β n (logVandermonde n) x = 2 (1 - β⁻¹) n⁻¹ ∑_{i < j} (xᵢ - xⱼ)⁻²`, which is
-  nonnegative in the repulsive regime `β ≥ 1`.
+The Dyson system
+$`dX_t(i) = \sqrt{2 / (\beta n)}\, dB_t(i) + \operatorname{dysonDrift}(n, X_t, i)\, dt` has the
+second-order generator
+$`\operatorname{dysonGenerator}(\beta, n, f, x) = (\beta n)^{-1} \sum_i \partial_i^2 f(x) + \sum_i \operatorname{dysonDrift}(n, x, i)\, \partial_i f(x)`,
+the drift term that Itô's formula attaches to $`f (X_t)`. This file computes it on the two functions
+that control the particles: the squared norm $`\sum_i x_i^2` and the logarithmic Vandermonde
+potential $`\operatorname{logVandermonde}(n, x) = \sum_{i < j} \log(x_i - x_j)`, which for distinct
+coordinates is the logarithm of the absolute value of the Vandermonde determinant. Off the collision
+hyperplanes, the gradient of {forward_lean (ns := TauCeti.Probability)}`logVandermonde n` is
+{forward_lean (ns := TauCeti.Probability)}`n • dysonDrift n`, and the Calogero–Moser identity
+{name (full := TauCeti.Probability.sum_dysonDrift_sq)}`sum_dysonDrift_sq` gives
+* {forward_lean (ns := TauCeti.Probability)}`dysonGenerator β n (fun y ↦ ∑ i, y i ^ 2) x = n - 1 + 2 / β`;
+* $`\operatorname{dysonGenerator}(\beta, n, \operatorname{logVandermonde}(n), x) = 2 (1 - \beta^{-1}) n^{-1} \sum_{i < j} (x_i - x_j)^{-2}`,
+  which is nonnegative in the repulsive regime $`\beta \ge 1`.
 
-Their difference `dysonLyapunov n x = ∑ᵢ xᵢ² - logVandermonde n x` is smooth on the open Weyl
-chamber, its generator is at most `n - 1 + 2 / β` there when `β ≥ 1`, it is bounded below, and its
-sublevel sets keep every ordered gap `xᵢ - xⱼ` above a positive constant and `∑ᵢ xᵢ²` bounded. So
-it tends to `+∞` both at the chamber walls and at infinity, and its sublevel sets lie in the
-regions where `truncatedDysonDrift ε n` agrees with `dysonDrift n`. These are the deterministic
-inputs of the Lyapunov argument for noncollision and nonexplosion of Dyson Brownian motion when
-`β ≥ 1`.
+Their difference
+$`\operatorname{dysonLyapunov}(n, x) = \sum_i x_i^2 - \operatorname{logVandermonde}(n, x)` is smooth
+on the open Weyl chamber, its generator is at most $`n - 1 + 2 / \beta` there when $`\beta \ge 1`,
+it is bounded below, and its sublevel sets keep every ordered gap $`x_i - x_j` above a positive
+constant and $`\sum_i x_i^2` bounded. So it tends to $`+\infty` both at the chamber walls and at
+infinity, and its sublevel sets lie in the regions where
+{forward_lean (ns := TauCeti.Probability)}`truncatedDysonDrift ε n` agrees with
+{forward_lean (ns := TauCeti.Probability)}`dysonDrift n`. These are the deterministic inputs of the
+Lyapunov argument for noncollision and nonexplosion of Dyson Brownian motion when $`\beta \ge 1`.
 
 ## Main declarations
 
-* `TauCeti.Probability.dysonGenerator`: the generator of the Dyson system, with
-  `TauCeti.Probability.dysonGenerator_eq_of_hasFDerivAt` computing it from an explicit gradient.
-* `TauCeti.Probability.logVandermonde`, with
-  `TauCeti.Probability.logVandermonde_eq_log_abs_det_vandermonde` and
-  `TauCeti.Probability.hasFDerivAt_logVandermonde`.
-* `TauCeti.Probability.dysonGenerator_sum_sq` and
-  `TauCeti.Probability.dysonGenerator_logVandermonde`: the two generator identities.
-* `TauCeti.Probability.dysonLyapunov`, with `TauCeti.Probability.dysonGenerator_dysonLyapunov_le`,
-  `TauCeti.Probability.bddBelow_image_dysonLyapunov` and
-  `TauCeti.Probability.exists_forall_le_sub_and_sum_sq_le_of_dysonLyapunov_le`.
+* {forward}`TauCeti.Probability.dysonGenerator`: the generator of the Dyson system, with
+  {forward}`TauCeti.Probability.dysonGenerator_eq_of_hasFDerivAt` computing it from an explicit
+  gradient.
+* {forward}`TauCeti.Probability.logVandermonde`, with
+  {forward}`TauCeti.Probability.logVandermonde_eq_log_abs_det_vandermonde` and
+  {forward}`TauCeti.Probability.hasFDerivAt_logVandermonde`.
+* {forward}`TauCeti.Probability.dysonGenerator_sum_sq` and
+  {forward}`TauCeti.Probability.dysonGenerator_logVandermonde`: the two generator identities.
+* {forward}`TauCeti.Probability.dysonLyapunov`, with
+  {forward}`TauCeti.Probability.dysonGenerator_dysonLyapunov_le`,
+  {forward}`TauCeti.Probability.bddBelow_image_dysonLyapunov` and
+  {forward}`TauCeti.Probability.exists_forall_le_sub_and_sum_sq_le_of_dysonLyapunov_le`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, Lemma 4.3.3.
-* L. C. G. Rogers, Z. Shi, *Interacting Brownian particles and the Wigner law*, Probab. Theory
+* L. C. G. Rogers, Z. Shi, _Interacting Brownian particles and the Wigner law_, Probab. Theory
   Related Fields 95 (1993), 555–570.
 -/
 
@@ -75,24 +84,27 @@ variable {β : ℝ} {n : ℕ}
 
 /-! ### The generator of the Dyson system -/
 
-/-- **The generator of the Dyson system** of size `n` and parameter `β`, applied to
-`f : (Fin n → ℝ) → ℝ` at `x`: the diffusion term `(β n)⁻¹ ∑ᵢ ∂ᵢ² f x`, from the noise
-`√(2 / (β n)) dBᵢ`, plus the transport term `∑ᵢ dysonDrift n x i ∂ᵢ f x`. Partial derivatives are
-those of `fderiv` along the coordinate vectors `Pi.single i 1`. -/
+/-- *The generator of the Dyson system* of size {lean}`n` and parameter {lean}`β`, applied to
+{lean}`f : (Fin n → ℝ) → ℝ` at {lean}`x`: the diffusion term
+$`(\beta n)^{-1} \sum_i \partial_i^2 f(x)`, from the noise $`\sqrt{2 / (\beta n)}\, dB_i`, plus the
+transport term $`\sum_i \operatorname{dysonDrift}(n, x, i)\, \partial_i f(x)`. Partial derivatives
+are those of {name}`fderiv` along the coordinate vectors
+{lean}`fun i : Fin n ↦ (Pi.single i 1 : Fin n → ℝ)`. -/
 noncomputable def dysonGenerator (β : ℝ) (n : ℕ) (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : ℝ :=
   (β * n)⁻¹ * ∑ i, fderiv ℝ (fderiv ℝ f) x (Pi.single i 1) (Pi.single i 1) +
     ∑ i, dysonDrift n x i * fderiv ℝ f x (Pi.single i 1)
 
-/-- Unfolding `dysonGenerator`. -/
+/-- Unfolding {name}`dysonGenerator`. -/
 theorem dysonGenerator_def (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
     dysonGenerator β n f x =
       (β * n)⁻¹ * ∑ i, fderiv ℝ (fderiv ℝ f) x (Pi.single i 1) (Pi.single i 1) +
         ∑ i, dysonDrift n x i * fderiv ℝ f x (Pi.single i 1) :=
   (rfl)
 
-/-- **Computing the generator from an explicit gradient.** If near `x` the gradient of `f` has
-coordinates `g i`, and each `g i` is differentiable at `x` with derivative `g' i`, then the
-generator of `f` at `x` is `(β n)⁻¹ ∑ᵢ g' i (Pi.single i 1) + ∑ᵢ dysonDrift n x i * g i x`. -/
+/-- *Computing the generator from an explicit gradient.* If near {lean}`x` the gradient of {lean}`f`
+has coordinates $`g(i)`, and each $`g(i)` is differentiable at {lean}`x` with derivative $`g'(i)`,
+then the generator of {lean}`f` at {lean}`x` is
+{lean}`(β * n)⁻¹ * ∑ i, g' i (Pi.single i 1) + ∑ i, dysonDrift n x i * g i x`. -/
 theorem dysonGenerator_eq_of_hasFDerivAt {f : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ}
     {g : Fin n → (Fin n → ℝ) → ℝ} {g' : Fin n → (Fin n → ℝ) →L[ℝ] ℝ}
     (hf : ∀ᶠ y in 𝓝 x, HasFDerivAt f (∑ i, g i y • (proj i : (Fin n → ℝ) →L[ℝ] ℝ)) y)
@@ -116,9 +128,10 @@ theorem dysonGenerator_add_const (f : (Fin n → ℝ) → ℝ) (c : ℝ) (x : Fi
 
 /-! ### Derivatives along the open chamber -/
 
-/-- **Derivative of a coordinate of the Dyson drift.** Off the collision hyperplanes,
-`dysonDrift n · i` is differentiable with derivative
-`n⁻¹ ∑_{j ≠ i} -(xᵢ - xⱼ)⁻² (eᵢ - eⱼ)`, where `eₖ` is the `k`-th coordinate functional. -/
+/-- *Derivative of a coordinate of the Dyson drift.* Off the collision hyperplanes,
+$`\operatorname{dysonDrift}(n) \cdot i` is differentiable with derivative
+$`n^{-1} \sum_{j \ne i} -(x_i - x_j)^{-2} (e_i - e_j)`, where $`e_k` is the $`k`-th coordinate
+functional. -/
 theorem hasFDerivAt_dysonDrift_apply {x : Fin n → ℝ} (hx : Function.Injective x) (i : Fin n) :
     HasFDerivAt (fun y ↦ dysonDrift n y i)
       ((n : ℝ)⁻¹ • ∑ j ∈ Finset.univ.erase i,
@@ -131,20 +144,20 @@ theorem hasFDerivAt_dysonDrift_apply {x : Fin n → ℝ} (hx : Function.Injectiv
 
 /-! ### The logarithmic Vandermonde potential -/
 
-/-- **The logarithmic Vandermonde potential** `∑_{i < j} log (xᵢ - xⱼ)`. With Mathlib's convention
-`Real.log t = Real.log |t|`, it is the logarithm of the absolute value of the Vandermonde
-determinant when the coordinates are distinct
-(`logVandermonde_eq_log_abs_det_vandermonde`). -/
+/-- *The logarithmic Vandermonde potential* $`\sum_{i < j} \log (x_i - x_j)`. With Mathlib's
+convention {forward_lean}`Real.log t = Real.log |t|`, it is the logarithm of the absolute value of
+the Vandermonde determinant when the coordinates are distinct
+({forward}`logVandermonde_eq_log_abs_det_vandermonde`). -/
 noncomputable def logVandermonde (n : ℕ) (x : Fin n → ℝ) : ℝ :=
   ∑ i, ∑ j ∈ Finset.Ioi i, Real.log (x i - x j)
 
-/-- Unfolding `logVandermonde`. -/
+/-- Unfolding {name}`logVandermonde`. -/
 theorem logVandermonde_def (x : Fin n → ℝ) :
     logVandermonde n x = ∑ i, ∑ j ∈ Finset.Ioi i, Real.log (x i - x j) :=
   (rfl)
 
-/-- For distinct coordinates, `logVandermonde n x` is the logarithm of the absolute value of the
-Vandermonde determinant of `x`. -/
+/-- For distinct coordinates, {lean}`logVandermonde n x` is the logarithm of the absolute value of
+the Vandermonde determinant of {lean}`x`. -/
 theorem logVandermonde_eq_log_abs_det_vandermonde {x : Fin n → ℝ} (hx : Function.Injective x) :
     logVandermonde n x = Real.log |(Matrix.vandermonde x).det| := by
   rw [Matrix.det_vandermonde, Real.log_abs, Real.log_prod fun i _ ↦ Finset.prod_ne_zero_iff.2
@@ -153,7 +166,7 @@ theorem logVandermonde_eq_log_abs_det_vandermonde {x : Fin n → ℝ} (hx : Func
   rw [Real.log_prod fun j hj ↦ sub_ne_zero.2 (hx.ne (Finset.mem_Ioi.1 hj).ne')]
   exact Finset.sum_congr rfl fun j _ ↦ by rw [← neg_sub, Real.log_neg_eq_log]
 
-/-- `logVandermonde n` is smooth of every order off the collision hyperplanes. -/
+/-- {lean}`logVandermonde n` is smooth of every order off the collision hyperplanes. -/
 theorem contDiffAt_logVandermonde {x : Fin n → ℝ} (hx : Function.Injective x) {k : WithTop ℕ∞} :
     ContDiffAt ℝ k (logVandermonde n) x := by
   have h : logVandermonde n = fun y ↦ ∑ i, ∑ j ∈ Finset.Ioi i, Real.log (y i - y j) :=
@@ -163,7 +176,7 @@ theorem contDiffAt_logVandermonde {x : Fin n → ℝ} (hx : Function.Injective x
     ((contDiffAt_apply ℝ (fun _ ↦ ℝ) i x).sub (contDiffAt_apply ℝ (fun _ ↦ ℝ) j x)).log
       (sub_ne_zero.2 (hx.ne (Finset.mem_Ioi.1 hj).ne))
 
-/-- **The gradient of the logarithmic Vandermonde potential** is `n • dysonDrift n x` off the
+/-- *The gradient of the logarithmic Vandermonde potential* is {lean}`n • dysonDrift n x` off the
 collision hyperplanes. -/
 theorem hasFDerivAt_logVandermonde {x : Fin n → ℝ} (hx : Function.Injective x) :
     HasFDerivAt (logVandermonde n)
@@ -190,7 +203,7 @@ theorem hasFDerivAt_logVandermonde {x : Fin n → ℝ} (hx : Function.Injective 
 
 /-! ### Generator identities -/
 
-/-- The generator of a difference of `C²` functions is the difference of their generators. -/
+/-- The generator of a difference of $`C^2` functions is the difference of their generators. -/
 theorem dysonGenerator_sub {f₁ f₂ : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ} (h₁ : ContDiffAt ℝ 2 f₁ x)
     (h₂ : ContDiffAt ℝ 2 f₂ x) :
     dysonGenerator β n (fun y ↦ f₁ y - f₂ y) x =
@@ -206,9 +219,9 @@ theorem dysonGenerator_sub {f₁ f₂ : (Fin n → ℝ) → ℝ} {x : Fin n → 
   simp only [sub_apply, Pi.sub_apply, Finset.sum_sub_distrib, mul_sub]
   ring
 
-/-- **The generator of the squared norm.** At a configuration with distinct coordinates, the
-generator of `∑ᵢ xᵢ²` is `n - 1 + 2 / β`: the diffusion contributes `2 / β` and the drift
-contributes `2 ∑ᵢ xᵢ dysonDrift n x i = n - 1`. -/
+/-- *The generator of the squared norm.* At a configuration with distinct coordinates, the generator
+of $`\sum_i x_i^2` is $`n - 1 + 2 / \beta`: the diffusion contributes $`2 / \beta` and the drift
+contributes $`2 \sum_i x_i \operatorname{dysonDrift}(n, x, i) = n - 1`. -/
 theorem dysonGenerator_sum_sq (hn : 0 < n) {x : Fin n → ℝ} (hx : Function.Injective x) :
     dysonGenerator β n (fun y ↦ ∑ i, y i ^ 2) x = n - 1 + 2 / β := by
   rw [dysonGenerator_eq_of_hasFDerivAt (g := fun i y ↦ 2 * y i)
@@ -222,8 +235,9 @@ theorem dysonGenerator_sum_sq (hn : 0 < n) {x : Fin n → ℝ} (hx : Function.In
   rw [hsum, sum_self_mul_dysonDrift hn hx]
   linear_combination (2 * β⁻¹) * inv_mul_cancel₀ hn₀
 
-/-- Evaluating `n` times the derivative of `dysonDrift n · i` on the coordinate vector `eᵢ`: the
-diagonal second derivatives of `logVandermonde n` are `-∑_{j ≠ i} (xᵢ - xⱼ)⁻²`. -/
+/-- Evaluating {lean}`n` times the derivative of $`\operatorname{dysonDrift}(n) \cdot i` on the
+coordinate vector $`e_i`: the diagonal second derivatives of {lean}`logVandermonde n` are
+$`-\sum_{j \ne i} (x_i - x_j)^{-2}`. -/
 private theorem smul_fderiv_dysonDrift_apply_single (x : Fin n → ℝ) (i : Fin n) :
     (((n : ℝ) • ((n : ℝ)⁻¹ • ∑ j ∈ Finset.univ.erase i,
         (-((x i - x j) ^ 2)⁻¹) • ((proj i : (Fin n → ℝ) →L[ℝ] ℝ) - proj j))) :
@@ -235,10 +249,12 @@ private theorem smul_fderiv_dysonDrift_apply_single (x : Fin n → ℝ) (i : Fin
   refine Finset.sum_congr rfl fun j hj ↦ ?_
   simp [Finset.ne_of_mem_erase hj, inv_pow]
 
-/-- **The generator of the logarithmic Vandermonde potential.** At a configuration with distinct
-coordinates it is `2 (1 - β⁻¹) n⁻¹ ∑_{i < j} (xᵢ - xⱼ)⁻²`: the diffusion contributes
-`-2 (β n)⁻¹ ∑_{i < j} (xᵢ - xⱼ)⁻²` and the drift contributes `n ∑ᵢ (dysonDrift n x i)²`, which the
-Calogero–Moser identity `sum_dysonDrift_sq` evaluates. -/
+/-- *The generator of the logarithmic Vandermonde potential.* At a configuration with distinct
+coordinates it is $`2 (1 - \beta^{-1}) n^{-1} \sum_{i < j} (x_i - x_j)^{-2}`: the diffusion
+contributes $`-2 (\beta n)^{-1} \sum_{i < j} (x_i - x_j)^{-2}` and the drift contributes
+$`n \sum_i \operatorname{dysonDrift}(n, x, i)^2`, which the Calogero–Moser identity
+{name}`sum_dysonDrift_sq` evaluates.
+-/
 theorem dysonGenerator_logVandermonde {x : Fin n → ℝ} (hx : Function.Injective x) :
     dysonGenerator β n (logVandermonde n) x =
       2 * (1 - β⁻¹) * (n : ℝ)⁻¹ * ∑ i, ∑ j ∈ Finset.Ioi i, (x i - x j)⁻¹ ^ 2 := by
@@ -258,8 +274,8 @@ theorem dysonGenerator_logVandermonde {x : Fin n → ℝ} (hx : Function.Injecti
   field_simp
   ring
 
-/-- In the repulsive regime `β ≥ 1`, the generator of the logarithmic Vandermonde potential is
-nonnegative at every configuration with distinct coordinates. -/
+/-- In the repulsive regime $`\beta \ge 1`, the generator of the logarithmic Vandermonde potential
+is nonnegative at every configuration with distinct coordinates. -/
 theorem dysonGenerator_logVandermonde_nonneg (hβ : 1 ≤ β) {x : Fin n → ℝ}
     (hx : Function.Injective x) : 0 ≤ dysonGenerator β n (logVandermonde n) x := by
   rw [dysonGenerator_logVandermonde hx]
@@ -268,17 +284,17 @@ theorem dysonGenerator_logVandermonde_nonneg (hβ : 1 ≤ β) {x : Fin n → ℝ
 
 /-! ### The Lyapunov function -/
 
-/-- **The Lyapunov function of the Dyson system**, `∑ᵢ xᵢ² - ∑_{i < j} log (xᵢ - xⱼ)`. On the open
-Weyl chamber it tends to `+∞` at the walls and at infinity. -/
+/-- *The Lyapunov function of the Dyson system*, $`\sum_i x_i^2 - \sum_{i < j} \log(x_i - x_j)`. On
+the open Weyl chamber it tends to $`+\infty` at the walls and at infinity. -/
 noncomputable def dysonLyapunov (n : ℕ) (x : Fin n → ℝ) : ℝ :=
   ∑ i, x i ^ 2 - logVandermonde n x
 
-/-- Unfolding `dysonLyapunov`. -/
+/-- Unfolding {name}`dysonLyapunov`. -/
 theorem dysonLyapunov_def (x : Fin n → ℝ) :
     dysonLyapunov n x = ∑ i, x i ^ 2 - logVandermonde n x :=
   (rfl)
 
-/-- `dysonLyapunov n` is smooth of every order off the collision hyperplanes. -/
+/-- {lean}`dysonLyapunov n` is smooth of every order off the collision hyperplanes. -/
 theorem contDiffAt_dysonLyapunov {x : Fin n → ℝ} (hx : Function.Injective x) {k : WithTop ℕ∞} :
     ContDiffAt ℝ k (dysonLyapunov n) x := by
   have h : dysonLyapunov n = fun y ↦ ∑ i, y i ^ 2 - logVandermonde n y := funext dysonLyapunov_def
@@ -286,8 +302,8 @@ theorem contDiffAt_dysonLyapunov {x : Fin n → ℝ} (hx : Function.Injective x)
   exact (ContDiffAt.sum fun i _ ↦ (contDiffAt_apply ℝ (fun _ ↦ ℝ) i x).pow 2).sub
     (contDiffAt_logVandermonde hx)
 
-/-- **The generator of the Lyapunov function.** At a configuration with distinct coordinates it is
-`n - 1 + 2 / β - 2 (1 - β⁻¹) n⁻¹ ∑_{i < j} (xᵢ - xⱼ)⁻²`. -/
+/-- *The generator of the Lyapunov function.* At a configuration with distinct coordinates it is
+$`n - 1 + 2 / \beta - 2 (1 - \beta^{-1}) n^{-1} \sum_{i < j} (x_i - x_j)^{-2}`. -/
 theorem dysonGenerator_dysonLyapunov (hn : 0 < n) {x : Fin n → ℝ} (hx : Function.Injective x) :
     dysonGenerator β n (dysonLyapunov n) x =
       n - 1 + 2 / β - 2 * (1 - β⁻¹) * (n : ℝ)⁻¹ * ∑ i, ∑ j ∈ Finset.Ioi i, (x i - x j)⁻¹ ^ 2 := by
@@ -295,8 +311,8 @@ theorem dysonGenerator_dysonLyapunov (hn : 0 < n) {x : Fin n → ℝ} (hx : Func
   rw [h, dysonGenerator_sub (ContDiffAt.sum fun i _ ↦ (contDiffAt_apply ℝ (fun _ ↦ ℝ) i x).pow 2)
     (contDiffAt_logVandermonde hx), dysonGenerator_sum_sq hn hx, dysonGenerator_logVandermonde hx]
 
-/-- **The Lyapunov bound.** For `β ≥ 1`, the generator of `dysonLyapunov n` is at most
-`n - 1 + 2 / β` at every configuration with distinct coordinates. -/
+/-- *The Lyapunov bound.* For $`\beta \ge 1`, the generator of {lean}`dysonLyapunov n` is at most
+$`n - 1 + 2 / \beta` at every configuration with distinct coordinates. -/
 theorem dysonGenerator_dysonLyapunov_le (hβ : 1 ≤ β) (hn : 0 < n) {x : Fin n → ℝ}
     (hx : Function.Injective x) : dysonGenerator β n (dysonLyapunov n) x ≤ n - 1 + 2 / β := by
   have h := dysonGenerator_logVandermonde_nonneg hβ hx
@@ -306,8 +322,8 @@ theorem dysonGenerator_dysonLyapunov_le (hβ : 1 ≤ β) (hn : 0 < n) {x : Fin n
 
 /-! ### Coercivity on the open chamber -/
 
-/-- A single logarithmic gap is dominated by the squared norm: with `a = 2 n²`,
-`log (xᵢ - xⱼ) ≤ (∑ₖ xₖ²) / a + log a / 2` whenever `xⱼ < xᵢ`. -/
+/-- A single logarithmic gap is dominated by the squared norm: with $`a = 2 n^2`,
+$`\log(x_i - x_j) \le (\sum_k x_k^2) / a + \log a / 2` whenever $`x_j < x_i`. -/
 private theorem log_sub_le {x : Fin n → ℝ} {i j : Fin n} (hij : x j < x i) :
     Real.log (x i - x j) ≤
       (∑ k, x k ^ 2) / (2 * (n : ℝ) ^ 2) + Real.log (2 * (n : ℝ) ^ 2) / 2 := by
@@ -327,7 +343,7 @@ private theorem log_sub_le {x : Fin n → ℝ} {i j : Fin n} (hij : x j < x i) :
   push_cast at hlog
   linarith
 
-/-- **Quantitative coercivity.** Up to a constant depending only on `n`, the Lyapunov function
+/-- *Quantitative coercivity.* Up to a constant depending only on {lean}`n`, the Lyapunov function
 dominates half the squared norm and minus the logarithm of every ordered gap on the open chamber. -/
 private theorem exists_forall_sum_sq_le_and_neg_log_le (n : ℕ) :
     ∃ C : ℝ, ∀ x : Fin n → ℝ, StrictAnti x →
@@ -379,9 +395,10 @@ theorem bddBelow_image_dysonLyapunov : BddBelow (dysonLyapunov n '' {x | StrictA
   have : 0 ≤ ∑ i, x i ^ 2 := Finset.sum_nonneg fun _ _ ↦ sq_nonneg _
   linarith
 
-/-- **Sublevel sets lie in the truncation regions.** For every level `M` there are `ε > 0` and `R`
-such that every configuration of the open Weyl chamber with `dysonLyapunov n x ≤ M` has all ordered
-gaps `xᵢ - xⱼ` (`i < j`) at least `ε` and `∑ᵢ xᵢ² ≤ R`. -/
+/-- *Sublevel sets lie in the truncation regions.* For every level {lean}`M` there are
+$`\varepsilon > 0` and $`R` such that every configuration of the open Weyl chamber with
+{forward_lean}`dysonLyapunov n x ≤ M` has all ordered gaps $`x_i - x_j` ($`i < j`) at least
+$`\varepsilon` and $`\sum_i x_i^2 \le R`. -/
 theorem exists_forall_le_sub_and_sum_sq_le_of_dysonLyapunov_le (n : ℕ) (M : ℝ) :
     ∃ ε > 0, ∃ R : ℝ, ∀ x : Fin n → ℝ, StrictAnti x → dysonLyapunov n x ≤ M →
       (∀ i j, i < j → ε ≤ x i - x j) ∧ ∑ i, x i ^ 2 ≤ R := by

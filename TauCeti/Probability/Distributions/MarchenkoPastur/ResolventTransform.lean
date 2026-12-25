@@ -11,78 +11,91 @@ import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Basic.Complex.OfRealSub
 import TauCeti.MeasureTheory.Measure.ResolventTransform.Real
 import TauCeti.Probability.Distributions.Semicircle.ResolventTransform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent transform of the Marchenko–Pastur law
 
-For an aspect ratio `y ≥ 0`, the resolvent transform
-`m(z) = ∫ (x - z)⁻¹ d(marchenkoPastur y)(x)` (Mathlib's `MeasureTheory.resolventTransform` with
-base field `ℝ` and values in `ℂ`) satisfies the Marchenko–Pastur quadratic equation
+For an aspect ratio $`y \ge 0`, the resolvent transform
+$`m(z) = \int (x - z)^{-1} \, d(\operatorname{marchenkoPastur}(y))(x)` (Mathlib's
+{name}`MeasureTheory.resolventTransform` with base field $`\mathbb{R}` and values in $`\mathbb{C}`)
+satisfies the Marchenko–Pastur quadratic equation
 
-`y * z * (m(z) * m(z)) + (z + y - 1) * m(z) + 1 = 0`
+$`y \cdot z \cdot (m(z) \cdot m(z)) + (z + y - 1) \cdot m(z) + 1 = 0`
 
-at every `z : ℂ` outside the support of `marchenkoPastur y`. In the upper half-plane `m(z)` is the
-unique root with positive imaginary part: at `y = 0` this reduces to the linear equation
-`(z - 1) * m + 1 = 0`, while for `y > 0` the other root is `(y * z * m(z))⁻¹` and the size-biasing
-relation `1 + z * m(z) = m_{semicircleReal (1 + y) y}(z)` shows that `z * m(z)` also has positive
-imaginary part in the upper half-plane, forcing `(y * z * m(z))⁻¹` into the lower half-plane.
+at every $`z : \mathbb{C}` outside the support of
+{forward_lean (ns := TauCeti.Probability)}`marchenkoPastur y`. In the upper half-plane $`m(z)` is
+the unique root with positive imaginary part: at $`y = 0` this reduces to the linear equation
+$`(z - 1) \cdot m + 1 = 0`, while for $`y > 0` the other root is $`(y \cdot z \cdot m(z))^{-1}` and
+the size-biasing relation $`1 + z \cdot m(z) = m_{\operatorname{semicircleReal}(1 + y, y)}(z)` shows
+that $`z \cdot m(z)` also has positive imaginary part in the upper half-plane, forcing
+$`(y \cdot z \cdot m(z))^{-1}` into the lower half-plane.
 
-For `y < 1`, the origin lies outside the support `[(1 - √y)², (1 + √y)²]`, and evaluating the
-quadratic equation at `z = 0` yields `m(0) = (1 - y)⁻¹`, that is,
-`∫ x⁻¹ d(marchenkoPastur y)(x) = (1 - y)⁻¹`.
+For $`y < 1`, the origin lies outside the support $`[(1 - \sqrt{y})^2, (1 + \sqrt{y})^2]`, and
+evaluating the quadratic equation at $`z = 0` yields $`m(0) = (1 - y)^{-1}`, that is,
+$`\int x^{-1} \, d(\operatorname{marchenkoPastur}(y))(x) = (1 - y)^{-1}`.
 
-At real points `x` off the support, the real-valued transform satisfies the same quadratic
-equation. Above the upper edge `(1 + √y)²` it is the root to the right of the midpoint of the two
-roots, `2 y x m(x) + (x + y - 1) = √((x + y - 1)² - 4 y x)`: the left-hand side squares to the
-discriminant, which is positive there, so it cannot change sign, and it is positive far above the
-edge because `m(x)` is bounded below by `-(x - (1 + √y)²)⁻¹`.
+At real points $`x` off the support, the real-valued transform satisfies the same quadratic
+equation. Above the upper edge $`(1 + \sqrt{y})^2` it is the root to the right of the midpoint of
+the two roots, $`2 y x m(x) + (x + y - 1) = \sqrt{(x + y - 1)^2 - 4 y x}`: the left-hand side
+squares to the discriminant, which is positive there, so it cannot change sign, and it is positive
+far above the edge because $`m(x)` is bounded below by $`-(x - (1 + \sqrt{y})^2)^{-1}`.
 
 ## Main results
 
-* `TauCeti.Probability.hasSum_resolventTransform_marchenkoPastur`: the Laurent expansion
-  `m(z) = -∑ₙ (∫ xⁿ dMP_y) z⁻⁽ⁿ⁺¹⁾` outside the disc `|z| ≤ (1 + √y)²`.
-* `TauCeti.Probability.resolventTransform_semicircleReal_one_add_eq`: the size-biasing identity
-  `m_{semicircleReal (1 + y) y}(z) = 1 + z * m_{MP_y}(z)` off the support of `MP_y`.
-* `TauCeti.Probability.im_mul_resolventTransform_marchenkoPastur_pos`: `Im (z * m(z)) > 0` on the
-  upper half-plane.
-* `TauCeti.Probability.resolventTransform_marchenkoPastur_quadratic_eq_zero`: the quadratic
-  equation `y * z * (m * m) + (z + y - 1) * m + 1 = 0` off the support of `MP_y`.
-* `TauCeti.Probability.one_sub_sub_mul_resolventTransform_marchenkoPastur_quadratic_eq_zero`: the
-  same equation in the variable `w = 1 - y - y z m(z)` of Ledoit–Péché's shrinkage weight,
-  `w² - (1 - y + z) w + z = 0`.
-* `TauCeti.Probability.eq_resolventTransform_marchenkoPastur_iff`: on the upper half-plane, `m(z)`
-  is the unique root of the quadratic equation with positive imaginary part.
-* `TauCeti.Probability.resolventTransform_marchenkoPastur_zero_of_lt_one`,
-  `TauCeti.Probability.integral_inv_marchenkoPastur`: for `y < 1`, `m(0) = (1 - y)⁻¹` and
-  `∫ x⁻¹ dMP_y = (1 - y)⁻¹`.
-* `TauCeti.Probability.resolventTransform_marchenkoPastur_one_one_add_I_div_two`: for `MP_1` at
-  `z = (1 + i) / 2`, `m((1 + i) / 2) = i`.
-* `TauCeti.Probability.resolventTransform_marchenkoPastur_real_quadratic_eq_zero`: the quadratic
-  equation of the real transform at real points off the support.
-* `TauCeti.Probability.add_sub_one_sq_sub_four_mul_mul_eq`: the discriminant
-  `(x + y - 1)² - 4 y x` of that real quadratic factors as `(x - (1 + √y)²) (x - (1 - √y)²)`.
-* `TauCeti.Probability.two_mul_mul_resolventTransform_marchenkoPastur_add_pos`,
-  `TauCeti.Probability.two_mul_mul_resolventTransform_marchenkoPastur_add_eq_sqrt`: the choice of
-  root above the upper edge, which gives the closed form of the real transform there.
+* {forward}`TauCeti.Probability.hasSum_resolventTransform_marchenkoPastur`: the Laurent expansion
+  $`m(z) = -\sum_n \left(\int x^n \, d\operatorname{MP}_y\right) z^{-(n+1)}` outside the disc
+  $`|z| \le (1 + \sqrt{y})^2`.
+* {forward}`TauCeti.Probability.resolventTransform_semicircleReal_one_add_eq`: the size-biasing
+  identity
+  $`m_{\operatorname{semicircleReal}(1 + y, y)}(z) = 1 + z \cdot m_{\operatorname{MP}_y}(z)` off the
+  support of $`\operatorname{MP}_y`.
+* {forward}`TauCeti.Probability.im_mul_resolventTransform_marchenkoPastur_pos`:
+  $`\operatorname{Im} (z \cdot m(z)) > 0` on the upper half-plane.
+* {forward}`TauCeti.Probability.resolventTransform_marchenkoPastur_quadratic_eq_zero`: the quadratic
+  equation $`y \cdot z \cdot (m \cdot m) + (z + y - 1) \cdot m + 1 = 0` off the support of
+  $`\operatorname{MP}_y`.
+* {forward}`TauCeti.Probability.one_sub_sub_mul_resolventTransform_marchenkoPastur_quadratic_eq_zero`:
+  the same equation in the variable $`w = 1 - y - y z m(z)` of Ledoit–Péché's shrinkage weight,
+  $`w^2 - (1 - y + z) w + z = 0`.
+* {forward}`TauCeti.Probability.eq_resolventTransform_marchenkoPastur_iff`: on the upper half-plane,
+  $`m(z)` is the unique root of the quadratic equation with positive imaginary part.
+* {forward}`TauCeti.Probability.resolventTransform_marchenkoPastur_zero_of_lt_one`,
+  {forward}`TauCeti.Probability.integral_inv_marchenkoPastur`: for $`y < 1`, $`m(0) = (1 - y)^{-1}`
+  and $`\int x^{-1} \, d\operatorname{MP}_y = (1 - y)^{-1}`.
+* {forward}`TauCeti.Probability.resolventTransform_marchenkoPastur_one_one_add_I_div_two`: for
+  $`\operatorname{MP}_1` at $`z = (1 + i) / 2`, $`m((1 + i) / 2) = i`.
+* {forward}`TauCeti.Probability.resolventTransform_marchenkoPastur_real_quadratic_eq_zero`: the
+  quadratic equation of the real transform at real points off the support.
+* {forward}`TauCeti.Probability.add_sub_one_sq_sub_four_mul_mul_eq`: the discriminant
+  $`(x + y - 1)^2 - 4 y x` of that real quadratic factors as
+  $`(x - (1 + \sqrt{y})^2) (x - (1 - \sqrt{y})^2)`.
+* {forward}`TauCeti.Probability.two_mul_mul_resolventTransform_marchenkoPastur_add_pos`,
+  {forward}`TauCeti.Probability.two_mul_mul_resolventTransform_marchenkoPastur_add_eq_sqrt`: the
+  choice of root above the upper edge, which gives the closed form of the real transform there.
 
 ## Implementation notes
 
-Rather than repeating the analytic-continuation argument used for the semicircle law, we deduce
-both the quadratic equation and the Herglotz property of `z * m(z)` directly from the size-biasing
-identity `x · MP_y = semicircleReal (1 + y) y` (`withDensity_ofReal_marchenkoPastur`) together with
-`resolventTransform_semicircleReal_quadratic_eq_zero`. Substituting `s = 1 + z * m` into
-`y * s² + (z - (1 + y)) * s + 1 = 0` factors algebraically as
-`z * (y * z * m² + (z + y - 1) * m + 1) = 0`, which immediately gives the equation for `z ≠ 0`;
-when `0` is outside the support (`y < 1`), continuity of the resolvent transform off the support
-extends the identity to `z = 0`.
+Rather than repeating the analytic-continuation argument used for the semicircle law, we deduce both
+the quadratic equation and the Herglotz property of $`z \cdot m(z)` directly from the size-biasing
+identity $`x \cdot \operatorname{MP}_y = \operatorname{semicircleReal}(1 + y, y)`
+({name (full := TauCeti.Probability.withDensity_ofReal_marchenkoPastur)}`withDensity_ofReal_marchenkoPastur`)
+together with
+{name (full := TauCeti.Probability.resolventTransform_semicircleReal_quadratic_eq_zero)}`resolventTransform_semicircleReal_quadratic_eq_zero`.
+Substituting $`s = 1 + z \cdot m` into $`y \cdot s^2 + (z - (1 + y)) \cdot s + 1 = 0` factors
+algebraically as $`z \cdot (y \cdot z \cdot m^2 + (z + y - 1) \cdot m + 1) = 0`, which immediately
+gives the equation for $`z \ne 0`; when $`0` is outside the support ($`y < 1`), continuity of the
+resolvent transform off the support extends the identity to $`z = 0`.
 
 ## References
 
-* V. A. Marchenko, L. A. Pastur, *Distribution of eigenvalues for some sets of random matrices*,
+* V. A. Marchenko, L. A. Pastur, _Distribution of eigenvalues for some sets of random matrices_,
   Mat. Sb. 72 (1967), 507–536.
-* Z. D. Bai, J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. D. Bai, J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   2nd ed., Springer, 2010, §3.3.1.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.4.1.
 -/
 
@@ -97,8 +110,9 @@ namespace TauCeti.Probability
 
 variable {y : ℝ≥0} {z : ℂ}
 
-/-- Outside the disc `|z| ≤ (1 + √y)²`, the resolvent transform of `marchenkoPastur y` is the
-Laurent series `-∑ₙ (∫ xⁿ dMP_y) z⁻⁽ⁿ⁺¹⁾`. -/
+/-- Outside the disc $`|z| \le (1 + \sqrt{y})^2`, the resolvent transform of
+{lean}`marchenkoPastur y` is the Laurent series
+$`-\sum_n \left(\int x^n \, d\operatorname{MP}_y\right) z^{-(n+1)}`. -/
 theorem hasSum_resolventTransform_marchenkoPastur (hz : (1 + √(y : ℝ)) ^ 2 < ‖z‖) :
     HasSum (fun n ↦ -((∫ x, x ^ n ∂marchenkoPastur y : ℝ) : ℂ) * z⁻¹ ^ (n + 1))
       (resolventTransform (marchenkoPastur y) z) := by
@@ -110,9 +124,9 @@ theorem hasSum_resolventTransform_marchenkoPastur (hz : (1 + √(y : ℝ)) ^ 2 <
   refine hint.congr_fun fun n ↦ ?_
   simp only [sub_zero, ← integral_complex_ofReal, ofReal_pow]
 
-/-- Off the support of `marchenkoPastur y`, the resolvent transforms of
-`semicircleReal (1 + y) y` and `marchenkoPastur y` are linked by
-`m_{semicircleReal (1 + y) y}(z) = 1 + z * m_{MP_y}(z)`. -/
+/-- Off the support of {lean}`marchenkoPastur y`, the resolvent transforms of
+{lean}`semicircleReal (1 + y) y` and {lean}`marchenkoPastur y` are linked by
+$`m_{\operatorname{semicircleReal}(1 + y, y)}(z) = 1 + z \cdot m_{\operatorname{MP}_y}(z)`. -/
 theorem resolventTransform_semicircleReal_one_add_eq
     (hz : z ∉ ((↑) : ℝ → ℂ) '' (marchenkoPastur y).support) :
     resolventTransform (semicircleReal (1 + y) y) z =
@@ -130,13 +144,15 @@ theorem resolventTransform_semicircleReal_one_add_eq
   rw [integral_congr_ae hae, integral_add (integrable_const _) (hint.const_mul z),
     integral_const, probReal_univ, one_smul, integral_const_mul, ← resolventTransform_apply]
 
-/-- Away from the real axis, `m_{semicircleReal (1 + y) y}(z) = 1 + z * m_{MP_y}(z)`. -/
+/-- Away from the real axis,
+$`m_{\operatorname{semicircleReal}(1 + y, y)}(z) = 1 + z \cdot m_{\operatorname{MP}_y}(z)`. -/
 theorem resolventTransform_semicircleReal_one_add_eq_of_im_ne_zero (hz : z.im ≠ 0) :
     resolventTransform (semicircleReal (1 + y) y) z =
       1 + z * resolventTransform (marchenkoPastur y) z :=
   resolventTransform_semicircleReal_one_add_eq (notMem_image_ofReal_of_im_ne_zero hz)
 
-/-- In the upper half-plane, `z * m_{MP_y}(z)` has strictly positive imaginary part. -/
+/-- In the upper half-plane, $`z \cdot m_{\operatorname{MP}_y}(z)` has strictly positive imaginary
+part. -/
 theorem im_mul_resolventTransform_marchenkoPastur_pos (hz : 0 < z.im) :
     0 < (z * resolventTransform (marchenkoPastur y) z).im := by
   have h := congrArg Complex.im
@@ -144,7 +160,7 @@ theorem im_mul_resolventTransform_marchenkoPastur_pos (hz : 0 < z.im) :
   rw [add_im, one_im, zero_add] at h
   exact h ▸ im_resolventTransform_pos (IsProbabilityMeasure.ne_zero _) hz
 
-/-- The quadratic equation at nonzero points outside the support of `marchenkoPastur y`. -/
+/-- The quadratic equation at nonzero points outside the support of {lean}`marchenkoPastur y`. -/
 private lemma quadratic_eq_zero_of_ne_zero
     (hz : z ∉ ((↑) : ℝ → ℂ) '' (marchenkoPastur y).support) (hz0 : z ≠ 0) :
     (y : ℂ) * z * (resolventTransform (marchenkoPastur y) z *
@@ -169,8 +185,8 @@ private lemma quadratic_eq_zero_of_ne_zero
     linear_combination hq
   exact (mul_eq_zero.1 hfac).resolve_left hz0
 
-/-- Off the support of `marchenkoPastur y`, its resolvent transform `m` satisfies the quadratic
-equation `y * z * (m * m) + (z + y - 1) * m + 1 = 0`. -/
+/-- Off the support of {lean}`marchenkoPastur y`, its resolvent transform $`m` satisfies the
+quadratic equation $`y \cdot z \cdot (m \cdot m) + (z + y - 1) \cdot m + 1 = 0`. -/
 theorem resolventTransform_marchenkoPastur_quadratic_eq_zero
     (hz : z ∉ ((↑) : ℝ → ℂ) '' (marchenkoPastur y).support) :
     (y : ℂ) * z * (resolventTransform (marchenkoPastur y) z *
@@ -198,8 +214,9 @@ theorem resolventTransform_marchenkoPastur_quadratic_eq_zero
   exact tendsto_nhds_unique (hF_cont.tendsto.mono_left nhdsWithin_le_nhds)
     (tendsto_const_nhds.congr' hF_zero.symm)
 
-/-- Off the support of `MP_y`, `w = 1 - y - y z m(z)` satisfies `w² - (1 - y + z) w + z = 0`: the
-quadratic equation of `m` rewritten in the variable of Ledoit–Péché's shrinkage weight. -/
+/-- Off the support of $`\operatorname{MP}_y`, $`w = 1 - y - y z m(z)` satisfies
+$`w^2 - (1 - y + z) w + z = 0`: the quadratic equation of $`m` rewritten in the variable of
+Ledoit–Péché's shrinkage weight. -/
 theorem one_sub_sub_mul_resolventTransform_marchenkoPastur_quadratic_eq_zero
     (hz : z ∉ ((↑) : ℝ → ℂ) '' (marchenkoPastur y).support) :
     (1 - y - y * z * resolventTransform (marchenkoPastur y) z) *
@@ -207,12 +224,14 @@ theorem one_sub_sub_mul_resolventTransform_marchenkoPastur_quadratic_eq_zero
       (1 - y + z) * (1 - y - y * z * resolventTransform (marchenkoPastur y) z) + z = 0 := by
   linear_combination (y : ℂ) * z * resolventTransform_marchenkoPastur_quadratic_eq_zero hz
 
-/-- When `y < 1`, the origin lies outside the image of `(marchenkoPastur y).support` in `ℂ`. -/
+/-- When $`y < 1`, the origin lies outside the image of {lean}`(marchenkoPastur y).support` in
+$`\mathbb{C}`. -/
 private lemma zero_notMem_image_support_of_lt_one (hy : y < 1) :
     (0 : ℂ) ∉ ((↑) : ℝ → ℂ) '' (marchenkoPastur y).support := by
   simp [not_le.2 hy]
 
-/-- For `y < 1`, the resolvent transform of `marchenkoPastur y` at `0` is `(1 - y)⁻¹`. -/
+/-- For $`y < 1`, the resolvent transform of {lean}`marchenkoPastur y` at $`0` is $`(1 - y)^{-1}`.
+-/
 theorem resolventTransform_marchenkoPastur_zero_of_lt_one (hy : y < 1) :
     resolventTransform (marchenkoPastur y) (0 : ℂ) = (1 - (y : ℂ))⁻¹ := by
   have hq := resolventTransform_marchenkoPastur_quadratic_eq_zero
@@ -224,7 +243,7 @@ theorem resolventTransform_marchenkoPastur_zero_of_lt_one (hy : y < 1) :
   rw [mul_inv_cancel₀ h1y]
   linear_combination -hq
 
-/-- For `y < 1`, the reciprocal `x⁻¹` is integrable against `marchenkoPastur y`. -/
+/-- For $`y < 1`, the reciprocal $`x^{-1}` is integrable against {lean}`marchenkoPastur y`. -/
 theorem integrable_inv_marchenkoPastur (hy : y < 1) :
     Integrable (fun x : ℝ ↦ x⁻¹) (marchenkoPastur y) := by
   have hint : Integrable (resolvent (R := ℝ) (0 : ℂ)) (marchenkoPastur y) :=
@@ -232,7 +251,7 @@ theorem integrable_inv_marchenkoPastur (hy : y < 1) :
   have hre := hint.re
   simpa [resolvent, Ring.inverse_eq_inv'] using hre
 
-/-- For `y < 1`, the first negative moment of `marchenkoPastur y` is `(1 - y)⁻¹`. -/
+/-- For $`y < 1`, the first negative moment of {lean}`marchenkoPastur y` is $`(1 - y)^{-1}`. -/
 theorem integral_inv_marchenkoPastur (hy : y < 1) :
     ∫ x, x⁻¹ ∂marchenkoPastur y = (1 - (y : ℝ))⁻¹ := by
   have h := resolventTransform_marchenkoPastur_zero_of_lt_one hy
@@ -244,8 +263,8 @@ theorem integral_inv_marchenkoPastur (hy : y < 1) :
   rw [hres] at h
   exact ofReal_inj.1 (by simpa [ofReal_inv, ofReal_sub] using h)
 
-/-- In the upper half-plane, the resolvent transform of `marchenkoPastur y` is the unique root of
-`y * z * (w * w) + (z + y - 1) * w + 1 = 0` with positive imaginary part. -/
+/-- In the upper half-plane, the resolvent transform of {lean}`marchenkoPastur y` is the unique root
+of $`y \cdot z \cdot (w \cdot w) + (z + y - 1) \cdot w + 1 = 0` with positive imaginary part. -/
 theorem eq_resolventTransform_marchenkoPastur_iff (hz : 0 < z.im) {w : ℂ} :
     w = resolventTransform (marchenkoPastur y) z ↔
       0 < w.im ∧ (y : ℂ) * z * (w * w) + (z + y - 1) * w + 1 = 0 := by
@@ -270,9 +289,9 @@ theorem eq_resolventTransform_marchenkoPastur_iff (hz : 0 < z.im) {w : ℂ} :
       (normSq_nonneg _)
   linarith
 
-/-- At `z = (1 + i) / 2`, the resolvent transform of `marchenkoPastur 1` equals `i`, the unique
-root of `((1 + i) / 2) * w² + ((1 + i) / 2) * w + 1 = 0` with positive imaginary part; the other
-root is `-1 - i`. -/
+/-- At $`z = (1 + i) / 2`, the resolvent transform of {lean}`marchenkoPastur 1` equals $`i`, the
+unique root of $`((1 + i) / 2) \cdot w^2 + ((1 + i) / 2) \cdot w + 1 = 0` with positive imaginary
+part; the other root is $`-1 - i`. -/
 theorem resolventTransform_marchenkoPastur_one_one_add_I_div_two :
     resolventTransform (marchenkoPastur 1) ((1 + I) / 2) = I := by
   refine ((eq_resolventTransform_marchenkoPastur_iff (by simp)).2 ⟨by simp, ?_⟩).symm
@@ -283,8 +302,8 @@ section Real
 
 variable {x : ℝ}
 
-/-- Off the support of `MP_y`, its real resolvent transform `m` satisfies the quadratic equation
-`y * x * (m * m) + (x + y - 1) * m + 1 = 0`. -/
+/-- Off the support of $`\operatorname{MP}_y`, its real resolvent transform $`m` satisfies the
+quadratic equation $`y \cdot x \cdot (m \cdot m) + (x + y - 1) \cdot m + 1 = 0`. -/
 theorem resolventTransform_marchenkoPastur_real_quadratic_eq_zero
     (hx : x ∉ (marchenkoPastur y).support) :
     y * x * (resolventTransform (marchenkoPastur y) x * resolventTransform (marchenkoPastur y) x) +
@@ -296,27 +315,29 @@ theorem resolventTransform_marchenkoPastur_real_quadratic_eq_zero
   rw [Measure.resolventTransform_ofReal] at h
   exact_mod_cast h
 
-/-- Off the support of `MP_y`, the square of `2 y x m(x) + (x + y - 1)` is the discriminant
-`(x + y - 1)² - 4 y x` of the quadratic equation of its real resolvent transform `m`. -/
+/-- Off the support of $`\operatorname{MP}_y`, the square of $`2 y x m(x) + (x + y - 1)` is the
+discriminant $`(x + y - 1)^2 - 4 y x` of the quadratic equation of its real resolvent transform
+$`m`. -/
 private lemma two_mul_mul_resolventTransform_add_sq (hx : x ∉ (marchenkoPastur y).support) :
     (2 * y * x * resolventTransform (marchenkoPastur y) x + (x + y - 1)) ^ 2 =
       (x + y - 1) ^ 2 - 4 * y * x := by
   linear_combination (4 * y * x) * resolventTransform_marchenkoPastur_real_quadratic_eq_zero hx
 
-/-- The discriminant `(x + y - 1)² - 4 y x` of the real Marchenko–Pastur quadratic factors through
-the edges `(1 ± √y)²` of `MP_y`. -/
+/-- The discriminant $`(x + y - 1)^2 - 4 y x` of the real Marchenko–Pastur quadratic factors through
+the edges $`(1 \pm \sqrt{y})^2` of $`\operatorname{MP}_y`. -/
 theorem add_sub_one_sq_sub_four_mul_mul_eq (y : ℝ≥0) (x : ℝ) :
     (x + y - 1) ^ 2 - 4 * y * x = (x - (1 + √(y : ℝ)) ^ 2) * (x - (1 - √(y : ℝ)) ^ 2) := by
   linear_combination (2 * x + 2 - y - √(y : ℝ) ^ 2) * Real.sq_sqrt y.coe_nonneg
 
-/-- The discriminant `(x + y - 1)² - 4 y x` is positive above the upper edge of `MP_y`. -/
+/-- The discriminant $`(x + y - 1)^2 - 4 y x` is positive above the upper edge of
+$`\operatorname{MP}_y`. -/
 private lemma discr_pos (hx : (1 + √(y : ℝ)) ^ 2 < x) : 0 < (x + y - 1) ^ 2 - 4 * y * x := by
   have hr0 := Real.sqrt_nonneg (y : ℝ)
   rw [add_sub_one_sq_sub_four_mul_mul_eq]
   exact mul_pos (by linarith) (by nlinarith)
 
-/-- Far above the upper edge of `MP_y`, at `x ≥ 2 (1 + √y)² + 3 y + 1`, the quantity
-`2 y x m(x) + (x + y - 1)` is positive. -/
+/-- Far above the upper edge of $`\operatorname{MP}_y`, at $`x \ge 2 (1 + \sqrt{y})^2 + 3 y + 1`,
+the quantity $`2 y x m(x) + (x + y - 1)` is positive. -/
 private lemma two_mul_mul_resolventTransform_add_pos_of_far
     (hx : 2 * (1 + √(y : ℝ)) ^ 2 + 3 * y + 1 ≤ x) :
     0 < 2 * y * x * resolventTransform (marchenkoPastur y) x + (x + y - 1) := by
@@ -338,8 +359,9 @@ private lemma two_mul_mul_resolventTransform_add_pos_of_far
   nlinarith [mul_nonneg hy (mul_nonneg_of_nonpos_of_nonpos hxd hm0),
     mul_le_mul_of_nonneg_left hmd hy]
 
-/-- Above the upper edge of `MP_y`, its real resolvent transform `m` lies strictly to the right of
-the midpoint of the two roots of its quadratic equation: `0 < 2 y x m(x) + (x + y - 1)`. -/
+/-- Above the upper edge of $`\operatorname{MP}_y`, its real resolvent transform $`m` lies strictly
+to the right of the midpoint of the two roots of its quadratic equation:
+$`0 < 2 y x m(x) + (x + y - 1)`. -/
 theorem two_mul_mul_resolventTransform_marchenkoPastur_add_pos (hx : (1 + √(y : ℝ)) ^ 2 < x) :
     0 < 2 * y * x * resolventTransform (marchenkoPastur y) x + (x + y - 1) := by
   set φ : ℝ → ℝ := fun x ↦ 2 * y * x * resolventTransform (marchenkoPastur y) x + (x + y - 1)
@@ -363,9 +385,9 @@ theorem two_mul_mul_resolventTransform_marchenkoPastur_add_pos (hx : (1 + √(y 
   rw [h0] at hsq
   linarith [discr_pos (y := y) hx']
 
-/-- Above the upper edge of `MP_y`, its real resolvent transform `m` is the root of
-`y x m² + (x + y - 1) m + 1 = 0` given by `2 y x m + (x + y - 1) = √((x + y - 1)² - 4 y x)`: for
-`y > 0` this is `m(x) = (√((x + y - 1)² - 4 y x) - (x + y - 1)) / (2 y x)`. -/
+/-- Above the upper edge of $`\operatorname{MP}_y`, its real resolvent transform $`m` is the root of
+$`y x m^2 + (x + y - 1) m + 1 = 0` given by $`2 y x m + (x + y - 1) = \sqrt{(x + y - 1)^2 - 4 y x}`:
+for $`y > 0` this is $`m(x) = \frac{\sqrt{(x + y - 1)^2 - 4 y x} - (x + y - 1)}{2 y x}`. -/
 theorem two_mul_mul_resolventTransform_marchenkoPastur_add_eq_sqrt
     (hx : (1 + √(y : ℝ)) ^ 2 < x) :
     2 * y * x * resolventTransform (marchenkoPastur y) x + (x + y - 1) =

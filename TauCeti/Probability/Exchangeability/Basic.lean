@@ -6,24 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Process.PathLaw.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic exchangeability definitions
 
-This file defines the symmetry notions of a process `X : ℕ → Ω → α` in terms of its
-finite-dimensional and path laws (`blockLaw`, `prefixLaw`, `pathLaw`, from
-`TauCeti.Probability.Process.PathLaw.Basic`):
+This file defines the symmetry notions of a process $`X : \mathbb{N} \to \Omega \to \alpha` in terms
+of its finite-dimensional and path laws ({name (full := TauCeti.Probability.blockLaw)}`blockLaw`,
+{name (full := TauCeti.Probability.prefixLaw)}`prefixLaw`,
+{name (full := TauCeti.Probability.pathLaw)}`pathLaw`, from
+{module}`TauCeti.Probability.Process.PathLaw.Basic`):
 
-* `ExchangeableAt μ X n` — the law of the first `n` coordinates is invariant under every
-  permutation of `Fin n`;
-* `Exchangeable μ X` — finite exchangeability at every length;
-* `FullyExchangeable μ X` — the path law is invariant under every permutation of `ℕ`;
-* `Contractable μ X` — finite-dimensional laws are invariant under strictly increasing finite
-  subsequences (spreadability).
+* $`\operatorname{ExchangeableAt}(\mu, X, n)` — the law of the first $`n` coordinates is invariant
+  under every permutation of {forward_lean}`Fin n`;
+* $`\operatorname{Exchangeable}(\mu, X)` — finite exchangeability at every length;
+* $`\operatorname{FullyExchangeable}(\mu, X)` — the path law is invariant under every permutation of
+  $`\mathbb{N}`;
+* $`\operatorname{Contractable}(\mu, X)` — finite-dimensional laws are invariant under strictly
+  increasing finite subsequences (spreadability).
 
 The definitions are intentionally hypothesis-light; measurability hypotheses enter only in lemmas
-that compose `Measure.map`s. They are adapted from the `cameronfreer/exchangeability` sources
-pinned at `e0532e59ceff23edab44dda9ab0655debbc9cc22`, with Tau Ceti API names and hypotheses.
+that compose {name (full := MeasureTheory.Measure.map)}`Measure.map`s. They are adapted from the
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) sources pinned at
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22),
+with Tau Ceti API names and hypotheses.
 -/
 
 public section
@@ -38,7 +46,8 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- Finite exchangeability at `n`: the first `n` coordinates have permutation-invariant law. -/
+/-- Finite exchangeability at {lean}`n`: the first {lean}`n` coordinates have permutation-invariant
+law. -/
 @[expose]
 def ExchangeableAt (μ : Measure Ω) (X : ℕ → Ω → α) (n : ℕ) : Prop :=
   ∀ σ : Equiv.Perm (Fin n),
@@ -49,7 +58,7 @@ def ExchangeableAt (μ : Measure Ω) (X : ℕ → Ω → α) (n : ℕ) : Prop :=
 def Exchangeable (μ : Measure Ω) (X : ℕ → Ω → α) : Prop :=
   ∀ n, ExchangeableAt μ X n
 
-/-- Full exchangeability: the path law is invariant under every permutation of `ℕ`. -/
+/-- Full exchangeability: the path law is invariant under every permutation of $`\mathbb{N}`. -/
 @[expose]
 def FullyExchangeable (μ : Measure Ω) (X : ℕ → Ω → α) : Prop :=
   ∀ π : Equiv.Perm ℕ, μ.map (fun ω i => X (π i) ω) = pathLaw μ X
@@ -69,7 +78,8 @@ theorem ExchangeableAt.permute {μ : Measure Ω} {X : ℕ → Ω → α} {n : �
     blockLaw μ X (fun i : Fin n => (σ i).val) = prefixLaw μ X n :=
   h σ
 
-/-- Under finite exchangeability at `n`, rearranging a path leaves its probability unchanged. -/
+/-- Under finite exchangeability at {lean}`n`, rearranging a path leaves its probability unchanged.
+-/
 theorem ExchangeableAt.prefixLaw_singleton_comp
     {μ : Measure Ω} {X : ℕ → Ω → α} {n : ℕ} (h : ExchangeableAt μ X n)
     (hX : ∀ i : Fin n, AEMeasurable (X i.val) μ) (w : Fin n → α)

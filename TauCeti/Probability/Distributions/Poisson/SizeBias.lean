@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Distributions.Poisson.Basic
 public import TauCeti.MeasureTheory.Measure.Weighted
 
+set_option doc.verso true
+
 /-!
 # Size biasing the Poisson distribution
 
@@ -15,19 +17,23 @@ Weighting a Poisson law by the count gives its successor pushforward multiplied 
 Consequently, at positive rate its normalized size-biased law is the law of one plus the original
 count. At rate zero the total weight vanishes, so the normalized weighted measure is zero.
 
-The statements use the native natural-number carrier and `Measure.weighted`; no separate
-size-biased probability structure is needed. The unnormalized identity also describes integration
-of count-weighted observables, including at rate zero.
+The statements use the native natural-number carrier and
+{name (full := MeasureTheory.Measure.weighted)}`Measure.weighted`; no separate size-biased
+probability structure is needed. The unnormalized identity also describes integration of
+count-weighted observables, including at rate zero.
 
-Pointwise, the identity is the recurrence `(n + 1) Po(r){n + 1} = r Po(r){n}` of the Poisson
-masses. Evaluated on a set `s`, it reads `∫_s n dPo(r) = r Po(r)(s - 1)`; comparing the count with
-a constant on `s` gives `r Po(r)(s - 1) ≤ k Po(r)(s)` when `s` lies below `k` and
-`k Po(r)(s) ≤ r Po(r)(s - 1)` when it lies above. These inequalities fix the signs in the
-increment bound for the solution of the Poisson Stein equation.
+Pointwise, the identity is the recurrence
+$`(n + 1) \operatorname{Po}(r)\{n + 1\} = r \operatorname{Po}(r)\{n\}` of the Poisson masses.
+Evaluated on a set $`s`, it reads
+$`\int_s n \, d\operatorname{Po}(r) = r \operatorname{Po}(r)(s - 1)`; comparing the count with a
+constant on $`s` gives $`r \operatorname{Po}(r)(s - 1) \le k \operatorname{Po}(r)(s)` when $`s` lies
+below $`k` and $`k \operatorname{Po}(r)(s) \le r \operatorname{Po}(r)(s - 1)` when it lies above.
+These inequalities fix the signs in the increment bound for the solution of the Poisson Stein
+equation.
 
 ## References
 
-* R. Arratia, L. Goldstein, and F. Kochman, *Size bias for one and all*, Probability Surveys 16
+* R. Arratia, L. Goldstein, and F. Kochman, _Size bias for one and all_, Probability Surveys 16
   (2019), 1–61, §2, equations (5)–(6).
 -/
 
@@ -41,7 +47,7 @@ open scoped ENNReal NNReal Nat
 namespace TauCeti.Probability
 
 /-- The recurrence of the Poisson masses, the pointwise form of the size-bias identity:
-`(n + 1) Po(r){n + 1} = r Po(r){n}`. -/
+$`(n + 1) \operatorname{Po}(r)\{n + 1\} = r \operatorname{Po}(r)\{n\}`. -/
 theorem add_one_mul_poissonMeasure_real_singleton_add_one (r : ℝ≥0) (n : ℕ) :
     ((n : ℝ) + 1) * (poissonMeasure r).real {n + 1} = r * (poissonMeasure r).real {n} := by
   rw [poissonMeasure_real_singleton, poissonMeasure_real_singleton, Nat.factorial_succ,
@@ -75,7 +81,7 @@ theorem withDensity_natCast_poissonMeasure (r : ℝ≥0) :
       using congrArg ENNReal.ofReal hmass
 
 /-- The count weight of a set under a Poisson law is the rate times the mass of its preimage under
-`Nat.succ`: `∑_{n ∈ s} n Po(r){n} = r Po(r)(s - 1)`. -/
+{name}`Nat.succ`: $`\sum_{n \in s} n \operatorname{Po}(r)\{n\} = r \operatorname{Po}(r)(s - 1)`. -/
 theorem setLIntegral_natCast_poissonMeasure (r : ℝ≥0) (s : Set ℕ) :
     ∫⁻ n in s, (n : ℝ≥0∞) ∂poissonMeasure r = r * poissonMeasure r (Nat.succ ⁻¹' s) := by
   rw [← withDensity_apply _ .of_discrete, withDensity_natCast_poissonMeasure,
@@ -87,23 +93,24 @@ theorem lintegral_natCast_poissonMeasure (r : ℝ≥0) :
     ∫⁻ n : ℕ, (n : ℝ≥0∞) ∂poissonMeasure r = r := by
   simpa using setLIntegral_natCast_poissonMeasure r univ
 
-/-- On a set of counts at most `k`, the size-bias identity gives
-`r Po(r)(s - 1) ≤ k Po(r)(s)`. -/
+/-- On a set of counts at most {lean}`k`, the size-bias identity gives
+$`r \operatorname{Po}(r)(s - 1) \le k \operatorname{Po}(r)(s)`. -/
 theorem coe_mul_poissonMeasure_preimage_succ_le (r : ℝ≥0) {s : Set ℕ} {k : ℕ}
     (hs : ∀ n ∈ s, n ≤ k) :
     (r : ℝ≥0∞) * poissonMeasure r (Nat.succ ⁻¹' s) ≤ k * poissonMeasure r s := by
   rw [← setLIntegral_natCast_poissonMeasure, ← setLIntegral_const]
   exact setLIntegral_mono measurable_const fun n hn ↦ by exact_mod_cast hs n hn
 
-/-- On a set of counts at least `k`, the size-bias identity gives
-`k Po(r)(s) ≤ r Po(r)(s - 1)`. -/
+/-- On a set of counts at least {lean}`k`, the size-bias identity gives
+$`k \operatorname{Po}(r)(s) \le r \operatorname{Po}(r)(s - 1)`. -/
 theorem natCast_mul_poissonMeasure_le_coe_mul_preimage_succ (r : ℝ≥0) {s : Set ℕ} {k : ℕ}
     (hs : ∀ n ∈ s, k ≤ n) :
     (k : ℝ≥0∞) * poissonMeasure r s ≤ r * poissonMeasure r (Nat.succ ⁻¹' s) := by
   rw [← setLIntegral_natCast_poissonMeasure, ← setLIntegral_const]
   exact setLIntegral_mono .of_discrete fun n hn ↦ by exact_mod_cast hs n hn
 
-/-- The size-bias inequality on `{1, …, k}`: `r Po(r)({0, …, k - 1}) ≤ k Po(r)({1, …, k})`. -/
+/-- The size-bias inequality on $`\{1, \ldots, k\}`:
+$`r \operatorname{Po}(r)(\{0, \ldots, k - 1\}) \le k \operatorname{Po}(r)(\{1, \ldots, k\})`. -/
 theorem coe_mul_poissonMeasure_real_Iio_le (r : ℝ≥0) (k : ℕ) :
     (r : ℝ) * Po(r).real (Iio k) ≤ k * Po(r).real (Ioc 0 k) := by
   have h := coe_mul_poissonMeasure_preimage_succ_le r (s := Ioc 0 k) fun n hn ↦ hn.2
@@ -111,7 +118,8 @@ theorem coe_mul_poissonMeasure_real_Iio_le (r : ℝ≥0) (k : ℕ) :
     ext n; simp only [mem_preimage, mem_Ioc, mem_Iio]; omega] at h
   simpa [ENNReal.toReal_mul, measureReal_def] using ENNReal.toReal_mono (by finiteness) h
 
-/-- The size-bias inequality on `{k + 1, k + 2, …}`: `k Po(r)({k + 1, …}) ≤ r Po(r)({k, …})`. -/
+/-- The size-bias inequality on $`\{k + 1, k + 2, \ldots\}`:
+$`k \operatorname{Po}(r)(\{k + 1, \ldots\}) \le r \operatorname{Po}(r)(\{k, \ldots\})`. -/
 theorem natCast_mul_poissonMeasure_real_Ioi_le (r : ℝ≥0) (k : ℕ) :
     (k : ℝ) * Po(r).real (Ioi k) ≤ r * Po(r).real (Ici k) := by
   have h := natCast_mul_poissonMeasure_le_coe_mul_preimage_succ r (s := Ioi k) (k := k)

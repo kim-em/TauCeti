@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.Gamma.Support
 public import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
 
+set_option doc.verso true
+
 /-!
 # Support and singularity of the Dirichlet distribution
 
@@ -31,7 +33,7 @@ continuous on the simplex is integrable against it.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 

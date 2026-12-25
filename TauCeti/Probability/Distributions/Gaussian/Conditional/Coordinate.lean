@@ -10,19 +10,23 @@ public import TauCeti.Probability.Distributions.Gaussian.Coordinate
 
 import Mathlib.Probability.HasCondDistrib
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditioning a Gaussian law on coordinate space
 
-For a Gaussian vector `x ~ N(μ, S)` on `ι ⊕ ι' → ℝ`, this file reads Tau Ceti's conditioning
-of `multivariateGaussian` on `EuclideanSpace ℝ (ι ⊕ ι')` in coordinates: the conditional law of
-the `ι`-block given the `ι'`-block is `TauCeti.Probability.gaussianLaw` with the regression mean
-`EuclideanSpace.gaussianCondMean` and the Schur complement `Matrix.gaussianCondCov`.
+For a Gaussian vector $`x \sim N(\mu, S)` on $`\iota \oplus \iota' \to \mathbb{R}`, this file reads
+Tau Ceti's conditioning of {name}`ProbabilityTheory.multivariateGaussian` on
+{forward_lean}`EuclideanSpace ℝ (ι ⊕ ι')` in coordinates: the conditional law of the $`\iota`-block
+given the $`\iota'`-block is {name}`TauCeti.Probability.gaussianLaw` with the regression mean
+{name}`EuclideanSpace.gaussianCondMean` and the Schur complement {name}`Matrix.gaussianCondCov`.
 
 ## Main results
 
-* `TauCeti.Probability.condDistrib_gaussianLaw` — the conditional law of a block of a Gaussian
-  vector on `ι ⊕ ι' → ℝ` given the complementary block.
+* {forward}`TauCeti.Probability.condDistrib_gaussianLaw` — the conditional law of a block of a
+  Gaussian vector on $`\iota \oplus \iota' \to \mathbb{R}` given the complementary block.
 -/
 
 public section
@@ -35,10 +39,11 @@ namespace TauCeti.Probability
 
 variable {ι ι' : Type*} [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
 
-/-- **Conditioning a Gaussian vector on a block.** For `x ~ N(μ, S)` on the split index set
-`ι ⊕ ι'` with `S` positive semidefinite, the conditional law of the `ι`-block given the
-`ι'`-block `y` is Gaussian with the regression mean `EuclideanSpace.gaussianCondMean` and the
-Schur complement `Matrix.gaussianCondCov`, almost everywhere for the law of the `ι'`-block. -/
+/-- *Conditioning a Gaussian vector on a block.* For $`x \sim N(\mu, S)` on the split index set
+$`\iota \oplus \iota'` with {lean}`S` positive semidefinite, the conditional law of the
+{lean}`ι`-block given the {lean}`ι'`-block $`y` is Gaussian with the regression mean
+{name}`EuclideanSpace.gaussianCondMean` and the Schur complement {name}`Matrix.gaussianCondCov`,
+almost everywhere for the law of the {lean}`ι'`-block. -/
 theorem condDistrib_gaussianLaw (μ : ι ⊕ ι' → ℝ) {S : Matrix (ι ⊕ ι') (ι ⊕ ι') ℝ}
     (hS : S.PosSemidef) :
     ∀ᵐ y ∂(gaussianLaw μ S).map (fun x ↦ x ∘ Sum.inr),

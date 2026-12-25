@@ -9,36 +9,41 @@ public import TauCeti.Probability.Exchangeability.L2.BlockAverages
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.Probability.Exchangeability.Map
 import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # L¹ convergence of Cesàro averages of a contractable process
 
-For a measurable real-valued observable `f` of a contractable process `X` with
-`f ∘ X 0` square-integrable — in particular for any bounded `f` — the block averages
+For a measurable real-valued observable $`f` of a contractable process $`X` with
+$`f \circ X 0` square-integrable — in particular for any bounded $`f` — the block averages
 
-```text
+```
 (m + 1)⁻¹ ∑_{i ≤ m} f(X_{k m i})
 ```
 
-converge in `L¹` to the same measurable limit, for **every** selection `k` that is injective for
-all sufficiently large lengths. The selection may *move* with the length: fixed-start windows
-`k m i = r + i` are one instance, and disjoint windows `k m i = c * (m + 1) + i` — which fixed
-starts cannot express — are another.
+converge in $`L^1` to the same measurable limit, for *every* selection $`k` that is injective for
+all sufficiently large lengths. The selection may _move_ with the length: fixed-start windows
+$`k(m, i) = r + i` are one instance, and disjoint windows $`k(m, i) = c \cdot (m + 1) + i` — which
+fixed starts cannot express — are another.
 
 The proof first applies the two-window identity
-`Contractable.integral_sq_blockAverage_sub_of_disjoint` to compare two prefix averages through a
-third block disjoint from both. This makes the prefixes Cauchy in Mathlib's complete `L²` space.
-The same disjoint-block comparison shows that every such selection converges to
-the prefix limit: its bound depends on the block *lengths* and not on their positions, so a
-comparison block beyond the selection's range is available at every length. Finally,
-`eLpNorm_le_eLpNorm_mul_rpow_measure_univ` turns the `L²` convergence into `L¹`
-convergence, at the cost of the fixed factor `μ univ ^ (1 - 1/2)`.
+{name (full := TauCeti.Probability.Contractable.integral_sq_blockAverage_sub_of_disjoint)}`Contractable.integral_sq_blockAverage_sub_of_disjoint`
+to compare two prefix averages through a third block disjoint from both. This makes the prefixes
+Cauchy in Mathlib's complete $`L^2` space. The same disjoint-block comparison shows that every such
+selection converges to the prefix limit: its bound depends on the block _lengths_ and not on their
+positions, so a comparison block beyond the selection's range is available at every length. Finally,
+{name (full := MeasureTheory.eLpNorm_le_eLpNorm_mul_rpow_measure_univ)}`eLpNorm_le_eLpNorm_mul_rpow_measure_univ`
+turns the $`L^2` convergence into $`L^1` convergence, at the cost of the fixed factor
+$`\mu(\operatorname{univ})^{1 - 1/2}`.
 
-The mathematical argument follows the elementary `L²` route around Theorem 1.1 in Kallenberg,
-*Probabilistic Symmetries and Invariance Principles* (2005). The theorem statement is adapted
-from `weighted_sums_converge_L1` in `cameronfreer/exchangeability` at commit
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`; the proof is rewritten around Tau Ceti's
-closed-form block-average covariance API.
+The mathematical argument follows the elementary $`L^2` route around Theorem 1.1 in Kallenberg,
+_Probabilistic Symmetries and Invariance Principles_ (2005). The theorem statement is adapted from
+{forward (full := TauCeti.Probability.weighted_sums_converge_L1)}`weighted_sums_converge_L1` in
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) at commit
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/tree/e0532e59ceff23edab44dda9ab0655debbc9cc22);
+the proof is rewritten around Tau Ceti's closed-form block-average covariance API.
 -/
 
 public section
@@ -54,7 +59,7 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- The square of the distance between two `L²` representatives is the integral of the square
+/-- The square of the distance between two $`L^2` representatives is the integral of the square
 of their pointwise difference. -/
 private theorem dist_toLp_sq_eq_integral_sq {μ : Measure Ω} {g h : Ω → ℝ}
     (hg : MemLp g 2 μ) (hh : MemLp h 2 μ) :
@@ -66,7 +71,7 @@ private theorem dist_toLp_sq_eq_integral_sq {μ : Measure Ω} {g h : Ω → ℝ}
   rw [hsub]
   simp [Pi.sub_apply, hgω, hhω, pow_two]
 
-/-- Bound the `L²` distance from a block average to a longer disjoint block average. -/
+/-- Bound the $`L^2` distance from a block average to a longer disjoint block average. -/
 private theorem dist_blockAverage_toLp_le_of_disjoint {μ : Measure Ω}
     [IsFiniteMeasure μ] {Y : ℕ → Ω → ℝ} (hY : Contractable μ Y)
     (hY_L2 : ∀ i, MemLp (Y i) 2 μ)
@@ -105,7 +110,7 @@ private theorem dist_blockAverage_toLp_le_of_disjoint {μ : Measure Ω}
       _ = 2 * (Var[Y 0; μ] - cov[Y 0, Y 1; μ]) / n := by ring
   simpa only [B] using Real.le_sqrt_of_sq_le hsq
 
-/-- Compare two block averages in `L²` through a longer block disjoint from both. -/
+/-- Compare two block averages in $`L^2` through a longer block disjoint from both. -/
 private theorem dist_blockAverages_toLp_le_via_disjoint {μ : Measure Ω}
     [IsFiniteMeasure μ] {Y : ℕ → Ω → ℝ} (hY : Contractable μ Y)
     (hY_L2 : ∀ i, MemLp (Y i) 2 μ)
@@ -140,7 +145,7 @@ private theorem dist_blockAverages_toLp_le_via_disjoint {μ : Measure Ω}
         ((memLp_blockAverage k₀ fun i ↦ hY_L2 (k₀ i)).toLp (blockAverage Y k₀))]
       exact add_le_add hk_bound hk'_bound
 
-/-- For a contractable `L²` sequence the lag-one covariance never exceeds the variance. -/
+/-- For a contractable $`L^2` sequence the lag-one covariance never exceeds the variance. -/
 private theorem zero_le_variance_sub_covariance_of_contractable {μ : Measure Ω} [IsFiniteMeasure μ]
     {Y : ℕ → Ω → ℝ} (hY : Contractable μ Y) (hY_L2 : ∀ i, MemLp (Y i) 2 μ) :
     0 ≤ Var[Y 0; μ] - cov[Y 0, Y 1; μ] := by
@@ -155,7 +160,7 @@ private theorem zero_le_variance_sub_covariance_of_contractable {μ : Measure Ω
   norm_num at hnonneg
   linarith
 
-/-- The prefix block averages of a contractable `L²` sequence are Cauchy in `L²`. -/
+/-- The prefix block averages of a contractable $`L^2` sequence are Cauchy in $`L^2`. -/
 private theorem cauchySeq_blockAverage_prefix_toLp {μ : Measure Ω} [IsFiniteMeasure μ]
     {Y : ℕ → Ω → ℝ} (hY : Contractable μ Y) (hY_L2 : ∀ i, MemLp (Y i) 2 μ) :
     CauchySeq fun m : ℕ ↦
@@ -197,14 +202,14 @@ private theorem cauchySeq_blockAverage_prefix_toLp {μ : Measure Ω} [IsFiniteMe
   simp only [Nat.cast_succ] at hdist
   linarith
 
-/-- **Compare a moving injective selection with the prefix in `L²`.** The selection `k n` may move
-with the length `n + 1`; injectivity is needed only for all sufficiently large lengths, since
-the conclusion is a limit.
+/-- *Compare a moving injective selection with the prefix in $`L^2`.* The selection {lean}`k` at
+length index $`n` may move with the length $`n + 1`; injectivity is needed only for all sufficiently
+large lengths, since the conclusion is a limit.
 
-This is where the length-only bound of `dist_blockAverages_toLp_le_via_disjoint` earns its keep:
-that bound is `√(2(v−c)/n) + √(2(v−c)/m)`, depending on the two block *lengths* and not on where
-the blocks sit. A comparison block placed beyond both — past `sup (k m)` as well as past the
-prefix — is therefore available at every length, whatever the selection does. -/
+This is where the length-only bound of {name}`dist_blockAverages_toLp_le_via_disjoint` earns its
+keep: that bound is $`\sqrt{2(v-c)/n} + \sqrt{2(v-c)/m}`, depending on the two block _lengths_ and
+not on where the blocks sit. A comparison block placed beyond both — past $`\sup(k(m))` as well as
+past the prefix — is therefore available at every length, whatever the selection does. -/
 private theorem tendsto_dist_blockAverage_moving_prefix_toLp {μ : Measure Ω}
     [IsFiniteMeasure μ] {Y : ℕ → Ω → ℝ} (hY : Contractable μ Y)
     (hY_L2 : ∀ i, MemLp (Y i) 2 μ) {k : ∀ n : ℕ, Fin (n + 1) → ℕ}
@@ -256,24 +261,24 @@ private theorem tendsto_dist_blockAverage_moving_prefix_toLp {μ : Measure Ω}
   simp only [Nat.cast_succ] at hdist
   linarith
 
-/-- A measurable observable of a contractable process whose composite with a *single* coordinate is
-square-integrable has moving injective block averages converging in `L¹` to one common measurable
+/-- A measurable observable of a contractable process whose composite with a _single_ coordinate is
+square-integrable has moving injective block averages converging in $`L^1` to one common measurable
 limit.
 
-The selection `k m` may **move** with the length `m + 1`, and need only be injective
-*eventually* — finitely many degenerate initial selections cannot affect a limit. This costs
-nothing because the underlying `L²` comparison is bounded in terms of the block lengths and not
-their positions. Fixed starts are the instance `fixedStart r`, with
-`fixedStart_eventually_injective`.
-Disjoint windows are the instance `k m j = c * (m + 1) + j`, which fixed starts cannot give:
+The selection $`k(m)` may *move* with the length $`m + 1`, and need only be injective
+_eventually_ — finitely many degenerate initial selections cannot affect a limit. This costs
+nothing because the underlying $`L^2` comparison is bounded in terms of the block lengths and not
+their positions. Fixed starts are the instance {forward_lean}`fixedStart r`, with
+{name}`fixedStart_eventually_injective`.
+Disjoint windows are the instance $`k(m, j) = c \cdot (m + 1) + j`, which fixed starts cannot give:
 windows from distinct fixed starts overlap once the common length exceeds the gap between them.
 
-The limit `a` does not depend on the selection: it is the prefix limit, so every moving selection
-converges to the *same* function. The successor in the length avoids assigning any special meaning
+The limit $`a` does not depend on the selection: it is the prefix limit, so every moving selection
+converges to the _same_ function. The successor in the length avoids assigning any special meaning
 to an empty average.
 
 Contractability makes the mapped coordinates identically distributed, so square-integrability at
-coordinate `0` carries to all of them. -/
+coordinate $`0` carries to all of them. -/
 theorem weighted_sums_converge_L1_of_memLp {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_ae : ∀ i, AEMeasurable (X i) μ)
     {f : α → ℝ} (hf : Measurable f) (hf_L2 : MemLp (fun ω ↦ f (X 0 ω)) 2 μ) :
@@ -319,8 +324,8 @@ theorem weighted_sums_converge_L1_of_memLp {μ : Measure Ω} [IsFiniteMeasure μ
   simpa only [Pi.sub_apply, Real.norm_eq_abs] using
     TauCeti.MeasureTheory.tendsto_integral_norm_of_tendsto_eLpNorm one_le_two hL2
 
-/-- **Bounded-observable form.** A uniform bound on `f` gives square-integrability of the composite
-on a finite measure space, so this is the direct entry point for bounded observables. -/
+/-- *Bounded-observable form.* A uniform bound on {lean}`f` gives square-integrability of the
+composite on a finite measure space, so this is the direct entry point for bounded observables. -/
 theorem weighted_sums_converge_L1 {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_ae : ∀ i, AEMeasurable (X i) μ)
     {f : α → ℝ} (hf : Measurable f) (hf_bdd : ∃ C, ∀ x, ‖f x‖ ≤ C) :

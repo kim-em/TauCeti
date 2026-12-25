@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.Density
 
+set_option doc.verso true
+
 /-!
 # Gaussian null sets under affine changes of variables
 

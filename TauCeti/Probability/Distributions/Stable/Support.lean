@@ -12,53 +12,56 @@ import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.Probability.Distributions.Stable.Approximation.Centering
 import TauCeti.Probability.Distributions.Stable.Compensation
 import TauCeti.Probability.Distributions.Stable.SmallJump.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support and density positivity of stable laws
 
 A zero-scale stable law is a Dirac mass at its location, so its support is the corresponding
-singleton. A positive-scale stable law has
-topological support all of `ℝ`, except in the fully skewed
-cases of shape below one. Those are supported on a half-line ending at the `S₁` location
-`d = stableS1Location α β s m`: on `[d, ∞)` at skewness `1`, and on `(-∞, d]` at skewness `-1`.
-In particular, fully skewed laws of shape at least one have full support, even though all of
-their jumps have the same sign.
+singleton. A positive-scale stable law has topological support all of $`\mathbb{R}`, except in the
+fully skewed cases of shape below one. Those are supported on a half-line ending at the $`S_1`
+location {forward_lean (ns := TauCeti.Probability)}`d = stableS1Location α β s m`: on $`[d, \infty)`
+at skewness $`1`, and on $`(-\infty, d]` at skewness $`-1`. In particular, fully skewed laws of
+shape at least one have full support, even though all of their jumps have the same sign.
 
 For strict interior skewness, the large-jump compound-Poisson factor already has full support,
 and convolution with the small-jump probability factor preserves this property.
 
-At full skewness, the compound-Poisson approximations are supported on half-lines starting at
-their negated sine compensators. Below shape one these compensators converge to the
-negated `S₁` location, and weak convergence confines the limit law to `[d, ∞)`. Conversely, the
-small-jump factors of the large-jump/small-jump decomposition concentrate at zero as their cutoff
-shrinks. So they have support points near zero, while the large-jump half-lines eventually
-contain any fixed neighbourhood of a point above `d`. At shape at least one, the compensators
-diverge and these half-lines eventually contain any fixed neighbourhood of any point.
+At full skewness, the compound-Poisson approximations are supported on half-lines starting at their
+negated sine compensators. Below shape one these compensators converge to the negated $`S_1`
+location, and weak convergence confines the limit law to $`[d, \infty)`. Conversely, the small-jump
+factors of the large-jump/small-jump decomposition concentrate at zero as their cutoff shrinks. So
+they have support points near zero, while the large-jump half-lines eventually contain any fixed
+neighbourhood of a point above $`d`. At shape at least one, the compensators diverge and these
+half-lines eventually contain any fixed neighbourhood of any point.
 
 The continuous density is strictly positive exactly on the interior of the support. To see this,
 split the law into two identically distributed stable factors with half the scale power and half
-the `S₁` location. Their supports are intervals, so the convolution positivity theorem applies
+the $`S_1` location. Their supports are intervals, so the convolution positivity theorem applies
 even before either density is known to be positive in the interior of its support.
 
 ## Main results
 
-* `TauCeti.Probability.support_stableMeasure_zero_scale` describes the atomic boundary.
-* `TauCeti.Probability.support_stableMeasure_of_abs_lt_one` and
-  `TauCeti.Probability.support_stableMeasure_of_one_le` give full topological support.
-* `TauCeti.Probability.support_stableMeasure_one_of_lt_one` and
-  `TauCeti.Probability.support_stableMeasure_neg_one_of_lt_one` give the half-line supports.
-* `TauCeti.Probability.support_stableMeasure_eq_univ_iff` characterizes full support.
-* `TauCeti.Probability.stablePDFReal_pos_of_abs_lt_one`,
-  `TauCeti.Probability.stablePDFReal_pos_of_one_le`,
-  `TauCeti.Probability.stablePDFReal_one_pos_iff_of_lt_one`, and
-  `TauCeti.Probability.stablePDFReal_neg_one_pos_iff_of_lt_one` give strict density positivity
-  on the support interior.
+* {forward}`TauCeti.Probability.support_stableMeasure_zero_scale` describes the atomic boundary.
+* {forward}`TauCeti.Probability.support_stableMeasure_of_abs_lt_one` and
+  {forward}`TauCeti.Probability.support_stableMeasure_of_one_le` give full topological support.
+* {forward}`TauCeti.Probability.support_stableMeasure_one_of_lt_one` and
+  {forward}`TauCeti.Probability.support_stableMeasure_neg_one_of_lt_one` give the half-line
+  supports.
+* {forward}`TauCeti.Probability.support_stableMeasure_eq_univ_iff` characterizes full support.
+* {forward}`TauCeti.Probability.stablePDFReal_pos_of_abs_lt_one`,
+  {forward}`TauCeti.Probability.stablePDFReal_pos_of_one_le`,
+  {forward}`TauCeti.Probability.stablePDFReal_one_pos_iff_of_lt_one`, and
+  {forward}`TauCeti.Probability.stablePDFReal_neg_one_pos_iff_of_lt_one` give strict density
+  positivity on the support interior.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1 and section 3.2.
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge University Press,
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge University Press,
   1999, section 24.
 -/
 
@@ -83,7 +86,7 @@ theorem support_stableMeasure_zero_scale (hα : α ∈ Ioc 0 2) (hβ : |β| ≤ 
 /-! ### Reduction to the standardized law -/
 
 /-- Every stable measure is the affine image of the scale-one, location-zero measure of the same
-shape and skewness, including at zero scale, for the Gaussian shape `α = 2` and for invalid
+shape and skewness, including at zero scale, for the Gaussian shape $`\alpha = 2` and for invalid
 parameters. Its support is therefore the affine image of the standardized support. -/
 private theorem support_stableMeasure_eq_image (m : ℝ) :
     (stableMeasure α β s m).support =
@@ -161,7 +164,7 @@ private theorem mem_support_standardStableMeasure_of_eventually (hα : α ∈ Io
   rwa [hρ n, add_sub_cancel] at hmem
 
 /-- Below shape one at full positive skewness, the standardized law gives no mass to the left
-of its `S₁` location: the compound-Poisson approximations live to the right of their
+of its $`S_1` location: the compound-Poisson approximations live to the right of their
 compensators, which converge to that location. -/
 private theorem support_standardStableMeasure_one_subset (hα : α ∈ Ioo 0 1) :
     (stableMeasure α 1 1 0).support ⊆ Ici (stableS1Location α 1 1 0) := by
@@ -204,7 +207,7 @@ private theorem support_standardStableMeasure_one_subset (hα : α ∈ Ioo 0 1) 
     ⟨Iio y, Iio_mem_nhds (by linarith [hy]), hnull⟩) hx
 
 /-- Below shape one at full positive skewness, the standardized support is the half-line to
-the right of the `S₁` location. -/
+the right of the $`S_1` location. -/
 private theorem support_standardStableMeasure_one_of_lt_one (hα : α ∈ Ioo 0 1) :
     (stableMeasure α 1 1 0).support = Ici (stableS1Location α 1 1 0) := by
   have hα2 : α ∈ Ioo 0 2 := ⟨hα.1, hα.2.trans one_lt_two⟩
@@ -258,8 +261,8 @@ theorem support_stableMeasure_of_one_le (hα : α ∈ Icc 1 2) (hβ : |β| ≤ 1
   · exact support_stableMeasure_eq_univ_of_standard hα' hβ.le hs m fun htwo ↦
       support_standardStableMeasure_of_one_le ⟨hα.1, lt_of_le_of_ne hα.2 htwo⟩ hβ
 
-/-- Below shape one, a positive-scale stable law of skewness `1` has topological support the
-half-line `[d, ∞)` starting at its `S₁` location `d`. -/
+/-- Below shape one, a positive-scale stable law of skewness $`1` has topological support the
+half-line $`[d, \infty)` starting at its $`S_1` location $`d`. -/
 @[simp]
 theorem support_stableMeasure_one_of_lt_one (hα : α ∈ Ioo 0 1) (hs : 0 < s) (m : ℝ) :
     (stableMeasure α 1 s m).support = Ici (stableS1Location α 1 s m) := by
@@ -270,8 +273,8 @@ theorem support_stableMeasure_one_of_lt_one (hα : α ∈ Ioo 0 1) (hs : 0 < s) 
   push_cast
   ring
 
-/-- Below shape one, a positive-scale stable law of skewness `-1` has topological support the
-half-line `(-∞, d]` ending at its `S₁` location `d`. -/
+/-- Below shape one, a positive-scale stable law of skewness $`-1` has topological support the
+half-line $`(-\infty, d]` ending at its $`S_1` location $`d`. -/
 @[simp]
 theorem support_stableMeasure_neg_one_of_lt_one (hα : α ∈ Ioo 0 1) (hs : 0 < s) (m : ℝ) :
     (stableMeasure α (-1) s m).support = Iic (stableS1Location α (-1) s m) := by
@@ -307,7 +310,7 @@ theorem support_stableMeasure_eq_univ_iff (hα : α ∈ Ioc 0 2) (hβ : |β| ≤
 /-! ### Density positivity -/
 
 /-- Every positive-scale stable density is the self-convolution of the density of a stable law
-with half the scale power and half the `S₁` location. -/
+with half the scale power and half the $`S_1` location. -/
 private theorem exists_stableDensity_convolution_self (hα : α ∈ Ioc 0 2) (hβ : |β| ≤ 1)
     (hs : 0 < s) (m : ℝ) :
     ∃ (r : ℝ≥0) (c : ℝ), 0 < r ∧ stableS1Location α β r c = stableS1Location α β s m / 2 ∧
@@ -368,8 +371,8 @@ theorem stablePDFReal_pos_of_one_le (hα : α ∈ Icc 1 2) (hβ : |β| ≤ 1)
   stablePDFReal_pos_of_support_eq_univ ⟨by linarith [hα.1], hα.2⟩ hβ hs m x fun _ c hr ↦
     support_stableMeasure_of_one_le hα hβ hr c
 
-/-- Below shape one, the continuous density of a positive-scale stable law of skewness `1` is
-strictly positive exactly to the right of its `S₁` location. -/
+/-- Below shape one, the continuous density of a positive-scale stable law of skewness $`1` is
+strictly positive exactly to the right of its $`S_1` location. -/
 @[simp]
 theorem stablePDFReal_one_pos_iff_of_lt_one (hα : α ∈ Ioo 0 1) (hs : 0 < s) (m x : ℝ) :
     0 < stablePDFReal α 1 s m x ↔ stableS1Location α 1 s m < x := by
@@ -390,8 +393,8 @@ theorem stablePDFReal_one_pos_iff_of_lt_one (hα : α ∈ Ioo 0 1) (hs : 0 < s) 
     rw [mem_Ioi] at hz
     exact ⟨d / 2, self_mem_Ici, z - d / 2, by rw [mem_Ici]; linarith, by ring⟩
 
-/-- Below shape one, the continuous density of a positive-scale stable law of skewness `-1` is
-strictly positive exactly to the left of its `S₁` location. -/
+/-- Below shape one, the continuous density of a positive-scale stable law of skewness $`-1` is
+strictly positive exactly to the left of its $`S_1` location. -/
 @[simp]
 theorem stablePDFReal_neg_one_pos_iff_of_lt_one (hα : α ∈ Ioo 0 1) (hs : 0 < s) (m x : ℝ) :
     0 < stablePDFReal α (-1) s m x ↔ x < stableS1Location α (-1) s m := by

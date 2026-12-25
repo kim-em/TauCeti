@@ -7,43 +7,53 @@ module
 
 public import TauCeti.Probability.Distributions.Affine
 public import TauCeti.Probability.Distributions.Beta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wigner semicircle distribution
 
-The unit-radius semicircle distribution is the image of the beta distribution with shape
-parameters `(3 / 2, 3 / 2)` under the affine map `x ↦ -1 + 2 * x`. This file develops the
+The unit-radius semicircle distribution is the image of the beta distribution with shape parameters
+$`(3 / 2, 3 / 2)` under the affine map $`x \mapsto -1 + 2 \cdot x`. This file develops the
 measure-level construction and its elementary consequences: normalization, exact topological
-support, the almost-sure carrier `(-1, 1)`, natural moments as a binomial expansion of beta
+support, the almost-sure carrier $`(-1, 1)`, natural moments as a binomial expansion of beta
 moments, mean, variance, and exponential-integrability domain.
 
-This is the semicircle law of radius one: it is supported on `[-1, 1]` and has variance `1 / 4`.
+This is the semicircle law of radius one: it is supported on $`[-1, 1]` and has variance $`1 / 4`.
 Semicircle laws with other centres and variances, including the radius-two, variance-one law
-`semicircleReal 0 1`, are built from it in
-`TauCeti.Probability.Distributions.Semicircle.LocationScale`.
+$`\operatorname{semicircleReal}(0, 1)`, are built from it in
+{module -checked}`TauCeti.Probability.Distributions.Semicircle.LocationScale`.
 
 ## Main definitions
 
-* `semicircleMeasure`: the unit-radius semicircle law, the image of the beta `(3 / 2, 3 / 2)` law
-  under `x ↦ -1 + 2 * x` (`semicircleMeasure_eq_map_betaMeasure`).
+* {forward (full := TauCeti.Probability.semicircleMeasure)}`semicircleMeasure`: the unit-radius
+  semicircle law, the image of the beta $`(3 / 2, 3 / 2)` law under $`x \mapsto -1 + 2 \cdot x`
+  ({forward (full := TauCeti.Probability.semicircleMeasure_eq_map_betaMeasure)}`semicircleMeasure_eq_map_betaMeasure`).
 
 ## Main results
 
-* `isProbabilityMeasure_semicircleMeasure`: the semicircle law is a probability measure.
-* `ae_mem_Ioo_semicircleMeasure`: it is carried by the open interval `(-1, 1)`.
-* `support_semicircleMeasure`: its topological support is `[-1, 1]`.
-* `integral_pow_semicircleMeasure`: its `n`-th moment, as the binomial expansion of the moments
-  of the beta `(3 / 2, 3 / 2)` law.
-* `integral_id_semicircleMeasure`, `variance_id_semicircleMeasure`: its mean is `0` and its
-  variance is `1 / 4`.
-* `integrableExpSet_id_semicircleMeasure`: every exponential moment is finite.
-* `integrable_pow_semicircleMeasure`: every natural power is integrable.
-* the results in `ProbabilityTheory.HasLaw` transfer the carrier, natural moments, mean, variance,
-  and exponential integrability to random variables with the unit-radius semicircle law.
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_semicircleMeasure)}`isProbabilityMeasure_semicircleMeasure`:
+  the semicircle law is a probability measure.
+* {forward_lean (ns := TauCeti.Probability)}`ae_mem_Ioo_semicircleMeasure`: it is carried by the
+  open interval $`(-1, 1)`.
+* {forward (full := TauCeti.Probability.support_semicircleMeasure)}`support_semicircleMeasure`: its
+  topological support is $`[-1, 1]`.
+* {forward_lean (ns := TauCeti.Probability)}`integral_pow_semicircleMeasure`: its $`n`-th moment, as
+  the binomial expansion of the moments of the beta $`(3 / 2, 3 / 2)` law.
+* {forward (full := TauCeti.Probability.integral_id_semicircleMeasure)}`integral_id_semicircleMeasure`,
+  {forward (full := TauCeti.Probability.variance_id_semicircleMeasure)}`variance_id_semicircleMeasure`:
+  its mean is $`0` and its variance is $`1 / 4`.
+* {forward (full := TauCeti.Probability.integrableExpSet_id_semicircleMeasure)}`integrableExpSet_id_semicircleMeasure`:
+  every exponential moment is finite.
+* {forward_lean (ns := TauCeti.Probability)}`integrable_pow_semicircleMeasure`: every natural power
+  is integrable.
+* the results in {name}`ProbabilityTheory.HasLaw` transfer the carrier, natural moments, mean,
+  variance, and exponential integrability to random variables with the unit-radius semicircle law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley, 1995, Chapter 25.
 -/
 
@@ -59,7 +69,7 @@ namespace TauCeti.Probability
 def semicircleMeasure : Measure ℝ :=
   (betaMeasure (3 / 2) (3 / 2)).map fun x ↦ -1 + 2 * x
 
-/-- The semicircle law is the affine image of the beta `(3 / 2, 3 / 2)` law. -/
+/-- The semicircle law is the affine image of the beta $`(3 / 2, 3 / 2)` law. -/
 theorem semicircleMeasure_eq_map_betaMeasure :
     semicircleMeasure = (betaMeasure (3 / 2) (3 / 2)).map fun x ↦ -1 + 2 * x :=
   (rfl)
@@ -72,14 +82,14 @@ instance isProbabilityMeasure_semicircleMeasure :
     isProbabilityMeasureBeta (by norm_num) (by norm_num)
   infer_instance
 
-/-- A semicircle variable lies almost everywhere in the open interval `(-1, 1)`. -/
+/-- A semicircle variable lies almost everywhere in the open interval $`(-1, 1)`. -/
 theorem ae_mem_Ioo_semicircleMeasure : ∀ᵐ x ∂semicircleMeasure, x ∈ Ioo (-1 : ℝ) 1 := by
   rw [semicircleMeasure]
   apply (ae_map_iff (by fun_prop) measurableSet_Ioo).2
   filter_upwards [ae_mem_Ioo_betaMeasure (3 / 2) (3 / 2)] with x hx
   exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
 
-/-- The topological support of the unit-radius semicircle law is `[-1, 1]`. -/
+/-- The topological support of the unit-radius semicircle law is $`[-1, 1]`. -/
 @[simp]
 theorem support_semicircleMeasure : semicircleMeasure.support = Icc (-1) 1 := by
   rw [semicircleMeasure, support_map_affine,
@@ -155,7 +165,7 @@ open MeasureTheory TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
-/-- A random variable with the unit-radius semicircle law lies almost everywhere in `(-1, 1)`. -/
+/-- A random variable with the unit-radius semicircle law lies almost everywhere in $`(-1, 1)`. -/
 theorem ae_mem_Ioo_semicircleMeasure (hX : HasLaw X semicircleMeasure P) :
     ∀ᵐ ω ∂P, X ω ∈ Set.Ioo (-1 : ℝ) 1 :=
   hX.ae_iff measurableSet_Ioo.mem |>.2 TauCeti.Probability.ae_mem_Ioo_semicircleMeasure

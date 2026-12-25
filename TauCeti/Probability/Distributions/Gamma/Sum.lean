@@ -7,12 +7,15 @@ module
 
 public import Mathlib.Probability.HasLaw
 public import TauCeti.Probability.Distributions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums of independent gamma variables
 
 The gamma family is closed under sums of independent variables sharing a rate: adding two of them
-adds their shapes, which is `TauCeti.Probability.gammaMeasure_conv_gammaMeasure`.  This file
+adds their shapes, which is {name}`TauCeti.Probability.gammaMeasure_conv_gammaMeasure`.  This file
 iterates that
 identity over a nonempty finite family, so that a sum of independent gamma variables with a common
 positive rate has the gamma law whose shape is the total of the individual shapes.
@@ -23,13 +26,12 @@ coordinate marginals of the Dirichlet distribution.
 
 ## Main result
 
-* `ProbabilityTheory.iIndepFun.hasLaw_sum_gammaMeasure` — a nonempty finite sum of independent
-  gamma
-  variables with a common rate is gamma with the summed shape.
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_sum_gammaMeasure` — a nonempty finite sum of
+  independent gamma variables with a common rate is gamma with the summed shape.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley, 1994, ch. 17.
 -/
 
@@ -42,8 +44,8 @@ open MeasureTheory TauCeti.Probability
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X : ι → Ω → ℝ} {a : ι → ℝ} {r : ℝ}
 
 /-- A nonempty finite sum of independent gamma variables with a common positive rate has the gamma
-law whose shape is the sum of the individual shapes.  Only the variables indexed by `s` need carry
-a gamma law. -/
+law whose shape is the sum of the individual shapes. Only the variables indexed by {lean}`s` need
+carry a gamma law. -/
 theorem iIndepFun.hasLaw_sum_gammaMeasure {s : Finset ι} (hindep : iIndepFun X P) (hr : 0 < r)
     (hs : s.Nonempty) (ha : ∀ i ∈ s, 0 < a i)
     (hlaw : ∀ i ∈ s, HasLaw (X i) (gammaMeasure (a i) r) P) :

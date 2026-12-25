@@ -16,73 +16,79 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The solution of the Stein equation for the standard normal law
 
-For a test function `h : ℝ → ℝ` and the standard normal law `γ = gaussianReal 0 1`, the
-*Stein equation* is the first-order linear differential equation
+For a test function $`h : \mathbb{R} \to \mathbb{R}` and the standard normal law
+$`\gamma = \operatorname{gaussianReal}(0, 1)`, the _Stein equation_ is the first-order linear
+differential equation
 
-  `f′(w) - w f(w) = h(w) - ∫ h dγ`.
+  $`f'(w) - w f(w) = h(w) - \int h \, d\gamma`.
 
-Its left side is the Stein operator `f ↦ f′(x) - x f(x)` of the standard normal law, whose
-integral against `γ` vanishes (Gaussian integration by parts). Stein's method bounds the distance
-from a law `μ` to `γ` by integrating the Stein equation against `μ`, which makes the solution and
-its regularity the basic objects of the method.
+Its left side is the Stein operator $`f \mapsto f'(x) - x f(x)` of the standard normal law, whose
+integral against $`\gamma` vanishes (Gaussian integration by parts). Stein's method bounds the
+distance from a law $`\mu` to $`\gamma` by integrating the Stein equation against $`\mu`, which
+makes the solution and its regularity the basic objects of the method.
 
 This file defines the solution
 
-  `f_h(w) = e^{w²/2} ∫_{t ≤ w} (h(t) - ∫ h dγ) e^{-t²/2} dt`
+  $`f_h(w) = e^{w^2/2} \int_{t \le w} \left(h(t) - \int h \, d\gamma\right) e^{-t^2/2} \, dt`
 
-and proves that it solves the Stein equation at every point where `h` is continuous, for every
-`h` integrable against `γ`; without continuity it solves it almost everywhere and in integrated
-form, so `f_h` is locally absolutely continuous. It also records the equivalent form as an
-integral over `(w, ∞)`, which shows that `f_h` has compact support when `h` has compact support
-and `∫ h dγ = 0`, and it shows that every other solution differs from `f_h` by a multiple of
-`e^{w²/2}`. Finally, `h ↦ f_h` is linear on functions integrable against `γ` and commutes with the
-reflection `w ↦ -w` up to sign.
+and proves that it solves the Stein equation at every point where $`h` is continuous, for every $`h`
+integrable against $`\gamma`; without continuity it solves it almost everywhere and in integrated
+form, so $`f_h` is locally absolutely continuous. It also records the equivalent form as an integral
+over $`(w, \infty)`, which shows that $`f_h` has compact support when $`h` has compact support and
+$`\int h \, d\gamma = 0`, and it shows that every other solution differs from $`f_h` by a multiple
+of $`e^{w^2/2}`. Finally, $`h \mapsto f_h` is linear on functions integrable against $`\gamma` and
+commutes with the reflection $`w \mapsto -w` up to sign.
 
 ## Main definitions
 
-* `TauCeti.Probability.steinSolution h`: the solution `f_h` of the Stein equation.
+* {forward_lean}`TauCeti.Probability.steinSolution h`: the solution $`f_h` of the Stein equation.
 
 ## Main statements
 
-* `TauCeti.Probability.hasDerivAt_steinSolution`: if `h` is integrable against `γ` and
-  continuous at `w`, then `f_h′(w) = w f_h(w) + h(w) - ∫ h dγ`.
-* `TauCeti.Probability.ae_hasDerivAt_steinSolution`: the same equation at almost every `w`, for
-  every `h` integrable against `γ`.
-* `TauCeti.Probability.absolutelyContinuousOnInterval_steinSolution`: `f_h` is absolutely
+* {forward}`TauCeti.Probability.hasDerivAt_steinSolution`: if $`h` is integrable against $`\gamma`
+  and continuous at $`w`, then $`f_h'(w) = w f_h(w) + h(w) - \int h \, d\gamma`.
+* {forward}`TauCeti.Probability.ae_hasDerivAt_steinSolution`: the same equation at almost every
+  $`w`, for every $`h` integrable against $`\gamma`.
+* {forward}`TauCeti.Probability.absolutelyContinuousOnInterval_steinSolution`: $`f_h` is absolutely
   continuous on every compact interval.
-* `TauCeti.Probability.steinSolution_sub_eq_integral`: the integrated form
-  `f_h(y) - f_h(x) = ∫ w in x..y, (w f_h(w) + h(w) - ∫ h dγ)`.
-* `TauCeti.Probability.contDiff_steinSolution`: for continuous integrable `h`, `f_h` is `C¹`.
-* `TauCeti.Probability.steinSolution_add`, `TauCeti.Probability.steinSolution_sub`,
-  `TauCeti.Probability.steinSolution_smul`: linearity of `h ↦ f_h`.
-* `TauCeti.Probability.steinSolution_id`: the identity test function has solution `-1`.
-* `TauCeti.Probability.steinSolution_sub_mul_id`: subtracting `x ↦ c x` from `h` adds `c` to
-  `f_h`.
-* `TauCeti.Probability.steinSolution_comp_neg`: `f_{h(-·)}(w) = -f_h(-w)`.
-* `TauCeti.Probability.steinSolution_eq_integral_sub`: a two-sided Gaussian integral
-  representation in terms of `h(w) - h(t)`.
-* `TauCeti.Probability.mul_steinSolution_add_sub_integral_eq_integral_sub`: the same kind of
-  representation of the right side `w f_h(w) + h(w) - ∫ h dγ` of the Stein equation.
-* `TauCeti.Probability.steinSolution_eq_neg_integral_Ioi`: the form
-  `f_h(w) = -e^{w²/2} ∫_{t > w} (h(t) - ∫ h dγ) e^{-t²/2} dt`.
-* `TauCeti.Probability.tendsto_steinSolution_mul_exp_neg_sq_div_two`: the Gaussian-weighted
+* {forward}`TauCeti.Probability.steinSolution_sub_eq_integral`: the integrated form
+  $`f_h(y) - f_h(x) = \int_x^y \left(w f_h(w) + h(w) - \int h \, d\gamma\right) dw`.
+* {forward}`TauCeti.Probability.contDiff_steinSolution`: for continuous integrable $`h`, $`f_h` is
+  $`C^1`.
+* {forward}`TauCeti.Probability.steinSolution_add`,
+  {forward}`TauCeti.Probability.steinSolution_sub`,
+  {forward}`TauCeti.Probability.steinSolution_smul`: linearity of $`h \mapsto f_h`.
+* {forward}`TauCeti.Probability.steinSolution_id`: the identity test function has solution $`-1`.
+* {forward}`TauCeti.Probability.steinSolution_sub_mul_id`: subtracting $`x \mapsto c x` from $`h`
+  adds $`c` to $`f_h`.
+* {forward}`TauCeti.Probability.steinSolution_comp_neg`: $`f_{h(-\cdot)}(w) = -f_h(-w)`.
+* {forward}`TauCeti.Probability.steinSolution_eq_integral_sub`: a two-sided Gaussian integral
+  representation in terms of $`h(w) - h(t)`.
+* {forward}`TauCeti.Probability.mul_steinSolution_add_sub_integral_eq_integral_sub`: the same kind
+  of representation of the right side $`w f_h(w) + h(w) - \int h \, d\gamma` of the Stein equation.
+* {forward}`TauCeti.Probability.steinSolution_eq_neg_integral_Ioi`: the form
+  $`f_h(w) = -e^{w^2/2} \int_{t > w} \left(h(t) - \int h \, d\gamma\right) e^{-t^2/2} \, dt`.
+* {forward}`TauCeti.Probability.tendsto_steinSolution_mul_exp_neg_sq_div_two`: the Gaussian-weighted
   solution tends to zero at both ends of the line.
-* `TauCeti.Probability.hasCompactSupport_steinSolution`: if `h` has compact support and
-  `∫ h dγ = 0`, then `f_h` has compact support.
-* `TauCeti.Probability.forall_hasDerivAt_iff_eq_steinSolution_add`: the solutions of the Stein
-  equation on `ℝ` are exactly the functions `f_h + a e^{w²/2}`.
-* `TauCeti.Probability.steinSolution_measureReal_Ici`: the Stein solution of a finite measure's
-  upper tail is the integral of the Stein solutions of lower half-line indicators.
+* {forward}`TauCeti.Probability.hasCompactSupport_steinSolution`: if $`h` has compact support and
+  $`\int h \, d\gamma = 0`, then $`f_h` has compact support.
+* {forward}`TauCeti.Probability.forall_hasDerivAt_iff_eq_steinSolution_add`: the solutions of the
+  Stein equation on $`\mathbb{R}` are exactly the functions $`f_h + a e^{w^2/2}`.
+* {forward}`TauCeti.Probability.steinSolution_measureReal_Ici`: the Stein solution of a finite
+  measure's upper tail is the integral of the Stein solutions of lower half-line indicators.
 
 ## References
 
-* N. Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210–293,
+* N. Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210–293,
   Lemmas 2.2 and 2.5.
-* F. Daly, *Upper bounds for Stein-type operators*, Electronic Journal of Probability 13 (2008),
+* F. Daly, _Upper bounds for Stein-type operators_, Electronic Journal of Probability 13 (2008),
   566–587, equation (1.1).
 -/
 
@@ -93,9 +99,9 @@ open scoped Topology
 
 namespace TauCeti.Probability
 
-/-- The solution of the Stein equation `f′(w) - w f(w) = h(w) - ∫ h dγ` of the standard normal
-law `γ = gaussianReal 0 1`:
-`f_h(w) = e^{w²/2} ∫_{t ≤ w} (h(t) - ∫ h dγ) e^{-t²/2} dt`. -/
+/-- The solution of the Stein equation $`f'(w) - w f(w) = h(w) - \int h \, d\gamma` of the standard
+normal law {forward_lean}`γ = gaussianReal 0 1`:
+$`f_h(w) = e^{w^2/2} \int_{t \le w} \left(h(t) - \int h \, d\gamma\right) e^{-t^2/2} \, dt`. -/
 noncomputable def steinSolution (h : ℝ → ℝ) (w : ℝ) : ℝ :=
   exp (w ^ 2 / 2) * ∫ t in Iic w, (h t - ∫ x, h x ∂gaussianReal 0 1) * exp (-(t ^ 2 / 2))
 
@@ -146,9 +152,10 @@ theorem integrable_steinSolution_indicator_Iic (ν : Measure ℝ) [IsFiniteMeasu
   exact ((Measure.integrable_measureReal_Iic _ ν).sub
     ((Measure.integrable_measureReal_Iic _ ν).const_mul _)).div_const _
 
-/-- **The Stein solution of a mixture of half-line indicators.** For a finite measure `ν` on
-`ℝ`, the upper tail `t ↦ ν [t, ∞)` is the `ν`-integral over `s` of the indicators of `(-∞, s]`,
-and its Stein solution is the integral of their Stein solutions. -/
+/-- *The Stein solution of a mixture of half-line indicators.* For a finite measure {lean}`ν` on
+$`\mathbb{R}`, the upper tail $`t \mapsto \nu [t, \infty)` is the {lean}`ν`-integral over $`s` of
+the indicators of $`(-\infty, s]`, and its Stein solution is the integral of their Stein solutions.
+-/
 theorem steinSolution_measureReal_Ici (ν : Measure ℝ) [IsFiniteMeasure ν] (w : ℝ) :
     steinSolution (fun t ↦ ν.real (Ici t)) w =
       ∫ s, steinSolution ((Iic s).indicator 1) w ∂ν := by
@@ -187,8 +194,8 @@ theorem steinSolution_const (c : ℝ) : steinSolution (fun _ => c) = 0 := by
 theorem steinSolution_zero : steinSolution 0 = 0 :=
   steinSolution_const 0
 
-/-- The integrand of the Stein solution is Lebesgue integrable on `ℝ` when `h` is integrable
-against the standard normal law. -/
+/-- The integrand of the Stein solution is Lebesgue integrable on $`\mathbb{R}` when {lean}`h` is
+integrable against the standard normal law. -/
 theorem integrable_steinSolution_integrand {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1)) :
     Integrable fun t => (h t - ∫ x, h x ∂gaussianReal 0 1) * exp (-(t ^ 2 / 2)) := by
   have hg : Integrable (fun t => gaussianPDFReal 0 1 t • (h t - ∫ x, h x ∂gaussianReal 0 1)) :=
@@ -198,8 +205,8 @@ theorem integrable_steinSolution_integrand {h : ℝ → ℝ} (hh : Integrable h 
   simp only [smul_eq_mul, exp_neg_sq_div_two_eq_mul_gaussianPDFReal]
   ring
 
-/-- The integrand of the Stein solution has integral `0` over `ℝ` when `h` is integrable against
-the standard normal law. -/
+/-- The integrand of the Stein solution has integral $`0` over $`\mathbb{R}` when {lean}`h` is
+integrable against the standard normal law. -/
 theorem integral_steinSolution_integrand {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1)) :
     ∫ t, (h t - ∫ x, h x ∂gaussianReal 0 1) * exp (-(t ^ 2 / 2)) = 0 := by
   have hγ : ∫ t, (h t - ∫ x, h x ∂gaussianReal 0 1) ∂gaussianReal 0 1 = 0 := by
@@ -215,7 +222,7 @@ theorem integral_steinSolution_integrand {h : ℝ → ℝ} (hh : Integrable h (g
       ring
     _ = 0 := by rw [hγ, mul_zero]
 
-/-- The Stein solution is additive in `h` on functions integrable against the standard normal
+/-- The Stein solution is additive in $`h` on functions integrable against the standard normal
 law. -/
 theorem steinSolution_add {h₁ h₂ : ℝ → ℝ} (hh₁ : Integrable h₁ (gaussianReal 0 1))
     (hh₂ : Integrable h₂ (gaussianReal 0 1)) :
@@ -253,9 +260,9 @@ theorem steinSolution_smul (c : ℝ) (h : ℝ → ℝ) :
   rw [integral_const_mul]
   ring
 
-/-- The Stein solution as an integral over `(w, ∞)`:
-`f_h(w) = -e^{w²/2} ∫_{t > w} (h(t) - ∫ h dγ) e^{-t²/2} dt`. The two forms agree because the
-integrand has integral `0` over `ℝ`. -/
+/-- The Stein solution as an integral over $`(w, \infty)`:
+$`f_h(w) = -e^{w^2/2} \int_{t > w} \left(h(t) - \int h \, d\gamma\right) e^{-t^2/2} \, dt`. The two
+forms agree because the integrand has integral $`0` over $`\mathbb{R}`. -/
 theorem steinSolution_eq_neg_integral_Ioi {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1))
     (w : ℝ) :
     steinSolution h w = -(exp (w ^ 2 / 2) *
@@ -279,8 +286,8 @@ theorem tendsto_steinSolution_mul_exp_neg_sq_div_two {h : ℝ → ℝ}
     rw [← neg_zero]
     exact (tendsto_integral_Ioi_zero tendsto_id).neg
 
-/-- **Reflection.** The Stein solution of `h(-·)` at `w` is `-f_h(-w)`, by the symmetry of the
-standard normal law. -/
+/-- *Reflection.* The Stein solution of $`h(-\cdot)` at {lean}`w` is $`-f_h(-w)`, by the symmetry of
+the standard normal law. -/
 theorem steinSolution_comp_neg {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1)) (w : ℝ) :
     steinSolution (fun x => h (-x)) w = -steinSolution h (-w) := by
   have hmap : (gaussianReal 0 1).map (fun x => -x) = gaussianReal 0 1 := by
@@ -293,7 +300,9 @@ theorem steinSolution_comp_neg {h : ℝ → ℝ} (hh : Integrable h (gaussianRea
   simp only [neg_sq] at hI
   rw [steinSolution_def, steinSolution_eq_neg_integral_Ioi hh, hc, hI, neg_sq, neg_neg]
 
-/-- If `h` has compact support and `∫ h dγ = 0`, then its Stein solution has compact support. -/
+/-- If {lean}`h` has compact support and $`\int h \, d\gamma = 0`, then its Stein solution has
+compact support.
+-/
 theorem hasCompactSupport_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1))
     (hs : HasCompactSupport h) (h0 : ∫ x, h x ∂gaussianReal 0 1 = 0) :
     HasCompactSupport (steinSolution h) := by
@@ -319,7 +328,7 @@ theorem hasCompactSupport_steinSolution {h : ℝ → ℝ} (hh : Integrable h (ga
     simp
 
 /-- The Stein solution is differentiable at every point where the integral of its integrand from
-`0` has the integrand as derivative, with `f_h′(w) = w f_h(w) + h(w) - ∫ h dγ`. -/
+$`0` has the integrand as derivative, with $`f_h'(w) = w f_h(w) + h(w) - \int h \, d\gamma`. -/
 theorem hasDerivAt_steinSolution_of_hasDerivAt {h : ℝ → ℝ}
     (hh : Integrable h (gaussianReal 0 1)) {w : ℝ}
     (hd : HasDerivAt
@@ -347,9 +356,9 @@ theorem hasDerivAt_steinSolution_of_hasDerivAt {h : ℝ → ℝ}
   rw [hf, hg_def]
   linear_combination (c - h w) * hexp
 
-/-- **The Stein equation.** If `h` is integrable against the standard normal law `γ` and continuous
-at `w`, then the Stein solution `f_h` is differentiable at `w` with
-`f_h′(w) = w f_h(w) + h(w) - ∫ h dγ`. -/
+/-- *The Stein equation.* If {lean}`h` is integrable against the standard normal law $`\gamma` and
+continuous at {lean}`w`, then the Stein solution $`f_h` is differentiable at {lean}`w` with
+$`f_h'(w) = w f_h(w) + h(w) - \int h \, d\gamma`. -/
 theorem hasDerivAt_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1)) {w : ℝ}
     (hw : ContinuousAt h w) :
     HasDerivAt (steinSolution h)
@@ -360,9 +369,9 @@ theorem hasDerivAt_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussianR
       (integrable_steinSolution_integrand hh).aestronglyMeasurable.stronglyMeasurableAtFilter
       ((hw.sub continuousAt_const).mul (by fun_prop))
 
-/-- **The Stein equation almost everywhere.** If `h` is integrable against the standard normal law
-`γ`, then for almost every `w` the Stein solution is differentiable at `w` with
-`f_h′(w) = w f_h(w) + h(w) - ∫ h dγ`; no continuity of `h` is needed. -/
+/-- *The Stein equation almost everywhere.* If {lean}`h` is integrable against the standard normal
+law $`\gamma`, then for almost every $`w` the Stein solution is differentiable at $`w` with
+$`f_h'(w) = w f_h(w) + h(w) - \int h \, d\gamma`; no continuity of {lean}`h` is needed. -/
 theorem ae_hasDerivAt_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1)) :
     ∀ᵐ w, HasDerivAt (steinSolution h)
       (w * steinSolution h w + h w - ∫ x, h x ∂gaussianReal 0 1) w := by
@@ -370,8 +379,8 @@ theorem ae_hasDerivAt_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussi
     (integrable_steinSolution_integrand hh).locallyIntegrable] with w hw
   exact hasDerivAt_steinSolution_of_hasDerivAt hh (hw 0)
 
-/-- If `h` is integrable against the standard normal law, then the Stein solution is absolutely
-continuous on every compact interval. -/
+/-- If {lean}`h` is integrable against the standard normal law, then the Stein solution is
+absolutely continuous on every compact interval. -/
 theorem absolutelyContinuousOnInterval_steinSolution {h : ℝ → ℝ}
     (hh : Integrable h (gaussianReal 0 1)) (x y : ℝ) :
     AbsolutelyContinuousOnInterval (steinSolution h) x y := by
@@ -388,10 +397,11 @@ theorem absolutelyContinuousOnInterval_steinSolution {h : ℝ → ℝ}
   rw [Pi.mul_apply, steinSolution_def,
     ← intervalIntegral.integral_Iic_sub_Iic hg.integrableOn hg.integrableOn, add_sub_cancel]
 
-/-- **The Stein equation in integrated form.** If `h` is integrable against the standard normal
-law `γ`, then for all real `x`, `y`,
-`f_h(y) - f_h(x) = ∫ w in x..y, (w f_h(w) + h(w) - ∫ h dγ)`. So `f_h` is locally absolutely
-continuous, with `w ↦ w f_h(w) + h(w) - ∫ h dγ` as a version of its derivative. -/
+/-- *The Stein equation in integrated form.* If {lean}`h` is integrable against the standard normal
+law $`\gamma`, then for all real {lean}`x`, {lean}`y`,
+$`f_h(y) - f_h(x) = \int_x^y \left(w f_h(w) + h(w) - \int h \, d\gamma\right) dw`. So $`f_h` is
+locally absolutely continuous, with $`w \mapsto w f_h(w) + h(w) - \int h \, d\gamma` as a version of
+its derivative. -/
 theorem steinSolution_sub_eq_integral {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1))
     (x y : ℝ) :
     steinSolution h y - steinSolution h x =
@@ -400,15 +410,15 @@ theorem steinSolution_sub_eq_integral {h : ℝ → ℝ} (hh : Integrable h (gaus
   refine intervalIntegral.integral_congr_ae ?_
   filter_upwards [ae_hasDerivAt_steinSolution hh] with w hw _ using hw.deriv
 
-/-- The derivative of the Stein solution at a point where `h` is continuous. -/
+/-- The derivative of the Stein solution at a point where {lean}`h` is continuous. -/
 theorem deriv_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1)) {w : ℝ}
     (hw : ContinuousAt h w) :
     deriv (steinSolution h) w = w * steinSolution h w + h w - ∫ x, h x ∂gaussianReal 0 1 :=
   (hasDerivAt_steinSolution hh hw).deriv
 
-/-- The right side `w f_h(w) + h(w) - ∫ h dγ` of the Stein equation as a combination of two
-integrals of `h(w) - h(t)`, one on either side of `w`. This holds at every `w`, with no
-continuity of `h`. -/
+/-- The right side $`w f_h(w) + h(w) - \int h \, d\gamma` of the Stein equation as a combination of
+two integrals of $`h(w) - h(t)`, one on either side of {lean}`w`. This holds at every {lean}`w`,
+with no continuity of {lean}`h`. -/
 theorem mul_steinSolution_add_sub_integral_eq_integral_sub {h : ℝ → ℝ}
     (hh : Integrable h (gaussianReal 0 1)) (w : ℝ) :
     w * steinSolution h w + h w - ∫ x, h x ∂gaussianReal 0 1 =
@@ -426,7 +436,7 @@ theorem mul_steinSolution_add_sub_integral_eq_integral_sub {h : ℝ → ℝ}
   linear_combination -hsum
 
 /-- The derivative of the Stein solution as a nonnegative combination of two integrals of
-`h(w) - h(t)`, one on either side of `w`. -/
+$`h(w) - h(t)`, one on either side of {lean}`w`. -/
 theorem deriv_steinSolution_eq_integral_sub {h : ℝ → ℝ}
     (hh : Integrable h (gaussianReal 0 1)) {w : ℝ} (hc : ContinuousAt h w) :
     deriv (steinSolution h) w =
@@ -437,13 +447,13 @@ theorem deriv_steinSolution_eq_integral_sub {h : ℝ → ℝ}
   rw [deriv_steinSolution hh hc]
   exact mul_steinSolution_add_sub_integral_eq_integral_sub hh w
 
-/-- For a continuous `h` integrable against the standard normal law, the Stein solution is
+/-- For a continuous {lean}`h` integrable against the standard normal law, the Stein solution is
 differentiable. -/
 theorem differentiable_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1))
     (hc : Continuous h) : Differentiable ℝ (steinSolution h) :=
   fun _ => (hasDerivAt_steinSolution hh hc.continuousAt).differentiableAt
 
-/-- For a continuous `h` integrable against the standard normal law, the Stein solution is
+/-- For a continuous {lean}`h` integrable against the standard normal law, the Stein solution is
 continuously differentiable. -/
 theorem contDiff_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1))
     (hc : Continuous h) : ContDiff ℝ 1 (steinSolution h) := by
@@ -455,9 +465,10 @@ theorem contDiff_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussianRea
     funext fun w => deriv_steinSolution hh hc.continuousAt]
   exact (continuous_id.mul hd.continuous).add hc |>.sub continuous_const
 
-/-- **The solutions of the Stein equation.** For a continuous `h` integrable against the standard
-normal law `γ`, a function `g` solves `g′(w) = w g(w) + h(w) - ∫ h dγ` at every `w` if and only if
-it is the Stein solution plus a multiple of `e^{w²/2}`. -/
+/-- *The solutions of the Stein equation.* For a continuous {lean}`h` integrable against the
+standard normal law $`\gamma`, a function {lean}`g` solves
+$`g'(w) = w g(w) + h(w) - \int h \, d\gamma` at every $`w` if and only if it is the Stein solution
+plus a multiple of $`e^{w^2/2}`. -/
 theorem forall_hasDerivAt_iff_eq_steinSolution_add {h : ℝ → ℝ}
     (hh : Integrable h (gaussianReal 0 1)) (hc : Continuous h) {g : ℝ → ℝ} :
     (∀ w, HasDerivAt g (w * g w + h w - ∫ x, h x ∂gaussianReal 0 1) w) ↔
@@ -484,7 +495,7 @@ theorem forall_hasDerivAt_iff_eq_steinSolution_add {h : ℝ → ℝ}
       ((hasDerivAt_exp_sq_div_two w).const_mul a) using 1
     ring
 
-/-- The Stein solution of the identity test function is the constant `-1`. -/
+/-- The Stein solution of the identity test function is the constant $`-1`. -/
 @[simp] theorem steinSolution_id : steinSolution id = (-1 : ℝ → ℝ) := by
   ext w
   have hderiv : ∀ t, HasDerivAt (fun t : ℝ => -exp (-(t ^ 2 / 2))) (t * exp (-(t ^ 2 / 2))) t :=
@@ -505,8 +516,8 @@ theorem forall_hasDerivAt_iff_eq_steinSolution_add {h : ℝ → ℝ}
   simp only [id_eq, integral_id_gaussianReal, sub_zero, hI, neg_zero, Pi.neg_apply, Pi.one_apply]
   rw [mul_neg, exp_neg, mul_inv_cancel₀ (exp_ne_zero _)]
 
-/-- Subtracting a linear function `x ↦ c x` from the test function adds its slope `c` to the
-Stein solution. -/
+/-- Subtracting a linear function $`x \mapsto c x` from the test function adds its slope {lean}`c`
+to the Stein solution. -/
 theorem steinSolution_sub_mul_id {g : ℝ → ℝ} (hg : Integrable g (gaussianReal 0 1))
     (c : ℝ) : steinSolution (fun x => g x - c * x) = fun w => steinSolution g w + c := by
   have hid : Integrable (id : ℝ → ℝ) (gaussianReal 0 1) :=

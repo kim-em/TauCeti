@@ -9,37 +9,44 @@ public import TauCeti.Probability.Distributions.Multinomial.Basic
 public import Mathlib.Probability.Moments.Basic
 public import Mathlib.Probability.Moments.IntegrableExpMul
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transforms of the multinomial distribution
 
-For the pushforward of `multinomialMeasure n p` into `EuclideanSpace ℝ ι` along
-`multinomialToEuclidean` and a direction `θ`, the directional moment generating function is
-finite everywhere and equals
-`(∑ i, p i * exp (t * θ i)) ^ n`: the multinomial theorem, with the cell weights tilted by
-`exp (t * θ i)`. The cumulant generating function is its real logarithm.
+For the pushforward of $`\operatorname{multinomialMeasure}(n, p)` into
+{forward_lean}`EuclideanSpace ℝ ι` along
+{forward_lean (ns := TauCeti.Probability)}`multinomialToEuclidean` and a direction $`\theta`, the
+directional moment generating function is finite everywhere and equals
+$`\left(\sum_i p(i) \exp(t \cdot \theta(i))\right)^n`: the multinomial theorem, with the cell
+weights tilted by $`\exp(t \cdot \theta(i))`. The cumulant generating function is its real
+logarithm.
 
 The characteristic function of the Euclidean cast is the corresponding complex multinomial
-polynomial, `(∑ i, p i * exp (I * t i)) ^ n`.
+polynomial, $`\left(\sum_i p(i) \exp(I \cdot t(i))\right)^n`.
 
-A probability vector on `ι` forces `ι` to be nonempty, so the statements need no separate
-hypothesis for it beyond the parameter `p`. Every statement holds for `n = 0`
-(the law is a Dirac mass at zero, and the formula is `1`) and for probability vectors with zero
+A probability vector on $`\iota` forces $`\iota` to be nonempty, so the statements need no separate
+hypothesis for it beyond the parameter $`p`. Every statement holds for $`n = 0`
+(the law is a Dirac mass at zero, and the formula is $`1`) and for probability vectors with zero
 cells, which contribute nothing to the tilted sum.
 
 ## Main results
 
-* `TauCeti.Probability.integrableExpSet_multinomialMeasure` — every real observable has full
-  exponential integrability domain, and `TauCeti.Probability.integrableExpSet_inner_multinomial`
-  for every direction of the Euclidean pushforward;
-* `TauCeti.Probability.mgf_inner_multinomial` — the directional moment generating function;
-* `TauCeti.Probability.cgf_inner_multinomial` — the directional cumulant generating function.
-* `TauCeti.Probability.charFun_map_multinomialToEuclidean_multinomialMeasure` — the
+* {forward}`TauCeti.Probability.integrableExpSet_multinomialMeasure` — every real observable has
+  full exponential integrability domain, and
+  {forward}`TauCeti.Probability.integrableExpSet_inner_multinomial` for every direction of the
+  Euclidean pushforward;
+* {forward}`TauCeti.Probability.mgf_inner_multinomial` — the directional moment generating function;
+* {forward}`TauCeti.Probability.cgf_inner_multinomial` — the directional cumulant generating
+  function.
+* {forward}`TauCeti.Probability.charFun_map_multinomialToEuclidean_multinomialMeasure` — the
   characteristic function of the Euclidean cast.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley, 1997,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley, 1997,
   Chapter 35.
 -/
 
@@ -57,7 +64,8 @@ namespace Probability
 variable {ι : Type*} [Fintype ι]
 
 /-- The pointwise identity behind the moment generating function: a multinomial weight times the
-exponential of a directional sum is the multinomial weight of the tilted cells `pᵢ exp (t θᵢ)`. -/
+exponential of a directional sum is the multinomial weight of the tilted cells
+$`p_i \exp(t \theta_i)`. -/
 private theorem multinomialWeightReal_mul_exp (p : ι → NNReal) (θ : ι → ℝ) (t : ℝ)
     (k : ι → ℕ) :
     multinomialWeightReal p k * exp (t * ∑ i, θ i * (k i : ℝ)) =
@@ -68,7 +76,7 @@ private theorem multinomialWeightReal_mul_exp (p : ι → NNReal) (θ : ι → �
   rw [mul_pow, ← exp_natCast_mul]
   ring_nf
 
-/-- The cell weights tilted by `exp (t * θ i)`, as a nonnegative family. -/
+/-- The cell weights tilted by {lean}`exp (t * θ i)`, as a nonnegative family. -/
 private def tiltedWeights (p : ι → NNReal) (θ : ι → ℝ) (t : ℝ) (i : ι) : NNReal :=
   p i * ⟨exp (t * θ i), (exp_pos _).le⟩
 
@@ -77,8 +85,8 @@ omit [Fintype ι] in
 private theorem coe_tiltedWeights (p : ι → NNReal) (θ : ι → ℝ) (t : ℝ) (i : ι) :
     (tiltedWeights p θ t i : ℝ) = (p i : ℝ) * exp (t * θ i) := rfl
 
-/-- **Directional moment generating function of the multinomial law**: for every direction `θ`
-and every `t`, it is `(∑ i, pᵢ exp (t θᵢ)) ^ n`. -/
+/-- *Directional moment generating function of the multinomial law*: for every direction {lean}`θ`
+and every {lean}`t`, it is $`\left(\sum_i p_i \exp(t \theta_i)\right)^n`. -/
 theorem mgf_inner_multinomial (n : ℕ) (p : StdSimplex NNReal ι)
     (θ : EuclideanSpace ℝ ι) (t : ℝ) :
     mgf (fun x => inner ℝ θ x) ((multinomialMeasure n p).map multinomialToEuclidean) t =
@@ -109,7 +117,7 @@ theorem integrableExpSet_inner_multinomial (n : ℕ) (p : StdSimplex NNReal ι)
   exact Set.eq_univ_iff_forall.1
     (integrableExpSet_multinomialMeasure n p fun k => inner ℝ θ (multinomialToEuclidean k)) t
 
-/-- **Directional cumulant generating function of the multinomial law**: the real logarithm of
+/-- *Directional cumulant generating function of the multinomial law*: the real logarithm of
 the moment generating function. -/
 theorem cgf_inner_multinomial (n : ℕ) (p : StdSimplex NNReal ι)
     (θ : EuclideanSpace ℝ ι) (t : ℝ) :
@@ -117,8 +125,8 @@ theorem cgf_inner_multinomial (n : ℕ) (p : StdSimplex NNReal ι)
       Real.log ((∑ i, (p.weights i : ℝ) * exp (t * θ i)) ^ n) := by
   rw [cgf, mgf_inner_multinomial]
 
-/-- **Characteristic function of the multinomial law**: for a frequency vector `t`, it is the
-`n`th power of the probability-weighted sum of the coordinate characters. -/
+/-- *Characteristic function of the multinomial law*: for a frequency vector {lean}`t`, it is the
+{lean}`n`th power of the probability-weighted sum of the coordinate characters. -/
 theorem charFun_map_multinomialToEuclidean_multinomialMeasure (n : ℕ)
     (p : StdSimplex NNReal ι) (t : EuclideanSpace ℝ ι) :
     charFun ((multinomialMeasure n p).map multinomialToEuclidean) t =

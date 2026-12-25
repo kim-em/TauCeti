@@ -14,33 +14,37 @@ import TauCeti.Analysis.SpecialFunctions.Exp.Half
 import TauCeti.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Probability.BrownianMotion.Integral.TimeChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ornstein–Uhlenbeck time changes of a Brownian forcing
 
-The exponential time change carries Dyson trajectories driven by a forcing path `w` to
-Ornstein–Uhlenbeck Dyson trajectories driven by `ouTimeChangeForcing w`, and the logarithmic time
-change carries Ornstein–Uhlenbeck Dyson trajectories driven by `w` back to Dyson trajectories
-driven by `ouTimeChangeInvForcing w`. This file shows that both transformed forcings of a Brownian
-motion are again Brownian motions, coordinate by coordinate
-(`TauCeti.Probability.isBrownianReal_ouTimeChangeForcing` and
-`TauCeti.Probability.isBrownianReal_ouTimeChangeInvForcing`). So, in both directions, the time
-changes relate Dyson and Ornstein–Uhlenbeck Dyson systems whose forcings are coordinatewise
+The exponential time change carries Dyson trajectories driven by a forcing path $`w` to
+Ornstein–Uhlenbeck Dyson trajectories driven by
+{forward_lean (ns := TauCeti.Probability)}`ouTimeChangeForcing w`, and the logarithmic time change
+carries Ornstein–Uhlenbeck Dyson trajectories driven by $`w` back to Dyson trajectories driven by
+{forward_lean (ns := TauCeti.Probability)}`ouTimeChangeInvForcing w`. This file shows that both
+transformed forcings of a Brownian motion are again Brownian motions, coordinate by coordinate
+({forward}`TauCeti.Probability.isBrownianReal_ouTimeChangeForcing` and
+{forward}`TauCeti.Probability.isBrownianReal_ouTimeChangeInvForcing`). So, in both directions, the
+time changes relate Dyson and Ornstein–Uhlenbeck Dyson systems whose forcings are coordinatewise
 Brownian. Independence of the coordinates of the transformed forcings is not established here.
 
 The pathwise formulas defining the two forcings are the integration by parts forms of the Wiener
-integrals `∫₀^{e^t - 1} (1 + r)^{-1/2} dB_r` and `∫₀^{log (1 + s)} e^{u/2} dB_u`
-(`ProbabilityTheory.IsPreBrownianReal.wienerIntegral_ae_eq_mul_sub_integral`, after the changes
-of variables `r = e^u - 1` and `u = log (1 + r)`). The integrands are normalized by
-`∫₀^{e^t - 1} (1 + r)⁻¹ dr = t` and `∫₀^{log (1 + s)} e^u du = s`, so
-`ProbabilityTheory.IsBrownianReal.isBrownianReal_of_ae_eq_mul_sub_integral` identifies the
+integrals $`\int_0^{e^t - 1} (1 + r)^{-1/2} \, dB_r` and $`\int_0^{\log (1 + s)} e^{u/2} \, dB_u`
+({name (scope := "TauCeti.Probability.BrownianMotion.Integral.ByParts")}`ProbabilityTheory.IsPreBrownianReal.wienerIntegral_ae_eq_mul_sub_integral`,
+after the changes of variables $`r = e^u - 1` and $`u = \log (1 + r)`). The integrands are
+normalized by $`\int_0^{e^t - 1} (1 + r)^{-1} \, dr = t` and $`\int_0^{\log (1 + s)} e^u \, du = s`,
+so {name}`ProbabilityTheory.IsBrownianReal.isBrownianReal_of_ae_eq_mul_sub_integral` identifies the
 forcings as Brownian motions.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, §4.3.1.
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.4.A.
 -/
 
@@ -53,7 +57,7 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {n : ℕ}
 
-/-- The negated derivative of `r ↦ (1 + r)^{-1/2}` is continuous on `[0, ∞)`. -/
+/-- The negated derivative of $`r \mapsto (1 + r)^{-1/2}` is continuous on $`[0, \infty)`. -/
 private theorem continuousOn_inv_sqrt_one_add_div :
     ContinuousOn (fun r : ℝ ↦ (√(1 + r))⁻¹ / (2 * (1 + r))) (Ici 0) := by
   refine ContinuousOn.div (ContinuousOn.inv₀ (by fun_prop) fun r hr ↦ ?_) (by fun_prop)
@@ -62,7 +66,7 @@ private theorem continuousOn_inv_sqrt_one_add_div :
   · linarith [mem_Ici.1 hr]
 
 /-- The forcing of the exponential time change is the integration by parts form of the Wiener
-integral of `(1 + r)^{-1/2}` up to `e^t - 1`. -/
+integral of $`(1 + r)^{-1/2}` up to $`e^t - 1`. -/
 private theorem ouTimeChangeForcing_eq_mul_sub_integral {w : ℝ≥0 → Fin n → ℝ} {i : Fin n}
     (hw : Continuous fun s ↦ w s i) (t : ℝ≥0) :
     ouTimeChangeForcing w t i =
@@ -94,7 +98,7 @@ private theorem ouTimeChangeForcing_eq_mul_sub_integral {w : ℝ≥0 → Fin n �
   field_simp
 
 /-- The forcing of the logarithmic time change is the integration by parts form of the Wiener
-integral of `e^{u/2}` up to `log (1 + s)`. -/
+integral of $`e^{u/2}` up to $`\log (1 + s)`. -/
 private theorem ouTimeChangeInvForcing_eq_mul_sub_integral {w : ℝ≥0 → Fin n → ℝ} {i : Fin n}
     (hw : Continuous fun s ↦ w s i) (s : ℝ≥0) :
     ouTimeChangeInvForcing w s i =
@@ -123,9 +127,10 @@ private theorem ouTimeChangeInvForcing_eq_mul_sub_integral {w : ℝ≥0 → Fin 
   field_simp
   rw [Real.sq_sqrt hr1.le, mul_comm]
 
-/-- **The exponential time change of a Brownian forcing is Brownian.** If the `i`-th coordinate of
-`B` is a Brownian motion, then so is the `i`-th coordinate of its exponential time-change forcing
-`ouTimeChangeForcing B`, `t ↦ ∫₀^{e^t - 1} (1 + r)^{-1/2} dB_r(i)`. -/
+/-- *The exponential time change of a Brownian forcing is Brownian.* If the {lean}`i`-th coordinate
+of {lean}`B` is a Brownian motion, then so is the {lean}`i`-th coordinate of its exponential
+time-change forcing {forward_lean}`ouTimeChangeForcing B`,
+$`t \mapsto \int_0^{e^t - 1} (1 + r)^{-1/2} \, dB_r(i)`. -/
 theorem isBrownianReal_ouTimeChangeForcing {B : Fin n → ℝ≥0 → Ω → ℝ} {i : Fin n}
     (hB : IsBrownianReal (B i) P) :
     IsBrownianReal (fun t ω ↦ ouTimeChangeForcing (fun s j ↦ B j s ω) t i) P := by
@@ -151,9 +156,10 @@ theorem isBrownianReal_ouTimeChangeForcing {B : Fin n → ℝ≥0 → Ω → ℝ
     refine ((continuous_apply i).comp (continuous_ouTimeChangeForcing hw)).congr fun t ↦ ?_
     simp only [Function.comp_apply, ouTimeChangeForcing_apply]
 
-/-- **The logarithmic time change of a Brownian forcing is Brownian.** If the `i`-th coordinate of
-`B` is a Brownian motion, then so is the `i`-th coordinate of its logarithmic time-change forcing
-`ouTimeChangeInvForcing B`, `s ↦ ∫₀^{log (1 + s)} e^{u/2} dB_u(i)`. -/
+/-- *The logarithmic time change of a Brownian forcing is Brownian.* If the {lean}`i`-th coordinate
+of {lean}`B` is a Brownian motion, then so is the {lean}`i`-th coordinate of its logarithmic
+time-change forcing {forward_lean}`ouTimeChangeInvForcing B`,
+$`s \mapsto \int_0^{\log (1 + s)} e^{u/2} \, dB_u(i)`. -/
 theorem isBrownianReal_ouTimeChangeInvForcing {B : Fin n → ℝ≥0 → Ω → ℝ} {i : Fin n}
     (hB : IsBrownianReal (B i) P) :
     IsBrownianReal (fun s ω ↦ ouTimeChangeInvForcing (fun r j ↦ B j r ω) s i) P := by

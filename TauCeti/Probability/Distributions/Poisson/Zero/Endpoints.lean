@@ -8,21 +8,23 @@ module
 public import TauCeti.Probability.Distributions.Poisson.Zero.Hurdle
 public import TauCeti.Probability.Distributions.Poisson.Zero.Inflated
 
+set_option doc.verso true
+
 /-!
 # Quantile endpoints of zero-modified Poisson laws
 
-The zero-truncated Poisson quantile has endpoint limits `1` and `+∞` at positive rate.
-Zero inflation retains lower endpoint `0`; its upper endpoint is `+∞` unless the rate is
-zero or the inflation weight is one. For a hurdle law, the lower endpoint is `1` at zero
-hurdle weight and `0` otherwise, and the upper endpoint is `+∞` unless the weight is one.
+The zero-truncated Poisson quantile has endpoint limits $`1` and $`+\infty` at positive rate.
+Zero inflation retains lower endpoint $`0`; its upper endpoint is $`+\infty` unless the rate is
+zero or the inflation weight is one. For a hurdle law, the lower endpoint is $`1` at zero
+hurdle weight and $`0` otherwise, and the upper endpoint is $`+\infty` unless the weight is one.
 
-All limits are taken through interior probability levels and valued in `EReal`. The hurdle
+All limits are taken through interior probability levels and valued in {name}`EReal`. The hurdle
 statements include every probability boundary: at rate zero only weight one is admissible.
 The zero-truncated law at rate zero is the zero measure, not a probability distribution.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, sections 4.10.1 and 8.2.3.
 -/
 

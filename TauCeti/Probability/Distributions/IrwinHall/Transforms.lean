@@ -10,17 +10,19 @@ import TauCeti.Probability.Moments.ConvolutionPower
 import Mathlib.MeasureTheory.Integral.Pi
 import Mathlib.Probability.Moments.Variance
 
+set_option doc.verso true
+
 /-!
 # Moments and transforms of Irwin–Hall distributions
 
-An Irwin–Hall variable of order `n` has mean `n / 2` and variance `n / 12`. Its bounded carrier
+An Irwin–Hall variable of order $`n` has mean $`n / 2` and variance $`n / 12`. Its bounded carrier
 gives every natural and exponential moment. The moment-generating and characteristic functions
-are the `n`th powers of the unit-uniform transforms; their apparent singularities at zero are
+are the $`n`th powers of the unit-uniform transforms; their apparent singularities at zero are
 removable, with value one. All results include the empty-sum law at order zero.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 26.
 -/
 
@@ -78,7 +80,7 @@ theorem variance_id_irwinHallMeasure (n : ℕ) :
   rw [hsum, variance_sum_pi (fun _ ↦ hLp)]
   simp [variance_id_uniformMeasure zero_lt_one.le, div_eq_mul_inv]
 
-/-- Away from zero, the Irwin–Hall mgf is `((exp t - 1) / t) ^ n`.
+/-- Away from zero, the Irwin–Hall mgf is {lean}`((exp t - 1) / t) ^ n`.
 At zero it is one by the probability-measure mgf identity. -/
 @[simp]
 theorem mgf_id_irwinHallMeasure (n : ℕ) {t : ℝ} (ht : t ≠ 0) :
@@ -87,7 +89,7 @@ theorem mgf_id_irwinHallMeasure (n : ℕ) {t : ℝ} (ht : t ≠ 0) :
     (AddMonoidHom.id ℝ) measurable_id n t
   simpa [irwinHallMeasure_def, mgf_id_uniformMeasure zero_lt_one.le ht] using hpower
 
-/-- The Irwin–Hall cgf is `n * log ((exp t - 1) / t)`.
+/-- The Irwin–Hall cgf is {lean}`n * log ((exp t - 1) / t)`.
 At zero both sides are zero. -/
 @[simp]
 theorem cgf_id_irwinHallMeasure (n : ℕ) (t : ℝ) :
@@ -96,7 +98,7 @@ theorem cgf_id_irwinHallMeasure (n : ℕ) (t : ℝ) :
   · simp
   · rw [cgf, mgf_id_irwinHallMeasure n ht, log_pow]
 
-/-- Away from zero, the characteristic function is the `n`th power of the unit-uniform
+/-- Away from zero, the characteristic function is the {lean}`n`th power of the unit-uniform
 characteristic function. At zero it is one. -/
 @[simp]
 theorem charFun_irwinHallMeasure (n : ℕ) {t : ℝ} (ht : t ≠ 0) :

@@ -9,27 +9,31 @@ public import TauCeti.Probability.Distributions.PoissonBinomial.Basic
 public import TauCeti.Probability.Distributions.Bernoulli.UniqueSuccess
 import TauCeti.Probability.Distributions.Binomial.Tail
 import TauCeti.Probability.Independence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counts of independent events
 
-The number of independent null-measurable events that occur has a Poisson-binomial law, also
-within a finite subfamily of events. Its mass at one is the probability
-`TauCeti.oneSuccessProb` of exactly one success. In particular, the number of independent
-coordinates belonging to prescribed null-measurable sets has a Poisson-binomial law; both the
-coordinate laws and the sets may vary. Counting real coordinates below a threshold supplies the
-distribution function of an order statistic without requiring identical distributions or
-excluding atoms.
-When every set has probability `1/2`, the count has the binomial law `Bin(n, 1/2)`, and
-`TauCeti.Probability.measure_card_filter_mem_ge` gives its upper tail as a sum of binomial
-coefficients over `2ⁿ`, the null law of the sign test.
+The number of independent null-measurable events that occur has a Poisson-binomial law, also within
+a finite subfamily of events. Its mass at one is the probability {name}`TauCeti.oneSuccessProb` of
+exactly one success. In particular, the number of independent coordinates belonging to prescribed
+null-measurable sets has a Poisson-binomial law; both the coordinate laws and the sets may vary.
+Counting real coordinates below a threshold supplies the distribution function of an order statistic
+without requiring identical distributions or excluding atoms. When every set has probability $`1/2`,
+the count has the binomial law $`\operatorname{Bin}(n, 1/2)`, and
+{forward}`TauCeti.Probability.measure_card_filter_mem_ge` gives its upper tail as a sum of binomial
+coefficients over $`2^n`, the null law of the sign test.
 
-The construction uses Mathlib's `hasLaw_indicator_one_bernoulliMeasure` and the independent
-Bernoulli-sum characterization `iIndepFun.hasLaw_sum_poissonBinomialMeasure`.
+The construction uses Mathlib's
+{name (full := ProbabilityTheory.hasLaw_indicator_one_bernoulliMeasure)}`hasLaw_indicator_one_bernoulliMeasure`
+and the independent Bernoulli-sum characterization
+{name (full := ProbabilityTheory.iIndepFun.hasLaw_sum_poissonBinomialMeasure)}`iIndepFun.hasLaw_sum_poissonBinomialMeasure`.
 
 ## References
 
-* Y. H. Wang, “On the number of successes in independent trials”, *Statistica Sinica* 3 (1993),
+* Y. H. Wang, “On the number of successes in independent trials”, _Statistica Sinica_ 3 (1993),
   295–312.
 -/
 
@@ -98,8 +102,8 @@ theorem iIndepFun.hasLaw_card_filter_mem
   simpa only [hmass] using hlaw
 
 open Classical in
-/-- The number of events of a finite subfamily `s` that occur, when the events indexed by `s`
-are independent and null-measurable, has the Poisson-binomial law of their masses. -/
+/-- The number of events of a finite subfamily {lean}`s` that occur, when the events indexed by
+{lean}`s` are independent and null-measurable, has the Poisson-binomial law of their masses. -/
 theorem iIndepSet.hasLaw_card_filter_finset_mem
     {ι Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {A : ι → Set Ω} {s : Finset ι}
     (hindep : iIndepSet (fun i : s ↦ A i) P)
@@ -112,9 +116,9 @@ theorem iIndepSet.hasLaw_card_filter_finset_mem
   rw [Finset.filter_attach (fun i ↦ ω ∈ A i), Finset.card_map, Finset.card_attach]
 
 open Classical in
-/-- **The probability of exactly one success.** If the events `A j` of trials `a, …, n - 1` are
-independent and null-measurable, with probabilities `p j`, then `TauCeti.oneSuccessProb p a n` is
-the probability that exactly one of them occurs. -/
+/-- *The probability of exactly one success.* If the events $`A(j)` of trials $`a, \ldots, n - 1`
+are independent and null-measurable, with probabilities $`p(j)`, then
+{lean}`TauCeti.oneSuccessProb p a n` is the probability that exactly one of them occurs. -/
 theorem iIndepSet.measureReal_card_filter_eq_one_eq_oneSuccessProb {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {A : ℕ → Set Ω} {p : ℕ → ℝ} {a n : ℕ}
     (hindep : iIndepSet (fun j : Finset.Ico a n ↦ A j) P)
@@ -155,10 +159,11 @@ theorem hasLaw_card_filter_mem_pi
   exact (iIndepFun_pi (X := fun _ ↦ id) fun _ ↦ aemeasurable_id).hasLaw_card_filter_mem
     (fun i ↦ (measurePreserving_eval μ i).hasLaw) hs
 
-/-- **The count of independent events of probability `1/2` is binomial**: if each law `P i` gives
-its null-measurable set `s i` probability `1/2`, then the product law gives `k ≤ #{i | x i ∈ s i}`
-probability `∑_{k ≤ j ≤ n} C(n, j) / 2ⁿ`, with `n` the number of coordinates. The coordinate
-spaces, laws, and sets may all vary with the index. -/
+/-- *The count of independent events of probability $`1/2` is binomial*: if each law $`P(i)` gives
+its null-measurable set $`s(i)` probability $`1/2`, then the product law gives
+{lean}`{x : ∀ i, α i | k ≤ #{i | x i ∈ s i}}` probability $`\sum_{k \le j \le n} C(n, j) / 2^n`,
+with $`n` the number of coordinates. The coordinate spaces, laws, and sets may all vary with the
+index. -/
 theorem measure_card_filter_mem_ge
     {ι : Type*} {α : ι → Type*} [Fintype ι] [∀ i, MeasurableSpace (α i)]
     (P : ∀ i, Measure (α i)) [∀ i, IsProbabilityMeasure (P i)]

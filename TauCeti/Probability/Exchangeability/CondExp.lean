@@ -8,37 +8,43 @@ module
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation
 public import TauCeti.Probability.Exchangeability.Contractability
 public import TauCeti.Probability.Process.Tail.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional law of a contractable selection given the tail
 
-For a contractable process `X`, the conditional law of a selection of coordinates given the future,
-or given the tail, does not depend on *which* coordinates were selected. Four results, stated for
-an arbitrary measurable real observable `f`:
+For a contractable process $`X`, the conditional law of a selection of coordinates given the future,
+or given the tail, does not depend on _which_ coordinates were selected. Four results, stated for
+an arbitrary measurable real observable $`f`:
 
-* `Contractable.condExp_block_comp_future_ae_eq` — for two strictly monotone *blocks* of the same
-  length lying below a cutoff `c`, the conditional expectations of `f` along each block, given the
-  future σ-algebra `tailFamily X c`, agree a.e.
-* `Contractable.condExp_comp_future_ae_eq` — its single-coordinate case, for heads `j, k` below the
-  cutoff.
-* `Contractable.condExp_block_comp_tailProcess_ae_eq` — the block form conditioning on the process
-  tail `tailProcess X`.
-* `Contractable.condExp_comp_tailProcess_ae_eq` — its single-coordinate case, the "extreme members
-  agree on the tail" step.
+* {forward (full := TauCeti.Probability.Contractable.condExp_block_comp_future_ae_eq)}`Contractable.condExp_block_comp_future_ae_eq`
+  — for two strictly monotone _blocks_ of the same length lying below a cutoff $`c`, the conditional
+  expectations of $`f` along each block, given the future σ-algebra
+  $`\operatorname{tailFamily}(X, c)`, agree a.e.
+* {forward (full := TauCeti.Probability.Contractable.condExp_comp_future_ae_eq)}`Contractable.condExp_comp_future_ae_eq`
+  — its single-coordinate case, for heads $`j, k` below the cutoff.
+* {forward (full := TauCeti.Probability.Contractable.condExp_block_comp_tailProcess_ae_eq)}`Contractable.condExp_block_comp_tailProcess_ae_eq`
+  — the block form conditioning on the process tail $`\operatorname{tailProcess}(X)`.
+* {forward (full := TauCeti.Probability.Contractable.condExp_comp_tailProcess_ae_eq)}`Contractable.condExp_comp_tailProcess_ae_eq`
+  — its single-coordinate case, the "extreme members agree on the tail" step.
 
-The block forms are what a route needs in order to replace one selection by another *underneath* a
+The block forms are what a route needs in order to replace one selection by another _underneath_ a
 tail conditioning. The mechanism is distributional: both selections are appended to the same
 future, and contractability equates the joint laws. Nothing here makes a tail event invariant under
 reindexing.
 
 All are facts about contractable processes alone, so they live in the shared exchangeability
-layer: the `L²` route's Cesàro bridge consumes the general form, while the indicator
+layer: the $`L^2` route's Cesàro bridge consumes the general form, while the indicator
 specializations the de Finetti directing-measure construction consumes are in
-`TauCeti.Probability.DeFinetti.CondExpConvergence`.
+{module -checked}`TauCeti.Probability.DeFinetti.CondExpConvergence`.
 
-Adapted from `cameronfreer/exchangeability` (`DeFinetti/ViaMartingale/CondExpConvergence.lean`,
-`condexp_convergence` and `extreme_members_equal_on_tail_via_tower`, pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`).
+Adapted from [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability)
+([DeFinetti/ViaMartingale/CondExpConvergence.lean](https://github.com/cameronfreer/exchangeability/blob/e0532e59ceff23edab44dda9ab0655debbc9cc22/DeFinetti/ViaMartingale/CondExpConvergence.lean),
+the source's conditional-expectation convergence lemma and the source's lemma that the extreme
+members agree on the tail, via the tower property, pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22)).
 -/
 
 public section
@@ -53,8 +59,9 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- The reindexing that reads a strictly monotone block `k` first and then the future from `c` is
-`prefixSplitEquiv.symm` applied to that pair: it glues the block onto the tail `n ↦ c + n`. -/
+/-- The reindexing that reads a strictly monotone block {lean}`k` first and then the future from
+{lean}`c` is {lean}`(prefixSplitEquiv (α := ℕ) r).symm` applied to that pair: it glues the block
+onto the tail $`n \mapsto c + n`. -/
 private theorem strictMono_prefixSplitEquiv_symm_block_future {r c : ℕ} {k : Fin r → ℕ}
     (hk : StrictMono k) (hkc : ∀ i, k i < c) :
     StrictMono ((prefixSplitEquiv (α := ℕ) r).symm (k, fun n ↦ c + n)) := by
@@ -70,12 +77,12 @@ private theorem strictMono_prefixSplitEquiv_symm_block_future {r c : ℕ} {k : F
     rw [dite_eq_right ha, dite_eq_right hb]
     exact Nat.add_lt_add_left (Nat.sub_lt_sub_right (Nat.not_lt.mp ha) hab) c
 
-/-- **A strictly monotone block joins a common future exactly as the path law does.** For a
-contractable process, a strictly monotone selection `k` lying below a cutoff `c`, the joint law of
-the block `(X (k 0), …, X (k (r-1)))` with the future `(X c, X (c+1), …)` is the path law pushed
-through `prefixSplitEquiv r`, which is exactly that split.
+/-- *A strictly monotone block joins a common future exactly as the path law does.* For a
+contractable process, a strictly monotone selection {lean}`k` lying below a cutoff {lean}`c`, the
+joint law of the block $`(X (k 0), \ldots, X (k (r-1)))` with the future $`(X c, X (c+1), \ldots)`
+is the path law pushed through $`\operatorname{prefixSplitEquiv}(r)`, which is exactly that split.
 
-Two such blocks therefore have the *same* joint law with the *same* future — which is what makes a
+Two such blocks therefore have the _same_ joint law with the _same_ future — which is what makes a
 conditional statement given that future available. Note the equality is distributional: nothing
 here says a tail event is pointwise invariant under reindexing. -/
 private theorem map_block_future_eq_pathLaw_map {μ : Measure Ω} [IsFiniteMeasure μ]
@@ -103,9 +110,9 @@ private theorem map_block_future_eq_pathLaw_map {μ : Measure Ω} [IsFiniteMeasu
   rw [← hcomp, ← AEMeasurable.map_map_of_aemeasurable hsplit.aemeasurable
     (AEMeasurable.of_eval fun i ↦ hX_ae (φ i)), hreindex]
 
-/-- **Future-conditioned selection invariance for finite blocks.** Two strictly monotone selections
-of the same length, both lying below a cutoff `c`, have the same conditional law given the future
-`tailFamily X c`. -/
+/-- *Future-conditioned selection invariance for finite blocks.* Two strictly monotone selections of
+the same length, both lying below a cutoff {lean}`c`, have the same conditional law given the future
+{lean}`tailFamily X c`. -/
 theorem Contractable.condExp_block_comp_future_ae_eq {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n))
     {r c : ℕ} {k l : Fin r → ℕ} (hk : StrictMono k) (hl : StrictMono l)
@@ -124,8 +131,8 @@ theorem Contractable.condExp_block_comp_future_ae_eq {μ : Measure Ω} [IsFinite
     (AEMeasurable.of_eval fun i ↦ hX_ae (k i)) (AEMeasurable.of_eval fun i ↦ hX_ae (l i))
     hpair hf.aestronglyMeasurable
 
-/-- **Tail-conditioned selection invariance for finite blocks.** For a contractable process, any
-two *strictly monotone* selections of the same length have the same conditional law given the
+/-- *Tail-conditioned selection invariance for finite blocks.* For a contractable process, any
+two _strictly monotone_ selections of the same length have the same conditional law given the
 process tail.
 
 The mechanism is distributional, not pointwise: nothing here asserts that a tail event is invariant
@@ -154,11 +161,11 @@ theorem Contractable.condExp_block_comp_tailProcess_ae_eq {μ : Measure Ω} [IsF
     fun g ↦ condExp_condExp_of_le htail_le hfam_le
   exact (htower _).symm.trans ((condExp_congr_ae hfut).trans (htower _))
 
-/-- **Conditional law of head coordinates given the future.** For a contractable process and two
-head indices `j, k` below a cutoff `r`, the conditional expectations of `f ∘ X j` and `f ∘ X k`
-given the future σ-algebra `tailFamily X r` agree almost everywhere.
+/-- *Conditional law of head coordinates given the future.* For a contractable process and two head
+indices $`j, k` below a cutoff {lean}`r`, the conditional expectations of {lean}`f ∘ X j` and
+{lean}`f ∘ X k` given the future σ-algebra {lean}`tailFamily X r` agree almost everywhere.
 
-The single-coordinate case of `Contractable.condExp_block_comp_future_ae_eq`. -/
+The single-coordinate case of {name}`Contractable.condExp_block_comp_future_ae_eq`. -/
 theorem Contractable.condExp_comp_future_ae_eq {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n)) {r j k : ℕ}
     (hj : j < r) (hk : k < r) {f : α → ℝ} (hf : Measurable f) :
@@ -168,12 +175,12 @@ theorem Contractable.condExp_comp_future_ae_eq {μ : Measure Ω} [IsFiniteMeasur
     (fun _ ↦ hj) (fun _ ↦ hk)
     (f := fun x : Fin 1 → α ↦ f (x 0)) (hf.comp (measurable_pi_apply 0))
 
-/-- **Extreme members agree on the tail.** For a contractable process and arbitrary coordinates
-`j, k`, the conditional expectations of `f ∘ X j` and `f ∘ X k` given the process tail σ-algebra
-`tailProcess X` agree almost everywhere.
+/-- *Extreme members agree on the tail.* For a contractable process and arbitrary coordinates
+$`j, k`, the conditional expectations of {lean}`f ∘ X j` and {lean}`f ∘ X k` given the process tail
+σ-algebra {lean}`tailProcess X` agree almost everywhere.
 
-The single-coordinate case of `Contractable.condExp_block_comp_tailProcess_ae_eq`: a one-element
-selection is vacuously strictly monotone. -/
+The single-coordinate case of {name}`Contractable.condExp_block_comp_tailProcess_ae_eq`: a
+one-element selection is vacuously strictly monotone. -/
 theorem Contractable.condExp_comp_tailProcess_ae_eq {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ n, Measurable (X n)) {j k : ℕ}
     {f : α → ℝ} (hf : Measurable f) :

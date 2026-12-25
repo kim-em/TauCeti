@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.NoncentralBeta.Basic
 
+set_option doc.verso true
+
 /-!
 # Moments of noncentral Beta laws
 
@@ -16,12 +18,14 @@ zero-count component contributes zero, so the same formula includes the atom at 
 Dirac law at zero noncentrality. The first two series give the mean and variance.
 Bounded support gives every real exponential moment, including for invalid zero measures.
 
-The calculation uses `noncentralBetaMeasure_eq_sum` and the central Beta moment formula,
-following the mixture integration argument for noncentral chi moments.
+The calculation uses
+{name (full := TauCeti.Probability.noncentralBetaMeasure_eq_sum)}`noncentralBetaMeasure_eq_sum` and
+the central Beta moment formula, following the mixture integration argument for noncentral chi
+moments.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
 -/
 
@@ -91,7 +95,7 @@ theorem integral_pow_noncentralBetaMeasure (ha : 0 ≤ a) (hb : 0 < b) (n : ℕ)
         ∏ i ∈ Finset.range n, (a + j + i) / (a + j + b + i) :=
   (hasSum_integral_pow_noncentralBetaMeasure ha hb n).tsum_eq.symm
 
-/-- The mean is the Poisson average of `(a + j) / (a + b + j)`, including `a = 0`. -/
+/-- The mean is the Poisson average of $`(a + j) / (a + b + j)`, including $`a = 0`. -/
 theorem integral_id_noncentralBetaMeasure (ha : 0 ≤ a) (hb : 0 < b) :
     ∫ x, x ∂noncentralBetaMeasure a b l = ∑' j : ℕ,
       (exp (-(l : ℝ) / 2) * ((l : ℝ) / 2) ^ j / j.factorial) *

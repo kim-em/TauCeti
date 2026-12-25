@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Poisson.Mixed.Support
 public import TauCeti.Probability.Quantile.Discrete
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Quantiles of mixed Poisson laws
 
@@ -16,16 +18,16 @@ An interior quantile of a real-cast mixed Poisson count is the least natural num
 cumulative mixed-Poisson mass reaches the requested level. This file states that crossing using
 the explicit cumulative mass series, so it can be evaluated directly from the mixing law.
 
-Every mixed Poisson law has positive mass at zero: conditionally on any finite rate `x`, the
-zero-count probability is `exp (-x)`. Consequently its lower quantiles are zero on a nonempty
+Every mixed Poisson law has positive mass at zero: conditionally on any finite rate $`x`, the
+zero-count probability is $`\exp (-x)`. Consequently its lower quantiles are zero on a nonempty
 initial interval, and their one-sided limit at probability level zero is zero.
 At level one the limit is positive infinity whenever the mixing law gives positive mass to
 nonzero rates, and zero when it is concentrated at rate zero.
 
 ## References
 
-* J. Grandell, *Mixed Poisson Processes*, Chapman & Hall (1997), ch. 2.
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley
+* J. Grandell, _Mixed Poisson Processes_, Chapman & Hall (1997), ch. 2.
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley
   (2005), §8.3.
 -/
 
@@ -52,7 +54,7 @@ theorem quantile_map_cast_mixedPoissonMeasure_eq_iff (ρ : Measure ℝ≥0)
   simp_rw [mixedPoissonMeasure_real_Iic]
 
 /-- The initial constant segment of a mixed Poisson quantile ends at the mixed probability of a
-zero count, `∫ x, exp (-x) ∂ρ`. -/
+zero count, {lean}`∫ x, exp (-x) ∂ρ`. -/
 @[simp]
 theorem quantile_map_cast_mixedPoissonMeasure_eq_zero_iff (ρ : Measure ℝ≥0)
     [IsProbabilityMeasure ρ] (hu : u ∈ Ioo 0 1) :

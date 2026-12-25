@@ -9,21 +9,25 @@ public import TauCeti.Probability.Distributions.NoncentralChi.Basic
 import TauCeti.Probability.Distributions.Chi.Moments
 import TauCeti.Probability.Distributions.NoncentralChiSquared.Moments
 
+set_option doc.verso true
+
 /-!
 # Moments of noncentral chi laws
 
 Every natural moment of a noncentral chi law is finite and is a convergent Poisson average
 of central chi moments. The formulas include degree zero, whose zero-count component is
 a point mass at zero: it contributes one at order zero and zero at positive orders.
-The second moment is `s ^ 2 * (k + δ ^ 2)`, so the mean series also determines the variance.
+The second moment is $`s^2 \cdot (k + \delta^2)`, so the mean series also determines the variance.
 Every real exponential moment is finite, without a closed-form mgf assertion.
 
-The moment series uses `noncentralChiMeasure_eq_sum` and the central chi Gamma-function
-formula. Exponential integrability follows from that of the noncentral chi-squared law.
+The moment series uses
+{name (full := TauCeti.Probability.noncentralChiMeasure_eq_sum)}`noncentralChiMeasure_eq_sum` and
+the central chi Gamma-function formula. Exponential integrability follows from that of the
+noncentral chi-squared law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -58,7 +62,8 @@ theorem integrable_exp_mul_id_noncentralChiMeasure (k : ℝ) (δ : ℝ≥0) (s t
   have hsqrt := sq_sqrt hx
   nlinarith
 
-/-- The exact exponential-integrability domain of every noncentral chi law is all of `ℝ`. -/
+/-- The exact exponential-integrability domain of every noncentral chi law is all of $`\mathbb{R}`.
+-/
 @[simp]
 theorem integrableExpSet_id_noncentralChiMeasure (k : ℝ) (δ : ℝ≥0) (s : ℝ) :
     integrableExpSet id (noncentralChiMeasure k δ s) = univ := by
@@ -74,7 +79,7 @@ theorem integrable_pow_noncentralChiMeasure (k : ℝ) (δ : ℝ≥0) (s : ℝ) (
 
 /-- The natural-moment series converges to the corresponding moment. The order-zero term
 is one before weighting, including for the degree-zero component; at positive orders the
-Gamma ratio is zero at that component because `Real.Gamma 0 = 0`. -/
+Gamma ratio is zero at that component because {lean}`Real.Gamma 0 = 0`. -/
 theorem hasSum_integral_pow_noncentralChiMeasure (hk : 0 ≤ k) (hs : 0 < s) (n : ℕ) :
     HasSum (fun j : ℕ ↦
       (exp (-(δ : ℝ) ^ 2 / 2) * ((δ : ℝ) ^ 2 / 2) ^ j / j.factorial) *
@@ -168,7 +173,7 @@ theorem integral_pow_of_hasLaw_noncentralChiMeasure (hk : 0 ≤ k) (hs : 0 < s)
     integral_pow_noncentralChiMeasure hk hs]
 
 /-- A variable with noncentral chi law has the explicit second moment
-`s ^ 2 * (k + δ ^ 2)`. -/
+$`s^2 \cdot (k + \delta^2)`. -/
 theorem integral_sq_of_hasLaw_noncentralChiMeasure (hk : 0 ≤ k) (hs : 0 < s)
     (hX : HasLaw X (noncentralChiMeasure k δ s) P) :
     ∫ ω, X ω ^ 2 ∂P = s ^ 2 * (k + (δ : ℝ) ^ 2) := by

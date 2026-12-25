@@ -12,6 +12,8 @@ import TauCeti.Probability.Distributions.Stable.Operations
 import TauCeti.Probability.Distributions.Affine
 import Mathlib.MeasureTheory.Group.IntegralConvolution
 
+set_option doc.verso true
+
 /-!
 # Second moments of scalar stable laws
 
@@ -26,7 +28,7 @@ the exceptions use the existing Dirac and Gaussian moment theory.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 

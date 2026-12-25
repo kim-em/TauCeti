@@ -6,30 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Exchangeability.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry notions under a coordinatewise almost-everywhere change of process
 
-Every symmetry predicate in this file is a statement about the finite-dimensional laws of `X`, or
-— for `FullyExchangeable` — about its path law, so each sees the coordinates only modulo
-`μ`-a.e. equality. This file records that replacing each `X i` by a coordinatewise a.e. equal
-`Y i` changes none of `ExchangeableAt`, `Exchangeable`, `FullyExchangeable` and `Contractable`.
-The underlying congruence API for `blockLaw`, `prefixLaw` and `pathLaw` lives with those generic
-process constructions in `Probability/Process/PathLaw/Basic.lean`.
+Every symmetry predicate in this file is a statement about the finite-dimensional laws of $`X`, or —
+for {name}`TauCeti.Probability.FullyExchangeable` — about its path law, so each sees the coordinates
+only modulo $`\mu`-a.e. equality. This file records that replacing each $`X_i` by a coordinatewise
+a.e. equal $`Y_i` changes none of {name}`TauCeti.Probability.ExchangeableAt`,
+{name}`TauCeti.Probability.Exchangeable`, {name}`TauCeti.Probability.FullyExchangeable` and
+{name}`TauCeti.Probability.Contractable`. The underlying congruence API for
+{name}`TauCeti.Probability.blockLaw`, {name}`TauCeti.Probability.prefixLaw` and
+{name}`TauCeti.Probability.pathLaw` lives with those generic process constructions in
+{module}`TauCeti.Probability.Process.PathLaw.Basic`.
 
 Changing a random variable on a null set is routine — most often to replace an a.e. measurable
 coordinate by a measurable version — and without these lemmas a valid process becomes unusable at
 the interfaces that demand exact measurability. The representation predicates get the same treatment
-beside their own definitions, in `MixedIID/Congr.lean` and `ConditionallyIID/Congr.lean`.
+beside their own definitions, in
+{module -checked}`TauCeti.Probability.Exchangeability.MixedIID.Congr` and
+{module -checked}`TauCeti.Probability.Exchangeability.ConditionallyIID.Congr`.
 
 ## Main results
 
-* `ExchangeableAt.congr`, `Exchangeable.congr`, `FullyExchangeable.congr`, `Contractable.congr` —
-  the symmetry predicates transport.
+* {forward (full := TauCeti.Probability.ExchangeableAt.congr)}`ExchangeableAt.congr`,
+  {forward (full := TauCeti.Probability.Exchangeable.congr)}`Exchangeable.congr`,
+  {forward (full := TauCeti.Probability.FullyExchangeable.congr)}`FullyExchangeable.congr`,
+  {forward (full := TauCeti.Probability.Contractable.congr)}`Contractable.congr` — the symmetry
+  predicates transport.
 
 ## Implementation
 
-The generic path-law congruence lemmas reduce to `Measure.map_congr`; the symmetry predicates then
+The generic path-law congruence lemmas reduce to
+{name (full := MeasureTheory.Measure.map_congr)}`Measure.map_congr`; the symmetry predicates then
 transport by rewriting their defining law equalities.
 -/
 

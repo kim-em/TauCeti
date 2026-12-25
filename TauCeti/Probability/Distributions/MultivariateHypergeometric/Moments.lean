@@ -8,40 +8,44 @@ module
 public import TauCeti.Probability.Distributions.MultivariateHypergeometric.Aggregation
 public import TauCeti.Probability.Distributions.Multinomial.Basic
 public import TauCeti.Probability.Moments.Covariance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the multivariate hypergeometric distribution
 
-Draw `n` objects without replacement from a population of `N = ∑ i, K i` objects, `K i` of them
-in category `i`, and write `pᵢ = K i / N`.  The count vector has mean `n p` and covariance
+Draw $`n` objects without replacement from a population of $`N = \sum_i K_i` objects, $`K_i` of them
+in category $`i`, and write $`p_i = K i / N`.  The count vector has mean $`n p` and covariance
 
-```text
+```
   n (N - n) / (N - 1) • (diag p - p pᵀ),
 ```
 
-the multinomial covariance of `n` draws with replacement times the finite-population correction
-`(N - n) / (N - 1)`.  The total count drawn from a set of categories is hypergeometric, which
+the multinomial covariance of $`n` draws with replacement times the finite-population correction
+$`(N - n) / (N - 1)`.  The total count drawn from a set of categories is hypergeometric, which
 gives the variance of every group total; the covariance of two distinct counts then follows by
 polarization from the variances of the two counts and of their sum.
 
-All formulas hold whenever `n ≤ N`, with Lean's convention `x / 0 = 0`: for populations of size
-zero or one the law is a Dirac law, so its covariance vanishes, and so does the totalized
-correction factor `(N - n) / (N - 1)`.  The Euclidean mean, covariance matrix, and
-covariance bilinear form use the coordinate cast `multinomialToEuclidean`.
+All formulas hold whenever $`n \le N`, with Lean's convention $`x / 0 = 0`: for populations of size
+zero or one the law is a Dirac law, so its covariance vanishes, and so does the totalized correction
+factor $`(N - n) / (N - 1)`. The Euclidean mean, covariance matrix, and covariance bilinear form use
+the coordinate cast {forward_lean (ns := TauCeti.Probability)}`multinomialToEuclidean`.
 
 ## Main results
 
-* `TauCeti.Probability.integral_cast_apply_multivariateHypergeometricMeasure`: the mean count.
-* `TauCeti.Probability.variance_sum_cast_apply_multivariateHypergeometricMeasure`: the variance
-  of the total count drawn from a set of categories.
-* `TauCeti.Probability.covariance_cast_apply_multivariateHypergeometricMeasure`: the covariance of
-  two counts.
-* `TauCeti.Probability.covMatrix_map_multinomialToEuclidean_multivariateHypergeometricMeasure`:
+* {forward}`TauCeti.Probability.integral_cast_apply_multivariateHypergeometricMeasure`: the mean
+  count.
+* {forward}`TauCeti.Probability.variance_sum_cast_apply_multivariateHypergeometricMeasure`: the
+  variance of the total count drawn from a set of categories.
+* {forward}`TauCeti.Probability.covariance_cast_apply_multivariateHypergeometricMeasure`: the
+  covariance of two counts.
+* {forward}`TauCeti.Probability.covMatrix_map_multinomialToEuclidean_multivariateHypergeometricMeasure`:
   the covariance matrix.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 39.
 -/
 
@@ -62,7 +66,7 @@ theorem memLp_cast_apply_multivariateHypergeometricMeasure (K : ι → ℕ) (n :
   (memLp_two_iff_integrable_sq .of_discrete).2
     (integrable_multivariateHypergeometricMeasure _ K n)
 
-/-- The mean of a multivariate hypergeometric count is `n K i / N`. -/
+/-- The mean of a multivariate hypergeometric count is $`n K_i / N`. -/
 @[simp]
 theorem integral_cast_apply_multivariateHypergeometricMeasure {K : ι → ℕ} {n : ℕ}
     (hn : n ≤ ∑ j, K j) (i : ι) :
@@ -75,9 +79,9 @@ theorem integral_cast_apply_multivariateHypergeometricMeasure {K : ι → ℕ} {
     integral_map Measurable.of_discrete.aemeasurable (by fun_prop)] at h
   simpa using h
 
-/-- The total count drawn from a set `s` of categories of a multivariate hypergeometric law has
-the hypergeometric variance `n q (1 - q) (N - n) / (N - 1)`, where `q` is the proportion of the
-population in the categories of `s`. -/
+/-- The total count drawn from a set {lean}`s` of categories of a multivariate hypergeometric law
+has the hypergeometric variance $`n q (1 - q) (N - n) / (N - 1)`, where $`q` is the proportion of
+the population in the categories of {lean}`s`. -/
 theorem variance_sum_cast_apply_multivariateHypergeometricMeasure {K : ι → ℕ} {n : ℕ}
     (hn : n ≤ ∑ j, K j) (s : Finset ι) :
     Var[fun k : ι → ℕ ↦ ∑ i ∈ s, (k i : ℝ); multivariateHypergeometricMeasure K n] =
@@ -91,8 +95,8 @@ theorem variance_sum_cast_apply_multivariateHypergeometricMeasure {K : ι → �
     variance_map (by fun_prop) (by fun_prop)] at h
   simpa [Function.comp_def] using h
 
-/-- The variance of a multivariate hypergeometric count is `n pᵢ (1 - pᵢ) (N - n) / (N - 1)`,
-where `pᵢ = K i / N`. -/
+/-- The variance of a multivariate hypergeometric count is $`n p_i (1 - p_i) (N - n) / (N - 1)`,
+where $`p_i = K i / N`. -/
 @[simp]
 theorem variance_cast_apply_multivariateHypergeometricMeasure {K : ι → ℕ} {n : ℕ}
     (hn : n ≤ ∑ j, K j) (i : ι) :
@@ -103,7 +107,7 @@ theorem variance_cast_apply_multivariateHypergeometricMeasure {K : ι → ℕ} {
 
 open scoped Classical in
 /-- The covariance of two multivariate hypergeometric counts is
-`n (N - n) / (N - 1) (pᵢ δᵢⱼ - pᵢ pⱼ)`, where `pᵢ = K i / N`. -/
+$`n (N - n) / (N - 1) (p_i \delta_{ij} - p_i p_j)`, where $`p_i = K i / N`. -/
 @[simp]
 theorem covariance_cast_apply_multivariateHypergeometricMeasure {K : ι → ℕ} {n : ℕ}
     (hn : n ≤ ∑ j, K j) (i j : ι) :
@@ -138,7 +142,7 @@ theorem memLp_id_map_multinomialToEuclidean_multivariateHypergeometricMeasure (K
   simpa only [Function.comp_apply, id_eq, multinomialToEuclidean_apply] using
     memLp_cast_apply_multivariateHypergeometricMeasure K n i
 
-/-- The Euclidean multivariate hypergeometric mean is `n p`, with coordinates `n K i / N`. -/
+/-- The Euclidean multivariate hypergeometric mean is $`n p`, with coordinates $`n K_i / N`. -/
 @[simp]
 theorem integral_id_map_multinomialToEuclidean_multivariateHypergeometricMeasure
     {K : ι → ℕ} {n : ℕ} (hn : n ≤ ∑ j, K j) :
@@ -154,7 +158,7 @@ theorem integral_id_map_multinomialToEuclidean_multivariateHypergeometricMeasure
 
 open scoped Classical in
 /-- The covariance matrix of the Euclidean multivariate hypergeometric law is
-`n (N - n) / (N - 1) • (diag p - p pᵀ)`, where `pᵢ = K i / N`. -/
+$`n(N - n) / (N - 1) \cdot (\operatorname{diag}(p) - p(p^T))`, where $`p_i = K i / N`. -/
 @[simp]
 theorem covMatrix_map_multinomialToEuclidean_multivariateHypergeometricMeasure
     {K : ι → ℕ} {n : ℕ} (hn : n ≤ ∑ j, K j) :
@@ -171,7 +175,7 @@ theorem covMatrix_map_multinomialToEuclidean_multivariateHypergeometricMeasure
 
 open scoped Classical in
 /-- The covariance bilinear form of the Euclidean multivariate hypergeometric law is represented
-by `n (N - n) / (N - 1) • (diag p - p pᵀ)`, where `pᵢ = K i / N`. -/
+by $`n(N - n) / (N - 1) \cdot (\operatorname{diag}(p) - p(p^T))`, where $`p_i = K i / N`. -/
 @[simp]
 theorem covarianceBilin_map_multinomialToEuclidean_multivariateHypergeometricMeasure
     {K : ι → ℕ} {n : ℕ} (hn : n ≤ ∑ j, K j) (x y : EuclideanSpace ℝ ι) :

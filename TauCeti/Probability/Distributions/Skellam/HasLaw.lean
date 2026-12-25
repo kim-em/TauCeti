@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.Skellam.Transforms
 
 import TauCeti.Probability.Distributions.Skellam.Cdf
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Observable formulas for the Skellam distribution
@@ -20,18 +23,18 @@ difference of the two Poisson rates and the variance is their sum.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.measureReal_le_skellamMeasure` gives the cumulative probability as a
-  Poisson-weighted series of Poisson cumulative masses;
-* `ProbabilityTheory.HasLaw.integrableExpSet_intCast_skellamMeasure`,
-  `ProbabilityTheory.HasLaw.mgf_intCast_skellamMeasure`, and
-  `ProbabilityTheory.HasLaw.cgf_intCast_skellamMeasure` give the exponential transforms of the
-  real cast;
-* `ProbabilityTheory.HasLaw.integrable_pow_intCast_skellamMeasure`,
-  `ProbabilityTheory.HasLaw.integral_intCast_skellamMeasure`, and
-  `ProbabilityTheory.HasLaw.variance_intCast_skellamMeasure` give its natural moments, mean, and
-  variance;
-* `ProbabilityTheory.HasLaw.charFun_intCast_skellamMeasure` gives the characteristic function of
-  the real cast.
+* {forward}`ProbabilityTheory.HasLaw.measureReal_le_skellamMeasure` gives the cumulative probability
+  as a Poisson-weighted series of Poisson cumulative masses;
+* {forward}`ProbabilityTheory.HasLaw.integrableExpSet_intCast_skellamMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.mgf_intCast_skellamMeasure`, and
+  {forward}`ProbabilityTheory.HasLaw.cgf_intCast_skellamMeasure` give the exponential transforms of
+  the real cast;
+* {forward}`ProbabilityTheory.HasLaw.integrable_pow_intCast_skellamMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.integral_intCast_skellamMeasure`, and
+  {forward}`ProbabilityTheory.HasLaw.variance_intCast_skellamMeasure` give its natural moments,
+  mean, and variance;
+* {forward}`ProbabilityTheory.HasLaw.charFun_intCast_skellamMeasure` gives the characteristic
+  function of the real cast.
 
 ## References
 

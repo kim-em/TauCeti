@@ -11,34 +11,44 @@ public import TauCeti.Probability.Distributions.Gaussian.Symmetry
 
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate-tail integrability and moments under the standard Gaussian measure
 
-Under the standard Gaussian measure on `EuclideanSpace ℝ ι`, composing any bounded linear map
-`U : EuclideanSpace ℝ ι →L[ℝ] Y` with a measurable coordinatewise mask (`PiLp.coordIndicator`,
-`EuclideanSpace.truncVec`, or `EuclideanSpace.tailVec`) belongs to every finite `Lᵖ` space.
+Under the standard Gaussian measure on {forward_lean}`EuclideanSpace ℝ ι`, composing any bounded
+linear map $`U` (a {name}`ContinuousLinearMap` from {forward_lean}`EuclideanSpace ℝ ι` to a real
+normed space $`Y`) with a measurable coordinatewise mask
+({name}`PiLp.coordIndicator`, {name}`EuclideanSpace.truncVec`, or {name}`EuclideanSpace.tailVec`)
+belongs to every finite $`L^p` space.
 
-In particular, distinct coordinates of `EuclideanSpace.tailVec t` are uncorrelated, each diagonal
-coordinate has second moment equal to the one-dimensional Gaussian tail second moment
-`∫_{|r| > t} r² dγ₁`, and therefore `𝔼[|f (tailVec t g)|²] = ‖f‖² ∫_{|r| > t} r² dγ₁` for every
-`f : StrongDual ℝ (EuclideanSpace ℝ ι)`.
+In particular, distinct coordinates of {forward_lean}`EuclideanSpace.tailVec t` are uncorrelated,
+each diagonal coordinate has second moment equal to the one-dimensional Gaussian tail second moment
+$`\int_{|r| > t} r^2 \, d\gamma_1`, and therefore
+$`\mathbb{E}[|f(\operatorname{tailVec}(t, g))|^2] = \|f\|^2 \int_{|r| > t} r^2 \, d\gamma_1` for
+every {forward_lean}`(f : StrongDual ℝ (EuclideanSpace ℝ ι))`.
 
 ## Main declarations
 
-* `TauCeti.Probability.memLp_coordIndicator`, `TauCeti.Probability.memLp_truncVec`,
-  `TauCeti.Probability.memLp_tailVec`: finite `Lᵖ` membership of coordinate masks under
-  `stdGaussian`.
-* `ContinuousLinearMap.memLp_comp_coordIndicator`, `ContinuousLinearMap.memLp_comp_truncVec`,
-  `ContinuousLinearMap.memLp_comp_tailVec`: finite `Lᵖ` membership of bounded linear images of
-  coordinate masks under `stdGaussian`.
-* `TauCeti.Probability.truncVec_sign`, `TauCeti.Probability.tailVec_sign`: coordinatewise
-  truncation and tail masking commute with `PiLp.sign`.
-* `TauCeti.Probability.integrable_tailVec_mul`: integrability of pairwise products of tail
+* {forward}`TauCeti.Probability.memLp_coordIndicator`,
+  {forward}`TauCeti.Probability.memLp_truncVec`, {forward}`TauCeti.Probability.memLp_tailVec`:
+  finite $`L^p` membership of coordinate masks under
+  {name (full := ProbabilityTheory.stdGaussian)}`stdGaussian`.
+* {forward}`ContinuousLinearMap.memLp_comp_coordIndicator`,
+  {forward}`ContinuousLinearMap.memLp_comp_truncVec`,
+  {forward}`ContinuousLinearMap.memLp_comp_tailVec`: finite $`L^p` membership of bounded linear
+  images of coordinate masks under {name (full := ProbabilityTheory.stdGaussian)}`stdGaussian`.
+* {forward}`TauCeti.Probability.truncVec_sign`, {forward}`TauCeti.Probability.tailVec_sign`:
+  coordinatewise truncation and tail masking commute with {name}`PiLp.sign`.
+* {forward}`TauCeti.Probability.integrable_tailVec_mul`: integrability of pairwise products of tail
   coordinates.
-* `TauCeti.Probability.integral_tailVec_mul_of_ne`: distinct tail coordinates are uncorrelated.
-* `TauCeti.Probability.integral_tailVec_mul_self`: diagonal tail second moment.
-* `ContinuousLinearMap.integral_sq_apply_tailVec`: second moment of `f (tailVec t g)`.
+* {forward}`TauCeti.Probability.integral_tailVec_mul_of_ne`: distinct tail coordinates are
+  uncorrelated.
+* {forward}`TauCeti.Probability.integral_tailVec_mul_self`: diagonal tail second moment.
+* {forward}`ContinuousLinearMap.integral_sq_apply_tailVec`: second moment of
+  $`f(\operatorname{tailVec}(t, g))`.
 -/
 
 public section
@@ -52,8 +62,8 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Under the standard Gaussian measure on `EuclideanSpace ℝ ι`, a measurable coordinate mask
-`PiLp.coordIndicator s` belongs to every finite `Lᵖ` space. -/
+/-- Under the standard Gaussian measure on {lean}`EuclideanSpace ℝ ι`, a measurable coordinate mask
+{lean}`PiLp.coordIndicator s` belongs to every finite $`L^p` space. -/
 theorem memLp_coordIndicator {s : Set ℝ} (hs : MeasurableSet s) {p : ℝ≥0∞} (hp : p ≠ ∞) :
     MemLp (PiLp.coordIndicator s : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) p
       (stdGaussian (EuclideanSpace ℝ ι)) :=
@@ -61,15 +71,15 @@ theorem memLp_coordIndicator {s : Set ℝ} (hs : MeasurableSet s) {p : ℝ≥0�
     (PiLp.measurable_coordIndicator hs).aestronglyMeasurable
     (Filter.Eventually.of_forall (PiLp.norm_coordIndicator_le s))
 
-/-- Under the standard Gaussian measure on `EuclideanSpace ℝ ι`, coordinate truncation
-`EuclideanSpace.truncVec t` belongs to every finite `Lᵖ` space. -/
+/-- Under the standard Gaussian measure on {lean}`EuclideanSpace ℝ ι`, coordinate truncation
+{lean}`EuclideanSpace.truncVec t` belongs to every finite $`L^p` space. -/
 theorem memLp_truncVec (t : ℝ) {p : ℝ≥0∞} (hp : p ≠ ∞) :
     MemLp (EuclideanSpace.truncVec (ι := ι) t) p (stdGaussian (EuclideanSpace ℝ ι)) := by
   rw [funext (EuclideanSpace.truncVec_def t)]
   exact memLp_coordIndicator (measurableSet_le continuous_abs.measurable measurable_const) hp
 
-/-- Under the standard Gaussian measure on `EuclideanSpace ℝ ι`, coordinate tail masking
-`EuclideanSpace.tailVec t` belongs to every finite `Lᵖ` space. -/
+/-- Under the standard Gaussian measure on {lean}`EuclideanSpace ℝ ι`, coordinate tail masking
+{lean}`EuclideanSpace.tailVec t` belongs to every finite $`L^p` space. -/
 theorem memLp_tailVec (t : ℝ) {p : ℝ≥0∞} (hp : p ≠ ∞) :
     MemLp (EuclideanSpace.tailVec (ι := ι) t) p (stdGaussian (EuclideanSpace ℝ ι)) := by
   rw [funext (EuclideanSpace.tailVec_def t)]
@@ -81,8 +91,8 @@ namespace ContinuousLinearMap
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Composing a bounded linear map `U` on real Euclidean space with a measurable coordinate mask
-belongs to every finite `Lᵖ` space under the standard Gaussian measure. -/
+/-- Composing a bounded linear map {lean}`U` on real Euclidean space with a measurable coordinate
+mask belongs to every finite $`L^p` space under the standard Gaussian measure. -/
 theorem memLp_comp_coordIndicator {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (U : EuclideanSpace ℝ ι →L[ℝ] Y) {s : Set ℝ} (hs : MeasurableSet s)
     {p : ℝ≥0∞} (hp : p ≠ ∞) :
@@ -90,16 +100,16 @@ theorem memLp_comp_coordIndicator {Y : Type*} [NormedAddCommGroup Y] [NormedSpac
       (stdGaussian (EuclideanSpace ℝ ι)) :=
   U.comp_memLp' (TauCeti.Probability.memLp_coordIndicator hs hp)
 
-/-- Composing a bounded linear map `U` on real Euclidean space with coordinate truncation belongs
-to every finite `Lᵖ` space under the standard Gaussian measure. -/
+/-- Composing a bounded linear map {lean}`U` on real Euclidean space with coordinate truncation
+belongs to every finite $`L^p` space under the standard Gaussian measure. -/
 theorem memLp_comp_truncVec {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (U : EuclideanSpace ℝ ι →L[ℝ] Y) (t : ℝ) {p : ℝ≥0∞} (hp : p ≠ ∞) :
     MemLp (fun g : EuclideanSpace ℝ ι ↦ U (EuclideanSpace.truncVec t g)) p
       (stdGaussian (EuclideanSpace ℝ ι)) :=
   U.comp_memLp' (TauCeti.Probability.memLp_truncVec t hp)
 
-/-- Composing a bounded linear map `U` on real Euclidean space with coordinate tail masking belongs
-to every finite `Lᵖ` space under the standard Gaussian measure. -/
+/-- Composing a bounded linear map {lean}`U` on real Euclidean space with coordinate tail masking
+belongs to every finite $`L^p` space under the standard Gaussian measure. -/
 theorem memLp_comp_tailVec {Y : Type*} [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     (U : EuclideanSpace ℝ ι →L[ℝ] Y) (t : ℝ) {p : ℝ≥0∞} (hp : p ≠ ∞) :
     MemLp (fun g : EuclideanSpace ℝ ι ↦ U (EuclideanSpace.tailVec t g)) p
@@ -112,19 +122,19 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Coordinatewise truncation commutes with `PiLp.sign`. -/
+/-- Coordinatewise truncation commutes with {name}`PiLp.sign`. -/
 theorem truncVec_sign (t : ℝ) (ε : ι → ℤˣ) (g : EuclideanSpace ℝ ι) (i : ι) :
     EuclideanSpace.truncVec t (PiLp.sign (𝕜 := ℝ) ε g) i = ε i • EuclideanSpace.truncVec t g i := by
   simp only [EuclideanSpace.truncVec_apply, PiLp.sign_apply, ← Real.norm_eq_abs, norm_units_zsmul]
   split_ifs <;> simp
 
-/-- Coordinatewise tail masking commutes with `PiLp.sign`. -/
+/-- Coordinatewise tail masking commutes with {name}`PiLp.sign`. -/
 theorem tailVec_sign (t : ℝ) (ε : ι → ℤˣ) (g : EuclideanSpace ℝ ι) (i : ι) :
     EuclideanSpace.tailVec t (PiLp.sign (𝕜 := ℝ) ε g) i = ε i • EuclideanSpace.tailVec t g i := by
   simp only [EuclideanSpace.tailVec_apply, PiLp.sign_apply, ← Real.norm_eq_abs, norm_units_zsmul]
   split_ifs <;> simp
 
-/-- The product of two coordinates of the Gaussian tail vector `EuclideanSpace.tailVec` is
+/-- The product of two coordinates of the Gaussian tail vector {name}`EuclideanSpace.tailVec` is
 integrable under the standard Gaussian measure. -/
 theorem integrable_tailVec_mul (t : ℝ) (i j : ι) :
     Integrable (fun g : EuclideanSpace ℝ ι ↦
@@ -134,7 +144,7 @@ theorem integrable_tailVec_mul (t : ℝ) (i j : ι) :
   have : ENNReal.HolderConjugate 2 2 := ⟨by simp [ENNReal.inv_two_add_inv_two]⟩
   exact (hmem.eval_piLp i).integrable_mul (hmem.eval_piLp j)
 
-/-- Distinct coordinates of the Gaussian tail vector `EuclideanSpace.tailVec` are uncorrelated
+/-- Distinct coordinates of the Gaussian tail vector {name}`EuclideanSpace.tailVec` are uncorrelated
 under the standard Gaussian measure. -/
 theorem integral_tailVec_mul_of_ne (t : ℝ) {i j : ι} (hij : i ≠ j) :
     ∫ g, EuclideanSpace.tailVec t g i * EuclideanSpace.tailVec t g j
@@ -156,8 +166,8 @@ theorem integral_tailVec_mul_of_ne (t : ℝ) {i j : ι} (hij : i ≠ j) :
       Units.val_neg, Units.val_one, neg_smul, one_smul, neg_mul]
   linarith
 
-/-- Each coordinate of `EuclideanSpace.tailVec t` has second moment equal to the one-dimensional
-Gaussian tail second moment. -/
+/-- Each coordinate of {lean}`EuclideanSpace.tailVec t` has second moment equal to the
+one-dimensional Gaussian tail second moment. -/
 theorem integral_tailVec_mul_self (t : ℝ) (i : ι) :
     ∫ g, EuclideanSpace.tailVec t g i * EuclideanSpace.tailVec t g i
         ∂stdGaussian (EuclideanSpace ℝ ι) =
@@ -184,8 +194,10 @@ namespace ContinuousLinearMap
 
 variable {ι : Type*} [Fintype ι]
 
-/-- On a real continuous linear functional `f`, the expected squared value on `tailVec t g`
-equals `‖f‖²` times the one-dimensional Gaussian tail second moment. -/
+/-- On a real continuous linear functional {lean}`f`, the expected squared value on
+$`\operatorname{tailVec}(t, g)` equals $`\|f\|^2` times the one-dimensional Gaussian tail second
+moment.
+-/
 theorem integral_sq_apply_tailVec (f : StrongDual ℝ (EuclideanSpace ℝ ι)) (t : ℝ) :
     ∫ g, |f (EuclideanSpace.tailVec t g)| ^ 2 ∂stdGaussian (EuclideanSpace ℝ ι) =
       ‖f‖ ^ 2 * ∫ r in {r : ℝ | t < |r|}, r ^ 2 ∂gaussianReal 0 1 := by

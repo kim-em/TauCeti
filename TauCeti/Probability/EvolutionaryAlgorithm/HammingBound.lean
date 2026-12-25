@@ -8,22 +8,25 @@ module
 public import TauCeti.Probability.EvolutionaryAlgorithm.ElitistKernel
 import Mathlib.MeasureTheory.Integral.Pi
 import TauCeti.InformationTheory.Hamming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamming distance after one elitist mutation
 
-For a target string `z` and `a ∈ [0, 1]`, the potential `a ^ hammingDist x z` gives a factor
-of `a` to each bit that differs from the target. Suppose each bit of `x` flips independently
-with probability `p ∈ [0, 1]`. For any objective,
-`TauCeti.integral_pow_hammingDist_elitistKernel_le` bounds the expected potential after
-elitist selection by `(p + (1 - p) * a) ^ hammingDist x z`.
+For a target string $`z` and $`a \in [0, 1]`, the potential $`a^{\operatorname{hammingDist}(x, z)}`
+gives a factor of $`a` to each bit that differs from the target. Suppose each bit of $`x` flips
+independently with probability $`p \in [0, 1]`. For any objective,
+{forward}`TauCeti.integral_pow_hammingDist_elitistKernel_le` bounds the expected potential after
+elitist selection by $`(p + (1 - p) a)^{\operatorname{hammingDist}(x, z)}`.
 
-This is the one-step estimate for bounding the probability of reaching a target by time `t`.
-The base `1 - (1 - p) ^ t` becomes `1 - (1 - p) ^ (t + 1)` under this update.
+This is the one-step estimate for bounding the probability of reaching a target by time $`t`.
+The base $`1 - (1 - p)^t` becomes $`1 - (1 - p)^{t + 1}` under this update.
 
 ## References
 
-* B. Doerr, *Probabilistic tools for the analysis of randomized optimization heuristics*,
+* B. Doerr, _Probabilistic tools for the analysis of randomized optimization heuristics_,
   arXiv:1801.06733v6 (2021), proof of Theorem 1.9.4. We use the observation that an unflipped
   bit cannot be corrected, here for arbitrary mutation rates and targets.
 -/
@@ -34,9 +37,10 @@ open MeasureTheory ProbabilityTheory
 
 namespace TauCeti
 
-/-- For any objective `f` and target `z`, after one elitist step with independent bit flips
-of probability `p`, the expected value of `a` to the power of the new Hamming distance is at
-most `p + (1 - p) * a` to the power of the initial distance, for `0 ≤ a ≤ 1`. -/
+/-- For any objective {lean}`f` and target {lean}`z`, after one elitist step with independent bit
+flips of probability {lean}`p`, the expected value of {lean}`a` to the power of the new Hamming
+distance is at most $`p + (1 - p) \cdot a` to the power of the initial distance, for
+$`0 \le a \le 1`. -/
 theorem integral_pow_hammingDist_elitistKernel_le {n : ℕ} {β : Type*} [LE β] [DecidableLE β]
     (f : (Fin n → Bool) → β) (x z : Fin n → Bool) (p : unitInterval) {a : ℝ}
     (ha : a ∈ Set.Icc (0 : ℝ) 1) :

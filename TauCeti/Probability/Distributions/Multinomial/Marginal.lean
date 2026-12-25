@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Distributions.Binomial
 public import TauCeti.Probability.Distributions.Multinomial.Basic
 import TauCeti.Algebra.Order.Antidiag.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate marginals of the multinomial distribution
@@ -18,12 +21,13 @@ level of measures.
 
 ## Main definitions and results
 
-* `Convexity.StdSimplex.multinomialCellProbability`: a cell weight as a unit-interval parameter.
-* `TauCeti.Probability.map_eval_multinomialMeasure`: a coordinate marginal is binomial.
+* {forward}`Convexity.StdSimplex.multinomialCellProbability`: a cell weight as a unit-interval
+  parameter.
+* {forward}`TauCeti.Probability.map_eval_multinomialMeasure`: a coordinate marginal is binomial.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 35.
 -/
 
@@ -106,7 +110,7 @@ private lemma multinomialWeight_add_apply (w : ι → NNReal) (i : ι) (m q : �
   ring
 
 open Classical in
-/-- The inner sum over the other cells vanishes unless the count at `i` is `m`. -/
+/-- The inner sum over the other cells vanishes unless the count at {lean}`i` is {lean}`m`. -/
 private lemma sum_piAntidiag_ite_eq_zero (w : ι → NNReal) (i : ι) (m a b : ℕ) (ha : a ≠ m) :
     (∑ g ∈ Finset.piAntidiag (Finset.univ.erase i) b,
         if (addRightEmbedding fun j ↦ if j = i then a else 0) g i = m then
@@ -119,8 +123,8 @@ private lemma sum_piAntidiag_ite_eq_zero (w : ι → NNReal) (i : ι) (m a b : �
   simp [addRightEmbedding_apply, hgi, ha]
 
 open Classical in
-/-- The inner sum over the other cells, when the count at `i` is `m` and the rest sum to
-`n - m`, is the binomial term. -/
+/-- The inner sum over the other cells, when the count at {lean}`i` is {lean}`m` and the rest sum to
+$`n - m`, is the binomial term. -/
 private lemma sum_piAntidiag_ite_eq_binomial (w : ι → NNReal) (i : ι) (n m : ℕ) (hmn : m ≤ n) :
     (∑ g ∈ Finset.piAntidiag (Finset.univ.erase i) (n - m),
         if (addRightEmbedding fun j ↦ if j = i then m else 0) g i = m then

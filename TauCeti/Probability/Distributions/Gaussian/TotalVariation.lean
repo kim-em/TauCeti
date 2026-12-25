@@ -9,22 +9,28 @@ public import Mathlib.MeasureTheory.Measure.TotalVariation.Defs
 public import Mathlib.Probability.Distributions.Gaussian.Real
 import TauCeti.InformationTheory.KullbackLeibler.Gaussian
 import TauCeti.InformationTheory.KullbackLeibler.Pinsker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total variation between real Gaussian laws with a common mean
 
-For variances `v₁, v₂ ≥ 0` and a common mean `m`, the total variation distance between
-`N(m, v₁)` and `N(m, v₂)` satisfies `tvDist ≤ 4 |v₁ - v₂| / max v₁ v₂`, where Mathlib's `tvDist` is
-the signed-measure norm, with values in `[0, 2]`. Both variances may vanish; when both do, both
-sides are `0` (the right side through `0 / 0 = 0`).
+For variances $`v_1, v_2 \ge 0` and a common mean $`m`, the total variation distance between
+$`N(m, v_1)` and $`N(m, v_2)` satisfies $`\operatorname{tvDist} \le 4 |v_1 - v_2| / \max(v_1, v_2)`,
+where Mathlib's {name (full := MeasureTheory.tvDist)}`tvDist` is the signed-measure norm, with
+values in $`[0, 2]`. Both variances may vanish; when both do, both sides are $`0` (the right side
+through $`0 / 0 = 0`).
 
-The proof takes `v₁ ≤ v₂`. If `v₂ ≤ 2 v₁`, Pinsker's inequality and the relative entropy
-`(r - 1 - log r) / 2 ≤ (1 - r) ^ 2` of `N(m, v₁)` from `N(m, v₂)`, for `r = v₁ / v₂ ≥ 1 / 2`, give
-`tvDist ≤ 2 (1 - r)`. Otherwise the right side is at least `2`, which bounds `tvDist`.
+The proof takes $`v_1 \le v_2`. If $`v_2 \le 2 v_1`, Pinsker's inequality and the relative entropy
+$`(r - 1 - \log r) / 2 \le (1 - r)^2` of $`N(m, v_1)` from $`N(m, v_2)`, for
+$`r = v_1 / v_2 \ge 1 / 2`, give $`\operatorname{tvDist} \le 2 (1 - r)`. Otherwise the right side is
+at least $`2`, which bounds {name (full := MeasureTheory.tvDist)}`tvDist`.
 
 ## Main results
 
-* `TauCeti.tvDist_gaussianReal_le`: `tvDist N(m, v₁) N(m, v₂) ≤ 4 |v₁ - v₂| / max v₁ v₂`.
+* {forward}`TauCeti.tvDist_gaussianReal_le`:
+  $`\operatorname{tvDist}(N(m, v_1), N(m, v_2)) \le 4 |v_1 - v_2| / \max(v_1, v_2)`.
 
 ## References
 
@@ -40,8 +46,8 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- One-sided form of `tvDist_gaussianReal_le`: for `v₁ ≤ v₂`,
-`tvDist N(m, v₁) N(m, v₂) ≤ 4 (v₂ - v₁) / v₂`. -/
+/-- One-sided form of {forward}`tvDist_gaussianReal_le`: for $`v_1 \le v_2`,
+$`\operatorname{tvDist}(N(m, v_1), N(m, v_2)) \le 4 (v_2 - v_1) / v_2`. -/
 private theorem tvDist_gaussianReal_le_of_le (m : ℝ) {v₁ v₂ : ℝ≥0} (h : v₁ ≤ v₂) :
     tvDist (gaussianReal m v₁) (gaussianReal m v₂) ≤ 4 * ((v₂ : ℝ) - v₁) / v₂ := by
   rcases eq_or_ne v₁ v₂ with rfl | hne
@@ -82,9 +88,10 @@ private theorem tvDist_gaussianReal_le_of_le (m : ℝ) {v₁ v₂ : ℝ≥0} (h 
   rw [mul_div_assoc, ← hsub]
   linarith [hpin.trans hsqrt, sqrt_nonneg ((1 - r) ^ 2 / 2)]
 
-/-- **Total variation between Gaussian laws with a common mean.** For variances `v₁, v₂ ≥ 0`
-and a common mean `m`, `tvDist N(m, v₁) N(m, v₂) ≤ 4 |v₁ - v₂| / max v₁ v₂`. Here `tvDist` takes
-values in `[0, 2]`; when both variances vanish both sides are `0`. -/
+/-- *Total variation between Gaussian laws with a common mean.* For variances $`v_1, v_2 \ge 0` and
+a common mean {lean}`m`,
+$`\operatorname{tvDist}(N(m, v_1), N(m, v_2)) \le 4 |v_1 - v_2| / \max(v_1, v_2)`. Here
+{name}`tvDist` takes values in $`[0, 2]`; when both variances vanish both sides are $`0`. -/
 theorem tvDist_gaussianReal_le {m : ℝ} (v₁ v₂ : ℝ≥0) :
     tvDist (gaussianReal m v₁) (gaussianReal m v₂) ≤
       4 * |(v₁ : ℝ) - v₂| / max (v₁ : ℝ) v₂ := by

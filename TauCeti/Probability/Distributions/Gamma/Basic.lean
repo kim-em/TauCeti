@@ -18,81 +18,83 @@ import TauCeti.Probability.Moments.Basic
 import TauCeti.Probability.Moments.IntegrableExpMul
 import TauCeti.Probability.Moments.LaplaceDeterminacy.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary theory of the gamma distribution
 
 This file develops the elementary moment theory of Mathlib's gamma distribution. For a positive
-shape `a` and a positive rate `r` it computes every real-power moment that exists, the mean and the
-variance, the exact set of rates at which an exponential moment exists, and the moment- and
-cumulant-generating functions on that set. It also identifies the law of a positive rescaling:
-only the rate moves, and it moves by the scaling factor. Finally, it proves that the convolution
-of two gamma laws with the same rate adds their shape parameters.
+shape $`a` and a positive rate $`r` it computes every real-power moment that exists, the mean and
+the variance, the exact set of rates at which an exponential moment exists, and the moment- and
+cumulant-generating functions on that set. It also identifies the law of a positive rescaling: only
+the rate moves, and it moves by the scaling factor. Finally, it proves that the convolution of two
+gamma laws with the same rate adds their shape parameters.
 
 The moment and transform computations go through the same two reductions. The measure
-`gammaMeasure a r` is
-`volume.withDensity` of a density carried by `[0, ∞)`, so an integral against it is a set integral
-of the weighted integrand over `(0, ∞)`, and integrability against it is integrability of that same
-weighted integrand over `(0, ∞)`. Real-power and exponential moments then both reduce to Euler's
-integral through `Real.integral_rpow_mul_exp_neg_mul_Ioi`, whose shape
-`x ^ (s - 1) * exp (-(b * x))` they match after collecting exponents. A factor `x ^ q` shifts the
-shape from `a` to `a + q`; Euler's integral gives the moment formula when `a + q > 0`, while the
-near-zero real-power integrability test gives the converse, so the exact threshold is `-a < q`.
-The natural moments specialize this at `q = n`, and the inverse moments at `q = -n`. A factor
-`exp (t * x)` shifts the rate from `r` to `r - t`, explaining why the exponential moment domain is
-exactly the half-line on which the shifted rate is still positive.
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`gammaMeasure a r` is
+{lean}`(MeasureTheory.volume : MeasureTheory.Measure ℝ).withDensity` of a density carried by
+$`[0, \infty)`, so an integral against it is a set integral of the weighted integrand over
+$`(0, \infty)`, and integrability against it is integrability of that same weighted integrand over
+$`(0, \infty)`. Real-power and exponential moments then both reduce to Euler's integral through
+{name}`Real.integral_rpow_mul_exp_neg_mul_Ioi`, whose shape $`x^{s - 1} \cdot \exp (-(b \cdot x))`
+they match after collecting exponents. A factor $`x^q` shifts the shape from $`a` to $`a + q`;
+Euler's integral gives the moment formula when $`a + q > 0`, while the near-zero real-power
+integrability test gives the converse, so the exact threshold is $`-a < q`. The natural moments
+specialize this at $`q = n`, and the inverse moments at $`q = -n`. A factor $`\exp (t \cdot x)`
+shifts the rate from $`r` to $`r - t`, explaining why the exponential moment domain is exactly the
+half-line on which the shifted rate is still positive.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_gammaMeasure_iff`,
-  `TauCeti.Probability.integrable_gammaMeasure_iff_integrableOn_Ioi`, and
-  `TauCeti.Probability.integral_gammaMeasure_eq` — integrability
+* {forward}`TauCeti.Probability.integrable_gammaMeasure_iff`,
+  {forward}`TauCeti.Probability.integrable_gammaMeasure_iff_integrableOn_Ioi`, and
+  {forward}`TauCeti.Probability.integral_gammaMeasure_eq` — integrability
   and integration against the gamma law, transferred to the real density and the positive
   half-line;
-* `TauCeti.Probability.integrable_rpow_gammaMeasure_iff` and
-  `TauCeti.Probability.integral_rpow_gammaMeasure` — the exact real-power moment criterion and
-  formula;
-* `TauCeti.Probability.integral_pow_gammaMeasure` — the natural raw moments,
-  `Γ (a + n) / (Γ a * r ^ n)`, with
-  `TauCeti.Probability.integral_id_gammaMeasure` and `TauCeti.Probability.integral_sq_gammaMeasure`
-  as the first two cases;
-* `TauCeti.Probability.integrable_inv_pow_gammaMeasure_iff` — the `n`th inverse power is integrable
-  exactly
-  below the shape, `n < a`, and `TauCeti.Probability.integral_inv_pow_gammaMeasure` — that inverse
-  moment is
-  `r ^ n * Γ (a - n) / Γ a`;
-* `TauCeti.Probability.variance_id_gammaMeasure` — the variance is `a / r ^ 2`;
-* `TauCeti.Probability.integrable_exp_mul_id_gammaMeasure` and
-  `TauCeti.Probability.not_integrable_exp_mul_id_gammaMeasure` —
-  the exponential moment of rate `t` exists exactly when `t < r`, recorded as an equality of sets
-  in `TauCeti.Probability.integrableExpSet_id_gammaMeasure`;
-* `TauCeti.Probability.mgf_id_gammaMeasure` — the moment-generating function is `(1 - t / r) ^ (-a)`
-  there;
-* `TauCeti.Probability.cgf_id_gammaMeasure` — the cumulant-generating function is
-  `-a * log (1 - t / r)`
+* {forward}`TauCeti.Probability.integrable_rpow_gammaMeasure_iff` and
+  {forward}`TauCeti.Probability.integral_rpow_gammaMeasure` — the exact real-power moment criterion
+  and formula;
+* {forward}`TauCeti.Probability.integral_pow_gammaMeasure` — the natural raw moments,
+  $`\Gamma(a + n) / (\Gamma(a) \cdot r^n)`, with
+  {forward}`TauCeti.Probability.integral_id_gammaMeasure` and
+  {forward}`TauCeti.Probability.integral_sq_gammaMeasure` as the first two cases;
+* {forward}`TauCeti.Probability.integrable_inv_pow_gammaMeasure_iff` — the $`n`th inverse power is
+  integrable exactly below the shape, $`n < a`, and
+  {forward}`TauCeti.Probability.integral_inv_pow_gammaMeasure` — that inverse moment is
+  $`r^n \cdot \Gamma(a - n) / \Gamma(a)`;
+* {forward}`TauCeti.Probability.variance_id_gammaMeasure` — the variance is $`a / r^2`;
+* {forward}`TauCeti.Probability.integrable_exp_mul_id_gammaMeasure` and
+  {forward}`TauCeti.Probability.not_integrable_exp_mul_id_gammaMeasure` —
+  the exponential moment of rate $`t` exists exactly when $`t < r`, recorded as an equality of sets
+  in {forward}`TauCeti.Probability.integrableExpSet_id_gammaMeasure`;
+* {forward}`TauCeti.Probability.mgf_id_gammaMeasure` — the moment-generating function is
+  $`(1 - t / r)^{-a}` there;
+* {forward}`TauCeti.Probability.cgf_id_gammaMeasure` — the cumulant-generating function is
+  $`-a \cdot \log (1 - t / r)`
   there, the real logarithm of the previous formula;
-* `TauCeti.Probability.gammaMeasure_conv_gammaMeasure` — convolution at a common rate adds the shape
-  parameters;
-* `TauCeti.Probability.gammaMeasure_map_const_mul` — scaling by `c > 0` sends the rate `r` to
-  `r / c`;
-* the results in `ProbabilityTheory.HasLaw` with the same moment or transform name transfer the
-  real-power and inverse moments, natural moments, mean, variance, exact exponential-moment
+* {forward}`TauCeti.Probability.gammaMeasure_conv_gammaMeasure` — convolution at a common rate adds
+  the shape parameters;
+* {forward}`TauCeti.Probability.gammaMeasure_map_const_mul` — scaling by $`c > 0` sends the rate
+  $`r` to $`r / c`;
+* the results in {name}`ProbabilityTheory.HasLaw` with the same moment or transform name transfer
+  the real-power and inverse moments, natural moments, mean, variance, exact exponential-moment
   criterion, MGF, and CGF to every random variable with a gamma law;
-* `ProbabilityTheory.HasLaw.const_mul_gammaMeasure` — the corresponding transport theorem for a
-  gamma random variable;
-* `TauCeti.Probability.gammaMeasure_eq_withDensity_restrict_Ioi` — the law is its density against
-  Lebesgue
-  measure on `Ioi 0`;
-* `TauCeti.Probability.hasLaw_gammaMeasure_of_cgf_eq` — conversely, an almost surely nonnegative
-  random variable whose cumulant-generating function on `(-∞, 0)` is `-a * log (1 - t / r)` has
-  the gamma law of shape `a` and rate `r`;
+* {forward}`ProbabilityTheory.HasLaw.const_mul_gammaMeasure` — the corresponding transport theorem
+  for a gamma random variable;
+* {forward}`TauCeti.Probability.gammaMeasure_eq_withDensity_restrict_Ioi` — the law is its density
+  against Lebesgue measure on {lean}`Set.Ioi (0 : ℝ)`;
+* {forward}`TauCeti.Probability.hasLaw_gammaMeasure_of_cgf_eq` — conversely, an almost surely
+  nonnegative random variable whose cumulant-generating function on $`(-\infty, 0)` is
+  $`-a \cdot \log (1 - t / r)` has the gamma law of shape $`a` and rate $`r`;
 
 The cumulative distribution function is computed in
-`TauCeti/Probability/Distributions/Gamma/Cdf.lean`.
+{module -checked}`TauCeti.Probability.Distributions.Gamma.Cdf`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley, 1994, ch. 17.
 -/
 
@@ -158,7 +160,7 @@ section Transfer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Integrability transfer.** A function is integrable against a gamma law with positive shape
+/-- *Integrability transfer.* A function is integrable against a gamma law with positive shape
 and rate exactly when its density-weighted version is Lebesgue integrable. -/
 theorem integrable_gammaMeasure_iff (ha : 0 < a) (hr : 0 < r) {g : ℝ → E} :
     Integrable g (gammaMeasure a r) ↔ Integrable fun x ↦ gammaPDFReal a r x • g x := by
@@ -168,7 +170,7 @@ theorem integrable_gammaMeasure_iff (ha : 0 < a) (hr : 0 < r) {g : ℝ → E} :
     (ae_of_all _ (gammaPDFReal_nonneg ha hr))
 
 /-- Integrability against the gamma law is integrability of the weighted integrand over
-`(0, ∞)`. -/
+$`(0, \infty)`. -/
 theorem integrable_gammaMeasure_iff_integrableOn_Ioi (ha : 0 < a) (hr : 0 < r) (f : ℝ → E) :
     Integrable f (gammaMeasure a r) ↔
       IntegrableOn
@@ -184,7 +186,7 @@ theorem integrable_gammaMeasure_iff_integrableOn_Ioi (ha : 0 < a) (hr : 0 < r) (
   exact ⟨fun h ↦ h.2.congr_fun hpos measurableSet_Ioi,
     fun h ↦ ⟨hneg, h.congr_fun (fun x hx ↦ (hpos x hx).symm) measurableSet_Ioi⟩⟩
 
-/-- **Integral transfer.** An integral against a gamma law with positive shape and rate is the
+/-- *Integral transfer.* An integral against a gamma law with positive shape and rate is the
 density-weighted Lebesgue integral. -/
 theorem integral_gammaMeasure_eq (ha : 0 < a) (hr : 0 < r) (g : ℝ → E) :
     ∫ x, g x ∂gammaMeasure a r = ∫ x, gammaPDFReal a r x • g x := by
@@ -194,7 +196,7 @@ theorem integral_gammaMeasure_eq (ha : 0 < a) (hr : 0 < r) (g : ℝ → E) :
     (ae_of_all _ (gammaPDFReal_nonneg ha hr)) g
 
 /-- An integral against the gamma law is the set integral of the weighted integrand over
-`(0, ∞)`. -/
+$`(0, \infty)`. -/
 theorem integral_gammaMeasure_eq_integral_Ioi (ha : 0 < a) (hr : 0 < r) (f : ℝ → E) :
     ∫ x, f x ∂gammaMeasure a r =
       ∫ x in Ioi 0, (r ^ a / Real.Gamma a * x ^ (a - 1) * exp (-(r * x))) • f x := by
@@ -276,7 +278,7 @@ theorem integrable_rpow_gammaMeasure_iff (ha : 0 < a) (hr : 0 < r) (q : ℝ) :
           (s := a + q - 1) (b := r) haq one_pos hr)
     exact hkernel.const_mul _
 
-/-- The `q`-th real-power moment of a Gamma law, on its exact integrability domain. -/
+/-- The {lean}`q`-th real-power moment of a Gamma law, on its exact integrability domain. -/
 theorem integral_rpow_gammaMeasure (ha : 0 < a) (hr : 0 < r) (hq : -a < q) :
     ∫ x : ℝ, x ^ q ∂gammaMeasure a r =
       r ^ (-q) * Real.Gamma (a + q) / Real.Gamma a := by
@@ -288,7 +290,7 @@ theorem integral_rpow_gammaMeasure (ha : 0 < a) (hr : 0 < r) (hq : -a < q) :
   field_simp [Real.Gamma_ne_zero, (Real.rpow_pos_of_pos hr a).ne',
     (Real.rpow_pos_of_pos hr q).ne']
 
-/-- The `n`th raw moment of a gamma law with positive shape and rate. -/
+/-- The {lean}`n`th raw moment of a gamma law with positive shape and rate. -/
 @[simp]
 theorem integral_pow_gammaMeasure (ha : 0 < a) (hr : 0 < r) (n : ℕ) :
     ∫ x, x ^ n ∂gammaMeasure a r = Real.Gamma (a + n) / (Real.Gamma a * r ^ n) := by
@@ -303,8 +305,8 @@ private lemma inv_pow_ae_eq_rpow_neg_gammaMeasure (n : ℕ) :
   filter_upwards [ae_pos_gammaMeasure a r] with x hx
   rw [← Real.rpow_natCast, ← Real.rpow_neg hx.le]
 
-/-- The `n`th inverse power is integrable under a Gamma law exactly when `n` is below the
-shape. -/
+/-- The {lean}`n`th inverse power is integrable under a Gamma law exactly when {lean}`n` is below
+the shape. -/
 @[simp]
 theorem integrable_inv_pow_gammaMeasure_iff (ha : 0 < a) (hr : 0 < r) (n : ℕ) :
     Integrable (fun x : ℝ ↦ (x ^ n)⁻¹) (gammaMeasure a r) ↔ (n : ℝ) < a := by
@@ -312,7 +314,7 @@ theorem integrable_inv_pow_gammaMeasure_iff (ha : 0 < a) (hr : 0 < r) (n : ℕ) 
     integrable_rpow_gammaMeasure_iff ha hr]
   constructor <;> intro h <;> linarith
 
-/-- The `n`th inverse moment of a Gamma law, when `n` is below the shape. -/
+/-- The {lean}`n`th inverse moment of a Gamma law, when {lean}`n` is below the shape. -/
 @[simp]
 theorem integral_inv_pow_gammaMeasure (hr : 0 < r) (n : ℕ)
     (hn : (n : ℝ) < a) :
@@ -322,7 +324,7 @@ theorem integral_inv_pow_gammaMeasure (hr : 0 < r) (n : ℕ)
     integral_rpow_gammaMeasure ha hr (q := -(n : ℝ)) (by linarith)]
   simp only [neg_neg, Real.rpow_natCast, sub_eq_add_neg]
 
-/-- The mean of a gamma law with positive shape and rate is `a / r`. -/
+/-- The mean of a gamma law with positive shape and rate is $`a / r`. -/
 @[simp]
 theorem integral_id_gammaMeasure (ha : 0 < a) (hr : 0 < r) :
     ∫ x, x ∂gammaMeasure a r = a / r := by
@@ -331,7 +333,8 @@ theorem integral_id_gammaMeasure (ha : 0 < a) (hr : 0 < r) :
   rw [h, Real.Gamma_add_one ha.ne']
   field_simp [(Real.Gamma_pos_of_pos ha).ne']
 
-/-- The second raw moment of a gamma law with positive shape and rate is `a * (a + 1) / r ^ 2`. -/
+/-- The second raw moment of a gamma law with positive shape and rate is $`a \cdot (a + 1) / r^2`.
+-/
 @[simp high]
 theorem integral_sq_gammaMeasure (ha : 0 < a) (hr : 0 < r) :
     ∫ x, x ^ 2 ∂gammaMeasure a r = a * (a + 1) / r ^ 2 := by
@@ -345,7 +348,8 @@ theorem integral_sq_gammaMeasure (ha : 0 < a) (hr : 0 < r) :
 
 /-! ### Exponential moments -/
 
-/-- Multiplying the gamma integrand by `exp (t * x)` shifts the rate from `r` to `r - t`. -/
+/-- Multiplying the gamma integrand by {lean}`exp (t * x)` shifts the rate from {lean}`r` to
+$`r - t`. -/
 private lemma gammaWeight_mul_exp (a r t x : ℝ) :
     r ^ a / Real.Gamma a * x ^ (a - 1) * exp (-(r * x)) * exp (t * x) =
       r ^ a / Real.Gamma a * (x ^ (a - 1) * exp (-((r - t) * x))) := by
@@ -373,7 +377,7 @@ theorem integrable_pow_gammaMeasure (ha : 0 < a) (hr : 0 < r) (n : ℕ) :
     (integrable_exp_mul_id_gammaMeasure ha hr (by linarith : r / 2 < r))
     (integrable_exp_mul_id_gammaMeasure ha hr (by linarith : -(r / 2) < r)) n
 
-/-- The identity function belongs to `L²` of a gamma law with positive shape and rate. -/
+/-- The identity function belongs to $`L^2` of a gamma law with positive shape and rate. -/
 theorem memLp_id_gammaMeasure (ha : 0 < a) (hr : 0 < r) :
     MemLp id 2 (gammaMeasure a r) :=
   (memLp_two_iff_integrable_sq measurable_id'.aestronglyMeasurable).2
@@ -409,7 +413,7 @@ theorem not_integrable_exp_mul_id_gammaMeasure (ha : 0 < a) (hr : 0 < r) {t : �
   rw [integrableOn_Ioi_rpow_iff one_pos] at hfinal
   linarith
 
-/-- The exponential moments of a gamma law of rate `r` are exactly those of rate `t < r`. -/
+/-- The exponential moments of a gamma law of rate {lean}`r` are exactly those of rate $`t < r`. -/
 @[simp]
 theorem integrableExpSet_id_gammaMeasure (ha : 0 < a) (hr : 0 < r) :
     integrableExpSet id (gammaMeasure a r) = Iio r := by
@@ -420,7 +424,7 @@ theorem integrableExpSet_id_gammaMeasure (ha : 0 < a) (hr : 0 < r) :
   exact not_integrable_exp_mul_id_gammaMeasure ha hr (not_lt.mp hc) h
 
 /-- The moment-generating function of a gamma law on the half-line where its exponential moment
-is integrable, namely `t < r`. -/
+is integrable, namely $`t < r`. -/
 @[simp]
 theorem mgf_id_gammaMeasure (ha : 0 < a) (hr : 0 < r) {t : ℝ} (ht : t < r) :
     mgf id (gammaMeasure a r) t = (1 - t / r) ^ (-a) := by
@@ -441,8 +445,8 @@ theorem mgf_id_gammaMeasure (ha : 0 < a) (hr : 0 < r) {t : ℝ} (ht : t < r) :
   field_simp
 
 /-- The cumulant-generating function of a gamma law on the half-line where its exponential moment
-is integrable, namely `t < r`. It is the real logarithm of
-`TauCeti.Probability.mgf_id_gammaMeasure`. -/
+is integrable, namely $`t < r`. It is the real logarithm of
+{name}`TauCeti.Probability.mgf_id_gammaMeasure`. -/
 @[simp]
 theorem cgf_id_gammaMeasure (ha : 0 < a) (hr : 0 < r) {t : ℝ} (ht : t < r) :
     cgf id (gammaMeasure a r) t = -a * Real.log (1 - t / r) := by
@@ -451,7 +455,7 @@ theorem cgf_id_gammaMeasure (ha : 0 < a) (hr : 0 < r) {t : ℝ} (ht : t < r) :
     exact ht
   rw [cgf, mgf_id_gammaMeasure ha hr ht, Real.log_rpow h]
 
-/-- The variance of a gamma law with positive shape and rate is `a / r ^ 2`. -/
+/-- The variance of a gamma law with positive shape and rate is $`a / r^2`. -/
 @[simp]
 theorem variance_id_gammaMeasure (ha : 0 < a) (hr : 0 < r) :
     variance id (gammaMeasure a r) = a / r ^ 2 := by
@@ -490,8 +494,8 @@ theorem gammaMeasure_conv_gammaMeasure {b : ℝ} (ha : 0 < a) (hb : 0 < b) (hr :
 
 /-! ### Scaling -/
 
-/-- Scaling a gamma density by `c > 0` divides its rate by `c`: the two densities differ by the
-Jacobian factor `c`. -/
+/-- Scaling a gamma density by $`c > 0` divides its rate by {lean}`c`: the two densities differ by
+the Jacobian factor {lean}`c`. -/
 private lemma ofReal_mul_gammaPDF_const_mul {c : ℝ} (hc : 0 < c) (x : ℝ) :
     ENNReal.ofReal c * gammaPDF a (r / c) (c * x) = gammaPDF a r x := by
   rcases le_or_gt 0 x with hx | hx
@@ -507,7 +511,7 @@ private lemma ofReal_mul_gammaPDF_const_mul {c : ℝ} (hc : 0 < c) (x : ℝ) :
     field_simp
   · rw [gammaPDF_of_neg hx, gammaPDF_of_neg (mul_neg_of_pos_of_neg hc hx), mul_zero]
 
-/-- Scaling a gamma variable by `c > 0` divides its rate by `c`. -/
+/-- Scaling a gamma variable by $`c > 0` divides its rate by {lean}`c`. -/
 @[simp]
 theorem gammaMeasure_map_const_mul {c : ℝ} (hc : 0 < c) :
     (gammaMeasure a r).map (c * ·) = gammaMeasure a (r / c) := by
@@ -588,8 +592,8 @@ theorem variance_gammaMeasure (hX : HasLaw X (gammaMeasure a r) P)
     (ha : 0 < a) (hr : 0 < r) : variance X P = a / r ^ 2 := by
   rw [hX.variance_eq, TauCeti.Probability.variance_id_gammaMeasure ha hr]
 
-/-- A gamma random variable has an exponential moment of rate `t` exactly when `t` is below its
-rate parameter. -/
+/-- A gamma random variable has an exponential moment of rate {lean}`t` exactly when {lean}`t` is
+below its rate parameter. -/
 theorem integrable_exp_mul_gammaMeasure_iff (hX : HasLaw X (gammaMeasure a r) P)
     (ha : 0 < a) (hr : 0 < r) (t : ℝ) :
     Integrable (fun ω ↦ Real.exp (t * X ω)) P ↔ t < r := by
@@ -640,10 +644,11 @@ open MeasureTheory ProbabilityTheory
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P] {X : Ω → ℝ}
   {a r : ℝ}
 
-/-- **Identification from the cumulant-generating function.** An almost surely nonnegative random
-variable whose cumulant-generating function on `(-∞, 0)` is `t ↦ -a log (1 - t / r)` has the gamma
-law of shape `a` and rate `r`: a finite measure on `[0, ∞)` is determined by its
-moment-generating function on `(-∞, 0)` (`TauCeti.Measure.ext_of_mgf_eqOn_Iio`). -/
+/-- *Identification from the cumulant-generating function.* An almost surely nonnegative random
+variable whose cumulant-generating function on $`(-\infty, 0)` is $`t \mapsto -a \log (1 - t / r)`
+has the gamma law of shape {lean}`a` and rate {lean}`r`: a finite measure on $`[0, \infty)` is
+determined by its moment-generating function on $`(-\infty, 0)`
+({name}`TauCeti.Measure.ext_of_mgf_eqOn_Iio`). -/
 theorem hasLaw_gammaMeasure_of_cgf_eq (hX : AEMeasurable X P) (hX0 : ∀ᵐ ω ∂P, 0 ≤ X ω)
     (ha : 0 < a) (hr : 0 < r) (h : ∀ t < 0, cgf X P t = -a * Real.log (1 - t / r)) :
     HasLaw X (gammaMeasure a r) P := by

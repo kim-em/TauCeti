@@ -13,56 +13,62 @@ public import TauCeti.Probability.Distributions.Chi.Gaussian
 public import TauCeti.Probability.Distributions.Gaussian.Density
 public import Mathlib.Probability.Moments.MGFAnalytic
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The uniform law on the unit sphere
 
-On a finite-dimensional real inner product space `E` of dimension `d ≥ 1`, the uniform law
-`uniformSphereMeasure E` on the unit sphere is Mathlib's polar-coordinate surface measure
-`volume.toSphere` normalized to total mass one. The surface measure has total mass
-`2 π ^ (d / 2) / Γ (d / 2)` (`TauCeti.toSphere_volume_apply_univ`). In dimension zero the sphere
-is empty and there is no probability law on it.
+On a finite-dimensional real inner product space $`E` of dimension $`d \ge 1`, the uniform law
+{forward}`TauCeti.Probability.uniformSphereMeasure` applied to $`E` on the unit sphere is Mathlib's
+polar-coordinate surface measure {name}`MeasureTheory.Measure.toSphere` of
+{name}`MeasureTheory.volume` normalized to total mass one. The surface measure has total mass
+$`2 \pi^{d / 2} / \Gamma (d / 2)` ({name}`TauCeti.toSphere_volume_apply_univ`). In dimension zero
+the sphere is empty and there is no probability law on it.
 
-The uniform law is invariant under linear isometries, so its embedded mean vanishes. It is also
-the law of the direction of a standard Gaussian vector, and that direction is independent of the
-Gaussian radius, which has the chi law with `d` degrees of freedom. More generally, the joint
-law of direction and radius of any finite measure with a radial density against Lebesgue measure
-is the product of the uniform law and the radius law; for a probability measure this says the
-direction is uniform and independent of the radius. The direction is read through
-`TauCeti.sphereDirection e`, which sends a nonzero vector `x` to `‖x‖⁻¹ • x` and the origin to an
-assigned point `e` of the sphere; the origin is a null set for these laws, so the results hold
-for every choice of `e`.
+The uniform law is invariant under linear isometries, so its embedded mean vanishes. It is also the
+law of the direction of a standard Gaussian vector, and that direction is independent of the
+Gaussian radius, which has the chi law with $`d` degrees of freedom. More generally, the joint law
+of direction and radius of any finite measure with a radial density against Lebesgue measure is the
+product of the uniform law and the radius law; for a probability measure this says the direction is
+uniform and independent of the radius. The direction is read through
+{forward}`TauCeti.sphereDirection` applied to $`e`, which sends a nonzero vector $`x` to
+$`\|x\|^{-1} x` and the origin to an assigned point $`e` of the sphere; the origin is a null set for
+these laws, so the results hold for every choice of $`e`.
 
 The radial factorization comes from the polar-coordinate formula
-`TauCeti.lintegral_eq_lintegral_toSphere_lintegral_Ioi`, which is Mathlib's
-`MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd` read on integrals.
+{name}`TauCeti.lintegral_eq_lintegral_toSphere_lintegral_Ioi`, which is Mathlib's
+{name}`MeasureTheory.Measure.measurePreserving_homeomorphUnitSphereProd` read on integrals.
 
 ## Main definitions
 
-* `TauCeti.Probability.uniformSphereMeasure`: the uniform law on the unit sphere.
+* {forward}`TauCeti.Probability.uniformSphereMeasure`: the uniform law on the unit sphere.
 
 ## Main results
 
-* `TauCeti.Probability.support_uniformSphereMeasure`: the uniform sphere law has full support.
-* `Continuous.integrable_uniformSphereMeasure`: continuous functions are integrable on the
+* {forward}`TauCeti.Probability.support_uniformSphereMeasure`: the uniform sphere law has full
+  support.
+* {forward}`Continuous.integrable_uniformSphereMeasure`: continuous functions are integrable on the
   sphere.
-* `LinearIsometryEquiv.map_uniformSphereMeasure`: invariance under linear isometric
-  equivalences, and `LinearIsometryEquiv.integral_comp_uniformSphereMeasure`, the corresponding
-  change of variables for integrals.
-* `TauCeti.Probability.integral_coe_uniformSphereMeasure`: the embedded mean is zero.
-* `TauCeti.Probability.map_sphereDirection_prod_norm_withDensity`: the joint law of direction
-  and radius of a finite radial density is the product of the uniform law and the radius law.
-* `TauCeti.Probability.stdGaussian_map_sphereDirection_prod_norm`: the direction and radius of a
-  standard Gaussian vector are independent, uniform on the sphere and chi distributed.
-* `TauCeti.Probability.stdGaussian_eq_uniformSphereMeasure_of_smul_mem`: the standard Gaussian
-  measure of a cone is the uniform measure of its trace on the sphere.
-* `ProbabilityTheory.HasLaw.sphereDirection_stdGaussian`,
-  `ProbabilityTheory.HasLaw.indepFun_sphereDirection_norm_stdGaussian`: the same statements for a
-  random vector with standard Gaussian law.
+* {forward}`LinearIsometryEquiv.map_uniformSphereMeasure`: invariance under linear isometric
+  equivalences, and {forward}`LinearIsometryEquiv.integral_comp_uniformSphereMeasure`, the
+  corresponding change of variables for integrals.
+* {forward}`TauCeti.Probability.integral_coe_uniformSphereMeasure`: the embedded mean is zero.
+* {forward}`TauCeti.Probability.map_sphereDirection_prod_norm_withDensity`: the joint law of
+  direction and radius of a finite radial density is the product of the uniform law and the radius
+  law.
+* {forward}`TauCeti.Probability.stdGaussian_map_sphereDirection_prod_norm`: the direction and radius
+  of a standard Gaussian vector are independent, uniform on the sphere and chi distributed.
+* {forward}`TauCeti.Probability.stdGaussian_eq_uniformSphereMeasure_of_smul_mem`: the standard
+  Gaussian measure of a cone is the uniform measure of its trace on the sphere.
+* {forward}`ProbabilityTheory.HasLaw.sphereDirection_stdGaussian`,
+  {forward}`ProbabilityTheory.HasLaw.indepFun_sphereDirection_norm_stdGaussian`: the same statements
+  for a random vector with standard Gaussian law.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, section 1.5.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, section 1.5.
 -/
 
 public section
@@ -80,9 +86,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 variable (E) in
-/-- The uniform law on the unit sphere of a finite-dimensional real inner product space: the
-surface measure `volume.toSphere` divided by its total mass. It is a probability measure in every
-positive dimension; in dimension zero the sphere is empty. -/
+/-- The uniform law on the unit sphere of a finite-dimensional real inner product space: the surface
+measure {name}`MeasureTheory.Measure.toSphere` of {name}`MeasureTheory.volume` divided by its total
+mass. It is a probability measure in every positive dimension; in dimension zero the sphere is
+empty. -/
 def uniformSphereMeasure : Measure (sphere (0 : E) 1) :=
   ((volume : Measure E).toSphere univ)⁻¹ • (volume : Measure E).toSphere
 
@@ -100,7 +107,7 @@ theorem uniformSphereMeasure_of_subsingleton [Subsingleton E] :
   exact Subsingleton.elim _ _
 
 /-- The uniform law of a set of the sphere is its surface measure divided by the surface area
-`2 π ^ (d / 2) / Γ (d / 2)` of the sphere. -/
+$`2 \pi^{d / 2} / \Gamma (d / 2)` of the sphere. -/
 theorem uniformSphereMeasure_apply (s : Set (sphere (0 : E) 1)) :
     uniformSphereMeasure E s = (volume : Measure E).toSphere s /
       ENNReal.ofReal (2 * Real.pi ^ ((Module.finrank ℝ E : ℝ) / 2) /
@@ -147,7 +154,7 @@ instance isFiniteMeasure_uniformSphereMeasure : IsFiniteMeasure (uniformSphereMe
     infer_instance
   · infer_instance
 
-/-- A continuous function on `E`, restricted to the unit sphere, is integrable for the uniform
+/-- A continuous function on {lean}`E`, restricted to the unit sphere, is integrable for the uniform
 law on the sphere. -/
 theorem _root_.Continuous.integrable_uniformSphereMeasure {G : Type*} [NormedAddCommGroup G]
     {g : E → G} (hg : Continuous g) :
@@ -177,7 +184,7 @@ theorem integrableExpSet_inner_uniformSphereMeasure (θ : E) :
     integrable_exp_inner_uniformSphereMeasure (t • θ)
 
 /-- The cumulant generating function of a linear observable under the uniform sphere law is
-analytic on all of `ℝ`. -/
+analytic on all of $`\mathbb{R}`. -/
 theorem analyticOnNhd_cgf_inner_uniformSphereMeasure (θ : E) :
     AnalyticOnNhd ℝ (cgf (fun x : sphere (0 : E) 1 ↦ ⟪θ, (x : E)⟫_ℝ) (uniformSphereMeasure E))
       univ := by
@@ -196,9 +203,9 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 
-/-- **Isometry invariance of the uniform sphere law.** A linear isometric equivalence, restricted
-to the unit spheres, carries the uniform law on the sphere of `E` to the uniform law on the
-sphere of `F`. With `F = E` this is invariance under orthogonal transformations. -/
+/-- *Isometry invariance of the uniform sphere law.* A linear isometric equivalence, restricted
+to the unit spheres, carries the uniform law on the sphere of {lean}`E` to the uniform law on the
+sphere of {lean}`F`. With $`F = E` this is invariance under orthogonal transformations. -/
 theorem map_uniformSphereMeasure (f : E ≃ₗᵢ[ℝ] F) :
     (uniformSphereMeasure E).map (Subtype.map f fun x hx ↦ by simpa using hx) =
       uniformSphereMeasure F := by
@@ -207,9 +214,9 @@ theorem map_uniformSphereMeasure (f : E ≃ₗᵢ[ℝ] F) :
     f.toLinearEquiv.finrank_eq]
   exact (f.continuous.measurable.subtype_map _).aemeasurable
 
-/-- **Change of variables on the sphere under a linear isometry.** Integrating `g ∘ f` against
-the uniform law on the sphere of `E` is integrating `g` against the uniform law on the sphere
-of `F`. No integrability or measurability of `g` is needed. -/
+/-- *Change of variables on the sphere under a linear isometry.* Integrating $`g \circ f` against
+the uniform law on the sphere of {lean}`E` is integrating {lean}`g` against the uniform law on the
+sphere of {lean}`F`. No integrability or measurability of {lean}`g` is needed. -/
 theorem integral_comp_uniformSphereMeasure {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (f : E ≃ₗᵢ[ℝ] F) (g : F → G) :
     ∫ x : sphere (0 : E) 1, g (f x) ∂uniformSphereMeasure E =
@@ -243,12 +250,12 @@ section Radial
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Polar factorization of a radial law.** If a finite measure has a density against Lebesgue
+/-- *Polar factorization of a radial law.* If a finite measure has a density against Lebesgue
 measure depending only on the norm, then the joint law of its direction and its radius is the
 product of the uniform law on the sphere and the law of the radius. For a probability measure this
 says that the direction is uniform on the sphere and independent of the radius; in general the
-direction marginal is the uniform law scaled by the total mass. The assigned direction `e` of the
-origin is irrelevant since the origin is a null set. -/
+direction marginal is the uniform law scaled by the total mass. The assigned direction {lean}`e` of
+the origin is irrelevant since the origin is a null set. -/
 theorem map_sphereDirection_prod_norm_withDensity (e : sphere (0 : E) 1) {φ : ℝ → ℝ≥0∞}
     (hφ : Measurable φ) [IsFiniteMeasure ((volume : Measure E).withDensity fun x ↦ φ ‖x‖)] :
     ((volume : Measure E).withDensity fun x ↦ φ ‖x‖).map (fun x ↦ (sphereDirection e x, ‖x‖)) =
@@ -295,9 +302,9 @@ theorem map_sphereDirection_prod_norm_withDensity (e : sphere (0 : E) 1) {φ : �
   rw [hprod, hrad, ← hσ s]
   ring
 
-/-- **The direction of a standard Gaussian vector is uniform and independent of its radius.**
+/-- *The direction of a standard Gaussian vector is uniform and independent of its radius.*
 The pair of the direction and the norm of a standard Gaussian vector has the product of the
-uniform law on the sphere and the chi law with `d` degrees of freedom. -/
+uniform law on the sphere and the chi law with $`d` degrees of freedom. -/
 theorem stdGaussian_map_sphereDirection_prod_norm (e : sphere (0 : E) 1) :
     (stdGaussian E).map (fun x ↦ (sphereDirection e x, ‖x‖)) =
       (uniformSphereMeasure E).prod (chiMeasure (Module.finrank ℝ E) 1) := by
@@ -311,7 +318,7 @@ theorem stdGaussian_map_sphereDirection_prod_norm (e : sphere (0 : E) 1) :
   rw [← stdGaussian_map_norm E, hG]
   exact map_sphereDirection_prod_norm_withDensity e hφ
 
-/-- **The direction of a standard Gaussian vector is uniform on the sphere.** -/
+/-- *The direction of a standard Gaussian vector is uniform on the sphere.* -/
 theorem stdGaussian_map_sphereDirection (e : sphere (0 : E) 1) :
     (stdGaussian E).map (sphereDirection e) = uniformSphereMeasure E := by
   have := isProbabilityMeasure_chiMeasure (Nat.cast_nonneg (Module.finrank ℝ E)) one_pos
@@ -320,7 +327,7 @@ theorem stdGaussian_map_sphereDirection (e : sphere (0 : E) 1) :
     ((measurable_sphereDirection e).prodMk measurable_norm), Measure.map_fst_prod,
     measure_univ, one_smul] at h
 
-/-- **The standard Gaussian measure of a cone.** In a nontrivial space, a measurable set `s`
+/-- *The standard Gaussian measure of a cone.* In a nontrivial space, a measurable set {lean}`s`
 closed under multiplication by positive scalars has standard Gaussian measure equal to the
 uniform measure of its trace on the unit sphere. -/
 theorem stdGaussian_eq_uniformSphereMeasure_of_smul_mem [Nontrivial E] {s : Set E}

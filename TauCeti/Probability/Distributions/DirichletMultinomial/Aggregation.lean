@@ -14,15 +14,17 @@ public import TauCeti.Probability.Distributions.Multinomial.Marginal
 public import TauCeti.Probability.Distributions.BetaBinomial.Basic
 import TauCeti.Geometry.Convex.ConvexSpace.Defs
 
+set_option doc.verso true
+
 /-!
 # Aggregation and marginals of Dirichlet-multinomial laws
 
-Merging categories of a Dirichlet-multinomial count vector again gives a Dirichlet-multinomial
-law, with concentrations summed over the same fibres. A coordinate, or the total in a proper
-nonempty block of categories, has a beta-binomial law. Surjectivity of the aggregation map
-ensures positive target concentrations; the coordinate result requires at least two categories.
-The one-category Dirac law is supplied by
-`dirichletMultinomialMeasure_eq_dirac_of_subsingleton`.
+Merging categories of a Dirichlet-multinomial count vector again gives a Dirichlet-multinomial law,
+with concentrations summed over the same fibres. A coordinate, or the total in a proper nonempty
+block of categories, has a beta-binomial law. Surjectivity of the aggregation map ensures positive
+target concentrations; the coordinate result requires at least two categories. The one-category
+Dirac law is supplied by
+{name (full := TauCeti.Probability.dirichletMultinomialMeasure_eq_dirac_of_subsingleton)}`dirichletMultinomialMeasure_eq_dirac_of_subsingleton`.
 
 These identities follow the mixture construction: aggregate both the multinomial counts and
 their Dirichlet probabilities, or take their binomial and Beta marginals. They allow count
@@ -30,7 +32,7 @@ models to be coarsened without evaluating sums of Gamma-ratio masses.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 40.
 -/
 

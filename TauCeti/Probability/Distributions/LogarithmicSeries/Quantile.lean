@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.LogarithmicSeries.Cdf
 public import TauCeti.Probability.Quantile.Discrete
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Quantiles of logarithmic-series laws
 
@@ -16,12 +18,12 @@ An interior lower quantile of a real-cast logarithmic-series law is the least po
 whose explicit cumulative sum reaches the requested level. At a cumulative-mass jump it selects
 the smaller count. Its one-sided endpoint limits are one and positive infinity.
 
-The crossing characterization uses `MeasureTheory.Measure.quantile_map_natCast_eq_iff`.
+The crossing characterization uses {name}`MeasureTheory.Measure.quantile_map_natCast_eq_iff`.
 The upper endpoint follows from the positive mass left above every finite cutoff.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 7.
 -/
 
@@ -45,7 +47,7 @@ theorem quantile_map_cast_logarithmicSeriesMeasure_eq_iff (hq0 : 0 < q) (hq1 : q
   rw [Measure.quantile_map_natCast_eq_iff _ hu]
   simp only [logarithmicSeriesMeasure_real_Iic hq0 hq1]
 
-/-- The quantile equals `k + 1` precisely between the cumulative masses at `k` and `k + 1`.
+/-- The quantile equals $`k + 1` precisely between the cumulative masses at {lean}`k` and $`k + 1`.
 The lower endpoint is strict, while the upper endpoint is included. -/
 theorem quantile_map_cast_logarithmicSeriesMeasure_eq_succ_iff (hq0 : 0 < q) (hq1 : q < 1)
     (hu : u ∈ Ioo 0 1) (k : ℕ) :
@@ -57,7 +59,7 @@ theorem quantile_map_cast_logarithmicSeriesMeasure_eq_succ_iff (hq0 : 0 < q) (hq
   simp only [logarithmicSeriesMeasure_real_Iic hq0 hq1]
 
 /-- The logarithmic-series quantile is one exactly through its first atom of mass
-`q / (-log (1 - q))`. -/
+$`q / (-\log (1 - q))`. -/
 @[simp]
 theorem quantile_map_cast_logarithmicSeriesMeasure_eq_one_iff (hq0 : 0 < q) (hq1 : q < 1)
     (hu : u ∈ Ioo 0 1) :

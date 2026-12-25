@@ -9,31 +9,34 @@ public import TauCeti.Probability.Distributions.Beta.Quantile
 public import TauCeti.Probability.Distributions.FisherSnedecor.Basic
 import TauCeti.Probability.Distributions.FisherSnedecor.Cdf
 import TauCeti.Probability.Quantile.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of Fisher's F laws
 
-For positive numerator and denominator degrees of freedom `m` and `n`, the Fisher--Snedecor
+For positive numerator and denominator degrees of freedom $`m` and $`n`, the Fisher--Snedecor
 quantile is obtained by applying the beta-to-F transformation to the quantile of a
-`Beta (m / 2, n / 2)` law. Thus, if
+$`\operatorname{Beta}(m / 2, n / 2)` law. Thus, if
 
-`b = inverseRegularizedIncompleteBeta (m / 2) (n / 2) u`,
+{forward_lean (ns := TauCeti.Probability)}`b = inverseRegularizedIncompleteBeta (m / 2) (n / 2) u`,
 
-then the quantile at an interior probability level `u` is `(n / m) * b / (1 - b)`. The
-one-sided endpoint limits are `0` and `+∞`, matching the support of the law.
+then the quantile at an interior probability level $`u` is $`(n / m) \cdot b / (1 - b)`. The
+one-sided endpoint limits are $`0` and $`+\infty`, matching the support of the law.
 
 ## Main results
 
-* `TauCeti.Probability.quantile_fisherSnedecorMeasure` gives the explicit quantile formula.
-* `TauCeti.Probability.quantile_fisherSnedecorMeasure_spec` gives nonnegativity and exact cdf
-  calibration, including at level zero.
-* `TauCeti.Probability.tendsto_quantile_fisherSnedecorMeasure_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_fisherSnedecorMeasure_nhdsLT_one` give the support-endpoint
-  limits.
+* {forward}`TauCeti.Probability.quantile_fisherSnedecorMeasure` gives the explicit quantile formula.
+* {forward}`TauCeti.Probability.quantile_fisherSnedecorMeasure_spec` gives nonnegativity and exact
+  cdf calibration, including at level zero.
+* {forward}`TauCeti.Probability.tendsto_quantile_fisherSnedecorMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_fisherSnedecorMeasure_nhdsLT_one` give the
+  support-endpoint limits.
 
 ## References
 
-* N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, and N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 27.
 -/
 
@@ -64,7 +67,7 @@ theorem quantile_fisherSnedecorMeasure (hm : 0 < m) (hn : 0 < n) (hu : u ∈ Ioo
       hu.1 hu.2,
     quantile_betaMeasure (by linarith) (by linarith) hu, fisherSnedecorMap_def]
 
-/-- For positive degrees of freedom and a level in `[0, 1)`, the Fisher--Snedecor quantile is
+/-- For positive degrees of freedom and a level in $`[0, 1)`, the Fisher--Snedecor quantile is
 nonnegative and its cdf value is the given level. -/
 theorem quantile_fisherSnedecorMeasure_spec (hm : 0 < m) (hn : 0 < n) (hu : u ∈ Ico 0 1) :
     let F := fisherSnedecorMeasure m n
@@ -82,7 +85,7 @@ theorem quantile_fisherSnedecorMeasure_spec (hm : 0 < m) (hn : 0 < n) (hu : u �
     exact ⟨((Measure.lt_quantile_iff _ hu₀ hu.2).2 hlt).le,
       Measure.cdf_quantile_of_noAtoms _ hu₀ hu.2⟩
 
-/-- Fisher--Snedecor quantiles tend to the lower support endpoint `0` as the probability level
+/-- Fisher--Snedecor quantiles tend to the lower support endpoint $`0` as the probability level
 tends to zero from above. -/
 theorem tendsto_quantile_fisherSnedecorMeasure_nhdsGT_zero (hm : 0 < m) (hn : 0 < n) :
     Tendsto (fun u ↦ (fisherSnedecorMeasure m n).quantile u) (𝓝[>] 0) (𝓝 0) := by

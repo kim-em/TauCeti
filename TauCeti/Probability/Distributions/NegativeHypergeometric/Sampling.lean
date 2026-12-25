@@ -9,29 +9,33 @@ public import TauCeti.Data.Finset.SuccessPositions
 public import TauCeti.Probability.Distributions.NegativeHypergeometric.Cdf
 public import TauCeti.Probability.Distributions.Hypergeometric.Sampling
 public import TauCeti.Probability.Distributions.Uniform.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative hypergeometric stopping counts from uniform success positions
 
-Choose the `K` success positions uniformly among the `K`-subsets of `Finset.range N`.
-The number of failures before the `r`th success has the negative hypergeometric law
-with parameters `N`, `K`, and `r`. Waiting for zero successes gives zero, including
-an empty population.
+Choose the $`K` success positions uniformly among the $`K`-subsets of
+{forward_lean}`Finset.range N`. The number of failures before the $`r`th success has the negative
+hypergeometric law with parameters $`N`, $`K`, and $`r`. Waiting for zero successes gives zero,
+including an empty population.
 
-The construction combines `Finset.map_card_inter_uniformOn_powersetCard` with the
-cumulative identity `negativeHypergeometricMeasure_real_Iic_eq_hypergeometric_tail`:
-stopping after at most `k` failures means observing at least `r` successes in the
-first `k + r` positions. It provides the stopping-count part of sampling without
-replacement, independently of how a uniformly random success-position set is generated.
+The construction combines {name}`Finset.map_card_inter_uniformOn_powersetCard` with the cumulative
+identity
+{name (full := TauCeti.Probability.negativeHypergeometricMeasure_real_Iic_eq_hypergeometric_tail)}`negativeHypergeometricMeasure_real_Iic_eq_hypergeometric_tail`:
+stopping after at most $`k` failures means observing at least $`r` successes in the first $`k + r`
+positions. It provides the stopping-count part of sampling without replacement, independently of how
+a uniformly random success-position set is generated.
 
-The labelled-population form draws the labels `Fin N` in a uniformly random order and marks
-an arbitrary set `s` of success labels. By `Finset.map_preimage_uniformOn_perm`, the positions
-of the success labels form a uniform `#s`-subset, so the failures drawn before the `r`th success
-have the negative hypergeometric law with `#s` successes, for every `r ≤ #s`.
+The labelled-population form draws the labels {forward_lean}`Fin N` in a uniformly random order and
+marks an arbitrary set $`s` of success labels. By {name}`Finset.map_preimage_uniformOn_perm`, the
+positions of the success labels form a uniform $`\#s`-subset, so the failures drawn before the
+$`r`th success have the negative hypergeometric law with $`\#s` successes, for every $`r \le \#s`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed.,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed.,
   Wiley, 2005, Section 6.2.2.
 -/
 
@@ -43,8 +47,9 @@ open MeasureTheory ProbabilityTheory Set Finset
 
 namespace TauCeti.Probability
 
-/-- The failure count before success `r`, when `K` success positions are chosen uniformly
-from `N` positions, has the negative hypergeometric law. This includes `r = 0` and `N = 0`. -/
+/-- The failure count before success {lean}`r`, when {lean}`K` success positions are chosen
+uniformly from {lean}`N` positions, has the negative hypergeometric law. This includes $`r = 0` and
+$`N = 0`. -/
 theorem map_failuresBeforeSuccess_uniformOn_powersetCard {N K r : ℕ}
     (hr : r ≤ K) (hK : K ≤ N) :
     (uniformOn ((range N).powersetCard K : Set (Finset ℕ))).map
@@ -96,9 +101,10 @@ open TauCeti.Probability
 variable {N r : ℕ}
     [MeasurableSpace (Equiv.Perm (Fin N))] [MeasurableSingletonClass (Equiv.Perm (Fin N))]
 
-/-- Draw the labels `Fin N` in a uniformly random order, the `i`th draw being `σ i`, and call
-the labels in `s` successes. The number of failures drawn before the `r`th success has the
-negative hypergeometric law with `#s` successes. This includes `r = 0` and `N = 0`. -/
+/-- Draw the labels {lean}`Fin N` in a uniformly random order, the $`i`th draw being $`\sigma i`,
+and call the labels in {lean}`s` successes. The number of failures drawn before the {lean}`r`th
+success has the negative hypergeometric law with {lean}`#s` successes. This includes $`r = 0` and
+$`N = 0`. -/
 theorem map_failuresBeforeSuccess_preimage_uniformOn_perm (s : Finset (Fin N)) (hr : r ≤ #s) :
     (uniformOn (Set.univ : Set (Equiv.Perm (Fin N)))).map (fun σ : Equiv.Perm (Fin N) ↦
         ((s.preimage σ σ.injective.injOn).map Fin.valEmbedding).failuresBeforeSuccess r) =
@@ -134,8 +140,8 @@ theorem failuresBeforeSuccess_negativeHypergeometricMeasure
       TauCeti.Probability.map_failuresBeforeSuccess_uniformOn_powersetCard hr hK⟩
   exact hstop.fun_comp hS
 
-/-- A uniformly random drawing order of the labels `Fin N` gives a negative hypergeometric
-count of failures before the `r`th success label, on any underlying probability space. -/
+/-- A uniformly random drawing order of the labels {lean}`Fin N` gives a negative hypergeometric
+count of failures before the {lean}`r`th success label, on any underlying probability space. -/
 theorem failuresBeforeSuccess_preimage_negativeHypergeometricMeasure
     [MeasurableSpace (Equiv.Perm (Fin N))] [MeasurableSingletonClass (Equiv.Perm (Fin N))]
     {σ : Ω → Equiv.Perm (Fin N)} (hσ : HasLaw σ (uniformOn univ) P) (s : Finset (Fin N))

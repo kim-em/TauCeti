@@ -9,15 +9,18 @@ public import Mathlib.Data.Finset.Powerset
 public import Mathlib.Probability.UniformOn
 import Mathlib.Basic.ENNReal.Inv
 
+set_option doc.verso true
+
 /-!
 # Inclusion probabilities for uniform finite samples
 
-The uniform measure on `s.powersetCard n` assigns a sample the same weight as any other
-sample of size `n`. The probability of including a prescribed subset is the ratio of
-the binomial counts. The count formula includes unattainable sample sizes, for which the
-uniform measure is zero.
+The uniform measure on {forward_lean}`(s : Finset α).powersetCard n` assigns a sample the same
+weight as any other sample of size $`n`. The probability of including a prescribed subset is
+the ratio of the binomial counts. The count formula includes unattainable sample sizes, for
+which the uniform measure is zero.
 
-The counting argument is adapted from [Axiom Math's `CycleCutoff`](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/FiniteProbability/SampleSumVariance.lean#L31-L95),
+The counting argument is adapted from [Axiom Math's
+{lit}`CycleCutoff`](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/FiniteProbability/SampleSumVariance.lean#L31-L95),
 using Mathlib's native uniform measure and subset counting lemma.
 -/
 
@@ -31,7 +34,7 @@ variable {α : Type*} [MeasurableSpace (Finset α)]
 namespace Finset
 
 open Classical in
-/-- The probability of containing `t` in a uniform sample of size `n` from `s`.
+/-- The probability of containing {lean}`t` in a uniform sample of size {lean}`n` from {lean}`s`.
 Only the support and the part of it in the event need to be measurable. -/
 theorem uniformOn_powersetCard_subset_of_measurable (s t : Finset α) (n : ℕ)
     (hs : MeasurableSet (s.powersetCard n : Set (Finset α)))
@@ -73,8 +76,8 @@ namespace TauCeti.Probability
 
 open Finset
 
-/-- For an attainable sample size, the probability of including `t` is the ratio of
-the counts of `t.card`-subsets of a sample and of the population. -/
+/-- For an attainable sample size, the probability of including {lean}`t` is the ratio of
+the counts of {lean}`t.card`-subsets of a sample and of the population. -/
 theorem uniformOn_powersetCard_subset_eq_choose_div [MeasurableSingletonClass (Finset α)]
     {s t : Finset α} (ht : t ⊆ s) {n : ℕ} (hn : n ≤ s.card) :
     uniformOn (s.powersetCard n : Set (Finset α)) {u | t ⊆ u} =
@@ -90,7 +93,7 @@ theorem uniformOn_powersetCard_subset_eq_choose_div [MeasurableSingletonClass (F
     simp
 
 /-- Any population unit is included in an attainable sample with probability
-`n / s.card`. This includes the empty sample. -/
+{lean}`n / s.card`. This includes the empty sample. -/
 theorem uniformOn_powersetCard_mem [MeasurableSingletonClass (Finset α)]
     {s : Finset α} {a : α} (ha : a ∈ s) {n : ℕ} (hn : n ≤ s.card) :
     uniformOn (s.powersetCard n : Set (Finset α)) {u | a ∈ u} =
@@ -100,7 +103,8 @@ theorem uniformOn_powersetCard_mem [MeasurableSingletonClass (Finset α)]
 
 open Classical in
 /-- Two distinct population units are both included with probability
-`n(n-1) / (s.card * (s.card - 1))`. The two subtractions are in `ℕ`. -/
+{lean}`((n * (n - 1) : ℕ) : ℝ≥0∞) / ((s.card * (s.card - 1) : ℕ) : ℝ≥0∞)`. The two subtractions are
+in $`\mathbb{N}`. -/
 theorem uniformOn_powersetCard_pair [MeasurableSingletonClass (Finset α)]
     {s : Finset α} {a b : α} (ha : a ∈ s) (hb : b ∈ s) (hab : a ≠ b)
     {n : ℕ} (hn : n ≤ s.card) :

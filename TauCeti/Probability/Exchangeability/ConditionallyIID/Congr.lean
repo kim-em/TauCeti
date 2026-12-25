@@ -7,31 +7,39 @@ module
 
 public import TauCeti.Probability.Exchangeability.ConditionallyIID.Basic
 public import TauCeti.Probability.Exchangeability.MixedIID.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional i.i.d.-ness under almost-everywhere changes
 
-`ConditionallyIIDWith μ X ν` constrains the joint law of `(ν, block)`, a `Measure.map` of `μ`
-compared against a `Measure.bind` over `μ`. Both sides see `X` and `ν` only modulo `μ`-a.e.
-equality, so the predicate transports along a coordinatewise a.e. change of the process and along
-an a.e. change of the directing measure.
+{name (full := TauCeti.Probability.ConditionallyIIDWith)}`ConditionallyIIDWith` applied to $`\mu`,
+$`X` and $`\nu` constrains the joint law of $`(\nu, \operatorname{block})`, a
+{name (full := MeasureTheory.Measure.map)}`Measure.map` of $`\mu` compared against a
+{name (full := MeasureTheory.Measure.bind)}`Measure.bind` over $`\mu`. Both sides see $`X` and
+$`\nu` only modulo $`\mu`-a.e. equality, so the predicate transports along a coordinatewise a.e.
+change of the process and along an a.e. change of the directing measure.
 
 The directing-measure congruence is the one that matters in practice. A directing measure is only
-ever determined a.e. — that is exactly what `conditionallyIID_ae_unique` says — so any construction
-of one is free to be modified on a null set, and without this lemma a mathematically valid witness
-becomes unusable at the interfaces that name it. Measurability is not an a.e. notion and is part of
-the predicate, so it must be supplied afresh for the new witness.
+ever determined a.e. — that is exactly what
+{name (scope := "TauCeti.Probability.Exchangeability.ConditionallyIID.Unique")}`TauCeti.Probability.conditionallyIID_ae_unique`
+says — so any construction of one is free to be modified on a null set, and without this lemma a
+mathematically valid witness becomes unusable at the interfaces that name it. Measurability is not
+an a.e. notion and is part of the predicate, so it must be supplied afresh for the new witness.
 
-The mixture-side analogues are in `MixedIID/Congr.lean` and the symmetry predicates are handled in
-`Exchangeability/Congr.lean`.
+The mixture-side analogues are in {module}`TauCeti.Probability.Exchangeability.MixedIID.Congr` and
+the symmetry predicates are handled in {module}`TauCeti.Probability.Exchangeability.Congr`.
 
 ## Main results
 
-* `ConditionallyIIDWith.congr_process`, `ConditionallyIID.congr_process` — coordinatewise a.e. equal
-  processes.
-* `ConditionallyIIDWith.congr_directing` — an a.e. equal, measurable directing measure. A merely
-  a.e. measurable replacement `ν'` is handled by applying it at `hν'.mk ν'`, with
-  `hν'.measurable_mk` and `hνν'.trans hν'.ae_eq_mk`.
+* {forward (full := TauCeti.Probability.ConditionallyIIDWith.congr_process)}`ConditionallyIIDWith.congr_process`,
+  {forward (full := TauCeti.Probability.ConditionallyIID.congr_process)}`ConditionallyIID.congr_process`
+  — coordinatewise a.e. equal processes.
+* {forward (full := TauCeti.Probability.ConditionallyIIDWith.congr_directing)}`ConditionallyIIDWith.congr_directing`
+  — an a.e. equal, measurable directing measure. A merely a.e. measurable replacement $`\nu'` is
+  handled by applying it at {name}`AEMeasurable.mk` of hν', with {name}`AEMeasurable.measurable_mk`
+  of hν' and {name}`Filter.EventuallyEq.trans` of hνν' with {name}`AEMeasurable.ae_eq_mk` of hν'.
 -/
 
 public section
@@ -46,8 +54,9 @@ namespace Probability
 
 variable {Ω α ι : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **Changing the process on a null set.** A directing measure for `X` is one for any
-coordinatewise a.e. equal `Y`: the joint law of `(ν, block)` is unchanged. -/
+/-- *Changing the process on a null set.* A directing measure for {lean}`X` is one for any
+coordinatewise a.e. equal {lean}`Y`: the joint law of $`(\nu, \operatorname{block})` is unchanged.
+-/
 theorem ConditionallyIIDWith.congr_process {μ : Measure Ω} {X Y : ι → Ω → α}
     {ν : Ω → ProbabilityMeasure α} (h : ConditionallyIIDWith μ X ν) (hXY : ∀ i, X i =ᵐ[μ] Y i) :
     ConditionallyIIDWith μ Y ν :=
@@ -58,16 +67,16 @@ theorem ConditionallyIIDWith.congr_process {μ : Measure Ω} {X Y : ι → Ω �
     filter_upwards [ae_all_iff.2 fun i : Fin m => (hXY (k i)).symm] with ω hω
     exact Prod.ext rfl (funext hω)
 
-/-- **Changing the process on a null set**, existential form. -/
+/-- *Changing the process on a null set*, existential form. -/
 theorem ConditionallyIID.congr_process {μ : Measure Ω} {X Y : ι → Ω → α}
     (h : ConditionallyIID μ X) (hXY : ∀ i, X i =ᵐ[μ] Y i) : ConditionallyIID μ Y :=
   let ⟨_, hν⟩ := h.exists_directing
   ConditionallyIID.of_directing (hν.congr_process hXY)
 
-/-- **Changing the directing measure on a null set.** An a.e. equal random probability measure is
+/-- *Changing the directing measure on a null set.* An a.e. equal random probability measure is
 again a directing measure, provided it is measurable. Both sides of the defining identity move
 together: the joint law changes only in its first coordinate, and the disintegration is a
-`Measure.bind` over `μ`. -/
+{name}`Measure.bind` over {lean}`μ`. -/
 theorem ConditionallyIIDWith.congr_directing {μ : Measure Ω} {X : ι → Ω → α}
     {ν ν' : Ω → ProbabilityMeasure α} (h : ConditionallyIIDWith μ X ν) (hν' : Measurable ν')
     (hνν' : ν =ᵐ[μ] ν') : ConditionallyIIDWith μ X ν' :=

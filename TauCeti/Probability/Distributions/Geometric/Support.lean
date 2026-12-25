@@ -8,6 +8,9 @@ module
 public import TauCeti.MeasureTheory.Measure.Dirac
 public import TauCeti.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Distributions.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support of the geometric distribution
@@ -19,8 +22,10 @@ at zero.
 
 ## Main results
 
-* `support_geometricMeasure` gives the exact support on `ℕ`.
-* `support_map_cast_geometricMeasure` gives the exact support after casting to `ℝ`.
+* {forward (full := TauCeti.Probability.support_geometricMeasure)}`support_geometricMeasure` gives
+  the exact support on $`\mathbb{N}`.
+* {forward (full := TauCeti.Probability.support_map_cast_geometricMeasure)}`support_map_cast_geometricMeasure`
+  gives the exact support after casting to $`\mathbb{R}`.
 -/
 
 public section

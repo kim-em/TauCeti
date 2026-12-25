@@ -10,33 +10,36 @@ public import TauCeti.Probability.Distributions.Uniform.Quantile
 public import TauCeti.Probability.Quantile.Map
 public import Mathlib.Probability.Moments.Variance
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The log-uniform distribution
 
-The log-uniform law on positive endpoints `a < b` is the image of the uniform law on
-`(log a, log b]` under the exponential map. Equivalently, its logarithm is uniform. This file
+The log-uniform law on positive endpoints $`a < b` is the image of the uniform law on
+$`(\log a, \log b]` under the exponential map. Equivalently, its logarithm is uniform. This file
 constructs the law and establishes its probability, carrier, cumulative distribution, quantile,
 real-power moments, mean, variance, and exponential-integrability domain.
 
 ## Main results
 
-* `TauCeti.Probability.logUniformMeasure` is the log-uniform law, totalized to zero unless
-  `0 < a < b`;
-* `TauCeti.Probability.hasLaw_logUniformMeasure_of_hasLaw_uniformMeasure` and
-  `TauCeti.Probability.hasLaw_log_logUniformMeasure` give the exponential construction and its
-  logarithmic observable on random variables;
-* `TauCeti.Probability.logUniformMeasure_eq_withDensity` identifies its density and yields its
-  topological support;
-* `TauCeti.Probability.cdf_logUniformMeasure_eq` and
-  `TauCeti.Probability.quantile_logUniformMeasure` give its cdf and interior quantile;
-* `TauCeti.Probability.integral_rpow_logUniformMeasure` gives every real-power moment;
-* `TauCeti.Probability.integrableExpSet_id_logUniformMeasure` shows that every exponential moment
-  exists.
+* {forward}`TauCeti.Probability.logUniformMeasure` is the log-uniform law, totalized to zero unless
+  $`0 < a < b`;
+* {forward}`TauCeti.Probability.hasLaw_logUniformMeasure_of_hasLaw_uniformMeasure` and
+  {forward}`TauCeti.Probability.hasLaw_log_logUniformMeasure` give the exponential construction and
+  its logarithmic observable on random variables;
+* {forward}`TauCeti.Probability.logUniformMeasure_eq_withDensity` identifies its density and yields
+  its topological support;
+* {forward}`TauCeti.Probability.cdf_logUniformMeasure_eq` and
+  {forward}`TauCeti.Probability.quantile_logUniformMeasure` give its cdf and interior quantile;
+* {forward}`TauCeti.Probability.integral_rpow_logUniformMeasure` gives every real-power moment;
+* {forward}`TauCeti.Probability.integrableExpSet_id_logUniformMeasure` shows that every exponential
+  moment exists.
 
 ## Reference
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1, 2nd ed.,
   Wiley (1994), section 15.5.
 -/
 
@@ -52,10 +55,10 @@ variable {a b q u x : ℝ}
 
 /-! ### Definition and carrier -/
 
-/-- The log-uniform measure with lower endpoint `a` and upper endpoint `b`.
+/-- The log-uniform measure with lower endpoint {lean}`a` and upper endpoint {lean}`b`.
 
-For `0 < a < b`, this is the image of the uniform law on `(log a, log b]` under `exp`. For all
-other parameters it is the zero measure. -/
+For $`0 < a < b`, this is the image of the uniform law on $`(\log a, \log b]` under {name}`exp`. For
+all other parameters it is the zero measure. -/
 def logUniformMeasure (a b : ℝ) : Measure ℝ :=
   if 0 < a ∧ a < b then (uniformMeasure (log a) (log b)).map exp else 0
 
@@ -64,8 +67,8 @@ theorem logUniformMeasure_of_pos (ha : 0 < a) (hab : a < b) :
     logUniformMeasure a b = (uniformMeasure (log a) (log b)).map exp := by
   rw [logUniformMeasure, ite_eq_left ⟨ha, hab⟩]
 
-/-- For `0 < a < b`, if `Y` is uniform on `(log a, log b]`, then `exp Y` is log-uniform on
-`(a, b]`. -/
+/-- For $`0 < a < b`, if {lean}`Y` is uniform on $`(\log a, \log b]`, then $`\exp Y` is log-uniform
+on $`(a, b]`. -/
 theorem hasLaw_logUniformMeasure_of_hasLaw_uniformMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {Y : Ω → ℝ} (ha : 0 < a) (hab : a < b)
     (hY : HasLaw Y (uniformMeasure (log a) (log b)) P) :
@@ -86,7 +89,7 @@ theorem isProbabilityMeasure_logUniformMeasure (ha : 0 < a) (hab : a < b) :
   have := isProbabilityMeasure_uniformMeasure hlog
   infer_instance
 
-/-- A log-uniform variable lies in `(a, b]` almost surely. For invalid endpoints this holds
+/-- A log-uniform variable lies in $`(a, b]` almost surely. For invalid endpoints this holds
 because the measure is zero. -/
 theorem ae_mem_Ioc_logUniformMeasure (a b : ℝ) :
     ∀ᵐ y ∂logUniformMeasure a b, y ∈ Ioc a b := by
@@ -106,8 +109,8 @@ theorem map_log_logUniformMeasure (ha : 0 < a) (hab : a < b) :
     Measure.map_map measurable_log measurable_exp]
   simp only [Function.comp_def, log_exp, Measure.map_id']
 
-/-- For `0 < a < b`, if `X` is log-uniform on `(a, b]`, then `log X` is uniform on
-`(log a, log b]`. -/
+/-- For $`0 < a < b`, if {lean}`X` is log-uniform on $`(a, b]`, then $`\log X` is uniform on
+$`(\log a, \log b]`. -/
 theorem hasLaw_log_logUniformMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℝ} (ha : 0 < a) (hab : a < b)
     (hX : HasLaw X (logUniformMeasure a b) P) :
@@ -117,12 +120,12 @@ theorem hasLaw_log_logUniformMeasure {Ω : Type*} [MeasurableSpace Ω]
 
 /-! ### Density and topological support -/
 
-/-- The real density of the log-uniform law. It is `1 / (x * log (b / a))` on `(a, b)` for valid
-endpoints, and zero elsewhere. -/
+/-- The real density of the log-uniform law. It is {lean}`1 / (x * log (b / a))` on $`(a, b)` for
+valid endpoints, and zero elsewhere. -/
 def logUniformPDFReal (a b x : ℝ) : ℝ :=
   if 0 < a ∧ a < b ∧ x ∈ Ioo a b then (x * log (b / a))⁻¹ else 0
 
-/-- The `ENNReal`-valued density of the log-uniform law. -/
+/-- The {name}`ENNReal`-valued density of the log-uniform law. -/
 def logUniformPDF (a b x : ℝ) : ENNReal := ENNReal.ofReal (logUniformPDFReal a b x)
 
 /-- The log-uniform density has its displayed value on the support interior. -/
@@ -148,14 +151,14 @@ theorem logUniformPDFReal_nonneg (a b x : ℝ) : 0 ≤ logUniformPDFReal a b x :
   · rw [logUniformPDFReal_of_not]
     simpa only [Set.mem_Ioo, not_and, not_lt] using h
 
-/-- The real log-uniform density is strictly positive on `(a, b)` for valid endpoints. -/
+/-- The real log-uniform density is strictly positive on $`(a, b)` for valid endpoints. -/
 theorem logUniformPDFReal_pos (ha : 0 < a) (hab : a < b) (hx : x ∈ Ioo a b) :
     0 < logUniformPDFReal a b x := by
   rw [logUniformPDFReal_of_mem ha hab hx]
   exact inv_pos.mpr (mul_pos (ha.trans hx.1) (log_pos ((one_lt_div ha).2 hab)))
 
 /-- For valid endpoints, the real log-uniform density is strictly positive exactly on
-`(a, b)`. -/
+$`(a, b)`. -/
 theorem logUniformPDFReal_pos_iff (ha : 0 < a) (hab : a < b) :
     0 < logUniformPDFReal a b x ↔ x ∈ Ioo a b := by
   constructor
@@ -254,7 +257,7 @@ theorem logUniformMeasure_eq_withDensity (a b : ℝ) :
       · exact fun ha hab _ ↦ (h ⟨ha, hab⟩).elim
     rw [logUniformMeasure_of_not_pos h, hpdf, withDensity_zero]
 
-/-- The topological support of a valid log-uniform law is the closed interval `[a, b]`. -/
+/-- The topological support of a valid log-uniform law is the closed interval $`[a, b]`. -/
 @[simp]
 theorem support_logUniformMeasure (ha : 0 < a) (hab : a < b) :
     (logUniformMeasure a b).support = Icc a b := by
@@ -282,7 +285,7 @@ theorem hasPDF_of_hasLaw_logUniformMeasure (hX : HasLaw X (logUniformMeasure a b
   HasLaw.hasPDF (by rwa [logUniformMeasure_eq_withDensity] at hX)
     (measurable_logUniformPDF a b).aemeasurable
 
-/-- The canonical density of a log-uniform variable is `logUniformPDF` almost everywhere. -/
+/-- The canonical density of a log-uniform variable is {name}`logUniformPDF` almost everywhere. -/
 theorem pdf_eq_logUniformPDF_of_hasLaw_logUniformMeasure
     (hX : HasLaw X (logUniformMeasure a b) P) :
     pdf X P volume =ᵐ[volume] logUniformPDF a b :=
@@ -479,8 +482,8 @@ theorem map_mul_logUniformMeasure {c : ℝ} (hc : 0 < c) (a b : ℝ) :
       h ⟨pos_of_mul_pos_right h'.1 hc.le, lt_of_mul_lt_mul_left h'.2 hc.le⟩
     rw [logUniformMeasure_of_not_pos h, logUniformMeasure_of_not_pos h', Measure.map_zero]
 
-/-- If `X` is log-uniform on `(a, b]`, then `c * X` is log-uniform on `(c * a, c * b]`
-for `c > 0`. -/
+/-- If {lean}`X` is log-uniform on $`(a, b]`, then $`c \cdot X` is log-uniform on
+$`(c \cdot a, c \cdot b]` for $`c > 0`. -/
 theorem hasLaw_mul_logUniformMeasure {c : ℝ} (hc : 0 < c)
     (hX : HasLaw X (logUniformMeasure a b) P) :
     HasLaw (fun ω ↦ c * X ω) (logUniformMeasure (c * a) (c * b)) P := by

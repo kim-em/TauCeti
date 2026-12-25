@@ -12,46 +12,47 @@ public import TauCeti.MeasureTheory.Measure.WithDensity
 public import TauCeti.Probability.Distributions.Wishart.Nonsingular
 
 import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scale of the nonsingular Wishart law
 
-Congruence `A ↦ C * A * Cᵀ` by an invertible matrix carries the nonsingular Wishart law of scale
-`S` to the one of scale `C * S * Cᵀ`, because the density and the congruence Jacobian cancel
-exactly. Substituting `C⁻¹ B C⁻ᵀ` for the argument multiplies the determinant factor
-`(det A) ^ ((n - p - 1) / 2)` of the density by `|det C| ^ (p + 1 - n)`, and reading the density
-at the scale `S` rather than at `C * S * Cᵀ` multiplies it by a further `|det C| ^ n`, since the
-scale enters the normalizing constant through `(det S) ^ (n / 2)`. Their product `|det C| ^ (p + 1)`
-is exactly the factor by which congruence rescales `TauCeti.symmetricLebesgue`.
+Congruence $`A \mapsto C \cdot A \cdot C^T` by an invertible matrix carries the nonsingular Wishart
+law of scale $`S` to the one of scale $`C \cdot S \cdot C^T`, because the density and the congruence
+Jacobian cancel exactly. Substituting $`C^{-1} B C^{-T}` for the argument multiplies the determinant
+factor $`(\det A)^{(n - p - 1) / 2}` of the density by $`|\det C|^{p + 1 - n}`, and reading the
+density at the scale $`S` rather than at $`C \cdot S \cdot C^T` multiplies it by a further
+$`|\det C|^n`, since the scale enters the normalizing constant through $`(\det S)^{n / 2}`. Their
+product $`|\det C|^{p + 1}` is exactly the factor by which congruence rescales
+{name}`TauCeti.symmetricLebesgue`.
 
 This makes the scale parameter inessential where the law is not the zero measure: a nonsingular
-Wishart law of positive-definite scale is a congruence image of the standard one, whose scale is
-the identity matrix, so any property preserved by congruence pushforward transfers from the
-standard scale to every positive-definite one. The total mass is such a property. At the scale
-`2⁻¹ • 1` the exponential weight of the density is `exp (-trace A)` and the normalizing constant
-collapses to `Γ_p (n / 2)`, so the mass is the multivariate Gamma integral
-`TauCeti.lintegral_posDef_multivariateGamma` divided by that constant, namely `1`, and congruence
-spreads this to every positive-definite scale.
+Wishart law of positive-definite scale is a congruence image of the standard one, whose scale is the
+identity matrix, so any property preserved by congruence pushforward transfers from the standard
+scale to every positive-definite one. The total mass is such a property. At the scale
+$`2^{-1} \cdot 1` the exponential weight of the density is $`\exp(-\operatorname{trace}(A))` and the
+normalizing constant collapses to $`\Gamma_p (n / 2)`, so the mass is the multivariate Gamma
+integral {name}`TauCeti.lintegral_posDef_multivariateGamma` divided by that constant, namely $`1`,
+and congruence spreads this to every positive-definite scale.
 
 ## Main results
 
-* `TauCeti.Probability.map_symmetricCongruence_nonsingularWishartMeasure` — congruence by an
-  invertible
-  matrix carries the law of scale `S` to the law of scale `C * S * Cᵀ`;
-* `TauCeti.Probability.map_symmetricCongruenceLinearMap_nonsingularWishartMeasure_of_det_ne_zero` —
-  the same
-  statement for the unbundled congruence map of a matrix of nonzero determinant;
-* `TauCeti.Probability.nonsingularWishartMeasure_eq_map_sqrt` — a nonsingular Wishart law of
-  positive-definite
-  scale is the standard one transported by the congruence with the square root of that scale;
-* `TauCeti.Probability.isProbabilityMeasure_nonsingularWishartMeasure` — the law is a probability
-  measure at
-  exactly the parameters where a density defines it.
+* {forward}`TauCeti.Probability.map_symmetricCongruence_nonsingularWishartMeasure` — congruence by
+  an invertible matrix carries the law of scale $`S` to the law of scale $`C \cdot S \cdot C^T`;
+* {forward}`TauCeti.Probability.map_symmetricCongruenceLinearMap_nonsingularWishartMeasure_of_det_ne_zero`
+  — the same statement for the unbundled congruence map of a matrix of nonzero determinant;
+* {forward}`TauCeti.Probability.nonsingularWishartMeasure_eq_map_sqrt` — a nonsingular Wishart law
+  of positive-definite scale is the standard one transported by the congruence with the square root
+  of that scale;
+* {forward}`TauCeti.Probability.isProbabilityMeasure_nonsingularWishartMeasure` — the law is a
+  probability measure at exactly the parameters where a density defines it.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapters 2 and 3.
-* M. L. Eaton, *Multivariate Statistics: A Vector Space Approach*, IMS Lecture Notes 53,
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapters 2 and 3.
+* M. L. Eaton, _Multivariate Statistics: A Vector Space Approach_, IMS Lecture Notes 53,
   chapter 8.
 -/
 
@@ -69,9 +70,9 @@ variable {p : ℕ} {n : ℝ} {S : Matrix (Fin p) (Fin p) ℝ}
 
 /-! ### Congruence -/
 
-/-- **The substituted Wishart density.** Undoing congruence by `C` in the density of scale `S`
-gives the density of scale `C * S * Cᵀ`, times the Jacobian factor `|det C| ^ (p + 1)` that the
-change of variables contributes. -/
+/-- *The substituted Wishart density.* Undoing congruence by {lean}`C` in the density of scale
+{lean}`S` gives the density of scale $`C \cdot S \cdot C^T`, times the Jacobian factor
+$`|\det C|^{p + 1}` that the change of variables contributes. -/
 private theorem nonsingularWishartPDFReal_symmetricCongruence_inv (hS : S.PosDef)
     (C : Matrix.GeneralLinearGroup (Fin p) ℝ)
     {B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
@@ -126,9 +127,9 @@ private theorem nonsingularWishartPDFReal_symmetricCongruence_inv (hS : S.PosDef
   field_simp
   ring
 
-/-- **Congruence carries the nonsingular Wishart law of scale `S` to the one of scale
-`C * S * Cᵀ`.** No hypothesis is needed: congruence by an invertible matrix preserves positive
-definiteness, so the two sides are zero together outside the classical parameter range. -/
+/-- *Congruence carries the nonsingular Wishart law of scale {lean}`S` to the one of scale
+$`C \cdot S \cdot C^T`.* No hypothesis is needed: congruence by an invertible matrix preserves
+positive definiteness, so the two sides are zero together outside the classical parameter range. -/
 theorem map_symmetricCongruence_nonsingularWishartMeasure (n : ℝ)
     (S : Matrix (Fin p) (Fin p) ℝ) (C : Matrix.GeneralLinearGroup (Fin p) ℝ) :
     (nonsingularWishartMeasure n S).map
@@ -177,12 +178,11 @@ theorem map_symmetricCongruence_nonsingularWishartMeasure (n : ℝ)
     rw [nonsingularWishartMeasure_of_not_posDef n hS, Measure.map_zero,
       nonsingularWishartMeasure_of_not_posDef n hT]
 
-/-- **Congruence by a matrix of nonzero determinant carries the nonsingular Wishart law of scale
-`S` to the one of scale `C * S * Cᵀ`.** This is
-`TauCeti.Probability.map_symmetricCongruence_nonsingularWishartMeasure` for the unbundled congruence
-map
-`Matrix.symmetricCongruenceLinearMap`, which is the form that composes with the congruences by
-rectangular matrices. -/
+/-- *Congruence by a matrix of nonzero determinant carries the nonsingular Wishart law of scale
+{lean}`S` to the one of scale $`C \cdot S \cdot C^T`.* This is
+{name}`TauCeti.Probability.map_symmetricCongruence_nonsingularWishartMeasure` for the unbundled
+congruence map {name}`Matrix.symmetricCongruenceLinearMap`, which is the form that composes with the
+congruences by rectangular matrices. -/
 theorem map_symmetricCongruenceLinearMap_nonsingularWishartMeasure_of_det_ne_zero (n : ℝ)
     (S : Matrix (Fin p) (Fin p) ℝ) {C : Matrix (Fin p) (Fin p) ℝ} (hC : C.det ≠ 0) :
     (nonsingularWishartMeasure n S).map (Matrix.symmetricCongruenceLinearMap C) =
@@ -198,9 +198,9 @@ theorem map_symmetricCongruenceLinearMap_nonsingularWishartMeasure_of_det_ne_zer
 
 /-! ### The standard scale -/
 
-/-- At the scale `2⁻¹ • 1` the exponential weight of the Wishart density is `exp (-trace A)` and
-the normalizing constant is `Γ_p (n / 2)`, so its total mass is the multivariate Gamma integral
-divided by that constant. -/
+/-- At the scale $`2^{-1} \cdot 1` the exponential weight of the Wishart density is
+$`\exp(-\operatorname{trace}(A))` and the normalizing constant is $`\Gamma_p (n / 2)`, so its total
+mass is the multivariate Gamma integral divided by that constant. -/
 private theorem isProbabilityMeasure_nonsingularWishartMeasure_inv_two_smul_one
     (hn : (p : ℝ) - 1 < n) :
     IsProbabilityMeasure
@@ -254,9 +254,9 @@ private theorem isProbabilityMeasure_nonsingularWishartMeasure_inv_two_smul_one
 
 /-! ### Reduction to a scalar scale -/
 
-/-- A nonsingular Wishart law of positive-definite scale is a congruence image of one whose scale
-is a positive multiple of the identity: for positive `c`, the congruence with the square root of
-`c⁻¹ • S` carries the law of scale `c • 1` to the law of scale `S`. -/
+/-- A nonsingular Wishart law of positive-definite scale is a congruence image of one whose scale is
+a positive multiple of the identity: for positive {lean}`c`, the congruence with the square root of
+$`c^{-1} \cdot S` carries the law of scale $`c \cdot 1` to the law of scale {lean}`S`. -/
 private theorem nonsingularWishartMeasure_eq_map_sqrt_smul_one (n : ℝ) (hS : S.PosDef) {c : ℝ}
     (hc : 0 < c) :
     nonsingularWishartMeasure n S =
@@ -280,10 +280,11 @@ private theorem nonsingularWishartMeasure_eq_map_sqrt_smul_one (n : ℝ) (hS : S
   rw [hscale] at hmap
   exact hmap.symm
 
-/-- **A nonsingular Wishart law of positive-definite scale is the standard one transported by a
-congruence.** The congruence with the square root of the scale carries the law of scale `1` to the
-law of scale `S`. This is the density-family analogue of
-`TauCeti.Probability.wishartGramMeasure_eq_map_sqrt`. -/
+/-- *A nonsingular Wishart law of positive-definite scale is the standard one transported by a
+congruence.* The congruence with the square root of the scale carries the law of scale $`1` to the
+law of scale {lean}`S`. This is the density-family analogue of
+{name (scope := "TauCeti.Probability.Distributions.Wishart.Basic")}`TauCeti.Probability.wishartGramMeasure_eq_map_sqrt`.
+-/
 theorem nonsingularWishartMeasure_eq_map_sqrt (n : ℝ) (hS : S.PosDef) :
     nonsingularWishartMeasure n S =
       (nonsingularWishartMeasure n 1).map
@@ -291,8 +292,8 @@ theorem nonsingularWishartMeasure_eq_map_sqrt (n : ℝ) (hS : S.PosDef) :
   have h := nonsingularWishartMeasure_eq_map_sqrt_smul_one n hS one_pos
   rwa [inv_one, one_smul, one_smul] at h
 
-/-- **The nonsingular Wishart law is a probability measure** at exactly the parameters where a
-density defines it: a positive-definite scale and a degree above `p - 1`. -/
+/-- *The nonsingular Wishart law is a probability measure* at exactly the parameters where a
+density defines it: a positive-definite scale and a degree above $`p - 1`. -/
 theorem isProbabilityMeasure_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) - 1 < n) :
     IsProbabilityMeasure (nonsingularWishartMeasure n S) := by
   have := isProbabilityMeasure_nonsingularWishartMeasure_inv_two_smul_one (p := p) hn
@@ -300,7 +301,7 @@ theorem isProbabilityMeasure_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p 
   infer_instance
 
 /-- A nonsingular Wishart law is a probability measure exactly when its scale is positive
-definite and its degree is above `p - 1`. -/
+definite and its degree is above $`p - 1`. -/
 @[simp]
 theorem isProbabilityMeasure_nonsingularWishartMeasure_iff :
     IsProbabilityMeasure (nonsingularWishartMeasure n S) ↔

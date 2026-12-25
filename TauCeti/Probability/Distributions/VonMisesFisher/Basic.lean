@@ -11,30 +11,34 @@ public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 public import Mathlib.Probability.Moments.IntegrableExpMul
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 
+set_option doc.verso true
+
 /-!
 # Von Mises–Fisher laws as tilts of the uniform sphere
 
-The natural parameter `η` weights uniform sphere probability by `exp ⟪η, x⟫`. The sphere is
-bounded, so the weight is integrable, its normalizer is positive in positive dimension, and
-all real linear observables have every exponential moment. Their moment-generating functions
-are ratios of normalizers at `η + t • θ` and `η`.
+The natural parameter $`\eta` weights uniform sphere probability by $`\exp \langle \eta, x \rangle`.
+The sphere is bounded, so the weight is integrable, its normalizer is positive in positive
+dimension, and all real linear observables have every exponential moment. Their moment-generating
+functions are ratios of normalizers at $`\eta + t \cdot \theta` and $`\eta`.
 
 The direction/concentration form uses a unit direction and a nonnegative concentration;
 negative concentration gives zero. Zero natural parameter or concentration gives the uniform
 law. The natural-parameter law on the empty sphere in dimension zero is zero.
 
-Both parameterizations expose their normalized density relative to uniform sphere probability.
-The density, `HasPDF`, canonical `pdf`, and Radon--Nikodym interfaces use the same totalized
+Both parameterizations expose their normalized density relative to uniform sphere probability. The
+density, {name (full := MeasureTheory.HasPDF)}`HasPDF`, canonical
+{name (full := MeasureTheory.pdf)}`pdf`, and Radon--Nikodym interfaces use the same totalized
 conventions as the laws: in dimension zero, or at negative concentration in the
 direction/concentration form, the density and law are zero.
 
-This construction uses Mathlib's `Measure.tilted` and its density and integration APIs, and
-`MeasureTheory.Measure.measurable_tilted` for joint parameter measurability. The explicit
-two-point laws in one dimension are developed in `VonMisesFisher.OneDimensional`.
+This construction uses Mathlib's {name (full := MeasureTheory.Measure.tilted)}`Measure.tilted` and
+its density and integration APIs, and {name}`MeasureTheory.Measure.measurable_tilted` for joint
+parameter measurability. The explicit two-point laws in one dimension are developed in
+the one-dimensional von Mises–Fisher module.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), §9.3.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), §9.3.
 -/
 
 public section
@@ -49,8 +53,8 @@ namespace TauCeti.Probability
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The von Mises–Fisher law with natural parameter `η`, relative to uniform sphere probability.
-In dimension zero the sphere and this measure are empty. -/
+/-- The von Mises–Fisher law with natural parameter {lean}`η`, relative to uniform sphere
+probability. In dimension zero the sphere and this measure are empty. -/
 def vonMisesFisherNaturalMeasure (η : E) : Measure (sphere (0 : E) 1) :=
   (uniformSphereMeasure E).tilted fun x ↦ ⟪η, (x : E)⟫_ℝ
 
@@ -59,7 +63,7 @@ theorem vonMisesFisherNaturalMeasure_def (η : E) :
     vonMisesFisherNaturalMeasure η =
       (uniformSphereMeasure E).tilted fun x ↦ ⟪η, (x : E)⟫_ℝ := (rfl)
 
-/-- The von Mises–Fisher law with unit direction `m` and concentration `κ ≥ 0`.
+/-- The von Mises–Fisher law with unit direction {lean}`m` and concentration $`\kappa \ge 0`.
 Negative concentrations give the zero measure. -/
 def vonMisesFisherMeasure (m : sphere (0 : E) 1) (κ : ℝ) : Measure (sphere (0 : E) 1) :=
   if 0 ≤ κ then vonMisesFisherNaturalMeasure (κ • (m : E)) else 0
@@ -349,7 +353,8 @@ theorem memLp_inner_vonMisesFisherNaturalMeasure (η θ : E) (p : ℝ≥0∞) :
   refine MemLp.of_bound (by fun_prop) ‖θ‖ (Filter.Eventually.of_forall fun x ↦ ?_)
   simpa using norm_inner_le_norm (𝕜 := ℝ) θ (x : E)
 
-/-- The exact exponential-integrability domain of every linear observable is all of `ℝ`. -/
+/-- The exact exponential-integrability domain of every linear observable is all of $`\mathbb{R}`.
+-/
 @[simp]
 theorem integrableExpSet_inner_vonMisesFisherNaturalMeasure (η θ : E) :
     integrableExpSet (fun x : sphere (0 : E) 1 ↦ ⟪θ, (x : E)⟫_ℝ)
@@ -361,13 +366,15 @@ theorem integrableExpSet_inner_vonMisesFisherNaturalMeasure (η θ : E) :
   simpa only [smul_eq_mul, ← exp_add, inner_add_left, real_inner_smul_left] using
     integrable_exp_inner_uniformSphereMeasure (η + t • θ)
 
-/-- Tilting the uniform sphere law by `t ⟪θ, ·⟫` gives the natural-parameter law at `t • θ`. -/
+/-- Tilting the uniform sphere law by $`t \langle \theta, \cdot \rangle` gives the natural-parameter
+law at $`t \cdot \theta`. -/
 theorem uniformSphereMeasure_tilted_mul_inner (θ : E) (t : ℝ) :
     (uniformSphereMeasure E).tilted (fun x : sphere (0 : E) 1 ↦ t * ⟪θ, (x : E)⟫_ℝ) =
       vonMisesFisherNaturalMeasure (t • θ) := by
   simp [vonMisesFisherNaturalMeasure_def, real_inner_smul_left]
 
-/-- The directional mgf is the ratio of the sphere normalizers at `η + t • θ` and `η`. -/
+/-- The directional mgf is the ratio of the sphere normalizers at $`\eta + t \cdot \theta` and
+{lean}`η`. -/
 theorem mgf_inner_vonMisesFisherNaturalMeasure (η θ : E) (t : ℝ) :
     mgf (fun x : sphere (0 : E) 1 ↦ ⟪θ, (x : E)⟫_ℝ) (vonMisesFisherNaturalMeasure η) t =
       (∫ x : sphere (0 : E) 1, exp ⟪η + t • θ, (x : E)⟫_ℝ ∂uniformSphereMeasure E) /

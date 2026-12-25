@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.PoissonBinomial.Cdf
 public import TauCeti.Probability.Quantile.Discrete
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Quantiles of Poisson-binomial laws
 
@@ -18,8 +20,8 @@ is the number of certain successes; near one it is the number of trials with non
 probability. This includes empty families and deterministic trials.
 
 The endpoint argument follows the finite-support quantile calculations in
-`TauCeti.Probability.Distributions.Hypergeometric.Quantile`, using the native discrete quantile
-characterization from `TauCeti.Probability.Quantile.Discrete`.
+{module -checked}`TauCeti.Probability.Distributions.Hypergeometric.Quantile`, using the native
+discrete quantile characterization from {module}`TauCeti.Probability.Quantile.Discrete`.
 -/
 
 public section

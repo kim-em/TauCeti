@@ -16,56 +16,71 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.HalfLinePrimitive
 import TauCeti.Analysis.SpecialFunctions.Exp.Half
 import TauCeti.Analysis.SpecialFunctions.Log.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ornstein–Uhlenbeck Dyson system and its exponential time change
 
-The Ornstein–Uhlenbeck Dyson system adds the confining drift `-λᵢ / 2` to the Dyson system,
-`dλᵢ = √(2 / (β n)) dBᵢ + (n⁻¹ ∑_{j ≠ i} (λᵢ - λⱼ)⁻¹ - λᵢ / 2) dt`. As for the Dyson system, the
-noise is additive, so a solution driven by a forcing path `w` is the pathwise integral identity
-`Y t i = x i + w t i + ∫ s in (0 : ℝ)..t, (dysonDrift n (Y s.toNNReal) i - Y s.toNNReal i / 2)`,
-recorded by `IsDysonOUPath`.
+The Ornstein–Uhlenbeck Dyson system adds the confining drift $`-\lambda_i / 2` to the Dyson system,
+$`d\lambda_i = \sqrt{2 / (\beta n)}\, dB_i + \left(n^{-1} \sum_{j \ne i} (\lambda_i - \lambda_j)^{-1} - \lambda_i / 2\right) dt`.
+As for the Dyson system, the noise is additive, so a solution driven by a forcing path $`w` is the
+pathwise integral identity
+$`Y(t, i) = x(i) + w(t, i) + \int_0^t \left(\operatorname{dysonDrift}(n, Y(s), i) - Y(s, i) / 2\right) ds`,
+recorded by {forward (full := TauCeti.Probability.IsDysonOUPath)}`IsDysonOUPath`.
 
-Because `dysonDrift n` is homogeneous of degree `-1`, the deterministic time change
-`Y t = e^{-t/2} X (e^t - 1)` (`ouTimeChange`) carries Dyson trajectories to Ornstein–Uhlenbeck
-Dyson trajectories, and `X s = √(1 + s) Y (log (1 + s))` (`ouTimeChangeInv`) carries them back.
-The forcing paths transform by `ouTimeChangeForcing` and `ouTimeChangeInvForcing`, the pathwise
-integration-by-parts forms of `w 0 + ∫ e^{-u/2} dw(e^u - 1)` and
-`w 0 + ∫ (1 + r)^{1/2} dw(log (1 + r))`; for continuous paths each undoes the other. So the
+Because {forward_lean (ns := TauCeti.Probability.IsDysonPath)}`dysonDrift n` is homogeneous of
+degree $`-1`, the deterministic time change $`Y t = e^{-t/2} X (e^t - 1)`
+({forward (full := TauCeti.Probability.ouTimeChange)}`ouTimeChange`) carries Dyson trajectories to
+Ornstein–Uhlenbeck Dyson trajectories, and $`X s = \sqrt{1 + s} Y (\log (1 + s))`
+({forward (full := TauCeti.Probability.ouTimeChangeInv)}`ouTimeChangeInv`) carries them back. The
+forcing paths transform by
+{forward (full := TauCeti.Probability.ouTimeChangeForcing)}`ouTimeChangeForcing` and
+{forward (full := TauCeti.Probability.ouTimeChangeInvForcing)}`ouTimeChangeInvForcing`, the pathwise
+integration-by-parts forms of $`w(0) + \int e^{-u/2}\, dw(e^u - 1)` and
+$`w(0) + \int (1 + r)^{1/2}\, dw(\log(1 + r))`; for continuous paths each undoes the other. So the
 Ornstein–Uhlenbeck system is solved pathwise exactly by time-changed Dyson trajectories
-(`isDysonOUPath_iff_isDysonPath_ouTimeChangeInv`, `isDysonPath_iff_isDysonOUPath_ouTimeChange`).
-Existence and noncollision for the system driven by `w` therefore reduce pathwise to those of the
-Dyson system driven by `ouTimeChangeInvForcing w`; each coordinate of that transformed forcing
-of a Brownian motion is again a Brownian motion
-(`TauCeti.Probability.isBrownianReal_ouTimeChangeInvForcing`, in
-`TauCeti.Probability.DysonBrownianMotion.OrnsteinUhlenbeck.Forcing`). Uniqueness follows
-outright.
+({forward (full := TauCeti.Probability.isDysonOUPath_iff_isDysonPath_ouTimeChangeInv)}`isDysonOUPath_iff_isDysonPath_ouTimeChangeInv`,
+{forward (full := TauCeti.Probability.isDysonPath_iff_isDysonOUPath_ouTimeChange)}`isDysonPath_iff_isDysonOUPath_ouTimeChange`).
+Existence and noncollision for the system driven by $`w` therefore reduce pathwise to those of the
+Dyson system driven by
+{forward_lean (ns := TauCeti.Probability.IsDysonPath)}`ouTimeChangeInvForcing w`; each coordinate of
+that transformed forcing of a Brownian motion is again a Brownian motion
+({name (scope := "TauCeti.Probability.DysonBrownianMotion.OrnsteinUhlenbeck.Forcing")}`TauCeti.Probability.isBrownianReal_ouTimeChangeInvForcing`,
+in {module -checked}`TauCeti.Probability.DysonBrownianMotion.OrnsteinUhlenbeck.Forcing`). Uniqueness
+follows outright.
 
-Pathwise `ℓ²` contraction of the Dyson system becomes exponential contraction at rate `e^{-(t - s)}`
-(`IsDysonOUPath.sum_sub_sq_le_of_le`), which gives pathwise and almost-sure uniqueness.
+Pathwise $`\mathcal{l}^2` contraction of the Dyson system becomes exponential contraction at rate
+$`e^{-(t - s)}`
+({forward (full := TauCeti.Probability.IsDysonOUPath.sum_sub_sq_le_of_le)}`IsDysonOUPath.sum_sub_sq_le_of_le`),
+which gives pathwise and almost-sure uniqueness.
 
 ## Main declarations
 
-* `TauCeti.Probability.IsDysonOUPath` and `TauCeti.Probability.IsDysonOUSolution`: pathwise and
-  almost-sure solutions of the Ornstein–Uhlenbeck Dyson system.
-* `TauCeti.Probability.ouTimeChange`, `TauCeti.Probability.ouTimeChangeInv`: the exponential time
-  change and its inverse.
-* `TauCeti.Probability.ouTimeChangeForcing`, `TauCeti.Probability.ouTimeChangeInvForcing`: the
-  transformed forcing paths, with `ouTimeChangeForcing_ouTimeChangeInvForcing` and
-  `ouTimeChangeInvForcing_ouTimeChangeForcing`.
-* `TauCeti.Probability.IsDysonPath.isDysonOUPath_ouTimeChange` and
-  `TauCeti.Probability.IsDysonOUPath.isDysonPath_ouTimeChangeInv`: the two time changes.
-* `TauCeti.Probability.isDysonOUPath_iff_isDysonPath_ouTimeChangeInv` and
-  `TauCeti.Probability.isDysonPath_iff_isDysonOUPath_ouTimeChange`: the characterizations.
-* `TauCeti.Probability.IsDysonOUPath.sum_sub_sq_le_of_le`,
-  `TauCeti.Probability.IsDysonOUPath.sum_sub_sq_le` and `TauCeti.Probability.IsDysonOUPath.eq`:
-  exponential `ℓ²` contraction and pathwise uniqueness.
+* {forward}`TauCeti.Probability.IsDysonOUPath` and {forward}`TauCeti.Probability.IsDysonOUSolution`:
+  pathwise and almost-sure solutions of the Ornstein–Uhlenbeck Dyson system.
+* {forward}`TauCeti.Probability.ouTimeChange`, {forward}`TauCeti.Probability.ouTimeChangeInv`: the
+  exponential time change and its inverse.
+* {forward}`TauCeti.Probability.ouTimeChangeForcing`,
+  {forward}`TauCeti.Probability.ouTimeChangeInvForcing`: the transformed forcing paths, with
+  {forward (full := TauCeti.Probability.ouTimeChangeForcing_ouTimeChangeInvForcing)}`ouTimeChangeForcing_ouTimeChangeInvForcing`
+  and
+  {forward (full := TauCeti.Probability.ouTimeChangeInvForcing_ouTimeChangeForcing)}`ouTimeChangeInvForcing_ouTimeChangeForcing`.
+* {forward}`TauCeti.Probability.IsDysonPath.isDysonOUPath_ouTimeChange` and
+  {forward}`TauCeti.Probability.IsDysonOUPath.isDysonPath_ouTimeChangeInv`: the two time changes.
+* {forward}`TauCeti.Probability.isDysonOUPath_iff_isDysonPath_ouTimeChangeInv` and
+  {forward}`TauCeti.Probability.isDysonPath_iff_isDysonOUPath_ouTimeChange`: the characterizations.
+* {forward}`TauCeti.Probability.IsDysonOUPath.sum_sub_sq_le_of_le`,
+  {forward}`TauCeti.Probability.IsDysonOUPath.sum_sub_sq_le` and
+  {forward}`TauCeti.Probability.IsDysonOUPath.eq`: exponential $`\mathcal{l}^2` contraction and
+  pathwise uniqueness.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, §4.3.1 and the proof of Lemma 4.3.17.
-* M. Potters, J.-P. Bouchaud, *A First Course in Random Matrix Theory*, Cambridge University
+* M. Potters, J.-P. Bouchaud, _A First Course in Random Matrix Theory_, Cambridge University
   Press, 2020, ch. 9.
 -/
 
@@ -87,35 +102,35 @@ private theorem continuousAt_dysonDrift_comp {n : ℕ} {Z : ℝ≥0 → Fin n �
     (continuousAt_dysonDrift (hsa _ (Real.toNNReal_pos.2 hr)).injective)
     (hZ.comp continuous_real_toNNReal).continuousAt
 
-/-- A coordinate of a continuous path, read along `Real.toNNReal`, is continuous. -/
+/-- A coordinate of a continuous path, read along {name}`Real.toNNReal`, is continuous. -/
 private theorem continuous_apply_toNNReal {n : ℕ} {Z : ℝ≥0 → Fin n → ℝ} (hZ : Continuous Z)
     (i : Fin n) : Continuous fun s : ℝ ↦ Z s.toNNReal i :=
   ((continuous_apply i).comp hZ).comp continuous_real_toNNReal
 
-/-- A coordinate of a continuous path, read at time `e^u - 1` and weighted by `e^{-u/2}`, is
-continuous in `u`. -/
+/-- A coordinate of a continuous path, read at time $`e^u - 1` and weighted by $`e^{-u/2}`, is
+continuous in $`u`. -/
 private theorem continuous_exp_neg_half_mul_comp {n : ℕ} {Z : ℝ≥0 → Fin n → ℝ}
     (hZ : Continuous Z) (i : Fin n) :
     Continuous fun u : ℝ ↦ Real.exp (-(u / 2)) * Z (Real.exp u - 1).toNNReal i :=
   (Real.continuous_exp.comp (continuous_id.div_const 2).neg).mul
     ((continuous_apply_toNNReal hZ i).comp (Real.continuous_exp.sub continuous_const))
 
-/-- For `0 ≤ s`, the interval `[0, s]` lies in `[0, ∞)`. -/
+/-- For $`0 \le s`, the interval $`[0, s]` lies in $`[0, \infty)`. -/
 private theorem uIcc_zero_subset_Ici {s : ℝ} (hs : 0 ≤ s) : uIcc 0 s ⊆ Ici (0 : ℝ) := by
   rw [uIcc_of_le hs]
   exact Icc_subset_Ici_self
 
-/-- `u ↦ log (1 + u)` is continuous on `[0, ∞)`. -/
+/-- $`u \mapsto \log (1 + u)` is continuous on $`[0, \infty)`. -/
 private theorem continuousOn_log_one_add : ContinuousOn (fun u : ℝ ↦ Real.log (1 + u)) (Ici 0) :=
   (continuousOn_const.add continuousOn_id).log fun u hu ↦
     (by linarith [mem_Ici.1 hu] : (0 : ℝ) < 1 + u).ne'
 
-/-- `s ↦ log (1 + s)` is continuous on `ℝ≥0`. -/
+/-- $`s \mapsto \log (1 + s)` is continuous on $`\mathbb{R}\ge0`. -/
 private theorem continuous_log_one_add_coe : Continuous fun s : ℝ≥0 ↦ Real.log (1 + s) :=
   continuousOn_log_one_add.comp_continuous NNReal.continuous_coe fun s ↦ s.coe_nonneg
 
-/-- The weight `g (log (1 + r)) / (2 √(1 + r))` of the inverse forcing is continuous on
-`[0, ∞)`. -/
+/-- The weight $`g (\log (1 + r)) / (2 \sqrt{1 + r})` of the inverse forcing is continuous on
+$`[0, \infty)`. -/
 private theorem continuousOn_comp_log_one_add_div {g : ℝ → ℝ} (hg : Continuous g) :
     ContinuousOn (fun r : ℝ ↦ g (Real.log (1 + r)) / (2 * √(1 + r))) (Ici 0) :=
   (hg.comp_continuousOn continuousOn_log_one_add).div
@@ -123,10 +138,12 @@ private theorem continuousOn_comp_log_one_add_div {g : ℝ → ℝ} (hg : Contin
       (Real.continuous_sqrt.comp (continuous_const.add continuous_id)).continuousOn)
     fun r hr ↦ (mul_pos two_pos (Real.sqrt_pos.2 (by linarith [mem_Ici.1 hr]))).ne'
 
-/-- **Scalar core of the time changes.** Let `ξ r = x + ω r + ∫₀ʳ (D + b ξ)` on `[0, ∞)`, and let
-`c`, `τ` be time-change data with `τ 0 = 0`. If the drift transforms by
-`c (D ∘ τ + b ξ ∘ τ) τ' = E + (a c - c') ξ ∘ τ`, then `c ξ(τ ·)` satisfies the integral equation
-with forcing `c ω(τ ·) - ∫ c' ω(τ ·)`, drift `E` and linear coefficient `a`. -/
+/-- *Scalar core of the time changes.* Let $`\xi(r) = x + \omega(r) + \int_0^r (D + b \xi)` on
+$`[0, \infty)`, and let {lean}`c`, {lean}`τ` be time-change data with {lean}`τ 0 = 0`. If the drift
+transforms by $`c\, (D \circ \tau + b\, \xi \circ \tau)\, \tau' = E + (a c - c')\, \xi \circ \tau`,
+then $`c \xi(\tau \cdot)` satisfies the integral equation with forcing
+$`c\, \omega(\tau \cdot) - \int c'\, \omega(\tau \cdot)`, drift {lean}`E` and linear coefficient
+{lean}`a`. -/
 private theorem mul_comp_eq_integral {c c' τ τ' D E ξ ω : ℝ → ℝ} {a b x t : ℝ} (ht : 0 ≤ t)
     (hc : ∀ u, 0 < u → HasDerivAt c (c' u) u) (hcc : ContinuousOn c (Ici 0))
     (hc'c : ContinuousOn c' (Ici 0))
@@ -216,8 +233,8 @@ private theorem mul_comp_eq_integral {c c' τ τ' D E ξ ω : ℝ → ℝ} {a b 
   simp only [hτ0, intervalIntegral.integral_same, add_zero, sub_zero] at hφt
   linear_combination c t * hξτ t ht + hφt
 
-/-- `mul_comp_eq_integral` for the exponential time change `c u = e^{-u/2}`, `τ u = e^u - 1`,
-which adds the linear drift `-ξ / 2`. -/
+/-- {name}`mul_comp_eq_integral` for the exponential time change $`c u = e^{-u/2}`,
+$`\tau u = e^u - 1`, which adds the linear drift $`-\xi / 2`. -/
 private theorem exp_comp_eq_integral {D E ξ ω : ℝ → ℝ} {x t : ℝ} (ht : 0 ≤ t)
     (hξc : ContinuousOn ξ (Ici 0)) (hωc : ContinuousOn ω (Ici 0))
     (hD : ∀ r, 0 < r → ContinuousAt D r) (hDint : ∀ r, 0 ≤ r → IntervalIntegrable D volume 0 r)
@@ -250,8 +267,8 @@ private theorem exp_comp_eq_integral {D E ξ ω : ℝ → ℝ} {x t : ℝ} (ht :
   rw [key, h1, h2]
   simp
 
-/-- `mul_comp_eq_integral` for the logarithmic time change `c u = √(1 + u)`, `τ u = log (1 + u)`,
-which removes the linear drift `-ξ / 2`. -/
+/-- {name}`mul_comp_eq_integral` for the logarithmic time change $`c u = \sqrt{1 + u}`,
+$`\tau u = \log (1 + u)`, which removes the linear drift $`-\xi / 2`. -/
 private theorem log_comp_eq_integral {D E ξ ω : ℝ → ℝ} {x t : ℝ} (ht : 0 ≤ t)
     (hξc : ContinuousOn ξ (Ici 0)) (hωc : ContinuousOn ω (Ici 0))
     (hD : ∀ r, 0 < r → ContinuousAt D r) (hDint : ∀ r, 0 ≤ r → IntervalIntegrable D volume 0 r)
@@ -288,7 +305,8 @@ private theorem log_comp_eq_integral {D E ξ ω : ℝ → ℝ} {x t : ℝ} (ht :
     field_simp
     ring
 
-/-- Integrability transfer along a monotone `C¹` time change `τ`, weighted by a continuous `c`. -/
+/-- Integrability transfer along a monotone $`C^1` time change {lean}`τ`, weighted by a continuous
+{lean}`c`. -/
 private theorem intervalIntegrable_mul_deriv_mul_comp {c τ τ' S : ℝ → ℝ} {t R : ℝ} (ht : 0 ≤ t)
     (hτ : ∀ u ∈ Icc 0 t, HasDerivAt τ (τ' u) u) (hτ' : ∀ u ∈ Icc 0 t, 0 ≤ τ' u)
     (hinj : InjOn τ (Icc 0 t)) (hmaps : MapsTo τ (Icc 0 t) (uIcc 0 R))
@@ -305,21 +323,23 @@ private theorem intervalIntegrable_mul_deriv_mul_comp {c τ τ' S : ℝ → ℝ}
 
 /-! ### The Ornstein–Uhlenbeck Dyson system -/
 
-/-- **A deterministic Ornstein–Uhlenbeck Dyson trajectory** of `n` particles started at `x` and
-driven by an additive forcing path `w`: `Y` is continuous, lies in the open decreasing Weyl chamber
-at every strictly positive time, has locally integrable repulsion sums, and satisfies the Dyson
-integral equation with the added confining drift `-Y / 2` coordinatewise. -/
+/-- *A deterministic Ornstein–Uhlenbeck Dyson trajectory* of {lean}`n` particles started at
+{lean}`x` and driven by an additive forcing path {lean}`w`: {lean}`Y` is continuous, lies in the
+open decreasing Weyl chamber at every strictly positive time, has locally integrable repulsion sums,
+and satisfies the Dyson integral equation with the added confining drift $`-Y / 2` coordinatewise.
+-/
 structure IsDysonOUPath (n : ℕ) (x : Fin n → ℝ) (w : ℝ≥0 → Fin n → ℝ)
     (Y : ℝ≥0 → Fin n → ℝ) : Prop where
-  /-- The trajectory `Y` is continuous on `[0, ∞)`. -/
+  /-- The trajectory {lean}`Y` is continuous on $`[0, \infty)`. -/
   continuous : Continuous Y
   /-- At every strictly positive time, the coordinates are strictly decreasing. -/
   strictAnti : ∀ t : ℝ≥0, 0 < t → StrictAnti (Y t)
-  /-- Each coordinate's singular repulsion sum is interval-integrable on `[0, t]`. -/
+  /-- Each coordinate's singular repulsion sum is interval-integrable on $`[0, t]`. -/
   intervalIntegrable : ∀ (t : ℝ≥0) (i : Fin n),
     IntervalIntegrable
       (fun s : ℝ ↦ ∑ j ∈ Finset.univ.erase i, (Y s.toNNReal i - Y s.toNNReal j)⁻¹) volume 0 t
-  /-- Each coordinate satisfies the Ornstein–Uhlenbeck Dyson integral equation driven by `w`. -/
+  /-- Each coordinate satisfies the Ornstein–Uhlenbeck Dyson integral equation driven by {lean}`w`.
+-/
   eq_integral : ∀ (t : ℝ≥0) (i : Fin n),
     Y t i = x i + w t i + ∫ s in (0 : ℝ)..t, (dysonDrift n (Y s.toNNReal) i - Y s.toNNReal i / 2)
 
@@ -327,9 +347,9 @@ namespace IsDysonOUPath
 
 variable {n : ℕ} {x y : Fin n → ℝ} {w : ℝ≥0 → Fin n → ℝ} {X Y : ℝ≥0 → Fin n → ℝ}
 
-/-- **Absorbing the confining drift into the forcing.** An Ornstein–Uhlenbeck Dyson trajectory
-driven by `w` is a Dyson trajectory driven by `w t - ∫₀ᵗ Y / 2`, so every `IsDysonPath` lemma
-applies to it. -/
+/-- *Absorbing the confining drift into the forcing.* An Ornstein–Uhlenbeck Dyson trajectory driven
+by {lean}`w` is a Dyson trajectory driven by $`w(t) - \int_0^t Y / 2`, so every {name}`IsDysonPath`
+lemma applies to it. -/
 theorem isDysonPath (hY : IsDysonOUPath n x w Y) :
     IsDysonPath n x (fun t i ↦ w t i - ∫ s in (0 : ℝ)..t, Y s.toNNReal i / 2) Y where
   continuous := hY.continuous
@@ -341,17 +361,17 @@ theorem isDysonPath (hY : IsDysonOUPath n x w Y) :
       (((continuous_apply_toNNReal hY.continuous i).div_const 2).intervalIntegrable 0 t)]
     ring
 
-/-- Coordinatewise interval integrability of `dysonDrift` along an Ornstein–Uhlenbeck Dyson
+/-- Coordinatewise interval integrability of {name}`dysonDrift` along an Ornstein–Uhlenbeck Dyson
 trajectory. -/
 theorem intervalIntegrable_dysonDrift (hY : IsDysonOUPath n x w Y) (t : ℝ≥0) (i : Fin n) :
     IntervalIntegrable (fun s : ℝ ↦ dysonDrift n (Y s.toNNReal) i) volume 0 t :=
   hY.isDysonPath.intervalIntegrable_dysonDrift t i
 
-/-- Value of an Ornstein–Uhlenbeck Dyson trajectory at time `0`. -/
+/-- Value of an Ornstein–Uhlenbeck Dyson trajectory at time $`0`. -/
 theorem eval_zero (hY : IsDysonOUPath n x w Y) : Y 0 = x + w 0 :=
   funext fun i ↦ by simpa using hY.isDysonPath.eval_zero_apply i
 
-/-- Every Ornstein–Uhlenbeck Dyson trajectory forces its driving path `w` to be continuous. -/
+/-- Every Ornstein–Uhlenbeck Dyson trajectory forces its driving path {lean}`w` to be continuous. -/
 theorem continuous_driving (hY : IsDysonOUPath n x w Y) : Continuous w := by
   have hI : Continuous fun (t : ℝ≥0) (i : Fin n) ↦ ∫ s in (0 : ℝ)..t, Y s.toNNReal i / 2 :=
     continuous_pi fun i ↦ (intervalIntegral.continuous_primitive (fun a b ↦
@@ -369,59 +389,62 @@ section TimeChange
 
 variable {n : ℕ}
 
-/-- **The exponential time change** `Y t = e^{-t/2} X (e^t - 1)`, which carries Dyson trajectories
+/-- *The exponential time change* $`Y t = e^{-t/2} X (e^t - 1)`, which carries Dyson trajectories
 to Ornstein–Uhlenbeck Dyson trajectories. -/
 noncomputable def ouTimeChange (X : ℝ≥0 → Fin n → ℝ) (t : ℝ≥0) : Fin n → ℝ :=
   Real.exp (-((t : ℝ) / 2)) • X (Real.exp t - 1).toNNReal
 
-/-- **The inverse exponential time change** `X s = √(1 + s) Y (log (1 + s))`, which carries
+/-- *The inverse exponential time change* $`X s = \sqrt{1 + s} Y (\log (1 + s))`, which carries
 Ornstein–Uhlenbeck Dyson trajectories to Dyson trajectories. -/
 noncomputable def ouTimeChangeInv (Y : ℝ≥0 → Fin n → ℝ) (s : ℝ≥0) : Fin n → ℝ :=
   √(1 + s) • Y (Real.log (1 + s)).toNNReal
 
-/-- **Forcing of the exponential time change.** For a Dyson forcing path `w`, this is
-`e^{-t/2} w (e^t - 1) + ∫₀ᵗ e^{-u/2} w (e^u - 1) / 2 du`, the pathwise integration-by-parts form
-of `w 0 + ∫₀ᵗ e^{-u/2} d(w (e^u - 1)) = w 0 + ∫₀^{e^t - 1} (1 + r)^{-1/2} dw(r)`. -/
+/-- *Forcing of the exponential time change.* For a Dyson forcing path {lean}`w`, this is
+$`e^{-t/2} w(e^t - 1) + \int_0^t e^{-u/2} w(e^u - 1) / 2 \, du`, the pathwise integration-by-parts
+form of
+$`w(0) + \int_0^t e^{-u/2}\, d(w(e^u - 1)) = w(0) + \int_0^{e^t - 1} (1 + r)^{-1/2}\, dw(r)`. -/
 noncomputable def ouTimeChangeForcing (w : ℝ≥0 → Fin n → ℝ) (t : ℝ≥0) (i : Fin n) : ℝ :=
   Real.exp (-((t : ℝ) / 2)) * w (Real.exp t - 1).toNNReal i +
     ∫ u in (0 : ℝ)..t, Real.exp (-(u / 2)) * w (Real.exp u - 1).toNNReal i / 2
 
-/-- **Forcing of the inverse exponential time change.** For an Ornstein–Uhlenbeck forcing path `w`,
-this is `√(1 + s) w (log (1 + s)) - ∫₀ˢ w (log (1 + r)) / (2 √(1 + r)) dr`, the pathwise
-integration-by-parts form of `w 0 + ∫₀ˢ √(1 + r) d(w (log (1 + r)))`. -/
+/-- *Forcing of the inverse exponential time change.* For an Ornstein–Uhlenbeck forcing path
+{lean}`w`, this is
+$`\sqrt{1 + s}\, w(\log(1 + s)) - \int_0^s \frac{w(\log(1 + r))}{2 \sqrt{1 + r}}\, dr`, the pathwise
+integration-by-parts form of $`w(0) + \int_0^s \sqrt{1 + r}\, d(w(\log(1 + r)))`. -/
 noncomputable def ouTimeChangeInvForcing (w : ℝ≥0 → Fin n → ℝ) (s : ℝ≥0) (i : Fin n) : ℝ :=
   √(1 + s) * w (Real.log (1 + s)).toNNReal i -
     ∫ r in (0 : ℝ)..s, w (Real.log (1 + r)).toNNReal i / (2 * √(1 + r))
 
-/-- Coordinate evaluation of `ouTimeChange`. -/
+/-- Coordinate evaluation of {name}`ouTimeChange`. -/
 theorem ouTimeChange_apply (X : ℝ≥0 → Fin n → ℝ) (t : ℝ≥0) (i : Fin n) :
     ouTimeChange X t i = Real.exp (-((t : ℝ) / 2)) * X (Real.exp t - 1).toNNReal i :=
   (rfl)
 
-/-- Coordinate evaluation of `ouTimeChangeInv`. -/
+/-- Coordinate evaluation of {name}`ouTimeChangeInv`. -/
 theorem ouTimeChangeInv_apply (Y : ℝ≥0 → Fin n → ℝ) (s : ℝ≥0) (i : Fin n) :
     ouTimeChangeInv Y s i = √(1 + s) * Y (Real.log (1 + s)).toNNReal i :=
   (rfl)
 
-/-- Coordinate evaluation of `ouTimeChangeForcing`. -/
+/-- Coordinate evaluation of {name}`ouTimeChangeForcing`. -/
 theorem ouTimeChangeForcing_apply (w : ℝ≥0 → Fin n → ℝ) (t : ℝ≥0) (i : Fin n) :
     ouTimeChangeForcing w t i = Real.exp (-((t : ℝ) / 2)) * w (Real.exp t - 1).toNNReal i +
       ∫ u in (0 : ℝ)..t, Real.exp (-(u / 2)) * w (Real.exp u - 1).toNNReal i / 2 :=
   (rfl)
 
-/-- Coordinate evaluation of `ouTimeChangeInvForcing`. -/
+/-- Coordinate evaluation of {name}`ouTimeChangeInvForcing`. -/
 theorem ouTimeChangeInvForcing_apply (w : ℝ≥0 → Fin n → ℝ) (s : ℝ≥0) (i : Fin n) :
     ouTimeChangeInvForcing w s i = √(1 + s) * w (Real.log (1 + s)).toNNReal i -
       ∫ r in (0 : ℝ)..s, w (Real.log (1 + r)).toNNReal i / (2 * √(1 + r)) :=
   (rfl)
 
-/-- The inverse time change evaluated at `e^t - 1` is `e^{t/2}` times the original path at `t`. -/
+/-- The inverse time change evaluated at $`e^t - 1` is $`e^{t/2}` times the original path at
+{lean}`t`. -/
 theorem ouTimeChangeInv_exp_sub_one (Y : ℝ≥0 → Fin n → ℝ) (t : ℝ≥0) :
     ouTimeChangeInv Y (Real.exp t - 1).toNNReal = Real.exp ((t : ℝ) / 2) • Y t := by
   rw [ouTimeChangeInv, Real.coe_toNNReal_exp_sub_one t.coe_nonneg, add_sub_cancel, Real.log_exp,
     Real.toNNReal_coe, ← Real.exp_half]
 
-/-- `ouTimeChange` is a left inverse of `ouTimeChangeInv`. -/
+/-- {name}`ouTimeChange` is a left inverse of {name}`ouTimeChangeInv`. -/
 @[simp]
 theorem ouTimeChange_ouTimeChangeInv (Y : ℝ≥0 → Fin n → ℝ) :
     ouTimeChange (ouTimeChangeInv Y) = Y := by
@@ -429,7 +452,7 @@ theorem ouTimeChange_ouTimeChangeInv (Y : ℝ≥0 → Fin n → ℝ) :
   rw [ouTimeChange_apply, ouTimeChangeInv_exp_sub_one, Pi.smul_apply, smul_eq_mul]
   linear_combination Y t i * Real.exp_half_mul_exp_neg_half t
 
-/-- `ouTimeChangeInv` is a left inverse of `ouTimeChange`. -/
+/-- {name}`ouTimeChangeInv` is a left inverse of {name}`ouTimeChange`. -/
 @[simp]
 theorem ouTimeChangeInv_ouTimeChange (X : ℝ≥0 → Fin n → ℝ) :
     ouTimeChangeInv (ouTimeChange X) = X := by
@@ -472,7 +495,7 @@ theorem continuous_ouTimeChangeInvForcing {w : ℝ≥0 → Fin n → ℝ} (hw : 
   exact ((Real.continuous_sqrt.comp (continuous_const.add NNReal.continuous_coe)).mul
     ((continuous_apply_toNNReal hw i).comp continuous_log_one_add_coe)).sub hint
 
-/-- The forcing transform commutes with scalar multiplication of `w`. -/
+/-- The forcing transform commutes with scalar multiplication of {lean}`w`. -/
 theorem ouTimeChangeForcing_const_mul (a : ℝ) (w : ℝ≥0 → Fin n → ℝ) :
     ouTimeChangeForcing (fun t i ↦ a * w t i) = fun t i ↦ a * ouTimeChangeForcing w t i := by
   ext t i
@@ -481,7 +504,7 @@ theorem ouTimeChangeForcing_const_mul (a : ℝ) (w : ℝ≥0 → Fin n → ℝ) 
   · ring
   · congr 1; ext u; ring
 
-/-- The inverse forcing transform commutes with scalar multiplication of `w`. -/
+/-- The inverse forcing transform commutes with scalar multiplication of {lean}`w`. -/
 theorem ouTimeChangeInvForcing_const_mul (a : ℝ) (w : ℝ≥0 → Fin n → ℝ) :
     ouTimeChangeInvForcing (fun t i ↦ a * w t i) = fun t i ↦ a * ouTimeChangeInvForcing w t i := by
   ext t i
@@ -490,8 +513,8 @@ theorem ouTimeChangeInvForcing_const_mul (a : ℝ) (w : ℝ≥0 → Fin n → �
   · ring
   · congr 1; ext u; ring
 
-/-- **The forward forcing transform undoes the inverse one.** For a continuous Ornstein–Uhlenbeck
-forcing path `w`, transforming its inverse forcing forward recovers `w`. -/
+/-- *The forward forcing transform undoes the inverse one.* For a continuous Ornstein–Uhlenbeck
+forcing path {lean}`w`, transforming its inverse forcing forward recovers {lean}`w`. -/
 theorem ouTimeChangeForcing_ouTimeChangeInvForcing {w : ℝ≥0 → Fin n → ℝ} (hw : Continuous w) :
     ouTimeChangeForcing (ouTimeChangeInvForcing w) = w := by
   ext t i
@@ -539,8 +562,8 @@ theorem ouTimeChangeForcing_ouTimeChangeInvForcing {w : ℝ≥0 → Fin n → �
       Real.exp u) from fun A ↦ by ring, Real.exp_neg_half_mul_exp]
     field_simp
 
-/-- **The inverse forcing transform undoes the forward one.** For a continuous Dyson forcing path
-`w`, transforming its forward forcing back recovers `w`. -/
+/-- *The inverse forcing transform undoes the forward one.* For a continuous Dyson forcing path
+{lean}`w`, transforming its forward forcing back recovers {lean}`w`. -/
 theorem ouTimeChangeInvForcing_ouTimeChangeForcing {w : ℝ≥0 → Fin n → ℝ} (hw : Continuous w) :
     ouTimeChangeInvForcing (ouTimeChangeForcing w) = w := by
   ext t i
@@ -636,9 +659,9 @@ private theorem intervalIntegrable_sum_inv_ouTimeChangeInv {Y : ℝ≥0 → Fin 
     ← Finset.mul_sum]
   rw [← mul_assoc, mul_one_div, Real.sqrt_div_self]
 
-/-- **Dyson trajectories time-change to Ornstein–Uhlenbeck Dyson trajectories.** If `X` is a Dyson
-trajectory driven by `w`, then `e^{-t/2} X (e^t - 1)` is an Ornstein–Uhlenbeck Dyson trajectory
-from the same start, driven by `ouTimeChangeForcing w`. -/
+/-- *Dyson trajectories time-change to Ornstein–Uhlenbeck Dyson trajectories.* If {lean}`X` is a
+Dyson trajectory driven by {lean}`w`, then $`e^{-t/2} X (e^t - 1)` is an Ornstein–Uhlenbeck Dyson
+trajectory from the same start, driven by {lean}`ouTimeChangeForcing w`. -/
 theorem IsDysonPath.isDysonOUPath_ouTimeChange {w X : ℝ≥0 → Fin n → ℝ}
     (hX : IsDysonPath n x w X) : IsDysonOUPath n x (ouTimeChangeForcing w) (ouTimeChange X) := by
   have hY (u : ℝ) (hu : 0 ≤ u) :
@@ -671,9 +694,9 @@ theorem IsDysonPath.isDysonOUPath_ouTimeChange {w X : ℝ≥0 → Fin n → ℝ}
   · simp only [hY u hu.le, dysonDrift_smul, Pi.smul_apply, smul_eq_mul, ← Real.exp_neg, neg_neg]
     linear_combination dysonDrift n (X (Real.exp u - 1).toNNReal) i * Real.exp_neg_half_mul_exp u
 
-/-- **Ornstein–Uhlenbeck Dyson trajectories time-change to Dyson trajectories.** If `Y` is an
-Ornstein–Uhlenbeck Dyson trajectory driven by `w`, then `√(1 + s) Y (log (1 + s))` is a Dyson
-trajectory from the same start, driven by `ouTimeChangeInvForcing w`. -/
+/-- *Ornstein–Uhlenbeck Dyson trajectories time-change to Dyson trajectories.* If {lean}`Y` is an
+Ornstein–Uhlenbeck Dyson trajectory driven by {lean}`w`, then $`\sqrt{1 + s} Y (\log (1 + s))` is a
+Dyson trajectory from the same start, driven by {lean}`ouTimeChangeInvForcing w`. -/
 theorem IsDysonOUPath.isDysonPath_ouTimeChangeInv {w Y : ℝ≥0 → Fin n → ℝ}
     (hY : IsDysonOUPath n x w Y) :
     IsDysonPath n x (ouTimeChangeInvForcing w) (ouTimeChangeInv Y) := by
@@ -707,18 +730,19 @@ theorem IsDysonOUPath.isDysonPath_ouTimeChangeInv {w Y : ℝ≥0 → Fin n → �
     simp only [hX u hu.le, dysonDrift_smul, Pi.smul_apply, smul_eq_mul]
     rw [← mul_assoc, mul_inv_cancel₀ hs.ne', one_mul]
 
-/-- **Ornstein–Uhlenbeck Dyson trajectories are exactly time-changed Dyson trajectories.** For a
-continuous forcing path `w`, `Y` solves the Ornstein–Uhlenbeck Dyson system driven by `w` if and
-only if its inverse time change solves the Dyson system driven by `ouTimeChangeInvForcing w`. -/
+/-- *Ornstein–Uhlenbeck Dyson trajectories are exactly time-changed Dyson trajectories.* For a
+continuous forcing path {lean}`w`, {lean}`Y` solves the Ornstein–Uhlenbeck Dyson system driven by
+{lean}`w` if and only if its inverse time change solves the Dyson system driven by
+{lean}`ouTimeChangeInvForcing w`. -/
 theorem isDysonOUPath_iff_isDysonPath_ouTimeChangeInv {w Y : ℝ≥0 → Fin n → ℝ} (hw : Continuous w) :
     IsDysonOUPath n x w Y ↔ IsDysonPath n x (ouTimeChangeInvForcing w) (ouTimeChangeInv Y) := by
   refine ⟨IsDysonOUPath.isDysonPath_ouTimeChangeInv, fun h ↦ ?_⟩
   simpa [ouTimeChangeForcing_ouTimeChangeInvForcing hw] using h.isDysonOUPath_ouTimeChange
 
-/-- **Dyson trajectories are exactly time-changed Ornstein–Uhlenbeck Dyson trajectories.** For a
-continuous forcing path `w`, `X` solves the Dyson system driven by `w` if and only if its
-exponential time change solves the Ornstein–Uhlenbeck Dyson system driven by
-`ouTimeChangeForcing w`. -/
+/-- *Dyson trajectories are exactly time-changed Ornstein–Uhlenbeck Dyson trajectories.* For a
+continuous forcing path {lean}`w`, {lean}`X` solves the Dyson system driven by {lean}`w` if and only
+if its exponential time change solves the Ornstein–Uhlenbeck Dyson system driven by
+{lean}`ouTimeChangeForcing w`. -/
 theorem isDysonPath_iff_isDysonOUPath_ouTimeChange {w X : ℝ≥0 → Fin n → ℝ} (hw : Continuous w) :
     IsDysonPath n x w X ↔ IsDysonOUPath n x (ouTimeChangeForcing w) (ouTimeChange X) := by
   refine ⟨IsDysonPath.isDysonOUPath_ouTimeChange, fun h ↦ ?_⟩
@@ -728,9 +752,9 @@ namespace IsDysonOUPath
 
 variable {y : Fin n → ℝ} {w X Y : ℝ≥0 → Fin n → ℝ}
 
-/-- **Exponential pathwise `ℓ²` contraction.** Two Ornstein–Uhlenbeck Dyson trajectories driven by
-the same path `w` approach each other at rate `e^{-(t - s)}` in squared Euclidean distance between
-times `s ≤ t`. -/
+/-- *Exponential pathwise $`\mathcal{l}^2` contraction.* Two Ornstein–Uhlenbeck Dyson trajectories
+driven by the same path {lean}`w` approach each other at rate $`e^{-(t - s)}` in squared Euclidean
+distance between times $`s \le t`. -/
 theorem sum_sub_sq_le_of_le (hX : IsDysonOUPath n x w X) (hY : IsDysonOUPath n y w Y)
     {s t : ℝ≥0} (hst : s ≤ t) :
     ∑ i : Fin n, (X t i - Y t i) ^ 2 ≤
@@ -748,14 +772,14 @@ theorem sum_sub_sq_le_of_le (hX : IsDysonOUPath n x w X) (hY : IsDysonOUPath n y
   rw [← mul_assoc, hts]
   linarith
 
-/-- **Exponential pathwise `ℓ²` contraction from the start.** Two Ornstein–Uhlenbeck Dyson
-trajectories driven by the same path `w` approach each other at rate `e^{-t}` in squared Euclidean
-distance. -/
+/-- *Exponential pathwise $`\mathcal{l}^2` contraction from the start.* Two Ornstein–Uhlenbeck Dyson
+trajectories driven by the same path {lean}`w` approach each other at rate $`e^{-t}` in squared
+Euclidean distance. -/
 theorem sum_sub_sq_le (hX : IsDysonOUPath n x w X) (hY : IsDysonOUPath n y w Y) (t : ℝ≥0) :
     ∑ i : Fin n, (X t i - Y t i) ^ 2 ≤ Real.exp (-(t : ℝ)) * ∑ i : Fin n, (x i - y i) ^ 2 := by
   simpa [hX.eval_zero, hY.eval_zero] using hX.sum_sub_sq_le_of_le hY _root_.zero_le
 
-/-- **Pathwise uniqueness.** Two Ornstein–Uhlenbeck Dyson trajectories started at the same
+/-- *Pathwise uniqueness.* Two Ornstein–Uhlenbeck Dyson trajectories started at the same
 configuration and driven by the same forcing path are identical. -/
 theorem eq (hX : IsDysonOUPath n x w X) (hY : IsDysonOUPath n x w Y) : X = Y := by
   have h := congrArg ouTimeChange (hX.isDysonPath_ouTimeChangeInv.eq hY.isDysonPath_ouTimeChangeInv)
@@ -771,9 +795,10 @@ section MeasureLevel
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- **A pathwise solution of the `n`-particle Ornstein–Uhlenbeck Dyson system** with parameter `β`
-started at `x` and driven by `B` under `P`: almost every sample path is an `IsDysonOUPath` driven
-by `√(2 / (β n)) B`. Adaptedness to a filtration is not part of this predicate. -/
+/-- *A pathwise solution of the {lean}`n`-particle Ornstein–Uhlenbeck Dyson system* with parameter
+{lean}`β` started at {lean}`x` and driven by {lean}`B` under {lean}`P`: almost every sample path is
+an {name}`IsDysonOUPath` driven by $`\sqrt{2 / (\beta n)}\, B`. Adaptedness to a filtration is not
+part of this predicate. -/
 def IsDysonOUSolution (β : ℝ) (n : ℕ) (x : Fin n → ℝ) (P : Measure Ω)
     (B : Fin n → ℝ≥0 → Ω → ℝ) (Y : ℝ≥0 → Ω → Fin n → ℝ) : Prop :=
   ∀ᵐ ω ∂P, IsDysonOUPath n x (fun t i ↦ Real.sqrt (2 / (β * n)) * B i t ω) (fun t ↦ Y t ω)
@@ -781,15 +806,15 @@ def IsDysonOUSolution (β : ℝ) (n : ℕ) (x : Fin n → ℝ) (P : Measure Ω)
 variable {β : ℝ} {n : ℕ} {x y : Fin n → ℝ} {P : Measure Ω} {B : Fin n → ℝ≥0 → Ω → ℝ}
   {X Y : ℝ≥0 → Ω → Fin n → ℝ}
 
-/-- Definitional unfolding of `IsDysonOUSolution` in terms of `IsDysonOUPath`. -/
+/-- Definitional unfolding of {name}`IsDysonOUSolution` in terms of {name}`IsDysonOUPath`. -/
 theorem isDysonOUSolution_def :
     IsDysonOUSolution β n x P B Y ↔
       ∀ᵐ ω ∂P, IsDysonOUPath n x (fun t i ↦ Real.sqrt (2 / (β * n)) * B i t ω) (fun t ↦ Y t ω) :=
   Iff.rfl
 
-/-- Explicit expanded form of `IsDysonOUSolution` in terms of sample-path continuity, strictly
-decreasing coordinates (`StrictAnti`) at positive times, drift integrability, and the coordinatewise
-integral equation with the confining drift. -/
+/-- Explicit expanded form of {name}`IsDysonOUSolution` in terms of sample-path continuity, strictly
+decreasing coordinates ({name}`StrictAnti`) at positive times, drift integrability, and the
+coordinatewise integral equation with the confining drift. -/
 theorem isDysonOUSolution_iff :
     IsDysonOUSolution β n x P B Y ↔
       ∀ᵐ ω ∂P, Continuous (fun t ↦ Y t ω) ∧ (∀ t, 0 < t → StrictAnti (Y t ω)) ∧
@@ -805,13 +830,14 @@ theorem isDysonOUSolution_iff :
   · simpa [dysonDrift_apply] using h.eq_integral t i
   · simpa [dysonDrift_apply] using (hi t i).2
 
-/-- Almost every sample path of an `IsDysonOUSolution` is a deterministic `IsDysonOUPath`. -/
+/-- Almost every sample path of an {name}`IsDysonOUSolution` is a deterministic
+{name}`IsDysonOUPath`. -/
 theorem IsDysonOUSolution.ae_isDysonOUPath (hY : IsDysonOUSolution β n x P B Y) :
     ∀ᵐ ω ∂P, IsDysonOUPath n x (fun t i ↦ Real.sqrt (2 / (β * n)) * B i t ω) (fun t ↦ Y t ω) :=
   hY
 
-/-- Congruence of `IsDysonOUSolution` under indistinguishable modifications of the driving process
-`B` and the solution process `X`. -/
+/-- Congruence of {name}`IsDysonOUSolution` under indistinguishable modifications of the driving
+process {lean}`B` and the solution process {lean}`X`. -/
 theorem IsDysonOUSolution.congr {B' : Fin n → ℝ≥0 → Ω → ℝ} (hX : IsDysonOUSolution β n x P B X)
     (hB : ∀ i, ∀ᵐ ω ∂P, ∀ t, B i t ω = B' i t ω) (hXY : ∀ᵐ ω ∂P, ∀ t, X t ω = Y t ω) :
     IsDysonOUSolution β n x P B' Y := by
@@ -821,13 +847,14 @@ theorem IsDysonOUSolution.congr {B' : Fin n → ℝ≥0 → Ω → ℝ} (hX : Is
     ext t i; rw [hωB i t]
   rwa [← hB_eq, ← funext hωX]
 
-/-- **Almost-sure pathwise uniqueness for `IsDysonOUSolution`.** -/
+/-- *Almost-sure pathwise uniqueness for {name}`IsDysonOUSolution`.* -/
 theorem IsDysonOUSolution.ae_eq (hX : IsDysonOUSolution β n x P B X)
     (hY : IsDysonOUSolution β n x P B Y) : ∀ᵐ ω ∂P, ∀ t, X t ω = Y t ω := by
   filter_upwards [hX, hY] with _ hωX hωY
   exact congrFun (hωX.eq hωY)
 
-/-- Almost-sure exponential `ℓ²` contraction for solutions driven by the same process `B`. -/
+/-- Almost-sure exponential $`\mathcal{l}^2` contraction for solutions driven by the same process
+{lean}`B`. -/
 theorem IsDysonOUSolution.ae_sum_sub_sq_le (hX : IsDysonOUSolution β n x P B X)
     (hY : IsDysonOUSolution β n y P B Y) :
     ∀ᵐ ω ∂P, ∀ t : ℝ≥0, ∑ i : Fin n, (X t ω i - Y t ω i) ^ 2 ≤
@@ -835,16 +862,16 @@ theorem IsDysonOUSolution.ae_sum_sub_sq_le (hX : IsDysonOUSolution β n x P B X)
   filter_upwards [hX, hY] with _ hωX hωY t
   exact hωX.sum_sub_sq_le hωY t
 
-/-- **Dyson solutions time-change to Ornstein–Uhlenbeck Dyson solutions**, driven by the
-transformed process `ouTimeChangeForcing B`. -/
+/-- *Dyson solutions time-change to Ornstein–Uhlenbeck Dyson solutions*, driven by the
+transformed process {forward_lean}`ouTimeChangeForcing B`. -/
 theorem IsDysonSolution.isDysonOUSolution_ouTimeChange (hX : IsDysonSolution β n x P B X) :
     IsDysonOUSolution β n x P (fun i t ω ↦ ouTimeChangeForcing (fun s j ↦ B j s ω) t i)
       (fun t ω ↦ ouTimeChange (fun s ↦ X s ω) t) := by
   filter_upwards [isDysonSolution_def.1 hX] with ω hω
   simpa [ouTimeChangeForcing_const_mul] using hω.isDysonOUPath_ouTimeChange
 
-/-- **Ornstein–Uhlenbeck Dyson solutions time-change to Dyson solutions**, driven by the
-transformed process `ouTimeChangeInvForcing B`. -/
+/-- *Ornstein–Uhlenbeck Dyson solutions time-change to Dyson solutions*, driven by the
+transformed process {forward_lean}`ouTimeChangeInvForcing B`. -/
 theorem IsDysonOUSolution.isDysonSolution_ouTimeChangeInv (hY : IsDysonOUSolution β n x P B Y) :
     IsDysonSolution β n x P (fun i t ω ↦ ouTimeChangeInvForcing (fun s j ↦ B j s ω) t i)
       (fun t ω ↦ ouTimeChangeInv (fun s ↦ Y s ω) t) := by

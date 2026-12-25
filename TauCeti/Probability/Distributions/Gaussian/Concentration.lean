@@ -20,61 +20,70 @@ import TauCeti.Probability.Distributions.Gaussian.Transforms
 import TauCeti.Probability.Moments.Basic
 import TauCeti.Probability.Moments.SubGaussian.Basic
 import TauCeti.Probability.Distributions.Uniform.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian concentration of smooth and Lipschitz functions
 
-Let `μ` be a centred Gaussian measure on a separable Banach space `E`, and let `f : E → ℝ` be a
-`C¹` function whose derivative has variance at most `v` under `μ` at almost every point, that is
-`Var[fderiv ℝ f x; μ] ≤ v`. Then `f` concentrates around its mean with Gaussian tails: `f - 𝔼 f`
-is sub-Gaussian with variance proxy `π² v / 4`, and
+Let $`\mu` be a centred Gaussian measure on a separable Banach space $`E`, and let
+$`f : E \to \mathbb{R}` be a $`C^1` function whose derivative has variance at most $`v` under $`\mu`
+at almost every point, that is
+$`\operatorname{Var}[\operatorname{fderiv}(\mathbb{R}, f, x); \mu] \le v`. Then $`f` concentrates
+around its mean with Gaussian tails: $`f - \mathbb{E} f` is sub-Gaussian with variance proxy
+$`\pi^2 v / 4`, and
 
-`μ {x | ε ≤ |f x - 𝔼 f|} ≤ 2 exp (-2 ε² / (π² v))`.
+$`\mu \{x \mid \varepsilon \le |f(x) - \mathbb{E} f|\} \le 2 \exp(-2 \varepsilon^2 / (\pi^2 v))`.
 
 For the standard Gaussian measure on a finite-dimensional inner product space the variance of a
-linear functional is its squared norm, so the hypothesis holds with `v = K²` when `‖f' x‖ ≤ K`,
-that is, when the `C¹` function `f` is `K`-Lipschitz. Every `K`-Lipschitz function, smooth or not,
-is a uniform limit of smooth `K`-Lipschitz functions
-(`LipschitzWith.exists_contDiff_lipschitzWith_dist_lt`), and a fixed variance proxy survives
-uniform limits (`ProbabilityTheory.HasSubgaussianMGF.of_forall_exists_abs_sub_le`), so the same
-bounds hold for all `K`-Lipschitz functions. Estimates of this kind, transported to the Euclidean
-sphere, are the concentration of measure behind Dvoretzky's theorem on almost Euclidean sections
-of normed spaces.
+linear functional is its squared norm, so the hypothesis holds with $`v = K^2` when
+$`\|f' x\| \le K`, that is, when the $`C^1` function $`f` is $`K`-Lipschitz. Every $`K`-Lipschitz
+function, smooth or not, is a uniform limit of smooth $`K`-Lipschitz functions
+({name}`LipschitzWith.exists_contDiff_lipschitzWith_dist_lt`), and a fixed variance proxy survives
+uniform limits ({name}`ProbabilityTheory.HasSubgaussianMGF.of_forall_exists_abs_sub_le`), so the
+same bounds hold for all $`K`-Lipschitz functions. Estimates of this kind, transported to the
+Euclidean sphere, are the concentration of measure behind Dvoretzky's theorem on almost Euclidean
+sections of normed spaces.
 
-The proof is the interpolation argument of Maurey and Pisier. For `(x, y) ∈ E × E` and the
-rotation `R θ (x, y) = (cos θ • x + sin θ • y, -sin θ • x + cos θ • y)`, the first coordinate of
-`R θ (x, y)` runs along a quarter circle from `x` to `y` with velocity the second coordinate, so
-(`ContDiff.sub_eq_integral_fderiv_rotation`)
+The proof is the interpolation argument of Maurey and Pisier. For $`(x, y) \in E \times E` and the
+rotation
+$`R \theta (x, y) = (\cos \theta \cdot x + \sin \theta \cdot y, -\sin \theta \cdot x + \cos \theta \cdot y)`,
+the first coordinate of $`R \theta (x, y)` runs along a quarter circle from $`x` to $`y` with
+velocity the second coordinate, so ({name}`ContDiff.sub_eq_integral_fderiv_rotation`)
 
-`f y - f x = ∫ θ in 0..π/2, f' (R θ (x, y)).1 (R θ (x, y)).2`.
+$`f(y) - f(x) = \int_{0}^{\pi/2} f'((R \theta (x, y))_1)((R \theta (x, y))_2) \, d\theta`.
 
-Averaging over `θ` and applying Jensen's inequality to the exponential bounds
-`exp (t (f y - f x))` by an average of `exp (t π / 2 · f' (R θ (x, y)).1 (R θ (x, y)).2)`.
-The product `μ ⊗ μ` is invariant under each rotation `R θ`
-(`ProbabilityTheory.IsGaussian.map_rotation_eq_self`), so after integration every `θ`
-contributes the same amount, which is an exponential moment of the Gaussian variable
-`f' x y` in `y`. Jensen's inequality in `y` then gives the exponential-moment estimate
-`𝔼 exp (t (f - 𝔼 f)) ≤ exp (π² t² v / 8)`, and Chernoff's bound
-(`ProbabilityTheory.HasSubgaussianMGF.measure_ge_le`) gives the tails.
+Averaging over $`\theta` and applying Jensen's inequality to the exponential bounds
+$`\exp(t(f(y) - f(x)))` by an average of
+$`\exp(t \pi / 2 \cdot f'((R \theta (x, y))_1)((R \theta (x, y))_2))`. The product
+$`\mu \otimes \mu` is invariant under each rotation $`R \theta`
+({name}`ProbabilityTheory.IsGaussian.map_rotation_eq_self`), so after integration every $`\theta`
+contributes the same amount, which is an exponential moment of the Gaussian variable $`f'(x)(y)` in
+$`y`. Jensen's inequality in $`y` then gives the exponential-moment estimate
+$`\mathbb{E} \exp(t(f - \mathbb{E} f)) \le \exp(\pi^2 t^2 v / 8)`, and Chernoff's bound
+({name}`ProbabilityTheory.HasSubgaussianMGF.measure_ge_le`) gives the tails.
 
 ## Main results
 
-* `ProbabilityTheory.IsGaussian.lintegral_exp_mul_sub_le`: the Maurey–Pisier inequality
-  `∫∫ exp (t (f y - f x)) dμ(x) dμ(y) ≤ ∫ exp (π² t² / 8 · Var[f' x; μ]) dμ(x)`.
-* `ProbabilityTheory.IsGaussian.hasSubgaussianMGF_sub_integral_of_variance_fderiv_le`:
-  `f - 𝔼 f` is sub-Gaussian with variance proxy `π² v / 4`.
-* `ProbabilityTheory.IsGaussian.measureReal_setOf_le_abs_sub_integral_le_of_variance_fderiv_le`:
+* {forward}`ProbabilityTheory.IsGaussian.lintegral_exp_mul_sub_le`: the Maurey–Pisier inequality
+  $`\int\int \exp(t(f(y) - f(x))) \, d\mu(x) \, d\mu(y) \le \int \exp(\pi^2 t^2 / 8 \cdot \operatorname{Var}[f'(x); \mu]) \, d\mu(x)`.
+* {forward}`ProbabilityTheory.IsGaussian.hasSubgaussianMGF_sub_integral_of_variance_fderiv_le`:
+  $`f - \mathbb{E} f` is sub-Gaussian with variance proxy $`\pi^2 v / 4`.
+* {forward}`ProbabilityTheory.IsGaussian.measureReal_setOf_le_abs_sub_integral_le_of_variance_fderiv_le`:
   the two-sided tail bound.
-* `LipschitzWith.hasSubgaussianMGF_stdGaussian_sub_integral`: under the standard Gaussian
-  measure, a `K`-Lipschitz `f` has `f - 𝔼 f` sub-Gaussian with variance proxy `π² K² / 4`.
-* `LipschitzWith.measureReal_stdGaussian_setOf_le_abs_sub_integral_le`: the tail bound
-  `2 exp (-2 ε² / (π² K²))` for the standard Gaussian measure and a `K`-Lipschitz `f`.
+* {forward}`LipschitzWith.hasSubgaussianMGF_stdGaussian_sub_integral`: under the standard Gaussian
+  measure, a $`K`-Lipschitz $`f` has $`f - \mathbb{E} f` sub-Gaussian with variance proxy
+  $`\pi^2 K^2 / 4`.
+* {forward}`LipschitzWith.measureReal_stdGaussian_setOf_le_abs_sub_integral_le`: the tail bound
+  $`2 \exp (-2 \varepsilon^2 / (\pi^2 K^2))` for the standard Gaussian measure and a $`K`-Lipschitz
+  $`f`.
 
 ## References
 
-* G. Pisier, *Probabilistic methods in the geometry of Banach spaces*, in Probability and
-  Analysis (Varenna, 1985), Lecture Notes in Math. **1206**, Springer, 1986, Theorem 2.2.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §13.2.
+* G. Pisier, _Probabilistic methods in the geometry of Banach spaces_, in Probability and
+  Analysis (Varenna, 1985), Lecture Notes in Math. *1206*, Springer, 1986, Theorem 2.2.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §13.2.
 -/
 
 public section
@@ -93,8 +102,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ}
 private instance : IsProbabilityMeasure (uniformMeasure 0 (π / 2)) :=
   isProbabilityMeasure_uniformMeasure (by positivity)
 
-/-- Jensen's inequality along the interpolation path: `exp (t (f y - f x))` is at most the
-average over `θ ∈ (0, π / 2]` of `exp (t π / 2 · f' (R θ (x, y)).1 (R θ (x, y)).2)`. -/
+/-- Jensen's inequality along the interpolation path: $`\exp(t(f(y) - f(x)))` is at most the average
+over $`\theta \in (0, \pi / 2]` of
+$`\exp(t \pi / 2 \cdot f'((R \theta (x, y))_1)((R \theta (x, y))_2))`. -/
 private lemma exp_mul_sub_le_integral (hf : ContDiff ℝ 1 f) (t : ℝ) (p : E × E) :
     exp (t * (f p.2 - f p.1)) ≤ ∫ θ, exp (t * (π / 2) *
       fderiv ℝ f (ContinuousLinearMap.rotation θ p).1 (ContinuousLinearMap.rotation θ p).2)
@@ -116,8 +126,8 @@ private lemma exp_mul_sub_le_integral (hf : ContDiff ℝ 1 f) (t : ℝ) (p : E �
 
 end Jensen
 
-/-- The tail exponent `-ε² / (2σ)` for the variance proxy `σ = π² v / 4` is
-`-2 ε² / (π² v)`. -/
+/-- The tail exponent $`-\varepsilon^2 / (2\sigma)` for the variance proxy $`\sigma = \pi^2 v / 4`
+is $`-2 \varepsilon^2 / (\pi^2 v)`. -/
 private lemma exponent_pi_sq_div_four_proxy (ε : ℝ) (v : ℝ≥0) :
     -ε ^ 2 / (2 * ((NNReal.pi ^ 2 / 4 * v : ℝ≥0) : ℝ)) = -2 * ε ^ 2 / (π ^ 2 * v) := by
   rw [show 2 * ((NNReal.pi ^ 2 / 4 * v : ℝ≥0) : ℝ) = π ^ 2 * v / 2 by
@@ -136,8 +146,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [IsGaussian μ]
   {f : E → ℝ} {v : ℝ≥0}
 
-/-- **The Maurey–Pisier inequality.** For a centred Gaussian measure `μ` and a `C¹` function `f`,
-`∫∫ exp (t (f y - f x)) dμ(x) dμ(y) ≤ ∫ exp (π² t² / 8 · Var[f' x; μ]) dμ(x)`. -/
+/-- *The Maurey–Pisier inequality.* For a centred Gaussian measure {lean}`μ` and a $`C^1` function
+{lean}`f`,
+$`\int\int \exp(t(f(y) - f(x))) \, d\mu(x) \, d\mu(y) \le \int \exp(\pi^2 t^2 / 8 \cdot \operatorname{Var}[f'(x); \mu]) \, d\mu(x)`.
+-/
 theorem lintegral_exp_mul_sub_le (hμ : μ[id] = 0) (hf : ContDiff ℝ 1 f) (t : ℝ) :
     ∫⁻ p, .ofReal (exp (t * (f p.2 - f p.1))) ∂μ.prod μ ≤
       ∫⁻ x, .ofReal (exp (π ^ 2 * t ^ 2 / 8 * Var[fderiv ℝ f x; μ])) ∂μ := by
@@ -186,7 +198,7 @@ theorem lintegral_exp_mul_sub_le (hμ : μ[id] = 0) (hf : ContDiff ℝ 1 f) (t :
       rw [lintegral_prod _ hG.aemeasurable]
       simp_rw [G, hmgf]
 
-/-- The Maurey–Pisier inequality when the variances of the derivative are at most `v` almost
+/-- The Maurey–Pisier inequality when the variances of the derivative are at most {lean}`v` almost
 everywhere. -/
 theorem lintegral_exp_mul_sub_le_of_variance_fderiv_le (hμ : μ[id] = 0) (hf : ContDiff ℝ 1 f)
     (hv : ∀ᵐ x ∂μ, Var[fderiv ℝ f x; μ] ≤ v) (t : ℝ) :
@@ -196,8 +208,8 @@ theorem lintegral_exp_mul_sub_le_of_variance_fderiv_le (hμ : μ[id] = 0) (hf : 
       lintegral_mono_ae <| hv.mono fun x hx ↦ by gcongr
     _ = _ := by simp
 
-/-- A `C¹` function whose derivative has variance at most `v` almost everywhere under a centred
-Gaussian measure has finite exponential moments of every order. -/
+/-- A $`C^1` function whose derivative has variance at most {lean}`v` almost everywhere under a
+centred Gaussian measure has finite exponential moments of every order. -/
 theorem integrable_exp_mul_of_variance_fderiv_le (hμ : μ[id] = 0) (hf : ContDiff ℝ 1 f)
     (hv : ∀ᵐ x ∂μ, Var[fderiv ℝ f x; μ] ≤ v) (t : ℝ) :
     Integrable (fun x ↦ exp (t * f x)) μ := by
@@ -219,17 +231,18 @@ theorem integrable_exp_mul_of_variance_fderiv_le (hμ : μ[id] = 0) (hf : ContDi
   exact (integrable_toReal_of_lintegral_ne_top (by fun_prop) hlt).congr
     (.of_forall fun y ↦ ENNReal.toReal_ofReal (exp_pos _).le)
 
-/-- A `C¹` function whose derivative has variance at most `v` almost everywhere under a centred
-Gaussian measure is integrable. -/
+/-- A $`C^1` function whose derivative has variance at most {lean}`v` almost everywhere under a
+centred Gaussian measure is integrable. -/
 theorem integrable_of_variance_fderiv_le (hμ : μ[id] = 0) (hf : ContDiff ℝ 1 f)
     (hv : ∀ᵐ x ∂μ, Var[fderiv ℝ f x; μ] ≤ v) : Integrable f μ := by
   have h : integrableExpSet f μ = Set.univ :=
     Set.eq_univ_of_forall (integrable_exp_mul_of_variance_fderiv_le hμ hf hv)
   exact integrable_of_mem_interior_integrableExpSet (by simp [h])
 
-/-- **Gaussian concentration, exponential-moment form.** If `f` is `C¹` and its derivative has
-variance at most `v` under a centred Gaussian measure `μ` at almost every point, then `f - 𝔼 f` is
-sub-Gaussian with variance proxy `π² v / 4`: `𝔼 exp (t (f - 𝔼 f)) ≤ exp (π² t² v / 8)`. -/
+/-- *Gaussian concentration, exponential-moment form.* If {lean}`f` is $`C^1` and its derivative has
+variance at most {lean}`v` under a centred Gaussian measure {lean}`μ` at almost every point, then
+$`f - \mathbb{E} f` is sub-Gaussian with variance proxy $`\pi^2 v / 4`:
+$`\mathbb{E} \exp(t(f - \mathbb{E} f)) \le \exp(\pi^2 t^2 v / 8)`. -/
 theorem hasSubgaussianMGF_sub_integral_of_variance_fderiv_le (hμ : μ[id] = 0)
     (hf : ContDiff ℝ 1 f) (hv : ∀ᵐ x ∂μ, Var[fderiv ℝ f x; μ] ≤ v) :
     HasSubgaussianMGF (fun x ↦ f x - ∫ y, f y ∂μ) (NNReal.pi ^ 2 / 4 * v) μ := by
@@ -256,9 +269,10 @@ theorem hasSubgaussianMGF_sub_integral_of_variance_fderiv_le (hμ : μ[id] = 0)
         lintegral_exp_mul_sub_le_of_variance_fderiv_le hμ hf hv (-t)
     _ = .ofReal (exp (π ^ 2 * t ^ 2 / 8 * v)) := by rw [neg_sq]
 
-/-- **Gaussian concentration.** If `f` is `C¹` and its derivative has variance at most `v` under
-a centred Gaussian measure `μ` at almost every point, then for `ε ≥ 0`,
-`μ {x | ε ≤ |f x - 𝔼 f|} ≤ 2 exp (-2 ε² / (π² v))`. -/
+/-- *Gaussian concentration.* If {lean}`f` is $`C^1` and its derivative has variance at most
+{lean}`v` under a centred Gaussian measure {lean}`μ` at almost every point, then for
+$`\varepsilon \ge 0`,
+$`\mu \{x \mid \varepsilon \le |f(x) - \mathbb{E} f|\} \le 2 \exp(-2 \varepsilon^2 / (\pi^2 v))`. -/
 theorem measureReal_setOf_le_abs_sub_integral_le_of_variance_fderiv_le (hμ : μ[id] = 0)
     (hf : ContDiff ℝ 1 f) (hv : ∀ᵐ x ∂μ, Var[fderiv ℝ f x; μ] ≤ v) {ε : ℝ} (hε : 0 ≤ ε) :
     μ.real {x | ε ≤ |f x - ∫ y, f y ∂μ|} ≤ 2 * exp (-2 * ε ^ 2 / (π ^ 2 * v)) := by
@@ -271,8 +285,8 @@ end ProbabilityTheory.IsGaussian
 
 namespace TauCeti.Probability
 
-/-- Under the standard Gaussian measure, the variance of the derivative of `f` is at most `K²`
-when `‖f' x‖ ≤ K` everywhere. -/
+/-- Under the standard Gaussian measure, the variance of the derivative of {lean}`f` is at most
+$`K^2` when $`\|f' x\| \le K` everywhere. -/
 private lemma variance_fderiv_stdGaussian_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {f : E → ℝ} {K : ℝ≥0} (hK : ∀ x, ‖fderiv ℝ f x‖ ≤ K) (x : E) :
@@ -287,9 +301,10 @@ namespace LipschitzWith
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {f : E → ℝ} {K : ℝ≥0}
 
-/-- **Gaussian concentration of Lipschitz functions, exponential-moment form.** Under the
-standard Gaussian measure, a `K`-Lipschitz function `f` is sub-Gaussian about its mean with
-variance proxy `π² K² / 4`: `𝔼 exp (t (f - 𝔼 f)) ≤ exp (π² K² t² / 8)`. -/
+/-- *Gaussian concentration of Lipschitz functions, exponential-moment form.* Under the standard
+Gaussian measure, a {lean}`K`-Lipschitz function {lean}`f` is sub-Gaussian about its mean with
+variance proxy $`\pi^2 K^2 / 4`:
+$`\mathbb{E} \exp(t(f - \mathbb{E} f)) \le \exp(\pi^2 K^2 t^2 / 8)`. -/
 theorem hasSubgaussianMGF_stdGaussian_sub_integral (hf : LipschitzWith K f) :
     HasSubgaussianMGF (fun x ↦ f x - ∫ y, f y ∂stdGaussian E)
       (NNReal.pi ^ 2 / 4 * K ^ 2) (stdGaussian E) := by
@@ -321,9 +336,10 @@ theorem hasSubgaussianMGF_stdGaussian_sub_integral (hf : LipschitzWith K f) :
     _ ≤ |f x - g x| + |∫ y, f y ∂stdGaussian E - ∫ y, g y ∂stdGaussian E| := abs_sub _ _
     _ ≤ ε := by linarith [hfg' x]
 
-/-- **Gaussian concentration of Lipschitz functions.** Under the standard Gaussian measure `γ`, a
-`K`-Lipschitz function `f` satisfies `γ {x | ε ≤ |f x - 𝔼 f|} ≤ 2 exp (-2 ε² / (π² K²))` for
-`ε ≥ 0`. -/
+/-- *Gaussian concentration of Lipschitz functions.* Under the standard Gaussian measure $`\gamma`,
+a {lean}`K`-Lipschitz function {lean}`f` satisfies
+$`\gamma \{x \mid \varepsilon \le |f(x) - \mathbb{E} f|\} \le 2 \exp(-2 \varepsilon^2 / (\pi^2 K^2))`
+for $`\varepsilon \ge 0`. -/
 theorem measureReal_stdGaussian_setOf_le_abs_sub_integral_le (hf : LipschitzWith K f) {ε : ℝ}
     (hε : 0 ≤ ε) :
     (stdGaussian E).real {x | ε ≤ |f x - ∫ y, f y ∂stdGaussian E|} ≤

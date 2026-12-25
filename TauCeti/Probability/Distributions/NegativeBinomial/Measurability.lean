@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.NegativeBinomial.Basic
 import all TauCeti.Probability.Distributions.NegativeBinomial.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter measurability of the negative-binomial distribution
@@ -20,8 +23,8 @@ range.
 
 ## Main result
 
-* `TauCeti.Probability.measurable_negativeBinomialMeasure` — joint parameter measurability of the
-  totalized negative-binomial family.
+* {forward}`TauCeti.Probability.measurable_negativeBinomialMeasure` — joint parameter measurability
+  of the totalized negative-binomial family.
 -/
 
 public section

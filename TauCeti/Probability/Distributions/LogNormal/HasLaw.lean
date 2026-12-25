@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Distributions.LogNormal.Basic
 import TauCeti.Probability.Moments.IntegrableExpMul
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Random variables with a log-normal law
@@ -16,7 +19,7 @@ This file transfers the elementary measure-level theory of the log-normal distri
 variables with that law. It records almost-sure positivity, threshold probabilities, real and
 natural moments, the mean and variance, and the exact exponential-integrability domain. At zero
 log-variance it also gives the moment-generating, cumulant-generating, and characteristic
-functions of a random variable almost surely equal to `Real.exp m`.
+functions of a random variable almost surely equal to {forward_lean}`Real.exp m`.
 
 The formulas follow N. L. Johnson, S. Kotz and N. Balakrishnan, *Continuous Univariate
 Distributions*, vol. 1, 2nd ed., Wiley (1994), ch. 14.
@@ -54,7 +57,7 @@ grind_pattern measureReal_le_logNormalMeasure =>
   HasLaw X (logNormalMeasure m v) P, P.real {ω | X ω ≤ x}, x ≤ 0
 
 /-- At zero log-variance, the threshold probability of a log-normal random variable is the step
-function at `exp m`. -/
+function at $`\exp m`. -/
 theorem measureReal_le_logNormalMeasure_zero_var
     (hX : HasLaw X (logNormalMeasure m 0) P) (x : ℝ) :
     P.real {ω | X ω ≤ x} = if Real.exp m ≤ x then 1 else 0 := by
@@ -103,7 +106,7 @@ theorem integrable_logNormalMeasure (hX : HasLaw X (logNormalMeasure m v) P) :
     Integrable X P := by
   simpa only [pow_one] using hX.integrable_pow_logNormalMeasure 1
 
-/-- The expectation of a log-normal random variable is `exp (m + v / 2)`. -/
+/-- The expectation of a log-normal random variable is $`\exp (m + v / 2)`. -/
 theorem integral_logNormalMeasure (hX : HasLaw X (logNormalMeasure m v) P) :
     ∫ ω, X ω ∂P = Real.exp (m + (v : ℝ) / 2) := by
   simpa only [pow_one, Nat.cast_one, one_mul, one_pow] using hX.integral_pow_logNormalMeasure 1
@@ -112,7 +115,7 @@ grind_pattern integral_logNormalMeasure =>
   HasLaw X (logNormalMeasure m v) P, ∫ ω, X ω ∂P
 
 /-- The variance of a log-normal random variable is
-`(exp v - 1) * exp (2 * m + v)`. -/
+$`(\exp v - 1) \cdot \exp (2 \cdot m + v)`. -/
 theorem variance_logNormalMeasure (hX : HasLaw X (logNormalMeasure m v) P) :
     variance X P = (Real.exp (v : ℝ) - 1) * Real.exp (2 * m + (v : ℝ)) := by
   rw [hX.variance_eq, TauCeti.Probability.variance_id_logNormalMeasure]
@@ -120,8 +123,8 @@ theorem variance_logNormalMeasure (hX : HasLaw X (logNormalMeasure m v) P) :
 grind_pattern variance_logNormalMeasure =>
   HasLaw X (logNormalMeasure m v) P, variance X P
 
-/-- The exact exponential-integrability domain of a log-normal random variable is all of `ℝ` at
-zero log-variance and the nonpositive half-line otherwise. -/
+/-- The exact exponential-integrability domain of a log-normal random variable is all of
+$`\mathbb{R}` at zero log-variance and the nonpositive half-line otherwise. -/
 theorem integrableExpSet_logNormalMeasure (hX : HasLaw X (logNormalMeasure m v) P) :
     integrableExpSet X P = if v = 0 then Set.univ else Set.Iic 0 := by
   rw [hX.integrableExpSet_eq]

@@ -10,17 +10,20 @@ public import Mathlib.MeasureTheory.Measure.Support
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.Probability.HasLaw
 
+set_option doc.verso true
+
 /-!
 # Nakagami distributions
 
-The Nakagami law with shape `m > 0` and spread `Ω > 0` is the square-root image of
-`gammaMeasure m (m / Ω)`. The spread is the second moment, rather than the variance.
-All positive shapes are allowed, including shapes below one half. Invalid parameters
-give the zero measure and zero densities.
+The Nakagami law with shape $`m > 0` and spread $`\Omega > 0` is the square-root image of
+$`\operatorname{gammaMeasure}(m, m / \Omega)`. The spread is the second moment, rather than the
+variance. All positive shapes are allowed, including shapes below one half. Invalid parameters give
+the zero measure and zero densities.
 
-This file supplies the density interfaces, parameter measurability, exact support,
-cdf, squaring law, and identification with a scaled chi law. The density calculation
-reuses `map_sqrt_gammaMeasure` and the chi identification reuses Gamma scaling.
+This file supplies the density interfaces, parameter measurability, exact support, cdf, squaring
+law, and identification with a scaled chi law. The density calculation reuses
+{name (full := TauCeti.Probability.map_sqrt_gammaMeasure)}`map_sqrt_gammaMeasure` and the chi
+identification reuses Gamma scaling.
 
 ## References
 
@@ -39,8 +42,8 @@ namespace TauCeti.Probability
 
 variable {m Ω x c : ℝ}
 
-/-- The Nakagami law is the square root of a Gamma variable of shape `m` and rate `m / Ω`.
-It is zero unless both parameters are positive. -/
+/-- The Nakagami law is the square root of a Gamma variable of shape {lean}`m` and rate
+$`m / \Omega`. It is zero unless both parameters are positive. -/
 def nakagamiMeasure (m Ω : ℝ) : Measure ℝ :=
   if 0 < m ∧ 0 < Ω then (gammaMeasure m (m / Ω)).map Real.sqrt else 0
 
@@ -256,8 +259,8 @@ theorem nakagamiMeasure_map_sq (hm : 0 < m) (hΩ : 0 < Ω) :
   filter_upwards [ae_pos_gammaMeasure m (m / Ω)] with x hx
   exact sq_sqrt hx.le
 
-/-- Nakagami shape `m` and spread `Ω` correspond to chi degree `2 * m` and scale
-`√(Ω / (2 * m))`, including the zero laws at invalid parameters. -/
+/-- Nakagami shape {lean}`m` and spread {lean}`Ω` correspond to chi degree $`2 \cdot m` and scale
+{lean}`√(Ω / (2 * m))`, including the zero laws at invalid parameters. -/
 theorem nakagamiMeasure_eq_chiMeasure :
     nakagamiMeasure m Ω = chiMeasure (2 * m) (√(Ω / (2 * m))) := by
   by_cases h : 0 < m ∧ 0 < Ω
@@ -300,7 +303,7 @@ theorem nakagamiMeasure_map_const_mul (hc : 0 < c) :
       exact h ⟨h'.1, (mul_pos_iff_of_pos_left (sq_pos_of_pos hc)).1 h'.2⟩
     simp [nakagamiMeasure_of_not_pos h, nakagamiMeasure_of_not_pos h']
 
-/-- The Nakagami cdf is the regularized Gamma function at `m * x² / Ω`, with a zero
+/-- The Nakagami cdf is the regularized Gamma function at $`m \cdot x^2 / \Omega`, with a zero
 branch below the support. -/
 @[simp]
 theorem cdf_nakagamiMeasure_eq (hm : 0 < m) (hΩ : 0 < Ω) (x : ℝ) :

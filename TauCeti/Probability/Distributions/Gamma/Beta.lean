@@ -11,44 +11,47 @@ import Mathlib.MeasureTheory.Function.Jacobian
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Probability.Distributions.Beta.PDF
 import TauCeti.Probability.Distributions.Gamma.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent Gamma variables and the Beta distribution
 
 This file studies the coordinate change
 
-`(x, y) ↦ (x / (x + y), x + y)`
+$`(x, y) \mapsto (x / (x + y), x + y)`
 
-on the positive quadrant. Its inverse sends `(u, s)` to `(u * s, (1 - u) * s)` and has
-Jacobian determinant `s`. Applied to two independent Gamma laws with a common rate, the change
+on the positive quadrant. Its inverse sends $`(u, s)` to $`(u \cdot s, (1 - u) \cdot s)` and has
+Jacobian determinant $`s`. Applied to two independent Gamma laws with a common rate, the change
 of variables separates their ratio from their sum: the ratio is Beta-distributed, the sum is
 Gamma-distributed, and the two are independent.
 
 ## Main result
 
-* `TauCeti.Probability.map_div_add_prod_gammaMeasure` identifies the joint pushforward with the
-  product of a
-  Beta law and a Gamma law.
-* `TauCeti.Probability.map_div_add_gammaMeasure` gives the Beta marginal.
-* `TauCeti.Probability.map_div_add_sum_pi_gammaMeasure`,
-  `TauCeti.Probability.map_div_add_pi_gammaMeasure`,
-  `TauCeti.Probability.map_div_add_sum_pi_gammaMeasure_fin_two`, and
-  `TauCeti.Probability.map_div_add_pi_gammaMeasure_fin_two` give the corresponding joint and
-  marginal Beta ratio laws for two distinct coordinates of a finite product `Measure.pi` of
-  common-rate Gamma laws (and their `Fin 2` specializations).
-* `MeasureTheory.Measure.map_prod_prod_gammaMeasure_div_add` carries the Beta marginal, for the
-  ratio `y / (y + x)`, along an independent factor.
-* `TauCeti.Probability.indepFun_div_add_gammaMeasure` proves independence under the product Gamma
-  law.
-* `TauCeti.Probability.hasLaw_div_add_prod_gammaMeasure_of_indepFun`,
-  `TauCeti.Probability.hasLaw_div_add_gammaMeasure_of_indepFun`, and
-  `TauCeti.Probability.indepFun_div_add_of_hasLaw_gammaMeasure` transfer the conclusions to
+* {forward}`TauCeti.Probability.map_div_add_prod_gammaMeasure` identifies the joint pushforward with
+  the product of a Beta law and a Gamma law.
+* {forward}`TauCeti.Probability.map_div_add_gammaMeasure` gives the Beta marginal.
+* {forward}`TauCeti.Probability.map_div_add_sum_pi_gammaMeasure`,
+  {forward}`TauCeti.Probability.map_div_add_pi_gammaMeasure`,
+  {forward}`TauCeti.Probability.map_div_add_sum_pi_gammaMeasure_fin_two`, and
+  {forward}`TauCeti.Probability.map_div_add_pi_gammaMeasure_fin_two` give the corresponding joint
+  and marginal Beta ratio laws for two distinct coordinates of a finite product
+  {name (full := MeasureTheory.Measure.pi)}`Measure.pi` of common-rate Gamma laws (and their
+  {lean}`Fin 2` specializations).
+* {forward}`MeasureTheory.Measure.map_prod_prod_gammaMeasure_div_add` carries the Beta marginal, for
+  the ratio $`y / (y + x)`, along an independent factor.
+* {forward}`TauCeti.Probability.indepFun_div_add_gammaMeasure` proves independence under the product
+  Gamma law.
+* {forward}`TauCeti.Probability.hasLaw_div_add_prod_gammaMeasure_of_indepFun`,
+  {forward}`TauCeti.Probability.hasLaw_div_add_gammaMeasure_of_indepFun`, and
+  {forward}`TauCeti.Probability.indepFun_div_add_of_hasLaw_gammaMeasure` transfer the conclusions to
   independent
   random variables.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley, 1995.
 -/
 
@@ -312,9 +315,9 @@ private theorem map_betaGammaMap_prod_beta_gamma {a b r : ℝ} (ha : 0 < a) (hb 
 /-! ### Independent Gamma variables -/
 
 /-- The ratio and sum of two independent Gamma variables with the same positive rate have the
-product law `betaMeasure a b ⊗ gammaMeasure (a + b) r`. In particular, the ratio and sum are
-independent. The denominator-zero branch of the ratio is irrelevant because both Gamma variables
-are strictly positive almost surely. -/
+product law $`\operatorname{betaMeasure}(a, b) \otimes \operatorname{gammaMeasure}(a + b, r)`. In
+particular, the ratio and sum are independent. The denominator-zero branch of the ratio is
+irrelevant because both Gamma variables are strictly positive almost surely. -/
 theorem map_div_add_prod_gammaMeasure {a b r : ℝ} (ha : 0 < a) (hb : 0 < b) (hr : 0 < r) :
     ((gammaMeasure a r).prod (gammaMeasure b r)).map
         (fun z ↦ (z.1 / (z.1 + z.2), z.1 + z.2)) =
@@ -346,7 +349,7 @@ theorem map_div_add_gammaMeasure {a b r : ℝ} (ha : 0 < a) (hb : 0 < b) (hr : 0
 
 /-- For independent Gamma coordinates indexed by a finite type at a common positive rate, the
 ratio of one coordinate to the sum of two distinct coordinates and that sum have the product law
-`betaMeasure (a i) (a j) ⊗ gammaMeasure (a i + a j) r`. -/
+$`\operatorname{betaMeasure}(a(i), a(j)) \otimes \operatorname{gammaMeasure}(a(i) + a(j), r)`. -/
 theorem map_div_add_sum_pi_gammaMeasure {ι : Type*} [Fintype ι] {a : ι → ℝ} {r : ℝ}
     (ha : ∀ k, 0 < a k) (hr : 0 < r) {i j : ι} (hij : i ≠ j) :
     (Measure.pi fun k ↦ gammaMeasure (a k) r).map
@@ -361,7 +364,7 @@ theorem map_div_add_sum_pi_gammaMeasure {ι : Type*} [Fintype ι] {a : ι → �
 
 /-- For independent Gamma coordinates indexed by a finite type at a common positive rate, the
 ratio of one coordinate to the sum of two distinct coordinates has law
-`betaMeasure (a i) (a j)`. -/
+{lean}`betaMeasure (a i) (a j)`. -/
 theorem map_div_add_pi_gammaMeasure {ι : Type*} [Fintype ι] {a : ι → ℝ} {r : ℝ}
     (ha : ∀ k, 0 < a k) (hr : 0 < r) {i j : ι} (hij : i ≠ j) :
     (Measure.pi fun k ↦ gammaMeasure (a k) r).map
@@ -372,9 +375,10 @@ theorem map_div_add_pi_gammaMeasure {ι : Type*} [Fintype ι] {a : ι → ℝ} {
   rw [Measure.map_map measurable_fst (by fun_prop)] at h
   simpa only [Function.comp_def, Measure.map_fst_prod, measure_univ, one_smul] using h
 
-/-- For two independent Gamma coordinates on `Fin 2` with positive shapes and a common positive
-rate, the ratio of the first coordinate to their sum and the sum itself have the product law
-`betaMeasure (a 0) (a 1) ⊗ gammaMeasure (a 0 + a 1) r`. -/
+/-- For two independent Gamma coordinates on {lean}`Fin 2` with positive shapes and a common
+positive rate, the ratio of the first coordinate to their sum and the sum itself have the product
+law $`\operatorname{betaMeasure}(a(0), a(1)) \otimes \operatorname{gammaMeasure}(a(0) + a(1), r)`.
+-/
 theorem map_div_add_sum_pi_gammaMeasure_fin_two {a : Fin 2 → ℝ} {r : ℝ}
     (ha : ∀ i, 0 < a i) (hr : 0 < r) :
     (Measure.pi fun i : Fin 2 ↦ gammaMeasure (a i) r).map
@@ -382,8 +386,9 @@ theorem map_div_add_sum_pi_gammaMeasure_fin_two {a : Fin 2 → ℝ} {r : ℝ}
       (betaMeasure (a 0) (a 1)).prod (gammaMeasure (a 0 + a 1) r) :=
   map_div_add_sum_pi_gammaMeasure ha hr (by decide)
 
-/-- For two independent Gamma coordinates on `Fin 2` with positive shapes and a common positive
-rate, the ratio of the first coordinate to their sum has law `betaMeasure (a 0) (a 1)`. -/
+/-- For two independent Gamma coordinates on {lean}`Fin 2` with positive shapes and a common
+positive rate, the ratio of the first coordinate to their sum has law
+{lean}`betaMeasure (a 0) (a 1)`. -/
 theorem map_div_add_pi_gammaMeasure_fin_two {a : Fin 2 → ℝ} {r : ℝ}
     (ha : ∀ i, 0 < a i) (hr : 0 < r) :
     (Measure.pi fun i : Fin 2 ↦ gammaMeasure (a i) r).map
@@ -391,9 +396,9 @@ theorem map_div_add_pi_gammaMeasure_fin_two {a : Fin 2 → ℝ} {r : ℝ}
       betaMeasure (a 0) (a 1) :=
   map_div_add_pi_gammaMeasure ha hr (by decide)
 
-/-- The Gamma–Beta ratio law, carried along an independent factor: for independent Gamma
-totals `t ~ Γ(q, r)` and `s ~ Γ(p, r)` and an independent `w ~ δ`, the pair `(s / (s + t), w)` has
-law `Beta(p, q) ⊗ δ`. -/
+/-- The Gamma–Beta ratio law, carried along an independent factor: for independent Gamma totals
+$`t \sim \Gamma(q, r)` and $`s \sim \Gamma(p, r)` and an independent $`w \sim \delta`, the pair
+$`(s / (s + t), w)` has law $`\operatorname{Beta}(p, q) \otimes \delta`. -/
 theorem _root_.MeasureTheory.Measure.map_prod_prod_gammaMeasure_div_add {α : Type*}
     [MeasurableSpace α]
     (δ : Measure α) [SFinite δ] {p q r : ℝ} (hp : 0 < p) (hq : 0 < q) (hr : 0 < r) :

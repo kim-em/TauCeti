@@ -23,9 +23,9 @@ variables identifies the block total as a Beta variable whose first parameter is
 concentration of the block and whose second parameter is the total concentration of its
 complement.
 
-Both the block and its complement must be nonempty for the two Beta parameters to be positive.  A
-single coordinate is the case `s = {i}`, which needs at least two indices; the remaining case of a
-one-element index type, where the Dirichlet law is a Dirac mass, is
+Both the block and its complement must be nonempty for the two Beta parameters to be positive. A
+single coordinate is the case $`s = \{i\}`, which needs at least two indices; the remaining case of
+a one-element index type, where the Dirichlet law is a Dirac mass, is
 {name}`TauCeti.Probability.dirichletMeasure_eq_dirac_of_card_eq_one`.
 
 ## Main results

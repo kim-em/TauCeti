@@ -8,24 +8,28 @@ module
 public import TauCeti.Probability.Distributions.MarchenkoPastur.Basic
 public import TauCeti.Probability.FreeProbability.Law.SSeries
 import TauCeti.Probability.Distributions.MarchenkoPastur.Moments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The S-series of the Marchenko–Pastur laws
 
-The Marchenko–Pastur law `MP_y`, of mean `1`, has formal S-series
-`S_{MP_y}(z) = 1 / (1 + y z)` (`MeasureTheory.Measure.sSeries`). Since `MP_y` is compactly
-supported, hence moment-determinate, this identity characterizes `MP_y` among probability
-measures with nonzero mean.
+The Marchenko–Pastur law $`\operatorname{MP}_y`, of mean $`1`, has formal S-series
+$`S_{\operatorname{MP}_y}(z) = 1 / (1 + y z)` ({name}`MeasureTheory.Measure.sSeries`). Since
+$`\operatorname{MP}_y` is compactly supported, hence moment-determinate, this identity characterizes
+$`\operatorname{MP}_y` among probability measures with nonzero mean.
 
 ## Main results
 
-* `TauCeti.Probability.sSeries_marchenkoPastur`: `S_{MP_y} = (1 + y X)⁻¹`.
-* `TauCeti.Probability.eq_marchenkoPastur_of_sSeries_eq`: a probability measure with nonzero mean
-  and S-series `(1 + y X)⁻¹` is `MP_y`.
+* {forward}`TauCeti.Probability.sSeries_marchenkoPastur`:
+  $`S_{\operatorname{MP}_y} = (1 + y X)^{-1}`.
+* {forward}`TauCeti.Probability.eq_marchenkoPastur_of_sSeries_eq`: a probability measure with
+  nonzero mean and S-series $`(1 + y X)^{-1}` is $`\operatorname{MP}_y`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 18.
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 18.
 -/
 
 public section
@@ -37,8 +41,8 @@ open scoped NNReal Polynomial
 
 namespace TauCeti.Probability
 
-/-- **The S-series of the Marchenko–Pastur law.** The law `MP_y`, of mean `1`, has S-series
-`S_{MP_y}(z) = 1 / (1 + y z)`. -/
+/-- *The S-series of the Marchenko–Pastur law.* The law $`\operatorname{MP}_y`, of mean $`1`, has
+S-series $`S_{\operatorname{MP}_y}(z) = 1 / (1 + y z)`. -/
 @[simp]
 theorem sSeries_marchenkoPastur (y : ℝ≥0) :
     (marchenkoPastur y).sSeries (by simp) = (1 + C (y : ℝ) * X)⁻¹ := by
@@ -66,8 +70,8 @@ theorem sSeries_marchenkoPastur (y : ℝ≥0) :
     X_mul_cancel (by rw [mul_one, ← smul_eq_C_mul, ← mul_assoc]; exact key.symm)
   linear_combination hB
 
-/-- **The S-series characterizes the Marchenko–Pastur laws.** A probability measure on `ℝ` with
-nonzero mean and S-series `1 / (1 + y X)` is `MP_y`. -/
+/-- *The S-series characterizes the Marchenko–Pastur laws.* A probability measure on $`\mathbb{R}`
+with nonzero mean and S-series $`1 / (1 + y X)` is $`\operatorname{MP}_y`. -/
 theorem eq_marchenkoPastur_of_sSeries_eq {μ : Measure ℝ} [IsProbabilityMeasure μ]
     (hμ₀ : ∫ x, x ∂μ ≠ 0) {y : ℝ≥0}
     (h : μ.sSeries hμ₀ = (1 + C (y : ℝ) * X)⁻¹) : μ = marchenkoPastur y :=

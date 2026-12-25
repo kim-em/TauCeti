@@ -10,14 +10,17 @@ public import TauCeti.Probability.Distributions.Poisson.Measurability
 import TauCeti.Probability.Distributions.Gamma.Poisson
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative-multinomial distributions
 
 The negative-multinomial family extends counts of several types of failures before a fixed
 number of successes to a real shape parameter. It mixes independent Poisson counts of rates
-`p i * Λ` against a Gamma law with shape `r` and rate `p₀`. The weights satisfy
-`p₀ + ∑ i, p i = 1`, with `p₀ > 0` and nonnegative category weights.
+$`p(i) \cdot \Lambda` against a Gamma law with shape $`r` and rate $`p_0`. The weights satisfy
+$`p_0 + \sum_i p(i) = 1`, with $`p_0 > 0` and nonnegative category weights.
 
 This file supplies the probability law, exact Gamma-quotient singleton masses, their weighted
 Dirac sum, native support, and joint parameter measurability. Shape zero gives the point mass
@@ -25,33 +28,42 @@ at the zero count vector. Invalid parameters give the zero measure. Zero categor
 allowed and force the corresponding counts to vanish.
 
 The mass calculation follows the scalar Gamma–Poisson calculation in
-`TauCeti.Probability.Distributions.Gamma.Poisson`: the Poisson product shifts the Gamma shape by
-the total count, while the weights' normalization makes the combined rate one.
+{module}`TauCeti.Probability.Distributions.Gamma.Poisson`: the Poisson product shifts the Gamma
+shape by the total count, while the weights' normalization makes the combined rate one.
 
 ## Main definitions
 
-* `negativeMultinomialWeightReal` and `negativeMultinomialWeight`: the real and extended
-  nonnegative masses, given by the Gamma quotient at nonzero shape and by the indicator of the
-  zero count vector at shape zero.
-* `negativeMultinomialMeasure`: the law on count vectors `ι → ℕ`, totalized in the shape `r`, the
-  success weight `p₀` and the category weights `p`.
+* {forward (full := TauCeti.Probability.negativeMultinomialWeightReal)}`negativeMultinomialWeightReal`
+  and {forward (full := TauCeti.Probability.negativeMultinomialWeight)}`negativeMultinomialWeight`:
+  the real and extended nonnegative masses, given by the Gamma quotient at nonzero shape and by the
+  indicator of the zero count vector at shape zero.
+* {forward (full := TauCeti.Probability.negativeMultinomialMeasure)}`negativeMultinomialMeasure`:
+  the law on count vectors $`\iota \to \mathbb{N}`, totalized in the shape $`r`, the success weight
+  $`p_0` and the category weights $`p`.
 
 ## Main results
 
-* `isProbabilityMeasure_negativeMultinomialMeasure`: the law is a probability measure for
-  `0 ≤ r`, `0 < p₀` and `p₀ + ∑ i, p i = 1`.
-* `negativeMultinomialMeasure_singleton` and `negativeMultinomialMeasure_real_singleton`: its
-  singleton masses are the negative-multinomial masses.
-* `negativeMultinomialMeasure_eq_sum_dirac`: the law is the weighted sum of its Dirac masses.
-* `negativeMultinomialMeasure_singleton_ne_zero_iff`: its exact support, at positive shape the
-  count vectors vanishing on the zero-weight categories, at shape zero the zero count vector.
-* `negativeMultinomialMeasure_zero` and `negativeMultinomialMeasure_eq_zero_of_invalid`: shape
-  zero gives the point mass at zero, and parameters outside the range give the zero measure.
-* `measurable_negativeMultinomialMeasure`: the law is jointly measurable in all parameters.
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_negativeMultinomialMeasure)}`isProbabilityMeasure_negativeMultinomialMeasure`:
+  the law is a probability measure for $`0 \le r`, $`0 < p_0` and $`p_0 + \sum_i p(i) = 1`.
+* {forward (full := TauCeti.Probability.negativeMultinomialMeasure_singleton)}`negativeMultinomialMeasure_singleton`
+  and
+  {forward (full := TauCeti.Probability.negativeMultinomialMeasure_real_singleton)}`negativeMultinomialMeasure_real_singleton`:
+  its singleton masses are the negative-multinomial masses.
+* {forward (full := TauCeti.Probability.negativeMultinomialMeasure_eq_sum_dirac)}`negativeMultinomialMeasure_eq_sum_dirac`:
+  the law is the weighted sum of its Dirac masses.
+* {forward (full := TauCeti.Probability.negativeMultinomialMeasure_singleton_ne_zero_iff)}`negativeMultinomialMeasure_singleton_ne_zero_iff`:
+  its exact support, at positive shape the count vectors vanishing on the zero-weight categories, at
+  shape zero the zero count vector.
+* {forward (full := TauCeti.Probability.negativeMultinomialMeasure_zero)}`negativeMultinomialMeasure_zero`
+  and
+  {forward (full := TauCeti.Probability.negativeMultinomialMeasure_eq_zero_of_invalid)}`negativeMultinomialMeasure_eq_zero_of_invalid`:
+  shape zero gives the point mass at zero, and parameters outside the range give the zero measure.
+* {forward (full := TauCeti.Probability.measurable_negativeMultinomialMeasure)}`measurable_negativeMultinomialMeasure`:
+  the law is jointly measurable in all parameters.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley (1997).
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley (1997).
 -/
 
 public section
@@ -65,16 +77,17 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The real negative-multinomial mass of the count vector `k`, for shape `r`, success weight `p₀`
-and category weights `p`. At nonzero shape it is the Gamma-quotient expression
-`Γ(r + ∑ i, k i) / (Γ(r) * ∏ i, (k i)!) * p₀ ^ r * ∏ i, p i ^ k i`, with a real power `p₀ ^ r`.
-At shape zero it is `1` at `k = 0` and `0` elsewhere: the mass function of the point mass at the
-zero count vector.
+/-- The real negative-multinomial mass of the count vector {lean}`k`, for shape {lean}`r`, success
+weight {lean}`p₀` and category weights {lean}`p`. At nonzero shape it is the Gamma-quotient
+expression
+$`\frac{\Gamma(r + \sum_i k(i))}{\Gamma(r) \prod_i k(i)!} \cdot p_0^r \cdot \prod_i p(i)^{k(i)}`,
+with a real power $`p_0^r`. At shape zero it is $`1` at $`k = 0` and $`0` elsewhere: the mass
+function of the point mass at the zero count vector.
 
-For `0 ≤ r`, `0 < p₀` and `p₀ + ∑ i, p i = 1` it is the singleton mass of
-`negativeMultinomialMeasure r p₀ p` (`negativeMultinomialMeasure_real_singleton`). For other
-parameters it is given by the same two branches but is not a probability mass in general (for
-`r < 0` it can be negative), while the law is the zero measure there. -/
+For $`0 \le r`, $`0 < p_0` and {lean}`p₀ + ∑ i, p i = 1` it is the singleton mass of
+{lean}`negativeMultinomialMeasure r p₀ p` ({forward}`negativeMultinomialMeasure_real_singleton`).
+For other parameters it is given by the same two branches but is not a probability mass in general
+(for $`r < 0` it can be negative), while the law is the zero measure there. -/
 def negativeMultinomialWeightReal (r p₀ : ℝ) (p : ι → ℝ≥0) (k : ι → ℕ) : ℝ :=
   if r = 0 then if k = 0 then 1 else 0
   else Real.Gamma (r + ∑ i, (k i : ℝ)) / (Real.Gamma r * ∏ i, ((k i).factorial : ℝ)) *

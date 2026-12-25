@@ -13,75 +13,99 @@ public import Mathlib.Probability.Moments.Variance
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The log-normal distribution
 
-The log-normal law with log-mean `m` and log-variance `v` is the law of `exp X` for a Gaussian
-`X`, so it is *defined* here as the pushforward `(gaussianReal m v).map Real.exp` and its density
-is derived, not assumed.
+The log-normal law with log-mean $`m` and log-variance $`v` is the law of $`\exp X` for a Gaussian
+$`X`, so it is _defined_ here as the pushforward
+{forward_lean (ns := TauCeti.Probability)}`(ProbabilityTheory.gaussianReal m (v : NNReal)).map Real.exp`
+and its density is derived, not assumed.
 
 This file proves the elementary theory of that law: it is a probability measure, it is carried by
 the positive half-line, its density against Lebesgue measure is
-`(x * √(2 * π * v))⁻¹ * exp (-(log x - m) ^ 2 / (2 * v))` for `v ≠ 0`, its cdf is the
-error-function formula in `log x`, all of its real-power moments are
-`exp (q * m + q ^ 2 * v / 2)`, its
-exponential moments exist exactly for nonpositive `t`, and the family is measurable in its
-parameters.
+$`(x \cdot \sqrt{2 \cdot \pi \cdot v})^{-1} \cdot \exp (-(\log x - m)^2 / (2 \cdot v))` for
+$`v \ne 0`, its cdf is the error-function formula in $`\log x`, all of its real-power moments are
+$`\exp (q \cdot m + q^2 \cdot v / 2)`, its exponential moments exist exactly for nonpositive $`t`,
+and the family is measurable in its parameters.
 
-**Boundary.** At `v = 0` the Gaussian is a Dirac mass, so `logNormalMeasure m 0` is the Dirac mass
-at `exp m` (`logNormalMeasure_zero_var`). That law is singular with respect to Lebesgue measure,
-which is why the density and cdf theorems carry `v ≠ 0`, and its exponential-integrability domain
-is all of `ℝ` rather than `Set.Iic 0`; the boundary cdf, mgf, cgf and characteristic function are
-recorded separately, and the boundary mean and variance get named lemmas. The moment formula, and
-hence the general mean and variance, need no hypothesis on `v` at all.
+*Boundary.* At $`v = 0` the Gaussian is a Dirac mass, so
+{forward_lean (ns := TauCeti.Probability)}`logNormalMeasure m 0` is the Dirac mass at $`\exp m`
+({forward (full := TauCeti.Probability.logNormalMeasure_zero_var)}`logNormalMeasure_zero_var`). That
+law is singular with respect to Lebesgue measure, which is why the density and cdf theorems carry
+$`v \ne 0`, and its exponential-integrability domain is all of $`\mathbb{R}` rather than
+{lean}`Set.Iic 0`; the boundary cdf, mgf, cgf and characteristic function are recorded separately,
+and the boundary mean and variance get named lemmas. The moment formula, and hence the general mean
+and variance, need no hypothesis on $`v` at all.
 
 ## Main definitions
 
-* `TauCeti.Probability.logNormalMeasure` — the law, as `(gaussianReal m v).map Real.exp`;
-* `TauCeti.Probability.logNormalPDFReal` and `TauCeti.Probability.logNormalPDF` — its density
-  against Lebesgue measure, in real- and `ℝ≥0∞`-valued form.
+* {forward}`TauCeti.Probability.logNormalMeasure` — the law, as
+  {forward_lean (ns := TauCeti.Probability)}`(ProbabilityTheory.gaussianReal m (v : NNReal)).map Real.exp`;
+* {forward}`TauCeti.Probability.logNormalPDFReal` and {forward}`TauCeti.Probability.logNormalPDF` —
+  its density against Lebesgue measure, in real- and $`\mathbb{R}\ge0\infty`-valued form.
 
 ## Main results
 
-* `logNormalMeasure_eq_withDensity`, `hasPDF_of_hasLaw_logNormalMeasure` and
-  `rnDeriv_logNormalMeasure` — the density, the `HasPDF` bridge and the Radon–Nikodym derivative;
-* `cdf_logNormalMeasure_eq` and `cdf_logNormalMeasure_zero_var` — the cdf and its boundary form;
-* `support_logNormalMeasure` and `support_logNormalMeasure_zero_var` — the topological support of
-  the positive-variance family and its Dirac boundary;
-* `integral_rpow_logNormalMeasure`, `integral_id_logNormalMeasure` and
-  `variance_id_logNormalMeasure` — the real-power moments `exp (q * m + q ^ 2 * v / 2)`, the
-  mean `exp (m + v / 2)` and the variance `(exp v - 1) * exp (2 * m + v)`;
-* `integrableExpSet_id_logNormalMeasure` — the exponential moments exist exactly for `t ≤ 0`, with
-  `not_integrable_exp_mul_logNormalMeasure` the matching non-integrability for `t > 0`;
-* `integral_id_logNormalMeasure_zero_var` and `variance_id_logNormalMeasure_zero_var` — the
-  boundary mean `exp m` and variance `0`;
-* `mgf_id_logNormalMeasure_zero_var`, `cgf_id_logNormalMeasure_zero_var` and
-  `charFun_logNormalMeasure_zero_var` — the boundary transforms;
-* `measurable_logNormalMeasure` — the family is measurable in its parameters, so it can be used as
-  a kernel.
+* {forward (full := TauCeti.Probability.logNormalMeasure_eq_withDensity)}`logNormalMeasure_eq_withDensity`,
+  {forward (full := TauCeti.Probability.hasPDF_of_hasLaw_logNormalMeasure)}`hasPDF_of_hasLaw_logNormalMeasure`
+  and {forward (full := TauCeti.Probability.rnDeriv_logNormalMeasure)}`rnDeriv_logNormalMeasure` —
+  the density, the {name}`MeasureTheory.HasPDF` bridge and the Radon–Nikodym derivative;
+* {forward (full := TauCeti.Probability.cdf_logNormalMeasure_eq)}`cdf_logNormalMeasure_eq` and
+  {forward (full := TauCeti.Probability.cdf_logNormalMeasure_zero_var)}`cdf_logNormalMeasure_zero_var`
+  — the cdf and its boundary form;
+* {forward (full := TauCeti.Probability.support_logNormalMeasure)}`support_logNormalMeasure` and
+  {forward (full := TauCeti.Probability.support_logNormalMeasure_zero_var)}`support_logNormalMeasure_zero_var`
+  — the topological support of the positive-variance family and its Dirac boundary;
+* {forward (full := TauCeti.Probability.integral_rpow_logNormalMeasure)}`integral_rpow_logNormalMeasure`,
+  {forward (full := TauCeti.Probability.integral_id_logNormalMeasure)}`integral_id_logNormalMeasure`
+  and
+  {forward (full := TauCeti.Probability.variance_id_logNormalMeasure)}`variance_id_logNormalMeasure`
+  — the real-power moments $`\exp (q \cdot m + q^2 \cdot v / 2)`, the mean $`\exp (m + v / 2)` and
+  the variance $`(\exp v - 1) \cdot \exp (2 \cdot m + v)`;
+* {forward (full := TauCeti.Probability.integrableExpSet_id_logNormalMeasure)}`integrableExpSet_id_logNormalMeasure`
+  — the exponential moments exist exactly for $`t \le 0`, with
+  {forward (full := TauCeti.Probability.not_integrable_exp_mul_logNormalMeasure)}`not_integrable_exp_mul_logNormalMeasure`
+  the matching non-integrability for $`t > 0`;
+* {forward (full := TauCeti.Probability.integral_id_logNormalMeasure_zero_var)}`integral_id_logNormalMeasure_zero_var`
+  and
+  {forward (full := TauCeti.Probability.variance_id_logNormalMeasure_zero_var)}`variance_id_logNormalMeasure_zero_var`
+  — the boundary mean $`\exp m` and variance $`0`;
+* {forward (full := TauCeti.Probability.mgf_id_logNormalMeasure_zero_var)}`mgf_id_logNormalMeasure_zero_var`,
+  {forward (full := TauCeti.Probability.cgf_id_logNormalMeasure_zero_var)}`cgf_id_logNormalMeasure_zero_var`
+  and
+  {forward (full := TauCeti.Probability.charFun_logNormalMeasure_zero_var)}`charFun_logNormalMeasure_zero_var`
+  — the boundary transforms;
+* {forward (full := TauCeti.Probability.measurable_logNormalMeasure)}`measurable_logNormalMeasure` —
+  the family is measurable in its parameters, so it can be used as a kernel.
 
 ## Implementation
 
 Everything except the density and the failure of the exponential moments is read off the Gaussian
 law through the pushforward. The real-power moments are the Gaussian moment-generating function
-evaluated at real exponents, the cdf is the Gaussian cdf at `log x` because
-`exp ⁻¹' Iic x = Iic (log x)` for
-`0 < x`, and the boundary law is `Measure.map_dirac`.
+evaluated at real exponents, the cdf is the Gaussian cdf at $`\log x` because
+{forward_lean (ns := TauCeti.Probability)}`Real.exp ⁻¹' Set.Iic x = Set.Iic (Real.log x)` for
+$`0 < x`, and the boundary law is
+{name (full := MeasureTheory.Measure.map_dirac)}`Measure.map_dirac`.
 
-The density is the one genuine change of variables. Since `Real.exp` is injective with derivative
-`exp` and image `Set.Ioi 0`, the one-dimensional change of variables
-`TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul` carries the Gaussian law to Lebesgue measure
-on `Set.Ioi 0` weighted by `logNormalPDF`, and `logNormalPDF` vanishes off `Set.Ioi 0`.
+The density is the one genuine change of variables. Since {name}`Real.exp` is injective with
+derivative $`\exp` and image {lean}`Set.Ioi 0`, the one-dimensional change of variables
+{name}`TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul` carries the Gaussian law to Lebesgue
+measure on {lean}`Set.Ioi 0` weighted by
+{forward (full := TauCeti.Probability.logNormalPDF)}`logNormalPDF`, and
+{forward (full := TauCeti.Probability.logNormalPDF)}`logNormalPDF` vanishes off {lean}`Set.Ioi 0`.
 
-The failure of the exponential moments for `t > 0` is a growth statement:
-`t * exp x - (x - m) ^ 2 / (2 * v)` tends to `atTop`, so the integrand of the moment-generating
-function, pulled back along `exp`, is eventually at least `1` on a half-line of infinite Lebesgue
-measure.
+The failure of the exponential moments for $`t > 0` is a growth statement:
+$`t \cdot \exp x - (x - m)^2 / (2 \cdot v)` tends to {name}`Filter.atTop`, so the integrand of the
+moment-generating function, pulled back along $`\exp`, is eventually at least $`1` on a half-line of
+infinite Lebesgue measure.
 
 ## Reference
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1, 2nd ed.,
   Wiley (1994), ch. 14.
 -/
 
@@ -101,12 +125,12 @@ variable {m x t : ℝ} {v : ℝ≥0}
 
 /-! ### The law -/
 
-/-- The log-normal law with log-mean `m` and log-variance `v`: the law of `exp X` when `X` is
-Gaussian with mean `m` and variance `v`. -/
+/-- The log-normal law with log-mean {lean}`m` and log-variance {lean}`v`: the law of $`\exp X` when
+$`X` is Gaussian with mean {lean}`m` and variance {lean}`v`. -/
 def logNormalMeasure (m : ℝ) (v : ℝ≥0) : Measure ℝ :=
   (gaussianReal m v).map Real.exp
 
-/-- The log-normal law is the pushforward of a Gaussian law along `Real.exp`. -/
+/-- The log-normal law is the pushforward of a Gaussian law along {name}`Real.exp`. -/
 theorem logNormalMeasure_map_exp (m : ℝ) (v : ℝ≥0) :
     logNormalMeasure m v = (gaussianReal m v).map Real.exp := by
   rw [logNormalMeasure]
@@ -116,7 +140,7 @@ instance isProbabilityMeasure_logNormalMeasure (m : ℝ) (v : ℝ≥0) :
   rw [logNormalMeasure_map_exp]
   infer_instance
 
-/-- At the singular boundary `v = 0` the log-normal law is the Dirac mass at `exp m`. -/
+/-- At the singular boundary $`v = 0` the log-normal law is the Dirac mass at {lean}`exp m`. -/
 @[simp]
 theorem logNormalMeasure_zero_var (m : ℝ) : logNormalMeasure m 0 = Measure.dirac (Real.exp m) := by
   rw [logNormalMeasure_map_exp, gaussianReal_zero_var, Measure.map_dirac' measurable_exp]
@@ -137,16 +161,17 @@ theorem ae_pos_logNormalMeasure (m : ℝ) (v : ℝ≥0) : ∀ᵐ x ∂logNormalM
 
 /-! ### The density -/
 
-/-- The density of the log-normal law with log-mean `m` and log-variance `v`, as a real-valued
-function. It vanishes on the nonpositive half-line, which carries no mass. -/
+/-- The density of the log-normal law with log-mean {lean}`m` and log-variance {lean}`v`, as a
+real-valued function. It vanishes on the nonpositive half-line, which carries no mass. -/
 def logNormalPDFReal (m : ℝ) (v : ℝ≥0) (x : ℝ) : ℝ :=
   if x ≤ 0 then 0 else (x * √(2 * π * v))⁻¹ * Real.exp (-(Real.log x - m) ^ 2 / (2 * v))
 
-/-- The density of the log-normal law, as a function valued in `ℝ≥0∞`. -/
+/-- The density of the log-normal law, as a function valued in $`\mathbb{R}\ge0\infty`. -/
 def logNormalPDF (m : ℝ) (v : ℝ≥0) (x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (logNormalPDFReal m v x)
 
-/-- The extended-real log-normal density is obtained from its real density by `ENNReal.ofReal`. -/
+/-- The extended-real log-normal density is obtained from its real density by
+{name}`ENNReal.ofReal`. -/
 theorem logNormalPDF_eq_ofReal (m : ℝ) (v : ℝ≥0) (x : ℝ) :
     logNormalPDF m v x = ENNReal.ofReal (logNormalPDFReal m v x) :=
   (rfl)
@@ -163,21 +188,22 @@ theorem logNormalPDFReal_of_pos (hx : 0 < x) (m : ℝ) (v : ℝ≥0) :
     logNormalPDFReal m v x = (x * √(2 * π * v))⁻¹ * Real.exp (-(Real.log x - m) ^ 2 / (2 * v)) := by
   rw [logNormalPDFReal, ite_eq_right (not_le.mpr hx)]
 
-/-- The `ℝ≥0∞`-valued log-normal density vanishes off the positive half-line. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued log-normal density vanishes off the positive half-line. -/
 @[simp]
 theorem logNormalPDF_of_nonpos (hx : x ≤ 0) (m : ℝ) (v : ℝ≥0) :
     logNormalPDF m v x = 0 := by
   rw [logNormalPDF, logNormalPDFReal_of_nonpos hx, ENNReal.ofReal_zero]
 
-/-- On the positive half-line the `ℝ≥0∞`-valued log-normal density is the stated formula. -/
+/-- On the positive half-line the $`\mathbb{R}\ge0\infty`-valued log-normal density is the stated
+formula. -/
 @[simp]
 theorem logNormalPDF_of_pos (hx : 0 < x) (m : ℝ) (v : ℝ≥0) :
     logNormalPDF m v x =
       ENNReal.ofReal ((x * √(2 * π * v))⁻¹ * Real.exp (-(Real.log x - m) ^ 2 / (2 * v))) := by
   rw [logNormalPDF, logNormalPDFReal_of_pos hx]
 
-/-- The log-normal density is the Gaussian density at `log x`, scaled by `x⁻¹`: this is the
-Jacobian factor of the exponential change of variables. -/
+/-- The log-normal density is the Gaussian density at {lean}`log x`, scaled by $`x^{-1}`: this is
+the Jacobian factor of the exponential change of variables. -/
 theorem logNormalPDFReal_eq_gaussianPDFReal (hx : 0 < x) (m : ℝ) (v : ℝ≥0) :
     logNormalPDFReal m v x = x⁻¹ * gaussianPDFReal m v (Real.log x) := by
   rw [logNormalPDFReal_of_pos hx]
@@ -197,8 +223,8 @@ theorem logNormalPDFReal_pos (m : ℝ) (hv : v ≠ 0) (hx : 0 < x) :
   rw [logNormalPDFReal_eq_gaussianPDFReal hx]
   exact mul_pos (inv_pos.mpr hx) (gaussianPDFReal_pos m v (Real.log x) hv)
 
-/-- The `ℝ≥0∞`-valued log-normal density is positive on the positive half-line when the log-variance
-is nonzero. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued log-normal density is positive on the positive half-line when
+the log-variance is nonzero. -/
 theorem logNormalPDF_pos (m : ℝ) (hv : v ≠ 0) (hx : 0 < x) : 0 < logNormalPDF m v x := by
   rw [logNormalPDF, ENNReal.ofReal_pos]
   exact logNormalPDFReal_pos m hv hx
@@ -247,7 +273,7 @@ theorem indicator_Ioi_logNormalPDF (m : ℝ) (v : ℝ≥0) :
   · rw [ite_eq_left hx]
 
 /-- The Jacobian identity behind the change of variables: the exponential of the Gaussian density
-is the log-normal density weighted by the derivative of `exp`. -/
+is the log-normal density weighted by the derivative of {name}`exp`. -/
 private lemma ofReal_abs_exp_mul_logNormalPDF (m : ℝ) (v : ℝ≥0) (x : ℝ) :
     ENNReal.ofReal |Real.exp x| * logNormalPDF m v (Real.exp x) = gaussianPDF m v x := by
   rw [abs_of_pos (Real.exp_pos x), logNormalPDF, gaussianPDF,
@@ -255,8 +281,8 @@ private lemma ofReal_abs_exp_mul_logNormalPDF (m : ℝ) (v : ℝ≥0) (x : ℝ) 
     logNormalPDFReal_eq_gaussianPDFReal (Real.exp_pos x), Real.log_exp, ← mul_assoc,
     mul_inv_cancel₀ (Real.exp_ne_zero x), one_mul]
 
-/-- **The density of the log-normal law.** For nonzero log-variance the law is
-`volume.withDensity logNormalPDF`. -/
+/-- *The density of the log-normal law.* For nonzero log-variance the law is
+{lean}`volume.withDensity (logNormalPDF m v)`. -/
 theorem logNormalMeasure_eq_withDensity (m : ℝ) (hv : v ≠ 0) :
     logNormalMeasure m v = volume.withDensity (logNormalPDF m v) := by
   have hmap := MeasureTheory.map_withDensity_abs_deriv_mul (f := logNormalPDF m v)
@@ -275,14 +301,14 @@ theorem hasPDF_of_hasLaw_logNormalMeasure (hv : v ≠ 0) (hX : HasLaw X (logNorm
   HasLaw.hasPDF (by rwa [logNormalMeasure_eq_withDensity m hv] at hX)
     (measurable_logNormalPDF m v).aemeasurable
 
-/-- The density of a log-normal law is `logNormalPDF`. -/
+/-- The density of a log-normal law is {name}`logNormalPDF`. -/
 theorem pdf_eq_logNormalPDF_of_hasLaw_logNormalMeasure (hv : v ≠ 0)
     (hX : HasLaw X (logNormalMeasure m v) P) : pdf X P volume =ᵐ[volume] logNormalPDF m v :=
   HasLaw.pdf_eq (by rwa [logNormalMeasure_eq_withDensity m hv] at hX)
     (measurable_logNormalPDF m v).aemeasurable
 
 /-- The Radon–Nikodym derivative of a log-normal law against Lebesgue measure is
-`logNormalPDF`. -/
+{name}`logNormalPDF`. -/
 theorem rnDeriv_logNormalMeasure (m : ℝ) (hv : v ≠ 0) :
     (logNormalMeasure m v).rnDeriv volume =ᵐ[volume] logNormalPDF m v := by
   rw [logNormalMeasure_eq_withDensity m hv]
@@ -290,7 +316,7 @@ theorem rnDeriv_logNormalMeasure (m : ℝ) (hv : v ≠ 0) :
 
 /-! ### Topological support -/
 
-/-- **The topological support of a nondegenerate log-normal law** is the closed nonnegative
+/-- *The topological support of a nondegenerate log-normal law* is the closed nonnegative
 half-line. Although the law is almost surely strictly positive, every neighborhood of zero has
 positive mass. -/
 @[simp]
@@ -307,7 +333,7 @@ theorem support_logNormalMeasure_zero_var (m : ℝ) :
 
 /-! ### The cumulative distribution function -/
 
-/-- **The cumulative distribution function of the log-normal law** with nonzero log-variance. -/
+/-- *The cumulative distribution function of the log-normal law* with nonzero log-variance. -/
 theorem cdf_logNormalMeasure_eq (m : ℝ) (hv : v ≠ 0) (x : ℝ) :
     cdf (logNormalMeasure m v) x =
       if x ≤ 0 then 0 else (1 + Real.erf ((Real.log x - m) / √(2 * (v : ℝ)))) / 2 := by
@@ -330,7 +356,7 @@ theorem cdf_logNormalMeasure_lt_one (m : ℝ) (hv : v ≠ 0) (x : ℝ) :
   · norm_num
   · linarith [Real.erf_lt_one ((Real.log x - m) / √(2 * (v : ℝ)))]
 
-/-- At the singular boundary `v = 0` the cdf of the log-normal law is a step function. -/
+/-- At the singular boundary $`v = 0` the cdf of the log-normal law is a step function. -/
 theorem cdf_logNormalMeasure_zero_var (m x : ℝ) :
     cdf (logNormalMeasure m 0) x = if Real.exp m ≤ x then 1 else 0 := by
   rw [logNormalMeasure_zero_var, cdf_dirac]
@@ -345,9 +371,9 @@ theorem integrable_rpow_logNormalMeasure (m : ℝ) (v : ℝ≥0) (q : ℝ) :
   simpa only [Function.comp_def, ← Real.exp_mul, mul_comm] using
     integrable_exp_mul_gaussianReal (μ := m) (v := v) q
 
-/-- **The real-power moments of the log-normal law.** They are the Gaussian moment-generating
+/-- *The real-power moments of the log-normal law.* They are the Gaussian moment-generating
 function evaluated at the exponent, and the formula includes negative powers and the boundary
-`v = 0`. -/
+$`v = 0`. -/
 theorem integral_rpow_logNormalMeasure (m : ℝ) (v : ℝ≥0) (q : ℝ) :
     ∫ x, x ^ q ∂logNormalMeasure m v = Real.exp (q * m + q ^ 2 * (v : ℝ) / 2) := by
   rw [logNormalMeasure_map_exp, integral_map measurable_exp.aemeasurable (by fun_prop)]
@@ -371,12 +397,12 @@ theorem integral_pow_logNormalMeasure (m : ℝ) (v : ℝ≥0) (n : ℕ) :
     ∫ x, x ^ n ∂logNormalMeasure m v = Real.exp ((n : ℝ) * m + (n : ℝ) ^ 2 * (v : ℝ) / 2) := by
   simpa only [Real.rpow_natCast] using integral_rpow_logNormalMeasure m v (n : ℝ)
 
-/-- The mean of the log-normal law is `exp (m + v / 2)`. -/
+/-- The mean of the log-normal law is {lean}`exp (m + v / 2)`. -/
 theorem integral_id_logNormalMeasure (m : ℝ) (v : ℝ≥0) :
     ∫ x, x ∂logNormalMeasure m v = Real.exp (m + (v : ℝ) / 2) := by
   simpa using integral_pow_logNormalMeasure m v 1
 
-/-- The second raw moment of the log-normal law is `exp (2 * m + 2 * v)`. -/
+/-- The second raw moment of the log-normal law is {lean}`exp (2 * m + 2 * v)`. -/
 theorem integral_sq_logNormalMeasure (m : ℝ) (v : ℝ≥0) :
     ∫ x, x ^ 2 ∂logNormalMeasure m v = Real.exp (2 * m + 2 * (v : ℝ)) := by
   rw [integral_pow_logNormalMeasure m v 2]
@@ -384,8 +410,8 @@ theorem integral_sq_logNormalMeasure (m : ℝ) (v : ℝ≥0) :
   push_cast
   ring
 
-/-- The variance of the log-normal law is `(exp v - 1) * exp (2 * m + v)`; at the boundary `v = 0`
-this is `0`, as it must be for a Dirac mass. -/
+/-- The variance of the log-normal law is {lean}`(exp v - 1) * exp (2 * m + v)`; at the boundary
+$`v = 0` this is $`0`, as it must be for a Dirac mass. -/
 theorem variance_id_logNormalMeasure (m : ℝ) (v : ℝ≥0) :
     Var[id; logNormalMeasure m v] = (Real.exp (v : ℝ) - 1) * Real.exp (2 * m + (v : ℝ)) := by
   have hLp : MemLp id 2 (logNormalMeasure m v) :=
@@ -405,27 +431,29 @@ theorem variance_id_logNormalMeasure (m : ℝ) (v : ℝ≥0) :
     Real.exp_add]
   ring
 
-/-- The mean at the singular boundary `v = 0` is `exp m`, the point carrying the Dirac mass. -/
+/-- The mean at the singular boundary $`v = 0` is {lean}`exp m`, the point carrying the Dirac mass.
+-/
 theorem integral_id_logNormalMeasure_zero_var (m : ℝ) :
     ∫ x, x ∂logNormalMeasure m 0 = Real.exp m := by
   rw [logNormalMeasure_zero_var, integral_dirac]
 
-/-- The variance at the singular boundary `v = 0` is `0`. -/
+/-- The variance at the singular boundary $`v = 0` is $`0`. -/
 theorem variance_id_logNormalMeasure_zero_var (m : ℝ) :
     Var[id; logNormalMeasure m 0] = 0 := by
   rw [logNormalMeasure_zero_var, variance_dirac]
 
 /-! ### Exponential moments -/
 
-/-- For nonpositive `t` the moment-generating integrand of a log-normal law is bounded by `1` on
-the support, hence integrable. -/
+/-- For nonpositive {lean}`t` the moment-generating integrand of a log-normal law is bounded by $`1`
+on the support, hence integrable. -/
 theorem integrable_exp_mul_logNormalMeasure (m : ℝ) (v : ℝ≥0) (ht : t ≤ 0) :
     Integrable (fun x => Real.exp (t * x)) (logNormalMeasure m v) :=
   integrable_exp_mul_of_ge t 0 ht measurable_id.aemeasurable
     ((ae_pos_logNormalMeasure m v).mono fun _ hx ↦ hx.le)
 
 /-- The growth statement behind the failure of the positive exponential moments: against the
-Gaussian exponent `-(x - m) ^ 2 / (2 * v)`, the term `t * exp x` wins for every `t > 0`. -/
+Gaussian exponent $`-(x - m)^2 / (2 \cdot v)`, the term $`t \cdot \exp x` wins for every $`t > 0`.
+-/
 private lemma tendsto_mul_exp_sub_sq_atTop (m : ℝ) {w t : ℝ} (hw : 0 < w) (ht : 0 < t) :
     Tendsto (fun x => t * Real.exp x - (x - m) ^ 2 / (2 * w)) atTop atTop := by
   have h0 : Tendsto (fun x : ℝ => (x - m) ^ 2 * Real.exp (-(x - m))) atTop (𝓝 0) := by
@@ -448,7 +476,7 @@ private lemma tendsto_mul_exp_sub_sq_atTop (m : ℝ) {w t : ℝ} (hw : 0 < w) (h
   have hx : Real.exp x ≠ 0 := Real.exp_ne_zero x
   field_simp
 
-/-- **The positive exponential moments of a log-normal law do not exist.** -/
+/-- *The positive exponential moments of a log-normal law do not exist.* -/
 theorem not_integrable_exp_mul_logNormalMeasure (m : ℝ) (hv : v ≠ 0) (ht : 0 < t) :
     ¬ Integrable (fun x => Real.exp (t * x)) (logNormalMeasure m v) := by
   have hw : (0 : ℝ) < v := NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hv)
@@ -481,8 +509,8 @@ theorem not_integrable_exp_mul_logNormalMeasure (m : ℝ) (hv : v ≠ 0) (ht : 0
             * ((√(2 * π * (v : ℝ)))⁻¹ * Real.exp (-(x - m) ^ 2 / (2 * (v : ℝ)))) := by ring
   exact MeasureTheory.not_integrable_of_eventually_le_atTop one_pos hev
 
-/-- **The exponential-integrability domain of a log-normal law with nonzero log-variance is the
-nonpositive half-line.** -/
+/-- *The exponential-integrability domain of a log-normal law with nonzero log-variance is the
+nonpositive half-line.* -/
 theorem integrableExpSet_id_logNormalMeasure (m : ℝ) (hv : v ≠ 0) :
     integrableExpSet id (logNormalMeasure m v) = Iic 0 := by
   ext u
@@ -492,25 +520,25 @@ theorem integrableExpSet_id_logNormalMeasure (m : ℝ) (hv : v ≠ 0) :
 
 /-! ### Boundary transforms -/
 
-/-- Every exponential moment exists at the singular boundary `v = 0`. -/
+/-- Every exponential moment exists at the singular boundary $`v = 0`. -/
 theorem integrableExpSet_id_logNormalMeasure_zero_var (m : ℝ) :
     integrableExpSet id (logNormalMeasure m 0) = univ := by
   rw [logNormalMeasure_zero_var]
   exact integrableExpSet_dirac _ _
 
-/-- The moment-generating function at the singular boundary `v = 0`. -/
+/-- The moment-generating function at the singular boundary $`v = 0`. -/
 theorem mgf_id_logNormalMeasure_zero_var (m t : ℝ) :
     mgf id (logNormalMeasure m 0) t = Real.exp (t * Real.exp m) := by
   rw [logNormalMeasure_zero_var, mgf_dirac']
   rfl
 
-/-- The cumulant-generating function at the singular boundary `v = 0`. -/
+/-- The cumulant-generating function at the singular boundary $`v = 0`. -/
 theorem cgf_id_logNormalMeasure_zero_var (m t : ℝ) :
     cgf id (logNormalMeasure m 0) t = t * Real.exp m := by
   rw [logNormalMeasure_zero_var, cgf_dirac']
   rfl
 
-/-- The characteristic function at the singular boundary `v = 0`. -/
+/-- The characteristic function at the singular boundary $`v = 0`. -/
 theorem charFun_logNormalMeasure_zero_var (m t : ℝ) :
     charFun (logNormalMeasure m 0) t = Complex.exp (Complex.I * (t : ℂ) * Real.exp m) := by
   rw [logNormalMeasure_zero_var, charFun_dirac]

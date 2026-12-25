@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.Complexification.Operator
 public import TauCeti.MeasureTheory.Function.Lp.Star
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real restrictions of operators on Gaussian complexifications
 
 This module lifts the pointwise conjugation API from
-`TauCeti.Probability.Distributions.Gaussian.Complexification.Space` to Gaussian-valued `Lp`.
-`ContinuousLinearMap.norm_eq_of_ofRealLI_compLpₗᵢ_comm` identifies the norm of an operator
+{module}`TauCeti.Probability.Distributions.Gaussian.Complexification.Space` to Gaussian-valued
+{name (full := MeasureTheory.Lp)}`Lp`.
+{forward}`ContinuousLinearMap.norm_eq_of_ofRealLI_compLpₗᵢ_comm` identifies the norm of an operator
 preserving the real copies with that of its real restriction, and
-`ContinuousLinearMap.existsUnique_real_restriction_of_map_star` constructs the unique real
-restriction of an operator commuting with conjugation. This lets estimates for real operators
-and their complex realizations be used with identical constants.
+{forward}`ContinuousLinearMap.existsUnique_real_restriction_of_map_star` constructs the unique real
+restriction of an operator commuting with conjugation. This lets estimates for real operators and
+their complex realizations be used with identical constants.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Sections 2.1 and 5.2–5.3.
 -/
 

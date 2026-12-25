@@ -8,48 +8,54 @@ module
 public import TauCeti.Probability.Distributions.Beta.Basic
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wilks' lambda law
 
-Wilks' law `Λ(p, ν, q)` is the law of a product `B₀ B₁ ⋯ B_{p-1}` of `p` independent beta
-variables, the `i`-th (counted from `0`) of shapes `(ν - i) / 2` and `q / 2`. The three
-parameters are the dimension `p`, the error degrees of freedom `ν` and the hypothesis degrees of
-freedom `q`. It is the null law of Wilks' likelihood-ratio statistic `det E / det (E + H)` in the
-Gaussian multivariate linear model, for independent Wishart matrices `E` and `H` of degrees `ν`
-and `q` and a common positive definite scale.
+Wilks' law $`\Lambda(p, \nu, q)` is the law of a product $`B_0 B_1 \cdots B_{p-1}` of $`p`
+independent beta variables, the $`i`-th (counted from $`0`) of shapes $`(\nu - i) / 2` and $`q / 2`.
+The three parameters are the dimension $`p`, the error degrees of freedom $`\nu` and the hypothesis
+degrees of freedom $`q`. It is the null law of Wilks' likelihood-ratio statistic
+$`\det E / \det (E + H)` in the Gaussian multivariate linear model, for independent Wishart matrices
+$`E` and $`H` of degrees $`\nu` and $`q` and a common positive definite scale.
 
-The law is defined for all natural parameters, through Mathlib's totalized `betaMeasure`.
-For `p = 0` it is the Dirac mass at `1`; otherwise it is a probability measure exactly when
-`p ≤ ν` and `1 ≤ q`, and the zero measure else, because the factor of index `i = ν` (when
-`ν < p`) or every factor (when `q = 0`) has a zero shape.
+The law is defined for all natural parameters, through Mathlib's totalized
+{name}`ProbabilityTheory.betaMeasure`. For $`p = 0` it is the Dirac mass at $`1`; otherwise it is a
+probability measure exactly when $`p \le \nu` and $`1 \le q`, and the zero measure else, because the
+factor of index $`i = \nu` (when $`\nu < p`) or every factor (when $`q = 0`) has a zero shape.
 
-This file computes the Mellin transform of the law: for `1 ≤ q` and `s > -(ν - p + 1) / 2`,
-`E[Λ ^ s] = ∏ᵢ Γ(aᵢ + s) Γ(aᵢ + q / 2) / (Γ(aᵢ) Γ(aᵢ + q / 2 + s))` with `aᵢ = (ν - i) / 2`.
-Since `E[Λ ^ s] = E[exp (s log Λ)]`, this is the moment generating function of `log Λ`, finite on
-a neighbourhood of `0`; it is the tool for identifying Wilks' laws with one another and with
-beta laws.
+This file computes the Mellin transform of the law: for $`1 \le q` and $`s > -(\nu - p + 1) / 2`,
+$`\mathbb{E}[\Lambda^s] = \prod_i \Gamma(a_i + s) \Gamma(a_i + q / 2) / (\Gamma(a_i) \Gamma(a_i + q / 2 + s))`
+with $`a_i = (\nu - i) / 2`. Since $`E[\Lambda^s] = E[\exp(s \log \Lambda)]`, this is the moment
+generating function of $`\log \Lambda`, finite on a neighbourhood of $`0`; it is the tool for
+identifying Wilks' laws with one another and with beta laws.
 
 ## Main definitions
 
-* `TauCeti.Probability.wilksMeasure p ν q` — Wilks' law `Λ(p, ν, q)`.
+* {forward_lean}`TauCeti.Probability.wilksMeasure p ν q` — Wilks' law $`\Lambda(p, \nu, q)`.
 
 ## Main results
 
-* `TauCeti.Probability.wilksMeasure_zero_left` and `TauCeti.Probability.wilksMeasure_one_left` —
-  in dimension `0` the Dirac mass at `1`, in dimension `1` the law `Beta(ν / 2, q / 2)`;
-* `TauCeti.Probability.wilksMeasure_of_lt` and `TauCeti.Probability.wilksMeasure_zero_right` —
-  the degenerate parameters `ν < p`, and `q = 0` in positive dimension, give the zero measure;
-* `TauCeti.Probability.isProbabilityMeasure_wilksMeasure_iff` — the exact parameter range of a
-  probability law;
-* `TauCeti.Probability.ae_mem_Ioc_wilksMeasure` and `TauCeti.Probability.ae_mem_Ioo_wilksMeasure`
-  — the law is carried by `(0, 1]`, and by `(0, 1)` in positive dimension;
-* `TauCeti.Probability.integrable_rpow_wilksMeasure` and
-  `TauCeti.Probability.integral_rpow_wilksMeasure` — the Mellin transform.
+* {forward}`TauCeti.Probability.wilksMeasure_zero_left` and
+  {forward}`TauCeti.Probability.wilksMeasure_one_left` — in dimension $`0` the Dirac mass at $`1`,
+  in dimension $`1` the law $`\operatorname{Beta}(\nu / 2, q / 2)`;
+* {forward}`TauCeti.Probability.wilksMeasure_of_lt` and
+  {forward}`TauCeti.Probability.wilksMeasure_zero_right` — the degenerate parameters $`\nu < p`, and
+  $`q = 0` in positive dimension, give the zero measure;
+* {forward}`TauCeti.Probability.isProbabilityMeasure_wilksMeasure_iff` — the exact parameter range
+  of a probability law;
+* {forward}`TauCeti.Probability.ae_mem_Ioc_wilksMeasure` and
+  {forward}`TauCeti.Probability.ae_mem_Ioo_wilksMeasure` — the law is carried by $`(0, 1]`, and by
+  $`(0, 1)` in positive dimension;
+* {forward}`TauCeti.Probability.integrable_rpow_wilksMeasure` and
+  {forward}`TauCeti.Probability.integral_rpow_wilksMeasure` — the Mellin transform.
 
 ## References
 
-* J. I. Marden, *Multivariate Statistics: Old School*, 2015, Section 7.2.4.
+* J. I. Marden, _Multivariate Statistics: Old School_, 2015, Section 7.2.4.
 * V. Witkovský, *Exact distribution of selected multivariate test criteria by numerical inversion
   of their characteristic functions*, arXiv:1801.02248, Section 3.
 -/
@@ -62,14 +68,15 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti.Probability
 
-/-- Wilks' law `Λ(p, ν, q)`: the law of the product of `p` independent beta variables, the
-`i`-th (counted from `0`) with shapes `(ν - i) / 2` and `q / 2`. The parameters are the
-dimension `p`, the error degrees of freedom `ν` and the hypothesis degrees of freedom `q`. -/
+/-- Wilks' law $`\Lambda(p, \nu, q)`: the law of the product of {lean}`p` independent beta
+variables, the $`i`-th (counted from $`0`) with shapes $`(\nu - i) / 2` and $`q / 2`. The parameters
+are the dimension {lean}`p`, the error degrees of freedom {lean}`ν` and the hypothesis degrees of
+freedom {lean}`q`. -/
 def wilksMeasure (p ν q : ℕ) : Measure ℝ :=
   (Measure.pi fun i : Fin p ↦ betaMeasure (((ν : ℝ) - (i : ℕ)) / 2) ((q : ℝ) / 2)).map
     fun x ↦ ∏ i, x i
 
-/-- Unfolding `wilksMeasure`: the image of the product of the beta factors under the product
+/-- Unfolding {name}`wilksMeasure`: the image of the product of the beta factors under the product
 map. -/
 theorem wilksMeasure_def (p ν q : ℕ) :
     wilksMeasure p ν q =
@@ -79,29 +86,29 @@ theorem wilksMeasure_def (p ν q : ℕ) :
 
 variable {p ν q : ℕ}
 
-/-- Every first shape `(ν - i) / 2`, `i < p`, is at least `(ν - p + 1) / 2`. -/
+/-- Every first shape $`(\nu - i) / 2`, $`i < p`, is at least $`(\nu - p + 1) / 2`. -/
 private theorem wilks_shape_ge (i : Fin p) :
     ((ν : ℝ) - p + 1) / 2 ≤ ((ν : ℝ) - (i : ℕ)) / 2 := by
   have hi : ((i : ℕ) : ℝ) + 1 ≤ p := by exact_mod_cast i.isLt
   linarith
 
-/-- For `p ≤ ν` the smallest first shape `(ν - p + 1) / 2` is positive. -/
+/-- For $`p \le \nu` the smallest first shape $`(\nu - p + 1) / 2` is positive. -/
 private theorem wilks_threshold_pos (hp : p ≤ ν) : 0 < ((ν : ℝ) - p + 1) / 2 := by
   have : (p : ℝ) ≤ ν := by exact_mod_cast hp
   linarith
 
-/-- For `1 ≤ q` the second shape `q / 2` is positive. -/
+/-- For $`1 \le q` the second shape $`q / 2` is positive. -/
 private theorem wilks_half_pos (hq : 1 ≤ q) : (0 : ℝ) < (q : ℝ) / 2 := by
   have : (1 : ℝ) ≤ q := by exact_mod_cast hq
   linarith
 
-/-- In dimension zero Wilks' law is the Dirac mass at `1`. -/
+/-- In dimension zero Wilks' law is the Dirac mass at $`1`. -/
 @[simp]
 theorem wilksMeasure_zero_left (ν q : ℕ) : wilksMeasure 0 ν q = Measure.dirac 1 := by
   rw [wilksMeasure_def, Measure.pi_of_empty, Measure.map_dirac' (by fun_prop)]
   simp
 
-/-- In dimension one Wilks' law is the beta law `Beta(ν / 2, q / 2)`. -/
+/-- In dimension one Wilks' law is the beta law $`\operatorname{Beta}(\nu / 2, q / 2)`. -/
 @[simp]
 theorem wilksMeasure_one_left (ν q : ℕ) :
     wilksMeasure 1 ν q = betaMeasure ((ν : ℝ) / 2) ((q : ℝ) / 2) := by
@@ -114,7 +121,7 @@ theorem wilksMeasure_one_left (ν q : ℕ) :
   simp [MeasurableEquiv.piUnique]
 
 /-- If the dimension exceeds the error degrees of freedom, Wilks' law is the zero measure: the
-factor of index `ν` has first shape `0`. -/
+factor of index {lean}`ν` has first shape $`0`. -/
 @[simp]
 theorem wilksMeasure_of_lt (h : ν < p) : wilksMeasure p ν q = 0 := by
   rw [wilksMeasure_def]
@@ -123,7 +130,7 @@ theorem wilksMeasure_of_lt (h : ν < p) : wilksMeasure p ν q = 0 := by
   exact Finset.prod_eq_zero (i := ⟨ν, h⟩) (Finset.mem_univ _) (by simp)
 
 /-- With no hypothesis degrees of freedom and positive dimension, Wilks' law is the zero
-measure: every factor has second shape `0`. -/
+measure: every factor has second shape $`0`. -/
 @[simp]
 theorem wilksMeasure_zero_right (hp : 0 < p) : wilksMeasure p ν 0 = 0 := by
   rw [wilksMeasure_def]
@@ -131,7 +138,7 @@ theorem wilksMeasure_zero_right (hp : 0 < p) : wilksMeasure p ν 0 = 0 := by
   rw [← Measure.measure_univ_eq_zero, Measure.pi_univ]
   exact Finset.prod_eq_zero (i := ⟨0, hp⟩) (Finset.mem_univ _) (by simp)
 
-/-- For `p ≤ ν` and `1 ≤ q` Wilks' law is a probability measure. -/
+/-- For $`p \le \nu` and $`1 \le q` Wilks' law is a probability measure. -/
 theorem isProbabilityMeasure_wilksMeasure (hp : p ≤ ν) (hq : 1 ≤ q) :
     IsProbabilityMeasure (wilksMeasure p ν q) := by
   have hq' := wilks_half_pos hq
@@ -141,9 +148,9 @@ theorem isProbabilityMeasure_wilksMeasure (hp : p ≤ ν) (hq : 1 ≤ q) :
   rw [wilksMeasure_def]
   infer_instance
 
-/-- Wilks' law is a probability measure exactly in dimension zero, or when `p ≤ ν` and
-`1 ≤ q`. Outside this range it is the zero measure (`wilksMeasure_of_lt`,
-`wilksMeasure_zero_right`). -/
+/-- Wilks' law is a probability measure exactly in dimension zero, or when $`p \le \nu` and
+$`1 \le q`. Outside this range it is the zero measure ({name}`wilksMeasure_of_lt`,
+{name}`wilksMeasure_zero_right`). -/
 @[simp]
 theorem isProbabilityMeasure_wilksMeasure_iff :
     IsProbabilityMeasure (wilksMeasure p ν q) ↔ p = 0 ∨ p ≤ ν ∧ 1 ≤ q := by
@@ -159,7 +166,7 @@ theorem isProbabilityMeasure_wilksMeasure_iff :
       infer_instance
     · exact isProbabilityMeasure_wilksMeasure hp hq
 
-/-- Almost every point of the product of the beta factors of `Λ(p, ν, q)` has all its
+/-- Almost every point of the product of the beta factors of $`\Lambda(p, \nu, q)` has all its
 coordinates in the open unit interval. -/
 private theorem ae_forall_mem_Ioo_pi_wilks (p ν q : ℕ) :
     ∀ᵐ x ∂(Measure.pi fun i : Fin p ↦ betaMeasure (((ν : ℝ) - (i : ℕ)) / 2) ((q : ℝ) / 2)),
@@ -167,7 +174,7 @@ private theorem ae_forall_mem_Ioo_pi_wilks (p ν q : ℕ) :
   Filter.eventually_all.2 fun i ↦
     (Measure.tendsto_eval_ae_ae (i := i)).eventually (ae_mem_Ioo_betaMeasure _ _)
 
-/-- Wilks' law is carried by the half-open interval `(0, 1]`. -/
+/-- Wilks' law is carried by the half-open interval $`(0, 1]`. -/
 theorem ae_mem_Ioc_wilksMeasure (p ν q : ℕ) : ∀ᵐ x ∂wilksMeasure p ν q, x ∈ Ioc (0 : ℝ) 1 := by
   rw [wilksMeasure_def, ae_map_iff (p := fun y ↦ y ∈ Ioc (0 : ℝ) 1) (by fun_prop)
     measurableSet_Ioc]
@@ -196,8 +203,8 @@ private theorem rpow_prod_ae_eq_prod_rpow (p ν q : ℕ) (s : ℝ) :
   filter_upwards [ae_forall_mem_Ioo_pi_wilks p ν q] with x hx
   exact (Real.finsetProd_rpow _ _ (fun i _ ↦ (hx i).1.le) s).symm
 
-/-- The real power `Λ ^ s` of Wilks' variable is integrable for `s > -(ν - p + 1) / 2`. When
-`ν < p` the law is zero and the statement is trivial. -/
+/-- The real power $`\Lambda^s` of Wilks' variable is integrable for $`s > -(\nu - p + 1) / 2`. When
+$`\nu < p` the law is zero and the statement is trivial. -/
 theorem integrable_rpow_wilksMeasure {s : ℝ} (hs : -(((ν : ℝ) - p + 1) / 2) < s) :
     Integrable (fun x : ℝ ↦ x ^ s) (wilksMeasure p ν q) := by
   rcases lt_or_ge ν p with hνp | hpν
@@ -214,10 +221,10 @@ theorem integrable_rpow_wilksMeasure {s : ℝ} (hs : -(((ν : ℝ) - p + 1) / 2)
   exact (integrable_rpow_betaMeasure_iff ((wilks_threshold_pos hpν).trans_le ha) hq').2
     (by linarith)
 
-/-- The Mellin transform of Wilks' law. For `1 ≤ q` and `s > -(ν - p + 1) / 2`,
-`E[Λ ^ s] = ∏ᵢ Γ(aᵢ + s) Γ(aᵢ + q / 2) / (Γ(aᵢ) Γ(aᵢ + q / 2 + s))` with `aᵢ = (ν - i) / 2`.
-For `ν < p` both sides are `0`: the law is the zero measure, and the factor with `aᵢ = 0`
-vanishes because `Γ 0 = 0`. -/
+/-- The Mellin transform of Wilks' law. For $`1 \le q` and $`s > -(\nu - p + 1) / 2`,
+$`\mathbb{E}[\Lambda^s] = \prod_i \Gamma(a_i + s) \Gamma(a_i + q / 2) / (\Gamma(a_i) \Gamma(a_i + q / 2 + s))`
+with $`a_i = (\nu - i) / 2`. For $`\nu < p` both sides are $`0`: the law is the zero measure, and
+the factor with $`a_i = 0` vanishes because $`\Gamma 0 = 0`. -/
 theorem integral_rpow_wilksMeasure (hq : 1 ≤ q) {s : ℝ}
     (hs : -(((ν : ℝ) - p + 1) / 2) < s) :
     ∫ x, x ^ s ∂wilksMeasure p ν q =

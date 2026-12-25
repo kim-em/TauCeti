@@ -11,23 +11,25 @@ public import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Generalized Pareto densities
 
-The generalized Pareto law of scale `s > 0` and nonzero shape `ξ` has density
-`(1 + ξ * x / s) ^ (-ξ⁻¹ - 1) / s` where `x > 0` and `1 + ξ * x / s > 0`.
-At zero shape its density is `exp (-x / s) / s` on the positive half-line.
+The generalized Pareto law of scale $`s > 0` and nonzero shape $`\xi` has density
+$`(1 + \xi \cdot x / s)^{-\xi^{-1} - 1} / s` where $`x > 0` and $`1 + \xi \cdot x / s > 0`.
+At zero shape its density is $`\exp (-x / s) / s` on the positive half-line.
 The densities are chosen to vanish at support endpoints and at nonpositive scales.
 
 This file derives the density from the exponential pushforward defining the law, using
-`TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul`. It supplies normalization, joint
+{name}`TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul`. It supplies normalization, joint
 measurability, the exact positivity region, the Radon–Nikodym derivative, and the density of
 any random variable with this law. These interfaces allow integration against the law to be
 reduced to its explicit density, including the bounded-support negative-shape case.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 4.
 -/
 
@@ -53,7 +55,7 @@ def generalizedParetoPDFReal (s ξ x : ℝ) : ℝ :=
 def generalizedParetoPDF (s ξ x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (generalizedParetoPDFReal s ξ x)
 
-/-- The extended density is obtained from the real density by `ENNReal.ofReal`. -/
+/-- The extended density is obtained from the real density by {name}`ENNReal.ofReal`. -/
 theorem generalizedParetoPDF_eq_ofReal (s ξ x : ℝ) :
     generalizedParetoPDF s ξ x = ENNReal.ofReal (generalizedParetoPDFReal s ξ x) :=
   (rfl)
@@ -155,7 +157,7 @@ theorem generalizedParetoPDF_pos_iff :
     0 < generalizedParetoPDF s ξ x ↔ 0 < s ∧ 0 < x ∧ 0 < 1 + ξ * x / s := by
   rw [generalizedParetoPDF_eq_ofReal, ENNReal.ofReal_pos, generalizedParetoPDFReal_pos_iff]
 
-/-- Converting the extended density back to `ℝ` recovers the real density. -/
+/-- Converting the extended density back to $`\mathbb{R}` recovers the real density. -/
 @[simp]
 theorem toReal_generalizedParetoPDF (s ξ x : ℝ) :
     (generalizedParetoPDF s ξ x).toReal = generalizedParetoPDFReal s ξ x := by
@@ -355,8 +357,8 @@ theorem support_generalizedParetoPDF (hs : 0 < s) (ξ : ℝ) :
     generalizedParetoPDFReal_pos_iff, and_iff_right hs]
   rfl
 
-/-- A positive-scale generalized Pareto law has support `[0, ∞)` at nonnegative shape and
-`[0, -s / ξ]` at negative shape. -/
+/-- A positive-scale generalized Pareto law has support $`[0, \infty)` at nonnegative shape and
+$`[0, -s / \xi]` at negative shape. -/
 theorem support_generalizedParetoMeasure (hs : 0 < s) (ξ : ℝ) :
     (generalizedParetoMeasure s ξ).support =
       if 0 ≤ ξ then Ici 0 else Icc 0 (-s / ξ) := by

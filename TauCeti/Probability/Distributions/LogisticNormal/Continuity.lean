@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Continuity
 public import TauCeti.Probability.Distributions.LogisticNormal.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of simplex logistic-normal laws
 
@@ -15,13 +17,15 @@ For a fixed reference category, simplex logistic-normal laws depend jointly weak
 on their Gaussian mean and positive semidefinite covariance. This includes singular covariances,
 the zero-covariance point mass at the logistic chart of the mean, and the one-category law.
 
-The statements use `ProbabilityMeasure` and the inherited topology on the positive semidefinite
-cone. They follow from `TauCeti.Probability.continuous_multivariateGaussian` and Mathlib's
-`ProbabilityMeasure.continuous_map`, applied to `logisticNormalChart`.
+The statements use {name (full := MeasureTheory.ProbabilityMeasure)}`ProbabilityMeasure` and the
+inherited topology on the positive semidefinite cone. They follow from
+{name}`TauCeti.Probability.continuous_multivariateGaussian` and Mathlib's
+{name (full := MeasureTheory.ProbabilityMeasure.continuous_map)}`ProbabilityMeasure.continuous_map`,
+applied to {name (full := TauCeti.Probability.logisticNormalChart)}`logisticNormalChart`.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 -/
 

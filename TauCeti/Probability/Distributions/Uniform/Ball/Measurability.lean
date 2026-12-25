@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Uniform.Ball.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
 
+set_option doc.verso true
+
 /-!
 # Parameter measurability of uniform ball laws
 
@@ -15,9 +17,11 @@ The uniform ball law is jointly Giry measurable in its center and real radius, i
 Dirac law at radius zero and the zero measure at negative radii. Thus measurable centers and
 nonnegative radii can parameterize probability kernels through the existing kernel constructors.
 
-For nonnegative radii, `uniformBallMeasure_eq_map_unitBall` represents the family by the affine
-maps `x ↦ c + r • x` of one fixed unit-ball law. Joint measurability then follows from
-`TauCeti.MeasureTheory.measurable_map_of_measurable_uncurry`.
+For nonnegative radii,
+{name (full := TauCeti.Probability.uniformBallMeasure_eq_map_unitBall)}`uniformBallMeasure_eq_map_unitBall`
+represents the family by the affine maps $`x \mapsto c + r \cdot x` of one fixed unit-ball law.
+Joint measurability then follows from
+{name}`TauCeti.MeasureTheory.measurable_map_of_measurable_uncurry`.
 -/
 
 public section

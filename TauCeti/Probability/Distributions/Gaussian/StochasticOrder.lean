@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import TauCeti.Probability.StochasticOrder.LikelihoodRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stochastic comparison of Gaussian laws
 
-`TauCeti.likelihoodRatioLE_gaussianReal` compares Gaussian laws of equal variance by their means.
+{forward}`TauCeti.likelihoodRatioLE_gaussianReal` compares Gaussian laws of equal variance by their
+means.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer Series in Statistics,
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer Series in Statistics,
   Springer, 2007: §1.C, (1.C.1), p. 42.
 -/
 
@@ -26,9 +30,9 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- **Gaussian laws of a common variance increase in the likelihood ratio order with the mean**,
-including variance `0`, where they are Dirac laws. For `v ≠ 0` the density ratio is a positive
-multiple of `exp ((m₂ - m₁) x / v)`. -/
+/-- *Gaussian laws of a common variance increase in the likelihood ratio order with the mean*,
+including variance $`0`, where they are Dirac laws. For $`v \ne 0` the density ratio is a positive
+multiple of $`\exp ((m_2 - m_1) x / v)`. -/
 theorem likelihoodRatioLE_gaussianReal {m₁ m₂ : ℝ} (hm : m₁ ≤ m₂) (v : ℝ≥0) :
     LikelihoodRatioLE (gaussianReal m₁ v) (gaussianReal m₂ v) := by
   rcases eq_or_ne v 0 with rfl | hv

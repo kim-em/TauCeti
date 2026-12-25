@@ -17,48 +17,54 @@ import TauCeti.Probability.Distributions.Beta.Polynomial
 import TauCeti.Probability.Distributions.LKJ.Cholesky.Moments
 import TauCeti.Probability.Distributions.LKJ.Marginal
 import TauCeti.Probability.Distributions.LKJ.PartialCorrelation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed entry moments of LKJ correlation matrices
 
-Every natural monomial `∏ q, R q.1 q.2 ^ n q` in the entries of an LKJ correlation matrix belongs
-to every `Lᵖ`, including `L∞`, because positive-semidefiniteness and unit diagonal bound every
-matrix entry in absolute value by one. For positive shape `η`, representing the LKJ law as the
-Gram pushforward `partialCorrelationGram` of independent centered symmetric Beta partial
-correlations (`TauCeti.Probability.map_coe_lkjMeasure`) and expanding `R = L * Lᵀ` through
-`TauCeti.prod_pow_partialCorrelationGram_eq_sum` evaluates every mixed entry moment as a finite
-sum, over the column choices of the Cholesky expansion, of products of Beta quotients.
+Every natural monomial $`\prod_q R_{q_1, q_2}^{n(q)}` in the entries of an LKJ correlation matrix
+belongs to every $`L^p`, including $`L^\infty`, because positive-semidefiniteness and unit diagonal
+bound every matrix entry in absolute value by one. For positive shape $`\eta`, representing the LKJ
+law as the Gram pushforward {forward_lean (ns := TauCeti.Probability)}`partialCorrelationGram` of
+independent centered symmetric Beta partial correlations
+({name}`TauCeti.Probability.map_coe_lkjMeasure`) and expanding $`R = L \cdot L^T` through
+{name}`TauCeti.prod_pow_partialCorrelationGram_eq_sum` evaluates every mixed entry moment as a
+finite sum, over the column choices of the Cholesky expansion, of products of Beta quotients.
 Alternatively, the formal Gram polynomial collects terms with the same partial-correlation and
 residual square-root exponents into one coefficient, yielding a sum over its monomial support.
 
 The expansions cover repeated symmetric entries, diagonal powers, and dimensions zero and one.
 Diagonal exponents leave mixed moments unchanged, relabelling rows and columns by a permutation
-preserves mixed moments, and any vertex `i` of odd symmetric degree `∑ j, (n (i, j) + n (j, i))`
+preserves mixed moments, and any vertex $`i` of odd symmetric degree $`\sum_j (n(i, j) + n(j, i))`
 forces the mixed moment to vanish by diagonal sign invariance. Specializing to a single entry gives
 closed Beta-quotient moments of all natural orders.
 
 ## Main results
 
-* `TauCeti.Probability.memLp_prod_pow_coe_apply_lkjMeasure` and
-  `TauCeti.Probability.integrable_prod_pow_coe_apply_lkjMeasure`: `Lᵖ` membership and integrability
-  of all natural mixed entry monomials under `lkjMeasure p η`;
-* `TauCeti.Probability.integral_prod_pow_partialCorrelationGram_pi_betaMeasure`: mixed entry
-  moments of `partialCorrelationGram` under independent centered symmetric Beta partial
-  correlations with arbitrary positive shapes;
-* `TauCeti.Probability.integral_prod_pow_coe_apply_lkjMeasure` and
-  `TauCeti.Probability.integral_prod_pow_coe_apply_lkjMeasure_eq_sum_coeff`: closed finite
-  Beta-quotient evaluations of all natural mixed entry moments under `lkjMeasure p η` for `0 < η`;
-  the first sums over column choices and the second over the support of the Gram polynomial;
-* `TauCeti.Probability.integral_prod_pow_coe_apply_lkjMeasure_eq_integral_prod_filter_ne`,
-  `TauCeti.Probability.integral_prod_pow_coe_apply_perm_lkjMeasure`, and
-  `TauCeti.Probability.integral_prod_pow_coe_apply_lkjMeasure_eq_zero_of_odd`: diagonal-exponent
-  invariance, permutation invariance, and odd-degree vanishing of mixed moments;
-* `TauCeti.Probability.integral_pow_coe_apply_lkjMeasure_of_ne` and
-  `TauCeti.Probability.integral_pow_coe_apply_lkjMeasure`: single-entry moments of all natural
-  orders (with unexponentiated first moments re-exported from
-  `TauCeti.Probability.Distributions.LKJ.Symmetry`);
-* `ProbabilityTheory.HasLaw.integral_prod_pow_coe_apply_lkjMeasure` and companions: transfers to
-  random matrices with LKJ law.
+* {forward}`TauCeti.Probability.memLp_prod_pow_coe_apply_lkjMeasure` and
+  {forward}`TauCeti.Probability.integrable_prod_pow_coe_apply_lkjMeasure`: $`L^p` membership and
+  integrability of all natural mixed entry monomials under
+  {forward_lean (ns := TauCeti.Probability)}`lkjMeasure p η`;
+* {forward}`TauCeti.Probability.integral_prod_pow_partialCorrelationGram_pi_betaMeasure`: mixed
+  entry moments of {forward_lean (ns := TauCeti.Probability)}`partialCorrelationGram` under
+  independent centered symmetric Beta partial correlations with arbitrary positive shapes;
+* {forward}`TauCeti.Probability.integral_prod_pow_coe_apply_lkjMeasure` and
+  {forward}`TauCeti.Probability.integral_prod_pow_coe_apply_lkjMeasure_eq_sum_coeff`: closed finite
+  Beta-quotient evaluations of all natural mixed entry moments under
+  {forward_lean (ns := TauCeti.Probability)}`lkjMeasure p η` for $`0 < \eta`; the first sums over
+  column choices and the second over the support of the Gram polynomial;
+* {forward}`TauCeti.Probability.integral_prod_pow_coe_apply_lkjMeasure_eq_integral_prod_filter_ne`,
+  {forward}`TauCeti.Probability.integral_prod_pow_coe_apply_perm_lkjMeasure`, and
+  {forward}`TauCeti.Probability.integral_prod_pow_coe_apply_lkjMeasure_eq_zero_of_odd`:
+  diagonal-exponent invariance, permutation invariance, and odd-degree vanishing of mixed moments;
+* {forward}`TauCeti.Probability.integral_pow_coe_apply_lkjMeasure_of_ne` and
+  {forward}`TauCeti.Probability.integral_pow_coe_apply_lkjMeasure`: single-entry moments of all
+  natural orders (with unexponentiated first moments re-exported from
+  {module}`TauCeti.Probability.Distributions.LKJ.Symmetry`);
+* {forward}`ProbabilityTheory.HasLaw.integral_prod_pow_coe_apply_lkjMeasure` and companions:
+  transfers to random matrices with LKJ law.
 
 ## References
 
@@ -75,11 +81,11 @@ open scoped BigOperators ENNReal Matrix
 
 namespace TauCeti.Probability
 
-/-! ### Integrability and `Lᵖ` bounds -/
+/-! ### Integrability and $`L^p` bounds -/
 
-/-- Every natural monomial in the entries of an LKJ matrix belongs to every `Lᵖ`, including
-`L∞`. The exponent is indexed by all ordered pairs; this permits arbitrary mixed moments while
-retaining the matrix-shaped API used by callers. -/
+/-- Every natural monomial in the entries of an LKJ matrix belongs to every $`L^p`, including
+$`L^\infty`. The exponent is indexed by all ordered pairs; this permits arbitrary mixed moments
+while retaining the matrix-shaped API used by callers. -/
 theorem memLp_prod_pow_coe_apply_lkjMeasure {p : ℕ} (η : ℝ)
     (n : Fin p × Fin p → ℕ) (q : ℝ≥0∞) :
     MemLp (fun R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -108,8 +114,8 @@ theorem integrable_prod_pow_coe_apply_lkjMeasure {p : ℕ} (η : ℝ)
       ∏ ij, (R : Matrix (Fin p) (Fin p) ℝ) ij.1 ij.2 ^ n ij) (lkjMeasure p η) :=
   memLp_one_iff_integrable.mp (memLp_prod_pow_coe_apply_lkjMeasure η n 1)
 
-/-- Every natural power of a single entry of an LKJ matrix belongs to every `Lᵖ`, including
-`L∞`. -/
+/-- Every natural power of a single entry of an LKJ matrix belongs to every $`L^p`, including
+$`L^\infty`. -/
 theorem memLp_pow_coe_apply_lkjMeasure {p : ℕ} (η : ℝ) (i j : Fin p) (m : ℕ) (q : ℝ≥0∞) :
     MemLp (fun R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
       (R : Matrix (Fin p) (Fin p) ℝ) i j ^ m) q (lkjMeasure p η) := by
@@ -132,8 +138,9 @@ section PartialCorrelationGram
 
 variable {p : ℕ}
 
-/-- Every natural mixed entry monomial of `partialCorrelationGram` belongs to every `Lᵖ` (including
-`L∞`) under independent centered symmetric Beta partial correlations with positive shapes. -/
+/-- Every natural mixed entry monomial of {name}`partialCorrelationGram` belongs to every $`L^p`
+(including $`L^\infty`) under independent centered symmetric Beta partial correlations with positive
+shapes. -/
 theorem memLp_prod_pow_partialCorrelationGram_pi_betaMeasure
     {a : strictLowerTriangle p → ℝ} (ha : ∀ ij, 0 < a ij)
     (n : Fin p × Fin p → ℕ) (q : ℝ≥0∞) :
@@ -151,8 +158,8 @@ theorem memLp_prod_pow_partialCorrelationGram_pi_betaMeasure
     ((posSemidef_partialCorrelationGram z).norm_le_one_of_apply_self_eq_one
       (partialCorrelationGram_apply_self hz' ij.1) (partialCorrelationGram_apply_self hz' ij.2))
 
-/-- Every natural mixed entry monomial of `partialCorrelationGram` is integrable under independent
-centered symmetric Beta partial correlations with positive shapes. -/
+/-- Every natural mixed entry monomial of {name}`partialCorrelationGram` is integrable under
+independent centered symmetric Beta partial correlations with positive shapes. -/
 theorem integrable_prod_pow_partialCorrelationGram_pi_betaMeasure
     {a : strictLowerTriangle p → ℝ} (ha : ∀ ij, 0 < a ij)
     (n : Fin p × Fin p → ℕ) :
@@ -162,8 +169,8 @@ theorem integrable_prod_pow_partialCorrelationGram_pi_betaMeasure
     (memLp_prod_pow_partialCorrelationGram_pi_betaMeasure ha n 1)
 
 /-- Under independent centered symmetric Beta partial correlations, a mixed natural monomial in
-`partialCorrelationGram` agrees almost everywhere with its expansion into coordinate and residual
-powers. -/
+{name}`partialCorrelationGram` agrees almost everywhere with its expansion into coordinate and
+residual powers. -/
 theorem prod_pow_partialCorrelationGram_ae_eq_sum_prod_pi_betaMeasure
     {a : strictLowerTriangle p → ℝ} (ha : ∀ ij, 0 < a ij)
     (n : Fin p × Fin p → ℕ) :
@@ -199,9 +206,10 @@ theorem integral_prod_pow_partialCorrelationGram_pi_betaMeasure
   rw [integral_prod_pow_partialCorrelationCholesky_pi_betaMeasure ha, ite_eq_left]
   exact fun q hq ↦ not_lt.mp fun h ↦ hq (mulTransposeExpansionPower_of_lt c h)
 
-/-- Under the pushforward of a product of independent sigma-finite negation-invariant marginals
-by `partialCorrelationGram`, any vertex `i` whose symmetric exponent sum
-`∑ j, (n (i, j) + n (j, i))` is odd forces the Bochner integral `∫ R, (∏ q, R q.1 q.2 ^ n q)`
+/-- Under the pushforward of a product of independent sigma-finite negation-invariant marginals by
+{name}`partialCorrelationGram`, any vertex {lean}`i` whose symmetric exponent sum
+{lean}`∑ j, (n (i, j) + n (j, i))` is odd forces the Bochner integral
+{lean}`∫ R : Matrix (Fin p) (Fin p) ℝ, (∏ q, R q.1 q.2 ^ n q) ∂((Measure.pi μ).map partialCorrelationGram)`
 to vanish. Nonintegrable integrals are totalized to zero, so this does not assert integrability. -/
 theorem integral_prod_pow_apply_map_partialCorrelationGram_pi_eq_zero_of_odd
     (μ : strictLowerTriangle p → Measure ℝ) [∀ ij, SigmaFinite (μ ij)]
@@ -237,9 +245,9 @@ theorem integral_prod_pow_apply_map_partialCorrelationGram_pi_eq_zero_of_odd
 
 end PartialCorrelationGram
 
-/-! ### Mixed and single-entry moments of `lkjMeasure` -/
+/-! ### Mixed and single-entry moments of {name}`lkjMeasure` -/
 
-/-- **Exact mixed entry moments of the LKJ law.** At positive shape, the expectation of every
+/-- *Exact mixed entry moments of the LKJ law.* At positive shape, the expectation of every
 natural monomial in the matrix entries is a finite sum of products of Beta quotients. The sum runs
 over the column choices of the Cholesky expansion; a term vanishes when its Cholesky multi-index
 has an odd coordinate exponent. -/
@@ -305,8 +313,8 @@ theorem integral_prod_pow_coe_apply_lkjMeasure_eq_sum_coeff {p : ℕ} {η : ℝ}
   exact integral_eval_sumElim_sqrt_one_sub_sq_pi_centered_betaMeasure _
     (lkjPartialCorrelationShape_pos hη) _
 
-/-- Diagonal exponents do not change mixed entry moments under `lkjMeasure`, since diagonal entries
-are almost surely one (and for nonpositive shapes the measure is zero). -/
+/-- Diagonal exponents do not change mixed entry moments under {name}`lkjMeasure`, since diagonal
+entries are almost surely one (and for nonpositive shapes the measure is zero). -/
 theorem integral_prod_pow_coe_apply_lkjMeasure_eq_integral_prod_filter_ne {p : ℕ} (η : ℝ)
     (n : Fin p × Fin p → ℕ) :
     ∫ R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
@@ -344,10 +352,11 @@ theorem integral_prod_pow_coe_apply_perm_lkjMeasure {p : ℕ} (η : ℝ)
   simpa only [Matrix.coe_symmetricCongruenceLinearMap_permMatrix_apply,
     Matrix.submatrix_apply] using h
 
-/-- **Parity vanishing of LKJ mixed entry moments.** Whenever some index `i` has odd symmetric
-degree `∑ j, (n (i, j) + n (j, i))`, flipping the sign of axis `i` negates the monomial while
-preserving `lkjMeasure p η`, so the mixed entry moment vanishes. Because `2 * n (i, i)` is even,
-only off-diagonal exponents incident to `i` affect the parity. -/
+/-- *Parity vanishing of LKJ mixed entry moments.* Whenever some index {lean}`i` has odd symmetric
+degree {lean}`∑ j, (n (i, j) + n (j, i))`, flipping the sign of axis {lean}`i` negates the monomial
+while preserving {lean}`lkjMeasure p η`, so the mixed entry moment vanishes. Because
+{lean}`2 * n (i, i)` is even, only off-diagonal exponents incident to {lean}`i` affect the parity.
+-/
 theorem integral_prod_pow_coe_apply_lkjMeasure_eq_zero_of_odd {p : ℕ} (η : ℝ)
     {n : Fin p × Fin p → ℕ} {i : Fin p}
     (hi : Odd (∑ j : Fin p, (n (i, j) + n (j, i)))) :
@@ -381,9 +390,9 @@ theorem integral_pow_coe_apply_self_lkjMeasure {p : ℕ} {η : ℝ} (hη : 0 < �
     ((ae_diag_eq_one_lkjMeasure p η).mono fun R hR ↦ by simp [hR i])]
   simp
 
-/-- **Natural moments of an off-diagonal LKJ entry.** For `η > 0` and `i ≠ j`, odd moments of
-`R i j` vanish and even moments equal `B((m + 1) / 2, α) / B(1 / 2, α)` with
-`α = η + (p - 2) / 2`. -/
+/-- *Natural moments of an off-diagonal LKJ entry.* For $`\eta > 0` and $`i \ne j`, odd moments of
+$`R_{i j}` vanish and even moments equal $`B((m + 1) / 2, \alpha) / B(1 / 2, \alpha)` with
+$`\alpha = \eta + (p - 2) / 2`. -/
 theorem integral_pow_coe_apply_lkjMeasure_of_ne {p : ℕ} {η : ℝ} (hη : 0 < η)
     {i j : Fin p} (hij : i ≠ j) (m : ℕ) :
     ∫ R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
@@ -405,7 +414,8 @@ theorem integral_pow_coe_apply_lkjMeasure_of_ne {p : ℕ} {η : ℝ} (hη : 0 < 
   simpa using integral_pow_mul_one_sub_sq_rpow_map_centered_betaMeasure
     (r := 0) hα (by simpa using hα) m
 
-/-- Natural moments of an arbitrary entry `R i j` of an LKJ matrix of positive shape `η`. -/
+/-- Natural moments of an arbitrary entry $`R_{i j}` of an LKJ matrix of positive shape {lean}`η`.
+-/
 theorem integral_pow_coe_apply_lkjMeasure {p : ℕ} {η : ℝ} (hη : 0 < η)
     (i j : Fin p) (m : ℕ) :
     ∫ R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
@@ -429,8 +439,8 @@ open TauCeti TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {p : ℕ} {η : ℝ}
   {X : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
 
-/-- Every natural mixed entry monomial of a random matrix with LKJ law belongs to every `Lᵖ`,
-including `L∞`. -/
+/-- Every natural mixed entry monomial of a random matrix with LKJ law belongs to every $`L^p`,
+including $`L^\infty`. -/
 theorem memLp_prod_pow_coe_apply_lkjMeasure (hX : HasLaw X (lkjMeasure p η) P)
     (n : Fin p × Fin p → ℕ) (q : ℝ≥0∞) :
     MemLp (fun ω ↦ ∏ ij, (X ω : Matrix (Fin p) (Fin p) ℝ) ij.1 ij.2 ^ n ij) q P :=
@@ -442,8 +452,8 @@ theorem integrable_prod_pow_coe_apply_lkjMeasure (hX : HasLaw X (lkjMeasure p η
     Integrable (fun ω ↦ ∏ ij, (X ω : Matrix (Fin p) (Fin p) ℝ) ij.1 ij.2 ^ n ij) P :=
   hX.integrable_fun_comp (TauCeti.Probability.integrable_prod_pow_coe_apply_lkjMeasure η n)
 
-/-- Every natural power of a single entry of a random matrix with LKJ law belongs to every `Lᵖ`,
-including `L∞`. -/
+/-- Every natural power of a single entry of a random matrix with LKJ law belongs to every $`L^p`,
+including $`L^\infty`. -/
 theorem memLp_pow_coe_apply_lkjMeasure (hX : HasLaw X (lkjMeasure p η) P)
     (i j : Fin p) (m : ℕ) (q : ℝ≥0∞) :
     MemLp (fun ω ↦ (X ω : Matrix (Fin p) (Fin p) ℝ) i j ^ m) q P :=

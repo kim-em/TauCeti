@@ -9,22 +9,24 @@ public import TauCeti.Probability.Distributions.Gaussian.Conditional.Basic
 
 import TauCeti.Probability.Distributions.Gaussian.Conditional.RankOne
 
+set_option doc.verso true
+
 /-!
 # Conditioning on identical Gaussian observations
 
 For a Gaussian vector with positive constant covariance and a nonempty observed block,
-`EuclideanSpace.gaussianCondKernel_matrixOf_const` gives a point mass at the retained means
+{name}`EuclideanSpace.gaussianCondKernel_matrixOf_const` gives a point mass at the retained means
 shifted by the average observed deviation, at every ambient input. For a common mean, this
 reduces to the average observation. Copies of a scalar Gaussian have common mean and constant
-covariance by `TauCeti.Probability.gaussianReal_map_toLp_const`.
+covariance by {name}`TauCeti.Probability.gaussianReal_map_toLp_const`.
 
-In particular, for `(Z, Z, Z)` with `Z` standard Gaussian, the covariance of the last two
-coordinates is the singular all-ones matrix. An observation `(z, z)` determines the retained
-coordinate to be `z`.
+In particular, for $`(Z, Z, Z)` with $`Z` standard Gaussian, the covariance of the last two
+coordinates is the singular all-ones matrix. An observation $`(z, z)` determines the retained
+coordinate to be $`z`.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley, 2003.
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley, 2003.
 -/
 
 public section
@@ -86,7 +88,7 @@ def gaussianIdenticalObservationCovariance :
     Matrix (Unit ⊕ Fin 2) (Unit ⊕ Fin 2) ℝ :=
   Matrix.vecMulVec 1 1
 
-/-- Every entry of `gaussianIdenticalObservationCovariance` is one. -/
+/-- Every entry of {name}`gaussianIdenticalObservationCovariance` is one. -/
 @[simp]
 theorem gaussianIdenticalObservationCovariance_apply (i j : Unit ⊕ Fin 2) :
     gaussianIdenticalObservationCovariance i j = 1 := by
@@ -166,8 +168,8 @@ theorem gaussianCondKernel_gaussianIdenticalObservationCovariance
   ext i
   simp [Fin.sum_univ_two]
 
-/-- In particular, observing `(z, z)` determines the retained coordinate to be `z`, despite the
-singular observed covariance. -/
+/-- In particular, observing $`(z, z)` determines the retained coordinate to be {lean}`z`, despite
+the singular observed covariance. -/
 theorem gaussianCondKernel_gaussianIdenticalObservationCovariance_replicate (z : ℝ) :
     (0 : EuclideanSpace ℝ (Unit ⊕ Fin 2)).gaussianCondKernel
         gaussianIdenticalObservationCovariance (WithLp.toLp 2 ![z, z]) =

@@ -15,37 +15,46 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the Yule–Simon distribution
 
-The Yule–Simon mass `ρ B(k, ρ + 1)` decays like `ρ Γ(ρ + 1) k ^ (-(ρ + 1))`, so the law is
-heavy-tailed: its natural moment of order `m` exists exactly when `m < ρ`, and its exponential
-moments exist exactly at nonpositive arguments.
+The Yule–Simon mass $`\rho B(k, \rho + 1)` decays like $`\rho \Gamma(\rho + 1) k^{-(\rho + 1)}`, so
+the law is heavy-tailed: its natural moment of order $`m` exists exactly when $`m < \rho`, and its
+exponential moments exist exactly at nonpositive arguments.
 
 Below the threshold, the rising-factorial moments have the closed form
-`E[X (X + 1) ⋯ (X + m - 1)] = ρ m! / (ρ - m)`. The summands `ρ Γ(ρ + 1) Γ(k + m) / Γ(k + ρ + 1)`
-telescope against the Gamma quotients `Γ(k + m) / Γ(k + ρ)`, which tend to zero by Euler's limit
-formula. The mean `ρ / (ρ - 1)` and variance `ρ² / ((ρ - 1)² (ρ - 2))` are the first two
-instances.
+$`E[X (X + 1) \cdots (X + m - 1)] = \rho m! / (\rho - m)`. The summands
+$`\rho \Gamma(\rho + 1) \Gamma(k + m) / \Gamma(k + \rho + 1)` telescope against the Gamma quotients
+$`\Gamma(k + m) / \Gamma(k + \rho)`, which tend to zero by Euler's limit formula. The mean
+$`\rho / (\rho - 1)` and variance $`\rho^2 / ((\rho - 1)^2 (\rho - 2))` are the first two instances.
 
 All statements concern the real cast of the law, which is its analytic interface.
 
 ## Main results
 
-* `integrable_pow_map_cast_yuleSimonMeasure_iff`: the `m`-th moment exists exactly when `m < ρ`;
-* `integrableExpSet_id_map_cast_yuleSimonMeasure`: the exponential-integrability domain is
-  `(-∞, 0]`;
-* `integral_ascPochhammer_map_cast_yuleSimonMeasure`: the rising-factorial moments;
-* `integral_id_map_cast_yuleSimonMeasure` and `variance_id_map_cast_yuleSimonMeasure`: the mean
-  and variance;
-* `integral_of_hasLaw_yuleSimonMeasure` and `variance_of_hasLaw_yuleSimonMeasure`: the
-  corresponding formulas for a Yule–Simon random variable.
+* {forward (full := TauCeti.Probability.integrable_pow_map_cast_yuleSimonMeasure_iff)}`integrable_pow_map_cast_yuleSimonMeasure_iff`:
+  the $`m`-th moment exists exactly when $`m < \rho`;
+* {forward (full := TauCeti.Probability.integrableExpSet_id_map_cast_yuleSimonMeasure)}`integrableExpSet_id_map_cast_yuleSimonMeasure`:
+  the exponential-integrability domain is $`(-\infty, 0]`;
+* {forward (full := TauCeti.Probability.integral_ascPochhammer_map_cast_yuleSimonMeasure)}`integral_ascPochhammer_map_cast_yuleSimonMeasure`:
+  the rising-factorial moments;
+* {forward (full := TauCeti.Probability.integral_id_map_cast_yuleSimonMeasure)}`integral_id_map_cast_yuleSimonMeasure`
+  and
+  {forward (full := TauCeti.Probability.variance_id_map_cast_yuleSimonMeasure)}`variance_id_map_cast_yuleSimonMeasure`:
+  the mean and variance;
+* {forward (full := TauCeti.Probability.integral_of_hasLaw_yuleSimonMeasure)}`integral_of_hasLaw_yuleSimonMeasure`
+  and
+  {forward (full := TauCeti.Probability.variance_of_hasLaw_yuleSimonMeasure)}`variance_of_hasLaw_yuleSimonMeasure`:
+  the corresponding formulas for a Yule–Simon random variable.
 
 ## References
 
-* H. A. Simon, *On a class of skew distribution functions*, Biometrika 42 (1955), 425–440.
-* N. L. Johnson, A. W. Kemp, and S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* H. A. Simon, _On a class of skew distribution functions_, Biometrika 42 (1955), 425–440.
+* N. L. Johnson, A. W. Kemp, and S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Section 6.10.3.
 -/
 
@@ -62,7 +71,7 @@ namespace Probability
 
 variable {ρ : ℝ}
 
-/-- The Yule–Simon masses decay like `ρ Γ(ρ + 1) n ^ (-(ρ + 1))`. -/
+/-- The Yule–Simon masses decay like $`\rho \Gamma(\rho + 1) n^{-(\rho + 1)}`. -/
 private theorem isEquivalent_yuleSimonWeightReal_add_one (hρ : 0 < ρ) :
     (fun n : ℕ => yuleSimonWeightReal ρ (n + 1)) ~[atTop]
       fun n => ρ * Gamma (ρ + 1) * (n : ℝ) ^ (-(ρ + 1)) := by
@@ -80,8 +89,8 @@ private theorem isEquivalent_yuleSimonWeightReal_add_one (hρ : 0 < ρ) :
     simp only [Pi.mul_apply, Pi.inv_apply, rpow_neg hn'.le]
     field_simp
 
-/-- On the natural numbers, the `m`-th power is integrable for a Yule–Simon law exactly when
-`m < ρ`. -/
+/-- On the natural numbers, the {lean}`m`-th power is integrable for a Yule–Simon law exactly when
+$`m < \rho`. -/
 private theorem integrable_pow_yuleSimonMeasure_iff (hρ : 0 < ρ) (m : ℕ) :
     Integrable (fun k : ℕ => (k : ℝ) ^ m) (yuleSimonMeasure ρ) ↔ (m : ℝ) < ρ := by
   rw [yuleSimonMeasure_eq_sum_dirac hρ,
@@ -105,7 +114,7 @@ private theorem integrable_pow_yuleSimonMeasure_iff (hρ : 0 < ρ) (m : ℕ) :
     rw [sub_eq_add_neg, rpow_add hn', rpow_natCast]
     ring
 
-/-- The `m`-th moment of the real cast of a Yule–Simon law exists exactly when `m < ρ`. -/
+/-- The {lean}`m`-th moment of the real cast of a Yule–Simon law exists exactly when $`m < \rho`. -/
 theorem integrable_pow_map_cast_yuleSimonMeasure_iff (hρ : 0 < ρ) (m : ℕ) :
     Integrable (fun x : ℝ => x ^ m) ((yuleSimonMeasure ρ).map (Nat.cast : ℕ → ℝ)) ↔
       (m : ℝ) < ρ := by
@@ -125,7 +134,7 @@ theorem integrableExpSet_id_map_cast_yuleSimonMeasure (hρ : 0 < ρ) :
 /-! ### Rising-factorial moments -/
 
 /-- The rising-factorial-weighted Yule–Simon masses telescope against the Gamma quotients
-`Γ(k + m) / Γ(k + ρ)`. -/
+$`\Gamma(k + m) / \Gamma(k + \rho)`. -/
 private theorem yuleSimonWeightReal_mul_ascPochhammer_eq {m : ℕ} (hm : (m : ℝ) < ρ)
     {k : ℕ} (hk : k ≠ 0) :
     yuleSimonWeightReal ρ k * (ascPochhammer ℝ m).eval (k : ℝ) =
@@ -147,8 +156,8 @@ private theorem yuleSimonWeightReal_mul_ascPochhammer_eq {m : ℕ} (hm : (m : �
   field_simp
   ring
 
-/-- The rising-factorial moment `E[X (X + 1) ⋯ (X + m - 1)]` of the real cast of a Yule–Simon law
-is `ρ m! / (ρ - m)` whenever `m < ρ`. -/
+/-- The rising-factorial moment $`E[X (X + 1) \cdots (X + m - 1)]` of the real cast of a Yule–Simon
+law is $`\rho m! / (\rho - m)` whenever $`m < \rho`. -/
 theorem integral_ascPochhammer_map_cast_yuleSimonMeasure {m : ℕ} (hm : (m : ℝ) < ρ) :
     ∫ x, (ascPochhammer ℝ m).eval x ∂((yuleSimonMeasure ρ).map (Nat.cast : ℕ → ℝ)) =
       ρ * m ! / (ρ - m) := by
@@ -182,13 +191,13 @@ theorem integral_ascPochhammer_map_cast_yuleSimonMeasure {m : ℕ} (hm : (m : �
 
 /-! ### Mean and variance -/
 
-/-- The mean of the real cast of a Yule–Simon law is `ρ / (ρ - 1)` for `ρ > 1`. -/
+/-- The mean of the real cast of a Yule–Simon law is $`\rho / (\rho - 1)` for $`\rho > 1`. -/
 theorem integral_id_map_cast_yuleSimonMeasure (hρ : 1 < ρ) :
     ∫ x, x ∂((yuleSimonMeasure ρ).map (Nat.cast : ℕ → ℝ)) = ρ / (ρ - 1) := by
   simpa using integral_ascPochhammer_map_cast_yuleSimonMeasure (m := 1) (by simpa using hρ)
 
-/-- The variance of the real cast of a Yule–Simon law is `ρ² / ((ρ - 1)² (ρ - 2))` for
-`ρ > 2`. -/
+/-- The variance of the real cast of a Yule–Simon law is $`\rho^2 / ((\rho - 1)^2 (\rho - 2))` for
+$`\rho > 2`. -/
 theorem variance_id_map_cast_yuleSimonMeasure (hρ : 2 < ρ) :
     variance id ((yuleSimonMeasure ρ).map (Nat.cast : ℕ → ℝ)) =
       ρ ^ 2 / ((ρ - 1) ^ 2 * (ρ - 2)) := by
@@ -213,7 +222,7 @@ theorem variance_id_map_cast_yuleSimonMeasure (hρ : 2 < ρ) :
   ring
 
 /-- The mean of a Yule–Simon random variable, after casting its values to the reals, is
-`ρ / (ρ - 1)` for `ρ > 1`. -/
+$`\rho / (\rho - 1)` for $`\rho > 1`. -/
 theorem integral_of_hasLaw_yuleSimonMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℕ} (hρ : 1 < ρ) (hX : HasLaw X (yuleSimonMeasure ρ) P) :
     ∫ ω, (X ω : ℝ) ∂P = ρ / (ρ - 1) := by
@@ -223,7 +232,7 @@ theorem integral_of_hasLaw_yuleSimonMeasure {Ω : Type*} [MeasurableSpace Ω]
   rw [hcast.integral_eq, integral_id_map_cast_yuleSimonMeasure hρ]
 
 /-- The variance of a Yule–Simon random variable, after casting its values to the reals, is
-`ρ² / ((ρ - 1)² (ρ - 2))` for `ρ > 2`. -/
+$`\rho^2 / ((\rho - 1)^2 (\rho - 2))` for $`\rho > 2`. -/
 theorem variance_of_hasLaw_yuleSimonMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℕ} (hρ : 2 < ρ) (hX : HasLaw X (yuleSimonMeasure ρ) P) :
     variance (fun ω ↦ (X ω : ℝ)) P = ρ ^ 2 / ((ρ - 1) ^ 2 * (ρ - 2)) := by

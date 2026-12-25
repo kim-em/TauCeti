@@ -11,22 +11,25 @@ public import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Density and support of logit-normal laws
 
-At nonzero Gaussian variance, the logit-normal density is the Gaussian density at the logit,
-divided by `x * (1 - x)` on the open unit interval, and zero elsewhere. The change of variables
-along the sigmoid establishes the measure identity, hence the `HasPDF` and Radon–Nikodym APIs.
-Its topological support is the closed unit interval despite its almost-sure open carrier.
-At zero variance the chosen density vanishes and the law is a singular Dirac mass whose support
-is the sigmoid of the Gaussian location.
+At nonzero Gaussian variance, the logit-normal density is the Gaussian density at the logit, divided
+by $`x \cdot (1 - x)` on the open unit interval, and zero elsewhere. The change of variables along
+the sigmoid establishes the measure identity, hence the {name}`MeasureTheory.HasPDF` and
+Radon–Nikodym APIs. Its topological support is the closed unit interval despite its almost-sure open
+carrier. At zero variance the chosen density vanishes and the law is a singular Dirac mass whose
+support is the sigmoid of the Gaussian location.
 
-The substitution uses `TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul`, as in the
-log-normal density calculation in `TauCeti.Probability.Distributions.LogNormal.Basic`.
+The substitution uses {name}`TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul`, as in the
+log-normal density calculation in
+{module -checked}`TauCeti.Probability.Distributions.LogNormal.Basic`.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 -/
 
@@ -49,7 +52,7 @@ def logitNormalPDFReal (m : ℝ) (v : ℝ≥0) (x : ℝ) : ℝ :=
 def logitNormalPDF (m : ℝ) (v : ℝ≥0) (x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (logitNormalPDFReal m v x)
 
-/-- The extended density is the `ENNReal.ofReal` lift of the real density. -/
+/-- The extended density is the {name}`ENNReal.ofReal` lift of the real density. -/
 theorem logitNormalPDF_eq_ofReal (m : ℝ) (v : ℝ≥0) (x : ℝ) :
     logitNormalPDF m v x = ENNReal.ofReal (logitNormalPDFReal m v x) := (rfl)
 

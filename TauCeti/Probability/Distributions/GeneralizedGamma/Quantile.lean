@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.GeneralizedGamma.Cdf
 public import TauCeti.Probability.Distributions.Gamma.Quantile
 import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Generalized gamma quantiles
 
@@ -18,7 +20,7 @@ from zero to positive infinity for either sign of the power parameter.
 
 ## References
 
-* E. W. Stacy, *A Generalization of the Gamma Distribution*, Annals of Mathematical
+* E. W. Stacy, _A Generalization of the Gamma Distribution_, Annals of Mathematical
   Statistics 33 (1962), 1187–1192. We also allow negative power parameters.
 -/
 
@@ -32,7 +34,7 @@ namespace TauCeti.Probability
 
 variable {a c s u : ℝ}
 
-/-- The generalized gamma quantile uses the level `u` for positive powers and `1 - u`
+/-- The generalized gamma quantile uses the level {lean}`u` for positive powers and $`1 - u`
 for negative powers. The formula is asserted only for interior probability levels. -/
 @[simp]
 theorem quantile_generalizedGammaMeasure (ha : 0 < a) (hc : c ≠ 0) (hs : 0 < s)
@@ -61,7 +63,7 @@ theorem quantile_generalizedGammaMeasure (ha : 0 < a) (hc : c ≠ 0) (hs : 0 < s
         inverseRegularizedGamma_lt_iff ha hcomp]
       constructor <;> intro h <;> linarith
 
-/-- Generalized gamma quantiles are continuous at interior levels, for either sign of `c`. -/
+/-- Generalized gamma quantiles are continuous at interior levels, for either sign of {lean}`c`. -/
 theorem continuousOn_quantile_generalizedGammaMeasure
     (ha : 0 < a) (hc : c ≠ 0) (hs : 0 < s) :
     ContinuousOn (generalizedGammaMeasure a c s).quantile (Ioo 0 1) := by

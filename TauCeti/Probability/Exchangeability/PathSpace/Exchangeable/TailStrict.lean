@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Probability.Exchangeability.PathSpace.Exchangeable.Sigma
 import Mathlib.MeasureTheory.MeasurableSpace.NCard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The path tail is strictly smaller than the exchangeable sigma-algebra
 
 For paths whose state-space σ-algebra is nontrivial, this file proves the strict comparison
 
-`pathTail alpha < exchangeableSigma alpha`.
+$`\operatorname{pathTail}(\alpha) < \operatorname{exchangeableSigma}(\alpha)`.
 
 The witness is the event that a path visits a fixed measurable set at finitely many, evenly many
 coordinates.  Every time permutation preserves the cardinality of that finite visit set, so the
 event is exchangeable.  It is not a tail event: changing coordinate zero alone changes the parity
 without changing any coordinate from time one onward.
 
-Together with `invariants_shift_lt_pathTail`, it gives the strict chain
+Together with
+{name (full := TauCeti.Probability.invariants_shift_lt_pathTail)}`invariants_shift_lt_pathTail`, it
+gives the strict chain
 
-`invariants (shift Bool) < pathTail Bool < exchangeableSigma Bool`
+$`\operatorname{invariants}(\operatorname{shift}(\mathrm{Bool})) < \operatorname{pathTail}(\mathrm{Bool}) < \operatorname{exchangeableSigma}(\mathrm{Bool})`
 
 under the hypotheses of the two results.
 
 ## Main results
 
-* `pathTail_lt_exchangeableSigma` -- the path tail is a proper sub-sigma-algebra of the
-  exchangeable sigma-algebra.
-* `invariants_shift_lt_exchangeableSigma` -- for `Bool`-valued paths, so is the shift-invariant
-  sigma-algebra.
+* {forward (full := TauCeti.Probability.pathTail_lt_exchangeableSigma)}`pathTail_lt_exchangeableSigma`
+  -- the path tail is a proper sub-sigma-algebra of the exchangeable sigma-algebra.
+* {forward (full := TauCeti.Probability.invariants_shift_lt_exchangeableSigma)}`invariants_shift_lt_exchangeableSigma`
+  -- for {name}`Bool`-valued paths, so is the shift-invariant sigma-algebra.
 -/
 
 public section
@@ -48,10 +53,10 @@ variable {α : Type*} [MeasurableSpace α]
 
 /-! ## An exchangeable parity event -/
 
-/-- The event that a path visits `s` at an even finite number of coordinates.
+/-- The event that a path visits {lean}`s` at an even finite number of coordinates.
 
-The target of `Set.encard` is used rather than `Set.ncard`, because `encard` distinguishes
-infinite visit sets from the empty visit set. -/
+The target of {name}`Set.encard` is used rather than {name}`Set.ncard`, because
+{name (full := Set.encard)}`encard` distinguishes infinite visit sets from the empty visit set. -/
 private def evenFiniteVisits (s : Set α) : Set (ℕ → α) :=
   {x | Set.encard {n | x n ∈ s} ∈ Set.range fun k : ℕ => ((2 * k : ℕ) : ℕ∞)}
 
@@ -103,8 +108,8 @@ private theorem measurableSet_exchangeableSigma_evenFiniteVisits {s : Set α}
 
 /-! ## The parity event is not a tail event -/
 
-/-- A set in the future sigma-algebra from time `r` onward cannot distinguish two paths which
-agree from time `r` onward. -/
+/-- A set in the future sigma-algebra from time {lean}`r` onward cannot distinguish two paths which
+agree from time {lean}`r` onward. -/
 private theorem mem_iff_of_measurableSet_tailFamily_coord {s : Set (ℕ → α)} {x y : ℕ → α}
     {r : ℕ} (hs : MeasurableSet[tailFamily (fun k (z : ℕ → α) => z k) r] s)
     (hxy : ∀ n, r ≤ n → x n = y n) :
@@ -118,7 +123,7 @@ private theorem mem_iff_of_measurableSet_tailFamily_coord {s : Set (ℕ → α)}
   rw [← ht, Set.mem_preimage, Set.mem_preimage, hshift]
 
 omit [MeasurableSpace α] in
-/-- The constant path outside `s` belongs to the finite-even-visit event. -/
+/-- The constant path outside {lean}`s` belongs to the finite-even-visit event. -/
 private theorem const_mem_evenFiniteVisits {s : Set α} {a : α} (ha : a ∉ s) :
     (fun _ : ℕ => a) ∈ evenFiniteVisits s := by
   rw [mem_evenFiniteVisits]
@@ -126,7 +131,7 @@ private theorem const_mem_evenFiniteVisits {s : Set α} {a : α} (ha : a ∉ s) 
   simp [ha]
 
 omit [MeasurableSpace α] in
-/-- Changing only coordinate zero to a value in `s` leaves the finite-even-visit event. -/
+/-- Changing only coordinate zero to a value in {lean}`s` leaves the finite-even-visit event. -/
 private theorem update_zero_notMem_evenFiniteVisits {s : Set α} {a b : α}
     (ha : a ∉ s) (hb : b ∈ s) :
     Function.update (fun _ : ℕ => a) 0 b ∉ evenFiniteVisits s := by
@@ -158,8 +163,8 @@ private theorem not_measurableSet_pathTail_evenFiniteVisits {s : Set α} {a b : 
 
 /-! ## Strictness -/
 
-/-- **The path tail sigma-algebra is a proper sub-sigma-algebra of the exchangeable
-sigma-algebra.**  This holds whenever the state-space σ-algebra is nontrivial.
+/-- *The path tail sigma-algebra is a proper sub-sigma-algebra of the exchangeable
+sigma-algebra.*  This holds whenever the state-space σ-algebra is nontrivial.
 
 The reverse inclusion fails because the exchangeable event that a path visits a proper measurable
 set at finitely many, evenly many coordinates is sensitive to changing one coordinate, whereas
@@ -181,7 +186,7 @@ theorem pathTail_lt_exchangeableSigma
   exact not_measurableSet_pathTail_evenFiniteVisits ha hb
     (hle _ (measurableSet_exchangeableSigma_evenFiniteVisits hs))
 
-/-- For `Bool`-valued paths the shift-invariant σ-algebra is a proper sub-σ-algebra of the
+/-- For {name}`Bool`-valued paths the shift-invariant σ-algebra is a proper sub-σ-algebra of the
 exchangeable σ-algebra. -/
 theorem invariants_shift_lt_exchangeableSigma :
     MeasurableSpace.invariants (shift Bool) < exchangeableSigma Bool :=

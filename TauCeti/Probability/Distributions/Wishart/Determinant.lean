@@ -9,12 +9,14 @@ public import TauCeti.Probability.Distributions.Wishart.Bartlett
 
 import TauCeti.Probability.Distributions.Wishart.Congruence
 
+set_option doc.verso true
+
 /-!
 # The determinant of a Wishart matrix
 
-The determinant of a nonsingular Wishart matrix of real degree `n` and scale `S` has the law
-of `det S` times a product of independent chi-squared variables with degrees `n - i`, for
-zero-based indices `i < p`. This identifies the determinant law without requiring integer
+The determinant of a nonsingular Wishart matrix of real degree $`n` and scale $`S` has the law
+of $`\det S` times a product of independent chi-squared variables with degrees $`n - i`, for
+zero-based indices $`i < p`. This identifies the determinant law without requiring integer
 degrees and is the product representation used to compute its real-power moments.
 
 The standard-scale result follows from the independent diagonal squares in Bartlett's
@@ -23,7 +25,7 @@ In dimension zero, the empty product and the determinant are both one.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, Section 3.2.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, Section 3.2.
 -/
 
 public section
@@ -55,8 +57,8 @@ theorem map_det_nonsingularWishartMeasure_one (hn : (p : ℝ) - 1 < n) :
   simp only [Function.comp_apply, coe_lowerTriangleGram, Matrix.det_mul, Matrix.det_transpose,
     det_lowerTriangleMatrix, ← pow_two, Finset.prod_pow]
 
-/-- The determinant of a Wishart matrix of scale `S` is `det S` times a product of independent
-chi-squared variables of degrees `n, n - 1, …, n - p + 1`. -/
+/-- The determinant of a Wishart matrix of scale {lean}`S` is $`\det S` times a product of
+independent chi-squared variables of degrees $`n, n - 1, \ldots, n - p + 1`. -/
 theorem map_det_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) - 1 < n) :
     (nonsingularWishartMeasure n S).map
         (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -105,7 +107,7 @@ theorem hasLaw_prod_chiSquared_det_nonsingularWishartMeasure
   exact (⟨by fun_prop, rfl⟩ : HasLaw (fun x : Fin p → ℝ ↦ S.det * ∏ i, x i)
     _ (Measure.pi (fun i : Fin p ↦ chiSquaredMeasure (n - i.val)))).fun_comp (hY.hasLaw_pi hLaw)
 
-/-- For positive dimension, the `q`-th real power of the determinant is integrable under a
+/-- For positive dimension, the {lean}`q`-th real power of the determinant is integrable under a
 nonsingular Wishart law exactly above the sharp Bartlett threshold. -/
 @[simp]
 theorem integrable_rpow_det_nonsingularWishartMeasure_iff (hp : 0 < p) (hS : S.PosDef)

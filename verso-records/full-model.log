@@ -4213,3 +4213,7 @@
 2026-12-25 21:13:22 chunk 3: 500 files from TauCeti/NumberTheory/Transcendental/Waldschmidt/Interpolation/Matrix.lean to TauCeti/Probability/BrownianMotion/Integral/Wiener.lean
 2026-12-25 21:44:08 chunk 3 done in 1846s: 500 files, chunk cost $30.28, escalated 97, errors 0; total 61973 files, $4087.05
 2026-12-25 21:44:10 chunk 4: 500 files from TauCeti/Probability/BrownianMotion/IntervalExit.lean to TauCeti/Probability/Distributions/Gaussian/ProperComplex/Transforms.lean
+2026-12-25 22:07:13 chunk 4 done in 1383s: 500 files, chunk cost $20.75, escalated 57, errors 0; total 62473 files, $4107.79
+2026-12-25 22:07:15 chunk 5: 500 files from TauCeti/Probability/Distributions/Gaussian/QuadraticForm/Basic.lean to TauCeti/Probability/Distributions/Triangular/Quantile.lean
+2026-12-25 22:19:35 chunk 5 done in 740s: 500 files, chunk cost $10.64, escalated 20, errors 0; total 62973 files, $4118.43
+2026-12-25 22:19:36 chunk 6: 500 files from TauCeti/Probability/Distributions/TruncatedNormal/Affine.lean to TauCeti/Probability/IdentDistrib/Basic.lean

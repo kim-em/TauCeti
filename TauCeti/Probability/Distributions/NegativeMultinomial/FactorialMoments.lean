@@ -10,12 +10,15 @@ import TauCeti.Probability.Distributions.Poisson.FactorialMoments
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.MeasureTheory.Integral.Bind
 import Mathlib.Combinatorics.Enumerative.Stirling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed factorial moments of negative-multinomial counts
 
-The mixed falling-factorial moment of orders `n i`, with total order `N`, is
-`r (r + 1) ⋯ (r + N - 1) * ∏ i, (p i / p₀) ^ n i`.
+The mixed falling-factorial moment of orders $`n_i`, with total order $`N`, is
+$`r (r + 1) \cdots (r + N - 1) \prod_i \left(\frac{p_i}{p_0}\right)^{n_i}`.
 The formula includes shape zero, zero category weights, empty category types, and order zero.
 Every mixed factorial moment is integrable. Ordinary mixed natural moments are obtained
 by the finite Stirling expansion, with integrability proved before evaluating the integral.
@@ -27,9 +30,10 @@ calculation establish integrability before using the real integral.
 
 ## References
 
-* F. Ouimet, *Moments of the negative multinomial distribution*, 2022.
+* F. Ouimet, _Moments of the negative multinomial distribution_, 2022.
 * The Poisson factorial-moment series and its mixture integration are provided by
-  `hasSum_descFactorial_poissonMeasure` and `integral_descFactorial_mixedPoissonMeasure`.
+  {name (scope := "TauCeti.Probability.Distributions.Poisson.Basic")}`TauCeti.Probability.hasSum_descFactorial_poissonMeasure`
+  and {forward_lean (ns := TauCeti.Probability)}`integral_descFactorial_mixedPoissonMeasure`.
 -/
 
 public section
@@ -76,8 +80,8 @@ theorem integrable_prod_descFactorial_negativeMultinomialMeasure (r p₀ : ℝ)
       (∏ i, (p i : ℝ) ^ n i)).congr
         (integral_prod_descFactorial_pi_poissonMeasure_mul_toNNReal_ae r p₀ p n).symm
 
-/-- The mixed factorial moment of total order `N` is the rising factorial of `r` of order `N`
-times the product of the category-to-success weight ratios to their respective orders. -/
+/-- The mixed factorial moment of total order $`N` is the rising factorial of {lean}`r` of order
+$`N` times the product of the category-to-success weight ratios to their respective orders. -/
 @[simp]
 theorem integral_prod_descFactorial_negativeMultinomialMeasure {r p₀ : ℝ}
     (hr : 0 ≤ r) (hp₀ : 0 < p₀) {p : ι → ℝ≥0}

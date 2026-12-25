@@ -16,60 +16,68 @@ import TauCeti.Probability.Distributions.Gaussian.Integrable
 import TauCeti.Probability.Distributions.Gaussian.Stein.Bounds
 import TauCeti.Probability.Distributions.Gaussian.Stein.Derivative
 import TauCeti.Probability.Distributions.Gaussian.Stein.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wasserstein distance to the standard normal law through the Stein class
 
-Let `γ = gaussianReal 0 1`. The *Stein class* `TauCeti.Probability.steinClass` is the set of
-differentiable `f : ℝ → ℝ` with `|f| ≤ 1`, `|f′| ≤ √(2/π)` and `f′` `2`-Lipschitz. By the bounds
-on the Stein solution, it contains the solution `f_h` of the Stein equation
-`f′(w) - w f(w) = h(w) - ∫ h dγ` for every `1`-Lipschitz `h`.
+Let $`\gamma = \operatorname{gaussianReal}(0, 1)`. The _Stein class_
+{forward}`TauCeti.Probability.steinClass` is the set of differentiable
+$`f : \mathbb{R} \to \mathbb{R}` with $`|f| \le 1`, $`|f'| \le \sqrt{2/\pi}` and $`f'`
+$`2`-Lipschitz. By the bounds on the Stein solution, it contains the solution $`f_h` of the Stein
+equation $`f'(w) - w f(w) = h(w) - \int h \, d\gamma` for every $`1`-Lipschitz $`h`.
 
-Integrating the Stein equation against a law `μ` turns `∫ h dμ - ∫ h dγ` into the integral of the
-Stein operator `f ↦ f′(x) - x f(x)` applied to `f_h`. Combined with the Kantorovich–Rubinstein
-duality, this bounds the `1`-Wasserstein distance from `μ` to `γ` by the supremum, over the Stein
-class, of `|∫ (f′(x) - x f(x)) dμ(x)|`. This is the form in which Stein's method bounds the
-distance to the normal law: a normal approximation theorem in `W₁` only has to control the
-Stein operator, uniformly over a class of functions with explicit bounds.
+Integrating the Stein equation against a law $`\mu` turns $`\int h \, d\mu - \int h \, d\gamma` into
+the integral of the Stein operator $`f \mapsto f'(x) - x f(x)` applied to $`f_h`. Combined with the
+Kantorovich–Rubinstein duality, this bounds the $`1`-Wasserstein distance from $`\mu` to $`\gamma`
+by the supremum, over the Stein class, of $`\left|\int (f'(x) - x f(x)) \, d\mu(x)\right|`. This is
+the form in which Stein's method bounds the distance to the normal law: a normal approximation
+theorem in $`W_1` only has to control the Stein operator, uniformly over a class of functions with
+explicit bounds.
 
-The bound needs no moment hypothesis on `μ`. If `μ` has no finite first moment, the supremum is
-infinite: the truncations `x ↦ min |x| n` are `1`-Lipschitz and bounded, so their integrals
-against `μ` are controlled by the supremum, while they increase to `∫ |x| dμ = ∞`.
+The bound needs no moment hypothesis on $`\mu`. If $`\mu` has no finite first moment, the supremum
+is infinite: the truncations $`x \mapsto \min |x| n` are $`1`-Lipschitz and bounded, so their
+integrals against $`\mu` are controlled by the supremum, while they increase to
+$`\int |x| \, d\mu = \infty`.
 
 ## Main definitions
 
-* `TauCeti.Probability.steinClass`: differentiable `f` with `|f| ≤ 1`, `|f′| ≤ √(2/π)` and
-  `f′` `2`-Lipschitz.
+* {forward}`TauCeti.Probability.steinClass`: differentiable $`f` with $`|f| \le 1`,
+  $`|f'| \le \sqrt{2/\pi}` and $`f'` $`2`-Lipschitz.
 
 ## Main results
 
-* `TauCeti.Probability.abs_sub_sub_mul_deriv_le_sq`: the first-order Taylor remainder of a
+* {forward}`TauCeti.Probability.abs_sub_sub_mul_deriv_le_sq`: the first-order Taylor remainder of a
   function in the Stein class is at most the square of the increment.
-* `TauCeti.Probability.integrable_deriv_comp_of_mem_steinClass`,
-  `TauCeti.Probability.integrable_mul_comp_of_mem_steinClass`: for `f` in the Stein class,
-  `f′(Y)` is integrable for a finite measure, and `X f(Y)` is integrable for integrable `X`.
-* `TauCeti.Probability.steinSolution_mem_steinClass`: the Stein solution of a `1`-Lipschitz test
-  function lies in the Stein class.
-* `TauCeti.Probability.abs_sub_sub_mul_deriv_le_of_mem_steinClass`: Taylor's formula on the Stein
-  class, `|f(y) - f(x) - (y - x) f′(x)| ≤ (y - x)²`.
-* `TauCeti.Probability.integral_stein_steinSolution`: for continuous `h` integrable against `γ`
-  and against a probability measure `μ`, `∫ (f_h′(x) - x f_h(x)) dμ(x) = ∫ h dμ - ∫ h dγ`.
-* `TauCeti.Probability.iSup_steinClass_eq_top_of_not_hasFiniteMoment`: without a finite first
-  moment, the supremum of the Stein operator over the Stein class is infinite.
-* `TauCeti.Probability.wassersteinEDist_le_iSup_steinClass`: for every probability measure `μ`
-  on `ℝ`, `W₁(μ, γ) ≤ ⨆ f ∈ steinClass, |∫ (f′(x) - x f(x)) dμ(x)|`.
+* {forward}`TauCeti.Probability.integrable_deriv_comp_of_mem_steinClass`,
+  {forward}`TauCeti.Probability.integrable_mul_comp_of_mem_steinClass`: for $`f` in the Stein class,
+  $`f'(Y)` is integrable for a finite measure, and $`X f(Y)` is integrable for integrable $`X`.
+* {forward}`TauCeti.Probability.steinSolution_mem_steinClass`: the Stein solution of a
+  $`1`-Lipschitz test function lies in the Stein class.
+* {forward}`TauCeti.Probability.abs_sub_sub_mul_deriv_le_of_mem_steinClass`: Taylor's formula on the
+  Stein class, $`|f(y) - f(x) - (y - x) f'(x)| \le (y - x)^2`.
+* {forward}`TauCeti.Probability.integral_stein_steinSolution`: for continuous $`h` integrable
+  against $`\gamma` and against a probability measure $`\mu`,
+  $`\int (f_h'(x) - x f_h(x)) \, d\mu(x) = \int h \, d\mu - \int h \, d\gamma`.
+* {forward}`TauCeti.Probability.iSup_steinClass_eq_top_of_not_hasFiniteMoment`: without a finite
+  first moment, the supremum of the Stein operator over the Stein class is infinite.
+* {forward}`TauCeti.Probability.wassersteinEDist_le_iSup_steinClass`: for every probability measure
+  $`\mu` on $`\mathbb{R}`,
+  $`W_1(\mu, \gamma) \le \sup_{f \in \operatorname{steinClass}} \left|\int (f'(x) - x f(x)) \, d\mu(x)\right|`.
 
 ## Implementation notes
 
-The class here bounds `f` by `1` and asks `f′` to be `2`-Lipschitz, where Ross bounds `f` and
-`f''` by `2`: the bound `|f_h| ≤ ‖h′‖` is Daly's sharper one, and a `2`-Lipschitz derivative
+The class here bounds $`f` by $`1` and asks $`f'` to be $`2`-Lipschitz, where Ross bounds $`f` and
+$`f''` by $`2`: the bound $`|f_h| \le \|h'\|` is Daly's sharper one, and a $`2`-Lipschitz derivative
 is what the Taylor expansions of Stein's method use, with no second derivative needed.
 
 ## References
 
-* N. Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210–293,
+* N. Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210–293,
   Theorem 3.1.
-* F. Daly, *Upper bounds for Stein-type operators*, Electronic Journal of Probability 13 (2008),
+* F. Daly, _Upper bounds for Stein-type operators_, Electronic Journal of Probability 13 (2008),
   566–587, (1.6) and Theorem 1.1.
 -/
 
@@ -80,9 +88,9 @@ open scoped NNReal ENNReal
 
 namespace TauCeti.Probability
 
-/-- The **Stein class** of the standard normal law: the differentiable `f : ℝ → ℝ` with
-`|f| ≤ 1`, `|f′| ≤ √(2/π)` and `f′` `2`-Lipschitz. It contains the Stein solution of every
-`1`-Lipschitz test function. -/
+/-- The *Stein class* of the standard normal law: the differentiable
+$`f : \mathbb{R} \to \mathbb{R}` with $`|f| \le 1`, $`|f'| \le \sqrt{2/\pi}` and $`f'`
+$`2`-Lipschitz. It contains the Stein solution of every $`1`-Lipschitz test function. -/
 def steinClass : Set (ℝ → ℝ) :=
   {f | Differentiable ℝ f ∧ (∀ x, |f x| ≤ 1) ∧ (∀ x, |deriv f x| ≤ √(2 / π)) ∧
     LipschitzWith 2 (deriv f)}
@@ -95,7 +103,7 @@ theorem mem_steinClass {f : ℝ → ℝ} :
   exact Iff.rfl
 
 /-- The first-order Taylor remainder of a function in the Stein class is at most the square of
-the increment: `|f (x + h) - f x - h f′(x)| ≤ h²`, since `f′` is `2`-Lipschitz. -/
+the increment: $`|f (x + h) - f x - h f'(x)| \le h^2`, since $`f'` is $`2`-Lipschitz. -/
 theorem abs_sub_sub_mul_deriv_le_sq {f : ℝ → ℝ} (hf : f ∈ steinClass) (x h : ℝ) :
     |f (x + h) - f x - h * deriv f x| ≤ h ^ 2 := by
   obtain ⟨hfd, -, -, hf3⟩ := mem_steinClass.1 hf
@@ -114,8 +122,8 @@ theorem abs_sub_sub_mul_deriv_le_sq {f : ℝ → ℝ} (hf : f ∈ steinClass) (x
   rw [Real.norm_eq_abs, mul_assoc, abs_mul_abs_self]
   ring
 
-/-- The derivative of a function in the Stein class is bounded by `√(2/π)`, so its composite
-with an almost everywhere measurable `Y` is integrable for a finite measure. -/
+/-- The derivative of a function in the Stein class is bounded by $`\sqrt{2/\pi}`, so its composite
+with an almost everywhere measurable {lean}`Y` is integrable for a finite measure. -/
 theorem integrable_deriv_comp_of_mem_steinClass {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} [IsFiniteMeasure P] {f : ℝ → ℝ} (hf : f ∈ steinClass) {Y : Ω → ℝ}
     (hY : AEMeasurable Y P) :
@@ -124,8 +132,8 @@ theorem integrable_deriv_comp_of_mem_steinClass {Ω : Type*} {mΩ : MeasurableSp
   exact .of_bound (hf3.continuous.comp_aestronglyMeasurable hY.aestronglyMeasurable) √(2 / π)
     (.of_forall fun ω => hf2 (Y ω))
 
-/-- A function in the Stein class is bounded by `1`, so `X f(Y)` is integrable for integrable `X`
-and almost everywhere measurable `Y`. -/
+/-- A function in the Stein class is bounded by $`1`, so $`X f(Y)` is integrable for integrable
+{lean}`X` and almost everywhere measurable {lean}`Y`. -/
 theorem integrable_mul_comp_of_mem_steinClass {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {f : ℝ → ℝ} (hf : f ∈ steinClass) {X Y : Ω → ℝ} (hX : Integrable X P)
     (hY : AEMeasurable Y P) :
@@ -134,7 +142,7 @@ theorem integrable_mul_comp_of_mem_steinClass {Ω : Type*} {mΩ : MeasurableSpac
   exact hX.mul_bdd (hfd.continuous.comp_aestronglyMeasurable hY.aestronglyMeasurable)
     (.of_forall fun ω => (Real.norm_eq_abs _).trans_le (hf1 _))
 
-/-- The Stein solution of a `1`-Lipschitz test function lies in the Stein class. See Ross,
+/-- The Stein solution of a $`1`-Lipschitz test function lies in the Stein class. See Ross,
 Lemma 2.5, and Daly, (1.6) and Theorem 1.1. -/
 theorem steinSolution_mem_steinClass {h : ℝ → ℝ} (hh : LipschitzWith 1 h) :
     steinSolution h ∈ steinClass := by
@@ -144,9 +152,9 @@ theorem steinSolution_mem_steinClass {h : ℝ → ℝ} (hh : LipschitzWith 1 h) 
   · simpa using abs_deriv_steinSolution_le hh w
   · simpa using lipschitzWith_deriv_steinSolution hh
 
-/-- **Taylor's formula on the Stein class.** The derivative of a function of the Stein class is
-`2`-Lipschitz, so its first-order Taylor remainder is at most the square of the increment:
-`|f(y) - f(x) - (y - x) f′(x)| ≤ (y - x)²`. This is the expansion that Stein's method applies to
+/-- *Taylor's formula on the Stein class.* The derivative of a function of the Stein class is
+$`2`-Lipschitz, so its first-order Taylor remainder is at most the square of the increment:
+$`|f(y) - f(x) - (y - x) f'(x)| \le (y - x)^2`. This is the expansion that Stein's method applies to
 sums of random variables. -/
 theorem abs_sub_sub_mul_deriv_le_of_mem_steinClass {f : ℝ → ℝ} (hf : f ∈ steinClass) (x y : ℝ) :
     |f y - f x - (y - x) * deriv f x| ≤ (y - x) ^ 2 := by
@@ -169,9 +177,9 @@ theorem abs_sub_sub_mul_deriv_le_of_mem_steinClass {f : ℝ → ℝ} (hf : f ∈
   rw [hrem, hint, Real.norm_eq_abs] at h
   exact h
 
-/-- **The integrated Stein equation.** For a continuous `h` integrable against both the standard
-normal law and a probability measure `μ`, the Stein operator applied to the Stein solution `f_h`
-integrates against `μ` to `∫ h dμ - ∫ h dγ`. -/
+/-- *The integrated Stein equation.* For a continuous {lean}`h` integrable against both the standard
+normal law and a probability measure {lean}`μ`, the Stein operator applied to the Stein solution
+$`f_h` integrates against {lean}`μ` to $`\int h \, d\mu - \int h \, d\gamma`. -/
 theorem integral_stein_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1))
     (hc : Continuous h) {μ : Measure ℝ} [IsProbabilityMeasure μ] (hμ : Integrable h μ) :
     ∫ x, (deriv (steinSolution h) x - x * steinSolution h x) ∂μ =
@@ -182,8 +190,10 @@ theorem integral_stein_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gauss
     ring
   simp [hstein, integral_sub hμ (integrable_const _)]
 
-/-- For a `1`-Lipschitz `h` integrable against a probability measure `μ`, the Stein solution `f_h`
-bounds `∫ h dμ - ∫ h dγ` by the supremum of the Stein operator over the Stein class. -/
+/-- For a $`1`-Lipschitz {lean}`h` integrable against a probability measure {lean}`μ`, the Stein
+solution $`f_h` bounds $`\int h \, d\mu - \int h \, d\gamma` by the supremum of the Stein operator
+over the Stein class.
+-/
 private theorem ofReal_integral_sub_integral_le_iSup_steinClass {h : ℝ → ℝ}
     (hh : LipschitzWith 1 h) {μ : Measure ℝ} [IsProbabilityMeasure μ] (hμ : Integrable h μ) :
     ENNReal.ofReal (∫ x, h x ∂μ - ∫ x, h x ∂gaussianReal 0 1) ≤
@@ -193,9 +203,9 @@ private theorem ofReal_integral_sub_integral_le_iSup_steinClass {h : ℝ → ℝ
     le_iSup₂ (f := fun f _ => ‖∫ x, (deriv f x - x * f x) ∂μ‖ₑ) (steinSolution h)
       (steinSolution_mem_steinClass hh)
 
-/-- The truncation `x ↦ min ‖x‖ n` of the norm bounds the integral of `‖x‖ₑ ⊓ n` against a
-probability measure by the supremum of the Stein operator over the Stein class, up to the
-constant `∫ |x| dγ`. -/
+/-- The truncation $`x \mapsto \min \|x\| n` of the norm bounds the integral of $`\|x\|_e \sqcap n`
+against a probability measure by the supremum of the Stein operator over the Stein class, up to the
+constant $`\int |x| \, d\gamma`. -/
 private theorem lintegral_enorm_inf_natCast_le_iSup_steinClass (μ : Measure ℝ)
     [IsProbabilityMeasure μ] (n : ℕ) :
     ∫⁻ x, ‖x‖ₑ ⊓ n ∂μ ≤ (⨆ f ∈ steinClass, ‖∫ x, (deriv f x - x * f x) ∂μ‖ₑ) +
@@ -221,9 +231,9 @@ private theorem lintegral_enorm_inf_natCast_le_iSup_steinClass (μ : Measure ℝ
       · exact ofReal_integral_sub_integral_le_iSup_steinClass hg hgμ
       · exact fun x => min_le_left _ _
 
-/-- **Without a finite first moment, the Stein operator is unbounded on the Stein class.** If a
-probability measure `μ` on `ℝ` has no finite first moment, then the supremum of
-`|∫ (f′(x) - x f(x)) dμ(x)|` over the Stein class is infinite. -/
+/-- *Without a finite first moment, the Stein operator is unbounded on the Stein class.* If a
+probability measure {lean}`μ` on $`\mathbb{R}` has no finite first moment, then the supremum of
+$`\left|\int (f'(x) - x f(x)) \, d\mu(x)\right|` over the Stein class is infinite. -/
 theorem iSup_steinClass_eq_top_of_not_hasFiniteMoment {μ : Measure ℝ} [IsProbabilityMeasure μ]
     (hμ : ¬HasFiniteMoment 1 μ) :
     ⨆ f ∈ steinClass, ‖∫ x, (deriv f x - x * f x) ∂μ‖ₑ = ∞ := by
@@ -243,12 +253,12 @@ theorem iSup_steinClass_eq_top_of_not_hasFiniteMoment {μ : Measure ℝ} [IsProb
   exact lt_of_le_of_lt (iSup_le (lintegral_enorm_inf_natCast_le_iSup_steinClass μ))
     (ENNReal.add_lt_top.2 ⟨lt_top_iff_ne_top.2 hS, ENNReal.ofReal_lt_top⟩)
 
-/-- **The Wasserstein distance to the standard normal law through the Stein class.** For every
-probability measure `μ` on `ℝ`, `W₁(μ, γ)` is at most the supremum over the Stein class of
-`|∫ (f′(x) - x f(x)) dμ(x)|`. No moment hypothesis is needed: without a finite first moment the
-right side is infinite. A variant of Ross, Theorem 3.1: the class here bounds `f` by `1` and asks
-`f′` to be `2`-Lipschitz, where Ross bounds `f` and `f''` by `2`, so neither class contains the
-other. -/
+/-- *The Wasserstein distance to the standard normal law through the Stein class.* For every
+probability measure {lean}`μ` on $`\mathbb{R}`, $`W_1(\mu, \gamma)` is at most the supremum over the
+Stein class of $`\left|\int (f'(x) - x f(x)) \, d\mu(x)\right|`. No moment hypothesis is needed:
+without a finite first moment the right side is infinite. A variant of Ross, Theorem 3.1: the class
+here bounds $`f` by $`1` and asks $`f'` to be $`2`-Lipschitz, where Ross bounds $`f` and $`f''` by
+$`2`, so neither class contains the other. -/
 theorem wassersteinEDist_le_iSup_steinClass (μ : Measure ℝ) [IsProbabilityMeasure μ] :
     wassersteinEDist 1 μ (gaussianReal 0 1) ≤
       ⨆ f ∈ steinClass, ‖∫ x, (deriv f x - x * f x) ∂μ‖ₑ := by

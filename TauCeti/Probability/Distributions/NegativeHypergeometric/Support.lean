@@ -8,14 +8,17 @@ module
 public import TauCeti.MeasureTheory.Measure.Dirac
 public import TauCeti.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Distributions.NegativeHypergeometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological support of the negative hypergeometric distribution
 
-For valid parameters and a positive number `r` of awaited successes, every failure count from
-`0` through `N - K` has positive mass. Thus the native negative hypergeometric law has support
-`Set.Icc 0 (N - K)`. When `r = 0` its support is the singleton zero, while invalid parameters
-give the empty support because the totalized measure is zero.
+For valid parameters and a positive number $`r` of awaited successes, every failure count from $`0`
+through $`N - K` has positive mass. Thus the native negative hypergeometric law has support
+{forward_lean}`Set.Icc 0 (N - K)`. When $`r = 0` its support is the singleton zero, while invalid
+parameters give the empty support because the totalized measure is zero.
 
 The real-cast law has the corresponding finite set of nonnegative integer points as its support.
 These support formulas distinguish the finite native carrier from the whole real interval between
@@ -23,10 +26,10 @@ its endpoints.
 
 ## Main results
 
-* `TauCeti.Probability.support_negativeHypergeometricMeasure` gives the exact totalized native
-  support.
-* `TauCeti.Probability.support_map_cast_negativeHypergeometricMeasure` gives the support after
-  casting the count to `ℝ`.
+* {forward}`TauCeti.Probability.support_negativeHypergeometricMeasure` gives the exact totalized
+  native support.
+* {forward}`TauCeti.Probability.support_map_cast_negativeHypergeometricMeasure` gives the support
+  after casting the count to $`\mathbb{R}`.
 -/
 
 public section
@@ -38,7 +41,7 @@ open MeasureTheory Set
 namespace TauCeti.Probability
 
 /-- At valid parameters with a positive awaited-success count, the native negative
-hypergeometric law has support exactly `0, …, N - K`. -/
+hypergeometric law has support exactly $`0, \ldots, N - K`. -/
 theorem support_negativeHypergeometricMeasure_of_pos {N K r : ℕ} (hr : r ≤ K)
     (hK : K ≤ N) (hr0 : 0 < r) :
     (negativeHypergeometricMeasure N K r).support = Icc 0 (N - K) := by
@@ -59,8 +62,8 @@ theorem support_negativeHypergeometricMeasure_of_pos {N K r : ℕ} (hr : r ≤ K
       singleton_subset_iff.mpr (mem_of_mem_nhds hU)
 
 /-- The exact native support of every totalized negative hypergeometric law. Valid parameters
-with `r = 0` give the singleton zero, valid parameters with `r > 0` give every count through
-`N - K`, and invalid parameters give the empty set. -/
+with $`r = 0` give the singleton zero, valid parameters with $`r > 0` give every count through
+$`N - K`, and invalid parameters give the empty set. -/
 @[simp]
 theorem support_negativeHypergeometricMeasure (N K r : ℕ) :
     (negativeHypergeometricMeasure N K r).support =

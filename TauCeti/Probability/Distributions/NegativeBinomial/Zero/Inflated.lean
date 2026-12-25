@@ -8,34 +8,39 @@ module
 public import TauCeti.Probability.Distributions.NegativeBinomial.Quantile
 public import TauCeti.Probability.Distributions.NegativeBinomial.Transforms
 public import TauCeti.Probability.Distributions.Zero.Inflation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-inflated negative-binomial distribution
 
-The zero-inflated negative-binomial law with shape `r`, success probability `p` and inflation
-weight `w ∈ [0, 1]` is `(negativeBinomialMeasure r p).atomMixture 0 w`, the mixture
-`w δ₀ + (1 - w) NB(r, p)`. This file specializes the generic zero-inflation formulas of
-`TauCeti.Probability.Distributions.Zero.Inflation` using the negative-binomial mass `p ^ r` at
-zero:
+The zero-inflated negative-binomial law with shape $`r`, success probability $`p` and inflation
+weight $`w \in [0, 1]` is
+{forward_lean (ns := TauCeti.Probability)}`(negativeBinomialMeasure r p).atomMixture 0 w`, the
+mixture $`w \delta_0 + (1 - w) \operatorname{NB}(r, p)`. This file specializes the generic
+zero-inflation formulas of {module}`TauCeti.Probability.Distributions.Zero.Inflation` using the
+negative-binomial mass $`p^r` at zero:
 
-* the masses `w + (1 - w) p ^ r` at zero and `(1 - w) negativeBinomialWeightReal r p k` for
-  `k ≠ 0`;
-* the mean `(1 - w) r (1 - p) / p` and the variance `(1 - w) r (1 - p) (1 + w r (1 - p)) / p ^ 2`;
-* the exponential-integrability domain: all of `ℝ` at `w = 1`, and otherwise the negative-binomial
-  domain `{t | (1 - p) exp t < 1}`;
-* the cdf `w + (1 - w) I_p(r, ⌊x⌋₊ + 1)` through the regularized incomplete Beta function, and the
-  quantile as the least index whose zero-inflated cumulative mass `w + (1 - w) I_p(r, j + 1)`
-  reaches the level, or equivalently as zero up to the mass at zero and the negative-binomial
-  quantile at the rescaled level `(u - w) / (1 - w)` above it.
+* the masses $`w + (1 - w) p^r` at zero and
+  {forward_lean (ns := TauCeti.Probability)}`(1 - (w : ℝ)) * negativeBinomialWeightReal r p k` for
+  $`k \ne 0`;
+* the mean $`(1 - w) r (1 - p) / p` and the variance $`(1 - w) r (1 - p) (1 + w r (1 - p)) / p^2`;
+* the exponential-integrability domain: all of $`\mathbb{R}` at $`w = 1`, and otherwise the
+  negative-binomial domain $`\{t \mid (1 - p) \exp(t) < 1\}`;
+* the cdf $`w + (1 - w) I_p(r, \lfloor x\rfloor_+ + 1)` through the regularized incomplete Beta
+  function, and the quantile as the least index whose zero-inflated cumulative mass
+  $`w + (1 - w) I_p(r, j + 1)` reaches the level, or equivalently as zero up to the mass at zero and
+  the negative-binomial quantile at the rescaled level $`(u - w) / (1 - w)` above it.
 
 The masses, mean and variance, and the quantile as zero up to the mass at zero and the rescaled
-negative-binomial quantile above it, also cover the Dirac boundaries `r = 0` and `p = 1`; the
+negative-binomial quantile above it, also cover the Dirac boundaries $`r = 0` and $`p = 1`; the
 exponential-integrability domain, the incomplete-Beta cdf and the least-index quantile need
-`0 < r`.
+$`0 < r`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, chapter 8.
 -/
 
@@ -50,7 +55,7 @@ namespace TauCeti.Probability
 
 variable {r p : ℝ} (w : unitInterval)
 
-/-- The zero-inflated negative-binomial law has mass `w + (1 - w) p ^ r` at zero. -/
+/-- The zero-inflated negative-binomial law has mass $`w + (1 - w) p^r` at zero. -/
 theorem negativeBinomialMeasure_atomMixture_zero_real_singleton_zero (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) :
     ((negativeBinomialMeasure r p).atomMixture 0 w).real {0} =
@@ -59,7 +64,7 @@ theorem negativeBinomialMeasure_atomMixture_zero_real_singleton_zero (hr : 0 ≤
   rw [Measure.atomMixture_real_singleton, negativeBinomialMeasure_real_singleton_zero hr hp hp1]
 
 /-- Away from zero, the zero-inflated negative-binomial law rescales the negative-binomial masses
-by `1 - w`. -/
+by $`1 - w`. -/
 theorem negativeBinomialMeasure_atomMixture_zero_real_singleton (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) {k : ℕ} (hk : k ≠ 0) :
     ((negativeBinomialMeasure r p).atomMixture 0 w).real {k} =
@@ -69,8 +74,8 @@ theorem negativeBinomialMeasure_atomMixture_zero_real_singleton (hr : 0 ≤ r) (
     negativeBinomialMeasure_real_singleton hr hp hp1]
 
 /-- The exact exponential-integrability domain of the zero-inflated negative-binomial law of
-positive shape: all of `ℝ` for the point mass at `w = 1`, and otherwise the negative-binomial
-domain `{t | (1 - p) exp t < 1}`. -/
+positive shape: all of $`\mathbb{R}` for the point mass at $`w = 1`, and otherwise the
+negative-binomial domain $`\{t \mid (1 - p) \exp(t) < 1\}`. -/
 theorem integrableExpSet_id_map_cast_negativeBinomialMeasure_atomMixture_zero (hr : 0 < r)
     (hp : 0 < p) :
     integrableExpSet id (((negativeBinomialMeasure r p).atomMixture 0 w).map (Nat.cast : ℕ → ℝ)) =
@@ -78,7 +83,7 @@ theorem integrableExpSet_id_map_cast_negativeBinomialMeasure_atomMixture_zero (h
   rw [Measure.map_natCast_atomMixture_zero, Measure.integrableExpSet_id_atomMixture,
     integrableExpSet_id_map_cast_negativeBinomialMeasure hr hp]
 
-/-- The mean of the zero-inflated negative-binomial law is `(1 - w) r (1 - p) / p`. -/
+/-- The mean of the zero-inflated negative-binomial law is $`(1 - w) r (1 - p) / p`. -/
 theorem integral_id_map_cast_negativeBinomialMeasure_atomMixture_zero (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) :
     ∫ x, x ∂((negativeBinomialMeasure r p).atomMixture 0 w).map (Nat.cast : ℕ → ℝ) =
@@ -90,7 +95,7 @@ theorem integral_id_map_cast_negativeBinomialMeasure_atomMixture_zero (hr : 0 �
   ring
 
 /-- The variance of the zero-inflated negative-binomial law is
-`(1 - w) r (1 - p) (1 + w r (1 - p)) / p ^ 2`. -/
+$`(1 - w) r (1 - p) (1 + w r (1 - p)) / p^2`. -/
 theorem variance_id_map_cast_negativeBinomialMeasure_atomMixture_zero (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) :
     variance id (((negativeBinomialMeasure r p).atomMixture 0 w).map (Nat.cast : ℕ → ℝ)) =
@@ -104,7 +109,7 @@ theorem variance_id_map_cast_negativeBinomialMeasure_atomMixture_zero (hr : 0 �
   ring
 
 /-- At a nonnegative point, the cdf of the zero-inflated negative-binomial law of positive shape
-is `w + (1 - w) I_p(r, ⌊x⌋₊ + 1)`. -/
+is $`w + (1 - w) I_p(r, \lfloor x\rfloor_+ + 1)`. -/
 theorem cdf_map_cast_negativeBinomialMeasure_atomMixture_zero (hr : 0 < r) (hp : 0 < p)
     (hp1 : p ≤ 1) {x : ℝ} (hx : 0 ≤ x) :
     cdf (((negativeBinomialMeasure r p).atomMixture 0 w).map (Nat.cast : ℕ → ℝ)) x =
@@ -120,9 +125,9 @@ theorem cdf_map_cast_negativeBinomialMeasure_atomMixture_zero_of_neg (hr : 0 ≤
   let _ := isProbabilityMeasure_negativeBinomialMeasure hr hp hp1
   exact Measure.cdf_map_natCast_of_neg _ hx
 
-/-- A natural number is the quantile of the zero-inflated negative-binomial law of positive shape
-at an interior level `u` exactly when it is the least index whose zero-inflated cumulative mass
-`w + (1 - w) I_p(r, j + 1)` reaches `u`. -/
+/-- A natural number is the quantile of the zero-inflated negative-binomial law of positive shape at
+an interior level {lean}`u` exactly when it is the least index whose zero-inflated cumulative mass
+$`w + (1 - w) I_p(r, j + 1)` reaches {lean}`u`. -/
 theorem quantile_map_cast_negativeBinomialMeasure_atomMixture_zero_eq_iff (hr : 0 < r)
     (hp : 0 < p) (hp1 : p ≤ 1) {u : ℝ} (hu : u ∈ Ioo 0 1) (k : ℕ) :
     (((negativeBinomialMeasure r p).atomMixture 0 w).map (Nat.cast : ℕ → ℝ)).quantile u = k ↔
@@ -132,7 +137,7 @@ theorem quantile_map_cast_negativeBinomialMeasure_atomMixture_zero_eq_iff (hr : 
     negativeBinomialMeasure_real_Iic hr hp hp1]
 
 /-- At an interior level, the quantile of the zero-inflated negative-binomial law is zero exactly
-up to the mass `w + (1 - w) p ^ r` at zero. -/
+up to the mass $`w + (1 - w) p^r` at zero. -/
 theorem quantile_map_cast_negativeBinomialMeasure_atomMixture_zero_eq_zero_iff (hr : 0 ≤ r)
     (hp : 0 < p) (hp1 : p ≤ 1) {u : ℝ} (hu : u ∈ Ioo 0 1) :
     (((negativeBinomialMeasure r p).atomMixture 0 w).map (Nat.cast : ℕ → ℝ)).quantile u = 0 ↔
@@ -142,7 +147,7 @@ theorem quantile_map_cast_negativeBinomialMeasure_atomMixture_zero_eq_zero_iff (
     negativeBinomialMeasure_real_singleton_zero hr hp hp1]
 
 /-- The quantile of the zero-inflated negative-binomial law is zero up to the mass at zero, and
-above it is the negative-binomial quantile at the rescaled level `(u - w) / (1 - w)`. -/
+above it is the negative-binomial quantile at the rescaled level $`(u - w) / (1 - w)`. -/
 theorem quantile_map_cast_negativeBinomialMeasure_atomMixture_zero (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) {u : ℝ} (hu : u ∈ Ioc 0 1) :
     (((negativeBinomialMeasure r p).atomMixture 0 w).map (Nat.cast : ℕ → ℝ)).quantile u =

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Cdf
 public import TauCeti.Probability.Distributions.Hypergeometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The real hypergeometric cumulative distribution function
@@ -15,16 +18,17 @@ The hypergeometric law counts marked objects in a sample drawn without replaceme
 this count to the reals gives a cumulative distribution function that vanishes at negative
 cutoffs and sums the singleton masses through the natural floor at nonnegative cutoffs.
 
-`cdf_map_cast_hypergeometricMeasure` gives this finite-sum formula at nonnegative cutoffs, and
-`cdf_map_cast_hypergeometricMeasure_of_neg` gives zero at negative cutoffs, for every valid
-population, marked count, and sample size, including a population of size zero.
-They use the native cumulative-mass formula from
-`TauCeti.Probability.Distributions.Hypergeometric.Basic` and the natural-cast cdf bridge from
-`TauCeti.Probability.Cdf`.
+{forward (full := TauCeti.Probability.cdf_map_cast_hypergeometricMeasure)}`cdf_map_cast_hypergeometricMeasure`
+gives this finite-sum formula at nonnegative cutoffs, and
+{forward (full := TauCeti.Probability.cdf_map_cast_hypergeometricMeasure_of_neg)}`cdf_map_cast_hypergeometricMeasure_of_neg`
+gives zero at negative cutoffs, for every valid population, marked count, and sample size, including
+a population of size zero. They use the native cumulative-mass formula from
+{module}`TauCeti.Probability.Distributions.Hypergeometric.Basic` and the natural-cast cdf bridge
+from {module}`TauCeti.Probability.Cdf`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 

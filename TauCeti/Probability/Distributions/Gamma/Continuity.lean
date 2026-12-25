@@ -11,15 +11,19 @@ import TauCeti.Probability.Distributions.Gamma.CharFun
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of gamma laws
 
-The gamma law varies jointly weakly continuously with its positive shape and rate.
-The statement uses `ProbabilityMeasure ℝ`, whose topology is weak convergence, and the
+The gamma law varies jointly weakly continuously with its positive shape and rate. The statement
+uses {lean}`MeasureTheory.ProbabilityMeasure ℝ`, whose topology is weak convergence, and the
 ordinary product topology on the two positive parameters.
 
-Continuity of the principal complex power in `charFun_gammaMeasure` gives the result through
-Mathlib's Lévy convergence theorem, `ProbabilityMeasure.tendsto_of_tendsto_charFun`.
+Continuity of the principal complex power in
+{name (full := TauCeti.Probability.charFun_gammaMeasure)}`charFun_gammaMeasure` gives the result
+through Mathlib's Lévy convergence theorem,
+{name (full := MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_charFun)}`ProbabilityMeasure.tendsto_of_tendsto_charFun`.
 The base has real part one, so varying the rate never crosses the branch cut.
 -/
 

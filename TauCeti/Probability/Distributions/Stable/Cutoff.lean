@@ -9,14 +9,16 @@ public import TauCeti.Probability.Distributions.Stable.Approximation.Basic
 public import TauCeti.Probability.Distributions.Stable.SmallJump.Remainder
 public import TauCeti.Probability.Distributions.CompoundPoisson.Intensity
 
+set_option doc.verso true
+
 /-!
 # Splitting compensated stable approximations at a jump cutoff
 
-For `0 < ε ≤ r`, the stable Lévy jumps larger than `ε` split into the band
-`ε < |x| ≤ r` and the jumps larger than `r`. Superposition of the restricted finite
+For $`0 < \varepsilon \le r`, the stable Lévy jumps larger than $`\varepsilon` split into the band
+$`\varepsilon < |x| \le r` and the jumps larger than $`r`. Superposition of the restricted finite
 intensities gives independent compound Poisson factors. The sine compensation is additive
-over these regions, so the compensated approximation at `ε` is the convolution of the
-compensated band law and the compensated approximation at `r`.
+over these regions, so the compensated approximation at $`\varepsilon` is the convolution of the
+compensated band law and the compensated approximation at $`r`.
 
 This finite-cutoff identity separates the large jumps from the small jumps before passing
 to a limit. It includes coincident cutoffs, where the band law is the point mass at zero,
@@ -24,7 +26,7 @@ and invalid stable parameters, where the underlying Lévy measure is zero.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 

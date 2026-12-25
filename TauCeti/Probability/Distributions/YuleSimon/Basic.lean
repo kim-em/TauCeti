@@ -12,33 +12,44 @@ public import TauCeti.Probability.Cdf
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Yule–Simon distribution
 
-For a shape `ρ > 0`, the Yule–Simon law is the probability measure on `ℕ` with mass
-`ρ B(k, ρ + 1)` at every positive integer `k` and no mass at zero, where `B` is Euler's beta
-function `ProbabilityTheory.beta`. Every nonpositive shape gives the zero measure.
+For a shape $`\rho > 0`, the Yule–Simon law is the probability measure on $`\mathbb{N}` with mass
+$`\rho B(k, \rho + 1)` at every positive integer $`k` and no mass at zero, where $`B` is Euler's
+beta function {name}`ProbabilityTheory.beta`. Every nonpositive shape gives the zero measure.
 
-The masses telescope: since `B(k + 1, ρ + 1) = k / (k + ρ + 1) B(k, ρ + 1)`, the mass at `k + 1` is
-the difference of consecutive values of `k B(k, ρ + 1)`, and these values tend to zero by Euler's
-limit formula for `Γ`. This gives both the normalization and the closed upper tail
-`P(X > k) = k B(k, ρ + 1)` for `k ≥ 1`.
+The masses telescope: since $`B(k + 1, \rho + 1) = k / (k + \rho + 1) B(k, \rho + 1)`, the mass at
+$`k + 1` is the difference of consecutive values of $`k B(k, \rho + 1)`, and these values tend to
+zero by Euler's limit formula for $`\Gamma`. This gives both the normalization and the closed upper
+tail $`P(X > k) = k B(k, \rho + 1)` for $`k \ge 1`.
 
 ## Main results
 
-* `isProbabilityMeasure_yuleSimonMeasure` proves normalization;
-* `yuleSimonMeasure_singleton` and `yuleSimonMeasure_real_singleton` compute the native masses,
-  and `yuleSimonMeasure_singleton_ne_zero_iff` identifies the support as the positive integers;
-* `yuleSimonMeasure_real_Ioi` gives the upper tail `P(X > k) = k B(k, ρ + 1)` for `k ≥ 1`, and
-  `yuleSimonMeasure_real_Iic` the corresponding cumulative mass;
-* `cdf_map_cast_yuleSimonMeasure` computes the cdf of the real cast law;
-* `measurable_yuleSimonMeasure` proves parameter measurability of the totalized family.
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_yuleSimonMeasure)}`isProbabilityMeasure_yuleSimonMeasure`
+  proves normalization;
+* {forward (full := TauCeti.Probability.yuleSimonMeasure_singleton)}`yuleSimonMeasure_singleton` and
+  {forward (full := TauCeti.Probability.yuleSimonMeasure_real_singleton)}`yuleSimonMeasure_real_singleton`
+  compute the native masses, and
+  {forward (full := TauCeti.Probability.yuleSimonMeasure_singleton_ne_zero_iff)}`yuleSimonMeasure_singleton_ne_zero_iff`
+  identifies the support as the positive integers;
+* {forward (full := TauCeti.Probability.yuleSimonMeasure_real_Ioi)}`yuleSimonMeasure_real_Ioi` gives
+  the upper tail $`P(X > k) = k B(k, \rho + 1)` for $`k \ge 1`, and
+  {forward (full := TauCeti.Probability.yuleSimonMeasure_real_Iic)}`yuleSimonMeasure_real_Iic` the
+  corresponding cumulative mass;
+* {forward (full := TauCeti.Probability.cdf_map_cast_yuleSimonMeasure)}`cdf_map_cast_yuleSimonMeasure`
+  computes the cdf of the real cast law;
+* {forward (full := TauCeti.Probability.measurable_yuleSimonMeasure)}`measurable_yuleSimonMeasure`
+  proves parameter measurability of the totalized family.
 
 ## References
 
-* H. A. Simon, *On a class of skew distribution functions*, Biometrika 42 (1955), 425–440.
-* N. L. Johnson, A. W. Kemp, and S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* H. A. Simon, _On a class of skew distribution functions_, Biometrika 42 (1955), 425–440.
+* N. L. Johnson, A. W. Kemp, and S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Section 6.10.3.
 -/
 
@@ -55,14 +66,14 @@ namespace Probability
 
 variable {ρ : ℝ}
 
-/-- The real Yule–Simon mass `ρ B(k, ρ + 1)` at `k`.
+/-- The real Yule–Simon mass $`\rho B(k, \rho + 1)` at {lean}`k`.
 
-At `k = 0` it vanishes because `Γ 0 = 0` in Mathlib's convention; see
-`yuleSimonWeightReal_zero`. -/
+At $`k = 0` it vanishes because $`\Gamma 0 = 0` in Mathlib's convention; see
+{forward}`yuleSimonWeightReal_zero`. -/
 def yuleSimonWeightReal (ρ : ℝ) (k : ℕ) : ℝ :=
   ρ * beta k (ρ + 1)
 
-/-- The `ℝ≥0∞`-valued Yule–Simon mass at `k`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Yule–Simon mass at {lean}`k`. -/
 def yuleSimonWeight (ρ : ℝ) (k : ℕ) : ℝ≥0∞ :=
   ENNReal.ofReal (yuleSimonWeightReal ρ k)
 
@@ -70,7 +81,8 @@ def yuleSimonWeight (ρ : ℝ) (k : ℕ) : ℝ≥0∞ :=
 theorem yuleSimonWeightReal_def (ρ : ℝ) (k : ℕ) :
     yuleSimonWeightReal ρ k = ρ * beta k (ρ + 1) := (rfl)
 
-/-- The `ℝ≥0∞`-valued Yule–Simon mass is the `ENNReal.ofReal` of the real mass. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Yule–Simon mass is the {name}`ENNReal.ofReal` of the real
+mass. -/
 theorem yuleSimonWeight_def (ρ : ℝ) (k : ℕ) :
     yuleSimonWeight ρ k = ENNReal.ofReal (yuleSimonWeightReal ρ k) := (rfl)
 
@@ -79,10 +91,10 @@ theorem yuleSimonWeight_def (ρ : ℝ) (k : ℕ) :
 theorem yuleSimonWeight_ne_top (ρ : ℝ) (k : ℕ) : yuleSimonWeight ρ k ≠ ∞ :=
   ENNReal.ofReal_ne_top
 
-/-- The Yule–Simon law with shape `ρ`.
+/-- The Yule–Simon law with shape {lean}`ρ`.
 
-For `0 < ρ` this is the weighted Dirac sum with masses `ρ B(k, ρ + 1)`, which are supported on
-the positive integers; every other shape gives the zero measure. -/
+For $`0 < \rho` this is the weighted Dirac sum with masses $`\rho B(k, \rho + 1)`, which are
+supported on the positive integers; every other shape gives the zero measure. -/
 def yuleSimonMeasure (ρ : ℝ) : Measure ℕ :=
   if 0 < ρ then Measure.sum (fun k => yuleSimonWeight ρ k • Measure.dirac k) else 0
 
@@ -103,12 +115,13 @@ theorem yuleSimonMeasure_of_nonpos (hρ : ρ ≤ 0) : yuleSimonMeasure ρ = 0 :=
 theorem yuleSimonWeightReal_zero (ρ : ℝ) : yuleSimonWeightReal ρ 0 = 0 := by
   simp [yuleSimonWeightReal, beta]
 
-/-- The mass at one is `ρ / (ρ + 1)`. -/
+/-- The mass at one is $`\rho / (\rho + 1)`. -/
 theorem yuleSimonWeightReal_one (hρ : 0 < ρ) : yuleSimonWeightReal ρ 1 = ρ / (ρ + 1) := by
   rw [yuleSimonWeightReal, Nat.cast_one, beta_one_left (by positivity)]
   ring
 
-/-- The masses satisfy the recursion `p (k + 1) = k / (k + ρ + 1) * p k` at positive `k`. -/
+/-- The masses satisfy the recursion $`p(k + 1) = k / (k + \rho + 1) \cdot p(k)` at positive
+{lean}`k`. -/
 theorem yuleSimonWeightReal_add_one {k : ℕ} (hk : k ≠ 0) :
     yuleSimonWeightReal ρ (k + 1) = k / (k + ρ + 1) * yuleSimonWeightReal ρ k := by
   have hk' : (0 : ℝ) < k := by exact_mod_cast Nat.pos_of_ne_zero hk
@@ -135,14 +148,14 @@ theorem yuleSimonWeightReal_nonneg (hρ : 0 ≤ ρ) (k : ℕ) : 0 ≤ yuleSimonW
   · have hk' : (0 : ℝ) < k := by exact_mod_cast Nat.pos_of_ne_zero hk
     exact mul_nonneg hρ (beta_pos hk' (by positivity)).le
 
-/-- The real-valued mass agrees with the `toReal` of the nonnegative mass. -/
+/-- The real-valued mass agrees with the {name}`ENNReal.toReal` of the nonnegative mass. -/
 theorem yuleSimonWeight_toReal (hρ : 0 ≤ ρ) (k : ℕ) :
     (yuleSimonWeight ρ k).toReal = yuleSimonWeightReal ρ k := by
   rw [yuleSimonWeight, ENNReal.toReal_ofReal (yuleSimonWeightReal_nonneg hρ k)]
 
 /-! ### Telescoping and normalization -/
 
-/-- The mass at `k + 1` is the decrement of `k B(k, ρ + 1)`, for positive `k`. -/
+/-- The mass at $`k + 1` is the decrement of $`k B(k, \rho + 1)`, for positive {lean}`k`. -/
 private theorem sub_mul_beta_add_one_eq_yuleSimonWeightReal (hρ : 0 < ρ) {k : ℕ} (hk : k ≠ 0) :
     k * beta k (ρ + 1) - ((k + 1 : ℕ) : ℝ) * beta (k + 1 : ℕ) (ρ + 1) =
       yuleSimonWeightReal ρ (k + 1) := by
@@ -152,7 +165,7 @@ private theorem sub_mul_beta_add_one_eq_yuleSimonWeightReal (hρ : 0 < ρ) {k : 
   field_simp
   ring
 
-/-- The partial sums of the masses through a positive `n` are `1 - n B(n, ρ + 1)`. -/
+/-- The partial sums of the masses through a positive {lean}`n` are $`1 - n B(n, \rho + 1)`. -/
 private theorem sum_range_yuleSimonWeightReal (hρ : 0 < ρ) {n : ℕ} (hn : n ≠ 0) :
     ∑ j ∈ Finset.range (n + 1), yuleSimonWeightReal ρ j = 1 - n * beta n (ρ + 1) := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
@@ -219,7 +232,7 @@ theorem ae_pos_yuleSimonMeasure (ρ : ℝ) : ∀ᵐ k ∂yuleSimonMeasure ρ, 0 
 
 /-! ### Cumulative masses and tails -/
 
-/-- The cumulative mass through a positive integer `k` is `1 - k B(k, ρ + 1)`. -/
+/-- The cumulative mass through a positive integer {lean}`k` is $`1 - k B(k, \rho + 1)`. -/
 theorem yuleSimonMeasure_real_Iic (hρ : 0 < ρ) {k : ℕ} (hk : k ≠ 0) :
     (yuleSimonMeasure ρ).real (Iic k) = 1 - k * beta k (ρ + 1) := by
   have := isProbabilityMeasure_yuleSimonMeasure hρ
@@ -229,7 +242,7 @@ theorem yuleSimonMeasure_real_Iic (hρ : 0 < ρ) {k : ℕ} (hk : k ≠ 0) :
   rw [← sum_range_yuleSimonWeightReal hρ hk, hIic, ← sum_measureReal_singleton]
   exact Finset.sum_congr rfl fun j _ => yuleSimonMeasure_real_singleton hρ j
 
-/-- The upper tail beyond a positive integer `k` is `P(X > k) = k B(k, ρ + 1)`. -/
+/-- The upper tail beyond a positive integer {lean}`k` is $`P(X > k) = k B(k, \rho + 1)`. -/
 theorem yuleSimonMeasure_real_Ioi (hρ : 0 < ρ) {k : ℕ} (hk : k ≠ 0) :
     (yuleSimonMeasure ρ).real (Ioi k) = k * beta k (ρ + 1) := by
   have := isProbabilityMeasure_yuleSimonMeasure hρ
@@ -244,8 +257,8 @@ theorem yuleSimonMeasure_real_Ioi_zero (hρ : 0 < ρ) : (yuleSimonMeasure ρ).re
     yuleSimonMeasure_singleton_zero]
   simp
 
-/-- The cdf of the real cast of a Yule–Simon law at a point `x ≥ 1` is
-`1 - ⌊x⌋₊ B(⌊x⌋₊, ρ + 1)`. -/
+/-- The cdf of the real cast of a Yule–Simon law at a point $`x \ge 1` is
+$`1 - \lfloor x\rfloor_+ B(\lfloor x\rfloor_+, \rho + 1)`. -/
 theorem cdf_map_cast_yuleSimonMeasure (hρ : 0 < ρ) {x : ℝ} (hx : 1 ≤ x) :
     cdf ((yuleSimonMeasure ρ).map (Nat.cast : ℕ → ℝ)) x =
       1 - ⌊x⌋₊ * beta ⌊x⌋₊ (ρ + 1) := by

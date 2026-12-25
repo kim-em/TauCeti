@@ -10,29 +10,35 @@ public import TauCeti.Probability.Distributions.Chi.Basic
 import TauCeti.Probability.Distributions.Chi.Gaussian
 import TauCeti.Probability.Distributions.Folding
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-normal laws as one-sided truncated Gaussians
 
 A centered Gaussian conditioned to be nonnegative has the half-normal law, represented by
-`chiMeasure 1 (Real.sqrt v)`. More generally, conditioning a Gaussian with mean `m` to be at
-least `m` gives this half-normal law translated by `m`. The same identifications hold with
-strict inequalities.
+{forward_lean (ns := TauCeti.Probability)}`chiMeasure 1 (Real.sqrt v)`. More generally, conditioning
+a Gaussian with mean $`m` to be at least $`m` gives this half-normal law translated by $`m`. The
+same identifications hold with strict inequalities.
 
 The closed-half-line identity requires positive variance: at variance zero the closed half-line
 retains the Dirac mass at the mean, whereas the open half-line gives the zero measure. The strict
-identity also holds at zero variance, since the chi family has zero measure at scale zero. The
-Dirac case is already described by `truncatedNormalMeasure_zero_var`.
+identity also holds at zero variance, since the chi family has zero measure at scale zero. The Dirac
+case is already described by
+{name (full := TauCeti.Probability.truncatedNormalMeasure_zero_var)}`truncatedNormalMeasure_zero_var`.
 
 The measure identities connect the density, moments and quantiles of the chi family to
 one-sided truncation. The random-variable forms condition the original probability space
 on the corresponding event.
 
-The centered identity specializes `map_abs_eq_cond_Ici` and `gaussianReal_map_abs`.
+The centered identity specializes
+{name (full := TauCeti.Probability.map_abs_eq_cond_Ici)}`map_abs_eq_cond_Ici` and
+{name (full := TauCeti.Probability.gaussianReal_map_abs)}`gaussianReal_map_abs`.
 
 ## Reference
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   second edition, Wiley, 1994, chapter 13.
 -/
 

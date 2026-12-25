@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.MatrixNormal.Basic
 import Mathlib.Analysis.Matrix.Order
 import TauCeti.Topology.Instances.Matrix
 
+set_option doc.verso true
+
 /-!
 # Parameter measurability of matrix normal laws
 
@@ -23,7 +25,7 @@ restricting their domain to the positive semidefinite cones.
 
 ## References
 
-* A. K. Gupta and D. K. Nagar, *Matrix Variate Distributions*, Chapman & Hall/CRC, 2000,
+* A. K. Gupta and D. K. Nagar, _Matrix Variate Distributions_, Chapman & Hall/CRC, 2000,
   chapter 2, for the Gaussian vectorization of the matrix normal law.
 -/
 

@@ -10,22 +10,26 @@ public import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.Beta.Quantile
 import TauCeti.Probability.Quantile.Map
 
+set_option doc.verso true
+
 /-!
 # Cdfs and quantiles of uniform-ball radii
 
-In positive dimension `d`, the distance from the center of a uniform point of a ball of radius
-`r ≥ 0` has interior quantile `r * u ^ d⁻¹`. Its cdf is zero below zero, `(x / r) ^ d` between
-zero and `r`, and one at and above `r`. The quantiles tend to zero and `r` at the respective
-endpoints of the probability interval. These formulas include the radius-zero Dirac law.
+In positive dimension $`d`, the distance from the center of a uniform point of a ball of radius
+$`r \ge 0` has interior quantile $`r \cdot u^{1/d}`. Its cdf is zero below zero, $`(x / r)^d`
+between zero and $`r`, and one at and above $`r`. The quantiles tend to zero and $`r` at the
+respective endpoints of the probability interval. These formulas include the radius-zero Dirac law.
 
-The normalized radius at positive `r` has cdf `x ^ d` on `[0, 1]` and quantile `u ^ d⁻¹`.
-The results specialize `map_norm_sub_div_uniformBallMeasure` and the power-function Beta API;
-no new change-of-variables argument is needed. Positive dimension is essential: in dimension
-zero the distance is constantly zero even when the ball parameter is positive.
+The normalized radius at positive $`r` has cdf $`x^d` on $`[0, 1]` and quantile $`u^{1/d}`. The
+results specialize
+{name (full := TauCeti.Probability.map_norm_sub_div_uniformBallMeasure)}`map_norm_sub_div_uniformBallMeasure`
+and the power-function Beta API; no new change-of-variables argument is needed. Positive dimension
+is essential: in dimension zero the distance is constantly zero even when the ball parameter is
+positive.
 
 ## References
 
-* K.-T. Fang, S. Kotz, K. W. Ng, *Symmetric Multivariate and Related Distributions*,
+* K.-T. Fang, S. Kotz, K. W. Ng, _Symmetric Multivariate and Related Distributions_,
   Chapman and Hall, 1990, Chapter 2.
 -/
 
@@ -42,8 +46,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E]
   {r u : ℝ}
 
-/-- The distance from the center of a uniform ball point is a scaled `Beta(d, 1)` variable,
-including the radius-zero Dirac law. -/
+/-- The distance from the center of a uniform ball point is a scaled $`\operatorname{Beta}(d, 1)`
+variable, including the radius-zero Dirac law. -/
 theorem map_norm_sub_uniformBallMeasure (c : E) (hr : 0 ≤ r) :
     (uniformBallMeasure c r).map (fun x ↦ ‖x - c‖) =
       (betaMeasure (finrank ℝ E) 1).map (fun x ↦ r * x) := by
@@ -55,7 +59,7 @@ theorem map_norm_sub_uniformBallMeasure (c : E) (hr : 0 ≤ r) :
   ext x
   exact (mul_div_cancel₀ _ hr.ne').symm
 
-/-- The normalized radius cdf is the power `x ^ d` on `[0, 1]`, with its zero and one
+/-- The normalized radius cdf is the power $`x^d` on $`[0, 1]`, with its zero and one
 extensions outside that interval. -/
 theorem cdf_map_norm_sub_div_uniformBallMeasure (c : E) (hr : 0 < r) (x : ℝ) :
     cdf ((uniformBallMeasure c r).map (fun y ↦ ‖y - c‖ / r)) x =
@@ -71,7 +75,7 @@ theorem cdf_map_norm_sub_div_uniformBallMeasure (c : E) (hr : 0 < r) (x : ℝ) :
       Real.rpow_natCast]
 
 /-- The distance cdf is the proportion of the ball occupied by the concentric ball of radius
-`x`, with explicit support guards. At radius zero it is the cdf of `δ₀`. -/
+{lean}`x`, with explicit support guards. At radius zero it is the cdf of $`\delta_0`. -/
 theorem cdf_map_norm_sub_uniformBallMeasure (c : E) (hr : 0 ≤ r) (x : ℝ) :
     cdf ((uniformBallMeasure c r).map (fun y ↦ ‖y - c‖)) x =
       if x < 0 then 0 else if r ≤ x then 1 else (x / r) ^ finrank ℝ E := by
@@ -91,7 +95,7 @@ theorem cdf_map_norm_sub_uniformBallMeasure (c : E) (hr : 0 ≤ r) (x : ℝ) :
     cdf_map_norm_sub_div_uniformBallMeasure c hr]
   simp [div_neg_iff, hr.not_gt, hr, le_div_iff₀ hr]
 
-/-- The normalized radius has the power-function quantile `u ^ d⁻¹` at every interior level. -/
+/-- The normalized radius has the power-function quantile $`u^{1/d}` at every interior level. -/
 theorem quantile_map_norm_sub_div_uniformBallMeasure (c : E) (hr : 0 < r)
     (hu : u ∈ Ioo 0 1) :
     ((uniformBallMeasure c r).map (fun x ↦ ‖x - c‖ / r)).quantile u =
@@ -99,7 +103,7 @@ theorem quantile_map_norm_sub_div_uniformBallMeasure (c : E) (hr : 0 < r)
   rw [map_norm_sub_div_uniformBallMeasure c hr,
     quantile_betaMeasure_one_right (Nat.cast_pos.2 finrank_pos) hu]
 
-/-- The distance from the center has quantile `r * u ^ d⁻¹`, also when `r = 0`. -/
+/-- The distance from the center has quantile $`r \cdot u^{1/d}`, also when $`r = 0`. -/
 theorem quantile_map_norm_sub_uniformBallMeasure (c : E) (hr : 0 ≤ r)
     (hu : u ∈ Ioo 0 1) :
     ((uniformBallMeasure c r).map (fun x ↦ ‖x - c‖)).quantile u =

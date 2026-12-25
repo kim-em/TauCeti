@@ -9,6 +9,8 @@ public import TauCeti.Probability.Hazard
 public import TauCeti.Probability.Distributions.Relations
 import Mathlib.Analysis.Calculus.LogDeriv
 
+set_option doc.verso true
+
 /-!
 # Hazards of independent minima
 
@@ -37,7 +39,7 @@ namespace TauCeti.Probability
 variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] [Nonempty ι]
   {P : Measure Ω} {μ : ι → Measure ℝ} {X : ι → Ω → ℝ}
 
-/-- **Cumulative hazards add under independent minima.** At a point where every component has
+/-- *Cumulative hazards add under independent minima.* At a point where every component has
 positive survival, the negative logarithm of the minimum's survival is the sum of the component
 negative logarithms. No atomlessness assumption is needed. -/
 theorem neg_log_one_sub_cdf_min_indep (hindep : iIndepFun X P)
@@ -49,7 +51,7 @@ theorem neg_log_one_sub_cdf_min_indep (hindep : iIndepFun X P)
   simp only [sub_sub_cancel]
   rw [Real.log_prod (fun i _ => (sub_pos.2 (hS i)).ne'), Finset.sum_neg_distrib]
 
-/-- **Hazards add at differentiability points.** The derivative of the minimum's cdf divided by
+/-- *Hazards add at differentiability points.* The derivative of the minimum's cdf divided by
 survival equals the sum of the corresponding marginal ratios. -/
 theorem deriv_cdf_min_div_one_sub_cdf (hindep : iIndepFun X P)
     (hlaw : ∀ i, HasLaw (X i) (μ i) P) {x : ℝ}
@@ -86,7 +88,7 @@ theorem hasDerivAt_neg_log_one_sub_cdf_min_indep (hindep : iIndepFun X P)
     hasDerivAt_neg_log_one_sub_cdf (hf i) (hS i)).congr_of_eventuallyEq
       (hnear.mono fun t ht => neg_log_one_sub_cdf_min_indep hindep hlaw ht)
 
-/-- **Almost-everywhere addition of hazards.** On an interval where survival is positive, the
+/-- *Almost-everywhere addition of hazards.* On an interval where survival is positive, the
 minimum's hazard is the sum of the component hazards almost everywhere with respect to Lebesgue
 measure; cdfs are monotone, hence almost everywhere differentiable. -/
 theorem ae_deriv_cdf_min_div_one_sub_cdf (hindep : iIndepFun X P)
@@ -103,7 +105,7 @@ theorem ae_deriv_cdf_min_div_one_sub_cdf (hindep : iIndepFun X P)
   filter_upwards [hd] with t ht hmem
   exact deriv_cdf_min_div_one_sub_cdf hindep hlaw (hS t hmem) fun i => ht i hmem
 
-/-- **Integrability of the minimum's hazard.** Positive component survival on the whole compact
+/-- *Integrability of the minimum's hazard.* Positive component survival on the whole compact
 interval makes the minimum's hazard integrable. -/
 theorem intervalIntegrable_deriv_cdf_min_div_one_sub_cdf (hindep : iIndepFun X P)
     (hlaw : ∀ i, HasLaw (X i) (μ i) P) {a b : ℝ}
@@ -125,9 +127,9 @@ theorem intervalIntegrable_deriv_cdf_min_div_one_sub_cdf (hindep : iIndepFun X P
   filter_upwards [ae_deriv_cdf_min_div_one_sub_cdf hindep hlaw hS] with t ht hmem
   simpa only [Finset.sum_apply] using (ht (uIoc_subset_uIcc hmem)).symm
 
-/-- **Pointwise addition for continuous densities.** If each marginal has a nonnegative density
-continuous at `x`, then the minimum's hazard at `x` is the sum of those density values divided
-by their respective survival probabilities. -/
+/-- *Pointwise addition for continuous densities.* If each marginal has a nonnegative density
+continuous at {lean}`x`, then the minimum's hazard at {lean}`x` is the sum of those density values
+divided by their respective survival probabilities. -/
 theorem deriv_cdf_min_div_one_sub_cdf_of_eq_withDensity (hindep : iIndepFun X P)
     (hlaw : ∀ i, HasLaw (X i) (μ i) P) {f : ι → ℝ → ℝ}
     (hμ : ∀ i, μ i = volume.withDensity fun t => ENNReal.ofReal (f i t))
@@ -144,7 +146,7 @@ theorem deriv_cdf_min_div_one_sub_cdf_of_eq_withDensity (hindep : iIndepFun X P)
   rw [deriv_cdf_min_div_one_sub_cdf hindep hlaw hS (fun i => (hd i).differentiableAt)]
   simp_rw [(hd _).deriv]
 
-/-- **Cumulative hazard of the product-measure minimum.** This measure identity applies to any
+/-- *Cumulative hazard of the product-measure minimum.* This measure identity applies to any
 finite nonempty family of real probability laws, including laws with atoms. -/
 theorem neg_log_one_sub_cdf_map_min_pi [∀ i, IsProbabilityMeasure (μ i)] {x : ℝ}
     (hS : ∀ i, cdf (μ i) x < 1) :
@@ -155,7 +157,7 @@ theorem neg_log_one_sub_cdf_map_min_pi [∀ i, IsProbabilityMeasure (μ i)] {x :
     (fun i => ⟨(measurable_pi_apply i).aemeasurable, ?_⟩) hS
   exact (measurePreserving_eval μ i).map_eq
 
-/-- **Hazard of the product-measure minimum.** Where survival is positive and each marginal cdf
+/-- *Hazard of the product-measure minimum.* Where survival is positive and each marginal cdf
 is differentiable, the hazard of the minimum of the coordinate projections is their hazard sum.
 -/
 theorem deriv_cdf_map_min_pi_div_one_sub_cdf [∀ i, IsProbabilityMeasure (μ i)] {x : ℝ}

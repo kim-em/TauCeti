@@ -8,14 +8,18 @@ module
 public import TauCeti.Probability.Exchangeability.ConditionallyIID.PathDisintegration
 public import TauCeti.Probability.Exchangeability.PathSpace.HewittSavage
 import TauCeti.MeasureTheory.Measure.ProductKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeable events of a conditionally i.i.d. process are events of its directing measure
 
-Let `X` be conditionally i.i.d. with directing measure `ν`. Given `ν ω = P`, the path of `X` is an
-i.i.d. `P` sequence, so by the Hewitt–Savage zero-one law every exchangeable event `s` has
-conditional probability `P^{⊗ℕ} s ∈ {0, 1}`. The event `{X ∈ s}` therefore agrees, up to a `μ`-null
-set, with the event `{ν ∈ D}` for `D = {P | P^{⊗ℕ} s = 1}`.
+Let $`X` be conditionally i.i.d. with directing measure $`\nu`. Given $`\nu \omega = P`, the path of
+$`X` is an i.i.d. $`P` sequence, so by the Hewitt–Savage zero-one law every exchangeable event $`s`
+has conditional probability $`P^{\otimes \mathbb{N}}(s) \in \{0, 1\}`. The event $`\{X \in s\}`
+therefore agrees, up to a $`\mu`-null set, with the event $`\{\nu \in D\}` for
+$`D = \{P \mid P^{\otimes \mathbb{N}}(s) = 1\}`.
 
 Consequently every σ-algebra for which the directing measure is measurable contains each
 exchangeable event of the process up to a null set. Applied to a directing measure that is
@@ -24,22 +28,23 @@ exchangeable σ-algebra modulo null sets.
 
 ## Main results
 
-* `TauCeti.Probability.ConditionallyIIDWith.preimage_ae_eq_preimage_directing` — an exchangeable
-  event of the path agrees almost everywhere with the event that the directing measure lies in
-  `{P | P^{⊗ℕ} s = 1}`.
-* `TauCeti.Probability.ConditionallyIIDWith.exists_measurableSet_ae_eq` — if the directing measure
-  is measurable for a σ-algebra `m`, every exchangeable event of the path agrees almost everywhere
-  with an `m`-measurable event.
+* {forward}`TauCeti.Probability.ConditionallyIIDWith.preimage_ae_eq_preimage_directing` — an
+  exchangeable event of the path agrees almost everywhere with the event that the directing measure
+  lies in $`\{P \mid P^{\otimes \mathbb{N}}(s) = 1\}`.
+* {forward}`TauCeti.Probability.ConditionallyIIDWith.exists_measurableSet_ae_eq` — if the directing
+  measure is measurable for a σ-algebra $`m`, every exchangeable event of the path agrees almost
+  everywhere with an $`m`-measurable event.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 1,
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 1,
   where the directing measure, the tail σ-field and the exchangeable σ-field are shown to agree
   almost surely.
 * E. Hewitt and L. J. Savage, "Symmetric measures on Cartesian products", *Transactions of the
   American Mathematical Society* 80 (1955), 470–501.
 
-No material is adapted from `cameronfreer/exchangeability`.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability).
 -/
 
 public section
@@ -61,7 +66,8 @@ integral of `δ_P(A) · P^{⊗ℕ}(B)` against the mixing law, which vanishes as
 for every `P ∈ A`. The two halves of the symmetric difference are rectangles of this kind, with
 `(A, B) = (Dᶜ, s)` and `(D, sᶜ)`. -/
 
-/-- The event `{ν ∈ A, X ∈ B}` is null when `B` is null under the i.i.d. law of every `P ∈ A`. -/
+/-- The event $`\{\nu \in A, X \in B\}` is null when {lean}`B` is null under the i.i.d. law of every
+$`P \in A`. -/
 private theorem ConditionallyIIDWith.measure_preimage_inter_eq_zero [IsFiniteMeasure μ]
     (h : ConditionallyIIDWith μ X ν) {A : Set (ProbabilityMeasure α)} {B : Set (ℕ → α)}
     (hA : MeasurableSet A) (hB : MeasurableSet B)
@@ -82,13 +88,13 @@ private theorem ConditionallyIIDWith.measure_preimage_inter_eq_zero [IsFiniteMea
       (TauCeti.MeasureTheory.measurable_dirac_prod_infinitePi_const id measurable_id).aemeasurable]
   simp only [id_eq, hfibre, lintegral_zero]
 
-/-- **Exchangeable events are events of the directing measure.** For a conditionally i.i.d.
-process with directing measure `ν`, an exchangeable path event `s` occurs, up to a null set,
-exactly when `ν` lies in the set of laws `P` under which `s` is almost sure for an i.i.d. `P`
-sequence.
+/-- *Exchangeable events are events of the directing measure.* For a conditionally i.i.d. process
+with directing measure {lean}`ν`, an exchangeable path event {lean}`s` occurs, up to a null set,
+exactly when {lean}`ν` lies in the set of laws $`P` under which {lean}`s` is almost sure for an
+i.i.d. $`P` sequence.
 
-The Hewitt–Savage zero-one law makes `P^{⊗ℕ} s` equal to `0` or `1` for each `P`, and conditionally
-on `ν ω = P` the path is i.i.d. `P`. -/
+The Hewitt–Savage zero-one law makes $`P^{\otimes\mathbb{N}} s` equal to $`0` or $`1` for each $`P`,
+and conditionally on $`\nu \omega = P` the path is i.i.d. $`P`. -/
 theorem ConditionallyIIDWith.preimage_ae_eq_preimage_directing [IsFiniteMeasure μ]
     (h : ConditionallyIIDWith μ X ν) {s : Set (ℕ → α)}
     (hs : MeasurableSet[exchangeableSigma α] s) :
@@ -108,10 +114,10 @@ theorem ConditionallyIIDWith.preimage_ae_eq_preimage_directing [IsFiniteMeasure 
     exact h.measure_preimage_inter_eq_zero hD hs'.compl fun P hP =>
       (prob_compl_eq_zero_iff hs').2 hP
 
-/-- **Exchangeable events are measurable for the directing measure's σ-algebra, up to null sets.**
-If the directing measure `ν` of a conditionally i.i.d. process is measurable for a σ-algebra `m`
-on the sample space, then every exchangeable path event agrees almost everywhere with an
-`m`-measurable event. -/
+/-- *Exchangeable events are measurable for the directing measure's σ-algebra, up to null sets.* If
+the directing measure {lean}`ν` of a conditionally i.i.d. process is measurable for a σ-algebra
+{lean}`m` on the sample space, then every exchangeable path event agrees almost everywhere with an
+{lean}`m`-measurable event. -/
 theorem ConditionallyIIDWith.exists_measurableSet_ae_eq [IsFiniteMeasure μ]
     (h : ConditionallyIIDWith μ X ν) {m : MeasurableSpace Ω} (hν : Measurable[m] ν)
     {s : Set (ℕ → α)} (hs : MeasurableSet[exchangeableSigma α] s) :

@@ -15,50 +15,56 @@ public import TauCeti.Probability.Quantile
 import Mathlib.Algebra.Order.Interval.Set.SuccPred
 import TauCeti.Probability.Distributions.Beta.Cdf
 import TauCeti.Probability.Distributions.Binomial.Tail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laws of order statistics
 
-The generic finite-tuple order-statistic API is in `TauCeti.Data.Fin.Tuple.OrderStatistic`.
+The generic finite-tuple order-statistic API is in {module}`TauCeti.Data.Fin.Tuple.OrderStatistic`.
 This file uses its counting characterization and measurability to reduce order-statistic laws to
-binomial tails, and specializes the beta and quantile-pushforward laws at the extreme positions `0`
-and `Fin.last n`. If the entries are independent with common law `μ`, the number of entries at most
-`t` is binomial with success probability `F(t) = cdf μ t`, so the `k`-th order statistic has
-cumulative distribution function
+binomial tails, and specializes the beta and quantile-pushforward laws at the extreme positions $`0`
+and {forward_lean}`Fin.last n`. If the entries are independent with common law $`\mu`, the number of
+entries at most $`t` is binomial with success probability $`F(t) = \operatorname{cdf}(\mu, t)`, so
+the $`k`-th order statistic has cumulative distribution function
 
-`∑ j ∈ Finset.Icc (k + 1) n, n.choose j * F(t) ^ j * (1 - F(t)) ^ (n - j)`,
+$`\sum_{j \in \operatorname{Icc}(k + 1, n)} \binom{n}{j} F(t)^j (1 - F(t))^{n - j}`,
 
-for every law `μ`, atoms included. By the binomial tail identity this sum is the regularized
-incomplete beta value `I_{F(t)}(k + 1, n - k)`. For unit uniform entries `F(t) = t` on `[0, 1]`,
-so the `k`-th order statistic of `n` independent unit uniforms has the beta law with parameters
-`k + 1` and `n - k`.
+for every law $`\mu`, atoms included. By the binomial tail identity this sum is the regularized
+incomplete beta value $`I_{F(t)}(k + 1, n - k)`. For unit uniform entries $`F(t) = t` on $`[0, 1]`,
+so the $`k`-th order statistic of $`n` independent unit uniforms has the beta law with parameters
+$`k + 1` and $`n - k`.
 
-The laws are stated for the product measure `Measure.pi fun _ => μ`, the law of a tuple of
-independent `μ`-distributed entries, with random-variable forms for an independent family
-`X : Fin n → Ω → ℝ`.
+The laws are stated for the product measure
+{forward_lean (ns := TauCeti.Probability)}`MeasureTheory.Measure.pi fun _ : Fin n => (μ : MeasureTheory.Measure ℝ)`,
+the law of a tuple of independent $`\mu`-distributed entries, with random-variable forms for an
+independent family {forward_lean (ns := TauCeti.Probability)}`(X : Fin n → Ω → ℝ)`.
 
 ## Main results
 
-* `TauCeti.Probability.cdf_map_orderStatistic_pi` — the cumulative distribution function of an
-  order statistic of independent entries with a common law, as a binomial tail sum, and
-  `TauCeti.Probability.cdf_map_orderStatistic_pi_eq_regularizedIncompleteBeta` the same as an
-  incomplete beta value, with the random-variable form
-  `TauCeti.Probability.measureReal_setOf_orderStatistic_le_iid`;
-* `TauCeti.Probability.map_orderStatistic_pi_uniformMeasure` — the `k`-th order statistic of `n`
-  independent unit uniforms has the law `betaMeasure (k + 1) (n - k)`, with the random-variable
-  form `TauCeti.Probability.hasLaw_orderStatistic_iid_uniformMeasure` and endpoint specializations
-  `TauCeti.Probability.map_orderStatistic_zero_pi_uniformMeasure` and
-  `TauCeti.Probability.map_orderStatistic_last_pi_uniformMeasure`;
-* `TauCeti.Probability.map_orderStatistic_pi_eq_map_betaMeasure_quantile` — the `k`-th order
-  statistic of an iid sample from any real probability law `μ` is obtained by applying
-  `μ.quantile` to a beta variable, with random-variable form
-  `TauCeti.Probability.hasLaw_orderStatistic_iid_map_betaMeasure_quantile` and endpoint
-  specializations `TauCeti.Probability.map_orderStatistic_zero_pi_eq_map_betaMeasure_quantile` and
-  `TauCeti.Probability.map_orderStatistic_last_pi_eq_map_betaMeasure_quantile`.
+* {forward}`TauCeti.Probability.cdf_map_orderStatistic_pi` — the cumulative distribution function of
+  an order statistic of independent entries with a common law, as a binomial tail sum, and
+  {forward}`TauCeti.Probability.cdf_map_orderStatistic_pi_eq_regularizedIncompleteBeta` the same as
+  an incomplete beta value, with the random-variable form
+  {forward}`TauCeti.Probability.measureReal_setOf_orderStatistic_le_iid`;
+* {forward}`TauCeti.Probability.map_orderStatistic_pi_uniformMeasure` — the $`k`-th order statistic
+  of $`n` independent unit uniforms has the law $`\operatorname{betaMeasure}(k + 1, n - k)`, with
+  the random-variable form {forward}`TauCeti.Probability.hasLaw_orderStatistic_iid_uniformMeasure`
+  and endpoint specializations
+  {forward}`TauCeti.Probability.map_orderStatistic_zero_pi_uniformMeasure` and
+  {forward}`TauCeti.Probability.map_orderStatistic_last_pi_uniformMeasure`;
+* {forward}`TauCeti.Probability.map_orderStatistic_pi_eq_map_betaMeasure_quantile` — the $`k`-th
+  order statistic of an iid sample from any real probability law $`\mu` is obtained by applying
+  the quantile function of $`\mu` to a beta variable, with random-variable form
+  {forward}`TauCeti.Probability.hasLaw_orderStatistic_iid_map_betaMeasure_quantile` and endpoint
+  specializations
+  {forward}`TauCeti.Probability.map_orderStatistic_zero_pi_eq_map_betaMeasure_quantile` and
+  {forward}`TauCeti.Probability.map_orderStatistic_last_pi_eq_map_betaMeasure_quantile`.
 
 ## References
 
-* H. A. David and H. N. Nagaraja, *Order Statistics*, 3rd ed., Wiley, 2003, §2.1, for the
+* H. A. David and H. N. Nagaraja, _Order Statistics_, 3rd ed., Wiley, 2003, §2.1, for the
   distribution of a single order statistic and its incomplete beta form.
 -/
 
@@ -75,9 +81,9 @@ section Law
 variable {n : ℕ} {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {μ : Measure ℝ}
   {X : Fin n → Ω → ℝ}
 
-/-- **The law of an order statistic as an incomplete beta value.** If the `n` coordinates are
-independent with common law `μ`, the `k`-th order statistic has cumulative distribution function
-`I_{F(t)}(k + 1, n - k)`, where `F = cdf μ`. -/
+/-- *The law of an order statistic as an incomplete beta value.* If the {lean}`n` coordinates are
+independent with common law {lean}`μ`, the {lean}`k`-th order statistic has cumulative distribution
+function $`I_{F(t)}(k + 1, n - k)`, where {forward_lean}`F = cdf μ`. -/
 theorem cdf_map_orderStatistic_pi_eq_regularizedIncompleteBeta [IsProbabilityMeasure μ]
     (k : Fin n) (t : ℝ) :
     cdf ((Measure.pi fun _ : Fin n => μ).map (orderStatistic k)) t =
@@ -87,11 +93,11 @@ theorem cdf_map_orderStatistic_pi_eq_regularizedIncompleteBeta [IsProbabilityMea
     binomial_tail_eq_regularizedIncompleteBeta]
   congr 1 <;> push_cast <;> ring
 
-/-- **The law of an order statistic.** If the `n` coordinates are independent with common law
-`μ`, the `k`-th order statistic (counted from `0`) is at most `t` with probability
-`∑ j ∈ Finset.Icc (k + 1) n, n.choose j * F(t) ^ j * (1 - F(t)) ^ (n - j)`, where
-`F = cdf μ`: the probability that more than `k` coordinates are at most `t`. Atoms are
-allowed. -/
+/-- *The law of an order statistic.* If the {lean}`n` coordinates are independent with common law
+{lean}`μ`, the {lean}`k`-th order statistic (counted from $`0`) is at most {lean}`t` with
+probability $`\sum_{j \in \operatorname{Icc}(k + 1, n)} \binom{n}{j} F(t)^j (1 - F(t))^{n - j}`,
+where {forward_lean}`F = cdf μ`: the probability that more than {lean}`k` coordinates are at most
+{lean}`t`. Atoms are allowed. -/
 theorem cdf_map_orderStatistic_pi [IsProbabilityMeasure μ] (k : Fin n) (t : ℝ) :
     cdf ((Measure.pi fun _ : Fin n => μ).map (orderStatistic k)) t =
       ∑ j ∈ Finset.Icc ((k : ℕ) + 1) n,
@@ -101,10 +107,11 @@ theorem cdf_map_orderStatistic_pi [IsProbabilityMeasure μ] (k : Fin n) (t : ℝ
   rw [cdf_map_orderStatistic_pi_eq_regularizedIncompleteBeta, h]
   congr 1 <;> push_cast <;> ring
 
-/-- The random-variable form of `TauCeti.Probability.cdf_map_orderStatistic_pi`: the `k`-th order
-statistic of an independent family of `n` real random variables with common law `μ` is at most
-`t` with probability `∑ j ∈ Finset.Icc (k + 1) n, n.choose j * F(t) ^ j * (1 - F(t)) ^ (n - j)`,
-where `F = cdf μ`. -/
+/-- The random-variable form of {name}`TauCeti.Probability.cdf_map_orderStatistic_pi`: the
+{lean}`k`-th order statistic of an independent family of {lean}`n` real random variables with common
+law {lean}`μ` is at most {lean}`t` with probability
+$`\sum_{j \in \operatorname{Icc}(k + 1, n)} \binom{n}{j} F(t)^j (1 - F(t))^{n - j}`, where
+{forward_lean}`F = cdf μ`. -/
 theorem measureReal_setOf_orderStatistic_le_iid [IsProbabilityMeasure μ]
     (hindep : iIndepFun X P) (hlaw : ∀ i, HasLaw (X i) μ P) (k : Fin n) (t : ℝ) :
     P.real {ω | orderStatistic k (fun i => X i ω) ≤ t} =
@@ -115,9 +122,9 @@ theorem measureReal_setOf_orderStatistic_le_iid [IsProbabilityMeasure μ]
   exact hpi.measureReal_eq (p := fun x => orderStatistic k x ≤ t)
     (measurable_orderStatistic k measurableSet_Iic)
 
-/-- **Order statistics of uniform samples are beta distributed.** The `k`-th order statistic
-(counted from `0`) of `n` independent uniform variables on the unit interval has the beta law
-with parameters `k + 1` and `n - k`. -/
+/-- *Order statistics of uniform samples are beta distributed.* The {lean}`k`-th order statistic
+(counted from $`0`) of {lean}`n` independent uniform variables on the unit interval has the beta law
+with parameters $`k + 1` and $`n - k`. -/
 theorem map_orderStatistic_pi_uniformMeasure (k : Fin n) :
     (Measure.pi fun _ : Fin n => uniformMeasure 0 1).map (orderStatistic k) =
       betaMeasure ((k : ℝ) + 1) ((n : ℝ) - k) := by
@@ -140,9 +147,9 @@ theorem map_orderStatistic_pi_uniformMeasure (k : Fin n) :
       regularizedIncompleteBeta_eq_one_of_one_le ha.le hb h1]
   · simp
 
-/-- The random-variable form of `TauCeti.Probability.map_orderStatistic_pi_uniformMeasure`: the
-`k`-th order statistic of an independent family of `n` uniform variables on the unit interval has
-the beta law with parameters `k + 1` and `n - k`. -/
+/-- The random-variable form of {name}`TauCeti.Probability.map_orderStatistic_pi_uniformMeasure`:
+the {lean}`k`-th order statistic of an independent family of {lean}`n` uniform variables on the unit
+interval has the beta law with parameters $`k + 1` and $`n - k`. -/
 theorem hasLaw_orderStatistic_iid_uniformMeasure (hindep : iIndepFun X P)
     (hlaw : ∀ i, HasLaw (X i) (uniformMeasure 0 1) P) (k : Fin n) :
     HasLaw (fun ω => orderStatistic k fun i => X i ω)
@@ -152,9 +159,9 @@ theorem hasLaw_orderStatistic_iid_uniformMeasure (hindep : iIndepFun X P)
 
 /-! ### Quantile construction -/
 
-/-- **Quantile construction of an order statistic.** The `k`-th order statistic of an iid sample
-from a real probability law `μ` has the law obtained by applying `μ.quantile` to a beta variable
-with parameters `k + 1` and `n - k`. This allows atoms and discontinuous quantiles. -/
+/-- *Quantile construction of an order statistic.* The {lean}`k`-th order statistic of an iid sample
+from a real probability law {lean}`μ` has the law obtained by applying {lean}`μ.quantile` to a beta
+variable with parameters $`k + 1` and $`n - k`. This allows atoms and discontinuous quantiles. -/
 theorem map_orderStatistic_pi_eq_map_betaMeasure_quantile [IsProbabilityMeasure μ] (k : Fin n) :
     (Measure.pi fun _ : Fin n => μ).map (orderStatistic k) =
       (betaMeasure ((k : ℝ) + 1) ((n : ℝ) - k)).map μ.quantile := by
@@ -193,8 +200,8 @@ theorem map_orderStatistic_pi_eq_map_betaMeasure_quantile [IsProbabilityMeasure 
       rw [map_orderStatistic_pi_uniformMeasure]
 
 /-- The random-variable form of
-`TauCeti.Probability.map_orderStatistic_pi_eq_map_betaMeasure_quantile`: the `k`-th order
-statistic of an iid sample from `μ` has the beta-quantile pushforward law. -/
+{name}`TauCeti.Probability.map_orderStatistic_pi_eq_map_betaMeasure_quantile`: the {lean}`k`-th
+order statistic of an iid sample from {lean}`μ` has the beta-quantile pushforward law. -/
 theorem hasLaw_orderStatistic_iid_map_betaMeasure_quantile [IsProbabilityMeasure μ]
     (hindep : iIndepFun X P) (hlaw : ∀ i, HasLaw (X i) μ P) (k : Fin n) :
     HasLaw (fun ω => orderStatistic k fun i => X i ω)
@@ -210,29 +217,30 @@ section Endpoints
 
 variable {n : ℕ} {μ : Measure ℝ}
 
-/-- The least order statistic of `n ≠ 0` independent unit uniforms has law `betaMeasure 1 n`. -/
+/-- The least order statistic of $`n \ne 0` independent unit uniforms has law
+{lean}`betaMeasure 1 n`. -/
 theorem map_orderStatistic_zero_pi_uniformMeasure [NeZero n] :
     (Measure.pi fun _ : Fin n ↦ uniformMeasure 0 1).map (orderStatistic 0) =
       betaMeasure 1 n := by
   simpa using map_orderStatistic_pi_uniformMeasure (0 : Fin n)
 
-/-- The greatest order statistic of `n + 1` independent unit uniforms has law
-`betaMeasure (n + 1) 1`. -/
+/-- The greatest order statistic of $`n + 1` independent unit uniforms has law
+{lean}`betaMeasure (n + 1) 1`. -/
 theorem map_orderStatistic_last_pi_uniformMeasure :
     (Measure.pi fun _ : Fin (n + 1) ↦ uniformMeasure 0 1).map (orderStatistic (Fin.last n)) =
       betaMeasure ((n : ℝ) + 1) 1 := by
   simpa [Fin.val_last, Nat.cast_add_one, add_sub_cancel_left] using
     map_orderStatistic_pi_uniformMeasure (Fin.last n)
 
-/-- The least order statistic of an iid sample of size `n ≠ 0` from `μ` is the pushforward of
-`betaMeasure 1 n` under `μ.quantile`, atoms included. -/
+/-- The least order statistic of an iid sample of size $`n \ne 0` from {lean}`μ` is the pushforward
+of {lean}`betaMeasure 1 n` under {lean}`μ.quantile`, atoms included. -/
 theorem map_orderStatistic_zero_pi_eq_map_betaMeasure_quantile [NeZero n] [IsProbabilityMeasure μ] :
     (Measure.pi fun _ : Fin n ↦ μ).map (orderStatistic 0) =
       (betaMeasure 1 n).map μ.quantile := by
   simpa using map_orderStatistic_pi_eq_map_betaMeasure_quantile (μ := μ) (0 : Fin n)
 
-/-- The greatest order statistic of an iid sample of size `n + 1` from `μ` is the pushforward of
-`betaMeasure (n + 1) 1` under `μ.quantile`, atoms included. -/
+/-- The greatest order statistic of an iid sample of size $`n + 1` from {lean}`μ` is the pushforward
+of {lean}`betaMeasure (n + 1) 1` under {lean}`μ.quantile`, atoms included. -/
 theorem map_orderStatistic_last_pi_eq_map_betaMeasure_quantile [IsProbabilityMeasure μ] :
     (Measure.pi fun _ : Fin (n + 1) ↦ μ).map (orderStatistic (Fin.last n)) =
       (betaMeasure ((n : ℝ) + 1) 1).map μ.quantile := by

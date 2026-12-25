@@ -12,30 +12,35 @@ import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.CompoundPoisson.Transforms
 import TauCeti.Probability.Distributions.CompoundPoisson.Intensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compensated compound-Poisson approximations to stable laws
 
-Removing a neighbourhood of zero from the stable Lévy measure leaves a finite jump measure.
-The corresponding compound-Poisson sum, translated by the negative sine integral over the
-retained jumps, is a probability law. Its characteristic function is the exponential of the
-truncated compensated Lévy integral. As the cutoff tends to zero these characteristic functions
-converge to `exp (stableCharacteristicExponent α β t)`, by the Lévy–Khintchine formula
-`integral_exp_sub_one_sub_sin_stableLevyMeasure`.
+Removing a neighbourhood of zero from the stable Lévy measure leaves a finite jump measure. The
+corresponding compound-Poisson sum, translated by the negative sine integral over the retained
+jumps, is a probability law. Its characteristic function is the exponential of the truncated
+compensated Lévy integral. As the cutoff tends to zero these characteristic functions converge to
+$`\exp(\operatorname{stableCharacteristicExponent}(\alpha, \beta, t))`, by the Lévy–Khintchine
+formula
+{name (full := TauCeti.Probability.integral_exp_sub_one_sub_sin_stableLevyMeasure)}`integral_exp_sub_one_sub_sin_stableLevyMeasure`.
 
 These laws are the finite-jump approximations used to construct non-Gaussian stable laws by
 letting the cutoff tend to zero.
 Reflection negates the skewness of each compensated approximation.
 
-When the Lévy measure is carried by `{x | t * x ≤ 0}`, the exponential `exp (t * x)` is
-integrable under every approximation, and the moment generating function at `t` is the
-exponential of the real truncated compensated Lévy integral
-`∫ x in {x | ε < |x|}, exp (t * x) - 1 - t * sin x ∂ν`. It is bounded independently of the
-cutoff by `exp (∫ x, |exp (t * x) - 1 - t * sin x| ∂ν)`.
+When the Lévy measure is carried by {forward_lean}`{x | t * x ≤ 0}`, the exponential
+$`\exp (t \cdot x)` is integrable under every approximation, and the moment generating function at
+$`t` is the exponential of the real truncated compensated Lévy integral
+$`\int_{\{x \mid \varepsilon < |x|\}} \left(\exp(t \cdot x) - 1 - t \cdot \sin(x)\right) \, d\nu(x)`.
+It is bounded independently of the cutoff by
+$`\exp\left(\int \left|\exp(t \cdot x) - 1 - t \cdot \sin(x)\right| \, d\nu(x)\right)`.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -48,12 +53,13 @@ open scoped ENNReal Topology
 
 namespace TauCeti.Probability
 
-/-- The compensated compound-Poisson approximation to a stable law at cutoff `ε`.
+/-- The compensated compound-Poisson approximation to a stable law at cutoff {lean}`ε`.
 
-The jump rate is the mass of the stable Lévy measure on `{x | ε < |x|}`, truncated to `ℝ≥0` by
-`ENNReal.toNNReal` (so an infinite mass gives rate zero), and the jump law is its normalization
-there. The final translation subtracts the integral of `sin` against the
-cutoff Lévy measure. The useful parameter range is `0 < α < 2`, `|β| ≤ 1`, and `0 < ε`. -/
+The jump rate is the mass of the stable Lévy measure on {lean}`{x | ε < |x|}`, truncated to
+$`\mathbb{R}\ge0` by {name}`ENNReal.toNNReal` (so an infinite mass gives rate zero), and the jump
+law is its normalization there. The final translation subtracts the integral of {name}`sin` against
+the cutoff Lévy measure. The useful parameter range is $`0 < \alpha < 2`, $`|\beta| \le 1`, and
+$`0 < \varepsilon`. -/
 def stableCompensatedPoissonMeasure (α β ε : ℝ) : Measure ℝ :=
   let ν := stableLevyMeasure α β
   let s := {x : ℝ | ε < |x|}
@@ -99,7 +105,7 @@ theorem map_neg_stableCompensatedPoissonMeasure (α β ε : ℝ) :
 
 /-- Every compensated stable approximation is a probability measure. When the cutoff Lévy mass is
 zero or infinite, as happens outside the useful parameter range, the jump rate (its
-`ENNReal.toNNReal`) is zero and the law is a point mass. -/
+{name}`ENNReal.toNNReal`) is zero and the law is a point mass. -/
 instance isProbabilityMeasure_stableCompensatedPoissonMeasure (α β ε : ℝ) :
     IsProbabilityMeasure (stableCompensatedPoissonMeasure α β ε) := by
   rw [stableCompensatedPoissonMeasure_def]
@@ -182,7 +188,7 @@ theorem tendsto_charFun_stableCompensatedPoissonMeasure {α β : ℝ}
   filter_upwards [self_mem_nhdsWithin] with ε hε
   exact (charFun_stableCompensatedPoissonMeasure hε t).symm
 
-/-- The characteristic functions converge along the dyadic cutoffs `2⁻ⁿ` used to construct
+/-- The characteristic functions converge along the dyadic cutoffs $`2^{-n}` used to construct
 the stable law. -/
 theorem tendsto_charFun_stableCompensatedPoissonMeasure_invTwoPow {α β : ℝ}
     (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1) (t : ℝ) :
@@ -192,9 +198,9 @@ theorem tendsto_charFun_stableCompensatedPoissonMeasure_invTwoPow {α β : ℝ}
   (tendsto_charFun_stableCompensatedPoissonMeasure hα hβ t).comp
     (tendsto_pow_atTop_nhdsWithin_zero_of_lt_one (by norm_num) (by norm_num))
 
-/-- If `t * x ≤ 0` for almost every jump `x` of the stable Lévy measure, then `exp (t * x)` is
-integrable under the normalized jump law, which is absolutely continuous with respect to the
-Lévy measure. -/
+/-- If $`t \cdot x \le 0` for almost every jump $`x` of the stable Lévy measure, then
+$`\exp (t \cdot x)` is integrable under the normalized jump law, which is absolutely continuous with
+respect to the Lévy measure. -/
 private theorem integrable_exp_mul_cond_stableLevyMeasure {α β ε t : ℝ}
     (ht : ∀ᵐ x ∂stableLevyMeasure α β, t * x ≤ 0) :
     Integrable (fun x ↦ exp (t * AddMonoidHom.id ℝ x))
@@ -202,8 +208,8 @@ private theorem integrable_exp_mul_cond_stableLevyMeasure {α β ε t : ℝ}
   simpa only [one_mul, AddMonoidHom.id_apply] using integrable_exp_mul_of_le
     (X := fun x ↦ t * x) 1 0 zero_le_one (by fun_prop) (cond_absolutelyContinuous.ae_le ht)
 
-/-- If `t * x ≤ 0` for almost every jump `x` of the stable Lévy measure, then the exponential
-`exp (t * x)` is integrable under every compensated stable approximation. -/
+/-- If $`t \cdot x \le 0` for almost every jump $`x` of the stable Lévy measure, then the
+exponential $`\exp (t \cdot x)` is integrable under every compensated stable approximation. -/
 theorem integrable_exp_mul_stableCompensatedPoissonMeasure {α β ε t : ℝ}
     (ht : ∀ᵐ x ∂stableLevyMeasure α β, t * x ≤ 0) :
     Integrable (fun x ↦ exp (t * x)) (stableCompensatedPoissonMeasure α β ε) := by
@@ -219,7 +225,7 @@ theorem integrable_exp_mul_stableCompensatedPoissonMeasure {α β ε t : ℝ}
       (by simpa only [AddMonoidHom.coe_id] using measurable_id)
       (integrable_exp_mul_cond_stableLevyMeasure ht)
 
-/-- If `t * x ≤ 0` for almost every jump `x` of the stable Lévy measure, then the moment
+/-- If $`t \cdot x \le 0` for almost every jump $`x` of the stable Lévy measure, then the moment
 generating function of a compensated stable approximation is the exponential of the truncated
 compensated Lévy integral. -/
 theorem mgf_stableCompensatedPoissonMeasure {α β ε t : ℝ} (hε : 0 < ε)
@@ -263,7 +269,7 @@ theorem mgf_stableCompensatedPoissonMeasure {α β ε t : ℝ} (hε : 0 < ε)
   congr 1
   ring
 
-/-- If `t * x ≤ 0` for almost every jump `x` of the stable Lévy measure, then the moment
+/-- If $`t \cdot x \le 0` for almost every jump $`x` of the stable Lévy measure, then the moment
 generating functions of the compensated stable approximations are bounded independently of the
 cutoff. -/
 theorem mgf_stableCompensatedPoissonMeasure_le {α β ε t : ℝ} (hε : 0 < ε)

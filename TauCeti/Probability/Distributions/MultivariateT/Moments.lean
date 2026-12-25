@@ -10,23 +10,28 @@ import TauCeti.Probability.Distributions.StudentT.Moments
 public import TauCeti.Probability.Moments.Covariance.Basic
 import Mathlib.Analysis.Matrix.PosDef
 
+set_option doc.verso true
+
 /-!
 # Moments of multivariate t laws
 
 A multivariate t law with nonzero positive semidefinite scale and positive degrees of freedom
-`ν` has a finite natural norm moment of order `n` exactly when `n < ν`. Zero scale gives a
+$`\nu` has a finite natural norm moment of order $`n` exactly when $`n < \nu`. Zero scale gives a
 Dirac law and hence moments of every order, including in zero dimension. The mean is the
-location for `ν > 1`, and the covariance is `ν / (ν - 2)` times the scale for `ν > 2`.
+location for $`\nu > 1`, and the covariance is $`\nu / (\nu - 2)` times the scale for $`\nu > 2`.
 
-The existing `map_eval_multivariateTMeasure` and `map_inner_multivariateTMeasure` reduce the
-calculation to scalar Student t moments. Mathlib's `memLp_piLp_iff` and covariance bilinear
-form give the vector mean and covariance by coordinate integrability and polarization.
-In particular, singular nonzero scales have the same moment threshold as
-nonsingular scales.
+The existing
+{name (full := TauCeti.Probability.map_eval_multivariateTMeasure)}`map_eval_multivariateTMeasure`
+and
+{name (full := TauCeti.Probability.map_inner_multivariateTMeasure)}`map_inner_multivariateTMeasure`
+reduce the calculation to scalar Student t moments. Mathlib's
+{name (full := MeasureTheory.memLp_piLp_iff)}`memLp_piLp_iff` and covariance bilinear form give the
+vector mean and covariance by coordinate integrability and polarization. In particular, singular
+nonzero scales have the same moment threshold as nonsingular scales.
 
 ## References
 
-* S. Kotz and S. Nadarajah, *Multivariate t Distributions and Their Applications*, Cambridge
+* S. Kotz and S. Nadarajah, _Multivariate t Distributions and Their Applications_, Cambridge
   University Press, 2004, chapter 1.
 -/
 
@@ -42,7 +47,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
   {m : EuclideanSpace ℝ ι} {S : Matrix ι ι ℝ} {ν : ℝ}
 
-/-- The natural `Lᵖ` moments of a multivariate t law are finite exactly below its degrees of
+/-- The natural $`L^p` moments of a multivariate t law are finite exactly below its degrees of
 freedom, except that a zero scale gives finite moments of every order. -/
 @[simp]
 theorem memLp_id_natCast_multivariateTMeasure_iff (hν : 0 < ν) (hS : S.PosSemidef) (n : ℕ) :
@@ -77,7 +82,7 @@ theorem memLp_id_natCast_multivariateTMeasure_iff (hν : 0 < ν) (hS : S.PosSemi
     · simp
     · exact Or.inr hn
 
-/-- The identity is square-integrable under a multivariate t law when `ν > 2`. -/
+/-- The identity is square-integrable under a multivariate t law when $`\nu > 2`. -/
 theorem memLp_two_id_multivariateTMeasure (hν : 2 < ν) (hS : S.PosSemidef) :
     MemLp id 2 (multivariateTMeasure m S ν) :=
   (memLp_id_natCast_multivariateTMeasure_iff (lt_trans zero_lt_two hν) hS 2).2
@@ -104,7 +109,7 @@ theorem integrable_id_multivariateTMeasure_iff (hν : 0 < ν) (hS : S.PosSemidef
   simpa only [memLp_one_iff_integrable, Nat.cast_one] using
     memLp_id_natCast_multivariateTMeasure_iff (m := m) hν hS 1
 
-/-- The Bochner mean of a multivariate t law is its location when `ν > 1`. -/
+/-- The Bochner mean of a multivariate t law is its location when $`\nu > 1`. -/
 @[simp]
 theorem integral_id_multivariateTMeasure (hν : 1 < ν) (hS : S.PosSemidef) :
     ∫ x, x ∂multivariateTMeasure m S ν = m := by
@@ -126,7 +131,7 @@ theorem integral_id_multivariateTMeasure (hν : 1 < ν) (hS : S.PosSemidef) :
   simp
 
 /-- The variance of a real linear projection of a multivariate t vector is
-`ν / (ν - 2)` times its directional scale, including zero directional scale. -/
+$`\nu / (\nu - 2)` times its directional scale, including zero directional scale. -/
 @[simp]
 theorem variance_inner_multivariateTMeasure (hν : 2 < ν) (hS : S.PosSemidef)
     (θ : EuclideanSpace ℝ ι) :
@@ -141,7 +146,7 @@ theorem variance_inner_multivariateTMeasure (hν : 2 < ν) (hS : S.PosSemidef)
   · simpa only [RCLike.re_to_real, real_inner_comm] using
       (Matrix.isPositive_toEuclideanLin_iff.mpr hS).2 θ
 
-/-- The covariance bilinear form of a multivariate t law is `ν / (ν - 2)` times the
+/-- The covariance bilinear form of a multivariate t law is $`\nu / (\nu - 2)` times the
 bilinear form of its scale matrix. -/
 @[simp]
 theorem covarianceBilin_multivariateTMeasure (hν : 2 < ν) (hS : S.PosSemidef)
@@ -163,7 +168,7 @@ theorem covarianceBilin_multivariateTMeasure (hν : 2 < ν) (hS : S.PosSemidef)
   rw [covarianceBilin_comm y x, hself x, hself y, hsym] at h
   linarith
 
-/-- The covariance matrix of a multivariate t law is `ν / (ν - 2)` times its scale matrix;
+/-- The covariance matrix of a multivariate t law is $`\nu / (\nu - 2)` times its scale matrix;
 the scale itself is not the covariance. -/
 @[simp]
 theorem covMatrix_multivariateTMeasure (hν : 2 < ν) (hS : S.PosSemidef) :
@@ -190,12 +195,12 @@ theorem integrable_norm_pow_of_hasLaw_multivariateTMeasure_iff (hν : 0 < ν)
   rw [← hX.map_eq, integrable_map_measure (by fun_prop) hX.aemeasurable] at h
   exact h
 
-/-- The expectation of a vector with a multivariate t law is its location for `ν > 1`. -/
+/-- The expectation of a vector with a multivariate t law is its location for $`\nu > 1`. -/
 theorem integral_of_hasLaw_multivariateTMeasure (hν : 1 < ν) (hS : S.PosSemidef)
     (hX : HasLaw X (multivariateTMeasure m S ν) P) : ∫ ω, X ω ∂P = m := by
   rw [hX.integral_eq, integral_id_multivariateTMeasure hν hS]
 
-/-- Covariance of linear observables of a multivariate t vector, for `ν > 2`. -/
+/-- Covariance of linear observables of a multivariate t vector, for $`\nu > 2`. -/
 theorem covariance_inner_of_hasLaw_multivariateTMeasure (hν : 2 < ν) (hS : S.PosSemidef)
     (hX : HasLaw X (multivariateTMeasure m S ν) P) (x y : EuclideanSpace ℝ ι) :
     cov[fun ω => ⟪x, X ω⟫, fun ω => ⟪y, X ω⟫; P] =

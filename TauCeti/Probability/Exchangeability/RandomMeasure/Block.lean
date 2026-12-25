@@ -9,40 +9,46 @@ public import TauCeti.Probability.Exchangeability.RandomMeasure.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.Probability.Exchangeability.FullyExchangeable
 import TauCeti.Probability.Exchangeability.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite block marginals of an invariant random path measure
 
-A law on random probability measures on path space may be invariant under coordinate
-permutations even though a sampled measure is not itself exchangeable. `RandomMeasure.Basic`
-extracts the resulting exchangeable sequence of one-coordinate marginals. Here the same argument
-is carried out for every positive finite block width.
+A law on random probability measures on path space may be invariant under coordinate permutations
+even though a sampled measure is not itself exchangeable.
+{module}`TauCeti.Probability.Exchangeability.RandomMeasure.Basic` extracts the resulting
+exchangeable sequence of one-coordinate marginals. Here the same argument is carried out for every
+positive finite block width.
 
-For `m > 0`, `P.blockMarginals m i` is the pushforward of `P` to the `i`-th consecutive block of
-`m` coordinates, from `TauCeti.Probability.Process.PathLaw.Marginals`. Permuting those blocks by
-`τ` is the permutation `Nat.blockPerm m τ` of all path coordinates, which keeps the within-block
-position fixed. Thus an invariant law on random path measures makes the block marginals fully
-exchangeable. Applying the measurable injective code for probability measures and de Finetti
-gives a conditional-i.i.d. factorization for every fixed width. Unlike the one-coordinate
-marginals, the block marginals at all positive widths determine the random path measure.
+For $`m > 0`, $`\operatorname{blockMarginals}(P, m, i)` is the pushforward of $`P` to the $`i`-th
+consecutive block of $`m` coordinates, from {module}`TauCeti.Probability.Process.PathLaw.Marginals`.
+Permuting those blocks by $`\tau` is the permutation $`\operatorname{blockPerm}(m, \tau)` of all
+path coordinates, which keeps the within-block position fixed. Thus an invariant law on random path
+measures makes the block marginals fully exchangeable. Applying the measurable injective code for
+probability measures and de Finetti gives a conditional-i.i.d. factorization for every fixed width.
+Unlike the one-coordinate marginals, the block marginals at all positive widths determine the random
+path measure.
 
 ## Main results
 
-* `TauCeti.Probability.fullyExchangeable_blockMarginals_of_invariant` -- invariance of the random
-  path-measure law makes the block marginals fully exchangeable;
-* `TauCeti.Probability.exchangeable_codedBlockMarginals_of_invariant` -- so are the coded block
-  marginals, as an exchangeable process;
-* `TauCeti.Probability.conditionallyIID_codedBlockMarginals_of_invariant` -- their conditional
-  de Finetti factorization.
+* {forward}`TauCeti.Probability.fullyExchangeable_blockMarginals_of_invariant` -- invariance of the
+  random path-measure law makes the block marginals fully exchangeable;
+* {forward}`TauCeti.Probability.exchangeable_codedBlockMarginals_of_invariant` -- so are the coded
+  block marginals, as an exchangeable process;
+* {forward}`TauCeti.Probability.conditionallyIID_codedBlockMarginals_of_invariant` -- their
+  conditional de Finetti factorization.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables", *Journal of
   Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats ordinary exchangeable
-sequences rather than invariant random measures.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+ordinary exchangeable sequences rather than invariant random measures.
 -/
 
 public section
@@ -60,10 +66,10 @@ open TauCeti.MeasureTheory MeasureTheory.ProbabilityMeasure
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **The finite block marginals of an invariant random path measure are fully exchangeable.**
+/-- *The finite block marginals of an invariant random path measure are fully exchangeable.*
 
-The hypothesis is invariance of the law `π` under every coordinate permutation. A permutation of
-the consecutive blocks is extended to the underlying path coordinates while preserving positions
+The hypothesis is invariance of the law {lean}`π` under every coordinate permutation. A permutation
+of the consecutive blocks is extended to the underlying path coordinates while preserving positions
 inside the blocks. -/
 theorem fullyExchangeable_blockMarginals_of_invariant
     (π : Measure (ProbabilityMeasure (ℕ → α))) (m : ℕ) [NeZero m]
@@ -90,7 +96,7 @@ theorem fullyExchangeable_blockMarginals_of_invariant
     _ = π.map (blockMarginals (m := m)) := by rw [hπ (Nat.blockPerm m τ)]
     _ = pathLaw π (fun i P => blockMarginals P m i) := (rfl)
 
-/-- **The coded finite block marginals of an invariant random path measure are exchangeable.**
+/-- *The coded finite block marginals of an invariant random path measure are exchangeable.*
 The code loses no information about any fixed-width marginal. -/
 theorem exchangeable_codedBlockMarginals_of_invariant
     (π : Measure (ProbabilityMeasure (ℕ → α))) (m : ℕ) [NeZero m]
@@ -106,8 +112,8 @@ theorem exchangeable_codedBlockMarginals_of_invariant
       (fun _ => ((measurable_pi_apply _).comp
         (measurable_blockMarginals m)).aemeasurable)
 
-/-- **Conditional de Finetti factorization of the coded finite block marginals of an invariant
-random path measure.** The evaluation code is injective, so this retains every marginal on a
+/-- *Conditional de Finetti factorization of the coded finite block marginals of an invariant
+random path measure.* The evaluation code is injective, so this retains every marginal on a
 consecutive block of the chosen positive width. -/
 theorem conditionallyIID_codedBlockMarginals_of_invariant
     (π : Measure (ProbabilityMeasure (ℕ → α))) [IsFiniteMeasure π]

@@ -7,6 +7,8 @@ module
 
 import TauCeti.MeasureTheory.Measure.Measurability
 public import Mathlib.Probability.Distributions.Geometric
+
+set_option doc.verso true
 /-!
 # Parameter measurability for the geometric distribution
 
@@ -17,10 +19,10 @@ public section
 noncomputable section
 open MeasureTheory ProbabilityTheory
 namespace TauCeti.Probability
-/-- **The geometric family is measurable in its success probability.**
+/-- *The geometric family is measurable in its success probability.*
 
-At `p = 0` the law is `Measure.dirac 0`; the result covers this boundary as well as nonzero success
-probabilities. -/
+At $`p = 0` the law is {lean}`Measure.dirac 0`; the result covers this boundary as well as nonzero
+success probabilities. -/
 @[fun_prop] theorem measurable_geometricMeasure :
     Measurable fun p : unitInterval => geometricMeasure p := by
   simp only [geometricMeasure]

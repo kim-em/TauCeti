@@ -9,19 +9,23 @@ public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import TauCeti.Analysis.InnerProductSpace.ContinuousFunctionalCalculus
 
 import TauCeti.Analysis.InnerProductSpace.Positive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Defect-operator completion of a Gaussian contraction
 
-For a contraction `D : F →L[ℝ] E` between finite-dimensional real inner product spaces,
-adding an independent standard Gaussian transformed by the defect operator
-`CFC.sqrt (1 - D ∘L D.adjoint)` to the image under `D` gives a standard Gaussian on `E`.
-The identity `ContinuousLinearMap.map_add_defect_stdGaussian` includes singular contractions
-and zero-dimensional spaces.
+For a contraction $`D`, a continuous $`\mathbb{R}`-linear map from $`F` to $`E`, between
+finite-dimensional real inner product spaces, adding an independent standard Gaussian transformed by
+the defect operator $`\sqrt{1 - D D^*}` (taken with {name}`CFC.sqrt`, where $`D^*` is the
+{name}`ContinuousLinearMap.adjoint` of $`D`) to the image under $`D` gives a standard
+Gaussian on $`E`. The identity {forward}`ContinuousLinearMap.map_add_defect_stdGaussian` includes
+singular contractions and zero-dimensional spaces.
 
 ## References
 
-* G. Pisier, *Factorization of Linear Operators and Geometry of Banach Spaces*,
+* G. Pisier, _Factorization of Linear Operators and Geometry of Banach Spaces_,
   §3, Lemma 3.5, pp. 33–37.
 -/
 

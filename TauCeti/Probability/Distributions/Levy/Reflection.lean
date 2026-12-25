@@ -12,50 +12,58 @@ import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.Levy.Gaussian
 import TauCeti.Probability.Distributions.Levy.Moments
 import TauCeti.Probability.Quantile.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reflected Lévy laws
 
-Reflecting a Lévy variable with location `m` and scale `c > 0` gives a law carried by the
-half-line `(-∞, -m)`, with Lebesgue density `x ↦ levyPDF m c (-x)` and topological support
-`(-∞, -m]`. It is the law of every negative-slope affine image of a Lévy variable, and
-the law of `-m - c / Z ^ 2` for a standard Gaussian `Z`. Its cdf is
+Reflecting a Lévy variable with location $`m` and scale $`c > 0` gives a law carried by the
+half-line $`(-\infty, -m)`, with Lebesgue density
+{forward_lean (ns := TauCeti.Probability)}`fun x ↦ levyPDF m c (-x)` and topological support
+$`(-\infty, -m]`. It is the law of every negative-slope affine image of a Lévy variable, and the law
+of $`-m - c / Z^2` for a standard Gaussian $`Z`. Its cdf is
 
-`erf (√(c / (2 (-x - m))))`
+$`\operatorname{erf}\left(\sqrt{c / (2(-x - m))}\right)`
 
-below `-m` and one from `-m` on, and its interior quantile is `-m - c / (2 * erfInv u ^ 2)`, that
-is `-m - c / z((1 + u) / 2) ^ 2` in terms of the standard Gaussian quantile `z`. Its exponential
-moments exist exactly at `t ≥ 0`, where the moment-generating function is
-`exp (-m t - √(2 c t))`.
+below $`-m` and one from $`-m` on, and its interior quantile is
+$`-m - c / (2 \cdot \operatorname{erfInv}(u)^2)`, that is $`-m - c / z((1 + u) / 2)^2` in terms of
+the standard Gaussian quantile $`z`. Its exponential moments exist exactly at $`t \ge 0`, where the
+moment-generating function is $`\exp (-m t - \sqrt{2 c t})`.
 
-The measure is kept as the reflection of `levyMeasure`; no parallel family definition is needed.
+The measure is kept as the reflection of {forward_lean (ns := TauCeti.Probability)}`levyMeasure`; no
+parallel family definition is needed.
 
 ## Main results
 
-* `TauCeti.Probability.map_affine_levyMeasure_of_neg` identifies a negative-slope affine image as
-  a reflected Lévy law, with the random-variable form
-  `TauCeti.Probability.hasLaw_affine_levyMeasure_of_neg`;
-* `TauCeti.Probability.gaussianReal_map_neg_sub_div_sq` and
-  `TauCeti.Probability.hasLaw_neg_levyMeasure_of_hasLaw_gaussianReal` give the Gaussian
+* {forward}`TauCeti.Probability.map_affine_levyMeasure_of_neg` identifies a negative-slope affine
+  image as a reflected Lévy law, with the random-variable form
+  {forward}`TauCeti.Probability.hasLaw_affine_levyMeasure_of_neg`;
+* {forward}`TauCeti.Probability.gaussianReal_map_neg_sub_div_sq` and
+  {forward}`TauCeti.Probability.hasLaw_neg_levyMeasure_of_hasLaw_gaussianReal` give the Gaussian
   construction;
-* `TauCeti.Probability.ae_lt_neg_levyMeasure` and `TauCeti.Probability.support_neg_levyMeasure`
-  give the almost-sure carrier and the topological support;
-* `TauCeti.Probability.neg_levyMeasure_eq_withDensity` gives the density, with the interface
-  `TauCeti.Probability.hasPDF_of_hasLaw_neg_levyMeasure`,
-  `TauCeti.Probability.pdf_eq_levyPDF_neg_of_hasLaw_neg_levyMeasure` and
-  `TauCeti.Probability.rnDeriv_neg_levyMeasure`;
-* `TauCeti.Probability.cdf_neg_levyMeasure_eq` computes the cdf;
-* `TauCeti.Probability.quantile_neg_levyMeasure` and
-  `TauCeti.Probability.quantile_neg_levyMeasure_eq_quantile_gaussianReal` compute the interior
-  quantile, with endpoint limits `TauCeti.Probability.tendsto_quantile_neg_levyMeasure_nhdsGT_zero`
-  and `TauCeti.Probability.tendsto_quantile_neg_levyMeasure_nhdsLT_one`;
-* `TauCeti.Probability.integrableExpSet_id_neg_levyMeasure`,
-  `TauCeti.Probability.mgf_id_neg_levyMeasure` and `TauCeti.Probability.cgf_id_neg_levyMeasure`
-  give the exact exponential-integrability domain and the transforms on it.
+* {forward}`TauCeti.Probability.ae_lt_neg_levyMeasure` and
+  {forward}`TauCeti.Probability.support_neg_levyMeasure` give the almost-sure carrier and the
+  topological support;
+* {forward}`TauCeti.Probability.neg_levyMeasure_eq_withDensity` gives the density, with the
+  interface {forward}`TauCeti.Probability.hasPDF_of_hasLaw_neg_levyMeasure`,
+  {forward}`TauCeti.Probability.pdf_eq_levyPDF_neg_of_hasLaw_neg_levyMeasure` and
+  {forward}`TauCeti.Probability.rnDeriv_neg_levyMeasure`;
+* {forward}`TauCeti.Probability.cdf_neg_levyMeasure_eq` computes the cdf;
+* {forward}`TauCeti.Probability.quantile_neg_levyMeasure` and
+  {forward}`TauCeti.Probability.quantile_neg_levyMeasure_eq_quantile_gaussianReal` compute the
+  interior quantile, with endpoint limits
+  {forward}`TauCeti.Probability.tendsto_quantile_neg_levyMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_neg_levyMeasure_nhdsLT_one`;
+* {forward}`TauCeti.Probability.integrableExpSet_id_neg_levyMeasure`,
+  {forward}`TauCeti.Probability.mgf_id_neg_levyMeasure` and
+  {forward}`TauCeti.Probability.cgf_id_neg_levyMeasure` give the exact exponential-integrability
+  domain and the transforms on it.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer (2020),
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer (2020),
   chapter 1.
 -/
 
@@ -69,9 +77,10 @@ namespace TauCeti.Probability
 
 variable {m c u t : ℝ}
 
-/-- **Negative affine transport.** For `b < 0`, the law of `a + b X` for a Lévy variable `X` with
-location `m` and scale `c` is the reflection of the Lévy law with location `-a + -b * m` and scale
-`-b * c`. The identity also respects the nonpositive-scale zero-measure branch. -/
+/-- *Negative affine transport.* For $`b < 0`, the law of $`a + b X` for a Lévy variable $`X` with
+location {lean}`m` and scale {lean}`c` is the reflection of the Lévy law with location
+$`-a + -b \cdot m` and scale $`-b \cdot c`. The identity also respects the nonpositive-scale
+zero-measure branch. -/
 theorem map_affine_levyMeasure_of_neg {b : ℝ} (hb : b < 0) (a m c : ℝ) :
     (levyMeasure m c).map (fun x ↦ a + b * x) = (levyMeasure (-a + -b * m) (-b * c)).neg := by
   rw [← map_affine_levyMeasure (neg_pos.mpr hb), neg_map_affine, neg_neg, neg_neg]
@@ -83,8 +92,9 @@ theorem hasLaw_affine_levyMeasure_of_neg {Ω : Type*} [MeasurableSpace Ω] {P : 
   rw [← map_affine_levyMeasure_of_neg hb]
   exact (hasLaw_map (by fun_prop : Measurable fun x : ℝ ↦ a + b * x).aemeasurable).comp hX
 
-/-- **The Gaussian construction of the reflected Lévy law.** If `Z` is standard Gaussian and
-`c > 0`, then `-m - c / Z ^ 2` has the reflected Lévy law with location `m` and scale `c`. -/
+/-- *The Gaussian construction of the reflected Lévy law.* If $`Z` is standard Gaussian and
+$`c > 0`, then $`-m - c / Z^2` has the reflected Lévy law with location {lean}`m` and scale
+{lean}`c`. -/
 theorem gaussianReal_map_neg_sub_div_sq (hc : 0 < c) (m : ℝ) :
     (gaussianReal 0 1).map (fun z ↦ -m - c / z ^ 2) = (levyMeasure m c).neg := by
   rw [← gaussianReal_map_add_div_sq hc m, Measure.neg_def,
@@ -102,19 +112,20 @@ theorem hasLaw_neg_levyMeasure_of_hasLaw_gaussianReal {Ω : Type*} [MeasurableSp
 
 /-! ### Carrier, support and density -/
 
-/-- A reflected Lévy law gives no mass to the closed half-line from the reflected location `-m`
+/-- A reflected Lévy law gives no mass to the closed half-line from the reflected location $`-m`
 on, including the zero law at nonpositive scale. -/
 theorem neg_levyMeasure_Ici_neg (m c : ℝ) : (levyMeasure m c).neg (Ici (-m)) = 0 := by
   rw [Measure.neg_apply, Set.neg_Ici, neg_neg, levyMeasure_Iic_self]
 
-/-- A reflected Lévy variable lies almost surely strictly below the reflected location `-m`. -/
+/-- A reflected Lévy variable lies almost surely strictly below the reflected location $`-m`. -/
 theorem ae_lt_neg_levyMeasure (m c : ℝ) : ∀ᵐ x ∂(levyMeasure m c).neg, x < -m := by
   rw [ae_iff]
   refine measure_mono_null (fun x hx ↦ ?_) (neg_levyMeasure_Ici_neg m c)
   exact mem_Ici.mpr (not_lt.mp hx)
 
-/-- **The density of a reflected Lévy law** is the reflected Lévy density `x ↦ levyPDF m c (-x)`,
-including the zero density at nonpositive scale. -/
+/-- *The density of a reflected Lévy law* is the reflected Lévy density
+{forward_lean (ns := TauCeti.Probability)}`fun x ↦ levyPDF m c (-x)`, including the zero density at
+nonpositive scale. -/
 theorem neg_levyMeasure_eq_withDensity (m c : ℝ) :
     (levyMeasure m c).neg = volume.withDensity fun x ↦ levyPDF m c (-x) := by
   rw [levyMeasure_eq_withDensity, Measure.neg_withDensity, Measure.neg_eq_self]
@@ -127,7 +138,8 @@ theorem hasPDF_of_hasLaw_neg_levyMeasure (hX : HasLaw X (levyMeasure m c).neg P)
   HasLaw.hasPDF (by rwa [neg_levyMeasure_eq_withDensity m c] at hX)
     ((measurable_levyPDF m c).comp measurable_neg).aemeasurable
 
-/-- The density of a random variable with a reflected Lévy law is `x ↦ levyPDF m c (-x)`. -/
+/-- The density of a random variable with a reflected Lévy law is
+{forward_lean (ns := TauCeti.Probability)}`fun x ↦ levyPDF m c (-x)`. -/
 theorem pdf_eq_levyPDF_neg_of_hasLaw_neg_levyMeasure (hX : HasLaw X (levyMeasure m c).neg P) :
     pdf X P volume =ᵐ[volume] fun x ↦ levyPDF m c (-x) :=
   HasLaw.pdf_eq (by rwa [neg_levyMeasure_eq_withDensity m c] at hX)
@@ -148,8 +160,9 @@ theorem support_neg_levyMeasure (m c : ℝ) :
     continuous_neg, support_levyMeasure]
   split_ifs <;> simp
 
-/-- **The cdf of a reflected Lévy law** with positive scale is `erf (√(c / (2 (-x - m))))` below
-the reflected location `-m` and one from `-m` on. -/
+/-- *The cdf of a reflected Lévy law* with positive scale is
+$`\operatorname{erf}\left(\sqrt{c / (2(-x - m))}\right)` below the reflected location $`-m` and one
+from $`-m` on. -/
 theorem cdf_neg_levyMeasure_eq (hc : 0 < c) (m x : ℝ) :
     cdf (levyMeasure m c).neg x = if -m ≤ x then 1 else Real.erf (√(c / (2 * (-x - m)))) := by
   let _ := isProbabilityMeasure_levyMeasure hc m
@@ -161,8 +174,8 @@ theorem cdf_neg_levyMeasure_eq (hc : 0 < c) (m x : ℝ) :
   · rw [ite_eq_left (by linarith : -x ≤ m), ite_eq_left hx, sub_zero]
   · rw [ite_eq_right (by linarith : ¬-x ≤ m), ite_eq_right hx, Real.erfc_def, sub_sub_cancel]
 
-/-- The quantile of a reflected Lévy law with location `m` and positive scale `c` at an interior
-level `u` is `-m - c / (2 * erfInv u ^ 2)`. -/
+/-- The quantile of a reflected Lévy law with location {lean}`m` and positive scale {lean}`c` at an
+interior level {lean}`u` is {lean}`-m - c / (2 * erfInv u ^ 2)`. -/
 theorem quantile_neg_levyMeasure (hc : 0 < c) (m : ℝ) (hu : u ∈ Ioo 0 1) :
     (levyMeasure m c).neg.quantile u = -m - c / (2 * Real.erfInv u ^ 2) := by
   let _ := isProbabilityMeasure_levyMeasure hc m
@@ -172,8 +185,8 @@ theorem quantile_neg_levyMeasure (hc : 0 < c) (m : ℝ) (hu : u ∈ Ioo 0 1) :
         (Ioo_mem_nhds hu'.1 hu'.2)).continuousWithinAt,
     quantile_levyMeasure hc m hu', sub_sub_cancel, neg_add']
 
-/-- The reflected Lévy quantile in terms of the standard Gaussian quantile `z`: at an interior
-level `u` it is `-m - c / z((1 + u) / 2) ^ 2`. -/
+/-- The reflected Lévy quantile in terms of the standard Gaussian quantile $`z`: at an interior
+level {lean}`u` it is $`-m - c / z((1 + u) / 2)^2`. -/
 theorem quantile_neg_levyMeasure_eq_quantile_gaussianReal (hc : 0 < c) (m : ℝ)
     (hu : u ∈ Ioo 0 1) :
     (levyMeasure m c).neg.quantile u =
@@ -183,14 +196,14 @@ theorem quantile_neg_levyMeasure_eq_quantile_gaussianReal (hc : 0 < c) (m : ℝ)
     Real.sq_sqrt zero_le_two]
   ring_nf
 
-/-- The reflected Lévy quantile tends to `-∞` as the level tends to `0` from above. -/
+/-- The reflected Lévy quantile tends to $`-\infty` as the level tends to $`0` from above. -/
 theorem tendsto_quantile_neg_levyMeasure_nhdsGT_zero (hc : 0 < c) (m : ℝ) :
     Tendsto (fun u ↦ ((levyMeasure m c).neg.quantile u : EReal)) (𝓝[>] 0) (𝓝 ⊥) := by
   let _ := isProbabilityMeasure_levyMeasure hc m
   simpa using
     Measure.tendsto_quantile_neg_nhdsGT_zero (tendsto_quantile_levyMeasure_nhdsLT_one hc m)
 
-/-- The reflected Lévy quantile tends to the reflected location `-m` as the level tends to `1`
+/-- The reflected Lévy quantile tends to the reflected location $`-m` as the level tends to $`1`
 from below. -/
 theorem tendsto_quantile_neg_levyMeasure_nhdsLT_one (hc : 0 < c) (m : ℝ) :
     Tendsto (fun u ↦ ((levyMeasure m c).neg.quantile u : EReal)) (𝓝[<] 1)
@@ -199,7 +212,7 @@ theorem tendsto_quantile_neg_levyMeasure_nhdsLT_one (hc : 0 < c) (m : ℝ) :
   have h := Measure.tendsto_quantile_neg_nhdsLT_one (tendsto_quantile_levyMeasure_nhdsGT_zero hc m)
   rwa [← EReal.coe_neg] at h
 
-/-- **The exact exponential-integrability domain of a reflected Lévy law** with positive scale is
+/-- *The exact exponential-integrability domain of a reflected Lévy law* with positive scale is
 the nonnegative half-line. -/
 @[simp]
 theorem integrableExpSet_id_neg_levyMeasure (hc : 0 < c) (m : ℝ) :
@@ -208,15 +221,16 @@ theorem integrableExpSet_id_neg_levyMeasure (hc : 0 < c) (m : ℝ) :
   ext t
   simp
 
-/-- **The moment-generating function of a reflected Lévy law** with location `m` and positive
-scale `c` is `exp (-m t - √(2 c t))` on its exponential-integrability domain `t ≥ 0`. -/
+/-- *The moment-generating function of a reflected Lévy law* with location {lean}`m` and positive
+scale {lean}`c` is $`\exp (-m t - \sqrt{2 c t})` on its exponential-integrability domain $`t \ge 0`.
+-/
 theorem mgf_id_neg_levyMeasure (hc : 0 < c) (m : ℝ) (ht : 0 ≤ t) :
     mgf id (levyMeasure m c).neg t = exp (-m * t - √(2 * c * t)) := by
   rw [mgf_id_neg, mgf_id_levyMeasure hc m (by linarith), show -2 * c * -t = 2 * c * t by ring,
     neg_mul_comm]
 
-/-- **The cumulant-generating function of a reflected Lévy law** with location `m` and positive
-scale `c` is `-m t - √(2 c t)` on its exponential-integrability domain `t ≥ 0`. -/
+/-- *The cumulant-generating function of a reflected Lévy law* with location {lean}`m` and positive
+scale {lean}`c` is $`-m t - \sqrt{2 c t}` on its exponential-integrability domain $`t \ge 0`. -/
 theorem cgf_id_neg_levyMeasure (hc : 0 < c) (m : ℝ) (ht : 0 ≤ t) :
     cgf id (levyMeasure m c).neg t = -m * t - √(2 * c * t) := by
   rw [cgf, mgf_id_neg_levyMeasure hc m ht, log_exp]

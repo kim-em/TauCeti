@@ -18,45 +18,50 @@ import TauCeti.Probability.Distributions.Gaussian.MixedMoments
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
 import TauCeti.Probability.Distributions.OrderStatistic.Ranks
 import TauCeti.Probability.Distributions.Relations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The expected maximum of independent Gaussians
 
-Let `g₁, …, gₘ` be independent standard Gaussian random variables. Their largest absolute value
-grows like `√(log m)` in expectation. This file proves the lower bound
+Let $`g_1, \ldots, g_m` be independent standard Gaussian random variables. Their largest absolute
+value grows like $`\sqrt{\log m}` in expectation. This file proves the lower bound
 
-`√(log m) / 32 ≤ 𝔼 max_j |g_j|`
+$`\sqrt{\log m} / 32 \le \mathbb{E} \max_j |g_j|`
 
-(`TauCeti.Probability.sqrt_log_card_div_le_integral_sup'_abs`), and in particular the bound
-`(1 / 100) √(log m)`. The constant is not optimal.
+({forward}`TauCeti.Probability.sqrt_log_card_div_le_integral_sup'_abs`), and in particular the bound
+$`(1 / 100) \sqrt{\log m}`. The constant is not optimal.
 
 Lower bounds of this kind measure the average norm on the Euclidean sphere of a finite-dimensional
 normed space that has many unit vectors of large norm, which is the input to the logarithmic
 dimension bound in Dvoretzky's theorem.
 
-The proof uses a single level `s = √(log m) / 4`. Each `|g_j|` exceeds `s` with probability at
-least `p = φ(s + 1)`, where `φ` is the standard Gaussian density
-(`TauCeti.Probability.mul_gaussianPDFReal_add_le_measureReal_Ioi_gaussianReal`), and
-`m p ≥ 1 / 7` by the choice of `s`. By independence the maximum is at most `s` with probability
-`(1 - p) ^ m ≤ exp (-m p) ≤ 7 / 8` (`TauCeti.Probability.measureReal_setOf_max_le_iid`), so
-Markov's inequality gives `𝔼 max_j |g_j| ≥ s / 8`.
+The proof uses a single level $`s = \sqrt{\log m} / 4`. Each $`|g_j|` exceeds $`s` with probability
+at least $`p = \varphi(s + 1)`, where $`\varphi` is the standard Gaussian density
+({name}`TauCeti.Probability.mul_gaussianPDFReal_add_le_measureReal_Ioi_gaussianReal`), and
+$`m p \ge 1 / 7` by the choice of $`s`. By independence the maximum is at most $`s` with probability
+$`(1 - p)^m \le \exp (-m p) \le 7 / 8` ({name}`TauCeti.Probability.measureReal_setOf_max_le_iid`),
+so Markov's inequality gives $`\mathbb{E} \max_j |g_j| \ge s / 8`.
 
-For the coordinates of the standard Gaussian on `EuclideanSpace ℝ ι`, the file also bounds the
-expected maximum without absolute values: it is at least `1 / √π` for two or more coordinates
-(`TauCeti.Probability.inv_sqrt_pi_le_integral_sup'_stdGaussian`, an equality for two), and at least
-`√(log m) / 110` (`TauCeti.Probability.sqrt_log_card_div_le_integral_sup'_stdGaussian`). The latter
-combines `√(log m) / 32 ≤ 𝔼 max_j |g_j|` with `𝔼 max_j |g_j| ≤ 2 𝔼 max_j g_j + 𝔼 |g_1|`, which
-holds because `max_j (-g_j)` has the same law as `max_j g_j`.
+For the coordinates of the standard Gaussian on {forward_lean}`EuclideanSpace ℝ ι`, the file also
+bounds the expected maximum without absolute values: it is at least $`1 / \sqrt{\pi}` for two or
+more coordinates ({forward}`TauCeti.Probability.inv_sqrt_pi_le_integral_sup'_stdGaussian`, an
+equality for two), and at least $`\sqrt{\log m} / 110`
+({forward}`TauCeti.Probability.sqrt_log_card_div_le_integral_sup'_stdGaussian`). The latter combines
+$`\sqrt{\log m} / 32 \le \mathbb{E} \max_j |g_j|` with
+$`\mathbb{E} \max_j |g_j| \le 2 \mathbb{E} \max_j g_j + \mathbb{E} |g_1|`, which holds because
+$`\max_j (-g_j)` has the same law as $`\max_j g_j`.
 
 The location of the maximum is uniform: each coordinate of the standard Gaussian on
-`EuclideanSpace ℝ ι` is the strict maximum with probability `1 / m`
-(`TauCeti.Probability.measureReal_stdGaussian_forall_ne_lt`), because the coordinates are an
-i.i.d. sample with null singletons, for which this holds by
-`MeasureTheory.Measure.measureReal_pi_forall_ne_lt`.
+{forward_lean}`EuclideanSpace ℝ ι` is the strict maximum with probability $`1 / m`
+({forward}`TauCeti.Probability.measureReal_stdGaussian_forall_ne_lt`), because the coordinates are
+an i.i.d. sample with null singletons, for which this holds by
+{name}`MeasureTheory.Measure.measureReal_pi_forall_ne_lt`.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Lemma 13.3.6.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Lemma 13.3.6.
 -/
 
 public section
@@ -70,8 +75,8 @@ namespace TauCeti.Probability
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} [Fintype ι] [Nonempty ι] {P : Measure Ω}
   {g : ι → Ω → ℝ}
 
-/-- At the level `s = √(log m) / 4`, the standard Gaussian density at `s + 1` is at least
-`1 / (7 m)`. -/
+/-- At the level $`s = \sqrt{\log m} / 4`, the standard Gaussian density at $`s + 1` is at least
+$`1 / (7 m)`. -/
 private theorem one_div_seven_le_mul_gaussianPDFReal {m : ℝ} (hm : 1 ≤ m) :
     1 / 7 ≤ m * gaussianPDFReal 0 1 (√(Real.log m) / 4 + 1) := by
   set s := √(Real.log m) / 4 with hs
@@ -96,8 +101,8 @@ private theorem one_div_seven_le_mul_gaussianPDFReal {m : ℝ} (hm : 1 ≤ m) :
       rw [gaussianPDFReal_zero_one]
       gcongr
 
-/-- The maximum of the absolute values of `m` independent standard Gaussian random variables is
-at most `√(log m) / 4` with probability at most `7 / 8`. -/
+/-- The maximum of the absolute values of $`m` independent standard Gaussian random variables is
+at most $`\sqrt{\log m} / 4` with probability at most $`7 / 8`. -/
 theorem measureReal_sup'_abs_le_sqrt_log_card_div_four_le (hindep : iIndepFun g P)
     (hlaw : ∀ i, HasLaw (g i) (gaussianReal 0 1) P) :
     P.real {ω | Finset.univ.sup' Finset.univ_nonempty (fun i => |g i ω|) ≤
@@ -123,8 +128,8 @@ theorem measureReal_sup'_abs_le_sqrt_log_card_div_four_le (hindep : iIndepFun g 
     _ = rexp (-(m * p)) := by rw [← Real.exp_natCast_mul, hm, mul_neg]
     _ ≤ 7 / 8 := (Real.exp_le_exp.2 (neg_le_neg hmp)).trans h7
 
-/-- The expected maximum of the absolute values of `m` independent standard Gaussian random
-variables is at least `√(log m) / 32`. -/
+/-- The expected maximum of the absolute values of $`m` independent standard Gaussian random
+variables is at least $`\sqrt{\log m} / 32`. -/
 theorem sqrt_log_card_div_le_integral_sup'_abs (hindep : iIndepFun g P)
     (hlaw : ∀ i, HasLaw (g i) (gaussianReal 0 1) P) :
     √(Real.log (Fintype.card ι)) / 32 ≤
@@ -153,7 +158,7 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The expected maximum of the coordinates is at least the mean of one coordinate, `0`. -/
+/-- The expected maximum of the coordinates is at least the mean of one coordinate, $`0`. -/
 private theorem integral_sup'_stdGaussian_nonneg [Nonempty ι] :
     0 ≤ ∫ x, Finset.univ.sup' Finset.univ_nonempty (fun i ↦ x i)
       ∂stdGaussian (EuclideanSpace ℝ ι) := by
@@ -167,7 +172,7 @@ private theorem integral_sup'_stdGaussian_nonneg [Nonempty ι] :
     IsGaussian.integrable_id.sup'_eval_piLp fun x ↦ Finset.le_sup' (fun j ↦ x j) (Finset.mem_univ i)
 
 /-- Under the standard Gaussian, the expected maximum of the absolute values of the coordinates is
-at most twice the expected maximum of the coordinates plus `E |g| = √(2 / π)`. -/
+at most twice the expected maximum of the coordinates plus $`E |g| = \sqrt{2 / \pi}`. -/
 private theorem integral_sup'_abs_le_stdGaussian [Nonempty ι] :
     ∫ x, Finset.univ.sup' Finset.univ_nonempty (fun i ↦ |x i|)
         ∂stdGaussian (EuclideanSpace ℝ ι) ≤
@@ -207,8 +212,8 @@ private theorem integral_sup'_abs_le_stdGaussian [Nonempty ι] :
     (integrable_finset_sup' _ fun i _ ↦ (IsGaussian.integrable_id.eval_piLp i).abs)
     ((hM.add hN).add hA) hpt
 
-/-- **The expected maximum of two or more independent standard Gaussians** is at least `1 / √π`,
-the expected maximum of two of them. -/
+/-- *The expected maximum of two or more independent standard Gaussians* is at least
+$`1 / \sqrt{\pi}`, the expected maximum of two of them. -/
 theorem inv_sqrt_pi_le_integral_sup'_stdGaussian [Nontrivial ι] :
     (√π)⁻¹ ≤ ∫ x, Finset.univ.sup' Finset.univ_nonempty (fun i ↦ x i)
       ∂stdGaussian (EuclideanSpace ℝ ι) := by
@@ -253,8 +258,8 @@ theorem inv_sqrt_pi_le_integral_sup'_stdGaussian [Nontrivial ι] :
       (IsGaussian.integrable_id.sup'_eval_piLp.const_mul 2) hpt
   linarith
 
-/-- **The expected maximum of independent standard Gaussians.** For `n ≥ 1` coordinates, the
-expected maximum under the standard Gaussian is at least `√(log n) / 110`. -/
+/-- *The expected maximum of independent standard Gaussians.* For $`n \ge 1` coordinates, the
+expected maximum under the standard Gaussian is at least $`\sqrt{\log n} / 110`. -/
 theorem sqrt_log_card_div_le_integral_sup'_stdGaussian [Nonempty ι] :
     √(Real.log (Fintype.card ι)) / 110 ≤
       ∫ x, Finset.univ.sup' Finset.univ_nonempty (fun i ↦ x i)
@@ -289,9 +294,9 @@ theorem sqrt_log_card_div_le_integral_sup'_stdGaussian [Nonempty ι] :
   linarith
 
 
-/-- **Each coordinate is the strict maximum with equal probability.** For a standard Gaussian
-vector indexed by a finite type `ι`, the coordinate `j` exceeds every other coordinate with
-probability `1 / card ι`. -/
+/-- *Each coordinate is the strict maximum with equal probability.* For a standard Gaussian vector
+indexed by a finite type {lean}`ι`, the coordinate {lean}`j` exceeds every other coordinate with
+probability $`1 / \operatorname{card} \iota`. -/
 theorem measureReal_stdGaussian_forall_ne_lt (j : ι) :
     (stdGaussian (EuclideanSpace ℝ ι)).real {z | ∀ i ≠ j, z i < z j} =
       (Fintype.card ι : ℝ)⁻¹ := by

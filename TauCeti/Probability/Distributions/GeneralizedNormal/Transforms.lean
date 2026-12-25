@@ -9,24 +9,28 @@ public import TauCeti.Probability.Distributions.GeneralizedNormal.Gamma
 public import TauCeti.Probability.Distributions.GeneralizedNormal.Relations
 public import TauCeti.Probability.Distributions.GeneralizedGamma.Transforms
 
+set_option doc.verso true
+
 /-!
 # Exponential integrability of generalized normal laws
 
-For positive scale `s` and shape `p`, the exact exponential-integrability domain is:
+For positive scale $`s` and shape $`p`, the exact exponential-integrability domain is:
 
-* all of `ℝ` when `1 < p`;
-* `(-s⁻¹, s⁻¹)` when `p = 1`, with both endpoints excluded;
-* `{0}` when `0 < p < 1`.
+* all of $`\mathbb{R}` when $`1 < p`;
+* $`(-s^{-1}, s^{-1})` when $`p = 1`, with both endpoints excluded;
+* $`\{0\}` when $`0 < p < 1`.
 
 The location does not affect this domain. The proof uses
-`generalizedNormalMeasure_eq_add_map_neg`: both the generalized gamma magnitude and its
-reflection must have a finite exponential moment. Their domains are supplied by
-`integrableExpSet_id_generalizedGammaMeasure`. Invalid scale or shape gives the zero law,
-whose exponential-integrability domain is all of `ℝ`.
+{name (full := TauCeti.Probability.generalizedNormalMeasure_eq_add_map_neg)}`generalizedNormalMeasure_eq_add_map_neg`:
+both the generalized gamma magnitude and its reflection must have a finite exponential moment. Their
+domains are supplied by
+{name (full := TauCeti.Probability.integrableExpSet_id_generalizedGammaMeasure)}`integrableExpSet_id_generalizedGammaMeasure`.
+Invalid scale or shape gives the zero law, whose exponential-integrability domain is all of
+$`\mathbb{R}`.
 
 ## References
 
-* S. Nadarajah, *A generalized normal distribution*, Journal of Applied Statistics 32(7),
+* S. Nadarajah, _A generalized normal distribution_, Journal of Applied Statistics 32(7),
   685–694 (2005).
 -/
 

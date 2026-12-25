@@ -17,60 +17,66 @@ import TauCeti.Probability.Distributions.Beta.Cdf
 import TauCeti.Probability.Distributions.Beta.Quantile
 import TauCeti.Probability.Distributions.Uniform.Basic
 import TauCeti.Probability.Moments.Covariance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The uniform law on a ball
 
-On a finite-dimensional real inner product space `E` of dimension `d`, the uniform law
-`uniformBallMeasure c r` on the open ball of center `c` and radius `r > 0` is Lebesgue measure
-conditioned on the ball, `ProbabilityTheory.cond volume (ball c r)`. This is the same `cond` that
-defines Mathlib's `MeasureTheory.pdf.IsUniform`, so a random vector with this law is uniform on
-the ball in Mathlib's sense and Mathlib's `MeasureTheory.pdf.uniformPDF` is its density. In
-positive dimension the volume of the ball is `r ^ d * √π ^ d / Γ (d / 2 + 1)`, which is Mathlib's
-`InnerProductSpace.volume_ball`. Radius zero gives the point mass at `c`, and a negative radius
-gives the zero measure.
+On a finite-dimensional real inner product space $`E` of dimension $`d`, the uniform law
+{forward}`TauCeti.Probability.uniformBallMeasure` with center $`c` and radius $`r` on the open ball
+of center $`c` and radius $`r > 0` is Lebesgue measure conditioned on the ball,
+{name}`ProbabilityTheory.cond` of {name}`MeasureTheory.volume` on {name}`Metric.ball` with center
+$`c` and radius $`r`. This is the same {name}`cond` that defines Mathlib's
+{name}`MeasureTheory.pdf.IsUniform`, so a random vector with this law is uniform on the ball in
+Mathlib's sense and Mathlib's {name}`MeasureTheory.pdf.uniformPDF` is its density. In positive
+dimension the volume of the ball is $`r^d \cdot \sqrt{\pi}^d / \Gamma(d / 2 + 1)`, which is
+Mathlib's {name}`InnerProductSpace.volume_ball`. Radius zero gives the point mass at $`c`, and a
+negative radius gives the zero measure.
 
 The law is carried to a uniform law on a ball by translations, nonzero dilations and linear
-isometries. For `r ≥ 0` its mean is the center. For `r > 0` and `d ≥ 1` the normalized radius
-`‖X - c‖ / r` has the beta law with parameters `d` and `1`, whose cumulative distribution function
-is `t ^ d` on `[0, 1]` (`TauCeti.Probability.cdf_betaMeasure_one_right`) and whose quantile is
-`u ^ d⁻¹` (`TauCeti.Probability.quantile_betaMeasure_one_right`). Its square has the beta law with
-parameters `d / 2` and `1`. Under the same hypotheses the direction `(X - c) / ‖X - c‖` is uniform
-on the unit sphere and independent of the radius. For
-`r ≥ 0`, combining invariance under isometries with the second moment
-`E ‖X - c‖ ^ 2 = d r ^ 2 / (d + 2)` of the radius shows that the covariance is `r ^ 2 / (d + 2)`
-times the inner product.
+isometries. For $`r \ge 0` its mean is the center. For $`r > 0` and $`d \ge 1` the normalized radius
+$`\|X - c\| / r` has the beta law with parameters $`d` and $`1`, whose cumulative distribution
+function is $`t^d` on $`[0, 1]` ({name}`TauCeti.Probability.cdf_betaMeasure_one_right`) and whose
+quantile is $`u^{d^{-1}}` ({name}`TauCeti.Probability.quantile_betaMeasure_one_right`). Its square
+has the beta law with parameters $`d / 2` and $`1`. Under the same hypotheses the direction
+$`(X - c) / \|X - c\|` is uniform on the unit sphere and independent of the radius. For $`r \ge 0`,
+combining invariance under isometries with the second moment $`E \|X - c\|^2 = d r^2 / (d + 2)` of
+the radius shows that the covariance is $`r^2 / (d + 2)` times the inner product.
 
 ## Main definitions
 
-* `TauCeti.Probability.uniformBallMeasure`: the uniform law on a ball.
+* {forward}`TauCeti.Probability.uniformBallMeasure`: the uniform law on a ball.
 
 ## Main results
 
-* `TauCeti.Probability.isProbabilityMeasure_uniformBallMeasure_iff`: it is a probability
+* {forward}`TauCeti.Probability.isProbabilityMeasure_uniformBallMeasure_iff`: it is a probability
   measure exactly for nonnegative radius.
-* `TauCeti.Probability.uniformBallMeasure_absolutelyContinuous`: for nonzero radius it is
+* {forward}`TauCeti.Probability.uniformBallMeasure_absolutelyContinuous`: for nonzero radius it is
   absolutely continuous with respect to Lebesgue measure.
-* `TauCeti.Probability.uniformBallMeasure_eq_withDensity`,
-  `TauCeti.Probability.rnDeriv_uniformBallMeasure`: for nonzero radius, its density against
+* {forward}`TauCeti.Probability.uniformBallMeasure_eq_withDensity`,
+  {forward}`TauCeti.Probability.rnDeriv_uniformBallMeasure`: for nonzero radius, its density against
   Lebesgue measure.
-* `TauCeti.Probability.map_const_add_uniformBallMeasure`,
-  `TauCeti.Probability.map_const_smul_uniformBallMeasure`,
-  `LinearIsometryEquiv.map_uniformBallMeasure`: transport by translations, dilations and
+* {forward}`TauCeti.Probability.map_const_add_uniformBallMeasure`,
+  {forward}`TauCeti.Probability.map_const_smul_uniformBallMeasure`,
+  {forward}`LinearIsometryEquiv.map_uniformBallMeasure`: transport by translations, dilations and
   isometries.
-* `TauCeti.Probability.integral_id_uniformBallMeasure`: for `r ≥ 0` the mean is the center.
-* `TauCeti.Probability.map_norm_sub_div_uniformBallMeasure`: for `r > 0` and `d ≥ 1` the
-  normalized radius has the beta law with parameters `d` and `1`.
-* `TauCeti.Probability.map_sq_norm_sub_div_uniformBallMeasure`: under the same hypotheses,
-  the squared normalized radius has the beta law with parameters `d / 2` and `1`.
-* `TauCeti.Probability.map_sphereDirection_prod_uniformBallMeasure`: for `r > 0` and `d ≥ 1`
-  direction and normalized radius are independent, uniform on the sphere and beta distributed.
-* `TauCeti.Probability.covarianceBilin_uniformBallMeasure`: for `r ≥ 0` the covariance is
-  `r ^ 2 / (d + 2)` times the inner product.
+* {forward}`TauCeti.Probability.integral_id_uniformBallMeasure`: for $`r \ge 0` the mean is the
+  center.
+* {forward}`TauCeti.Probability.map_norm_sub_div_uniformBallMeasure`: for $`r > 0` and $`d \ge 1`
+  the normalized radius has the beta law with parameters $`d` and $`1`.
+* {forward}`TauCeti.Probability.map_sq_norm_sub_div_uniformBallMeasure`: under the same hypotheses,
+  the squared normalized radius has the beta law with parameters $`d / 2` and $`1`.
+* {forward}`TauCeti.Probability.map_sphereDirection_prod_uniformBallMeasure`: for $`r > 0` and
+  $`d \ge 1` direction and normalized radius are independent, uniform on the sphere and beta
+  distributed.
+* {forward}`TauCeti.Probability.covarianceBilin_uniformBallMeasure`: for $`r \ge 0` the covariance
+  is $`r^2 / (d + 2)` times the inner product.
 
 ## References
 
-* K.-T. Fang, S. Kotz, K. W. Ng, *Symmetric Multivariate and Related Distributions*, Chapman and
+* K.-T. Fang, S. Kotz, K. W. Ng, _Symmetric Multivariate and Related Distributions_, Chapman and
   Hall, 1990, chapter 2.
 -/
 
@@ -88,9 +94,9 @@ section Definition
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {c : E} {r : ℝ}
 
-/-- The uniform law on the open ball of center `c` and radius `r`: Lebesgue measure conditioned
-on the ball. Radius zero gives the point mass at `c`, and a negative radius gives the zero
-measure. -/
+/-- The uniform law on the open ball of center {lean}`c` and radius {lean}`r`: Lebesgue measure
+conditioned on the ball. Radius zero gives the point mass at {lean}`c`, and a negative radius gives
+the zero measure. -/
 def uniformBallMeasure (c : E) (r : ℝ) : Measure E :=
   if r = 0 then Measure.dirac c else volume[|ball c r]
 
@@ -208,7 +214,7 @@ theorem rnDeriv_uniformBallMeasure (hr : r ≠ 0) :
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → E}
 
 /-- For nonzero radius a random vector with the uniform law on a ball is uniform on the ball in
-the sense of Mathlib's `MeasureTheory.pdf.IsUniform`. -/
+the sense of Mathlib's {name}`MeasureTheory.pdf.IsUniform`. -/
 theorem isUniform_of_hasLaw_uniformBallMeasure (hr : r ≠ 0)
     (hX : HasLaw X (uniformBallMeasure c r) P) : pdf.IsUniform X (ball c r) P volume := by
   rwa [uniformBallMeasure_of_ne_zero hr] at hX
@@ -285,7 +291,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteD
   [MeasurableSpace E] [BorelSpace E] [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   [FiniteDimensional ℝ F] [MeasurableSpace F] [BorelSpace F]
 
-/-- **Isometry invariance of the uniform ball law.** A linear isometric equivalence carries the
+/-- *Isometry invariance of the uniform ball law.* A linear isometric equivalence carries the
 uniform law on a ball to the uniform law on the image ball. -/
 theorem map_uniformBallMeasure (f : E ≃ₗᵢ[ℝ] F) (c : E) (r : ℝ) :
     (uniformBallMeasure c r).map f = uniformBallMeasure (f c) r := by
@@ -312,7 +318,7 @@ instance isNegInvariant_uniformBallMeasure (r : ℝ) :
     (uniformBallMeasure (0 : E) r).IsNegInvariant :=
   ⟨by simpa [Measure.neg_def] using (LinearIsometryEquiv.neg ℝ (E := E)).map_uniformBallMeasure 0 r⟩
 
-/-- **The mean of the uniform ball law is the center.** -/
+/-- *The mean of the uniform ball law is the center.* -/
 theorem integral_id_uniformBallMeasure (c : E) (hr : 0 ≤ r) :
     ∫ x, x ∂uniformBallMeasure c r = c := by
   have := isProbabilityMeasure_uniformBallMeasure (c := (0 : E)) hr
@@ -329,11 +335,11 @@ section Radius
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {r : ℝ}
 
-/-- **The normalized radius of a uniform point of a ball is beta distributed.** For a point `X`
-drawn uniformly from a ball of center `c` and radius `r > 0` in positive dimension `d`, the
-normalized radius `‖X - c‖ / r` has the beta law with parameters `d` and `1`: its cumulative
-distribution function is `t ^ d` on `[0, 1]`, the proportion of the volume of the ball filled by
-the concentric ball of radius `t r`. -/
+/-- *The normalized radius of a uniform point of a ball is beta distributed.* For a point $`X`
+drawn uniformly from a ball of center {lean}`c` and radius $`r > 0` in positive dimension $`d`, the
+normalized radius $`\|X - c\| / r` has the beta law with parameters $`d` and $`1`: its cumulative
+distribution function is $`t^d` on $`[0, 1]`, the proportion of the volume of the ball filled by
+the concentric ball of radius $`t r`. -/
 theorem map_norm_sub_div_uniformBallMeasure [Nontrivial E] (c : E) (hr : 0 < r) :
     (uniformBallMeasure c r).map (fun x ↦ ‖x - c‖ / r) = betaMeasure (finrank ℝ E) 1 := by
   set d := finrank ℝ E
@@ -364,7 +370,7 @@ theorem map_norm_sub_div_uniformBallMeasure [Nontrivial E] (c : E) (hr : 0 < r) 
       regularizedIncompleteBeta_eq_one_of_one_le hd.le one_pos ht₁, ENNReal.ofReal_one]
 
 /-- The square of the normalized radius of a uniform point of a positive-radius ball in
-positive dimension `d` has the beta law with parameters `d / 2` and `1`. -/
+positive dimension $`d` has the beta law with parameters $`d / 2` and $`1`. -/
 @[simp]
 theorem map_sq_norm_sub_div_uniformBallMeasure [Nontrivial E] (c : E) (hr : 0 < r) :
     (uniformBallMeasure c r).map (fun x ↦ (‖x - c‖ / r) ^ 2) =
@@ -375,11 +381,11 @@ theorem map_sq_norm_sub_div_uniformBallMeasure [Nontrivial E] (c : E) (hr : 0 < 
     betaMeasure_map_sq_one_right (Nat.cast_pos.2 finrank_pos)] at h
   exact h
 
-/-- **Direction and radius of a uniform point of a ball.** For a point `X` drawn uniformly from a
-ball of center `c` and radius `r > 0`, the direction `(X - c) / ‖X - c‖` and the normalized radius
-`‖X - c‖ / r` are independent; the direction is uniform on the unit sphere and the normalized
-radius has the beta law with parameters `d` and `1`. The center itself is a null set, so the
-direction `e` assigned to it is irrelevant. -/
+/-- *Direction and radius of a uniform point of a ball.* For a point $`X` drawn uniformly from a
+ball of center {lean}`c` and radius $`r > 0`, the direction $`(X - c) / \|X - c\|` and the
+normalized radius $`\|X - c\| / r` are independent; the direction is uniform on the unit sphere and
+the normalized radius has the beta law with parameters $`d` and $`1`. The center itself is a null
+set, so the direction {lean}`e` assigned to it is irrelevant. -/
 theorem map_sphereDirection_prod_uniformBallMeasure (e : sphere (0 : E) 1) (c : E)
     (hr : 0 < r) :
     (uniformBallMeasure c r).map (fun x ↦ (sphereDirection e (x - c), ‖x - c‖ / r)) =
@@ -411,8 +417,8 @@ theorem map_sphereDirection_prod_uniformBallMeasure (e : sphere (0 : E) 1) (c : 
     Measure.map_map hdiv measurable_norm]
   exact congrArg _ hrad
 
-/-- The direction `(X - c) / ‖X - c‖` of a point drawn uniformly from a ball of positive radius is
-uniform on the unit sphere. -/
+/-- The direction $`(X - c) / \|X - c\|` of a point drawn uniformly from a ball of positive radius
+is uniform on the unit sphere. -/
 theorem map_sphereDirection_uniformBallMeasure (e : sphere (0 : E) 1) (c : E) (hr : 0 < r) :
     (uniformBallMeasure c r).map (fun x ↦ sphereDirection e (x - c)) = uniformSphereMeasure E := by
   have : Nontrivial E := ⟨⟨e, 0, ne_zero_of_mem_sphere one_ne_zero e⟩⟩
@@ -421,8 +427,8 @@ theorem map_sphereDirection_uniformBallMeasure (e : sphere (0 : E) 1) (c : E) (h
   rwa [Measure.map_map measurable_fst (by fun_prop), Measure.map_fst_prod, measure_univ,
     one_smul] at h
 
-/-- The mean squared distance of a uniform point of a ball of radius `r` from its center is
-`d r ^ 2 / (d + 2)`. -/
+/-- The mean squared distance of a uniform point of a ball of radius {lean}`r` from its center is
+$`d r^2 / (d + 2)`. -/
 theorem integral_norm_sub_sq_uniformBallMeasure (c : E) (hr : 0 ≤ r) :
     ∫ x, ‖x - c‖ ^ 2 ∂uniformBallMeasure c r = finrank ℝ E * r ^ 2 / (finrank ℝ E + 2) := by
   rcases hr.eq_or_lt with rfl | hr
@@ -455,8 +461,8 @@ theorem integral_norm_sub_sq_uniformBallMeasure (c : E) (hr : 0 ≤ r) :
       have := Real.Gamma_pos_of_pos (by positivity : (0 : ℝ) < d + 1)
       field_simp
 
-/-- **Covariance of the uniform ball law.** The uniform law on a ball of radius `r ≥ 0` in
-dimension `d` has covariance `r ^ 2 / (d + 2)` times the inner product. -/
+/-- *Covariance of the uniform ball law.* The uniform law on a ball of radius $`r \ge 0` in
+dimension $`d` has covariance $`r^2 / (d + 2)` times the inner product. -/
 theorem covarianceBilin_uniformBallMeasure (c : E) (hr : 0 ≤ r) :
     covarianceBilin (uniformBallMeasure c r) = (r ^ 2 / (finrank ℝ E + 2)) • innerSL ℝ := by
   have := isProbabilityMeasure_uniformBallMeasure (c := (0 : E)) hr
@@ -484,15 +490,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E] {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → E}
   {c : E} {r : ℝ}
 
-/-- The normalized radius `‖X - c‖ / r` of a random vector uniform on a ball of center `c` and
-radius `r > 0`, in positive dimension `d`, has the beta law with parameters `d` and `1`. -/
+/-- The normalized radius $`\|X - c\| / r` of a random vector uniform on a ball of center {lean}`c`
+and radius $`r > 0`, in positive dimension $`d`, has the beta law with parameters $`d` and $`1`. -/
 theorem HasLaw.norm_sub_div_uniformBallMeasure [Nontrivial E]
     (hX : HasLaw X (uniformBallMeasure c r) P) (hr : 0 < r) :
     HasLaw (fun ω ↦ ‖X ω - c‖ / r) (betaMeasure (finrank ℝ E) 1) P :=
   HasLaw.comp ⟨(by fun_prop), map_norm_sub_div_uniformBallMeasure c hr⟩ hX
 
-/-- The direction `(X - c) / ‖X - c‖` of a random vector uniform on a ball of center `c` and
-radius `r > 0` is uniform on the unit sphere. -/
+/-- The direction $`(X - c) / \|X - c\|` of a random vector uniform on a ball of center {lean}`c`
+and radius $`r > 0` is uniform on the unit sphere. -/
 theorem HasLaw.sphereDirection_uniformBallMeasure (hX : HasLaw X (uniformBallMeasure c r) P)
     (hr : 0 < r) (e : sphere (0 : E) 1) :
     HasLaw (fun ω ↦ sphereDirection e (X ω - c)) (uniformSphereMeasure E) P :=

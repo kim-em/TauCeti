@@ -13,51 +13,58 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Probability.Distributions.Chi.Moments
 import TauCeti.Probability.Distributions.Gaussian.Norm
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean norms and positively homogeneous integrals on the unit sphere
 
-On a finite-dimensional real inner product space `E` of dimension `d`, polar factorization of the
-standard Gaussian law (`TauCeti.Probability.stdGaussian_map_sphereDirection_prod_norm`) separates
-any positively `1`-homogeneous observable `f : E → G` into a radial chi factor and a spherical
-average:
+On a finite-dimensional real inner product space $`E` of dimension $`d`, polar factorization of the
+standard Gaussian law ({name}`TauCeti.Probability.stdGaussian_map_sphereDirection_prod_norm`)
+separates any positively $`1`-homogeneous observable $`f : E \to G` into a radial chi factor and a
+spherical average:
 
-`∫ x, f x ∂stdGaussian E = (∫ r, r ∂chiMeasure d 1) • ∫ u, f u ∂uniformSphereMeasure E`.
+$`\int f(x) \, d\operatorname{stdGaussian}(E)(x) = \left(\int r \, d\operatorname{chiMeasure}(d, 1)(r)\right) \cdot \int f(u) \, d\operatorname{uniformSphereMeasure}(E)(u)`.
 
-For `d ≥ 1` and a nonnegative positively `1`-homogeneous real function `f` (in particular any real
-seminorm `p : Seminorm ℝ E`), the two-sided chi mean bounds `√(d / 2) ≤ 𝔼 ‖g‖ ≤ √d` from
-`TauCeti.Probability.Distributions.Chi.Moments` yield the comparison
+For $`d \ge 1` and a nonnegative positively $`1`-homogeneous real function $`f` (in particular any
+real seminorm $`p` on $`E`), the two-sided chi mean bounds
+$`\sqrt{d / 2} \le \mathbb{E} \|g\| \le \sqrt{d}` from
+{module}`TauCeti.Probability.Distributions.Chi.Moments` yield the comparison
 
-`(∫ x, p x ∂stdGaussian E) / √d ≤ ∫ u, p u ∂uniformSphereMeasure E` and
-`∫ u, p u ∂uniformSphereMeasure E ≤ √(2 / d) * ∫ x, p x ∂stdGaussian E`.
+$`\left(\int p(x) \, d\operatorname{stdGaussian}(E)(x)\right) / \sqrt{d} \le \int p(u) \, d\operatorname{uniformSphereMeasure}(E)(u)`
+and
+$`\int p(u) \, d\operatorname{uniformSphereMeasure}(E)(u) \le \sqrt{2 / d} \cdot \int p(x) \, d\operatorname{stdGaussian}(E)(x)`.
 
 Combining the lower bound with the Gaussian Rademacher-maximum estimate from
-`TauCeti.Probability.Distributions.Gaussian.Norm` gives the mean-norm lower bound on the sphere:
-if `b` is an orthonormal basis of `E` with `c ≤ p (b i)` for every `i` (where `0 ≤ c`), then
+{module}`TauCeti.Probability.Distributions.Gaussian.Norm` gives the mean-norm lower bound on the
+sphere: if $`b` is an orthonormal basis of $`E` with $`c \le p(b(i))` for every $`i` (where
+$`0 \le c`), then
 
-`c * √(log d / d) / 32 ≤ ∫ u : sphere (0 : E) 1, p u ∂uniformSphereMeasure E`
+$`c \cdot \sqrt{\log d / d} / 32 \le \int_{u \in \operatorname{sphere}(0, 1)} p(u) \, d\operatorname{uniformSphereMeasure}(E)(u)`
 
-(in particular `(1 / 128) * √(log d / d)`, and hence `(1 / 400) * √(log d / d)`, when `c = 1 / 4`).
-Specializing `p` to `(normSeminorm ℝ F).comp T` gives the corresponding lower bound for any real
-linear map `T : E →ₗ[ℝ] F` into an arbitrary real seminormed space `F`, and evaluating on
-`EuclideanSpace.basisFun` gives the coordinate form on `sphere (0 : EuclideanSpace ℝ ι) 1`.
+(in particular $`(1 / 128) \cdot \sqrt{\log d / d}`, and hence $`(1 / 400) \cdot \sqrt{\log d / d}`,
+when $`c = 1 / 4`). Specializing $`p` to $`\operatorname{normSeminorm}(\mathbb{R}, F) \circ T` gives
+the corresponding lower bound for any real linear map $`T` from $`E` to $`F` into an arbitrary real
+seminormed space $`F`, and evaluating on {name}`EuclideanSpace.basisFun` gives the coordinate form
+on $`\operatorname{sphere}(0, 1) \subseteq \operatorname{EuclideanSpace}(\mathbb{R}, \iota)`.
 
 ## Main results
 
-* `TauCeti.Probability.integral_stdGaussian_of_posHomog`: polar factorization of the standard
-  Gaussian integral of a positively `1`-homogeneous vector-valued function.
-* `Seminorm.div_sqrt_finrank_le_integral_seminorm_uniformSphereMeasure`,
-  `Seminorm.integral_seminorm_uniformSphereMeasure_le_mul_sqrt_two_div_finrank`:
+* {forward}`TauCeti.Probability.integral_stdGaussian_of_posHomog`: polar factorization of the
+  standard Gaussian integral of a positively $`1`-homogeneous vector-valued function.
+* {forward}`Seminorm.div_sqrt_finrank_le_integral_seminorm_uniformSphereMeasure`,
+  {forward}`Seminorm.integral_seminorm_uniformSphereMeasure_le_mul_sqrt_two_div_finrank`:
   two-sided comparison between Gaussian and spherical expectations of a seminorm.
-* `Seminorm.mul_sqrt_log_finrank_div_le_integral_seminorm_uniformSphereMeasure`:
-  logarithmic lower bound `c * √(log d / d) / 32` for the spherical mean of a seminorm.
-* `LinearMap.mul_sqrt_log_finrank_div_le_integral_norm_comp_uniformSphereMeasure`,
-  `TauCeti.Probability.mul_sqrt_log_card_div_le_integral_norm_sum_smul_uniformSphereMeasure`:
+* {forward}`Seminorm.mul_sqrt_log_finrank_div_le_integral_seminorm_uniformSphereMeasure`:
+  logarithmic lower bound $`c \cdot \sqrt{\log d / d} / 32` for the spherical mean of a seminorm.
+* {forward}`LinearMap.mul_sqrt_log_finrank_div_le_integral_norm_comp_uniformSphereMeasure`,
+  {forward}`TauCeti.Probability.mul_sqrt_log_card_div_le_integral_norm_sum_smul_uniformSphereMeasure`:
   norm forms for linear maps and Euclidean unit-sphere combinations.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, Theorem 13.3.2 and Lemma 13.3.5.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, Theorem 13.3.2 and Lemma 13.3.5.
 -/
 
 public section
@@ -74,11 +81,12 @@ section PosHomog
 variable {E G : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Polar factorization of Gaussian expectations.** For any positively `1`-homogeneous map
-`f : E → G` into a real normed space whose restriction to the unit sphere is a.e. strongly
-measurable, the standard Gaussian integral of `f` factors into the first moment of
-`chiMeasure (finrank ℝ E) 1` times the uniform spherical integral of `f`. Neither completeness of
-`G` nor nontriviality of `E` is required. -/
+/-- *Polar factorization of Gaussian expectations.* For any positively $`1`-homogeneous map
+$`f : E \to G` into a real normed space whose restriction to the unit sphere is a.e. strongly
+measurable, the standard Gaussian integral of {lean}`f` factors into the first moment of
+$`\operatorname{chiMeasure}(\operatorname{finrank}(\mathbb{R}, E), 1)` times the uniform spherical
+integral of {lean}`f`. Neither completeness of {lean}`G` nor nontriviality of {lean}`E` is required.
+-/
 theorem integral_stdGaussian_of_posHomog [NormedAddCommGroup G] [NormedSpace ℝ G] {f : E → G}
     (hf_meas : AEStronglyMeasurable (fun u : sphere (0 : E) 1 ↦ f u) (uniformSphereMeasure E))
     (hf_homog : ∀ {r : ℝ}, 0 < r → ∀ x : E, f (r • x) = r • f x) :
@@ -115,8 +123,8 @@ theorem integral_stdGaussian_of_posHomog [NormedAddCommGroup G] [NormedSpace ℝ
     rw [hmap, stdGaussian_map_sphereDirection_prod_norm e, ← integral_prod_swap]
     exact integral_prod_smul id (fun u : sphere (0 : E) 1 ↦ f u)
 
-/-- In positive dimension, the uniform spherical integral of a positively `1`-homogeneous map is its
-standard Gaussian integral divided by the chi radius mean. -/
+/-- In positive dimension, the uniform spherical integral of a positively $`1`-homogeneous map is
+its standard Gaussian integral divided by the chi radius mean. -/
 theorem integral_uniformSphereMeasure_of_posHomog [Nontrivial E]
     [NormedAddCommGroup G] [NormedSpace ℝ G] {f : E → G}
     (hf_meas : AEStronglyMeasurable (fun u : sphere (0 : E) 1 ↦ f u) (uniformSphereMeasure E))
@@ -127,9 +135,9 @@ theorem integral_uniformSphereMeasure_of_posHomog [Nontrivial E]
     integral_id_chiMeasure_pos (Nat.cast_pos.2 Module.finrank_pos) one_pos
   rw [integral_stdGaussian_of_posHomog hf_meas hf_homog, inv_smul_smul₀ hpos.ne']
 
-/-- For a nonnegative positively `1`-homogeneous real function on a nontrivial space `E`, dividing
-its standard Gaussian expectation by `√(finrank ℝ E)` bounds its uniform spherical expectation from
-below. -/
+/-- For a nonnegative positively $`1`-homogeneous real function on a nontrivial space {lean}`E`,
+dividing its standard Gaussian expectation by $`\sqrt{\operatorname{finrank}(\mathbb{R}, E)}` bounds
+its uniform spherical expectation from below. -/
 theorem div_sqrt_finrank_le_integral_uniformSphereMeasure_of_posHomog [Nontrivial E] {f : E → ℝ}
     (hf_meas : AEStronglyMeasurable (fun u : sphere (0 : E) 1 ↦ f u) (uniformSphereMeasure E))
     (hf_homog : ∀ {r : ℝ}, 0 < r → ∀ x : E, f (r • x) = r * f x)
@@ -145,9 +153,9 @@ theorem div_sqrt_finrank_le_integral_uniformSphereMeasure_of_posHomog [Nontrivia
     div_le_iff₀ (Real.sqrt_pos.2 hd), mul_comm]
   exact mul_le_mul_of_nonneg_left hle hsph0
 
-/-- For a nonnegative positively `1`-homogeneous real function on a nontrivial space `E`, its
-uniform spherical expectation is at most `√(2 / finrank ℝ E)` times its standard Gaussian
-expectation. -/
+/-- For a nonnegative positively $`1`-homogeneous real function on a nontrivial space {lean}`E`, its
+uniform spherical expectation is at most $`\sqrt{2 / \operatorname{finrank}(\mathbb{R}, E)}` times
+its standard Gaussian expectation. -/
 theorem integral_uniformSphereMeasure_le_mul_sqrt_two_div_finrank_of_posHomog [Nontrivial E]
     {f : E → ℝ}
     (hf_meas : AEStronglyMeasurable (fun u : sphere (0 : E) 1 ↦ f u) (uniformSphereMeasure E))
@@ -182,7 +190,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 /-- Every real seminorm on a finite-dimensional real inner product space is integrable on the unit
-sphere under `uniformSphereMeasure E`. -/
+sphere under {lean}`uniformSphereMeasure E`. -/
 theorem integrable_seminorm_uniformSphereMeasure (p : Seminorm ℝ E) :
     Integrable (fun u : sphere (0 : E) 1 ↦ p u) (uniformSphereMeasure E) := by
   obtain ⟨C, _, hC⟩ := p.bound_of_continuous_normedSpace p.continuous_of_finiteDimensional
@@ -211,8 +219,9 @@ theorem integral_seminorm_uniformSphereMeasure [Nontrivial E] (p : Seminorm ℝ 
     (p.continuous_of_finiteDimensional.comp continuous_subtypeVal).aestronglyMeasurable
     fun hr x ↦ by rw [map_smul_eq_mul, Real.norm_of_nonneg hr.le, smul_eq_mul]
 
-/-- Dividing the standard Gaussian expectation of a seminorm by `√(finrank ℝ E)` bounds its uniform
-spherical expectation from below. -/
+/-- Dividing the standard Gaussian expectation of a seminorm by
+$`\sqrt{\operatorname{finrank}(\mathbb{R}, E)}` bounds its uniform spherical expectation from below.
+-/
 theorem div_sqrt_finrank_le_integral_seminorm_uniformSphereMeasure [Nontrivial E]
     (p : Seminorm ℝ E) :
     (∫ x, p x ∂stdGaussian E) / √(Module.finrank ℝ E) ≤
@@ -222,8 +231,8 @@ theorem div_sqrt_finrank_le_integral_seminorm_uniformSphereMeasure [Nontrivial E
     (fun hr x ↦ by rw [map_smul_eq_mul, Real.norm_of_nonneg hr.le])
     fun u ↦ apply_nonneg p (u : E)
 
-/-- The uniform spherical expectation of a seminorm is at most `√(2 / finrank ℝ E)` times its
-standard Gaussian expectation. -/
+/-- The uniform spherical expectation of a seminorm is at most
+$`\sqrt{2 / \operatorname{finrank}(\mathbb{R}, E)}` times its standard Gaussian expectation. -/
 theorem integral_seminorm_uniformSphereMeasure_le_mul_sqrt_two_div_finrank [Nontrivial E]
     (p : Seminorm ℝ E) :
     ∫ u : sphere (0 : E) 1, p u ∂uniformSphereMeasure E ≤
@@ -238,9 +247,10 @@ end
 variable {ι E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Mean-seminorm lower bound on the unit sphere.** If `b` is an orthonormal basis of `E` and
-`c ≤ p (b i)` for every `i` (with `0 ≤ c`), then the average of `p` over the unit sphere of `E` is
-at least `c * √(log (finrank ℝ E) / finrank ℝ E) / 32`. -/
+/-- *Mean-seminorm lower bound on the unit sphere.* If {lean}`b` is an orthonormal basis of
+{lean}`E` and $`c \le p(b(i))` for every $`i` (with $`0 \le c`), then the average of {lean}`p` over
+the unit sphere of {lean}`E` is at least
+{lean}`c * √(log (Module.finrank ℝ E) / Module.finrank ℝ E) / 32`. -/
 theorem mul_sqrt_log_finrank_div_le_integral_seminorm_uniformSphereMeasure [Fintype ι] [Nonempty ι]
     (p : Seminorm ℝ E) (b : OrthonormalBasis ι ℝ E)
     {c : ℝ} (hc : 0 ≤ c) (hb : ∀ i, c ≤ p (b i)) :
@@ -264,9 +274,11 @@ namespace LinearMap
 
 variable {ι E F : Type*} [Fintype ι] [Nonempty ι]
 
-/-- **Mean-norm lower bound on the unit sphere for a linear map.** If `b` is an orthonormal basis
-of `E` and `T : E →ₗ[ℝ] F` maps every basis vector to a vector of norm at least `c ≥ 0` in a real
-seminormed space `F`, then `c * √(log (finrank ℝ E) / finrank ℝ E) / 32 ≤ ∫ u, ‖T u‖ dσ`. -/
+/-- *Mean-norm lower bound on the unit sphere for a linear map.* If {lean}`b` is an orthonormal
+basis of {lean}`E` and {lean}`T : E →ₗ[ℝ] F` maps every basis vector to a vector of norm at least
+$`c \ge 0` in a real seminormed space {lean}`F`, then
+$`c \cdot \sqrt{\log(\operatorname{finrank}_{\mathbb{R}} E) / \operatorname{finrank}_{\mathbb{R}} E} / 32 \le \int \|T(u)\| \, d\sigma(u)`.
+-/
 theorem mul_sqrt_log_finrank_div_le_integral_norm_comp_uniformSphereMeasure
     [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     [MeasurableSpace E] [BorelSpace E] [SeminormedAddCommGroup F] [NormedSpace ℝ F]
@@ -283,9 +295,10 @@ namespace TauCeti.Probability
 
 variable {ι F : Type*} [Fintype ι] [Nonempty ι]
 
-/-- **Mean-norm lower bound on the Euclidean unit sphere.** For `m = Fintype.card ι ≥ 1` vectors
-`v : ι → F` in a real seminormed space satisfying `0 ≤ c ≤ ‖v i‖`, the spherical average of
-`‖∑ i, uᵢ • v i‖` on `sphere (0 : EuclideanSpace ℝ ι) 1` is at least `c * √(log m / m) / 32`. -/
+/-- *Mean-norm lower bound on the Euclidean unit sphere.* For $`m` = {lean}`Fintype.card ι` $`\ge 1`
+vectors $`v : \iota \to F` in a real seminormed space satisfying $`0 \le c \le \|v i\|`, the
+spherical average of $`\left\|\sum_i u_i \cdot v(i)\right\|` on
+{lean}`sphere (0 : EuclideanSpace ℝ ι) 1` is at least $`c \cdot \sqrt{\log m / m} / 32`. -/
 theorem mul_sqrt_log_card_div_le_integral_norm_sum_smul_uniformSphereMeasure
     [SeminormedAddCommGroup F] [NormedSpace ℝ F] (v : ι → F) {c : ℝ} (hc : 0 ≤ c)
     (hv : ∀ i, c ≤ ‖v i‖) :

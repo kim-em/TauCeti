@@ -13,6 +13,8 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+
 /-!
 # Gaussian integration by parts
 
@@ -22,7 +24,7 @@ and the centered first moment are integrable; integrability of the function itse
 Real-valued and standard-normal forms are recorded as corollaries, as is a parametric form that
 integrates the identity against an s-finite measure in an auxiliary variable.
 It also records the identity for affine test functions.
-For continuously differentiable functions `Φ` (bounded, with bounded derivative) and `g` (with
+For continuously differentiable functions $`\Phi` (bounded, with bounded derivative) and $`g` (with
 bounded derivative), it also proves a Gaussian integration-by-parts identity under a
 trigonometric rotation.
 -/
@@ -35,10 +37,10 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- **Gaussian integration by parts** for vector-valued test functions. For a differentiable
-function whose derivative and centered first moment are integrable under `gaussianReal μ v`, its
-centered first moment is `v` times the expectation of its derivative. At zero variance both sides
-vanish. -/
+/-- *Gaussian integration by parts* for vector-valued test functions. For a differentiable function
+whose derivative and centered first moment are integrable under {lean}`gaussianReal μ v`, its
+centered first moment is {lean}`v` times the expectation of its derivative. At zero variance both
+sides vanish. -/
 theorem integral_sub_smul_eq_smul_integral_deriv_gaussianReal {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (μ : ℝ) (v : ℝ≥0) (f : ℝ → E)
     (hf : Differentiable ℝ f)
@@ -87,10 +89,10 @@ theorem integral_sub_smul_eq_smul_integral_deriv_gaussianReal {E : Type*}
     _ = (v : ℝ) • ∫ x, p x • deriv f x := by rw [hparts, smul_neg, neg_smul]
     _ = (v : ℝ) • ∫ x, deriv f x ∂(gaussianReal μ v) := by rw [hgauss (deriv f)]
 
-/-- **Gaussian integration by parts with a parameter.** For a family of differentiable test
-functions `g y`, Gaussian integration by parts in the second variable holds after integrating
-against an s-finite measure `ν` in the first variable, provided both integrands are integrable for
-the product measure `ν.prod (gaussianReal a v)`. -/
+/-- *Gaussian integration by parts with a parameter.* For a family of differentiable test functions
+$`g(y)`, Gaussian integration by parts in the second variable holds after integrating against an
+s-finite measure {lean}`ν` in the first variable, provided both integrands are integrable for the
+product measure {lean}`ν.prod (gaussianReal a v)`. -/
 theorem integral_prod_gaussianReal_sub_smul_eq_smul_integral_deriv {α E : Type*}
     [MeasurableSpace α] [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
     {ν : Measure α} [SFinite ν] (a : ℝ) (v : ℝ≥0) (g : α → ℝ → E)
@@ -104,7 +106,7 @@ theorem integral_prod_gaussianReal_sub_smul_eq_smul_integral_deriv {α E : Type*
   filter_upwards [h₁.prod_right_ae, h₂.prod_right_ae] with y hy₁ hy₂
   exact integral_sub_smul_eq_smul_integral_deriv_gaussianReal a v (g y) (hg y) hy₁ hy₂
 
-/-- **Gaussian integration by parts** for real test functions. -/
+/-- *Gaussian integration by parts* for real test functions. -/
 theorem integral_sub_mul_eq_mul_integral_deriv_gaussianReal
     (μ : ℝ) (v : ℝ≥0) (f : ℝ → ℝ)
     (hf : Differentiable ℝ f)
@@ -115,7 +117,7 @@ theorem integral_sub_mul_eq_mul_integral_deriv_gaussianReal
   integral_sub_smul_eq_smul_integral_deriv_gaussianReal μ v f hf hxf hdf
 
 /-- For the standard Gaussian, a differentiable test function satisfies Stein's identity whenever
-its derivative and `x * f x` are integrable. -/
+its derivative and $`x \cdot f(x)` are integrable. -/
 theorem integral_mul_eq_integral_deriv_gaussianReal (f : ℝ → ℝ)
     (hf : Differentiable ℝ f)
     (hxf : Integrable (fun x => x * f x) (gaussianReal 0 1))
@@ -128,7 +130,7 @@ theorem integral_mul_eq_integral_deriv_gaussianReal (f : ℝ → ℝ)
     (integral_sub_mul_eq_mul_integral_deriv_gaussianReal
       (μ := 0) (v := 1) f hf hxf' hdf)
 
-/-- Gaussian integration by parts for `x * f (a + s * x)` under the standard law. -/
+/-- Gaussian integration by parts for $`x \cdot f(a + s \cdot x)` under the standard law. -/
 theorem integral_mul_comp_affine_gaussianReal {f : ℝ → ℝ} {A B : ℝ}
     (hf : ContDiff ℝ 1 f) (hA : ∀ x, |f x| ≤ A)
     (hB : ∀ x, |deriv f x| ≤ B) (a s : ℝ) :
@@ -195,11 +197,11 @@ private theorem integrable_rot_first_moment {Φ g : ℝ → ℝ} {A L : ℝ}
     _ ≤ A * L * (|q.1| + |q.2|) :=
       mul_le_mul_of_nonneg_left (le_add_of_nonneg_left (abs_nonneg _)) (mul_nonneg hA0 hL0)
 
-/-- For independent standard Gaussians `X` and `Y`, bounded continuously differentiable `Φ` with
-bounded derivative, and continuously differentiable `g` with bounded derivative, Gaussian
+/-- For independent standard Gaussians $`X` and $`Y`, bounded continuously differentiable {lean}`Φ`
+with bounded derivative, and continuously differentiable {lean}`g` with bounded derivative, Gaussian
 integration by parts gives
-`E[Φ(X) g'(cos θ * X + sin θ * Y) (-sin θ * X + cos θ * Y)] =
-  -sin θ * E[Φ'(X) g'(cos θ * X + sin θ * Y)]`. -/
+$`\mathbb{E}[\Phi(X)\, g'(\cos\theta \cdot X + \sin\theta \cdot Y)\, (-\sin\theta \cdot X + \cos\theta \cdot Y)] = -\sin\theta \cdot \mathbb{E}[\Phi'(X)\, g'(\cos\theta \cdot X + \sin\theta \cdot Y)]`.
+-/
 theorem integral_mul_deriv_rot_gaussianReal {Φ g : ℝ → ℝ} {A B L : ℝ}
     (hΦ : ContDiff ℝ 1 Φ) (hΦb : ∀ x, |Φ x| ≤ A)
     (hΦdb : ∀ x, |deriv Φ x| ≤ B) (hg : ContDiff ℝ 1 g)

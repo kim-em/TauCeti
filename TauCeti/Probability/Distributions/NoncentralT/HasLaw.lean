@@ -11,6 +11,8 @@ public import TauCeti.Probability.Distributions.NoncentralT.Transforms
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Observables of random variables with noncentral t laws
 
@@ -18,13 +20,13 @@ This file transfers the cdf, sharp natural-moment thresholds, first and second m
 variance, exact exponential-integrability domain, and distributional transformations of
 noncentral t measures to random variables carrying those laws.
 
-For positive degrees of freedom `ν`, the natural moment of order `n` exists exactly when
-`n < ν`, while an exponential moment exists only at parameter zero. Negation reverses the
+For positive degrees of freedom $`\nu`, the natural moment of order $`n` exists exactly when
+$`n < \nu`, while an exponential moment exists only at parameter zero. Negation reverses the
 noncentrality, and squaring gives the corresponding noncentral F law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 31.
 -/
 
@@ -98,7 +100,7 @@ theorem variance_noncentralTMeasure
 
 /-! ### Exponential integrability -/
 
-/-- The exponential `exp (t * X)` of a noncentral t random variable is integrable exactly at
+/-- The exponential $`\exp (t \cdot X)` of a noncentral t random variable is integrable exactly at
 parameter zero. -/
 theorem integrable_exp_mul_noncentralTMeasure_iff
     (hX : HasLaw X (noncentralTMeasure ν δ) P) (hν : 0 < ν) (t : ℝ) :

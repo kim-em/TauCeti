@@ -9,24 +9,31 @@ public import TauCeti.Probability.Distributions.Stable.Basic
 public import TauCeti.Probability.Distributions.Stable.Cutoff
 import TauCeti.MeasureTheory.Measure.LevyConvergence
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large-jump and small-jump factors of stable laws
 
-At every positive cutoff, a standardized non-Gaussian stable law is the convolution of
-its compensated compound-Poisson large jumps and a unique small-jump probability law.
-The latter has characteristic exponent equal to the compensated Lévy integral over
-`{x | |x| ≤ r}`. Thus the finite-cutoff splitting persists after removing the lower cutoff.
+At every positive cutoff, a standardized non-Gaussian stable law is the convolution of its
+compensated compound-Poisson large jumps and a unique small-jump probability law. The latter has
+characteristic exponent equal to the compensated Lévy integral over
+{forward_lean}`{x : ℝ | |x| ≤ r}`. Thus the finite-cutoff splitting persists after removing the
+lower cutoff.
 
-`existsUnique_conv_stableCompensatedPoissonMeasure_eq` gives existence and uniqueness of the
-small-jump probability factor, extending `stableCompensatedPoissonMeasure_split` to the limit.
-`charFun_of_conv_stableCompensatedPoissonMeasure_eq` identifies the characteristic function
-of any such factor without choosing a representative. This decomposition separates the
-finite-intensity jumps from the remaining small jumps for support and tail arguments.
+{forward (full := TauCeti.Probability.existsUnique_conv_stableCompensatedPoissonMeasure_eq)}`existsUnique_conv_stableCompensatedPoissonMeasure_eq`
+gives existence and uniqueness of the small-jump probability factor, extending
+{name (full := TauCeti.Probability.stableCompensatedPoissonMeasure_split)}`stableCompensatedPoissonMeasure_split`
+to the limit.
+{forward (full := TauCeti.Probability.charFun_of_conv_stableCompensatedPoissonMeasure_eq)}`charFun_of_conv_stableCompensatedPoissonMeasure_eq`
+identifies the characteristic function of any such factor without choosing a representative. This
+decomposition separates the finite-intensity jumps from the remaining small jumps for support and
+tail arguments.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 

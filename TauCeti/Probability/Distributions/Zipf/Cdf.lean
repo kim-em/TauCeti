@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Zipf.Basic
 public import TauCeti.Probability.Cdf
 
+set_option doc.verso true
+
 /-!
 # Cumulative probabilities of Zipf laws
 
@@ -17,12 +19,12 @@ Every finite cutoff leaves positive mass above it, so the cdf is always strictly
 These formulas give the cumulative crossings used to characterize discrete quantiles.
 
 The cumulative-sum interface follows
-`TauCeti.Probability.Distributions.BetaBinomial.Cdf` and the natural-cast bridge in
-`TauCeti.Probability.Cdf`.
+{module -checked}`TauCeti.Probability.Distributions.BetaBinomial.Cdf` and the natural-cast bridge in
+{module}`TauCeti.Probability.Cdf`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, on zeta distributions.
 -/
 

@@ -16,44 +16,48 @@ import TauCeti.Probability.Distributions.Gaussian.HilbertEmbedding
 import TauCeti.Probability.Distributions.Stable.Moments
 import TauCeti.Probability.Distributions.Stable.Operations
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Isometric copies of `L^q` inside `Lᵖ` through stable random measures
+# Isometric copies of $`L^q` inside $`L^p` through stable random measures
 
-For `1 ≤ p < q ≤ 2`, the real space `L^q(ν)` of a measure space embeds linearly and isometrically
-into `Lᵖ(P)` for every atomless standard Borel probability space `(Ω, P)`, as soon as the
-indicators of countably many sets of finite measure span a dense subspace of `L^q(ν)`. Let `W` be
-a symmetric `q`-stable random measure with control measure `ν`
-(`MeasureTheory.Measure.exists_hasLaw_sum_mul_stableMeasure_of_nullSingleton`). The variable
-`∑ i, t i * W (B i)` has the centered symmetric `q`-stable law whose scale is the `L^q(ν)` norm
-of `∑ i, t i * 1_{B i}`, so its `Lᵖ` norm is that scale times the `Lᵖ` norm `c` of the standard
-`q`-stable law, which is finite because `p < q`. Hence `1_{B i} ↦ c⁻¹ W (B i)` is isometric on
-the span of the indicators, and extends to the closure.
+For $`1 \le p < q \le 2`, the real space $`L^q(\nu)` of a measure space embeds linearly and
+isometrically into $`L^p(P)` for every atomless standard Borel probability space $`(\Omega, P)`, as
+soon as the indicators of countably many sets of finite measure span a dense subspace of
+$`L^q(\nu)`. Let $`W` be a symmetric $`q`-stable random measure with control measure $`\nu`
+({name}`MeasureTheory.Measure.exists_hasLaw_sum_mul_stableMeasure_of_nullSingleton`). The variable
+$`\sum_i t_i W(B_i)` has the centered symmetric $`q`-stable law whose scale is the $`L^q(\nu)` norm
+of $`\sum_i t_i 1_{B_i}`, so its $`L^p` norm is that scale times the $`L^p` norm $`c` of the
+standard $`q`-stable law, which is finite because $`p < q`. Hence $`1_{B_i} \mapsto c^{-1} W(B_i)`
+is isometric on the span of the indicators, and extends to the closure.
 
-For a separable measure `ν`, the sets of finite measure in a countable measure-dense family give
-such indicators, so `L^q(ν)` embeds isometrically into `Lᵖ(P)`; this covers every standard Borel
-probability space `(Ω', P')`. Together with the case `p = q` and the Gaussian embedding of `L²`
-for `p > 2`
-(`MeasureTheory.Measure.exists_linearIsometry_Lp_two_Lp_real_of_nullSingleton`), this gives
-`L^q(P') ↪ Lᵖ(P)` for every pair `1 ≤ p ≤ q ≤ 2`, and for `q = 2` with `p` finite. In
-particular `L^q(0, 1)` embeds isometrically into `Lᵖ(0, 1)` for these exponents.
+For a separable measure $`\nu`, the sets of finite measure in a countable measure-dense family give
+such indicators, so $`L^q(\nu)` embeds isometrically into $`L^p(P)`; this covers every standard
+Borel probability space $`(\Omega', P')`. Together with the case $`p = q` and the Gaussian embedding
+of $`L^2` for $`p > 2`
+({name}`MeasureTheory.Measure.exists_linearIsometry_Lp_two_Lp_real_of_nullSingleton`), this gives
+$`L^q(P') \hookrightarrow L^p(P)` for every pair $`1 \le p \le q \le 2`, and for $`q = 2` with $`p`
+finite. In particular $`L^q(0, 1)` embeds isometrically into $`L^p(0, 1)` for these exponents.
 
 ## Main results
 
-* `MeasureTheory.Measure.exists_linearIsometry_Lp_Lp_real_of_dense_span`: for `1 ≤ p < q ≤ 2`,
-  `L^q(ν)` embeds isometrically into `Lᵖ(P)` when the indicators of countably many sets of finite
-  measure span a dense subspace of `L^q(ν)`.
-* `MeasureTheory.Measure.exists_linearIsometry_Lp_Lp_real_of_isSeparable`: for `1 ≤ p < q ≤ 2`,
-  `L^q(ν)` embeds isometrically into `Lᵖ(P)` for every separable measure `ν`.
-* `MeasureTheory.Measure.exists_linearIsometry_Lp_Lp_real_of_nullSingleton`: `L^q(P')` embeds
-  isometrically into `Lᵖ(P)` for every standard Borel probability space `(Ω', P')`, when
-  `1 ≤ p ≤ q ≤ 2`, or `q = 2` and `p` is finite.
+* {forward}`MeasureTheory.Measure.exists_linearIsometry_Lp_Lp_real_of_dense_span`: for
+  $`1 \le p < q \le 2`, $`L^q(\nu)` embeds isometrically into $`L^p(P)` when the indicators of
+  countably many sets of finite measure span a dense subspace of $`L^q(\nu)`.
+* {forward}`MeasureTheory.Measure.exists_linearIsometry_Lp_Lp_real_of_isSeparable`: for
+  $`1 \le p < q \le 2`, $`L^q(\nu)` embeds isometrically into $`L^p(P)` for every separable measure
+  $`\nu`.
+* {forward}`MeasureTheory.Measure.exists_linearIsometry_Lp_Lp_real_of_nullSingleton`: $`L^q(P')`
+  embeds isometrically into $`L^p(P)` for every standard Borel probability space $`(\Omega', P')`,
+  when $`1 \le p \le q \le 2`, or $`q = 2` and $`p` is finite.
 
 ## References
 
-* T. H. McNicholl, *Continuous logic and embeddings of Lebesgue spaces*, Theorems 1.2 and 2.3,
+* T. H. McNicholl, _Continuous logic and embeddings of Lebesgue spaces_, Theorems 1.2 and 2.3,
   arXiv:1805.11561.
-* G. Samorodnitsky and M. S. Taqqu, *Stable Non-Gaussian Random Processes*, Chapman & Hall
+* G. Samorodnitsky and M. S. Taqqu, _Stable Non-Gaussian Random Processes_, Chapman & Hall
   (1994), §3.5 (stochastic integrals with respect to stable random measures).
 -/
 
@@ -70,9 +74,9 @@ variable {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] (P : Measure 
   [IsProbabilityMeasure P] [NullSingletonClass P] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
 omit [StandardBorelSpace Ω] [IsProbabilityMeasure P] [NullSingletonClass P] [Fact (1 ≤ p)] in
-/-- A finite combination of the variables of a symmetric `α`-stable random measure has `Lᵖ`
-norm equal to the `Lᵖ` norm of the standard law `stableMeasure α 0 1 0` times the `L^α` norm of
-the corresponding combination of indicators. -/
+/-- A finite combination of the variables of a symmetric $`\alpha`-stable random measure has $`L^p`
+norm equal to the $`L^p` norm of the standard law {forward_lean}`stableMeasure α 0 1 0` times the
+$`L^{\alpha}` norm of the corresponding combination of indicators. -/
 private theorem norm_sum_smul_toLp_eq {S : Type*} [MeasurableSpace S] {ν : Measure S}
     {ι : Type*} {B : ι → Set S} (hB : ∀ i, MeasurableSet (B i))
     (hfin : ∀ i, ν (B i) ≠ ∞) (hq : q ≠ ∞) {W : ι → Ω → ℝ}
@@ -101,10 +105,10 @@ private theorem norm_sum_smul_toLp_eq {S : Type*} [MeasurableSpace S] {ν : Meas
     h.eLpNorm_eq_enorm_mul_of_map_mul, ENNReal.ofReal_toReal hq, hv]
   simp [ENNReal.toReal_mul, mul_comm]
 
-/-- **`L^q` inside `Lᵖ` through a stable random measure.** Let `1 ≤ p < q ≤ 2`. If the indicators
-of countably many sets of finite `ν`-measure span a dense subspace of the real space `L^q(ν)`,
-then `L^q(ν)` embeds linearly and isometrically into `Lᵖ(P)` for every atomless standard Borel
-probability space `(Ω, P)`. -/
+/-- *$`L^q` inside $`L^p` through a stable random measure.* Let $`1 \le p < q \le 2`. If the
+indicators of countably many sets of finite {lean}`ν`-measure span a dense subspace of the real
+space $`L^q(\nu)`, then $`L^q(\nu)` embeds linearly and isometrically into $`L^p(P)` for every
+atomless standard Borel probability space $`(\Omega, P)`. -/
 theorem exists_linearIsometry_Lp_Lp_real_of_dense_span {S : Type*} [MeasurableSpace S]
     (ν : Measure S) {ι : Type*} [Countable ι] {B : ι → Set S} (hB : ∀ i, MeasurableSet (B i))
     (hfin : ∀ i, ν (B i) ≠ ∞)
@@ -144,11 +148,11 @@ theorem exists_linearIsometry_Lp_Lp_real_of_dense_span {S : Type*} [MeasurableSp
     field_simp
   exact ⟨f.extendOfIsometry he hf⟩
 
-/-- **`L^q` of a separable measure inside `Lᵖ`.** Let `1 ≤ p < q ≤ 2`. For every separable measure
-`ν`, the real space `L^q(ν)` embeds linearly and isometrically into `Lᵖ(P)` for every atomless
-standard Borel probability space `(Ω, P)`: the indicators of the sets of finite measure in a
-countable measure-dense family span a dense subspace of `L^q(ν)`
-(`MeasureTheory.Measure.MeasureDense.topologicalClosure_span_indicatorConstLp_eq_top`). -/
+/-- *$`L^q` of a separable measure inside $`L^p`.* Let $`1 \le p < q \le 2`. For every separable
+measure {lean}`ν`, the real space $`L^q(\nu)` embeds linearly and isometrically into $`L^p(P)` for
+every atomless standard Borel probability space $`(\Omega, P)`: the indicators of the sets of finite
+measure in a countable measure-dense family span a dense subspace of $`L^q(\nu)`
+({name}`MeasureTheory.Measure.MeasureDense.topologicalClosure_span_indicatorConstLp_eq_top`). -/
 theorem exists_linearIsometry_Lp_Lp_real_of_isSeparable {S : Type*} [MeasurableSpace S]
     (ν : Measure S) [IsSeparable ν] (hpq : p < q) (hq : q ≤ 2) :
     Nonempty (Lp ℝ q ν →ₗᵢ[ℝ] Lp ℝ p P) := by
@@ -167,10 +171,10 @@ theorem exists_linearIsometry_Lp_Lp_real_of_isSeparable {S : Type*} [MeasurableS
   rintro - ⟨s, hs, -, hμs, c, rfl, rfl⟩
   exact Submodule.subset_span ⟨⟨s, hs, hμs⟩, rfl⟩
 
-/-- **Lebesgue spaces inside Lebesgue spaces.** Let `(Ω', P')` be a standard Borel probability
-space and `(Ω, P)` an atomless one. If `1 ≤ p ≤ q ≤ 2`, or `q = 2` and `p` is finite, then the
-real space `L^q(P')` embeds linearly and isometrically into `Lᵖ(P)`. This applies in particular
-to `L^q(0, 1)` inside `Lᵖ(0, 1)`. -/
+/-- *Lebesgue spaces inside Lebesgue spaces.* Let $`(\Omega', P')` be a standard Borel probability
+space and $`(\Omega, P)` an atomless one. If $`1 \le p \le q \le 2`, or $`q = 2` and {lean}`p` is
+finite, then the real space $`L^q(P')` embeds linearly and isometrically into $`L^p(P)`. This
+applies in particular to $`L^q(0, 1)` inside $`L^p(0, 1)`. -/
 theorem exists_linearIsometry_Lp_Lp_real_of_nullSingleton {Ω' : Type*} [MeasurableSpace Ω']
     [StandardBorelSpace Ω'] (P' : Measure Ω') [IsProbabilityMeasure P']
     (h : (p ≤ q ∧ q ≤ 2) ∨ (q = 2 ∧ p ≠ ∞)) : Nonempty (Lp ℝ q P' →ₗᵢ[ℝ] Lp ℝ p P) := by

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.Complexification.Operator
 
+set_option doc.verso true
+
 /-!
 # Elementary tensors under Gaussian complexification
 
@@ -15,13 +17,14 @@ retains this property after Gaussian complexification. The scalar domain may be 
 subspace: in particular, it may be the whole space or the mean-zero subspace. Only inclusion
 of its real elementary tensors in the vector-valued domain is required.
 
-The coordinate identities from `Complexification/Bochner.lean` expand a complex elementary
-tensor into four real tensors. They show that complexifying the scalar and vector-valued
+The coordinate identities from
+{module}`TauCeti.Probability.Distributions.Gaussian.Complexification.Bochner` expand a complex
+elementary tensor into four real tensors. They show that complexifying the scalar and vector-valued
 domains respects tensor inclusion, before any bounded operator is chosen.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §2.1 (complexification and elementary tensors).
 -/
 
@@ -88,9 +91,10 @@ end Submodule
 namespace ContinuousLinearMap
 
 /-- A real elementary-tensor identity passes to Gaussian complexification, also for subspace
-domains. The real and imaginary parts of `ψ` specify the coordinatewise extension of `A` at `φ`.
-Taking `N` and `M` to be whole spaces or mean-zero subspaces gives the corresponding complex
-tensor identity without imposing any further closedness or completeness assumptions. -/
+domains. The real and imaginary parts of {lean}`ψ` specify the coordinatewise extension of {lean}`A`
+at {lean}`φ`. Taking {lean}`N` and {lean}`M` to be whole spaces or mean-zero subspaces gives the
+corresponding complex tensor identity without imposing any further closedness or completeness
+assumptions. -/
 theorem gaussianComplexify_toSpanSingleton_compLp [SFinite μ] [SFinite ν]
     {M : Submodule ℝ (Lp X p μ)} {N : Submodule ℝ (Lp ℝ p μ)}
     (T : M →L[ℝ] Lp X p ν) (A : N → Lp ℝ p ν)

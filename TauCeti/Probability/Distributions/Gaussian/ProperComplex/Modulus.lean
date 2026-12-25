@@ -12,6 +12,9 @@ import TauCeti.Probability.Distributions.Chi.Moments
 import TauCeti.Probability.Distributions.Exponential.Basic
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moduli of proper complex Gaussian coordinates
@@ -23,18 +26,20 @@ two-degree chi law). These identities hold coordinatewise even when the full cov
 singular. A zero coordinate variance gives a point mass at zero through the scaled-exponential
 identity.
 
-For a standard complex coordinate, the real variances are `1 / 2`, the squared modulus has
-rate-one exponential law, and the Rayleigh scale is `Real.sqrt (1 / 2)`; its absolute moment of
-order `r > -2` is `Γ (1 + r / 2)` (`integral_norm_rpow_properComplexGaussianScalar`).
-`map_re_im_properComplexGaussianScalar` gives the joint law of the real and imaginary parts
-of the standard scalar law.
+For a standard complex coordinate, the real variances are $`1 / 2`, the squared modulus has rate-one
+exponential law, and the Rayleigh scale is {lean}`Real.sqrt (1 / 2)`; its absolute moment of order
+$`r > -2` is $`\Gamma (1 + r / 2)`
+({forward (full := TauCeti.Probability.integral_norm_rpow_properComplexGaussianScalar)}`integral_norm_rpow_properComplexGaussianScalar`).
+{forward (full := TauCeti.Probability.map_re_im_properComplexGaussianScalar)}`map_re_im_properComplexGaussianScalar`
+gives the joint law of the real and imaginary parts of the standard scalar law.
 
-The proofs reuse real Gaussian coordinate independence, `map_sum_sq_pi_gaussianReal`, and
-`map_norm_pi_gaussianReal`.
+The proofs reuse real Gaussian coordinate independence,
+{name (full := TauCeti.Probability.map_sum_sq_pi_gaussianReal)}`map_sum_sq_pi_gaussianReal`, and
+{name (full := TauCeti.Probability.map_norm_pi_gaussianReal)}`map_norm_pi_gaussianReal`.
 
 ## References
 
-* D. Tse and P. Viswanath, *Fundamentals of Wireless Communication*, Cambridge University
+* D. Tse and P. Viswanath, _Fundamentals of Wireless Communication_, Cambridge University
   Press, 2005, appendix A.
 -/
 
@@ -89,7 +94,7 @@ theorem map_re_im_sub_eval_properComplexGaussianMeasure (m : ι → ℂ)
   simpa [μ, Function.comp_def, Complex.sub_re, Complex.sub_im] using hprod.map_eq
 
 /-- A standard scalar proper complex Gaussian has independent real and imaginary parts, each
-`N(0, 1/2)`. -/
+$`N(0, 1/2)`. -/
 theorem map_re_im_properComplexGaussianScalar :
     properComplexGaussianScalar.map (fun z ↦ (z.re, z.im)) =
       (gaussianReal 0 (1 / 2)).prod (gaussianReal 0 (1 / 2)) := by
@@ -99,7 +104,7 @@ theorem map_re_im_properComplexGaussianScalar :
     Measure.map_map (by fun_prop) (by fun_prop)]
   simpa [Function.comp_def, Matrix.one_apply_eq, Real.toNNReal_inv] using h
 
-/-- The centered real and imaginary coordinates, indexed by `Fin 2`, have the product
+/-- The centered real and imaginary coordinates, indexed by {lean}`Fin 2`, have the product
 Gaussian law with variance half the complex variance, including zero variance. -/
 @[simp]
 theorem map_finTwo_re_im_sub_eval_properComplexGaussianMeasure (m : ι → ℂ)
@@ -173,7 +178,7 @@ theorem map_norm_sq_properComplexGaussianScalar :
   simpa [Function.comp_def, Pi.zero_def] using h
 
 /-- The modulus of a standard proper complex Gaussian is Rayleigh: the chi law with two degrees
-of freedom and scale `Real.sqrt (1 / 2)`. -/
+of freedom and scale {lean}`Real.sqrt (1 / 2)`. -/
 @[simp]
 theorem map_norm_properComplexGaussianScalar :
     properComplexGaussianScalar.map (fun z ↦ ‖z‖) = chiMeasure 2 (Real.sqrt (1 / 2)) := by
@@ -182,8 +187,8 @@ theorem map_norm_properComplexGaussianScalar :
     (0 : Unit → ℂ) Matrix.PosSemidef.one () (by simp)
   simpa [Function.comp_def, Pi.zero_def] using h
 
-/-- **Absolute moments of a standard proper complex Gaussian.** For `-2 < r`,
-`E ‖Z‖ ^ r = Γ (1 + r / 2)`. -/
+/-- *Absolute moments of a standard proper complex Gaussian.* For $`-2 < r`,
+$`E \|Z\|^r = \Gamma (1 + r / 2)`. -/
 theorem integral_norm_rpow_properComplexGaussianScalar {r : ℝ} (hr : -2 < r) :
     ∫ z, ‖z‖ ^ r ∂properComplexGaussianScalar = Real.Gamma (1 + r / 2) := by
   have h := integral_map (μ := properComplexGaussianScalar) (φ := fun z ↦ ‖z‖)

@@ -7,17 +7,20 @@ module
 
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Distributions.Pareto
+
+set_option doc.verso true
 /-!
 # Density API for the Pareto distribution
 
-This file connects the Pareto law to `HasPDF`, `pdf`, and the Radon--Nikodym derivative, allowing
-consumers to pass between distributional and density formulations.
+This file connects the Pareto law to {name}`MeasureTheory.HasPDF`, {name}`MeasureTheory.pdf`, and
+the Radon--Nikodym derivative, allowing consumers to pass between distributional and density
+formulations.
 -/
 public section
 noncomputable section
 open MeasureTheory ProbabilityTheory
 namespace TauCeti.Probability
-/-- The `ℝ≥0∞`-valued Pareto density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Pareto density is measurable. -/
 theorem measurable_paretoPDF (t r : ℝ) : Measurable (paretoPDF t r) := by
   unfold paretoPDF
   exact (measurable_paretoPDFReal t r).ennreal_ofReal
@@ -27,12 +30,12 @@ theorem hasPDF_of_hasLaw_paretoMeasure {t r : ℝ} (hX : HasLaw X (paretoMeasure
     HasPDF X P :=
   HasLaw.hasPDF (by simpa only [paretoMeasure] using hX)
     (measurable_paretoPDF t r).aemeasurable
-/-- The density of a Pareto law is `paretoPDF`. -/
+/-- The density of a Pareto law is {name}`paretoPDF`. -/
 theorem pdf_eq_paretoPDF_of_hasLaw_paretoMeasure {t r : ℝ}
     (hX : HasLaw X (paretoMeasure t r) P) : pdf X P =ᵐ[volume] paretoPDF t r :=
   HasLaw.pdf_eq (by simpa only [paretoMeasure] using hX)
     (measurable_paretoPDF t r).aemeasurable
-/-- The Radon--Nikodym derivative of a Pareto law is `paretoPDF`. -/
+/-- The Radon--Nikodym derivative of a Pareto law is {name}`paretoPDF`. -/
 theorem rnDeriv_paretoMeasure (t r : ℝ) :
     (paretoMeasure t r).rnDeriv volume =ᵐ[volume] paretoPDF t r := by
   unfold paretoMeasure

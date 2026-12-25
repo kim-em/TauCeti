@@ -8,17 +8,19 @@ module
 public import TauCeti.Probability.Distributions.Hypoexponential.Transforms
 public import TauCeti.Probability.Moments.Pi
 
+set_option doc.verso true
+
 /-!
 # Natural moments of hypoexponential laws
 
-The `n`th raw moment of a sum of independent exponentials is `n!` times the complete homogeneous
-sum of degree `n` in the reciprocal rates. The sum is indexed by
-`Finset.piAntidiag Finset.univ n`, a finite set of exponent vectors whose entries sum to `n`.
-Repeated rates are allowed, and the empty family gives moment one at order zero and zero at
-positive orders.
+The $`n`th raw moment of a sum of independent exponentials is $`n!` times the complete homogeneous
+sum of degree $`n` in the reciprocal rates. The sum is indexed by {name}`Finset.piAntidiag` applied
+to {name}`Finset.univ` and $`n`, a finite set of exponent vectors whose entries sum to $`n`.
+Repeated rates are allowed, and the empty family gives moment one at order zero and zero at positive
+orders.
 
-The calculation combines `TauCeti.integral_pow_sum_pi` with the exponential moment formula
-`TauCeti.Probability.integral_pow_expMeasure`. The factorials in the coordinate moments cancel
+The calculation combines {name}`TauCeti.integral_pow_sum_pi` with the exponential moment formula
+{name}`TauCeti.Probability.integral_pow_expMeasure`. The factorials in the coordinate moments cancel
 the denominator of Mathlib's multinomial coefficient.
 -/
 
@@ -34,7 +36,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {r : ι → ℝ}
 
 /-- Every natural raw moment of a hypoexponential law is a finite sum of reciprocal-rate
 monomials, multiplied by the factorial of its order. This includes repeated rates and the empty
-family. Integrability is supplied by `integrable_pow_hypoexponentialMeasure`. -/
+family. Integrability is supplied by {name}`integrable_pow_hypoexponentialMeasure`. -/
 @[simp]
 theorem integral_pow_hypoexponentialMeasure (hr : ∀ i, 0 < r i) (n : ℕ) :
     ∫ x, x ^ n ∂hypoexponentialMeasure r =

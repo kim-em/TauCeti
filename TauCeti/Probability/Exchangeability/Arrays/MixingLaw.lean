@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Exchangeability.Arrays.Basic
 import TauCeti.Probability.Exchangeability.MixedIID.Map
 import TauCeti.Probability.Exchangeability.MixedIID.Mixture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixing laws of separately exchangeable arrays
@@ -15,46 +18,48 @@ import TauCeti.Probability.Exchangeability.MixedIID.Mixture
 Applying de Finetti's theorem to the rows of a separately exchangeable array gives a random
 probability measure on row paths. The remaining column symmetry does not generally make this
 random measure exchangeable almost surely. For example, if every row equals one common i.i.d.
-random path `Y`, then the row directing measure is `δ_Y`, which is almost surely not an
+random path $`Y`, then the row directing measure is $`\delta_Y`, which is almost surely not an
 exchangeable measure.
 
-The correct inherited symmetry is at the level of the **mixing law**. If `ν` is any mixing
-representative for the row process, then the law of `ν` is invariant under pushing every measure
+The correct inherited symmetry is at the level of the *mixing law*. If $`\nu` is any mixing
+representative for the row process, then the law of $`\nu` is invariant under pushing every measure
 forward by a permutation of path coordinates:
 
-```text
+```
 μ.map (ω ↦ (ν ω).map (permReindex τ)) = μ.map ν.
 ```
 
 The proof uses the opposite-axis half of separate exchangeability. Mapping each row path by
-`permReindex τ`
-preserves the row process's finite-dimensional laws by column exchangeability. The
-coordinatewise-map API for `MixedIIDWith` therefore supplies a second mixing representative for
-the original row process, and uniqueness of the mixing law identifies their laws. The column
-statement is the symmetric argument using row exchangeability.
+{forward_lean (ns := TauCeti.Probability.SeparatelyExchangeable)}`permReindex τ` preserves the row
+process's finite-dimensional laws by column exchangeability. The coordinatewise-map API for
+{name}`TauCeti.Probability.MixedIIDWith` therefore supplies a second mixing representative for the
+original row process, and uniqueness of the mixing law identifies their laws. The column statement
+is the symmetric argument using row exchangeability.
 
-The existential corollaries retain genuine directing measures: de Finetti supplies
-`ConditionallyIIDWith`, while the invariance follows after forgetting only to its mixture
+The existential corollaries retain genuine directing measures: de Finetti supplies conditional
+i.i.d. with a directing measure, while the invariance follows after forgetting only to its mixture
 identity. These results are a law-level input to the Aldous–Hoover representation of separately
 exchangeable arrays.
 
 ## Main results
 
-* `SeparatelyExchangeable.mixingLaw_map_permReindex_arrayRow_eq` — the row mixing law is invariant
-  under coordinate permutations;
-* `SeparatelyExchangeable.mixingLaw_map_permReindex_arrayCol_eq` — the symmetric column statement;
+* {forward (full := TauCeti.Probability.SeparatelyExchangeable.mixingLaw_map_permReindex_arrayRow_eq)}`SeparatelyExchangeable.mixingLaw_map_permReindex_arrayRow_eq`
+  — the row mixing law is invariant under coordinate permutations;
+* {forward (full := TauCeti.Probability.SeparatelyExchangeable.mixingLaw_map_permReindex_arrayCol_eq)}`SeparatelyExchangeable.mixingLaw_map_permReindex_arrayCol_eq`
+  — the symmetric column statement;
 
-Every result here holds of *any* supplied mixing representative; the existential versions, in which
-de Finetti produces one, are in `Arrays.DeFinetti`.
+Every result here holds of _any_ supplied mixing representative; the existential versions, in which
+de Finetti produces one, are in the arrays de Finetti module.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 * D. Aldous, "Representations for partially exchangeable arrays of random variables", *Journal of
   Multivariate Analysis* 11 (1981), 581–598.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats sequences rather than
-exchangeable arrays.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+sequences rather than exchangeable arrays.
 -/
 
 public section
@@ -86,12 +91,12 @@ private theorem mixingLaw_map_eq_of_blockLaw_map_eq
       exact hmap.blockLaw_eq_mixture k hk
   exact mixedIID_mixingLaw_unique hmap' hν
 
-/-- **The row mixing law inherits column symmetry.** For any mixing representative `ν` of the
-row process, invariance of the array law under the column permutation `τ` implies that pushing
-`ν` forward by `τ` does not change its law under `μ`.
+/-- *The row mixing law inherits column symmetry.* For any mixing representative {lean}`ν` of the
+row process, invariance of the array law under the column permutation {lean}`τ` implies that pushing
+{lean}`ν` forward by {lean}`τ` does not change its law under {lean}`μ`.
 
-This is a statement about the law `μ.map ν`, not an almost-sure assertion that each measure
-`ν ω` is exchangeable. The latter is false in general. -/
+This is a statement about the law {lean}`μ.map ν`, not an almost-sure assertion that each measure
+$`\nu \omega` is exchangeable. The latter is false in general. -/
 theorem mixingLaw_map_permReindex_arrayRow_eq_of_col_invariant
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ × ℕ → Ω → α} {τ : Equiv.Perm ℕ}
     (hcol : (μ.map fun ω p ↦ X (p.1, τ p.2) ω) = μ.map fun ω p ↦ X p ω)
@@ -120,7 +125,7 @@ theorem mixingLaw_map_permReindex_arrayRow_eq_of_col_invariant
   rw [← map_map_array (X := fun p ↦ X (p.1, τ p.2)) (fun p ↦ hX _) hF,
     ← map_map_array hX hF, hcol]
 
-/-- **The row mixing law of a separately exchangeable array inherits the column symmetry.** -/
+/-- *The row mixing law of a separately exchangeable array inherits the column symmetry.* -/
 theorem SeparatelyExchangeable.mixingLaw_map_permReindex_arrayRow_eq
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ × ℕ → Ω → α}
     (h : SeparatelyExchangeable μ X)
@@ -130,8 +135,8 @@ theorem SeparatelyExchangeable.mixingLaw_map_permReindex_arrayRow_eq
   mixingLaw_map_permReindex_arrayRow_eq_of_col_invariant
     (separatelyExchangeable_iff.mp h 1 τ) hν
 
-/-- **The column mixing law inherits row symmetry.** This is the transpose of
-`mixingLaw_map_permReindex_arrayRow_eq_of_col_invariant`. -/
+/-- *The column mixing law inherits row symmetry.* This is the transpose of
+{name}`mixingLaw_map_permReindex_arrayRow_eq_of_col_invariant`. -/
 theorem mixingLaw_map_permReindex_arrayCol_eq_of_row_invariant
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ × ℕ → Ω → α} {σ : Equiv.Perm ℕ}
     (hrow : (μ.map fun ω p ↦ X (σ p.1, p.2) ω) = μ.map fun ω p ↦ X p ω)
@@ -160,7 +165,7 @@ theorem mixingLaw_map_permReindex_arrayCol_eq_of_row_invariant
   rw [← map_map_array (X := fun p ↦ X (σ p.1, p.2)) (fun p ↦ hX _) hF,
     ← map_map_array hX hF, hrow]
 
-/-- **The column mixing law of a separately exchangeable array inherits the row symmetry.** -/
+/-- *The column mixing law of a separately exchangeable array inherits the row symmetry.* -/
 theorem SeparatelyExchangeable.mixingLaw_map_permReindex_arrayCol_eq
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ × ℕ → Ω → α}
     (h : SeparatelyExchangeable μ X)

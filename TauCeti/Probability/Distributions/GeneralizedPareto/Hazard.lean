@@ -9,23 +9,25 @@ public import TauCeti.Probability.Distributions.GeneralizedPareto.Cdf
 public import TauCeti.Probability.Distributions.GeneralizedPareto.PDF
 public import TauCeti.Probability.Hazard
 
+set_option doc.verso true
+
 /-!
 # Generalized Pareto survival and hazard
 
-At positive scale `s`, the generalized Pareto survival at a nonnegative `x` is positive
-exactly when `s + ξ * x > 0`. On this region the hazard at positive `x` is
-`1 / (s + ξ * x)`, and the cumulative hazard is `log (1 + ξ * x / s) / ξ`,
-with the exponential branch `x / s` at shape zero.
+At positive scale $`s`, the generalized Pareto survival at a nonnegative $`x` is positive
+exactly when $`s + \xi \cdot x > 0`. On this region the hazard at positive $`x` is
+$`1 / (s + \xi \cdot x)`, and the cumulative hazard is $`\log (1 + \xi \cdot x / s) / \xi`,
+with the exponential branch $`x / s` at shape zero.
 
 The cumulative hazard includes the value zero at the lower endpoint. The chosen density
-vanishes at that endpoint, so the pointwise hazard and derivative formulas assume `x > 0`.
+vanishes at that endpoint, so the pointwise hazard and derivative formulas assume $`x > 0`.
 The hazard is integrable on every compact interval where survival remains positive. Its
 integral from zero equals the displayed cumulative hazard. At negative shape these statements
 exclude the finite upper endpoint.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 4.
 -/
 

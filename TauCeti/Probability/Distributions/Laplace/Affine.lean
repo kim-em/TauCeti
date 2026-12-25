@@ -8,24 +8,27 @@ module
 public import TauCeti.Probability.Distributions.Affine
 public import TauCeti.Probability.Distributions.Laplace.Basic
 
+set_option doc.verso true
+
 /-!
 # Affine transport of Laplace laws
 
-An affine image `a + c * X` of a Laplace variable with location `m` and scale `b` has
-location `a + c * m` and scale `|c| * b`, provided `c ≠ 0`. In particular, a negative
+An affine image $`a + c \cdot X` of a Laplace variable with location $`m` and scale $`b` has
+location $`a + c \cdot m` and scale $`|c| \cdot b`, provided $`c \ne 0`. In particular, a negative
 slope reflects the location and rescales the scale by its absolute value.
 
-The density and measure identities below hold for every scale parameter: nonpositive scales
-give zero on both sides. The density identities also hold at slope zero, where both sides
-vanish. For a positive input scale, a zero slope instead gives
-`Measure.dirac a` by `MeasureTheory.Measure.map_const`; it is not a scale-zero Laplace law.
+The density and measure identities below hold for every scale parameter: nonpositive scales give
+zero on both sides. The density identities also hold at slope zero, where both sides vanish. For a
+positive input scale, a zero slope instead gives
+{name (full := MeasureTheory.Measure.dirac)}`Measure.dirac` at $`a` by
+{name}`MeasureTheory.Measure.map_const`; it is not a scale-zero Laplace law.
 
-The measure identity specializes `TauCeti.Probability.map_affine_withDensity_volume` using
+The measure identity specializes {name}`TauCeti.Probability.map_affine_withDensity_volume` using
 the Laplace density, and the random-variable corollary applies on any measurable source space.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), ch. 24.
 -/
 
@@ -56,8 +59,8 @@ theorem laplacePDFReal_affine (m b a c x : ℝ) :
   · have hcb : |c| * b ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (abs_nonneg c) (le_of_not_gt hb)
     simp [laplacePDFReal_of_nonpos (le_of_not_gt hb), laplacePDFReal_of_nonpos hcb]
 
-/-- Applying `affineDensity` to a Laplace density yields the Laplace density at the transformed
-location and scale. This also holds at slope zero, where both sides vanish. -/
+/-- Applying {name}`affineDensity` to a Laplace density yields the Laplace density at the
+transformed location and scale. This also holds at slope zero, where both sides vanish. -/
 -- Prefer the Laplace normal form to the generic expansion by affineDensity_apply.
 @[simp 1100]
 theorem affineDensity_laplacePDF (m b a c x : ℝ) :
@@ -65,8 +68,8 @@ theorem affineDensity_laplacePDF (m b a c x : ℝ) :
   rw [affineDensity_apply, laplacePDF_eq_ofReal, laplacePDF_eq_ofReal,
     laplacePDFReal_affine m b a c, ENNReal.ofReal_mul (inv_nonneg.mpr (abs_nonneg c))]
 
-/-- A nonconstant affine image of a Laplace law has transformed location `a + c * m` and
-scale `|c| * b`. This includes the nonpositive-scale zero laws. -/
+/-- A nonconstant affine image of a Laplace law has transformed location $`a + c \cdot m` and
+scale $`|c| \cdot b`. This includes the nonpositive-scale zero laws. -/
 @[simp]
 theorem laplaceMeasure_map_affine (m b a : ℝ) {c : ℝ} (hc : c ≠ 0) :
     (laplaceMeasure m b).map (fun x ↦ a + c * x) =

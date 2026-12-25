@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 public import TauCeti.Probability.Distributions.MultivariateHypergeometric.Aggregation
 
+set_option doc.verso true
+
 /-!
 # Category counts in a uniform sample without replacement
 
@@ -76,7 +78,7 @@ private theorem map_indicator_uniformOn_powersetCard_univ [Fintype α] [Decidabl
       exact hk ((multivariateHypergeometricWeight_ne_zero_iff _ _).mp hn)
     simp [hpre, hw]
 
-/-- Counts of the categories in a uniform subset of size `n` have the multivariate
+/-- Counts of the categories in a uniform subset of size {lean}`n` have the multivariate
 hypergeometric law with population sizes given by the fibres of the category map. -/
 private theorem map_card_filter_uniformOn_powersetCard_univ [Fintype α] [DecidableEq β]
     (f : α → β) (n : ℕ) :

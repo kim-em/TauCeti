@@ -13,64 +13,70 @@ public import TauCeti.Probability.Process.Array.Block
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.Data.Finset.Basic
 import Mathlib.Probability.Process.FiniteDimensionalLaws
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rectangular blocks of an exchangeable array
 
 Joint exchangeability alone guarantees only invariance under the diagonal reindexing
-`(i, j) ↦ (σ i, σ j)`, so the rows of a jointly exchangeable array need not be exchangeable and the
-separately exchangeable theory does not apply to it in general. This file supplies the standard
-device that repairs this: read the array on a **rectangular block** `arrayBlock X e f`, whose
-`(i, j)`-entry is `X (e i, f j)`, along two injections `e, f : ℕ → ℕ` **with disjoint ranges**. On
-such a block the single permutation the array is invariant under has two independent halves — one
-permutation may be prescribed on the range of `e` and another, unrelated one on the range of `f`,
-because a permutation of `ℕ` is free to act differently on two disjoint sets — and the block is
-therefore *separately* exchangeable
-(`JointlyExchangeable.separatelyExchangeable_arrayBlock`). Every theorem about separately
-exchangeable arrays is then available for it; in particular de Finetti's theorem makes the rows of
-the block conditionally i.i.d.
+$`(i, j) \mapsto (\sigma i, \sigma j)`, so the rows of a jointly exchangeable array need not be
+exchangeable and the separately exchangeable theory does not apply to it in general. This file
+supplies the standard device that repairs this: read the array on a *rectangular block*
+{forward_lean (ns := TauCeti.Probability.JointlyExchangeable)}`arrayBlock X e f`, whose
+$`(i, j)`-entry is $`X(e(i), f(j))`, along two injections $`e, f : \mathbb{N} \to \mathbb{N}` *with
+disjoint ranges*. On such a block the single permutation the array is invariant under has two
+independent halves — one permutation may be prescribed on the range of $`e` and another, unrelated
+one on the range of $`f`, because a permutation of $`\mathbb{N}` is free to act differently on two
+disjoint sets — and the block is therefore _separately_ exchangeable
+({forward (full := TauCeti.Probability.JointlyExchangeable.separatelyExchangeable_arrayBlock)}`JointlyExchangeable.separatelyExchangeable_arrayBlock`).
+Every theorem about separately exchangeable arrays is then available for it; in particular de
+Finetti's theorem makes the rows of the block conditionally i.i.d.
 
-The block only sees the entries `X (e i, f j)`, so it omits the reverse-orientation entries
-`X (f j, e i)`. Reading the two together as an array of pairs retains both orientations of the
+The block only sees the entries $`X(e(i), f(j))`, so it omits the reverse-orientation entries
+$`X(f(j), e(i))`. Reading the two together as an array of pairs retains both orientations of the
 selected rectangular cross-block, and the pair array is separately exchangeable
-(`JointlyExchangeable.separatelyExchangeable_arrayBlockPair`). For a *symmetric* array the two
-coordinates of each such pair agree.
+({forward (full := TauCeti.Probability.JointlyExchangeable.separatelyExchangeable_arrayBlockPair)}`JointlyExchangeable.separatelyExchangeable_arrayBlockPair`).
+For a _symmetric_ array the two coordinates of each such pair agree.
 
 The block constructors and their measurability API live in
-`TauCeti.Probability.Process.Array.Block`; this file supplies their symmetry theorems.
+{module}`TauCeti.Probability.Process.Array.Block`; this file supplies their symmetry theorems.
 
 ## Main results
 
-* `TauCeti.Probability.SeparatelyExchangeable.arrayBlock` — separate exchangeability passes to
-  every block along injections, no disjointness needed;
-* `TauCeti.Probability.SeparatelyExchangeable.map_arrayBlock_eq` — such a block even has the law
-  of the array itself;
-* `TauCeti.Probability.JointlyExchangeable.arrayBlock_diag` — joint exchangeability passes to the
-  diagonal blocks `arrayBlock X e e`;
-* `TauCeti.Probability.JointlyExchangeable.map_arrayBlock_diag_eq` — such a diagonal block even
-  has the law of the array itself;
-* `TauCeti.Probability.JointlyExchangeable.separatelyExchangeable_arrayBlock` — **the block
-  theorem**: a block of a jointly exchangeable array along injections with disjoint ranges is
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.arrayBlock` — separate exchangeability passes
+  to every block along injections, no disjointness needed;
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.map_arrayBlock_eq` — such a block even has
+  the law of the array itself;
+* {forward}`TauCeti.Probability.JointlyExchangeable.arrayBlock_diag` — joint exchangeability passes
+  to the diagonal blocks
+  {forward_lean (ns := TauCeti.Probability.JointlyExchangeable)}`arrayBlock X e e`;
+* {forward}`TauCeti.Probability.JointlyExchangeable.map_arrayBlock_diag_eq` — such a diagonal block
+  even has the law of the array itself;
+* {forward}`TauCeti.Probability.JointlyExchangeable.separatelyExchangeable_arrayBlock` — *the block
+  theorem*: a block of a jointly exchangeable array along injections with disjoint ranges is
   separately exchangeable;
-* `TauCeti.Probability.JointlyExchangeable.separatelyExchangeable_arrayBlockPair` — the same for
-  the block read together with its transpose;
-* `TauCeti.Probability.JointlyExchangeable.separatelyExchangeable_arrayBlock_evenOdd` — the
+* {forward}`TauCeti.Probability.JointlyExchangeable.separatelyExchangeable_arrayBlockPair` — the
+  same for the block read together with its transpose;
+* {forward}`TauCeti.Probability.JointlyExchangeable.separatelyExchangeable_arrayBlock_evenOdd` — the
   canonical instance, along the even and the odd indices;
-* `TauCeti.Probability.not_separatelyExchangeable_arrayBlock_diagIndicatorArray` — the disjointness
-  hypothesis is necessary;
-* `TauCeti.Probability.JointlyExchangeable.map_arrayBlock_eq` — the block law does not depend on
-  the chosen pair of index maps;
-* `TauCeti.Probability.JointlyExchangeable.map_arrayBlockPair_eq` — the corresponding canonical-law
-  theorem for the pair-valued block;
+* {forward}`TauCeti.Probability.not_separatelyExchangeable_arrayBlock_diagIndicatorArray` — the
+  disjointness hypothesis is necessary;
+* {forward}`TauCeti.Probability.JointlyExchangeable.map_arrayBlock_eq` — the block law does not
+  depend on the chosen pair of index maps;
+* {forward}`TauCeti.Probability.JointlyExchangeable.map_arrayBlockPair_eq` — the corresponding
+  canonical-law theorem for the pair-valued block;
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
-* D. Aldous, *Representations for partially exchangeable arrays of random variables*, Journal of
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
+* D. Aldous, _Representations for partially exchangeable arrays of random variables_, Journal of
   Multivariate Analysis 11 (1981), 581–598.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats exchangeable sequences
-rather than exchangeable arrays.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+exchangeable sequences rather than exchangeable arrays.
 -/
 
 public section
@@ -89,7 +95,7 @@ variable [MeasurableSpace α] [MeasurableSpace Ω] {μ : Measure Ω} {X : ℕ ×
 
 /-! ## Blocks inherit the symmetry of the array -/
 
-/-- **Separate exchangeability passes to every block along injections.** No relation between the
+/-- *Separate exchangeability passes to every block along injections.* No relation between the
 two ranges is needed. -/
 theorem SeparatelyExchangeable.arrayBlock (h : SeparatelyExchangeable μ X)
     (hX : ∀ p, AEMeasurable (X p) μ) (he : Function.Injective e) (hf : Function.Injective f) :
@@ -102,7 +108,7 @@ theorem SeparatelyExchangeable.arrayBlock (h : SeparatelyExchangeable μ X)
   simp only [hρe, hρf] at key
   simpa only [arrayBlock_apply] using key
 
-/-- **A block of a separately exchangeable array along injections has the law of the array.** No
+/-- *A block of a separately exchangeable array along injections has the law of the array.* No
 relation between the two ranges is needed. -/
 theorem SeparatelyExchangeable.map_arrayBlock_eq [IsFiniteMeasure μ]
     (h : SeparatelyExchangeable μ X) (hX : ∀ p, AEMeasurable (X p) μ)
@@ -125,7 +131,7 @@ theorem SeparatelyExchangeable.map_arrayBlock_eq [IsFiniteMeasure μ]
   rw [← hrew]
   exact h.map_comp hX σ τ (Finset.measurable_restrict I)
 
-/-- **Joint exchangeability passes to diagonal blocks along an injection.** -/
+/-- *Joint exchangeability passes to diagonal blocks along an injection.* -/
 theorem JointlyExchangeable.arrayBlock_diag (h : JointlyExchangeable μ X)
     (hX : ∀ p, AEMeasurable (X p) μ) (he : Function.Injective e) :
     JointlyExchangeable μ (arrayBlock X e e) := by
@@ -136,9 +142,9 @@ theorem JointlyExchangeable.arrayBlock_diag (h : JointlyExchangeable μ X)
   simp only [hρe] at key
   simpa only [arrayBlock_apply] using key
 
-/-- **A diagonal block of a jointly exchangeable array along an injection has the law of the
-array.** Reading both axes along one injection `e` is, on every finite window, a single relabelling
-of the indices. -/
+/-- *A diagonal block of a jointly exchangeable array along an injection has the law of the array.*
+Reading both axes along one injection {lean}`e` is, on every finite window, a single relabelling of
+the indices. -/
 theorem JointlyExchangeable.map_arrayBlock_diag_eq [IsFiniteMeasure μ]
     (h : JointlyExchangeable μ X) (hX : ∀ p, AEMeasurable (X p) μ) (he : Function.Injective e) :
     (μ.map fun ω p ↦ X (e p.1, e p.2) ω) = μ.map fun ω p ↦ X p ω := by
@@ -157,8 +163,8 @@ theorem JointlyExchangeable.map_arrayBlock_diag_eq [IsFiniteMeasure μ]
   rw [← hrew]
   exact h.map_comp hX σ (Finset.measurable_restrict I)
 
-/-- **A block of a jointly exchangeable array along injections with disjoint ranges is separately
-exchangeable.**
+/-- *A block of a jointly exchangeable array along injections with disjoint ranges is separately
+exchangeable.*
 
 This makes separately exchangeable results, including de Finetti's theorem for the rows, available
 to the selected block. -/
@@ -173,8 +179,8 @@ theorem JointlyExchangeable.separatelyExchangeable_arrayBlock (h : JointlyExchan
   simp only [hρe, hρf] at key
   simpa only [arrayBlock_apply] using key
 
-/-- **A block of a jointly exchangeable array, read in both orientations, is separately
-exchangeable.** Its `(i, j)`-entry is `(X (e i, f j), X (f j, e i))`. -/
+/-- *A block of a jointly exchangeable array, read in both orientations, is separately
+exchangeable.* Its $`(i, j)`-entry is $`(X(e(i), f(j)), X(f(j), e(i)))`. -/
 theorem JointlyExchangeable.separatelyExchangeable_arrayBlockPair (h : JointlyExchangeable μ X)
     (hX : ∀ p, AEMeasurable (X p) μ) (he : Function.Injective e) (hf : Function.Injective f)
     (hd : Disjoint (Set.range e) (Set.range f)) :
@@ -200,7 +206,7 @@ private theorem disjoint_range_two_mul :
     Disjoint (Set.range fun i : ℕ ↦ 2 * i) (Set.range fun j : ℕ ↦ 2 * j + 1) := by
   simp [Set.disjoint_left]
 
-/-- **The canonical separately exchangeable block of a jointly exchangeable array**: read the rows
+/-- *The canonical separately exchangeable block of a jointly exchangeable array*: read the rows
 along the even indices and the columns along the odd ones. Any pair of injections with disjoint
 ranges would do; this one exists without further data, so it is the block a consumer with no
 preferred index sets should use. -/
@@ -210,16 +216,16 @@ theorem JointlyExchangeable.separatelyExchangeable_arrayBlock_evenOdd
   h.separatelyExchangeable_arrayBlock hX injective_two_mul injective_two_mul_add_one
     disjoint_range_two_mul
 
-/-- **The canonical block of pairs of a jointly exchangeable array.** -/
+/-- *The canonical block of pairs of a jointly exchangeable array.* -/
 theorem JointlyExchangeable.separatelyExchangeable_arrayBlockPair_evenOdd
     (h : JointlyExchangeable μ X) (hX : ∀ p, AEMeasurable (X p) μ) :
     SeparatelyExchangeable μ (arrayBlockPair X (fun i ↦ 2 * i) fun j ↦ 2 * j + 1) :=
   h.separatelyExchangeable_arrayBlockPair hX injective_two_mul injective_two_mul_add_one
     disjoint_range_two_mul
 
-/-- **The disjointness hypothesis of `JointlyExchangeable.separatelyExchangeable_arrayBlock` cannot
-be omitted.** Reading both axes along one and the same injection — the extreme case of overlapping
-ranges — the diagonal-indicator array gives a counterexample: the block is again the
+/-- *The disjointness hypothesis of {name}`JointlyExchangeable.separatelyExchangeable_arrayBlock`
+cannot be omitted.* Reading both axes along one and the same injection — the extreme case of
+overlapping ranges — the diagonal-indicator array gives a counterexample: the block is again the
 diagonal-indicator array, whose rows are not exchangeable. -/
 theorem not_separatelyExchangeable_arrayBlock_diagIndicatorArray (μ : Measure Ω)
     [IsProbabilityMeasure μ] (he : Function.Injective e) :
@@ -232,10 +238,10 @@ theorem not_separatelyExchangeable_arrayBlock_diagIndicatorArray (μ : Measure �
 
 /-! ## The block law is canonical -/
 
-/-- **Below any bound, one permutation carries a pair of injections with disjoint ranges to
-another such pair.** The agreement is only finite by necessity: a single permutation need not
+/-- *Below any bound, one permutation carries a pair of injections with disjoint ranges to
+another such pair.* The agreement is only finite by necessity: a single permutation need not
 carry one pair of index maps to another globally, since their ranges may have complements of
-different sizes, as `(2 · , 2 · + 1)` and `(4 · , 4 · + 1)` do. -/
+different sizes, as $`(2 \cdot , 2 \cdot + 1)` and $`(4 \cdot , 4 \cdot + 1)` do. -/
 private theorem exists_perm_apply_eq_of_lt {e' f' : ℕ → ℕ} (n : ℕ)
     (he : Function.Injective e) (hf : Function.Injective f)
     (hd : Disjoint (Set.range e) (Set.range f))
@@ -252,13 +258,14 @@ private theorem exists_perm_apply_eq_of_lt {e' f' : ℕ → ℕ} (n : ℕ)
   exact ⟨σ, fun i hi ↦ hσ (Sum.inl ⟨i, hi⟩), fun j hj ↦ hσ (Sum.inr ⟨j, hj⟩)⟩
 
 /-- The common argument behind the two canonical-law theorems below, stated for an arbitrary
-read-off `B u v` of the array's sample path along the index maps `u` and `v`. Besides being
-measurable, `B` has to commute with a permutation of both axes (`hBperm`) and to read the entry at
-`p` through the index maps only at `p.1` and `p.2` (`hBapply`); the block and the block of pairs
-both satisfy these by `rfl` and by congruence.
+read-off $`B(u, v)` of the array's sample path along the index maps $`u` and $`v`. Besides being
+measurable, {lean}`B` has to commute with a permutation of both axes ({lean}`hBperm`) and to read
+the entry at $`p` through the index maps only at $`p_1` and $`p_2` ({lean}`hBapply`); the block and
+the block of pairs both satisfy these by {name}`rfl` and by congruence.
 
 The two laws are compared one finite-dimensional marginal at a time, because a single permutation
-matches the two pairs of index maps only below a finite bound (`exists_perm_apply_eq_of_lt`). -/
+matches the two pairs of index maps only below a finite bound ({name}`exists_perm_apply_eq_of_lt`).
+-/
 private theorem map_blockReadOff_eq {β : Type*} [MeasurableSpace β] [IsFiniteMeasure μ]
     {e' f' : ℕ → ℕ} {B : (ℕ → ℕ) → (ℕ → ℕ) → (ℕ × ℕ → α) → ℕ × ℕ → β}
     (hBmeas : ∀ u v, Measurable (B u v))
@@ -291,7 +298,7 @@ private theorem map_blockReadOff_eq {β : Type*} [MeasurableSpace β] [IsFiniteM
       (hBapply _ _ _ _ _ _ (hσe _ hp₁) (hσf _ hp₂))
   exact key.symm.trans (congrArg (fun g ↦ Measure.map g μ) (funext hrew))
 
-/-- **The law of a block does not depend on the chosen pair of index maps.** Any two pairs of
+/-- *The law of a block does not depend on the chosen pair of index maps.* Any two pairs of
 injections with disjoint ranges give the same law; in particular, the canonical even-odd block
 computes it. -/
 theorem JointlyExchangeable.map_arrayBlock_eq [IsFiniteMeasure μ] {e' f' : ℕ → ℕ}
@@ -306,7 +313,7 @@ theorem JointlyExchangeable.map_arrayBlock_eq [IsFiniteMeasure μ] {e' f' : ℕ 
       (fun _ _ _ _ ↦ rfl) (fun _ _ _ _ x _ hu hv ↦ congrArg x (Prod.ext hu hv))
       h hX he hf hd he' hf' hd'
 
-/-- **The law of a pair-valued block does not depend on the chosen pair of index maps.** Any two
+/-- *The law of a pair-valued block does not depend on the chosen pair of index maps.* Any two
 pairs of injections with disjoint ranges give the same law. -/
 theorem JointlyExchangeable.map_arrayBlockPair_eq [IsFiniteMeasure μ] {e' f' : ℕ → ℕ}
     (h : JointlyExchangeable μ X) (hX : ∀ p, AEMeasurable (X p) μ)

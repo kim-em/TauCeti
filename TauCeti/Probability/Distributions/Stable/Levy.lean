@@ -8,18 +8,20 @@ module
 public import TauCeti.Probability.Distributions.Stable.Basic
 public import TauCeti.Probability.Distributions.Levy.CharFun
 
+set_option doc.verso true
+
 /-!
 # Lévy specializations of scalar stable laws
 
-The fully right-skewed stable law of shape one half and positive scale `s` is the Lévy law
-with location `m - s` and scale `s`. The location correction is required by Nolan's `S₀`
-convention. Full left skewness gives the reflection of a Lévy law with location `-m - s`.
+The fully right-skewed stable law of shape one half and positive scale $`s` is the Lévy law
+with location $`m - s` and scale $`s`. The location correction is required by Nolan's $`S_0`
+convention. Full left skewness gives the reflection of a Lévy law with location $`-m - s`.
 The identities connect the stable characteristic-function construction with the
 inverse-gamma construction of the Lévy law.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -58,7 +60,7 @@ private theorem stableCharacteristicExponent_one_half_one (u : ℝ) :
     ring
 
 /-- A fully right-skewed stable law of shape one half is a Lévy law. Its location is
-`m - s`, rather than `m`, in Nolan's `S₀` convention. -/
+$`m - s`, rather than {lean}`m`, in Nolan's $`S_0` convention. -/
 @[simp]
 theorem stableMeasure_one_half_one {s : ℝ≥0} (hs : 0 < s) (m : ℝ) :
     stableMeasure 2⁻¹ 1 s m = levyMeasure (m - s) s := by

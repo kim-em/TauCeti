@@ -8,6 +8,8 @@ module
 public import TauCeti.Topology.Order.OrderStatistic
 public import TauCeti.MeasureTheory.Measure.Support
 
+set_option doc.verso true
+
 /-!
 # Topological support of iid order statistics
 
@@ -21,7 +23,7 @@ The results hold for sigma-finite measures, without probability or atomlessness 
 
 ## References
 
-* H. A. David and H. N. Nagaraja, *Order Statistics*, 3rd ed., Wiley, 2003, §2.1.
+* H. A. David and H. N. Nagaraja, _Order Statistics_, 3rd ed., Wiley, 2003, §2.1.
 -/
 
 public section

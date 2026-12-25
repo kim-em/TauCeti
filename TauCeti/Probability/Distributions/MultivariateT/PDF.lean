@@ -8,47 +8,50 @@ module
 public import TauCeti.MeasureTheory.Measure.Mixture.Basic
 public import TauCeti.Probability.Distributions.MultivariateT.Basic
 import TauCeti.Probability.Distributions.Gamma.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The density of a multivariate t law
 
-For positive degrees of freedom `ν` and positive-definite scale `S` on a `d`-dimensional
-Euclidean space, the multivariate t law with location `m` has the classical density
+For positive degrees of freedom $`\nu` and positive-definite scale $`S` on a $`d`-dimensional
+Euclidean space, the multivariate t law with location $`m` has the classical density
 
-`Γ((ν + d) / 2) / (Γ(ν / 2) (ν π)^(d/2) √(det S)) * (1 + ⟪x - m, S⁻¹ (x - m)⟫ / ν)^(-(ν + d)/2)`
+$`\frac{\Gamma((\nu + d) / 2)}{\Gamma(\nu / 2) (\nu \pi)^{d/2} \sqrt{\det S}} \left(1 + \frac{\langle x - m, S^{-1} (x - m)\rangle}{\nu}\right)^{-(\nu + d)/2}`
 
 with respect to Lebesgue measure. A scale that is not positive definite gives a singular law
-(`TauCeti.Probability.mutuallySingular_multivariateTMeasure_volume`), so this is the full
-absolutely continuous range of the family.
+({name (scope := "TauCeti.Probability.Distributions.MultivariateT.Support")}`TauCeti.Probability.mutuallySingular_multivariateTMeasure_volume`),
+so this is the full absolutely continuous range of the family.
 
-Conditionally on the chi-squared factor `V = v`, the defining variable `m + √(ν / V) • Z` is
-Gaussian with mean `m` and covariance `(ν / v) • S`. The law is therefore a chi-squared mixture
-of Gaussian laws, and its density is the mixture of their densities. Integrating out `v` is a
-Gamma integral, which produces the closed form above.
+Conditionally on the chi-squared factor $`V = v`, the defining variable
+$`m + \sqrt{\nu / V} \cdot Z` is Gaussian with mean $`m` and covariance $`(\nu / v) \cdot S`. The
+law is therefore a chi-squared mixture of Gaussian laws, and its density is the mixture of their
+densities. Integrating out $`v` is a Gamma integral, which produces the closed form above.
 
 ## Main definitions
 
-* `TauCeti.Probability.multivariateTPDFReal`: the real-valued density, zero outside the valid
-  parameter range;
-* `TauCeti.Probability.multivariateTPDF`: its `ℝ≥0∞`-valued companion.
+* {forward}`TauCeti.Probability.multivariateTPDFReal`: the real-valued density, zero outside the
+  valid parameter range;
+* {forward}`TauCeti.Probability.multivariateTPDF`: its $`\mathbb{R}\ge0\infty`-valued companion.
 
 ## Main results
 
-* `TauCeti.Probability.multivariateTMeasure_eq_withDensity`: the density presentation;
-* `TauCeti.Probability.lintegral_multivariateTPDF_eq_one` and
-  `TauCeti.Probability.integral_multivariateTPDFReal_eq_one`: normalization;
-* `TauCeti.Probability.hasPDF_of_hasLaw_multivariateTMeasure`,
-  `TauCeti.Probability.pdf_eq_multivariateTPDF_of_hasLaw_multivariateTMeasure` and
-  `TauCeti.Probability.rnDeriv_multivariateTMeasure`: the density interface;
-* `TauCeti.Probability.gammaPDFReal_mul_multivariateGaussianPDFReal`: the Gamma–Gaussian
+* {forward}`TauCeti.Probability.multivariateTMeasure_eq_withDensity`: the density presentation;
+* {forward}`TauCeti.Probability.lintegral_multivariateTPDF_eq_one` and
+  {forward}`TauCeti.Probability.integral_multivariateTPDFReal_eq_one`: normalization;
+* {forward}`TauCeti.Probability.hasPDF_of_hasLaw_multivariateTMeasure`,
+  {forward}`TauCeti.Probability.pdf_eq_multivariateTPDF_of_hasLaw_multivariateTMeasure` and
+  {forward}`TauCeti.Probability.rnDeriv_multivariateTMeasure`: the density interface;
+* {forward}`TauCeti.Probability.gammaPDFReal_mul_multivariateGaussianPDFReal`: the Gamma–Gaussian
   density identity;
-* `TauCeti.Probability.lintegral_gammaMeasure_lintegral_multivariateGaussian`: Gamma–Gaussian
-  conjugacy, exchanging a Gamma precision prior and the multivariate t marginal with its Gamma
-  posterior.
+* {forward}`TauCeti.Probability.lintegral_gammaMeasure_lintegral_multivariateGaussian`:
+  Gamma–Gaussian conjugacy, exchanging a Gamma precision prior and the multivariate t marginal with
+  its Gamma posterior.
 
 ## References
 
-* S. Kotz and S. Nadarajah, *Multivariate t Distributions and Their Applications*, Cambridge
+* S. Kotz and S. Nadarajah, _Multivariate t Distributions and Their Applications_, Cambridge
   University Press, 2004, chapter 1.
 -/
 
@@ -66,9 +69,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 /-! ### The density -/
 
 open Classical in
-/-- The density of the multivariate t law with location `m`, scale `S` and `ν` degrees of
-freedom, as a real number. It is the classical formula when `0 < ν` and `S` is positive definite,
-and `0` otherwise; in the excluded cases the law is zero or singular. -/
+/-- The density of the multivariate t law with location {lean}`m`, scale {lean}`S` and {lean}`ν`
+degrees of freedom, as a real number. It is the classical formula when $`0 < \nu` and {lean}`S` is
+positive definite, and $`0` otherwise; in the excluded cases the law is zero or singular. -/
 def multivariateTPDFReal (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) (ν : ℝ)
     (x : EuclideanSpace ℝ ι) : ℝ :=
   if 0 < ν ∧ S.PosDef then
@@ -77,14 +80,16 @@ def multivariateTPDFReal (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) (ν 
       (1 + ⟪x - m, S⁻¹.toEuclideanLin (x - m)⟫ / ν) ^ (-((ν + Fintype.card ι) / 2))
   else 0
 
-/-- The `ℝ≥0∞`-valued companion to `TauCeti.Probability.multivariateTPDFReal`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued companion to
+{name}`TauCeti.Probability.multivariateTPDFReal`. -/
 def multivariateTPDF (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) (ν : ℝ)
     (x : EuclideanSpace ℝ ι) : ℝ≥0∞ :=
   ENNReal.ofReal (multivariateTPDFReal m S ν x)
 
 variable {m : EuclideanSpace ℝ ι} {S : Matrix ι ι ℝ} {ν : ℝ}
 
-/-- The `ℝ≥0∞`-valued density is the `ENNReal.ofReal` lift of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density is the {name}`ENNReal.ofReal` lift of the real-valued
+one. -/
 theorem multivariateTPDF_eq_ofReal (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) (ν : ℝ)
     (x : EuclideanSpace ℝ ι) :
     multivariateTPDF m S ν x = ENNReal.ofReal (multivariateTPDFReal m S ν x) := (rfl)
@@ -129,7 +134,8 @@ theorem multivariateTPDFReal_nonneg (m : EuclideanSpace ℝ ι) (S : Matrix ι �
   · exact (multivariateTPDFReal_pos m h.1 h.2 x).le
   · simp [multivariateTPDFReal, h]
 
-/-- Converting the `ℝ≥0∞`-valued density back to reals recovers the real-valued density. -/
+/-- Converting the $`\mathbb{R}\ge0\infty`-valued density back to reals recovers the real-valued
+density. -/
 @[simp]
 theorem toReal_multivariateTPDF (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) (ν : ℝ)
     (x : EuclideanSpace ℝ ι) : (multivariateTPDF m S ν x).toReal = multivariateTPDFReal m S ν x :=
@@ -147,7 +153,7 @@ theorem measurable_multivariateTPDFReal (m : EuclideanSpace ℝ ι) (S : Matrix 
     rw [hzero]
     exact measurable_const
 
-/-- The `ℝ≥0∞`-valued density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density is measurable. -/
 @[fun_prop]
 theorem measurable_multivariateTPDF (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) (ν : ℝ) :
     Measurable (multivariateTPDF m S ν) :=
@@ -155,8 +161,9 @@ theorem measurable_multivariateTPDF (m : EuclideanSpace ℝ ι) (S : Matrix ι �
 
 /-! ### The density of the law -/
 
-/-- The density of the Gaussian component with covariance `(ν / v) • S`, written so that it is
-jointly measurable in `(v, x)`. For `0 < v` it is `multivariateGaussianPDFReal m ((ν / v) • S)`. -/
+/-- The density of the Gaussian component with covariance $`(\nu / v) \cdot S`, written so that it
+is jointly measurable in $`(v, x)`. For $`0 < v` it is
+{lean}`multivariateGaussianPDFReal m ((ν / v) • S)`. -/
 private def componentDensity (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) (ν v : ℝ)
     (x : EuclideanSpace ℝ ι) : ℝ :=
   (2 * π) ^ (-(Fintype.card ι : ℝ) / 2) * ((ν / v) ^ Fintype.card ι * S.det) ^ (-(1 : ℝ) / 2) *
@@ -181,8 +188,9 @@ private theorem multivariateGaussian_smul_eq_withDensity (m : EuclideanSpace ℝ
   rw [multivariateGaussianPDFReal_smul, componentDensity]
 
 /-- On the positive half-line, the chi-squared density times the Gaussian component density is a
-constant multiple of the Gamma integrand `v ^ ((ν + d) / 2 - 1) * exp (-((1 + q / ν) / 2 * v))`,
-where `q` is the Mahalanobis quadratic form at `x`. -/
+constant multiple of the Gamma integrand
+$`v^{(\nu + d) / 2 - 1} \cdot \exp (-((1 + q / \nu) / 2 \cdot v))`, where $`q` is the Mahalanobis
+quadratic form at {lean}`x`. -/
 private theorem chiSquaredPDFReal_mul_componentDensity (m : EuclideanSpace ℝ ι) (hν : 0 < ν)
     (hS : S.PosDef) (x : EuclideanSpace ℝ ι) {v : ℝ} (hv : 0 < v) :
     chiSquaredPDFReal ν v * componentDensity m S ν v x =
@@ -258,8 +266,8 @@ private theorem lintegral_componentDensity (m : EuclideanSpace ℝ ι) (hν : 0 
   simp only [Pi.mul_apply, h, chiSquaredPDF_eq_ofReal]
   rw [ENNReal.ofReal_mul (chiSquaredPDFReal_nonneg hν.le v)]
 
-/-- **The density of a multivariate t law.** For positive degrees of freedom and positive-definite
-scale, the multivariate t law is Lebesgue measure weighted by `multivariateTPDF m S ν`. -/
+/-- *The density of a multivariate t law.* For positive degrees of freedom and positive-definite
+scale, the multivariate t law is Lebesgue measure weighted by {lean}`multivariateTPDF m S ν`. -/
 theorem multivariateTMeasure_eq_withDensity (m : EuclideanSpace ℝ ι) (hν : 0 < ν)
     (hS : S.PosDef) :
     multivariateTMeasure m S ν = volume.withDensity (multivariateTPDF m S ν) := by
@@ -274,8 +282,8 @@ theorem multivariateTMeasure_eq_withDensity (m : EuclideanSpace ℝ ι) (hν : 0
   · filter_upwards [ae_pos_chiSquaredMeasure hν] with v hv
     exact multivariateGaussian_smul_eq_withDensity m hν hS hv
 
-/-- For positive degrees of freedom and positive-definite scale, the `ℝ≥0∞`-valued density
-integrates to one. -/
+/-- For positive degrees of freedom and positive-definite scale, the $`\mathbb{R}\ge0\infty`-valued
+density integrates to one. -/
 theorem lintegral_multivariateTPDF_eq_one (m : EuclideanSpace ℝ ι) (hν : 0 < ν)
     (hS : S.PosDef) : ∫⁻ x, multivariateTPDF m S ν x = 1 := by
   have := isProbabilityMeasure_multivariateTMeasure m hν hS.posSemidef
@@ -291,7 +299,7 @@ theorem integral_multivariateTPDFReal_eq_one (m : EuclideanSpace ℝ ι) (hν : 
   simp_rw [← multivariateTPDF_eq_ofReal]
   rw [lintegral_multivariateTPDF_eq_one m hν hS, ENNReal.toReal_one]
 
-/-- **The Radon–Nikodym derivative of a multivariate t law** with positive-definite scale with
+/-- *The Radon–Nikodym derivative of a multivariate t law* with positive-definite scale with
 respect to Lebesgue measure is its density. -/
 theorem rnDeriv_multivariateTMeasure (m : EuclideanSpace ℝ ι) (hν : 0 < ν) (hS : S.PosDef) :
     (multivariateTMeasure m S ν).rnDeriv volume =ᵐ[volume] multivariateTPDF m S ν := by
@@ -300,10 +308,11 @@ theorem rnDeriv_multivariateTMeasure (m : EuclideanSpace ℝ ι) (hν : 0 < ν) 
 
 /-! ### Gamma–Gaussian conjugacy -/
 
-/-- **The Gamma–Gaussian density identity.** On the positive half-line,
-the Gamma density of the precision `τ` (shape and rate `ν / 2`) times the density of
-`N(a, τ⁻¹ • R)` at `x` factors as the multivariate t density at `x` times the Gamma density of
-shape `(ν + d) / 2` and rate `(ν + q) / 2` at `τ`, where `q` is the Mahalanobis form of `x - a`. -/
+/-- *The Gamma–Gaussian density identity.* On the positive half-line, the Gamma density of the
+precision {lean}`τ` (shape and rate $`\nu / 2`) times the density of $`N(a, \tau^{-1} \cdot R)` at
+{lean}`x` factors as the multivariate t density at {lean}`x` times the Gamma density of shape
+$`(\nu + d) / 2` and rate $`(\nu + q) / 2` at {lean}`τ`, where $`q` is the Mahalanobis form of
+$`x - a`. -/
 theorem gammaPDFReal_mul_multivariateGaussianPDFReal (a : EuclideanSpace ℝ ι)
     {R : Matrix ι ι ℝ} (hR : R.PosDef) (hν : 0 < ν) {τ : ℝ} (hτ : 0 < τ)
     (x : EuclideanSpace ℝ ι) :
@@ -369,10 +378,11 @@ theorem gammaPDFReal_mul_multivariateGaussianPDFReal (a : EuclideanSpace ℝ ι)
         rw [hc]
         ring
 
-/-- **Gamma–Gaussian conjugacy.** Draw a precision `τ` from the Gamma law of shape and rate
-`ν / 2` and then `x` from `N(a, τ⁻¹ • R)`. Equivalently, draw `x` from the multivariate t law
-with location `a`, scale `R` and `ν` degrees of freedom, and then `τ` from the Gamma law of shape
-`(ν + d) / 2` and rate `(ν + q) / 2`, where `q` is the Mahalanobis form of `x - a`. -/
+/-- *Gamma–Gaussian conjugacy.* Draw a precision $`\tau` from the Gamma law of shape and rate
+$`\nu / 2` and then $`x` from $`N(a, \tau^{-1} \cdot R)`. Equivalently, draw $`x` from the
+multivariate t law with location {lean}`a`, scale {lean}`R` and {lean}`ν` degrees of freedom, and
+then $`\tau` from the Gamma law of shape $`(\nu + d) / 2` and rate $`(\nu + q) / 2`, where $`q` is
+the Mahalanobis form of $`x - a`. -/
 theorem lintegral_gammaMeasure_lintegral_multivariateGaussian (a : EuclideanSpace ℝ ι)
     {R : Matrix ι ι ℝ} (hR : R.PosDef) (hν : 0 < ν)
     {F : ℝ × EuclideanSpace ℝ ι → ℝ≥0∞} (hF : Measurable F) :
@@ -452,7 +462,7 @@ theorem hasPDF_of_hasLaw_multivariateTMeasure (hν : 0 < ν) (hS : S.PosDef)
     (measurable_multivariateTPDF m S ν).aemeasurable
 
 /-- The density of a random vector with a multivariate t law of positive-definite scale is
-`multivariateTPDF m S ν`. -/
+{lean}`multivariateTPDF m S ν`. -/
 theorem pdf_eq_multivariateTPDF_of_hasLaw_multivariateTMeasure (hν : 0 < ν) (hS : S.PosDef)
     (hX : HasLaw X (multivariateTMeasure m S ν) P) :
     pdf X P =ᵐ[volume] multivariateTPDF m S ν :=

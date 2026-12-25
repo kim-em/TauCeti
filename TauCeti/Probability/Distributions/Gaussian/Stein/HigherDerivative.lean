@@ -14,48 +14,51 @@ import TauCeti.Analysis.Calculus.LocalExtr.Rolle
 import TauCeti.Analysis.Calculus.Taylor.Lagrange
 import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Higher derivatives of the Stein solution
 
-Let `γ = gaussianReal 0 1` and let `f_h` be the
-solution `TauCeti.Probability.steinSolution h` of the Stein equation
-`f′(w) - w f(w) = h(w) - ∫ h dγ`. This file proves Daly's bound on the higher derivatives of
-`f_h` for smooth test functions: if `h, h′, …, h^(k)` are differentiable and `h^(k+1)` takes
-values in `[a, b]`, then `f_h^(k+2)(w)` lies in `[h^(k+1)(w) - b, h^(k+1)(w) - a]`, so
-`|f_h^(k+2)| ≤ b - a`. These are the bounds on the Stein solution that Taylor expansions of
-higher order in Stein's method use.
+Let $`\gamma = \operatorname{gaussianReal}(0, 1)` and let $`f_h` be the solution
+{forward_lean}`TauCeti.Probability.steinSolution h` of the Stein equation
+$`f'(w) - w f(w) = h(w) - \int h \, d\gamma`. This file proves Daly's bound on the higher
+derivatives of $`f_h` for smooth test functions: if $`h, h', \ldots, h^k` are differentiable and
+$`h^{k+1}` takes values in $`[a, b]`, then $`f_h^{k+2}(w)` lies in
+$`[h^{k+1}(w) - b, h^{k+1}(w) - a]`, so $`|f_h^{k+2}| \le b - a`. These are the bounds on the Stein
+solution that Taylor expansions of higher order in Stein's method use.
 
-Our proof uses Taylor expansion and Rolle's theorem. Write `n = k + 1` and `f = f_h`. Fix
-`w` and let `P` be the Taylor polynomial of `f` of order `n` at `w`. The weighted error
-`(f(t) - P(t)) exp(-t²/2)` vanishes at `w` and tends to zero at both ends of the line.
-At a stationary point `t ≠ w`, the Stein equation and Taylor's theorem for `h` give, for some
-`y` between `w` and `t`,
+Our proof uses Taylor expansion and Rolle's theorem. Write $`n = k + 1` and $`f = f_h`. Fix
+$`w` and let $`P` be the Taylor polynomial of $`f` of order $`n` at $`w`. The weighted error
+$`(f(t) - P(t)) \exp(-t^2/2)` vanishes at $`w` and tends to zero at both ends of the line.
+At a stationary point $`t \ne w`, the Stein equation and Taylor's theorem for $`h` give, for some
+$`y` between $`w` and $`t`,
 
-  `h⁽ⁿ⁾(y) + t f⁽ⁿ⁾(w) + n f⁽ⁿ⁻¹⁾(w) = 0`.
+  $`h^{(n)}(y) + t f^{(n)}(w) + n f^{(n-1)}(w) = 0`.
 
-There is such a point on each side of `w`. The affine function of `t` given by the last two
-terms therefore takes a value in `[-b, -a]` at `w`. By the differentiated Stein equation
-this value is `f⁽ⁿ⁺¹⁾(w) - h⁽ⁿ⁾(w)`. In fact Darboux's theorem shows that its negative
-belongs to the range of `h⁽ⁿ⁾` even without the bounds on `h⁽ⁿ⁾`.
+There is such a point on each side of $`w`. The affine function of $`t` given by the last two
+terms therefore takes a value in $`[-b, -a]` at $`w`. By the differentiated Stein equation
+this value is $`f^{(n+1)}(w) - h^{(n)}(w)`. In fact Darboux's theorem shows that its negative
+belongs to the range of $`h^{(n)}` even without the bounds on $`h^{(n)}`.
 
 ## Main results
 
-* `TauCeti.Probability.hasDerivAt_iteratedDeriv_succ_steinSolution`: if `h` is integrable against
-  `γ` and `h, …, h^(k)` are differentiable, then `f_h^(k+1)` has derivative
-  `w f_h^(k+1)(w) + (k + 1) f_h^(k)(w) + h^(k+1)(w)`.
-* `TauCeti.Probability.iteratedDeriv_sub_iteratedDeriv_steinSolution_mem_range`: under the same
-  assumptions, `h^(k+1)(w) - f_h^(k+2)(w)` belongs to the range of `h^(k+1)`.
-* `TauCeti.Probability.iteratedDeriv_steinSolution_mem_Icc`: if moreover `h^(k+1)` takes values in
-  `[a, b]`, then `h^(k+1)(w) - b ≤ f_h^(k+2)(w) ≤ h^(k+1)(w) - a`.
-* `TauCeti.Probability.abs_iteratedDeriv_steinSolution_le`: under the same hypotheses,
-  `|f_h^(k+2)(w)| ≤ b - a`.
+* {forward}`TauCeti.Probability.hasDerivAt_iteratedDeriv_succ_steinSolution`: if $`h` is integrable
+  against $`\gamma` and $`h, \ldots, h^k` are differentiable, then $`f_h^{k+1}` has derivative
+  $`w f_h^{k+1}(w) + (k + 1) f_h^k(w) + h^{k+1}(w)`.
+* {forward}`TauCeti.Probability.iteratedDeriv_sub_iteratedDeriv_steinSolution_mem_range`: under the
+  same assumptions, $`h^{k+1}(w) - f_h^{k+2}(w)` belongs to the range of $`h^{k+1}`.
+* {forward}`TauCeti.Probability.iteratedDeriv_steinSolution_mem_Icc`: if moreover $`h^{k+1}` takes
+  values in $`[a, b]`, then $`h^{k+1}(w) - b \le f_h^{k+2}(w) \le h^{k+1}(w) - a`.
+* {forward}`TauCeti.Probability.abs_iteratedDeriv_steinSolution_le`: under the same hypotheses,
+  $`|f_h^{k+2}(w)| \le b - a`.
 
 ## References
 
-* F. Daly, *Upper bounds for Stein-type operators*, Electronic Journal of Probability 13 (2008),
+* F. Daly, _Upper bounds for Stein-type operators_, Electronic Journal of Probability 13 (2008),
   566–587, Theorem 1.1.
-* N. Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210–293, Lemma 2.5.
+* N. Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210–293, Lemma 2.5.
 -/
 
 public section
@@ -113,9 +116,9 @@ private theorem hasDerivAt_iteratedDeriv_succ_steinSolution_aux {h : ℝ → ℝ
     push_cast
     ring
 
-/-- **The differentiated Stein equation.** If `h` is integrable against the standard normal law
-and `h, h′, …, h^(n)` are differentiable, then `f_h^(n+1)` is differentiable with
-`f_h^(n+2)(w) = w f_h^(n+1)(w) + (n + 1) f_h^(n)(w) + h^(n+1)(w)`. -/
+/-- *The differentiated Stein equation.* If {lean}`h` is integrable against the standard normal law
+and $`h, h', \ldots, h^n` are differentiable, then $`f_h^{n+1}` is differentiable with
+$`f_h^{n+2}(w) = w f_h^{n+1}(w) + (n + 1) f_h^n(w) + h^{n+1}(w)`. -/
 theorem hasDerivAt_iteratedDeriv_succ_steinSolution {h : ℝ → ℝ}
     (hh : Integrable h (gaussianReal 0 1)) {n : ℕ}
     (hd : ∀ j ≤ n, Differentiable ℝ (iteratedDeriv j h)) (w : ℝ) :
@@ -216,9 +219,9 @@ private theorem exists_steinSolution_taylor_eq_zero (hi : Integrable h (gaussian
     (f' := fun t ↦ G t * exp (-(t ^ 2 / 2))) (fun x _ ↦ hd x)
   exact ⟨t, ht, (mul_eq_zero.mp he).resolve_right (exp_ne_zero _)⟩
 
-/-- **Mean value formula for higher Stein derivatives.** For an integrable test function
-with `k + 1` derivatives, `f⁽ᵏ⁺²⁾(w)` is the difference of the values of `h⁽ᵏ⁺¹⁾` at `w`
-and at another (possibly equal) point. No bound on the highest derivative is needed. -/
+/-- *Mean value formula for higher Stein derivatives.* For an integrable test function with $`k + 1`
+derivatives, $`f^{(k+2)}(w)` is the difference of the values of $`h^{(k+1)}` at {lean}`w` and at
+another (possibly equal) point. No bound on the highest derivative is needed. -/
 theorem iteratedDeriv_sub_iteratedDeriv_steinSolution_mem_range
     (hi : Integrable h (gaussianReal 0 1))
     (hd : ∀ m ≤ k, Differentiable ℝ (iteratedDeriv m h)) (w : ℝ) :
@@ -258,9 +261,9 @@ theorem iteratedDeriv_sub_iteratedDeriv_steinSolution_mem_range
 
 /-! ### Daly's bound -/
 
-/-- **The higher derivatives of the Stein solution.** If `h, h′, …, h^(k)` are differentiable and
-`h^(k+1)` takes values in `[a, b]`, then
-`h^(k+1)(w) - b ≤ f_h^(k+2)(w) ≤ h^(k+1)(w) - a` for every `w`. See Daly, Theorem 1.1. -/
+/-- *The higher derivatives of the Stein solution.* If $`h, h', \ldots, h^k` are differentiable and
+$`h^{k+1}` takes values in $`[a, b]`, then
+$`h^{k+1}(w) - b \le f_h^{k+2}(w) \le h^{k+1}(w) - a` for every {lean}`w`. See Daly, Theorem 1.1. -/
 theorem iteratedDeriv_steinSolution_mem_Icc {h : ℝ → ℝ} {k : ℕ} {a b : ℝ}
     (hd : ∀ j ≤ k, Differentiable ℝ (iteratedDeriv j h))
     (hab : ∀ x, iteratedDeriv (k + 1) h x ∈ Icc a b) (w : ℝ) :
@@ -271,10 +274,10 @@ theorem iteratedDeriv_steinSolution_mem_Icc {h : ℝ → ℝ} {k : ℕ} {a b : �
   obtain ⟨y, hy⟩ := iteratedDeriv_sub_iteratedDeriv_steinSolution_mem_range hh hd w
   exact ⟨by linarith [(hab y).2], by linarith [(hab y).1]⟩
 
-/-- **Daly's bound on the higher derivatives of the Stein solution.** If `h, h′, …, h^(k)` are
-differentiable and `h^(k+1)` takes values in `[a, b]`, then `|f_h^(k+2)(w)| ≤ b - a` for every
-`w`; in particular `|f_h^(k+2)| ≤ 2 sup |h^(k+1)|`. See Daly, Theorem 1.1, and, for `k = 0`,
-Ross, Lemma 2.5. -/
+/-- *Daly's bound on the higher derivatives of the Stein solution.* If $`h, h', \ldots, h^k` are
+differentiable and $`h^{k+1}` takes values in $`[a, b]`, then $`|f_h^{k+2}(w)| \le b - a` for every
+{lean}`w`; in particular $`|f_h^{k+2}| \le 2 \sup |h^{k+1}|`. See Daly, Theorem 1.1, and, for
+$`k = 0`, Ross, Lemma 2.5. -/
 theorem abs_iteratedDeriv_steinSolution_le {h : ℝ → ℝ} {k : ℕ} {a b : ℝ}
     (hd : ∀ j ≤ k, Differentiable ℝ (iteratedDeriv j h))
     (hab : ∀ x, iteratedDeriv (k + 1) h x ∈ Icc a b) (w : ℝ) :

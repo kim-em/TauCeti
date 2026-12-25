@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.Hypergeometric.Basic
 public import TauCeti.Probability.GeneratingFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Probability-generating function of the hypergeometric law
@@ -17,11 +20,11 @@ population: under the existing totalization, both the measure and every displaye
 
 ## Main result
 
-* `TauCeti.Probability.pgf_hypergeometricMeasure`: the finite polynomial formula.
+* {forward}`TauCeti.Probability.pgf_hypergeometricMeasure`: the finite polynomial formula.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 

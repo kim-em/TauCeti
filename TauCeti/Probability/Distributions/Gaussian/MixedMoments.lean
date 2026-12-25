@@ -13,6 +13,9 @@ import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourth mixed moments of Gaussian laws
@@ -20,20 +23,22 @@ import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
 The fourth centered moment of four linear observables is the sum of the three products of
 their pairwise covariances. The formula allows repeated observables and singular covariance.
 For a multivariate Gaussian this gives the coordinate identity
-`E[Zᵢ Zⱼ Zₖ Zₗ] = Sᵢⱼ Sₖₗ + Sᵢₖ Sⱼₗ + Sᵢₗ Sⱼₖ` for centered coordinates.
+$`E[Z_i Z_j Z_k Z_l] = S_{ij} S_{kl} + S_{ik} S_{jl} + S_{il} S_{jk}` for centered coordinates.
 
-The linear-observable result is proved for Gaussian measures on real Banach spaces, then
-specialized to the multivariate law and to standard Gaussian inner-product observables (mean
-zero, `√(2 / π) ‖x‖` mean absolute value, `‖x‖²` second moment, `3 ‖x‖⁴` fourth moment, and
-finite `Lᵖ` membership). Finite products of affine linear observables are integrable. Polarizing
-the existing scalar fourth-moment formula avoids any invertibility requirement.
+The linear-observable result is proved for Gaussian measures on real Banach spaces, then specialized
+to the multivariate law and to standard Gaussian inner-product observables (mean zero,
+$`\sqrt{2 / \pi} \|x\|` mean absolute value, $`\|x\|^2` second moment, $`3 \|x\|^4` fourth moment,
+and finite $`L^p` membership). Finite products of affine linear observables are integrable.
+Polarizing the existing scalar fourth-moment formula avoids any invertibility requirement.
 
 For a jointly Gaussian pair of real random variables it gives
-`E[(X - E X)² (Y - E Y)²] = Var X Var Y + 2 cov(X, Y)²`, so the centred squares have covariance
-`2 cov(X, Y)²`; for a real Gaussian process, the variance of a finite sum of centred squares is
-`2 ∑_{i, j} cov(X i, X j)²`. These compute the variance of quadratic statistics such as the
-quadratic variation of a Gaussian process, whose square integrability comes from that of the
-square of a real Gaussian random variable (`ProbabilityTheory.HasGaussianLaw.memLp_sq`).
+$`\operatorname{E}[(X - \operatorname{E} X)^2 (Y - \operatorname{E} Y)^2] = \operatorname{Var} X \operatorname{Var} Y + 2 \operatorname{cov}(X, Y)^2`,
+so the centred squares have covariance $`2 \operatorname{cov}(X, Y)^2`; for a real Gaussian process,
+the variance of a finite sum of centred squares is
+$`2 \sum_{i, j} \operatorname{cov}(X(i), X(j))^2`. These compute the variance of quadratic
+statistics such as the quadratic variation of a Gaussian process, whose square integrability comes
+from that of the square of a real Gaussian random variable
+({forward}`ProbabilityTheory.HasGaussianLaw.memLp_sq`).
 
 ## References
 
@@ -72,8 +77,8 @@ theorem integrable_clm_add_mul_prod (μ : Measure E) [IsGaussian μ] {ι 𝕜 : 
 
 variable [CompleteSpace E] [SecondCountableTopology E]
 
-/-- The `2n`th centered moment of a linear observable of a Gaussian measure is
-`Varⁿ (2n - 1)‼`, with the variance expressed by the covariance bilinear form. -/
+/-- The $`2n`th centered moment of a linear observable of a Gaussian measure is
+$`\operatorname{Var}^n (2n - 1)!!`, with the variance expressed by the covariance bilinear form. -/
 theorem integral_pow_two_mul_sub_dual (μ : Measure E) [IsGaussian μ]
     (L : StrongDual ℝ E) (n : ℕ) :
     (∫ x, L (x - μ[id]) ^ (2 * n) ∂μ) =
@@ -144,7 +149,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- Every shifted coordinate monomial is integrable under every multivariate Gaussian.
-Taking `c = 0` gives raw monomials and taking `c = m` gives centered monomials.
+Taking $`c = 0` gives raw monomials and taking $`c = m` gives centered monomials.
 No validity assumption on the covariance parameter is needed. -/
 theorem integrable_prod_pow_sub_multivariateGaussian (m c : EuclideanSpace ℝ ι)
     (S : Matrix ι ι ℝ) (n : ι → ℕ) :
@@ -184,7 +189,7 @@ section StdGaussianInner
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- A standard Gaussian linear observable belongs to every finite `Lᵖ` space. -/
+/-- A standard Gaussian linear observable belongs to every finite $`L^p` space. -/
 theorem memLp_inner_stdGaussian (x : E) (p : ℝ≥0∞) (hp : p ≠ ∞) :
     MemLp (fun y ↦ ⟪x, y⟫_ℝ) p (stdGaussian E) :=
   IsGaussian.memLp_dual (stdGaussian E) (innerSL ℝ x) p hp
@@ -252,8 +257,8 @@ namespace ProbabilityTheory.HasGaussianLaw
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X Y : Ω → ℝ}
 
 /-- The centred fourth mixed moment of a jointly Gaussian pair of real random variables:
-`E[(X - E X)² (Y - E Y)²] = Var X Var Y + 2 cov(X, Y)²`. Joint Gaussianity is required, and the
-law may be degenerate. -/
+$`\operatorname{E}[(X - \operatorname{E} X)^2 (Y - \operatorname{E} Y)^2] = \operatorname{Var} X \operatorname{Var} Y + 2 \operatorname{cov}(X, Y)^2`.
+Joint Gaussianity is required, and the law may be degenerate. -/
 theorem integral_sub_sq_mul_sub_sq (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P) :
     ∫ ω, (X ω - P[X]) ^ 2 * (Y ω - P[Y]) ^ 2 ∂P =
       Var[X; P] * Var[Y; P] + 2 * cov[X, Y; P] ^ 2 := by
@@ -290,7 +295,9 @@ theorem memLp_sub_integral_sq {X : Ω → ℝ} (hX : HasGaussianLaw X P) :
   simpa only [← sub_eq_add_neg] using (hX.add_const (-P[X])).memLp_sq
 
 /-- The covariance of the centred squares of a jointly Gaussian pair of real random variables is
-twice the squared covariance: `cov((X - E X)², (Y - E Y)²) = 2 cov(X, Y)²`. -/
+twice the squared covariance:
+$`\operatorname{cov}((X - \operatorname{E} X)^2, (Y - \operatorname{E} Y)^2) = 2 \operatorname{cov}(X, Y)^2`.
+-/
 theorem covariance_sub_sq_sub_sq (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P) :
     cov[fun ω ↦ (X ω - P[X]) ^ 2, fun ω ↦ (Y ω - P[Y]) ^ 2; P] = 2 * cov[X, Y; P] ^ 2 := by
   have := hXY.isProbabilityMeasure
@@ -305,8 +312,10 @@ namespace ProbabilityTheory.IsGaussianProcess
 
 variable {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : ι → Ω → ℝ}
 
-/-- For a real Gaussian process, the variance of a finite sum of centred squares is twice the sum
-of the squared covariances: `Var(∑_{i ∈ s} (X i - E X i)²) = 2 ∑_{i, j ∈ s} cov(X i, X j)²`. -/
+/-- For a real Gaussian process, the variance of a finite sum of centred squares is twice the sum of
+the squared covariances:
+$`\operatorname{Var}\left(\sum_{i \in s} (X(i) - \operatorname{E} X(i))^2\right) = 2 \sum_{i, j \in s} \operatorname{cov}(X(i), X(j))^2`.
+-/
 theorem variance_sum_sub_sq (hX : IsGaussianProcess X P) (s : Finset ι) :
     Var[fun ω ↦ ∑ i ∈ s, (X i ω - P[X i]) ^ 2; P] =
       2 * ∑ i ∈ s, ∑ j ∈ s, cov[X i, X j; P] ^ 2 := by

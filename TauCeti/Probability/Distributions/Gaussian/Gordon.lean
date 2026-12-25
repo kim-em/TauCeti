@@ -17,64 +17,71 @@ import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition.Product
 import TauCeti.Probability.Distributions.Gaussian.Interpolation
 import TauCeti.Probability.StochasticOrder.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gordon's inequality
 
-Let `S` and `T` be positive semidefinite matrices indexed by pairs `(u, t) ∈ κ × ι`, thought of
-as the covariances of two centred Gaussian families arranged in rows `u`. Suppose that they have
-equal diagonals, that within each row the increments of `N(0, S)` are dominated by those of
-`N(0, T)`,
-`S (u, t) (u, t) + S (u, s) (u, s) - 2 S (u, t) (u, s) ≤` the same expression for `T`,
-and that across distinct rows the increments of `N(0, T)` are dominated by those of `N(0, S)`.
-Then for every real `τ`, the `N(0, S)`-probability that every row has a coordinate at least `τ`,
-that is `minᵤ maxₜ x (u, t) ≥ τ`, is at most the same `N(0, T)`-probability.
+Let $`S` and $`T` be positive semidefinite matrices indexed by pairs
+$`(u, t) \in \kappa \times \iota`, thought of as the covariances of two centred Gaussian families
+arranged in rows $`u`. Suppose that they have equal diagonals, that within each row the increments
+of $`N(0, S)` are dominated by those of $`N(0, T)`,
+$`S (u, t) (u, t) + S (u, s) (u, s) - 2 S (u, t) (u, s) \le` the same expression for $`T`, and that
+across distinct rows the increments of $`N(0, T)` are dominated by those of $`N(0, S)`. Then for
+every real $`\tau`, the $`N(0, S)`-probability that every row has a coordinate at least $`\tau`,
+that is $`\min_u \max_t x (u, t) \ge \tau`, is at most the same $`N(0, T)`-probability.
 
-For a single row this is Slepian's lemma, `TauCeti.Probability.slepian`.
+For a single row this is Slepian's lemma,
+{name (scope := "TauCeti.Probability.Distributions.Gaussian.Slepian")}`TauCeti.Probability.slepian`.
 
 ## Main statements
 
-* `TauCeti.Probability.sum_sum_mul_iteratedFDeriv_two_prod_one_sub_prod_smoothTransition_nonneg`:
-  for the smooth cutoff `x ↦ ∏ u, (1 - ∏ t, ψ (c (τ - x (u, t))))`, the sum
-  `∑ p, ∑ q, (T p q - S p q) ∂_p∂_q f` of the Gaussian interpolation formula is nonnegative under
-  the hypotheses of Gordon's inequality.
-* `TauCeti.Probability.gordon`: Gordon's inequality for tails.
-* `TauCeti.Probability.gordon_integral`: Gordon's inequality for expectations,
-  `∫ minᵤ maxₜ x (u, t) dN(0, S) ≤ ∫ minᵤ maxₜ x (u, t) dN(0, T)`.
+* {forward}`TauCeti.Probability.sum_sum_mul_iteratedFDeriv_two_prod_one_sub_prod_smoothTransition_nonneg`:
+  for the smooth cutoff $`x \mapsto \prod_u \left(1 - \prod_t \psi(c(\tau - x(u, t)))\right)`, the
+  sum $`\sum_p \sum_q (T_{pq} - S_{pq}) \, \partial_p \partial_q f` of the Gaussian interpolation
+  formula is nonnegative under the hypotheses of Gordon's inequality.
+* {forward}`TauCeti.Probability.gordon`: Gordon's inequality for tails.
+* {forward}`TauCeti.Probability.gordon_integral`: Gordon's inequality for expectations,
+  $`\int \min_u \max_t x(u, t) \, dN(0, S) \le \int \min_u \max_t x(u, t) \, dN(0, T)`.
 
 ## Implementation notes
 
-Write `ψ = Real.smoothTransition` and `h s = ψ (c (τ - s))` with `c > 0`, a smooth nonincreasing
-cutoff. The cutoff `f x = ∏ u, (1 - ∏ t, h (x (u, t)))` is a separated product over the rows
-`u`, each factor depending on the row `x (u, ·)` only, so its second partial derivatives are given
-by `TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_single_eq_mul_prod_erase` and
-`TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_self_eq_mul_prod_erase`. For distinct
-coordinates `(u, t) ≠ (u, s)` within a row, `∂∂ f ≤ 0`, since the mixed partial derivatives of
-`∏ t, h (x (u, t))` are nonnegative
-(`TauCeti.fderiv_fderiv_prod_smoothTransition_apply_single_single_nonneg`); the diagonal terms
-`p = q` carry the factor `T p p - S p p = 0` and cancel under equal variances. Across distinct
-rows, `∂∂ f ≥ 0`, as a product of two first partial derivatives of the sign of `c`
-(`TauCeti.fderiv_prod_smoothTransition_apply_single`). Under equal variances the hypotheses say
-`S - T ≥ 0` between distinct coordinates of a row and `S - T ≤ 0` across rows, so the
-comparison principle `TauCeti.Probability.integral_le_integral_multivariateGaussian_of_sum_nonneg`
-applied with the roles of `S` and `T` exchanged gives `∫ f dN(0, S) ≤ ∫ f dN(0, T)`. For
-`c = n + 1 → ∞`, `f` tends pointwise to the indicator of `{x | ∀ u, ∃ t, τ ≤ x (u, t)}`, with
-`|f| ≤ 1`, and dominated convergence concludes
-(`MeasureTheory.Measure.tendsto_integral_prod_one_sub_prod_smoothTransition`); the second
-derivative of `f` is bounded by
-`TauCeti.exists_forall_norm_iteratedFDeriv_prod_one_sub_prod_smoothTransition_le`.
+Write {forward_lean}`ψ = Real.smoothTransition` and $`h s = \psi (c (\tau - s))` with $`c > 0`, a
+smooth nonincreasing cutoff. The cutoff $`f(x) = \prod_u \left(1 - \prod_t h(x(u, t))\right)` is a
+separated product over the rows $`u`, each factor depending on the row $`x (u, \cdot)` only, so its
+second partial derivatives are given by
+{name}`TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_single_eq_mul_prod_erase` and
+{name}`TauCeti.fderiv_fderiv_prod_comp_eval_apply_single_self_eq_mul_prod_erase`. For distinct
+coordinates $`(u, t) \ne (u, s)` within a row, $`\partial\partial f \le 0`, since the mixed partial
+derivatives of $`\prod_t h(x(u, t))` are nonnegative
+({name}`TauCeti.fderiv_fderiv_prod_smoothTransition_apply_single_single_nonneg`); the diagonal terms
+$`p = q` carry the factor $`T_{pp} - S_{pp} = 0` and cancel under equal variances. Across distinct
+rows, $`\partial\partial f \ge 0`, as a product of two first partial derivatives of the sign of $`c`
+({name}`TauCeti.fderiv_prod_smoothTransition_apply_single`). Under equal variances the hypotheses
+say $`S - T \ge 0` between distinct coordinates of a row and $`S - T \le 0` across rows, so the
+comparison principle
+{name}`TauCeti.Probability.integral_le_integral_multivariateGaussian_of_sum_nonneg` applied with the
+roles of $`S` and $`T` exchanged gives $`\int f \, dN(0, S) \le \int f \, dN(0, T)`. For
+$`c = n + 1 \to \infty`, $`f` tends pointwise to the indicator of
+$`\{x \mid \forall u, \exists t, \tau \le x(u, t)\}`, with $`|f| \le 1`, and dominated convergence
+concludes ({name}`MeasureTheory.Measure.tendsto_integral_prod_one_sub_prod_smoothTransition`); the
+second derivative of $`f` is bounded by
+{name}`TauCeti.exists_forall_norm_iteratedFDeriv_prod_one_sub_prod_smoothTransition_le`.
 
-For the expectations, the tail inequality for all real `τ` says that `Z = minᵤ maxₜ x (u, t)` is
-stochastically larger under `N(0, T)` than under `N(0, S)`, which orders its expectations
-(`MeasureTheory.Integrable.integral_le_integral_of_forall_measureReal_le`); `Z` is integrable, as
-`|Z x| ≤ ‖x‖`.
+For the expectations, the tail inequality for all real $`\tau` says that
+$`Z = \min_u \max_t x (u, t)` is stochastically larger under $`N(0, T)` than under $`N(0, S)`, which
+orders its expectations
+({name}`MeasureTheory.Integrable.integral_le_integral_of_forall_measureReal_le`); $`Z` is
+integrable, as $`|Z x| \le \|x\|`.
 
 ## References
 
 * Roman Vershynin, *High-Dimensional Probability: An Introduction with Applications in Data
   Science*, Cambridge University Press, 2018, Exercise 7.2.14 (pp. 167–168), stated there for
-  `τ ≥ 0`; the proof does not use the sign of `τ`.
-* Yehoram Gordon, *Some inequalities for Gaussian processes and applications*, Israel Journal of
+  $`\tau \ge 0`; the proof does not use the sign of $`\tau`.
+* Yehoram Gordon, _Some inequalities for Gaussian processes and applications_, Israel Journal of
   Mathematics 50 (1985), 265–289.
 -/
 
@@ -86,11 +93,12 @@ namespace TauCeti.Probability
 
 variable {κ ι : Type*} [Fintype κ] [Fintype ι]
 
-/-- **The Gordon sign condition for a product of smooth cutoffs.** If `S` and `T` have equal
-diagonals, the increments of `S` within each row are dominated by those of `T`, and the
-increments of `T` across distinct rows are dominated by those of `S`, then for every real `c` the
-cutoff `f x = ∏ u, (1 - ∏ t, ψ (c (τ - x (u, t))))` satisfies
-`∑ p, ∑ q, (T p q - S p q) ∂_p∂_q f(x) ≥ 0` at every `x`. -/
+/-- *The Gordon sign condition for a product of smooth cutoffs.* If {lean}`S` and {lean}`T` have
+equal diagonals, the increments of {lean}`S` within each row are dominated by those of {lean}`T`,
+and the increments of {lean}`T` across distinct rows are dominated by those of {lean}`S`, then for
+every real {lean}`c` the cutoff $`f(x) = \prod_u \left(1 - \prod_t \psi(c(\tau - x(u, t)))\right)`
+satisfies $`\sum_p \sum_q (T_{pq} - S_{pq}) \, \partial_p \partial_q f(x) \ge 0` at every {lean}`x`.
+-/
 theorem sum_sum_mul_iteratedFDeriv_two_prod_one_sub_prod_smoothTransition_nonneg
     [DecidableEq κ] [DecidableEq ι] {S T : Matrix (κ × ι) (κ × ι) ℝ}
     (hdiag : ∀ p, S p p = T p p)
@@ -153,12 +161,12 @@ theorem sum_sum_mul_iteratedFDeriv_two_prod_one_sub_prod_smoothTransition_nonneg
       (mul_nonneg ?_ (Finset.prod_nonneg fun _ _ ↦ hΦ₀ _))
     nlinarith [mul_nonneg (mul_nonneg (hD₀ (e x u) t) (hD₀ (e x v) s)) (sq_nonneg c)]
 
-/-- **Gordon's inequality.** Let two centred Gaussian families indexed by `κ × ι`, arranged in
-rows `u ∈ κ`, have equal variances; suppose that within each row the increments of the first are
-dominated by those of the second, and across distinct rows the increments of the second are
-dominated by those of the first. Then for every real `τ` the probability that every row of the
-first family has a coordinate at least `τ` is at most the same probability for the second
-(Vershynin, *High-Dimensional Probability*, Exercise 7.2.14; Gordon 1985). -/
+/-- *Gordon's inequality.* Let two centred Gaussian families indexed by $`\kappa \times \iota`,
+arranged in rows $`u \in \kappa`, have equal variances; suppose that within each row the increments
+of the first are dominated by those of the second, and across distinct rows the increments of the
+second are dominated by those of the first. Then for every real {lean}`τ` the probability that every
+row of the first family has a coordinate at least {lean}`τ` is at most the same probability for the
+second (Vershynin, _High-Dimensional Probability_, Exercise 7.2.14; Gordon 1985). -/
 theorem gordon [DecidableEq κ] [DecidableEq ι] {S T : Matrix (κ × ι) (κ × ι) ℝ}
     (hS : S.PosSemidef) (hT : T.PosSemidef) (hdiag : ∀ p, S p p = T p p)
     (hrow : ∀ u t s, S (u, t) (u, t) + S (u, s) (u, s) - 2 * S (u, t) (u, s) ≤
@@ -182,10 +190,10 @@ theorem gordon [DecidableEq κ] [DecidableEq ι] {S T : Matrix (κ × ι) (κ ×
     (sum_sum_mul_iteratedFDeriv_two_prod_one_sub_prod_smoothTransition_nonneg hdiag hrow hcross
       _ τ)
 
-/-- **Gordon's inequality for expectations.** Under the hypotheses of Gordon's inequality
-`TauCeti.Probability.gordon`, with both index types nonempty, the expected min–max
-`E minᵤ maxₜ X (u, t)` of the first family is at most that of the second (Vershynin,
-*High-Dimensional Probability*, Exercise 7.2.14, (7.12)). -/
+/-- *Gordon's inequality for expectations.* Under the hypotheses of Gordon's inequality
+{name}`TauCeti.Probability.gordon`, with both index types nonempty, the expected min–max
+$`E \min_u \max_t X (u, t)` of the first family is at most that of the second (Vershynin,
+_High-Dimensional Probability_, Exercise 7.2.14, (7.12)). -/
 theorem gordon_integral [DecidableEq κ] [DecidableEq ι] [Nonempty κ] [Nonempty ι]
     {S T : Matrix (κ × ι) (κ × ι) ℝ}
     (hS : S.PosSemidef) (hT : T.PosSemidef) (hdiag : ∀ p, S p p = T p p)

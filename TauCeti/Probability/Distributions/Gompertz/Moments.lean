@@ -7,18 +7,20 @@ module
 
 public import TauCeti.Probability.Distributions.Gompertz.Basic
 
+set_option doc.verso true
+
 /-!
 # Gompertz moments and exponential integrability
 
 Every real exponential moment of a valid Gompertz law is finite: its defining logarithmic
-transformation turns an exponential moment into a power of `1 + E / η`. All natural moments
+transformation turns an exponential moment into a power of $`1 + E / \eta`. All natural moments
 are therefore finite as well. Their values, the mean and variance, and the moment-generating
 function are expressed as convergent integrals against the rate-one exponential density.
 No additional special function is needed.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995).
 -/
 
@@ -62,7 +64,7 @@ theorem integrable_exp_mul_id_gompertzMeasure (hη : 0 < η) (hb : 0 < b) (t : �
   rw [exp_mul_gompertzTransform hη he]
   simpa only [rpow_natCast] using rpow_le_rpow_of_exponent_le hbase hn.le
 
-/-- The exact exponential-integrability domain of a valid Gompertz law is all of `ℝ`. -/
+/-- The exact exponential-integrability domain of a valid Gompertz law is all of $`\mathbb{R}`. -/
 @[simp]
 theorem integrableExpSet_id_gompertzMeasure (hη : 0 < η) (hb : 0 < b) :
     integrableExpSet id (gompertzMeasure η b) = univ := by

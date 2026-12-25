@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Exchangeability.ConditionallyIID.PathDisintegration
 import TauCeti.Probability.Independence.InfinitePi
 
+set_option doc.verso true
+
 /-!
 # Conditional independence of disjoint parts of an i.i.d. family
 
@@ -18,7 +20,7 @@ of an exchangeable array are separated.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 1.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 1.
 -/
 
 public section

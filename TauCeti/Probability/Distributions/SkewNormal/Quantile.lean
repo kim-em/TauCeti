@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Probability.Distributions.SkewNormal.Basic
 
+set_option doc.verso true
+
 /-!
 # Regularity and endpoint limits of skew-normal quantiles
 
-For positive scale, the skew-normal quantile is continuous and strictly increasing on `(0, 1)`.
+For positive scale, the skew-normal quantile is continuous and strictly increasing on $`(0, 1)`.
 Its limits at zero from above and at one from below are minus and plus infinity, respectively,
-expressed in `EReal`. These limits concern interior probability levels, not values of the
+expressed in {name}`EReal`. These limits concern interior probability levels, not values of the
 quantile's totalized definition at zero or one.
 
-Together with `quantile_skewNormalMeasure_eq_iff`, these results describe the dependence of the
-unique root of the Owen–T cdf equation on its probability level. They specialize the general
-quantile theory using the continuous, strictly increasing skew-normal cdf.
+Together with
+{name (full := TauCeti.Probability.quantile_skewNormalMeasure_eq_iff)}`quantile_skewNormalMeasure_eq_iff`,
+these results describe the dependence of the unique root of the Owen–T cdf equation on its
+probability level. They specialize the general quantile theory using the continuous, strictly
+increasing skew-normal cdf.
 
 ## References
 
-* A. Azzalini and A. Capitanio, *The Skew-Normal and Related Families*, Cambridge University
+* A. Azzalini and A. Capitanio, _The Skew-Normal and Related Families_, Cambridge University
   Press, 2014.
 -/
 

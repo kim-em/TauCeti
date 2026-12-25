@@ -8,20 +8,23 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Transforms
 public import TauCeti.Probability.Distributions.Gaussian.Quantile
 
+set_option doc.verso true
+
 /-!
 # Quantiles of proper complex Gaussian real projections
 
-The real observable `Re (qᴴ z)` has mean `Re (qᴴ m)` and variance `Re (qᴴ C q) / 2`.
-Its interior quantiles are the corresponding affine images of standard Gaussian quantiles.
-The one-sided endpoint limits distinguish zero directional variance, with constant
-quantiles, from positive directional variance, with infinite endpoints.
+The real observable $`\operatorname{Re}(q^{H} z)` has mean $`\operatorname{Re}(q^{H} m)` and
+variance $`\operatorname{Re}(q^{H} C q) / 2`. Its interior quantiles are the corresponding affine
+images of standard Gaussian quantiles. The one-sided endpoint limits distinguish zero directional
+variance, with constant quantiles, from positive directional variance, with infinite endpoints.
 
-These results use the scalar projection law from `ProperComplex.Transforms` and the
-real Gaussian quantile API, without requiring a nonsingular complex covariance.
+These results use the scalar projection law from
+{module}`TauCeti.Probability.Distributions.Gaussian.ProperComplex.Transforms` and the real Gaussian
+quantile API, without requiring a nonsingular complex covariance.
 
 ## References
 
-* D. Tse and P. Viswanath, *Fundamentals of Wireless Communication*, Cambridge University
+* D. Tse and P. Viswanath, _Fundamentals of Wireless Communication_, Cambridge University
   Press, 2005, appendix A.
 -/
 
@@ -47,8 +50,9 @@ theorem quantile_map_re_dotProduct_properComplexGaussianMeasure (m q : ι → �
     quantile_gaussianReal_eq_add_mul _ _ hu]
   simp only [← RCLike.re_to_complex, hC.coe_toNNReal_re_dotProduct_div_two q]
 
-/-- As the level tends to zero from above, the quantile function of a real projection
-tends to `Re (qᴴ m)` when `Re (qᴴ C q) = 0`, and to minus infinity otherwise. -/
+/-- As the level tends to zero from above, the quantile function of a real projection tends to
+$`\operatorname{Re}(q^{H} m)` when $`\operatorname{Re}(q^{H} C q) = 0`, and to minus infinity
+otherwise. -/
 theorem tendsto_quantile_map_re_dotProduct_properComplexGaussianMeasure_nhdsGT_zero
     (m q : ι → ℂ) {C : Matrix ι ι ℂ} (hC : C.PosSemidef) :
     Tendsto (fun u ↦
@@ -60,8 +64,9 @@ theorem tendsto_quantile_map_re_dotProduct_properComplexGaussianMeasure_nhdsGT_z
     tendsto_quantile_gaussianReal_nhdsGT_zero
       (star q ⬝ᵥ m).re ((star q ⬝ᵥ C *ᵥ q).re / 2).toNNReal
 
-/-- As the level tends to one from below, the quantile function of a real projection
-tends to `Re (qᴴ m)` when `Re (qᴴ C q) = 0`, and to plus infinity otherwise. -/
+/-- As the level tends to one from below, the quantile function of a real projection tends to
+$`\operatorname{Re}(q^{H} m)` when $`\operatorname{Re}(q^{H} C q) = 0`, and to plus infinity
+otherwise. -/
 theorem tendsto_quantile_map_re_dotProduct_properComplexGaussianMeasure_nhdsLT_one
     (m q : ι → ℂ) {C : Matrix ι ι ℂ} (hC : C.PosSemidef) :
     Tendsto (fun u ↦

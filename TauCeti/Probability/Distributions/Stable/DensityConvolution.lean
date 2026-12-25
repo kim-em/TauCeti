@@ -9,13 +9,16 @@ public import TauCeti.Analysis.Convolution.Density
 public import TauCeti.MeasureTheory.Measure.WithDensity
 public import TauCeti.Probability.Distributions.Stable.Operations
 public import TauCeti.Probability.Distributions.Stable.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution factorization of scalar stable densities
 
 The measure-level convolution formula for scalar stable laws lifts to a pointwise convolution
 formula for their continuous real densities. The two input laws have a common stability index
-and positive scales, and their output parameters satisfy the scale, skewness, and `S₁`-location
+and positive scales, and their output parameters satisfy the scale, skewness, and $`S_1`-location
 equations from the measure-level convolution theorem.
 
 This is the density-level factorization used to transfer exact support information to strict
@@ -23,15 +26,16 @@ positivity of stable densities.
 
 ## Main results
 
-* `TauCeti.Probability.convolutionExists_stablePDFReal` and
-  `TauCeti.Probability.continuous_convolution_stablePDFReal`: the convolution of an integrable
-  function with a stable density exists and is continuous.
-* `TauCeti.Probability.stablePDFReal_convolution_stablePDFReal_of_eq` is the pointwise density
-  counterpart of `stableMeasure_conv_stableMeasure_of_eq`.
+* {forward}`TauCeti.Probability.convolutionExists_stablePDFReal` and
+  {forward}`TauCeti.Probability.continuous_convolution_stablePDFReal`: the convolution of an
+  integrable function with a stable density exists and is continuous.
+* {forward}`TauCeti.Probability.stablePDFReal_convolution_stablePDFReal_of_eq` is the pointwise
+  density counterpart of
+  {name (full := TauCeti.Probability.stableMeasure_conv_stableMeasure_of_eq)}`stableMeasure_conv_stableMeasure_of_eq`.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer, 2020,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer, 2020,
   chapter 1.
 -/
 
@@ -60,8 +64,8 @@ lemma continuous_convolution_stablePDFReal {f : ℝ → ℝ} (hf : Integrable f)
 
 /-- The pointwise convolution factorization of two stable densities of a common shape.
 
-The hypotheses are the same scale, skewness, and `S₁`-location equations as in
-`stableMeasure_conv_stableMeasure_of_eq`.  Positive input scales ensure that all three chosen
+The hypotheses are the same scale, skewness, and $`S_1`-location equations as in
+{name}`stableMeasure_conv_stableMeasure_of_eq`.  Positive input scales ensure that all three chosen
 densities represent their laws. -/
 theorem stablePDFReal_convolution_stablePDFReal_of_eq (hα : α ∈ Ioc 0 2) {β₁ β₂ : ℝ}
     (hβ₁ : |β₁| ≤ 1) (hβ₂ : |β₂| ≤ 1) (hβ : |β| ≤ 1) {s₁ s₂ s : ℝ≥0}

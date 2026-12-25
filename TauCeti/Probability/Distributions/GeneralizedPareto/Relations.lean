@@ -10,12 +10,14 @@ public import TauCeti.Probability.Distributions.Pareto.Basic
 public import TauCeti.Probability.Distributions.Uniform.Basic
 import TauCeti.Probability.Distributions.Affine
 
+set_option doc.verso true
+
 /-!
 # Special cases of the generalized Pareto distribution
 
-The generalized Pareto family contains the uniform law at shape `-1`. At positive shape, adding
-the lower endpoint `s / ξ` turns the law into a Pareto law with threshold `s / ξ` and shape
-`1 / ξ`. Equivalently, subtracting the threshold from a Pareto variable gives a generalized
+The generalized Pareto family contains the uniform law at shape $`-1`. At positive shape, adding
+the lower endpoint $`s / \xi` turns the law into a Pareto law with threshold $`s / \xi` and shape
+$`1 / \xi`. Equivalently, subtracting the threshold from a Pareto variable gives a generalized
 Pareto variable.
 
 These measure identities are accompanied by random-variable forms so that the specializations can
@@ -23,7 +25,7 @@ be used without manually rewriting pushforwards.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 4.
 -/
 
@@ -35,7 +37,7 @@ open MeasureTheory ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- A generalized Pareto law of shape `-1` is uniform on the interval from zero to its scale.
+/-- A generalized Pareto law of shape $`-1` is uniform on the interval from zero to its scale.
 For a nonpositive scale, both sides are the zero measure. -/
 @[simp]
 theorem generalizedParetoMeasure_neg_one (s : ℝ) :
@@ -68,14 +70,14 @@ theorem generalizedParetoMeasure_neg_one (s : ℝ) :
     norm_num [hx, hxs, hsupport]
     field_simp
 
-/-- A random variable with generalized Pareto shape `-1` is uniform from zero to its scale. -/
+/-- A random variable with generalized Pareto shape $`-1` is uniform from zero to its scale. -/
 theorem HasLaw.generalizedPareto_neg_one {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {s : ℝ} (hX : HasLaw X (generalizedParetoMeasure s (-1)) P) :
     HasLaw X (uniformMeasure 0 s) P := by
   rwa [generalizedParetoMeasure_neg_one] at hX
 
-/-- Translating a positive-shape generalized Pareto law by `s / ξ` gives a Pareto law with
-threshold `s / ξ` and shape `1 / ξ`. -/
+/-- Translating a positive-shape generalized Pareto law by $`s / \xi` gives a Pareto law with
+threshold $`s / \xi` and shape $`1 / \xi`. -/
 theorem map_add_generalizedParetoMeasure_eq_paretoMeasure {s ξ : ℝ} (hs : 0 < s)
     (hξ : 0 < ξ) :
     (generalizedParetoMeasure s ξ).map (fun x => s / ξ + x) =

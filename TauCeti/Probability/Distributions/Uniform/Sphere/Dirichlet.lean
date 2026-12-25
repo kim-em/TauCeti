@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 public import TauCeti.Probability.Distributions.Dirichlet.Marginal
 import TauCeti.Probability.Distributions.Dirichlet.Factorization
 
+set_option doc.verso true
+
 /-!
 # Squared coordinates of a uniform sphere point
 
@@ -16,20 +18,23 @@ The squared coordinates of a uniform point on a real Euclidean unit sphere have 
 law with every concentration parameter equal to one half. Consequently, the sum of squares
 over any nonempty proper block of coordinates has a Beta law, with parameters half the sizes
 of the block and its complement. In particular, an individual squared coordinate has shapes
-`1 / 2` and `(d - 1) / 2` in dimension `d ≥ 2`.
+$`1 / 2` and $`(d - 1) / 2` in dimension $`d \ge 2`.
 
 These measure identities describe the magnitudes of sphere coordinates and supply their
 integrability and moments through the Dirichlet and Beta APIs. They do not identify the signs
 of the coordinates. The joint identity also includes dimension one, where the squared vector
 is constantly one, and dimension zero, where both measures vanish.
 
-The construction combines `stdGaussian_map_sphereDirection` with
-`gaussianReal_map_sq` and `map_dirichletNormalize_pi_gammaMeasure`: independent Gaussian squares
-are Gamma variables with a common rate, and their normalization gives the squared direction.
+The construction combines
+{name (full := TauCeti.Probability.stdGaussian_map_sphereDirection)}`stdGaussian_map_sphereDirection`
+with {name (full := TauCeti.Probability.gaussianReal_map_sq)}`gaussianReal_map_sq` and
+{name (full := TauCeti.Probability.map_dirichletNormalize_pi_gammaMeasure)}`map_dirichletNormalize_pi_gammaMeasure`:
+independent Gaussian squares are Gamma variables with a common rate, and their normalization gives
+the squared direction.
 
 ## References
 
-* K.-T. Fang, S. Kotz, K. W. Ng, *Symmetric Multivariate and Related Distributions*, Chapman and
+* K.-T. Fang, S. Kotz, K. W. Ng, _Symmetric Multivariate and Related Distributions_, Chapman and
   Hall, 1990, Chapter 2.
 -/
 
@@ -98,7 +103,7 @@ theorem map_sum_sq_uniformSphereMeasure [DecidableEq ι] {s : Finset ι}
   simpa [Function.comp_def, div_eq_mul_inv] using h
 
 /-- In dimension at least two, a squared coordinate of a uniform sphere point has the
-Beta law with shapes `1 / 2` and `(d - 1) / 2`. -/
+Beta law with shapes $`1 / 2` and $`(d - 1) / 2`. -/
 @[simp]
 theorem map_sq_eval_uniformSphereMeasure [Nontrivial ι] (i : ι) :
     (uniformSphereMeasure (EuclideanSpace ℝ ι)).map (fun u ↦ (u.val i) ^ 2) =
@@ -138,7 +143,7 @@ theorem HasLaw.sum_sq_uniformSphereMeasure [DecidableEq ι]
   (HasLaw.mk (by fun_prop) (map_sum_sq_uniformSphereMeasure hs hsc)).fun_comp hU
 
 /-- A squared coordinate of a uniform sphere random vector in dimension at least two is
-Beta distributed with shapes `1 / 2` and `(d - 1) / 2`. -/
+Beta distributed with shapes $`1 / 2` and $`(d - 1) / 2`. -/
 theorem HasLaw.sq_eval_uniformSphereMeasure [Nontrivial ι]
     (hU : HasLaw U (uniformSphereMeasure (EuclideanSpace ℝ ι)) P) (i : ι) :
     HasLaw (fun ω ↦ ((U ω).val i) ^ 2)

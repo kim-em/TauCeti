@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.Stable.LevyMeasure
 
+set_option doc.verso true
+
 /-!
 # Tail constants of stable Lévy measures
 
@@ -14,18 +16,18 @@ The Lévy intensity used to construct a non-Gaussian scalar stable law has exact
 tails. This file records the corresponding real-valued identities and their asymptotic form.
 They isolate the constants that enter the one-big-jump analysis of stable-law tails.
 
-For shape `α` and skewness `β`, multiplication of the right and left tail masses by `x ^ α`
-gives respectively
+For shape $`\alpha` and skewness $`\beta`, multiplication of the right and left tail masses by
+$`x^{\alpha}` gives respectively
 
-`Gamma α * sin (π * α / 2) / π * (1 + β)`
+$`\frac{\Gamma(\alpha) \sin(\pi \alpha / 2)}{\pi} (1 + \beta)`
 
 and
 
-`Gamma α * sin (π * α / 2) / π * (1 - β)`.
+$`\frac{\Gamma(\alpha) \sin(\pi \alpha / 2)}{\pi} (1 - \beta)`.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, Chapter 1.
 -/
 
@@ -40,7 +42,7 @@ namespace TauCeti.Probability
 
 variable {α β : ℝ}
 
-/-- The universal power-law tail constant for a scalar stable law of shape `α`. -/
+/-- The universal power-law tail constant for a scalar stable law of shape {lean}`α`. -/
 def stableTailConstant (α : ℝ) : ℝ :=
   Gamma α * sin (π * α / 2) / π
 

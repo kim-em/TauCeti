@@ -9,17 +9,19 @@ public import TauCeti.Probability.Distributions.DiscreteLaplace.Cdf
 public import TauCeti.Probability.Quantile.Discrete
 import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Quantiles of discrete Laplace laws
 
 The real-cast lower quantile is the least integer crossing of the explicit geometric
 cumulative masses. Equality at a jump selects the smaller integer, as required for a lower
-quantile. At `q = 0` every interior quantile is the center. For positive `q`, the one-sided
+quantile. At $`q = 0` every interior quantile is the center. For positive $`q`, the one-sided
 limits at levels zero and one are minus and plus infinity, respectively.
 
 ## References
 
-* S. Inusah and T. J. Kozubowski, *A discrete analogue of the Laplace distribution*, Journal of
+* S. Inusah and T. J. Kozubowski, _A discrete analogue of the Laplace distribution_, Journal of
   Statistical Planning and Inference 136 (2006), 1090–1102.
 -/
 
@@ -48,8 +50,8 @@ theorem quantile_map_intCast_discreteLaplaceMeasure_zero (m : ℤ) {u : ℝ}
     ((discreteLaplaceMeasure m 0).map (Int.cast : ℤ → ℝ)).quantile u = m := by
   simp [Measure.quantile_dirac _ hu.1 hu.2.le]
 
-/-- The lower support endpoint is minus infinity for positive `q`, and the center for `q = 0`.
-The limit concerns interior levels, independently of the totalized quantile at zero. -/
+/-- The lower support endpoint is minus infinity for positive {lean}`q`, and the center for
+$`q = 0`. The limit concerns interior levels, independently of the totalized quantile at zero. -/
 theorem tendsto_quantile_map_intCast_discreteLaplaceMeasure_nhdsGT_zero (m : ℤ) {q : ℝ}
     (hq0 : 0 ≤ q) (hq1 : q < 1) :
     Tendsto (fun u ↦
@@ -73,7 +75,7 @@ theorem tendsto_quantile_map_intCast_discreteLaplaceMeasure_nhdsGT_zero (m : ℤ
         (div_lt_one (by positivity)).2 (by linarith)
       linarith
 
-/-- The upper support endpoint is plus infinity for positive `q`, and the center for `q = 0`.
+/-- The upper support endpoint is plus infinity for positive {lean}`q`, and the center for $`q = 0`.
 The limit is from below level one and includes the degenerate law. -/
 theorem tendsto_quantile_map_intCast_discreteLaplaceMeasure_nhdsLT_one (m : ℤ) {q : ℝ}
     (hq0 : 0 ≤ q) (hq1 : q < 1) :

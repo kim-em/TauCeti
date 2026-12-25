@@ -8,32 +8,40 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Conditional.Precision
 import TauCeti.Analysis.Matrix.PosDef.Correlation
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial correlations of a Gaussian vector
 
-Let `x` have the Gaussian law `N(μ, Q⁻¹)` on `ι → ℝ`, with positive definite precision `Q`, and
-let `i ≠ j`. Given the other coordinates `x_{-ij}`, the residuals
-`r_k = x_k - E(x_k ∣ x_{-ij})`, `k ∈ {i, j}`, have conditional covariance matrix the inverse of
-the `2 × 2` principal block `[[Q_{ii}, Q_{ij}], [Q_{ji}, Q_{jj}]]` of `Q`. Hence the conditional
-correlation of `x_i` and `x_j` given `x_{-ij}` is almost surely `-Q_{ij} / √(Q_{ii} Q_{jj})`.
+Let $`x` have the Gaussian law $`N(\mu, Q^{-1})` on $`\iota \to \mathbb{R}`, with positive definite
+precision $`Q`, and let $`i \ne j`. Given the other coordinates $`x_{-ij}`, the residuals
+$`r_k = x_k - E(x_k \mid x_{-ij})`, $`k \in \{i, j\}`, have conditional covariance matrix the
+inverse of the $`2 \times 2` principal block $`[[Q_{ii}, Q_{ij}], [Q_{ji}, Q_{jj}]]` of $`Q`. Hence
+the conditional correlation of $`x_i` and $`x_j` given $`x_{-ij}` is almost surely
+$`-Q_{ij} / \sqrt{Q_{ii} Q_{jj}}`.
 
-The matrix step is `Matrix.PosDef.inv_apply_div_sqrt_eq_neg_apply_div_sqrt` in
-`TauCeti.Analysis.Matrix.PosDef.Correlation`: on an index type covered by two distinct indices,
-the correlation formed from `Q⁻¹` is the negative of the correlation formed from `Q`.
+The matrix step is {name}`Matrix.PosDef.inv_apply_div_sqrt_eq_neg_apply_div_sqrt` in
+{module}`TauCeti.Analysis.Matrix.PosDef.Correlation`: on an index type covered by two distinct
+indices, the correlation formed from $`Q^{-1}` is the negative of the correlation formed from $`Q`.
 
 ## Main results
 
-* `TauCeti.Probability.condCorr_gaussianLaw_coord`: the partial correlation
-  `Corr(x_i, x_j ∣ x_{-ij}) = -Q_{ij} / √(Q_{ii} Q_{jj})` (Rue–Held, Theorem 2.3, (2.7)).
+* {forward}`TauCeti.Probability.condCorr_gaussianLaw_coord`: the partial correlation
+  $`\operatorname{Corr}(x_i, x_j \mid x_{-ij}) = -Q_{ij} / \sqrt{Q_{ii} Q_{jj}}` (Rue–Held, Theorem
+  2.3, (2.7)).
 
-The route follows `condCorr_gaussianLaw_coord` in `MSSS/Lattice/GaussianMarkov.lean` of
-B. Braams, `lean-MSSS` <https://github.com/bjbraams/lean-MSSS>, with blocks indexed by finite
-sets and the inverse of the pair block computed without a reindexing by `Fin 2`.
+The route follows
+{forward (full := TauCeti.Probability.condCorr_gaussianLaw_coord)}`condCorr_gaussianLaw_coord` in
+[MSSS/Lattice/GaussianMarkov.lean](https://github.com/bjbraams/lean-MSSS/blob/HEAD/MSSS/Lattice/GaussianMarkov.lean)
+of B. Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+{url}`https://github.com/bjbraams/lean-MSSS`, with blocks indexed by finite sets and the inverse of
+the pair block computed without a reindexing by {lean}`Fin 2`.
 
 ## References
 
-* H. Rue and L. Held, *Gaussian Markov Random Fields: Theory and Applications*, Chapman &
+* H. Rue and L. Held, _Gaussian Markov Random Fields: Theory and Applications_, Chapman &
   Hall/CRC, 2005, Theorem 2.3, (2.7), p. 22, with proof on p. 24.
 -/
 
@@ -47,11 +55,11 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Partial correlations of a Gaussian vector** (Rue–Held, Theorem 2.3, (2.7)): for
-`x ~ N(μ, Q⁻¹)` with `Q` positive definite and `i ≠ j`, form the residuals
-`r_k = x_k - E(x_k ∣ x_{-ij})` given the other coordinates. The conditional correlation
-`E(r_i r_j ∣ x_{-ij}) / √(E(r_i² ∣ x_{-ij}) E(r_j² ∣ x_{-ij}))` is almost surely
-`-Q_{ij} / √(Q_{ii} Q_{jj})`. -/
+/-- *Partial correlations of a Gaussian vector* (Rue–Held, Theorem 2.3, (2.7)): for
+$`x \sim N(\mu, Q^{-1})` with {lean}`Q` positive definite and $`i \ne j`, form the residuals
+$`r_k = x_k - E(x_k \mid x_{-ij})` given the other coordinates. The conditional correlation
+$`E(r_i r_j \mid x_{-ij}) / \sqrt{E(r_i^2 \mid x_{-ij}) E(r_j^2 \mid x_{-ij})}` is almost surely
+$`-Q_{ij} / \sqrt{Q_{ii} Q_{jj}}`. -/
 theorem condCorr_gaussianLaw_coord (μ : ι → ℝ) {Q : Matrix ι ι ℝ} (hQ : Q.PosDef) {i j : ι}
     (hij : i ≠ j) :
     let P := gaussianLaw μ Q⁻¹

@@ -8,14 +8,17 @@ module
 public import TauCeti.Probability.Distributions.Dirichlet.Basic
 public import TauCeti.MeasureTheory.Constructions.BorelSpace.StdSimplex
 import TauCeti.Probability.Distributions.Gamma.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter measurability of the Dirichlet distribution
 
-The Dirichlet law depends measurably on its concentration vector.  Thus a measurable random
-concentration vector can be composed with `dirichletMeasure` to give a measure-valued kernel.
-The coordinate vector can also be read as a nonnegative simplex parameter almost surely,
-using a measurable extension of the inverse weight map for subsequent mixtures.
+The Dirichlet law depends measurably on its concentration vector. Thus a measurable random
+concentration vector can be composed with {name}`TauCeti.Probability.dirichletMeasure` to give a
+measure-valued kernel. The coordinate vector can also be read as a nonnegative simplex parameter
+almost surely, using a measurable extension of the inverse weight map for subsequent mixtures.
 
 The result covers the totalized family: the measure is zero when the coordinate type is empty or a
 concentration parameter is nonpositive, while on the valid region it is the normalized image of a
@@ -23,7 +26,7 @@ finite product of Gamma laws.
 
 ## Main result
 
-* `TauCeti.Probability.measurable_dirichletMeasure` gives joint measurability in every
+* {forward}`TauCeti.Probability.measurable_dirichletMeasure` gives joint measurability in every
   concentration coordinate.
 -/
 
@@ -39,7 +42,7 @@ namespace Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The Dirichlet family is measurable in its concentration vector.** -/
+/-- *The Dirichlet family is measurable in its concentration vector.* -/
 @[fun_prop]
 theorem measurable_dirichletMeasure :
     Measurable fun a : ι → ℝ ↦ dirichletMeasure a := by

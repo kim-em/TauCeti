@@ -23,6 +23,9 @@ import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.Probability.Independence.InfinitePi
 import TauCeti.Probability.Distributions.OrderStatistic.Joint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranks of an i.i.d. sample with null singletons
@@ -33,54 +36,57 @@ permutation lists the original indices in increasing order of their observations
 with distinct entries its inverse gives the zero-based position of each original index in the
 sorted sample, and the rank is that position plus one.
 
-For the rank vector `TauCeti.rank` this gives the law of the ranks. For a σ-finite measure with
-null singletons, the product measure of the event that the ranks are a given permutation shifted
-by one and the sorted sample lies in a set `A` is `(n!)⁻¹` times that of the event that the sorted
-sample lies in `A`; for a probability measure this says that the ranks are uniform on the
-permutations shifted by one and independent of the sorted sample. Since a permutation is
-determined by its relative ranks, the relative ranks of such a sample are then uniform on the `n!`
-vectors `r` with `r i ≤ i`. For a symmetric probability law
-with null singletons on a linearly ordered additive group, the signs of the observations are
-moreover independent fair coin flips, independent of the absolute ranks `TauCeti.absRank`, which are
-also uniform on the permutations shifted by one, because flipping the signs of some coordinates
-preserves the law of the sample and its absolute ranks.
+For the rank vector {name}`TauCeti.rank` this gives the law of the ranks. For a σ-finite measure
+with null singletons, the product measure of the event that the ranks are a given permutation
+shifted by one and the sorted sample lies in a set $`A` is $`(n!)^{-1}` times that of the event that
+the sorted sample lies in $`A`; for a probability measure this says that the ranks are uniform on
+the permutations shifted by one and independent of the sorted sample. Since a permutation is
+determined by its relative ranks, the relative ranks of such a sample are then uniform on the $`n!`
+vectors $`r` with $`r i \le i`. For a symmetric probability law with null singletons on a linearly
+ordered additive group, the signs of the observations are moreover independent fair coin flips,
+independent of the absolute ranks {name}`TauCeti.absRank`, which are also uniform on the
+permutations shifted by one, because flipping the signs of some coordinates preserves the law of the
+sample and its absolute ranks.
 
 ## Main results
 
-* `TauCeti.map_prod_sort_orderStatistics_pi` — the sorting permutation and the sorted sample are
-  independent, with the uniform law on the permutations;
-* `MeasureTheory.Measure.measure_rank_eq_perm` — the law of the ranks: for a σ-finite measure
-  with null singletons, the event that the ranks are `σ + 1` and the sorted sample lies in a set
-  `A` has `(n!)⁻¹` times the mass of the event that the sorted sample lies in `A`;
-* `MeasureTheory.Measure.measure_card_filter_Iio_lt_eq` — the law of the relative ranks: for a
-  probability law with null singletons, the relative ranks `#{j < i | x i < x j}` of the sample
-  take each vector `r` with `r i ≤ i` with probability `(n!)⁻¹`;
-* `MeasureTheory.Measure.ae_exists_perm_rank_eq`, `MeasureTheory.Measure.ae_exists_perm_absRank_eq`
-  — almost surely the ranks, and the absolute ranks, are a permutation shifted by one;
-* `MeasureTheory.Measure.integrable_comp_ranks` — every real function of the rank vector is
+* {forward}`TauCeti.map_prod_sort_orderStatistics_pi` — the sorting permutation and the sorted
+  sample are independent, with the uniform law on the permutations;
+* {forward}`MeasureTheory.Measure.measure_rank_eq_perm` — the law of the ranks: for a σ-finite
+  measure with null singletons, the event that the ranks are $`\sigma + 1` and the sorted sample
+  lies in a set $`A` has $`(n!)^{-1}` times the mass of the event that the sorted sample lies in
+  $`A`;
+* {forward}`MeasureTheory.Measure.measure_card_filter_Iio_lt_eq` — the law of the relative ranks:
+  for a probability law with null singletons, the relative ranks $`\#\{j < i \mid x(i) < x(j)\}` of
+  the sample take each vector $`r` with $`r i \le i` with probability $`(n!)^{-1}`;
+* {forward}`MeasureTheory.Measure.ae_exists_perm_rank_eq`,
+  {forward}`MeasureTheory.Measure.ae_exists_perm_absRank_eq` — almost surely the ranks, and the
+  absolute ranks, are a permutation shifted by one;
+* {forward}`MeasureTheory.Measure.integrable_comp_ranks` — every real function of the rank vector is
   integrable against a finite measure;
-* `MeasureTheory.Measure.integral_comp_rank_comp_perm` — relabelling the coordinates does not
-  change the law of the rank vector;
-* `MeasureTheory.Measure.ae_sum_rank_eq` — almost surely `∑ᵢ g (rank x i) = ∑_{k < n} g (k + 1)`;
-* `MeasureTheory.Measure.integral_rank_apply`,
-  `MeasureTheory.Measure.sub_one_mul_integral_rank_mul_rank_of_ne`
-  — the rank of one observation is uniform on `{1, …, n}`, and the ranks of two distinct
+* {forward}`MeasureTheory.Measure.integral_comp_rank_comp_perm` — relabelling the coordinates does
+  not change the law of the rank vector;
+* {forward}`MeasureTheory.Measure.ae_sum_rank_eq` — almost surely
+  $`\sum_i g(\operatorname{rank}(x, i)) = \sum_{k < n} g(k + 1)`;
+* {forward}`MeasureTheory.Measure.integral_rank_apply`,
+  {forward}`MeasureTheory.Measure.sub_one_mul_integral_rank_mul_rank_of_ne`
+  — the rank of one observation is uniform on $`\{1, \ldots, n\}`, and the ranks of two distinct
   observations are uniform on the ordered pairs of distinct values;
-* `MeasureTheory.Measure.measureReal_pi_forall_ne_lt` — each observation of an i.i.d. sample
-  indexed by a finite type is the strict maximum with probability `1 / card ι`;
-* `MeasureTheory.Measure.measure_absRank_eq_perm` — the absolute ranks of a sample from a
+* {forward}`MeasureTheory.Measure.measureReal_pi_forall_ne_lt` — each observation of an i.i.d.
+  sample indexed by a finite type is the strict maximum with probability
+  $`1 / \operatorname{card} \iota`;
+* {forward}`MeasureTheory.Measure.measure_absRank_eq_perm` — the absolute ranks of a sample from a
   probability law with null singletons are uniform on the permutations shifted by one;
-* `TauCeti.measurableSet_signs_absRank` — the set of vectors with given signs and given absolute
-  ranks is measurable;
-* `MeasureTheory.Measure.measure_signs_absRank_eq` — for a symmetric probability law with null
-  singletons, every sign
-  vector and every absolute-rank permutation, shifted by one, together have probability
-  `(2ⁿ n!)⁻¹`.
+* {forward}`TauCeti.measurableSet_signs_absRank` — the set of vectors with given signs and given
+  absolute ranks is measurable;
+* {forward}`MeasureTheory.Measure.measure_signs_absRank_eq` — for a symmetric probability law with
+  null singletons, every sign vector and every absolute-rank permutation, shifted by one, together
+  have probability $`(2^n n!)^{-1}`.
 
 ## References
 
-* D. R. Cox and D. V. Hinkley, *Theoretical Statistics*, Chapman and Hall, 1974, Example 2.11.
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Lemmas 13.1
+* D. R. Cox and D. V. Hinkley, _Theoretical Statistics_, Chapman and Hall, 1974, Example 2.11.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Lemmas 13.1
   and 13.17.
 -/
 
@@ -97,7 +103,7 @@ variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderClosedTopolog
   [SecondCountableTopology α] [MeasurableSpace α] [BorelSpace α]
   {n : ℕ} {P : Measure α} [IsProbabilityMeasure P] [NullSingletonClass P]
 
-/-- Restricting the sample to one sorting permutation gives exactly `1 / n!` of the
+/-- Restricting the sample to one sorting permutation gives exactly $`1 / n!` of the
 sorted law. The scaling applies on every measurable set of sorted tuples. -/
 theorem map_orderStatistics_pi_restrict_sort_eq (σ : Equiv.Perm (Fin n)) :
     ((Measure.pi fun _ : Fin n ↦ P).restrict {x | Tuple.sort x = σ}).map
@@ -115,7 +121,7 @@ theorem map_orderStatistics_pi_restrict_sort_eq (σ : Equiv.Perm (Fin n)) :
     ENNReal.inv_mul_cancel (by positivity) (ENNReal.natCast_ne_top _), one_smul]
 
 /-- The probability of a specified sorting permutation and a measurable constraint on
-the sorted sample is `1 / n!` times the probability of the constraint alone. -/
+the sorted sample is $`1 / n!` times the probability of the constraint alone. -/
 theorem measureReal_sort_eq_inter_preimage_orderStatistics (σ : Equiv.Perm (Fin n))
     {B : Set (Fin n → α)} (hB : MeasurableSet B) :
     (Measure.pi fun _ : Fin n ↦ P).real
@@ -204,13 +210,14 @@ end MeasurableEq
 variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α]
   [SecondCountableTopology α] [MeasurableSpace α] [OpensMeasurableSpace α] {n : ℕ}
 
-/-- **The law of the ranks.** For a σ-finite measure `P` with null singletons, every permutation
-`σ` and every set `A` of sorted tuples, the product measure of the event that the ranks of the
-sample are `σ + 1` and the sorted sample `x ∘ Tuple.sort x` lies in `A` is `(n!)⁻¹` times the
-product measure of the event that the sorted sample lies in `A`. When `P` is a probability
-measure, this says that the rank vector of an i.i.d. sample is uniform on the permutations,
-shifted by one, and independent of the sorted sample; with `A = univ`, the rank vector takes each
-permutation, shifted by one, with probability `(n!)⁻¹`. -/
+/-- *The law of the ranks.* For a σ-finite measure {lean}`P` with null singletons, every permutation
+{lean}`σ` and every set {lean}`A` of sorted tuples, the product measure of the event that the ranks
+of the sample are $`\sigma + 1` and the sorted sample
+{lean}`fun x : Fin n → α ↦ x ∘ Tuple.sort x` lies in {lean}`A` is $`(n!)^{-1}` times
+the product measure of the event that the sorted sample lies in {lean}`A`. When
+{lean}`P` is a probability measure, this says that the rank vector of an i.i.d. sample is uniform on
+the permutations, shifted by one, and independent of the sorted sample; with {lean}`A = univ`, the
+rank vector takes each permutation, shifted by one, with probability $`(n!)^{-1}`. -/
 theorem _root_.MeasureTheory.Measure.measure_rank_eq_perm (P : Measure α) [SigmaFinite P]
     [NullSingletonClass P] (σ : Equiv.Perm (Fin n)) (A : Set (Fin n → α)) :
     (Measure.pi fun _ : Fin n ↦ P)
@@ -240,10 +247,10 @@ theorem _root_.MeasureTheory.Measure.measure_rank_eq_perm (P : Measure α) [Sigm
     ENNReal.inv_mul_cancel (by positivity) (ENNReal.natCast_ne_top _), one_mul]
 
 open scoped Finset in
-/-- **The law of the relative ranks.** For an i.i.d. sample from a probability law `P` with null
-singletons, the vector of relative ranks `i ↦ #{j < i | x i < x j}` of the sample takes each
-vector `r` with `r i ≤ i` for every `i` with probability `(n!)⁻¹`, and other vectors with
-probability `0`. -/
+/-- *The law of the relative ranks.* For an i.i.d. sample from a probability law {lean}`P` with null
+singletons, the vector of relative ranks $`i \mapsto \#\{j < i \mid x(i) < x(j)\}` of the sample
+takes each vector {lean}`r` with $`r i \le i` for every $`i` with probability $`(n!)^{-1}`, and
+other vectors with probability $`0`. -/
 theorem _root_.MeasureTheory.Measure.measure_card_filter_Iio_lt_eq (P : Measure α)
     [IsProbabilityMeasure P] [NullSingletonClass P] (r : Fin n → ℕ) :
     (Measure.pi fun _ : Fin n ↦ P) {y | ∀ i, #{j ∈ Finset.Iio i | y i < y j} = r i} =
@@ -309,8 +316,8 @@ theorem _root_.MeasureTheory.Measure.integrable_comp_ranks {ι : Type*} [Fintype
 omit [TopologicalSpace α] [OrderClosedTopology α] [SecondCountableTopology α]
   [OpensMeasurableSpace α] in
 /-- Relabelling the coordinates of an i.i.d. sample does not change the law of its rank vector:
-for every permutation `τ` and every real function `g` of the rank vector,
-`∫ g (rank x ∘ τ) = ∫ g (rank x)`. -/
+for every permutation {lean}`τ` and every real function {lean}`g` of the rank vector,
+$`\int g(\operatorname{rank}(x) \circ \tau) = \int g(\operatorname{rank}(x))`. -/
 theorem _root_.MeasureTheory.Measure.integral_comp_rank_comp_perm (P : Measure α) [SigmaFinite P]
     (τ : Equiv.Perm (Fin n)) (g : (Fin n → ℕ) → ℝ) :
     ∫ x, g (fun i ↦ rank x (τ i)) ∂(Measure.pi fun _ : Fin n ↦ P) =
@@ -320,8 +327,9 @@ theorem _root_.MeasureTheory.Measure.integral_comp_rank_comp_perm (P : Measure �
   exact integral_congr_ae (ae_of_all _ fun x ↦
     congrArg g (funext fun i ↦ (rank_comp_equiv x τ i).symm))
 
-/-- For an i.i.d. sample of size `n` from a σ-finite measure with null singletons, almost surely
-the ranks run through `1, …, n`, so `∑ᵢ g (rank x i) = ∑_{k < n} g (k + 1)` for every `g`. -/
+/-- For an i.i.d. sample of size {lean}`n` from a σ-finite measure with null singletons, almost
+surely the ranks run through $`1, \ldots, n`, so
+$`\sum_i g(\operatorname{rank}(x, i)) = \sum_{k < n} g(k + 1)` for every {lean}`g`. -/
 theorem _root_.MeasureTheory.Measure.ae_sum_rank_eq {M : Type*} [AddCommMonoid M] (P : Measure α)
     [SigmaFinite P] [NullSingletonClass P] (g : ℕ → M) :
     ∀ᵐ x ∂(Measure.pi fun _ : Fin n ↦ P), ∑ i, g (rank x i) = ∑ k ∈ Finset.range n, g (k + 1) := by
@@ -330,9 +338,10 @@ theorem _root_.MeasureTheory.Measure.ae_sum_rank_eq {M : Type*} [AddCommMonoid M
   rw [Equiv.sum_comp σ fun k : Fin n ↦ g ((k : ℕ) + 1)]
   exact Fin.sum_univ_eq_sum_range (fun k ↦ g (k + 1)) n
 
-/-- **The rank of one observation is uniform.** For an i.i.d. sample of size `n` from a
-probability law with null singletons, the rank of each observation is uniform on `{1, …, n}`:
-`∫ g (rank x i) = n⁻¹ ∑_{k < n} g (k + 1)` for every real function `g`. -/
+/-- *The rank of one observation is uniform.* For an i.i.d. sample of size {lean}`n` from a
+probability law with null singletons, the rank of each observation is uniform on
+$`\{1, \ldots, n\}`: $`\int g(\operatorname{rank}(x, i)) = n^{-1} \sum_{k < n} g(k + 1)` for every
+real function {lean}`g`. -/
 theorem _root_.MeasureTheory.Measure.integral_rank_apply (P : Measure α) [IsProbabilityMeasure P]
     [NullSingletonClass P] (g : ℕ → ℝ) (i : Fin n) :
     ∫ x, g (rank x i) ∂(Measure.pi fun _ : Fin n ↦ P) =
@@ -351,9 +360,9 @@ theorem _root_.MeasureTheory.Measure.integral_rank_apply (P : Measure α) [IsPro
   rw [← hsum]
   field_simp
 
-/-- **Each observation is the strict maximum with equal probability.** For an i.i.d. sample
-indexed by a finite type `ι` from a probability law with null singletons, observation `k` exceeds
-every other observation with probability `1 / card ι`. -/
+/-- *Each observation is the strict maximum with equal probability.* For an i.i.d. sample indexed by
+a finite type {lean}`ι` from a probability law with null singletons, observation {lean}`k` exceeds
+every other observation with probability $`1 / \operatorname{card} \iota`. -/
 theorem _root_.MeasureTheory.Measure.measureReal_pi_forall_ne_lt {ι : Type*} [Fintype ι]
     (P : Measure α) [IsProbabilityMeasure P] [NullSingletonClass P] (k : ι) :
     (Measure.pi fun _ : ι ↦ P).real {y | ∀ i ≠ k, y i < y k} = (Fintype.card ι : ℝ)⁻¹ := by
@@ -386,10 +395,11 @@ theorem _root_.MeasureTheory.Measure.measureReal_pi_forall_ne_lt {ι : Type*} [F
   obtain ⟨m, hm⟩ := Nat.exists_eq_add_one_of_ne_zero (Fin.pos (σ k)).ne'
   simp [hn, hm]
 
-/-- **The ranks of two observations are uniform on the distinct pairs.** For an i.i.d. sample of
-size `n` from a probability law with null singletons and two distinct indices `i ≠ j`,
-`(n - 1) ∫ f (rank x i) g (rank x j)` is
-`n⁻¹ ((∑ₖ f (k + 1)) (∑ₖ g (k + 1)) - ∑ₖ f (k + 1) g (k + 1))`, with the sums over `k < n`. -/
+/-- *The ranks of two observations are uniform on the distinct pairs.* For an i.i.d. sample of size
+{lean}`n` from a probability law with null singletons and two distinct indices $`i \ne j`,
+$`(n - 1) \int f(\operatorname{rank}(x, i))\, g(\operatorname{rank}(x, j))` is
+$`n^{-1} \left(\left(\sum_k f(k + 1)\right)\left(\sum_k g(k + 1)\right) - \sum_k f(k + 1)\, g(k + 1)\right)`,
+with the sums over $`k < n`. -/
 theorem _root_.MeasureTheory.Measure.sub_one_mul_integral_rank_mul_rank_of_ne (P : Measure α)
     [IsProbabilityMeasure P] [NullSingletonClass P] (f g : ℕ → ℝ) {i j : Fin n} (hij : i ≠ j) :
     ((n : ℝ) - 1) * ∫ x, f (rank x i) * g (rank x j) ∂(Measure.pi fun _ : Fin n ↦ P) =
@@ -449,7 +459,7 @@ theorem _root_.MeasureTheory.Measure.ae_exists_perm_absRank_eq (P : Measure α)
     (Measure.AbsolutelyContinuous.pi fun _ ↦ absolutelyContinuous_toFinite P).ae_le
 
 /-- Under a probability measure with null singletons the vector of absolute ranks of an i.i.d.
-sample takes each permutation, shifted by one, with probability `(n!)⁻¹`. -/
+sample takes each permutation, shifted by one, with probability $`(n!)^{-1}`. -/
 theorem _root_.MeasureTheory.Measure.measure_absRank_eq_perm (P : Measure α)
     [IsProbabilityMeasure P] [NullSingletonClass P] (σ : Equiv.Perm (Fin n)) :
     (Measure.pi fun _ : Fin n ↦ P) {x | ∀ i, absRank x i = (σ i : ℕ) + 1} =
@@ -474,8 +484,8 @@ variable {α : Type*} [AddGroup α] [LinearOrder α] [AddLeftStrictMono α] [Top
   [MeasurableNeg α] {n : ℕ}
 
 omit [AddLeftStrictMono α] in
-/-- The set of vectors `x` with signs `b` (`0 < x i` exactly when `b i`) and absolute ranks
-`σ + 1` is measurable. -/
+/-- The set of vectors $`x` with signs {lean}`b` ($`0 < x(i)` exactly when $`b(i)`) and absolute
+ranks $`\sigma + 1` is measurable. -/
 theorem measurableSet_signs_absRank (b : Fin n → Bool) (σ : Equiv.Perm (Fin n)) :
     MeasurableSet
       {x : Fin n → α | (∀ i, decide (0 < x i) = b i) ∧ ∀ i, absRank x i = (σ i : ℕ) + 1} := by
@@ -484,9 +494,9 @@ theorem measurableSet_signs_absRank (b : Fin n → Bool) (σ : Equiv.Perm (Fin n
       (measurable_pi_decide_pos (α := α) (ι := Fin n)).eq measurable_const
   · exact (measurable_absRank i).eq measurable_const
 
-/-- Under a negation-invariant product measure with null singletons, the event that an i.i.d.
-sample has signs `b` and absolute ranks `σ + 1` has the same product-measure mass for every sign
-vector `b`. -/
+/-- Under a negation-invariant product measure with null singletons, the event that an i.i.d. sample
+has signs {lean}`b` and absolute ranks $`\sigma + 1` has the same product-measure mass for every
+sign vector {lean}`b`. -/
 private theorem _root_.MeasureTheory.Measure.measure_signs_absRank_eq_measure_signs_absRank
     (P : Measure α) [SigmaFinite P] [NullSingletonClass P] (hsymm : P.map Neg.neg = P)
     (σ : Equiv.Perm (Fin n)) (b b' : Fin n → Bool) :
@@ -517,10 +527,11 @@ private theorem _root_.MeasureTheory.Measure.measure_signs_absRank_eq_measure_si
   rcases (hx i).lt_or_gt with h | h <;> by_cases hb : b i = b' i <;>
     simp [hb, h, h.not_gt, Bool.eq_not_iff, ne_comm]
 
-/-- **Signed ranks.** Under a negation-invariant probability measure with null singletons the
-signs `1_{0 < x i}` of an i.i.d. sample are independent fair Bernoulli variables, independent of
-the vector of absolute ranks, which takes each permutation, shifted by one, with probability
-`(n!)⁻¹`: every sign vector `b` and permutation `σ` together have probability `(2ⁿ n!)⁻¹`. -/
+/-- *Signed ranks.* Under a negation-invariant probability measure with null singletons the signs
+$`1_{0 < x i}` of an i.i.d. sample are independent fair Bernoulli variables, independent of the
+vector of absolute ranks, which takes each permutation, shifted by one, with probability
+$`(n!)^{-1}`: every sign vector {lean}`b` and permutation {lean}`σ` together have probability
+$`(2^n n!)^{-1}`. -/
 theorem _root_.MeasureTheory.Measure.measure_signs_absRank_eq (P : Measure α)
     [IsProbabilityMeasure P] [NullSingletonClass P] (hsymm : P.map Neg.neg = P) (b : Fin n → Bool)
     (σ : Equiv.Perm (Fin n)) :

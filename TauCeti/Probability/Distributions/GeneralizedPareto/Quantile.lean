@@ -9,18 +9,20 @@ public import TauCeti.Probability.Distributions.GeneralizedPareto.Cdf
 public import TauCeti.Probability.Distributions.Exponential.Quantile
 import TauCeti.Probability.Quantile.Map
 
+set_option doc.verso true
+
 /-!
 # Quantiles of generalized Pareto laws
 
-For scale `s > 0`, nonzero shape `ξ`, and `0 < u < 1`, the generalized Pareto quantile is
-`s * ((1 - u) ^ (-ξ) - 1) / ξ`. At shape zero it is the exponential quantile
-`-s * log (1 - u)`. The quantile is continuous and strictly increasing on the open unit
+For scale $`s > 0`, nonzero shape $`\xi`, and $`0 < u < 1`, the generalized Pareto quantile is
+$`s \cdot ((1 - u)^{-\xi} - 1) / \xi`. At shape zero it is the exponential quantile
+$`-s \cdot \log (1 - u)`. The quantile is continuous and strictly increasing on the open unit
 interval. Its lower endpoint limit is zero; its upper endpoint limit is infinite for
-nonnegative shape and `-s / ξ` for negative shape.
+nonnegative shape and $`-s / \xi` for negative shape.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 4.
 -/
 
@@ -137,7 +139,7 @@ private theorem tendsto_quantile_generalizedParetoMeasure_nhdsLT_one_of_nonneg (
   filter_upwards [Ioo_mem_nhdsLT zero_lt_one] with u hu
   rw [quantile_generalizedParetoMeasure_of_shape_ne_zero hs hξ.ne' hu]
 
-/-- Generalized Pareto quantiles tend at the upper endpoint to `-s / ξ` for negative shape
+/-- Generalized Pareto quantiles tend at the upper endpoint to $`-s / \xi` for negative shape
 and to positive infinity for nonnegative shape. -/
 theorem tendsto_quantile_generalizedParetoMeasure_nhdsLT_one (hs : 0 < s) (ξ : ℝ) :
     Tendsto (fun u => ((generalizedParetoMeasure s ξ).quantile u : EReal))

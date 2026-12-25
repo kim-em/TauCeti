@@ -11,26 +11,28 @@ import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
+set_option doc.verso true
+
 /-!
 # Sine compensation for stable Levy measures
 
 For a non-Gaussian scalar stable law, the compound-Poisson approximations are translated by the
-negative integral of `sin` against the cutoff Levy measure. Below shape one, `sin` is integrable
+negative integral of $`\sin` against the cutoff Levy measure. Below shape one, $`\sin` is integrable
 against the full Levy measure and its integral is
 
-`∫ x, sin x ∂stableLevyMeasure α β = β * tan (π * α / 2)`.
+$`\int \sin(x) \, d\operatorname{stableLevyMeasure}(\alpha, \beta)(x) = \beta \tan(\pi \alpha / 2)`.
 
-Thus the negative full sine compensation at full skewness is exactly the standardized `S1`
+Thus the negative full sine compensation at full skewness is exactly the standardized $`S_1`
 location. The cutoff compensators converge to the full one as the cutoff tends to zero. This
 identifies the endpoint needed for the one-sided support of a fully skewed stable law.
 
 The calculation writes the power kernel as a Gamma mixture of exponentials. The Laplace transform
-of `sin` is elementary, and the remaining Mellin integral is the existing beta integral for
-`1 / (1 + s ^ 2)`.
+of $`\sin` is elementary, and the remaining Mellin integral is the existing beta integral for
+$`1 / (1 + s^2)`.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer, 2020,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer, 2020,
   chapter 1.
 -/
 
@@ -45,7 +47,7 @@ namespace TauCeti.Probability
 
 variable {alpha beta : ℝ}
 
-/-- Below shape one, `sin` is integrable against every stable Levy measure. -/
+/-- Below shape one, {name}`sin` is integrable against every stable Levy measure. -/
 theorem integrable_sin_stableLevyMeasure (halpha : alpha ∈ Ioo 0 1) (hbeta : |beta| ≤ 1) :
     Integrable sin (stableLevyMeasure alpha beta) := by
   have halpha2 : alpha ∈ Ioo 0 2 := ⟨halpha.1, halpha.2.trans (by norm_num)⟩
@@ -78,8 +80,8 @@ theorem tendsto_integral_sin_stableLevyMeasure_nhds (halpha : alpha ∈ Ioo 0 1)
   (TauCeti.tendsto_integral_abs_gt (integrable_sin_stableLevyMeasure halpha hbeta)
     Real.sin_zero).mono_left nhdsWithin_le_nhds
 
-/-- For `0 < alpha < 1`, sine compensation against the stable Levy measure is the amount
-subtracted from the standardized `S0` location to obtain the `S1` location. -/
+/-- For {lean}`0 < alpha ∧ alpha < 1`, sine compensation against the stable Levy measure is the
+amount subtracted from the standardized $`S_0` location to obtain the $`S_1` location. -/
 theorem integral_sin_stableLevyMeasure (halpha : alpha ∈ Ioo 0 1) (hbeta : |beta| ≤ 1) :
     ∫ x, sin x ∂stableLevyMeasure alpha beta = beta * tan (π * alpha / 2) := by
   have halpha2 : alpha ∈ Ioo 0 2 := ⟨halpha.1, halpha.2.trans (by norm_num)⟩
@@ -114,7 +116,7 @@ theorem integral_sin_stableLevyMeasure (halpha : alpha ∈ Ioo 0 1) (hbeta : |be
   ring
 
 /-- Below shape one, the negative full sine compensation equals the standardized stable law's
-`S1` location. -/
+$`S_1` location. -/
 theorem neg_integral_sin_stableLevyMeasure_eq_stableS1Location
     (halpha : alpha ∈ Ioo 0 1) (hbeta : |beta| ≤ 1) :
     -(∫ x, sin x ∂stableLevyMeasure alpha beta) = stableS1Location alpha beta 1 0 := by

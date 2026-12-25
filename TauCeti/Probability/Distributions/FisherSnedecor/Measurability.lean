@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Distributions.FisherSnedecor.Basic
 import all TauCeti.Probability.Distributions.FisherSnedecor.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter measurability of Fisher's F distribution
@@ -21,8 +24,10 @@ and its density can be composed with measurable parameter maps.
 
 ## Main results
 
-* `measurable_uncurry_fisherSnedecorPDF` — joint measurability of the density.
-* `measurable_fisherSnedecorMeasure` — joint parameter measurability of the family of measures.
+* {forward (full := TauCeti.Probability.measurable_uncurry_fisherSnedecorPDF)}`measurable_uncurry_fisherSnedecorPDF`
+  — joint measurability of the density.
+* {forward (full := TauCeti.Probability.measurable_fisherSnedecorMeasure)}`measurable_fisherSnedecorMeasure`
+  — joint parameter measurability of the family of measures.
 -/
 
 public section
@@ -49,7 +54,7 @@ theorem measurable_uncurry_fisherSnedecorPDF :
 
 /-- The Fisher--Snedecor family is jointly measurable in its two degrees of freedom.
 
-This theorem includes every invalid parameter pair, where `fisherSnedecorMeasure` is the zero
+This theorem includes every invalid parameter pair, where {name}`fisherSnedecorMeasure` is the zero
 measure. -/
 @[fun_prop]
 theorem measurable_fisherSnedecorMeasure :

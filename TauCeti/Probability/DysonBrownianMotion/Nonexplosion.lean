@@ -14,6 +14,8 @@ import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Algebra.BigOperators.Finset.Filter
 
+set_option doc.verso true
+
 /-!
 # Cutoff-uniform nonexplosion of truncated Dyson trajectories
 
@@ -89,10 +91,11 @@ private theorem hasDerivAt_sum_truncatedDysonPath_sub_sq {ε : ℝ} (hε : 0 < �
   rw [← Finset.mul_sum] at hsum
   exact hsum
 
-/-- **Shifted quadratic Lyapunov estimate.** If the shifted forcing `a + w` has all ordered gaps
-at least `c` up to time `t`, its squared Euclidean distance from the truncated trajectory, together
-with the weighted integrated truncated inverse gaps, grows by at most `(n - 1) t`. The estimate
-holds for every positive cutoff, arbitrary initial configurations, and continuous forcing. -/
+/-- *Shifted quadratic Lyapunov estimate.* If the shifted forcing $`a + w` has all ordered gaps at
+least {lean}`c` up to time {lean}`t`, its squared Euclidean distance from the truncated trajectory,
+together with the weighted integrated truncated inverse gaps, grows by at most $`(n - 1) t`. The
+estimate holds for every positive cutoff, arbitrary initial configurations, and continuous forcing.
+-/
 theorem sum_truncatedDysonPath_sub_sq_add_integral_le {ε : ℝ} (hε : 0 < ε) (n : ℕ)
     (x a : Fin n → ℝ) (w : ℝ≥0 → Fin n → ℝ) (hw : Continuous w) (t : ℝ≥0) (c : ℝ)
     (hgap : ∀ s ≤ t, ∀ i j : Fin n, i < j → c ≤ (a i + w s i) - (a j + w s j)) :
@@ -148,7 +151,7 @@ theorem sum_truncatedDysonPath_sub_sq_add_integral_le {ε : ℝ} (hε : 0 < ε) 
       (∑ i : Fin n, (x i - a i) ^ 2) + (n - 1 : ℕ) * (t : ℝ) := by linarith
   simpa only [E, Z, X, Real.toNNReal_coe, Pi.sub_apply, G] using ht'
 
-/-- **Cutoff-uniform nonexplosion.** For arbitrary initial configurations and continuous additive
+/-- *Cutoff-uniform nonexplosion.* For arbitrary initial configurations and continuous additive
 forcing, the truncated trajectories for all positive cutoffs are bounded together on every compact
 time interval. The bound depends only on the initial configuration, the forcing, and the horizon. -/
 theorem exists_forall_norm_truncatedDysonPath_le (n : ℕ) (x : Fin n → ℝ)

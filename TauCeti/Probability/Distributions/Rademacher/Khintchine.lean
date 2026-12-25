@@ -15,42 +15,49 @@ import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Data.Nat.Factorial.DoubleFactorial
 import TauCeti.MeasureTheory.Integral.SumSqPow
 import TauCeti.Probability.Distributions.Rademacher.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Khintchine's inequality for even moments
 
-Let `εᵢ` be independent random signs, each with law `TauCeti.Probability.rademacherMeasure`, and
-let `zᵢ` be vectors of a real inner product space. **Khintchine's inequality** for the even
-moment of order `2m` reads
-`𝔼 ‖∑ i ∈ s, εᵢ • zᵢ‖ ^ (2m) ≤ (2m - 1)‼ (∑ i ∈ s, ‖zᵢ‖ ^ 2) ^ m`.
-The constant `(2m - 1)‼` is the `2m`-th moment of a standard Gaussian, and
-`(2m - 1)‼ ≤ m ^ m` gives the form `𝔼 ‖∑ i ∈ s, εᵢ • zᵢ‖ ^ (2m) ≤ m ^ m (∑ i ∈ s, ‖zᵢ‖ ^ 2) ^ m`.
-Complex scalars are the case `E = ℂ`, where `(εᵢ : ℝ) • zᵢ = εᵢ zᵢ`. For `m = 1` both bounds
-hold with equality, by `TauCeti.Probability.integral_norm_sum_smul_sq_eq_sum_norm_sq`.
+Let $`\varepsilon_i` be independent random signs, each with law
+{name}`TauCeti.Probability.rademacherMeasure`, and let $`z_i` be vectors of a real inner product
+space. *Khintchine's inequality* for the even moment of order $`2m` reads
+$`\mathbb{E} \left\|\sum_{i \in s} \varepsilon_i \cdot z_i\right\|^{2m} \le (2m - 1)!! \left(\sum_{i \in s} \|z_i\|^2\right)^m`.
+The constant $`(2m - 1)!!` is the $`2m`-th moment of a standard Gaussian, and $`(2m - 1)!! \le m^m`
+gives the form
+$`\mathbb{E} \left\|\sum_{i \in s} \varepsilon_i \cdot z_i\right\|^{2m} \le m^m \left(\sum_{i \in s} \|z_i\|^2\right)^m`.
+Complex scalars are the case $`E = \mathbb{C}`, where
+$`(\varepsilon_i : \mathbb{R}) \cdot z_i = \varepsilon_i z_i`. For $`m = 1` both bounds hold with
+equality, by
+{name (scope := "TauCeti.Probability.Distributions.Rademacher.SecondMoment")}`TauCeti.Probability.integral_norm_sum_smul_sq_eq_sum_norm_sq`.
 
 For real scalars the proof is an induction on the number of signs. Adding an independent sign
-`ε` with coefficient `a` to a sum `S`, the binomial expansion of `(ε a + S) ^ (2m)` keeps only the
-even powers of `ε` in expectation, so
-`𝔼 (ε a + S) ^ (2m) = ∑ l ≤ m, C(2m, 2l) a ^ (2l) 𝔼 S ^ (2(m - l))`,
-and `C(2m, 2l) (2(m - l) - 1)‼ ≤ (2m - 1)‼ C(m, l)` (`Nat.choose_two_mul_mul_doubleFactorial_le`)
-turns the bounds for `S` into the bound for `ε a + S`. For vectors, write the sum in coordinates
-`Xₖ` along an orthonormal basis of the span of the `zᵢ`. Each coordinate is a real Rademacher
-sum, and `‖∑ i ∈ s, εᵢ • zᵢ‖ ^ 2 = ∑ k, Xₖ ^ 2`. The convexity of `t ↦ t ^ m`, applied with weights
-proportional to the coordinate variances, combines the coordinatewise bounds
-(`TauCeti.integral_sum_sq_pow_le`). The integrands are integrable by
-`Finset.integrable_norm_sum_smul_rademacher_pow`.
+$`\varepsilon` with coefficient $`a` to a sum $`S`, the binomial expansion of
+$`(\varepsilon a + S)^{2m}` keeps only the even powers of $`\varepsilon` in expectation, so
+$`\mathbb{E} (\varepsilon a + S)^{2m} = \sum_{l \le m} C(2m, 2l) \, a^{2l} \, \mathbb{E} S^{2(m - l)}`,
+and $`C(2m, 2l) \, (2(m - l) - 1)!! \le (2m - 1)!! \, C(m, l)`
+({name}`Nat.choose_two_mul_mul_doubleFactorial_le`) turns the bounds for $`S` into the bound for
+$`\varepsilon a + S`. For vectors, write the sum in coordinates $`X_k` along an orthonormal basis of
+the span of the $`z_i`. Each coordinate is a real Rademacher sum, and
+$`\left\|\sum_{i \in s} \varepsilon_i \cdot z_i\right\|^2 = \sum_k X_k^2`. The convexity of
+$`t \mapsto t^m`, applied with weights proportional to the coordinate variances, combines the
+coordinatewise bounds ({name}`TauCeti.integral_sum_sq_pow_le`). The integrands are integrable by
+{name}`Finset.integrable_norm_sum_smul_rademacher_pow`.
 
 ## Main declarations
 
-* `TauCeti.Probability.integral_norm_sum_smul_pow_le_doubleFactorial_mul`: Khintchine's inequality
-  with constant `(2m - 1)‼`.
-* `TauCeti.Probability.integral_norm_sum_smul_pow_le_pow_mul`: Khintchine's inequality with
-  constant `m ^ m`.
+* {forward}`TauCeti.Probability.integral_norm_sum_smul_pow_le_doubleFactorial_mul`: Khintchine's
+  inequality with constant $`(2m - 1)!!`.
+* {forward}`TauCeti.Probability.integral_norm_sum_smul_pow_le_pow_mul`: Khintchine's inequality with
+  constant $`m^m`.
 
 ## References
 
-* A. Khintchine, *Über dyadische Brüche*, Math. Z. 18 (1923), 109–116.
-* T. Sanders, *The structure theory of set addition revisited*, Bull. Amer. Math. Soc. 50 (2013),
+* A. Khintchine, _Über dyadische Brüche_, Math. Z. 18 (1923), 109–116.
+* T. Sanders, _The structure theory of set addition revisited_, Bull. Amer. Math. Soc. 50 (2013),
   93–127, §7, where moment inequalities of this kind feed the Croot–Sisask lemma.
 -/
 
@@ -64,7 +71,7 @@ namespace TauCeti.Probability
 variable {Ω ι : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {ε : ι → Ω → ℝ}
 
 /-- Every power of a finite real combination of Rademacher signs is integrable: the real case of
-`Finset.integrable_norm_sum_smul_rademacher_pow`. -/
+{name}`Finset.integrable_norm_sum_smul_rademacher_pow`. -/
 private theorem integrable_sum_mul_pow [IsFiniteMeasure μ] (s : Finset ι)
     (hlaw : ∀ i ∈ s, HasLaw (ε i) rademacherMeasure μ) (a : ι → ℝ) (n : ℕ) :
     Integrable (fun ω ↦ (∑ i ∈ s, ε i ω * a i) ^ n) μ :=
@@ -73,9 +80,10 @@ private theorem integrable_sum_mul_pow [IsFiniteMeasure μ] (s : Finset ι)
       (hlaw i hi).aemeasurable.mul_const (a i)).pow_const n).aestronglyMeasurable
     (ae_of_all _ fun ω ↦ by simp [norm_pow])
 
-/-- The inductive step of Khintchine's inequality for real scalars: if the even moments of `Y`
-are bounded by those of a centred Gaussian of variance `σ`, then so are those of `η a + Y` with
-variance `a ^ 2 + σ`, for a Rademacher sign `η` with `η a` independent of `Y`. -/
+/-- The inductive step of Khintchine's inequality for real scalars: if the even moments of {lean}`Y`
+are bounded by those of a centred Gaussian of variance {lean}`σ`, then so are those of $`\eta a + Y`
+with variance $`a^2 + \sigma`, for a Rademacher sign {lean}`η` with $`\eta a` independent of
+{lean}`Y`. -/
 private theorem integral_mul_add_pow_le {η Y : Ω → ℝ} {a : ℝ}
     (hη : HasLaw η rademacherMeasure μ) (hind : IndepFun (fun ω ↦ η ω * a) Y μ)
     (hYint : ∀ n, Integrable (fun ω ↦ Y ω ^ n) μ) {σ : ℝ} (hσ : 0 ≤ σ) {m : ℕ}
@@ -117,7 +125,7 @@ private theorem integral_mul_add_pow_le {η Y : Ω → ℝ} {a : ℝ}
         push_cast
         ring
 
-/-- Khintchine's inequality for real scalars, with the Gaussian constant `(2m - 1)‼`. -/
+/-- Khintchine's inequality for real scalars, with the Gaussian constant $`(2m - 1)!!`. -/
 private theorem integral_sum_mul_pow_le [IsProbabilityMeasure μ] (hindep : iIndepFun ε μ)
     (a : ι → ℝ) (s : Finset ι) (hlaw : ∀ i ∈ s, HasLaw (ε i) rademacherMeasure μ) (m : ℕ) :
     ∫ ω, (∑ i ∈ s, ε i ω * a i) ^ (2 * m) ∂μ ≤ (2 * m - 1)‼ * (∑ i ∈ s, a i ^ 2) ^ m := by
@@ -142,9 +150,11 @@ private theorem integral_sum_mul_pow_le [IsProbabilityMeasure μ] (hindep : iInd
       (integrable_sum_mul_pow s (fun i hi ↦ hlaw i (hs i hi)) a)
       (sum_nonneg fun _ _ ↦ sq_nonneg _) fun l _ ↦ ih (fun i hi ↦ hlaw i (hs i hi)) l
 
-/-- **Khintchine's inequality** for even moments, with the Gaussian constant `(2m - 1)‼`: for
-independent signs `ε i` with law `rademacherMeasure` and vectors `z i` of a real inner product
-space, `𝔼 ‖∑ i ∈ s, ε i • z i‖ ^ (2m) ≤ (2m - 1)‼ (∑ i ∈ s, ‖z i‖ ^ 2) ^ m`. -/
+/-- *Khintchine's inequality* for even moments, with the Gaussian constant $`(2m - 1)!!`: for
+independent signs $`\varepsilon i` with law {name}`rademacherMeasure` and vectors $`z_i` of a real
+inner product space,
+$`\mathbb{E} \left\|\sum_{i \in s} \varepsilon_i \cdot z_i\right\|^{2m} \le (2m - 1)!! \left(\sum_{i \in s} \|z_i\|^2\right)^m`.
+-/
 theorem integral_norm_sum_smul_pow_le_doubleFactorial_mul [IsProbabilityMeasure μ]
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (hindep : iIndepFun ε μ)
     (s : Finset ι) (hlaw : ∀ i ∈ s, HasLaw (ε i) rademacherMeasure μ) (z : ι → E) (m : ℕ) :
@@ -172,9 +182,11 @@ theorem integral_norm_sum_smul_pow_le_doubleFactorial_mul [IsProbabilityMeasure 
     (fun k ↦ integrable_sum_mul_pow s hlaw _ _)
     (fun k ↦ integral_sum_mul_pow_le hindep _ s hlaw m)
 
-/-- **Khintchine's inequality** for even moments, with constant `m ^ m`: for independent signs
-`ε i` with law `rademacherMeasure` and vectors `z i` of a real inner product space,
-`𝔼 ‖∑ i ∈ s, ε i • z i‖ ^ (2m) ≤ m ^ m (∑ i ∈ s, ‖z i‖ ^ 2) ^ m`. -/
+/-- *Khintchine's inequality* for even moments, with constant $`m^m`: for independent signs
+$`\varepsilon i` with law {name}`rademacherMeasure` and vectors $`z_i` of a real inner product
+space,
+$`\mathbb{E} \left\|\sum_{i \in s} \varepsilon_i \cdot z_i\right\|^{2m} \le m^m \left(\sum_{i \in s} \|z_i\|^2\right)^m`.
+-/
 theorem integral_norm_sum_smul_pow_le_pow_mul [IsProbabilityMeasure μ]
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (hindep : iIndepFun ε μ)
     (s : Finset ι) (hlaw : ∀ i ∈ s, HasLaw (ε i) rademacherMeasure μ) (z : ι → E) (m : ℕ) :

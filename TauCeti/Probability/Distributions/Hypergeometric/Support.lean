@@ -8,11 +8,13 @@ module
 public import TauCeti.Probability.Distributions.Hypergeometric.Basic
 public import TauCeti.MeasureTheory.Measure.Support
 
+set_option doc.verso true
+
 /-!
 # Topological supports of hypergeometric laws
 
-The support of a valid hypergeometric law is the integer interval from `n - (N - K)` to
-`min K n`. The lower endpoint counts marked objects forced into the sample; the upper endpoint
+The support of a valid hypergeometric law is the integer interval from $`n - (N - K)` to
+$`\min(K, n)`. The lower endpoint counts marked objects forced into the sample; the upper endpoint
 is the largest possible marked count. Invalid parameters give empty support.
 
 Applying arbitrary labels transports this finite support exactly, even when distinct counts have
@@ -21,7 +23,7 @@ interval between its endpoints. Both formulas include zero populations and deter
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 

@@ -11,22 +11,26 @@ public import TauCeti.MeasureTheory.Constructions.FullShift.Shift
 import TauCeti.MeasureTheory.Constructions.Cylinder.Events
 import TauCeti.Probability.ProductMeasure
 import TauCeti.Probability.Process.Tail.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided Bernoulli shifts are K-systems
 
-* `TauCeti.isKSigmaAlgebra_shiftEquiv_one_infinitePi_const_cylinderEvents_Ici`: for the
-  two-sided Bernoulli shift `(T x) n = x (n + 1)` on `ℤ → A`, the future `σ(x n : n ≥ 0)`
-  (Mathlib's `cylinderEvents (Ici 0)`) is a K σ-algebra (`TauCeti.IsKSigmaAlgebra`), its tail
-  being trivial by Kolmogorov's zero-one law. Hence two-sided Bernoulli shifts are K-systems
-  (`TauCeti.isKSystem_shiftEquiv_one_infinitePi_const`).
-* `TauCeti.not_comap_shiftEquiv_one_cylinderEvents_Iic_le`: on an alphabet with measurable
-  singletons and two distinct points, the past `σ(x n : n ≤ 0)` is not mapped into itself by
+* {forward}`TauCeti.isKSigmaAlgebra_shiftEquiv_one_infinitePi_const_cylinderEvents_Ici`: for the
+  two-sided Bernoulli shift $`(T x)(n) = x(n + 1)` on $`\mathbb{Z} \to A`, the future
+  $`\sigma(x n : n \ge 0)` (Mathlib's {name}`MeasureTheory.cylinderEvents` of
+  {lean}`Set.Ici (0 : ℤ)`) is a K σ-algebra ({name}`TauCeti.IsKSigmaAlgebra`), its tail being
+  trivial by Kolmogorov's zero-one law. Hence two-sided Bernoulli shifts are K-systems
+  ({forward}`TauCeti.isKSystem_shiftEquiv_one_infinitePi_const`).
+* {forward}`TauCeti.not_comap_shiftEquiv_one_cylinderEvents_Iic_le`: on an alphabet with measurable
+  singletons and two distinct points, the past $`\sigma(x n : n \le 0)` is not mapped into itself by
   the shift.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory*, 2023, Proposition 3.5.
+* O. Sarig, _Lecture Notes on Ergodic Theory_, 2023, Proposition 3.5.
 -/
 
 public section
@@ -37,10 +41,10 @@ namespace TauCeti
 
 variable {A : Type*} [mA : MeasurableSpace A]
 
-/-- **Two-sided Bernoulli shifts.** For every probability law `p` on `A`, the future
-`σ(x n : n ≥ 0)` is a K σ-algebra for the two-sided shift `(T x) n = x (n + 1)` on
-`infinitePi p`. (When `p` is not a probability measure, `infinitePi p` is `0` and the statement
-holds trivially.) -/
+/-- *Two-sided Bernoulli shifts.* For every probability law {lean}`p` on {lean}`A`, the future
+$`\sigma(x n : n \ge 0)` is a K σ-algebra for the two-sided shift $`(T x)(n) = x(n + 1)` on
+$`\operatorname{infinitePi}(p)`. (When {lean}`p` is not a probability measure,
+$`\operatorname{infinitePi}(p)` is $`0` and the statement holds trivially.) -/
 theorem isKSigmaAlgebra_shiftEquiv_one_infinitePi_const_cylinderEvents_Ici (p : Measure A) :
     IsKSigmaAlgebra (shiftEquiv (A := A) (1 : ℤ)).toEquiv (Measure.infinitePi fun _ : ℤ ↦ p)
       (cylinderEvents (Ici 0)) where
@@ -83,15 +87,15 @@ theorem isKSigmaAlgebra_shiftEquiv_one_infinitePi_const_cylinderEvents_Ici (p : 
     · exact Or.inl h
     · exact Or.inr ((prob_compl_eq_zero_iff (Probability.tailEvents_le_pi s ht)).2 h)
 
-/-- **Two-sided Bernoulli shifts are K-systems** (Sarig2023, Proposition 3.5). -/
+/-- *Two-sided Bernoulli shifts are K-systems* (Sarig2023, Proposition 3.5). -/
 theorem isKSystem_shiftEquiv_one_infinitePi_const (p : Measure A) :
     IsKSystem (shiftEquiv (A := A) (1 : ℤ)).toEquiv (Measure.infinitePi fun _ : ℤ ↦ p) :=
   isKSystem_iff.2 ⟨cylinderEvents (Ici 0),
     isKSigmaAlgebra_shiftEquiv_one_infinitePi_const_cylinderEvents_Ici p⟩
 
 /-- On an alphabet with measurable singletons and two distinct points, the past
-`σ(x n : n ≤ 0)` is not mapped into itself by pulling back along the two-sided shift
-`(T x) n = x (n + 1)`. -/
+$`\sigma(x n : n \le 0)` is not mapped into itself by pulling back along the two-sided shift
+$`(T x)(n) = x(n + 1)`. -/
 theorem not_comap_shiftEquiv_one_cylinderEvents_Iic_le [MeasurableSingletonClass A] {a b : A}
     (hab : a ≠ b) :
     ¬ MeasurableSpace.comap (shiftEquiv (A := A) (1 : ℤ)).toEquiv (cylinderEvents (Iic 0)) ≤

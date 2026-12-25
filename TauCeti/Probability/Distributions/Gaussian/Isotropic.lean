@@ -14,6 +14,9 @@ import TauCeti.MeasureTheory.Measure.Tilted
 import TauCeti.Probability.Distributions.Gaussian.HeatKernel
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Independence.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic Gaussian vectors
@@ -22,15 +25,15 @@ A vector with scalar covariance matrix is obtained by scaling and translating a 
 Gaussian. A nonzero scale allows standardization, and the squared length of a centered
 projection divided by the variance has chi-squared law with degrees of freedom equal to the
 dimension of the subspace. Projections onto two orthogonal subspaces are independent even
-at zero scale. In dimension at least `3` the real-valued reciprocal `(‖x‖ ^ 2)⁻¹`, which takes
-the value `0` at the origin, is integrable under `N(θ, v I)`
-(`TauCeti.Probability.integrable_inv_norm_sq_multivariateGaussian`).
+at zero scale. In dimension at least $`3` the real-valued reciprocal $`(\|x\|^2)^{-1}`, which takes
+the value $`0` at the origin, is integrable under $`N(\theta, v I)`
+({forward}`TauCeti.Probability.integrable_inv_norm_sq_multivariateGaussian`).
 
-For `v > 0` the law `N(m, v I)` is Lebesgue measure tilted by `x ↦ -‖x - m‖² / (2 v)`
-(`TauCeti.Probability.multivariateGaussian_smul_one_eq_tilted`). Consequently, tilting by
-`x ↦ f x + ⟪g, x⟫` is tilting the law centred at `m + v g` by `f`
-(`TauCeti.Probability.multivariateGaussian_smul_one_tilted_add_inner`): the linear part of a tilt
-of an isotropic Gaussian law is absorbed by a translation, as in the Cameron–Martin formula.
+For $`v > 0` the law $`N(m, v I)` is Lebesgue measure tilted by $`x \mapsto -\|x - m\|^2 / (2 v)`
+({forward}`TauCeti.Probability.multivariateGaussian_smul_one_eq_tilted`). Consequently, tilting by
+$`x \mapsto f(x) + \langle g, x\rangle` is tilting the law centred at $`m + v g` by $`f`
+({forward}`TauCeti.Probability.multivariateGaussian_smul_one_tilted_add_inner`): the linear part of
+a tilt of an isotropic Gaussian law is absorbed by a translation, as in the Cameron–Martin formula.
 -/
 
 public section
@@ -46,8 +49,8 @@ open TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Scaling the standard Gaussian by `σ` and translating by `m` gives covariance `σ² I`.
-The formula includes `σ = 0`. -/
+/-- Scaling the standard Gaussian by {lean}`σ` and translating by {lean}`m` gives covariance
+$`\sigma^2 I`. The formula includes $`\sigma = 0`. -/
 theorem multivariateGaussian_sq_smul_one_eq_map_stdGaussian
     (m : EuclideanSpace ℝ ι) (σ : ℝ) :
     multivariateGaussian m (σ ^ 2 • (1 : Matrix ι ι ℝ)) =
@@ -70,7 +73,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {Z : Ω → E}
 
 /-- A real linear functional of a standard Gaussian is centered Gaussian with variance the
-squared norm of the functional. In particular a unit functional has law `gaussianReal 0 1`. -/
+squared norm of the functional. In particular a unit functional has law {lean}`gaussianReal 0 1`. -/
 theorem HasLaw.strongDual_stdGaussian (hZ : HasLaw Z (stdGaussian E) P)
     (L : StrongDual ℝ E) :
     HasLaw (fun ω ↦ L (Z ω)) (gaussianReal 0 ((‖L‖ ^ 2 : ℝ).toNNReal)) P := by
@@ -140,11 +143,12 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- In dimension at least `3`, the real-valued reciprocal `(‖x‖ ^ 2)⁻¹`, which takes the value `0`
-at the origin, is integrable under `multivariateGaussian θ (v I)` for every real `v`. For `v > 0`
-this is the usual integrability of `‖x‖⁻²` under `N(θ, v I)`; for `v ≤ 0` the law is the point
-mass at `θ` (the fallback value of `multivariateGaussian` when `v < 0`), and when `θ = 0` the
-statement relies on the convention `0⁻¹ = 0`. -/
+/-- In dimension at least $`3`, the real-valued reciprocal $`(\|x\|^2)^{-1}`, which takes the value
+$`0` at the origin, is integrable under $`\operatorname{multivariateGaussian}(\theta, v(I))` for
+every real {lean}`v`. For $`v > 0` this is the usual integrability of $`\|x\|^{-2}` under
+$`N(\theta, v I)`; for $`v \le 0` the law is the point mass at {lean}`θ` (the fallback value of
+{name}`multivariateGaussian` when $`v < 0`), and when $`\theta = 0` the statement relies on the
+convention $`0^{-1} = 0`. -/
 theorem integrable_inv_norm_sq_multivariateGaussian (hι : 3 ≤ Fintype.card ι) (v : ℝ)
     (θ : EuclideanSpace ℝ ι) :
     Integrable (fun x : EuclideanSpace ℝ ι ↦ (‖x‖ ^ 2)⁻¹)
@@ -176,23 +180,23 @@ theorem integrable_inv_norm_sq_multivariateGaussian (hι : 3 ≤ Fintype.card ι
     have h1 : 1 ≤ ‖x‖ ^ 2 := one_le_pow₀ (by simpa using hx)
     exact mul_le_of_le_one_right (hφnn x) (inv_le_one_of_one_le₀ h1)
 
-/-- The exponent of the density of `N(m, v I)`: `-⟪x - m, (v I)⁻¹ (x - m)⟫ / 2` is
-`-‖x - m‖² / (2 v)`. -/
+/-- The exponent of the density of $`N(m, v I)`: $`-\langle x - m, (v I)^{-1} (x - m)\rangle / 2` is
+$`-\|x - m\|^2 / (2 v)`. -/
 private lemma neg_inner_smul_one_inv_div_two {v : ℝ} (hv : 0 < v) (m x : EuclideanSpace ℝ ι) :
     -⟪x - m, (v • (1 : Matrix ι ι ℝ))⁻¹.toEuclideanLin (x - m)⟫ / 2 = -‖x - m‖ ^ 2 / (2 * v) := by
   rw [Matrix.inner_toEuclideanLin_smul_one_inv, RCLike.ofReal_real_eq_id, id_eq]
   field_simp
 
-/-- **An isotropic Gaussian law is a Gibbs measure.** For `v > 0`, `N(m, v I)` is Lebesgue measure
-tilted by `x ↦ -‖x - m‖² / (2 v)`. -/
+/-- *An isotropic Gaussian law is a Gibbs measure.* For $`v > 0`, $`N(m, v I)` is Lebesgue measure
+tilted by $`x \mapsto -\|x - m\|^2 / (2 v)`. -/
 theorem multivariateGaussian_smul_one_eq_tilted {v : ℝ} (hv : 0 < v) (m : EuclideanSpace ℝ ι) :
     multivariateGaussian m (v • 1) = volume.tilted fun x ↦ -‖x - m‖ ^ 2 / (2 * v) := by
   simp_rw [multivariateGaussian_eq_tilted (Matrix.PosDef.one.smul hv) m,
     neg_inner_smul_one_inv_div_two hv m]
 
-/-- **Tilting an isotropic Gaussian law by a linear function moves its centre.** For `v > 0`,
-tilting `N(a, v I)` by `x ↦ f x + ⟪g, x⟫` is tilting `N(a + v g, v I)` by `f`. No integrability
-of `exp ∘ f` is needed: without it both sides are zero. -/
+/-- *Tilting an isotropic Gaussian law by a linear function moves its centre.* For $`v > 0`, tilting
+$`N(a, v I)` by $`x \mapsto f(x) + \langle g, x\rangle` is tilting $`N(a + v g, v I)` by {lean}`f`.
+No integrability of $`\exp \circ f` is needed: without it both sides are zero. -/
 theorem multivariateGaussian_smul_one_tilted_add_inner {v : ℝ} (hv : 0 < v)
     (a g : EuclideanSpace ℝ ι) (f : EuclideanSpace ℝ ι → ℝ) :
     (multivariateGaussian a (v • 1)).tilted (fun x ↦ f x + ⟪g, x⟫) =

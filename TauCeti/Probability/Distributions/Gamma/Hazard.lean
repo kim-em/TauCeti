@@ -8,14 +8,18 @@ module
 public import TauCeti.Probability.Distributions.Gamma.Cdf
 public import TauCeti.Probability.Hazard
 import TauCeti.Probability.Distributions.Gamma.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gamma hazard
 
-For positive shape and rate, the Gamma survival is `1 - regularizedGamma a (r * x)`.
-It is positive at every finite point. Dividing the density by this survival gives a hazard
-integrable on every compact interval, including at zero when the shape is below one.
-Its integral from zero is the negative logarithm of survival.
+For positive shape and rate, the Gamma survival is
+{forward_lean (ns := TauCeti.Probability)}`1 - regularizedGamma a (r * x)`. It is positive at every
+finite point. Dividing the density by this survival gives a hazard integrable on every compact
+interval, including at zero when the shape is below one. Its integral from zero is the negative
+logarithm of survival.
 
 ## References
 
@@ -54,7 +58,7 @@ theorem intervalIntegrable_gammaPDFReal_div_one_sub_cdf
     (fun t _ => cdf_gammaMeasure_lt_one ha hr t)
 
 /-- The integrated Gamma hazard is the negative logarithm of its regularized-Gamma tail.
-The formula holds also at nonpositive `x`, where both sides vanish. -/
+The formula holds also at nonpositive {lean}`x`, where both sides vanish. -/
 theorem integral_gammaPDFReal_div_one_sub_cdf (ha : 0 < a) (hr : 0 < r) (x : ℝ) :
     ∫ t in (0 : ℝ)..x, gammaPDFReal a r t / (1 - cdf (gammaMeasure a r) t) =
       -Real.log (1 - regularizedGamma a (r * x)) := by

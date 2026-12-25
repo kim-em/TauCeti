@@ -10,30 +10,33 @@ import TauCeti.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.HasLaw
 
+set_option doc.verso true
+
 /-!
 # Moments of the generalized Pareto distribution
 
-For positive scale `s`, the generalized Pareto law of shape `ξ` has a finite absolute moment
-of any nonnegative real order `p` exactly when `p * ξ < 1`. In particular, every finite moment
+For positive scale $`s`, the generalized Pareto law of shape $`\xi` has a finite absolute moment of
+any nonnegative real order $`p` exactly when $`p \cdot \xi < 1`. In particular, every finite moment
 exists at nonpositive shape, whereas positive shape gives a sharp upper threshold.
 
-Its `n`-th raw moment is `s ^ n * n! / ∏ j ∈ Finset.range n, (1 - (j + 1) * ξ)`
-for `n * ξ < 1`. Its mean is `s / (1 - ξ)` for `ξ < 1`, its second raw moment is
-`2 * s ^ 2 / ((1 - ξ) * (1 - 2 * ξ))` for `2 * ξ < 1`, and its variance is
-`s ^ 2 / ((1 - ξ) ^ 2 * (1 - 2 * ξ))` on the same second-moment domain.
-The integrability equivalences include divergence at the boundary; the real-valued formulas
-are asserted only where the corresponding moments exist.
+Its $`n`-th raw moment is
+{forward_lean}`(s ^ n * (Nat.factorial n : ℝ) / ∏ j ∈ Finset.range n, (1 - (j + 1) * ξ) : ℝ)` for
+$`n \cdot \xi < 1`. Its mean is $`s / (1 - \xi)` for $`\xi < 1`, its second raw moment is
+$`2 \cdot s^2 / ((1 - \xi) \cdot (1 - 2 \cdot \xi))` for $`2 \cdot \xi < 1`, and its variance is
+$`s^2 / ((1 - \xi)^2 \cdot (1 - 2 \cdot \xi))` on the same second-moment domain. The integrability
+equivalences include divergence at the boundary; the real-valued formulas are asserted only where
+the corresponding moments exist.
 
 These results use the defining exponential transformation, including the separate zero-shape
 exponential law, and need no density representation.
 
-The corresponding declarations in `ProbabilityTheory.HasLaw` transfer the sharp finite-`Lᵖ` and
-natural-moment criteria and formulas, mean, second raw moment, and variance to random variables
+The corresponding declarations in {name}`ProbabilityTheory.HasLaw` transfer the sharp finite-$`L^p`
+and natural-moment criteria and formulas, mean, second raw moment, and variance to random variables
 carrying the law.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 4.
 -/
 
@@ -59,8 +62,8 @@ private lemma generalizedParetoMeasure_eq_map_affine (hs : 0 < s) (hξ : ξ ≠ 
   simp only [Function.comp_apply]
   ring
 
-/-- The identity belongs to finite `Lᵖ` under a positive-scale generalized Pareto law exactly
-when `p * ξ < 1`. This includes order zero and every nonpositive shape. -/
+/-- The identity belongs to finite $`L^p` under a positive-scale generalized Pareto law exactly
+when $`p \cdot \xi < 1`. This includes order zero and every nonpositive shape. -/
 @[simp]
 theorem memLp_id_generalizedParetoMeasure_iff (hs : 0 < s) (p : ℝ≥0) :
     MemLp id p (generalizedParetoMeasure s ξ) ↔ (p : ℝ) * ξ < 1 := by
@@ -230,8 +233,8 @@ open MeasureTheory TauCeti.Probability
 
 variable {s ξ : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
-/-- A positive-scale generalized Pareto random variable belongs to finite `Lᵖ` exactly when
-`p * ξ < 1`. This includes order zero and every nonpositive shape. -/
+/-- A positive-scale generalized Pareto random variable belongs to finite $`L^p` exactly when
+$`p \cdot \xi < 1`. This includes order zero and every nonpositive shape. -/
 theorem memLp_generalizedParetoMeasure_iff
     (hX : HasLaw X (generalizedParetoMeasure s ξ) P) (hs : 0 < s) (p : ℝ≥0) :
     MemLp X p P ↔ (p : ℝ) * ξ < 1 := by

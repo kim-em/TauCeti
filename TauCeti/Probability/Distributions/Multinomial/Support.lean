@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.Multinomial.Basic
 public import TauCeti.MeasureTheory.Measure.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological support of multinomial laws
@@ -20,13 +23,13 @@ The formulas include zero trials and probability vectors on simplex faces.
 
 ## Main results
 
-* `TauCeti.Probability.support_multinomialMeasure`: exact native support.
-* `TauCeti.Probability.support_map_multinomialMeasure`: support after applying arbitrary labels
-  in a T₁ Borel space; labels need not be injective.
+* {forward}`TauCeti.Probability.support_multinomialMeasure`: exact native support.
+* {forward}`TauCeti.Probability.support_map_multinomialMeasure`: support after applying arbitrary
+  labels in a T₁ Borel space; labels need not be injective.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 35.
 -/
 
@@ -39,7 +42,7 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The support consists of count vectors with total `n` that assign no counts to zero-weight
+/-- The support consists of count vectors with total {lean}`n` that assign no counts to zero-weight
 cells. This includes the singleton zero vector when there are no trials. -/
 @[simp]
 theorem support_multinomialMeasure (n : ℕ) (p : StdSimplex NNReal ι) :
@@ -48,9 +51,9 @@ theorem support_multinomialMeasure (n : ℕ) (p : StdSimplex NNReal ι) :
   rw [Measure.support_eq_setOf_singleton_ne_zero]
   simp only [multinomialMeasure_singleton_ne_zero_iff]
 
-/-- Applying labels to multinomial counts transports their finite support exactly, even when
-several count vectors have the same label. No closure of the image is needed.
-Taking `f := multinomialToEuclidean` gives the exact support of the Euclidean cast law. -/
+/-- Applying labels to multinomial counts transports their finite support exactly, even when several
+count vectors have the same label. No closure of the image is needed. Taking $`f` to be
+{name}`multinomialToEuclidean` gives the exact support of the Euclidean cast law. -/
 @[simp]
 theorem support_map_multinomialMeasure {E : Type*} [TopologicalSpace E] [T1Space E]
     [MeasurableSpace E] [BorelSpace E] (n : ℕ) (p : StdSimplex NNReal ι)

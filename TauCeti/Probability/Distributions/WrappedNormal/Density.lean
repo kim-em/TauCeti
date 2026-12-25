@@ -13,32 +13,35 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.PoissonSummation
 import TauCeti.Probability.Distributions.Gaussian.Periodization
 import TauCeti.MeasureTheory.Measure.AddCircle
 
+set_option doc.verso true
+
 /-!
 # Density of the wrapped normal law
 
-At positive variance `v`, the wrapped normal law with location `m` has a continuous, strictly
-positive density relative to normalized Haar measure on `AddCircle (2 * π)`. It is `2 * π` times
-the periodized Gaussian density: for real representatives `a` of `m` and `x` of `θ`,
+At positive variance $`v`, the wrapped normal law with location $`m` has a continuous, strictly
+positive density relative to normalized Haar measure on $`\operatorname{AddCircle}(2 \pi)`. It is
+$`2 \cdot \pi` times the periodized Gaussian density: for real representatives $`a` of $`m` and $`x`
+of $`\theta`,
 
-`wrappedNormalPDFReal a v x = 2 * π * ∑ k : ℤ, gaussianPDFReal a v (x + 2 * π * k)`.
+$`\operatorname{wrappedNormalPDFReal}(a, v, x) = 2 \pi \sum_{k \in \mathbb{Z}} \operatorname{gaussianPDFReal}(a, v, x + 2 \pi k)`.
 
 The density is defined on circle points, so it does not depend on the chosen representatives.
 By Poisson summation it also has the Fourier-series form
 
-`wrappedNormalPDFReal a v x = 1 + 2 * ∑ n ≥ 1, exp (-n ^ 2 * v / 2) * cos (n * (x - a))`,
+$`\operatorname{wrappedNormalPDFReal}(a, v, x) = 1 + 2 \sum_{n \ge 1} \exp(-n^2 v / 2) \cos(n (x - a))`,
 
-and this cosine series converges uniformly in `x`, so it may be integrated termwise. Both
-expressions are bridged through the Gaussian lattice sum `Real.gaussianLatticeSum`.
+and this cosine series converges uniformly in $`x`, so it may be integrated termwise. Both
+expressions are bridged through the Gaussian lattice sum {name}`Real.gaussianLatticeSum`.
 
 The real and extended nonnegative densities are totalized at variance zero by the zero function:
 the zero-variance law is a Dirac mass with no density relative to Haar measure.
 
 The measure identity is obtained by reducing the Gaussian law, together with its density, modulo
-`2 * π` (`AddCircle.map_coe_withDensity`).
+$`2 \cdot \pi` ({name}`AddCircle.map_coe_withDensity`).
 
 ## References
 
-* K. V. Mardia and P. E. Jupp, *Directional Statistics*, Wiley, 2000, section 3.5.
+* K. V. Mardia and P. E. Jupp, _Directional Statistics_, Wiley, 2000, section 3.5.
 -/
 
 public section
@@ -52,9 +55,9 @@ namespace TauCeti.Probability
 
 local instance instFactTwoPiPosWrappedNormal : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- The real density of the wrapped normal law relative to normalized Haar measure: `2 * π` times
-the periodization of the centred Gaussian density, evaluated at `θ - m`. At variance zero it is
-the zero function. -/
+/-- The real density of the wrapped normal law relative to normalized Haar measure: $`2 \cdot \pi`
+times the periodization of the centred Gaussian density, evaluated at $`\theta - m`. At variance
+zero it is the zero function. -/
 def wrappedNormalPDFReal (m : AddCircle (2 * π)) (v : ℝ≥0) (θ : AddCircle (2 * π)) : ℝ :=
   2 * π * QuotientAddGroup.automorphize (gaussianPDFReal 0 v) (θ - m)
 
@@ -68,14 +71,14 @@ theorem wrappedNormalPDFReal_def (m : AddCircle (2 * π)) (v : ℝ≥0) (θ : Ad
       2 * π * QuotientAddGroup.automorphize (gaussianPDFReal 0 v) (θ - m) := by
   rw [wrappedNormalPDFReal]
 
-/-- The extended density is obtained from the real density by `ENNReal.ofReal`. -/
+/-- The extended density is obtained from the real density by {name}`ENNReal.ofReal`. -/
 @[simp]
 theorem wrappedNormalPDF_apply (m : AddCircle (2 * π)) (v : ℝ≥0) (θ : AddCircle (2 * π)) :
     wrappedNormalPDF m v θ = ENNReal.ofReal (wrappedNormalPDFReal m v θ) := by
   rw [wrappedNormalPDF]
 
-/-- In real representatives, the wrapped normal density is `2 * π` times the periodized Gaussian
-density with mean `a`. -/
+/-- In real representatives, the wrapped normal density is $`2 \cdot \pi` times the periodized
+Gaussian density with mean {lean}`a`. -/
 theorem wrappedNormalPDFReal_coe (a : ℝ) (v : ℝ≥0) (x : ℝ) :
     wrappedNormalPDFReal a v x = 2 * π * ∑' k : ℤ, gaussianPDFReal a v (x + 2 * π * k) := by
   rw [wrappedNormalPDFReal_def, ← AddCircle.coe_sub, AddCircle.automorphize_coe]
@@ -103,8 +106,8 @@ theorem wrappedNormalPDFReal_coe_eq_gaussianLatticeSum (a : ℝ) (v : ℝ≥0) (
   congr 1
   rw [← div_eq_mul_inv (2 * π), Real.div_sqrt, div_eq_mul_inv]
 
-/-- **Fourier series of the wrapped normal density.** At positive variance, in real
-representatives, the density is `1 + 2 * ∑ n ≥ 1, exp (-n ^ 2 * v / 2) * cos (n * (x - a))`. -/
+/-- *Fourier series of the wrapped normal density.* At positive variance, in real
+representatives, the density is $`1 + 2 \sum_{n \ge 1} \exp(-n^2 v / 2) \cos(n (x - a))`. -/
 theorem hasSum_wrappedNormalPDFReal_coe {v : ℝ≥0} (hv : v ≠ 0) (a x : ℝ) :
     HasSum (fun n : ℕ ↦ 2 * rexp (-((n + 1 : ℝ) ^ 2 * v / 2)) * cos ((n + 1 : ℝ) * (x - a)))
       (wrappedNormalPDFReal a v x - 1) := by

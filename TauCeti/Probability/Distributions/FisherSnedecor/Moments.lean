@@ -12,38 +12,46 @@ import TauCeti.Probability.Distributions.Beta.Basic
 import TauCeti.Probability.GeneratingFunction
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of Fisher's F distribution
 
-This file establishes the sharp moment and exponential-integrability theory of the
-Fisher--Snedecor law: all natural moments, the mean, the second raw moment, the variance, the exact
-integrability thresholds at which these moments diverge, and the exact exponential-integrability
-domain. The natural moment of order `q` exists exactly when `2 * q < n` and is then a quotient of
-beta functions. Since the law is positive and has only polynomial decay, its exponential
-moments exist exactly at nonpositive rates.
+This file establishes the sharp moment and exponential-integrability theory of the Fisher--Snedecor
+law: all natural moments, the mean, the second raw moment, the variance, the exact integrability
+thresholds at which these moments diverge, and the exact exponential-integrability domain. The
+natural moment of order $`q` exists exactly when $`2 \cdot q < n` and is then a quotient of beta
+functions. Since the law is positive and has only polynomial decay, its exponential moments exist
+exactly at nonpositive rates.
 
 ## Main results
 
-* `integrable_pow_fisherSnedecorMeasure_iff` gives the sharp natural-moment threshold
-  `2 * q < n`.
-* `integral_pow_fisherSnedecorMeasure` computes every finite natural moment in beta-function form.
-* `integrable_id_fisherSnedecorMeasure_iff` and `integrable_sq_fisherSnedecorMeasure_iff` give
-  the two sharp integrability thresholds, hence also the divergence at and below them.
-* `integral_id_fisherSnedecorMeasure` computes the mean.
-* `integral_sq_fisherSnedecorMeasure` computes the second raw moment.
-* `variance_id_fisherSnedecorMeasure` computes the variance.
-* `integrableExpSet_id_fisherSnedecorMeasure` identifies the exponential-integrability domain as
-  the nonpositive half-line.
-* the corresponding results in `ProbabilityTheory.HasLaw` transfer the moment and
+* {forward_lean (ns := TauCeti.Probability)}`integrable_pow_fisherSnedecorMeasure_iff` gives the
+  sharp natural-moment threshold $`2 \cdot q < n`.
+* {forward_lean (ns := TauCeti.Probability)}`integral_pow_fisherSnedecorMeasure` computes every
+  finite natural moment in beta-function form.
+* {forward (full := TauCeti.Probability.integrable_id_fisherSnedecorMeasure_iff)}`integrable_id_fisherSnedecorMeasure_iff`
+  and {forward_lean (ns := TauCeti.Probability)}`integrable_sq_fisherSnedecorMeasure_iff` give the
+  two sharp integrability thresholds, hence also the divergence at and below them.
+* {forward (full := TauCeti.Probability.integral_id_fisherSnedecorMeasure)}`integral_id_fisherSnedecorMeasure`
+  computes the mean.
+* {forward_lean (ns := TauCeti.Probability)}`integral_sq_fisherSnedecorMeasure` computes the second
+  raw moment.
+* {forward (full := TauCeti.Probability.variance_id_fisherSnedecorMeasure)}`variance_id_fisherSnedecorMeasure`
+  computes the variance.
+* {forward (full := TauCeti.Probability.integrableExpSet_id_fisherSnedecorMeasure)}`integrableExpSet_id_fisherSnedecorMeasure`
+  identifies the exponential-integrability domain as the nonpositive half-line.
+* the corresponding results in {name}`ProbabilityTheory.HasLaw` transfer the moment and
   exponential-integrability theory to every random variable with a Fisher--Snedecor law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, and N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 27.
 * The formal beta-kernel argument follows
-  `TauCeti.Probability.Distributions.StudentT.Moments`.
+  {module -checked}`TauCeti.Probability.Distributions.StudentT.Moments`.
 -/
 
 public section
@@ -253,7 +261,7 @@ private lemma betaMomentIntegrand_eq (q : ℕ) {u : ℝ}
         (u ^ (m / 2 + q - 1) * (1 - u) ^ (n / 2 - q - 1)) := by
       rw [hpowu, hpowv]
 
-/-- The `q`th natural moment of a Fisher--Snedecor law, in beta-function form. -/
+/-- The {lean}`q`th natural moment of a Fisher--Snedecor law, in beta-function form. -/
 @[simp]
 theorem integral_pow_fisherSnedecorMeasure (hm : 0 < m) (q : ℕ)
     (hq : 2 * q < n) :
@@ -274,7 +282,7 @@ theorem integral_pow_fisherSnedecorMeasure (hm : 0 < m) (q : ℕ)
   · intro u hu
     rw [betaPDFReal, ite_eq_right (by simpa only [mem_Ioo] using hu), zero_mul]
 
-/-- The mean of a Fisher--Snedecor law is `n / (n - 2)` when `2 < n`. -/
+/-- The mean of a Fisher--Snedecor law is $`n / (n - 2)` when $`2 < n`. -/
 @[simp]
 theorem integral_id_fisherSnedecorMeasure (hm : 0 < m) (hn : 2 < n) :
     ∫ x, x ∂fisherSnedecorMeasure m n = n / (n - 2) := by
@@ -290,7 +298,7 @@ theorem integral_id_fisherSnedecorMeasure (hm : 0 < m) (hn : 2 < n) :
       field_simp [hm.ne', (by linarith : n - 2 ≠ 0)]
 
 /-- The second raw moment of a Fisher--Snedecor law is
-`n ^ 2 * (m + 2) / (m * (n - 2) * (n - 4))` when `4 < n`. -/
+$`n^2 \cdot (m + 2) / (m \cdot (n - 2) \cdot (n - 4))` when $`4 < n`. -/
 @[simp]
 theorem integral_sq_fisherSnedecorMeasure (hm : 0 < m) (hn : 4 < n) :
     ∫ x, x ^ 2 ∂fisherSnedecorMeasure m n =
@@ -313,7 +321,7 @@ theorem integral_sq_fisherSnedecorMeasure (hm : 0 < m) (hn : 4 < n) :
       field_simp [hm.ne', (by linarith : n - 2 ≠ 0), (by linarith : n - 4 ≠ 0)]
 
 /-- The variance of a Fisher--Snedecor law is
-`2 * n ^ 2 * (m + n - 2) / (m * (n - 2) ^ 2 * (n - 4))` when `4 < n`. -/
+$`2 \cdot n^2 \cdot (m + n - 2) / (m \cdot (n - 2)^2 \cdot (n - 4))` when $`4 < n`. -/
 @[simp]
 theorem variance_id_fisherSnedecorMeasure (hm : 0 < m) (hn : 4 < n) :
     variance id (fisherSnedecorMeasure m n) =

@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.Gamma.Basic
 public import TauCeti.Probability.StochasticOrder.Basic
 public import TauCeti.Probability.StochasticOrder.LikelihoodRatio
 import TauCeti.Probability.Distributions.Gamma.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stochastic comparison of Gamma laws
@@ -20,25 +23,33 @@ at least one. Equal shapes are handled without introducing a Gamma law of shape 
 
 The cdf inequalities yield ordered interior quantiles and an almost surely ordered
 common-uniform quantile coupling. Its marginals are the two Gamma laws by
-`MeasureTheory.Measure.isCoupling_quantileCoupling`.
+{name}`MeasureTheory.Measure.isCoupling_quantileCoupling`.
 
 ## Main results
 
-* `cdf_gammaMeasure_le_of_shape_le`: cdfs decrease as the shape increases.
-* `cdf_gammaMeasure_le_of_rate_le`: cdfs increase as the rate increases.
-* `cdf_gammaMeasure_le`: simultaneous comparison of shape and rate.
-* `quantile_gammaMeasure_le`: the corresponding interior quantile inequality.
-* `ae_fst_le_snd_quantileCoupling_gammaMeasure`: the common-uniform ordered coupling.
-* `TauCeti.likelihoodRatioLE_gammaMeasure`: in the likelihood ratio order, Gamma laws increase
-  with the shape and decrease with the rate.
+* {forward (full := TauCeti.Probability.cdf_gammaMeasure_le_of_shape_le)}`cdf_gammaMeasure_le_of_shape_le`:
+  cdfs decrease as the shape increases.
+* {forward (full := TauCeti.Probability.cdf_gammaMeasure_le_of_rate_le)}`cdf_gammaMeasure_le_of_rate_le`:
+  cdfs increase as the rate increases.
+* {forward (full := TauCeti.Probability.cdf_gammaMeasure_le)}`cdf_gammaMeasure_le`: simultaneous
+  comparison of shape and rate.
+* {forward (full := TauCeti.Probability.quantile_gammaMeasure_le)}`quantile_gammaMeasure_le`: the
+  corresponding interior quantile inequality.
+* {forward (full := TauCeti.Probability.ae_fst_le_snd_quantileCoupling_gammaMeasure)}`ae_fst_le_snd_quantileCoupling_gammaMeasure`:
+  the common-uniform ordered coupling.
+* {forward}`TauCeti.likelihoodRatioLE_gammaMeasure`: in the likelihood ratio order, Gamma laws
+  increase with the shape and decrease with the rate.
 
-The cdf, quantile and coupling results use `gammaMeasure_conv_gammaMeasure` and
-`gammaMeasure_map_const_mul`. The likelihood ratio comparison comes from the density criterion
-`TauCeti.likelihoodRatioLE_withDensity_of_forall`, applied to the Gamma densities on `(0, ∞)`.
+The cdf, quantile and coupling results use
+{name (full := TauCeti.Probability.gammaMeasure_conv_gammaMeasure)}`gammaMeasure_conv_gammaMeasure`
+and {name (full := TauCeti.Probability.gammaMeasure_map_const_mul)}`gammaMeasure_map_const_mul`. The
+likelihood ratio comparison comes from the density criterion
+{name}`TauCeti.likelihoodRatioLE_withDensity_of_forall`, applied to the Gamma densities on
+$`(0, \infty)`.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007, Chapter 1.
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007, Chapter 1.
 -/
 
 public section
@@ -109,9 +120,10 @@ namespace TauCeti
 
 open Real Set
 
-/-- **Gamma laws increase in the likelihood ratio order with the shape and decrease with the
-rate**: `gammaMeasure a r ≤lr gammaMeasure b s` for `0 < a ≤ b` and `0 < s ≤ r`. On `(0, ∞)` the
-density ratio is a positive multiple of `x ^ (b - a) e ^ ((r - s) x)`. -/
+/-- *Gamma laws increase in the likelihood ratio order with the shape and decrease with the rate*:
+$`\operatorname{gammaMeasure}(a, r) \le_{\mathrm{lr}} \operatorname{gammaMeasure}(b, s)` for
+$`0 < a \le b` and $`0 < s \le r`. On $`(0, \infty)` the density ratio is a positive multiple of
+$`x^{b - a} e^{(r - s) x}`. -/
 theorem likelihoodRatioLE_gammaMeasure {a b r s : ℝ} (ha : 0 < a) (hab : a ≤ b) (hs : 0 < s)
     (hsr : s ≤ r) : LikelihoodRatioLE (gammaMeasure a r) (gammaMeasure b s) := by
   have := isProbabilityMeasure_gammaMeasure ha (hs.trans_le hsr)

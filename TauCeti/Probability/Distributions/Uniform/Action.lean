@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 public import Mathlib.GroupTheory.GroupAction.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniform laws from finite transitive actions
 

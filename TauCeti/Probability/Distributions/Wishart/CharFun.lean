@@ -10,49 +10,51 @@ public import TauCeti.Probability.Moments.ComplexMGF
 
 import Mathlib.MeasureTheory.Group.Convolution
 import TauCeti.Probability.Distributions.Wishart.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic functions of the Wishart families
 
-A symmetric matrix `Θ` pairs with a symmetric matrix `A` through the trace statistic
-`A ↦ trace (Θ * A)`, which by `selfAdjoint.inner_eq_trace_mul` is the Frobenius inner product of
-the symmetric subspace. So `MeasureTheory.charFun` of a law on that subspace, evaluated at `Θ`,
-is the value at `Complex.I` of `ProbabilityTheory.complexMGF` of the trace statistic, and a
-closed form for the moment-generating function of that statistic determines the characteristic
-function by analytic continuation.
+A symmetric matrix $`\Theta` pairs with a symmetric matrix $`A` through the trace statistic
+$`A \mapsto \operatorname{trace}(\Theta \cdot A)`, which by {name}`selfAdjoint.inner_eq_trace_mul`
+is the Frobenius inner product of the symmetric subspace. So {name}`MeasureTheory.charFun` of a law
+on that subspace, evaluated at $`\Theta`, is the value at {name}`Complex.I` of
+{name}`ProbabilityTheory.complexMGF` of the trace statistic, and a closed form for the
+moment-generating function of that statistic determines the characteristic function by analytic
+continuation.
 
-The moment-generating function of the Wishart trace statistic is a real power of the determinant
-of the pencil `1 - (2 * t) • B`, where `B` is the Hermitian sandwich `√S * Θ * √S`. Diagonalizing
-`B` turns that determinant into the product `∏ j, (1 - 2 * t * λ j)` over the eigenvalues of `B`,
-which is the shape that `TauCeti.complexMGF_I_eq_exp_of_mgf_eq_prod_rpow` continues. The answer
-is therefore an exponential of a *sum* of principal logarithms, one per eigenvalue, and not a
-principal complex power of the determinant: collecting the factors before taking the logarithm
-can cross the branch cut.
+The moment-generating function of the Wishart trace statistic is a real power of the determinant of
+the pencil $`1 - (2 \cdot t) \cdot B`, where $`B` is the Hermitian sandwich
+$`\sqrt{S} \cdot \Theta \cdot \sqrt{S}`. Diagonalizing $`B` turns that determinant into the product
+$`\prod_j (1 - 2 \cdot t \cdot \lambda_j)` over the eigenvalues of $`B`, which is the shape that
+{name}`TauCeti.complexMGF_I_eq_exp_of_mgf_eq_prod_rpow` continues. The answer is therefore an
+exponential of a _sum_ of principal logarithms, one per eigenvalue, and not a principal complex
+power of the determinant: collecting the factors before taking the logarithm can cross the branch
+cut.
 
 ## Main results
 
-* `selfAdjoint.charFun_eq_complexMGF_trace_mul` — on the symmetric subspace, the characteristic
-  function at `Θ` is the complex moment-generating function of the trace statistic at
-  `Complex.I`.
-* `TauCeti.Probability.charFun_eq_exp_of_mgf_trace_mul_eq_det_rpow` — the spectral characteristic
-  function of
-  any law on the symmetric subspace whose trace moment-generating function is a real power of a
-  Hermitian pencil determinant.
-* `TauCeti.Probability.charFun_wishartGramMeasure` — the characteristic function of the
+* {forward}`selfAdjoint.charFun_eq_complexMGF_trace_mul` — on the symmetric subspace, the
+  characteristic function at $`\Theta` is the complex moment-generating function of the trace
+  statistic at {name}`Complex.I`.
+* {forward}`TauCeti.Probability.charFun_eq_exp_of_mgf_trace_mul_eq_det_rpow` — the spectral
+  characteristic function of any law on the symmetric subspace whose trace moment-generating
+  function is a real power of a Hermitian pencil determinant.
+* {forward}`TauCeti.Probability.charFun_wishartGramMeasure` — the characteristic function of the
   Gaussian-Gram Wishart
   law, at every degree and every scale matrix.
-* `TauCeti.Probability.charFun_nonsingularWishartMeasure` — the characteristic function of the
-  nonsingular
-  density family, the same formula with the real degree in place of the natural one.
-* `TauCeti.Probability.nonsingularWishartMeasure_conv_nonsingularWishartMeasure` — at a fixed scale
-  the
-  degrees of the nonsingular family add under convolution, since the exponent is linear in the
-  degree.
+* {forward}`TauCeti.Probability.charFun_nonsingularWishartMeasure` — the characteristic function of
+  the nonsingular density family, the same formula with the real degree in place of the natural one.
+* {forward}`TauCeti.Probability.nonsingularWishartMeasure_conv_nonsingularWishartMeasure` — at a
+  fixed scale the degrees of the nonsingular family add under convolution, since the exponent is
+  linear in the degree.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley (1982), Theorem 3.2.3.
-* E. Mayerhofer, *Reforming the Wishart characteristic function*,
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley (1982), Theorem 3.2.3.
+* E. Mayerhofer, _Reforming the Wishart characteristic function_,
   [arXiv:1901.09347](https://arxiv.org/abs/1901.09347), for the branch analysis that forces the
   sum-of-logarithms form.
 -/
@@ -65,9 +67,10 @@ open Complex MeasureTheory ProbabilityTheory
 
 namespace selfAdjoint
 
-/-- On the symmetric subspace the Frobenius pairing with `Θ` is the trace statistic
-`A ↦ trace (Θ * A)`, so the characteristic function of a law there, evaluated at `Θ`, is the
-value of the complex moment-generating function of that statistic at `Complex.I`. -/
+/-- On the symmetric subspace the Frobenius pairing with {lean}`Θ` is the trace statistic
+$`A \mapsto \operatorname{trace}(\Theta \cdot A)`, so the characteristic function of a law there,
+evaluated at {lean}`Θ`, is the value of the complex moment-generating function of that statistic at
+{name}`Complex.I`. -/
 theorem charFun_eq_complexMGF_trace_mul {p : ℕ}
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ))
     (μ : Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ))) :
@@ -82,14 +85,15 @@ namespace TauCeti.Probability
 
 variable {p : ℕ}
 
-/-- **The spectral characteristic function of a symmetric-matrix law with a determinant-power
-trace transform.** If the moment-generating function of the trace statistic `A ↦ trace (Θ * A)`
-is `det (1 - (2 * t) • B) ^ (-c)` wherever that Hermitian pencil is positive definite, then the
-characteristic function at `Θ` is the exponential of `-c` times the sum of the principal
-logarithms of `1 - 2 * I * λ` over the eigenvalues `λ` of `B`.
+/-- *The spectral characteristic function of a symmetric-matrix law with a determinant-power trace
+transform.* If the moment-generating function of the trace statistic
+$`A \mapsto \operatorname{trace}(\Theta \cdot A)` is $`\det (1 - (2 \cdot t) \cdot B)^{-c}` wherever
+that Hermitian pencil is positive definite, then the characteristic function at {lean}`Θ` is the
+exponential of $`-c` times the sum of the principal logarithms of $`1 - 2 \cdot I \cdot \lambda`
+over the eigenvalues $`\lambda` of {lean}`B`.
 
-The Wishart trace transform has this shape, with `B` the Hermitian sandwich `√S * Θ * √S` of the
-scale matrix. -/
+The Wishart trace transform has this shape, with {lean}`B` the Hermitian sandwich
+$`\sqrt{S} \cdot \Theta \cdot \sqrt{S}` of the scale matrix. -/
 theorem charFun_eq_exp_of_mgf_trace_mul_eq_det_rpow
     {μ : Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ))}
     {Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)} {B : Matrix (Fin p) (Fin p) ℝ}
@@ -115,14 +119,15 @@ theorem charFun_eq_exp_of_mgf_trace_mul_eq_det_rpow
   congr 1
   rw [neg_mul, Finset.mul_sum]
 
-/-- **The characteristic function of the Gaussian-Gram Wishart law.** At the symmetric matrix
-`Θ` it is the exponential of `-ν / 2` times the sum of the principal logarithms of
-`1 - 2 * I * λ` over the eigenvalues `λ` of the Hermitian sandwich `√S * Θ * √S`.
+/-- *The characteristic function of the Gaussian-Gram Wishart law.* At the symmetric matrix
+{lean}`Θ` it is the exponential of $`-\nu / 2` times the sum of the principal logarithms of
+$`1 - 2 \cdot I \cdot \lambda` over the eigenvalues $`\lambda` of the Hermitian sandwich
+$`\sqrt{S} \cdot \Theta \cdot \sqrt{S}`.
 
-No hypothesis on the scale matrix is needed. Where `S` is not positive semidefinite it is not the
-covariance of the Gaussian factors: Mathlib totalizes them to Dirac masses, `CFC.sqrt S` is zero,
-its sandwich has only zero eigenvalues, and the value is `1`, the characteristic function of the
-Dirac mass at the origin. -/
+No hypothesis on the scale matrix is needed. Where {lean}`S` is not positive semidefinite it is not
+the covariance of the Gaussian factors: Mathlib totalizes them to Dirac masses, $`\sqrt{S}` is
+zero, its sandwich has only zero eigenvalues, and the value is $`1`, the characteristic function of
+the Dirac mass at the origin. -/
 theorem charFun_wishartGramMeasure (ν : ℕ) (S : Matrix (Fin p) (Fin p) ℝ)
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     charFun (wishartGramMeasure ν S) Θ =
@@ -135,15 +140,15 @@ theorem charFun_wishartGramMeasure (ν : ℕ) (S : Matrix (Fin p) (Fin p) ℝ)
       fun t ht => by rw [mgf_trace_mul_wishartGramMeasure_sqrt ν S ht, neg_div],
     hcast, neg_div]
 
-/-- **The characteristic function of the nonsingular Wishart law.** At the symmetric matrix `Θ`
-it is the exponential of `-n / 2` times the sum of the principal logarithms of `1 - 2 * I * λ`
-over the eigenvalues `λ` of the Hermitian sandwich `√S * Θ * √S`.
+/-- *The characteristic function of the nonsingular Wishart law.* At the symmetric matrix {lean}`Θ`
+it is the exponential of $`-n / 2` times the sum of the principal logarithms of
+$`1 - 2 \cdot I \cdot \lambda` over the eigenvalues $`\lambda` of the Hermitian sandwich
+$`\sqrt{S} \cdot \Theta \cdot \sqrt{S}`.
 
-This is the Gaussian-Gram formula of `TauCeti.Probability.charFun_wishartGramMeasure` with the
-natural degree
-`ν` replaced by the real degree `n`. Agreeing on characteristic functions is one ingredient of an
-identification of the two families where both are defined; that identification is not proved
-here. -/
+This is the Gaussian-Gram formula of {name}`TauCeti.Probability.charFun_wishartGramMeasure` with the
+natural degree $`\nu` replaced by the real degree {lean}`n`. Agreeing on characteristic functions is
+one ingredient of an identification of the two families where both are defined; that identification
+is not proved here. -/
 theorem charFun_nonsingularWishartMeasure {n : ℝ} {S : Matrix (Fin p) (Fin p) ℝ}
     (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
@@ -159,11 +164,11 @@ theorem charFun_nonsingularWishartMeasure {n : ℝ} {S : Matrix (Fin p) (Fin p) 
 
 /-! ### Convolution -/
 
-/-- **At a fixed scale the degrees of the nonsingular Wishart family add under convolution.**
+/-- *At a fixed scale the degrees of the nonsingular Wishart family add under convolution.*
 No hypothesis on the scale is needed: away from positive definiteness all three laws are zero.
 
 The hypothesis on the sum of the degrees is not implied by the other two. In dimension zero the
-valid degrees are those above `-1`, and two of them can still sum to `-1` or less, where the law
+valid degrees are those above $`-1`, and two of them can still sum to $`-1` or less, where the law
 is zero by definition while the convolution of the two Dirac laws is again Dirac. In positive
 dimension the valid degrees are positive, so the hypothesis is automatic. -/
 @[simp]

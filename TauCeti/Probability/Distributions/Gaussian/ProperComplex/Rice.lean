@@ -8,30 +8,34 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Affine
 public import TauCeti.Probability.Distributions.NoncentralChi.Gaussian
 
+set_option doc.verso true
+
 /-!
 # Rice moduli of proper complex Gaussian coordinates
 
-The modulus of a proper complex Gaussian coordinate of mean `m` and positive complex variance
-`v` has Rice law: the noncentral chi law of degree two, coordinate scale `s = √(v / 2)`, and
-noncentrality `‖m‖ / s`. The factor one half comes from the real and imaginary variances.
+The modulus of a proper complex Gaussian coordinate of mean $`m` and positive complex variance
+$`v` has Rice law: the noncentral chi law of degree two, coordinate scale $`s = \sqrt{v / 2}`, and
+noncentrality $`\|m\| / s`. The factor one half comes from the real and imaginary variances.
 The joint real-coordinate law makes this identification valid for a coordinate of any proper
 complex Gaussian vector with positive semidefinite covariance, including singular vectors.
-At zero coordinate variance the modulus is instead the point mass at `‖m‖`.
+At zero coordinate variance the modulus is instead the point mass at $`\|m\|`.
 
-The Rice density is available as `noncentralChiPDFReal_two_div_scale_eq_besselI` in
-`TauCeti.Probability.Distributions.NoncentralChi.PDF`. The measure identity here allows the
-density, cdf, moment, and quantile theory of noncentral chi laws to be applied directly, without
-a separate Rice-family definition.
+The Rice density is available as
+{name (scope := "TauCeti.Probability.Distributions.NoncentralChi.PDF")}`ProbabilityTheory.noncentralChiPDFReal_two_div_scale_eq_besselI`
+in {module -checked}`TauCeti.Probability.Distributions.NoncentralChi.PDF`. The measure identity here
+allows the density, cdf, moment, and quantile theory of noncentral chi laws to be applied directly,
+without a separate Rice-family definition.
 
 The proof uses the planar coordinate marginal theorem
-`map_finTwo_re_im_eval_properComplexGaussianMeasure` and the spherical Gaussian norm identity
-`map_norm_multivariateGaussian_noncentral_of_scale`.
+{name (full := TauCeti.Probability.map_finTwo_re_im_eval_properComplexGaussianMeasure)}`map_finTwo_re_im_eval_properComplexGaussianMeasure`
+and the spherical Gaussian norm identity
+{name (full := TauCeti.Probability.map_norm_multivariateGaussian_noncentral_of_scale)}`map_norm_multivariateGaussian_noncentral_of_scale`.
 
 ## References
 
-* D. Tse and P. Viswanath, *Fundamentals of Wireless Communication*, Cambridge University
+* D. Tse and P. Viswanath, _Fundamentals of Wireless Communication_, Cambridge University
   Press, 2005, appendix A.
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -47,8 +51,8 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- A positive-variance proper complex Gaussian coordinate has Rice modulus: a noncentral chi
-law of degree two, scale `√((C i i).re / 2)`, and noncentrality
-`‖m i‖ / √((C i i).re / 2)`. -/
+law of degree two, scale {lean}`√((C i i).re / 2)`, and noncentrality
+{lean}`‖m i‖ / √((C i i).re / 2)`. -/
 @[simp]
 theorem map_norm_eval_properComplexGaussianMeasure (m : ι → ℂ)
     {C : Matrix ι ι ℂ} (hC : C.PosSemidef) (i : ι) (hi : 0 < (C i i).re) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.Dirichlet.StickBreaking.Basic
 public import TauCeti.Probability.Distributions.Dirichlet.Aggregation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Dirichlet stick breaking
@@ -19,15 +22,23 @@ family of fractions constructs the one-coordinate Dirichlet law.
 
 ## Main results
 
-* `dirichletStickBreaking_castSucc` and `dirichletStickBreaking_last` give the product formulas.
-* `dirichletStickRatios_stickBreaking` and `dirichletStickBreaking_stickRatios` give the inverse
-  identities, with reconstruction normalizing vectors that do not already sum to one.
-* `map_dirichletStickBreaking_pi_betaMeasure` constructs the law from independent fractions.
-* `map_dirichletStickRatios_dirichletMeasure` identifies the joint law of the inverse ratios.
+* {forward (full := TauCeti.Probability.dirichletStickBreaking_castSucc)}`dirichletStickBreaking_castSucc`
+  and
+  {forward (full := TauCeti.Probability.dirichletStickBreaking_last)}`dirichletStickBreaking_last`
+  give the product formulas.
+* {forward (full := TauCeti.Probability.dirichletStickRatios_stickBreaking)}`dirichletStickRatios_stickBreaking`
+  and
+  {forward (full := TauCeti.Probability.dirichletStickBreaking_stickRatios)}`dirichletStickBreaking_stickRatios`
+  give the inverse identities, with reconstruction normalizing vectors that do not already sum to
+  one.
+* {forward (full := TauCeti.Probability.map_dirichletStickBreaking_pi_betaMeasure)}`map_dirichletStickBreaking_pi_betaMeasure`
+  constructs the law from independent fractions.
+* {forward (full := TauCeti.Probability.map_dirichletStickRatios_dirichletMeasure)}`map_dirichletStickRatios_dirichletMeasure`
+  identifies the joint law of the inverse ratios.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 

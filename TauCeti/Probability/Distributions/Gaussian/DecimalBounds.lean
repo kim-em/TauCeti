@@ -8,24 +8,28 @@ module
 public import Mathlib.Probability.Distributions.Gaussian.Real
 import TauCeti.Analysis.SpecialFunctions.Gaussian.DecimalBounds
 import TauCeti.Probability.Distributions.Gaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decimal bounds on the standard Gaussian density
 
-For `x² ≤ 2`, the standard Gaussian density `φ(x) = (2π)^{-1/2} e^{-x²/2}` is bounded on both
-sides by polynomials in `x²` with decimal coefficients, from the eight-decimal bounds
-`Real.inv_sqrt_two_mul_pi_gt_d8`, `Real.inv_sqrt_two_mul_pi_lt_d8` on `(2π)^{-1/2}` and Mathlib's
-eight-term bound `Real.exp_bound` on `e^{-x²/2}`. Evaluating these polynomials at a decimal point
-gives `φ` there to about seven decimal places. At `1` and `2`, the bounds on `(2π)^{-1/2}` and
-`e^{-1/2}` give `φ` to eight decimal places.
+For $`x^2 \le 2`, the standard Gaussian density $`\varphi(x) = (2\pi)^{-1/2} e^{-x^2/2}` is bounded
+on both sides by polynomials in $`x^2` with decimal coefficients, from the eight-decimal bounds
+{name}`Real.inv_sqrt_two_mul_pi_gt_d8`, {name}`Real.inv_sqrt_two_mul_pi_lt_d8` on $`(2\pi)^{-1/2}`
+and Mathlib's eight-term bound {name}`Real.exp_bound` on $`e^{-x^2/2}`. Evaluating these polynomials
+at a decimal point gives $`\varphi` there to about seven decimal places. At $`1` and $`2`, the
+bounds on $`(2\pi)^{-1/2}` and $`e^{-1/2}` give $`\varphi` to eight decimal places.
 
 ## Main statements
 
-* `TauCeti.Probability.gaussianPDFReal_zero_one_bounds` — two-sided polynomial bounds on
-  `gaussianPDFReal 0 1 x` for `x² ≤ 2`.
-* `TauCeti.Probability.gaussianPDFReal_zero_one_one_mem_Ioo`,
-  `TauCeti.Probability.gaussianPDFReal_zero_one_two_mem_Ioo` — `φ(1)` and `φ(2)` to eight decimal
-  places, from the eight-decimal bounds on `(2π)^{-1/2}` and `e^{-1/2}`.
+* {forward}`TauCeti.Probability.gaussianPDFReal_zero_one_bounds` — two-sided polynomial bounds on
+  $`\operatorname{gaussianPDFReal}(0, 1, x)` for $`x^2 \le 2`.
+* {forward}`TauCeti.Probability.gaussianPDFReal_zero_one_one_mem_Ioo`,
+  {forward}`TauCeti.Probability.gaussianPDFReal_zero_one_two_mem_Ioo` — $`\varphi(1)` and
+  $`\varphi(2)` to eight decimal places, from the eight-decimal bounds on $`(2\pi)^{-1/2}` and
+  $`e^{-1/2}`.
 -/
 
 open Finset ProbabilityTheory Real
@@ -34,8 +38,9 @@ public section
 
 namespace TauCeti.Probability
 
-/-- Two-sided bounds on `φ(x)` for `x² ≤ 2`, from the bounds on `(2π)^{−1/2}` and the eight-term
-bound `Real.exp_bound` on `e^{−x²/2}`, whose remainder is `(x²/2)⁸ · 9 / (8! · 8)`. -/
+/-- Two-sided bounds on $`\varphi(x)` for $`x^2 \le 2`, from the bounds on $`(2\pi)^{-1/2}` and the
+eight-term bound {name}`Real.exp_bound` on $`e^{-x^2/2}`, whose remainder is
+$`(x^2/2)^8 \cdot 9 / (8! \cdot 8)`. -/
 theorem gaussianPDFReal_zero_one_bounds {x : ℝ} (hx : x ^ 2 ≤ 2) :
     0.39894228 * (∑ i ∈ range 8, (-(x ^ 2 / 2)) ^ i / i.factorial -
         (x ^ 2 / 2) ^ 8 * (9 / (40320 * 8))) < gaussianPDFReal 0 1 x ∧
@@ -52,7 +57,8 @@ theorem gaussianPDFReal_zero_one_bounds {x : ℝ} (hx : x ^ 2 ≤ 2) :
   rw [gaussianPDFReal_zero_one]
   constructor <;> nlinarith
 
-/-- `φ(1) ≈ 0.24197073`, from the decimal bounds on `(2π)^{-1/2}` and `e^{-1/2}`. -/
+/-- $`\varphi(1) \approx 0.24197073`, from the decimal bounds on $`(2\pi)^{-1/2}` and $`e^{-1/2}`.
+-/
 theorem gaussianPDFReal_zero_one_one_mem_Ioo :
     gaussianPDFReal 0 1 1 ∈ Set.Ioo 0.24197072 0.24197074 := by
   rw [gaussianPDFReal_zero_one]
@@ -63,7 +69,8 @@ theorem gaussianPDFReal_zero_one_one_mem_Ioo :
   norm_num at h1 h2 h3 h4 ⊢
   constructor <;> nlinarith
 
-/-- `φ(2) ≈ 0.05399097`, from the decimal bounds on `(2π)^{-1/2}` and `e^{-1/2}`. -/
+/-- $`\varphi(2) \approx 0.05399097`, from the decimal bounds on $`(2\pi)^{-1/2}` and $`e^{-1/2}`.
+-/
 theorem gaussianPDFReal_zero_one_two_mem_Ioo :
     gaussianPDFReal 0 1 2 ∈ Set.Ioo 0.05399096 0.05399098 := by
   rw [gaussianPDFReal_zero_one]

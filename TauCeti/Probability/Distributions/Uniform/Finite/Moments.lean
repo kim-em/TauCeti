@@ -10,6 +10,8 @@ public import TauCeti.Probability.GeneratingFunction
 public import Mathlib.Probability.Moments.IntegrableExpMul
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Moments and transforms of finite uniform laws
 
@@ -19,18 +21,22 @@ means, mgfs and characteristic functions are finite averages; the cgf is the log
 average exponential, and variance is the average square minus the square of the average.
 For natural-valued labels, the pgf is the average monomial at every real argument.
 
-For a finite type, take the sampling set to be `Finset.univ`. The integration results in
-`Uniform.Finite.Basic` apply even to labels and observables that are not globally measurable.
-The formulas hold for the empty sampling set, where the law is zero. Real observables have
-full exponential-integrability domain even on arbitrary sampling sets: on infinite sets
-`uniformOn` is zero. The `HasLaw` corollaries start from a native uniform random element.
-Use `HasLaw.integral_comp_uniformOn_finset` for its labelled mean and raw moments,
-and `HasLaw.fun_comp_uniformOn` for its law after labelling.
+For a finite type, take the sampling set to be {name}`Finset.univ`. The integration results in
+{module}`TauCeti.Probability.Distributions.Uniform.Finite.Basic` apply even to labels and
+observables that are not globally measurable. The formulas hold for the empty sampling set, where
+the law is zero. Real observables have full exponential-integrability domain even on arbitrary
+sampling sets: on infinite sets {name (full := ProbabilityTheory.uniformOn)}`uniformOn` is zero. The
+{name (full := ProbabilityTheory.HasLaw)}`HasLaw` corollaries start from a native uniform random
+element. Use
+{name (full := ProbabilityTheory.HasLaw.integral_comp_uniformOn_finset)}`HasLaw.integral_comp_uniformOn_finset`
+for its labelled mean and raw moments, and
+{name (full := ProbabilityTheory.HasLaw.fun_comp_uniformOn)}`HasLaw.fun_comp_uniformOn` for its law
+after labelling.
 
 ## Implementation notes
 
-The real-labelled moment and transform formulas follow the statements and proofs for
-labelled categorical laws in `TauCeti.Probability.Distributions.Categorical.Moments`.
+The real-labelled moment and transform formulas follow the statements and proofs for labelled
+categorical laws in {module -checked}`TauCeti.Probability.Distributions.Categorical.Moments`.
 -/
 
 public section
@@ -41,7 +47,7 @@ open MeasureTheory ProbabilityTheory Set TauCeti.Probability
 
 namespace Set
 
-/-- All real exponential moments of an observable of `uniformOn` exist. On infinite sampling
+/-- All real exponential moments of an observable of {name}`uniformOn` exist. On infinite sampling
 sets this follows from the zero-measure convention. -/
 @[simp]
 theorem integrableExpSet_uniformOn {α : Type*} [MeasurableSpace α]

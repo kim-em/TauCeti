@@ -10,21 +10,24 @@ public import TauCeti.Probability.Distributions.Uniform.Sphere.Coordinate
 public import TauCeti.Probability.Distributions.Beta.PDF
 import TauCeti.Probability.Cdf.Density
 
+set_option doc.verso true
+
 /-!
 # Mean-direction projections of von Mises–Fisher laws
 
-In dimension `d ≥ 2`, projection onto the unit direction gives the exponential tilt of
-the centered symmetric Beta law of shape `(d - 1) / 2`. Its Lebesgue density is positive
-on `(-1, 1)` and zero elsewhere, with a normalizing constant given by a one-dimensional
+In dimension $`d \ge 2`, projection onto the unit direction gives the exponential tilt of
+the centered symmetric Beta law of shape $`(d - 1) / 2`. Its Lebesgue density is positive
+on $`(-1, 1)` and zero elsewhere, with a normalizing constant given by a one-dimensional
 Beta integral. This supplies a scalar cdf and an interior-root characterization of quantiles.
 
-The projection identity uses `map_inner_uniformSphereMeasure` and transport of exponential
-tilting. The cdf and quantile arguments follow the fixed-interval API in
-`TauCeti.Probability.Distributions.VonMises.Angle`.
+The projection identity uses
+{name (full := TauCeti.Probability.map_inner_uniformSphereMeasure)}`map_inner_uniformSphereMeasure`
+and transport of exponential tilting. The cdf and quantile arguments follow the fixed-interval API
+in {module -checked}`TauCeti.Probability.Distributions.VonMises.Angle`.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), §9.3.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), §9.3.
 -/
 
 public section
@@ -86,7 +89,7 @@ theorem vonMisesFisherProjectionPDFReal_of_notMem_Ioo {d : ℕ} {κ x : ℝ}
     zero_mul, ite_self]
 
 /-- On the open unit interval the projection density is proportional to
-`exp (κ * x) * (1 - x²)^((d - 3) / 2)`, with its full normalizing constant. -/
+$`\exp (\kappa \cdot x) \cdot (1 - x^2)^{(d - 3) / 2}`, with its full normalizing constant. -/
 theorem vonMisesFisherProjectionPDFReal_of_mem {d : ℕ} (hd : 2 ≤ d) {κ x : ℝ}
     (hκ : 0 ≤ κ) (hx : x ∈ Ioo (-1) 1) :
     vonMisesFisherProjectionPDFReal d κ x =
@@ -423,7 +426,7 @@ theorem HasLaw.hasPDF_inner_vonMisesFisherMeasure
     (by fun_prop)).comp hX
 
 /-- The canonical Lebesgue density of the mean-direction projection of a von Mises–Fisher
-random point agrees almost everywhere with `vonMisesFisherProjectionPDF`. -/
+random point agrees almost everywhere with {name}`vonMisesFisherProjectionPDF`. -/
 theorem HasLaw.pdf_eq_vonMisesFisherProjectionPDF
     (hX : HasLaw X (vonMisesFisherMeasure m κ) P)
     (hd : 2 ≤ Module.finrank ℝ E) :

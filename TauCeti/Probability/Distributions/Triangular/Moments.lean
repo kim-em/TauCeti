@@ -10,37 +10,41 @@ public import Mathlib.Probability.Moments.IntegrableExpMul
 import Mathlib.Probability.Moments.Basic
 public import Mathlib.Probability.Moments.Variance
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the triangular distribution
 
-For endpoints `a < b` and mode `a ≤ c ≤ b`, the triangular law is carried by the compact interval
-`[a, b]`, so every natural power and every exponential is integrable against it. Its density is
-linear on each of the two branches `(a, c)` and `(c, b)`, so an integral against the law splits
-into two interval integrals of a linear weight against the integrand
-(`integral_triangularMeasure_eq_intervalIntegral`). Expanding `x ^ n` binomially about the
-outer endpoint of each branch gives the natural moments as a finite sum,
+For endpoints $`a < b` and mode $`a \le c \le b`, the triangular law is carried by the compact
+interval $`[a, b]`, so every natural power and every exponential is integrable against it. Its
+density is linear on each of the two branches $`(a, c)` and $`(c, b)`, so an integral against the
+law splits into two interval integrals of a linear weight against the integrand
+({forward (full := TauCeti.Probability.integral_triangularMeasure_eq_intervalIntegral)}`integral_triangularMeasure_eq_intervalIntegral`).
+Expanding $`x^n` binomially about the outer endpoint of each branch gives the natural moments as a
+finite sum,
 
-`E[X ^ n] = 2 / (b - a) * ∑ k ∈ range (n + 1),
-  n.choose k / (k + 2) * (a ^ (n - k) * (c - a) ^ (k + 1) - b ^ (n - k) * (c - b) ^ (k + 1))`,
+$`E[X^n] = \frac{2}{b - a} \sum_{k \in \operatorname{range}(n + 1)} \frac{\binom{n}{k}}{k + 2} \left(a^{n - k} (c - a)^{k + 1} - b^{n - k} (c - b)^{k + 1}\right)`,
 
 whose two halves are the contributions of the rising and the falling branch. The formula holds
 uniformly when the mode is an endpoint: the contribution of the empty branch vanishes. The mean
-`(a + b + c) / 3` is the case `n = 1`, and the variance
-`(a ^ 2 + b ^ 2 + c ^ 2 - a * b - a * c - b * c) / 18` follows from the cases `n = 1, 2`.
+$`(a + b + c) / 3` is the case $`n = 1`, and the variance
+$`(a^2 + b^2 + c^2 - a \cdot b - a \cdot c - b \cdot c) / 18` follows from the cases $`n = 1, 2`.
 
 ## Main results
 
-* `TauCeti.Probability.integral_triangularMeasure_eq_intervalIntegral` — integration of an
+* {forward}`TauCeti.Probability.integral_triangularMeasure_eq_intervalIntegral` — integration of an
   integrable function against the law as the sum of its two branch integrals;
-* `TauCeti.Probability.integral_pow_triangularMeasure` — the natural moments;
-* `TauCeti.Probability.integral_id_triangularMeasure` and
-  `TauCeti.Probability.variance_id_triangularMeasure` — the mean and the variance;
-* `TauCeti.Probability.integrableExpSet_id_triangularMeasure` — every exponential moment exists.
+* {forward}`TauCeti.Probability.integral_pow_triangularMeasure` — the natural moments;
+* {forward}`TauCeti.Probability.integral_id_triangularMeasure` and
+  {forward}`TauCeti.Probability.variance_id_triangularMeasure` — the mean and the variance;
+* {forward}`TauCeti.Probability.integrableExpSet_id_triangularMeasure` — every exponential moment
+  exists.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley, 1995, Chapter 26, Section 9.
 -/
 
@@ -73,9 +77,9 @@ theorem integrable_pow_triangularMeasure (a b c : ℝ) (n : ℕ) :
   apply integrable_pow_of_mem_interior_integrableExpSet (X := id) _ n
   simp only [integrableExpSet_id_triangularMeasure, interior_univ, mem_univ]
 
-/-- **Branch decomposition.** When the mode lies between the endpoints, integrating an integrable
+/-- *Branch decomposition.* When the mode lies between the endpoints, integrating an integrable
 function against the triangular law is integrating it against the linear weight of the rising
-branch over `[a, c]` plus against that of the falling branch over `[c, b]`. -/
+branch over $`[a, c]` plus against that of the falling branch over $`[c, b]`. -/
 theorem integral_triangularMeasure_eq_intervalIntegral {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (hac : a ≤ c) (hcb : c ≤ b) {g : ℝ → E}
     (hg : Integrable g (triangularMeasure a b c)) :
@@ -107,9 +111,10 @@ theorem integral_triangularMeasure_eq_intervalIntegral {E : Type*} [NormedAddCom
     simp only [hF, triangularPDFReal_of_mem_Ico_right hac (hac.trans_lt hx.1)
       ⟨hx.1.le, hx.2.lt_of_ne hxb⟩]
 
-/-- **Natural moments.** The `n`th raw moment of the triangular law with mode `a ≤ c ≤ b`, as the
-sum of the binomial expansions of the rising branch about `a` and of the falling branch about `b`.
-In the degenerate case `a = b = c` the law is zero and so is the right-hand side. -/
+/-- *Natural moments.* The {lean}`n`th raw moment of the triangular law with mode $`a \le c \le b`,
+as the sum of the binomial expansions of the rising branch about {lean}`a` and of the falling branch
+about {lean}`b`. In the degenerate case $`a = b = c` the law is zero and so is the right-hand side.
+-/
 theorem integral_pow_triangularMeasure (hac : a ≤ c) (hcb : c ≤ b) (n : ℕ) :
     ∫ x, x ^ n ∂triangularMeasure a b c =
       2 / (b - a) * ∑ k ∈ range (n + 1), (n.choose k : ℝ) / (k + 2) *
@@ -149,8 +154,8 @@ theorem integral_pow_triangularMeasure (hac : a ≤ c) (hcb : c ≤ b) (n : ℕ)
   linear_combination (2 / (b - a) * ((n.choose k : ℝ) / (k + 2)) * a ^ (n - k)) * h1 +
     (2 / (b - a) * ((n.choose k : ℝ) / (k + 2)) * b ^ (n - k)) * h2
 
-/-- **Mean.** The mean of the triangular law with endpoints `a < b` and mode `a ≤ c ≤ b` is
-`(a + b + c) / 3`. -/
+/-- *Mean.* The mean of the triangular law with endpoints $`a < b` and mode $`a \le c \le b` is
+$`(a + b + c) / 3`. -/
 @[simp]
 theorem integral_id_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b) :
     ∫ x, x ∂triangularMeasure a b c = (a + b + c) / 3 := by
@@ -162,8 +167,8 @@ theorem integral_id_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb : c ≤
   norm_num
   ring
 
-/-- **Second moment.** The second raw moment of the triangular law with endpoints `a < b` and mode
-`a ≤ c ≤ b` is `(a ^ 2 + b ^ 2 + c ^ 2 + a * b + a * c + b * c) / 6`. -/
+/-- *Second moment.* The second raw moment of the triangular law with endpoints $`a < b` and mode
+$`a \le c \le b` is $`(a^2 + b^2 + c^2 + a \cdot b + a \cdot c + b \cdot c) / 6`. -/
 @[simp]
 theorem integral_sq_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b) :
     ∫ x, x ^ 2 ∂triangularMeasure a b c =
@@ -175,8 +180,8 @@ theorem integral_sq_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb : c ≤
   norm_num
   ring
 
-/-- **Variance.** The variance of the triangular law with endpoints `a < b` and mode
-`a ≤ c ≤ b` is `(a ^ 2 + b ^ 2 + c ^ 2 - a * b - a * c - b * c) / 18`. -/
+/-- *Variance.* The variance of the triangular law with endpoints $`a < b` and mode
+$`a \le c \le b` is $`(a^2 + b^2 + c^2 - a \cdot b - a \cdot c - b \cdot c) / 18`. -/
 @[simp]
 theorem variance_id_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b) :
     variance id (triangularMeasure a b c) =

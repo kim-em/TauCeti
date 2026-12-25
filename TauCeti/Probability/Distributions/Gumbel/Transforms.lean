@@ -12,17 +12,20 @@ import TauCeti.Probability.GeneratingFunction
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.IntegrableExpMul
 import Mathlib.Analysis.SpecialFunctions.Gamma.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transforms of the Gumbel distribution
 
-For a Gumbel law with location `m` and positive scale `s`, this file identifies the exact
+For a Gumbel law with location $`m` and positive scale $`s`, this file identifies the exact
 exponential-integrability domain and computes the moment-, cumulant-, and characteristic
 functions. The formulas are
 
-`M(t) = exp (m * t) * Gamma (1 - s * t)` for `t < 1 / s`, and
+$`M(t) = \exp(m t) \, \Gamma(1 - s t)` for $`t < 1 / s`, and
 
-`phi(t) = exp (i * m * t) * Gamma (1 - i * s * t)` for every real `t`.
+$`\varphi(t) = \exp(i m t) \, \Gamma(1 - i s t)` for every real $`t`.
 
 These identities follow from the exponential-pushforward construction of the Gumbel law: the
 exponential transform becomes a real power of a rate-one exponential variable. The characteristic
@@ -30,15 +33,19 @@ function is then obtained from the same Gamma formula by analytic continuation.
 
 ## Main results
 
-* `integrableExpSet_id_gumbelMeasure` gives the exact MGF domain.
-* `mgf_id_gumbelMeasure` and `cgf_id_gumbelMeasure` compute the real transforms.
-* `charFun_gumbelMeasure` computes the characteristic function.
-* the corresponding results in `ProbabilityTheory.HasLaw` transfer these formulas to every
+* {forward (full := TauCeti.Probability.integrableExpSet_id_gumbelMeasure)}`integrableExpSet_id_gumbelMeasure`
+  gives the exact MGF domain.
+* {forward (full := TauCeti.Probability.mgf_id_gumbelMeasure)}`mgf_id_gumbelMeasure` and
+  {forward (full := TauCeti.Probability.cgf_id_gumbelMeasure)}`cgf_id_gumbelMeasure` compute the
+  real transforms.
+* {forward (full := TauCeti.Probability.charFun_gumbelMeasure)}`charFun_gumbelMeasure` computes the
+  characteristic function.
+* the corresponding results in {name}`ProbabilityTheory.HasLaw` transfer these formulas to every
   random variable with a Gumbel law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 22.
 -/
 
@@ -60,7 +67,7 @@ private lemma exp_mul_gumbelMap_eq_rpow {e : ℝ} (he : 0 < e) :
   congr 1
   ring_nf
 
-/-- The exponential integrand for a Gumbel law is integrable exactly below `1 / s`. -/
+/-- The exponential integrand for a Gumbel law is integrable exactly below $`1 / s`. -/
 @[simp]
 theorem integrable_exp_mul_id_gumbelMeasure_iff (hs : 0 < s) :
     Integrable (fun x : ℝ => Real.exp (t * x)) (gumbelMeasure m s) ↔ t < 1 / s := by
@@ -81,7 +88,7 @@ theorem integrable_exp_mul_id_gumbelMeasure_iff (hs : 0 < s) :
   constructor <;> intro h <;> nlinarith
 
 /-- The exact exponential-integrability domain of a positive-scale Gumbel law is
-`(-∞, 1 / s)`. -/
+$`(-\infty, 1 / s)`. -/
 @[simp]
 theorem integrableExpSet_id_gumbelMeasure (hs : 0 < s) :
     integrableExpSet id (gumbelMeasure m s) = Iio (1 / s) := by
@@ -190,8 +197,8 @@ open MeasureTheory TauCeti.Probability
 
 variable {m s t : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
-/-- A positive-scale Gumbel random variable has an exponential moment of rate `t` exactly when
-`t < 1 / s`. -/
+/-- A positive-scale Gumbel random variable has an exponential moment of rate {lean}`t` exactly when
+$`t < 1 / s`. -/
 theorem integrable_exp_mul_gumbelMeasure_iff
     (hX : HasLaw X (gumbelMeasure m s) P) (hs : 0 < s) (t : ℝ) :
     Integrable (fun ω ↦ Real.exp (t * X ω)) P ↔ t < 1 / s := by
@@ -200,7 +207,7 @@ theorem integrable_exp_mul_gumbelMeasure_iff
       (TauCeti.Probability.integrable_exp_mul_id_gumbelMeasure_iff (m := m) (s := s) hs)
 
 /-- The exact exponential-integrability domain of a positive-scale Gumbel random variable is
-`(-∞, 1 / s)`. -/
+$`(-\infty, 1 / s)`. -/
 theorem integrableExpSet_gumbelMeasure
     (hX : HasLaw X (gumbelMeasure m s) P) (hs : 0 < s) :
     integrableExpSet X P = Set.Iio (1 / s) := by

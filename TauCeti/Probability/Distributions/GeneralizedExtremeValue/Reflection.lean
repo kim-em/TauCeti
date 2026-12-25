@@ -9,43 +9,52 @@ public import TauCeti.Probability.Distributions.GeneralizedExtremeValue.Quantile
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.GeneralizedExtremeValue.PDF
 import TauCeti.Probability.Quantile.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimum-convention generalized extreme-value laws by reflection
 
 Reflecting a maximum-convention generalized extreme-value variable gives the minimum convention,
-which is the law of every negative-slope affine image. If `X` has location `m`, scale `s > 0` and
-nonzero shape `ξ`, then `-X` has cdf
+which is the law of every negative-slope affine image. If $`X` has location $`m`, scale $`s > 0` and
+nonzero shape $`\xi`, then $`-X` has cdf
 
-`1 - exp (-(1 - ξ * ((x + m) / s)) ^ (-1 / ξ))`
+$`1 - \exp (-(1 - \xi \cdot ((x + m) / s))^{-1 / \xi})`
 
-where `1 - ξ * ((x + m) / s) > 0`, extended by one beyond a finite upper endpoint (`ξ > 0`) and by
-zero below a finite lower endpoint (`ξ < 0`). Its interior quantile is
-`-m - s * ((-log (1 - u)) ^ (-ξ) - 1) / ξ`, with the reflected Gumbel expression at shape zero.
-The finite endpoint of the reflected law is `s / ξ - m`, the reflection of the finite endpoint
-`m - s / ξ` of the maximum-convention law.
+where $`1 - \xi \cdot ((x + m) / s) > 0`, extended by one beyond a finite upper endpoint
+($`\xi > 0`) and by zero below a finite lower endpoint ($`\xi < 0`). Its interior quantile is
+$`-m - s \cdot ((-\log (1 - u))^{-\xi} - 1) / \xi`, with the reflected Gumbel expression at shape
+zero. The finite endpoint of the reflected law is $`s / \xi - m`, the reflection of the finite
+endpoint $`m - s / \xi` of the maximum-convention law.
 
-The measure is kept as the reflection of `generalizedExtremeValueMeasure`; no parallel family
+The measure is kept as the reflection of
+{forward_lean (ns := TauCeti.Probability)}`generalizedExtremeValueMeasure`; no parallel family
 definition is needed. At shape zero it is the reflected Gumbel law of
-`TauCeti.Probability.Distributions.Gumbel.Reflection`, by `generalizedExtremeValueMeasure_zero`.
+{module -checked}`TauCeti.Probability.Distributions.Gumbel.Reflection`, by
+{name (full := TauCeti.Probability.generalizedExtremeValueMeasure_zero)}`generalizedExtremeValueMeasure_zero`.
 
 ## Main results
 
-* `TauCeti.Probability.map_affine_generalizedExtremeValueMeasure_of_neg` identifies a
+* {forward}`TauCeti.Probability.map_affine_generalizedExtremeValueMeasure_of_neg` identifies a
   negative-slope affine image as a reflected law, with the random-variable form
-  `TauCeti.Probability.hasLaw_affine_generalizedExtremeValueMeasure_of_neg`;
-* `TauCeti.Probability.hasLaw_neg_generalizedExtremeValueMeasure_of_hasLaw_expMeasure` gives the
-  minimum-convention construction from a rate-one exponential variable;
-* `TauCeti.Probability.cdf_neg_generalizedExtremeValueMeasure_eq` computes the cdf at nonzero
-  shape;
-* `TauCeti.Probability.quantile_neg_generalizedExtremeValueMeasure` computes the interior
+  {forward}`TauCeti.Probability.hasLaw_affine_generalizedExtremeValueMeasure_of_neg`;
+* {forward}`TauCeti.Probability.hasLaw_neg_generalizedExtremeValueMeasure_of_hasLaw_expMeasure`
+  gives the minimum-convention construction from a rate-one exponential variable;
+* {forward}`TauCeti.Probability.cdf_neg_generalizedExtremeValueMeasure_eq` computes the cdf at
+  nonzero shape;
+* {forward}`TauCeti.Probability.quantile_neg_generalizedExtremeValueMeasure` computes the interior
   quantile;
-* the `tendsto_quantile_neg_generalizedExtremeValueMeasure_*` lemmas give the one-sided endpoint
-  limits of the quantile for positive and negative shape.
+* {forward}`TauCeti.Probability.tendsto_quantile_neg_generalizedExtremeValueMeasure_nhdsGT_zero_of_shape_pos`,
+  {forward}`TauCeti.Probability.tendsto_quantile_neg_generalizedExtremeValueMeasure_nhdsGT_zero_of_shape_neg`,
+  {forward}`TauCeti.Probability.tendsto_quantile_neg_generalizedExtremeValueMeasure_nhdsLT_one_of_shape_pos`
+  and
+  {forward}`TauCeti.Probability.tendsto_quantile_neg_generalizedExtremeValueMeasure_nhdsLT_one_of_shape_neg`
+  give the one-sided endpoint limits of the quantile for positive and negative shape.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Section 3.1.4.
 -/
 
@@ -59,10 +68,10 @@ namespace TauCeti.Probability
 
 variable {s ξ u : ℝ}
 
-/-- **Negative affine transport.** For `b < 0`, the law of `a + b X` for a generalized
-extreme-value variable `X` with location `m`, scale `s` and shape `ξ` is the reflection of the
-generalized extreme-value law with location `-a + -b * m`, scale `-b * s` and the same shape. The
-identity also respects the nonpositive-scale zero-measure branch. -/
+/-- *Negative affine transport.* For $`b < 0`, the law of $`a + b X` for a generalized extreme-value
+variable $`X` with location {lean}`m`, scale {lean}`s` and shape {lean}`ξ` is the reflection of the
+generalized extreme-value law with location $`-a + -b \cdot m`, scale $`-b \cdot s` and the same
+shape. The identity also respects the nonpositive-scale zero-measure branch. -/
 theorem map_affine_generalizedExtremeValueMeasure_of_neg {b : ℝ} (hb : b < 0) (a m s ξ : ℝ) :
     (generalizedExtremeValueMeasure m s ξ).map (fun x => a + b * x) =
       (generalizedExtremeValueMeasure (-a + -b * m) (-b * s) ξ).neg := by
@@ -79,8 +88,8 @@ theorem hasLaw_affine_generalizedExtremeValueMeasure_of_neg
   rw [← map_affine_generalizedExtremeValueMeasure_of_neg hb]
   exact (hasLaw_map (by fun_prop : Measurable (fun x : ℝ => a + b * x)).aemeasurable).comp hX
 
-/-- If `E` has the rate-one exponential law, then the negated generalized extreme-value
-transformation of `E` has the reflected generalized extreme-value law. -/
+/-- If {lean}`E` has the rate-one exponential law, then the negated generalized extreme-value
+transformation of {lean}`E` has the reflected generalized extreme-value law. -/
 theorem hasLaw_neg_generalizedExtremeValueMeasure_of_hasLaw_expMeasure
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {E : Ω → ℝ}
     (hs : 0 < s) (m ξ : ℝ) (hE : HasLaw E (expMeasure 1) P) :
@@ -92,7 +101,7 @@ theorem hasLaw_neg_generalizedExtremeValueMeasure_of_hasLaw_expMeasure
 
 /-- The cdf of the reflected positive-scale, nonzero-shape generalized extreme-value law, in the
 minimum convention. The formula includes the one or zero extension beyond its finite support
-endpoint `s / ξ - m`. -/
+endpoint $`s / \xi - m`. -/
 theorem cdf_neg_generalizedExtremeValueMeasure_eq (hs : 0 < s) (hξ : ξ ≠ 0) (m x : ℝ) :
     cdf (generalizedExtremeValueMeasure m s ξ).neg x =
       if 0 < 1 - ξ * ((x + m) / s) then
@@ -132,7 +141,7 @@ theorem tendsto_quantile_neg_generalizedExtremeValueMeasure_nhdsGT_zero_of_shape
     (tendsto_quantile_generalizedExtremeValueMeasure_nhdsLT_one_of_shape_pos hs m hξ)
 
 /-- For negative shape, reflected generalized extreme-value quantiles tend to the finite lower
-endpoint `s / ξ - m` as the level tends to zero from above. -/
+endpoint $`s / \xi - m` as the level tends to zero from above. -/
 theorem tendsto_quantile_neg_generalizedExtremeValueMeasure_nhdsGT_zero_of_shape_neg
     (hs : 0 < s) (m : ℝ) (hξ : ξ < 0) :
     Tendsto (fun u ↦ ((generalizedExtremeValueMeasure m s ξ).neg.quantile u : EReal))
@@ -143,7 +152,7 @@ theorem tendsto_quantile_neg_generalizedExtremeValueMeasure_nhdsGT_zero_of_shape
   rwa [← EReal.coe_div, ← EReal.coe_sub, ← EReal.coe_neg, neg_sub] at h
 
 /-- For positive shape, reflected generalized extreme-value quantiles tend to the finite upper
-endpoint `s / ξ - m` as the level tends to one from below. -/
+endpoint $`s / \xi - m` as the level tends to one from below. -/
 theorem tendsto_quantile_neg_generalizedExtremeValueMeasure_nhdsLT_one_of_shape_pos
     (hs : 0 < s) (m : ℝ) (hξ : 0 < ξ) :
     Tendsto (fun u ↦ ((generalizedExtremeValueMeasure m s ξ).neg.quantile u : EReal))

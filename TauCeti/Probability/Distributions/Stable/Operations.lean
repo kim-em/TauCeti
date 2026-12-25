@@ -11,36 +11,42 @@ public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.Cauchy.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine transport and convolution of scalar stable laws
 
-This file proves that Nolan's `S₀` stable family `stableMeasure α β s m` is closed under affine
-maps and, at a common shape `α`, under convolution.
+This file proves that Nolan's $`S_0` stable family
+{forward_lean (ns := TauCeti.Probability)}`stableMeasure α β s m` is closed under affine maps and,
+at a common shape $`\alpha`, under convolution.
 
-* **Affine transport.** `a + b * X` has skewness `Real.sign b * β`, scale `‖b‖₊ * s` and
-  location `a + b * m`. For `b ≠ 0` this holds for all parameters, valid or not. For valid
-  parameters it also covers `b = 0`, where both scale and skewness vanish and the law is the
-  Dirac mass at `a`; this constant-map identity also follows directly from
-  `MeasureTheory.Measure.map_const`. Invalid stable families and all their pushforwards are zero
-  by `stableMeasure_of_invalid` and `MeasureTheory.Measure.map_zero`. Reflection is the case
-  `b = -1`.
-* **Convolution.** Two stable laws of common shape `α` convolve to a stable law of the same
-  shape. Its scale `s` satisfies `s ^ α = s₁ ^ α + s₂ ^ α`, its skewness is the average of the
-  skewnesses weighted by `sᵢ ^ α`, and its `S₁` location `stableS1Location α β s m` is the sum of
-  the two input `S₁` locations. Two zero-scale laws convolve to the Dirac mass at `m₁ + m₂`.
-  Independent sums give the corresponding `HasLaw` statement.
-* **Cauchy specialization.** At shape one and skewness zero the stable law is the Cauchy law
+* *Affine transport.* $`a + b \cdot X` has skewness {forward_lean}`Real.sign b * β`, scale
+  {forward_lean}`‖(b : ℝ)‖₊ * s` and location $`a + b \cdot m`. For $`b \ne 0` this holds for all
+  parameters, valid or not. For valid parameters it also covers $`b = 0`, where both scale and
+  skewness vanish and the law is the Dirac mass at $`a`; this constant-map identity also follows
+  directly from {name}`MeasureTheory.Measure.map_const`. Invalid stable families and all their
+  pushforwards are zero by
+  {name (full := TauCeti.Probability.stableMeasure_of_invalid)}`stableMeasure_of_invalid` and
+  {name}`MeasureTheory.Measure.map_zero`. Reflection is the case $`b = -1`.
+* *Convolution.* Two stable laws of common shape $`\alpha` convolve to a stable law of the same
+  shape. Its scale $`s` satisfies $`s^{\alpha} = s_1^{\alpha} + s_2^{\alpha}`, its skewness is the
+  average of the skewnesses weighted by $`s_i^{\alpha}`, and its $`S_1` location
+  {forward_lean (ns := TauCeti.Probability)}`stableS1Location α β s m` is the sum of the two input
+  $`S_1` locations. Two zero-scale laws convolve to the Dirac mass at $`m_1 + m_2`. Independent sums
+  give the corresponding {name}`ProbabilityTheory.HasLaw` statement.
+* *Cauchy specialization.* At shape one and skewness zero the stable law is the Cauchy law
   with the same location and scale. The Gaussian specialization at shape two is
-  `TauCeti.Probability.stableMeasure_two`.
+  {name}`TauCeti.Probability.stableMeasure_two`.
 
-All identities are proved through `TauCeti.Probability.charFun_stableMeasure` and uniqueness of
-characteristic functions. The convolution formula is additive in the `S₁` location, which is
-why the `S₁` form of the exponent is used there.
+All identities are proved through {name}`TauCeti.Probability.charFun_stableMeasure` and uniqueness
+of characteristic functions. The convolution formula is additive in the $`S_1` location, which is
+why the $`S_1` form of the exponent is used there.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -55,10 +61,10 @@ variable {α β : ℝ}
 
 /-! ### Affine transport -/
 
-/-- An affine image of a stable law is stable with skewness `Real.sign b * β`, scale
-`‖b‖₊ * s` and location `a + b * m`. For `b ≠ 0` no validity hypothesis is needed, since invalid
-parameters give the zero measure on both sides. For valid parameters and `b = 0` this is the
-Dirac mass at `a`. -/
+/-- An affine image of a stable law is stable with skewness {lean}`Real.sign b * β`, scale
+{lean}`‖b‖₊ * s` and location $`a + b \cdot m`. For $`b \ne 0` no validity hypothesis is needed,
+since invalid parameters give the zero measure on both sides. For valid parameters and $`b = 0` this
+is the Dirac mass at {lean}`a`. -/
 @[simp]
 theorem stableMeasure_map_affine {s : ℝ≥0} {m a b : ℝ}
     (h : b ≠ 0 ∨ (0 < α ∧ α ≤ 2) ∧ |β| ≤ 1) :
@@ -110,7 +116,7 @@ theorem stableMeasure_map_neg (α β : ℝ) (s : ℝ≥0) (m : ℝ) :
   rw [hneg, stableMeasure_map_affine (Or.inl (by norm_num))]
   simp [Real.sign_neg]
 
-/-- Affine transport of a stable random variable. For `b ≠ 0` no validity hypothesis is
+/-- Affine transport of a stable random variable. For $`b \ne 0` no validity hypothesis is
 needed; for valid parameters this includes constant maps. -/
 theorem hasLaw_affine_stableMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {s : ℝ≥0} {m : ℝ} (a b : ℝ) (h : b ≠ 0 ∨ (0 < α ∧ α ≤ 2) ∧ |β| ≤ 1)
@@ -128,8 +134,8 @@ theorem hasLaw_neg_stableMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure 
 
 /-! ### Convolution -/
 
-/-- **Output shape validity.** The `sᵢ ^ α`-weighted average of two valid skewnesses is a valid
-skewness. When both weights vanish the average is `0`. -/
+/-- *Output shape validity.* The $`s_i^{\alpha}`-weighted average of two valid skewnesses is a valid
+skewness. When both weights vanish the average is $`0`. -/
 theorem abs_stableConvSkew_le_one {β₁ β₂ : ℝ} (hβ₁ : |β₁| ≤ 1) (hβ₂ : |β₂| ≤ 1)
     (s₁ s₂ : ℝ≥0) :
     |(β₁ * (s₁ : ℝ) ^ α + β₂ * (s₂ : ℝ) ^ α) / ((s₁ : ℝ) ^ α + (s₂ : ℝ) ^ α)| ≤ 1 := by
@@ -145,10 +151,12 @@ theorem abs_stableConvSkew_le_one {β₁ β₂ : ℝ} (hβ₁ : |β₁| ≤ 1) (
             abs_add_le (β₁ * (s₁ : ℝ) ^ α) (β₂ * (s₂ : ℝ) ^ α)
       _ ≤ (s₁ : ℝ) ^ α + (s₂ : ℝ) ^ α := by nlinarith
 
-/-- **Stable laws of a common shape are closed under convolution.** The output parameters are
-characterized by `s ^ α = s₁ ^ α + s₂ ^ α`, `β * s ^ α = β₁ * s₁ ^ α + β₂ * s₂ ^ α`, and
-additivity of the `S₁` locations. When `s ≠ 0` these equations determine `s`, `β` and `m`; when
-`s₁ = s₂ = 0` they force `s = 0` and `m = m₁ + m₂`, so the conclusion is the Dirac identity. -/
+/-- *Stable laws of a common shape are closed under convolution.* The output parameters are
+characterized by $`s^{\alpha} = s_1^{\alpha} + s_2^{\alpha}`,
+$`\beta \cdot s^{\alpha} = \beta_1 \cdot s_1^{\alpha} + \beta_2 \cdot s_2^{\alpha}`, and additivity
+of the $`S_1` locations. When $`s \ne 0` these equations determine {lean}`s`, {lean}`β` and
+{lean}`m`; when $`s_1 = s_2 = 0` they force $`s = 0` and $`m = m_1 + m_2`, so the conclusion is the
+Dirac identity. -/
 theorem stableMeasure_conv_stableMeasure_of_eq (hα : α ∈ Ioc 0 2) {β₁ β₂ : ℝ}
     (hβ₁ : |β₁| ≤ 1) (hβ₂ : |β₂| ≤ 1) (hβ : |β| ≤ 1) {s₁ s₂ s : ℝ≥0} {m₁ m₂ m : ℝ}
     (hs : (s : ℝ) ^ α = (s₁ : ℝ) ^ α + (s₂ : ℝ) ^ α)
@@ -185,12 +193,13 @@ theorem stableMeasure_conv_stableMeasure_of_eq (hα : α ∈ Ioc 0 2) {β₁ β�
     · linear_combination |t| ^ α * hs
     · linear_combination (-(Real.sign t * |t| ^ α * Real.tan (Real.pi * α / 2))) * hskew
 
-/-- **Explicit convolution parameters.** Two stable laws of common valid shape `α` convolve to
-the stable law with scale `s = (s₁ ^ α + s₂ ^ α) ^ α⁻¹`, skewness
-`β = (β₁ * s₁ ^ α + β₂ * s₂ ^ α) / (s₁ ^ α + s₂ ^ α)` and location `d₁ + d₂ + h`, where
-`dᵢ = stableS1Location α βᵢ sᵢ mᵢ` are the `S₁` locations and
-`h = -stableS1Location α β s 0` is the `S₀` correction at the output parameters. When both
-scales vanish, `s = β = h = 0` and the law is the Dirac mass at `m₁ + m₂`. -/
+/-- *Explicit convolution parameters.* Two stable laws of common valid shape {lean}`α` convolve to
+the stable law with scale $`s = (s_1^{\alpha} + s_2^{\alpha})^{\alpha^{-1}}`, skewness
+$`\beta = (\beta_1 \cdot s_1^{\alpha} + \beta_2 \cdot s_2^{\alpha}) / (s_1^{\alpha} + s_2^{\alpha})`
+and location $`d_1 + d_2 + h`, where {forward_lean}`dᵢ = stableS1Location α βᵢ sᵢ mᵢ` are the $`S_1`
+locations and {forward_lean}`h = -stableS1Location α β s 0` is the $`S_0` correction at the output
+parameters. When both scales vanish, $`s = \beta = h = 0` and the law is the Dirac mass at
+$`m_1 + m_2`. -/
 theorem stableMeasure_conv_stableMeasure (hα : α ∈ Ioc 0 2) {β₁ β₂ : ℝ}
     (hβ₁ : |β₁| ≤ 1) (hβ₂ : |β₂| ≤ 1) (s₁ s₂ : ℝ≥0) (m₁ m₂ : ℝ) :
     stableMeasure α β₁ s₁ m₁ ∗ stableMeasure α β₂ s₂ m₂ =
@@ -239,7 +248,7 @@ namespace ProbabilityTheory
 open TauCeti.Probability
 
 /-- The sum of independent stable variables of a common valid shape is stable, with parameters
-characterized as in `TauCeti.Probability.stableMeasure_conv_stableMeasure_of_eq`. -/
+characterized as in {name}`TauCeti.Probability.stableMeasure_conv_stableMeasure_of_eq`. -/
 theorem IndepFun.hasLaw_add_stableMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X Y : Ω → ℝ} {α β₁ β₂ β : ℝ} {s₁ s₂ s : ℝ≥0} {m₁ m₂ m : ℝ} (hXY : IndepFun X Y P)
     (hX : HasLaw X (stableMeasure α β₁ s₁ m₁) P) (hY : HasLaw Y (stableMeasure α β₂ s₂ m₂) P)

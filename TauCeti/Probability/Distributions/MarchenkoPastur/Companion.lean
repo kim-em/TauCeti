@@ -13,39 +13,43 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import TauCeti.MeasureTheory.Measure.ResolventTransform.Real
 import TauCeti.Probability.Distributions.MarchenkoPastur.ResolventTransform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The companion transform of the Marchenko–Pastur law
 
-Let `m(x) = ∫ (t - x)⁻¹ d(marchenkoPastur y)(t)` be the real resolvent transform of the
-Marchenko–Pastur law at a real point `x` outside its support. Its companion
-transform is `s(x) = y m(x) - (1 - y) / x`
-(`TauCeti.Probability.marchenkoPasturCompanion`): it is the limit of the resolvent transforms
-of the companion matrices `XᴴX/n` of sample covariance matrices `XXᴴ/n` with aspect ratio `y`.
+Let $`m(x) = \int (t - x)^{-1} \, d(\operatorname{marchenkoPastur}(y))(t)` be the real resolvent
+transform of the Marchenko–Pastur law at a real point $`x` outside its support. Its companion
+transform is $`s(x) = y m(x) - (1 - y) / x`
+({forward}`TauCeti.Probability.marchenkoPasturCompanion`): it is the limit of the resolvent
+transforms of the companion matrices $`X^H X / n` of sample covariance matrices $`X X^H / n` with
+aspect ratio $`y`.
 
-Off the support and away from `0`, `s` solves `x s² + (x + 1 - y) s + 1 = 0`. Above the upper
-edge `(1 + √y)²` it is the root to the right of the midpoint of the two roots,
-`2 x s + (x + 1 - y) = √((x + 1 - y)² - 4x)`, and it takes values in `(-(1 + √y)⁻¹, 0)`.
-There `x = -s⁻¹ + y / (1 + s)`, and `s` is strictly increasing.
+Off the support and away from $`0`, $`s` solves $`x s^2 + (x + 1 - y) s + 1 = 0`. Above the upper
+edge $`(1 + \sqrt{y})^2` it is the root to the right of the midpoint of the two roots,
+$`2 x s + (x + 1 - y) = \sqrt{(x + 1 - y)^2 - 4x}`, and it takes values in
+$`(-(1 + \sqrt{y})^{-1}, 0)`. There $`x = -s^{-1} + y / (1 + s)`, and $`s` is strictly increasing.
 
 ## Main results
 
-* `TauCeti.Probability.marchenkoPasturCompanion_quadratic_eq_zero`: the quadratic equation of
-  the companion transform at real points off the support.
-* `TauCeti.Probability.two_mul_mul_marchenkoPasturCompanion_add_eq_sqrt`,
-  `TauCeti.Probability.two_mul_mul_marchenkoPasturCompanion_add_pos`: the choice of root
+* {forward}`TauCeti.Probability.marchenkoPasturCompanion_quadratic_eq_zero`: the quadratic equation
+  of the companion transform at real points off the support.
+* {forward}`TauCeti.Probability.two_mul_mul_marchenkoPasturCompanion_add_eq_sqrt`,
+  {forward}`TauCeti.Probability.two_mul_mul_marchenkoPasturCompanion_add_pos`: the choice of root
   above the edge, which gives the closed form of the companion transform there.
-* `TauCeti.Probability.neg_inv_one_add_sqrt_lt_marchenkoPasturCompanion`,
-  `TauCeti.Probability.marchenkoPasturCompanion_neg`,
-  `TauCeti.Probability.neg_inv_add_div_one_add_marchenkoPasturCompanion`,
-  `TauCeti.Probability.strictMonoOn_marchenkoPasturCompanion`: range, inversion and monotonicity
-  above the edge.
-* `TauCeti.Probability.marchenkoPasturCompanion_quadratic_eq_zero_of_notMem_image_support`,
-  `TauCeti.Probability.im_marchenkoPasturCompanion_pos`: at nonzero complex points off the
-  embedded support of `MP_y` the companion transform solves the same quadratic equation, and it
+* {forward}`TauCeti.Probability.neg_inv_one_add_sqrt_lt_marchenkoPasturCompanion`,
+  {forward}`TauCeti.Probability.marchenkoPasturCompanion_neg`,
+  {forward}`TauCeti.Probability.neg_inv_add_div_one_add_marchenkoPasturCompanion`,
+  {forward}`TauCeti.Probability.strictMonoOn_marchenkoPasturCompanion`: range, inversion and
+  monotonicity above the edge.
+* {forward}`TauCeti.Probability.marchenkoPasturCompanion_quadratic_eq_zero_of_notMem_image_support`,
+  {forward}`TauCeti.Probability.im_marchenkoPasturCompanion_pos`: at nonzero complex points off the
+  embedded support of $`MP_y` the companion transform solves the same quadratic equation, and it
   maps the upper half-plane into itself.
-* `TauCeti.Probability.hasDerivAt_marchenkoPasturCompanion`,
-  `TauCeti.Probability.deriv_marchenkoPasturCompanion_mul_two_mul_mul_marchenkoPasturCompanion_add`:
+* {forward}`TauCeti.Probability.hasDerivAt_marchenkoPasturCompanion`,
+  {forward}`TauCeti.Probability.deriv_marchenkoPasturCompanion_mul_two_mul_mul_marchenkoPasturCompanion_add`:
   the derivative of the companion transform, and the relation obtained by differentiating its
   quadratic equation.
 
@@ -53,7 +57,7 @@ There `x = -s⁻¹ + y / (1 + s)`, and `s` is strictly increasing.
 
 * J. W. Silverstein, Z. D. Bai, *On the empirical distribution of eigenvalues of a class of large
   dimensional random matrices*, J. Multivariate Anal. 54 (1995), 175–192.
-* J. Yao, S. Zheng, Z. Bai, *Large Sample Covariance Matrices and High-Dimensional Data Analysis*,
+* J. Yao, S. Zheng, Z. Bai, _Large Sample Covariance Matrices and High-Dimensional Data Analysis_,
   Cambridge University Press, 2015.
 -/
 
@@ -66,19 +70,20 @@ open scoped NNReal Topology
 
 namespace TauCeti.Probability
 
-/-- The companion transform `y m(z) - (1 - y) z⁻¹` of the Marchenko–Pastur law `MP_y`, where `m`
-is its resolvent transform, with values in `ℝ` or `ℂ`. It is the limit of the resolvent transforms
-of the companion matrices `XᴴX/n` of sample covariance matrices `XXᴴ/n` with aspect ratio `y`. -/
+/-- The companion transform $`y m(z) - (1 - y) z^{-1}` of the Marchenko–Pastur law $`MP_y`, where
+$`m` is its resolvent transform, with values in $`\mathbb{R}` or $`\mathbb{C}`. It is the limit of
+the resolvent transforms of the companion matrices $`X^H X / n` of sample covariance matrices
+$`X X^H / n` with aspect ratio {lean}`y`. -/
 def marchenkoPasturCompanion {A : Type*} [RCLike A] (y : ℝ≥0) (z : A) : A :=
   ((y : ℝ) : A) * resolventTransform (marchenkoPastur y) z - (1 - ((y : ℝ) : A)) * z⁻¹
 
-/-- The defining formula of `marchenkoPasturCompanion`. -/
+/-- The defining formula of {name}`marchenkoPasturCompanion`. -/
 theorem marchenkoPasturCompanion_def {A : Type*} [RCLike A] (y : ℝ≥0) (z : A) :
     marchenkoPasturCompanion y z =
       ((y : ℝ) : A) * resolventTransform (marchenkoPastur y) z - (1 - ((y : ℝ) : A)) * z⁻¹ :=
   (rfl)
 
-/-- At a real point, the complex companion transform of `MP_y` is the real one. -/
+/-- At a real point, the complex companion transform of $`MP_y` is the real one. -/
 @[simp, norm_cast]
 theorem marchenkoPasturCompanion_ofReal (y : ℝ≥0) (x : ℝ) :
     marchenkoPasturCompanion y (x : ℂ) = ((marchenkoPasturCompanion y x : ℝ) : ℂ) := by
@@ -86,12 +91,12 @@ theorem marchenkoPasturCompanion_ofReal (y : ℝ≥0) (x : ℝ) :
 
 variable {y : ℝ≥0} {x : ℝ}
 
-/-- A real point above the upper edge of `MP_y` is positive. -/
+/-- A real point above the upper edge of $`MP_y` is positive. -/
 theorem pos_of_one_add_sqrt_sq_lt (hx : (1 + √(y : ℝ)) ^ 2 < x) : 0 < x :=
   (sq_nonneg _).trans_lt hx
 
-/-- At nonzero complex points off the support of `MP_y`, the companion transform `s` satisfies the
-quadratic equation `z * (s * s) + (z + 1 - y) * s + 1 = 0`. -/
+/-- At nonzero complex points off the support of $`MP_y`, the companion transform $`s` satisfies the
+quadratic equation $`z \cdot (s \cdot s) + (z + 1 - y) \cdot s + 1 = 0`. -/
 theorem marchenkoPasturCompanion_quadratic_eq_zero_of_notMem_image_support {z : ℂ}
     (hz : z ∉ ((↑) : ℝ → ℂ) '' (marchenkoPastur y).support) (hz0 : z ≠ 0) :
     z * (marchenkoPasturCompanion y z * marchenkoPasturCompanion y z) +
@@ -103,8 +108,8 @@ theorem marchenkoPasturCompanion_quadratic_eq_zero_of_notMem_image_support {z : 
   linear_combination (y : ℂ) * hq +
     (-2 * y * (1 - y) * m + (1 - y) ^ 2 * z⁻¹ - (1 - y)) * hzi
 
-/-- Off the support of `MP_y` and away from `0`, the companion transform `s` satisfies the
-quadratic equation `x * (s * s) + (x + 1 - y) * s + 1 = 0`. -/
+/-- Off the support of $`MP_y` and away from $`0`, the companion transform $`s` satisfies the
+quadratic equation $`x \cdot (s \cdot s) + (x + 1 - y) \cdot s + 1 = 0`. -/
 theorem marchenkoPasturCompanion_quadratic_eq_zero (hx : x ∉ (marchenkoPastur y).support)
     (hx0 : x ≠ 0) :
     x * (marchenkoPasturCompanion y x * marchenkoPasturCompanion y x) +
@@ -114,15 +119,15 @@ theorem marchenkoPasturCompanion_quadratic_eq_zero (hx : x ∉ (marchenkoPastur 
   rw [marchenkoPasturCompanion_ofReal] at h
   exact_mod_cast h
 
-/-- The companion quadratic equation above the upper edge of `MP_y`. -/
+/-- The companion quadratic equation above the upper edge of $`MP_y`. -/
 theorem marchenkoPasturCompanion_quadratic_eq_zero_of_lt (hx : (1 + √(y : ℝ)) ^ 2 < x) :
     x * (marchenkoPasturCompanion y x * marchenkoPasturCompanion y x) +
       (x + 1 - y) * marchenkoPasturCompanion y x + 1 = 0 :=
   marchenkoPasturCompanion_quadratic_eq_zero (notMem_support_marchenkoPastur_of_lt hx)
     (pos_of_one_add_sqrt_sq_lt hx).ne'
 
-/-- Away from `0`, `2 x s + (x + 1 - y)` for the companion transform `s` of `MP_y` is
-`2 y x m + (x + y - 1)` for its real resolvent transform `m`. -/
+/-- Away from $`0`, $`2 x s + (x + 1 - y)` for the companion transform $`s` of $`MP_y` is
+$`2 y x m + (x + y - 1)` for its real resolvent transform $`m`. -/
 private lemma two_mul_mul_marchenkoPasturCompanion_add_eq (hx0 : x ≠ 0) :
     2 * x * marchenkoPasturCompanion y x + (x + 1 - y) =
       2 * y * x * resolventTransform (marchenkoPastur y) x + (x + y - 1) := by
@@ -130,8 +135,8 @@ private lemma two_mul_mul_marchenkoPasturCompanion_add_eq (hx0 : x ≠ 0) :
   field_simp
   ring
 
-/-- Above the upper edge of `MP_y`, the companion transform `s` is the root of its quadratic
-equation given by `2 x s + (x + 1 - y) = √((x + 1 - y)² - 4 x)`. -/
+/-- Above the upper edge of $`MP_y`, the companion transform $`s` is the root of its quadratic
+equation given by $`2 x s + (x + 1 - y) = \sqrt{(x + 1 - y)^2 - 4 x}`. -/
 theorem two_mul_mul_marchenkoPasturCompanion_add_eq_sqrt (hx : (1 + √(y : ℝ)) ^ 2 < x) :
     2 * x * marchenkoPasturCompanion y x + (x + 1 - y) = √((x + 1 - y) ^ 2 - 4 * x) := by
   rw [two_mul_mul_marchenkoPasturCompanion_add_eq (pos_of_one_add_sqrt_sq_lt hx).ne',
@@ -139,14 +144,14 @@ theorem two_mul_mul_marchenkoPasturCompanion_add_eq_sqrt (hx : (1 + √(y : ℝ)
   congr 1
   ring
 
-/-- Above the upper edge of `MP_y`, the companion transform lies strictly to the right of the
-midpoint `-(x + 1 - y) / (2 x)` of the two roots of its quadratic equation. -/
+/-- Above the upper edge of $`MP_y`, the companion transform lies strictly to the right of the
+midpoint $`-(x + 1 - y) / (2 x)` of the two roots of its quadratic equation. -/
 theorem two_mul_mul_marchenkoPasturCompanion_add_pos (hx : (1 + √(y : ℝ)) ^ 2 < x) :
     0 < 2 * x * marchenkoPasturCompanion y x + (x + 1 - y) := by
   rw [two_mul_mul_marchenkoPasturCompanion_add_eq (pos_of_one_add_sqrt_sq_lt hx).ne']
   exact two_mul_mul_resolventTransform_marchenkoPastur_add_pos hx
 
-/-- Above the upper edge of `MP_y`, the companion transform is negative. -/
+/-- Above the upper edge of $`MP_y`, the companion transform is negative. -/
 theorem marchenkoPasturCompanion_neg (hx : (1 + √(y : ℝ)) ^ 2 < x) :
     marchenkoPasturCompanion y x < 0 := by
   have hq := marchenkoPasturCompanion_quadratic_eq_zero_of_lt hx
@@ -157,7 +162,9 @@ theorem marchenkoPasturCompanion_neg (hx : (1 + √(y : ℝ)) ^ 2 < x) :
   by_contra! hs
   nlinarith [mul_nonneg (mul_nonneg (pos_of_one_add_sqrt_sq_lt hx).le hs) hs, mul_nonneg hx1.le hs]
 
-/-- Above the upper edge of `MP_y`, the companion transform `s` satisfies `-1 < (1 + √y) s`. -/
+/-- Above the upper edge of $`MP_y`, the companion transform $`s` satisfies
+$`-1 < (1 + \sqrt{y}) s`.
+-/
 theorem neg_one_lt_mul_marchenkoPasturCompanion (hx : (1 + √(y : ℝ)) ^ 2 < x) :
     -1 < (1 + √(y : ℝ)) * marchenkoPasturCompanion y x := by
   have hq := marchenkoPasturCompanion_quadratic_eq_zero_of_lt hx
@@ -169,14 +176,14 @@ theorem neg_one_lt_mul_marchenkoPasturCompanion (hx : (1 + √(y : ℝ)) ^ 2 < x
   have h1 : ((1 + √(y : ℝ)) * s) ^ 2 < 1 := by nlinarith [mul_pos_of_neg_of_neg hs hs]
   nlinarith
 
-/-- Above the upper edge of `MP_y`, the companion transform exceeds `-(1 + √y)⁻¹`. -/
+/-- Above the upper edge of $`MP_y`, the companion transform exceeds $`-(1 + \sqrt{y})^{-1}`. -/
 theorem neg_inv_one_add_sqrt_lt_marchenkoPasturCompanion (hx : (1 + √(y : ℝ)) ^ 2 < x) :
     -(1 + √(y : ℝ))⁻¹ < marchenkoPasturCompanion y x := by
   rw [show -(1 + √(y : ℝ))⁻¹ = -1 / (1 + √(y : ℝ)) by ring, div_lt_iff₀ (by positivity)]
   linarith [neg_one_lt_mul_marchenkoPasturCompanion hx]
 
-/-- Above the upper edge of `MP_y`, the companion transform `s` inverts the map
-`s ↦ -s⁻¹ + y / (1 + s)`. -/
+/-- Above the upper edge of $`MP_y`, the companion transform $`s` inverts the map
+$`s \mapsto -s^{-1} + y / (1 + s)`. -/
 theorem neg_inv_add_div_one_add_marchenkoPasturCompanion (hx : (1 + √(y : ℝ)) ^ 2 < x) :
     -(marchenkoPasturCompanion y x)⁻¹ + y / (1 + marchenkoPasturCompanion y x) = x := by
   have hq := marchenkoPasturCompanion_quadratic_eq_zero_of_lt hx
@@ -191,7 +198,8 @@ theorem neg_inv_add_div_one_add_marchenkoPasturCompanion (hx : (1 + √(y : ℝ)
   field_simp
   linear_combination -hq
 
-/-- The map `s ↦ -s⁻¹ + r² / (1 + s)` is monotone on `(-(1 + r)⁻¹, 0)` for `r ≥ 0`. -/
+/-- The map $`s \mapsto -s^{-1} + r^2 / (1 + s)` is monotone on $`(-(1 + r)^{-1}, 0)` for
+$`r \ge 0`. -/
 private lemma neg_inv_add_sq_div_one_add_le {r a b : ℝ} (hr : 0 ≤ r) (ha : -1 < (1 + r) * a)
     (hab : a ≤ b) (hb : b < 0) : -a⁻¹ + r ^ 2 / (1 + a) ≤ -b⁻¹ + r ^ 2 / (1 + b) := by
   have ha0 : a < 0 := hab.trans_lt hb
@@ -218,7 +226,7 @@ private lemma neg_inv_add_sq_div_one_add_le {r a b : ℝ} (hr : 0 ≤ r) (ha : -
   rw [key]
   exact div_nonneg (mul_nonneg (sub_nonneg.2 hab) hnum) hden.le
 
-/-- The companion transform of `MP_y` is strictly increasing above the upper edge. -/
+/-- The companion transform of $`MP_y` is strictly increasing above the upper edge. -/
 theorem strictMonoOn_marchenkoPasturCompanion :
     StrictMonoOn (marchenkoPasturCompanion y : ℝ → ℝ) (Ioi ((1 + √(y : ℝ)) ^ 2)) := by
   intro x₁ hx₁ x₂ hx₂ h
@@ -230,8 +238,8 @@ theorem strictMonoOn_marchenkoPasturCompanion :
     neg_inv_add_div_one_add_marchenkoPasturCompanion hx₁] at this
   linarith
 
-/-- Off the support of `MP_y` and away from `0`, the companion transform has derivative
-`y ∫ (t - z)⁻² dMP_y(t) + (1 - y) z⁻²`. -/
+/-- Off the support of $`MP_y` and away from $`0`, the companion transform has derivative
+$`y \int (t - z)^{-2} \, dMP_y(t) + (1 - y) z^{-2}`. -/
 theorem hasDerivAt_marchenkoPasturCompanion {A : Type*} [RCLike A] {z : A}
     (hz : z ∉ algebraMap ℝ A '' (marchenkoPastur y).support) (hz0 : z ≠ 0) :
     HasDerivAt (marchenkoPasturCompanion y)
@@ -246,8 +254,8 @@ theorem hasDerivAt_marchenkoPasturCompanion {A : Type*} [RCLike A] {z : A}
   convert h using 1
   ring
 
-/-- Off the support of `MP_y` and away from `0`, the derivative of the companion transform `s`
-satisfies `s' (2 x s + (x + 1 - y)) = -s (1 + s)`, obtained by differentiating the quadratic
+/-- Off the support of $`MP_y` and away from $`0`, the derivative of the companion transform $`s`
+satisfies $`s' (2 x s + (x + 1 - y)) = -s (1 + s)`, obtained by differentiating the quadratic
 equation. -/
 theorem deriv_marchenkoPasturCompanion_mul_two_mul_mul_marchenkoPasturCompanion_add
     (hx : x ∉ (marchenkoPastur y).support) (hx0 : x ≠ 0) :
@@ -276,7 +284,7 @@ section UpperHalfPlane
 
 variable {z : ℂ}
 
-/-- In the upper half-plane, the companion transform of `MP_y` has positive imaginary part. -/
+/-- In the upper half-plane, the companion transform of $`MP_y` has positive imaginary part. -/
 theorem im_marchenkoPasturCompanion_pos (hz : 0 < z.im) :
     0 < (marchenkoPasturCompanion y z).im := by
   -- When `y ≥ 1`, the atom `1 - y⁻¹` of `MP_y` at `0` cancels the term `(1 - y) z⁻¹`. What

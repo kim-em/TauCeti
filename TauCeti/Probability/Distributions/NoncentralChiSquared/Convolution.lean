@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Basic
 
+set_option doc.verso true
+
 /-!
 # Addition of independent noncentral chi-squared variables
 
@@ -17,7 +19,7 @@ The independent-sum law makes this construction available for random variables.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 

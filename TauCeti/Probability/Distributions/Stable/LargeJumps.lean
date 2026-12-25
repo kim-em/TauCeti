@@ -10,6 +10,9 @@ public import TauCeti.Probability.Distributions.CompoundPoisson.Moments
 public import TauCeti.Probability.Distributions.Pareto.Basic
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.Probability.Distributions.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute moments of large stable jumps
@@ -24,11 +27,12 @@ They concern the finite-intensity component, before combining it with the small-
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 
-The jump-size identification uses the two Pareto restrictions of `stableLevyMeasure`;
-the compound Poisson criterion uses its Poisson-mixture moment API.
+The jump-size identification uses the two Pareto restrictions of
+{forward_lean (ns := TauCeti.Probability)}`stableLevyMeasure`; the compound Poisson criterion uses
+its Poisson-mixture moment API.
 -/
 
 public section
@@ -86,8 +90,8 @@ theorem integrable_abs_rpow_compoundPoissonMeasure_stableLevyMeasure_iff
   exact hmem.trans (integrable_abs_rpow_cond_stableLevyMeasure_iff hα hβ hε)
 
 /-- Sine compensation does not change the large-jump moment threshold. Thus every
-positive-cutoff compensated stable approximation has finite absolute `q`th moment exactly
-when `q < α`. -/
+positive-cutoff compensated stable approximation has finite absolute {lean}`q`th moment exactly
+when $`q < \alpha`. -/
 @[simp]
 theorem integrable_abs_rpow_stableCompensatedPoissonMeasure_iff
     (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1) (hε : 0 < ε) (hq : 0 < q) :

@@ -9,13 +9,17 @@ public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import TauCeti.Analysis.SpecialFunctions.Gaussian.LatticeSum
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrete Gaussian distribution
 
-For a real center `c` and width `s > 0`, the discrete Gaussian law on `ℤ` has mass proportional
-to `exp (-((k : ℝ) - c) ^ 2 / (2 * s ^ 2))` at `k`. Its normalizing constant is the Gaussian
-lattice sum `Real.gaussianLatticeSum c s`. At nonpositive widths the law is the zero measure.
+For a real center $`c` and width $`s > 0`, the discrete Gaussian law on $`\mathbb{Z}` has mass
+proportional to $`\exp (-((k : \mathbb{R}) - c)^2 / (2 \cdot s^2))` at $`k`. Its normalizing
+constant is the Gaussian lattice sum {forward_lean}`Real.gaussianLatticeSum c s`. At nonpositive
+widths the law is the zero measure.
 
 This file supplies the normalized measure, its singleton masses, translation and reflection
 symmetries, and parameter measurability. Topological support, moments, transforms, cumulative
@@ -23,18 +27,19 @@ masses and quantiles are developed separately.
 
 ## Main results
 
-* `TauCeti.Probability.isProbabilityMeasure_discreteGaussianMeasure_iff` characterizes exactly
-  when the totalized law is a probability measure;
-* `TauCeti.Probability.discreteGaussianMeasure_singleton` computes every native mass;
-* `TauCeti.Probability.map_add_const_discreteGaussianMeasure` and
-  `TauCeti.Probability.map_neg_discreteGaussianMeasure` give translation and reflection;
-* `TauCeti.Probability.measurable_discreteGaussianMeasure` proves joint parameter measurability.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_discreteGaussianMeasure_iff` characterizes
+  exactly when the totalized law is a probability measure;
+* {forward}`TauCeti.Probability.discreteGaussianMeasure_singleton` computes every native mass;
+* {forward}`TauCeti.Probability.map_add_const_discreteGaussianMeasure` and
+  {forward}`TauCeti.Probability.map_neg_discreteGaussianMeasure` give translation and reflection;
+* {forward}`TauCeti.Probability.measurable_discreteGaussianMeasure` proves joint parameter
+  measurability.
 
 ## References
 
-* C. L. Canonne, G. Kamath and T. Steinke, *The Discrete Gaussian for Differential Privacy*,
+* C. L. Canonne, G. Kamath and T. Steinke, _The Discrete Gaussian for Differential Privacy_,
   Advances in Neural Information Processing Systems 33 (2020), 15676--15688, Definition 1.
-* `SampCert` verifies samplers for integer Gaussian laws. The measure-theoretic development here is
+* SampCert verifies samplers for integer Gaussian laws. The measure-theoretic development here is
   independent of its programming and privacy interfaces.
 -/
 
@@ -61,20 +66,21 @@ theorem discreteGaussianWeightReal_def (c s : ℝ) (k : ℤ) :
     discreteGaussianWeightReal c s k =
       Real.exp (-((k : ℝ) - c) ^ 2 / (2 * s ^ 2)) / Real.gaussianLatticeSum c s := (rfl)
 
-/-- The `ℝ≥0∞`-valued discrete Gaussian weight.
+/-- The $`\mathbb{R}\ge0\infty`-valued discrete Gaussian weight.
 
 At positive width this is the law's singleton mass. At negative width it remains a positive
 normalized weight although the totalized law is zero; at zero width it is zero. -/
 def discreteGaussianWeight (c s : ℝ) (k : ℤ) : ℝ≥0∞ :=
   ENNReal.ofReal (discreteGaussianWeightReal c s k)
 
-/-- The `ℝ≥0∞`-valued weight is obtained from the real weight by `ENNReal.ofReal`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued weight is obtained from the real weight by
+{name}`ENNReal.ofReal`. -/
 theorem discreteGaussianWeight_def (c s : ℝ) (k : ℤ) :
     discreteGaussianWeight c s k = ENNReal.ofReal (discreteGaussianWeightReal c s k) := (rfl)
 
-/-- The discrete Gaussian law on `ℤ` with real center `c` and width `s`.
+/-- The discrete Gaussian law on $`\mathbb{Z}` with real center {lean}`c` and width {lean}`s`.
 
-At positive width it is the weighted Dirac sum normalized by `Real.gaussianLatticeSum c s`.
+At positive width it is the weighted Dirac sum normalized by {lean}`Real.gaussianLatticeSum c s`.
 At nonpositive width it is the zero measure. -/
 def discreteGaussianMeasure (c s : ℝ) : Measure ℤ :=
   if 0 < s then Measure.sum fun k => discreteGaussianWeight c s k • Measure.dirac k else 0
@@ -112,7 +118,7 @@ theorem hasSum_discreteGaussianWeightReal (c : ℝ) {s : ℝ} (hs : s ≠ 0) :
   rw [div_self (Real.gaussianLatticeSum_pos c hs).ne'] at hsum
   exact hsum.congr_fun fun k => by rw [discreteGaussianWeightReal_def]
 
-/-- The `ℝ≥0∞` weight coerces back to the normalized real weight. -/
+/-- The $`\mathbb{R}\ge0\infty` weight coerces back to the normalized real weight. -/
 @[simp]
 theorem discreteGaussianWeight_toReal (c s : ℝ) (k : ℤ) :
     (discreteGaussianWeight c s k).toReal = discreteGaussianWeightReal c s k := by

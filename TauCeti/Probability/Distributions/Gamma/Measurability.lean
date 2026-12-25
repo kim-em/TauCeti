@@ -9,6 +9,8 @@ public import Mathlib.Probability.Distributions.Gamma
 
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
+
+set_option doc.verso true
 /-!
 # Parameter measurability for the Gamma distribution
 
@@ -26,7 +28,7 @@ namespace TauCeti.Probability
   simp only [gammaPDF, gammaPDFReal]
   exact (Measurable.ite (measurableSet_le measurable_const measurable_snd)
     (by fun_prop) measurable_const).ennreal_ofReal
-/-- **The Gamma family is measurable in its parameters.** -/
+/-- *The Gamma family is measurable in its parameters.* -/
 @[fun_prop] theorem measurable_gammaMeasure :
     Measurable fun p : ℝ × ℝ => gammaMeasure p.1 p.2 :=
   measurable_withDensity (μ := volume) measurable_uncurry_gammaPDF

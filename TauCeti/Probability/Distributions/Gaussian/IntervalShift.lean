@@ -6,42 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Distributions.Gaussian.IsoperimetricProfile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shifting intervals of fixed Gaussian measure
 
-Write `φ = gaussianPDFReal 0 1` and `Φ = cdf (gaussianReal 0 1)`, so that the interval `(a, b)`
-has standard Gaussian measure `Φ(b) − Φ(a)` and its two endpoints contribute `φ(a) + φ(b)` to its
-Gaussian perimeter. This file proves that shifting an interval with `a + b ≥ 0` to the right,
-keeping its Gaussian measure, strictly decreases this sum: if `a < a'` and
-`Φ(b') − Φ(a') = Φ(b) − Φ(a)`, then `φ(a') + φ(b') < φ(a) + φ(b)`
-(`TauCeti.Probability.gaussianPDFReal_add_lt_of_shift_right`). The mirror statement for
-`a + b ≤ 0` and shifts to the left follows by the symmetry `x ↦ −x`. When the shifted interval is
-a half-line `(a', ∞)`, whose perimeter is `φ(a')`, the sum also decreases, and here no sign
-condition on `a + b` is needed, since the mirror case is again a half-line `(a', ∞)`
-(`TauCeti.Probability.gaussianPDFReal_lt_of_shift_right_Ioi`).
+Write $`\varphi = \operatorname{gaussianPDFReal}(0, 1)` and
+$`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))`, so that the interval $`(a, b)` has
+standard Gaussian measure $`\Phi(b) - \Phi(a)` and its two endpoints contribute
+$`\varphi(a) + \varphi(b)` to its Gaussian perimeter. This file proves that shifting an interval
+with $`a + b \ge 0` to the right, keeping its Gaussian measure, strictly decreases this sum: if
+$`a < a'` and $`\Phi(b') - \Phi(a') = \Phi(b) - \Phi(a)`, then
+$`\varphi(a') + \varphi(b') < \varphi(a) + \varphi(b)`
+({forward}`TauCeti.Probability.gaussianPDFReal_add_lt_of_shift_right`). The mirror statement for
+$`a + b \le 0` and shifts to the left follows by the symmetry $`x \mapsto -x`. When the shifted
+interval is a half-line $`(a', \infty)`, whose perimeter is $`\varphi(a')`, the sum also decreases,
+and here no sign condition on $`a + b` is needed, since the mirror case is again a half-line
+$`(a', \infty)` ({forward}`TauCeti.Probability.gaussianPDFReal_lt_of_shift_right_Ioi`).
 
-The proof parametrises the shifted intervals by the measure `u = Φ(a')` of the half-line to the
-left of them: with `m = Φ(b) − Φ(a)`, the sum is `I(u) + I(u + m)` for the Gaussian isoperimetric
-function `I`, whose derivative `I'(u) = −Φ⁻¹(u)` gives the derivative `−(a' + b')` of the sum.
-Since `a' > a` and `b' > b`, this is negative along the shift.
+The proof parametrises the shifted intervals by the measure $`u = \Phi(a')` of the half-line to the
+left of them: with $`m = \Phi(b) - \Phi(a)`, the sum is $`I(u) + I(u + m)` for the Gaussian
+isoperimetric function $`I`, whose derivative $`I'(u) = -\Phi^{-1}(u)` gives the derivative
+$`-(a' + b')` of the sum. Since $`a' > a` and $`b' > b`, this is negative along the shift.
 
 ## Main results
 
-* `TauCeti.Probability.gaussianPDFReal_add_lt_of_shift_right`: right shifts for `a + b ≥ 0`.
-* `TauCeti.Probability.gaussianPDFReal_add_lt_of_shift_left`: left shifts for `a + b ≤ 0`.
-* `TauCeti.Probability.gaussianPDFReal_lt_of_shift_right_Ioi`,
-  `TauCeti.Probability.gaussianPDFReal_lt_of_shift_left_Iio`: shifts to a half-line, for any
-  `a` and `b`.
-* `TauCeti.Probability.gaussianIsoperimetricProfile_cdf_sub_cdf_lt`: the same comparison written
-  with the Gaussian isoperimetric function, `I(Φ(b) − Φ(a)) < φ(a) + φ(b)`.
+* {forward}`TauCeti.Probability.gaussianPDFReal_add_lt_of_shift_right`: right shifts for
+  $`a + b \ge 0`.
+* {forward}`TauCeti.Probability.gaussianPDFReal_add_lt_of_shift_left`: left shifts for
+  $`a + b \le 0`.
+* {forward}`TauCeti.Probability.gaussianPDFReal_lt_of_shift_right_Ioi`,
+  {forward}`TauCeti.Probability.gaussianPDFReal_lt_of_shift_left_Iio`: shifts to a half-line, for
+  any $`a` and $`b`.
+* {forward}`TauCeti.Probability.gaussianIsoperimetricProfile_cdf_sub_cdf_lt`: the same comparison
+  written with the Gaussian isoperimetric function,
+  $`I(\Phi(b) - \Phi(a)) < \varphi(a) + \varphi(b)`.
 
 ## References
 
-* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, *On the isoperimetric deficit in Gauss space*,
-  American Journal of Mathematics 133 (2011), 131–186; preprint on cvgmt (paper 1587),
-  Definition 3.2 and Lemma 3.3. Their perimeter is `√(2π)` times the one used here, and their `Φ`
-  is the upper tail `1 − Φ`; the inequality is homogeneous in perimeter.
+* A. Cianchi, N. Fusco, F. Maggi, A. Pratelli, _On the isoperimetric deficit in Gauss space_,
+  American Journal of Mathematics 133 (2011), 131–186; preprint on cvgmt (paper 1587), Definition
+  3.2 and Lemma 3.3. Their perimeter is $`\sqrt{2\pi}` times the one used here, and their $`\Phi` is
+  the upper tail $`1 - \Phi`; the inequality is homogeneous in perimeter.
 -/
 
 public section
@@ -52,8 +60,8 @@ open Set ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- Along the shifts of an interval `(a, b)` with `a ≤ b` and `a + b ≥ 0`, parametrised by
-`u = Φ(a')`, the sum `I(u) + I(u + Φ(b) − Φ(a))` is strictly decreasing. -/
+/-- Along the shifts of an interval $`(a, b)` with $`a \le b` and $`a + b \ge 0`, parametrised by
+$`u = \Phi(a')`, the sum $`I(u) + I(u + \Phi(b) - \Phi(a))` is strictly decreasing. -/
 private theorem strictAntiOn_shift {a b : ℝ} (hab : a ≤ b) (hsum : 0 ≤ a + b) :
     StrictAntiOn (fun u => gaussianIsoperimetricProfile u + gaussianIsoperimetricProfile
       (u + (cdf (gaussianReal 0 1) b - cdf (gaussianReal 0 1) a)))
@@ -83,8 +91,8 @@ private theorem strictAntiOn_shift {a b : ℝ} (hab : a ≤ b) (hsum : 0 ≤ a +
     ((gaussianReal 0 1).lt_quantile_iff hu2.1 hu2.2).2 (by linarith [hu.1])
   linarith
 
-/-- The finite case of `TauCeti.Probability.gaussianPDFReal_add_lt_of_shift_right` for
-`a ≤ b`. -/
+/-- The finite case of {forward}`TauCeti.Probability.gaussianPDFReal_add_lt_of_shift_right` for
+$`a \le b`. -/
 private theorem gaussianPDFReal_add_lt_of_shift_right_of_le {a b a' b' : ℝ} (hab : a ≤ b)
     (hsum : 0 ≤ a + b) (ha : a < a')
     (h : cdf (gaussianReal 0 1) b' - cdf (gaussianReal 0 1) a' =
@@ -102,9 +110,9 @@ private theorem gaussianPDFReal_add_lt_of_shift_right_of_le {a b a' b' : ℝ} (h
       cdf (gaussianReal 0 1) b' := by linarith
   simpa only [e1, e2, gaussianIsoperimetricProfile_cdf] using key
 
-/-- **Shifting an interval to the right.** If `a + b ≥ 0`, `a < a'` and the intervals `(a, b)`
-and `(a', b')` have the same standard Gaussian measure, `Φ(b') − Φ(a') = Φ(b) − Φ(a)`, then
-`φ(a') + φ(b') < φ(a) + φ(b)`. -/
+/-- *Shifting an interval to the right.* If $`a + b \ge 0`, $`a < a'` and the intervals $`(a, b)`
+and $`(a', b')` have the same standard Gaussian measure, $`\Phi(b') - \Phi(a') = \Phi(b) - \Phi(a)`,
+then $`\varphi(a') + \varphi(b') < \varphi(a) + \varphi(b)`. -/
 theorem gaussianPDFReal_add_lt_of_shift_right {a b a' b' : ℝ} (hsum : 0 ≤ a + b) (ha : a < a')
     (h : cdf (gaussianReal 0 1) b' - cdf (gaussianReal 0 1) a' =
       cdf (gaussianReal 0 1) b - cdf (gaussianReal 0 1) a) :
@@ -119,8 +127,9 @@ theorem gaussianPDFReal_add_lt_of_shift_right {a b a' b' : ℝ} (hsum : 0 ≤ a 
     hab.le (by linarith) hb (by linarith)
   linarith
 
-/-- **Shifting an interval to the left.** If `a + b ≤ 0`, `b' < b` and the intervals `(a, b)` and
-`(a', b')` have the same standard Gaussian measure, then `φ(a') + φ(b') < φ(a) + φ(b)`. -/
+/-- *Shifting an interval to the left.* If $`a + b \le 0`, $`b' < b` and the intervals $`(a, b)` and
+$`(a', b')` have the same standard Gaussian measure, then
+$`\varphi(a') + \varphi(b') < \varphi(a) + \varphi(b)`. -/
 theorem gaussianPDFReal_add_lt_of_shift_left {a b a' b' : ℝ} (hsum : a + b ≤ 0) (hb : b' < b)
     (h : cdf (gaussianReal 0 1) b' - cdf (gaussianReal 0 1) a' =
       cdf (gaussianReal 0 1) b - cdf (gaussianReal 0 1) a) :
@@ -131,7 +140,8 @@ theorem gaussianPDFReal_add_lt_of_shift_left {a b a' b' : ℝ} (hsum : a + b ≤
   simp only [gaussianPDFReal_zero_neg] at this
   linarith
 
-/-- The case `a + b ≥ 0` of `TauCeti.Probability.gaussianPDFReal_lt_of_shift_right_Ioi`. -/
+/-- The case $`a + b \ge 0` of {forward}`TauCeti.Probability.gaussianPDFReal_lt_of_shift_right_Ioi`.
+-/
 private theorem gaussianPDFReal_lt_of_shift_right_Ioi_of_nonneg {a b a' : ℝ}
     (hsum : 0 ≤ a + b)
     (h : 1 - cdf (gaussianReal 0 1) a' =
@@ -151,9 +161,10 @@ private theorem gaussianPDFReal_lt_of_shift_right_Ioi_of_nonneg {a b a' : ℝ}
   simpa only [e1, e2, gaussianIsoperimetricProfile_cdf, gaussianIsoperimetricProfile_one,
     add_zero] using key
 
-/-- **Shifting an interval to a half-line on the right.** If the half-line `(a', ∞)` has the
-standard Gaussian measure of `(a, b)`, `1 − Φ(a') = Φ(b) − Φ(a)`, then `φ(a') < φ(a) + φ(b)`.
-No sign condition on `a + b` is needed, and `a < a'` follows from the equation. -/
+/-- *Shifting an interval to a half-line on the right.* If the half-line $`(a', \infty)` has the
+standard Gaussian measure of $`(a, b)`, $`1 - \Phi(a') = \Phi(b) - \Phi(a)`, then
+$`\varphi(a') < \varphi(a) + \varphi(b)`. No sign condition on $`a + b` is needed, and $`a < a'`
+follows from the equation. -/
 theorem gaussianPDFReal_lt_of_shift_right_Ioi {a b a' : ℝ}
     (h : 1 - cdf (gaussianReal 0 1) a' =
       cdf (gaussianReal 0 1) b - cdf (gaussianReal 0 1) a) :
@@ -166,9 +177,10 @@ theorem gaussianPDFReal_lt_of_shift_right_Ioi {a b a' : ℝ}
   simp only [gaussianPDFReal_zero_neg] at this
   linarith
 
-/-- **Shifting an interval to a half-line on the left.** If the half-line `(−∞, b')` has the
-standard Gaussian measure of `(a, b)`, `Φ(b') = Φ(b) − Φ(a)`, then `φ(b') < φ(a) + φ(b)`.
-No sign condition on `a + b` is needed, and `b' < b` follows from the equation. -/
+/-- *Shifting an interval to a half-line on the left.* If the half-line $`(-\infty, b')` has the
+standard Gaussian measure of $`(a, b)`, $`\Phi(b') = \Phi(b) - \Phi(a)`, then
+$`\varphi(b') < \varphi(a) + \varphi(b)`. No sign condition on $`a + b` is needed, and $`b' < b`
+follows from the equation. -/
 theorem gaussianPDFReal_lt_of_shift_left_Iio {a b b' : ℝ}
     (h : cdf (gaussianReal 0 1) b' = cdf (gaussianReal 0 1) b - cdf (gaussianReal 0 1) a) :
     gaussianPDFReal 0 1 b' < gaussianPDFReal 0 1 a + gaussianPDFReal 0 1 b := by
@@ -176,10 +188,10 @@ theorem gaussianPDFReal_lt_of_shift_left_Iio {a b b' : ℝ}
     (by simp only [cdf_gaussianReal_zero_one_neg]; linarith)
   rwa [gaussianPDFReal_zero_neg] at this
 
-/-- **An interval has more Gaussian perimeter than a half-line of the same measure.** For all
-real `a` and `b`, `I(Φ(b) − Φ(a)) < φ(a) + φ(b)`, where `I` is the Gaussian isoperimetric
-function. For `a < b` the left side is the Gaussian perimeter of a half-line of the Gaussian measure
-of `(a, b)`; for `b ≤ a` it is `0`. -/
+/-- *An interval has more Gaussian perimeter than a half-line of the same measure.* For all real
+{lean}`a` and {lean}`b`, $`I(\Phi(b) - \Phi(a)) < \varphi(a) + \varphi(b)`, where $`I` is the
+Gaussian isoperimetric function. For $`a < b` the left side is the Gaussian perimeter of a half-line
+of the Gaussian measure of $`(a, b)`; for $`b \le a` it is $`0`. -/
 theorem gaussianIsoperimetricProfile_cdf_sub_cdf_lt (a b : ℝ) :
     gaussianIsoperimetricProfile (cdf (gaussianReal 0 1) b - cdf (gaussianReal 0 1) a) <
       gaussianPDFReal 0 1 a + gaussianPDFReal 0 1 b := by

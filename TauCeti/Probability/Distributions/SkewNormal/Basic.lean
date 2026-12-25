@@ -10,54 +10,73 @@ public import Mathlib.Probability.HasLaw
 public import TauCeti.Probability.Quantile
 public import TauCeti.Probability.Distributions.Gaussian.OwensT
 import TauCeti.Probability.Distributions.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skew-normal distribution
 
-Write `φ = gaussianPDFReal 0 1` and `Φ = cdf (gaussianReal 0 1)` for the standard Gaussian density
-and cumulative distribution function, and `T = Real.owensT` for Owen's T function. The
-skew-normal law with location `m`, scale `s > 0` and shape `α` has density
+Write $`\varphi = \operatorname{gaussianPDFReal}(0, 1)` and
+$`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))` for the standard Gaussian density
+and cumulative distribution function, and {forward_lean}`T = Real.owensT` for Owen's T function. The
+skew-normal law with location $`m`, scale $`s > 0` and shape $`\alpha` has density
 
-`f(x) = 2 / s * φ(y) * Φ(α * y)`, where `y = (x - m) / s`,
+$`f(x) = 2 / s \cdot \varphi(y) \cdot \Phi(\alpha \cdot y)`, where $`y = (x - m) / s`,
 
-and it is *defined* here as `volume.withDensity` of that density. The shape `α` tilts the Gaussian
-bell: `α = 0` recovers the Gaussian law with mean `m` and variance `s ^ 2`, and changing the sign
-of `α` reflects the law about its location. Its cumulative distribution function is
-`Φ(y) - 2 * T(y, α)`, which is continuous and strictly increasing, so each quantile is the unique
-real root of `Φ(y) - 2 * T(y, α) = u`.
+and it is _defined_ here as {lean}`(MeasureTheory.volume : MeasureTheory.Measure ℝ).withDensity` of
+that density. The shape $`\alpha` tilts the Gaussian bell: $`\alpha = 0` recovers the Gaussian law
+with mean $`m` and variance $`s^2`, and changing the sign of $`\alpha` reflects the law about its
+location. Its cumulative distribution function is $`\Phi(y) - 2 \cdot T(y, \alpha)`, which is
+continuous and strictly increasing, so each quantile is the unique real root of
+$`\Phi(y) - 2 \cdot T(y, \alpha) = u`.
 
-**Boundary.** For `s ≤ 0` there is no skew-normal law: `skewNormalMeasure m s α` and its density
-are *defined* to vanish there (`skewNormalMeasure_of_nonpos`, `skewNormalPDFReal_of_nonpos`). The
-density presentation and the affine transport `map_affine_skewNormalMeasure` hold at every
-parameter, which makes the family measurable in its parameters with no case split.
+*Boundary.* For $`s \le 0` there is no skew-normal law:
+{forward_lean (ns := TauCeti.Probability)}`skewNormalMeasure m s α` and its density are _defined_ to
+vanish there
+({forward (full := TauCeti.Probability.skewNormalMeasure_of_nonpos)}`skewNormalMeasure_of_nonpos`,
+{forward (full := TauCeti.Probability.skewNormalPDFReal_of_nonpos)}`skewNormalPDFReal_of_nonpos`).
+The density presentation and the affine transport
+{forward (full := TauCeti.Probability.map_affine_skewNormalMeasure)}`map_affine_skewNormalMeasure`
+hold at every parameter, which makes the family measurable in its parameters with no case split.
 
 ## Main definitions
 
-* `TauCeti.Probability.skewNormalPDFReal` — the real-valued density;
-* `TauCeti.Probability.skewNormalPDF` — its `ℝ≥0∞`-valued companion;
-* `TauCeti.Probability.skewNormalMeasure` — the law, as Lebesgue measure weighted by the density.
+* {forward}`TauCeti.Probability.skewNormalPDFReal` — the real-valued density;
+* {forward}`TauCeti.Probability.skewNormalPDF` — its $`\mathbb{R}\ge0\infty`-valued companion;
+* {forward}`TauCeti.Probability.skewNormalMeasure` — the law, as Lebesgue measure weighted by the
+  density.
 
 ## Main results
 
-* `isProbabilityMeasure_skewNormalMeasure` — it is a probability measure when `0 < s`;
-* `hasPDF_of_hasLaw_skewNormalMeasure`, `pdf_eq_skewNormalPDF_of_hasLaw_skewNormalMeasure` and
-  `rnDeriv_skewNormalMeasure` — the density interfaces;
-* `cdf_skewNormalMeasure_eq` — the cdf is `Φ(y) - 2 * T(y, α)`;
-* `strictMono_cdf_skewNormalMeasure` and `support_skewNormalMeasure` — the cdf is strictly
-  increasing and the topological support is all of `ℝ`;
-* `quantile_skewNormalMeasure_eq_iff` — the quantile at `0 < u < 1` is the unique root of
-  `Φ(y) - 2 * T(y, α) = u`;
-* `skewNormalMeasure_zero_shape` — at shape `0` the law is the Gaussian law `N(m, s ^ 2)`;
-* `map_affine_skewNormalMeasure` and `map_neg_skewNormalMeasure` — the affine image `a + b X`
-  with `b ≠ 0` has location `a + b * m`, scale `|b| * s` and shape `sign b * α`; in particular
-  `-X` has location `-m` and shape `-α`;
-* `measurable_skewNormalMeasure` — the family is measurable in its three parameters.
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_skewNormalMeasure)}`isProbabilityMeasure_skewNormalMeasure`
+  — it is a probability measure when $`0 < s`;
+* {forward (full := TauCeti.Probability.hasPDF_of_hasLaw_skewNormalMeasure)}`hasPDF_of_hasLaw_skewNormalMeasure`,
+  {forward (full := TauCeti.Probability.pdf_eq_skewNormalPDF_of_hasLaw_skewNormalMeasure)}`pdf_eq_skewNormalPDF_of_hasLaw_skewNormalMeasure`
+  and {forward (full := TauCeti.Probability.rnDeriv_skewNormalMeasure)}`rnDeriv_skewNormalMeasure` —
+  the density interfaces;
+* {forward (full := TauCeti.Probability.cdf_skewNormalMeasure_eq)}`cdf_skewNormalMeasure_eq` — the
+  cdf is $`\Phi(y) - 2 \cdot T(y, \alpha)`;
+* {forward (full := TauCeti.Probability.strictMono_cdf_skewNormalMeasure)}`strictMono_cdf_skewNormalMeasure`
+  and {forward (full := TauCeti.Probability.support_skewNormalMeasure)}`support_skewNormalMeasure` —
+  the cdf is strictly increasing and the topological support is all of $`\mathbb{R}`;
+* {forward (full := TauCeti.Probability.quantile_skewNormalMeasure_eq_iff)}`quantile_skewNormalMeasure_eq_iff`
+  — the quantile at $`0 < u < 1` is the unique root of $`\Phi(y) - 2 \cdot T(y, \alpha) = u`;
+* {forward (full := TauCeti.Probability.skewNormalMeasure_zero_shape)}`skewNormalMeasure_zero_shape`
+  — at shape $`0` the law is the Gaussian law $`N(m, s^2)`;
+* {forward (full := TauCeti.Probability.map_affine_skewNormalMeasure)}`map_affine_skewNormalMeasure`
+  and {forward (full := TauCeti.Probability.map_neg_skewNormalMeasure)}`map_neg_skewNormalMeasure` —
+  the affine image $`a + b X` with $`b \ne 0` has location $`a + b \cdot m`, scale $`|b| \cdot s`
+  and shape $`\operatorname{sign}(b) \cdot \alpha`; in particular $`-X` has location $`-m` and shape
+  $`-\alpha`;
+* {forward (full := TauCeti.Probability.measurable_skewNormalMeasure)}`measurable_skewNormalMeasure`
+  — the family is measurable in its three parameters.
 
 ## References
 
-* A. Azzalini, *A class of distributions which includes the normal ones*, Scandinavian Journal of
+* A. Azzalini, _A class of distributions which includes the normal ones_, Scandinavian Journal of
   Statistics 12 (1985), 171–178.
-* A. Azzalini and A. Capitanio, *The Skew-Normal and Related Families*, Cambridge University
+* A. Azzalini and A. Capitanio, _The Skew-Normal and Related Families_, Cambridge University
   Press, 2014.
 -/
 
@@ -77,21 +96,22 @@ variable {m s α x : ℝ}
 
 /-! ### The density -/
 
-/-- The density of the skew-normal law with location `m`, scale `s` and shape `α`, as a
-real-valued function: `2 / s * φ(y) * Φ(α * y)` with `y = (x - m) / s`, where `φ` and `Φ` are the
-standard Gaussian density and cdf.
+/-- The density of the skew-normal law with location {lean}`m`, scale {lean}`s` and shape {lean}`α`,
+as a real-valued function: $`2 / s \cdot \varphi(y) \cdot \Phi(\alpha \cdot y)` with
+$`y = (x - m) / s`, where $`\varphi` and $`\Phi` are the standard Gaussian density and cdf.
 
-For `s ≤ 0` there is no such law and the density is `0`. -/
+For $`s \le 0` there is no such law and the density is $`0`. -/
 def skewNormalPDFReal (m s α x : ℝ) : ℝ :=
   if 0 < s then
     2 / s * gaussianPDFReal 0 1 ((x - m) / s) * cdf (gaussianReal 0 1) (α * ((x - m) / s))
   else 0
 
-/-- The density of the skew-normal law, as a function valued in `ℝ≥0∞`. -/
+/-- The density of the skew-normal law, as a function valued in $`\mathbb{R}\ge0\infty`. -/
 def skewNormalPDF (m s α x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (skewNormalPDFReal m s α x)
 
-/-- The `ℝ≥0∞`-valued skew-normal density is the coercion of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued skew-normal density is the coercion of the real-valued one.
+-/
 theorem skewNormalPDF_eq_ofReal (m s α x : ℝ) :
     skewNormalPDF m s α x = ENNReal.ofReal (skewNormalPDFReal m s α x) := by
   rw [skewNormalPDF]
@@ -101,20 +121,22 @@ theorem skewNormalPDF_eq_ofReal (m s α x : ℝ) :
 theorem skewNormalPDFReal_of_nonpos (hs : s ≤ 0) (m α x : ℝ) : skewNormalPDFReal m s α x = 0 := by
   rw [skewNormalPDFReal, ite_eq_right (not_lt.mpr hs)]
 
-/-- For a positive scale the density is `2 / s * φ(y) * Φ(α * y)` with `y = (x - m) / s`. -/
+/-- For a positive scale the density is $`2 / s \cdot \varphi(y) \cdot \Phi(\alpha \cdot y)` with
+$`y = (x - m) / s`. -/
 @[simp]
 theorem skewNormalPDFReal_of_pos (hs : 0 < s) (m α x : ℝ) :
     skewNormalPDFReal m s α x =
       2 / s * gaussianPDFReal 0 1 ((x - m) / s) * cdf (gaussianReal 0 1) (α * ((x - m) / s)) := by
   rw [skewNormalPDFReal, ite_eq_left hs]
 
-/-- Outside the valid parameter range the `ℝ≥0∞`-valued density vanishes. -/
+/-- Outside the valid parameter range the $`\mathbb{R}\ge0\infty`-valued density vanishes. -/
 @[simp]
 theorem skewNormalPDF_of_nonpos (hs : s ≤ 0) (m α x : ℝ) : skewNormalPDF m s α x = 0 := by
   rw [skewNormalPDF_eq_ofReal, skewNormalPDFReal_of_nonpos hs, ENNReal.ofReal_zero]
 
-/-- The `ℝ≥0∞`-valued density is the coercion of `2 / s * φ(y) * Φ(α * y)` with
-`y = (x - m) / s`. For `s ≤ 0` both sides vanish, since the factor `2 / s` is nonpositive. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density is the coercion of
+$`2 / s \cdot \varphi(y) \cdot \Phi(\alpha \cdot y)` with $`y = (x - m) / s`. For $`s \le 0` both
+sides vanish, since the factor $`2 / s` is nonpositive. -/
 theorem skewNormalPDF_apply (m s α x : ℝ) :
     skewNormalPDF m s α x = ENNReal.ofReal
       (2 / s * gaussianPDFReal 0 1 ((x - m) / s) * cdf (gaussianReal 0 1) (α * ((x - m) / s))) := by
@@ -141,7 +163,8 @@ theorem skewNormalPDFReal_pos (hs : 0 < s) (m α x : ℝ) : 0 < skewNormalPDFRea
   have := cdf_gaussianReal_pos 0 one_ne_zero (α * ((x - m) / s))
   positivity
 
-/-- The two skew-normal densities agree under `ENNReal.toReal`; the density is never infinite. -/
+/-- The two skew-normal densities agree under {name}`ENNReal.toReal`; the density is never infinite.
+-/
 @[simp]
 theorem toReal_skewNormalPDF (m s α x : ℝ) :
     (skewNormalPDF m s α x).toReal = skewNormalPDFReal m s α x :=
@@ -159,8 +182,8 @@ theorem measurable_uncurry_skewNormalPDFReal :
       ((monotone_cdf _).measurable.comp (measurable_fst.snd.snd.mul hy)))
     measurable_const
 
-/-- The `ℝ≥0∞`-valued skew-normal density is measurable jointly in its parameters and the
-point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued skew-normal density is measurable jointly in its parameters
+and the point. -/
 @[fun_prop]
 theorem measurable_uncurry_skewNormalPDF :
     Measurable fun q : (ℝ × ℝ × ℝ) × ℝ => skewNormalPDF q.1.1 q.1.2.1 q.1.2.2 q.2 :=
@@ -171,7 +194,7 @@ theorem measurable_uncurry_skewNormalPDF :
 theorem measurable_skewNormalPDFReal (m s α : ℝ) : Measurable (skewNormalPDFReal m s α) :=
   measurable_uncurry_skewNormalPDFReal.comp (measurable_prodMk_left (x := (m, s, α)))
 
-/-- The `ℝ≥0∞`-valued skew-normal density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued skew-normal density is measurable. -/
 @[fun_prop]
 theorem measurable_skewNormalPDF (m s α : ℝ) : Measurable (skewNormalPDF m s α) :=
   (measurable_skewNormalPDFReal m s α).ennreal_ofReal
@@ -188,8 +211,8 @@ theorem integrable_skewNormalPDFReal (m s α : ℝ) : Integrable (skewNormalPDFR
   rw [skewNormalPDFReal_of_pos hs]
   ring
 
-/-- The function `x ↦ Φ(y) - 2 * T(y, α)` with `y = (x - m) / s` has the skew-normal density as
-its derivative. -/
+/-- The function $`x \mapsto \Phi(y) - 2 \cdot T(y, \alpha)` with $`y = (x - m) / s` has the
+skew-normal density as its derivative. -/
 private theorem hasDerivAt_skewNormalCdf (hs : 0 < s) (m α x : ℝ) :
     HasDerivAt
       (fun y => cdf (gaussianReal 0 1) ((y - m) / s) - 2 * Real.owensT ((y - m) / s) α)
@@ -201,8 +224,8 @@ private theorem hasDerivAt_skewNormalCdf (hs : 0 < s) (m α x : ℝ) :
     ?_
   ring
 
-/-- **The skew-normal mass below a point.** The skew-normal density integrates over `(-∞, x]` to
-`Φ(y) - 2 * T(y, α)` with `y = (x - m) / s`. -/
+/-- *The skew-normal mass below a point.* The skew-normal density integrates over $`(-\infty, x]` to
+$`\Phi(y) - 2 \cdot T(y, \alpha)` with $`y = (x - m) / s`. -/
 theorem integral_Iic_skewNormalPDFReal (hs : 0 < s) (m α x : ℝ) :
     ∫ y in Iic x, skewNormalPDFReal m s α y =
       cdf (gaussianReal 0 1) ((x - m) / s) - 2 * Real.owensT ((x - m) / s) α := by
@@ -212,7 +235,7 @@ theorem integral_Iic_skewNormalPDFReal (hs : 0 < s) (m α x : ℝ) :
     (integrable_skewNormalPDFReal m s α).integrableOn
     ((tendsto_cdf_gaussianReal_sub_two_mul_owensT_atBot α).comp hbot), sub_zero]
 
-/-- For a positive scale the skew-normal density has total integral `1`. -/
+/-- For a positive scale the skew-normal density has total integral $`1`. -/
 theorem integral_skewNormalPDFReal (hs : 0 < s) (m α : ℝ) :
     ∫ x, skewNormalPDFReal m s α x = 1 := by
   have hbot : Tendsto (fun x : ℝ => (x - m) / s) atBot atBot :=
@@ -226,16 +249,16 @@ theorem integral_skewNormalPDFReal (hs : 0 < s) (m α : ℝ) :
 
 /-! ### The measure -/
 
-/-- The skew-normal law with location `m`, scale `s` and shape `α`: Lebesgue measure weighted by
-`2 / s * φ(y) * Φ(α * y)` with `y = (x - m) / s`.
+/-- The skew-normal law with location {lean}`m`, scale {lean}`s` and shape {lean}`α`: Lebesgue
+measure weighted by $`2 / s \cdot \varphi(y) \cdot \Phi(\alpha \cdot y)` with $`y = (x - m) / s`.
 
-For `s ≤ 0` this is the zero measure, not a probability measure; see
-`skewNormalMeasure_of_nonpos`. -/
+For $`s \le 0` this is the zero measure, not a probability measure; see
+{forward}`skewNormalMeasure_of_nonpos`. -/
 def skewNormalMeasure (m s α : ℝ) : Measure ℝ :=
   volume.withDensity (skewNormalPDF m s α)
 
-/-- **The density of the skew-normal law.** The skew-normal law is
-`volume.withDensity skewNormalPDF`, at every parameter. -/
+/-- *The density of the skew-normal law.* The skew-normal law is
+{lean}`volume.withDensity (skewNormalPDF m s α)`, at every parameter. -/
 theorem skewNormalMeasure_eq_withDensity (m s α : ℝ) :
     skewNormalMeasure m s α = volume.withDensity (skewNormalPDF m s α) := by
   rw [skewNormalMeasure]
@@ -263,8 +286,8 @@ theorem isProbabilityMeasure_skewNormalMeasure (hs : 0 < s) (m α : ℝ) :
   rw [skewNormalMeasure_apply m s α univ, Measure.restrict_univ,
     integral_skewNormalPDFReal hs, ENNReal.ofReal_one]
 
-/-- The skew-normal law of a lower half-line: the event `{X ≤ x}` has mass `Φ(y) - 2 * T(y, α)`
-with `y = (x - m) / s`. -/
+/-- The skew-normal law of a lower half-line: the event $`\{X \le x\}` has mass
+$`\Phi(y) - 2 \cdot T(y, \alpha)` with $`y = (x - m) / s`. -/
 theorem skewNormalMeasure_Iic (hs : 0 < s) (m α x : ℝ) :
     skewNormalMeasure m s α (Iic x) =
       ENNReal.ofReal (cdf (gaussianReal 0 1) ((x - m) / s) - 2 * Real.owensT ((x - m) / s) α) := by
@@ -278,7 +301,7 @@ theorem hasPDF_of_hasLaw_skewNormalMeasure (hX : HasLaw X (skewNormalMeasure m s
   HasLaw.hasPDF (by rwa [skewNormalMeasure_eq_withDensity] at hX)
     (measurable_skewNormalPDF m s α).aemeasurable
 
-/-- The density of a skew-normal law is `skewNormalPDF`. -/
+/-- The density of a skew-normal law is {name}`skewNormalPDF`. -/
 theorem pdf_eq_skewNormalPDF_of_hasLaw_skewNormalMeasure
     (hX : HasLaw X (skewNormalMeasure m s α) P) :
     pdf X P volume =ᵐ[volume] skewNormalPDF m s α :=
@@ -286,7 +309,7 @@ theorem pdf_eq_skewNormalPDF_of_hasLaw_skewNormalMeasure
     (measurable_skewNormalPDF m s α).aemeasurable
 
 /-- The Radon–Nikodym derivative of a skew-normal law against Lebesgue measure is
-`skewNormalPDF`. -/
+{name}`skewNormalPDF`. -/
 theorem rnDeriv_skewNormalMeasure (m s α : ℝ) :
     (skewNormalMeasure m s α).rnDeriv volume =ᵐ[volume] skewNormalPDF m s α := by
   rw [skewNormalMeasure_eq_withDensity]
@@ -294,8 +317,8 @@ theorem rnDeriv_skewNormalMeasure (m s α : ℝ) :
 
 /-! ### The cumulative distribution function, support and quantiles -/
 
-/-- **The cdf of the skew-normal law** through Owen's T function: it is `Φ(y) - 2 * T(y, α)` with
-`y = (x - m) / s`. -/
+/-- *The cdf of the skew-normal law* through Owen's T function: it is
+$`\Phi(y) - 2 \cdot T(y, \alpha)` with $`y = (x - m) / s`. -/
 theorem cdf_skewNormalMeasure_eq (hs : 0 < s) (m α x : ℝ) :
     cdf (skewNormalMeasure m s α) x =
       cdf (gaussianReal 0 1) ((x - m) / s) - 2 * Real.owensT ((x - m) / s) α := by
@@ -335,8 +358,8 @@ theorem support_skewNormalMeasure_of_nonpos (hs : s ≤ 0) (m α : ℝ) :
     (skewNormalMeasure m s α).support = ∅ := by
   rw [skewNormalMeasure_of_nonpos hs, Measure.support_zero]
 
-/-- **The quantile function of the skew-normal law.** At a level `0 < u < 1` the quantile is the
-unique real root `x` of `Φ(y) - 2 * T(y, α) = u` with `y = (x - m) / s`. -/
+/-- *The quantile function of the skew-normal law.* At a level $`0 < u < 1` the quantile is the
+unique real root {lean}`x` of $`\Phi(y) - 2 \cdot T(y, \alpha) = u` with $`y = (x - m) / s`. -/
 theorem quantile_skewNormalMeasure_eq_iff (hs : 0 < s) (m α : ℝ) {u : ℝ} (hu : u ∈ Ioo 0 1)
     (x : ℝ) :
     (skewNormalMeasure m s α).quantile u = x ↔
@@ -350,8 +373,8 @@ theorem quantile_skewNormalMeasure_eq_iff (hs : 0 < s) (m α : ℝ) {u : ℝ} (h
 
 /-! ### The Gaussian case, affine transport and parameter measurability -/
 
-/-- **The Gaussian case.** At shape `0` the skew-normal law with location `m` and scale `s > 0` is
-the Gaussian law with mean `m` and variance `s ^ 2`. -/
+/-- *The Gaussian case.* At shape $`0` the skew-normal law with location {lean}`m` and scale
+$`s > 0` is the Gaussian law with mean {lean}`m` and variance $`s^2`. -/
 theorem skewNormalMeasure_zero_shape (hs : 0 < s) (m : ℝ) :
     skewNormalMeasure m s 0 = gaussianReal m (s ^ 2).toNNReal := by
   have hv : (s ^ 2).toNNReal ≠ 0 := by
@@ -376,9 +399,10 @@ theorem skewNormalMeasure_zero_shape (hs : 0 < s) (m : ℝ) :
   rw [skewNormalPDF_eq_ofReal, gaussianPDF, skewNormalPDFReal_of_pos hs, zero_mul, hΦ, hφ]
   field_simp
 
-/-- **Affine transport of the skew-normal law.** For `b ≠ 0`, the image of the skew-normal law
-with location `m`, scale `s` and shape `α` under `x ↦ a + b * x` is the skew-normal law with
-location `a + b * m`, scale `|b| * s` and shape `sign b * α`. -/
+/-- *Affine transport of the skew-normal law.* For $`b \ne 0`, the image of the skew-normal law with
+location {lean}`m`, scale {lean}`s` and shape {lean}`α` under $`x \mapsto a + b \cdot x` is the
+skew-normal law with location $`a + b \cdot m`, scale $`|b| \cdot s` and shape
+$`\operatorname{sign}(b) \cdot \alpha`. -/
 theorem map_affine_skewNormalMeasure (m s α : ℝ) {a b : ℝ} (hb : b ≠ 0) :
     (skewNormalMeasure m s α).map (fun x => a + b * x) =
       skewNormalMeasure (a + b * m) (|b| * s) (SignType.sign b * α) := by
@@ -413,9 +437,9 @@ theorem map_affine_skewNormalMeasure (m s α : ℝ) {a b : ℝ} (hb : b ≠ 0) :
     rw [hy, sign_pos hb', abs_of_pos hb', SignType.coe_one, one_mul]
     field_simp
 
-/-- The random-variable form of affine transport: for `b ≠ 0`, if `X` is skew-normal with
-location `m`, scale `s` and shape `α`, then `a + b * X` is skew-normal with location `a + b * m`,
-scale `|b| * s` and shape `sign b * α`. -/
+/-- The random-variable form of affine transport: for $`b \ne 0`, if {lean}`X` is skew-normal with
+location {lean}`m`, scale {lean}`s` and shape {lean}`α`, then $`a + b \cdot X` is skew-normal with
+location $`a + b \cdot m`, scale $`|b| \cdot s` and shape $`\operatorname{sign}(b) \cdot \alpha`. -/
 theorem hasLaw_affine_skewNormalMeasure {a b : ℝ} (hb : b ≠ 0)
     (hX : HasLaw X (skewNormalMeasure m s α) P) :
     HasLaw (fun ω => a + b * X ω)
@@ -424,13 +448,13 @@ theorem hasLaw_affine_skewNormalMeasure {a b : ℝ} (hb : b ≠ 0)
   exact (hasLaw_map (measurable_const.add (measurable_const.mul measurable_id)).aemeasurable).comp
     hX
 
-/-- **Shape reflection.** Negating a skew-normal variable negates its location and its shape. -/
+/-- *Shape reflection.* Negating a skew-normal variable negates its location and its shape. -/
 theorem map_neg_skewNormalMeasure (m s α : ℝ) :
     (skewNormalMeasure m s α).map (fun x => -x) = skewNormalMeasure (-m) s (-α) := by
   have h := map_affine_skewNormalMeasure m s α (a := 0) (b := -1) (by norm_num)
   simpa [sign_neg (show (-1 : ℝ) < 0 by norm_num)] using h
 
-/-- **The skew-normal family is measurable in its parameters**, so it can be packaged as a
+/-- *The skew-normal family is measurable in its parameters*, so it can be packaged as a
 kernel. -/
 @[fun_prop]
 theorem measurable_skewNormalMeasure :

@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.Skellam.Basic
 public import TauCeti.Probability.Distributions.Poisson.Support
 import Mathlib.Data.Nat.Cast.SetInterval
 import Mathlib.Topology.Instances.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological support of Skellam laws
@@ -18,8 +21,9 @@ rate vanishes, only nonpositive integers remain; when the second vanishes, only 
 integers remain. Both zero rates give the singleton zero. The support after casting to the
 reals retains the integer lattice, including at the one-sided boundaries.
 
-`support_skellamMeasure` and `support_map_intCast_skellamMeasure` express all four cases
-without requiring a separate choice of parameter range.
+{forward (full := TauCeti.Probability.support_skellamMeasure)}`support_skellamMeasure` and
+{forward (full := TauCeti.Probability.support_map_intCast_skellamMeasure)}`support_map_intCast_skellamMeasure`
+express all four cases without requiring a separate choice of parameter range.
 
 ## References
 

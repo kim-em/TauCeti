@@ -13,28 +13,34 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import TauCeti.MeasureTheory.Measure.TotalVariation.Countable
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 import TauCeti.Topology.EMetricSpace.BoundedVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gibbs laws at low temperature
 
-For an energy `U : S → ℝ` on a finite set, this file studies the Gibbs laws
-`π_β = TauCeti.gibbs U β` as the inverse temperature `β` grows. Write `argmin U` for the set
-`{x | ∀ y, U x ≤ U y}` of global minimisers.
+For an energy $`U : S \to \mathbb{R}` on a finite set, this file studies the Gibbs laws
+$`\pi_{\beta} = \operatorname{gibbs}(U, \beta)` as the inverse temperature $`\beta` grows. Write
+$`\operatorname{argmin}(U)` for the set $`\{x \mid \forall y,\ U(x) \le U(y)\}` of global
+minimisers.
 
-* **Concentration.** As `β → ∞`, the mass of each point tends to its mass under the uniform law
-  on `argmin U` (`TauCeti.tendsto_gibbs_real_singleton`), so `π_β` converges in total variation
-  to that uniform law (`TauCeti.tendsto_tvDist_gibbs_uniformOn`). With ties, the limit spreads
-  its mass evenly over all minimisers. The mean energy `∑ y, π_β{y} U y` tends to `⨅ y, U y`,
-  the least energy when `S` is nonempty and `0` otherwise
-  (`TauCeti.tendsto_sum_gibbs_real_singleton_mul`).
-* **Monotonicity.** The mass of a minimiser is nondecreasing in `β` on all of `ℝ`
-  (`TauCeti.gibbs_real_singleton_monotone`), and the mass of any other point is nonincreasing
-  from some inverse temperature on (`TauCeti.exists_gibbs_real_singleton_antitoneOn`), because
-  the derivative of the mass has the sign of the excess of the mean energy over `U x`.
-* **Summable variation.** Each point mass therefore has bounded variation on every half-line
-  `[a, ∞)` (`TauCeti.boundedVariationOn_gibbs_real_singleton`), and along every nondecreasing
-  sequence of inverse temperatures the total variation distances between consecutive Gibbs laws
-  form a summable series (`TauCeti.summable_tvDist_gibbs`).
+* *Concentration.* As $`\beta \to \infty`, the mass of each point tends to its mass under the
+  uniform law on $`\operatorname{argmin}(U)` ({forward}`TauCeti.tendsto_gibbs_real_singleton`), so
+  $`\pi_{\beta}` converges in total variation to that uniform law
+  ({forward}`TauCeti.tendsto_tvDist_gibbs_uniformOn`). With ties, the limit spreads its mass evenly
+  over all minimisers. The mean energy $`\sum_{y} \pi_{\beta}\{y\}\, U(y)` tends to
+  $`\inf_{y} U(y)`, the least energy when $`S` is nonempty and $`0` otherwise
+  ({forward}`TauCeti.tendsto_sum_gibbs_real_singleton_mul`).
+* *Monotonicity.* The mass of a minimiser is nondecreasing in $`\beta` on all of $`\mathbb{R}`
+  ({forward}`TauCeti.gibbs_real_singleton_monotone`), and the mass of any other point is
+  nonincreasing from some inverse temperature on
+  ({forward}`TauCeti.exists_gibbs_real_singleton_antitoneOn`), because the derivative of the mass
+  has the sign of the excess of the mean energy over $`U(x)`.
+* *Summable variation.* Each point mass therefore has bounded variation on every half-line
+  $`[a, \infty)` ({forward}`TauCeti.boundedVariationOn_gibbs_real_singleton`), and along every
+  nondecreasing sequence of inverse temperatures the total variation distances between consecutive
+  Gibbs laws form a summable series ({forward}`TauCeti.summable_tvDist_gibbs`).
 
 These are the facts about the stationary laws used in the convergence theory of simulated
 annealing: a time-inhomogeneous Markov chain whose kernels have stationary laws with summable
@@ -45,7 +51,7 @@ consecutive distances converges to the limit of those laws once it forgets its i
 * D. Mitra, F. Romeo and A. Sangiovanni-Vincentelli, *Convergence and finite-time behavior of
   simulated annealing*, Advances in Applied Probability 18 (1986), 747–771: Proposition 3.2 for
   the concentration, Proposition 3.3 for the monotonicity, and Proposition 5.1 for the summable
-  variation, there for temperatures decreasing to `0`.
+  variation, there for temperatures decreasing to $`0`.
 -/
 
 public section
@@ -62,9 +68,9 @@ section Concentration
 
 variable [Finite S]
 
-/-- **The point masses of the Gibbs law at low temperature.** As `β → ∞`, the mass of each point
-under `π_β` tends to its mass under the uniform law on the set of global minimisers of `U`:
-`1 / #(argmin U)` on a minimiser and `0` elsewhere. -/
+/-- *The point masses of the Gibbs law at low temperature.* As $`\beta \to \infty`, the mass of each
+point under $`\pi_{\beta}` tends to its mass under the uniform law on the set of global minimisers
+of {lean}`U`: $`1 / \#\operatorname{argmin}(U)` on a minimiser and $`0` elsewhere. -/
 theorem tendsto_gibbs_real_singleton (U : S → ℝ) (x : S) :
     Tendsto (fun β ↦ (gibbs U β).real {x}) atTop
       (𝓝 ((uniformOn {z | ∀ y, U z ≤ U y}).real {x})) := by
@@ -102,8 +108,9 @@ theorem tendsto_gibbs_real_singleton (U : S → ℝ) (x : S) :
   rw [hsum, measureReal_def, Finset.uniformOn_coe_finset_apply_singleton]
   split_ifs <;> simp
 
-/-- **The Gibbs law concentrates on the global minimisers.** As `β → ∞`, the Gibbs law `π_β`
-converges in total variation to the uniform law on the set of global minimisers of `U`. -/
+/-- *The Gibbs law concentrates on the global minimisers.* As $`\beta \to \infty`, the Gibbs law
+$`\pi_{\beta}` converges in total variation to the uniform law on the set of global minimisers of
+{lean}`U`. -/
 theorem tendsto_tvDist_gibbs_uniformOn (U : S → ℝ) :
     Tendsto (fun β ↦ tvDist (gibbs U β) (uniformOn {x | ∀ y, U x ≤ U y})) atTop (𝓝 0) := by
   cases nonempty_fintype S
@@ -114,9 +121,9 @@ theorem tendsto_tvDist_gibbs_uniformOn (U : S → ℝ) :
 
 end Concentration
 
-/-- **The mean energy at low temperature.** As `β → ∞`, the mean energy `∑ y, π_β{y} U y` of
-the Gibbs law tends to `⨅ y, U y`, which is the least value of the energy when `S` is nonempty
-and `0` when `S` is empty. -/
+/-- *The mean energy at low temperature.* As $`\beta \to \infty`, the mean energy
+$`\sum_{y} \pi_{\beta}\{y\}\, U(y)` of the Gibbs law tends to $`\inf_{y} U(y)`, which is the least
+value of the energy when {lean}`S` is nonempty and $`0` when {lean}`S` is empty. -/
 theorem tendsto_sum_gibbs_real_singleton_mul [Fintype S] (U : S → ℝ) :
     Tendsto (fun β ↦ ∑ y, (gibbs U β).real {y} * U y) atTop (𝓝 (⨅ y, U y)) := by
   rcases isEmpty_or_nonempty S with hS | hS
@@ -143,8 +150,9 @@ section Monotonicity
 
 variable [Finite S] {U : S → ℝ} {x : S}
 
-/-- **The mass of a global minimiser grows with the inverse temperature.** If `U x` is the least
-value of `U`, then `β ↦ π_β{x}` is nondecreasing on all of `ℝ`. -/
+/-- *The mass of a global minimiser grows with the inverse temperature.* If {lean}`U x` is the least
+value of {lean}`U`, then $`\beta \mapsto \pi_{\beta}\{x\}` is nondecreasing on all of $`\mathbb{R}`.
+-/
 theorem gibbs_real_singleton_monotone (hx : ∀ y, U x ≤ U y) :
     Monotone fun β ↦ (gibbs U β).real {x} := by
   cases nonempty_fintype S
@@ -156,8 +164,9 @@ theorem gibbs_real_singleton_monotone (hx : ∀ y, U x ≤ U y) :
   simpa using (convex_Ici (U x)).sum_mem (t := Finset.univ) (fun _ _ ↦ measureReal_nonneg)
     (by simp [sum_measureReal_singleton]) fun y _ ↦ hx y
 
-/-- **The mass of a point that is not a global minimiser eventually decreases.** If `U x` is not
-the least value of `U`, then `β ↦ π_β{x}` is nonincreasing on `[b, ∞)` for some `b`. -/
+/-- *The mass of a point that is not a global minimiser eventually decreases.* If {lean}`U x` is not
+the least value of {lean}`U`, then $`\beta \mapsto \pi_{\beta}\{x\}` is nonincreasing on
+$`[b, \infty)` for some $`b`. -/
 theorem exists_gibbs_real_singleton_antitoneOn (hx : ¬∀ y, U x ≤ U y) :
     ∃ b, AntitoneOn (fun β ↦ (gibbs U β).real {x}) (Ici b) := by
   cases nonempty_fintype S
@@ -184,9 +193,9 @@ section Variation
 
 variable [Finite S]
 
-/-- **The point masses of the Gibbs law have bounded variation on half-lines.** For every `a`,
-the function `β ↦ π_β{x}` has bounded variation on `[a, ∞)`: it is Lipschitz on bounded
-intervals and monotone near `∞`. -/
+/-- *The point masses of the Gibbs law have bounded variation on half-lines.* For every {lean}`a`,
+the function $`\beta \mapsto \pi_{\beta}\{x\}` has bounded variation on $`[a, \infty)`: it is
+Lipschitz on bounded intervals and monotone near $`\infty`. -/
 theorem boundedVariationOn_gibbs_real_singleton (U : S → ℝ) (x : S) (a : ℝ) :
     BoundedVariationOn (fun β ↦ (gibbs U β).real {x}) (Ici a) := by
   have : Nonempty S := ⟨x⟩
@@ -210,9 +219,9 @@ theorem boundedVariationOn_gibbs_real_singleton (U : S → ℝ) (x : S) (a : ℝ
     eVariationOn.union _ (isGreatest_Icc hac) isLeast_Ici]
   exact ENNReal.add_ne_top.2 ⟨hlip, hanti⟩
 
-/-- **The Gibbs laws have summable variation along increasing inverse temperatures.** For every
-nondecreasing sequence `β k`, the total variation distances between consecutive Gibbs laws
-`π_(β k)` and `π_(β (k + 1))` form a summable series. -/
+/-- *The Gibbs laws have summable variation along increasing inverse temperatures.* For every
+nondecreasing sequence $`\beta k`, the total variation distances between consecutive Gibbs laws
+$`\pi_{\beta k}` and $`\pi_{\beta (k + 1)}` form a summable series. -/
 theorem summable_tvDist_gibbs (U : S → ℝ) {β : ℕ → ℝ} (hβ : Monotone β) :
     Summable fun k ↦ tvDist (gibbs U (β k)) (gibbs U (β (k + 1))) := by
   cases nonempty_fintype S

@@ -16,51 +16,61 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Analysis.Calculus.FDeriv.DiagonalQuadratic
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry of the Ornstein–Uhlenbeck Dyson generator for the Hermite beta weight
 
-The Ornstein–Uhlenbeck Dyson system of size `n` and parameter `β` adds the confining drift
-`-xᵢ / 2` to the Dyson system, so its generator is
-`dysonOUGenerator β n f x = (β n)⁻¹ ∑ᵢ ∂ᵢ² f x + ∑ᵢ (dysonDrift n x i - xᵢ / 2) ∂ᵢ f x`.
+The Ornstein–Uhlenbeck Dyson system of size $`n` and parameter $`\beta` adds the confining drift
+$`-x_i / 2` to the Dyson system, so its generator is
+$`\operatorname{dysonOUGenerator}(\beta, n, f, x) = (\beta n)^{-1} \sum_i \partial_i^2 f(x) + \sum_i (\operatorname{dysonDrift}(n, x, i) - x_i / 2)\, \partial_i f(x)`.
 Off the collision hyperplanes the Hermite beta weight
-`p x = exp (-(β n / 4) ∑ᵢ xᵢ²) ∏_{i<j} |xᵢ - xⱼ| ^ β` is
-`exp (β logVandermonde n x - (β n / 4) ∑ᵢ xᵢ²)`, so its logarithmic gradient is `β n` times the
-drift: `∂ᵢ p = β n (dysonDrift n x i - xᵢ / 2) p` (`hasFDerivAt_hermiteBetaWeight`). Hence, for
-`β ≠ 0`, the generator is in divergence form, `p · dysonOUGenerator β n f = (β n)⁻¹ ∑ᵢ ∂ᵢ (p ∂ᵢ f)`
-(`hermiteBetaWeight_mul_dysonOUGenerator`).
+$`p(x) = \exp\left(-(\beta n / 4) \sum_i x_i^2\right) \prod_{i<j} |x_i - x_j|^\beta` is
+$`\exp\left(\beta \operatorname{logVandermonde}(n, x) - (\beta n / 4) \sum_i x_i^2\right)`, so its
+logarithmic gradient is $`\beta n` times the drift:
+$`\partial_i p = \beta n (\operatorname{dysonDrift}(n, x, i) - x_i / 2)\, p`
+({forward (full := TauCeti.Probability.hasFDerivAt_hermiteBetaWeight)}`hasFDerivAt_hermiteBetaWeight`).
+Hence, for $`\beta \ne 0`, the generator is in divergence form,
+$`p \cdot \operatorname{dysonOUGenerator}(\beta, n, f) = (\beta n)^{-1} \sum_i \partial_i (p\, \partial_i f)`
+({forward (full := TauCeti.Probability.hermiteBetaWeight_mul_dysonOUGenerator)}`hermiteBetaWeight_mul_dysonOUGenerator`).
 
-For `β ≠ 0`, integrating by parts against test functions `f` that are `C²` with compact support
-off the collision hyperplanes gives the Dirichlet form identity
-`∫ g · dysonOUGenerator β n f · p = -(β n)⁻¹ ∫ ⟨∇g, ∇f⟩ p`
-for every `g` that is `C¹` off the collision hyperplanes, with no boundary terms because `f`
-vanishes near the walls (`integral_mul_dysonOUGenerator_mul_hermiteBetaWeight`). For the Hermite
-beta ensemble the identity holds for every `β`, since for `β = 0` and `n ≠ 0` the ensemble is the
-zero measure; it says that the generator is symmetric
-(`integral_mul_dysonOUGenerator_hermiteBetaEnsemble_comm`) and annihilates the ensemble,
-`∫ dysonOUGenerator β n f d(hermiteBetaEnsemble β n) = 0`
-(`integral_dysonOUGenerator_hermiteBetaEnsemble`): the ensemble is infinitesimally invariant for the
-Ornstein–Uhlenbeck Dyson system, tested on functions supported off the collision hyperplanes.
-Passing from this to invariance of the law of the process needs the stochastic dynamics and is
-not done here.
+For $`\beta \ne 0`, integrating by parts against test functions $`f` that are $`C^2` with compact
+support off the collision hyperplanes gives the Dirichlet form identity
+$`\int g \cdot \operatorname{dysonOUGenerator}(\beta, n, f) \cdot p = -(\beta n)^{-1} \int \langle \nabla g, \nabla f \rangle\, p`
+for every $`g` that is $`C^1` off the collision hyperplanes, with no boundary terms because $`f`
+vanishes near the walls
+({forward (full := TauCeti.Probability.integral_mul_dysonOUGenerator_mul_hermiteBetaWeight)}`integral_mul_dysonOUGenerator_mul_hermiteBetaWeight`).
+For the Hermite beta ensemble the identity holds for every $`\beta`, since for $`\beta = 0` and
+$`n \ne 0` the ensemble is the zero measure; it says that the generator is symmetric
+({forward (full := TauCeti.Probability.integral_mul_dysonOUGenerator_hermiteBetaEnsemble_comm)}`integral_mul_dysonOUGenerator_hermiteBetaEnsemble_comm`)
+and annihilates the ensemble,
+$`\int \operatorname{dysonOUGenerator}(\beta, n, f)\, d(\operatorname{hermiteBetaEnsemble}(\beta, n)) = 0`
+({forward (full := TauCeti.Probability.integral_dysonOUGenerator_hermiteBetaEnsemble)}`integral_dysonOUGenerator_hermiteBetaEnsemble`):
+the ensemble is infinitesimally invariant for the Ornstein–Uhlenbeck Dyson system, tested on
+functions supported off the collision hyperplanes. Passing from this to invariance of the law of the
+process needs the stochastic dynamics and is not done here.
 
 ## Main declarations
 
-* `TauCeti.Probability.dysonOUGenerator`: the Ornstein–Uhlenbeck Dyson generator, with
-  `TauCeti.Probability.dysonOUGenerator_eq_dysonGenerator_sub`.
-* `TauCeti.Probability.hermiteBetaWeight_eq_exp_logVandermonde`,
-  `TauCeti.Probability.contDiffAt_hermiteBetaWeight` and
-  `TauCeti.Probability.hasFDerivAt_hermiteBetaWeight`: the weight off the collision hyperplanes.
-* `TauCeti.Probability.hermiteBetaWeight_mul_dysonOUGenerator`: the divergence form.
-* `TauCeti.Probability.integral_mul_dysonOUGenerator_mul_hermiteBetaWeight` and
-  `TauCeti.Probability.integral_mul_dysonOUGenerator_hermiteBetaEnsemble`: integration by parts.
-* `TauCeti.Probability.integral_mul_dysonOUGenerator_hermiteBetaEnsemble_comm` and
-  `TauCeti.Probability.integral_dysonOUGenerator_hermiteBetaEnsemble`: symmetry and infinitesimal
-  invariance.
+* {forward}`TauCeti.Probability.dysonOUGenerator`: the Ornstein–Uhlenbeck Dyson generator, with
+  {forward}`TauCeti.Probability.dysonOUGenerator_eq_dysonGenerator_sub`.
+* {forward}`TauCeti.Probability.hermiteBetaWeight_eq_exp_logVandermonde`,
+  {forward}`TauCeti.Probability.contDiffAt_hermiteBetaWeight` and
+  {forward}`TauCeti.Probability.hasFDerivAt_hermiteBetaWeight`: the weight off the collision
+  hyperplanes.
+* {forward}`TauCeti.Probability.hermiteBetaWeight_mul_dysonOUGenerator`: the divergence form.
+* {forward}`TauCeti.Probability.integral_mul_dysonOUGenerator_mul_hermiteBetaWeight` and
+  {forward}`TauCeti.Probability.integral_mul_dysonOUGenerator_hermiteBetaEnsemble`: integration by
+  parts.
+* {forward}`TauCeti.Probability.integral_mul_dysonOUGenerator_hermiteBetaEnsemble_comm` and
+  {forward}`TauCeti.Probability.integral_dysonOUGenerator_hermiteBetaEnsemble`: symmetry and
+  infinitesimal invariance.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, §4.3.1 and the proof of Lemma 4.3.17.
 -/
 
@@ -75,15 +85,17 @@ variable {β : ℝ} {n : ℕ}
 
 /-! ### The Ornstein–Uhlenbeck Dyson generator -/
 
-/-- **The generator of the Ornstein–Uhlenbeck Dyson system** of size `n` and parameter `β`, applied
-to `f : (Fin n → ℝ) → ℝ` at `x`: the diffusion term `(β n)⁻¹ ∑ᵢ ∂ᵢ² f x` plus the transport term
-`∑ᵢ (dysonDrift n x i - xᵢ / 2) ∂ᵢ f x`. Partial derivatives are those of `fderiv` along the
-coordinate vectors `Pi.single i 1`, as for `dysonGenerator`. -/
+/-- *The generator of the Ornstein–Uhlenbeck Dyson system* of size {lean}`n` and parameter
+{lean}`β`, applied to {lean}`f : (Fin n → ℝ) → ℝ` at {lean}`x`: the diffusion term
+$`(\beta n)^{-1} \sum_i \partial_i^2 f(x)` plus the transport term
+$`\sum_i (\operatorname{dysonDrift}(n, x, i) - x_i / 2)\, \partial_i f(x)`. Partial derivatives are
+those of {name}`fderiv` along the coordinate vectors {name}`Pi.single` applied to $`i` and $`1`, as
+for {name}`dysonGenerator`. -/
 noncomputable def dysonOUGenerator (β : ℝ) (n : ℕ) (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) : ℝ :=
   (β * n)⁻¹ * ∑ i, fderiv ℝ (fderiv ℝ f) x (Pi.single i 1) (Pi.single i 1) +
     ∑ i, (dysonDrift n x i - x i / 2) * fderiv ℝ f x (Pi.single i 1)
 
-/-- Unfolding `dysonOUGenerator`. -/
+/-- Unfolding {name}`dysonOUGenerator`. -/
 theorem dysonOUGenerator_def (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
     dysonOUGenerator β n f x =
       (β * n)⁻¹ * ∑ i, fderiv ℝ (fderiv ℝ f) x (Pi.single i 1) (Pi.single i 1) +
@@ -91,14 +103,15 @@ theorem dysonOUGenerator_def (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
   (rfl)
 
 /-- The Ornstein–Uhlenbeck Dyson generator is the Dyson generator plus the transport term of the
-confining drift `-xᵢ / 2`. -/
+confining drift $`-x_i / 2`. -/
 theorem dysonOUGenerator_eq_dysonGenerator_sub (f : (Fin n → ℝ) → ℝ) (x : Fin n → ℝ) :
     dysonOUGenerator β n f x =
       dysonGenerator β n f x - ∑ i, x i / 2 * fderiv ℝ f x (Pi.single i 1) := by
   simp only [dysonOUGenerator_def, dysonGenerator_def, sub_mul, Finset.sum_sub_distrib]
   ring
 
-/-- The Ornstein–Uhlenbeck Dyson generator of `f` vanishes outside the closed support of `f`. -/
+/-- The Ornstein–Uhlenbeck Dyson generator of {lean}`f` vanishes outside the closed support of
+{lean}`f`. -/
 theorem dysonOUGenerator_of_notMem_tsupport {f : (Fin n → ℝ) → ℝ} {x : Fin n → ℝ}
     (hx : x ∉ tsupport f) : dysonOUGenerator β n f x = 0 := by
   have h₂ : fderiv ℝ (fderiv ℝ f) x = 0 :=
@@ -108,7 +121,7 @@ theorem dysonOUGenerator_of_notMem_tsupport {f : (Fin n → ℝ) → ℝ} {x : F
 /-! ### The Hermite beta weight off the collision hyperplanes -/
 
 /-- Off the collision hyperplanes, the Hermite beta weight is
-`exp (β ∑_{i<j} log (xᵢ - xⱼ) - (β n / 4) ∑ᵢ xᵢ²)`. -/
+$`\exp\left(\beta \sum_{i<j} \log(x_i - x_j) - (\beta n / 4) \sum_i x_i^2\right)`. -/
 theorem hermiteBetaWeight_eq_exp_logVandermonde {x : Fin n → ℝ} (hx : Function.Injective x) :
     hermiteBetaWeight β n x = Real.exp (β * logVandermonde n x - β * n / 4 * ∑ i, x i ^ 2) := by
   rw [hermiteBetaWeight_def, logVandermonde_def, sub_eq_neg_add, Real.exp_add, neg_mul]
@@ -121,7 +134,7 @@ theorem hermiteBetaWeight_eq_exp_logVandermonde {x : Fin n → ℝ} (hx : Functi
     Real.log_abs, mul_comm]
 
 /-- Near a configuration with distinct coordinates, the Hermite beta weight agrees with
-`exp (β logVandermonde n y - (β n / 4) ∑ᵢ yᵢ²)`. -/
+$`\exp\left(\beta \operatorname{logVandermonde}(n, y) - (\beta n / 4) \sum_i y_i^2\right)`. -/
 private theorem hermiteBetaWeight_eventuallyEq_exp {x : Fin n → ℝ} (hx : Function.Injective x) :
     hermiteBetaWeight β n =ᶠ[𝓝 x]
       fun y ↦ Real.exp (β * logVandermonde n y - β * n / 4 * ∑ i, y i ^ 2) :=
@@ -135,9 +148,9 @@ theorem contDiffAt_hermiteBetaWeight {x : Fin n → ℝ} (hx : Function.Injectiv
   exact (((contDiffAt_logVandermonde hx).const_smul β).sub ((ContDiffAt.sum fun i _ ↦
     (contDiffAt_apply ℝ (fun _ ↦ ℝ) i x).pow 2).const_smul (β * n / 4))).exp
 
-/-- **The gradient of the Hermite beta weight.** Off the collision hyperplanes,
-`∂ᵢ p = β n (dysonDrift n x i - xᵢ / 2) p` for the Hermite beta weight `p`: its logarithmic
-gradient is `β n` times the Ornstein–Uhlenbeck Dyson drift. -/
+/-- *The gradient of the Hermite beta weight.* Off the collision hyperplanes,
+$`\partial_i p = \beta n (\operatorname{dysonDrift}(n, x, i) - x_i / 2)\, p` for the Hermite beta
+weight $`p`: its logarithmic gradient is $`\beta n` times the Ornstein–Uhlenbeck Dyson drift. -/
 theorem hasFDerivAt_hermiteBetaWeight {x : Fin n → ℝ} (hx : Function.Injective x) :
     HasFDerivAt (hermiteBetaWeight β n)
       (∑ i, (β * n * (dysonDrift n x i - x i / 2) * hermiteBetaWeight β n x) •
@@ -154,8 +167,9 @@ theorem hasFDerivAt_hermiteBetaWeight {x : Fin n → ℝ} (hx : Function.Injecti
 
 /-! ### The divergence form of the generator -/
 
-/-- The derivative of `y ↦ p y ∂ᵢ f y` at a configuration with distinct coordinates, along the
-coordinate vector `eᵢ`, for the Hermite beta weight `p` and `f` of class `C²` at `x`. -/
+/-- The derivative of $`y \mapsto p(y)\, \partial_i f(y)` at a configuration with distinct
+coordinates, along the coordinate vector $`e_i`, for the Hermite beta weight $`p` and {lean}`f` of
+class $`C^2` at {lean}`x`. -/
 private theorem fderiv_hermiteBetaWeight_mul_fderiv_apply {f : (Fin n → ℝ) → ℝ}
     {x : Fin n → ℝ} (hx : Function.Injective x) (hf : ContDiffAt ℝ 2 f x) (i : Fin n) :
     fderiv ℝ (fun y ↦ hermiteBetaWeight β n y * fderiv ℝ f y (Pi.single i 1)) x
@@ -170,9 +184,11 @@ private theorem fderiv_hermiteBetaWeight_mul_fderiv_apply {f : (Fin n → ℝ) �
   rw [h.fderiv]
   simp [Pi.single_apply]
 
-/-- **The divergence form of the Ornstein–Uhlenbeck Dyson generator.** At a configuration with
-distinct coordinates, for `β ≠ 0`, the Hermite beta weight `p` and `f` of class `C²` at `x`,
-`p · dysonOUGenerator β n f = (β n)⁻¹ ∑ᵢ ∂ᵢ (p ∂ᵢ f)`. -/
+/-- *The divergence form of the Ornstein–Uhlenbeck Dyson generator.* At a configuration with
+distinct coordinates, for $`\beta \ne 0`, the Hermite beta weight $`p` and {lean}`f` of class $`C^2`
+at {lean}`x`,
+$`p \cdot \operatorname{dysonOUGenerator}(\beta, n, f) = (\beta n)^{-1} \sum_i \partial_i (p\, \partial_i f)`.
+-/
 theorem hermiteBetaWeight_mul_dysonOUGenerator (hβ : β ≠ 0) {f : (Fin n → ℝ) → ℝ}
     {x : Fin n → ℝ} (hx : Function.Injective x) (hf : ContDiffAt ℝ 2 f x) :
     hermiteBetaWeight β n x * dysonOUGenerator β n f x =
@@ -190,14 +206,15 @@ theorem hermiteBetaWeight_mul_dysonOUGenerator (hβ : β ≠ 0) {f : (Fin n → 
 
 /-! ### Integration by parts -/
 
-/-- The flux `y ↦ p y ∂ᵢ f y` is supported in the closed support of `f`. -/
+/-- The flux $`y \mapsto p(y)\, \partial_i f(y)` is supported in the closed support of {lean}`f`. -/
 private theorem tsupport_hermiteBetaWeight_mul_fderiv_subset (f : (Fin n → ℝ) → ℝ) (i : Fin n) :
     tsupport (fun y ↦ hermiteBetaWeight β n y * fderiv ℝ f y (Pi.single i 1)) ⊆ tsupport f := by
   refine closure_minimal (fun y hy ↦ ?_) (isClosed_tsupport f)
   refine support_fderiv_subset ℝ fun h ↦ hy ?_
   simp [show fderiv ℝ f y = 0 from h]
 
-/-- The flux `y ↦ p y ∂ᵢ f y` of a `C²` function `f` is `C¹` off the collision hyperplanes. -/
+/-- The flux $`y \mapsto p(y)\, \partial_i f(y)` of a $`C^2` function {lean}`f` is $`C^1` off the
+collision hyperplanes. -/
 private theorem contDiffOn_hermiteBetaWeight_mul_fderiv {f : (Fin n → ℝ) → ℝ}
     (hf : ContDiff ℝ 2 f) (i : Fin n) :
     ContDiffOn ℝ 1 (fun y ↦ hermiteBetaWeight β n y * fderiv ℝ f y (Pi.single i 1))
@@ -205,8 +222,8 @@ private theorem contDiffOn_hermiteBetaWeight_mul_fderiv {f : (Fin n → ℝ) →
   ((contDiffAt_hermiteBetaWeight hy).mul
     ((hf.fderiv_right (m := 1) (by norm_num)).clm_apply contDiff_const).contDiffAt).contDiffWithinAt
 
-/-- If the closed support of `f` avoids the collision hyperplanes, the flux `y ↦ p y ∂ᵢ f y` of a
-`C²` function `f` is differentiable everywhere. -/
+/-- If the closed support of {lean}`f` avoids the collision hyperplanes, the flux
+$`y \mapsto p(y)\, \partial_i f(y)` of a $`C^2` function {lean}`f` is differentiable everywhere. -/
 private theorem differentiableAt_hermiteBetaWeight_mul_fderiv {f : (Fin n → ℝ) → ℝ}
     (hf : ContDiff ℝ 2 f) (hfD : tsupport f ⊆ {x | Function.Injective x}) (i : Fin n)
     (y : Fin n → ℝ) :
@@ -218,8 +235,9 @@ private theorem differentiableAt_hermiteBetaWeight_mul_fderiv {f : (Fin n → �
       hy (tsupport_hermiteBetaWeight_mul_fderiv_subset (β := β) f i h))
     exact (differentiableAt_const (0 : ℝ)).congr_of_eventuallyEq h
 
-/-- The three products entering the integration by parts of `g` against the flux
-`V = p ∂ᵢ f` are integrable: `∂ᵢ g · V`, `g · ∂ᵢ V` and `g · V`. -/
+/-- The three products entering the integration by parts of {lean}`g` against the flux
+$`V = p\, \partial_i f` are integrable: $`\partial_i g \cdot V`, $`g \cdot \partial_i V` and
+$`g \cdot V`. -/
 private theorem integrable_flux {f g : (Fin n → ℝ) → ℝ}
     (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f)
     (hfD : tsupport f ⊆ {x | Function.Injective x})
@@ -252,7 +270,7 @@ private theorem integrable_flux {f g : (Fin n → ℝ) → ℝ}
     (support_fderiv_subset ℝ fun h ↦ hx ?_)
   simp [show fderiv ℝ V x = 0 from h]
 
-/-- Integration by parts of `g` against one flux term `∂ᵢ (p ∂ᵢ f)`. -/
+/-- Integration by parts of {lean}`g` against one flux term $`\partial_i (p\, \partial_i f)`. -/
 private theorem integral_mul_fderiv_hermiteBetaWeight_mul_fderiv {f g : (Fin n → ℝ) → ℝ}
     (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f)
     (hfD : tsupport f ⊆ {x | Function.Injective x})
@@ -268,10 +286,11 @@ private theorem integral_mul_fderiv_hermiteBetaWeight_mul_fderiv {f g : (Fin n �
   exact (hg.differentiableOn one_ne_zero x hx').differentiableAt
     (TauCeti.isOpen_setOf_injective.mem_nhds hx')
 
-/-- **Integration by parts for the Ornstein–Uhlenbeck Dyson generator.** Let `f` be `C²` with
-compact support avoiding the collision hyperplanes, and let `g` be `C¹` off the collision
-hyperplanes. Then, for `β ≠ 0` and against the Hermite beta weight `p`,
-`∫ g · dysonOUGenerator β n f · p = -(β n)⁻¹ ∫ (∑ᵢ ∂ᵢ g ∂ᵢ f) p`. -/
+/-- *Integration by parts for the Ornstein–Uhlenbeck Dyson generator.* Let {lean}`f` be $`C^2` with
+compact support avoiding the collision hyperplanes, and let {lean}`g` be $`C^1` off the collision
+hyperplanes. Then, for $`\beta \ne 0` and against the Hermite beta weight $`p`,
+$`\int g \cdot \operatorname{dysonOUGenerator}(\beta, n, f) \cdot p = -(\beta n)^{-1} \int \left(\sum_i \partial_i g\, \partial_i f\right) p`.
+-/
 theorem integral_mul_dysonOUGenerator_mul_hermiteBetaWeight (hβ : β ≠ 0)
     {f g : (Fin n → ℝ) → ℝ} (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f)
     (hfD : tsupport f ⊆ {x | Function.Injective x})
@@ -303,9 +322,11 @@ theorem integral_mul_dysonOUGenerator_mul_hermiteBetaWeight (hβ : β ≠ 0)
 
 /-! ### The Hermite beta ensemble -/
 
-/-- **Integration by parts against the Hermite beta ensemble.** Let `f` be `C²` with compact
-support avoiding the collision hyperplanes, and let `g` be `C¹` off the collision hyperplanes.
-Then `∫ g · dysonOUGenerator β n f = -(β n)⁻¹ ∫ ∑ᵢ ∂ᵢ g ∂ᵢ f` against `hermiteBetaEnsemble β n`. -/
+/-- *Integration by parts against the Hermite beta ensemble.* Let {lean}`f` be $`C^2` with compact
+support avoiding the collision hyperplanes, and let {lean}`g` be $`C^1` off the collision
+hyperplanes. Then
+$`\int g \cdot \operatorname{dysonOUGenerator}(\beta, n, f) = -(\beta n)^{-1} \int \sum_i \partial_i g\, \partial_i f`
+against {lean}`hermiteBetaEnsemble β n`. -/
 theorem integral_mul_dysonOUGenerator_hermiteBetaEnsemble
     {f g : (Fin n → ℝ) → ℝ} (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f)
     (hfD : tsupport f ⊆ {x | Function.Injective x})
@@ -325,9 +346,10 @@ theorem integral_mul_dysonOUGenerator_hermiteBetaEnsemble
   rw [key]
   ring
 
-/-- **The Ornstein–Uhlenbeck Dyson generator is symmetric for the Hermite beta ensemble**: for
-`C²` functions `f` and `g` with compact supports avoiding the collision hyperplanes,
-`∫ g · dysonOUGenerator β n f = ∫ f · dysonOUGenerator β n g`. -/
+/-- *The Ornstein–Uhlenbeck Dyson generator is symmetric for the Hermite beta ensemble*: for $`C^2`
+functions {lean}`f` and {lean}`g` with compact supports avoiding the collision hyperplanes,
+$`\int g \cdot \operatorname{dysonOUGenerator}(\beta, n, f) = \int f \cdot \operatorname{dysonOUGenerator}(\beta, n, g)`.
+-/
 theorem integral_mul_dysonOUGenerator_hermiteBetaEnsemble_comm
     {f g : (Fin n → ℝ) → ℝ} (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f)
     (hfD : tsupport f ⊆ {x | Function.Injective x}) (hg : ContDiff ℝ 2 g)
@@ -340,9 +362,10 @@ theorem integral_mul_dysonOUGenerator_hermiteBetaEnsemble_comm
       (hf.of_le one_le_two).contDiffOn]
   simp_rw [mul_comm (fderiv ℝ g _ _)]
 
-/-- **Infinitesimal invariance of the Hermite beta ensemble** for the Ornstein–Uhlenbeck Dyson
-system: for every `C²` function `f` with compact support avoiding the collision hyperplanes,
-`∫ dysonOUGenerator β n f d(hermiteBetaEnsemble β n) = 0`. -/
+/-- *Infinitesimal invariance of the Hermite beta ensemble* for the Ornstein–Uhlenbeck Dyson system:
+for every $`C^2` function {lean}`f` with compact support avoiding the collision hyperplanes,
+$`\int \operatorname{dysonOUGenerator}(\beta, n, f)\, d(\operatorname{hermiteBetaEnsemble}(\beta, n)) = 0`.
+-/
 theorem integral_dysonOUGenerator_hermiteBetaEnsemble {f : (Fin n → ℝ) → ℝ}
     (hf : ContDiff ℝ 2 f) (hfc : HasCompactSupport f)
     (hfD : tsupport f ⊆ {x | Function.Injective x}) :

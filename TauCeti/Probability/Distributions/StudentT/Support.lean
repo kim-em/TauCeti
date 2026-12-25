@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Distributions.StudentT.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological support of Student t distributions
@@ -19,14 +22,14 @@ density and measure vanish and their supports are empty.
 
 ## Main results
 
-* `TauCeti.Probability.support_studentTPDF` — the density has full function support exactly for
-  positive degrees of freedom.
-* `TauCeti.Probability.support_studentTMeasure` — the law has full topological support exactly for
-  positive degrees of freedom.
+* {forward}`TauCeti.Probability.support_studentTPDF` — the density has full function support exactly
+  for positive degrees of freedom.
+* {forward}`TauCeti.Probability.support_studentTMeasure` — the law has full topological support
+  exactly for positive degrees of freedom.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 28.
 -/
 

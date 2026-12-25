@@ -12,45 +12,49 @@ import TauCeti.Probability.Distributions.Chi.Gaussian
 import TauCeti.Probability.Distributions.Gaussian.Projection
 import TauCeti.Probability.Moments.SubGaussian.Maximum
 import TauCeti.Probability.Moments.SubGaussian.Gaussian.Multivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian widths
 
-The *Gaussian width* of a bounded set `K` in a finite-dimensional real inner product space `E` is
-`w(K) = E sup_{u ∈ K} ⟪g, u⟫` for a standard Gaussian vector `g` of `E`
-(`Set.gaussianWidth`). The supremum is over the subtype `K`. It is used for
-nonempty sets in the unit sphere or ball, where it is bounded; for empty `K` the width is `0`.
+The _Gaussian width_ of a bounded set $`K` in a finite-dimensional real inner product space $`E` is
+$`w(K) = \mathbb{E} \sup_{u \in K} \langle g, u \rangle` for a standard Gaussian vector $`g` of $`E`
+({forward}`Set.gaussianWidth`). The supremum is over the subtype $`K`. It is used for
+nonempty sets in the unit sphere or ball, where it is bounded; for empty $`K` the width is $`0`.
 
-The mean `a(k) = E ‖g‖` of the chi law with `k ≥ 1` degrees of freedom lies strictly between
-`√(k - 1)` and `√k` (`TauCeti.Probability.integral_norm_stdGaussian_mem_Ioo`, in
-`TauCeti.Probability.Distributions.Chi.Gaussian`).
+The mean $`a(k) = E \|g\|` of the chi law with $`k \ge 1` degrees of freedom lies strictly between
+$`\sqrt{k - 1}` and $`\sqrt{k}` ({name}`TauCeti.Probability.integral_norm_stdGaussian_mem_Ioo`, in
+{module}`TauCeti.Probability.Distributions.Chi.Gaussian`).
 
-For a subspace `L`, the supremum of `⟪g, u⟫` over the unit sphere of `L` is the length of the
-orthogonal projection of `g` onto `L` (`Submodule.iSup_inner_inter_sphere`), a standard Gaussian
-vector of `L`, so the width is `a(dim L)`. For a finite set in the closed ball of radius `R`,
-`g` is a sub-Gaussian vector with variance proxy `1`
-(`ProbabilityTheory.HasLaw.isSubgaussianVector_stdGaussian`), so each `⟪g, u⟫` is centred with
-variance proxy `‖u‖² ≤ R²`, and the maximal inequality for sub-Gaussian variables
-(`TauCeti.integral_sup'_le_of_hasSubgaussianMGF`), which needs no independence, bounds the width
-by `R √(2 log #K)`. The unit-ball bound `√(2 log #K)` is the case `R = 1`.
+For a subspace $`L`, the supremum of $`\langle g, u \rangle` over the unit sphere of $`L` is the
+length of the orthogonal projection of $`g` onto $`L` ({name}`Submodule.iSup_inner_inter_sphere`), a
+standard Gaussian vector of $`L`, so the width is $`a(\dim L)`. For a finite set in the closed ball
+of radius $`R`, $`g` is a sub-Gaussian vector with variance proxy $`1`
+({name}`ProbabilityTheory.HasLaw.isSubgaussianVector_stdGaussian`), so each $`\langle g, u \rangle`
+is centred with variance proxy $`\|u\|^2 \le R^2`, and the maximal inequality for sub-Gaussian
+variables ({name}`TauCeti.integral_sup'_le_of_hasSubgaussianMGF`), which needs no independence,
+bounds the width by $`R \sqrt{2 \log \# K}`. The unit-ball bound $`\sqrt{2 \log \# K}` is the case
+$`R = 1`.
 
 ## Main results
 
-* `Set.gaussianWidth`: the Gaussian width.
-* `Set.gaussianWidth_empty`, `Set.gaussianWidth_singleton`: the empty set and a singleton have
-  width `0`.
-* `Set.gaussianWidth_convexHull`, `Set.gaussianWidth_closure`: the width does not change under
-  convex hull and closure.
-* `Submodule.gaussianWidth_inter_sphere`: the width of the unit sphere of a subspace.
-* `Finset.gaussianWidth_le_mul_sqrt_two_log_card`: the width of a finite set in the closed ball
-  of radius `R` is at most `R √(2 log #K)`; in the unit ball
-  (`Finset.gaussianWidth_le_sqrt_two_log_card`) it is at most `√(2 log #K)`.
+* {forward}`Set.gaussianWidth`: the Gaussian width.
+* {forward}`Set.gaussianWidth_empty`, {forward}`Set.gaussianWidth_singleton`: the empty set and a
+  singleton have width $`0`.
+* {forward}`Set.gaussianWidth_convexHull`, {forward}`Set.gaussianWidth_closure`: the width does not
+  change under convex hull and closure.
+* {forward}`Submodule.gaussianWidth_inter_sphere`: the width of the unit sphere of a subspace.
+* {forward}`Finset.gaussianWidth_le_mul_sqrt_two_log_card`: the width of a finite set in the closed
+  ball of radius $`R` is at most $`R \sqrt{2 \log \# K}`; in the unit ball
+  ({forward}`Finset.gaussianWidth_le_sqrt_two_log_card`) it is at most $`\sqrt{2 \log \# K}`.
 
 ## References
 
 * P.-G. Martinsson and J. A. Tropp, Randomized numerical linear algebra: foundations and
-  algorithms, *Acta Numerica* 29 (2020), 403–572, §8.4, pp. 448–449, (8.3), p. 449.
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing*, Birkhäuser,
+  algorithms, _Acta Numerica_ 29 (2020), 403–572, §8.4, pp. 448–449, (8.3), p. 449.
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_, Birkhäuser,
   2013, (9.26), p. 285, and Proposition 8.1, (8.1) and (8.2), p. 202.
 -/
 
@@ -66,10 +70,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 namespace Set
 
-/-- The *Gaussian width* `w(K) = E sup_{u ∈ K} ⟪g, u⟫` of a bounded set `K`, for `g` a standard
-Gaussian vector of `E`. The empty set has width zero. For unbounded `K`, the real support function
-returns zero in directions with infinite supremum, and the integral returns zero for a
-nonintegrable integrand. The resulting value does not represent the Gaussian width. -/
+/-- The _Gaussian width_ $`w(K) = \mathbb{E} \sup_{u \in K} \langle g, u \rangle` of a bounded set
+{lean}`K`, for $`g` a standard Gaussian vector of {lean}`E`. The empty set has width zero. For
+unbounded {lean}`K`, the real support function returns zero in directions with infinite supremum,
+and the integral returns zero for a nonintegrable integrand. The resulting value does not represent
+the Gaussian width. -/
 def gaussianWidth (K : Set E) : ℝ :=
   ∫ g, K.realSupportFunction g ∂stdGaussian E
 
@@ -88,12 +93,13 @@ theorem gaussianWidth_def (K : Set E) :
   simp_rw [real_inner_comm g]
 
 omit [BorelSpace E] in
-/-- The Gaussian width of the empty set is `0`. -/
+/-- The Gaussian width of the empty set is $`0`. -/
 @[simp]
 theorem gaussianWidth_empty : gaussianWidth (∅ : Set E) = 0 := by
   simp [gaussianWidth_eq_integral_realSupportFunction]
 
-/-- A singleton has Gaussian width `0`: the integrand `⟪x, g⟫` is a centred Gaussian. -/
+/-- A singleton has Gaussian width $`0`: the integrand $`\langle x, g \rangle` is a centred
+Gaussian. -/
 @[simp]
 theorem gaussianWidth_singleton (x : E) : ({x} : Set E).gaussianWidth = 0 := by
   simpa [gaussianWidth_eq_integral_realSupportFunction] using
@@ -114,8 +120,8 @@ theorem gaussianWidth_closure (K : Set E) : (closure K).gaussianWidth = K.gaussi
 
 end Set
 
-/-- **The width of a subspace sphere.** The Gaussian width of the unit sphere of a subspace `L` is
-the mean norm of a standard Gaussian vector in dimension `dim L`. -/
+/-- *The width of a subspace sphere.* The Gaussian width of the unit sphere of a subspace {lean}`L`
+is the mean norm of a standard Gaussian vector in dimension $`\dim L`. -/
 theorem Submodule.gaussianWidth_inter_sphere (L : Submodule ℝ E) :
     ((L : Set E) ∩ Metric.sphere 0 1).gaussianWidth =
       ∫ g, ‖g‖ ∂stdGaussian (EuclideanSpace ℝ (Fin (finrank ℝ L))) := by
@@ -125,8 +131,8 @@ theorem Submodule.gaussianWidth_inter_sphere (L : Submodule ℝ E) :
       (by fun_prop), L.map_orthogonalProjectionOnto_stdGaussian, integral_norm_stdGaussian,
     integral_norm_stdGaussian, finrank_euclideanSpace_fin]
 
-/-- **The width of a finite set.** A finite set in the closed ball of radius `R` has Gaussian
-width at most `R √(2 log #K)`. -/
+/-- *The width of a finite set.* A finite set in the closed ball of radius {lean}`R` has Gaussian
+width at most $`R \sqrt{2 \log \# K}`. -/
 theorem Finset.gaussianWidth_le_mul_sqrt_two_log_card (K : Finset E) {R : ℝ}
     (hR : ∀ u ∈ K, ‖u‖ ≤ R) :
     (K : Set E).gaussianWidth ≤ R * √(2 * Real.log K.card) := by
@@ -148,9 +154,9 @@ theorem Finset.gaussianWidth_le_mul_sqrt_two_log_card (K : Finset E) {R : ℝ}
   rw [hc, show 2 * R ^ 2 * Real.log K.card = R ^ 2 * (2 * Real.log K.card) by ring,
     Real.sqrt_mul (sq_nonneg R), Real.sqrt_sq hR₀]
 
-/-- **The width of a finite set in the unit ball.** A finite set in the unit ball has Gaussian
-width at most `√(2 log #K)`, the case `R = 1` of
-`Finset.gaussianWidth_le_mul_sqrt_two_log_card`. -/
+/-- *The width of a finite set in the unit ball.* A finite set in the unit ball has Gaussian
+width at most $`\sqrt{2 \log \# K}`, the case $`R = 1` of
+{name}`Finset.gaussianWidth_le_mul_sqrt_two_log_card`. -/
 theorem Finset.gaussianWidth_le_sqrt_two_log_card (K : Finset E) (hK₁ : ∀ u ∈ K, ‖u‖ ≤ 1) :
     (K : Set E).gaussianWidth ≤ √(2 * Real.log K.card) :=
   (K.gaussianWidth_le_mul_sqrt_two_log_card hK₁).trans_eq (one_mul _)

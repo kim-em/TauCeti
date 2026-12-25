@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.TruncatedNormal.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Affine
 
+set_option doc.verso true
+
 /-!
 # Affine transport of truncated Gaussian laws
 
@@ -19,11 +21,12 @@ the variance is zero. For finite intervals, positive slopes preserve endpoint fl
 negative slopes reverse them. No positive-mass assumption is needed: a zero conditional measure
 stays zero.
 
-The identities combine general affine truncation transport (`TauCeti.Probability.map_affine_cond`,
-`TauCeti.Probability.map_affine_cond_preimage`, and their interval specializations) with Gaussian
-affine pushforward (`TauCeti.Probability.gaussianReal_map_const_add_const_mul`). For background on
-the truncated normal distribution, see Johnson, Kotz and Balakrishnan, *Continuous Univariate
-Distributions*, volume 1, chapter 13.
+The identities combine general affine truncation transport
+({name}`TauCeti.Probability.map_affine_cond`, {name}`TauCeti.Probability.map_affine_cond_preimage`,
+and their interval specializations) with Gaussian affine pushforward
+({name}`TauCeti.Probability.gaussianReal_map_const_add_const_mul`). For background on the truncated
+normal distribution, see Johnson, Kotz and Balakrishnan, *Continuous Univariate Distributions*,
+volume 1, chapter 13.
 -/
 
 public section
@@ -144,9 +147,10 @@ theorem affine_truncatedNormalMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Mea
   rw [← gaussianReal_map_const_add_const_mul]
   exact hX.affine_cond a hb
 
-/-- If `X` has a Gaussian law with location `m` and variance `v` truncated to a closed interval,
-then `a + b * X` for `0 < b` has the truncated Gaussian law with location `a + b * m`, variance
-`v` scaled by `b ^ 2`, and closed interval with endpoints `a + b * l` and `a + b * r`. -/
+/-- If {lean}`X` has a Gaussian law with location {lean}`m` and variance {lean}`v` truncated to a
+closed interval, then $`a + b \cdot X` for $`0 < b` has the truncated Gaussian law with location
+$`a + b \cdot m`, variance {lean}`v` scaled by $`b^2`, and closed interval with endpoints
+$`a + b \cdot l` and $`a + b \cdot r`. -/
 theorem affine_truncatedNormalMeasure_Icc_pos {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {m : ℝ} {v : ℝ≥0} (hX : HasLaw X (truncatedNormalMeasure m v (Icc l r)) P)
     (a : ℝ) {b : ℝ} (hb : 0 < b) :
@@ -155,9 +159,10 @@ theorem affine_truncatedNormalMeasure_Icc_pos {Ω : Type*} [MeasurableSpace Ω] 
         (Icc (a + b * l) (a + b * r))) P :=
   (HasLaw.mk (by fun_prop) (map_affine_truncatedNormalMeasure_Icc_pos m v a hb l r)).fun_comp hX
 
-/-- If `X` has a Gaussian law with location `m` and variance `v` truncated to an open interval,
-then `a + b * X` for `0 < b` has the truncated Gaussian law with location `a + b * m`, variance
-`v` scaled by `b ^ 2`, and open interval with endpoints `a + b * l` and `a + b * r`. -/
+/-- If {lean}`X` has a Gaussian law with location {lean}`m` and variance {lean}`v` truncated to an
+open interval, then $`a + b \cdot X` for $`0 < b` has the truncated Gaussian law with location
+$`a + b \cdot m`, variance {lean}`v` scaled by $`b^2`, and open interval with endpoints
+$`a + b \cdot l` and $`a + b \cdot r`. -/
 theorem affine_truncatedNormalMeasure_Ioo_pos {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {m : ℝ} {v : ℝ≥0} (hX : HasLaw X (truncatedNormalMeasure m v (Ioo l r)) P)
     (a : ℝ) {b : ℝ} (hb : 0 < b) :
@@ -166,10 +171,10 @@ theorem affine_truncatedNormalMeasure_Ioo_pos {Ω : Type*} [MeasurableSpace Ω] 
         (Ioo (a + b * l) (a + b * r))) P :=
   (HasLaw.mk (by fun_prop) (map_affine_truncatedNormalMeasure_Ioo_pos m v a hb l r)).fun_comp hX
 
-/-- If `X` has a Gaussian law with location `m` and variance `v` truncated to a lower-closed,
-upper-open interval, then `a + b * X` for `0 < b` has the truncated Gaussian law with location
-`a + b * m`, variance `v` scaled by `b ^ 2`, and the same endpoint conventions at `a + b * l` and
-`a + b * r`. -/
+/-- If {lean}`X` has a Gaussian law with location {lean}`m` and variance {lean}`v` truncated to a
+lower-closed, upper-open interval, then $`a + b \cdot X` for $`0 < b` has the truncated Gaussian law
+with location $`a + b \cdot m`, variance {lean}`v` scaled by $`b^2`, and the same endpoint
+conventions at $`a + b \cdot l` and $`a + b \cdot r`. -/
 theorem affine_truncatedNormalMeasure_Ico_pos {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {m : ℝ} {v : ℝ≥0} (hX : HasLaw X (truncatedNormalMeasure m v (Ico l r)) P)
     (a : ℝ) {b : ℝ} (hb : 0 < b) :
@@ -178,10 +183,10 @@ theorem affine_truncatedNormalMeasure_Ico_pos {Ω : Type*} [MeasurableSpace Ω] 
         (Ico (a + b * l) (a + b * r))) P :=
   (HasLaw.mk (by fun_prop) (map_affine_truncatedNormalMeasure_Ico_pos m v a hb l r)).fun_comp hX
 
-/-- If `X` has a Gaussian law with location `m` and variance `v` truncated to a lower-open,
-upper-closed interval, then `a + b * X` for `0 < b` has the truncated Gaussian law with location
-`a + b * m`, variance `v` scaled by `b ^ 2`, and the same endpoint conventions at `a + b * l` and
-`a + b * r`. -/
+/-- If {lean}`X` has a Gaussian law with location {lean}`m` and variance {lean}`v` truncated to a
+lower-open, upper-closed interval, then $`a + b \cdot X` for $`0 < b` has the truncated Gaussian law
+with location $`a + b \cdot m`, variance {lean}`v` scaled by $`b^2`, and the same endpoint
+conventions at $`a + b \cdot l` and $`a + b \cdot r`. -/
 theorem affine_truncatedNormalMeasure_Ioc_pos {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {m : ℝ} {v : ℝ≥0} (hX : HasLaw X (truncatedNormalMeasure m v (Ioc l r)) P)
     (a : ℝ) {b : ℝ} (hb : 0 < b) :
@@ -190,9 +195,10 @@ theorem affine_truncatedNormalMeasure_Ioc_pos {Ω : Type*} [MeasurableSpace Ω] 
         (Ioc (a + b * l) (a + b * r))) P :=
   (HasLaw.mk (by fun_prop) (map_affine_truncatedNormalMeasure_Ioc_pos m v a hb l r)).fun_comp hX
 
-/-- If `X` has a Gaussian law with location `m` and variance `v` truncated to a closed interval,
-then `a + b * X` for `b < 0` has the truncated Gaussian law with location `a + b * m`, variance
-`v` scaled by `b ^ 2`, and closed interval with reversed endpoints `a + b * r` and `a + b * l`. -/
+/-- If {lean}`X` has a Gaussian law with location {lean}`m` and variance {lean}`v` truncated to a
+closed interval, then $`a + b \cdot X` for $`b < 0` has the truncated Gaussian law with location
+$`a + b \cdot m`, variance {lean}`v` scaled by $`b^2`, and closed interval with reversed endpoints
+$`a + b \cdot r` and $`a + b \cdot l`. -/
 theorem affine_truncatedNormalMeasure_Icc_neg {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {m : ℝ} {v : ℝ≥0} (hX : HasLaw X (truncatedNormalMeasure m v (Icc l r)) P)
     (a : ℝ) {b : ℝ} (hb : b < 0) :
@@ -201,9 +207,10 @@ theorem affine_truncatedNormalMeasure_Icc_neg {Ω : Type*} [MeasurableSpace Ω] 
         (Icc (a + b * r) (a + b * l))) P :=
   (HasLaw.mk (by fun_prop) (map_affine_truncatedNormalMeasure_Icc_neg m v a hb l r)).fun_comp hX
 
-/-- If `X` has a Gaussian law with location `m` and variance `v` truncated to an open interval,
-then `a + b * X` for `b < 0` has the truncated Gaussian law with location `a + b * m`, variance
-`v` scaled by `b ^ 2`, and open interval with reversed endpoints `a + b * r` and `a + b * l`. -/
+/-- If {lean}`X` has a Gaussian law with location {lean}`m` and variance {lean}`v` truncated to an
+open interval, then $`a + b \cdot X` for $`b < 0` has the truncated Gaussian law with location
+$`a + b \cdot m`, variance {lean}`v` scaled by $`b^2`, and open interval with reversed endpoints
+$`a + b \cdot r` and $`a + b \cdot l`. -/
 theorem affine_truncatedNormalMeasure_Ioo_neg {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {m : ℝ} {v : ℝ≥0} (hX : HasLaw X (truncatedNormalMeasure m v (Ioo l r)) P)
     (a : ℝ) {b : ℝ} (hb : b < 0) :
@@ -212,10 +219,10 @@ theorem affine_truncatedNormalMeasure_Ioo_neg {Ω : Type*} [MeasurableSpace Ω] 
         (Ioo (a + b * r) (a + b * l))) P :=
   (HasLaw.mk (by fun_prop) (map_affine_truncatedNormalMeasure_Ioo_neg m v a hb l r)).fun_comp hX
 
-/-- If `X` has a Gaussian law with location `m` and variance `v` truncated to a lower-closed,
-upper-open interval, then `a + b * X` for `b < 0` has the truncated Gaussian law with location
-`a + b * m`, variance `v` scaled by `b ^ 2`, and the lower-open, upper-closed interval with reversed
-endpoints `a + b * r` and `a + b * l`. -/
+/-- If {lean}`X` has a Gaussian law with location {lean}`m` and variance {lean}`v` truncated to a
+lower-closed, upper-open interval, then $`a + b \cdot X` for $`b < 0` has the truncated Gaussian law
+with location $`a + b \cdot m`, variance {lean}`v` scaled by $`b^2`, and the lower-open,
+upper-closed interval with reversed endpoints $`a + b \cdot r` and $`a + b \cdot l`. -/
 theorem affine_truncatedNormalMeasure_Ico_neg {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {m : ℝ} {v : ℝ≥0} (hX : HasLaw X (truncatedNormalMeasure m v (Ico l r)) P)
     (a : ℝ) {b : ℝ} (hb : b < 0) :
@@ -224,10 +231,10 @@ theorem affine_truncatedNormalMeasure_Ico_neg {Ω : Type*} [MeasurableSpace Ω] 
         (Ioc (a + b * r) (a + b * l))) P :=
   (HasLaw.mk (by fun_prop) (map_affine_truncatedNormalMeasure_Ico_neg m v a hb l r)).fun_comp hX
 
-/-- If `X` has a Gaussian law with location `m` and variance `v` truncated to a lower-open,
-upper-closed interval, then `a + b * X` for `b < 0` has the truncated Gaussian law with location
-`a + b * m`, variance `v` scaled by `b ^ 2`, and the lower-closed, upper-open interval with reversed
-endpoints `a + b * r` and `a + b * l`. -/
+/-- If {lean}`X` has a Gaussian law with location {lean}`m` and variance {lean}`v` truncated to a
+lower-open, upper-closed interval, then $`a + b \cdot X` for $`b < 0` has the truncated Gaussian law
+with location $`a + b \cdot m`, variance {lean}`v` scaled by $`b^2`, and the lower-closed,
+upper-open interval with reversed endpoints $`a + b \cdot r` and $`a + b \cdot l`. -/
 theorem affine_truncatedNormalMeasure_Ioc_neg {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {m : ℝ} {v : ℝ≥0} (hX : HasLaw X (truncatedNormalMeasure m v (Ioc l r)) P)
     (a : ℝ) {b : ℝ} (hb : b < 0) :

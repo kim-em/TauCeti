@@ -15,26 +15,28 @@ import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.Data.Finset.Sum
 import TauCeti.Algebra.BigOperators.Fin
 
+set_option doc.verso true
+
 /-!
 # Wick's formula for proper complex Gaussian vectors
 
-Centered products of proper complex Gaussian coordinates contract only with conjugated
-coordinates. Iterating this recursion gives the permanent of the cross-covariance matrix
-when the two degrees agree; moments of unequal holomorphic and antiholomorphic degree vanish.
-Coordinates may repeat, and the covariance may be singular. The noncentered formula sums over
-partial matchings, multiplying by the means at unpaired positions. `HasLaw` versions apply the
-formulas directly to random vectors on an arbitrary measurable sample space. Read through the
-density `π⁻¹ e^{-|z|²}` of the standard scalar law, the integrability of the scalar mixed moments
-shows that the Gaussian-weighted monomials `e^{-|z|²} z ^ j conj z ^ k` are integrable for
-Lebesgue measure on `ℂ`.
+Centered products of proper complex Gaussian coordinates contract only with conjugated coordinates.
+Iterating this recursion gives the permanent of the cross-covariance matrix when the two degrees
+agree; moments of unequal holomorphic and antiholomorphic degree vanish. Coordinates may repeat, and
+the covariance may be singular. The noncentered formula sums over partial matchings, multiplying by
+the means at unpaired positions. {name}`ProbabilityTheory.HasLaw` versions apply the formulas
+directly to random vectors on an arbitrary measurable sample space. Read through the density
+$`\pi^{-1} e^{-|z|^2}` of the standard scalar law, the integrability of the scalar mixed moments
+shows that the Gaussian-weighted monomials $`e^{-|z|^2} z^j \overline{z}^k` are integrable for
+Lebesgue measure on $`\mathbb{C}`.
 
 ## References
 
 * L. Isserlis, *On a formula for the product-moment coefficient of any order of a normal
   frequency distribution in any number of variables*, Biometrika 12 (1918), 134–139.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.4, Lemma 2.4.5 (Gaussian integration by parts).
-* I. S. Reed, *On a moment theorem for complex Gaussian processes*,
+* I. S. Reed, _On a moment theorem for complex Gaussian processes_,
   IRE Transactions on Information Theory 8 (1962), 194–195, doi:10.1109/TIT.1962.1057719.
 -/
 
@@ -226,7 +228,7 @@ theorem integral_prod_mul_prod_conj_sub_properComplexGaussianMeasure_eq_zero_of_
     · simp [properComplexGaussianMeasure_of_not_posSemidef m hC, hs.ne_empty]
     · simp [properComplexGaussianMeasure_of_not_posSemidef m hC, ht.ne_empty]
 
-/-- **The complex Wick formula.** A centered product of proper complex Gaussian coordinates
+/-- *The complex Wick formula.* A centered product of proper complex Gaussian coordinates
 and conjugated coordinates is the sum of covariance products over all bijections between their
 positions. For unequal degrees the sum is empty; for equal degrees it is a permanent.
 The empty moment is one. Singular covariance matrices and repeated coordinates are allowed. -/
@@ -348,8 +350,8 @@ theorem integral_pow_mul_conj_pow_properComplexGaussianScalar (n r : ℕ) :
       (Matrix.PosSemidef.one : (1 : Matrix Unit Unit ℂ).PosSemidef) n r h
       (fun _ ↦ ()) (fun _ ↦ ())
 
-/-- The Gaussian-weighted monomial `e^{-|z|²} z ^ j conj z ^ k` is `π` times the standard proper
-complex Gaussian density times `z ^ j conj z ^ k`. -/
+/-- The Gaussian-weighted monomial $`e^{-|z|^2} z^j \overline{z}^k` is $`\pi` times the standard
+proper complex Gaussian density times $`z^j \overline{z}^k`. -/
 private theorem exp_neg_norm_sq_mul_pow_mul_conj_pow (j k : ℕ) (z : ℂ) :
     (Real.exp (-‖z‖ ^ 2) : ℂ) * (z ^ j * conj z ^ k) =
       (Real.pi : ℂ) * ((Real.exp (-‖z‖ ^ 2) / Real.pi) • (z ^ j * conj z ^ k)) := by
@@ -358,8 +360,8 @@ private theorem exp_neg_norm_sq_mul_pow_mul_conj_pow (j k : ℕ) (z : ℂ) :
   push_cast
   field_simp
 
-/-- The Gaussian-weighted monomials `e^{-|z|²} z ^ j conj z ^ k` are integrable for Lebesgue
-measure on `ℂ`, including unequal degrees and zero powers. -/
+/-- The Gaussian-weighted monomials $`e^{-|z|^2} z^j \overline{z}^k` are integrable for Lebesgue
+measure on $`\mathbb{C}`, including unequal degrees and zero powers. -/
 theorem integrable_exp_neg_norm_sq_mul_pow_mul_conj_pow (j k : ℕ) :
     Integrable fun z : ℂ ↦ (Real.exp (-‖z‖ ^ 2) : ℂ) * (z ^ j * conj z ^ k) := by
   have h := integrable_pow_mul_conj_pow_properComplexGaussianScalar j k

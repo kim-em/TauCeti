@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.Dirichlet.Density
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reference measure on the simplex hyperplane
@@ -16,16 +19,16 @@ with a product of real lines. The resulting pushforward of product Lebesgue meas
 not depend on the deleted coordinate. Thus densities on this hyperplane, such as those of
 Dirichlet and logistic-normal laws, can be compared across reference categories.
 
-`dirichletChartChange` is the transition between deleted-coordinate charts. After reindexing
-by the transposition of two distinct reference categories, its derivative is the identity
-matrix with one row replaced by minus one. Keeping the reference gives the identity map.
-Its absolute determinant is one, so the transition preserves product volume. The statements
-include a single category, where the coordinate
-space has dimension zero and the reference measure is a point mass.
+{forward (full := TauCeti.Probability.dirichletChartChange)}`dirichletChartChange` is the transition
+between deleted-coordinate charts. After reindexing by the transposition of two distinct reference
+categories, its derivative is the identity matrix with one row replaced by minus one. Keeping the
+reference gives the identity map. Its absolute determinant is one, so the transition preserves
+product volume. The statements include a single category, where the coordinate space has dimension
+zero and the reference measure is a point mass.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 -/
 
@@ -39,7 +42,7 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Change the deleted coordinate from `r` to `s` on the simplex hyperplane. -/
+/-- Change the deleted coordinate from {lean}`r` to {lean}`s` on the simplex hyperplane. -/
 def dirichletChartChange (r s : ι) (x : {i // i ≠ r} → ℝ) : {i // i ≠ s} → ℝ :=
   fun j ↦ dirichletChart r x j
 

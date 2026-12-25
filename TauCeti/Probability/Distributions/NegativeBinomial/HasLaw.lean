@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Distributions.NegativeBinomial.Transforms
 
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Observable formulas for the negative-binomial distribution
@@ -19,24 +22,31 @@ cast. The shape-zero formulas are stated separately because this boundary law is
 valid success probabilities and the zero measure otherwise.
 
 The mean, variance, and native cumulative-probability corollaries already live beside their
-measure-level sources in `Transforms` and `Cdf`.
+measure-level sources in {module}`TauCeti.Probability.Distributions.NegativeBinomial.Transforms` and
+{module -checked}`TauCeti.Probability.Distributions.NegativeBinomial.Cdf`.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.integrable_pow_negativeBinomialMeasure_iff` and
-  `ProbabilityTheory.HasLaw.pgf_negativeBinomialMeasure` give the native generating-function
-  interface on its sharp convergence domain;
-* `ProbabilityTheory.HasLaw.integrable_exp_mul_id_map_cast_negativeBinomialMeasure_iff` and
-  `ProbabilityTheory.HasLaw.integrableExpSet_id_map_cast_negativeBinomialMeasure` give the exact
-  exponential-integrability domain of the real cast;
-* `ProbabilityTheory.HasLaw.mgf_id_map_cast_negativeBinomialMeasure`,
-  `ProbabilityTheory.HasLaw.cgf_id_map_cast_negativeBinomialMeasure`, and
-  `ProbabilityTheory.HasLaw.charFun_map_cast_negativeBinomialMeasure` give its transforms;
-* the corresponding `_zero` theorems cover the totalized shape-zero family.
+* {forward}`ProbabilityTheory.HasLaw.integrable_pow_negativeBinomialMeasure_iff` and
+  {forward}`ProbabilityTheory.HasLaw.pgf_negativeBinomialMeasure` give the native
+  generating-function interface on its sharp convergence domain;
+* {forward}`ProbabilityTheory.HasLaw.integrable_exp_mul_id_map_cast_negativeBinomialMeasure_iff` and
+  {forward}`ProbabilityTheory.HasLaw.integrableExpSet_id_map_cast_negativeBinomialMeasure` give the
+  exact exponential-integrability domain of the real cast;
+* {forward}`ProbabilityTheory.HasLaw.mgf_id_map_cast_negativeBinomialMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.cgf_id_map_cast_negativeBinomialMeasure`, and
+  {forward}`ProbabilityTheory.HasLaw.charFun_map_cast_negativeBinomialMeasure` give its transforms;
+* the corresponding shape-zero theorems
+  {forward}`ProbabilityTheory.HasLaw.pgf_negativeBinomialMeasure_zero`,
+  {forward}`ProbabilityTheory.HasLaw.integrableExpSet_id_map_cast_negativeBinomialMeasure_zero`,
+  {forward}`ProbabilityTheory.HasLaw.mgf_id_map_cast_negativeBinomialMeasure_zero`,
+  {forward}`ProbabilityTheory.HasLaw.cgf_id_map_cast_negativeBinomialMeasure_zero`, and
+  {forward}`ProbabilityTheory.HasLaw.charFun_map_cast_negativeBinomialMeasure_zero` cover the
+  totalized shape-zero family.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed.,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed.,
   Wiley, 2005, Chapter 5.
 -/
 
@@ -53,7 +63,7 @@ open TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- For positive shape, `t ^ X` is integrable for a natural-valued negative-binomial random
+/-- For positive shape, $`t^X` is integrable for a natural-valued negative-binomial random
 variable exactly on the sharp convergence domain of its generating function. -/
 theorem integrable_pow_negativeBinomialMeasure_iff {X : Ω → ℕ} {r p : ℝ}
     (hX : HasLaw X (negativeBinomialMeasure r p) P) (hr : 0 < r) (hp : 0 < p)
@@ -99,7 +109,7 @@ theorem integrableExpSet_id_map_cast_negativeBinomialMeasure {X : Ω → ℝ} {r
   hX.integrableExpSet_eq.trans
     (TauCeti.Probability.integrableExpSet_id_map_cast_negativeBinomialMeasure hr hp)
 
-/-- A real random variable with a negative-binomial law belongs to every finite `Lᵖ` space,
+/-- A real random variable with a negative-binomial law belongs to every finite $`L^p` space,
 including for invalid parameters where the totalized law is zero. -/
 theorem memLp_id_map_cast_negativeBinomialMeasure {X : Ω → ℝ} {r p : ℝ}
     (hX : HasLaw X ((negativeBinomialMeasure r p).map (Nat.cast : ℕ → ℝ)) P) (q : ℝ≥0) :
@@ -107,7 +117,7 @@ theorem memLp_id_map_cast_negativeBinomialMeasure {X : Ω → ℝ} {r p : ℝ}
   hX.memLp (TauCeti.Probability.memLp_id_map_cast_negativeBinomialMeasure q)
 
 /-- The second raw moment of a real random variable with a valid negative-binomial law is
-`r(1 - p)(1 + r(1 - p)) / p²`. -/
+$`r(1 - p)(1 + r(1 - p)) / p^2`. -/
 theorem integral_sq_map_cast_negativeBinomialMeasure {X : Ω → ℝ} {r p : ℝ}
     (hX : HasLaw X ((negativeBinomialMeasure r p).map (Nat.cast : ℕ → ℝ)) P)
     (hr : 0 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) :
@@ -116,7 +126,7 @@ theorem integral_sq_map_cast_negativeBinomialMeasure {X : Ω → ℝ} {r p : ℝ
     TauCeti.Probability.integral_sq_map_cast_negativeBinomialMeasure hr hp hp1]
 
 /-- The moment-generating function of a real random variable with negative-binomial parameters
-`0 ≤ r` and `0 < p ≤ 1`, below the pole `(1 - p) * exp t < 1`. -/
+$`0 \le r` and $`0 < p \le 1`, below the pole $`(1 - p) \cdot \exp t < 1`. -/
 theorem mgf_id_map_cast_negativeBinomialMeasure {X : Ω → ℝ} {r p : ℝ}
     (hX : HasLaw X ((negativeBinomialMeasure r p).map (Nat.cast : ℕ → ℝ)) P)
     (hr : 0 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) {t : ℝ}
@@ -126,7 +136,7 @@ theorem mgf_id_map_cast_negativeBinomialMeasure {X : Ω → ℝ} {r p : ℝ}
     TauCeti.Probability.mgf_id_map_cast_negativeBinomialMeasure hr hp hp1 ht]
 
 /-- The cumulant-generating function of a real random variable with negative-binomial parameters
-`0 ≤ r` and `0 < p ≤ 1`, below the pole `(1 - p) * exp t < 1`. -/
+$`0 \le r` and $`0 < p \le 1`, below the pole $`(1 - p) \cdot \exp t < 1`. -/
 theorem cgf_id_map_cast_negativeBinomialMeasure {X : Ω → ℝ} {r p : ℝ}
     (hX : HasLaw X ((negativeBinomialMeasure r p).map (Nat.cast : ℕ → ℝ)) P)
     (hr : 0 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) {t : ℝ}

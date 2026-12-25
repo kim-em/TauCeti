@@ -7,41 +7,51 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.Basic
 public import Mathlib.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small-ball bounds for real Gaussian laws
 
-Because `gaussianPDFReal μ v` never exceeds its value `(√(2 * π * v))⁻¹` at the mean, every
-nondegenerate real Gaussian law `gaussianReal μ v` (`v ≠ 0`) is dominated by `(√(2 * π * v))⁻¹`
-times Lebesgue measure. Specializing to intervals and `ℓ^∞` boxes gives small-ball
-(anti-concentration) estimates for one-dimensional real Gaussian laws and finite products of
-independent Gaussian coordinates. In the other direction, since the density decreases with the
-distance to the mean, the mass of an interval `[x - δ, x + δ]` is at least its length times the
-density at its point farthest from the mean; this is the local estimate behind lower bounds for
-Gaussian probabilities of small balls, as in large deviations of Gaussian laws with vanishing
-variance.
+Because {forward_lean (ns := ProbabilityTheory.HasLaw)}`gaussianPDFReal μ v` never exceeds its value
+$`(\sqrt{2 \cdot \pi \cdot v})^{-1}` at the mean, every nondegenerate real Gaussian law
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`gaussianReal μ v` ($`v \ne 0`) is dominated by
+$`(\sqrt{2 \cdot \pi \cdot v})^{-1}` times Lebesgue measure. Specializing to intervals and
+$`\mathcal{l}^{\infty}` boxes gives small-ball (anti-concentration) estimates for one-dimensional
+real Gaussian laws and finite products of independent Gaussian coordinates. In the other direction,
+since the density decreases with the distance to the mean, the mass of an interval
+$`[x - \delta, x + \delta]` is at least its length times the density at its point farthest from the
+mean; this is the local estimate behind lower bounds for Gaussian probabilities of small balls, as
+in large deviations of Gaussian laws with vanishing variance.
 
-At the degenerate boundary `v = 0`, `gaussianReal μ 0` is `Measure.dirac μ`, which assigns mass `1`
-to `{μ}` while `volume {μ} = 0`; the positive-variance hypothesis `v ≠ 0` is therefore sharp.
+At the degenerate boundary $`v = 0`,
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`gaussianReal μ 0` is $`\operatorname{dirac}(\mu)`,
+which assigns mass $`1` to $`\{\mu\}` while
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`MeasureTheory.volume ({μ} : Set ℝ) = 0`; the
+positive-variance hypothesis $`v \ne 0` is therefore sharp.
 
 ## Main statements
 
-* `TauCeti.Probability.gaussianReal_apply_le` — Lebesgue domination
-  `gaussianReal μ v s ≤ ENNReal.ofReal (√(2 * π * v))⁻¹ * volume s` for `v ≠ 0`.
-* `TauCeti.Probability.measureReal_gaussianReal_le` — real-valued counterpart for sets of finite
-  Lebesgue measure.
-* `TauCeti.Probability.gaussianReal_Icc_le`, `TauCeti.Probability.gaussianReal_closedBall_le`, and
-  `TauCeti.Probability.gaussianReal_Icc_neg_le` — interval and symmetric small-ball bounds
-  `gaussianReal μ v [x - r, x + r] ≤ ENNReal.ofReal (√(2 / (π * v)) * r)`.
-* `TauCeti.Probability.ofReal_mul_le_gaussianReal_Icc` — the lower small-ball bound: the mass of
-  `[x - δ, x + δ]` is at least `2δ` times the density at distance `|x - μ| + δ` from the mean.
-* `TauCeti.Probability.pi_gaussianReal_forall_abs_sub_le_le` and
-  `TauCeti.Probability.pi_gaussianReal_zero_one_forall_abs_le_le` — `ℓ^∞` box small-ball bounds for
-  product Gaussian measures over a finite index type.
-* `ProbabilityTheory.HasLaw.measure_abs_sub_le_le_of_gaussianReal`,
-  `ProbabilityTheory.HasLaw.measure_forall_abs_sub_le_le_of_pi_gaussianReal`, and
-  `ProbabilityTheory.HasLaw.measure_forall_abs_le_le_of_pi_gaussianReal_zero_one` — random-variable
-  small-ball bounds under `HasLaw`.
+* {forward}`TauCeti.Probability.gaussianReal_apply_le` — Lebesgue domination
+  $`\operatorname{gaussianReal}(\mu, v)(s) \le \operatorname{ofReal}((\sqrt{2 \cdot \pi \cdot v})^{-1}) \cdot \operatorname{volume}(s)`
+  for $`v \ne 0`.
+* {forward}`TauCeti.Probability.measureReal_gaussianReal_le` — real-valued counterpart for sets of
+  finite Lebesgue measure.
+* {forward}`TauCeti.Probability.gaussianReal_Icc_le`,
+  {forward}`TauCeti.Probability.gaussianReal_closedBall_le`, and
+  {forward}`TauCeti.Probability.gaussianReal_Icc_neg_le` — interval and symmetric small-ball bounds
+  $`\operatorname{gaussianReal}(\mu, v)([x - r, x + r]) \le \operatorname{ofReal}(\sqrt{2 / (\pi \cdot v)} \cdot r)`.
+* {forward}`TauCeti.Probability.ofReal_mul_le_gaussianReal_Icc` — the lower small-ball bound: the
+  mass of $`[x - \delta, x + \delta]` is at least $`2\delta` times the density at distance
+  $`|x - \mu| + \delta` from the mean.
+* {forward}`TauCeti.Probability.pi_gaussianReal_forall_abs_sub_le_le` and
+  {forward}`TauCeti.Probability.pi_gaussianReal_zero_one_forall_abs_le_le` — $`\mathcal{l}^{\infty}`
+  box small-ball bounds for product Gaussian measures over a finite index type.
+* {forward}`ProbabilityTheory.HasLaw.measure_abs_sub_le_le_of_gaussianReal`,
+  {forward}`ProbabilityTheory.HasLaw.measure_forall_abs_sub_le_le_of_pi_gaussianReal`, and
+  {forward}`ProbabilityTheory.HasLaw.measure_forall_abs_le_le_of_pi_gaussianReal_zero_one` —
+  random-variable small-ball bounds under {name}`ProbabilityTheory.HasLaw`.
 -/
 
 public section
@@ -51,9 +61,11 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Probability
 
-/-- At nonzero variance, `gaussianReal μ v` is dominated by `(√(2 * π * v))⁻¹` times Lebesgue
-measure on every subset of `ℝ` (measurable or not). The hypothesis `v ≠ 0` is required because
-`gaussianReal μ 0 = Measure.dirac μ` gives mass `1` to the Lebesgue-null singleton `{μ}`. -/
+/-- At nonzero variance, {lean}`gaussianReal μ v` is dominated by
+$`(\sqrt{2 \cdot \pi \cdot v})^{-1}` times Lebesgue measure on every subset of $`\mathbb{R}`
+(measurable or not). The hypothesis $`v \ne 0` is required because
+{lean}`gaussianReal μ 0 = Measure.dirac μ` gives mass $`1` to the Lebesgue-null singleton
+$`\{\mu\}`. -/
 theorem gaussianReal_apply_le (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (s : Set ℝ) :
     gaussianReal μ v s ≤ ENNReal.ofReal (√(2 * π * (v : ℝ)))⁻¹ * volume s := by
   rw [gaussianReal_apply μ hv s]
@@ -64,9 +76,9 @@ theorem gaussianReal_apply_le (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (s : Set �
     _ = ENNReal.ofReal (√(2 * π * (v : ℝ)))⁻¹ * volume s := by
         rw [lintegral_const, Measure.restrict_apply_univ]
 
-/-- Real-valued Lebesgue domination for `gaussianReal μ v` on sets of finite Lebesgue measure.
-Finiteness `volume s ≠ ∞` is required because `volume.real Set.univ = 0` while
-`(gaussianReal μ v).real Set.univ = 1`. -/
+/-- Real-valued Lebesgue domination for {lean}`gaussianReal μ v` on sets of finite Lebesgue measure.
+Finiteness {lean}`volume s ≠ ∞` is required because {lean}`(volume : Measure ℝ).real Set.univ = 0`
+while {lean}`(gaussianReal μ v).real Set.univ = 1`. -/
 theorem measureReal_gaussianReal_le (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) {s : Set ℝ}
     (hs : volume s ≠ ∞) :
     (gaussianReal μ v).real s ≤ (√(2 * π * (v : ℝ)))⁻¹ * volume.real s := by
@@ -75,8 +87,8 @@ theorem measureReal_gaussianReal_le (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) {s :
   have h := ENNReal.toReal_mono htop (gaussianReal_apply_le μ hv s)
   rwa [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity)] at h
 
-/-- Small-ball bound for `gaussianReal μ v` on any closed interval `[a, b]` (when `b < a`, both
-sides vanish). -/
+/-- Small-ball bound for {lean}`gaussianReal μ v` on any closed interval $`[a, b]` (when $`b < a`,
+both sides vanish). -/
 theorem gaussianReal_Icc_le (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (a b : ℝ) :
     gaussianReal μ v (Icc a b) ≤ ENNReal.ofReal ((b - a) / √(2 * π * (v : ℝ))) := by
   calc
@@ -86,9 +98,9 @@ theorem gaussianReal_Icc_le (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (a b : ℝ) 
     _ = ENNReal.ofReal ((b - a) / √(2 * π * (v : ℝ))) := by
         rw [Real.volume_Icc, ← ENNReal.ofReal_mul (by positivity), inv_mul_eq_div]
 
-/-- Small-ball bound for `gaussianReal μ v` (`v ≠ 0`) on any closed ball `[x - r, x + r]`:
-the mass is at most `√(2 / (π * v)) * r` (and `0` when `r ≤ 0`), uniformly in the center `x` and
-mean `μ`. -/
+/-- Small-ball bound for {lean}`gaussianReal μ v` ($`v \ne 0`) on any closed ball $`[x - r, x + r]`:
+the mass is at most {lean}`√(2 / (π * v)) * r` (and $`0` when $`r \le 0`), uniformly in the center
+{lean}`x` and mean {lean}`μ`. -/
 theorem gaussianReal_closedBall_le (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (x r : ℝ) :
     gaussianReal μ v (Metric.closedBall x r) ≤ ENNReal.ofReal (√(2 / (π * (v : ℝ))) * r) := by
   have : (0 : ℝ) < v := NNReal.coe_pos.2 (pos_iff_ne_zero.2 hv)
@@ -104,19 +116,21 @@ theorem gaussianReal_closedBall_le (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (x r 
   congr 1
   ring
 
-/-- Symmetric small-ball bound for `gaussianReal μ v` (`v ≠ 0`) on `[-r, r]`. -/
+/-- Symmetric small-ball bound for {lean}`gaussianReal μ v` ($`v \ne 0`) on $`[-r, r]`. -/
 theorem gaussianReal_Icc_neg_le (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (r : ℝ) :
     gaussianReal μ v (Icc (-r) r) ≤ ENNReal.ofReal (√(2 / (π * (v : ℝ))) * r) := by
   simpa [Real.closedBall_eq_Icc] using gaussianReal_closedBall_le μ hv 0 r
 
-/-- Symmetric small-ball bound for the standard Gaussian law `gaussianReal 0 1` on `[-r, r]`. -/
+/-- Symmetric small-ball bound for the standard Gaussian law {lean}`gaussianReal 0 1` on $`[-r, r]`.
+-/
 theorem gaussianReal_zero_one_Icc_neg_le (r : ℝ) :
     gaussianReal 0 1 (Icc (-r) r) ≤ ENNReal.ofReal (√(2 / π) * r) := by
   simpa using gaussianReal_Icc_neg_le 0 one_ne_zero r
 
-/-- Lower small-ball bound: the mass of `gaussianReal μ v` on `[x - δ, x + δ]` is at least the
-length `2δ` of the interval times the Gaussian density at distance `|x - μ| + δ` from the mean,
-written with the centred density `gaussianPDFReal 0 v`. -/
+/-- Lower small-ball bound: the mass of {lean}`gaussianReal μ v` on $`[x - \delta, x + \delta]` is
+at least the length $`2\delta` of the interval times the Gaussian density at distance
+$`|x - \mu| + \delta` from the mean, written with the centred density {lean}`gaussianPDFReal 0 v`.
+-/
 theorem ofReal_mul_le_gaussianReal_Icc (μ x : ℝ) (v : ℝ≥0) (δ : ℝ) :
     ENNReal.ofReal (gaussianPDFReal 0 v (|x - μ| + δ) * (2 * δ)) ≤
       gaussianReal μ v (Icc (x - δ) (x + δ)) := by
@@ -144,7 +158,8 @@ theorem ofReal_mul_le_gaussianReal_Icc (μ x : ℝ) (v : ℝ≥0) (δ : ℝ) :
   exact ENNReal.ofReal_le_ofReal
     (antitoneOn_gaussianPDFReal 0 v (abs_nonneg _) ((abs_nonneg _).trans hy') hy')
 
-/-- Small-ball bound for an `ℓ^∞` box under a finite product of nondegenerate real Gaussian laws. -/
+/-- Small-ball bound for an $`\mathcal{l}^{\infty}` box under a finite product of nondegenerate real
+Gaussian laws. -/
 theorem pi_gaussianReal_forall_abs_sub_le_le {ι : Type*} [Fintype ι] (μ : ι → ℝ)
     {v : ι → ℝ≥0} (hv : ∀ i, v i ≠ 0) (x r : ι → ℝ) :
     (Measure.pi fun i ↦ gaussianReal (μ i) (v i)) {y | ∀ i, |y i - x i| ≤ r i} ≤
@@ -156,8 +171,9 @@ theorem pi_gaussianReal_forall_abs_sub_le_le {ι : Type*} [Fintype ι] (μ : ι 
   rw [hset, Measure.pi_pi]
   exact Finset.prod_le_prod fun i _ ↦ gaussianReal_closedBall_le (μ i) (hv i) (x i) (r i)
 
-/-- Cube small-ball bound for a finite product of standard Gaussian laws `gaussianReal 0 1`:
-the `ℓ^∞` ball of radius `r` has measure at most `(√(2 / π) * r) ^ |ι|`. -/
+/-- Cube small-ball bound for a finite product of standard Gaussian laws {lean}`gaussianReal 0 1`:
+the $`\mathcal{l}^{\infty}` ball of radius {lean}`r` has measure at most
+$`(\sqrt{2 / \pi} \cdot r)^{|\iota|}`. -/
 theorem pi_gaussianReal_zero_one_forall_abs_le_le (ι : Type*) [Fintype ι] (r : ℝ) :
     (Measure.pi fun _ : ι ↦ gaussianReal 0 1) {y | ∀ i, |y i| ≤ r} ≤
       ENNReal.ofReal (√(2 / π) * r) ^ Fintype.card ι := by
@@ -172,8 +188,8 @@ open TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- Small-ball bound for a real random variable with law `gaussianReal μ v` (`v ≠ 0`), uniformly
-in the center `x`. -/
+/-- Small-ball bound for a real random variable with law {lean}`gaussianReal μ v` ($`v \ne 0`),
+uniformly in the center {lean}`x`. -/
 theorem measure_abs_sub_le_le_of_gaussianReal {X : Ω → ℝ} {μ : ℝ} {v : ℝ≥0}
     (hX : HasLaw X (gaussianReal μ v) P) (hv : v ≠ 0) (x r : ℝ) :
     P {ω | |X ω - x| ≤ r} ≤ ENNReal.ofReal (√(2 / (π * (v : ℝ))) * r) := by
@@ -187,7 +203,7 @@ theorem measure_abs_sub_le_le_of_gaussianReal {X : Ω → ℝ} {μ : ℝ} {v : �
   exact gaussianReal_closedBall_le μ hv x r
 
 /-- Box small-ball bound for a random vector whose coordinates have independent nondegenerate real
-Gaussian laws `gaussianReal (μ i) (v i)`. -/
+Gaussian laws $`\operatorname{gaussianReal}(\mu(i), v(i))`. -/
 theorem measure_forall_abs_sub_le_le_of_pi_gaussianReal {ι : Type*} [Fintype ι]
     {X : Ω → ι → ℝ} {μ : ι → ℝ} {v : ι → ℝ≥0}
     (hX : HasLaw X (Measure.pi fun i ↦ gaussianReal (μ i) (v i)) P)
@@ -202,7 +218,7 @@ theorem measure_forall_abs_sub_le_le_of_pi_gaussianReal {ι : Type*} [Fintype ι
   exact pi_gaussianReal_forall_abs_sub_le_le μ hv x r
 
 /-- Cube small-ball bound for a random vector whose coordinates are independent standard Gaussians:
-`P(∀ i, |X ω i| ≤ r) ≤ (√(2 / π) * r) ^ |ι|`. -/
+$`P(\forall i, |X(\omega, i)| \le r) \le (\sqrt{2 / \pi} \cdot r)^{|\iota|}`. -/
 theorem measure_forall_abs_le_le_of_pi_gaussianReal_zero_one {ι : Type*} [Fintype ι]
     {X : Ω → ι → ℝ} (hX : HasLaw X (Measure.pi fun _ : ι ↦ gaussianReal 0 1) P) (r : ℝ) :
     P {ω | ∀ i, |X ω i| ≤ r} ≤ ENNReal.ofReal (√(2 / π) * r) ^ Fintype.card ι := by

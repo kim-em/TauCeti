@@ -11,6 +11,8 @@ public import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.Probability.Distributions.Poisson.Basic
 import TauCeti.Probability.Distributions.Poisson.Measurability
 
+set_option doc.verso true
+
 /-!
 # Support of mixed Poisson laws
 
@@ -21,7 +23,7 @@ integers. This distinction determines whether the upper quantile endpoint is fin
 
 ## References
 
-* J. Grandell, *Mixed Poisson Processes*, Chapman & Hall (1997), ch. 2.
+* J. Grandell, _Mixed Poisson Processes_, Chapman & Hall (1997), ch. 2.
 -/
 
 public section

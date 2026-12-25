@@ -9,35 +9,39 @@ public import Mathlib.Probability.HasLaw
 public import TauCeti.Probability.Distributions.Gumbel.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The density of the Gumbel distribution
 
-For positive scale `s`, the Gumbel law with location `m` has density
+For positive scale $`s`, the Gumbel law with location $`m` has density
 
-`exp (-y) * exp (-exp (-y)) / s`, where `y = (x - m) / s`.
+$`\exp (-y) \cdot \exp (-\exp (-y)) / s`, where $`y = (x - m) / s`.
 
-This file derives the density from the defining exponential pushforward.  The change of variables
-`e ↦ m - s * log e` sends the positive half-line onto the real line, and its Jacobian cancels
-the leading exponential factor in the Gumbel density.  For nonpositive scale, both the totalized
-law and its density vanish.
+This file derives the density from the defining exponential pushforward. The change of variables
+$`e \mapsto m - s \cdot \log e` sends the positive half-line onto the real line, and its Jacobian
+cancels the leading exponential factor in the Gumbel density. For nonpositive scale, both the
+totalized law and its density vanish.
 
-The resulting measure identity supplies the standard `HasPDF`, `pdf`, and Radon–Nikodym
-interfaces used by density-based constructions.
+The resulting measure identity supplies the standard {name (full := MeasureTheory.HasPDF)}`HasPDF`,
+{name (full := MeasureTheory.pdf)}`pdf`, and Radon–Nikodym interfaces used by density-based
+constructions.
 
 ## Main results
 
-* `TauCeti.Probability.gumbelPDFReal` and `TauCeti.Probability.gumbelPDF` are the real- and
-  `ℝ≥0∞`-valued densities;
-* `TauCeti.Probability.gumbelMeasure_eq_withDensity` identifies the Gumbel law with Lebesgue
-  measure weighted by its density;
-* `TauCeti.Probability.hasPDF_of_hasLaw_gumbelMeasure`,
-  `TauCeti.Probability.pdf_eq_gumbelPDF_of_hasLaw_gumbelMeasure`, and
-  `TauCeti.Probability.rnDeriv_gumbelMeasure` provide the usual density API.
+* {forward}`TauCeti.Probability.gumbelPDFReal` and {forward}`TauCeti.Probability.gumbelPDF` are the
+  real- and $`\mathbb{R}\ge0\infty`-valued densities;
+* {forward}`TauCeti.Probability.gumbelMeasure_eq_withDensity` identifies the Gumbel law with
+  Lebesgue measure weighted by its density;
+* {forward}`TauCeti.Probability.hasPDF_of_hasLaw_gumbelMeasure`,
+  {forward}`TauCeti.Probability.pdf_eq_gumbelPDF_of_hasLaw_gumbelMeasure`, and
+  {forward}`TauCeti.Probability.rnDeriv_gumbelMeasure` provide the usual density API.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), ch. 22.
 -/
 
@@ -55,7 +59,7 @@ variable {m s x : ℝ}
 
 /-! ### Densities -/
 
-/-- The real-valued density of the Gumbel law with location `m` and scale `s`.
+/-- The real-valued density of the Gumbel law with location {lean}`m` and scale {lean}`s`.
 
 For nonpositive scale it is zero, matching the totalized measure. -/
 def gumbelPDFReal (m s x : ℝ) : ℝ :=
@@ -63,11 +67,12 @@ def gumbelPDFReal (m s x : ℝ) : ℝ :=
     Real.exp (-((x - m) / s)) * Real.exp (-Real.exp (-((x - m) / s))) / s
   else 0
 
-/-- The `ℝ≥0∞`-valued density of the Gumbel law. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density of the Gumbel law. -/
 def gumbelPDF (m s x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (gumbelPDFReal m s x)
 
-/-- The `ℝ≥0∞`-valued Gumbel density is `ENNReal.ofReal` of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Gumbel density is {name}`ENNReal.ofReal` of the real-valued
+one. -/
 theorem gumbelPDF_eq_ofReal (m s x : ℝ) :
     gumbelPDF m s x = ENNReal.ofReal (gumbelPDFReal m s x) :=
   (rfl)
@@ -89,13 +94,13 @@ theorem gumbelPDFReal_of_pos (hs : 0 < s) (m x : ℝ) :
       Real.exp (-((x - m) / s)) * Real.exp (-Real.exp (-((x - m) / s))) / s := by
   rw [gumbelPDFReal, ite_eq_left hs]
 
-/-- The `ℝ≥0∞`-valued Gumbel density vanishes for nonpositive scale. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Gumbel density vanishes for nonpositive scale. -/
 @[simp]
 theorem gumbelPDF_of_nonpos (hs : s ≤ 0) (m x : ℝ) : gumbelPDF m s x = 0 := by
   rw [gumbelPDF, gumbelPDFReal_of_nonpos hs, ENNReal.ofReal_zero]
 
-/-- The `ℝ≥0∞`-valued Gumbel density has its classical formula, at every scale: for nonpositive
-scale the density and the right-hand side both vanish. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Gumbel density has its classical formula, at every scale: for
+nonpositive scale the density and the right-hand side both vanish. -/
 theorem gumbelPDF_eq_ofReal_exp_mul_exp_div (m s x : ℝ) :
     gumbelPDF m s x = ENNReal.ofReal
       (Real.exp (-((x - m) / s)) * Real.exp (-Real.exp (-((x - m) / s))) / s) := by
@@ -116,12 +121,13 @@ theorem gumbelPDFReal_pos (hs : 0 < s) (m x : ℝ) : 0 < gumbelPDFReal m s x := 
   rw [gumbelPDFReal_of_pos hs]
   positivity
 
-/-- The `ℝ≥0∞`-valued Gumbel density is strictly positive at positive scale. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Gumbel density is strictly positive at positive scale. -/
 theorem gumbelPDF_pos (hs : 0 < s) (m x : ℝ) : 0 < gumbelPDF m s x := by
   rw [gumbelPDF_eq_ofReal, ENNReal.ofReal_pos]
   exact gumbelPDFReal_pos hs m x
 
-/-- Converting the extended nonnegative Gumbel density to `ℝ` recovers `gumbelPDFReal`. -/
+/-- Converting the extended nonnegative Gumbel density to $`\mathbb{R}` recovers
+{name}`gumbelPDFReal`. -/
 @[simp]
 theorem toReal_gumbelPDF (m s x : ℝ) : (gumbelPDF m s x).toReal = gumbelPDFReal m s x := by
   rw [gumbelPDF, ENNReal.toReal_ofReal (gumbelPDFReal_nonneg m s x)]
@@ -134,7 +140,7 @@ theorem measurable_uncurry_gumbelPDFReal :
   exact Measurable.ite (measurableSet_lt measurable_const measurable_fst.snd) (by fun_prop)
     measurable_const
 
-/-- The `ℝ≥0∞`-valued Gumbel density is jointly measurable in all its arguments. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Gumbel density is jointly measurable in all its arguments. -/
 @[fun_prop]
 theorem measurable_uncurry_gumbelPDF :
     Measurable fun q : (ℝ × ℝ) × ℝ ↦ gumbelPDF q.1.1 q.1.2 q.2 :=
@@ -145,7 +151,7 @@ theorem measurable_uncurry_gumbelPDF :
 theorem measurable_gumbelPDFReal (m s : ℝ) : Measurable (gumbelPDFReal m s) :=
   measurable_uncurry_gumbelPDFReal.comp (measurable_prodMk_left (x := (m, s)))
 
-/-- The `ℝ≥0∞`-valued Gumbel density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Gumbel density is measurable. -/
 @[fun_prop]
 theorem measurable_gumbelPDF (m s : ℝ) : Measurable (gumbelPDF m s) :=
   (measurable_gumbelPDFReal m s).ennreal_ofReal
@@ -178,7 +184,7 @@ private theorem gumbelTransform_weight (hs : 0 < s) (m : ℝ) (e : ℝ) (he : 0 
   congr 1
   field_simp
 
-/-- The Gumbel law is Lebesgue measure weighted by `gumbelPDF`, for every parameter value. -/
+/-- The Gumbel law is Lebesgue measure weighted by {name}`gumbelPDF`, for every parameter value. -/
 theorem gumbelMeasure_eq_withDensity (m s : ℝ) :
     gumbelMeasure m s = volume.withDensity (gumbelPDF m s) := by
   rcases le_or_gt s 0 with hs | hs
@@ -201,7 +207,7 @@ theorem gumbelMeasure_eq_withDensity (m s : ℝ) :
       Measure.restrict_univ] at hmap
     rw [gumbelMeasure_of_pos hs, expMeasure_eq_withDensity_restrict_Ioi, hmap]
 
-/-- The `ℝ≥0∞`-valued Gumbel density has total mass `1` at positive scale. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Gumbel density has total mass $`1` at positive scale. -/
 theorem lintegral_gumbelPDF_eq_one (hs : 0 < s) (m : ℝ) :
     ∫⁻ x, gumbelPDF m s x = 1 := by
   let _ := isProbabilityMeasure_gumbelMeasure hs m
@@ -209,7 +215,7 @@ theorem lintegral_gumbelPDF_eq_one (hs : 0 < s) (m : ℝ) :
   rwa [gumbelMeasure_eq_withDensity, withDensity_apply _ MeasurableSet.univ,
     Measure.restrict_univ] at h
 
-/-- The real-valued Gumbel density has integral `1` at positive scale. -/
+/-- The real-valued Gumbel density has integral $`1` at positive scale. -/
 theorem integral_gumbelPDFReal_eq_one (hs : 0 < s) (m : ℝ) :
     ∫ x, gumbelPDFReal m s x = 1 := by
   simp_rw [← toReal_gumbelPDF]
@@ -254,13 +260,13 @@ end Transfer
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
-/-- A random variable with a Gumbel law has density `gumbelPDF`. -/
+/-- A random variable with a Gumbel law has density {name}`gumbelPDF`. -/
 theorem hasPDF_of_hasLaw_gumbelMeasure (hX : HasLaw X (gumbelMeasure m s) P) :
     HasPDF X P volume :=
   HasLaw.hasPDF (by rwa [gumbelMeasure_eq_withDensity] at hX)
     (measurable_gumbelPDF m s).aemeasurable
 
-/-- The canonical density of a random variable with Gumbel law is `gumbelPDF`. -/
+/-- The canonical density of a random variable with Gumbel law is {name}`gumbelPDF`. -/
 theorem pdf_eq_gumbelPDF_of_hasLaw_gumbelMeasure (hX : HasLaw X (gumbelMeasure m s) P) :
     pdf X P volume =ᵐ[volume] gumbelPDF m s :=
   HasLaw.pdf_eq (by rwa [gumbelMeasure_eq_withDensity] at hX)

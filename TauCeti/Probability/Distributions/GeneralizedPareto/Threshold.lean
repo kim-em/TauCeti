@@ -8,20 +8,22 @@ module
 public import TauCeti.Probability.Distributions.GeneralizedPareto.Basic
 public import TauCeti.Probability.HasLaw
 
+set_option doc.verso true
+
 /-!
 # Threshold stability of generalized Pareto laws
 
-If `X` has generalized Pareto scale `s > 0` and shape `ξ`, then the excess `X - v`,
-conditional on `X > v`, has scale `s + ξ * v` and the same shape. The threshold must satisfy
-`v ≥ 0` and `s + ξ * v > 0`; for negative shape this excludes the finite upper endpoint.
+If $`X` has generalized Pareto scale $`s > 0` and shape $`\xi`, then the excess $`X - v`,
+conditional on $`X > v`, has scale $`s + \xi \cdot v` and the same shape. The threshold must satisfy
+$`v \ge 0` and $`s + \xi \cdot v > 0`; for negative shape this excludes the finite upper endpoint.
 
-The measure identity is accompanied by its `HasLaw` form for arbitrary random variables.
-The exponential construction turns a threshold into elapsed exponential time, so its
-memorylessness gives the conditional excess law without a density calculation.
+The measure identity is accompanied by its {name}`ProbabilityTheory.HasLaw` form for arbitrary
+random variables. The exponential construction turns a threshold into elapsed exponential time, so
+its memorylessness gives the conditional excess law without a density calculation.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 4.
 -/
 
@@ -58,8 +60,9 @@ private theorem generalizedParetoMap_sub_threshold (s ξ a e : ℝ) :
   field_simp
   ring
 
-/-- Conditional excesses of a generalized Pareto law have the same shape and scale `s + ξ * v`.
-For negative shape, the admissibility condition keeps the threshold below the upper endpoint. -/
+/-- Conditional excesses of a generalized Pareto law have the same shape and scale
+$`s + \xi \cdot v`. For negative shape, the admissibility condition keeps the threshold below the
+upper endpoint. -/
 theorem map_sub_cond_generalizedParetoMeasure {s ξ v : ℝ} (hs : 0 < s) (hv : 0 ≤ v)
     (hw : 0 < s + ξ * v) :
     (cond (generalizedParetoMeasure s ξ) (Ioi v)).map (fun x => x - v) =
@@ -90,9 +93,9 @@ theorem map_sub_cond_generalizedParetoMeasure {s ξ v : ℝ} (hs : 0 < s) (hv : 
     _ = generalizedParetoMeasure (s + ξ * v) ξ := by
       rw [map_sub_cond_expMeasure one_pos ha, generalizedParetoMeasure_of_pos hw]
 
-/-- If `X` has a generalized Pareto law, its excess above an admissible threshold has the
+/-- If {lean}`X` has a generalized Pareto law, its excess above an admissible threshold has the
 updated generalized Pareto law under the source measure conditioned on exceeding that threshold.
-Only almost-everywhere measurability of `X`, supplied by `HasLaw`, is required. -/
+Only almost-everywhere measurability of {lean}`X`, supplied by {name}`HasLaw`, is required. -/
 theorem hasLaw_sub_cond_generalizedParetoMeasure
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
     {s ξ v : ℝ} (hs : 0 < s) (hv : 0 ≤ v) (hw : 0 < s + ξ * v)

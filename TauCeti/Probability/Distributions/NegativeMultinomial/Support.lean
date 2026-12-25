@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.Multinomial.Basic
 public import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.Dirac
 
+set_option doc.verso true
+
 /-!
 # Topological support of negative-multinomial laws
 
@@ -24,7 +26,7 @@ The formulas include empty category types and success weight one.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley (1997).
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley (1997).
 -/
 
 public section
@@ -58,9 +60,9 @@ theorem support_negativeMultinomialMeasure (r p₀ : ℝ) (p : ι → ℝ≥0) :
   · rw [negativeMultinomialMeasure_eq_zero_of_invalid h]
     exact Measure.support_zero
 
-/-- The Euclidean topological support in intrinsic coordinates: every coordinate is a
-nonnegative integer, and zero-weight coordinates vanish. Shape zero gives `{0}` and invalid
-parameters give empty support. -/
+/-- The Euclidean topological support in intrinsic coordinates: every coordinate is a nonnegative
+integer, and zero-weight coordinates vanish. Shape zero gives
+{lean}`({0} : Set (EuclideanSpace ℝ ι))` and invalid parameters give empty support. -/
 @[simp]
 theorem support_map_multinomialToEuclidean_negativeMultinomialMeasure
     (r p₀ : ℝ) (p : ι → ℝ≥0) :

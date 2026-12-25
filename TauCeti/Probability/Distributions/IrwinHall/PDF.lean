@@ -12,6 +12,8 @@ import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Densities of Irwin–Hall laws
 
@@ -25,7 +27,7 @@ supplies cdf derivatives, normalization, and the random-variable and Radon–Nik
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 26.
 -/
 
@@ -48,7 +50,7 @@ def irwinHallPDFReal (n : ℕ) (x : ℝ) : ℝ :=
 /-- The extended nonnegative Irwin–Hall density. It represents the law only at positive order. -/
 def irwinHallPDF (n : ℕ) (x : ℝ) : ℝ≥0∞ := ENNReal.ofReal (irwinHallPDFReal n x)
 
-/-- The extended density is the `ENNReal.ofReal` lift of the real density. -/
+/-- The extended density is the {name}`ENNReal.ofReal` lift of the real density. -/
 theorem irwinHallPDF_eq_ofReal (n : ℕ) (x : ℝ) :
     irwinHallPDF n x = ENNReal.ofReal (irwinHallPDFReal n x) := (rfl)
 

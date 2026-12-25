@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.Stable.Decomposition
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 import TauCeti.MeasureTheory.Measure.LowerSemicontinuousLintegral
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Concentration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second moments of limiting stable small-jump factors
@@ -29,14 +32,18 @@ cases.
 
 ## Main results
 
-* `tendsto_stableSmallJumpRemainderMeasure_of_conv_eq`: finite-band approximation of the factor.
-* `memLp_two_id_of_conv_stableCompensatedPoissonMeasure_eq`: finite second moment of the factor.
-* `integral_sq_le_of_conv_stableCompensatedPoissonMeasure_eq`: a cutoff-dependent moment bound.
-* `tendsto_smallJumpFactor_dirac`: concentration at zero as the outer cutoff vanishes.
+* {forward (full := TauCeti.Probability.tendsto_stableSmallJumpRemainderMeasure_of_conv_eq)}`tendsto_stableSmallJumpRemainderMeasure_of_conv_eq`:
+  finite-band approximation of the factor.
+* {forward (full := TauCeti.Probability.memLp_two_id_of_conv_stableCompensatedPoissonMeasure_eq)}`memLp_two_id_of_conv_stableCompensatedPoissonMeasure_eq`:
+  finite second moment of the factor.
+* {forward (full := TauCeti.Probability.integral_sq_le_of_conv_stableCompensatedPoissonMeasure_eq)}`integral_sq_le_of_conv_stableCompensatedPoissonMeasure_eq`:
+  a cutoff-dependent moment bound.
+* {forward (full := TauCeti.Probability.tendsto_smallJumpFactor_dirac)}`tendsto_smallJumpFactor_dirac`:
+  concentration at zero as the outer cutoff vanishes.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -51,9 +58,9 @@ namespace TauCeti.Probability
 
 variable {α β r : ℝ}
 
-/-- Removing the inner cutoff from compensated band laws recovers any probability factor in
-the stable large-jump decomposition: as the inner cutoff `ε` tends to zero from above, the band
-laws converge weakly to the factor. Shape two is excluded: there the Lévy measure vanishes, so
+/-- Removing the inner cutoff from compensated band laws recovers any probability factor in the
+stable large-jump decomposition: as the inner cutoff $`\varepsilon` tends to zero from above, the
+band laws converge weakly to the factor. Shape two is excluded: there the Lévy measure vanishes, so
 the band laws are the point mass at zero while the factor is Gaussian. -/
 theorem tendsto_stableSmallJumpRemainderMeasure_of_conv_eq
     (hα : α ≠ 2) (hr : 0 < r) {μ : ProbabilityMeasure ℝ}
@@ -154,8 +161,8 @@ theorem memLp_two_id_of_conv_stableCompensatedPoissonMeasure_eq
   exact (lintegral_sq_le_of_conv_eq hα hr hμ).trans_lt ENNReal.ofReal_lt_top
 
 /-- The second moment of a limiting small-jump factor is controlled by the small-jump Lévy
-second moment `V`. The additional squared term accounts for sine compensation's nonzero mean.
-Shape two is excluded: there `V` is zero while the factor is Gaussian. -/
+second moment $`V`. The additional squared term accounts for sine compensation's nonzero mean.
+Shape two is excluded: there $`V` is zero while the factor is Gaussian. -/
 theorem integral_sq_le_of_conv_stableCompensatedPoissonMeasure_eq
     (hα : α ≠ 2) (hr : 0 < r) {μ : ProbabilityMeasure ℝ}
     (hμ : (μ : Measure ℝ) ∗ stableCompensatedPoissonMeasure α β r = stableMeasure α β 1 0) :

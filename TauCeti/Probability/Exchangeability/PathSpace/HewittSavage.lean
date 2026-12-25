@@ -15,73 +15,88 @@ import TauCeti.MeasureTheory.Constructions.Cylinder.Approximation
 import TauCeti.Algebra.GroupAction.FiniteSupportPerm
 import TauCeti.Probability.Independence.InfinitePi
 import TauCeti.MeasureTheory.Measure.ZeroOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hewitt–Savage zero-one law
 
-For an i.i.d. sequence, the exchangeable (symmetric) σ-algebra on path space is trivial:
-every exchangeable event has probability `0` or `1` (`hewittSavage_trivial_of_iIndep`).
+For an i.i.d. sequence, the exchangeable (symmetric) σ-algebra on path space is trivial: every
+exchangeable event has probability $`0` or $`1`
+({forward (full := TauCeti.Probability.hewittSavage_trivial_of_iIndep)}`hewittSavage_trivial_of_iIndep`).
 
 Kolmogorov's tail zero-one law does not subsume this. Tail triviality needs only independence,
-whereas the symmetric σ-algebra can contain events that are not tail events: for a measurable `B`
-with `B ≠ ∅` and `B ≠ Set.univ`, the event `{p | ∃ n, p n ∈ B}` is invariant under every
-permutation of the coordinates, yet is not a tail event — some path witnesses it only at index
-`0`, and changing that one coordinate moves the path out of the event, whereas tail events are
-invariant under modification of finitely many coordinates. The qualification matters: for
-`B = ∅` or `B = Set.univ`, or a one-point coordinate space, the event collapses to `∅` or
-`Set.univ` and is a tail event after all.
+whereas the symmetric σ-algebra can contain events that are not tail events: for a measurable $`B`
+with $`B \ne \emptyset` and {forward_lean}`B ≠ Set.univ`, the event
+$`\{p \mid \exists n,\ p(n) \in B\}` is invariant under every permutation of the coordinates, yet is
+not a tail event — some path witnesses it only at index $`0`, and changing that one coordinate moves
+the path out of the event, whereas tail events are invariant under modification of finitely many
+coordinates. The qualification matters: for $`B = \emptyset` or {forward_lean}`B = Set.univ`, or a
+one-point coordinate space, the event collapses to $`\emptyset` or {name}`Set.univ` and is a tail
+event after all.
 
-`pathTail_le_exchangeableSigma` records the inclusion of the two σ-algebras formally; its strictness
-is not formalized here.
+{name (full := TauCeti.Probability.pathTail_le_exchangeableSigma)}`pathTail_le_exchangeableSigma`
+records the inclusion of the two σ-algebras formally; its strictness is not formalized here.
 
 Identical distribution enters only as the route to exchangeability of the path law: it is what
-`Exchangeable.of_iIndepFun_identDistrib` consumes, and exchangeability is what the argument below
-actually uses. It is sufficient for that, not necessary for the conclusion — the abstract form
-`measure_eq_zero_or_one_of_exchangeableSigma` assumes an exchangeable law and the disjoint-block
-product formula directly, and mentions identical distribution nowhere. A deterministic
-independent sequence with distinct constant coordinates, for instance, is not identically
-distributed yet has a Dirac path law, under which every event is trivial.
+{name (full := TauCeti.Probability.Exchangeable.of_iIndepFun_identDistrib)}`Exchangeable.of_iIndepFun_identDistrib`
+consumes, and exchangeability is what the argument below actually uses. It is sufficient for that,
+not necessary for the conclusion — the abstract form
+{forward (full := TauCeti.Probability.measure_eq_zero_or_one_of_exchangeableSigma)}`measure_eq_zero_or_one_of_exchangeableSigma`
+assumes an exchangeable law and the disjoint-block product formula directly, and mentions identical
+distribution nowhere. A deterministic independent sequence with distinct constant coordinates, for
+instance, is not identically distributed yet has a Dirac path law, under which every event is
+trivial.
 
 ## Main results
 
-* `hewittSavage_trivial_of_iIndep` — the zero-one law, from `iIndepFun` and `IdentDistrib`.
-* `measure_eq_zero_or_one_of_exchangeableSigma` — the abstract form, over an exchangeable path law
-  in which cylinders over disjoint index blocks are independent.
-* `exchangeableSigma_trivial_of_infinitePi` — the zero-one law for the i.i.d. product law
-  `P^{⊗ℕ}` itself.
+* {forward (full := TauCeti.Probability.hewittSavage_trivial_of_iIndep)}`hewittSavage_trivial_of_iIndep`
+  — the zero-one law, from {name (full := ProbabilityTheory.iIndepFun)}`iIndepFun` and
+  {name (full := ProbabilityTheory.IdentDistrib)}`IdentDistrib`.
+* {forward (full := TauCeti.Probability.measure_eq_zero_or_one_of_exchangeableSigma)}`measure_eq_zero_or_one_of_exchangeableSigma`
+  — the abstract form, over an exchangeable path law in which cylinders over disjoint index blocks
+  are independent.
+* {forward (full := TauCeti.Probability.exchangeableSigma_trivial_of_infinitePi)}`exchangeableSigma_trivial_of_infinitePi`
+  — the zero-one law for the i.i.d. product law $`P^{\otimes\mathbb{N}}` itself.
 
 Everything else in this file is `private` proof infrastructure: the block permutation, the
 reindexed-cylinder change of variables, the cylinder approximation, and the disjoint-block product
 formula. The final approximation squeeze — arbitrarily close factoring approximants force measure
-`0` or `1` — is delegated to the shared zero-one criterion
-`TauCeti.MeasureTheory.measure_eq_zero_or_one_of_forall_exists_symmDiff_lt_inter_eq_mul`.
+$`0` or $`1` — is delegated to the shared zero-one criterion
+{name}`TauCeti.MeasureTheory.measure_eq_zero_or_one_of_forall_exists_symmDiff_lt_inter_eq_mul`.
 
 ## The argument
 
-Approximate an exchangeable event by a cylinder over `[0, N)`, then move that cylinder onto the
-disjoint block `[N, 2N)`. The mover is `Nat.blockSwap N`, the half-swap of `Fin (N + N)` transported
-to `ℕ`: it is finitely supported, hence admissible for `exchangeableSigma`, so it fixes the event
-while preserving the law. Independence then factors the event against its own moved copy, and
-letting the approximation tighten gives `q = q²`.
+Approximate an exchangeable event by a cylinder over $`[0, N)`, then move that cylinder onto the
+disjoint block $`[N, 2N)`. The mover is {forward_lean}`Nat.blockSwap N`, the half-swap of
+{forward_lean}`Fin (N + N)` transported to $`\mathbb{N}`: it is finitely supported, hence admissible
+for {forward_lean (ns := TauCeti.Probability)}`exchangeableSigma`, so it fixes the event while
+preserving the law. Independence then factors the event against its own moved copy, and letting the
+approximation tighten gives $`q = q^2`.
 
 The independence step lives on the source space rather than on path space —
-`iIndepFun.indepFun_finset` applies to the coordinate tuples of `X`, and `Measure.map_apply`
-transfers the resulting identity to `pathLaw μ X`. Stating it directly for a path-space measure
-would first need a lemma transferring `iIndepFun` to the coordinate projections.
+{name (full := ProbabilityTheory.iIndepFun.indepFun_finset)}`iIndepFun.indepFun_finset` applies to
+the coordinate tuples of $`X`, and
+{name (full := MeasureTheory.Measure.map_apply)}`Measure.map_apply` transfers the resulting identity
+to $`\operatorname{pathLaw}(\mu, X)`. Stating it directly for a path-space measure would first need
+a lemma transferring {name (full := ProbabilityTheory.iIndepFun)}`iIndepFun` to the coordinate
+projections.
 
 The zero-one law is also an input to the extreme-point corollary of de Finetti's theorem: the
 extreme exchangeable laws are exactly the i.i.d. laws.
 
 ## References
 
-* Edwin Hewitt and Leonard J. Savage, *Symmetric measures on Cartesian products*, Transactions of
-  the American Mathematical Society **80** (1955), 470–501, <https://doi.org/10.2307/1992999> — the
-  original theorem.
-* Olav Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 1.
+* Edwin Hewitt and Leonard J. Savage, _Symmetric measures on Cartesian products_, Transactions of
+  the American Mathematical Society *80* (1955), 470–501, {url}`https://doi.org/10.2307/1992999` —
+  the original theorem.
+* Olav Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 1.
 
-No material is adapted from `cameronfreer/exchangeability`: that formalization does not carry this
-theorem, and the proof here is assembled from Mathlib's cylinder, approximation, and independence
-API.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability): that formalization
+does not carry this theorem, and the proof here is assembled from Mathlib's cylinder, approximation,
+and independence API.
 -/
 
 public section
@@ -100,8 +115,9 @@ section Cylinder
 
 variable {α : Type*}
 
-/-- Read a block indexed by the moved index set `F.map π` back onto `F`, along `π`. This is the
-change of variables that turns a `π`-reindexed cylinder over `F` into a cylinder over `F.map π`. -/
+/-- Read a block indexed by the moved index set {lean}`F.map π.toEmbedding` back onto {lean}`F`,
+along {lean}`π`. This is the change of variables that turns a {lean}`π`-reindexed cylinder over
+{lean}`F` into a cylinder over {lean}`F.map π.toEmbedding`. -/
 private def pullMoved (π : Equiv.Perm ℕ) (F : Finset ℕ) (α : Type*)
     (g : ∀ _j : F.map (Equiv.toEmbedding π), α) : ∀ _i : F, α :=
   fun i => g ⟨π ↑i, Finset.mem_map_of_mem _ i.property⟩
@@ -112,8 +128,9 @@ private theorem pullMoved_apply (π : Equiv.Perm ℕ) (F : Finset ℕ)
     pullMoved π F α g i = g ⟨π ↑i, Finset.mem_map_of_mem _ i.property⟩ :=
   rfl
 
-/-- Reindexing a cylinder over `F` by `π` is a cylinder over the moved index set `F.map π`: both
-sides say that the coordinates `p (π i)`, for `i ∈ F`, lie in `S`. -/
+/-- Reindexing a cylinder over {lean}`F` by {lean}`π` is a cylinder over the moved index set
+{lean}`F.map π.toEmbedding`: both sides say that the coordinates $`p(\pi(i))`, for $`i \in F`, lie
+in {lean}`S`. -/
 private theorem preimage_permReindex_cylinder (π : Equiv.Perm ℕ) (F : Finset ℕ)
     (S : Set (∀ _i : F, α)) :
     permReindex (α := α) π ⁻¹' cylinder F S
@@ -130,9 +147,9 @@ section Independence
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- Cylinders over **disjoint** index blocks are independent events under the path law of an
-independent family. This is the step that turns the disjointness produced by `Nat.blockSwap` into a
-product formula. -/
+/-- Cylinders over *disjoint* index blocks are independent events under the path law of an
+independent family. This is the step that turns the disjointness produced by {name}`Nat.blockSwap`
+into a product formula. -/
 private theorem measure_pathLaw_inter_cylinder_of_disjoint {μ : Measure Ω}
     {X : ℕ → Ω → α} (hX : ∀ n, AEMeasurable (X n) μ)
     (h_indep : ProbabilityTheory.iIndepFun X μ)
@@ -158,9 +175,9 @@ section ZeroOne
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **A measure-preserving reindexing does not change how well a set approximates an invariant
-event.** If `s` is fixed by the reindexing, then `π⁻¹(t)` differs from `s` by exactly the
-`π`-preimage of `t ∆ s`, whose measure is unchanged. -/
+/-- *A measure-preserving reindexing does not change how well a set approximates an invariant
+event.* If {lean}`s` is fixed by the reindexing, then $`\pi^{-1}(t)` differs from {lean}`s` by
+exactly the {lean}`π`-preimage of {lean}`symmDiff t s`, whose measure is unchanged. -/
 private lemma measure_symmDiff_preimage_permReindex {ρ : Measure (ℕ → α)}
     (hexch : ExchangeableLaw ρ) (π : Equiv.Perm ℕ) {t s : Set (ℕ → α)}
     (ht : NullMeasurableSet t ρ) (hs : NullMeasurableSet s ρ)
@@ -171,9 +188,9 @@ private lemma measure_symmDiff_preimage_permReindex {ρ : Measure (ℕ → α)}
     rw [Set.preimage_symmDiff, hs_inv]
   rw [h, (hexch.measurePreserving_permReindex π).measure_preimage (ht.symmDiff hs)]
 
-/-- **Zero-one law for exchangeable events**, abstract form: an exchangeable path law in which
-cylinders over disjoint index blocks are independent gives every exchangeable event measure `0`
-or `1`. -/
+/-- *Zero-one law for exchangeable events*, abstract form: an exchangeable path law in which
+cylinders over disjoint index blocks are independent gives every exchangeable event measure $`0`
+or $`1`. -/
 theorem measure_eq_zero_or_one_of_exchangeableSigma {ρ : Measure (ℕ → α)} [IsFiniteMeasure ρ]
     (hexch : ExchangeableLaw ρ)
     (hprod : ∀ {F G : Finset ℕ}, Disjoint F G → ∀ {S : Set (∀ _i : F, α)}, MeasurableSet S →
@@ -218,15 +235,16 @@ section HewittSavage
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **The Hewitt–Savage zero-one law.** For an i.i.d. sequence, the exchangeable (symmetric)
-σ-algebra on path space is trivial: every exchangeable event has probability `0` or `1`.
+/-- *The Hewitt–Savage zero-one law.* For an i.i.d. sequence, the exchangeable (symmetric)
+σ-algebra on path space is trivial: every exchangeable event has probability $`0` or $`1`.
 
 Kolmogorov's tail zero-one law does not subsume this: tail triviality needs only independence,
-whereas the symmetric σ-algebra can contain non-tail events — for measurable `B` with `B ≠ ∅` and
-`B ≠ Set.univ`, the event `{p | ∃ n, p n ∈ B}` is permutation-invariant but not a tail event
-(see the module docstring). Identical distribution is used here to obtain exchangeability of the
-path law, which is what the argument consumes; it is not claimed to be necessary for the
-conclusion — `measure_eq_zero_or_one_of_exchangeableSigma` assumes exchangeability directly. -/
+whereas the symmetric σ-algebra can contain non-tail events — for measurable $`B` with
+$`B \ne \emptyset` and {forward_lean}`B ≠ Set.univ`, the event $`\{p \mid \exists n,\ p(n) \in B\}`
+is permutation-invariant but not a tail event (see the module docstring). Identical distribution is
+used here to obtain exchangeability of the path law, which is what the argument consumes; it is not
+claimed to be necessary for the conclusion — {name}`measure_eq_zero_or_one_of_exchangeableSigma`
+assumes exchangeability directly. -/
 theorem hewittSavage_trivial_of_iIndep {μ : Measure Ω} {X : ℕ → Ω → α}
     (h_indep : ProbabilityTheory.iIndepFun X μ)
     (hident : ∀ i, ProbabilityTheory.IdentDistrib (X i) (X 0) μ μ)
@@ -244,12 +262,13 @@ theorem hewittSavage_trivial_of_iIndep {μ : Measure Ω} {X : ℕ → Ω → α}
     (fun {_F _G} hFG {_S} hS {_T} hT =>
       measure_pathLaw_inter_cylinder_of_disjoint hX h_indep hFG hS hT) hs
 
-/-- **The zero-one law for an i.i.d. product law.** Every exchangeable event has probability `0` or
-`1` under `P^{⊗ℕ}`.
+/-- *The zero-one law for an i.i.d. product law.* Every exchangeable event has probability $`0` or
+$`1` under $`P^{\otimes\mathbb{N}}`.
 
-This is `hewittSavage_trivial_of_iIndep` read for the product law itself rather than for a process
-carried by some other measure: under `P^{⊗ℕ}` the coordinates are independent and identically
-distributed, and the path law of the coordinate process is the product law back again. -/
+This is {name}`hewittSavage_trivial_of_iIndep` read for the product law itself rather than for a
+process carried by some other measure: under $`P^{\otimes\mathbb{N}}` the coordinates are
+independent and identically distributed, and the path law of the coordinate process is the product
+law back again. -/
 theorem exchangeableSigma_trivial_of_infinitePi (P : ProbabilityMeasure α) {s : Set (ℕ → α)}
     (hs : MeasurableSet[exchangeableSigma α] s) :
     (Measure.infinitePi fun _ : ℕ => (P : Measure α)) s = 0 ∨

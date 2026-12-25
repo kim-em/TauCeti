@@ -8,12 +8,14 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Continuity
 public import TauCeti.Probability.Distributions.LogitNormal.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of logit-normal laws
 
 Logit-normal laws depend jointly weakly continuously on their Gaussian location and nonnegative
-variance. This includes convergence to the Dirac law at `sigmoid m` as the variance tends to
-zero.
+variance. This includes convergence to the Dirac law at $`\operatorname{sigmoid}(m)` as the variance
+tends to zero.
 
 The result follows by pushing the weakly continuous Gaussian family forward along the fixed
 continuous sigmoid map. It covers the singular boundary without imposing a positive-variance
@@ -40,7 +42,7 @@ theorem continuous_logitNormalMeasure :
   exact (logitNormalMeasure_def p.1 p.2).symm
 
 /-- As the Gaussian variance tends to zero, the logit-normal law converges weakly to the point
-mass at `sigmoid m`. -/
+mass at $`\operatorname{sigmoid}(m)`. -/
 theorem tendsto_logitNormalMeasure_nhds_zero_dirac (m : ℝ) :
     Tendsto (fun v : ℝ≥0 ↦ (logitNormalMeasure m v).toProbabilityMeasure) (nhds 0)
       (nhds (Measure.dirac (Real.sigmoid m)).toProbabilityMeasure) := by

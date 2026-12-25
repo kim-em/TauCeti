@@ -14,38 +14,49 @@ public import Mathlib.Probability.Moments.IntegrableExpMul
 public import TauCeti.Probability.GeneratingFunction
 
 import TauCeti.Probability.Distributions.NegativeBinomial.Transforms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary theory of the geometric distribution
 
-This file develops moments and transforms of Mathlib's geometric measure, using the convention
-that the random variable counts failures before the first success.  It also records its cumulative
-mass and memoryless tail identity.  Mathlib totalizes the zero-success parameter by
-`geometricMeasure 0 = Measure.dirac 0`; the boundary formulas are stated separately.  The
-hypotheses `p ≠ 0` below only exclude that totalized boundary: they still admit the degenerate
-endpoint `p = 1`, where the law is Dirac at zero and the formulas below specialize to the constant
-random variable `0`.
+This file develops moments and transforms of Mathlib's geometric measure, using the convention that
+the random variable counts failures before the first success. It also records its cumulative mass
+and memoryless tail identity. Mathlib totalizes the zero-success parameter by
+{lean}`ProbabilityTheory.geometricMeasure 0 = MeasureTheory.Measure.dirac 0`; the boundary formulas
+are stated separately. The hypotheses $`p \ne 0` below only exclude that totalized boundary: they
+still admit the degenerate endpoint $`p = 1`, where the law is Dirac at zero and the formulas below
+specialize to the constant random variable $`0`.
 
-For `p ≠ 0` the geometric law is the negative-binomial law of shape one
-(`geometricMeasure_eq_negativeBinomialMeasure_one`), so its transforms and moments are
-specializations of the negative-binomial ones.
+For $`p \ne 0` the geometric law is the negative-binomial law of shape one
+({name (full := TauCeti.Probability.geometricMeasure_eq_negativeBinomialMeasure_one)}`geometricMeasure_eq_negativeBinomialMeasure_one`),
+so its transforms and moments are specializations of the negative-binomial ones.
 
 ## Main results
 
-* `integral_id_map_cast_geometricMeasure` and `variance_id_map_cast_geometricMeasure` compute the
-  mean and variance of the real cast of a geometric law.
-* `integrableExpSet_id_map_cast_geometricMeasure` and `mgf_id_map_cast_geometricMeasure` give its
-  exact moment-generating domain and moment-generating function.
-* `integrable_pow_geometricMeasure_iff` and `pgf_geometricMeasure` give the exact
-  probability-generating domain and probability-generating function on the native carrier.
-* `charFun_map_cast_geometricMeasure` computes its characteristic function.
-* `geometricMeasure_real_Iic`, `geometricMeasure_real_Iio` and `geometricMeasure_memoryless` give
-  the cumulative masses up to and strictly below a count, and the division-free memoryless
+* {forward (full := TauCeti.Probability.integral_id_map_cast_geometricMeasure)}`integral_id_map_cast_geometricMeasure`
+  and
+  {forward (full := TauCeti.Probability.variance_id_map_cast_geometricMeasure)}`variance_id_map_cast_geometricMeasure`
+  compute the mean and variance of the real cast of a geometric law.
+* {forward (full := TauCeti.Probability.integrableExpSet_id_map_cast_geometricMeasure)}`integrableExpSet_id_map_cast_geometricMeasure`
+  and
+  {forward (full := TauCeti.Probability.mgf_id_map_cast_geometricMeasure)}`mgf_id_map_cast_geometricMeasure`
+  give its exact moment-generating domain and moment-generating function.
+* {forward (full := TauCeti.Probability.integrable_pow_geometricMeasure_iff)}`integrable_pow_geometricMeasure_iff`
+  and {forward (full := TauCeti.Probability.pgf_geometricMeasure)}`pgf_geometricMeasure` give the
+  exact probability-generating domain and probability-generating function on the native carrier.
+* {forward (full := TauCeti.Probability.charFun_map_cast_geometricMeasure)}`charFun_map_cast_geometricMeasure`
+  computes its characteristic function.
+* {forward (full := TauCeti.Probability.geometricMeasure_real_Iic)}`geometricMeasure_real_Iic`,
+  {forward (full := TauCeti.Probability.geometricMeasure_real_Iio)}`geometricMeasure_real_Iio` and
+  {forward (full := TauCeti.Probability.geometricMeasure_memoryless)}`geometricMeasure_memoryless`
+  give the cumulative masses up to and strictly below a count, and the division-free memoryless
   identity, on the native carrier.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed.,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed.,
   Wiley, 2005, Chapter 5.
 -/
 
@@ -70,7 +81,7 @@ theorem integrable_pow_geometricMeasure_iff (hp : p ≠ 0) (t : ℝ) :
     (unitInterval.coe_pos.mpr (unitInterval.pos_iff_ne_zero.mpr hp)) p.property.2 t
 
 /-- The probability-generating function of a geometric distribution with nonzero parameter, on its
-exact integrability domain.  The boundary case `p = 1`, whose law is a Dirac mass at zero, is
+exact integrability domain.  The boundary case $`p = 1`, whose law is a Dirac mass at zero, is
 included. -/
 theorem pgf_geometricMeasure (hp : p ≠ 0) {t : ℝ}
     (ht : |(1 - (p : ℝ)) * t| < 1) :
@@ -212,7 +223,7 @@ theorem charFun_map_cast_geometricMeasure (hp : p ≠ 0) (t : ℝ) :
       (unitInterval.coe_pos.mpr (unitInterval.pos_iff_ne_zero.mpr hp)) p.property.2,
     Complex.ofReal_one, Complex.cpow_one]
 
-/-- The cumulative mass strictly below `n` of a nonzero-parameter geometric law on its native
+/-- The cumulative mass strictly below {lean}`n` of a nonzero-parameter geometric law on its native
 carrier. -/
 theorem geometricMeasure_real_Iio (hp : p ≠ 0) (n : ℕ) :
     (geometricMeasure p).real {k | k < n} = 1 - (1 - (p : ℝ)) ^ n := by
@@ -239,7 +250,7 @@ theorem geometricMeasure_real_Ici (hp : p ≠ 0) (n : ℕ) :
   ring
 
 /-- For nonzero success probability, the number of trials up to and including the first
-success exceeds `k` exactly when the first `k` trials fail. -/
+success exceeds {lean}`k` exactly when the first {lean}`k` trials fail. -/
 theorem geometricMeasure_map_cast_succ_Ioi (hp : p ≠ 0) (k : ℕ) :
     (geometricMeasure p).map (fun n : ℕ => ((n + 1 : ℕ) : ℕ∞)) (Ioi (k : ℕ∞)) =
       (1 - ENNReal.ofReal p) ^ k := by
@@ -251,8 +262,8 @@ theorem geometricMeasure_map_cast_succ_Ioi (hp : p ≠ 0) (k : ℕ) :
     ENNReal.ofReal_pow (sub_nonneg.mpr p.property.2),
     ENNReal.ofReal_sub 1 p.property.1, ENNReal.ofReal_one]
 
-/-- The geometric law is memoryless for every parameter: the mass of the tail beyond `n + m`
-is the product of the masses of the tails beyond `n` and beyond `m`. -/
+/-- The geometric law is memoryless for every parameter: the mass of the tail beyond $`n + m`
+is the product of the masses of the tails beyond {lean}`n` and beyond {lean}`m`. -/
 theorem geometricMeasure_memoryless (p : unitInterval) (n m : ℕ) :
     (geometricMeasure p).real {k | n + m ≤ k} =
       (geometricMeasure p).real {k | n ≤ k} * (geometricMeasure p).real {k | m ≤ k} := by

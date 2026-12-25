@@ -9,44 +9,52 @@ public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Basic
 public import TauCeti.Probability.Distributions.Gamma.Basic
 import TauCeti.Probability.Distributions.Gamma.PDF
 import TauCeti.Probability.Cdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cumulative distribution function of a gamma law
 
-This file computes `ProbabilityTheory.cdf (gammaMeasure a r)` in closed form: for a positive
-shape `a` and a positive rate `r` it is the regularized lower incomplete gamma function
-`TauCeti.regularizedGamma` read at the rate-scaled point, `P(a, r * x)`.
+This file computes $`\operatorname{cdf}(\operatorname{gammaMeasure}(a, r))` in closed form: for a
+positive shape $`a` and a positive rate $`r` it is the regularized lower incomplete gamma function
+{name}`TauCeti.regularizedGamma` read at the rate-scaled point, $`P(a, r \cdot x)`.
 
-The identity holds for every real `x`, with no sign hypothesis: below the support both sides
-vanish, because `TauCeti.regularizedGamma` is extended by `0` there.
+The identity holds for every real $`x`, with no sign hypothesis: below the support both sides
+vanish, because {name}`TauCeti.regularizedGamma` is extended by $`0` there.
 
 The computation is one change of variables. Mathlib's
-`ProbabilityTheory.cdf_gammaMeasure_eq_integral` presents the cdf as the integral of
-`gammaPDFReal a r` over `Set.Iic x`; the density vanishes below
-the origin, so for `0 < x` that integral is the interval integral over `0..x`. Collecting the rate
-into the variable, the integrand becomes `Γ(a)⁻¹ * r * ((r * t) ^ (a - 1) * exp (-(r * t)))`, so
-`intervalIntegral.integral_comp_mul_left` at `c = r` turns it into
-`Γ(a)⁻¹ * ∫ u in 0..r * x, u ^ (a - 1) * exp (-u)`, which is `P(a, r * x)` by definition.
+{name}`ProbabilityTheory.cdf_gammaMeasure_eq_integral` presents the cdf as the integral of
+$`\operatorname{gammaPDFReal}(a, r)` over $`(-\infty, x]`; the density vanishes below the origin, so
+for $`0 < x` that integral is the interval integral over $`0..x`. Collecting the rate into the
+variable, the integrand becomes
+$`\Gamma(a)^{-1} \cdot r \cdot ((r \cdot t)^{a - 1} \cdot \exp (-(r \cdot t)))`, so
+{name}`intervalIntegral.integral_comp_mul_left` at $`c = r` turns it into
+$`\Gamma(a)^{-1} \cdot \int_0^{r \cdot x} u^{a - 1} \cdot \exp(-u) \, du`, which is
+$`P(a, r \cdot x)` by definition.
 
-At shape `a = 1` the result recovers Mathlib's `ProbabilityTheory.cdf_expMeasure_eq`, since
-`ProbabilityTheory.expMeasure r` is `gammaMeasure 1 r` and
-`TauCeti.regularizedGamma_one` evaluates `P(1, y)` as `1 - exp (-y)`.
+At shape $`a = 1` the result recovers Mathlib's
+{name (scope := "Mathlib.Probability.Distributions.Exponential")}`ProbabilityTheory.cdf_expMeasure_eq`,
+since $`\operatorname{expMeasure}(r)` is $`\operatorname{gammaMeasure}(1, r)` and
+{name}`TauCeti.regularizedGamma_one` evaluates $`P(1, y)` as $`1 - \exp (-y)`.
 
 ## Main results
 
-* `TauCeti.Probability.cdf_gammaMeasure_eq` — the closed-form cdf `P(a, r * x)`;
-* `TauCeti.Probability.measureReal_Iic_gammaMeasure` — the same in measure form;
-* `TauCeti.Probability.measureReal_Ioc_gammaMeasure` — the mass of a bounded interval, as a
+* {forward}`TauCeti.Probability.cdf_gammaMeasure_eq` — the closed-form cdf $`P(a, r \cdot x)`;
+* {forward}`TauCeti.Probability.measureReal_Iic_gammaMeasure` — the same in measure form;
+* {forward}`TauCeti.Probability.measureReal_Ioc_gammaMeasure` — the mass of a bounded interval, as a
   difference of two
-  values of `P(a, ·)`;
-* `TauCeti.Probability.measureReal_Ioi_gammaMeasure` — the upper tail `1 - P(a, r * x)`;
-* `TauCeti.Probability.continuous_cdf_gammaMeasure` — the cdf is continuous, so a gamma law has no
-  atoms;
-* `TauCeti.Probability.measureReal_le_of_hasLaw_gammaMeasure` — the random-variable corollary.
+  values of $`P(a, \cdot)`;
+* {forward}`TauCeti.Probability.measureReal_Ioi_gammaMeasure` — the upper tail
+  $`1 - P(a, r \cdot x)`;
+* {forward}`TauCeti.Probability.continuous_cdf_gammaMeasure` — the cdf is continuous, so a gamma law
+  has no atoms;
+* {forward}`TauCeti.Probability.measureReal_le_of_hasLaw_gammaMeasure` — the random-variable
+  corollary.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, [§8.2](https://dlmf.nist.gov/8.2).
+* _NIST Digital Library of Mathematical Functions_, [§8.2](https://dlmf.nist.gov/8.2).
 -/
 
 public section
@@ -61,7 +69,7 @@ variable {a r x : ℝ}
 
 /-! ### Reduction of the cdf integral to the positive half-line -/
 
-/-- Below the origin the gamma density integrates to `0`. -/
+/-- Below the origin the gamma density integrates to $`0`. -/
 private lemma setIntegral_gammaPDFReal_Iic_of_nonpos (a r : ℝ) (hx : x ≤ 0) :
     ∫ t in Iic x, gammaPDFReal a r t = 0 := by
   have h : ∀ t ∈ Iio x, gammaPDFReal a r t = 0 := by
@@ -70,7 +78,7 @@ private lemma setIntegral_gammaPDFReal_Iic_of_nonpos (a r : ℝ) (hx : x ≤ 0) 
   rw [integral_Iic_eq_integral_Iio, setIntegral_congr_fun measurableSet_Iio h, integral_zero]
 
 /-- Collecting the rate into the integration variable: on the positive half-line the gamma density
-is `Γ(a)⁻¹ * r` times Euler's integrand evaluated at `r * t`. -/
+is $`\Gamma(a)^{-1} \cdot r` times Euler's integrand evaluated at $`r \cdot t`. -/
 private lemma gammaPDFReal_eq_comp_mul (hr : 0 < r) {t : ℝ} (ht : 0 < t) :
     gammaPDFReal a r t =
       (Real.Gamma a)⁻¹ * r * ((r * t) ^ (a - 1) * Real.exp (-(r * t))) := by
@@ -84,12 +92,12 @@ private lemma gammaPDFReal_eq_comp_mul (hr : 0 < r) {t : ℝ} (ht : 0 < t) :
 
 /-! ### The closed form -/
 
-/-- The cumulative distribution function of the gamma law with shape `a` and rate `r` is the
-regularized lower incomplete gamma function evaluated at the rate-scaled point,
-`P(a, r * x)`.
+/-- The cumulative distribution function of the gamma law with shape {lean}`a` and rate {lean}`r` is
+the regularized lower incomplete gamma function evaluated at the rate-scaled point,
+$`P(a, r \cdot x)`.
 
-No sign hypothesis on `x` is needed: below the support both sides are `0`, which is exactly the
-clamping convention built into `TauCeti.regularizedGamma`. -/
+No sign hypothesis on {lean}`x` is needed: below the support both sides are $`0`, which is exactly
+the clamping convention built into {name}`TauCeti.regularizedGamma`. -/
 @[simp]
 theorem cdf_gammaMeasure_eq (ha : 0 < a) (hr : 0 < r) (x : ℝ) :
     cdf (gammaMeasure a r) x = regularizedGamma a (r * x) := by
@@ -130,7 +138,8 @@ theorem measureReal_Iic_gammaMeasure (ha : 0 < a) (hr : 0 < r) (x : ℝ) :
   rw [← cdf_eq_real]
   exact cdf_gammaMeasure_eq ha hr x
 
-/-- The mass a gamma law assigns to a bounded interval is the increment of `P(a, r * ·)`. -/
+/-- The mass a gamma law assigns to a bounded interval is the increment of $`P(a, r \cdot \cdot)`.
+-/
 @[simp]
 theorem measureReal_Ioc_gammaMeasure (ha : 0 < a) (hr : 0 < r) {y : ℝ} (hyx : y ≤ x) :
     (gammaMeasure a r).real (Ioc y x) =
@@ -139,15 +148,15 @@ theorem measureReal_Ioc_gammaMeasure (ha : 0 < a) (hr : 0 < r) {y : ℝ} (hyx : 
   rw [Measure.measureReal_Ioc_eq_cdf_sub _ hyx, cdf_gammaMeasure_eq ha hr,
     cdf_gammaMeasure_eq ha hr]
 
-/-- The upper tail of a gamma law is `1 - P(a, r * x)`. -/
+/-- The upper tail of a gamma law is $`1 - P(a, r \cdot x)`. -/
 @[simp]
 theorem measureReal_Ioi_gammaMeasure (ha : 0 < a) (hr : 0 < r) (x : ℝ) :
     (gammaMeasure a r).real (Ioi x) = 1 - regularizedGamma a (r * x) := by
   have hp : IsProbabilityMeasure (gammaMeasure a r) := isProbabilityMeasure_gammaMeasure ha hr
   rw [Measure.measureReal_Ioi_eq_one_sub_cdf, cdf_gammaMeasure_eq ha hr]
 
-/-- The cumulative distribution function of a gamma law is continuous: `P(a, ·)` is continuous even
-at the origin, where for `a < 1` Euler's integrand blows up. -/
+/-- The cumulative distribution function of a gamma law is continuous: $`P(a, \cdot)` is continuous
+even at the origin, where for $`a < 1` Euler's integrand blows up. -/
 theorem continuous_cdf_gammaMeasure (ha : 0 < a) (hr : 0 < r) :
     Continuous (cdf (gammaMeasure a r)) := by
   have h : ⇑(cdf (gammaMeasure a r)) = fun x => regularizedGamma a (r * x) :=

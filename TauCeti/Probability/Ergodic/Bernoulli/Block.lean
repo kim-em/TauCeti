@@ -13,42 +13,54 @@ import TauCeti.Dynamics.SymbolicDynamics.Shift
 import TauCeti.MeasureTheory.Constructions.FullShift.Shift
 import TauCeti.Probability.Ergodic.Bernoulli.TwoSided
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Block Bernoulli measures on `ℤ → Bool`
+# Block Bernoulli measures on {lean}`ℤ → Bool`
 
-For `s ∈ [0, 1]`, the block measure `β` on `ℤ → Bool` (`TauCeti.blockBernoulli s`) makes the pairs
-`(ε_{2k}, ε_{2k+1})` independent, each equal to `(1, 1)` with probability `s` and to `(0, 0)`
-otherwise: it is the image of the Bernoulli measure on `ℤ → Bool × Bool` with law
-`Ber((1, 1), (0, 0), s)` under `TauCeti.interleavePairs`, which writes the pair at `k` in the
-positions `2k`, `2k + 1`. The phase-randomised block measure is `β_s = (β + σ_*β)/2`
-(`TauCeti.phaseBlockBernoulli s`), for the shift `σ ε = (x ↦ ε (x − 1))`, which is
-`SymbolicDynamics.FullShift.shift (-1)`.
+For $`s \in [0, 1]`, the block measure $`\beta` on {lean}`ℤ → Bool`
+({forward_lean}`TauCeti.blockBernoulli s`) makes the pairs $`(\varepsilon_{2k}, \varepsilon_{2k+1})`
+independent, each equal to $`(1, 1)` with probability $`s` and to $`(0, 0)` otherwise: it is the
+image of the Bernoulli measure on {lean}`ℤ → Bool × Bool` with law
+$`\operatorname{Ber}((1, 1), (0, 0), s)` under {forward}`TauCeti.interleavePairs`, which writes the
+pair at $`k` in the positions $`2k`, $`2k + 1`. The phase-randomised block measure is
+$`\beta_s = (\beta + \sigma_*\beta)/2` ({forward_lean}`TauCeti.phaseBlockBernoulli s`), for the
+shift $`\sigma \varepsilon = (x \mapsto \varepsilon (x - 1))`, which is
+{lean}`SymbolicDynamics.FullShift.shift (-1)`.
 
-* `interleavePairs` turns the shift by `1` of pairs into the shift by `2`
-  (`TauCeti.interleavePairs_shift_one`), so `β` is invariant and ergodic under the shift by `2`
-  (`TauCeti.ergodic_shift_two_blockBernoulli`), as a factor of the two-sided Bernoulli shift.
-* `β_s` is invariant and ergodic under `σ` (`TauCeti.ergodic_shift_neg_one_phaseBlockBernoulli`):
-  a `σ`-invariant event is invariant under the shift by `2`, so it has `β`-mass `0` or `1`, and
-  `σ_*β` gives it the same mass as `β`. The Bernoulli measure `Bern(s)^{⊗ℤ}` is ergodic under `σ`
-  too (`MeasureTheory.Measure.ergodic_shift_neg_one_infinitePi_const`).
-* Under `β`, each block `(ε_{2k}, ε_{2k+1})` has law `Ber((1, 1), (0, 0), s)` and each coordinate
-  has law `Ber(1, 0, s)` (`TauCeti.measurePreserving_block_blockBernoulli`,
-  `TauCeti.measurePreserving_eval_blockBernoulli`).
-* Both `β_s` and `Bern(s)^{⊗ℤ}` have density `s`: the event `{ε x = 1}` has mass `s`
-  (`TauCeti.phaseBlockBernoulli_real_apply_eq_true`,
-  `MeasureTheory.Measure.infinitePi_bernoulli_real_apply_eq_true`). They are distinct for
-  `0 < s < 1` (`TauCeti.phaseBlockBernoulli_ne_infinitePi_bernoulli`): the event
-  `{ε 0 = ε 1 = 1}` has mass `s²` under `Bern(s)^{⊗ℤ}` and `(s + s²)/2` under `β_s`
-  (`TauCeti.infinitePi_bernoulli_real_apply_zero_one`,
-  `TauCeti.phaseBlockBernoulli_real_apply_zero_one`).
+* {forward (full := TauCeti.interleavePairs)}`interleavePairs` turns the shift by $`1` of pairs into
+  the shift by $`2` ({forward}`TauCeti.interleavePairs_shift_one`), so $`\beta` is invariant and
+  ergodic under the shift by $`2` ({forward}`TauCeti.ergodic_shift_two_blockBernoulli`), as a factor
+  of the two-sided Bernoulli shift.
+* $`\beta_s` is invariant and ergodic under $`\sigma`
+  ({forward}`TauCeti.ergodic_shift_neg_one_phaseBlockBernoulli`): a $`\sigma`-invariant event is
+  invariant under the shift by $`2`, so it has $`\beta`-mass $`0` or $`1`, and $`\sigma_*\beta`
+  gives it the same mass as $`\beta`. The Bernoulli measure
+  $`\operatorname{Bern}(s)^{\otimes \mathbb{Z}}` is ergodic under $`\sigma` too
+  ({name}`MeasureTheory.Measure.ergodic_shift_neg_one_infinitePi_const`).
+* Under $`\beta`, each block $`(\varepsilon_{2k}, \varepsilon_{2k+1})` has law
+  $`\operatorname{Ber}((1, 1), (0, 0), s)` and each coordinate has law
+  $`\operatorname{Ber}(1, 0, s)` ({forward}`TauCeti.measurePreserving_block_blockBernoulli`,
+  {forward}`TauCeti.measurePreserving_eval_blockBernoulli`).
+* Both $`\beta_s` and $`\operatorname{Bern}(s)^{\otimes \mathbb{Z}}` have density $`s`: the event
+  $`\{\varepsilon(x) = 1\}` has mass $`s`
+  ({forward}`TauCeti.phaseBlockBernoulli_real_apply_eq_true`,
+  {name}`MeasureTheory.Measure.infinitePi_bernoulli_real_apply_eq_true`). They are distinct for
+  $`0 < s < 1` ({forward}`TauCeti.phaseBlockBernoulli_ne_infinitePi_bernoulli`): the event
+  $`\{\varepsilon(0) = \varepsilon(1) = 1\}` has mass $`s^2` under
+  $`\operatorname{Bern}(s)^{\otimes \mathbb{Z}}` and $`(s + s^2)/2` under $`\beta_s`
+  ({forward}`TauCeti.infinitePi_bernoulli_real_apply_zero_one`,
+  {forward}`TauCeti.phaseBlockBernoulli_real_apply_zero_one`).
 
-So `β_s` and `Bern(s)^{⊗ℤ}` are two distinct ergodic `σ`-invariant measures of the same density `s`.
+So $`\beta_s` and $`\operatorname{Bern}(s)^{\otimes \mathbb{Z}}` are two distinct ergodic
+$`\sigma`-invariant measures of the same density $`s`.
 
 ## References
 
-* S. Sheffield, *Random surfaces*, Astérisque 304 (2005), Theorem 9.5.1, and R. Kenyon,
-  *Lectures on dimers*, IAS/Park City Math. Ser. 16 (2009), Exercise 13: non-uniqueness of the
+* S. Sheffield, _Random surfaces_, Astérisque 304 (2005), Theorem 9.5.1, and R. Kenyon,
+  _Lectures on dimers_, IAS/Park City Math. Ser. 16 (2009), Exercise 13: non-uniqueness of the
   ergodic Gibbs measures of lozenge tilings at the slopes on the edges of the slope triangle, which
   these two measures exhibit.
 -/
@@ -62,8 +74,8 @@ namespace TauCeti
 
 /-! ### The block measure -/
 
-/-- Write a sequence of pairs as a sequence of symbols: the pair at `k` fills the positions `2k`
-and `2k + 1`. -/
+/-- Write a sequence of pairs as a sequence of symbols: the pair at $`k` fills the positions $`2k`
+and $`2k + 1`. -/
 def interleavePairs {A : Type*} (p : ℤ → A × A) (x : ℤ) : A :=
   if Even x then (p (x / 2)).1 else (p (x / 2)).2
 
@@ -91,7 +103,7 @@ theorem measurable_interleavePairs {A : Type*} [MeasurableSpace A] :
     · exact measurable_fst.comp (measurable_pi_apply _)
     · exact measurable_snd.comp (measurable_pi_apply _)
 
-/-- `interleavePairs` turns the shift by `1` of pairs into the shift by `2` of symbols. -/
+/-- {name}`interleavePairs` turns the shift by $`1` of pairs into the shift by $`2` of symbols. -/
 theorem interleavePairs_shift_one {A : Type*} (p : ℤ → A × A) :
     interleavePairs (shift 1 p) = shift 2 (interleavePairs p) := by
   funext x
@@ -100,7 +112,7 @@ theorem interleavePairs_shift_one {A : Type*} (p : ℤ → A × A) :
 
 variable (s : I)
 
-/-- The law of a pair `(1, 1)` with probability `s` and `(0, 0)` otherwise. -/
+/-- The law of a pair $`(1, 1)` with probability {lean}`s` and $`(0, 0)` otherwise. -/
 noncomputable def pairBernoulli : Measure (Bool × Bool) :=
   Ber((true, true), (false, false), s)
 
@@ -111,8 +123,8 @@ instance : IsProbabilityMeasure (pairBernoulli s) := by
   unfold pairBernoulli
   infer_instance
 
-/-- **The block measure** `β`: the pairs `(ε_{2k}, ε_{2k+1})` are independent, equal to `(1, 1)`
-with probability `s` and to `(0, 0)` otherwise. -/
+/-- *The block measure* $`\beta`: the pairs $`(\varepsilon_{2k}, \varepsilon_{2k+1})` are
+independent, equal to $`(1, 1)` with probability {lean}`s` and to $`(0, 0)` otherwise. -/
 noncomputable def blockBernoulli : Measure (ℤ → Bool) :=
   (Measure.infinitePi fun _ : ℤ => pairBernoulli s).map interleavePairs
 
@@ -124,7 +136,8 @@ instance : IsProbabilityMeasure (blockBernoulli s) := by
   unfold blockBernoulli
   infer_instance
 
-/-- Under `β`, the block `(ε_{2k}, ε_{2k+1})` has law `Ber((1, 1), (0, 0), s)`. -/
+/-- Under $`\beta`, the block $`(\varepsilon_{2k}, \varepsilon_{2k+1})` has law
+{lean}`Ber((1, 1), (0, 0), s)`. -/
 theorem measurePreserving_block_blockBernoulli (k : ℤ) :
     MeasurePreserving (fun ε : ℤ → Bool => (ε (2 * k), ε (2 * k + 1))) (blockBernoulli s)
       (pairBernoulli s) := by
@@ -136,7 +149,7 @@ theorem measurePreserving_block_blockBernoulli (k : ℤ) :
   rw [blockBernoulli, Measure.map_map (by fun_prop) measurable_interleavePairs, h,
     Measure.infinitePi_map_eval]
 
-/-- Under `β`, each coordinate has law `Ber(1, 0, s)`. -/
+/-- Under $`\beta`, each coordinate has law {lean}`Ber(1, 0, s)`. -/
 theorem measurePreserving_eval_blockBernoulli (x : ℤ) :
     MeasurePreserving (fun ε : ℤ → Bool => ε x) (blockBernoulli s) Ber(true, false, s) := by
   obtain ⟨k, rfl | rfl⟩ := Int.even_or_odd' x
@@ -147,7 +160,7 @@ theorem measurePreserving_eval_blockBernoulli (x : ℤ) :
       (measurePreserving_block_blockBernoulli s k)
     simpa [pairBernoulli, Function.comp_def] using h
 
-/-- **The block measure is ergodic for the shift by `2`.** -/
+/-- *The block measure is ergodic for the shift by $`2`.* -/
 theorem ergodic_shift_two_blockBernoulli : Ergodic (shift (A := Bool) 2) (blockBernoulli s) :=
   (measurable_interleavePairs.measurePreserving _).ergodic_of_ergodic_semiconj
     (Measure.ergodic_shift_one_infinitePi_const (pairBernoulli s)) (measurable_shift _)
@@ -159,8 +172,8 @@ theorem ergodic_shift_neg_two_blockBernoulli :
 
 /-! ### The phase-randomised block measure -/
 
-/-- **The phase-randomised block measure** `β_s = (β + σ_*β)/2`, for the shift
-`σ ε = (x ↦ ε (x − 1))`. -/
+/-- *The phase-randomised block measure* $`\beta_s = (\beta + \sigma_*\beta)/2`, for the shift
+$`\sigma \varepsilon = (x \mapsto \varepsilon (x - 1))`. -/
 noncomputable def phaseBlockBernoulli : Measure (ℤ → Bool) :=
   (2 : ℝ≥0∞)⁻¹ • (blockBernoulli s + (blockBernoulli s).map (shift (-1)))
 
@@ -181,7 +194,7 @@ theorem phaseBlockBernoulli_real_apply {E : Set (ℤ → Bool)} (hE : Measurable
     map_measureReal_apply (measurable_shift _) hE, ENNReal.toReal_inv, ENNReal.toReal_ofNat,
     inv_mul_eq_div]
 
-/-- `β_s` and `β` agree on `σ`-invariant measurable events. -/
+/-- $`\beta_s` and $`\beta` agree on $`\sigma`-invariant measurable events. -/
 theorem phaseBlockBernoulli_apply_of_preimage_shift_eq {E : Set (ℤ → Bool)}
     (hE : MeasurableSet E) (h : shift (-1) ⁻¹' E = E) :
     phaseBlockBernoulli s E = blockBernoulli s E := by
@@ -191,7 +204,7 @@ theorem phaseBlockBernoulli_apply_of_preimage_shift_eq {E : Set (ℤ → Bool)}
 instance : IsProbabilityMeasure (phaseBlockBernoulli s) :=
   ⟨by rw [phaseBlockBernoulli_apply_of_preimage_shift_eq s .univ preimage_univ, measure_univ]⟩
 
-/-- **`β_s` is invariant under `σ`.** -/
+/-- *$`\beta_s` is invariant under $`\sigma`.* -/
 theorem measurePreserving_shift_neg_one_phaseBlockBernoulli :
     MeasurePreserving (shift (A := Bool) (-1)) (phaseBlockBernoulli s) (phaseBlockBernoulli s) := by
   refine ⟨measurable_shift _, ?_⟩
@@ -205,7 +218,7 @@ theorem measurePreserving_shift_neg_one_phaseBlockBernoulli :
     (ergodic_shift_neg_two_blockBernoulli s).toMeasurePreserving.map_eq, add_comm]
   exact (measurable_shift _).aemeasurable
 
-/-- **`β_s` is ergodic for `σ`.** -/
+/-- *$`\beta_s` is ergodic for $`\sigma`.* -/
 theorem ergodic_shift_neg_one_phaseBlockBernoulli :
     Ergodic (shift (A := Bool) (-1)) (phaseBlockBernoulli s) := by
   have hmp := measurePreserving_shift_neg_one_phaseBlockBernoulli s
@@ -225,7 +238,7 @@ theorem ergodic_shift_neg_one_phaseBlockBernoulli :
 
 /-! ### Densities -/
 
-/-- The block measure has density `s`. -/
+/-- The block measure has density {lean}`s`. -/
 theorem blockBernoulli_real_apply_eq_true (x : ℤ) :
     (blockBernoulli s).real {ε | ε x = true} = s := by
   rw [← preimage_ofPred_eq (p := (· = true)) (f := fun ε : ℤ → Bool => ε x),
@@ -233,7 +246,7 @@ theorem blockBernoulli_real_apply_eq_true (x : ℤ) :
       (MeasurableSet.of_discrete).nullMeasurableSet]
   simp
 
-/-- `β_s` has density `s`. -/
+/-- $`\beta_s` has density {lean}`s`. -/
 theorem phaseBlockBernoulli_real_apply_eq_true (x : ℤ) :
     (phaseBlockBernoulli s).real {ε | ε x = true} = s := by
   have hσ : shift (A := Bool) (-1) ⁻¹' {ε | ε x = true} = {ε | ε (-1 + x) = true} := by
@@ -250,7 +263,8 @@ private theorem measurableSet_setOf_and (i j : ℤ) :
   (measurableSet_eq_fun (measurable_pi_apply i) measurable_const).inter
     (measurableSet_eq_fun (measurable_pi_apply j) measurable_const)
 
-/-- Under `Bern(s)^{⊗ℤ}`, `{ε 0 = ε 1 = 1}` has mass `s²`. -/
+/-- Under $`\operatorname{Bern}(s)^{\otimes \mathbb{Z}}`, $`\{\varepsilon(0) = \varepsilon(1) = 1\}`
+has mass $`s^2`. -/
 theorem infinitePi_bernoulli_real_apply_zero_one :
     (Measure.infinitePi fun _ : ℤ => Ber(true, false, s)).real {ε | ε 0 = true ∧ ε 1 = true} =
       (s : ℝ) ^ 2 := by
@@ -260,8 +274,8 @@ theorem infinitePi_bernoulli_real_apply_zero_one :
   rw [h]
   simp [sq]
 
-/-- Under the block measure `β`, `{ε 0 = ε 1 = 1}` has mass `s`: positions `0` and `1` form one
-block. -/
+/-- Under the block measure $`\beta`, $`\{\varepsilon(0) = \varepsilon(1) = 1\}` has mass {lean}`s`:
+positions $`0` and $`1` form one block. -/
 theorem blockBernoulli_real_apply_zero_one :
     (blockBernoulli s).real {ε | ε 0 = true ∧ ε 1 = true} = s := by
   have hpre : {ε : ℤ → Bool | ε 0 = true ∧ ε 1 = true} =
@@ -272,8 +286,8 @@ theorem blockBernoulli_real_apply_zero_one :
     (MeasurableSet.of_discrete).nullMeasurableSet, pairBernoulli_def,
     bernoulliMeasure_real_apply_of_mem_of_notMem _ MeasurableSet.of_discrete (by simp) (by simp)]
 
-/-- Under `β`, `{ε (-1) = ε 0 = 1}` has mass `s²`: positions `-1` and `0` lie in different
-blocks. -/
+/-- Under $`\beta`, $`\{\varepsilon(-1) = \varepsilon(0) = 1\}` has mass $`s^2`: positions $`-1` and
+$`0` lie in different blocks. -/
 theorem blockBernoulli_real_apply_neg_one_zero :
     (blockBernoulli s).real {ε | ε (-1) = true ∧ ε 0 = true} = (s : ℝ) ^ 2 := by
   have hpre : interleavePairs ⁻¹' {ε : ℤ → Bool | ε (-1) = true ∧ ε 0 = true} =
@@ -291,7 +305,7 @@ theorem blockBernoulli_real_apply_neg_one_zero :
     exact bernoulliMeasure_real_apply_of_mem_of_notMem _ MeasurableSet.of_discrete (by simp)
       (by simp)
 
-/-- Under `β_s`, `{ε 0 = ε 1 = 1}` has mass `(s + s²)/2`. -/
+/-- Under $`\beta_s`, $`\{\varepsilon(0) = \varepsilon(1) = 1\}` has mass $`(s + s^2)/2`. -/
 theorem phaseBlockBernoulli_real_apply_zero_one :
     (phaseBlockBernoulli s).real {ε | ε 0 = true ∧ ε 1 = true} = (s + (s : ℝ) ^ 2) / 2 := by
   have hσ : shift (-1) ⁻¹' {ε : ℤ → Bool | ε 0 = true ∧ ε 1 = true} =
@@ -301,8 +315,8 @@ theorem phaseBlockBernoulli_real_apply_zero_one :
   rw [phaseBlockBernoulli_real_apply s (measurableSet_setOf_and 0 1), hσ,
     blockBernoulli_real_apply_zero_one, blockBernoulli_real_apply_neg_one_zero]
 
-/-- **`β_s` and `Bern(s)^{⊗ℤ}` are distinct for `0 < s < 1`**: they give `{ε 0 = ε 1 = 1}` the
-masses `(s + s²)/2` and `s²`. -/
+/-- *$`\beta_s` and $`\operatorname{Bern}(s)^{\otimes \mathbb{Z}}` are distinct for $`0 < s < 1`*:
+they give $`\{\varepsilon(0) = \varepsilon(1) = 1\}` the masses $`(s + s^2)/2` and $`s^2`. -/
 theorem phaseBlockBernoulli_ne_infinitePi_bernoulli (h0 : (s : ℝ) ≠ 0) (h1 : (s : ℝ) ≠ 1) :
     phaseBlockBernoulli s ≠ Measure.infinitePi fun _ : ℤ => Ber(true, false, s) := fun h => by
   have := phaseBlockBernoulli_real_apply_zero_one s

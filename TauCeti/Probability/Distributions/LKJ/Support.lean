@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Probability.Distributions.LKJ.Basic
 public import Mathlib.MeasureTheory.Measure.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological support of the LKJ law
 
-At positive shape, the LKJ law on `p × p` symmetric matrices has topological support the set of
-correlation matrices: the positive-semidefinite symmetric matrices with unit diagonal. The law is
-concentrated on the positive-definite correlation matrices, and its density is positive there,
-but its support also contains the singular correlation matrices on the boundary.
+At positive shape, the LKJ law on $`p \times p` symmetric matrices has topological support the set
+of correlation matrices: the positive-semidefinite symmetric matrices with unit diagonal. The law is
+concentrated on the positive-definite correlation matrices, and its density is positive there, but
+its support also contains the singular correlation matrices on the boundary.
 
 In strictly lower correlation coordinates, the density is positive exactly on the open region
-`TauCeti.posDefCorrelationRegion p`, and the closure of that region is the region of
-positive-semidefinite correlation matrices (`TauCeti.closure_posDefCorrelationRegion`).
+{forward_lean}`TauCeti.posDefCorrelationRegion p`, and the closure of that region is the region of
+positive-semidefinite correlation matrices ({name}`TauCeti.closure_posDefCorrelationRegion`).
 
 ## References
 

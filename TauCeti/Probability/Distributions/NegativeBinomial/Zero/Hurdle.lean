@@ -8,36 +8,41 @@ module
 public import TauCeti.Probability.Distributions.NegativeBinomial.Zero.Truncated
 public import TauCeti.Probability.Distributions.Zero.Hurdle
 
+set_option doc.verso true
+
 /-!
 # The negative-binomial hurdle distribution
 
-The negative-binomial hurdle law with shape `r`, success probability `p` and zero weight
-`w ∈ [0, 1]` is `((negativeBinomialMeasure r p)[|{0}ᶜ]).atomMixture 0 w`: a count is zero with
-probability `w`, and otherwise it is drawn from the zero-truncated negative-binomial law. This
-file specializes the generic hurdle formulas of `TauCeti.Probability.Distributions.Zero.Hurdle`
-using the negative-binomial mass `p ^ r` at zero:
+The negative-binomial hurdle law with shape $`r`, success probability $`p` and zero weight
+$`w \in [0, 1]` is
+$`\operatorname{atomMixture}(\operatorname{negativeBinomialMeasure}(r, p)[\,\cdot \mid \{0\}^c], 0, w)`:
+a count is zero with probability $`w`, and otherwise it is drawn from the zero-truncated
+negative-binomial law. This file specializes the generic hurdle formulas of
+{module}`TauCeti.Probability.Distributions.Zero.Hurdle` using the negative-binomial mass $`p^r` at
+zero:
 
-* the masses `w` at zero, by the generic
-  `MeasureTheory.Measure.cond_compl_zero_atomMixture_zero_real_singleton_zero`, and
-  `(1 - w) negativeBinomialWeightReal r p k / (1 - p ^ r)` for `k ≠ 0`;
-* the mean `(1 - w) r (1 - p) / p / (1 - p ^ r)` and the variance;
-* the exponential-integrability domain: all of `ℝ` at `w = 1`, and otherwise the negative-binomial
-  domain `{t | (1 - p) exp t < 1}`;
-* the cdf `w + (1 - w) (I_p(r, ⌊x⌋₊ + 1) - p ^ r) / (1 - p ^ r)` through the regularized incomplete
-  Beta function, and the quantile as the least index whose hurdle cumulative mass
-  `w + (1 - w) (I_p(r, j + 1) - p ^ r) / (1 - p ^ r)` reaches the level, or equivalently as zero
-  up to the level `w` and the negative-binomial quantile at the level
-  `p ^ r + (u - w) / (1 - w) (1 - p ^ r)` above it.
+* the masses $`w` at zero, by the generic
+  {name}`MeasureTheory.Measure.cond_compl_zero_atomMixture_zero_real_singleton_zero`, and
+  $`(1 - w) \operatorname{negativeBinomialWeightReal}(r, p, k) / (1 - p^r)` for $`k \ne 0`;
+* the mean $`(1 - w) r (1 - p) / p / (1 - p^r)` and the variance;
+* the exponential-integrability domain: all of $`\mathbb{R}` at $`w = 1`, and otherwise the
+  negative-binomial domain
+  {forward_lean (ns := TauCeti.Probability)}`{t : ℝ | (1 - p) * Real.exp t < 1}`;
+* the cdf $`w + (1 - w) (I_p(r, \lfloor x\rfloor_+ + 1) - p^r) / (1 - p^r)` through the regularized
+  incomplete Beta function, and the quantile as the least index whose hurdle cumulative mass
+  $`w + (1 - w) (I_p(r, j + 1) - p^r) / (1 - p^r)` reaches the level, or equivalently as zero up to
+  the level $`w` and the negative-binomial quantile at the level
+  $`p^r + (u - w) / (1 - w) (1 - p^r)` above it.
 
-At the Dirac boundaries `r = 0` and `p = 1` the truncated law vanishes, so the hurdle law is a
-probability law only at `w = 1`, where it is the point mass at zero. The variance formula covers
-these boundaries, while the cdf and quantile formulas assume `0 < r` and `p < 1`.
+At the Dirac boundaries $`r = 0` and $`p = 1` the truncated law vanishes, so the hurdle law is a
+probability law only at $`w = 1`, where it is the point mass at zero. The variance formula covers
+these boundaries, while the cdf and quantile formulas assume $`0 < r` and $`p < 1`.
 
 ## References
 
-* J. Mullahy, *Specification and testing of some modified count data models*, Journal of
+* J. Mullahy, _Specification and testing of some modified count data models_, Journal of
   Econometrics 33 (1986), 341–365.
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, section 8.2.3.
 -/
 
@@ -53,7 +58,7 @@ namespace TauCeti.Probability
 variable {r p : ℝ} (w : unitInterval)
 
 /-- Away from zero, the negative-binomial hurdle law has the negative-binomial masses rescaled by
-`(1 - w) / (1 - p ^ r)`. -/
+$`(1 - w) / (1 - p^r)`. -/
 theorem negativeBinomialMeasure_cond_compl_zero_atomMixture_zero_real_singleton (hr : 0 ≤ r)
     (hp : 0 < p) (hp1 : p ≤ 1) {k : ℕ} (hk : k ≠ 0) :
     (((negativeBinomialMeasure r p)[|{0}ᶜ]).atomMixture 0 w).real {k} =
@@ -62,8 +67,8 @@ theorem negativeBinomialMeasure_cond_compl_zero_atomMixture_zero_real_singleton 
     negativeBinomialMeasure_cond_compl_zero_real_singleton hr hp hp1 hk]
 
 /-- The exact exponential-integrability domain of the negative-binomial hurdle law of positive
-shape: all of `ℝ` for the point mass at `w = 1`, and otherwise the negative-binomial domain
-`{t | (1 - p) exp t < 1}`. -/
+shape: all of $`\mathbb{R}` for the point mass at $`w = 1`, and otherwise the negative-binomial
+domain {forward_lean (ns := TauCeti.Probability)}`{t : ℝ | (1 - p) * Real.exp t < 1}`. -/
 theorem integrableExpSet_id_map_cast_negativeBinomialMeasure_cond_compl_zero_atomMixture_zero
     (hr : 0 < r) (hp : 0 < p) (hp1 : p ≤ 1) :
     integrableExpSet id
@@ -73,7 +78,7 @@ theorem integrableExpSet_id_map_cast_negativeBinomialMeasure_cond_compl_zero_ato
   rw [Measure.integrableExpSet_id_map_natCast_cond_compl_zero_atomMixture_zero,
     integrableExpSet_id_map_cast_negativeBinomialMeasure hr hp]
 
-/-- The mean of the negative-binomial hurdle law is `(1 - w) r (1 - p) / p / (1 - p ^ r)`. -/
+/-- The mean of the negative-binomial hurdle law is $`(1 - w) r (1 - p) / p / (1 - p^r)`. -/
 theorem integral_id_map_cast_negativeBinomialMeasure_cond_compl_zero_atomMixture_zero
     (hr : 0 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) :
     ∫ x, x ∂(((negativeBinomialMeasure r p)[|{0}ᶜ]).atomMixture 0 w).map (Nat.cast : ℕ → ℝ) =
@@ -84,7 +89,7 @@ theorem integral_id_map_cast_negativeBinomialMeasure_cond_compl_zero_atomMixture
     negativeBinomialMeasure_real_singleton_zero hr hp hp1]
 
 /-- The variance of the negative-binomial hurdle law: the rescaled second moment
-`(1 - w) r (1 - p) (1 + r (1 - p)) / p ^ 2 / (1 - p ^ r)` minus the square of the mean. -/
+$`(1 - w) r (1 - p) (1 + r (1 - p)) / p^2 / (1 - p^r)` minus the square of the mean. -/
 theorem variance_id_map_cast_negativeBinomialMeasure_cond_compl_zero_atomMixture_zero
     (hr : 0 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) :
     variance id
@@ -99,7 +104,8 @@ theorem variance_id_map_cast_negativeBinomialMeasure_cond_compl_zero_atomMixture
     negativeBinomialMeasure_real_singleton_zero hr hp hp1]
 
 /-- At a nonnegative point, the cdf of the negative-binomial hurdle law of positive shape and
-success probability below one is `w + (1 - w) (I_p(r, ⌊x⌋₊ + 1) - p ^ r) / (1 - p ^ r)`. -/
+success probability below one is $`w + (1 - w) (I_p(r, \lfloor x\rfloor_+ + 1) - p^r) / (1 - p^r)`.
+-/
 theorem cdf_map_cast_negativeBinomialMeasure_cond_compl_zero_atomMixture_zero (hr : 0 < r)
     (hp : 0 < p) (hp1 : p < 1) {x : ℝ} (hx : 0 ≤ x) :
     cdf ((((negativeBinomialMeasure r p)[|{0}ᶜ]).atomMixture 0 w).map (Nat.cast : ℕ → ℝ)) x =
@@ -112,8 +118,8 @@ theorem cdf_map_cast_negativeBinomialMeasure_cond_compl_zero_atomMixture_zero (h
     negativeBinomialMeasure_real_singleton_zero hr.le hp hp1.le]
 
 /-- A natural number is the quantile of the negative-binomial hurdle law of positive shape and
-success probability below one at an interior level `u` exactly when it is the least index whose
-hurdle cumulative mass `w + (1 - w) (I_p(r, j + 1) - p ^ r) / (1 - p ^ r)` reaches `u`. -/
+success probability below one at an interior level {lean}`u` exactly when it is the least index
+whose hurdle cumulative mass $`w + (1 - w) (I_p(r, j + 1) - p^r) / (1 - p^r)` reaches {lean}`u`. -/
 theorem quantile_map_cast_negativeBinomialMeasure_cond_compl_zero_atomMixture_zero_eq_iff
     (hr : 0 < r) (hp : 0 < p) (hp1 : p < 1) {u : ℝ} (hu : u ∈ Ioo 0 1) (k : ℕ) :
     ((((negativeBinomialMeasure r p)[|{0}ᶜ]).atomMixture 0 w).map (Nat.cast : ℕ → ℝ)).quantile
@@ -126,9 +132,9 @@ theorem quantile_map_cast_negativeBinomialMeasure_cond_compl_zero_atomMixture_ze
     negativeBinomialMeasure_real_Iic hr hp hp1.le,
     negativeBinomialMeasure_real_singleton_zero hr.le hp hp1.le]
 
-/-- The quantile of the negative-binomial hurdle law of positive shape and success probability
-below one at an interior level `u` is zero up to `w`, and above `w` it is the negative-binomial
-quantile at the rescaled level `p ^ r + (u - w) / (1 - w) * (1 - p ^ r)`. -/
+/-- The quantile of the negative-binomial hurdle law of positive shape and success probability below
+one at an interior level {lean}`u` is zero up to {lean}`w`, and above {lean}`w` it is the
+negative-binomial quantile at the rescaled level $`p^r + (u - w) / (1 - w) \cdot (1 - p^r)`. -/
 theorem quantile_map_cast_negativeBinomialMeasure_cond_compl_zero_atomMixture_zero (hr : 0 < r)
     (hp : 0 < p) (hp1 : p < 1) {u : ℝ} (hu : u ∈ Ioo 0 1) :
     ((((negativeBinomialMeasure r p)[|{0}ᶜ]).atomMixture 0 w).map (Nat.cast : ℕ → ℝ)).quantile

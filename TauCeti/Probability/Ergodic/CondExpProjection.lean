@@ -10,51 +10,66 @@ public import TauCeti.Probability.Ergodic.MeanErgodic
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import TauCeti.Probability.Ergodic.BirkhoffLp
 import Mathlib.Dynamics.BirkhoffSum.QuasiMeasurePreserving
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean ergodic projection is conditional expectation given the invariants
 
 Mathlib's von Neumann mean ergodic theorem gives convergence to an orthogonal projection, and the
 probabilistic form of the theorem still needs that projection identified with a conditional
-expectation. This file carries out the identification for the `L²` composition (Koopman) operator
-of a measure-preserving map `T`: the mean ergodic projection `metProjection T hT` of
-`TauCeti.Probability.Ergodic.MeanErgodic` is Mathlib's `condExpL2` for the invariant σ-algebra
-`MeasurableSpace.invariants T`. Passing from `condExpL2` to the conditional expectation
-`μ[· | MeasurableSpace.invariants T]` of representatives costs exactly what Mathlib's
-`MemLp.condExpL2_ae_eq_condExp'` costs — σ-finiteness of the trimmed measure
-`μ.trim (MeasurableSpace.invariants_le T)` and integrability of the observable — so the pointwise
-statements below assume those while the `condExpL2` ones do not. Both hold automatically on a
-finite measure space.
+expectation. This file carries out the identification for the $`L^2` composition (Koopman) operator
+of a measure-preserving map $`T`: the mean ergodic projection
+{name (full := TauCeti.Probability.metProjection)}`metProjection` applied to T and hT of
+{module}`TauCeti.Probability.Ergodic.MeanErgodic` is Mathlib's
+{name (full := MeasureTheory.condExpL2)}`condExpL2` for the invariant σ-algebra
+{name}`MeasurableSpace.invariants` of T. Passing from
+{name (full := MeasureTheory.condExpL2)}`condExpL2` to the conditional expectation
+$`\mu[\cdot \mid \operatorname{invariants}(T)]` of representatives costs exactly what Mathlib's
+{name (full := MeasureTheory.MemLp.condExpL2_ae_eq_condExp')}`MemLp.condExpL2_ae_eq_condExp'` costs
+— σ-finiteness of the trimmed measure {name}`MeasureTheory.Measure.trim` of μ along
+{name}`MeasurableSpace.invariants_le` for T and integrability of the observable — so the pointwise
+statements below assume those while the {name (full := MeasureTheory.condExpL2)}`condExpL2` ones do
+not. Both hold automatically on a finite measure space.
 
-The identification is not a simp step: it rests on `fixedSpace_eq_lpMeas_invariants`, which
-replaces an almost invariant observable by an invariantly measurable representative, together with
-the fact that both operators are orthogonal projections onto the resulting common subspace of
-`L²`.
+The identification is not a simp step: it rests on
+{name (full := TauCeti.Probability.fixedSpace_eq_lpMeas_invariants)}`fixedSpace_eq_lpMeas_invariants`,
+which replaces an almost invariant observable by an invariantly measurable representative, together
+with the fact that both operators are orthogonal projections onto the resulting common subspace of
+$`L^2`.
 
-Feeding the identification into `birkhoffAverage_tendsto_metProjection` turns the Hilbert-space
-statement into the probabilists' mean ergodic theorem: the time averages
-`birkhoffAverage ℝ T f n` of an integrable square-integrable observable converge in `L²` to
-`μ[f | MeasurableSpace.invariants T]`. The translation between the operator Birkhoff averages of
-the composition operator and the pointwise Birkhoff averages of a representative is
-`MeasureTheory.Lp.coeFn_birkhoffAverage_compMeasurePreserving` of
-`TauCeti.Probability.Ergodic.BirkhoffLp`.
+Feeding the identification into
+{name (full := TauCeti.Probability.birkhoffAverage_tendsto_metProjection)}`birkhoffAverage_tendsto_metProjection`
+turns the Hilbert-space statement into the probabilists' mean ergodic theorem: the time averages
+$`\operatorname{birkhoffAverage}(\mathbb{R}, T, f, n)` of an integrable square-integrable observable
+converge in $`L^2` to $`\mu[f \mid \operatorname{invariants}(T)]`. The translation between the
+operator Birkhoff averages of the composition operator and the pointwise Birkhoff averages of a
+representative is {name}`MeasureTheory.Lp.coeFn_birkhoffAverage_compMeasurePreserving` of
+{module}`TauCeti.Probability.Ergodic.BirkhoffLp`.
 
 ## Main results
 
-* `metProjection_eq_condExpL2` — the mean ergodic projection is `condExpL2` for the invariant
-  σ-algebra, for an arbitrary measure;
-* `metProjection_ae_eq_condExp` — its representatives are the conditional expectation given the
-  invariant σ-algebra;
-* `condExpL2_invariants_eq_self_iff` — `condExpL2` for the invariant σ-algebra fixes exactly the
-  almost everywhere invariant observables, again for an arbitrary measure;
-* `birkhoffAverage_tendsto_condExpL2` — the Birkhoff averages of the composition operator converge
-  to `condExpL2`, and `tendsto_eLpNorm_birkhoffAverage_sub_condExp` — the pointwise Birkhoff
-  averages converge in `L²` to the conditional expectation.
+* {forward (full := TauCeti.Probability.metProjection_eq_condExpL2)}`metProjection_eq_condExpL2` —
+  the mean ergodic projection is {name (full := MeasureTheory.condExpL2)}`condExpL2` for the
+  invariant σ-algebra, for an arbitrary measure;
+* {forward (full := TauCeti.Probability.metProjection_ae_eq_condExp)}`metProjection_ae_eq_condExp` —
+  its representatives are the conditional expectation given the invariant σ-algebra;
+* {forward (full := TauCeti.Probability.condExpL2_invariants_eq_self_iff)}`condExpL2_invariants_eq_self_iff`
+  — {name (full := MeasureTheory.condExpL2)}`condExpL2` for the invariant σ-algebra fixes exactly
+  the almost everywhere invariant observables, again for an arbitrary measure;
+* {forward (full := TauCeti.Probability.birkhoffAverage_tendsto_condExpL2)}`birkhoffAverage_tendsto_condExpL2`
+  — the Birkhoff averages of the composition operator converge to
+  {name (full := MeasureTheory.condExpL2)}`condExpL2`, and
+  {forward (full := TauCeti.Probability.tendsto_eLpNorm_birkhoffAverage_sub_condExp)}`tendsto_eLpNorm_birkhoffAverage_sub_condExp`
+  — the pointwise Birkhoff averages converge in $`L^2` to the conditional expectation.
 
-The same identification is `proj_eq_condexp` in the `Ergodic` subtree of
-`cameronfreer/exchangeability`. Nothing here is a port: the statements are for an arbitrary
-measure-preserving map rather than the path-space shift, and the proofs consume Mathlib's
-`condExpL2` and von Neumann mean ergodic theorem.
+The same identification is the source's projection-equals-conditional-expectation lemma in the
+{name}`Ergodic` subtree of
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability). Nothing here is a
+port: the statements are for an arbitrary measure-preserving map rather than the path-space shift,
+and the proofs consume Mathlib's {name (full := MeasureTheory.condExpL2)}`condExpL2` and von Neumann
+mean ergodic theorem.
 -/
 
 public section
@@ -72,12 +87,12 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
 /-! ## The projection as a conditional expectation -/
 
-/-- The mean ergodic projection on real `L²` is Mathlib's `L²` conditional expectation for the
+/-- The mean ergodic projection on real $`L^2` is Mathlib's $`L^2` conditional expectation for the
 invariant σ-algebra of the transformation.
 
-Both sides are the orthogonal projection onto the same closed subspace of `L²`: the observables
-fixed by composition with `T` are exactly those almost everywhere strongly measurable for
-`MeasurableSpace.invariants T`, by `fixedSpace_eq_lpMeas_invariants`. -/
+Both sides are the orthogonal projection onto the same closed subspace of $`L^2`: the observables
+fixed by composition with {lean}`T` are exactly those almost everywhere strongly measurable for
+{lean}`MeasurableSpace.invariants T`, by {name}`fixedSpace_eq_lpMeas_invariants`. -/
 theorem metProjection_eq_condExpL2 (T : Ω → Ω) (hT : MeasurePreserving T μ μ) (g : Lp ℝ 2 μ) :
     metProjection (𝕜 := ℝ) T hT g =
       (condExpL2 ℝ ℝ (MeasurableSpace.invariants_le T) g : Lp ℝ 2 μ) := by
@@ -108,7 +123,7 @@ theorem metProjection_ae_eq_condExp (T : Ω → Ω) (hT : MeasurePreserving T μ
   exact h
 
 /-- Conditional expectation for the invariant σ-algebra fixes exactly the almost everywhere
-invariant `L²` observables. -/
+invariant $`L^2` observables. -/
 @[simp]
 theorem condExpL2_invariants_eq_self_iff (T : Ω → Ω) (hT : MeasurePreserving T μ μ) (g : Lp ℝ 2 μ) :
     (condExpL2 ℝ ℝ (MeasurableSpace.invariants_le T) g : Lp ℝ 2 μ) = g ↔
@@ -118,7 +133,7 @@ theorem condExpL2_invariants_eq_self_iff (T : Ω → Ω) (hT : MeasurePreserving
 
 /-! ## The mean ergodic theorem for conditional expectations -/
 
-/-- The Birkhoff averages of the `L²` composition operator converge to the `L²` conditional
+/-- The Birkhoff averages of the $`L^2` composition operator converge to the $`L^2` conditional
 expectation for the invariant σ-algebra. -/
 theorem birkhoffAverage_tendsto_condExpL2 (T : Ω → Ω) (hT : MeasurePreserving T μ μ)
     (g : Lp ℝ 2 μ) :
@@ -128,8 +143,8 @@ theorem birkhoffAverage_tendsto_condExpL2 (T : Ω → Ω) (hT : MeasurePreservin
   simpa only [metProjection_eq_condExpL2 T hT g] using
     birkhoffAverage_tendsto_metProjection (𝕜 := ℝ) T hT g
 
-/-- **The mean ergodic theorem for conditional expectations.** The Birkhoff time averages of an
-integrable square-integrable observable converge in `L²` to its conditional expectation given the
+/-- *The mean ergodic theorem for conditional expectations.* The Birkhoff time averages of an
+integrable square-integrable observable converge in $`L^2` to its conditional expectation given the
 invariant σ-algebra of the transformation. -/
 theorem tendsto_eLpNorm_birkhoffAverage_sub_condExp (T : Ω → Ω) (hT : MeasurePreserving T μ μ)
     [SigmaFinite (μ.trim (MeasurableSpace.invariants_le T))] {f : Ω → ℝ} (hf : MemLp f 2 μ)

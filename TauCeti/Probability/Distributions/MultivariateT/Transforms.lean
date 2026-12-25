@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.MultivariateT.Marginal
 public import TauCeti.Probability.Distributions.StudentT.Moments
 
+set_option doc.verso true
+
 /-!
 # Exponential integrability of multivariate t laws
 
@@ -16,13 +18,16 @@ rate if its directional scale is zero, and only at rate zero otherwise. In parti
 scale matrices can have both constant projections and projections with polynomial tails. The
 location and the positive number of degrees of freedom do not affect this distinction.
 
-The results use `map_inner_multivariateTMeasure`, the exact scalar Student t domain
-`integrableExpSet_id_studentTMeasure`, and affine transport of exponential integrability.
-They apply to the measure itself and to random vectors with that law.
+The results use
+{name (full := TauCeti.Probability.map_inner_multivariateTMeasure)}`map_inner_multivariateTMeasure`,
+the exact scalar Student t domain
+{name (full := TauCeti.Probability.integrableExpSet_id_studentTMeasure)}`integrableExpSet_id_studentTMeasure`,
+and affine transport of exponential integrability. They apply to the measure itself and to random
+vectors with that law.
 
 ## References
 
-* S. Kotz and S. Nadarajah, *Multivariate t Distributions and Their Applications*, Cambridge
+* S. Kotz and S. Nadarajah, _Multivariate t Distributions and Their Applications_, Cambridge
   University Press, 2004, chapter 1.
 -/
 

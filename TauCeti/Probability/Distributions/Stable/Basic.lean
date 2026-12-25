@@ -9,24 +9,28 @@ public import TauCeti.Probability.Distributions.Stable.Approximation.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
 import TauCeti.MeasureTheory.Measure.LevyConvergence
 import TauCeti.Probability.Distributions.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar stable probability measures
 
-`stableMeasure α β s m` is the scalar stable law in Nolan's `S₀` convention, with shape `α`,
-skewness `β`, nonnegative scale `s`, and location `m`. Valid shapes satisfy `0 < α ≤ 2` and
-`|β| ≤ 1`. Invalid shapes give the zero measure, including at scale zero; valid shapes at
-scale zero give the Dirac mass at the location.
+{forward_lean (ns := TauCeti.Probability)}`stableMeasure α β s m` is the scalar stable law in
+Nolan's $`S_0` convention, with shape $`\alpha`, skewness $`\beta`, nonnegative scale $`s`, and
+location $`m`. Valid shapes satisfy $`0 < \alpha \le 2` and $`|\beta| \le 1`. Invalid shapes give
+the zero measure, including at scale zero; valid shapes at scale zero give the Dirac mass at the
+location.
 
 For shapes below two, existence follows from the compensated compound-Poisson approximations
-and `TauCeti.exists_probabilityMeasure_of_tendsto_charFun`. At shape two the law is Gaussian
-with variance `2 * s ^ 2`. The characteristic function characterizes the resulting measures
+and {name}`TauCeti.exists_probabilityMeasure_of_tendsto_charFun`. At shape two the law is Gaussian
+with variance $`2 \cdot s^2`. The characteristic function characterizes the resulting measures
 without reference to the choice of weak limit. The dyadic approximations converge weakly to
 the standardized law.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -61,11 +65,11 @@ private theorem charFun_standardStableLaw (α β : ℝ) (hα0 : 0 < α) (hα2 : 
       Complex.exp (stableCharacteristicExponent α β t) :=
   congrFun (exists_standardStableLaw ⟨hα0, hα2⟩ hβ).choose_spec t
 
-/-- The scalar stable law in Nolan's `S₀` parameterization.
+/-- The scalar stable law in Nolan's $`S_0` parameterization.
 
-It is zero unless `0 < α ≤ 2` and `|β| ≤ 1`. On that domain it is the affine image of the
-standardized stable law for `α < 2`, and Gaussian with variance `2 * s ^ 2` for `α = 2`.
-In particular, zero scale gives a Dirac law only for valid shapes. -/
+It is zero unless $`0 < \alpha \le 2` and $`|\beta| \le 1`. On that domain it is the affine image of
+the standardized stable law for $`\alpha < 2`, and Gaussian with variance $`2 \cdot s^2` for
+$`\alpha = 2`. In particular, zero scale gives a Dirac law only for valid shapes. -/
 def stableMeasure (α β : ℝ) (s : ℝ≥0) (m : ℝ) : Measure ℝ :=
   if h : α ∈ Ioc 0 2 ∧ |β| ≤ 1 then
     if htwo : α = 2 then gaussianReal m (2 * s ^ 2)
@@ -111,7 +115,7 @@ instance (α β : ℝ) (s : ℝ≥0) (m : ℝ) : IsFiniteMeasure (stableMeasure 
   · rw [stableMeasure_of_not_valid h]
     infer_instance
 
-/-- The stable law has the prescribed `S₀` characteristic function throughout the valid
+/-- The stable law has the prescribed $`S_0` characteristic function throughout the valid
 parameter range, including shape one, shape two, and scale zero. -/
 theorem charFun_stableMeasure {α β : ℝ} (hα : α ∈ Ioc 0 2) (hβ : |β| ≤ 1)
     (s : ℝ≥0) (m t : ℝ) :
@@ -128,7 +132,7 @@ theorem charFun_stableMeasure {α β : ℝ} (hα : α ∈ Ioc 0 2) (hβ : |β| �
       Complex.ofReal_mul]
 
 /-- The characteristic function of a centered symmetric stable law is the real function
-`t ↦ exp (-|s t| ^ α)`. -/
+{lean}`fun t : ℝ => Real.exp (-|(s : ℝ) * t| ^ α)`. -/
 theorem charFun_stableMeasure_zero_skew_zero_location {α : ℝ} (hα : α ∈ Ioc 0 2)
     (s : ℝ≥0) (t : ℝ) :
     charFun (stableMeasure α 0 s 0) t = Real.exp (-|s * t| ^ α) := by

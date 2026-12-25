@@ -7,62 +7,71 @@ module
 
 public import TauCeti.Combinatorics.Enumerative.ExcursionProcess
 public import TauCeti.Probability.Exchangeability.MarkovExchangeable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reordering the excursions of a Markov exchangeable path
 
-A finite path that starts at a state `a₀` and returns to it splits at its visits to `a₀` into
-excursions, and `TauCeti.loopPathAt a₀ bs` spells out the path traversing the excursions
-`bs : List (List α)` in the listed order. This file proves that a **Markov exchangeable** process
-gives the same mass to every ordering of one list of excursions:
+A finite path that starts at a state $`a_0` and returns to it splits at its visits to $`a_0` into
+excursions, and {lean}`fun a₀ bs => TauCeti.loopPathAt a₀ bs` spells out the path traversing the
+excursions {forward_lean (ns := TauCeti)}`fun (bs : List (List α)) => bs` in the listed order. This
+file proves that a *Markov exchangeable* process gives the same mass to every ordering of one list
+of excursions:
 
-```text
+```
 bs ~ bs'  →  prefixLaw μ X (n + 1) {loopPathAt a₀ bs} = prefixLaw μ X (n + 1) {loopPathAt a₀ bs'}
 ```
 
 Markov exchangeability says that the mass of a finite path depends only on its first state and its
-transition counts, and reordering excursions changes neither: every excursion is entered at `a₀`
-and left back to `a₀`, so the transitions of the whole loop are those of its excursion loops,
+transition counts, and reordering excursions changes neither: every excursion is entered at $`a_0`
+and left back to $`a_0`, so the transitions of the whole loop are those of its excursion loops,
 gathered in an order that a permutation of the excursions rearranges
-(`TauCeti.transitionCount_loopPathAt_eq_of_perm`).
+({name}`TauCeti.transitionCount_loopPathAt_eq_of_perm`).
 
 Every finite path returning to its starting state arises this way
-(`TauCeti.exists_loopPathAt`), so the statement is a symmetry of *all* the finite-path masses of
-such a process, not of a special family of paths;
-`TauCeti.Probability.MarkovExchangeable.exists_excursions_prefixLaw_eq` packages the two together.
+({name}`TauCeti.exists_loopPathAt`), so the statement is a symmetry of _all_ the finite-path masses
+of such a process, not of a special family of paths;
+{forward}`TauCeti.Probability.MarkovExchangeable.exists_excursions_prefixLaw_eq` packages the two
+together.
 
 This is the finite-path symmetry that Diaconis and Freedman's representation theorem for Markov
 exchangeable processes rests on: a recurrent Markov exchangeable process returns to its initial
-state infinitely often, so its excursions from that state form a genuine sequence of random
-finite paths, and the identities below are that sequence's finite-dimensional exchangeability.
-The combinatorial excursion process and its reconstruction of a recurrent path segment are set up
-in `TauCeti.Combinatorics.Enumerative.ExcursionProcess`, and
-`TauCeti.Probability.Exchangeability.Recurrence.Excursion` adds the recurrence hypothesis at the
-process level to assemble the identities below into exchangeability of that process
-(`TauCeti.Probability.MarkovExchangeable.exchangeable_excursionProcess`) and to run de Finetti on
-it.  Exhibiting the original process as a mixture of Markov chains
-(`TauCeti.Probability.MixedMarkovChain`, whose converse direction is
-`TauCeti.Probability.MixedMarkovChainWith.markovExchangeable`) is the remaining step.
+state infinitely often, so its excursions from that state form a genuine sequence of random finite
+paths, and the identities below are that sequence's finite-dimensional exchangeability. The
+combinatorial excursion process and its reconstruction of a recurrent path segment are set up in
+{module}`TauCeti.Combinatorics.Enumerative.ExcursionProcess`, and
+{module -checked}`TauCeti.Probability.Exchangeability.Recurrence.Excursion` adds the recurrence
+hypothesis at the process level to assemble the identities below into exchangeability of that
+process
+({name (scope := "TauCeti.Probability.Exchangeability.Recurrence.Excursion")}`TauCeti.Probability.MarkovExchangeable.exchangeable_excursionProcess`)
+and to run de Finetti on it. Exhibiting the original process as a mixture of Markov chains
+({name (scope := "TauCeti.Probability.Process.MixedMarkovChain")}`TauCeti.Probability.MixedMarkovChain`,
+whose converse direction is
+{name (scope := "TauCeti.Probability.Exchangeability.MixedMarkovChain")}`TauCeti.Probability.MixedMarkovChainWith.markovExchangeable`)
+is the remaining step.
 
 ## Main results
 
-* `TauCeti.Probability.MarkovExchangeable.prefixLaw_loopPathAt_eq_of_perm`: reordering the
+* {forward}`TauCeti.Probability.MarkovExchangeable.prefixLaw_loopPathAt_eq_of_perm`: reordering the
   excursions of a loop does not change its mass.
-* `TauCeti.Probability.MarkovExchangeable.prefixLaw_singleton_eq_of_perm_excursions`: the same
-  statement read off two finite paths that traverse the same excursions in different orders.
-* `TauCeti.Probability.MarkovExchangeable.measure_setOf_loopPathAt_eq_of_perm`: the same statement
-  read as an event of the process.
-* `TauCeti.Probability.MarkovExchangeable.exists_excursions_prefixLaw_eq`: every finite path that
-  returns to its starting state is a loop of excursions avoiding that state, and each reordering
-  of them has the same mass.
+* {forward}`TauCeti.Probability.MarkovExchangeable.prefixLaw_singleton_eq_of_perm_excursions`: the
+  same statement read off two finite paths that traverse the same excursions in different orders.
+* {forward}`TauCeti.Probability.MarkovExchangeable.measure_setOf_loopPathAt_eq_of_perm`: the same
+  statement read as an event of the process.
+* {forward}`TauCeti.Probability.MarkovExchangeable.exists_excursions_prefixLaw_eq`: every finite
+  path that returns to its starting state is a loop of excursions avoiding that state, and each
+  reordering of them has the same mass.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats exchangeable rather than
-Markov exchangeable sequences.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+exchangeable rather than Markov exchangeable sequences.
 -/
 
 public section
@@ -78,8 +87,8 @@ namespace Probability
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 variable {μ : Measure Ω} {X : ℕ → Ω → α}
 
-/-- **Reordering the excursions of a loop does not change its mass under a Markov exchangeable
-process.** The two paths start at the same state and have the same transition counts, which is
+/-- *Reordering the excursions of a loop does not change its mass under a Markov exchangeable
+process.* The two paths start at the same state and have the same transition counts, which is
 exactly what Markov exchangeability sees. -/
 theorem MarkovExchangeable.prefixLaw_loopPathAt_eq_of_perm (h : MarkovExchangeable μ X) (a₀ : α)
     {bs bs' : List (List α)} (hperm : bs.Perm bs') {n : ℕ} (hn : loopSteps bs = n) :
@@ -88,11 +97,11 @@ theorem MarkovExchangeable.prefixLaw_loopPathAt_eq_of_perm (h : MarkovExchangeab
   h.prefixLaw_singleton_eq n _ _ (by simp) fun a b =>
     transitionCount_loopPathAt_eq_of_perm a₀ hperm hn a b
 
-/-- **Two finite paths that traverse the same excursions in different orders are equally likely.**
-The user-facing form of `TauCeti.Probability.MarkovExchangeable.prefixLaw_loopPathAt_eq_of_perm`:
-the hypotheses say that `u` and `v` both start at `a₀` and run through the excursions `bs`,
-respectively `bs'`, and `TauCeti.exists_loopPathAt` supplies such a list for every finite path
-that returns to its starting state. -/
+/-- *Two finite paths that traverse the same excursions in different orders are equally likely.* The
+user-facing form of {name}`TauCeti.Probability.MarkovExchangeable.prefixLaw_loopPathAt_eq_of_perm`:
+the hypotheses say that {lean}`u` and {lean}`v` both start at {lean}`a₀` and run through the
+excursions {lean}`bs`, respectively {lean}`bs'`, and {name}`TauCeti.exists_loopPathAt` supplies such
+a list for every finite path that returns to its starting state. -/
 theorem MarkovExchangeable.prefixLaw_singleton_eq_of_perm_excursions (h : MarkovExchangeable μ X)
     (a₀ : α) {n : ℕ} {u v : Fin (n + 1) → α} {bs bs' : List (List α)} (hperm : bs.Perm bs')
     (hn : loopSteps bs = n) (hu : ∀ i : Fin (n + 1), loopPathAt a₀ bs i.val = u i)
@@ -101,9 +110,9 @@ theorem MarkovExchangeable.prefixLaw_singleton_eq_of_perm_excursions (h : Markov
   rw [← funext hu, ← funext hv]
   exact h.prefixLaw_loopPathAt_eq_of_perm a₀ hperm hn
 
-/-- **Reordering the excursions of a loop does not change the probability that the process
-traverses it.** The event-level form of
-`TauCeti.Probability.MarkovExchangeable.prefixLaw_loopPathAt_eq_of_perm`. -/
+/-- *Reordering the excursions of a loop does not change the probability that the process
+traverses it.* The event-level form of
+{name}`TauCeti.Probability.MarkovExchangeable.prefixLaw_loopPathAt_eq_of_perm`. -/
 theorem MarkovExchangeable.measure_setOf_loopPathAt_eq_of_perm (h : MarkovExchangeable μ X)
     (a₀ : α) {bs bs' : List (List α)} (hperm : bs.Perm bs') {n : ℕ} (hn : loopSteps bs = n) :
     μ {ω | ∀ i ≤ n, X i ω = loopPathAt a₀ bs i} =
@@ -116,9 +125,9 @@ theorem MarkovExchangeable.measure_setOf_loopPathAt_eq_of_perm (h : MarkovExchan
   convert key using 2 <;>
     exact Set.ext fun ω => ⟨fun hω i => hω i.val (by omega), fun hω i hi => hω ⟨i, by omega⟩⟩
 
-/-- **The finite-path symmetry of a Markov exchangeable process.** Every finite path `w` that
+/-- *The finite-path symmetry of a Markov exchangeable process.* Every finite path {lean}`w` that
 returns to its starting state is the loop of a list of excursions, none of which visits that
-state, and every reordering of those excursions has the same mass as `w` itself. -/
+state, and every reordering of those excursions has the same mass as {lean}`w` itself. -/
 theorem MarkovExchangeable.exists_excursions_prefixLaw_eq (h : MarkovExchangeable μ X) {n : ℕ}
     (w : Fin (n + 1) → α) (hw : w (Fin.last n) = w 0) :
     ∃ bs : List (List α), loopSteps bs = n ∧ (∀ e ∈ bs, w 0 ∉ e) ∧

@@ -21,72 +21,75 @@ import Mathlib.Probability.Kernel.MeasurableLIntegral
 import TauCeti.MeasureTheory.Group.Convolution.Integrable
 import TauCeti.MeasureTheory.Function.RankOne
 import Mathlib.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariance matrix of a multivariate Gaussian
 
 This file identifies the generic covariance matrix from
-`TauCeti.Probability.Moments.Covariance.Basic` with the covariance parameter of Mathlib's
+{module}`TauCeti.Probability.Moments.Covariance.Basic` with the covariance parameter of Mathlib's
 multivariate Gaussian, and records the centred multivariate Gaussian as the image of the standard
 Gaussian under the square root of its matrix parameter. It also records measurability of Gaussian
 laws with covariance scaled by a precision parameter, covariance under matrix-valued linear maps
 and characterizes independence of complementary coordinate blocks.
 
-`gaussianProjectiveFamily` extends the Gaussian projective family used in Mathlib's Brownian
-motion construction to arbitrary mean functions and positive-semidefinite covariance kernels.
-Its projectivity argument is adapted from `MSSS/RandomFields/Basic.lean` in
-`https://github.com/bjbraams/lean-MSSS`. This family supplies finite-dimensional laws for
-Kolmogorov extension.
+{forward (full := TauCeti.Probability.gaussianProjectiveFamily)}`gaussianProjectiveFamily` extends
+the Gaussian projective family used in Mathlib's Brownian motion construction to arbitrary mean
+functions and positive-semidefinite covariance kernels. Its projectivity argument is adapted from
+the file MSSS/RandomFields/Basic.lean in [https://github.com/bjbraams/lean-MSSS][leanMSSS]. This
+family supplies finite-dimensional laws for Kolmogorov extension.
 
 ## Main results
 
-* `TauCeti.Probability.covMatrix_multivariateGaussian` recovers the covariance parameter of a
-  multivariate
-  Gaussian law.
-* `TauCeti.Probability.integral_norm_sub_sq_multivariateGaussian` and
-  `TauCeti.Probability.lintegral_ofReal_norm_sub_sq_multivariateGaussian`: `E‖X - m‖² = tr S` for
-  a positive-semidefinite covariance parameter `S`, as a Bochner and as a lower Lebesgue integral.
-* `TauCeti.Probability.integral_rankOne_sub_multivariateGaussian`: the integral of
-  `(x - m) ⊗ (x - m)` against `N(m, S)` is the operator of `S`.
-* `TauCeti.Probability.integral_norm_sq_conv_multivariateGaussian_smul_one`: along the heat flow
-  `μ ∗ N(0, t • 1)` the second moment is `∫ ‖x‖² dμ + t d`.
-* `TauCeti.Probability.integrable_sub_mul_apply_of_memLp`: under a Gaussian law, a shifted
-  coordinate `x i - θ i`, for any `θ`, times a coordinate of an `L²` vector field is integrable.
-* `TauCeti.Probability.ae_eval_ne_multivariateGaussian`: a coordinate of a multivariate Gaussian
-  vector with nonzero variance almost surely avoids any given value.
-* `TauCeti.Probability.eq_multivariateGaussian_covMatrix` writes every Gaussian measure on a
-  Euclidean space as the multivariate Gaussian with its mean and covariance matrix.
-* `TauCeti.Probability.integral_of_hasLaw_multivariateGaussian` gives the Bochner mean of a
+* {forward}`TauCeti.Probability.covMatrix_multivariateGaussian` recovers the covariance parameter of
+  a multivariate Gaussian law.
+* {forward}`TauCeti.Probability.integral_norm_sub_sq_multivariateGaussian` and
+  {forward}`TauCeti.Probability.lintegral_ofReal_norm_sub_sq_multivariateGaussian`:
+  $`E\|X - m\|^2 = \operatorname{tr} S` for a positive-semidefinite covariance parameter $`S`, as a
+  Bochner and as a lower Lebesgue integral.
+* {forward}`TauCeti.Probability.integral_rankOne_sub_multivariateGaussian`: the integral of
+  $`(x - m) \otimes (x - m)` against $`N(m, S)` is the operator of $`S`.
+* {forward}`TauCeti.Probability.integral_norm_sq_conv_multivariateGaussian_smul_one`: along the heat
+  flow $`\mu * N(0, t \cdot 1)` the second moment is $`\int \|x\|^2 \, d\mu + t d`.
+* {forward}`TauCeti.Probability.integrable_sub_mul_apply_of_memLp`: under a Gaussian law, a shifted
+  coordinate $`x i - \theta i`, for any $`\theta`, times a coordinate of an $`L^2` vector field is
+  integrable.
+* {forward}`TauCeti.Probability.ae_eval_ne_multivariateGaussian`: a coordinate of a multivariate
+  Gaussian vector with nonzero variance almost surely avoids any given value.
+* {forward}`TauCeti.Probability.eq_multivariateGaussian_covMatrix` writes every Gaussian measure on
+  a Euclidean space as the multivariate Gaussian with its mean and covariance matrix.
+* {forward}`TauCeti.Probability.integral_of_hasLaw_multivariateGaussian` gives the Bochner mean of a
   random variable with a multivariate Gaussian law.
-* `TauCeti.Probability.multivariateGaussian_zero_eq_map_stdGaussian_sqrt` writes the centred law as
-  an image
-  of the standard Gaussian.
-* `TauCeti.Probability.multivariateGaussian_zero_right` identifies the zero-covariance law with
-  the point mass at its mean.
-* `TauCeti.Probability.multivariateGaussian_eq_dirac_iff` shows that this is the only
+* {forward}`TauCeti.Probability.multivariateGaussian_zero_eq_map_stdGaussian_sqrt` writes the
+  centred law as an image of the standard Gaussian.
+* {forward}`TauCeti.Probability.multivariateGaussian_zero_right` identifies the zero-covariance law
+  with the point mass at its mean.
+* {forward}`TauCeti.Probability.multivariateGaussian_eq_dirac_iff` shows that this is the only
   positive-semidefinite Gaussian law equal to that point mass, and
-  `TauCeti.Probability.multivariateGaussian_neg_right` that negated positive-semidefinite
+  {forward}`TauCeti.Probability.multivariateGaussian_neg_right` that negated positive-semidefinite
   parameters give it too.
-* `TauCeti.Probability.charFun_multivariateGaussian_smul_one` gives the characteristic function
-  of the isotropic law `multivariateGaussian a (u • 1)`.
-* `TauCeti.Probability.measurable_multivariateGaussian_inv_smul` shows that the family
-  `τ ↦ N(m, τ⁻¹ • S)` is measurable in the precision `τ`.
-* `TauCeti.Probability.measurable_multivariateGaussian_prodMk_left_apply` shows that the Gaussian
-  law with measurable mean and covariance-parameter families, evaluated on a section of a
+* {forward}`TauCeti.Probability.charFun_multivariateGaussian_smul_one` gives the characteristic
+  function of the isotropic law $`\operatorname{multivariateGaussian}(a, u \cdot 1)`.
+* {forward}`TauCeti.Probability.measurable_multivariateGaussian_inv_smul` shows that the family
+  $`\tau \mapsto N(m, \tau^{-1} \cdot S)` is measurable in the precision $`\tau`.
+* {forward}`TauCeti.Probability.measurable_multivariateGaussian_prodMk_left_apply` shows that the
+  Gaussian law with measurable mean and covariance-parameter families, evaluated on a section of a
   measurable set, is measurable in the parameter.
-* `TauCeti.Probability.covariance_inner_matrix_multivariateGaussian` computes covariance after two
-  matrix
-  maps.
-* `TauCeti.Probability.indepFun_sumEquivProd_multivariateGaussian_iff` characterizes independence of
-  two
-  complementary coordinate blocks.
-* `TauCeti.Probability.covariance_inner_stdGaussian`,
-  `ProbabilityTheory.HasLaw.covariance_inner_map_smul_stdGaussian`: inner-product covariance under
-  `stdGaussian E` and its scaled pushforwards.
-* `ProbabilityTheory.HasLaw.covariance_inner_multivariateGaussian`: the inner-product projections
-  of a random vector with law `N(m, S)` have covariance `⟪a, S b⟫`;
-  `ProbabilityTheory.HasGaussianLaw.hasLaw_multivariateGaussian` is the converse for a random
-  vector with a Gaussian law.
+* {forward}`TauCeti.Probability.covariance_inner_matrix_multivariateGaussian` computes covariance
+  after two matrix maps.
+* {forward}`TauCeti.Probability.indepFun_sumEquivProd_multivariateGaussian_iff` characterizes
+  independence of two complementary coordinate blocks.
+* {forward}`TauCeti.Probability.covariance_inner_stdGaussian`,
+  {forward}`ProbabilityTheory.HasLaw.covariance_inner_map_smul_stdGaussian`: inner-product
+  covariance under $`\operatorname{stdGaussian}(E)` and its scaled pushforwards.
+* {forward}`ProbabilityTheory.HasLaw.covariance_inner_multivariateGaussian`: the inner-product
+  projections of a random vector with law $`N(m, S)` have covariance $`\langle a, S b \rangle`;
+  {forward}`ProbabilityTheory.HasGaussianLaw.hasLaw_multivariateGaussian` is the converse for a
+  random vector with a Gaussian law.
+
+[leanMSSS]: https://github.com/bjbraams/lean-MSSS
 -/
 
 public section
@@ -100,8 +103,8 @@ namespace TauCeti.Probability
 
 variable {ι : Type*}
 
-/-- The finite-dimensional Gaussian laws with mean `m` and covariance parameter `C`, on ordinary
-function spaces so that they can be used in Kolmogorov extension. -/
+/-- The finite-dimensional Gaussian laws with mean {lean}`m` and covariance parameter {lean}`C`, on
+ordinary function spaces so that they can be used in Kolmogorov extension. -/
 def gaussianProjectiveFamily {T : Type*} [DecidableEq T] (m : T → ℝ) (C : T → T → ℝ)
     (I : Finset T) : Measure (I → ℝ) :=
   (multivariateGaussian (WithLp.toLp 2 (I.restrict m))
@@ -183,7 +186,7 @@ theorem covMatrix_multivariateGaussian [Fintype ι] [DecidableEq ι] (m : Euclid
   simpa only [covMatrix_apply] using covariance_eval_multivariateGaussian hS i j
 
 /-- The mean squared distance of a multivariate Gaussian law from its mean is the trace of its
-positive-semidefinite covariance parameter: `E‖X - m‖² = tr S`. -/
+positive-semidefinite covariance parameter: $`E\|X - m\|^2 = \operatorname{tr} S`. -/
 @[simp]
 theorem integral_norm_sub_sq_multivariateGaussian [Fintype ι] [DecidableEq ι] {S : Matrix ι ι ℝ}
     (hS : S.PosSemidef) (m : EuclideanSpace ℝ ι) :
@@ -193,8 +196,8 @@ theorem integral_norm_sub_sq_multivariateGaussian [Fintype ι] [DecidableEq ι] 
     covMatrix_multivariateGaussian m hS, sub_self, norm_zero, zero_pow two_ne_zero, zero_add]
 
 /-- The covariance operator of a multivariate Gaussian: the integral of the rank-one operator
-`(x - m) ⊗ (x - m)`, that is `w ↦ ⟪x - m, w⟫ • (x - m)`, against `N(m, S)` with `S` positive
-semidefinite is the operator of `S` on Euclidean space. -/
+$`(x - m) \otimes (x - m)`, that is $`w \mapsto \langle x - m, w \rangle \cdot (x - m)`, against
+$`N(m, S)` with {lean}`S` positive semidefinite is the operator of {lean}`S` on Euclidean space. -/
 theorem integral_rankOne_sub_multivariateGaussian [Fintype ι] [DecidableEq ι]
     (m : EuclideanSpace ℝ ι) {S : Matrix ι ι ℝ} (hS : S.PosSemidef) :
     ∫ x, InnerProductSpace.rankOne ℝ (x - m) (x - m) ∂multivariateGaussian m S =
@@ -213,9 +216,11 @@ theorem integral_rankOne_sub_multivariateGaussian [Fintype ι] [DecidableEq ι]
   rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, dotProduct_comm,
     ← Matrix.conjTranspose_eq_transpose_of_trivial, hS.1.eq]
 
-/-- Along the heat flow the second moment grows linearly: for a probability measure `μ` with a
-finite second moment and `t ≥ 0`, the second moment of `μ ∗ N(0, t • 1)`, the law of `X + √t Z`
-for `X ∼ μ` and an independent standard Gaussian `Z`, is `∫ ‖x‖² dμ + t d`. -/
+/-- Along the heat flow the second moment grows linearly: for a probability measure {lean}`μ` with a
+finite second moment and $`t \ge 0`, the second moment of $`\mu * N(0, t \cdot 1)`, the law of
+$`X + \sqrt{t} Z` for $`X \sim \mu` and an independent standard Gaussian $`Z`, is
+$`\int \|x\|^2 \, d\mu + t d`.
+-/
 theorem integral_norm_sq_conv_multivariateGaussian_smul_one [Fintype ι] [DecidableEq ι]
     {μ : Measure (EuclideanSpace ℝ ι)} [IsProbabilityMeasure μ] (hμ : MemLp id 2 μ) {t : ℝ}
     (ht : 0 ≤ t) :
@@ -228,7 +233,8 @@ theorem integral_norm_sq_conv_multivariateGaussian_smul_one [Fintype ι] [Decida
     inner_zero_right, mul_zero, add_zero, h]
 
 /-- The mean squared distance of a multivariate Gaussian law from its mean, as a lower Lebesgue
-integral: `E‖X - m‖² = tr S` for a positive-semidefinite covariance parameter `S`. -/
+integral: $`E\|X - m\|^2 = \operatorname{tr} S` for a positive-semidefinite covariance parameter
+{lean}`S`. -/
 theorem lintegral_ofReal_norm_sub_sq_multivariateGaussian [Fintype ι] [DecidableEq ι]
     {S : Matrix ι ι ℝ} (hS : S.PosSemidef) (m : EuclideanSpace ℝ ι) :
     ∫⁻ x, ENNReal.ofReal (‖x - m‖ ^ 2) ∂multivariateGaussian m S = ENNReal.ofReal S.trace := by
@@ -238,9 +244,9 @@ theorem lintegral_ofReal_norm_sub_sq_multivariateGaussian [Fintype ι] [Decidabl
   rw [← ofReal_integral_eq_lintegral_ofReal hint (.of_forall fun _ ↦ by positivity),
     integral_norm_sub_sq_multivariateGaussian hS]
 
-/-- Under a Gaussian law on `EuclideanSpace ℝ ι`, the product of a shifted coordinate
-`x i - θ i`, for any `θ`, with the coordinate `g x i` of an `L²` vector field `g` is
-integrable. -/
+/-- Under a Gaussian law on {lean}`EuclideanSpace ℝ ι`, the product of a shifted coordinate
+$`x i - \theta i`, for any {lean}`θ`, with the coordinate $`g(x)(i)` of an $`L^2` vector field
+{lean}`g` is integrable. -/
 theorem integrable_sub_mul_apply_of_memLp [Fintype ι]
     {μ : Measure (EuclideanSpace ℝ ι)} [IsGaussian μ]
     {g : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} (hg : MemLp g 2 μ) (θ : EuclideanSpace ℝ ι)
@@ -344,7 +350,8 @@ theorem multivariateGaussian_neg_right [Fintype ι] [DecidableEq ι] (m : Euclid
       multivariateGaussian_zero_right]
   · exact multivariateGaussian_of_not_posSemidef m hS'
 
-/-- The characteristic function of the isotropic Gaussian law `multivariateGaussian a (u • 1)`. -/
+/-- The characteristic function of the isotropic Gaussian law
+{lean}`multivariateGaussian a (u • 1)`. -/
 theorem charFun_multivariateGaussian_smul_one [Fintype ι] [DecidableEq ι]
     (a : EuclideanSpace ℝ ι) {u : ℝ} (hu : 0 ≤ u) (x : EuclideanSpace ℝ ι) :
     charFun (multivariateGaussian a (u • 1)) x =
@@ -355,16 +362,18 @@ theorem charFun_multivariateGaussian_smul_one [Fintype ι] [DecidableEq ι]
     simp
   simp [Matrix.smul_mulVec, hx]
 
-/-- The Gaussian family `τ ↦ N(m, τ⁻¹ • S)` is measurable in the precision `τ`. -/
+/-- The Gaussian family $`\tau \mapsto N(m, \tau^{-1} \cdot S)` is measurable in the precision
+$`\tau`. -/
 theorem measurable_multivariateGaussian_inv_smul [Fintype ι] [DecidableEq ι]
     (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) :
     Measurable fun τ : ℝ => multivariateGaussian m (τ⁻¹ • S) :=
   measurable_multivariateGaussian.comp (measurable_const.prodMk (by fun_prop))
 
-/-- For measurable mean and covariance-parameter families `m` and `S` on a measurable space `Y` and
-a measurable map `g : Y → X`, the law `multivariateGaussian (m y) (S y)`, evaluated on the section
-at `g y` of a measurable set `A ⊆ X × EuclideanSpace ℝ ι`, is measurable in `y`. The parameter
-`S y` need not be positive semidefinite: where it is not, the law is the point mass at `m y`. -/
+/-- For measurable mean and covariance-parameter families {lean}`m` and {lean}`S` on a measurable
+space {lean}`Y` and a measurable map $`g : Y \to X`, the law
+$`\operatorname{multivariateGaussian}(m(y), S(y))`, evaluated on the section at $`g(y)` of a
+measurable set {lean}`A` in {lean}`X × EuclideanSpace ℝ ι`, is measurable in $`y`. The parameter
+$`S(y)` need not be positive semidefinite: where it is not, the law is the point mass at $`m(y)`. -/
 theorem measurable_multivariateGaussian_prodMk_left_apply [Fintype ι] [DecidableEq ι]
     {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {m : Y → EuclideanSpace ℝ ι}
     {S : Y → Matrix ι ι ℝ} {g : Y → X} (hm : Measurable m) (hS : Measurable S) (hg : Measurable g)
@@ -521,7 +530,7 @@ theorem indepFun_sumEquivProd_multivariateGaussian_iff
   ⟨submatrix_eq_zero_of_indepFun_sumEquivProd_multivariateGaussian m hS,
     indepFun_sumEquivProd_multivariateGaussian_of_submatrix_eq_zero m hS⟩
 
-/-- Under `stdGaussian E`, scalar inner-product projections have covariance `⟪u, v⟫`. -/
+/-- Under {lean}`stdGaussian E`, scalar inner-product projections have covariance {lean}`⟪u, v⟫`. -/
 @[simp]
 theorem covariance_inner_stdGaussian {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (u v : E) :
@@ -529,8 +538,8 @@ theorem covariance_inner_stdGaussian {E : Type*} [NormedAddCommGroup E] [InnerPr
   rw [← covarianceBilin_apply_eq_cov IsGaussian.memLp_two_id, covarianceBilin_stdGaussian,
     innerSL_apply_apply]
 
-/-- If `Y` has law `(stdGaussian E).map (c • ·)`, its inner-product projections have covariance
-`c ^ 2 * ⟪u, v⟫`. -/
+/-- If {lean}`Y` has law {lean}`(stdGaussian E).map (c • ·)`, its inner-product projections have
+covariance {lean}`c ^ 2 * ⟪u, v⟫`. -/
 theorem _root_.ProbabilityTheory.HasLaw.covariance_inner_map_smul_stdGaussian
     {Ω E : Type*} [MeasurableSpace Ω] {P : Measure Ω} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
@@ -542,8 +551,9 @@ theorem _root_.ProbabilityTheory.HasLaw.covariance_inner_map_smul_stdGaussian
   rw [covariance_const_mul_left, covariance_const_mul_right, covariance_inner_stdGaussian,
     ← mul_assoc, ← sq]
 
-/-- If `X` has the multivariate Gaussian law `N(m, S)` with `S` positive semidefinite, its
-inner-product projections have covariance `cov[⟪a, X⟫, ⟪b, X⟫] = ⟪a, S b⟫`. -/
+/-- If {lean}`X` has the multivariate Gaussian law $`N(m, S)` with {lean}`S` positive semidefinite,
+its inner-product projections have covariance
+$`\operatorname{cov}[\langle a, X \rangle, \langle b, X \rangle] = \langle a, S b \rangle`. -/
 theorem _root_.ProbabilityTheory.HasLaw.covariance_inner_multivariateGaussian
     {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω} [Fintype ι] [DecidableEq ι]
     {X : Ω → EuclideanSpace ℝ ι} {m : EuclideanSpace ℝ ι} {S : Matrix ι ι ℝ}
@@ -553,10 +563,10 @@ theorem _root_.ProbabilityTheory.HasLaw.covariance_inner_multivariateGaussian
     covariance_inner_eq_inner_covMatrix _ IsGaussian.memLp_two_id,
     covMatrix_multivariateGaussian _ hS]
 
-/-- A random vector with a Gaussian law, mean `m` and inner-product covariances
-`cov[⟪a, X⟫, ⟪b, X⟫] = ⟪a, S b⟫` has law `N(m, S)`: a Gaussian law is determined by its mean and
-covariance. The matrix `S` is then the covariance matrix of the law of `X`, so it is positive
-semidefinite. -/
+/-- A random vector with a Gaussian law, mean {lean}`m` and inner-product covariances
+$`\operatorname{cov}[\langle a, X \rangle, \langle b, X \rangle] = \langle a, S b \rangle` has law
+$`N(m, S)`: a Gaussian law is determined by its mean and covariance. The matrix {lean}`S` is then
+the covariance matrix of the law of {lean}`X`, so it is positive semidefinite. -/
 theorem _root_.ProbabilityTheory.HasGaussianLaw.hasLaw_multivariateGaussian
     {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω} [Fintype ι] [DecidableEq ι]
     {X : Ω → EuclideanSpace ℝ ι} {m : EuclideanSpace ℝ ι} {S : Matrix ι ι ℝ}

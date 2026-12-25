@@ -9,31 +9,32 @@ public import TauCeti.Probability.Distributions.GeneralizedNormal.Basic
 public import Mathlib.Probability.Moments.Variance
 import TauCeti.Probability.Distributions.GeneralizedNormal.Affine
 
+set_option doc.verso true
+
 /-!
 # Moments of the generalized normal distribution
 
-For a generalized normal law with location `m`, positive scale `s` and positive shape `p`:
+For a generalized normal law with location $`m`, positive scale $`s` and positive shape $`p`:
 
-* every odd central moment vanishes, by the symmetry of the law about `m`;
-* the even central moment of order `n` is `s ^ n * Γ ((n + 1) / p) / Γ (1 / p)`;
-* the mean is `m` and the variance is `s ^ 2 * Γ (3 / p) / Γ (1 / p)`.
+* every odd central moment vanishes, by the symmetry of the law about $`m`;
+* the even central moment of order $`n` is $`s^n \cdot \Gamma((n + 1) / p) / \Gamma(1 / p)`;
+* the mean is $`m` and the variance is $`s^2 \cdot \Gamma(3 / p) / \Gamma(1 / p)`.
 
 The even moments specialize the absolute central moments of
-`TauCeti.Probability.integral_rpow_abs_sub_generalizedNormalMeasure`. The natural central moments
-are integrable at every parameter, since invalid parameters give the zero measure.
+{name}`TauCeti.Probability.integral_rpow_abs_sub_generalizedNormalMeasure`. The natural central
+moments are integrable at every parameter, since invalid parameters give the zero measure.
 
 Every natural raw moment is also integrable. At positive scale and shape, the moment of order
-`n` is the finite sum
+$`n` is the finite sum
 
-`∑ k ≤ n / 2, (n.choose (2 * k) : ℝ) * m ^ (n - 2 * k) * s ^ (2 * k) *
-  Real.Gamma ((2 * k + 1) / p) / Real.Gamma p⁻¹`.
+{forward_lean (ns := TauCeti.Probability)}`∑ k ∈ Finset.range (n / 2 + 1), (n.choose (2 * k) : ℝ) * m ^ (n - 2 * k) * s ^ (2 * k) * Real.Gamma ((2 * k + 1) / p) / Real.Gamma p⁻¹`.
 
 Only even central moments contribute. The formula uses
-`TauCeti.Probability.moment_id_map_affine` and the central-moment formulas below.
+{name}`TauCeti.Probability.moment_id_map_affine` and the central-moment formulas below.
 
 ## References
 
-* S. Nadarajah, *A generalized normal distribution*, Journal of Applied Statistics 32(7),
+* S. Nadarajah, _A generalized normal distribution_, Journal of Applied Statistics 32(7),
   685–694 (2005).
 -/
 
@@ -57,8 +58,8 @@ theorem integrable_pow_sub_generalizedNormalMeasure (m s p : ℝ) (n : ℕ) :
   · rw [generalizedNormalMeasure_of_not_pos h]
     exact integrable_zero_measure
 
-/-- **Odd central moments vanish.** By the symmetry of a generalized normal law about its
-location, `E (X - m) ^ n = 0` for odd `n`, at every parameter. -/
+/-- *Odd central moments vanish.* By the symmetry of a generalized normal law about its
+location, $`E (X - m)^n = 0` for odd {lean}`n`, at every parameter. -/
 theorem integral_pow_sub_generalizedNormalMeasure_of_odd {n : ℕ} (hn : Odd n) (m s p : ℝ) :
     ∫ x, (x - m) ^ n ∂generalizedNormalMeasure m s p = 0 := by
   have h := congrArg (fun μ => ∫ x, (x - m) ^ n ∂μ)
@@ -69,8 +70,8 @@ theorem integral_pow_sub_generalizedNormalMeasure_of_odd {n : ℕ} (hn : Odd n) 
   simp_rw [hneg, integral_neg] at h
   linarith
 
-/-- **Even central moments.** For positive scale and shape and even `n`,
-`E (X - m) ^ n = s ^ n * Γ ((n + 1) / p) / Γ (1 / p)`. -/
+/-- *Even central moments.* For positive scale and shape and even {lean}`n`,
+$`E(X - m)^n = s^n \Gamma((n + 1) / p) / \Gamma(1 / p)`. -/
 theorem integral_pow_sub_generalizedNormalMeasure_of_even (hs : 0 < s) (hp : 0 < p) {n : ℕ}
     (hn : Even n) (m : ℝ) :
     ∫ x, (x - m) ^ n ∂generalizedNormalMeasure m s p =
@@ -87,7 +88,7 @@ theorem integrable_id_generalizedNormalMeasure (m s p : ℝ) :
     (ae_of_all _ fun x => ?_)
   simp
 
-/-- **The mean of a generalized normal law is its location.** -/
+/-- *The mean of a generalized normal law is its location.* -/
 theorem integral_id_generalizedNormalMeasure (hs : 0 < s) (hp : 0 < p) (m : ℝ) :
     ∫ x, x ∂generalizedNormalMeasure m s p = m := by
   have := isProbabilityMeasure_generalizedNormalMeasure hs hp m
@@ -161,7 +162,7 @@ theorem integral_pow_generalizedNormalMeasure (hs : 0 < s) (hp : 0 < p) (m : ℝ
         push_cast
         ring
 
-/-- **The variance of a generalized normal law** is `s ^ 2 * Γ (3 / p) / Γ (1 / p)`. -/
+/-- *The variance of a generalized normal law* is $`s^2 \cdot \Gamma(3 / p) / \Gamma(1 / p)`. -/
 theorem variance_id_generalizedNormalMeasure (hs : 0 < s) (hp : 0 < p) (m : ℝ) :
     variance id (generalizedNormalMeasure m s p) =
       s ^ 2 * Real.Gamma (3 / p) / Real.Gamma p⁻¹ := by

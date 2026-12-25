@@ -13,17 +13,20 @@ public import Mathlib.Probability.Distributions.Poisson.Basic
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.Probability.Distributions.Poisson.Measurability
 import TauCeti.Probability.Distributions.Poisson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gamma mixtures of Poisson distributions
 
 Mixing a Poisson rate against a Gamma law produces a negative-binomial distribution. More
-precisely, a Gamma mixing law of shape `r` and rate `p / (1 - p)` gives the negative-binomial law
-of shape `r` and success probability `p`.
+precisely, a Gamma mixing law of shape $`r` and rate $`p / (1 - p)` gives the negative-binomial law
+of shape $`r` and success probability $`p`.
 
-The proof compares singleton masses. The Poisson mass contributes `exp (-x) * x ^ k / k!` to
-the Gamma density, changing its rate from `p / (1 - p)` to `1 / (1 - p)` and its shape from `r`
-to `r + k`. Euler's Gamma integral then gives exactly the negative-binomial mass.
+The proof compares singleton masses. The Poisson mass contributes $`\exp (-x) \cdot x^k / k!` to
+the Gamma density, changing its rate from $`p / (1 - p)` to $`1 / (1 - p)` and its shape from $`r`
+to $`r + k`. Euler's Gamma integral then gives exactly the negative-binomial mass.
 
 The file also weights a Gamma law by the likelihood of independent Poisson counts of a common
 rate: the result is an explicit multiple of the Gamma law with updated shape and rate. This is the
@@ -31,29 +34,30 @@ unnormalized posterior of the Gamma–Poisson model, and it feeds the Gamma–Po
 
 ## Main results
 
-* `TauCeti.Probability.bind_gammaMeasure_poissonMeasure` — a Gamma mixture of Poisson laws is
-  negative-binomial.
-* `TauCeti.Probability.bind_gammaMeasure_poissonMeasure_mul_toNNReal` — the same identity with
-  an arbitrary positive Gamma rate and a nonnegative multiplier of the Poisson rate.
-* `TauCeti.Probability.mixedPoissonMeasure_map_toNNReal_gammaMeasure` — the same identity for the
-  mixed Poisson law `TauCeti.Probability.mixedPoissonMeasure`, whose mixing measure lives on the
-  rates `ℝ≥0`; the Gamma law is carried there by `Real.toNNReal`.
-* `Real.gammaKernel_mul_exp_mul_pow_div_factorial` — the pointwise algebra it runs on: at every
-  point, `c ^ r / Γ r * x ^ (r - 1) * exp (-(c * x))` times `exp (-x) * x ^ k / k !`
-  collects into `c ^ r / (Γ r * k !) * (x ^ (r + k - 1) * exp (-((c + 1) * x)))`. The identity is
-  algebraic — it carries no positivity hypotheses — and the mixture below supplies the
+* {forward}`TauCeti.Probability.bind_gammaMeasure_poissonMeasure` — a Gamma mixture of Poisson laws
+  is negative-binomial.
+* {forward}`TauCeti.Probability.bind_gammaMeasure_poissonMeasure_mul_toNNReal` — the same identity
+  with an arbitrary positive Gamma rate and a nonnegative multiplier of the Poisson rate.
+* {forward}`TauCeti.Probability.mixedPoissonMeasure_map_toNNReal_gammaMeasure` — the same identity
+  for the mixed Poisson law {name}`TauCeti.Probability.mixedPoissonMeasure`, whose mixing measure
+  lives on the rates $`\mathbb{R}\ge0`; the Gamma law is carried there by {name}`Real.toNNReal`.
+* {forward}`Real.gammaKernel_mul_exp_mul_pow_div_factorial` — the pointwise algebra it runs on: at
+  every point, $`c^r / \Gamma(r) \cdot x^{r - 1} \cdot \exp(-(c \cdot x))` times
+  $`\exp(-x) \cdot x^k / k!` collects into
+  $`c^r / (\Gamma(r) \cdot k!) \cdot (x^{r + k - 1} \cdot \exp(-((c + 1) \cdot x)))`. The identity
+  is algebraic — it carries no positivity hypotheses — and the mixture below supplies the
   probabilistic reading of its two sides.
-* `TauCeti.Probability.withDensity_pi_poissonMeasure_singleton_gammaMeasure` — weighting a Gamma
-  law by the probability of independent Poisson counts `k` of the common rate gives an explicit
-  multiple of the Gamma law with shape shifted by `∑ i, k i` and rate by the number of counts.
-  This is the unnormalized posterior of the Gamma–Poisson model.
-* `Real.gammaKernel_mul_prod_exp_mul_pow_div_factorial` — the pointwise identity behind the
+* {forward}`TauCeti.Probability.withDensity_pi_poissonMeasure_singleton_gammaMeasure` — weighting a
+  Gamma law by the probability of independent Poisson counts $`k` of the common rate gives an
+  explicit multiple of the Gamma law with shape shifted by $`\sum_i k(i)` and rate by the number of
+  counts. This is the unnormalized posterior of the Gamma–Poisson model.
+* {forward}`Real.gammaKernel_mul_prod_exp_mul_pow_div_factorial` — the pointwise identity behind the
   weighted Gamma law: a Gamma kernel times finitely many Poisson masses shifts its shape by the
   total count and its rate by the sum of the Poisson weights.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley
   (2005), ch. 6.
 -/
 
@@ -73,8 +77,8 @@ namespace Probability
 count and its rate by the sum of the Poisson weights. The identity holds for arbitrary real
 parameters at every point, without positivity or normalization assumptions. At the origin the two
 sides agree: if every count is zero they coincide, and otherwise the left side vanishes, as does
-the right, since either `0 ^ (r + ∑ k - 1) = 0` or `r` is a nonpositive integer, where
-`Real.Gamma` vanishes. -/
+the right, since either $`0^{r + \sum k - 1} = 0` or {lean}`r` is a nonpositive integer, where
+{name}`Real.Gamma` vanishes. -/
 theorem _root_.Real.gammaKernel_mul_prod_exp_mul_pow_div_factorial {ι : Type*} [Fintype ι]
     (c r : ℝ) (p : ι → ℝ) (k : ι → ℕ) (x : ℝ) :
     c ^ r / Real.Gamma r * x ^ (r - 1) * Real.exp (-(c * x)) *
@@ -118,16 +122,17 @@ theorem _root_.Real.gammaKernel_mul_prod_exp_mul_pow_div_factorial {ι : Type*} 
           (Real.exp (-(c * x)) * (∏ i, Real.exp (-(p i * x))))) := by ring
     _ = _ := by rw [hpow, hexp]
 
-/-- Collecting `c ^ r / Γ r * x ^ (r - 1) * exp (-(c * x))` against `exp (-x) * x ^ k / k !` at
-every point: the two powers of `x` and the two exponentials each combine, leaving
-`x ^ (r + k - 1) * exp (-((c + 1) * x))` under the constant `c ^ r / (Γ r * k !)`.
+/-- Collecting $`c^r / \Gamma(r) \cdot x^{r - 1} \cdot \exp(-(c \cdot x))` against
+$`\exp(-x) \cdot x^k / k!` at every point: the two powers of {lean}`x` and the two exponentials each
+combine, leaving {lean}`x ^ (r + k - 1) * exp (-((c + 1) * x))` under the constant
+$`c^r / (\Gamma(r) \cdot k!)`.
 
-The identity is algebraic. Nothing here is assumed positive, so neither
-side need be a probability density, and the surviving constant is `c ^ r / (Γ r * k !)` rather than
-the `(c + 1) ^ (r + k) / Γ (r + k)` that would normalise the `x`-dependent factor into a gamma
-kernel of shape `r + k` and rate `c + 1`. The gamma--Poisson mixture below instantiates the
-identity pointwise at whatever rate its gamma law carries, and it is there that the two factors
-are the densities their shapes suggest. -/
+The identity is algebraic. Nothing here is assumed positive, so neither side need be a probability
+density, and the surviving constant is $`c^r / (\Gamma(r) \cdot k!)` rather than the
+$`(c + 1)^{r + k} / \Gamma (r + k)` that would normalise the {lean}`x`-dependent factor into a gamma
+kernel of shape $`r + k` and rate $`c + 1`. The gamma--Poisson mixture below instantiates the
+identity pointwise at whatever rate its gamma law carries, and it is there that the two factors are
+the densities their shapes suggest. -/
 -- The factors are written out rather than as `gammaPDFReal` and `poissonPMFReal`: the former
 -- carries an `if 0 ≤ x` guard that is not definitional at a bound variable, and the latter is
 -- indexed by `ℝ≥0`, so either would cost the consumer a congruence step under its integral.
@@ -179,11 +184,11 @@ private lemma integral_poissonMass_gammaMeasure {r p : ℝ} (hr : 0 < r) (hp : 0
   field_simp
   exact (Real.rpow_eq_pow p r).symm
 
-/-- **A Gamma mixture of Poisson laws is negative-binomial.**
+/-- *A Gamma mixture of Poisson laws is negative-binomial.*
 
-If the Poisson rate is mixed according to the Gamma law of shape `r` and rate
-`p / (1 - p)`, the resulting count law is negative-binomial with shape `r` and success
-probability `p`. -/
+If the Poisson rate is mixed according to the Gamma law of shape {lean}`r` and rate
+$`p / (1 - p)`, the resulting count law is negative-binomial with shape {lean}`r` and success
+probability {lean}`p`. -/
 @[simp]
 theorem bind_gammaMeasure_poissonMeasure {r p : ℝ} (hr : 0 < r) (hp : 0 < p) (hp1 : p < 1) :
     (gammaMeasure r (p / (1 - p))).bind
@@ -243,10 +248,10 @@ theorem bind_gammaMeasure_poissonMeasure_mul_toNNReal {r c : ℝ} (hr : 0 < r)
       rw [gammaMeasure_map_const_mul ha',
         ← hrate, bind_gammaMeasure_poissonMeasure hr hp hp1]
 
-/-- **The Gamma-mixed Poisson law is negative-binomial**, stated for
-`TauCeti.Probability.mixedPoissonMeasure`: the Gamma law of shape `r` and rate `p / (1 - p)`,
-carried to the rates `ℝ≥0` by `Real.toNNReal`, mixes the Poisson laws into the negative-binomial
-law of shape `r` and success probability `p`. -/
+/-- *The Gamma-mixed Poisson law is negative-binomial*, stated for
+{name}`TauCeti.Probability.mixedPoissonMeasure`: the Gamma law of shape {lean}`r` and rate
+$`p / (1 - p)`, carried to the rates $`\mathbb{R}\ge0` by {name}`Real.toNNReal`, mixes the Poisson
+laws into the negative-binomial law of shape {lean}`r` and success probability {lean}`p`. -/
 theorem mixedPoissonMeasure_map_toNNReal_gammaMeasure {r p : ℝ} (hr : 0 < r) (hp : 0 < p)
     (hp1 : p < 1) :
     mixedPoissonMeasure ((gammaMeasure r (p / (1 - p))).map Real.toNNReal) =
@@ -254,11 +259,12 @@ theorem mixedPoissonMeasure_map_toNNReal_gammaMeasure {r p : ℝ} (hr : 0 < r) (
   rw [mixedPoissonMeasure_def, Measure.bind_map (by fun_prop) (by fun_prop)]
   exact bind_gammaMeasure_poissonMeasure hr hp hp1
 
-/-- **A Gamma law weighted by a Poisson likelihood.** Weighting the Gamma law of shape `a` and
-rate `c` by the probability that independent Poisson counts of common rate `x`, indexed by a
-finite type `ι`, take the values `k` gives a multiple of the Gamma law of shape `a + ∑ i, k i` and
-rate `c + card ι`. The multiple, which is the integral of that probability against the Gamma law,
-is `c ^ a * Γ(a + ∑ i, k i) / (Γ(a) * (c + card ι) ^ (a + ∑ i, k i) * ∏ i, (k i)!)`.
+/-- *A Gamma law weighted by a Poisson likelihood.* Weighting the Gamma law of shape {lean}`a` and
+rate {lean}`c` by the probability that independent Poisson counts of common rate $`x`, indexed by a
+finite type {lean}`ι`, take the values {lean}`k` gives a multiple of the Gamma law of shape
+{lean}`a + ∑ i, k i` and rate $`c + \operatorname{card} \iota`. The multiple, which is the integral
+of that probability against the Gamma law, is
+$`c^a \cdot \Gamma(a + \sum_i k(i)) / (\Gamma(a) \cdot (c + \operatorname{card} \iota)^{a + \sum_i k(i)} \cdot \prod_i k(i)!)`.
 
 Only the updated shape and rate need to be positive. -/
 theorem withDensity_pi_poissonMeasure_singleton_gammaMeasure {ι : Type*} [Fintype ι] {a c : ℝ}

@@ -8,20 +8,23 @@ module
 public import TauCeti.Probability.Distributions.GeneralizedExtremeValue.Cdf
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Quantiles of generalized extreme-value laws
 
-For positive scale and an interior level `u`, the generalized extreme-value quantile is
+For positive scale and an interior level $`u`, the generalized extreme-value quantile is
 
-`m + s * ((-log u) ^ (-ξ) - 1) / ξ`
+$`m + s \cdot ((-\log u)^{-\xi} - 1) / \xi`
 
-at nonzero shape, with the Gumbel expression `m - s * log (-log u)` at shape zero. The one-sided
-limits distinguish the finite endpoint `m - s / ξ` from the unbounded end of the support:
-positive shape has a finite lower endpoint, while negative shape has a finite upper endpoint.
+at nonzero shape, with the Gumbel expression $`m - s \cdot \log(-\log u)` at shape zero. The
+one-sided limits distinguish the finite endpoint $`m - s / \xi` from the unbounded end of the
+support: positive shape has a finite lower endpoint, while negative shape has a finite upper
+endpoint.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 3.
 -/
 
@@ -102,7 +105,7 @@ private theorem tendsto_quantile_generalizedExtremeValueMeasure_finite_endpoint
     (quantile_generalizedExtremeValueMeasure_of_shape_ne_zero hs m hξ hu).symm
 
 /-- For positive shape, generalized extreme-value quantiles tend to the finite lower endpoint
-`m - s / ξ` as the level tends to zero from above. -/
+$`m - s / \xi` as the level tends to zero from above. -/
 theorem tendsto_quantile_generalizedExtremeValueMeasure_nhdsGT_zero_of_shape_pos
     (hs : 0 < s) (m : ℝ) (hξ : 0 < ξ) :
     Tendsto (fun u ↦ ((generalizedExtremeValueMeasure m s ξ).quantile u : EReal))
@@ -155,7 +158,7 @@ theorem tendsto_quantile_generalizedExtremeValueMeasure_nhdsLT_one_of_shape_pos
     ((cdf_nonneg (generalizedExtremeValueMeasure m s ξ) b).trans_lt hu.1) hu.2).2 hu.1).le
 
 /-- For negative shape, generalized extreme-value quantiles tend to the finite upper endpoint
-`m - s / ξ` as the level tends to one from below. -/
+$`m - s / \xi` as the level tends to one from below. -/
 theorem tendsto_quantile_generalizedExtremeValueMeasure_nhdsLT_one_of_shape_neg
     (hs : 0 < s) (m : ℝ) (hξ : ξ < 0) :
     Tendsto (fun u ↦ ((generalizedExtremeValueMeasure m s ξ).quantile u : EReal))

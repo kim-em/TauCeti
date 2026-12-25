@@ -11,45 +11,51 @@ public import TauCeti.Analysis.Matrix.MeasurableSpace
 
 import Mathlib.Analysis.Matrix.Order
 import TauCeti.Probability.Distributions.Gaussian.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matrix normal laws
 
-The matrix normal law `matrixNormalMeasure M U V` on real `ι × κ` matrices has mean `M`, row
-covariance `U` and column covariance `V`. It is defined through the column-stacking
-vectorization `Matrix.vec`, packaged as the measurable equivalence
-`TauCeti.matrixVecMeasurableEquiv`: the vectorization of a matrix normal matrix is the multivariate
-Gaussian with mean `vec M` and Kronecker covariance `V ⊗ₖ U`. Thus entries `(i, j)` and
-`(k, l)` have covariance `U i k * V j l`, and rows and columns are multivariate Gaussian with
-covariances proportional to `V` and `U`. Transposition exchanges the two covariances: the
-transpose of a matrix normal matrix with parameters `M`, `U`, `V` is matrix normal with parameters
-`Mᵀ`, `V`, `U`. As row-major flattening is the vectorization of the transpose, reading the
-entries in row-major order gives the multivariate Gaussian with covariance `U ⊗ₖ V`.
+The matrix normal law {forward}`TauCeti.Probability.matrixNormalMeasure` with parameters $`M`, $`U`,
+$`V` on real $`\iota \times \kappa` matrices has mean $`M`, row covariance $`U` and column
+covariance $`V`. It is defined through the column-stacking vectorization {name}`Matrix.vec`,
+packaged as the measurable equivalence {name}`TauCeti.matrixVecMeasurableEquiv`: the vectorization
+of a matrix normal matrix is the multivariate Gaussian with mean $`\operatorname{vec}(M)` and
+Kronecker covariance $`V \otimes U`. Thus entries $`(i, j)` and $`(k, l)` have covariance
+$`U(i, k) \cdot V(j, l)`, and rows and columns are multivariate Gaussian with covariances
+proportional to $`V` and $`U`. Transposition exchanges the two covariances: the transpose of a
+matrix normal matrix with parameters $`M`, $`U`, $`V` is matrix normal with parameters $`M^T`, $`V`,
+$`U`. As row-major flattening is the vectorization of the transpose, reading the entries in
+row-major order gives the multivariate Gaussian with covariance $`U \otimes V`.
 
 The covariance parameters are only required to be positive semidefinite, so singular laws are
-included. If `U` or `V` is not positive semidefinite, the law is the point mass at `M`; this is
+included. If $`U` or $`V` is not positive semidefinite, the law is the point mass at $`M`; this is
 an explicit branch, because the Kronecker product of two negative definite matrices is positive
 definite. Matrices with an empty row or column type also give the point mass.
 
 ## Main results
 
-* `TauCeti.Probability.map_vec_matrixNormalMeasure`: the vectorized law is multivariate
+* {forward}`TauCeti.Probability.map_vec_matrixNormalMeasure`: the vectorized law is multivariate
   Gaussian with Kronecker covariance.
-* `TauCeti.Probability.map_rowMajor_matrixNormalMeasure`,
-  `TauCeti.Probability.matrixNormalMeasure_eq_map_rowMajor`: the row-major presentation, through
-  the Gaussian with covariance `U ⊗ₖ V`.
-* `TauCeti.Probability.covariance_matrixNormalMeasure`: entries have covariance
-  `U i k * V j l`.
-* `TauCeti.Probability.map_transpose_matrixNormalMeasure`: the transpose is matrix normal with
-  mean `Mᵀ` and the row and column covariances exchanged.
-* `TauCeti.Probability.map_mul_mul_add_matrixNormalMeasure`: the image under `X ↦ A * X * B + C`
-  is matrix normal with parameters `A * M * B + C`, `A * U * Aᵀ` and `Bᵀ * V * B`.
-* `TauCeti.Probability.map_row_matrixNormalMeasure`, `map_col_matrixNormalMeasure`: rows and
-  columns are multivariate Gaussian.
+* {forward}`TauCeti.Probability.map_rowMajor_matrixNormalMeasure`,
+  {forward}`TauCeti.Probability.matrixNormalMeasure_eq_map_rowMajor`: the row-major presentation,
+  through the Gaussian with covariance $`U \otimes V`.
+* {forward}`TauCeti.Probability.covariance_matrixNormalMeasure`: entries have covariance
+  $`U(i, k) \cdot V(j, l)`.
+* {forward}`TauCeti.Probability.map_transpose_matrixNormalMeasure`: the transpose is matrix normal
+  with mean $`M^T` and the row and column covariances exchanged.
+* {forward}`TauCeti.Probability.map_mul_mul_add_matrixNormalMeasure`: the image under
+  $`X \mapsto A \cdot X \cdot B + C` is matrix normal with parameters $`A \cdot M \cdot B + C`,
+  $`A \cdot U \cdot A^T` and $`B^T \cdot V \cdot B`.
+* {forward}`TauCeti.Probability.map_row_matrixNormalMeasure`,
+  {forward (full := TauCeti.Probability.map_col_matrixNormalMeasure)}`map_col_matrixNormalMeasure`:
+  rows and columns are multivariate Gaussian.
 
 ## References
 
-* A. K. Gupta and D. K. Nagar, *Matrix Variate Distributions*, Chapman & Hall/CRC, 2000,
+* A. K. Gupta and D. K. Nagar, _Matrix Variate Distributions_, Chapman & Hall/CRC, 2000,
   chapter 2.
 -/
 
@@ -66,10 +72,10 @@ variable {ι κ ι' κ' α : Type*} [Fintype ι] [Fintype κ] [Fintype ι'] [Fin
   [DecidableEq ι] [DecidableEq κ] [DecidableEq ι'] [DecidableEq κ']
 
 open Classical in
-/-- The matrix normal law on `ι × κ` real matrices with mean `M`, row covariance `U` and column
-covariance `V`: its column-stacking vectorization is the multivariate Gaussian with mean `vec M`
-and covariance `V ⊗ₖ U`. If `U` or `V` is not positive semidefinite, it is the point mass at
-`M`. -/
+/-- The matrix normal law on $`\iota \times \kappa` real matrices with mean {lean}`M`, row
+covariance {lean}`U` and column covariance {lean}`V`: its column-stacking vectorization is the
+multivariate Gaussian with mean $`\operatorname{vec}(M)` and covariance {lean}`V ⊗ₖ U`. If {lean}`U`
+or {lean}`V` is not positive semidefinite, it is the point mass at {lean}`M`. -/
 def matrixNormalMeasure (M : Matrix ι κ ℝ) (U : Matrix ι ι ℝ) (V : Matrix κ κ ℝ) :
     Measure (Matrix ι κ ℝ) :=
   if U.PosSemidef ∧ V.PosSemidef then
@@ -187,8 +193,8 @@ theorem integral_apply_matrixNormalMeasure (M : Matrix ι κ ℝ) (U : Matrix ι
       integral_map Matrix.measurable_apply.aemeasurable (by fun_prop)]
   · rw [matrixNormalMeasure_of_not_posSemidef M h, integral_dirac]
 
-/-- For positive semidefinite covariances `U` and `V`, entries `(i, j)` and `(k, l)` of a matrix
-normal matrix have covariance `U i k * V j l`. -/
+/-- For positive semidefinite covariances {lean}`U` and {lean}`V`, entries $`(i, j)` and $`(k, l)`
+of a matrix normal matrix have covariance {lean}`U i k * V j l`. -/
 theorem covariance_matrixNormalMeasure (M : Matrix ι κ ℝ) {U : Matrix ι ι ℝ}
     {V : Matrix κ κ ℝ} (hU : U.PosSemidef) (hV : V.PosSemidef) (i k : ι) (j l : κ) :
     cov[fun X => X i j, fun X => X k l; matrixNormalMeasure M U V] = U i k * V j l := by
@@ -222,9 +228,9 @@ theorem map_transpose_matrixNormalMeasure (M : Matrix ι κ ℝ) (U : Matrix ι 
       matrixNormalMeasure_of_not_posSemidef Mᵀ fun h' => h ⟨h'.2, h'.1⟩,
       Measure.map_dirac' (by fun_prop)]
 
-/-- **Row-major presentation.** For positive semidefinite covariances, reading the entries of a
+/-- *Row-major presentation.* For positive semidefinite covariances, reading the entries of a
 matrix normal matrix in row-major order gives the multivariate Gaussian with the row-major mean and
-covariance `U ⊗ₖ V`, whose entry at `((i, j), (k, l))` is `U i k * V j l`. -/
+covariance {lean}`U ⊗ₖ V`, whose entry at $`((i, j), (k, l))` is $`U(i, k) \cdot V(j, l)`. -/
 theorem map_rowMajor_matrixNormalMeasure (M : Matrix ι κ ℝ) {U : Matrix ι ι ℝ}
     {V : Matrix κ κ ℝ} (hU : U.PosSemidef) (hV : V.PosSemidef) :
     (matrixNormalMeasure M U V).map (fun X => WithLp.toLp 2 fun ij : ι × κ => X ij.1 ij.2) =
@@ -237,9 +243,9 @@ theorem map_rowMajor_matrixNormalMeasure (M : Matrix ι κ ℝ) {U : Matrix ι �
   rw [← map_transpose_matrixNormalMeasure, Measure.map_map (by fun_prop) (by fun_prop)] at h
   simpa only [Function.comp_def, hrow] using h
 
-/-- **Row-major presentation.** For positive semidefinite covariances, the matrix normal law is
-the image, under the inverse of the row-major flattening `TauCeti.matrixRowMajorMeasurableEquiv`, of
-the multivariate Gaussian with the row-major mean and covariance `U ⊗ₖ V`. -/
+/-- *Row-major presentation.* For positive semidefinite covariances, the matrix normal law is the
+image, under the inverse of the row-major flattening {name}`TauCeti.matrixRowMajorMeasurableEquiv`,
+of the multivariate Gaussian with the row-major mean and covariance {lean}`U ⊗ₖ V`. -/
 theorem matrixNormalMeasure_eq_map_rowMajor (M : Matrix ι κ ℝ) {U : Matrix ι ι ℝ}
     {V : Matrix κ κ ℝ} (hU : U.PosSemidef) (hV : V.PosSemidef) :
     matrixNormalMeasure M U V =
@@ -275,7 +281,8 @@ theorem map_col_matrixNormalMeasure (M : Matrix ι κ ℝ) {U : Matrix ι ι ℝ
   simpa [hcov] using h
 
 omit [Fintype ι'] [Fintype κ'] [DecidableEq ι'] [DecidableEq κ'] in
-/-- Vectorization turns `X ↦ A * X * B + C` into the affine map with linear part `Bᵀ ⊗ₖ A`. -/
+/-- Vectorization turns $`X \mapsto A \cdot X \cdot B + C` into the affine map with linear part
+{lean}`Bᵀ ⊗ₖ A`. -/
 private theorem matrixVecMeasurableEquiv_mul_mul_add (A : Matrix ι' ι ℝ) (B : Matrix κ κ' ℝ)
     (C : Matrix ι' κ' ℝ) (X : Matrix ι κ ℝ) :
     matrixVecMeasurableEquiv 2 (A * X * B + C) =
@@ -285,10 +292,11 @@ private theorem matrixVecMeasurableEquiv_mul_mul_add (A : Matrix ι' ι ℝ) (B 
     simpa using Matrix.kronecker_mulVec_vec A X Bᵀ
   simp [hK]
 
-/-- **Affine transport of matrix normal laws.** For positive semidefinite covariances `U` and
-`V`, the image of a matrix normal matrix `X` under `X ↦ A * X * B + C` is matrix normal with mean
-`A * M * B + C`, row covariance `A * U * Aᵀ` and column covariance `Bᵀ * V * B`. The matrices `A`
-and `B` may be rectangular and singular. -/
+/-- *Affine transport of matrix normal laws.* For positive semidefinite covariances {lean}`U` and
+{lean}`V`, the image of a matrix normal matrix $`X` under $`X \mapsto A \cdot X \cdot B + C` is
+matrix normal with mean $`A \cdot M \cdot B + C`, row covariance $`A \cdot U \cdot A^T` and column
+covariance $`B^T \cdot V \cdot B`. The matrices {lean}`A` and {lean}`B` may be rectangular and
+singular. -/
 theorem map_mul_mul_add_matrixNormalMeasure (M : Matrix ι κ ℝ) {U : Matrix ι ι ℝ}
     {V : Matrix κ κ ℝ} (hU : U.PosSemidef) (hV : V.PosSemidef) (A : Matrix ι' ι ℝ)
     (B : Matrix κ κ' ℝ) (C : Matrix ι' κ' ℝ) :

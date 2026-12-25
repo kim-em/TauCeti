@@ -10,44 +10,49 @@ import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.Probability.Distributions.Gaussian.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditioning a Gaussian vector with rank-one covariance
 
-A Gaussian vector with mean `m` and rank-one covariance `c cᵀ` is `m + Z • c` for a single
-standard Gaussian factor `Z`. Observing a block whose loadings do not all vanish therefore
-determines `Z`, and with it the whole vector: the conditional law of the retained block is a
+A Gaussian vector with mean $`m` and rank-one covariance $`c c^T` is $`m + Z \cdot c` for a single
+standard Gaussian factor $`Z`. Observing a block whose loadings do not all vanish therefore
+determines $`Z`, and with it the whole vector: the conditional law of the retained block is a
 point mass. The observed covariance is singular as soon as the observed block has two
 coordinates, so this is a test of the pseudoinverse conditioning formulas of
-`TauCeti.Probability.condDistrib_multivariateGaussian`.
+{name}`TauCeti.Probability.condDistrib_multivariateGaussian`.
 
-Write `a` and `b` for the retained and observed loadings. The observed covariance `b bᵀ` has
-pseudoinverse `b bᵀ / (b ⬝ b)²`, the generalized Schur complement vanishes when `b ≠ 0`, and the
-regression mean is `m₁ + a (b ⬝ (x₂ - m₂)) / (b ⬝ b)` at every observation `x₂`. Almost surely
-the observed deviation `x₂ - m₂` is a multiple of `b`, so the conditional law is the point mass
-at `m₁ + a (x₂ k - m₂ k) / b k` for any observed coordinate `k` with `b k ≠ 0`.
+Write $`a` and $`b` for the retained and observed loadings. The observed covariance $`b b^T` has
+pseudoinverse $`b b^T / (b \cdot b)^2`, the generalized Schur complement vanishes when $`b \ne 0`,
+and the regression mean is $`m_1 + a (b \cdot (x_2 - m_2)) / (b \cdot b)` at every observation
+$`x_2`. Almost surely the observed deviation $`x_2 - m_2` is a multiple of $`b`, so the conditional
+law is the point mass at $`m_1 + a (x_2(k) - m_2(k)) / b(k)` for any observed coordinate $`k` with
+$`b k \ne 0`.
 
-Constant positive covariance `v` describes jointly Gaussian coordinates that are almost surely
+Constant positive covariance $`v` describes jointly Gaussian coordinates that are almost surely
 identical up to their means. With a nonempty observed block, the pointwise kernel shifts the
 retained means by the average observed deviation. Almost surely this agrees with the shift by
 any one observed deviation.
 
 ## Main results
 
-* `Matrix.gaussianCondCov_vecMulVec_self`: the conditional covariance vanishes when some
+* {forward}`Matrix.gaussianCondCov_vecMulVec_self`: the conditional covariance vanishes when some
   observed loading is nonzero;
-* `EuclideanSpace.gaussianCondMean_vecMulVec_self_apply`: the regression mean;
-* `EuclideanSpace.gaussianCondKernel_vecMulVec_self`: the conditional kernel is a point mass;
-* `EuclideanSpace.gaussianCondKernel_matrixOf_const`: for positive constant covariance the
+* {forward}`EuclideanSpace.gaussianCondMean_vecMulVec_self_apply`: the regression mean;
+* {forward}`EuclideanSpace.gaussianCondKernel_vecMulVec_self`: the conditional kernel is a point
+  mass;
+* {forward}`EuclideanSpace.gaussianCondKernel_matrixOf_const`: for positive constant covariance the
   pointwise kernel uses the average observed deviation;
-* `TauCeti.Probability.condDistrib_multivariateGaussian_vecMulVec_self`: the regular conditional
-  law is the point mass determined by one observed coordinate;
-* `TauCeti.Probability.condDistrib_multivariateGaussian_const`: the case of identical
+* {forward}`TauCeti.Probability.condDistrib_multivariateGaussian_vecMulVec_self`: the regular
+  conditional law is the point mass determined by one observed coordinate;
+* {forward}`TauCeti.Probability.condDistrib_multivariateGaussian_const`: the case of identical
   coordinates.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley, 2003,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley, 2003,
   Chapter 2.
 -/
 
@@ -81,9 +86,9 @@ namespace EuclideanSpace
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
 
-/-- For a rank-one covariance `c cᵀ`, the regression mean adds to `m₁` the retained loading
+/-- For a rank-one covariance $`c c^T`, the regression mean adds to $`m_1` the retained loading
 times the loading-weighted observed deviation, divided by the squared length of the observed
-loadings. At zero observed loadings it is `m₁`. -/
+loadings. At zero observed loadings it is $`m_1`. -/
 theorem gaussianCondMean_vecMulVec_self_apply (m : EuclideanSpace ℝ (ι ⊕ κ)) (c : ι ⊕ κ → ℝ)
     (x₂ : EuclideanSpace ℝ κ) (i : ι) :
     m.gaussianCondMean (vecMulVec c c) x₂ i = m (Sum.inl i) +
@@ -145,10 +150,10 @@ namespace TauCeti.Probability
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-/-- **Conditioning a rank-one Gaussian vector.** If the joint covariance is `c cᵀ` and the
-observed loading `c k` is nonzero, the regular conditional law of the retained block is almost
-surely the point mass at `m₁ + a (x₂ k - m₂ k) / c k`, where `a` is the retained loading: the
-`k`-th observed coordinate determines the common Gaussian factor, even though the observed
+/-- *Conditioning a rank-one Gaussian vector.* If the joint covariance is $`c c^T` and the observed
+loading $`c(k)` is nonzero, the regular conditional law of the retained block is almost surely the
+point mass at $`m_1 + a (x_2(k) - m_2(k)) / c(k)`, where $`a` is the retained loading: the
+{lean}`k`-th observed coordinate determines the common Gaussian factor, even though the observed
 covariance is singular in dimension at least two. -/
 theorem condDistrib_multivariateGaussian_vecMulVec_self {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsFiniteMeasure P] (X : Ω → EuclideanSpace ℝ (ι ⊕ κ))
@@ -191,11 +196,11 @@ theorem condDistrib_multivariateGaussian_vecMulVec_self {Ω : Type*} [Measurable
   rw [hsum]
   field_simp
 
-/-- **Conditioning identical Gaussian coordinates.** If all covariances equal `v`, the
+/-- *Conditioning identical Gaussian coordinates.* If all covariances equal {lean}`v`, the
 coordinates agree almost surely up to their means. Conditioning on any block of them, such as
-on `(Z, Z)` despite its singular covariance, gives almost surely the point mass at the retained
-means shifted by the deviation of any one observed coordinate. For `v ≤ 0` the law is the point
-mass at `m` and the observed deviation vanishes almost surely. -/
+on $`(Z, Z)` despite its singular covariance, gives almost surely the point mass at the retained
+means shifted by the deviation of any one observed coordinate. For $`v \le 0` the law is the point
+mass at {lean}`m` and the observed deviation vanishes almost surely. -/
 theorem condDistrib_multivariateGaussian_const {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsFiniteMeasure P] (X : Ω → EuclideanSpace ℝ (ι ⊕ κ))
     (m : EuclideanSpace ℝ (ι ⊕ κ)) {v : ℝ}

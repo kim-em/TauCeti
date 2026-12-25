@@ -9,26 +9,30 @@ public import TauCeti.Probability.Independence.CondExp
 public import TauCeti.Probability.Distributions.Tilted
 import Mathlib.Probability.Independence.Integration
 
+set_option doc.verso true
+
 /-!
 # Gaussian change of measure with a known random drift
 
-Let `Y` have law `N(0,v)` independently of a sigma algebra `m`, and let `a` be
-`m`-measurable. Under the density `exp(a Y - v a²/2)`, the corrected variable
-`Y - v a` again has law `N(0,v)` and is independent of `m`. The new measure is a
-probability measure agreeing with the original one on `m`.
+Let $`Y` have law $`N(0,v)` independently of a sigma algebra $`m`, and let $`a` be
+$`m`-measurable. Under the density $`\exp(a Y - v a^2/2)`, the corrected variable
+$`Y - v a` again has law $`N(0,v)` and is independent of $`m`. The new measure is a
+probability measure agreeing with the original one on $`m`.
 
-No boundedness or moment assumption on `a` is necessary for this single-step
+No boundedness or moment assumption on $`a` is necessary for this single-step
 change of measure. In particular, this calculation applies to a predictable
 Brownian drift frozen at the left endpoint of an interval. It does not assert
 normality of the uncorrected randomly shifted variable.
 
 The calculation uses the Cameron–Martin formula
-`lintegral_ofReal_exp_mul_comp_sub_gaussianReal` for each fixed coefficient and
-`map_restrict_prodMk_eq_prod_of_indep` to freeze a coefficient on a past event.
+{name (full := TauCeti.Probability.lintegral_ofReal_exp_mul_comp_sub_gaussianReal)}`lintegral_ofReal_exp_mul_comp_sub_gaussianReal`
+for each fixed coefficient and
+{name (full := TauCeti.Probability.map_restrict_prodMk_eq_prod_of_indep)}`map_restrict_prodMk_eq_prod_of_indep`
+to freeze a coefficient on a past event.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second
   edition, Springer, 1991, §3.5.
 -/
 
@@ -44,7 +48,7 @@ namespace TauCeti.Probability
 variable {Ω : Type*} {m mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {a Y : Ω → ℝ} {v : ℝ≥0}
 
-/-- **One-step random-drift change of law.** A past event and a corrected Gaussian
+/-- *One-step random-drift change of law.* A past event and a corrected Gaussian
 increment factor under the normalized exponential density, even for unbounded
 past-measurable coefficients. -/
 theorem withDensity_exp_inter_preimage_of_indep_gaussian (hm : m ≤ mΩ)

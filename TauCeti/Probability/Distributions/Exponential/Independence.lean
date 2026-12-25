@@ -8,16 +8,21 @@ module
 public import TauCeti.Probability.Distributions.Exponential.Basic
 import TauCeti.Probability.Independence.Integration
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An exponential variable and an independent variable
 
-Let `X` have the exponential law `expMeasure δ` of positive rate. Memorylessness says that the
-excess of `X` over a nonnegative constant threshold, given that `X` exceeds it, again has the law
-`expMeasure δ`. This file extends it to a random threshold independent of `X`: the threshold is
-`θ (V ω)` for a random variable `V` independent of `X`, restricted to an event `V ω ∈ B` on which
-it is almost surely nonnegative. Integrating against the law of `V` reduces this to the constant
-case, `TauCeti.Probability.setLIntegral_Ioi_comp_sub_expMeasure`.
+Let $`X` have the exponential law {forward_lean (ns := ProbabilityTheory.HasLaw)}`expMeasure δ` of
+positive rate. Memorylessness says that the excess of $`X` over a nonnegative constant threshold,
+given that $`X` exceeds it, again has the law
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`expMeasure δ`. This file extends it to a random
+threshold independent of $`X`: the threshold is $`\theta(V(\omega))` for a random variable $`V`
+independent of $`X`, restricted to an event $`V \omega \in B` on which it is almost surely
+nonnegative. Integrating against the law of $`V` reduces this to the constant case,
+{name}`TauCeti.Probability.setLIntegral_Ioi_comp_sub_expMeasure`.
 
 The random-threshold form computes the overshoot of a random walk with exponential upward jumps
 over a level, as in the ruin problem with exponential claims, where the threshold depends on the
@@ -29,12 +34,12 @@ argument that is at least the rate, since the exponential factor is not integrab
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.setLIntegral_comp_sub_expMeasure_of_indepFun`: the overshoot of an
-  exponential variable over an independent nonnegative threshold is exponential, in integral
+* {forward}`ProbabilityTheory.HasLaw.setLIntegral_comp_sub_expMeasure_of_indepFun`: the overshoot of
+  an exponential variable over an independent nonnegative threshold is exponential, in integral
   form.
-* `ProbabilityTheory.HasLaw.lt_of_mgf_sub_ne_zero_of_expMeasure`: if the moment-generating
+* {forward}`ProbabilityTheory.HasLaw.lt_of_mgf_sub_ne_zero_of_expMeasure`: if the moment-generating
   function of the difference of an exponential variable and an independent variable is nonzero
-  at `t`, then `t` is less than the rate.
+  at $`t`, then $`t` is less than the rate.
 -/
 
 public section
@@ -47,11 +52,12 @@ namespace ProbabilityTheory.HasLaw
 variable {Ω β : Type*} {mΩ : MeasurableSpace Ω} {mβ : MeasurableSpace β} {P : Measure Ω}
   {X : Ω → ℝ} {δ : ℝ}
 
-/-- **The memoryless overshoot.** Let `X` have the exponential law of rate `δ` and be independent
-of `V`, and let `θ (V ω)` be a threshold that is almost surely nonnegative on the event
-`V ω ∈ B`. On the event that `V ω ∈ B` and `X` exceeds the threshold, the integral of a measurable
-function `g : ℝ → ℝ≥0∞` of the excess `X - θ V` is the probability of that event times the
-integral of `g` under the exponential law. -/
+/-- *The memoryless overshoot.* Let {lean}`X` have the exponential law of rate {lean}`δ` and be
+independent of {lean}`V`, and let $`\theta(V(\omega))` be a threshold that is almost surely
+nonnegative on the event $`V \omega \in B`. On the event that $`V \omega \in B` and {lean}`X`
+exceeds the threshold, the integral of a measurable function
+$`g : \mathbb{R} \to \mathbb{R}\ge0\infty` of the excess $`X - \theta V` is the probability of that
+event times the integral of {lean}`g` under the exponential law. -/
 theorem setLIntegral_comp_sub_expMeasure_of_indepFun {V : Ω → β} {θ : β → ℝ} {B : Set β}
     {g : ℝ → ℝ≥0∞} (hX : HasLaw X (expMeasure δ) P) (hV : AEMeasurable V P)
     (hθ : Measurable θ) (hB : MeasurableSet B) (hg : Measurable g) (hVX : IndepFun V X P)
@@ -106,9 +112,9 @@ theorem setLIntegral_comp_sub_expMeasure_of_indepFun {V : Ω → β} {θ : β �
         rw [← Measure.prod_apply hE, ← hX.map_eq, ← hVX.map_prod_eq_prod_map_map hV
           hX.aemeasurable, Measure.map_apply_of_aemeasurable hVXm hE, hpre]
 
-/-- If `X` has the exponential law of rate `δ` and is independent of `Y`, then the
-moment-generating function of `X - Y` is zero at every `t ≥ δ`, where `exp (t X)` is not
-integrable. So a nonzero value at `t` forces `t < δ`. -/
+/-- If {lean}`X` has the exponential law of rate {lean}`δ` and is independent of {lean}`Y`, then the
+moment-generating function of $`X - Y` is zero at every $`t \ge \delta`, where $`\exp(t(X))` is not
+integrable. So a nonzero value at {lean}`t` forces $`t < \delta`. -/
 theorem lt_of_mgf_sub_ne_zero_of_expMeasure {Y : Ω → ℝ} {t : ℝ} (hX : HasLaw X (expMeasure δ) P)
     (hY : AEMeasurable Y P) (hXY : IndepFun X Y P) (hmgf : mgf (fun ω ↦ X ω - Y ω) P t ≠ 0) :
     t < δ := by

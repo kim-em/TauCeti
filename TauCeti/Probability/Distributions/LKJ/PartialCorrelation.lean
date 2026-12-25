@@ -12,44 +12,49 @@ import TauCeti.Probability.Distributions.Beta.Symmetric
 import TauCeti.MeasureTheory.Measure.PiWithDensity
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laws of LKJ partial correlations
 
-In partial-correlation coordinates the LKJ density of shape `η > 0` factors into independent
-one-dimensional densities. The partial correlation in zero-based column `j` of a `p × p`
+In partial-correlation coordinates the LKJ density of shape $`\eta > 0` factors into independent
+one-dimensional densities. The partial correlation in zero-based column $`j` of a $`p \times p`
 correlation matrix is a centered symmetric Beta variable of shape
-`a = lkjPartialCorrelationShape p η ij = η + (p - j - 2) / 2`: if `X` has law `Beta(a, a)`, then
-the partial correlation has the law of `-1 + 2 * X`.
+$`a = \operatorname{lkjPartialCorrelationShape}(p, \eta, ij) = \eta + (p - j - 2) / 2`: if $`X` has
+law $`\operatorname{Beta}(a, a)`, then the partial correlation has the law of $`-1 + 2 \cdot X`.
 
-This file proves both directions of this correspondence as identities of measures on the
-strictly lower correlation coordinates, where the LKJ law has density
-`det R ^ (η - 1) / lkjNormalizer p η` on the positive-definite correlation region with respect to
-Lebesgue measure. These coordinates are identified with unit-diagonal symmetric matrices by
-`TauCeti.correlationMatrix`, which carries Lebesgue measure to `TauCeti.correlationLebesgue p`.
+This file proves both directions of this correspondence as identities of measures on the strictly
+lower correlation coordinates, where the LKJ law has density
+$`\det R^{\eta - 1} / \operatorname{lkjNormalizer}(p, \eta)` on the positive-definite correlation
+region with respect to Lebesgue measure. These coordinates are identified with unit-diagonal
+symmetric matrices by {name}`TauCeti.correlationMatrix`, which carries Lebesgue measure to
+{forward_lean}`TauCeti.correlationLebesgue p`.
 
-The proof is a change of variables through `TauCeti.correlationCoordinatesOfPartialCorrelation`.
-On the open cube the Jacobian times the determinant power is
-`TauCeti.Probability.lkjPartialCorrelationKernel`, and the normalizer is the product of the
-matching Beta constants. Thus the product of the Beta densities equals the Jacobian times the LKJ
-density pointwise, and no integral needs to be evaluated.
+The proof is a change of variables through
+{name}`TauCeti.correlationCoordinatesOfPartialCorrelation`. On the open cube the Jacobian times the
+determinant power is {name}`TauCeti.Probability.lkjPartialCorrelationKernel`, and the normalizer is
+the product of the matching Beta constants. Thus the product of the Beta densities equals the
+Jacobian times the LKJ density pointwise, and no integral needs to be evaluated.
 
 ## Main results
 
-* `TauCeti.Probability.map_correlationCoordinatesOfPartialCorrelation_pi_betaMeasure`: the
-  correlation matrix built from independent centered symmetric Beta partial correlations has the
-  LKJ density, in correlation coordinates;
-  `map_correlationMatrix_map_correlationCoordinatesOfPartialCorrelation_pi_betaMeasure` identifies
-  the resulting random matrix with `TauCeti.Probability.lkjMeasure p η`;
-  `TauCeti.Probability.map_coe_lkjMeasure` restates this, forgetting symmetry, as the law of the
-  Gram matrix `TauCeti.partialCorrelationGram` of the partial correlations.
-* `TauCeti.Probability.map_partialCorrelationOfCorrelationCoordinates_withDensity`: conversely,
-  the partial correlations of a correlation matrix with the LKJ density are independent centered
-  symmetric Beta variables.
-* `TauCeti.Probability.map_partialCorrelationOfCorrelationCoordinates_lkjMeasure` transfers this
-  joint law to the symmetric-matrix carrier of `lkjMeasure`;
-  `ProbabilityTheory.HasLaw.iIndepFun_partialCorrelation_lkjMeasure` gives joint independence
-  for any random matrix with this law.
+* {forward}`TauCeti.Probability.map_correlationCoordinatesOfPartialCorrelation_pi_betaMeasure`: the
+  correlation matrix built from independent centered symmetric Beta partial correlations has the LKJ
+  density, in correlation coordinates;
+  {forward (full := TauCeti.Probability.map_correlationMatrix_map_correlationCoordinatesOfPartialCorrelation_pi_betaMeasure)}`map_correlationMatrix_map_correlationCoordinatesOfPartialCorrelation_pi_betaMeasure`
+  identifies the resulting random matrix with {forward_lean}`TauCeti.Probability.lkjMeasure p η`;
+  {forward}`TauCeti.Probability.map_coe_lkjMeasure` restates this, forgetting symmetry, as the law
+  of the Gram matrix {name}`TauCeti.partialCorrelationGram` of the partial correlations.
+* {forward}`TauCeti.Probability.map_partialCorrelationOfCorrelationCoordinates_withDensity`:
+  conversely, the partial correlations of a correlation matrix with the LKJ density are independent
+  centered symmetric Beta variables.
+* {forward}`TauCeti.Probability.map_partialCorrelationOfCorrelationCoordinates_lkjMeasure` transfers
+  this joint law to the symmetric-matrix carrier of
+  {forward_lean (ns := TauCeti.Probability)}`lkjMeasure`;
+  {forward}`ProbabilityTheory.HasLaw.iIndepFun_partialCorrelation_lkjMeasure` gives joint
+  independence for any random matrix with this law.
 
 ## References
 
@@ -82,10 +87,11 @@ private theorem prod_sqrt_pow_mul_lkj_density {z : strictLowerTriangle p → ℝ
     lkjPartialCorrelationKernel_def, ← prod_beta_lkjPartialCorrelationShape,
     Finset.prod_div_distrib]
 
-/-- **Independent-Beta construction of the LKJ law.** If each partial correlation is
-`-1 + 2 * X` for independent `X ~ Beta(a, a)` with `a = lkjPartialCorrelationShape p η ij`, then
-the resulting correlation matrix has density `det R ^ (η - 1) / lkjNormalizer p η` on the
-positive-definite correlation region, in strictly lower correlation coordinates. -/
+/-- *Independent-Beta construction of the LKJ law.* If each partial correlation is $`-1 + 2 \cdot X`
+for independent $`X \sim \operatorname{Beta}(a, a)` with
+$`a = \operatorname{lkjPartialCorrelationShape}(p, \eta, ij)`, then the resulting correlation matrix
+has density $`\det R^{\eta - 1} / \operatorname{lkjNormalizer}(p, \eta)` on the positive-definite
+correlation region, in strictly lower correlation coordinates. -/
 theorem map_correlationCoordinatesOfPartialCorrelation_pi_betaMeasure (hη : 0 < η) :
     (Measure.pi fun ij : strictLowerTriangle p ↦
         (betaMeasure (lkjPartialCorrelationShape p η ij)
@@ -137,10 +143,10 @@ theorem map_correlationCoordinatesOfPartialCorrelation_pi_betaMeasure (hη : 0 <
       exact (Finset.prod_eq_zero (Finset.mem_univ ij)
         (by simp only [D, indicator_of_notMem hij'])).symm
 
-/-- **Independent-Beta construction of the LKJ law, as random matrices.** The correlation matrix
+/-- *Independent-Beta construction of the LKJ law, as random matrices.* The correlation matrix
 built from independent centered symmetric Beta partial correlations, with the shapes of
-`TauCeti.Probability.map_correlationCoordinatesOfPartialCorrelation_pi_betaMeasure`, has the
-LKJ law `TauCeti.Probability.lkjMeasure p η`. -/
+{name}`TauCeti.Probability.map_correlationCoordinatesOfPartialCorrelation_pi_betaMeasure`, has the
+LKJ law {lean}`TauCeti.Probability.lkjMeasure p η`. -/
 theorem map_correlationMatrix_map_correlationCoordinatesOfPartialCorrelation_pi_betaMeasure
     (hη : 0 < η) :
     ((Measure.pi fun ij : strictLowerTriangle p ↦
@@ -173,10 +179,11 @@ theorem map_coe_lkjMeasure (hη : 0 < η) :
     (lkjPartialCorrelationShape_pos hη)] with z hz
   exact coe_correlationMatrix_correlationCoordinatesOfPartialCorrelation (fun ij ↦ (hz ij).le)
 
-/-- **Independence of the LKJ partial correlations.** The partial correlations of a correlation
-matrix whose strictly lower coordinates have density `det R ^ (η - 1) / lkjNormalizer p η` on the
-positive-definite correlation region are independent. Each is `-1 + 2 * X` for
-`X ~ Beta(a, a)` with `a = lkjPartialCorrelationShape p η ij`. -/
+/-- *Independence of the LKJ partial correlations.* The partial correlations of a correlation matrix
+whose strictly lower coordinates have density
+$`\det R^{\eta - 1} / \operatorname{lkjNormalizer}(p, \eta)` on the positive-definite correlation
+region are independent. Each is $`-1 + 2 \cdot X` for $`X \sim \operatorname{Beta}(a, a)` with
+$`a = \operatorname{lkjPartialCorrelationShape}(p, \eta, ij)`. -/
 theorem map_partialCorrelationOfCorrelationCoordinates_withDensity (hη : 0 < η) :
     ((volume.restrict (posDefCorrelationRegion p)).withDensity fun x ↦
         ENNReal.ofReal ((correlationMatrix p x : Matrix (Fin p) (Fin p) ℝ).det ^ (η - 1) /

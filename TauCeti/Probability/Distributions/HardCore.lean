@@ -8,24 +8,26 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Clique
 public import Mathlib.Probability.Distributions.Uniform
 
+set_option doc.verso true
+
 /-!
 # The hard-core distribution on independent sets
 
-For a finite simple graph and a nonnegative activity `a`, the hard-core law assigns
-an independent set `I` mass proportional to `a ^ I.card`. The empty set ensures
+For a finite simple graph and a nonnegative activity $`a`, the hard-core law assigns
+an independent set $`I` mass proportional to $`a^{|I|}`. The empty set ensures
 that the partition function is positive, even at activity zero and on an empty
 vertex type. At activity zero the law is concentrated on the empty set; at
 activity one it is uniform on all independent sets.
 
 The single-site balance identity compares two configurations that agree away
 from one vertex. It is the weight identity behind reversibility of single-site
-hard-core sampling: the occupied and vacant choices have weights `a` and `1`.
+hard-core sampling: the occupied and vacant choices have weights $`a` and $`1`.
 No Markov kernel or convergence assertion is introduced here. The carrier is
 Mathlib's finite-set subtype with its existing independent-set predicate.
 
 ## References
 
-* Vincent Tassion, *Applied Stochastic Processes*, ETH Zürich, Spring 2025,
+* Vincent Tassion, _Applied Stochastic Processes_, ETH Zürich, Spring 2025,
   Chapter 4 (hard-core sampling).
 -/
 
@@ -131,7 +133,7 @@ theorem hardCorePMF_one_toMeasure
     dirac_apply' _ hs, tsum_fintype, Set.indicator, mul_ite]
 
 open Classical in
-/-- Single-site balance: if two independent sets agree off `v`, their Gibbs
+/-- Single-site balance: if two independent sets agree off {lean}`v`, their Gibbs
 masses balance the occupied/vacant weights. This includes activity zero. -/
 theorem hardCorePMF_single_site_balance (a : ℝ≥0)
     (I J : {s : Finset V // G.IsIndepSet (s : Set V)}) (v : V)

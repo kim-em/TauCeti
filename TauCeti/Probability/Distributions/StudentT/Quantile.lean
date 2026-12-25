@@ -7,25 +7,33 @@ module
 
 public import TauCeti.Probability.Distributions.StudentT.Cdf
 public import TauCeti.Probability.Quantile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of Student's t laws
 
-For positive degree `ν`, this file inverts the Student t cdf using the inverse regularized
-incomplete Beta function with shapes `ν / 2` and `1 / 2`. The lower and upper halves use levels
-`2 * u` and `2 * (1 - u)` respectively, and the median quantile is zero. The quantile is continuous
-and strictly increasing on the interior probability levels, with limits minus and plus infinity.
+For positive degree $`\nu`, this file inverts the Student t cdf using the inverse regularized
+incomplete Beta function with shapes $`\nu / 2` and $`1 / 2`. The lower and upper halves use levels
+$`2 \cdot u` and $`2 \cdot (1 - u)` respectively, and the median quantile is zero. The quantile is
+continuous and strictly increasing on the interior probability levels, with limits minus and plus
+infinity.
 
 ## Main results
 
-* `quantile_studentTMeasure` gives the explicit formula at every level `0 < u < 1`.
-* `quantile_studentTMeasure_half` gives its value at the median.
-* `tendsto_quantile_studentTMeasure_nhdsGT_zero` and
-  `tendsto_quantile_studentTMeasure_nhdsLT_one` give the endpoint limits in `EReal`.
+* {forward (full := TauCeti.Probability.quantile_studentTMeasure)}`quantile_studentTMeasure` gives
+  the explicit formula at every level $`0 < u < 1`.
+* {forward (full := TauCeti.Probability.quantile_studentTMeasure_half)}`quantile_studentTMeasure_half`
+  gives its value at the median.
+* {forward (full := TauCeti.Probability.tendsto_quantile_studentTMeasure_nhdsGT_zero)}`tendsto_quantile_studentTMeasure_nhdsGT_zero`
+  and
+  {forward (full := TauCeti.Probability.tendsto_quantile_studentTMeasure_nhdsLT_one)}`tendsto_quantile_studentTMeasure_nhdsLT_one`
+  give the endpoint limits in {name}`EReal`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, and N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 28.
 -/
 
@@ -48,7 +56,8 @@ private theorem studentT_betaArgument_sqrt (hν : 0 < ν) {b : ℝ} (hb : b ∈ 
   field_simp [hb.1.ne', hν.ne']
   ring
 
-/-- The median quantile of a Student t law is zero (for `ν ≤ 0` the law is the zero measure). -/
+/-- The median quantile of a Student t law is zero (for $`\nu \le 0` the law is the zero measure).
+-/
 @[simp]
 theorem quantile_studentTMeasure_half :
     (studentTMeasure ν).quantile (2⁻¹) = 0 := by

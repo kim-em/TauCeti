@@ -10,20 +10,22 @@ public import TauCeti.Probability.Quantile.Discrete
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 
+set_option doc.verso true
+
 /-!
 # Quantiles of Yule–Simon laws
 
-An interior lower quantile of a real-cast Yule–Simon law is the least positive integer `k`
-whose upper tail `k B(k, ρ + 1)` is at most the complementary level. The weak inequality
+An interior lower quantile of a real-cast Yule–Simon law is the least positive integer $`k`
+whose upper tail $`k B(k, \rho + 1)` is at most the complementary level. The weak inequality
 retains equality at cumulative jumps. Positivity of the index is essential: the beta-function
 expression vanishes at zero, whereas the probability of exceeding zero is one.
 
-The quantile is one through the first-atom mass `ρ / (ρ + 1)`. Its one-sided limits at levels
+The quantile is one through the first-atom mass $`\rho / (\rho + 1)`. Its one-sided limits at levels
 zero and one are respectively one and positive infinity, the endpoints of its support.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, and S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, and S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Section 6.10.3.
 -/
 
@@ -39,7 +41,7 @@ namespace TauCeti.Probability
 variable {ρ u : ℝ}
 
 /-- A natural number is the Yule–Simon lower quantile exactly when it is the least positive
-index whose explicit beta-function tail is at most `1 - u`. -/
+index whose explicit beta-function tail is at most $`1 - u`. -/
 theorem quantile_map_cast_yuleSimonMeasure_eq_iff (hρ : 0 < ρ) (hu : u ∈ Ioo 0 1) (k : ℕ) :
     ((yuleSimonMeasure ρ).map (Nat.cast : ℕ → ℝ)).quantile u = k ↔
       IsLeast {n : ℕ | n ≠ 0 ∧ n * beta n (ρ + 1) ≤ 1 - u} k := by

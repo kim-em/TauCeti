@@ -11,65 +11,77 @@ public import Mathlib.Probability.Distributions.Bernoulli
 public import Mathlib.Probability.Kernel.Basic
 public import Mathlib.Probability.ProductMeasure
 public import Mathlib.Probability.UniformOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bit strings, mutation masks and the elitist mutation chain
 
-The simplest evolutionary algorithms search the bit strings `Fin n → Bool` (with `true` for a
-one) for a maximum of an objective `f`. One step of the elitist algorithm draws a *mask*
-`m : Fin n → Bool` from a fixed law `M`, forms the *offspring* `x ∆ m` by flipping the bits of
-the current string `x` where the mask is `true` (the symmetric difference, which on `Bool` is
-exclusive or), and replaces `x` by its offspring when `f x ≤ f (x ∆ m)`. Offspring of equal
-value are accepted. Either choice preserves every bit where the mask is `false`.
-The successive strings form a Markov chain, whose kernel is
-`TauCeti.elitistKernel`; the runtime of the algorithm is a hitting time of this chain.
+The simplest evolutionary algorithms search the bit strings {forward_lean}`Fin n → Bool` (with
+{name}`true` for a one) for a maximum of an objective $`f`. One step of the elitist algorithm draws
+a _mask_ {forward_lean}`(m : Fin n → Bool)` from a fixed law $`M`, forms the _offspring_
+$`x \mathbin{\Delta} m` by flipping the bits of the current string $`x` where the mask is
+{name}`true` (the symmetric difference, which on {name}`Bool` is exclusive or), and replaces $`x` by
+its offspring when $`f(x) \le f(x \mathbin{\Delta} m)`. Offspring of equal value are accepted.
+Either choice preserves every bit where the mask is {name}`false`. The successive strings form a
+Markov chain, whose kernel is {forward}`TauCeti.elitistKernel`; the runtime of the algorithm is a
+hitting time of this chain.
 
-The two standard mutation laws are *standard bit mutation* with rate `p`, which flips each bit
-independently with probability `p`, and *random local search*, which flips one uniformly chosen
-bit. The two standard objectives are `oneMax`, the number of ones, and `leadingOnes`, the length
-of the longest all-ones prefix.
-If the first zero is at position `i`, the LeadingOnes value
-is `i` and only the mask bits before `i` determine whether mutation lowers that value.
+The two standard mutation laws are _standard bit mutation_ with rate $`p`, which flips each bit
+independently with probability $`p`, and _random local search_, which flips one uniformly chosen
+bit. The two standard objectives are {forward (full := TauCeti.oneMax)}`oneMax`, the number of ones,
+and {forward (full := TauCeti.leadingOnes)}`leadingOnes`, the length of the longest all-ones prefix.
+If the first zero is at position $`i`, the LeadingOnes value is $`i` and only the mask bits before
+$`i` determine whether mutation lowers that value.
 
 ## Main definitions
 
-* `TauCeti.oneMax x`: the number of ones of `x`.
-* `TauCeti.leadingOnes x`: the number of positions `i` with `x j = true` for all `j ≤ i`.
-* `TauCeti.elitistStep f x m`: the offspring `x ∆ m` when `f x ≤ f (x ∆ m)`, otherwise `x`.
-* `TauCeti.elitistKernel f M`: the Markov kernel `x ↦ M.map (elitistStep f x)` of the elitist
-  algorithm with mask law `M`.
-* `TauCeti.bitFlipMask n p`: the law of a mask whose bits are independent and `true` with
-  probability `p`.
-* `TauCeti.rlsMask n`: the law of a mask with exactly one `true` bit, at a uniform position.
+* {forward_lean}`TauCeti.oneMax x`: the number of ones of $`x`.
+* {forward_lean}`TauCeti.leadingOnes x`: the number of positions $`i` with $`x(j) = \mathrm{true}`
+  for all $`j \le i`.
+* {forward}`TauCeti.elitistStep` applied to $`f`, $`x` and $`m`: the offspring
+  $`x \mathbin{\Delta} m` when $`f(x) \le f(x \mathbin{\Delta} m)`, otherwise $`x`.
+* {forward}`TauCeti.elitistKernel` applied to $`f` and $`M`: the Markov kernel sending $`x` to
+  the pushforward of $`M` along {forward}`TauCeti.elitistStep` applied to $`f` and $`x`, the
+  kernel of the elitist algorithm with mask law $`M`.
+* {forward_lean}`TauCeti.bitFlipMask n p`: the law of a mask whose bits are independent and
+  {name}`true` with probability $`p`.
+* {forward_lean}`TauCeti.rlsMask n`: the law of a mask with exactly one {name}`true` bit, at a
+  uniform position.
 
 ## Main statements
 
-* `TauCeti.lt_leadingOnes_iff`: `i < leadingOnes x` exactly when `x j = true` for all `j ≤ i`.
-* `TauCeti.le_leadingOnes_iff` tests `i ≤ leadingOnes x` using only the bits before `i`.
-* `TauCeti.leadingOnes_eq_iff` identifies level `i < n` by the first zero at position `i`.
-* `LE.le.le_leadingOnes_symmDiff_iff` says that a prefix of ones survives mutation exactly
+* {forward}`TauCeti.lt_leadingOnes_iff`: {forward_lean (ns := TauCeti)}`i < leadingOnes x` exactly
+  when $`x(j) = \mathrm{true}` for all $`j \le i`.
+* {forward}`TauCeti.le_leadingOnes_iff` tests {forward_lean (ns := TauCeti)}`i ≤ leadingOnes x`
+  using only the bits before $`i`.
+* {forward}`TauCeti.leadingOnes_eq_iff` identifies level $`i < n` by the first zero at position
+  $`i`.
+* {forward}`LE.le.le_leadingOnes_symmDiff_iff` says that a prefix of ones survives mutation exactly
   when the mask leaves every bit of that prefix unchanged.
-* `TauCeti.oneMax_eq_iff_forall_eq_true` and `TauCeti.leadingOnes_eq_iff_forall_eq_true`: both
-  objectives take their largest value `n` exactly at the all-ones string.
-* `TauCeti.elitistStep_apply_of_eq_false`: a bit outside the mask stays unchanged whether the
-  offspring is accepted or rejected.
-* `TauCeti.elitistKernel_apply_of_notMem`: started outside a set `s`, the elitist chain enters
-  `s` with the probability of the masks whose offspring is accepted and lies in `s`.
-* `TauCeti.elitistKernel_apply_setOf_lt`: the elitist chain never lowers the objective;
-  `TauCeti.elitistKernel_apply_setOf_gt`: it raises the objective with the probability that the
-  offspring is strictly better.
-* `TauCeti.bitFlipMask_apply_pi`: under standard bit mutation a box of masks has the product of
-  the per-bit probabilities.
-* `TauCeti.bitFlipMask_apply_singleton`: a mask with `a` ones and `b` zeros has probability
-  `p ^ a * (1 - p) ^ b` under standard bit mutation.
-* `TauCeti.rlsMask_apply`: under random local search, a set of masks has probability the number
-  of positions whose one-bit mask it contains, divided by `n`.
+* {forward}`TauCeti.oneMax_eq_iff_forall_eq_true` and
+  {forward}`TauCeti.leadingOnes_eq_iff_forall_eq_true`: both objectives take their largest value
+  $`n` exactly at the all-ones string.
+* {forward}`TauCeti.elitistStep_apply_of_eq_false`: a bit outside the mask stays unchanged whether
+  the offspring is accepted or rejected.
+* {forward}`TauCeti.elitistKernel_apply_of_notMem`: started outside a set $`s`, the elitist chain
+  enters $`s` with the probability of the masks whose offspring is accepted and lies in $`s`.
+* {forward}`TauCeti.elitistKernel_apply_setOf_lt`: the elitist chain never lowers the objective;
+  {forward}`TauCeti.elitistKernel_apply_setOf_gt`: it raises the objective with the probability that
+  the offspring is strictly better.
+* {forward}`TauCeti.bitFlipMask_apply_pi`: under standard bit mutation a box of masks has the
+  product of the per-bit probabilities.
+* {forward}`TauCeti.bitFlipMask_apply_singleton`: a mask with $`a` ones and $`b` zeros has
+  probability $`p^a \cdot (1 - p)^b` under standard bit mutation.
+* {forward}`TauCeti.rlsMask_apply`: under random local search, a set of masks has probability the
+  number of positions whose one-bit mask it contains, divided by $`n`.
 
 ## References
 
-* B. Doerr, *Better runtime guarantees via stochastic domination*, arXiv:1801.04487v5 (2018),
+* B. Doerr, _Better runtime guarantees via stochastic domination_, arXiv:1801.04487v5 (2018),
   Algorithm 1.
-* J. Lengler, *Drift analysis*, arXiv:1712.00964v2 (2018), Algorithm 1 and the definitions of
+* J. Lengler, _Drift analysis_, arXiv:1712.00964v2 (2018), Algorithm 1 and the definitions of
   OneMax and LeadingOnes, p. 9.
 -/
 
@@ -84,7 +96,7 @@ variable {n : ℕ}
 
 /-! ### The objectives OneMax and LeadingOnes -/
 
-/-- `oneMax x` is the number of ones of the bit string `x`. -/
+/-- {lean}`oneMax x` is the number of ones of the bit string {lean}`x`. -/
 def oneMax (x : Fin n → Bool) : ℕ := #{i | x i = true}
 
 theorem oneMax_def (x : Fin n → Bool) : oneMax x = #{i | x i = true} := (rfl)
@@ -100,7 +112,7 @@ theorem oneMax_add_card_eq_false (x : Fin n → Bool) : oneMax x + #{i | x i = f
 theorem oneMax_eq_hammingDist (x : Fin n → Bool) : oneMax x = hammingDist x fun _ => false := by
   simp [oneMax_def, hammingDist]
 
-/-- OneMax takes its largest value `n` exactly at the all-ones string. -/
+/-- OneMax takes its largest value {lean}`n` exactly at the all-ones string. -/
 @[simp]
 theorem oneMax_eq_iff_forall_eq_true {x : Fin n → Bool} : oneMax x = n ↔ ∀ i, x i = true := by
   -- The ones and the zeros add up to `n`, so all bits are ones exactly when there is no zero.
@@ -110,8 +122,8 @@ theorem oneMax_eq_iff_forall_eq_true {x : Fin n → Bool} : oneMax x = n ↔ ∀
   rw [hzero, card_eq_zero, filter_eq_empty_iff]
   simp
 
-/-- `leadingOnes x` is the number of positions `i` such that `x j = true` for every `j ≤ i`: the
-length of the longest all-ones prefix of `x`. -/
+/-- {lean}`leadingOnes x` is the number of positions $`i` such that $`x(j) = \mathrm{true}` for
+every $`j \le i`: the length of the longest all-ones prefix of {lean}`x`. -/
 def leadingOnes (x : Fin n → Bool) : ℕ := #{i | ∀ j ≤ i, x j = true}
 
 theorem leadingOnes_def (x : Fin n → Bool) : leadingOnes x = #{i | ∀ j ≤ i, x j = true} :=
@@ -140,7 +152,8 @@ theorem apply_eq_true_of_lt_leadingOnes {x : Fin n → Bool} {i : Fin n}
     (h : (i : ℕ) < leadingOnes x) : x i = true :=
   lt_leadingOnes_iff.1 h i le_rfl
 
-/-- A string has at least `i` leading ones exactly when every bit before `i` is a one. -/
+/-- A string has at least {lean}`i` leading ones exactly when every bit before {lean}`i` is a one.
+-/
 theorem le_leadingOnes_iff {i : Fin n} {x : Fin n → Bool} :
     i.val ≤ leadingOnes x ↔ ∀ j < i, x j = true := by
   refine ⟨fun h j hj => apply_eq_true_of_lt_leadingOnes ((Fin.lt_def.mp hj).trans_le h), ?_⟩
@@ -149,13 +162,14 @@ theorem le_leadingOnes_iff {i : Fin n} {x : Fin n → Bool} :
   lift k to Fin n using hk.trans i.isLt
   exact lt_leadingOnes_iff.mpr fun j hj => h j (hj.trans_lt (Fin.lt_def.mpr hk))
 
-/-- Level `i` consists of the strings with their first zero at position `i`. -/
+/-- Level {lean}`i` consists of the strings with their first zero at position {lean}`i`. -/
 theorem leadingOnes_eq_iff {i : Fin n} {x : Fin n → Bool} :
     leadingOnes x = i.val ↔ (∀ j < i, x j = true) ∧ x i = false := by
   rw [eq_comm, le_antisymm_iff, le_leadingOnes_iff, ← not_lt, lt_leadingOnes_iff]
   grind
 
-/-- A prefix of `i` ones survives mutation exactly when the mask leaves all `i` bits alone. -/
+/-- A prefix of {lean}`i` ones survives mutation exactly when the mask leaves all {lean}`i` bits
+alone. -/
 theorem _root_.LE.le.le_leadingOnes_symmDiff_iff {i : Fin n} {x m : Fin n → Bool}
     (hx : i.val ≤ leadingOnes x) :
     i.val ≤ leadingOnes (x ∆ m) ↔ ∀ j < i, m j = false := by
@@ -168,7 +182,7 @@ theorem apply_leadingOnes_eq_false {x : Fin n → Bool} (h : leadingOnes x < n) 
     x ⟨leadingOnes x, h⟩ = false :=
   ((leadingOnes_eq_iff (x := x) (i := ⟨leadingOnes x, h⟩)).mp rfl).2
 
-/-- LeadingOnes takes its largest value `n` exactly at the all-ones string. -/
+/-- LeadingOnes takes its largest value {lean}`n` exactly at the all-ones string. -/
 @[simp]
 theorem leadingOnes_eq_iff_forall_eq_true {x : Fin n → Bool} :
     leadingOnes x = n ↔ ∀ i, x i = true := by
@@ -181,8 +195,9 @@ section Elitist
 
 variable {α : Type*} [LE α] [DecidableLE α]
 
-/-- One step of the elitist algorithm with objective `f` from the string `x` with the mask `m`:
-the offspring `x ∆ m` if it is at least as good as `x`, and `x` otherwise. -/
+/-- One step of the elitist algorithm with objective {lean}`f` from the string {lean}`x` with the
+mask {lean}`m`: the offspring {lean}`x ∆ m` if it is at least as good as {lean}`x`, and {lean}`x`
+otherwise. -/
 def elitistStep (f : (Fin n → Bool) → α) (x m : Fin n → Bool) : Fin n → Bool :=
   if f x ≤ f (x ∆ m) then x ∆ m else x
 
@@ -203,8 +218,9 @@ theorem elitistStep_apply_of_eq_false (f : (Fin n → Bool) → α) (x : Fin n �
     {m : Fin n → Bool} {i : Fin n} (hm : m i = false) : elitistStep f x m i = x i := by
   by_cases h : f x ≤ f (x ∆ m) <;> simp [h, hm]
 
-/-- The kernel of the elitist algorithm with objective `f` and mask law `M`: from `x` it moves to
-`elitistStep f x m` for a mask `m` drawn from `M`. -/
+/-- The kernel of the elitist algorithm with objective {lean}`f` and mask law {lean}`M`: from $`x`
+it moves to {name}`elitistStep` applied to {lean}`f`, $`x` and $`m`, for a mask $`m` drawn from
+{lean}`M`. -/
 noncomputable def elitistKernel (f : (Fin n → Bool) → α) (M : Measure (Fin n → Bool)) :
     Kernel (Fin n → Bool) (Fin n → Bool) :=
   Kernel.ofFunOfCountable fun x => M.map (elitistStep f x)
@@ -218,15 +234,15 @@ instance (f : (Fin n → Bool) → α) (M : Measure (Fin n → Bool)) [IsProbabi
     rw [elitistKernel_apply]
     infer_instance⟩
 
-/-- The probability that the elitist chain moves from `x` into the set `s` is the probability of
-the masks whose elitist step from `x` lands in `s`. -/
+/-- The probability that the elitist chain moves from {lean}`x` into the set {lean}`s` is the
+probability of the masks whose elitist step from {lean}`x` lands in {lean}`s`. -/
 theorem elitistKernel_apply_apply (f : (Fin n → Bool) → α) (M : Measure (Fin n → Bool))
     (x : Fin n → Bool) (s : Set (Fin n → Bool)) :
     elitistKernel f M x s = M (elitistStep f x ⁻¹' s) := by
   rw [elitistKernel_apply, Measure.map_apply (measurable_of_countable _) (.of_discrete)]
 
-/-- Started outside the set `s`, the elitist chain enters `s` exactly when the offspring is
-accepted and lies in `s`. -/
+/-- Started outside the set {lean}`s`, the elitist chain enters {lean}`s` exactly when the offspring
+is accepted and lies in {lean}`s`. -/
 theorem elitistKernel_apply_of_notMem (f : (Fin n → Bool) → α) (M : Measure (Fin n → Bool))
     {x : Fin n → Bool} {s : Set (Fin n → Bool)} (hx : x ∉ s) :
     elitistKernel f M x s = M {m | f x ≤ f (x ∆ m) ∧ x ∆ m ∈ s} := by
@@ -237,8 +253,8 @@ theorem elitistKernel_apply_of_notMem (f : (Fin n → Bool) → α) (M : Measure
   · simp [h]
   · simp [h, hx]
 
-/-- With a deterministic mask `m` the elitist chain moves deterministically to
-`elitistStep f x m`. -/
+/-- With a deterministic mask {lean}`m` the elitist chain moves deterministically to
+{lean}`elitistStep f x m`. -/
 @[simp]
 theorem elitistKernel_dirac_apply (f : (Fin n → Bool) → α) (m x : Fin n → Bool) :
     elitistKernel f (Measure.dirac m) x = Measure.dirac (elitistStep f x m) := by
@@ -263,8 +279,8 @@ theorem elitistKernel_apply_setOf_lt (f : (Fin n → Bool) → α) (M : Measure 
     (x : Fin n → Bool) : elitistKernel f M x {y | f y < f x} = 0 := by
   simp [elitistKernel_apply_apply, fun m => (le_elitistStep f x m).not_gt]
 
-/-- The elitist chain moves from `x` to a string of strictly larger objective value exactly when
-the offspring is strictly better than `x`. -/
+/-- The elitist chain moves from {lean}`x` to a string of strictly larger objective value exactly
+when the offspring is strictly better than {lean}`x`. -/
 theorem elitistKernel_apply_setOf_gt (f : (Fin n → Bool) → α) (M : Measure (Fin n → Bool))
     (x : Fin n → Bool) : elitistKernel f M x {y | f x < f y} = M {m | f x < f (x ∆ m)} := by
   rw [elitistKernel_apply_of_notMem f M (lt_irrefl (f x))]
@@ -276,8 +292,8 @@ end Monotone
 
 /-! ### Standard bit mutation and random local search -/
 
-/-- Standard bit mutation with rate `p`: the law of a mask whose bits are independent and `true`
-(flip the bit) with probability `p`. -/
+/-- Standard bit mutation with rate {lean}`p`: the law of a mask whose bits are independent and
+{name}`true` (flip the bit) with probability {lean}`p`. -/
 noncomputable def bitFlipMask (n : ℕ) (p : I) : Measure (Fin n → Bool) :=
   Measure.pi fun _ => bernoulliMeasure true false p
 
@@ -294,8 +310,8 @@ theorem bitFlipMask_apply_pi (p : I) (s : Fin n → Set Bool) :
     bitFlipMask n p (Set.univ.pi s) = ∏ i, bernoulliMeasure true false p (s i) := by
   rw [bitFlipMask_def, Measure.pi_pi]
 
-/-- Under standard bit mutation with rate `p`, a mask with `a` ones and `b` zeros has probability
-`p ^ a * (1 - p) ^ b`. -/
+/-- Under standard bit mutation with rate {lean}`p`, a mask with $`a` ones and $`b` zeros has
+probability $`p^a \cdot (1 - p)^b`. -/
 theorem bitFlipMask_apply_singleton (p : I) (m : Fin n → Bool) :
     bitFlipMask n p {m} = (toNNReal p : ℝ≥0∞) ^ #{i | m i = true} *
       (toNNReal (σ p) : ℝ≥0∞) ^ #{i | m i = false} := by
@@ -304,24 +320,24 @@ theorem bitFlipMask_apply_singleton (p : I) (m : Fin n → Bool) :
     cases b <;> simp
   simp_rw [bitFlipMask, Measure.pi_singleton, h, prod_ite, prod_const, Bool.not_eq_true]
 
-/-- The real form of `TauCeti.bitFlipMask_apply_singleton`. -/
+/-- The real form of {name}`TauCeti.bitFlipMask_apply_singleton`. -/
 theorem bitFlipMask_real_apply_singleton (p : I) (m : Fin n → Bool) :
     (bitFlipMask n p).real {m} =
       (p : ℝ) ^ #{i | m i = true} * (1 - p : ℝ) ^ #{i | m i = false} := by
   simp [measureReal_def, bitFlipMask_apply_singleton, ENNReal.toReal_mul, ENNReal.toReal_pow]
 
-/-- With rate `1` every bit is flipped. -/
+/-- With rate $`1` every bit is flipped. -/
 @[simp]
 theorem bitFlipMask_one (n : ℕ) : bitFlipMask n 1 = Measure.dirac fun _ => true := by
   rw [bitFlipMask, bernoulliMeasure_one, ← Measure.infinitePi_eq_pi, Measure.infinitePi_dirac]
 
-/-- With rate `0` no bit is flipped. -/
+/-- With rate $`0` no bit is flipped. -/
 @[simp]
 theorem bitFlipMask_zero (n : ℕ) : bitFlipMask n 0 = Measure.dirac fun _ => false := by
   rw [bitFlipMask, bernoulliMeasure_zero, ← Measure.infinitePi_eq_pi, Measure.infinitePi_dirac]
 
 /-- Random local search: the law of the mask that flips exactly one bit, chosen uniformly. It is a
-probability measure for `n ≥ 1`. -/
+probability measure for $`n \ge 1`. -/
 noncomputable def rlsMask (n : ℕ) : Measure (Fin n → Bool) :=
   (uniformOn (Set.univ : Set (Fin n))).map fun i j => decide (j = i)
 
@@ -329,8 +345,8 @@ instance (n : ℕ) [NeZero n] : IsProbabilityMeasure (rlsMask n) := by
   unfold rlsMask
   infer_instance
 
-/-- Under random local search, a set of masks has probability the number of positions `i` whose
-one-bit mask `j ↦ decide (j = i)` it contains, divided by `n`. -/
+/-- Under random local search, a set of masks has probability the number of positions $`i` whose
+one-bit mask {forward_lean}`fun j : Fin n => decide (j = i)` it contains, divided by {lean}`n`. -/
 theorem rlsMask_apply (s : Set (Fin n → Bool)) [DecidablePred (· ∈ s)] :
     rlsMask n s = #{i | (fun j => decide (j = i)) ∈ s} / n := by
   rw [rlsMask, Measure.map_apply (measurable_of_countable _) .of_discrete, uniformOn_univ,
@@ -339,7 +355,7 @@ theorem rlsMask_apply (s : Set (Fin n → Bool)) [DecidablePred (· ∈ s)] :
   ext
   simp
 
-/-- Under random local search, each one-bit mask has probability `1 / n`. -/
+/-- Under random local search, each one-bit mask has probability $`1 / n`. -/
 @[simp]
 theorem rlsMask_apply_singleton (i : Fin n) :
     rlsMask n {fun j => decide (j = i)} = (n : ℝ≥0∞)⁻¹ := by

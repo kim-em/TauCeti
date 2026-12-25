@@ -11,12 +11,16 @@ public import Mathlib.Probability.Moments.IntegrableExpMul
 import TauCeti.Probability.Distributions.Levy.Moments
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Exponential moments of inverse Gaussian laws
 
-The inverse Gaussian law with positive mean `μ` and shape `lam` has exact
-exponential-integrability domain `(-∞, lam / (2 * μ ^ 2)]`. Its moment-generating function is
-`exp (lam / μ * (1 - √(1 - 2 * μ ^ 2 * t / lam)))`, including the finite right endpoint.
+The inverse Gaussian law with positive mean $`\mu` and shape $`\mathrm{lam}` has exact
+exponential-integrability domain $`(-\infty, \mathrm{lam} / (2 \mu^2)]`. Its moment-generating
+function is
+$`\exp\left(\frac{\mathrm{lam}}{\mu}\left(1 - \sqrt{1 - 2 \mu^2 t / \mathrm{lam}}\right)\right)`,
+including the finite right endpoint.
 
 Below that endpoint, exponential reweighting changes the mean of the inverse Gaussian density.
 At the endpoint, it instead gives a constant multiple of the Lévy density. The latter identity
@@ -39,8 +43,9 @@ namespace TauCeti.Probability
 variable {μ lam t : ℝ}
 
 /-- Exponential reweighting of an inverse Gaussian density is a reweighted Lévy density:
-`f_IG(x) e^{tx} = e^{lam / μ} f_Lévy(x) e^{(t - lam / (2 μ²)) x}`, where the Lévy law has location
-`0` and scale `lam`. For `lam ≤ 0` both sides vanish. -/
+$`f_{\mathrm{IG}}(x) e^{tx} = e^{\mathrm{lam} / \mu} f_{\text{Lévy}}(x) e^{(t - \mathrm{lam} / (2 \mu^2)) x}`,
+where the Lévy law has location $`0` and scale {lean}`lam`. For {lean}`lam ≤ 0` both sides vanish.
+-/
 theorem inverseGaussianPDFReal_mul_exp_eq_levyPDFReal_mul_exp
     (hμ : 0 < μ) (t x : ℝ) :
     inverseGaussianPDFReal μ lam x * exp (t * x) =
@@ -117,7 +122,7 @@ private theorem inverseGaussianPDFReal_mul_exp_eq
     ring_nf
   · simp [inverseGaussianPDFReal_of_nonpos (not_lt.mp hx)]
 
-/-- Below the critical parameter `lam / (2 * μ ^ 2)`, the radicand in the inverse Gaussian
+/-- Below the critical parameter {lean}`lam / (2 * μ ^ 2)`, the radicand in the inverse Gaussian
 moment-generating function is positive. -/
 theorem one_sub_two_mul_sq_mul_div_pos (hlam : 0 < lam) (ht : t < lam / (2 * μ ^ 2)) :
     0 < 1 - 2 * μ ^ 2 * t / lam := by
@@ -127,7 +132,7 @@ theorem one_sub_two_mul_sq_mul_div_pos (hlam : 0 < lam) (ht : t < lam / (2 * μ 
   · exact (lt_div_iff₀' (by positivity)).mp ht
 
 /-- The inverse Gaussian moment-generating function, including its finite value at the
-critical parameter `lam / (2 * μ ^ 2)`. -/
+critical parameter {lean}`lam / (2 * μ ^ 2)`. -/
 theorem mgf_id_inverseGaussianMeasure (hμ : 0 < μ) (hlam : 0 < lam)
     (ht : t ≤ lam / (2 * μ ^ 2)) :
     mgf id (inverseGaussianMeasure μ lam) t =

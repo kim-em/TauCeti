@@ -8,33 +8,40 @@ module
 public import TauCeti.Probability.Distributions.NegativeBinomial.Quantile
 public import TauCeti.Probability.Distributions.NegativeBinomial.Transforms
 public import TauCeti.Probability.Distributions.Zero.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-truncated negative-binomial distribution
 
-The zero-truncated negative-binomial law with shape `r` and success probability `p` is
-`(negativeBinomialMeasure r p)[|{0}ᶜ]`, the negative-binomial law conditioned on a positive count.
-This file specializes the generic zero-truncation formulas of
-`TauCeti.Probability.Distributions.Zero.Truncation` using the negative-binomial mass `p ^ r` at
-zero:
+The zero-truncated negative-binomial law with shape $`r` and success probability $`p` is
+$`\operatorname{negativeBinomialMeasure}(r, p)[\,\cdot \mid \{0\}^c]`, the negative-binomial law
+conditioned on a positive count. This file specializes the generic zero-truncation formulas of
+{module}`TauCeti.Probability.Distributions.Zero.Truncation` using the negative-binomial mass $`p^r`
+at zero:
 
-* the masses `negativeBinomialWeightReal r p k / (1 - p ^ r)` for `k ≠ 0`;
-* the mean `r (1 - p) / (p (1 - p ^ r))` and the variance;
-* the exponential-integrability domain `{t | (1 - p) exp t < 1}`, unchanged by truncation;
-* the cdf `(I_p(r, ⌊x⌋₊ + 1) - p ^ r) / (1 - p ^ r)` through the regularized incomplete Beta
-  function, and the quantile as the least index whose untruncated cumulative mass reaches the
-  rescaled level `p ^ r + u (1 - p ^ r)`.
+* the masses
+  {forward_lean (ns := TauCeti.Probability)}`negativeBinomialWeightReal r p k / (1 - p ^ r)` for
+  $`k \ne 0`;
+* the mean $`r (1 - p) / (p (1 - p^r))` and the variance;
+* the exponential-integrability domain
+  {forward_lean (ns := TauCeti.Probability)}`{t : ℝ | (1 - p) * Real.exp t < 1}`, unchanged by
+  truncation;
+* the cdf $`(I_p(r, \lfloor x\rfloor_+ + 1) - p^r) / (1 - p^r)` through the regularized incomplete
+  Beta function, and the quantile as the least index whose untruncated cumulative mass reaches the
+  rescaled level $`p^r + u (1 - p^r)`.
 
-At the boundaries `r = 0` and `p = 1` the negative-binomial law is the point mass at zero and
+At the boundaries $`r = 0` and $`p = 1` the negative-binomial law is the point mass at zero and
 truncation removes all mass. The mass, mean and variance formulas cover these boundaries too, with
-the convention `1 / 0 = 0`, and so does the quantile-rescaling formula
-`quantile_map_cast_negativeBinomialMeasure_cond_compl_zero`, since the zero measure has quantile
-`0` at every level. The cdf formulas and the least-index quantile characterization require
-`0 < r` and `p < 1`.
+the convention $`1 / 0 = 0`, and so does the quantile-rescaling formula
+{forward (full := TauCeti.Probability.quantile_map_cast_negativeBinomialMeasure_cond_compl_zero)}`quantile_map_cast_negativeBinomialMeasure_cond_compl_zero`,
+since the zero measure has quantile $`0` at every level. The cdf formulas and the least-index
+quantile characterization require $`0 < r` and $`p < 1`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, section 5.11.
 -/
 
@@ -52,7 +59,7 @@ private theorem one_sub_rpow_pos (hr : 0 < r) (hp : 0 < p) (hp1 : p < 1) : 0 < 1
   sub_pos.2 (rpow_lt_one hp.le hp1 hr)
 
 /-- Zero truncation removes all mass from a valid negative-binomial law exactly at the Dirac
-boundaries `r = 0` and `p = 1`. -/
+boundaries $`r = 0` and $`p = 1`. -/
 theorem negativeBinomialMeasure_cond_compl_zero_eq_zero_iff (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) : (negativeBinomialMeasure r p)[|{0}ᶜ] = 0 ↔ r = 0 ∨ p = 1 := by
   let _ := isProbabilityMeasure_negativeBinomialMeasure hr hp hp1
@@ -68,7 +75,7 @@ theorem isProbabilityMeasure_negativeBinomialMeasure_cond_compl_zero (hr : 0 < r
     (negativeBinomialMeasure_singleton_zero_ne_one hr hp hp1)
 
 /-- The masses of the zero-truncated negative-binomial law away from zero are the
-negative-binomial masses divided by `1 - p ^ r`. -/
+negative-binomial masses divided by $`1 - p^r`. -/
 theorem negativeBinomialMeasure_cond_compl_zero_real_singleton (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) {k : ℕ} (hk : k ≠ 0) :
     ((negativeBinomialMeasure r p)[|{0}ᶜ]).real {k} =
@@ -77,8 +84,9 @@ theorem negativeBinomialMeasure_cond_compl_zero_real_singleton (hr : 0 ≤ r) (h
   rw [cond_compl_singleton_real_singleton hk, negativeBinomialMeasure_real_singleton hr hp hp1,
     negativeBinomialMeasure_real_singleton_zero hr hp hp1]
 
-/-- Zero truncation leaves the exponential-integrability domain `{t | (1 - p) exp t < 1}` of a
-positive-shape negative-binomial law unchanged. -/
+/-- Zero truncation leaves the exponential-integrability domain
+{forward_lean (ns := TauCeti.Probability)}`{t : ℝ | (1 - p) * Real.exp t < 1}` of a positive-shape
+negative-binomial law unchanged. -/
 theorem integrableExpSet_id_map_cast_negativeBinomialMeasure_cond_compl_zero (hr : 0 < r)
     (hp : 0 < p) (hp1 : p ≤ 1) :
     integrableExpSet id (((negativeBinomialMeasure r p)[|{0}ᶜ]).map (Nat.cast : ℕ → ℝ)) =
@@ -87,7 +95,7 @@ theorem integrableExpSet_id_map_cast_negativeBinomialMeasure_cond_compl_zero (hr
   rw [Measure.integrableExpSet_id_map_natCast_cond_compl_zero,
     integrableExpSet_id_map_cast_negativeBinomialMeasure hr hp]
 
-/-- The mean of the zero-truncated negative-binomial law is `r (1 - p) / p / (1 - p ^ r)`. -/
+/-- The mean of the zero-truncated negative-binomial law is $`r (1 - p) / p / (1 - p^r)`. -/
 theorem integral_id_map_cast_negativeBinomialMeasure_cond_compl_zero (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) :
     ∫ x, x ∂((negativeBinomialMeasure r p)[|{0}ᶜ]).map (Nat.cast : ℕ → ℝ) =
@@ -98,7 +106,7 @@ theorem integral_id_map_cast_negativeBinomialMeasure_cond_compl_zero (hr : 0 ≤
     negativeBinomialMeasure_real_singleton_zero hr hp hp1]
 
 /-- The variance of the zero-truncated negative-binomial law: the untruncated second moment
-`r (1 - p) (1 + r (1 - p)) / p ^ 2` divided by `1 - p ^ r`, minus the square of the mean. -/
+$`r (1 - p) (1 + r (1 - p)) / p^2` divided by $`1 - p^r`, minus the square of the mean. -/
 theorem variance_id_map_cast_negativeBinomialMeasure_cond_compl_zero (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) :
     variance id (((negativeBinomialMeasure r p)[|{0}ᶜ]).map (Nat.cast : ℕ → ℝ)) =
@@ -115,8 +123,8 @@ theorem variance_id_map_cast_negativeBinomialMeasure_cond_compl_zero (hr : 0 ≤
     negativeBinomialMeasure_real_singleton_zero hr.le hp hp1]
 
 /-- At a nonnegative point, the cdf of the zero-truncated negative-binomial law is the
-negative-binomial cdf `I_p(r, ⌊x⌋₊ + 1)` with the mass `p ^ r` at zero removed and the rest
-rescaled. -/
+negative-binomial cdf $`I_p(r, \lfloor x\rfloor_+ + 1)` with the mass $`p^r` at zero removed and the
+rest rescaled. -/
 theorem cdf_map_cast_negativeBinomialMeasure_cond_compl_zero (hr : 0 < r) (hp : 0 < p)
     (hp1 : p < 1) {x : ℝ} (hx : 0 ≤ x) :
     cdf (((negativeBinomialMeasure r p)[|{0}ᶜ]).map (Nat.cast : ℕ → ℝ)) x =
@@ -136,8 +144,8 @@ theorem cdf_map_cast_negativeBinomialMeasure_cond_compl_zero_of_lt_one (hr : 0 <
   exact Measure.cdf_map_natCast_cond_compl_zero_of_lt_one _
     (negativeBinomialMeasure_singleton_zero_ne_one hr hp hp1) hx
 
-/-- At an interior level `u`, the quantile of the zero-truncated negative-binomial law is the
-negative-binomial quantile at the rescaled level `p ^ r + u (1 - p ^ r)`. -/
+/-- At an interior level {lean}`u`, the quantile of the zero-truncated negative-binomial law is the
+negative-binomial quantile at the rescaled level $`p^r + u (1 - p^r)`. -/
 theorem quantile_map_cast_negativeBinomialMeasure_cond_compl_zero (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) {u : ℝ} (hu : u ∈ Ioo 0 1) :
     (((negativeBinomialMeasure r p)[|{0}ᶜ]).map (Nat.cast : ℕ → ℝ)).quantile u =
@@ -148,8 +156,8 @@ theorem quantile_map_cast_negativeBinomialMeasure_cond_compl_zero (hr : 0 ≤ r)
     negativeBinomialMeasure_real_singleton_zero hr hp hp1]
 
 /-- A natural number is the quantile of the zero-truncated negative-binomial law at an interior
-level `u` exactly when it is the least index whose negative-binomial cumulative mass
-`I_p(r, j + 1)` reaches `p ^ r + u (1 - p ^ r)`. -/
+level {lean}`u` exactly when it is the least index whose negative-binomial cumulative mass
+$`I_p(r, j + 1)` reaches $`p^r + u (1 - p^r)`. -/
 theorem quantile_map_cast_negativeBinomialMeasure_cond_compl_zero_eq_iff (hr : 0 < r)
     (hp : 0 < p) (hp1 : p < 1) {u : ℝ} (hu : u ∈ Ioo 0 1) (k : ℕ) :
     (((negativeBinomialMeasure r p)[|{0}ᶜ]).map (Nat.cast : ℕ → ℝ)).quantile u = k ↔

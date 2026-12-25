@@ -7,18 +7,21 @@ module
 
 public import TauCeti.Probability.Distributions.Gumbel.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized extreme-value distribution
 
 The generalized extreme-value law in the maximum convention is obtained from a rate-one
-exponential variable `E`. For nonzero shape `ξ`, the transformation is
+exponential variable $`E`. For nonzero shape $`\xi`, the transformation is
 
-`m + s * (E ^ (-ξ) - 1) / ξ`,
+$`m + s \cdot (E^{-\xi} - 1) / \xi`,
 
-while at shape zero it is the Gumbel transformation `m - s * log E`. The latter branch makes
-the family agree exactly with `gumbelMeasure m s` at `ξ = 0`. As for the Gumbel law, a
-nonpositive scale gives the zero measure.
+while at shape zero it is the Gumbel transformation $`m - s \cdot \log E`. The latter branch makes
+the family agree exactly with {forward_lean (ns := TauCeti.Probability)}`gumbelMeasure m s` at
+$`\xi = 0`. As for the Gumbel law, a nonpositive scale gives the zero measure.
 
 This file provides the construction, its probability and parameter-measurability interfaces,
 and closure under positive affine maps. These are the measure-level foundations for the cdf,
@@ -26,22 +29,26 @@ quantile, moment, and maximum-stability theory of the family.
 
 ## Main definitions
 
-* `TauCeti.Probability.generalizedExtremeValueMap` is the transformation of a rate-one
+* {forward}`TauCeti.Probability.generalizedExtremeValueMap` is the transformation of a rate-one
   exponential variable.
-* `TauCeti.Probability.generalizedExtremeValueMeasure` is its pushforward law.
+* {forward}`TauCeti.Probability.generalizedExtremeValueMeasure` is its pushforward law.
 
 ## Main results
 
-* `generalizedExtremeValueMeasure_zero` identifies the zero-shape law with Gumbel.
-* `isProbabilityMeasure_generalizedExtremeValueMeasure` proves normalization at positive scale.
-* `hasLaw_generalizedExtremeValueMeasure_of_hasLaw_expMeasure` gives the random-variable
-  construction.
-* `map_affine_generalizedExtremeValueMeasure` gives positive affine transport.
-* `measurable_generalizedExtremeValueMeasure` proves joint parameter measurability.
+* {forward (full := TauCeti.Probability.generalizedExtremeValueMeasure_zero)}`generalizedExtremeValueMeasure_zero`
+  identifies the zero-shape law with Gumbel.
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_generalizedExtremeValueMeasure)}`isProbabilityMeasure_generalizedExtremeValueMeasure`
+  proves normalization at positive scale.
+* {forward (full := TauCeti.Probability.hasLaw_generalizedExtremeValueMeasure_of_hasLaw_expMeasure)}`hasLaw_generalizedExtremeValueMeasure_of_hasLaw_expMeasure`
+  gives the random-variable construction.
+* {forward (full := TauCeti.Probability.map_affine_generalizedExtremeValueMeasure)}`map_affine_generalizedExtremeValueMeasure`
+  gives positive affine transport.
+* {forward (full := TauCeti.Probability.measurable_generalizedExtremeValueMeasure)}`measurable_generalizedExtremeValueMeasure`
+  proves joint parameter measurability.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 3.
 -/
 
@@ -55,8 +62,8 @@ namespace TauCeti.Probability
 
 /-- The exponential-variable transformation defining the generalized extreme-value family.
 
-At shape zero this is the Gumbel transformation. For nonzero shape, the exponential expression
-is `e ^ (-ξ)` whenever `e > 0`; writing it as `exp (-ξ * log e)` gives a jointly measurable
+At shape zero this is the Gumbel transformation. For nonzero shape, the exponential expression is
+$`e^{-\xi}` whenever $`e > 0`; writing it as $`\exp(-\xi \cdot \log e)` gives a jointly measurable
 totalization on all real inputs. -/
 def generalizedExtremeValueMap (m s ξ e : ℝ) : ℝ :=
   if ξ = 0 then m - s * Real.log e
@@ -69,14 +76,14 @@ theorem generalizedExtremeValueMap_zero (m s e : ℝ) :
   simp [generalizedExtremeValueMap]
 
 /-- At nonzero shape, the generalized extreme-value transformation is
-`m + s * (exp (-ξ * log e) - 1) / ξ`. -/
+$`m + s \cdot (\exp(-\xi \cdot \log e) - 1) / \xi`. -/
 theorem generalizedExtremeValueMap_of_shape_ne_zero {ξ : ℝ} (hξ : ξ ≠ 0) (m s e : ℝ) :
     generalizedExtremeValueMap m s ξ e =
       m + s * (Real.exp (-ξ * Real.log e) - 1) / ξ := by
   simp [generalizedExtremeValueMap, hξ]
 
 /-- On positive inputs and at nonzero shape, the generalized extreme-value transformation uses the
-usual real power `e ^ (-ξ)`. -/
+usual real power $`e^{-\xi}`. -/
 theorem generalizedExtremeValueMap_eq_rpow {e ξ : ℝ} (he : 0 < e) (hξ : ξ ≠ 0) (m s : ℝ) :
     generalizedExtremeValueMap m s ξ e = m + s * (e ^ (-ξ) - 1) / ξ := by
   rw [generalizedExtremeValueMap_of_shape_ne_zero hξ, Real.rpow_def_of_pos he,
@@ -101,7 +108,7 @@ theorem measurable_generalizedExtremeValueMap_right (m s ξ : ℝ) :
 /-- The generalized extreme-value measure in the maximum convention.
 
 For positive scale this is the pushforward of a rate-one exponential law by
-`generalizedExtremeValueMap`. For nonpositive scale it is the zero measure. -/
+{name}`generalizedExtremeValueMap`. For nonpositive scale it is the zero measure. -/
 def generalizedExtremeValueMeasure (m s ξ : ℝ) : Measure ℝ :=
   if 0 < s then (expMeasure 1).map (generalizedExtremeValueMap m s ξ) else 0
 
@@ -130,7 +137,7 @@ theorem generalizedExtremeValueMeasure_zero (m s : ℝ) :
     exact generalizedExtremeValueMap_zero m s e
 
 /-- For nonzero shape and positive scale, the generalized extreme-value law is the pushforward of
-a rate-one exponential law under `e ↦ m + s * (e ^ (-ξ) - 1) / ξ`. -/
+a rate-one exponential law under $`e \mapsto m + s \cdot (e^{-\xi} - 1) / \xi`. -/
 theorem generalizedExtremeValueMeasure_of_shape_ne_zero {s ξ : ℝ} (hs : 0 < s) (hξ : ξ ≠ 0)
     (m : ℝ) :
     generalizedExtremeValueMeasure m s ξ =
@@ -157,8 +164,8 @@ theorem hasLaw_generalizedExtremeValueMeasure_of_hasLaw_expMeasure
   rw [generalizedExtremeValueMeasure_of_pos hs]
   exact (hasLaw_map (measurable_generalizedExtremeValueMap_right m s ξ).aemeasurable).comp hE
 
-/-- If `E` has the rate-one exponential law, then its nonzero-shape power transformation has the
-corresponding generalized extreme-value law. -/
+/-- If {lean}`E` has the rate-one exponential law, then its nonzero-shape power transformation has
+the corresponding generalized extreme-value law. -/
 theorem hasLaw_generalizedExtremeValueMeasure_of_hasLaw_expMeasure_of_shape_ne_zero
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {E : Ω → ℝ}
     {s ξ : ℝ} (hs : 0 < s) (hξ : ξ ≠ 0) (m : ℝ) (hE : HasLaw E (expMeasure 1) P) :

@@ -9,20 +9,22 @@ public import TauCeti.Probability.Distributions.GeneralizedExtremeValue.Cdf
 import TauCeti.Probability.Distributions.Gumbel.Max
 import TauCeti.Probability.Distributions.Relations
 
+set_option doc.verso true
+
 /-!
 # Maxima of generalized extreme-value variables
 
-The maximum of a nonempty finite iid generalized extreme-value sample is again in the same
-family, with the same shape. If the sample size is `n` and the shape is `ξ ≠ 0`, its scale is
-`s * n ^ ξ` and its location is `m + s * (n ^ ξ - 1) / ξ`. At shape zero the scale stays `s`
-and the location becomes `m + s * log n`, as for Gumbel variables.
+The maximum of a nonempty finite iid generalized extreme-value sample is again in the same family,
+with the same shape. If the sample size is $`n` and the shape is $`\xi \ne 0`, its scale is
+$`s \cdot n^{\xi}` and its location is $`m + s \cdot (n^{\xi} - 1) / \xi`. At shape zero the scale
+stays $`s` and the location becomes $`m + s \cdot \log n`, as for Gumbel variables.
 
 The measure identity and its random-variable form include both signs of the shape and the
-nonpositive-scale zero-measure branch. Maxima use `Finset.sup'` on a nonempty finite type.
+nonpositive-scale zero-measure branch. Maxima use {name}`Finset.sup'` on a nonempty finite type.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 3.
 -/
 

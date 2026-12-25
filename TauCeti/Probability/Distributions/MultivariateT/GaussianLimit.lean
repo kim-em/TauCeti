@@ -10,6 +10,9 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Concentration
 import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 import Mathlib.Topology.Order.AtTopBotIxx
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian limits of multivariate t laws
@@ -25,12 +28,12 @@ so convergence of product measures and continuous pushforwards gives the Gaussia
 
 ## Main result
 
-* `TauCeti.Probability.tendsto_multivariateTMeasure_atTop`: the Gaussian limit in
-  `ProbabilityMeasure`.
+* {forward}`TauCeti.Probability.tendsto_multivariateTMeasure_atTop`: the Gaussian limit in
+  {name}`MeasureTheory.ProbabilityMeasure`.
 
 ## References
 
-* S. Kotz and S. Nadarajah, *Multivariate t Distributions and Their Applications*, Cambridge
+* S. Kotz and S. Nadarajah, _Multivariate t Distributions and Their Applications_, Cambridge
   University Press, 2004, chapter 1.
 -/
 

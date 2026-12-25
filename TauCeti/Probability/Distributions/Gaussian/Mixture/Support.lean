@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Gaussian.Mixture.Multivariate
 import TauCeti.Probability.Distributions.Mixture.Support
 import TauCeti.MeasureTheory.Measure.Dirac
 
+set_option doc.verso true
+
 /-!
 # Topological support of multivariate Gaussian mixtures
 
@@ -19,7 +21,7 @@ so its contribution is a singleton. Components of weight zero impose no covarian
 
 ## References
 
-* G. McLachlan and D. Peel, *Finite Mixture Models*, Wiley (2000), Chapter 3.
+* G. McLachlan and D. Peel, _Finite Mixture Models_, Wiley (2000), Chapter 3.
 -/
 
 public section

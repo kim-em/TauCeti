@@ -9,6 +9,8 @@ public import TauCeti.Probability.Exchangeability.Arrays.Strip.Independence
 import TauCeti.MeasureTheory.MeasurableSpace.Restrict
 import TauCeti.Probability.Independence.Conditional
 
+set_option doc.verso true
+
 /-!
 # Conditional independence of visible array cells
 
@@ -23,8 +25,8 @@ finite collection of distinct visible cells at once.
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+  _Journal of Multivariate Analysis_ 11 (1981), 581--598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section

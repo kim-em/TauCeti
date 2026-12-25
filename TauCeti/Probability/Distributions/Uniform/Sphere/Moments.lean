@@ -8,20 +8,22 @@ module
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 public import TauCeti.Probability.Moments.Covariance.Basic
 
+set_option doc.verso true
+
 /-!
 # Second moments of the uniform sphere law
 
-The uniform law on the unit sphere in dimension `d > 0` has embedded covariance equal to
-`1 / d` times the inner product. Thus its covariance matrix in orthonormal coordinates is
-`I / d`, and the variance of projection onto a vector `u` is `‖u‖ ^ 2 / d`.
+The uniform law on the unit sphere in dimension $`d > 0` has embedded covariance equal to
+$`1 / d` times the inner product. Thus its covariance matrix in orthonormal coordinates is
+$`I / d`, and the variance of projection onto a vector $`u` is $`\|u\|^2 / d`.
 
-The embedding is bounded, so all its `Lᵖ` norms, including `L∞`, are finite. Together with the
-vanishing mean, the covariance formula also evaluates the mixed second moments of linear
+The embedding is bounded, so all its $`L^p` norms, including $`L^\infty`, are finite. Together with
+the vanishing mean, the covariance formula also evaluates the mixed second moments of linear
 observables. These formulas describe the isotropic second moments without choosing coordinates.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, section 1.5.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, section 1.5.
 -/
 
 public section

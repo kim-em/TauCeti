@@ -18,76 +18,83 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Probability.Distributions.Gaussian.Independence
 import TauCeti.Probability.Distributions.Gaussian.MixedMoments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multivariate Gaussian integration by parts
 
-If `X` is a Gaussian random vector, `L` a continuous linear functional and `f` a differentiable
-test function, then
-`𝔼[(L X - 𝔼[L X]) • f X] = 𝔼[f' X c]`,
-where `c` is the covariance vector of `L`: the vector with `L' c = cov[L' X, L X]` for every
-continuous linear functional `L'`. In coordinates this is the identity
-`𝔼[(X k - 𝔼[X k]) • f X] = ∑ l, cov[X k, X l] • 𝔼[∂ₗ f X]`
-of Anderson, Guionnet and Zeitouni, used to differentiate expectations of functions of
-Gaussian matrices and, for a covariance `v • 1`, as Stein's identity in estimation theory.
+If $`X` is a Gaussian random vector, $`L` a continuous linear functional and $`f` a differentiable
+test function, then $`\mathbb{E}[(L X - \mathbb{E}[L X]) \cdot f X] = \mathbb{E}[f' X c]`, where
+$`c` is the covariance vector of $`L`: the vector with $`L' c = \operatorname{cov}[L' X, L X]` for
+every continuous linear functional $`L'`. In coordinates this is the identity
+$`\mathbb{E}[(X k - \mathbb{E}[X k]) \cdot f X] = \sum_l \operatorname{cov}[X k, X l] \cdot \mathbb{E}[\partial_l f X]`
+of Anderson, Guionnet and Zeitouni, used to differentiate expectations of functions of Gaussian
+matrices and, for a covariance $`v \cdot 1`, as Stein's identity in estimation theory.
 
-The covariance may be singular. In the functional form the only integrability hypotheses are
-those of the two sides. The coordinate forms for a general covariance assume integrability of the
-centered side and of every partial derivative `∂ₗ f X`; the isotropic forms for `N(θ, v I)`
-assume integrability of the centered side and of the `i`-th partial derivative only.
-For independent Gaussian coordinates with possibly different variances, differentiability
-along the selected coordinate suffices, with the same two integrability conditions.
+The covariance may be singular. In the functional form the only integrability hypotheses are those
+of the two sides. The coordinate forms for a general covariance assume integrability of the centered
+side and of every partial derivative $`\partial_l f X`; the isotropic forms for $`N(\theta, v I)`
+assume integrability of the centered side and of the $`i`-th partial derivative only. For
+independent Gaussian coordinates with possibly different variances, differentiability along the
+selected coordinate suffices, with the same two integrability conditions.
 
 ## Main results
 
-* `ProbabilityTheory.HasGaussianLaw.integral_dual_sub_smul_eq_integral_fderiv`: integration by
-  parts along a continuous linear functional, for a Gaussian random vector in a separable Banach
+* {forward}`ProbabilityTheory.HasGaussianLaw.integral_dual_sub_smul_eq_integral_fderiv`: integration
+  by parts along a continuous linear functional, for a Gaussian random vector in a separable Banach
   space and a test function with values in a Banach space.
-* `ProbabilityTheory.HasGaussianLaw.integral_repr_sub_smul_eq_sum_covariance_smul_integral_fderiv`:
+* {forward}`ProbabilityTheory.HasGaussianLaw.integral_repr_sub_smul_eq_sum_covariance_smul_integral_fderiv`:
   the coordinate form with respect to a finite basis.
-* `ProbabilityTheory.HasGaussianLaw.integral_sub_smul_eq_sum_covariance_smul_integral_fderiv`:
+* {forward}`ProbabilityTheory.HasGaussianLaw.integral_sub_smul_eq_sum_covariance_smul_integral_fderiv`:
   the coordinate form for a jointly Gaussian finite family of real random variables.
-* `TauCeti.Probability.integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian`:
-  the coordinate form for `multivariateGaussian m S`.
-* `TauCeti.Probability.integral_apply_sub_smul_eq_smul_integral_lineDeriv_pi_gaussianReal`:
-  integration by parts for `Measure.pi fun j ↦ gaussianReal (m j) (v j)`, assuming
-  `LineDifferentiableAt` everywhere along `Pi.single i 1` and integrability of the
-  centered product and that directional derivative.
-* `TauCeti.Probability.integral_sub_mul_eq_mul_integral_fderiv_multivariateGaussian`: Stein's
-  identity `E[(Xᵢ - θᵢ) f(X)] = v E[∂ᵢ f(X)]` for `X ~ N(θ, v I)`, `v ≥ 0`, and a differentiable
-  real `f` such that `(xᵢ - θᵢ) f` and the partial derivative `∂ᵢ f` are integrable.
-* `TauCeti.Probability.gaussian_integration_by_parts`: the same identity
-  `E[(Xᵢ - θᵢ) gᵢ(X)] = v E[∂ᵢ gᵢ(X)]` for the coordinates of a differentiable `L²` vector field
-  `g` whose diagonal partial derivative `∂ᵢ gᵢ` is integrable; the integrability of
-  `(xᵢ - θᵢ) gᵢ(x)` is `TauCeti.Probability.integrable_sub_mul_apply_of_memLp` from
-  `TauCeti.Probability.Distributions.Gaussian.Multivariate`.
-* `TauCeti.Probability.integral_fderiv_sub_eq_mul_integral_laplacian_multivariateGaussian`:
-  Stein's identity in Laplacian form, `E[Df(X) (X - θ)] = v E[Δf(X)]` for `X ~ N(θ, v I)`,
-  the sum over the coordinates of Stein's identity applied to the partial derivatives `∂ᵢ f`.
+* {forward}`TauCeti.Probability.integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian`:
+  the coordinate form for $`\operatorname{multivariateGaussian}(m, S)`.
+* {forward}`TauCeti.Probability.integral_apply_sub_smul_eq_smul_integral_lineDeriv_pi_gaussianReal`:
+  integration by parts for the product {name (full := MeasureTheory.Measure.pi)}`Measure.pi` of
+  the laws {name (full := ProbabilityTheory.gaussianReal)}`gaussianReal` $`(m_j, v_j)`, assuming
+  {name}`LineDifferentiableAt` everywhere along the basis vector {name}`Pi.single` $`i\ 1` and
+  integrability of the centered product and that directional derivative.
+* {forward}`TauCeti.Probability.integral_sub_mul_eq_mul_integral_fderiv_multivariateGaussian`:
+  Stein's identity $`E[(X_i - \theta_i) f(X)] = v E[\partial_i f(X)]` for $`X \sim N(\theta, v I)`,
+  $`v \ge 0`, and a differentiable real $`f` such that $`(x_i - \theta_i) f` and the partial
+  derivative $`\partial_i f` are integrable.
+* {forward}`TauCeti.Probability.gaussian_integration_by_parts`: the same identity
+  $`E[(X_i - \theta_i) g_i(X)] = v E[\partial_i g_i(X)]` for the coordinates of a differentiable
+  $`L^2` vector field $`g` whose diagonal partial derivative $`\partial_i g_i` is integrable; the
+  integrability of $`(x_i - \theta_i) g_i(x)` is
+  {name}`TauCeti.Probability.integrable_sub_mul_apply_of_memLp` from
+  {module}`TauCeti.Probability.Distributions.Gaussian.Multivariate`.
+* {forward}`TauCeti.Probability.integral_fderiv_sub_eq_mul_integral_laplacian_multivariateGaussian`:
+  Stein's identity in Laplacian form, $`E[Df(X) (X - \theta)] = v E[\Delta f(X)]` for
+  $`X \sim N(\theta, v I)`, the sum over the coordinates of Stein's identity applied to the partial
+  derivatives $`\partial_i f`.
 
 ## Implementation notes
 
-When `L c ≠ 0`, put `u = (L c)⁻¹ • c`. Then `X = (X - L X • u) + L X • u`, and the two summands
-are uncorrelated, hence independent since they are jointly Gaussian. Conditionally on the first
-summand, the identity is the one-dimensional Gaussian integration by parts in the real variable
-`L X`, and Fubini's theorem on the product law reassembles it. When `L c = 0` the variable `L X`
-is almost surely constant and `c = 0`, so both sides vanish.
+When $`L c \ne 0`, put $`u = (L c)^{-1} \cdot c`. Then $`X = (X - L X \cdot u) + L X \cdot u`, and
+the two summands are uncorrelated, hence independent since they are jointly Gaussian. Conditionally
+on the first summand, the identity is the one-dimensional Gaussian integration by parts in the real
+variable $`L X`, and Fubini's theorem on the product law reassembles it. When $`L c = 0` the
+variable $`L X` is almost surely constant and $`c = 0`, so both sides vanish.
 
-The isotropic identities are the functional form for the coordinate functional `x ↦ x i`, whose
-covariance vector under `N(θ, v I)` is `v • eᵢ`. Only the derivative along `eᵢ` enters, which is
-why they need no integrability of the other partial derivatives. The basis form and the
-isotropic forms share the computation of that covariance vector,
-`ProbabilityTheory.HasGaussianLaw.apply_sum_covariance_smul_eq_covariance`.
+The isotropic identities are the functional form for the coordinate functional $`x \mapsto x i`,
+whose covariance vector under $`N(\theta, v I)` is $`v \cdot e_i`. Only the derivative along $`e_i`
+enters, which is why they need no integrability of the other partial derivatives. The basis form and
+the isotropic forms share the computation of that covariance vector,
+{forward}`ProbabilityTheory.HasGaussianLaw.apply_sum_covariance_smul_eq_covariance`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Lemma 2.4.5.
-* C. Stein, *Estimation of the mean of a multivariate normal distribution*, Ann. Statist. 9
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Lemma 2.4.5.
+* C. Stein, _Estimation of the mean of a multivariate normal distribution_, Ann. Statist. 9
   (1981), Lemma 2.
-* M. J. Schervish, *Theory of Statistics*, Springer, 1995, Lemmas 3.51–3.52, pp. 163–164.
+* M. J. Schervish, _Theory of Statistics_, Springer, 1995, Lemmas 3.51–3.52, pp. 163–164.
 
 The isotropic Stein identities are adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Inference/Gaussian.lean`.
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Inference/Gaussian.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Inference/Gaussian.lean).
 -/
 
 public section
@@ -101,7 +108,7 @@ variable {Ω E F : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] {X : Ω → E}
 
-/-- The nondegenerate case of `integral_dual_sub_smul_eq_integral_fderiv`. -/
+/-- The nondegenerate case of {forward}`integral_dual_sub_smul_eq_integral_fderiv`. -/
 private theorem integral_dual_sub_smul_eq_integral_fderiv_of_ne_zero [CompleteSpace E]
     [SecondCountableTopology E]
     (hX : HasGaussianLaw X P) (L : StrongDual ℝ E) {c : E}
@@ -157,12 +164,12 @@ private theorem integral_dual_sub_smul_eq_integral_fderiv_of_ne_zero [CompleteSp
     (fun y s ↦ (hf _).comp s ((differentiableAt_id.smul_const u).const_add y)) hi₁
     ((integrable_smul_iff hLc _).1 hi₂)
 
-/-- **Multivariate Gaussian integration by parts.** Let `X` be a Gaussian random vector, `L` a
-continuous linear functional and `c` the covariance vector of `L`, characterized by
-`L' c = cov[L' X, L X]` for every continuous linear functional `L'`. For a differentiable test
-function `f` such that both sides are integrable,
-`𝔼[(L X - 𝔼[L X]) • f X] = 𝔼[f' X c]`.
-The covariance of `X` may be singular. -/
+/-- *Multivariate Gaussian integration by parts.* Let {lean}`X` be a Gaussian random vector,
+{lean}`L` a continuous linear functional and {lean}`c` the covariance vector of {lean}`L`,
+characterized by $`L' c = \operatorname{cov}[L' X, L X]` for every continuous linear functional
+$`L'`. For a differentiable test function {lean}`f` such that both sides are integrable,
+$`\mathbb{E}[(L X - \mathbb{E}[L X]) \cdot f X] = \mathbb{E}[f' X c]`. The covariance of {lean}`X`
+may be singular. -/
 theorem integral_dual_sub_smul_eq_integral_fderiv [CompleteSpace E] [SecondCountableTopology E]
     (hX : HasGaussianLaw X P) (L : StrongDual ℝ E) {c : E}
     (hc : ∀ L' : StrongDual ℝ E, L' c = cov[fun ω ↦ L' (X ω), fun ω ↦ L (X ω); P])
@@ -185,9 +192,9 @@ theorem integral_dual_sub_smul_eq_integral_fderiv [CompleteSpace E] [SecondCount
   rw [hc0, integral_eq_zero_of_ae (hae.mono fun ω hω ↦ by simp [hω])]
   simp
 
-/-- The covariance vector of the `k`-th coordinate of a Gaussian random vector `X` in a finite
-basis `b` is `∑ l, cov[X l, X k] • b l`: every continuous linear functional `L'` takes it to
-`cov[L' X, X k]`. -/
+/-- The covariance vector of the {lean}`k`-th coordinate of a Gaussian random vector {lean}`X` in a
+finite basis {lean}`b` is $`\sum_l \operatorname{cov}[X l, X k] \cdot b l`: every continuous linear
+functional {lean}`L'` takes it to $`\operatorname{cov}[L' X, X k]`. -/
 theorem apply_sum_covariance_smul_eq_covariance {ι : Type*} [Fintype ι]
     (hX : HasGaussianLaw X P) (b : Module.Basis ι ℝ E) (k : ι) (L' : StrongDual ℝ E) :
     L' (∑ l, cov[fun ω ↦ b.repr (X ω) l, fun ω ↦ b.repr (X ω) k; P] • b l) =
@@ -204,12 +211,12 @@ theorem apply_sum_covariance_smul_eq_covariance {ι : Type*} [Fintype ι]
   rw [covariance_fun_sum_left (fun l ↦ (hmem l).mul_const _) (hmem k)]
   simp only [covariance_mul_const_left]
 
-/-- **Multivariate Gaussian integration by parts in a basis.** If `X` is a Gaussian random vector
-and `b` a finite basis, then for a differentiable test function `f` such that
-`(X k - 𝔼[X k]) • f X` and each `∂ₗ f X` are integrable,
-`𝔼[(X k - 𝔼[X k]) • f X] = ∑ l, cov[X k, X l] • 𝔼[∂ₗ f X]`,
-where `X k` is the `k`-th coordinate of `X` and `∂ₗ f` the derivative of `f` in the direction of
-`b l`. The covariance may be singular. -/
+/-- *Multivariate Gaussian integration by parts in a basis.* If {lean}`X` is a Gaussian random
+vector and {lean}`b` a finite basis, then for a differentiable test function {lean}`f` such that
+$`(X k - \mathbb{E}[X k]) \cdot f X` and each $`\partial_l f X` are integrable,
+$`\mathbb{E}[(X k - \mathbb{E}[X k]) \cdot f X] = \sum_l \operatorname{cov}[X k, X l] \cdot \mathbb{E}[\partial_l f X]`,
+where $`X k` is the {lean}`k`-th coordinate of {lean}`X` and $`\partial_l f` the derivative of
+{lean}`f` in the direction of $`b l`. The covariance may be singular. -/
 theorem integral_repr_sub_smul_eq_sum_covariance_smul_integral_fderiv {ι : Type*} [Fintype ι]
     (hX : HasGaussianLaw X P) (b : Module.Basis ι ℝ E) (f : E → F) (hf : Differentiable ℝ f)
     (k : ι) (hxf : Integrable (fun ω ↦ (b.repr (X ω) k - ∫ ω', b.repr (X ω') k ∂P) • f (X ω)) P)
@@ -238,10 +245,10 @@ theorem integral_repr_sub_smul_eq_sum_covariance_smul_integral_fderiv {ι : Type
   · simp [integral_smul, covariance_comm]
   · exact fun l _ ↦ (hdf l).smul _
 
-/-- **Multivariate Gaussian integration by parts in coordinates.** If the finite family of real
-random variables `X ω k` is jointly Gaussian, then for a differentiable test function `f` such
-that `(X k - 𝔼[X k]) • f X` and each `∂ₗ f X` are integrable,
-`𝔼[(X k - 𝔼[X k]) • f X] = ∑ l, cov[X k, X l] • 𝔼[∂ₗ f X]`.
+/-- *Multivariate Gaussian integration by parts in coordinates.* If the finite family of real random
+variables $`X \omega k` is jointly Gaussian, then for a differentiable test function {lean}`f` such
+that $`(X k - \mathbb{E}[X k]) \cdot f X` and each $`\partial_l f X` are integrable,
+$`\mathbb{E}[(X k - \mathbb{E}[X k]) \cdot f X] = \sum_l \operatorname{cov}[X k, X l] \cdot \mathbb{E}[\partial_l f X]`.
 The covariance may be singular. -/
 theorem integral_sub_smul_eq_sum_covariance_smul_integral_fderiv {ι : Type*} [Fintype ι]
     [DecidableEq ι] {X : Ω → ι → ℝ} (hX : HasGaussianLaw X P) (f : (ι → ℝ) → F)
@@ -292,12 +299,13 @@ theorem integral_apply_sub_smul_eq_smul_integral_lineDeriv_pi_gaussianReal {ι E
     ← hmp.hasLaw.integral_comp hdf.aestronglyMeasurable]
   simpa [update, Function.comp_def, (hd _ _).deriv] using hh
 
-/-- **Gaussian integration by parts for a multivariate Gaussian.** For a positive-semidefinite
-covariance matrix `S` and a differentiable test function `f` such that `(x i - m i) • f x` and
-every partial derivative `∂ⱼ f` are integrable under `N(m, S)`,
-`∫ (x i - m i) • f x ∂N(m, S) = ∑ j, S i j • ∫ ∂ⱼ f x ∂N(m, S)`.
-Under these hypotheses, for `S = v • 1` this gives Stein's identity
-`𝔼[(X i - m i) • f X] = v • 𝔼[∂ᵢ f X]`. -/
+/-- *Gaussian integration by parts for a multivariate Gaussian.* For a positive-semidefinite
+covariance matrix {lean}`S` and a differentiable test function {lean}`f` such that
+$`(x i - m i) \cdot f x` and every partial derivative $`\partial_j f` are integrable under
+$`N(m, S)`,
+$`\int (x i - m i) \cdot f x \, \partial N(m, S) = \sum_j S i j \cdot \int \partial_j f x \, \partial N(m, S)`.
+Under these hypotheses, for $`S = v \cdot 1` this gives Stein's identity
+$`\mathbb{E}[(X i - m i) \cdot f X] = v \cdot \mathbb{E}[\partial_i f X]`. -/
 theorem integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian {ι F : Type*}
     [Fintype ι] [DecidableEq ι] [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
     (m : EuclideanSpace ℝ ι) {S : Matrix ι ι ℝ} (hS : S.PosSemidef)
@@ -313,9 +321,9 @@ theorem integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian {ι F
   simpa [covariance_eval_multivariateGaussian hS] using h
 
 open scoped RealInnerProductSpace in
-/-- **Gaussian integration by parts along a direction.** For a standard Gaussian vector `X`, a
-vector `v` and a differentiable `F` such that both sides are integrable,
-`E[⟪v, X⟫ F(X)] = E[F'(X) v]`. -/
+/-- *Gaussian integration by parts along a direction.* For a standard Gaussian vector $`X`, a
+vector {lean}`v` and a differentiable {lean}`F` such that both sides are integrable,
+$`E[\langle v, X \rangle F(X)] = E[F'(X) v]`. -/
 theorem integral_inner_smul_stdGaussian {E V : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     [NormedAddCommGroup V] [NormedSpace ℝ V] (v : E) {F : E → V} (hF : Differentiable ℝ F)
@@ -340,9 +348,9 @@ open scoped RealInnerProductSpace
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Stein's identity** for a real function under `N(θ, v I)`, `v ≥ 0`: for a differentiable `f`
-such that `(xᵢ - θᵢ) f` and the partial derivative `∂ᵢ f` are integrable,
-`E[(Xᵢ - θᵢ) f(X)] = v E[∂ᵢ f(X)]`. -/
+/-- *Stein's identity* for a real function under $`N(\theta, v I)`, $`v \ge 0`: for a differentiable
+{lean}`f` such that $`(x_i - \theta_i) f` and the partial derivative $`\partial_i f` are integrable,
+$`E[(X_i - \theta_i) f(X)] = v E[\partial_i f(X)]`. -/
 theorem integral_sub_mul_eq_mul_integral_fderiv_multivariateGaussian {v : ℝ} (hv : 0 ≤ v)
     {θ : EuclideanSpace ℝ ι} {f : EuclideanSpace ℝ ι → ℝ} (hf : Differentiable ℝ f) (i : ι)
     (hxf : Integrable (fun x ↦ (x i - θ i) * f x)
@@ -368,9 +376,9 @@ theorem integral_sub_mul_eq_mul_integral_fderiv_multivariateGaussian {v : ℝ} (
     (by simpa using hdf.const_mul v)
   simpa [hmean, integral_const_mul] using h
 
-/-- **Stein's identity** for `X ~ N(θ, v I)`, `v ≥ 0`, and a differentiable vector field
-`g ∈ L²` whose `i`-th diagonal partial derivative `∂ᵢ gᵢ` is integrable:
-`E[(Xᵢ - θᵢ) gᵢ(X)] = v E[∂ᵢ gᵢ(X)]`. -/
+/-- *Stein's identity* for $`X \sim N(\theta, v I)`, $`v \ge 0`, and a differentiable vector field
+$`g \in L^2` whose {lean}`i`-th diagonal partial derivative $`\partial_i g_i` is integrable:
+$`E[(X_i - \theta_i) g_i(X)] = v E[\partial_i g_i(X)]`. -/
 theorem gaussian_integration_by_parts {v : ℝ} (hv : 0 ≤ v) {θ : EuclideanSpace ℝ ι}
     {g : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} (hg : Differentiable ℝ g)
     (hg2 : MemLp g 2 (multivariateGaussian θ (v • (1 : Matrix ι ι ℝ)))) (i : ι)
@@ -389,9 +397,9 @@ theorem gaussian_integration_by_parts {v : ℝ} (hv : 0 ≤ v) {θ : EuclideanSp
     ((differentiable_piLp 2).1 hg i) i
     (integrable_sub_mul_apply_of_memLp hg2 θ i) hdi
 
-/-- **Stein's identity in Laplacian form** for `X ~ N(θ, v I)`, `v ≥ 0`: for a function `f` with
-differentiable derivative such that `‖x - θ‖ ‖Df(x)‖` and `‖D²f(x)‖` are integrable,
-`E[Df(X) (X - θ)] = v E[Δf(X)]`. -/
+/-- *Stein's identity in Laplacian form* for $`X \sim N(\theta, v I)`, $`v \ge 0`: for a function
+{lean}`f` with differentiable derivative such that $`\|x - \theta\| \|Df(x)\|` and $`\|D^2f(x)\|`
+are integrable, $`E[Df(X) (X - \theta)] = v E[\Delta f(X)]`. -/
 theorem integral_fderiv_sub_eq_mul_integral_laplacian_multivariateGaussian {v : ℝ} (hv : 0 ≤ v)
     {θ : EuclideanSpace ℝ ι} {f : EuclideanSpace ℝ ι → ℝ} (hf' : Differentiable ℝ (fderiv ℝ f))
     (hxf : Integrable (fun x ↦ ‖x - θ‖ * ‖fderiv ℝ f x‖)

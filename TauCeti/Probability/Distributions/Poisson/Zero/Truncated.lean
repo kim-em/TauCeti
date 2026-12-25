@@ -9,30 +9,35 @@ public import TauCeti.Probability.Distributions.Poisson.Basic
 public import TauCeti.Probability.Distributions.Poisson.Quantile
 public import TauCeti.Probability.Distributions.Zero.Truncation
 import TauCeti.Analysis.SpecialFunctions.Exp.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The zero-truncated Poisson distribution
 
-The zero-truncated Poisson law of rate `r` is `Po(r)[|{0}ᶜ]`, the Poisson law conditioned on a
-positive count. This file specializes the generic zero-truncation formulas of
-`TauCeti.Probability.Distributions.Zero.Truncation` using the Poisson mass `exp (-r)` at zero:
+The zero-truncated Poisson law of rate $`r` is $`\operatorname{Po}(r)[\,\cdot \mid \{0\}^c]`, the
+Poisson law conditioned on a positive count. This file specializes the generic zero-truncation
+formulas of {module}`TauCeti.Probability.Distributions.Zero.Truncation` using the Poisson mass
+$`\exp (-r)` at zero:
 
-* the masses `r ^ k / (k! (exp r - 1))` for `k ≠ 0`;
-* the mean `r / (1 - exp (-r))` and the variance;
-* the exponential-integrability domain, all of `ℝ`;
-* the cdf `(1 - P(⌊x⌋₊ + 1, r) - exp (-r)) / (1 - exp (-r))` through the regularized incomplete
-  Gamma function `P`, and the quantile as the least index whose upper tail `P(n + 1, r)` is at most
-  `(1 - u) (1 - exp (-r))`.
+* the masses $`r^k / (k! (\exp r - 1))` for $`k \ne 0`;
+* the mean $`r / (1 - \exp (-r))` and the variance;
+* the exponential-integrability domain, all of $`\mathbb{R}`;
+* the cdf $`(1 - P(\lfloor x\rfloor_+ + 1, r) - \exp (-r)) / (1 - \exp (-r))` through the
+  regularized incomplete Gamma function $`P`, and the quantile as the least index whose upper tail
+  $`P(n + 1, r)` is at most $`(1 - u) (1 - \exp (-r))`.
 
 At rate zero the Poisson law is the point mass at zero and truncation removes all mass. The mass,
-mean and variance formulas cover this boundary too, with the convention `1 / 0 = 0`, and so does
-the quantile-rescaling formula `quantile_map_cast_poissonMeasure_cond_compl_zero`, since the zero
-measure has quantile `0` at every level. The cdf formulas and the least-index quantile
-characterization require `r ≠ 0`.
+mean and variance formulas cover this boundary too, with the convention $`1 / 0 = 0`, and so does
+the quantile-rescaling formula
+{forward (full := TauCeti.Probability.quantile_map_cast_poissonMeasure_cond_compl_zero)}`quantile_map_cast_poissonMeasure_cond_compl_zero`,
+since the zero measure has quantile $`0` at every level. The cdf formulas and the least-index
+quantile characterization require $`r \ne 0`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, section 4.10.1.
 -/
 
@@ -61,7 +66,7 @@ theorem isProbabilityMeasure_poissonMeasure_cond_compl_zero (hr : r ≠ 0) :
     IsProbabilityMeasure Po(r)[|{0}ᶜ] :=
   isProbabilityMeasure_cond_compl_singleton (poissonMeasure_singleton_zero_ne_one hr)
 
-/-- The masses of the zero-truncated Poisson law away from zero are `r ^ k / (k! (exp r - 1))`. -/
+/-- The masses of the zero-truncated Poisson law away from zero are $`r^k / (k! (\exp r - 1))`. -/
 theorem poissonMeasure_cond_compl_zero_real_singleton {k : ℕ} (hk : k ≠ 0) :
     (Po(r)[|{0}ᶜ]).real {k} = (r : ℝ) ^ k / (k ! * (exp r - 1)) := by
   rw [cond_compl_singleton_real_singleton hk, poissonMeasure_real_singleton,
@@ -78,14 +83,14 @@ theorem integrableExpSet_id_map_cast_poissonMeasure_cond_compl_zero :
   rw [Measure.integrableExpSet_id_map_natCast_cond_compl_zero]
   exact integrableExpSet_id_map_cast_poissonMeasure r
 
-/-- The mean of the zero-truncated Poisson law is `r / (1 - exp (-r))`. -/
+/-- The mean of the zero-truncated Poisson law is {lean}`r / (1 - exp (-r))`. -/
 @[simp]
 theorem integral_id_map_cast_poissonMeasure_cond_compl_zero :
     ∫ x, x ∂(Po(r)[|{0}ᶜ]).map (Nat.cast : ℕ → ℝ) = r / (1 - exp (-(r : ℝ))) := by
   rw [Measure.integral_id_map_natCast_cond_compl_zero, integral_id_map_cast_poissonMeasure,
     poissonMeasure_real_singleton_zero]
 
-/-- The variance of the zero-truncated Poisson law, `r (1 + r) / (1 - exp (-r))` minus the square
+/-- The variance of the zero-truncated Poisson law, $`r(1 + r) / (1 - \exp(-r))` minus the square
 of the mean. -/
 @[simp]
 theorem variance_id_map_cast_poissonMeasure_cond_compl_zero :
@@ -100,8 +105,8 @@ theorem variance_id_map_cast_poissonMeasure_cond_compl_zero :
   ring
 
 /-- At a nonnegative point, the cdf of the zero-truncated Poisson law of positive rate is the
-Poisson cdf `1 - P(⌊x⌋₊ + 1, r)` with the mass `exp (-r)` at zero removed and the rest
-rescaled. -/
+Poisson cdf $`1 - P(\lfloor x\rfloor_+ + 1, r)` with the mass {lean}`exp (-r)` at zero removed and
+the rest rescaled. -/
 theorem cdf_map_cast_poissonMeasure_cond_compl_zero (hr : r ≠ 0) {x : ℝ} (hx : 0 ≤ x) :
     cdf ((Po(r)[|{0}ᶜ]).map (Nat.cast : ℕ → ℝ)) x =
       (1 - regularizedGamma (⌊x⌋₊ + 1) (r : ℝ) - exp (-(r : ℝ))) / (1 - exp (-(r : ℝ))) := by
@@ -113,8 +118,8 @@ theorem cdf_map_cast_poissonMeasure_cond_compl_zero_of_lt_one (hr : r ≠ 0) {x 
     (hx : x < 1) : cdf ((Po(r)[|{0}ᶜ]).map (Nat.cast : ℕ → ℝ)) x = 0 :=
   Measure.cdf_map_natCast_cond_compl_zero_of_lt_one _ (poissonMeasure_singleton_zero_ne_one hr) hx
 
-/-- At an interior level `u`, the quantile of the zero-truncated Poisson law is
-the Poisson quantile at the rescaled level `exp (-r) + u (1 - exp (-r))`. -/
+/-- At an interior level {lean}`u`, the quantile of the zero-truncated Poisson law is
+the Poisson quantile at the rescaled level $`\exp(-r) + u(1 - \exp(-r))`. -/
 theorem quantile_map_cast_poissonMeasure_cond_compl_zero {u : ℝ}
     (hu : u ∈ Ioo 0 1) :
     ((Po(r)[|{0}ᶜ]).map (Nat.cast : ℕ → ℝ)).quantile u =
@@ -122,8 +127,8 @@ theorem quantile_map_cast_poissonMeasure_cond_compl_zero {u : ℝ}
   rw [Measure.quantile_map_natCast_cond_compl_zero _ hu, poissonMeasure_real_singleton_zero]
 
 /-- A natural number is the quantile of the zero-truncated Poisson law of positive rate at an
-interior level `u` exactly when it is the least index whose Poisson upper tail
-`P(n + 1, r)` is at most `(1 - u) (1 - exp (-r))`. -/
+interior level {lean}`u` exactly when it is the least index whose Poisson upper tail
+$`P(n + 1, r)` is at most $`(1 - u) (1 - \exp (-r))`. -/
 theorem quantile_map_cast_poissonMeasure_cond_compl_zero_eq_iff (hr : r ≠ 0) {u : ℝ}
     (hu : u ∈ Ioo 0 1) (k : ℕ) :
     ((Po(r)[|{0}ᶜ]).map (Nat.cast : ℕ → ℝ)).quantile u = k ↔

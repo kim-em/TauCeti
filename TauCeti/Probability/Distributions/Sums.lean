@@ -16,17 +16,20 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import TauCeti.MeasureTheory.Measure.Prod
 import TauCeti.Probability.Distributions.AsymmetricLaplace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums and differences of classical distributions
 
-This file identifies four laws obtained from independent scalar random variables. The difference
-of two exponential variables with common rate `b⁻¹` has the centered Laplace law of scale `b`, and
-the integer difference of two geometric counts with common success probability `p ≠ 0` has the
-centered discrete Laplace law with parameter `1 - p`.
-A finite sum of geometric variables with nonzero success probability has a negative-binomial law,
-including the empty sum and the success-probability-one boundary. A nonempty finite sum of
-exponential variables with common rate has the corresponding Erlang law.
+This file identifies four laws obtained from independent scalar random variables. The difference of
+two exponential variables with common rate $`b^{-1}` has the centered Laplace law of scale $`b`, and
+the integer difference of two geometric counts with common success probability $`p \ne 0` has the
+centered discrete Laplace law with parameter $`1 - p`. A finite sum of geometric variables with
+nonzero success probability has a negative-binomial law, including the empty sum and the
+success-probability-one boundary. A nonempty finite sum of exponential variables with common rate
+has the corresponding Erlang law.
 
 These closure laws identify independent sums and differences directly with members of the standard
 distribution families, so consumers can transfer the established APIs of those families to the
@@ -34,22 +37,27 @@ resulting random variables.
 
 ## Main results
 
-* `TauCeti.Probability.IndepFun.hasLaw_sub_expMeasure` identifies an exponential difference;
-* `ProbabilityTheory.IndepFun.hasLaw_sub_discreteLaplaceMeasure` identifies a geometric difference;
-* `TauCeti.Probability.iIndepFun.hasLaw_sum_geometricMeasure` identifies a finite geometric sum;
-* `TauCeti.Probability.iIndepFun.hasLaw_sum_expMeasure` identifies a finite exponential sum;
-* `TauCeti.Probability.map_sub_prod_expMeasure`,
-  `TauCeti.Probability.map_sub_prod_geometricMeasure`,
-  `TauCeti.Probability.map_sum_pi_geometricMeasure` and `TauCeti.Probability.map_sum_pi_expMeasure`
-  state the same four laws as pushforwards of product measures.
+* {forward}`TauCeti.Probability.IndepFun.hasLaw_sub_expMeasure` identifies an exponential
+  difference;
+* {forward}`ProbabilityTheory.IndepFun.hasLaw_sub_discreteLaplaceMeasure` identifies a geometric
+  difference;
+* {forward}`TauCeti.Probability.iIndepFun.hasLaw_sum_geometricMeasure` identifies a finite geometric
+  sum;
+* {forward}`TauCeti.Probability.iIndepFun.hasLaw_sum_expMeasure` identifies a finite exponential
+  sum;
+* {forward}`TauCeti.Probability.map_sub_prod_expMeasure`,
+  {forward}`TauCeti.Probability.map_sub_prod_geometricMeasure`,
+  {forward}`TauCeti.Probability.map_sum_pi_geometricMeasure` and
+  {forward}`TauCeti.Probability.map_sum_pi_expMeasure` state the same four laws as pushforwards of
+  product measures.
 
 ## References
 
-* N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, and N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), chapters 19 and 23.
-* N. L. Johnson, A. W. Kemp, and S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley
+* N. L. Johnson, A. W. Kemp, and S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley
   (2005), chapter 5.
-* S. Inusah and T. J. Kozubowski, *A discrete analogue of the Laplace distribution*, Journal of
+* S. Inusah and T. J. Kozubowski, _A discrete analogue of the Laplace distribution_, Journal of
   Statistical Planning and Inference 136 (2006), 1090–1102.
 -/
 
@@ -67,9 +75,9 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-! ### A difference of exponential variables -/
 
-/-- The difference of independent exponential variables with common rate `b⁻¹` has the centered
-Laplace law of scale `b`. This is the equal-rate case of
-`ProbabilityTheory.IndepFun.hasLaw_asymmetricLaplaceMeasure`. -/
+/-- The difference of independent exponential variables with common rate $`b^{-1}` has the centered
+Laplace law of scale {lean}`b`. This is the equal-rate case of
+{name}`ProbabilityTheory.IndepFun.hasLaw_asymmetricLaplaceMeasure`. -/
 theorem IndepFun.hasLaw_sub_expMeasure {X Y : Ω → ℝ} {b : ℝ} (hindep : IndepFun X Y P)
     (hX : HasLaw X (expMeasure b⁻¹) P)
     (hY : HasLaw Y (expMeasure b⁻¹) P) :
@@ -110,9 +118,9 @@ private theorem map_sub_prod_geometricMeasure_singleton_natCast {p : unitInterva
       ring
   rw [← ENNReal.ofReal_tsum_of_nonneg (fun j => by positivity) hterm.summable, hterm.tsum_eq]
 
-/-- Pushing the product of two geometric laws with common success probability `p ≠ 0` forward by
+/-- Pushing the product of two geometric laws with common success probability $`p \ne 0` forward by
 the integer difference of the coordinates gives the centered discrete Laplace law with parameter
-`1 - p`. -/
+$`1 - p`. -/
 theorem map_sub_prod_geometricMeasure {p : unitInterval} (hp : p ≠ 0) :
     ((geometricMeasure p).prod (geometricMeasure p)).map (fun z : ℕ × ℕ => (z.1 : ℤ) - z.2) =
       discreteLaplaceMeasure 0 (1 - p) := by
@@ -132,9 +140,9 @@ theorem map_sub_prod_geometricMeasure {p : unitInterval} (hp : p ≠ 0) :
 
 /-! ### Sums of geometric variables -/
 
-/-- A finite sum of independent geometric variables with success probability `p ≠ 0` has the
+/-- A finite sum of independent geometric variables with success probability $`p \ne 0` has the
 negative-binomial law whose shape is the cardinality of the family. This includes the empty family
-and the boundary `p = 1`, when both laws are point masses at zero. -/
+and the boundary $`p = 1`, when both laws are point masses at zero. -/
 theorem iIndepFun.hasLaw_sum_geometricMeasure {ι : Type*} [Fintype ι]
     {X : ι → Ω → ℕ} {p : unitInterval} (hindep : iIndepFun X P) (hp : p ≠ 0)
     (hlaw : ∀ i, HasLaw (X i) (geometricMeasure p) P) :
@@ -168,8 +176,8 @@ theorem iIndepFun.hasLaw_sum_geometricMeasure {ι : Type*} [Fintype ι]
 
 /-! ### Sums of exponential variables -/
 
-/-- A nonempty finite sum of independent exponential variables with common positive rate `r` has
-the Gamma (Erlang) law whose shape is the cardinality of the family. -/
+/-- A nonempty finite sum of independent exponential variables with common positive rate {lean}`r`
+has the Gamma (Erlang) law whose shape is the cardinality of the family. -/
 theorem iIndepFun.hasLaw_sum_expMeasure {ι : Type*} [Fintype ι] [Nonempty ι]
     {X : ι → Ω → ℝ} {r : ℝ} (hindep : iIndepFun X P) (hr : 0 < r)
     (hlaw : ∀ i, HasLaw (X i) (expMeasure r) P) :
@@ -181,16 +189,16 @@ theorem iIndepFun.hasLaw_sum_expMeasure {ι : Type*} [Fintype ι] [Nonempty ι]
 
 /-! ### Pushforwards of product measures -/
 
-/-- Pushing the product of two exponential laws with common rate `b⁻¹` forward by the difference
-of the coordinates gives the centered Laplace law of scale `b`. This is the equal-rate case of
-`TauCeti.Probability.asymmetricLaplaceMeasure_eq_map`. -/
+/-- Pushing the product of two exponential laws with common rate $`b^{-1}` forward by the difference
+of the coordinates gives the centered Laplace law of scale {lean}`b`. This is the equal-rate case of
+{name}`TauCeti.Probability.asymmetricLaplaceMeasure_eq_map`. -/
 theorem map_sub_prod_expMeasure {b : ℝ} :
     ((expMeasure b⁻¹).prod (expMeasure b⁻¹)).map (fun z : ℝ × ℝ ↦ z.1 - z.2) =
       laplaceMeasure 0 b := by
   simpa using (asymmetricLaplaceMeasure_eq_map 0 b⁻¹ b⁻¹).symm
 
-/-- Pushing a finite product of geometric laws with success probability `p ≠ 0` forward by the sum
-of the coordinates gives the negative-binomial law whose shape is the number of factors. For an
+/-- Pushing a finite product of geometric laws with success probability $`p \ne 0` forward by the
+sum of the coordinates gives the negative-binomial law whose shape is the number of factors. For an
 empty index type both sides are the point mass at zero. -/
 theorem map_sum_pi_geometricMeasure {ι : Type*} [Fintype ι] {p : unitInterval} (hp : p ≠ 0) :
     (Measure.pi fun _ : ι ↦ geometricMeasure p).map (fun x ↦ ∑ i, x i) =
@@ -201,7 +209,7 @@ theorem map_sum_pi_geometricMeasure {ι : Type*} [Fintype ι] {p : unitInterval}
   exact (iIndepFun.hasLaw_sum_geometricMeasure hindep hp
     fun i ↦ (measurePreserving_eval (fun _ : ι ↦ geometricMeasure p) i).hasLaw).map_eq
 
-/-- Pushing a nonempty finite product of exponential laws with common rate `r > 0` forward by the
+/-- Pushing a nonempty finite product of exponential laws with common rate $`r > 0` forward by the
 sum of the coordinates gives the Gamma (Erlang) law whose shape is the number of factors. -/
 theorem map_sum_pi_expMeasure {ι : Type*} [Fintype ι] [Nonempty ι] {r : ℝ} (hr : 0 < r) :
     (Measure.pi fun _ : ι ↦ expMeasure r).map (fun x ↦ ∑ i, x i) =
@@ -216,7 +224,7 @@ end TauCeti
 namespace ProbabilityTheory.IndepFun
 
 /-- The integer difference of independent geometric counts with common success probability
-`p ≠ 0` has the centered discrete Laplace law with parameter `1 - p`. -/
+$`p \ne 0` has the centered discrete Laplace law with parameter $`1 - p`. -/
 theorem hasLaw_sub_discreteLaplaceMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X Y : Ω → ℕ} {p : unitInterval} (hXY : IndepFun X Y P) (hp : p ≠ 0)
     (hX : HasLaw X (geometricMeasure p) P) (hY : HasLaw Y (geometricMeasure p) P) :

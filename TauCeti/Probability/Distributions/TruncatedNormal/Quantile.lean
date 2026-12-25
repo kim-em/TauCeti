@@ -7,21 +7,23 @@ module
 
 public import TauCeti.Probability.Distributions.TruncatedNormal.Cdf
 
+set_option doc.verso true
+
 /-!
 # Regularity and endpoints of truncated normal quantiles
 
-For positive variance and truncation to an interval with extended bounds `l < r`,
+For positive variance and truncation to an interval with extended bounds $`l < r`,
 each interior quantile lies strictly between the bounds and is the unique root of the
-truncated cdf at its level. The quantile is continuous and strictly increasing on `(0, 1)`.
-Its one-sided limits are `l` and `r` in `EReal`, including infinite bounds.
+truncated cdf at its level. The quantile is continuous and strictly increasing on $`(0, 1)`.
+Its one-sided limits are $`l` and $`r` in {name}`EReal`, including infinite bounds.
 
 All endpoint conventions are covered. At zero variance, a truncation retaining the Gaussian
-location has constant quantile on `(0, 1]` equal to that location, with the same limit at both
+location has constant quantile on $`(0, 1]` equal to that location, with the same limit at both
 ends. A truncation removing the location has zero mass and is not a probability boundary.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), Chapter 13.
 -/
 
@@ -112,7 +114,7 @@ theorem tendsto_quantile_truncatedNormalMeasure_nhdsLT_one (hv : v ≠ 0) (hlr :
   · filter_upwards [Ioo_mem_nhdsLT zero_lt_one] with u hu
     exact (quantile_truncatedNormalMeasure_mem_Ioo hv hlr hs₁ hs₂ hu).2.trans hb
 
-/-- At zero variance, truncation retaining the location has constant quantile on `(0, 1]` equal
+/-- At zero variance, truncation retaining the location has constant quantile on $`(0, 1]` equal
 to that location, including when it is a retained interval endpoint. -/
 @[simp]
 theorem quantile_truncatedNormalMeasure_zero_var (hm : m ∈ s) (hu : u ∈ Ioc 0 1) :

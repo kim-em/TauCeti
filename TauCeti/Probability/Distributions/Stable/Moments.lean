@@ -18,15 +18,18 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.ExpPower
 import TauCeti.Analysis.SpecialFunctions.Gamma.FractionalMoment
 import Mathlib.MeasureTheory.Group.IntegralConvolution
 import Mathlib.MeasureTheory.Function.LpSeminorm.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute moments of scalar stable laws
 
 A positive-scale non-Gaussian stable law has a finite absolute moment of positive real
-order `q` exactly when `q < α`. The critical exponent diverges, including at shape one and
+order $`q` exactly when $`q < \alpha`. The critical exponent diverges, including at shape one and
 both fully skewed boundaries. Gaussian and zero-scale laws have every positive-order moment.
-The criterion is also stated for arbitrary random variables with a stable law, and as `Lᵖ`
-membership of the law (`TauCeti.Probability.memLp_id_stableMeasure_iff`).
+The criterion is also stated for arbitrary random variables with a stable law, and as $`L^p`
+membership of the law ({forward}`TauCeti.Probability.memLp_id_stableMeasure_iff`).
 
 The large-jump component has the sharp moment threshold. Its independent small-jump
 factor has a finite second moment, which supplies every order below the non-Gaussian shape.
@@ -34,26 +37,27 @@ Conversely, Fubini applied to a finite absolute moment of the convolution gives 
 large-jump component with that moment. Translation preserves moment finiteness, so the
 large-jump obstruction persists in the full stable law.
 
-A symmetric stable law with location `m`, scale `s` and shape `α` has, for `0 < q < α`,
+A symmetric stable law with location $`m`, scale $`s` and shape $`\alpha` has, for
+$`0 < q < \alpha`,
 
-`E[|X - m| ^ q] = s ^ q * 2 ^ q * Γ((q + 1) / 2) * Γ(1 - q / α) / (√π * Γ(1 - q / 2))`.
+$`E[|X - m|^q] = s^q \cdot 2^q \cdot \Gamma((q + 1) / 2) \cdot \Gamma(1 - q / \alpha) / (\sqrt{\pi} \cdot \Gamma(1 - q / 2))`.
 
-Centering reduces this to location zero, where the characteristic function is the real
-function `exp (-|s t| ^ α)`. Its fractional absolute moments are recovered from the
-power-weighted integral of `1 - exp (-|s t| ^ α)`, which is a Gamma value. Euler's reflection
-and Legendre's duplication formulas then bring the cosine-kernel coefficient into the
-conventional form above. The formula covers shape two, where the law is Gaussian with variance
-`2 * s ^ 2`. Taking the `p`-th root gives the `Lᵖ` norm of a centered symmetric stable law
-(`TauCeti.Probability.eLpNorm_id_stableMeasure`), which is linear in the scale. The `Lᵖ` norm of
-every valid stable law is finite for `p < α`
-(`TauCeti.Probability.eLpNorm_id_stableMeasure_lt_top`) and nonzero at nonzero scale
-(`TauCeti.Probability.eLpNorm_id_stableMeasure_ne_zero`).
+Centering reduces this to location zero, where the characteristic function is the real function
+$`\exp (-|s t|^{\alpha})`. Its fractional absolute moments are recovered from the power-weighted
+integral of $`1 - \exp (-|s t|^{\alpha})`, which is a Gamma value. Euler's reflection and Legendre's
+duplication formulas then bring the cosine-kernel coefficient into the conventional form above. The
+formula covers shape two, where the law is Gaussian with variance $`2 \cdot s^2`. Taking the $`p`-th
+root gives the $`L^p` norm of a centered symmetric stable law
+({forward}`TauCeti.Probability.eLpNorm_id_stableMeasure`), which is linear in the scale. The $`L^p`
+norm of every valid stable law is finite for $`p < \alpha`
+({forward}`TauCeti.Probability.eLpNorm_id_stableMeasure_lt_top`) and nonzero at nonzero scale
+({forward}`TauCeti.Probability.eLpNorm_id_stableMeasure_ne_zero`).
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
-* G. Samorodnitsky, M. S. Taqqu, *Stable Non-Gaussian Random Processes*, Chapman & Hall, 1994,
+* G. Samorodnitsky, M. S. Taqqu, _Stable Non-Gaussian Random Processes_, Chapman & Hall, 1994,
   section 1.2.
 -/
 
@@ -127,9 +131,9 @@ theorem integrable_abs_rpow_stableMeasure_iff (hα : α ∈ Ioc 0 2) (hβ : |β|
     memLp_id_map_affine_iff hspos.ne', memLp_id_ofReal_iff_integrable_abs_rpow hq]
   exact integrable_abs_rpow_standardStableMeasure_iff ⟨hα.1, lt_of_le_of_ne hα.2 htwo⟩ hβ hq
 
-/-- The fractional absolute central moments of a symmetric stable law: for `0 < q < α`,
-`E[|X - m| ^ q] = s ^ q * 2 ^ q * Γ((q + 1) / 2) * Γ(1 - q / α) / (√π * Γ(1 - q / 2))`.
-This includes the Gaussian shape `α = 2` and the zero-scale Dirac law. -/
+/-- The fractional absolute central moments of a symmetric stable law: for $`0 < q < \alpha`,
+$`E[|X - m|^q] = s^q \cdot 2^q \cdot \Gamma((q + 1) / 2) \cdot \Gamma(1 - q / \alpha) / (\sqrt{\pi} \cdot \Gamma(1 - q / 2))`.
+This includes the Gaussian shape $`\alpha = 2` and the zero-scale Dirac law. -/
 theorem integral_abs_sub_rpow_stableMeasure (hα : α ∈ Ioc 0 2) (hq : 0 < q) (hqα : q < α)
     (s : ℝ≥0) (m : ℝ) :
     ∫ x, |x - m| ^ q ∂stableMeasure α 0 s m =
@@ -169,10 +173,10 @@ theorem integral_abs_sub_rpow_stableMeasure (hα : α ∈ Ioc 0 2) (hq : 0 < q) 
   rw [hmoment, two_mul_Gamma_add_one_mul_sin_pi_div_two_div hq]
   ring
 
-/-! ### `Lᵖ` norms of the laws -/
+/-! ### $`L^p` norms of the laws -/
 
-/-- A valid scalar stable law lies in `Lᵖ`, `p < ∞`, exactly when `p` is below its shape,
-except that zero-scale and Gaussian laws lie in every such `Lᵖ`. -/
+/-- A valid scalar stable law lies in $`L^p`, $`p < \infty`, exactly when {lean}`p` is below its
+shape, except that zero-scale and Gaussian laws lie in every such $`L^p`. -/
 theorem memLp_id_stableMeasure_iff (hα : α ∈ Ioc 0 2) (hβ : |β| ≤ 1) {p : ℝ≥0∞} (hp : p ≠ ∞) :
     MemLp id p (stableMeasure α β s m) ↔ s = 0 ∨ α = 2 ∨ p.toReal < α := by
   rcases eq_or_ne p 0 with rfl | hp₀
@@ -182,8 +186,9 @@ theorem memLp_id_stableMeasure_iff (hα : α ∈ Ioc 0 2) (hβ : |β| ≤ 1) {p 
   rw [ENNReal.ofReal_toReal hp] at h
   rw [h, integrable_abs_rpow_stableMeasure_iff hα hβ hp']
 
-/-- The `Lᵖ` norm of a centered symmetric stable law of scale `s`, for `0 < p < α`, is
-`s * (2 ^ p * Γ((p + 1) / 2) * Γ(1 - p / α) / (√π * Γ(1 - p / 2))) ^ (1 / p)`. -/
+/-- The $`L^p` norm of a centered symmetric stable law of scale {lean}`s`, for $`0 < p < \alpha`, is
+$`s \cdot (2^p \cdot \Gamma((p + 1) / 2) \cdot \Gamma(1 - p / \alpha) / (\sqrt{\pi} \cdot \Gamma(1 - p / 2)))^{1 / p}`.
+-/
 theorem eLpNorm_id_stableMeasure (hα : α ∈ Ioc 0 2) (s : ℝ≥0) {p : ℝ≥0∞} (hp₀ : p ≠ 0)
     (hp : p ≠ ∞) (hpα : p.toReal < α) :
     eLpNorm id p (stableMeasure α 0 s 0) = ENNReal.ofReal (s * (2 ^ p.toReal *
@@ -207,13 +212,13 @@ theorem eLpNorm_id_stableMeasure (hα : α ∈ Ioc 0 2) (s : ℝ≥0) {p : ℝ�
   rw [hmom, hsplit, Real.mul_rpow (by positivity) (by positivity),
     ← Real.rpow_mul s.coe_nonneg, mul_inv_cancel₀ hp'.ne', Real.rpow_one]
 
-/-- The `Lᵖ` norm of a valid scalar stable law is finite for `p < α`, `p ≠ ∞`. -/
+/-- The $`L^p` norm of a valid scalar stable law is finite for $`p < \alpha`, $`p \ne \infty`. -/
 theorem eLpNorm_id_stableMeasure_lt_top (hα : α ∈ Ioc 0 2) (hβ : |β| ≤ 1) (s : ℝ≥0) (m : ℝ)
     {p : ℝ≥0∞} (hp : p ≠ ∞) (hpα : p.toReal < α) : eLpNorm id p (stableMeasure α β s m) < ∞ :=
   ((memLp_id_stableMeasure_iff hα hβ hp).2 (Or.inr (Or.inr hpα))).eLpNorm_lt_top
 
-/-- A valid scalar stable law of nonzero scale has nonzero `Lᵖ` norm, for every `p ≠ 0`: it gives
-the singleton `{0}` zero mass, so it is not the Dirac mass at the origin. -/
+/-- A valid scalar stable law of nonzero scale has nonzero $`L^p` norm, for every $`p \ne 0`: it
+gives the singleton {lean}`({0} : Set ℝ)` zero mass, so it is not the Dirac mass at the origin. -/
 theorem eLpNorm_id_stableMeasure_ne_zero (hα : α ∈ Ioc 0 2) (hβ : |β| ≤ 1) (m : ℝ) {s : ℝ≥0}
     (hs : s ≠ 0) {p : ℝ≥0∞} (hp₀ : p ≠ 0) : eLpNorm id p (stableMeasure α β s m) ≠ 0 := by
   have := isProbabilityMeasure_stableMeasure hα hβ s m
@@ -223,8 +228,8 @@ theorem eLpNorm_id_stableMeasure_ne_zero (hα : α ∈ Ioc 0 2) (hβ : |β| ≤ 
   have huniv := measure_union_le (μ := stableMeasure α β s m) {0} {0}ᶜ
   simp [hcompl, stableMeasure_singleton (pos_iff_ne_zero.2 hs)] at huniv
 
-/-- For `0 < p < α`, `p ≠ ∞`, a valid scalar stable law of nonzero scale has positive finite
-`Lᵖ` norm. -/
+/-- For $`0 < p < \alpha`, $`p \ne \infty`, a valid scalar stable law of nonzero scale has positive
+finite $`L^p` norm. -/
 theorem toReal_eLpNorm_id_stableMeasure_pos (hα : α ∈ Ioc 0 2) (hβ : |β| ≤ 1) (m : ℝ)
     {s : ℝ≥0} (hs : s ≠ 0) {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp : p ≠ ∞) (hpα : p.toReal < α) :
     0 < (eLpNorm id p (stableMeasure α β s m)).toReal :=
@@ -247,7 +252,8 @@ theorem integrable_abs_rpow_iff_stableMeasure {Ω : Type*} [MeasurableSpace Ω]
   exact h.symm.trans (TauCeti.Probability.integrable_abs_rpow_stableMeasure_iff hα hβ hq)
 
 /-- A random variable with a symmetric stable law has the fractional absolute central moments
-`s ^ q * 2 ^ q * Γ((q + 1) / 2) * Γ(1 - q / α) / (√π * Γ(1 - q / 2))` for `0 < q < α`. -/
+$`s^q \cdot 2^q \cdot \Gamma((q + 1) / 2) \cdot \Gamma(1 - q / \alpha) / (\sqrt{\pi} \cdot \Gamma(1 - q / 2))`
+for $`0 < q < \alpha`. -/
 theorem integral_abs_sub_rpow_stableMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℝ} {α q : ℝ} {s : ℝ≥0} {m : ℝ}
     (hX : HasLaw X (TauCeti.Probability.stableMeasure α 0 s m) P)

@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Continuity
 public import TauCeti.Probability.Distributions.MultivariateLogNormal.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of multivariate log-normal laws
 
@@ -16,9 +18,11 @@ semidefinite log-covariance. The covariance may be singular or zero, and the coo
 be empty. In particular, collapsing log-covariances give the point mass at the coordinatewise
 exponential of the log-mean.
 
-The statements use `ProbabilityMeasure` and the inherited topology on the positive semidefinite
-cone. They follow from `TauCeti.Probability.continuous_multivariateGaussian` and Mathlib's
-`ProbabilityMeasure.continuous_map`, applied to the fixed coordinatewise exponential map.
+The statements use {name (full := MeasureTheory.ProbabilityMeasure)}`ProbabilityMeasure` and the
+inherited topology on the positive semidefinite cone. They follow from
+{name}`TauCeti.Probability.continuous_multivariateGaussian` and Mathlib's
+{name (full := MeasureTheory.ProbabilityMeasure.continuous_map)}`ProbabilityMeasure.continuous_map`,
+applied to the fixed coordinatewise exponential map.
 -/
 
 public section

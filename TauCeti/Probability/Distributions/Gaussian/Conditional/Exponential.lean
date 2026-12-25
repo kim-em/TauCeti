@@ -8,17 +8,20 @@ module
 public import TauCeti.Probability.Independence.CondExp
 public import TauCeti.Probability.Distributions.Gaussian.Basic
 
+set_option doc.verso true
+
 /-!
 # Gaussian exponential moments with a random known coefficient
 
-If a Gaussian variable `Y` is independent of a sigma algebra `m`, an
-`m`-measurable coefficient `a` may be frozen when computing its exponential moment.
+If a Gaussian variable $`Y` is independent of a sigma algebra $`m`, an
+$`m`-measurable coefficient $`a` may be frozen when computing its exponential moment.
 The unnormalized results require integrability of the resulting known exponential moment.
-For normalized exponentials, any integrable `m`-measurable multiplier `X` is allowed,
+For normalized exponentials, any integrable $`m`-measurable multiplier $`X` is allowed,
 without a height bound. These give one-step normalization for predictable grid likelihoods.
 
-The conditional computation uses `TauCeti.Probability.condExp_comp_prodMk_ae_eq_integral_of_indep`
-(the independence lemma). No Gaussian law is asserted for the product `a * Y`.
+The conditional computation uses
+{name}`TauCeti.Probability.condExp_comp_prodMk_ae_eq_integral_of_indep` (the independence lemma). No
+Gaussian law is asserted for the product $`a \cdot Y`.
 -/
 
 public section
@@ -60,9 +63,9 @@ theorem integrable_mul_exp_of_indep_gaussian (hm : m ≤ mΩ) (hX : Measurable[m
     (hpair.prodMk hY).aemeasurable] at hfi
   exact hfi
 
-/-- **Conditional Gaussian exponential moment with a known multiplier.** Both the
+/-- *Conditional Gaussian exponential moment with a known multiplier.* Both the
 coefficient and the multiplier are measurable in the conditioning sigma algebra, whereas
-`Y` is independent of it, with mean `μ` and variance `v`. The resulting known
+{lean}`Y` is independent of it, with mean {lean}`μ` and variance {lean}`v`. The resulting known
 exponential moment must be integrable; no coefficient bound is required. -/
 theorem condExp_mul_exp_of_indep_gaussian (hm : m ≤ mΩ) (hX : Measurable[m] X)
     (ha : Measurable[m] a) (hY : Measurable Y) (hind : Indep (.comap Y inferInstance) m P)

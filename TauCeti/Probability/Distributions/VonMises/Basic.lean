@@ -12,57 +12,68 @@ public import TauCeti.MeasureTheory.Measure.WithDensity
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 
 import TauCeti.MeasureTheory.Measure.Tilted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The von Mises distribution
 
-The von Mises law is the circular analogue of the Gaussian law. For a location `m` on the circle
-`AddCircle (2 * π)` and a concentration `κ ≥ 0`, it has density
-`θ ↦ e^{κ cos (θ - m)} / I₀(κ)` with respect to the Haar probability measure
-`AddCircle.haarAddCircle`, where `I₀` is the modified Bessel function of order zero. Integrating
-against `haarAddCircle` is integrating over one period of the angle against `dθ / (2π)`, so the
-normalizer is the circle integral `(2π)⁻¹ ∫_{-π}^{π} e^{κ cos θ} dθ = I₀(κ)`.
+The von Mises law is the circular analogue of the Gaussian law. For a location $`m` on the circle
+$`\operatorname{AddCircle}(2\pi)` and a concentration $`\kappa \ge 0`, it has density
+$`\theta \mapsto e^{\kappa \cos (\theta - m)} / I_0(\kappa)` with respect to the Haar probability
+measure {name}`AddCircle.haarAddCircle`, where $`I_0` is the modified Bessel function of order zero.
+Integrating against {name}`AddCircle.haarAddCircle` is integrating over one period of the angle
+against $`d\theta / (2\pi)`, so the normalizer is the circle integral
+$`(2\pi)^{-1} \int_{-\pi}^{\pi} e^{\kappa \cos \theta} \, d\theta = I_0(\kappa)`.
 
-The law is defined as Mathlib's exponential tilt `MeasureTheory.Measure.tilted` of
-`haarAddCircle` by `θ ↦ κ cos (θ - m)`, so the tilted-measure API applies to it directly. This file
-defines the law, proves that it is a probability measure with full support, identifies
-its density and Radon–Nikodym derivative, and proves joint measurability in the location and the
-concentration, rotational equivariance, and the reduction to Haar measure at zero concentration.
-It computes the integer Fourier moments `E[e^{i n θ}] = e^{i n m} I_{|n|}(κ) / I₀(κ)`. The first
-of these gives the mean resultant length `I₁(κ) / I₀(κ)`, so the circular variance is
-`1 - I₁(κ) / I₀(κ)`.
+The law is defined as Mathlib's exponential tilt {name}`MeasureTheory.Measure.tilted` of
+{name}`AddCircle.haarAddCircle` by $`\theta \mapsto \kappa \cos (\theta - m)`, so the tilted-measure
+API applies to it directly. This file defines the law, proves that it is a probability measure with
+full support, identifies its density and Radon–Nikodym derivative, and proves joint measurability in
+the location and the concentration, rotational equivariance, and the reduction to Haar measure at
+zero concentration. It computes the integer Fourier moments
+$`E[e^{i n \theta}] = e^{i n m} I_{|n|}(\kappa) / I_0(\kappa)`. The first of these gives the mean
+resultant length $`I_1(\kappa) / I_0(\kappa)`, so the circular variance is
+$`1 - I_1(\kappa) / I_0(\kappa)`.
 
 Since the location lives on the circle itself, the law does not depend on a choice of real
-representative of the location; `vonMisesPDFReal_coe_coe` evaluates the density at real
-representatives.
+representative of the location;
+{forward (full := TauCeti.Probability.vonMisesPDFReal_coe_coe)}`vonMisesPDFReal_coe_coe` evaluates
+the density at real representatives.
 
 ## Main definitions
 
-* `TauCeti.Probability.vonMisesPDFReal`, `TauCeti.Probability.vonMisesPDF`: the density with
-  respect to `AddCircle.haarAddCircle`.
-* `TauCeti.Probability.vonMisesMeasure m κ`: the von Mises law, the exponential tilt of
-  `haarAddCircle` by `θ ↦ κ cos (θ - m)`, totalized to zero for `κ < 0`.
+* {forward}`TauCeti.Probability.vonMisesPDFReal`, {forward}`TauCeti.Probability.vonMisesPDF`: the
+  density with respect to {name}`AddCircle.haarAddCircle`.
+* {forward_lean}`TauCeti.Probability.vonMisesMeasure m κ`: the von Mises law, the exponential tilt
+  of {name}`AddCircle.haarAddCircle` by $`\theta \mapsto \kappa \cos (\theta - m)`, totalized to
+  zero for $`\kappa < 0`.
 
 ## Main results
 
-* `TauCeti.Probability.vonMisesMeasure_of_nonneg`: for `0 ≤ κ` the law has density
-  `vonMisesPDF m κ` with respect to `haarAddCircle`.
-* `ProbabilityTheory.HasLaw.hasPDF_vonMisesMeasure`: a random angle with this law has a Haar
-  density for every concentration; `ProbabilityTheory.HasLaw.pdf_eq_vonMisesPDF` identifies
-  its canonical density with `vonMisesPDF m κ` for `0 ≤ κ`, including zero.
-* `TauCeti.Probability.isProbabilityMeasure_vonMisesMeasure`: for `0 ≤ κ` it is a probability
-  measure; `TauCeti.Probability.support_vonMisesMeasure`: its topological support is the whole
-  circle.
-* `TauCeti.Probability.vonMisesMeasure_zero_concentration`: at zero concentration it is Haar
-  measure.
-* `TauCeti.Probability.map_add_right_vonMisesMeasure`: rotating the circle rotates the location.
-* `TauCeti.Probability.integral_fourier_vonMisesMeasure`: the integer Fourier moments.
-* `TauCeti.Probability.norm_integral_fourier_one_vonMisesMeasure`: the mean resultant length.
+* {forward}`TauCeti.Probability.vonMisesMeasure_of_nonneg`: for $`0 \le \kappa` the law has density
+  {forward_lean (ns := TauCeti.Probability)}`vonMisesPDF m κ` with respect to
+  {name}`AddCircle.haarAddCircle`.
+* {forward}`ProbabilityTheory.HasLaw.hasPDF_vonMisesMeasure`: a random angle with this law has a
+  Haar density for every concentration; {forward}`ProbabilityTheory.HasLaw.pdf_eq_vonMisesPDF`
+  identifies its canonical density with {forward_lean (ns := TauCeti.Probability)}`vonMisesPDF m κ`
+  for $`0 \le \kappa`, including zero.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_vonMisesMeasure`: for $`0 \le \kappa` it is a
+  probability measure; {forward}`TauCeti.Probability.support_vonMisesMeasure`: its topological
+  support is the whole circle.
+* {forward}`TauCeti.Probability.vonMisesMeasure_zero_concentration`: at zero concentration it is
+  Haar measure.
+* {forward}`TauCeti.Probability.map_add_right_vonMisesMeasure`: rotating the circle rotates the
+  location.
+* {forward}`TauCeti.Probability.integral_fourier_vonMisesMeasure`: the integer Fourier moments.
+* {forward}`TauCeti.Probability.norm_integral_fourier_one_vonMisesMeasure`: the mean resultant
+  length.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), section 3.5.4.
-* N. I. Fisher, *Statistical Analysis of Circular Data*, Cambridge University Press (1993),
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), section 3.5.4.
+* N. I. Fisher, _Statistical Analysis of Circular Data_, Cambridge University Press (1993),
   section 3.3.6.
 -/
 
@@ -81,9 +92,9 @@ variable {m : AddCircle (2 * π)} {κ : ℝ}
 
 /-! ### The density -/
 
-/-- The von Mises density `θ ↦ e^{κ cos (θ - m)} / I₀(κ)` with respect to the Haar probability
-measure `AddCircle.haarAddCircle` on `AddCircle (2 * π)`. The cosine of a point of the circle is
-the cosine of any of its real representatives. -/
+/-- The von Mises density $`\theta \mapsto e^{\kappa \cos (\theta - m)} / I_0(\kappa)` with respect
+to the Haar probability measure {name}`AddCircle.haarAddCircle` on {lean}`AddCircle (2 * π)`. The
+cosine of a point of the circle is the cosine of any of its real representatives. -/
 def vonMisesPDFReal (m : AddCircle (2 * π)) (κ : ℝ) (θ : AddCircle (2 * π)) : ℝ :=
   exp (κ * cos_periodic.lift (θ - m)) / besselI 0 κ
 
@@ -103,8 +114,8 @@ theorem vonMisesPDF_def (m : AddCircle (2 * π)) (κ : ℝ) :
   funext θ
   rw [vonMisesPDF]
 
-/-- At real representatives `x` of the angle and `μ` of the location, the von Mises density is
-`e^{κ cos (x - μ)} / I₀(κ)`. -/
+/-- At real representatives {lean}`x` of the angle and {lean}`μ` of the location, the von Mises
+density is $`e^{\kappa \cos (x - \mu)} / I_0(\kappa)`. -/
 @[simp]
 theorem vonMisesPDFReal_coe_coe (μ κ x : ℝ) :
     vonMisesPDFReal μ κ x = exp (κ * cos (x - μ)) / besselI 0 κ := by
@@ -173,20 +184,21 @@ theorem lintegral_vonMisesPDF (m : AddCircle (2 * π)) (κ : ℝ) :
 
 /-! ### The law -/
 
-/-- The von Mises law on `AddCircle (2 * π)` with location `m` and concentration `κ`: the
-exponential tilt of the Haar probability measure by `θ ↦ κ cos (θ - m)`, which has density
-`vonMisesPDF m κ` (`vonMisesMeasure_of_nonneg`). Negative concentrations give the zero measure. -/
+/-- The von Mises law on {lean}`AddCircle (2 * π)` with location {lean}`m` and concentration
+{lean}`κ`: the exponential tilt of the Haar probability measure by
+$`\theta \mapsto \kappa \cos (\theta - m)`, which has density {lean}`vonMisesPDF m κ`
+({forward}`vonMisesMeasure_of_nonneg`). Negative concentrations give the zero measure. -/
 def vonMisesMeasure (m : AddCircle (2 * π)) (κ : ℝ) : Measure (AddCircle (2 * π)) :=
   if 0 ≤ κ then haarAddCircle.tilted fun θ => κ * cos_periodic.lift (θ - m) else 0
 
 /-- For a nonnegative concentration, the von Mises law is the exponential tilt of the Haar
-probability measure by `θ ↦ κ cos (θ - m)`. -/
+probability measure by $`\theta \mapsto \kappa \cos (\theta - m)`. -/
 theorem vonMisesMeasure_eq_tilted (hκ : 0 ≤ κ) :
     vonMisesMeasure m κ = haarAddCircle.tilted fun θ => κ * cos_periodic.lift (θ - m) := by
   rw [vonMisesMeasure, ite_eq_left hκ]
 
 /-- For a nonnegative concentration, the von Mises law is the Haar probability measure weighted by
-the von Mises density: the normalizer of the tilt is `I₀(κ)`. -/
+the von Mises density: the normalizer of the tilt is $`I_0(\kappa)`. -/
 theorem vonMisesMeasure_of_nonneg (hκ : 0 ≤ κ) :
     vonMisesMeasure m κ = haarAddCircle.withDensity (vonMisesPDF m κ) := by
   rw [vonMisesMeasure_eq_tilted hκ, Measure.tilted, integral_exp_mul_cos_sub, vonMisesPDF_def,
@@ -250,7 +262,8 @@ theorem vonMisesMeasure_zero_concentration (m : AddCircle (2 * π)) :
     vonMisesMeasure m 0 = haarAddCircle := by
   simp [vonMisesMeasure_eq_tilted le_rfl]
 
-/-- **Rotational equivariance.** Rotating a von Mises law by `a` rotates its location by `a`. -/
+/-- *Rotational equivariance.* Rotating a von Mises law by {lean}`a` rotates its location by
+{lean}`a`. -/
 @[simp]
 theorem map_add_right_vonMisesMeasure (m : AddCircle (2 * π)) (κ : ℝ) (a : AddCircle (2 * π)) :
     (vonMisesMeasure m κ).map (· + a) = vonMisesMeasure (m + a) κ := by
@@ -264,8 +277,8 @@ theorem map_add_right_vonMisesMeasure (m : AddCircle (2 * π)) (κ : ℝ) (a : A
 
 /-! ### Fourier moments -/
 
-/-- **The Fourier moments of the von Mises law.** For a nonnegative concentration and every
-integer `n`, `E[e^{i n θ}] = e^{i n m} I_{|n|}(κ) / I₀(κ)`. -/
+/-- *The Fourier moments of the von Mises law.* For a nonnegative concentration and every
+integer {lean}`n`, $`E[e^{i n \theta}] = e^{i n m} I_{|n|}(\kappa) / I_0(\kappa)`. -/
 theorem integral_fourier_vonMisesMeasure (m : AddCircle (2 * π)) (hκ : 0 ≤ κ) (n : ℤ) :
     ∫ θ, AddCircle.fourier n θ ∂vonMisesMeasure m κ =
       AddCircle.fourier n m * (besselI n.natAbs κ / besselI 0 κ : ℝ) := by
@@ -274,9 +287,9 @@ theorem integral_fourier_vonMisesMeasure (m : AddCircle (2 * π)) (hκ : 0 ≤ �
   rw [integral_div, integral_exp_mul_cos_sub_mul_fourier]
   ring
 
-/-- **The mean resultant length of the von Mises law.** For a nonnegative concentration, the first
-trigonometric moment `E[e^{i θ}] = e^{i m} I₁(κ) / I₀(κ)` has modulus `I₁(κ) / I₀(κ)`, so the
-circular variance is `1 - I₁(κ) / I₀(κ)`. -/
+/-- *The mean resultant length of the von Mises law.* For a nonnegative concentration, the first
+trigonometric moment $`E[e^{i \theta}] = e^{i m} I_1(\kappa) / I_0(\kappa)` has modulus
+$`I_1(\kappa) / I_0(\kappa)`, so the circular variance is $`1 - I_1(\kappa) / I_0(\kappa)`. -/
 theorem norm_integral_fourier_one_vonMisesMeasure (m : AddCircle (2 * π)) (hκ : 0 ≤ κ) :
     ‖∫ θ, AddCircle.fourier 1 θ ∂vonMisesMeasure m κ‖ = besselI 1 κ / besselI 0 κ := by
   have hI : 0 ≤ besselI 1 κ := by
@@ -311,13 +324,14 @@ theorem HasLaw.hasPDF_vonMisesMeasure (hX : HasLaw X (vonMisesMeasure m κ) P) :
     simpa [vonMisesMeasure_of_neg (not_le.mp hκ)] using hX
 
 /-- At nonnegative concentration, the canonical Haar density of a von Mises random angle is
-`vonMisesPDF`, also at the Haar-uniform boundary `κ = 0`. -/
+{name}`vonMisesPDF`, also at the Haar-uniform boundary $`\kappa = 0`. -/
 theorem HasLaw.pdf_eq_vonMisesPDF (hX : HasLaw X (vonMisesMeasure m κ) P) (hκ : 0 ≤ κ) :
     pdf X P haarAddCircle =ᵐ[haarAddCircle] vonMisesPDF m κ :=
   HasLaw.pdf_eq (by rwa [vonMisesMeasure_of_nonneg hκ] at hX)
     (measurable_vonMisesPDF m κ).aemeasurable
 
-/-- Rotating a von Mises random angle by `a` gives a von Mises angle with location `m + a`. -/
+/-- Rotating a von Mises random angle by {lean}`a` gives a von Mises angle with location $`m + a`.
+-/
 theorem HasLaw.add_const_vonMisesMeasure (hX : HasLaw X (vonMisesMeasure m κ) P)
     (a : AddCircle (2 * π)) :
     HasLaw (fun ω => X ω + a) (vonMisesMeasure (m + a) κ) P := by

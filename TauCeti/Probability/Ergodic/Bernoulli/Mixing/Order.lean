@@ -11,48 +11,55 @@ import TauCeti.Algebra.Group.Action.End
 import TauCeti.Probability.Ergodic.Bernoulli.Mixing.Basic
 import TauCeti.Probability.Process.Tail.ProperAction
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernoulli actions are mixing of every order
 
-Let a group `Γ`, with any topology, act on a set `ι` and on configurations `ω : ι → S` by
-`(g • ω) i = ω (g⁻¹ • i)` (Mathlib's `arrowAction`), and let `ν^{⊗ι}` be the product
-`Measure.infinitePi fun _ => ν` of a probability measure `ν` on `S`. If every finite set of
-indices is eventually moved off every finite set as the group element escapes compact sets, then
-the action is mixing of every order `k`
-(`TauCeti.Probability.isMixingOfOrderSMul_arrowAction_infinitePi_const`).
+Let a group $`\Gamma`, with any topology, act on a set $`\iota` and on configurations
+$`\omega : \iota \to S` by $`(g \cdot \omega) i = \omega (g^{-1} \cdot i)` (Mathlib's
+{name}`arrowAction`), and let $`\nu^{\otimes\iota}` be the product
+{forward_lean}`MeasureTheory.Measure.infinitePi fun (_ : ι) => ν` of a probability measure $`\nu` on
+$`S`. If every finite set of indices is eventually moved off every finite set as the group element
+escapes compact sets, then the action is mixing of every order $`k`
+({forward}`TauCeti.Probability.isMixingOfOrderSMul_arrowAction_infinitePi_const`).
 
-The translate `g • A` of a cylinder `A` over a finite set `I` of indices reads only the
-coordinates in `g • I`. Along the configuration filter `TauCeti.mixingConfigurations Γ k`, the
-pairwise displacements `(g i)⁻¹ * g j` escape compact sets, so the blocks `g i • I i` are
-eventually pairwise disjoint. Disjoint blocks of coordinates are independent under the product
-measure, so the measure of `⋂ i, g i • A i` is eventually exactly `∏ i, ν^{⊗ι}(A i)`. Cylinders
+The translate $`g \cdot A` of a cylinder $`A` over a finite set $`I` of indices reads only the
+coordinates in $`g \cdot I`. Along the configuration filter
+$`\operatorname{mixingConfigurations}(\Gamma, k)`, the pairwise displacements $`g(i)^{-1} g(j)`
+escape compact sets, so the blocks $`g i \cdot I i` are eventually pairwise disjoint. Disjoint
+blocks of coordinates are independent under the product measure, so the measure of
+$`\bigcap i, g i \cdot A i` is eventually exactly $`\prod_i \nu^{\otimes\iota}(A(i))`. Cylinders
 form a ring of sets generating the product σ-algebra, so the approximation test
-`TauCeti.IsMixingOfOrderSMul.of_isSetRing` extends this to all measurable sets.
+{name}`TauCeti.IsMixingOfOrderSMul.of_isSetRing` extends this to all measurable sets.
 
-Finite sets are compact, so `cocompact Γ ≤ cofinite` and the hypothesis holds for every proper
-action, whatever the topology of `Γ`
-(`TauCeti.Probability.isMixingOfOrderSMul_arrowAction_infinitePi_const_of_proper`). This covers
-the Bernoulli action of any group on `Γ → S`
-(`TauCeti.Probability.isMixingOfOrderSMul_arrowAction_self_infinitePi_const`) and that of an
-additive group `Λ`, through `Multiplicative Λ`, on `Λ → S`
-(`TauCeti.Probability.isMixingOfOrderSMul_arrowAction_multiplicative_infinitePi_const`). For a
-discrete group `cocompact Γ = cofinite`, and this is the mixing of every order of Bernoulli
-actions of infinite discrete groups; for a compact group (in particular a finite discrete one)
-the statements of positive order are vacuous, since the configuration filter is `⊥`.
+Finite sets are compact, so $`\operatorname{cocompact}(\Gamma) \le \operatorname{cofinite}` and the
+hypothesis holds for every proper action, whatever the topology of $`\Gamma`
+({forward}`TauCeti.Probability.isMixingOfOrderSMul_arrowAction_infinitePi_const_of_proper`). This
+covers the Bernoulli action of any group on $`\Gamma \to S`
+({forward}`TauCeti.Probability.isMixingOfOrderSMul_arrowAction_self_infinitePi_const`) and that of
+an additive group $`\Lambda`, through {forward_lean}`Multiplicative Λ`, on $`\Lambda \to S`
+({forward}`TauCeti.Probability.isMixingOfOrderSMul_arrowAction_multiplicative_infinitePi_const`).
+For a discrete group $`\operatorname{cocompact}(\Gamma) = \operatorname{cofinite}`, and this is the
+mixing of every order of Bernoulli actions of infinite discrete groups; for a compact group (in
+particular a finite discrete one) the statements of positive order are vacuous, since the
+configuration filter is $`\bot`.
 
 ## Main results
 
-* `TauCeti.Probability.isMixingOfOrderSMul_arrowAction_infinitePi_const`: Bernoulli actions moving
-  finite sets off finite sets along `cocompact Γ` are mixing of every order.
-* `TauCeti.Probability.isMixingOfOrderSMul_arrowAction_self_infinitePi_const`: the Bernoulli
-  action of a group on `Γ → S` is mixing of every order.
+* {forward}`TauCeti.Probability.isMixingOfOrderSMul_arrowAction_infinitePi_const`: Bernoulli actions
+  moving finite sets off finite sets along $`\operatorname{cocompact}(\Gamma)` are mixing of every
+  order.
+* {forward}`TauCeti.Probability.isMixingOfOrderSMul_arrowAction_self_infinitePi_const`: the
+  Bernoulli action of a group on $`\Gamma \to S` is mixing of every order.
 
 ## References
 
-* M. Einsiedler and T. Ward, *Ergodic Theory with a view towards Number Theory*, Springer, 2011,
+* M. Einsiedler and T. Ward, _Ergodic Theory with a view towards Number Theory_, Springer, 2011,
   §2.7 (mixing of Bernoulli shifts and mixing of all orders).
-* Peter Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* Peter Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Chapter 1 (mixing of Bernoulli shifts, by approximation with cylinders).
 -/
 
@@ -68,9 +75,9 @@ namespace Probability
 variable {ι Γ S : Type*} [Group Γ] [TopologicalSpace Γ] [MulAction Γ ι] [MeasurableSpace S]
   {ν : Measure S} [IsProbabilityMeasure ν]
 
-/-- If every finite set of indices is eventually moved off every finite set along `cocompact Γ`,
-then along the configuration filter the translates `g i • I i` of finite sets of indices are
-eventually pairwise disjoint. -/
+/-- If every finite set of indices is eventually moved off every finite set along
+{lean}`cocompact Γ`, then along the configuration filter the translates $`g i \cdot I i` of finite
+sets of indices are eventually pairwise disjoint. -/
 private theorem eventually_pairwise_disjoint_smul {k : ℕ}
     (hl : ∀ F Λ : Finset ι, ∀ᶠ g in cocompact Γ, ∀ i ∈ F, g • i ∉ Λ)
     (I : Fin (k + 1) → Finset ι) :
@@ -90,11 +97,11 @@ private theorem eventually_pairwise_disjoint_smul {k : ℕ}
   rw [mul_smul, hab, inv_smul_smul]
   exact ha
 
-/-- **Bernoulli actions are mixing of every order.** Let a group `Γ` with a topology act on a set
-`ι` and on configurations by `(g • x) i = x (g⁻¹ • i)` (Mathlib's `arrowAction`). If every finite
-set of indices is eventually moved off every finite set along `cocompact Γ`, then for a
-probability measure `ν` on `S` this action is mixing of every order `k` for the Bernoulli measure
-`ν^{⊗ι}`. -/
+/-- *Bernoulli actions are mixing of every order.* Let a group {lean}`Γ` with a topology act on a
+set {lean}`ι` and on configurations by $`(g \cdot x) i = x (g^{-1} \cdot i)` (Mathlib's
+{name}`arrowAction`). If every finite set of indices is eventually moved off every finite set along
+{lean}`cocompact Γ`, then for a probability measure {lean}`ν` on {lean}`S` this action is mixing of
+every order {lean}`k` for the Bernoulli measure $`\nu^{\otimes\iota}`. -/
 theorem isMixingOfOrderSMul_arrowAction_infinitePi_const
     (hl : ∀ F Λ : Finset ι, ∀ᶠ g in cocompact Γ, ∀ i ∈ F, g • i ∉ Λ) (k : ℕ) :
     letI := arrowAction (G := Γ) (A := ι) (B := S)
@@ -120,9 +127,10 @@ theorem isMixingOfOrderSMul_arrowAction_infinitePi_const
     (fun i ↦ MulAction.injective (g i)) hg hs, ENNReal.toReal_prod]
   simp [measureReal_def, hAeq]
 
-/-- **Bernoulli actions of proper actions are mixing of every order.** If a group `Γ` with a
-topology acts properly on `ι` (for finite `F, F' ⊆ ι`, only finitely many `g` move a point of `F`
-into `F'`), then the Bernoulli action `arrowAction` is mixing of every order for `ν^{⊗ι}`. -/
+/-- *Bernoulli actions of proper actions are mixing of every order.* If a group {lean}`Γ` with a
+topology acts properly on {lean}`ι` (for finite $`F, F' \subseteq \iota`, only finitely many $`g`
+move a point of $`F` into $`F'`), then the Bernoulli action {name}`arrowAction` is mixing of every
+order for $`\nu^{\otimes\iota}`. -/
 theorem isMixingOfOrderSMul_arrowAction_infinitePi_const_of_proper
     (hproper : ∀ F F' : Finset ι, {g : Γ | ∃ i ∈ F, g • i ∈ F'}.Finite) (k : ℕ) :
     letI := arrowAction (G := Γ) (A := ι) (B := S)
@@ -131,19 +139,20 @@ theorem isMixingOfOrderSMul_arrowAction_infinitePi_const_of_proper
     (fun F Λ ↦ cocompact_le_cofinite (eventually_cofinite_forall_smul_notMem_of_proper hproper F Λ))
     k
 
-/-- **The Bernoulli action of a group is mixing of every order.** For a probability measure `ν` on
-`S`, the action `(g • x) h = x (g⁻¹ * h)` of a group `Γ` with a topology on `Γ → S` is mixing of
-every order for the Bernoulli measure `ν^{⊗Γ}`. -/
+/-- *The Bernoulli action of a group is mixing of every order.* For a probability measure {lean}`ν`
+on {lean}`S`, the action $`(g \cdot x)(h) = x(g^{-1} \cdot h)` of a group {lean}`Γ` with a topology
+on $`\Gamma \to S` is mixing of every order for the Bernoulli measure $`\nu^{\otimes\Gamma}`. -/
 theorem isMixingOfOrderSMul_arrowAction_self_infinitePi_const (k : ℕ) :
     letI := arrowAction (G := Γ) (A := Γ) (B := S)
     IsMixingOfOrderSMul Γ (Γ → S) (Measure.infinitePi fun _ => ν) k :=
   isMixingOfOrderSMul_arrowAction_infinitePi_const_of_proper
     (finite_setOf_exists_smul_mem_of_injective fun i => mul_left_injective i) k
 
-/-- **The Bernoulli action of an additive group is mixing of every order.** For an additive
-group `Λ` with a topology, acting on itself by translation, and a probability measure `ν` on `S`,
-the action `(g • x) n = x (-toAdd g + n)` of `Multiplicative Λ` on `Λ → S` is mixing of every
-order for `ν^{⊗Λ}`. -/
+/-- *The Bernoulli action of an additive group is mixing of every order.* For an additive group
+{lean}`Λ` with a topology, acting on itself by translation, and a probability measure {lean}`ν` on
+{lean}`S`, the action $`(g \cdot x)(n) = x(-\operatorname{toAdd}(g) + n)` of
+{lean}`Multiplicative Λ` on $`\Lambda \to S` is mixing of every order for $`\nu^{\otimes\Lambda}`.
+-/
 theorem isMixingOfOrderSMul_arrowAction_multiplicative_infinitePi_const {Λ : Type*} [AddGroup Λ]
     [TopologicalSpace Λ] (k : ℕ) :
     letI := arrowAction (G := Multiplicative Λ) (A := Λ) (B := S)

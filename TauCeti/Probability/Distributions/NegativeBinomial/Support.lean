@@ -9,17 +9,20 @@ public import TauCeti.Probability.Distributions.NegativeBinomial.Basic
 public import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.Dirac
 
+set_option doc.verso true
+
 /-!
 # Topological support of negative-binomial laws
 
-A negative-binomial law of positive shape and success probability strictly between zero and one
-has full support on `ℕ`. Its real-cast law has support exactly the nonnegative integers, not the
-whole nonnegative half-line. At shape zero or success probability one, both supports reduce to
-`{0}`. Invalid parameters give empty support because the law is zero.
+A negative-binomial law of positive shape and success probability strictly between zero and one has
+full support on $`\mathbb{N}`. Its real-cast law has support exactly the nonnegative integers, not
+the whole nonnegative half-line. At shape zero or success probability one, both supports reduce to
+$`\{0\}`. Invalid parameters give empty support because the law is zero.
 
-The support equalities below distinguish topological support from the carrying half-line used
-for cdf and quantile arguments. They follow from the singleton-mass characterization in
-`NegativeBinomial.Basic` and continuous pushforward of support.
+The support equalities below distinguish topological support from the carrying half-line used for
+cdf and quantile arguments. They follow from the singleton-mass characterization in
+{module}`TauCeti.Probability.Distributions.NegativeBinomial.Basic` and continuous pushforward of
+support.
 -/
 
 public section
@@ -56,7 +59,7 @@ theorem support_negativeBinomialMeasure (hr : 0 ≤ r) (hp : 0 < p) (hp1 : p ≤
     exact hk.trans_le (measure_mono (singleton_subset_iff.mpr (mem_of_mem_nhds hU)))
 
 /-- Casting a valid negative-binomial law to the reals gives support exactly the nonnegative
-integers, except at shape zero or success probability one, when the support is `{0}`. -/
+integers, except at shape zero or success probability one, when the support is $`\{0\}`. -/
 @[simp]
 theorem support_map_cast_negativeBinomialMeasure (hr : 0 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) :
     ((negativeBinomialMeasure r p).map (Nat.cast : ℕ → ℝ)).support =

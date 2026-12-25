@@ -6,13 +6,16 @@ Authors: Codex
 module
 
 public import TauCeti.Probability.Distributions.NoncentralBeta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity of the noncentral Beta denominator
 
-The noncentral Beta law is the law of `U / (U + V)`, where `U` is noncentral chi-squared and
-`V` is an independent central chi-squared variable of positive degree. The first variable is
-nonnegative almost surely, while the second is positive almost surely. Consequently `U + V` is
+The noncentral Beta law is the law of $`U / (U + V)`, where $`U` is noncentral chi-squared and
+$`V` is an independent central chi-squared variable of positive degree. The first variable is
+nonnegative almost surely, while the second is positive almost surely. Consequently $`U + V` is
 positive almost surely, including when the first shape is zero.
 
 This shows that the ratio construction is independent of the value assigned on the zero-denominator
@@ -21,16 +24,16 @@ is then zero, so the almost-everywhere assertion is vacuous.
 
 ## Main results
 
-* `TauCeti.Probability.ae_pos_add_prod_noncentralChiSquaredMeasure_chiSquaredMeasure` proves
-  positivity under the product law.
-* `TauCeti.Probability.map_eq_noncentralBetaMeasure_of_eq_div_add_on_pos` identifies any
+* {forward}`TauCeti.Probability.ae_pos_add_prod_noncentralChiSquaredMeasure_chiSquaredMeasure`
+  proves positivity under the product law.
+* {forward}`TauCeti.Probability.map_eq_noncentralBetaMeasure_of_eq_div_add_on_pos` identifies any
   version of the ratio that agrees wherever the denominator is positive.
-* `ProbabilityTheory.HasLaw.ae_pos_add_noncentralChiSquared_chiSquared` gives the
+* {forward}`ProbabilityTheory.HasLaw.ae_pos_add_noncentralChiSquared_chiSquared` gives the
   random-variable form.
 
 ## References
 
-* R Core Team, *The Beta Distribution*, noncentral Beta details.
+* R Core Team, _The Beta Distribution_, noncentral Beta details.
 -/
 
 public section
@@ -56,8 +59,8 @@ theorem ae_pos_add_prod_noncentralChiSquaredMeasure_chiSquaredMeasure
   filter_upwards [ae_pos_chiSquaredMeasure hm] with y hy
   exact add_pos_of_nonneg_of_pos hx hy
 
-/-- Any version of the noncentral Beta ratio that agrees with `U / (U + V)` when the
-denominator is positive has the noncentral Beta law. In particular, its value when `U + V = 0`
+/-- Any version of the noncentral Beta ratio that agrees with $`U / (U + V)` when the
+denominator is positive has the noncentral Beta law. In particular, its value when $`U + V = 0`
 does not affect the pushforward. -/
 theorem map_eq_noncentralBetaMeasure_of_eq_div_add_on_pos
     (a : ℝ) {b : ℝ} (l : ℝ≥0) (hb : 0 < b) (f : ℝ × ℝ → ℝ)

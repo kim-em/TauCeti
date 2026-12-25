@@ -8,22 +8,24 @@ module
 public import TauCeti.Probability.Distributions.GeneralizedPareto.Basic
 import TauCeti.Probability.Cdf
 
+set_option doc.verso true
+
 /-!
 # Cumulative distribution functions of generalized Pareto laws
 
-For positive scale `s` and nonzero shape `ξ`, the generalized Pareto cdf is
-`1 - (1 + ξ * x / s) ^ (-1 / ξ)` on the nonnegative part of its support interior.
-It is zero at and below zero, and one at and above the finite upper endpoint `-s / ξ`
-when `ξ < 0`. At zero shape it is the exponential cdf.
+For positive scale $`s` and nonzero shape $`\xi`, the generalized Pareto cdf is
+$`1 - (1 + \xi \cdot x / s)^{-1 / \xi}` on the nonnegative part of its support interior.
+It is zero at and below zero, and one at and above the finite upper endpoint $`-s / \xi`
+when $`\xi < 0`. At zero shape it is the exponential cdf.
 
-The proofs use the increasing exponential-variable transformation. Its cdf identity at a
-transformed point also gives a direct way to compute probabilities without choosing a shape
-branch. The corresponding `ProbabilityTheory.HasLaw` theorem gives the threshold probability of
-every random variable with a positive-scale generalized Pareto law.
+The proofs use the increasing exponential-variable transformation. Its cdf identity at a transformed
+point also gives a direct way to compute probabilities without choosing a shape branch. The
+corresponding {name}`ProbabilityTheory.HasLaw` theorem gives the threshold probability of every
+random variable with a positive-scale generalized Pareto law.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 4.
 -/
 
@@ -58,7 +60,7 @@ theorem cdf_generalizedParetoMeasure_of_nonpos (hs : 0 < s) (ξ : ℝ) (hx : x �
   exact le_antisymm (hcdf ▸ monotone_cdf _ hx) (cdf_nonneg _ _)
 
 /-- At nonzero shape the generalized Pareto cdf has its usual power formula wherever
-`x ≥ 0` and `1 + ξ * x / s > 0`. -/
+$`x \ge 0` and $`1 + \xi \cdot x / s > 0`. -/
 theorem cdf_generalizedParetoMeasure_of_shape_ne_zero (hs : 0 < s) (hξ : ξ ≠ 0)
     (hx : 0 ≤ x) (hw : 0 < 1 + ξ * x / s) :
     cdf (generalizedParetoMeasure s ξ) x = 1 - (1 + ξ * x / s) ^ (-1 / ξ) := by

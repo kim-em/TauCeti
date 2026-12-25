@@ -11,19 +11,21 @@ public import TauCeti.MeasureTheory.Integral.IntervalIntegral.PositivePart
 public import TauCeti.Algebra.Group.ForwardDiff
 import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Cumulative distribution functions of Irwin–Hall laws
 
-The cdf of a sum of `n > 0` independent unit-uniform variables is an alternating finite sum
-of truncated powers, divided by `n!`. The formula holds on the entire real line, including
+The cdf of a sum of $`n > 0` independent unit-uniform variables is an alternating finite sum
+of truncated powers, divided by $`n!`. The formula holds on the entire real line, including
 the integer knots and both support endpoints. Convolution with one further uniform variable
 gives an integral recursion for these piecewise polynomials.
-At positive order the cdf is continuous and increases strictly on `[0, n]`, with values
-strictly between zero and one exactly on `(0, n)`.
+At positive order the cdf is continuous and increases strictly on $`[0, n]`, with values
+strictly between zero and one exactly on $`(0, n)`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 26.
 -/
 
@@ -134,7 +136,7 @@ theorem cdf_irwinHallMeasure_pos_iff {n : ℕ} (hn : 0 < n) {x : ℝ} :
         (strictMonoOn_cdf_irwinHallMeasure n ⟨le_rfl, hnR.le⟩
           ⟨hx.le, (not_le.1 hxn).le⟩ hx)
 
-/-- An Irwin–Hall cdf leaves positive upper-tail probability exactly below `n`. -/
+/-- An Irwin–Hall cdf leaves positive upper-tail probability exactly below {lean}`n`. -/
 @[simp]
 theorem cdf_irwinHallMeasure_lt_one_iff (n : ℕ) {x : ℝ} :
     cdf (irwinHallMeasure n) x < 1 ↔ x < n := by

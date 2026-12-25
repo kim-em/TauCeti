@@ -8,17 +8,19 @@ module
 public import TauCeti.Probability.Distributions.Weibull.Basic
 public import TauCeti.Probability.Hazard
 
+set_option doc.verso true
+
 /-!
 # The Weibull hazard
 
-A Weibull law of shape `k` and scale `s` has hazard `(k / s) * (x / s) ^ (k - 1)`
-at positive `x` and integrated hazard `(x / s) ^ k` on the nonnegative half-line.
-The hazard is locally integrable even when `k < 1`, where its right limit at zero is infinite.
+A Weibull law of shape $`k` and scale $`s` has hazard $`(k / s) \cdot (x / s)^{k - 1}`
+at positive $`x` and integrated hazard $`(x / s)^k` on the nonnegative half-line.
+The hazard is locally integrable even when $`k < 1`, where its right limit at zero is infinite.
 Pointwise hazard formulas therefore exclude zero, while the integrated formula includes it.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, Vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, Vol. 1,
   2nd ed., Wiley, 1994.
 -/
 
@@ -37,7 +39,7 @@ theorem weibullPDFReal_div_one_sub_cdf (hk : 0 < k) (hs : 0 < s) (hx : 0 < x) :
   simp [weibullPDFReal_of_pos hk hs hx, cdf_weibullMeasure_eq hk hs, hx.not_ge,
     Real.exp_ne_zero]
 
-/-- The cumulative Weibull hazard has derivative `(k / s) * (x / s) ^ (k - 1)` at every
+/-- The cumulative Weibull hazard has derivative $`(k / s) \cdot (x / s)^{k - 1}` at every
 positive point. -/
 theorem hasDerivAt_neg_log_one_sub_cdf_weibullMeasure
     (hk : 0 < k) (hs : 0 < s) (hx : 0 < x) :
@@ -65,7 +67,7 @@ theorem intervalIntegrable_weibullPDFReal_div_one_sub_cdf
     (ae_of_all _ (weibullPDFReal_nonneg k s)) a b
     (fun t _ => cdf_weibullMeasure_lt_one hk hs t)
 
-/-- The integrated Weibull hazard on `[0, x]`, including the endpoint zero. -/
+/-- The integrated Weibull hazard on $`[0, x]`, including the endpoint zero. -/
 @[simp]
 theorem integral_weibullPDFReal_div_one_sub_cdf
     (hk : 0 < k) (hs : 0 < s) (hx : 0 ≤ x) :

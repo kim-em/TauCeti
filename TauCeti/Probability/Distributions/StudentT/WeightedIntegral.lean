@@ -8,13 +8,15 @@ module
 public import TauCeti.Probability.Distributions.StudentT.Basic
 import TauCeti.Analysis.Calculus.RealCharts
 
+set_option doc.verso true
+
 /-!
 # The square chart for weighted half-line integrals of Student's t law
 
-The substitution `w = z ^ 2 / ν` reduces weighted integrals of the even Student t density over the
-positive half-line to Euler integrals on `(0, ∞)`. This file collects the Student-t beta-kernel
-normal form of the transformed density and the kernel itself; the general square-chart facts live in
-`TauCeti/Analysis/Calculus/RealCharts.lean`.
+The substitution $`w = z^2 / \nu` reduces weighted integrals of the even Student t density over the
+positive half-line to Euler integrals on $`(0, \infty)`. This file collects the Student-t
+beta-kernel normal form of the transformed density and the kernel itself; the general square-chart
+facts live in {module}`TauCeti.Analysis.Calculus.RealCharts`.
 -/
 
 public section
@@ -31,11 +33,11 @@ namespace Probability
 
 variable {ν q x t : ℝ}
 
-/-! ### Weighted half-line integrals -/
+/-! ## Weighted half-line integrals -/
 
 
-/-- The kernel on the positive half-line after the substitution `w = x ^ 2 / ν`:
-`w ^ ((q - 1) / 2) * (1 + w) ^ (-((ν + 1) / 2))`. -/
+/-- The kernel on the positive half-line after the substitution $`w = x^2 / \nu`:
+$`w^{(q - 1) / 2} \cdot (1 + w)^{-((\nu + 1) / 2)}`. -/
 abbrev studentTBetaKernel (ν q w : ℝ) : ℝ :=
   w ^ ((q - 1) / 2) * (1 + w) ^ (-((ν + 1) / 2))
 
@@ -49,12 +51,12 @@ private lemma sq_div_const_rpow_studentTBetaExponent (hν : 0 < ν) (q : ℝ) {z
   have he : (2 : ℝ) * ((q - 1) / 2) = q - 1 := by ring
   rw [Nat.cast_ofNat, he, div_eq_mul_inv, ← Real.rpow_neg hν.le]
 
-/-- The sample powers left by the Jacobian combine to `z ^ q`. -/
+/-- The sample powers left by the Jacobian combine to $`z^q`. -/
 private lemma rpow_sub_one_mul_self (q : ℝ) {z : ℝ} (hz : z ≠ 0) :
     z ^ (q - 1) * z = z ^ q := by
   rw [Real.rpow_sub_one hz, div_mul_cancel₀ _ hz]
 
-/-- The powers of `ν` introduced by the square chart and the Jacobian cancel. -/
+/-- The powers of {lean}`ν` introduced by the square chart and the Jacobian cancel. -/
 private lemma studentT_chart_nu_powers_cancel (hν : 0 < ν) (q : ℝ) :
     ν ^ ((q + 1) / 2) * ν ^ (-((q - 1) / 2)) * ν ^ (-1 : ℝ) = 1 := by
   have hνexp : (q + 1) / 2 + (-((q - 1) / 2)) + (-1 : ℝ) = 0 := by ring
@@ -64,7 +66,7 @@ private lemma studentT_chart_nu_powers_cancel (hν : 0 < ν) (q : ℝ) :
   rw [← h31, hνexp, Real.rpow_zero]
 
 /-- The non-kernel scalar part of the transformed weighted density reduces to the expected
-normalizing constant times `z ^ q`. -/
+normalizing constant times $`z^q`. -/
 private lemma studentT_chart_scalar_part (hν : 0 < ν) (q : ℝ) {z : ℝ} (hz : z ≠ 0)
     (C : ℝ) :
     C * ν ^ ((q + 1) / 2) / 2 * (2 * z / ν) *
@@ -96,7 +98,7 @@ private lemma studentT_chart_scalar_part (hν : 0 < ν) (q : ℝ) {z : ℝ} (hz 
     exact studentT_chart_nu_powers_cancel hν q
   rw [h5, hνpow, mul_one, rpow_sub_one_mul_self q hz]
 
-/-- Under the chart `z ↦ z ^ 2 / ν`, the weighted Student t density becomes the normalized
+/-- Under the chart $`z \mapsto z^2 / \nu`, the weighted Student t density becomes the normalized
 beta kernel on the positive half-line. -/
 lemma abs_deriv_smul_studentTPDFReal (q : ℝ) {z : ℝ} (hz : 0 < z) :
     |2 * z / ν| •

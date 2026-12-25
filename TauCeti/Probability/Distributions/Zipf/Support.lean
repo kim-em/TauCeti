@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Zipf.Finite
 public import TauCeti.MeasureTheory.Measure.Support
 
+set_option doc.verso true
+
 /-!
 # Topological support of Zipf laws
 
@@ -17,7 +19,7 @@ the closed discrete set of positive integers. The finite Zipf law similarly has 
 exactly the integers from one to its cutoff, including empty support at cutoff zero.
 
 The support identities use the native singleton masses and
-`MeasureTheory.Measure.support_map_eq_closure_image`. Closedness of the natural-number
+{name}`MeasureTheory.Measure.support_map_eq_closure_image`. Closedness of the natural-number
 embedding ensures that casting introduces no additional support points.
 -/
 
@@ -30,7 +32,7 @@ open MeasureTheory Set
 namespace TauCeti.Probability
 
 /-- The native topological support of the infinite Zipf law is the positive naturals for
-`s > 1`. Invalid exponents give empty support. -/
+$`s > 1`. Invalid exponents give empty support. -/
 @[simp]
 theorem support_zipfMeasure (s : ℝ) :
     (zipfMeasure s).support = if 1 < s then Ioi 0 else ∅ := by
@@ -41,7 +43,7 @@ theorem support_zipfMeasure (s : ℝ) :
       zipfMeasure_singleton_ne_zero_iff hs k
   · simp [zipfMeasure_of_le_one (le_of_not_gt hs), hs]
 
-/-- The real-cast infinite Zipf law has support exactly the positive integers for `s > 1`,
+/-- The real-cast infinite Zipf law has support exactly the positive integers for $`s > 1`,
 and empty support for invalid exponents. -/
 @[simp]
 theorem support_map_cast_zipfMeasure (s : ℝ) :
@@ -54,8 +56,8 @@ theorem support_map_cast_zipfMeasure (s : ℝ) :
     exact (Nat.isClosedEmbedding_coe_real.isClosedMap _ (isClosed_discrete _)).closure_eq
   · simp [zipfMeasure_of_le_one (le_of_not_gt hs), hs]
 
-/-- The real-cast finite Zipf law has support exactly the natural integers from one to `N`,
-for every real exponent. At `N = 0` this image is empty. -/
+/-- The real-cast finite Zipf law has support exactly the natural integers from one to {lean}`N`,
+for every real exponent. At $`N = 0` this image is empty. -/
 @[simp]
 theorem support_map_cast_finiteZipfMeasure (N : ℕ) (s : ℝ) :
     ((finiteZipfMeasure N s).map (Nat.cast : ℕ → ℝ)).support =

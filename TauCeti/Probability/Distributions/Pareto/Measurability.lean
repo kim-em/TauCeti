@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Distributions.Pareto
 
 import TauCeti.MeasureTheory.Measure.Measurability
+
+set_option doc.verso true
 /-!
 # Parameter measurability for the Pareto distribution
 
@@ -24,7 +26,7 @@ namespace TauCeti.Probability
   simp only [paretoPDF, paretoPDFReal]
   exact (Measurable.ite (measurableSet_le measurable_fst.fst measurable_snd)
     (by fun_prop) measurable_const).ennreal_ofReal
-/-- **The Pareto family is measurable in its parameters.** -/
+/-- *The Pareto family is measurable in its parameters.* -/
 @[fun_prop] theorem measurable_paretoMeasure :
     Measurable fun p : ℝ × ℝ => paretoMeasure p.1 p.2 :=
   measurable_withDensity (μ := volume) measurable_uncurry_paretoPDF

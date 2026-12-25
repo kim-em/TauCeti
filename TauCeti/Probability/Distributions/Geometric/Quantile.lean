@@ -12,14 +12,16 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Probability.Distributions.Dirac
 import TauCeti.Probability.Distributions.NegativeBinomial.Basic
 
+set_option doc.verso true
+
 /-!
 # Quantiles of geometric laws
 
-The geometric law counts failures before the first success. For success probability strictly
-between zero and one, its real-cast lower quantile at an interior level `u` is
-`⌈log (1 - u) / log (1 - p)⌉₊ - 1`, with natural subtraction before casting to the reals.
-The ratio is positive, so the natural ceiling agrees with the integer ceiling.
-At a cumulative-mass jump the quantile selects the smaller integer.
+The geometric law counts failures before the first success. For success probability strictly between
+zero and one, its real-cast lower quantile at an interior level $`u` is
+$`\lceil\log (1 - u) / \log (1 - p)\rceil_+ - 1`, with natural subtraction before casting to the
+reals. The ratio is positive, so the natural ceiling agrees with the integer ceiling. At a
+cumulative-mass jump the quantile selects the smaller integer.
 
 Both success-probability endpoints have quantile zero: probability one gives immediate success,
 and Mathlib totalizes probability zero as a Dirac law at zero. All lower endpoint limits are zero;
@@ -27,7 +29,7 @@ the upper endpoint limit is positive infinity exactly for the nondegenerate laws
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed.,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed.,
   Wiley, 2005, Chapter 5.
 -/
 
@@ -40,7 +42,7 @@ open Filter MeasureTheory ProbabilityTheory Set Topology
 namespace TauCeti.Probability
 
 /-- The geometric lower quantile is the ceiling of the logarithmic cumulative crossing,
-minus one. The subtraction takes place in `ℕ` before casting to `ℝ`. -/
+minus one. The subtraction takes place in $`\mathbb{N}` before casting to $`\mathbb{R}`. -/
 @[simp]
 theorem quantile_map_cast_geometricMeasure {p : unitInterval} (hp : 0 < (p : ℝ))
     (hp1 : (p : ℝ) < 1) {u : ℝ} (hu : u ∈ Ioo 0 1) :

@@ -10,6 +10,8 @@ import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Probability.Distributions.Uniform.Basic
 
+set_option doc.verso true
+
 /-!
 # Topological support of uniform ball laws
 
@@ -19,7 +21,7 @@ The same formula includes the point mass at radius zero, the zero measure at neg
 and zero-dimensional spaces.
 
 For positive radii, the closed ball is also the closure of the uniform density's nonzero locus
-(see `MeasureTheory.Measure.support_withDensity_eq_closure`).
+(see {name}`MeasureTheory.Measure.support_withDensity_eq_closure`).
 -/
 
 public section

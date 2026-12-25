@@ -8,33 +8,38 @@ module
 public import TauCeti.Probability.Distributions.NoncentralT.Basic
 import TauCeti.MeasureTheory.Measure.Mixture.Basic
 import Mathlib.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities of noncentral t laws
 
-Given that the chi-squared factor of a noncentral t variable with `ν` degrees of freedom takes
-the value `v`, the variable is Gaussian with density `√(v / ν) φ(x √(v / ν) - δ)`, where `φ` is
-the standard Gaussian density. Integrating these densities against the chi-squared law gives the
-density of the noncentral t law. It is positive everywhere for positive degrees, and it is zero
-for nonpositive degrees, where the law is the zero measure.
+Given that the chi-squared factor of a noncentral t variable with $`\nu` degrees of freedom takes
+the value $`v`, the variable is Gaussian with density
+$`\sqrt{v / \nu} \varphi(x \sqrt{v / \nu} - \delta)`, where $`\varphi` is the standard Gaussian
+density. Integrating these densities against the chi-squared law gives the density of the noncentral
+t law. It is positive everywhere for positive degrees, and it is zero for nonpositive degrees, where
+the law is the zero measure.
 
 The density is kept as this mixture integral; no hypergeometric closed form is developed.
 
 ## Main definitions
 
-* `TauCeti.Probability.noncentralTPDFReal` — the real density, as a chi-squared mixture integral.
-* `TauCeti.Probability.noncentralTPDF` — its extended nonnegative companion.
+* {forward}`TauCeti.Probability.noncentralTPDFReal` — the real density, as a chi-squared mixture
+  integral.
+* {forward}`TauCeti.Probability.noncentralTPDF` — its extended nonnegative companion.
 
 ## Main results
 
-* `TauCeti.Probability.noncentralTPDFReal_pos` — positivity of the density.
-* `TauCeti.Probability.noncentralTMeasure_eq_withDensity` — the law is Lebesgue measure with the
-  density.
-* `TauCeti.Probability.rnDeriv_noncentralTMeasure` — the Radon–Nikodym derivative.
+* {forward}`TauCeti.Probability.noncentralTPDFReal_pos` — positivity of the density.
+* {forward}`TauCeti.Probability.noncentralTMeasure_eq_withDensity` — the law is Lebesgue measure
+  with the density.
+* {forward}`TauCeti.Probability.rnDeriv_noncentralTMeasure` — the Radon–Nikodym derivative.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 31.
 -/
 
@@ -49,9 +54,10 @@ namespace TauCeti.Probability
 
 variable {ν δ : ℝ}
 
-/-- The real density of the noncentral t law with `ν` degrees of freedom and noncentrality `δ`:
-the integral of `√(v / ν) φ(x √(v / ν) - δ)` against the chi-squared law with `ν` degrees of
-freedom, where `φ` is the standard Gaussian density. It is zero for `ν ≤ 0`. -/
+/-- The real density of the noncentral t law with {lean}`ν` degrees of freedom and noncentrality
+{lean}`δ`: the integral of $`\sqrt{v / \nu} \varphi(x \sqrt{v / \nu} - \delta)` against the
+chi-squared law with {lean}`ν` degrees of freedom, where $`\varphi` is the standard Gaussian
+density. It is zero for $`\nu \le 0`. -/
 def noncentralTPDFReal (ν δ x : ℝ) : ℝ :=
   ∫ v, √(v / ν) * gaussianPDFReal 0 1 (x * √(v / ν) - δ) ∂chiSquaredMeasure ν
 
@@ -81,7 +87,7 @@ theorem noncentralTPDF_of_nonpos (hν : ν ≤ 0) (δ x : ℝ) : noncentralTPDF 
   simp [noncentralTPDF_eq_ofReal, hν]
 
 /-- The conditional Gaussian densities are integrable against the chi-squared law: they are
-bounded by a multiple of `√(v / ν)`, which has finite expectation. -/
+bounded by a multiple of $`\sqrt{v / \nu}`, which has finite expectation. -/
 private theorem integrable_noncentralT_integrand (hν : 0 < ν) (δ x : ℝ) :
     Integrable (fun v ↦ √(v / ν) * gaussianPDFReal 0 1 (x * √(v / ν) - δ))
       (chiSquaredMeasure ν) := by
@@ -139,7 +145,7 @@ theorem measurable_noncentralTPDFReal (ν δ : ℝ) : Measurable (noncentralTPDF
 theorem measurable_noncentralTPDF (ν δ : ℝ) : Measurable (noncentralTPDF ν δ) :=
   (measurable_noncentralTPDFReal ν δ).ennreal_ofReal
 
-/-- The noncentral t law is Lebesgue measure with density `noncentralTPDF ν δ`, for every
+/-- The noncentral t law is Lebesgue measure with density {lean}`noncentralTPDF ν δ`, for every
 choice of parameters. -/
 theorem noncentralTMeasure_eq_withDensity (ν δ : ℝ) :
     noncentralTMeasure ν δ = volume.withDensity (noncentralTPDF ν δ) := by
@@ -196,7 +202,7 @@ theorem rnDeriv_noncentralTMeasure (ν δ : ℝ) :
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
 /-- The density of a variable with a noncentral t law agrees almost everywhere with
-`noncentralTPDF ν δ`. -/
+{lean}`noncentralTPDF ν δ`. -/
 theorem pdf_eq_noncentralTPDF_of_hasLaw_noncentralTMeasure
     (hX : HasLaw X (noncentralTMeasure ν δ) P) :
     pdf X P volume =ᵐ[volume] noncentralTPDF ν δ := by

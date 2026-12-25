@@ -13,65 +13,72 @@ import TauCeti.MeasureTheory.MeasurableSpace.Restrict
 import TauCeti.Probability.Exchangeability.Arrays.Block.Independence
 import TauCeti.Probability.Independence.Conditional
 import TauCeti.Probability.Kernel.ConditionalRandomization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One cell kernel codes every off-diagonal pair of a jointly exchangeable array
 
-Fix an infinite set of *hidden* vertices of a jointly exchangeable array, enumerated by `e`; the
-other vertices are *visible*. The Aldous–Hoover coding of such an array draws one cell variable per
-unordered pair of vertices, so the two entries `x (i, j)` and `x (j, i)` at a visible off-diagonal
+Fix an infinite set of _hidden_ vertices of a jointly exchangeable array, enumerated by $`e`; the
+other vertices are _visible_. The Aldous–Hoover coding of such an array draws one cell variable per
+unordered pair of vertices, so the two entries $`x(i, j)` and $`x(j, i)` at a visible off-diagonal
 pair have to be generated together, from that one variable and the information carried by the
-vertices `i` and `j`.
+vertices $`i` and $`j`.
 
-The information a pair sees is its **square context**: the hidden block, the strips of `i` and of
-`j` against the hidden vertices, *and the two diagonal entries* `x (i, i)` and `x (j, j)`. These are
-exactly the entries of the square spanned by the hidden vertices together with `i` and `j`, other
-than the pair itself, so by local conditional independence the pair is conditionally independent of
-everything else given its square context. The diagonal entries cannot be left out: no relabelling of
-the vertices separates the pair `(i, j), (j, i)` from the diagonal entries at `i` and `j`, since all
-four cells live on the same two vertices. In the representation the diagonal is therefore produced
-at the vertex level, together with the strips, and the cell variables are indexed by the
-off-diagonal unordered pairs, coded here.
+The information a pair sees is its *square context*: the hidden block, the strips of $`i` and of
+$`j` against the hidden vertices, _and the two diagonal entries_ $`x(i, i)` and $`x(j, j)`. These
+are exactly the entries of the square spanned by the hidden vertices together with $`i` and $`j`,
+other than the pair itself, so by local conditional independence the pair is conditionally
+independent of everything else given its square context. The diagonal entries cannot be left out: no
+relabelling of the vertices separates the pair $`(i, j), (j, i)` from the diagonal entries at $`i`
+and $`j`, since all four cells live on the same two vertices. In the representation the diagonal is
+therefore produced at the vertex level, together with the strips, and the cell variables are indexed
+by the off-diagonal unordered pairs, coded here.
 
 Every visible ordered pair has the same joint law with its square context, so Mathlib's canonical
-conditional distribution gives **one** kernel for all of them
-(`JointlyExchangeable.condDistrib_offDiagonalPairSquareContext_eq` in `Cell/JointPair.lean`).
-The square context `offDiagonalPairSquareContext` is defined in
-`Probability/Process/Array/Context.lean`. Combined with the conditional independence of distinct
-pairs given the crossing strips and the diagonal, the pair layer becomes a
+conditional distribution gives *one* kernel for all of them
+({name (full := TauCeti.Probability.JointlyExchangeable.condDistrib_offDiagonalPairSquareContext_eq)}`JointlyExchangeable.condDistrib_offDiagonalPairSquareContext_eq`
+in {module}`TauCeti.Probability.Exchangeability.Arrays.Strip.Cell.JointPair`). The square context
+{forward_lean (ns := TauCeti.Probability.JointlyExchangeable)}`offDiagonalPairSquareContext` is
+defined in {module}`TauCeti.Probability.Process.Array.Context`. Combined with the conditional
+independence of distinct pairs given the crossing strips and the diagonal, the pair layer becomes a
 genuine coding: a single measurable function of a square context and a uniform variable generates
 every off-diagonal pair at once, each from its own context and its own fresh uniform variable,
 jointly with the crossing strips and the diagonal. This is the jointly exchangeable counterpart of
-`SeparatelyExchangeable.exists_common_visibleArray_coding`.
+{name (scope := "TauCeti.Probability.Exchangeability.Arrays.Strip.Cell.CommonCoding")}`TauCeti.Probability.SeparatelyExchangeable.exists_common_visibleArray_coding`.
 
-A joint Aldous–Hoover coding `f(U, U_vert i, U_vert j, U_cell {i, j})` sees the two vertices of a
-pair through their noise, but not which of them comes first, while the pair coding above is
-indexed by increasing representatives. The coding is therefore produced in an *oriented* form:
-for any measurable set `O` of square contexts, it may be chosen so that whenever exactly one of a
-context and its reversal lies in `O`, the coding of the reversed context is the reversed coding.
-Off `O` the pair is coded as the reversal of the reversed pair; both codings have the same joint
-law with the crossing strips and the diagonal, so switching between them along an event of the
-strips and the diagonal changes nothing in law (`TauCeti.MeasureTheory.Measure.map_ite_mem_eq`).
+A joint Aldous–Hoover coding
+$`f(U, U_{\operatorname{vert}}(i), U_{\operatorname{vert}}(j), U_{\operatorname{cell}}(\{i, j\}))`
+sees the two vertices of a pair through their noise, but not which of them comes first, while the
+pair coding above is indexed by increasing representatives. The coding is therefore produced in an
+_oriented_ form: for any measurable set $`O` of square contexts, it may be chosen so that whenever
+exactly one of a context and its reversal lies in $`O`, the coding of the reversed context is the
+reversed coding. Off $`O` the pair is coded as the reversal of the reversed pair; both codings have
+the same joint law with the crossing strips and the diagonal, so switching between them along an
+event of the strips and the diagonal changes nothing in law
+({name}`TauCeti.MeasureTheory.Measure.map_ite_mem_eq`).
 
 ## Main results
 
-* `TauCeti.Probability.JointlyExchangeable.condIndepFun_offDiagonalPair_crossingStripsAndDiagonal`
-  — a visible off-diagonal pair is conditionally independent of the crossing strips and the
-  diagonal given its square context.
-* `TauCeti.Probability.JointlyExchangeable.iCondIndepFun_offDiagonalPairs` — distinct visible
-  off-diagonal pairs are conditionally independent given the crossing strips and the diagonal.
-* `TauCeti.Probability.JointlyExchangeable.exists_common_offDiagonalPairs_coding` — one common
-  coding function, oriented along any measurable set of square contexts, generates every finite
-  family of visible off-diagonal pairs from their square contexts and independent uniform
+* {forward}`TauCeti.Probability.JointlyExchangeable.condIndepFun_offDiagonalPair_crossingStripsAndDiagonal`
+  — a visible off-diagonal pair is conditionally independent of the crossing strips and the diagonal
+  given its square context.
+* {forward}`TauCeti.Probability.JointlyExchangeable.iCondIndepFun_offDiagonalPairs` — distinct
+  visible off-diagonal pairs are conditionally independent given the crossing strips and the
+  diagonal.
+* {forward}`TauCeti.Probability.JointlyExchangeable.exists_common_offDiagonalPairs_coding` — one
+  common coding function, oriented along any measurable set of square contexts, generates every
+  finite family of visible off-diagonal pairs from their square contexts and independent uniform
   variables.
-* `TauCeti.Probability.JointlyExchangeable.exists_common_offDiagonalArray_coding` — the same coding
-  function generates all visible off-diagonal pairs at once, from i.i.d. uniform variables indexed
-  by the visible unordered pairs.
+* {forward}`TauCeti.Probability.JointlyExchangeable.exists_common_offDiagonalArray_coding` — the
+  same coding function generates all visible off-diagonal pairs at once, from i.i.d. uniform
+  variables indexed by the visible unordered pairs.
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581–598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+  _Journal of Multivariate Analysis_ 11 (1981), 581–598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -91,8 +98,8 @@ section Context
 variable (e : ℕ → ℕ) (i j : ℕ)
 variable (hij : i ≠ j) (hi : i ∉ Set.range e) (hj : j ∉ Set.range e)
 
-/-- The entries of the square spanned by the hidden vertices and `i`, `j`, other than the pair
-`(i, j)`, `(j, i)`, read off the square context by inverting the hidden enumeration. -/
+/-- The entries of the square spanned by the hidden vertices and {lean}`i`, {lean}`j`, other than
+the pair $`(i, j)`, $`(j, i)`, read off the square context by inverting the hidden enumeration. -/
 private def squareStripsOfContext
     (z : ((((ℕ × ℕ → α) × (ℕ → α)) × (ℕ → α)) × (((ℕ × ℕ → α) × (ℕ → α)) × (ℕ → α))) × (α × α)) :
     ((insert i (insert j (Set.range e)) ×ˢ insert i (insert j (Set.range e)) \ {(i, j), (j, i)} :
@@ -144,7 +151,7 @@ end Context
 /-! ## Measurability of the pair layer -/
 
 /-- The hidden entries of the array, together with the codings of the entries of the off-diagonal
-pairs in `V₂`, depend measurably on the array and the uniform variables. -/
+pairs in {lean}`V₂`, depend measurably on the array and the uniform variables. -/
 theorem measurable_restrict_pairCoding (H V₂ : Set (ℕ × ℕ)) (e : ℕ → ℕ)
     {G : ((((ℕ × ℕ → α) × (ℕ → α)) × (ℕ → α)) × (((ℕ × ℕ → α) × (ℕ → α)) × (ℕ → α))) ×
       (α × α) → I → α × α} (hG : Measurable (Function.uncurry G)) :
@@ -155,7 +162,7 @@ theorem measurable_restrict_pairCoding (H V₂ : Set (ℕ × ℕ)) (e : ℕ → 
     hG.comp (((measurable_offDiagonalPairSquareContext e p.val.1 p.val.2).comp
       measurable_fst).prodMk ((measurable_pi_apply p).comp measurable_snd)))
 
-/-- The hidden entries of the array, together with the entries of the pairs in `V₂`, depend
+/-- The hidden entries of the array, together with the entries of the pairs in {lean}`V₂`, depend
 measurably on the array. -/
 theorem measurable_restrict_pairs (H V₂ : Set (ℕ × ℕ)) :
     Measurable fun x : ℕ × ℕ → α => (H.domRestrict x, fun p : V₂ => (x p.val, x p.val.swap)) :=
@@ -166,12 +173,12 @@ theorem measurable_restrict_pairs (H V₂ : Set (ℕ × ℕ)) :
 
 variable [StandardBorelSpace α] {ρ : Measure (ℕ × ℕ → α)} [IsFiniteMeasure ρ]
 
-/-- **A visible off-diagonal pair sees the crossing strips and the diagonal only through its square
-context.** Let `e` enumerate infinitely many hidden vertices of a jointly exchangeable array and
-let `i ≠ j` be visible vertices. Given the hidden block, the strips of `i` and `j` against the
-hidden vertices and the two diagonal entries `x (i, i)`, `x (j, j)`, the pair `(x (i, j), x (j, i))`
-is conditionally independent of *all* entries in hidden rows, in hidden columns, or on the
-diagonal. -/
+/-- *A visible off-diagonal pair sees the crossing strips and the diagonal only through its square
+context.* Let {lean}`e` enumerate infinitely many hidden vertices of a jointly exchangeable array
+and let $`i \ne j` be visible vertices. Given the hidden block, the strips of {lean}`i` and
+{lean}`j` against the hidden vertices and the two diagonal entries $`x(i, i)`, $`x(j, j)`, the pair
+$`(x(i, j), x(j, i))` is conditionally independent of _all_ entries in hidden rows, in hidden
+columns, or on the diagonal. -/
 theorem JointlyExchangeable.condIndepFun_offDiagonalPair_crossingStripsAndDiagonal
     (hρ : JointlyExchangeable ρ fun p x => x p) {e : ℕ → ℕ} (he : (Set.range e).Infinite)
     {i j : ℕ} (hij : i ≠ j) (hi : i ∉ Set.range e) (hj : j ∉ Set.range e) :
@@ -229,9 +236,10 @@ theorem JointlyExchangeable.condIndepFun_offDiagonalPair_crossingStripsAndDiagon
     (Set.measurable_restrict _).comap_le (Set.measurable_restrict _).comap_le hstep hRC hCH
 
 /-- A visible off-diagonal pair is conditionally independent of the entries outside it, in
-particular of the entries off the pair itself, given the crossing strips and the diagonal.
-Here the pair of distinct vertices `i ≠ j` is read as the set `{(i, j), (j, i)}` of its two
-entries, and `S` is an infinite set of hidden vertices of a jointly exchangeable array. -/
+particular of the entries off the pair itself, given the crossing strips and the diagonal. Here the
+pair of distinct vertices $`i \ne j` is read as the set {lean}`({(i, j), (j, i)} : Set (ℕ × ℕ))` of
+its two entries, and {lean}`S` is an infinite set of hidden vertices of a jointly exchangeable
+array. -/
 private theorem condIndepFun_pair_compl_of_visible
     (hρ : JointlyExchangeable ρ fun p x => x p) {S : Set ℕ} (hS : S.Infinite) {i j : ℕ}
     (hi : i ∉ S) (hj : j ∉ S) (hij : i ≠ j) :
@@ -279,11 +287,11 @@ private theorem condIndepFun_pair_compl_of_visible
     · exact hij.symm hq
   exact condIndepFun_domRestrict_of_subset (Set.measurable_restrict C) hlocal hRH hHD
 
-/-- **Distinct visible off-diagonal pairs are conditionally independent given the crossing strips
-and the diagonal.** Let `S` be an infinite set of hidden vertices of a jointly exchangeable array.
-Index the visible off-diagonal unordered pairs by their increasing representatives `p.1 < p.2`, and
-read each as the pair of entries `(x p, x p.swap)`. Given all entries in a hidden row, in a hidden
-column, or on the diagonal, these pairs form a conditionally independent family. -/
+/-- *Distinct visible off-diagonal pairs are conditionally independent given the crossing strips and
+the diagonal.* Let {lean}`S` be an infinite set of hidden vertices of a jointly exchangeable array.
+Index the visible off-diagonal unordered pairs by their increasing representatives $`p_1 < p_2`, and
+read each as the pair of entries $`(x(p), x(\operatorname{swap}(p)))`. Given all entries in a hidden
+row, in a hidden column, or on the diagonal, these pairs form a conditionally independent family. -/
 theorem JointlyExchangeable.iCondIndepFun_offDiagonalPairs
     (hρ : JointlyExchangeable ρ fun p x => x p) {S : Set ℕ} (hS : S.Infinite) :
     let H : Set (ℕ × ℕ) := (Set.univ ×ˢ S) ∪ (S ×ˢ Set.univ) ∪ {p : ℕ × ℕ | p.1 = p.2}
@@ -341,7 +349,7 @@ variable [Nonempty α]
 /-- The coding of a single visible off-diagonal pair from its square context: feeding the square
 context and one fresh uniform variable to a realization of the common conditional kernel
 reproduces the joint law of the square context, the crossing strips, the diagonal and that pair,
-the law of the context and the strips being read off `ρ`. -/
+the law of the context and the strips being read off {lean}`ρ`. -/
 private theorem map_prod_contextCoding_eq
     (hρ : JointlyExchangeable ρ fun p x => x p) {e : ℕ → ℕ} (he : (Set.range e).Infinite)
     {i j : ℕ} (hij : i ≠ j) (hi : i ∉ Set.range e) (hj : j ∉ Set.range e)
@@ -443,11 +451,11 @@ private theorem map_prod_pairCoding_eq
         rw [Measure.map_map hdrop hjointMeas]
         rfl
 
-/-- The coding of a single visible off-diagonal pair may be oriented along any measurable set `O`
-of square contexts: on contexts in `O` the pair is coded from its own square context, and off `O`
-it is coded as the reversal of the coding of the reversed pair. Both codings reproduce the joint
-law of the crossing strips, the diagonal and the pair, and they are switched along an event of the
-strips and the diagonal alone. -/
+/-- The coding of a single visible off-diagonal pair may be oriented along any measurable set
+{lean}`O` of square contexts: on contexts in {lean}`O` the pair is coded from its own square
+context, and off {lean}`O` it is coded as the reversal of the coding of the reversed pair. Both
+codings reproduce the joint law of the crossing strips, the diagonal and the pair, and they are
+switched along an event of the strips and the diagonal alone. -/
 private theorem map_prod_orientedPairCoding_eq
     (hρ : JointlyExchangeable ρ fun p x => x p) {e : ℕ → ℕ} (he : (Set.range e).Infinite)
     {i j : ℕ} (hij : i ≠ j) (hi : i ∉ Set.range e) (hj : j ∉ Set.range e)
@@ -504,7 +512,7 @@ private theorem map_prod_orientedPairCoding_eq
 
 omit [Nonempty α] in
 /-- A coding function that codes each visible off-diagonal pair correctly generates every finite
-family of such pairs: if feeding the pair's own square context and a uniform variable to `g`
+family of such pairs: if feeding the pair's own square context and a uniform variable to {lean}`g`
 reproduces the joint law of the crossing strips, the diagonal and that pair, then feeding each
 pair of a finite family its square context and its own independent uniform variable reproduces
 the joint law of the crossing strips, the diagonal and the whole family of pairs. -/
@@ -570,22 +578,22 @@ private theorem map_prod_codedFamily_eq
           := α) e p.val.val.1 p.val.val.2)
       q.1).symm
 
-/-- **Every finite family of visible off-diagonal pairs of a jointly exchangeable array is generated
-from their square contexts by one common coding function and independent uniform variables.** Let
-`e` enumerate infinitely many hidden vertices. Index the visible off-diagonal unordered pairs by
-their increasing representatives `p.1 < p.2`. There is a single measurable `g` such that, for every
-finite family of such pairs, feeding each pair's square context and its own independent uniform
-variable to `g` reproduces the joint law of the crossing strips, the diagonal and that whole family
-of pairs `(x p, x p.swap)`.
+/-- *Every finite family of visible off-diagonal pairs of a jointly exchangeable array is generated
+from their square contexts by one common coding function and independent uniform variables.* Let
+{lean}`e` enumerate infinitely many hidden vertices. Index the visible off-diagonal unordered pairs
+by their increasing representatives $`p_1 < p_2`. There is a single measurable $`g` such that, for
+every finite family of such pairs, feeding each pair's square context and its own independent
+uniform variable to $`g` reproduces the joint law of the crossing strips, the diagonal and that
+whole family of pairs $`(x(p), x(\operatorname{swap}(p)))`.
 
-The coding can moreover be oriented along any measurable set `O` of square contexts: whenever
-exactly one of a context `c` and its reversal `Prod.map Prod.swap Prod.swap c` lies in `O`, the
-coding of the reversal is the reversed coding of `c`. Reversing a square context is reversing the
-pair (`offDiagonalPairSquareContext_swap`), so on such contexts `g` produces the two orientations
-of one pair from one uniform variable consistently.
+The coding can moreover be oriented along any measurable set {lean}`O` of square contexts: whenever
+exactly one of a context $`c` and its reversal {forward_lean}`Prod.map Prod.swap Prod.swap c` lies
+in {lean}`O`, the coding of the reversal is the reversed coding of $`c`. Reversing a square context
+is reversing the pair ({name}`offDiagonalPairSquareContext_swap`), so on such contexts $`g` produces
+the two orientations of one pair from one uniform variable consistently.
 
 The coding function does not depend on the position of the pair, which is what lets it serve as
-the cell noise `U {i, j}` of a jointly exchangeable Aldous–Hoover representation. -/
+the cell noise $`U(\{i, j\})` of a jointly exchangeable Aldous–Hoover representation. -/
 theorem JointlyExchangeable.exists_common_offDiagonalPairs_coding
     (hρ : JointlyExchangeable ρ fun p x => x p) {e : ℕ → ℕ} (he : (Set.range e).Infinite)
     {O : Set (((((ℕ × ℕ → α) × (ℕ → α)) × (ℕ → α)) × (((ℕ × ℕ → α) × (ℕ → α)) × (ℕ → α))) ×
@@ -655,15 +663,15 @@ theorem JointlyExchangeable.exists_common_offDiagonalPairs_coding
   exact map_prod_orientedPairCoding_eq hρ he hij hi hj hg₀ (hgmap' hij hi hj)
     (hgmap' hij.symm hj hi) hO
 
-/-- **One common coding generates all visible off-diagonal pairs of a jointly exchangeable array.**
-Let `e` enumerate infinitely many hidden vertices. There is a single measurable `g` such that
-feeding every visible off-diagonal pair's square context and its own fresh uniform variable to `g`,
-the uniform variables being i.i.d. over *all* visible increasing pairs, reproduces the joint law of
-the crossing strips, the diagonal and all the pairs `(x p, x p.swap)` at once.
+/-- *One common coding generates all visible off-diagonal pairs of a jointly exchangeable array.*
+Let {lean}`e` enumerate infinitely many hidden vertices. There is a single measurable $`g` such that
+feeding every visible off-diagonal pair's square context and its own fresh uniform variable to $`g`,
+the uniform variables being i.i.d. over _all_ visible increasing pairs, reproduces the joint law of
+the crossing strips, the diagonal and all the pairs $`(x(p), x(\operatorname{swap}(p)))` at once.
 
-As in `JointlyExchangeable.exists_common_offDiagonalPairs_coding`, the coding can be oriented along
-any measurable set `O` of square contexts: whenever exactly one of a context `c` and its reversal
-lies in `O`, the coding of the reversal is the reversed coding of `c`.
+As in {name}`JointlyExchangeable.exists_common_offDiagonalPairs_coding`, the coding can be oriented
+along any measurable set {lean}`O` of square contexts: whenever exactly one of a context $`c` and
+its reversal lies in {lean}`O`, the coding of the reversal is the reversed coding of $`c`.
 
 Together with the crossing strips and the diagonal, these pairs are the whole array, so this is the
 cell layer of a jointly exchangeable Aldous–Hoover representation. The orientation is what lets a

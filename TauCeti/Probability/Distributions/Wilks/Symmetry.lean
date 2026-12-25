@@ -8,44 +8,48 @@ module
 public import TauCeti.Probability.Distributions.Wilks.Basic
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Probability.Moments.CompactDeterminacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry of Wilks' lambda law
 
-For positive dimension `p` and positive hypothesis degrees of freedom `q`,
-`TauCeti.Probability.wilksMeasure_symm` gives `Λ(p, ν, q) = Λ(q, ν + q - p, p)` for every
-natural number `ν` of error degrees of freedom. When `ν < p`, both measures vanish.
-For `q = 1`, the right side is a single beta law by `TauCeti.Probability.wilksMeasure_one_left`.
+For positive dimension $`p` and positive hypothesis degrees of freedom $`q`,
+{forward}`TauCeti.Probability.wilksMeasure_symm` gives
+$`\Lambda(p, \nu, q) = \Lambda(q, \nu + q - p, p)` for every natural number $`\nu` of error degrees
+of freedom. When $`\nu < p`, both measures vanish. For $`q = 1`, the right side is a single beta law
+by {name}`TauCeti.Probability.wilksMeasure_one_left`.
 
-For `ν = d + p` and `k : ℕ`, write `P(m)` for the product of `Γ(i/2 + k) / Γ(i/2)` over
-`d < i ≤ d + m`. The Mellin transform `TauCeti.Probability.integral_rpow_wilksMeasure`
-gives the moment of order `k` as `P(q) P(p) / P(q + p)`, symmetric in `p` and `q`.
-These moments determine the laws on `[0, 1]` by
-`TauCeti.Measure.ext_of_forall_integral_pow_eq_of_support`.
+For $`\nu = d + p` and $`k : \mathbb{N}`, write $`P(m)` for the product of
+$`\Gamma(i/2 + k) / \Gamma(i/2)` over $`d < i \le d + m`. The Mellin transform
+{name}`TauCeti.Probability.integral_rpow_wilksMeasure` gives the moment of order $`k` as
+$`P(q) P(p) / P(q + p)`, symmetric in $`p` and $`q`. These moments determine the laws on $`[0, 1]`
+by {name}`TauCeti.Measure.ext_of_forall_integral_pow_eq_of_support`.
 
 ## References
 
 * V. Witkovský, *Exact distribution of selected multivariate test criteria by numerical
   inversion of their characteristic functions*, arXiv:1801.02248, §3, for the Gamma factors.
-* The case `ν = p` is also formalized in google-deepmind/formal-papers (commit `91adefe64`),
-  `PaperLib/Probability/RandomMatrix/StiefelBetaOverlap.lean`,
-  `ProbabilityTheory.map_prod_pi_betaMeasure_comm`.
+* The case $`\nu = p` is also formalized in google-deepmind/formal-papers (commit 91adefe64),
+  [PaperLib/Probability/RandomMatrix/StiefelBetaOverlap.lean](https://github.com/google-deepmind/formal-papers/blob/91adefe64/PaperLib/Probability/RandomMatrix/StiefelBetaOverlap.lean),
+  the source's theorem on the commutation of products of Beta measures.
 -/
 
 open MeasureTheory Real Finset
 
 namespace TauCeti.Probability
 
-/-- The Gamma ratio at index `i` for a Wilks moment of order `k`. -/
+/-- The Gamma ratio at index {lean}`i` for a Wilks moment of order {lean}`k`. -/
 private noncomputable def wilksGammaRatio (k i : ℕ) : ℝ :=
   Gamma ((i : ℝ) / 2 + k) / Gamma ((i : ℝ) / 2)
 
-/-- The product of `m` consecutive Gamma ratios starting at index `d + 1`. -/
+/-- The product of {lean}`m` consecutive Gamma ratios starting at index $`d + 1`. -/
 private noncomputable def wilksGammaProd (d k m : ℕ) : ℝ :=
   ∏ i ∈ range m, wilksGammaRatio k (d + i + 1)
 
-/-- For `1 ≤ q`, the moment of order `k` of `Λ(p, d + p, q)` is a symmetric quotient of
-three products of consecutive Gamma ratios, each starting at the same index `d + 1`. -/
+/-- For $`1 \le q`, the moment of order {lean}`k` of $`\Lambda(p, d + p, q)` is a symmetric quotient
+of three products of consecutive Gamma ratios, each starting at the same index $`d + 1`. -/
 private theorem integral_pow_wilksMeasure_add_eq_prod_div {q : ℕ} (hq : 1 ≤ q) (d p k : ℕ) :
     ∫ x, x ^ k ∂wilksMeasure p (d + p) q =
       wilksGammaProd d k q * wilksGammaProd d k p / wilksGammaProd d k (q + p) := by
@@ -73,17 +77,17 @@ private theorem integral_pow_wilksMeasure_add_eq_prod_div {q : ℕ} (hq : 1 ≤ 
     ring
   rw [hshift]
 
-/-- For positive `p` and `q`, the laws `Λ(p, d + p, q)` and `Λ(q, d + q, p)` have the
-same moment of every natural order `k`. -/
+/-- For positive {lean}`p` and {lean}`q`, the laws $`\Lambda(p, d + p, q)` and
+$`\Lambda(q, d + q, p)` have the same moment of every natural order {lean}`k`. -/
 private theorem integral_pow_wilksMeasure_add_symm {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q)
     (d k : ℕ) :
     ∫ x, x ^ k ∂wilksMeasure p (d + p) q = ∫ x, x ^ k ∂wilksMeasure q (d + q) p := by
   rw [integral_pow_wilksMeasure_add_eq_prod_div hq, integral_pow_wilksMeasure_add_eq_prod_div hp]
   rw [Nat.add_comm p q, mul_comm]
 
-/-- Exchanging positive dimension `p` and positive hypothesis degrees of freedom `q`
-preserves Wilks' law when the error degrees of freedom change from `ν` to `ν + q - p`.
-If `ν < p`, both measures are zero, even when the natural subtraction truncates. -/
+/-- Exchanging positive dimension {lean}`p` and positive hypothesis degrees of freedom {lean}`q`
+preserves Wilks' law when the error degrees of freedom change from {lean}`ν` to $`\nu + q - p`.
+If $`\nu < p`, both measures are zero, even when the natural subtraction truncates. -/
 public theorem wilksMeasure_symm {p ν q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) :
     wilksMeasure p ν q = wilksMeasure q (ν + q - p) p := by
   rcases lt_or_ge ν p with h | h

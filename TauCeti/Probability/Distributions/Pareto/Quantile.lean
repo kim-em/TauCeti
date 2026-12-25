@@ -8,24 +8,27 @@ module
 public import Mathlib.Topology.Instances.EReal.Lemmas
 public import TauCeti.Probability.Distributions.Pareto.Basic
 public import TauCeti.Probability.Quantile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of the Pareto distribution
 
-For positive threshold `t` and shape `r`, the Pareto quantile at an interior level `u` is
-`t * (1 - u) ^ (-1 / r)`. This formula inverts the Pareto cdf and describes its unbounded
-right tail. The quantile tends to the lower support endpoint `t` as the level tends to zero,
+For positive threshold $`t` and shape $`r`, the Pareto quantile at an interior level $`u` is
+$`t \cdot (1 - u)^{-1 / r}`. This formula inverts the Pareto cdf and describes its unbounded
+right tail. The quantile tends to the lower support endpoint $`t` as the level tends to zero,
 and tends to infinity as the level tends to one.
 
 ## Main results
 
-* `TauCeti.Probability.quantile_paretoMeasure` gives the quantile formula.
-* `TauCeti.Probability.tendsto_quantile_paretoMeasure_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_paretoMeasure_nhdsLT_one` give the endpoint limits.
+* {forward}`TauCeti.Probability.quantile_paretoMeasure` gives the quantile formula.
+* {forward}`TauCeti.Probability.tendsto_quantile_paretoMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_paretoMeasure_nhdsLT_one` give the endpoint limits.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   Chapter 20.
 -/
 
@@ -39,7 +42,7 @@ namespace TauCeti.Probability
 
 variable {t r u : ℝ}
 
-/-- The Pareto quantile at an interior level is `t * (1 - u) ^ (-1 / r)`. -/
+/-- The Pareto quantile at an interior level is $`t \cdot (1 - u)^{-1 / r}`. -/
 theorem quantile_paretoMeasure (ht : 0 < t) (hr : 0 < r) (hu : u ∈ Ioo 0 1) :
     (paretoMeasure t r).quantile u = t * (1 - u) ^ (-1 / r) := by
   have hy : 0 < 1 - u := sub_pos.mpr hu.2

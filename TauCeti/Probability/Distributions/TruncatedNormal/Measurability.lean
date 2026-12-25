@@ -7,17 +7,22 @@ module
 
 public import TauCeti.Probability.Distributions.TruncatedNormal.Basic
 import Mathlib.Probability.Kernel.MeasurableLIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter measurability of truncated normal distributions
 
 The truncated normal law depends measurably on its mean and variance for every fixed measurable
 truncation set. It also depends measurably on moving interval endpoints. All statements use the
-totalized definition of `truncatedNormalMeasure`: an interval of zero Gaussian mass gives the zero
-measure, including at zero variance and for reversed or coincident endpoints.
+totalized definition of
+{forward (full := Measurable.truncatedNormalMeasure)}`truncatedNormalMeasure`: an interval of zero
+Gaussian mass gives the zero measure, including at zero variance and for reversed or coincident
+endpoints.
 
 Both real endpoints and extended-real endpoints are covered. The latter are expressed through
-`Real.toEReal` so that infinite one-sided truncations belong to the same measurable family.
+{name}`Real.toEReal` so that infinite one-sided truncations belong to the same measurable family.
 
 Truncation events may also vary through any measurable incidence set. The named real and
 extended densities are jointly measurable in these events, the Gaussian parameters and the
@@ -26,19 +31,20 @@ represent a surviving Dirac mass.
 
 ## Main results
 
-* `Measurable.truncatedNormalMeasure` — arbitrary measurable incidence sets;
-* `TauCeti.Probability.measurable_uncurry_truncatedNormalPDFReal`,
-  `TauCeti.Probability.measurable_uncurry_truncatedNormalPDF` — joint density measurability;
-* `TauCeti.Probability.measurable_truncatedNormalMeasure` — measurability in the Gaussian
+* {forward}`Measurable.truncatedNormalMeasure` — arbitrary measurable incidence sets;
+* {forward}`TauCeti.Probability.measurable_uncurry_truncatedNormalPDFReal`,
+  {forward}`TauCeti.Probability.measurable_uncurry_truncatedNormalPDF` — joint density
+  measurability;
+* {forward}`TauCeti.Probability.measurable_truncatedNormalMeasure` — measurability in the Gaussian
   parameters for a fixed measurable truncation set;
-* `TauCeti.Probability.measurable_truncatedNormalMeasure_Ioc` and its other endpoint conventions
-  — joint measurability in the Gaussian parameters and real endpoints;
-* `TauCeti.Probability.measurable_truncatedNormalMeasure_preimage_Ioc` and its other endpoint
-  conventions — the corresponding result for extended-real endpoints.
+* {forward}`TauCeti.Probability.measurable_truncatedNormalMeasure_Ioc` and its other endpoint
+  conventions — joint measurability in the Gaussian parameters and real endpoints;
+* {forward}`TauCeti.Probability.measurable_truncatedNormalMeasure_preimage_Ioc` and its other
+  endpoint conventions — the corresponding result for extended-real endpoints.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), Chapter 13.
 -/
 
@@ -110,7 +116,7 @@ theorem measurable_truncatedNormalMeasure {s : Set ℝ} (hs : MeasurableSet s) :
 
 /-! ### Real endpoints -/
 
-/-- Truncation to `(l, r]` is jointly measurable in the Gaussian parameters and real endpoints. -/
+/-- Truncation to $`(l, r]` is jointly measurable in the Gaussian parameters and real endpoints. -/
 @[fun_prop]
 theorem measurable_truncatedNormalMeasure_Ioc :
     Measurable fun p : (ℝ × ℝ≥0) × (ℝ × ℝ) ↦
@@ -120,7 +126,7 @@ theorem measurable_truncatedNormalMeasure_Ioc :
   simpa only [truncatedNormalMeasure_def, Set.preimage_id] using
     hμ.cond_preimage_Ioc (fun _ ↦ inferInstance) measurable_id (by fun_prop) (by fun_prop)
 
-/-- Truncation to `[l, r]` is jointly measurable in the Gaussian parameters and real endpoints. -/
+/-- Truncation to $`[l, r]` is jointly measurable in the Gaussian parameters and real endpoints. -/
 @[fun_prop]
 theorem measurable_truncatedNormalMeasure_Icc :
     Measurable fun p : (ℝ × ℝ≥0) × (ℝ × ℝ) ↦
@@ -130,7 +136,7 @@ theorem measurable_truncatedNormalMeasure_Icc :
   simpa only [truncatedNormalMeasure_def, Set.preimage_id] using
     hμ.cond_preimage_Icc (fun _ ↦ inferInstance) measurable_id (by fun_prop) (by fun_prop)
 
-/-- Truncation to `(l, r)` is jointly measurable in the Gaussian parameters and real endpoints. -/
+/-- Truncation to $`(l, r)` is jointly measurable in the Gaussian parameters and real endpoints. -/
 @[fun_prop]
 theorem measurable_truncatedNormalMeasure_Ioo :
     Measurable fun p : (ℝ × ℝ≥0) × (ℝ × ℝ) ↦
@@ -140,7 +146,7 @@ theorem measurable_truncatedNormalMeasure_Ioo :
   simpa only [truncatedNormalMeasure_def, Set.preimage_id] using
     hμ.cond_preimage_Ioo (fun _ ↦ inferInstance) measurable_id (by fun_prop) (by fun_prop)
 
-/-- Truncation to `[l, r)` is jointly measurable in the Gaussian parameters and real endpoints. -/
+/-- Truncation to $`[l, r)` is jointly measurable in the Gaussian parameters and real endpoints. -/
 @[fun_prop]
 theorem measurable_truncatedNormalMeasure_Ico :
     Measurable fun p : (ℝ × ℝ≥0) × (ℝ × ℝ) ↦
@@ -152,7 +158,7 @@ theorem measurable_truncatedNormalMeasure_Ico :
 
 /-! ### Extended-real endpoints -/
 
-/-- Truncation to the real preimage of an extended interval `(l, r]` is jointly measurable in the
+/-- Truncation to the real preimage of an extended interval $`(l, r]` is jointly measurable in the
 Gaussian parameters and endpoints. Infinite endpoints give one-sided or untruncated laws. -/
 @[fun_prop]
 theorem measurable_truncatedNormalMeasure_preimage_Ioc :
@@ -164,7 +170,7 @@ theorem measurable_truncatedNormalMeasure_preimage_Ioc :
     hμ.cond_preimage_Ioc (fun _ ↦ inferInstance) EReal.measurableEmbedding_coe.measurable
       (by fun_prop) (by fun_prop)
 
-/-- Truncation to the real preimage of an extended interval `[l, r]` is jointly measurable in the
+/-- Truncation to the real preimage of an extended interval $`[l, r]` is jointly measurable in the
 Gaussian parameters and endpoints. Infinite endpoints give one-sided or untruncated laws. -/
 @[fun_prop]
 theorem measurable_truncatedNormalMeasure_preimage_Icc :
@@ -176,7 +182,7 @@ theorem measurable_truncatedNormalMeasure_preimage_Icc :
     hμ.cond_preimage_Icc (fun _ ↦ inferInstance) EReal.measurableEmbedding_coe.measurable
       (by fun_prop) (by fun_prop)
 
-/-- Truncation to the real preimage of an extended interval `(l, r)` is jointly measurable in the
+/-- Truncation to the real preimage of an extended interval $`(l, r)` is jointly measurable in the
 Gaussian parameters and endpoints. Infinite endpoints give one-sided or untruncated laws. -/
 @[fun_prop]
 theorem measurable_truncatedNormalMeasure_preimage_Ioo :
@@ -188,7 +194,7 @@ theorem measurable_truncatedNormalMeasure_preimage_Ioo :
     hμ.cond_preimage_Ioo (fun _ ↦ inferInstance) EReal.measurableEmbedding_coe.measurable
       (by fun_prop) (by fun_prop)
 
-/-- Truncation to the real preimage of an extended interval `[l, r)` is jointly measurable in the
+/-- Truncation to the real preimage of an extended interval $`[l, r)` is jointly measurable in the
 Gaussian parameters and endpoints. Infinite endpoints give one-sided or untruncated laws. -/
 @[fun_prop]
 theorem measurable_truncatedNormalMeasure_preimage_Ico :

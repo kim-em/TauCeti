@@ -8,24 +8,28 @@ module
 public import TauCeti.Probability.Distributions.Hypergeometric.Basic
 public import Mathlib.Combinatorics.Enumerative.Stirling
 
+set_option doc.verso true
+
 /-!
 # Hypergeometric moments of arbitrary order
 
 The falling-factorial moments of a hypergeometric count have the closed form
-`E[(X)ₘ] = (n)ₘ (K)ₘ / (N)ₘ`. Expanding powers in falling factorials gives every natural
+$`E[(X)_m] = (n)_m (K)_m / (N)_m`. Expanding powers in falling factorials gives every natural
 raw moment of the real cast law as a finite sum with Stirling-number coefficients.
 These formulas include order zero, empty populations and samples, and orders larger than
 the population: natural falling factorials and real division give the correct zero terms.
 
-Integrability at every order is supplied by `integrable_hypergeometricMeasure` and
-`integrable_map_cast_hypergeometricMeasure`.
+Integrability at every order is supplied by
+{name (full := TauCeti.Probability.integrable_hypergeometricMeasure)}`integrable_hypergeometricMeasure`
+and
+{name (full := TauCeti.Probability.integrable_map_cast_hypergeometricMeasure)}`integrable_map_cast_hypergeometricMeasure`.
 
-The factorial-moment calculation uses `Nat.sum_range_descFactorial_mul_choose_mul_choose`;
-the raw-moment expansion uses Mathlib's `Nat.pow_eq_sum_stirlingSecond_mul_descFactorial`.
+The factorial-moment calculation uses {name}`Nat.sum_range_descFactorial_mul_choose_mul_choose`;
+the raw-moment expansion uses Mathlib's {name}`Nat.pow_eq_sum_stirlingSecond_mul_descFactorial`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -37,8 +41,8 @@ namespace TauCeti.Probability
 
 /-- Every falling-factorial moment of a valid hypergeometric count.
 
-The quotient is in `ℝ`. If `n < m`, the moment vanishes, including the case `N < m` where
-both the numerator and denominator are zero. At order zero its value is one. -/
+The quotient is in $`\mathbb{R}`. If $`n < m`, the moment vanishes, including the case $`N < m`
+where both the numerator and denominator are zero. At order zero its value is one. -/
 theorem integral_descFactorial_hypergeometricMeasure {N K n : ℕ}
     (hK : K ≤ N) (hn : n ≤ N) (m : ℕ) :
     ∫ k, (k.descFactorial m : ℝ) ∂hypergeometricMeasure N K n =
@@ -81,7 +85,7 @@ theorem integral_descFactorial_hypergeometricMeasure {N K n : ℕ}
 
 /-- Every natural raw moment of the real cast of a valid hypergeometric law, expressed as
 a finite sum of its falling-factorial moments with Stirling numbers of the second kind.
-All orders are integrable by `integrable_map_cast_hypergeometricMeasure`. -/
+All orders are integrable by {name}`integrable_map_cast_hypergeometricMeasure`. -/
 theorem integral_pow_map_cast_hypergeometricMeasure {N K n : ℕ}
     (hK : K ≤ N) (hn : n ≤ N) (m : ℕ) :
     ∫ x, x ^ m ∂(hypergeometricMeasure N K n).map (Nat.cast : ℕ → ℝ) =

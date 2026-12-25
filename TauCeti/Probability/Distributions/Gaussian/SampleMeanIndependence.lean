@@ -13,30 +13,34 @@ import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
 import TauCeti.Probability.Distributions.Gaussian.CharFun
 import TauCeti.Probability.Moments.Tail.Recursion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of the sample mean and the sum of squared deviations
 
-Let `X₁, …, Xₙ`, `n ≥ 2`, be independent and identically distributed real random variables, with
-sample mean `M = TauCeti.finiteMean ℝ (X · ω)` and sum of squared deviations `SS = ∑ (Xᵢ - M)²`. If
-`M` and `SS` are independent, then the common law is normal. No moment is assumed.
+Let $`X_1, \ldots, X_n`, $`n \ge 2`, be independent and identically distributed real random
+variables, with sample mean $`M`, the {name}`TauCeti.finiteMean` over $`\mathbb{R}` of
+$`(X_i(\omega))_i` and sum of squared deviations $`SS = \sum (X_i - M)^2`. If $`M` and $`SS` are
+independent, then the common law is normal. No moment is assumed.
 
-* `TauCeti.memLp_of_indepFun_sampleMean_sumSq`: if the `Xᵢ` are pairwise independent and `M` is
-  independent of `SS`, then every `Xᵢ` has finite moments of every finite order. With
-  `T = ∑ |Xᵢ|` and its tail `N`, the event `T ≥ 2 n x` forces two of the `|Xᵢ|` to be at least
-  `x`, or `|n M| ≥ x` together with `SS ≥ x²`; independence gives
-  `N (2 n x) ≤ N x (P (SS ≥ x²) + n² N x)`, and `TauCeti.memLp_of_tail_le_mul` applies.
-* `TauCeti.hasGaussianLaw_of_indepFun_sampleMean_sumSq`: the characterization itself. Expanding
-  `SS` and using independence, the characteristic function `φ` of the common law satisfies
-  `E[SS] φ ^ n = (n - 1) (φ' ^ 2 φ ^ (n - 2) - φ'' φ ^ (n - 1))`, which says that
-  `φ'' φ - φ' ^ 2 = -σ² φ²` wherever `φ ≠ 0`, and
-  `TauCeti.Probability.eq_gaussianReal_of_deriv_charFun` identifies the law as normal.
+* {forward}`TauCeti.memLp_of_indepFun_sampleMean_sumSq`: if the $`X_i` are pairwise independent and
+  $`M` is independent of $`SS`, then every $`X_i` has finite moments of every finite order. With
+  $`T = \sum |X_i|` and its tail $`N`, the event $`T \ge 2 n x` forces two of the $`|X_i|` to be at
+  least $`x`, or $`|n M| \ge x` together with $`SS \ge x^2`; independence gives
+  $`N(2 n x) \le N(x) (P(SS \ge x^2) + n^2 N(x))`, and {name}`TauCeti.memLp_of_tail_le_mul` applies.
+* {forward}`TauCeti.hasGaussianLaw_of_indepFun_sampleMean_sumSq`: the characterization itself.
+  Expanding $`SS` and using independence, the characteristic function $`\varphi` of the common law
+  satisfies $`E[SS] \varphi^n = (n - 1) (\varphi'^2 \varphi^{n - 2} - \varphi'' \varphi^{n - 1})`,
+  which says that $`\varphi'' \varphi - \varphi'^2 = -\sigma^2 \varphi^2` wherever $`\varphi \ne 0`,
+  and {name}`TauCeti.Probability.eq_gaussianReal_of_deriv_charFun` identifies the law as normal.
 
-The converse, that a normal sample has `M` independent of `SS`, is not proved here.
+The converse, that a normal sample has $`M` independent of $`SS`, is not proved here.
 
 ## References
 
-* W. Bryc, *The Normal Distribution: Characterizations with Applications*, Lecture Notes in
+* W. Bryc, _The Normal Distribution: Characterizations with Applications_, Lecture Notes in
   Statistics 100, Springer, 1995; revised online version of 29 October 2008 from the author's
   page (homepages.uc.edu/~brycwz). Page numbers are those of the revised version. Thm 7.4.1,
   p. 85.
@@ -51,9 +55,9 @@ namespace TauCeti
 
 variable {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω} [Fintype ι]
 
-/-- If `∑ |z k| ≥ 2 n x` for a family of `n ≥ 2` reals and `x > 0`, then either two of the
-`|z k|` are at least `x`, or the sum `∑ z k` has absolute value at least `x` and the sum of squared
-deviations is at least `x²`. -/
+/-- If $`\sum_k |z_k| \ge 2 n x` for a family of $`n \ge 2` reals and $`x > 0`, then either two of
+the $`|z_k|` are at least {lean}`x`, or the sum {lean}`∑ k, z k` has absolute value at least
+{lean}`x` and the sum of squared deviations is at least $`x^2`. -/
 private lemma two_le_abs_or_le_abs_sum_and_sq_le (hι : 2 ≤ Fintype.card ι) (z : ι → ℝ) {x : ℝ}
     (hx : 0 < x) (h : 2 * Fintype.card ι * x ≤ ∑ k, |z k|) :
     (∃ i j, i ≠ j ∧ x ≤ |z i| ∧ x ≤ |z j|) ∨
@@ -107,8 +111,10 @@ private lemma two_le_abs_or_le_abs_sum_and_sq_le (hι : 2 ≤ Fintype.card ι) (
         Finset.single_le_sum (f := fun k ↦ (z k - finiteMean ℝ z) ^ 2)
           (fun k _ ↦ sq_nonneg _) (Finset.mem_univ j)
 
-/-- For pairwise independent `X k`, the probability that two of the `|X k|` are at least `x` is
-at most `n² N(x)²`, where `n` is the number of variables and `N` is the tail of `∑ |X k|`. -/
+/-- For pairwise independent $`X_k`, the probability that two of the $`|X_k|` are at least {lean}`x`
+is at most $`n^2 N(x)^2`, where $`n` is the number of variables and $`N` is the tail of
+$`\sum_k |X_k|`.
+-/
 private lemma measureReal_iUnion_le_abs_le [IsFiniteMeasure P] {X : ι → Ω → ℝ}
     (hX : Pairwise fun i j ↦ X i ⟂ᵢ[P] X j) (x : ℝ) :
     P.real (⋃ i, ⋃ j, {ω | i ≠ j ∧ x ≤ |X i ω| ∧ x ≤ |X j ω|}) ≤
@@ -142,10 +148,10 @@ private lemma measureReal_iUnion_le_abs_le [IsFiniteMeasure P] {X : ι → Ω �
         simp only [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
         ring
 
-/-- **The tail recursion.** If the `X k` are pairwise independent and the sample mean is
-independent of the sum of squared deviations `SS`, then the tail `N` of `∑ |X k|` satisfies
-`N (2 n x) ≤ N x (P (SS ≥ x²) + n² N x)` for every `x > 0`, where `n ≥ 2` is the number of
-variables. -/
+/-- *The tail recursion.* If the $`X_k` are pairwise independent and the sample mean is independent
+of the sum of squared deviations $`SS`, then the tail $`N` of $`\sum_k |X_k|` satisfies
+$`N(2 n x) \le N(x) (P(SS \ge x^2) + n^2 N(x))` for every $`x > 0`, where $`n \ge 2` is the number
+of variables. -/
 private lemma measureReal_two_mul_card_mul_le [IsFiniteMeasure P] (hι : 2 ≤ Fintype.card ι)
     {X : ι → Ω → ℝ} (hX : Pairwise fun i j ↦ X i ⟂ᵢ[P] X j)
     (hind : (fun ω ↦ finiteMean ℝ (X · ω)) ⟂ᵢ[P]
@@ -183,10 +189,10 @@ private lemma measureReal_two_mul_card_mul_le [IsFiniteMeasure P] (hι : 2 ≤ F
     _ ≤ _ := add_le_add (measureReal_iUnion_le_abs_le hX x) hmean
     _ = _ := by ring
 
-/-- **Moments from an independent sample mean.** Let `X i`, for `i` in a finite type with at
-least two elements, be pairwise independent almost everywhere measurable real random variables.
-If the sample mean `M` is independent of the sum of squared deviations `∑ (X i - M)²`, then every
-`X i` has finite moments of every finite order. -/
+/-- *Moments from an independent sample mean.* Let {lean}`X i`, for {lean}`i` in a finite type with
+at least two elements, be pairwise independent almost everywhere measurable real random variables.
+If the sample mean $`M` is independent of the sum of squared deviations $`\sum_i (X_i - M)^2`, then
+every {lean}`X i` has finite moments of every finite order. -/
 theorem memLp_of_indepFun_sampleMean_sumSq [IsFiniteMeasure P] (hι : 2 ≤ Fintype.card ι)
     {X : ι → Ω → ℝ} (hXm : ∀ i, AEMeasurable (X i) P) (hX : Pairwise fun i j ↦ X i ⟂ᵢ[P] X j)
     (hind : (fun ω ↦ finiteMean ℝ (X · ω)) ⟂ᵢ[P]
@@ -216,8 +222,9 @@ theorem memLp_of_indepFun_sampleMean_sumSq [IsFiniteMeasure P] (hι : 2 ≤ Fint
   · rw [Real.norm_eq_abs, Real.norm_eq_abs, hTabs]
     exact Finset.single_le_sum (f := fun k ↦ |X k ω|) (fun _ _ ↦ abs_nonneg _) (Finset.mem_univ i)
 
-/-- For independent real random variables `X k` with common law `μ`, the expectation of
-`∏ k, X k ^ m k * exp (i t X k)` factors into moments of `μ` twisted by `exp (i t x)`. -/
+/-- For independent real random variables $`X_k` with common law {lean}`μ`, the expectation of
+$`\prod_k X_k^{m(k)} \exp(i t X_k)` factors into moments of {lean}`μ` twisted by $`\exp(i(t, x))`.
+-/
 private lemma integral_prod_pow_mul_cexp {X : ι → Ω → ℝ} (hX : iIndepFun X P)
     (hXm : ∀ k, AEMeasurable (X k) P) {μ : Measure ℝ} (hmap : ∀ k, P.map (X k) = μ)
     (m : ι → ℕ) (t : ℝ) :
@@ -228,9 +235,10 @@ private lemma integral_prod_pow_mul_cexp {X : ι → Ω → ℝ} (hX : iIndepFun
   refine Finset.prod_congr rfl fun k _ ↦ ?_
   rw [← hmap k, integral_map (hXm k) (by fun_prop)]
 
-/-- Let the `n = k + 2` real random variables `X l` be independent with a common law `μ` that has
-a second moment, and let `φ = charFun μ` and `S = ∑ X l`. Then `E[X j X l exp (i t S)]` is
-`-φ'' φ ^ (k + 1)` for `j = l` and `-φ' ^ 2 φ ^ k` for `j ≠ l`. -/
+/-- Let the $`n = k + 2` real random variables {lean}`X l` be independent with a common law
+{lean}`μ` that has a second moment, and let $`\varphi = \operatorname{charFun}(\mu)` and
+$`S = \sum_l X_l`. Then $`E[X_j X_l \exp(i t S)]` is $`-\varphi'' \varphi^{k + 1}` for $`j = l` and
+$`-\varphi'^2 \varphi^k` for $`j \ne l`. -/
 private lemma integral_mul_mul_cexp_sum [DecidableEq ι] {X : ι → Ω → ℝ} (hX : iIndepFun X P)
     (hXm : ∀ k, AEMeasurable (X k) P) {μ : Measure ℝ} [IsFiniteMeasure μ]
     (hmap : ∀ k, P.map (X k) = μ) (hμ : MemLp id 2 μ) {k : ℕ} (hk : Fintype.card ι = k + 2)
@@ -278,9 +286,11 @@ private lemma integral_mul_mul_cexp_sum [DecidableEq ι] {X : ι → Ω → ℝ}
   · rw [hM1]
     ring
 
-/-- Let the `n = k + 2` real random variables `X l` be independent with a common law `μ` that has
-a second moment, and let `φ = charFun μ` and `S = ∑ X l`. Then the sum of squared deviations `SS`
-satisfies `E[SS exp (i t S)] = (n - 1) (φ' ^ 2 φ ^ k - φ'' φ ^ (k + 1))`. -/
+/-- Let the $`n = k + 2` real random variables $`X_l` be independent with a common law {lean}`μ`
+that has a second moment, and let $`\varphi = \operatorname{charFun}(\mu)` and $`S = \sum_l X_l`.
+Then the sum of squared deviations $`SS` satisfies
+$`E[SS \exp(i t S)] = (n - 1) (\varphi'^2 \varphi^k - \varphi'' \varphi^{k + 1})`.
+-/
 private lemma integral_sumSq_mul_cexp_sum {X : ι → Ω → ℝ} (hX : iIndepFun X P)
     (hXm : ∀ k, AEMeasurable (X k) P) {μ : Measure ℝ} [IsFiniteMeasure μ]
     (hmap : ∀ k, P.map (X k) = μ) (hμ : MemLp id 2 μ) {k : ℕ} (hk : Fintype.card ι = k + 2)
@@ -332,10 +342,10 @@ private lemma integral_sumSq_mul_cexp_sum {X : ι → Ω → ℝ} (hX : iIndepFu
   field_simp
   ring
 
-/-- **Independence of the sample mean and the sum of squared deviations characterizes the
-normal law.** Let `X i`, for `i` in a finite type with at least two elements, be independent and
-identically distributed real random variables. If the sample mean `M` is independent of the sum
-of squared deviations `∑ (X i - M)²`, then every `X i` is normal. No moment is assumed. -/
+/-- *Independence of the sample mean and the sum of squared deviations characterizes the normal
+law.* Let {lean}`X i`, for {lean}`i` in a finite type with at least two elements, be independent and
+identically distributed real random variables. If the sample mean $`M` is independent of the sum of
+squared deviations $`\sum_i (X_i - M)^2`, then every {lean}`X i` is normal. No moment is assumed. -/
 theorem hasGaussianLaw_of_indepFun_sampleMean_sumSq (hι : 2 ≤ Fintype.card ι) {X : ι → Ω → ℝ}
     (hX : iIndepFun X P) (hid : ∀ i j, IdentDistrib (X i) (X j) P P)
     (hind : (fun ω ↦ finiteMean ℝ (X · ω)) ⟂ᵢ[P]

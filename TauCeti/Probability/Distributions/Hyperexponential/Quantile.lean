@@ -9,17 +9,19 @@ public import TauCeti.Probability.Distributions.Hyperexponential.Cdf
 public import TauCeti.Probability.Quantile
 import TauCeti.Probability.Distributions.Exponential.Quantile
 
+set_option doc.verso true
+
 /-!
 # Quantiles of hyperexponential laws
 
-At an interior probability level `u`, the hyperexponential quantile is the unique positive
-solution of `∑ i, p.weights i * exp (-(r i * x)) = 1 - u`. It is continuous and strictly
-increasing in `u`, with one-sided limits zero and positive infinity. Equal active rates
+At an interior probability level $`u`, the hyperexponential quantile is the unique positive
+solution of $`\sum_i p_i \exp(-(r_i x)) = 1 - u`. It is continuous and strictly
+increasing in $`u`, with one-sided limits zero and positive infinity. Equal active rates
 recover the exponential quantile, even when inactive rates differ.
 
 ## References
 
-* S. Asmussen, *Applied Probability and Queues*, 2nd ed., Springer (2003), Chapter III, §4.
+* S. Asmussen, _Applied Probability and Queues_, 2nd ed., Springer (2003), Chapter III, §4.
 -/
 
 public section

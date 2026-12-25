@@ -9,43 +9,48 @@ public import Mathlib.Probability.CDF
 public import TauCeti.Data.Fin.Tuple.OrderStatistic
 public import TauCeti.Probability.Distributions.PoissonBinomial.Count
 import TauCeti.Probability.Independence.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order statistics of independent, non-identically distributed variables
 
-For any linear order, pushing a tuple measure forward along `orderStatistic 0` or
-`orderStatistic (Fin.last n)` coincides with pushing it forward along the coordinatewise minimum
-or maximum; for independent coordinates in a linear order with measurable binary infimum
-(`MeasurableInf₂ α`) or supremum (`MeasurableSup₂ α`), the extreme order statistics have the
-corresponding product-pushforward laws.
+For any linear order, pushing a tuple measure forward along
+$`\operatorname{orderStatistic}(0)` or $`\operatorname{orderStatistic}(\operatorname{Fin.last}(n))`
+coincides with pushing it forward along the coordinatewise minimum or maximum; for independent
+coordinates in a linear order with measurable binary infimum
+({name}`MeasurableInf₂` α) or supremum ({name}`MeasurableSup₂` α), the extreme order statistics have
+the corresponding product-pushforward laws.
 
-For independent real coordinates with distribution functions `Fᵢ`, the number of coordinates
-at most `t` has Poisson-binomial success probabilities `Fᵢ(t)`. The order statistic at position
-`k`, counted from zero, is at most `t` exactly when this count exceeds `k`. Thus its cdf is a
-Poisson-binomial tail, equivalently a finite sum over success sets of cardinality greater than
-`k`. At the extreme indices `0` and `Fin.last n`, this Poisson-binomial tail collapses to
-`1 - ∏ i, (1 - Fᵢ(t))` and `∏ i, Fᵢ(t)`, recovering the sample minimum and maximum formulas.
-These formulas retain repeated values and atoms, and allow probabilities zero and one.
+For independent real coordinates with distribution functions $`F_i`, the number of coordinates at
+most $`t` has Poisson-binomial success probabilities $`F_i(t)`. The order statistic at position
+$`k`, counted from zero, is at most $`t` exactly when this count exceeds $`k`. Thus its cdf is a
+Poisson-binomial tail, equivalently a finite sum over success sets of cardinality greater than $`k`.
+At the extreme indices $`0` and {forward_lean}`Fin.last n`, this Poisson-binomial tail collapses to
+$`1 - \prod_i (1 - F_i(t))` and $`\prod_i F_i(t)`, recovering the sample minimum and maximum
+formulas. These formulas retain repeated values and atoms, and allow probabilities zero and one.
 
 ## Main results
 
-* `TauCeti.Probability.map_orderStatistic_zero`,
-  `TauCeti.Probability.map_orderStatistic_last` — pushforward bridges between
-  `orderStatistic 0` / `orderStatistic (Fin.last n)` and finite sample minima / maxima;
-* `TauCeti.Probability.hasLaw_orderStatistic_zero_indep`,
-  `TauCeti.Probability.hasLaw_orderStatistic_last_indep` — product-pushforward laws for extreme
-  order statistics of independent coordinates;
-* `TauCeti.Probability.cdf_map_orderStatistic_pi_eq_poissonBinomial`,
-  `TauCeti.Probability.cdf_map_orderStatistic_pi_eq_sum`,
-  `TauCeti.Probability.measureReal_setOf_orderStatistic_le_indep` — Poisson-binomial tail and sum
-  formulas for general non-iid order statistics;
-* `TauCeti.Probability.cdf_map_orderStatistic_zero_pi`,
-  `TauCeti.Probability.cdf_map_orderStatistic_last_pi` — closed-form endpoint product-measure CDFs
-  at `0` and `Fin.last n`, atoms included.
+* {forward}`TauCeti.Probability.map_orderStatistic_zero`,
+  {forward}`TauCeti.Probability.map_orderStatistic_last` — pushforward bridges between
+  $`\operatorname{orderStatistic}(0)` /
+  $`\operatorname{orderStatistic}(\operatorname{Fin.last}(n))` and finite sample minima / maxima;
+* {forward}`TauCeti.Probability.hasLaw_orderStatistic_zero_indep`,
+  {forward}`TauCeti.Probability.hasLaw_orderStatistic_last_indep` — product-pushforward laws for
+  extreme order statistics of independent coordinates;
+* {forward}`TauCeti.Probability.cdf_map_orderStatistic_pi_eq_poissonBinomial`,
+  {forward}`TauCeti.Probability.cdf_map_orderStatistic_pi_eq_sum`,
+  {forward}`TauCeti.Probability.measureReal_setOf_orderStatistic_le_indep` — Poisson-binomial tail
+  and sum formulas for general non-iid order statistics;
+* {forward}`TauCeti.Probability.cdf_map_orderStatistic_zero_pi`,
+  {forward}`TauCeti.Probability.cdf_map_orderStatistic_last_pi` — closed-form endpoint
+  product-measure CDFs at $`0` and {forward_lean}`Fin.last n`, atoms included.
 
 ## References
 
-* H. A. David and H. N. Nagaraja, *Order Statistics*, 3rd ed., Wiley, 2003, Chapter 5
+* H. A. David and H. N. Nagaraja, _Order Statistics_, 3rd ed., Wiley, 2003, Chapter 5
   (order statistics from independent non-identically distributed variables).
 -/
 
@@ -61,23 +66,23 @@ section LinearOrder
 
 variable {α : Type*} [LinearOrder α] [MeasurableSpace α] {n : ℕ}
 
-/-- Pushing any tuple measure forward along `orderStatistic 0` coincides with pushing it forward
-along the tuple minimum. No measurability assumption on the order operations is needed because the
-two maps are pointwise equal. -/
+/-- Pushing any tuple measure forward along $`\operatorname{orderStatistic}(0)` coincides with
+pushing it forward along the tuple minimum. No measurability assumption on the order operations is
+needed because the two maps are pointwise equal. -/
 theorem map_orderStatistic_zero [NeZero n] (ρ : Measure (Fin n → α)) :
     ρ.map (orderStatistic 0) = ρ.map (fun x ↦ Finset.univ.inf' Finset.univ_nonempty x) :=
   congrArg ρ.map (funext orderStatistic_zero)
 
-/-- Pushing any tuple measure forward along `orderStatistic (Fin.last n)` coincides with pushing it
-forward along the tuple maximum. -/
+/-- Pushing any tuple measure forward along {lean}`orderStatistic (α := α) (Fin.last n)` coincides
+with pushing it forward along the tuple maximum. -/
 theorem map_orderStatistic_last (ρ : Measure (Fin (n + 1) → α)) :
     ρ.map (orderStatistic (Fin.last n)) =
       ρ.map (fun x ↦ Finset.univ.sup' Finset.univ_nonempty x) :=
   congrArg ρ.map (funext orderStatistic_last)
 
 /-- The least order statistic of independent coordinates has the pushforward of the product measure
-along `orderStatistic 0`. Only `MeasurableInf₂ α` is needed because `orderStatistic 0` is the
-sample minimum. -/
+along $`\operatorname{orderStatistic}(0)`. Only {lean}`MeasurableInf₂ α` is needed because
+$`\operatorname{orderStatistic}(0)` is the sample minimum. -/
 theorem hasLaw_orderStatistic_zero_indep {Ω : Type*} {_ : MeasurableSpace Ω} [MeasurableInf₂ α]
     [NeZero n] {P : Measure Ω} {μ : Fin n → Measure α} {X : Fin n → Ω → α}
     (hindep : iIndepFun X P) (hX : ∀ i, HasLaw (X i) (μ i) P) :
@@ -87,8 +92,8 @@ theorem hasLaw_orderStatistic_zero_indep {Ω : Type*} {_ : MeasurableSpace Ω} [
   exact hindep.hasLaw_inf' hX
 
 /-- The greatest order statistic of independent coordinates has the pushforward of the product
-measure along `orderStatistic (Fin.last n)`. Only `MeasurableSup₂ α` is needed because
-`orderStatistic (Fin.last n)` is the sample maximum. -/
+measure along {lean}`orderStatistic (α := α) (Fin.last n)`. Only {lean}`MeasurableSup₂ α` is needed
+because {lean}`orderStatistic (α := α) (Fin.last n)` is the sample maximum. -/
 theorem hasLaw_orderStatistic_last_indep {Ω : Type*} {_ : MeasurableSpace Ω} [MeasurableSup₂ α]
     {P : Measure Ω} {μ : Fin (n + 1) → Measure α} {X : Fin (n + 1) → Ω → α}
     (hindep : iIndepFun X P) (hX : ∀ i, HasLaw (X i) (μ i) P) :
@@ -118,8 +123,8 @@ theorem cdf_map_orderStatistic_pi_eq_poissonBinomial (k : Fin n) (t : ℝ) :
       (p := fun j ↦ (k : ℕ) < j) measurableSet_Ioi
 
 open Classical in
-/-- The cdf of an order statistic is the sum of the probabilities of success sets with more
-than `k` coordinates at most the threshold. The success-set weights use the individual cdfs. -/
+/-- The cdf of an order statistic is the sum of the probabilities of success sets with more than
+{lean}`k` coordinates at most the threshold. The success-set weights use the individual cdfs. -/
 theorem cdf_map_orderStatistic_pi_eq_sum (k : Fin n) (t : ℝ) :
     cdf ((Measure.pi μ).map (orderStatistic k)) t =
       ∑ s : Finset (Fin n) with (k : ℕ) < s.card,
@@ -132,7 +137,7 @@ theorem cdf_map_orderStatistic_pi_eq_sum (k : Fin n) (t : ℝ) :
     simp
 
 /-- For an independent family with possibly different laws, the probability that the order
-statistic at position `k` is at most `t` is the corresponding Poisson-binomial tail.
+statistic at position {lean}`k` is at most {lean}`t` is the corresponding Poisson-binomial tail.
 Positions are counted from zero, and ties are included. -/
 theorem measureReal_setOf_orderStatistic_le_indep
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Fin n → Ω → ℝ}
@@ -150,9 +155,9 @@ section Endpoints
 
 variable {n : ℕ}
 
-/-- At index `0`, the Poisson-binomial order-statistic cumulative distribution function of
+/-- At index $`0`, the Poisson-binomial order-statistic cumulative distribution function of
 independent (not necessarily identically distributed) real coordinates collapses to
-`1 - ∏ i, (1 - cdf (μ i) t)`, recovering the sample minimum formula even for atomic laws. -/
+{lean}`1 - ∏ i, (1 - cdf (μ i) t)`, recovering the sample minimum formula even for atomic laws. -/
 @[simp]
 theorem cdf_map_orderStatistic_zero_pi [NeZero n] (μ : Fin n → Measure ℝ)
     [∀ i, IsProbabilityMeasure (μ i)] (t : ℝ) :
@@ -160,9 +165,9 @@ theorem cdf_map_orderStatistic_zero_pi [NeZero n] (μ : Fin n → Measure ℝ)
   rw [cdf_map_orderStatistic_pi_eq_poissonBinomial, Fin.val_zero,
     poissonBinomialMeasure_real_Ioi_zero]
 
-/-- At index `Fin.last n`, the Poisson-binomial order-statistic cumulative distribution function of
-independent (not necessarily identically distributed) real coordinates collapses to
-`∏ i, cdf (μ i) t`, recovering the sample maximum formula even for atomic laws. -/
+/-- At index {lean}`Fin.last n`, the Poisson-binomial order-statistic cumulative distribution
+function of independent (not necessarily identically distributed) real coordinates collapses to
+{lean}`∏ i, cdf (μ i) t`, recovering the sample maximum formula even for atomic laws. -/
 @[simp]
 theorem cdf_map_orderStatistic_last_pi (μ : Fin (n + 1) → Measure ℝ)
     [∀ i, IsProbabilityMeasure (μ i)] (t : ℝ) :

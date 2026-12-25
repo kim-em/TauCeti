@@ -10,29 +10,34 @@ public import Mathlib.Dynamics.Ergodic.Ergodic
 public import Mathlib.Probability.Independence.InfinitePi
 import Mathlib.Probability.Independence.ZeroOne
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ergodicity of the Bernoulli shift
 
-For a probability measure `μ` on an arbitrary measurable space `α`, the one-sided left shift on
-`ℕ → α` is ergodic for the i.i.d. product law `μ^{⊗ℕ}` (`Measure.infinitePi fun _ => μ`). This is
-the Bernoulli shift with state space `α`.
+For a probability measure $`\mu` on an arbitrary measurable space $`\alpha`, the one-sided left
+shift on $`\mathbb{N} \to \alpha` is ergodic for the i.i.d. product law $`\mu^{\otimes\mathbb{N}}`
+({forward_lean (ns := MeasureTheory.Measure)}`Measure.infinitePi fun _ => μ`). This is the Bernoulli
+shift with state space $`\alpha`.
 
-The shift preserves the product law because it is reindexing along the injective map `n ↦ n + 1`.
-A shift-invariant event is a tail event (`invariants_shift_le_pathTail`), and the coordinates are
-independent under the product law, so Kolmogorov's zero-one law makes every shift-invariant event
-null or conull. No hypothesis on `α` is needed.
+The shift preserves the product law because it is reindexing along the injective map
+$`n \mapsto n + 1`. A shift-invariant event is a tail event
+({name (full := TauCeti.Probability.invariants_shift_le_pathTail)}`invariants_shift_le_pathTail`),
+and the coordinates are independent under the product law, so Kolmogorov's zero-one law makes every
+shift-invariant event null or conull. No hypothesis on $`\alpha` is needed.
 
 ## Main results
 
-* `MeasureTheory.Measure.ergodic_shift_of_iIndepFun` — a shift-preserving path law with
+* {forward}`MeasureTheory.Measure.ergodic_shift_of_iIndepFun` — a shift-preserving path law with
   independent coordinates is ergodic for the one-sided shift;
-* `MeasureTheory.Measure.ergodic_shift_infinitePi_const` — an i.i.d. product law is
+* {forward}`MeasureTheory.Measure.ergodic_shift_infinitePi_const` — an i.i.d. product law is
   ergodic for the one-sided shift.
 
 ## References
 
-* Peter Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* Peter Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Chapter 1.
 -/
 
@@ -59,8 +64,9 @@ theorem ergodic_shift_of_iIndepFun (m : Measure (ℕ → α)) [IsProbabilityMeas
   · exact eventuallyEmptyOrUniv_iff.2 (Or.inr (ae_iff.mpr (by simpa using hzero)))
   · exact eventuallyEmptyOrUniv_iff.2 (Or.inl ((mem_ae_iff_prob_eq_one hs).2 hone))
 
-/-- **The Bernoulli shift is ergodic.** For a probability measure `μ` on `α`, the one-sided left
-shift on `ℕ → α` is ergodic for the i.i.d. product law `μ^{⊗ℕ}`. -/
+/-- *The Bernoulli shift is ergodic.* For a probability measure {lean}`μ` on {lean}`α`, the
+one-sided left shift on $`\mathbb{N} \to \alpha` is ergodic for the i.i.d. product law
+$`\mu^{\otimes\mathbb{N}}`. -/
 theorem ergodic_shift_infinitePi_const (μ : Measure α) [IsProbabilityMeasure μ] :
     Ergodic (shift α) (Measure.infinitePi fun _ : ℕ => μ) := by
   have hshift : shift α = fun x n => x (n + 1) := by

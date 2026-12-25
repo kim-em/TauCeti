@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.Mixture.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak convergence of finite mixtures
 
@@ -14,10 +16,10 @@ Finite mixtures preserve weak convergence when their simplex weights converge an
 component with positive limiting weight converges weakly. Components whose limiting weights
 vanish need not converge: their weighted total masses tend to zero.
 
-The results use `ProbabilityMeasure` and its weak topology, and apply to arbitrary topological
-measurable spaces with measurable open sets. In particular, no metrizability or sequential
-convergence assumption is needed. Joint continuity follows when all component laws vary
-continuously, including at the boundary of the simplex of weights.
+The results use {name}`MeasureTheory.ProbabilityMeasure` and its weak topology, and apply to
+arbitrary topological measurable spaces with measurable open sets. In particular, no metrizability
+or sequential convergence assumption is needed. Joint continuity follows when all component laws
+vary continuously, including at the boundary of the simplex of weights.
 -/
 
 public section

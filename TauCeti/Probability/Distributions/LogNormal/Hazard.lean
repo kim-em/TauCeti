@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.LogNormal.Basic
 public import TauCeti.Probability.Hazard
 
+set_option doc.verso true
+
 /-!
 # The log-normal hazard
 
@@ -18,7 +20,7 @@ The zero-variance Dirac law is excluded from these density statements.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, Vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, Vol. 1,
   2nd ed., Wiley, 1994, Chapter 14.
 -/
 

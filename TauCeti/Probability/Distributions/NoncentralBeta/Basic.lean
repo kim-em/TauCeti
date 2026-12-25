@@ -10,51 +10,57 @@ public import TauCeti.Probability.Distributions.NoncentralChiSquared.Basic
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import TauCeti.Probability.Distributions.Beta.Measurability
 import TauCeti.Probability.Distributions.Gamma.Beta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncentral Beta laws
 
-For shapes `a ≥ 0` and `b > 0` and noncentrality `l ≥ 0`, the noncentral Beta law is the law of
-`U / (U + V)` for independent `U` and `V`, where `U` is noncentral chi-squared with degree `2 * a`
-and noncentrality `l` and `V` is central chi-squared with degree `2 * b`. Invalid shapes give the
-zero measure. The numerator shape `a = 0` is allowed: the law then has an atom at zero.
+For shapes $`a \ge 0` and $`b > 0` and noncentrality $`l \ge 0`, the noncentral Beta law is the law
+of $`U / (U + V)` for independent $`U` and $`V`, where $`U` is noncentral chi-squared with degree
+$`2 \cdot a` and noncentrality $`l` and $`V` is central chi-squared with degree $`2 \cdot b`.
+Invalid shapes give the zero measure. The numerator shape $`a = 0` is allowed: the law then has an
+atom at zero.
 
-Since the noncentral chi-squared law is a Poisson mixture of central chi-squared laws, and a
-ratio `U / (U + V)` of independent central chi-squared variables is Beta, the noncentral Beta law
-is the Poisson mixture, with weights of rate `l / 2`, of the laws
-`noncentralBetaComponent (a + j) b`. Each component is `betaMeasure (a + j) b` for positive
-first shape, and the point mass at zero when `a + j = 0`. This presentation is the route to the
-density, distribution function, quantile and moments of the family.
+Since the noncentral chi-squared law is a Poisson mixture of central chi-squared laws, and a ratio
+$`U / (U + V)` of independent central chi-squared variables is Beta, the noncentral Beta law is the
+Poisson mixture, with weights of rate $`l / 2`, of the laws
+{forward_lean (ns := TauCeti.Probability)}`noncentralBetaComponent (a + j) b`. Each component is
+$`\operatorname{betaMeasure}(a + j, b)` for positive first shape, and the point mass at zero when
+$`a + j = 0`. This presentation is the route to the density, distribution function, quantile and
+moments of the family.
 
 ## Main definitions
 
-* `TauCeti.Probability.noncentralBetaComponent` — the Beta law extended by the point mass at zero
-  at first shape zero.
-* `TauCeti.Probability.noncentralBetaMeasure` — the noncentral Beta law.
+* {forward}`TauCeti.Probability.noncentralBetaComponent` — the Beta law extended by the point mass
+  at zero at first shape zero.
+* {forward}`TauCeti.Probability.noncentralBetaMeasure` — the noncentral Beta law.
 
 ## Main results
 
-* `TauCeti.Probability.map_div_add_chiSquaredMeasure` — the ratio `U / (U + V)` of
-  independent central chi-squared variables has law `noncentralBetaComponent`.
-* `TauCeti.Probability.isProbabilityMeasure_noncentralBetaMeasure` — normalization.
-* `TauCeti.Probability.noncentralBetaMeasure_eq_sum` and
-  `TauCeti.Probability.noncentralBetaMeasure_eq_bind` — the Poisson mixture.
-* `TauCeti.Probability.noncentralBetaMeasure_zero_noncentrality` — zero noncentrality gives the
-  central component.
-* `TauCeti.Probability.noncentralBetaMeasure_zero_shape` and
-  `TauCeti.Probability.noncentralBetaMeasure_zero_shape_singleton` — at first shape zero, the
-  atom `exp (-l / 2)` at zero plus a Poisson mixture of Beta laws.
-* `TauCeti.Probability.absolutelyContinuous_noncentralBetaMeasure` — at positive first shape the
-  law has a density with respect to Lebesgue measure.
-* `TauCeti.Probability.support_noncentralBetaMeasure` — away from the Dirac case the topological
-  support is `[0, 1]`.
-* `TauCeti.Probability.measurable_noncentralBetaMeasure` — joint parameter measurability.
-* `TauCeti.Probability.hasLaw_noncentralBeta_of_noncentralChiSquared` — the random-variable form
-  of the defining ratio.
+* {forward}`TauCeti.Probability.map_div_add_chiSquaredMeasure` — the ratio $`U / (U + V)` of
+  independent central chi-squared variables has law
+  {forward (full := TauCeti.Probability.noncentralBetaComponent)}`noncentralBetaComponent`.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_noncentralBetaMeasure` — normalization.
+* {forward}`TauCeti.Probability.noncentralBetaMeasure_eq_sum` and
+  {forward}`TauCeti.Probability.noncentralBetaMeasure_eq_bind` — the Poisson mixture.
+* {forward}`TauCeti.Probability.noncentralBetaMeasure_zero_noncentrality` — zero noncentrality gives
+  the central component.
+* {forward}`TauCeti.Probability.noncentralBetaMeasure_zero_shape` and
+  {forward}`TauCeti.Probability.noncentralBetaMeasure_zero_shape_singleton` — at first shape zero,
+  the atom $`\exp (-l / 2)` at zero plus a Poisson mixture of Beta laws.
+* {forward}`TauCeti.Probability.absolutelyContinuous_noncentralBetaMeasure` — at positive first
+  shape the law has a density with respect to Lebesgue measure.
+* {forward}`TauCeti.Probability.support_noncentralBetaMeasure` — away from the Dirac case the
+  topological support is $`[0, 1]`.
+* {forward}`TauCeti.Probability.measurable_noncentralBetaMeasure` — joint parameter measurability.
+* {forward}`TauCeti.Probability.hasLaw_noncentralBeta_of_noncentralChiSquared` — the random-variable
+  form of the defining ratio.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
 -/
 
@@ -71,8 +77,8 @@ variable {a b : ℝ} {l : ℝ≥0}
 
 /-! ### The mixture components -/
 
-/-- The components of the noncentral Beta mixture: `betaMeasure a b` for positive first shape `a`,
-the point mass at zero for `a = 0`, and the zero measure for negative `a`. -/
+/-- The components of the noncentral Beta mixture: {lean}`betaMeasure a b` for positive first shape
+{lean}`a`, the point mass at zero for $`a = 0`, and the zero measure for negative {lean}`a`. -/
 def noncentralBetaComponent (a b : ℝ) : Measure ℝ :=
   if a = 0 then Measure.dirac 0 else if 0 < a then betaMeasure a b else 0
 
@@ -120,9 +126,9 @@ theorem measurable_noncentralBetaComponent :
     (Measurable.ite (measurableSet_lt measurable_const measurable_fst) measurable_betaMeasure
       measurable_const)
 
-/-- The ratio `U / (U + V)` of independent central chi-squared variables with degrees `2 * a` and
-`2 * b` has law `noncentralBetaComponent a b`. For `a > 0` this is the Beta law; for `a = 0` the
-numerator vanishes almost surely; for `a < 0` both sides are zero. -/
+/-- The ratio $`U / (U + V)` of independent central chi-squared variables with degrees $`2 \cdot a`
+and $`2 \cdot b` has law {lean}`noncentralBetaComponent a b`. For $`a > 0` this is the Beta law; for
+$`a = 0` the numerator vanishes almost surely; for $`a < 0` both sides are zero. -/
 theorem map_div_add_chiSquaredMeasure (a : ℝ) (hb : 0 < b) :
     ((chiSquaredMeasure (2 * a)).prod (chiSquaredMeasure (2 * b))).map
         (fun z ↦ z.1 / (z.1 + z.2)) = noncentralBetaComponent a b := by
@@ -139,9 +145,10 @@ theorem map_div_add_chiSquaredMeasure (a : ℝ) (hb : 0 < b) :
 
 /-! ### The noncentral Beta law -/
 
-/-- The noncentral Beta law with shapes `a` and `b` and noncentrality `l`: the law of
-`U / (U + V)` for independent `U` with law `noncentralChiSquaredMeasure (2 * a) l` and `V` with law
-`chiSquaredMeasure (2 * b)`. It is the zero measure unless `0 ≤ a` and `0 < b`. -/
+/-- The noncentral Beta law with shapes {lean}`a` and {lean}`b` and noncentrality {lean}`l`: the law
+of $`U / (U + V)` for independent $`U` with law {lean}`noncentralChiSquaredMeasure (2 * a) l` and
+$`V` with law {lean}`chiSquaredMeasure (2 * b)`. It is the zero measure unless $`0 \le a` and
+$`0 < b`. -/
 def noncentralBetaMeasure (a b : ℝ) (l : ℝ≥0) : Measure ℝ :=
   if 0 ≤ a ∧ 0 < b then
     ((noncentralChiSquaredMeasure (2 * a) l).prod (chiSquaredMeasure (2 * b))).map
@@ -166,7 +173,7 @@ theorem noncentralBetaMeasure_of_not (h : ¬ (0 ≤ a ∧ 0 < b)) (l : ℝ≥0) 
     noncentralBetaMeasure a b l = 0 := by
   rw [noncentralBetaMeasure, ite_eq_right h]
 
-/-- The noncentral Beta law is a probability measure for valid shapes, including `a = 0`. -/
+/-- The noncentral Beta law is a probability measure for valid shapes, including $`a = 0`. -/
 theorem isProbabilityMeasure_noncentralBetaMeasure (ha : 0 ≤ a) (hb : 0 < b) (l : ℝ≥0) :
     IsProbabilityMeasure (noncentralBetaMeasure a b l) := by
   let _ := isProbabilityMeasure_noncentralChiSquaredMeasure (mul_nonneg zero_le_two ha) l
@@ -194,8 +201,8 @@ instance isFiniteMeasure_noncentralBetaMeasure (a b : ℝ) (l : ℝ≥0) :
 
 /-! ### The Poisson mixture -/
 
-/-- The noncentral Beta law is the Poisson-weighted sum, with weights of rate `l / 2`, of the
-components `noncentralBetaComponent (a + j) b`. -/
+/-- The noncentral Beta law is the Poisson-weighted sum, with weights of rate $`l / 2`, of the
+components {forward_lean}`noncentralBetaComponent (a + j) b`. -/
 theorem noncentralBetaMeasure_eq_sum (ha : 0 ≤ a) (hb : 0 < b) (l : ℝ≥0) :
     noncentralBetaMeasure a b l = Measure.sum fun j : ℕ ↦
       poissonMeasure (l / 2) {j} • noncentralBetaComponent (a + j) b := by
@@ -208,8 +215,8 @@ theorem noncentralBetaMeasure_eq_sum (ha : 0 ≤ a) (hb : 0 < b) (l : ℝ≥0) :
   rw [Measure.prod_smul_left, Measure.map_smul _ (by fun_prop), ← mul_add,
     map_div_add_chiSquaredMeasure _ hb]
 
-/-- The noncentral Beta law as a `Measure.bind` mixture of its components over the Poisson law
-of rate `l / 2`. -/
+/-- The noncentral Beta law as a {name}`Measure.bind` mixture of its components over the Poisson law
+of rate $`l / 2`. -/
 theorem noncentralBetaMeasure_eq_bind (ha : 0 ≤ a) (hb : 0 < b) (l : ℝ≥0) :
     noncentralBetaMeasure a b l =
       (poissonMeasure (l / 2)).bind fun j ↦ noncentralBetaComponent (a + j) b := by
@@ -233,8 +240,8 @@ theorem lintegral_noncentralBetaMeasure (ha : 0 ≤ a) (hb : 0 < b) (l : ℝ≥0
   rw [noncentralBetaMeasure_eq_sum ha hb, lintegral_sum_measure]
   simp only [lintegral_smul_measure, smul_eq_mul]
 
-/-- At zero noncentrality the noncentral Beta law is its central component: `betaMeasure a b` for
-`a > 0` and the point mass at zero for `a = 0`. -/
+/-- At zero noncentrality the noncentral Beta law is its central component: {lean}`betaMeasure a b`
+for $`a > 0` and the point mass at zero for $`a = 0`. -/
 @[simp]
 theorem noncentralBetaMeasure_zero_noncentrality (a : ℝ) (hb : 0 < b) :
     noncentralBetaMeasure a b 0 = noncentralBetaComponent a b := by
@@ -247,7 +254,7 @@ theorem noncentralBetaMeasure_zero_noncentrality (a : ℝ) (hb : 0 < b) :
     simp [poissonMeasure_singleton, hj]
 
 /-- At first shape zero, the Poisson count zero contributes the atom at zero, of mass
-`exp (-l / 2)`, and every positive count contributes a Beta law. -/
+{lean}`exp (-l / 2)`, and every positive count contributes a Beta law. -/
 theorem noncentralBetaMeasure_zero_shape (hb : 0 < b) (l : ℝ≥0) :
     noncentralBetaMeasure 0 b l =
       ENNReal.ofReal (exp (-(l : ℝ) / 2)) • Measure.dirac 0 +
@@ -261,8 +268,8 @@ theorem noncentralBetaMeasure_zero_shape (hb : 0 < b) (l : ℝ≥0) :
   · simp [poissonMeasure_singleton, NNReal.coe_div, neg_div]
   · exact tsum_congr fun j ↦ by rw [noncentralBetaComponent_of_pos (by positivity)]
 
-/-- At first shape zero, the atom at zero has mass `exp (-l / 2)`, including mass one at
-`l = 0`. -/
+/-- At first shape zero, the atom at zero has mass {lean}`exp (-l / 2)`, including mass one at
+$`l = 0`. -/
 @[simp]
 theorem noncentralBetaMeasure_zero_shape_singleton (hb : 0 < b) (l : ℝ≥0) :
     noncentralBetaMeasure 0 b l {0} = ENNReal.ofReal (exp (-(l : ℝ) / 2)) := by
@@ -326,7 +333,7 @@ theorem noncentralBetaMeasure_singleton_of_ne_zero {x : ℝ} (hx : x ≠ 0) (a b
       simp [withDensity_absolutelyContinuous _ _ (measure_singleton x)]
   · simp [noncentralBetaMeasure_of_not h]
 
-/-- Every valid law other than the Dirac law at `a = l = 0` dominates a positive-weight Beta
+/-- Every valid law other than the Dirac law at $`a = l = 0` dominates a positive-weight Beta
 component with positive first shape. -/
 theorem exists_smul_betaMeasure_le_noncentralBetaMeasure (ha : 0 ≤ a) (hb : 0 < b)
     (hne : a ≠ 0 ∨ l ≠ 0) :
@@ -347,7 +354,7 @@ theorem exists_smul_betaMeasure_le_noncentralBetaMeasure (ha : 0 ≤ a) (hb : 0 
     have : 0 < (l : ℝ) := NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hl)
     positivity
 
-/-- Away from the Dirac law at `a = l = 0`, the topological support of a valid noncentral Beta
+/-- Away from the Dirac law at $`a = l = 0`, the topological support of a valid noncentral Beta
 law is the closed unit interval. -/
 @[simp]
 theorem support_noncentralBetaMeasure (ha : 0 ≤ a) (hb : 0 < b) (hne : a ≠ 0 ∨ l ≠ 0) :
@@ -393,9 +400,9 @@ theorem measurable_noncentralBetaMeasure :
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X Y : Ω → ℝ}
 
-/-- If `X` is noncentral chi-squared with degree `2 * a` and noncentrality `l`, and `Y` is an
-independent central chi-squared variable with degree `2 * b`, then `X / (X + Y)` has the
-noncentral Beta law. -/
+/-- If {lean}`X` is noncentral chi-squared with degree $`2 \cdot a` and noncentrality {lean}`l`, and
+{lean}`Y` is an independent central chi-squared variable with degree $`2 \cdot b`, then
+$`X / (X + Y)` has the noncentral Beta law. -/
 theorem hasLaw_noncentralBeta_of_noncentralChiSquared (hb : 0 < b)
     (hXY : IndepFun X Y P) (hX : HasLaw X (noncentralChiSquaredMeasure (2 * a) l) P)
     (hY : HasLaw Y (chiSquaredMeasure (2 * b)) P) :

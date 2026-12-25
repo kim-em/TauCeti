@@ -13,6 +13,9 @@ import TauCeti.Probability.Distributions.Stable.LaplaceIntegral
 import TauCeti.Probability.Distributions.Stable.Operations
 import TauCeti.Probability.Distributions.Stable.Transforms
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace transforms of totally skewed stable laws
@@ -27,17 +30,18 @@ The resulting moment-generating function is the exponential of the absolutely co
 compensated Lévy integral. Affine transport evaluates this integral at the scaled parameter and
 adds the location term to the cumulant-generating function.
 
-Evaluating the compensated integral gives closed forms in Nolan's `S₀` parameterization.
-Away from shape one, and also at the Gaussian shape two, the cumulant-generating function is
-`d * t - (s * |t|) ^ α / cos (π * α / 2)`; at shape one it is
-`d * t - 2 / π * β * s * t * log |t|`. Here `d` is the `S₁` location `stableS1Location α β s m`:
-the sine compensation of the Lévy integral contributes exactly the `S₀`-to-`S₁` location shift.
+Evaluating the compensated integral gives closed forms in Nolan's $`S_0` parameterization. Away from
+shape one, and also at the Gaussian shape two, the cumulant-generating function is
+$`d \cdot t - (s \cdot |t|)^{\alpha} / \cos (\pi \cdot \alpha / 2)`; at shape one it is
+$`d \cdot t - 2 / \pi \cdot \beta \cdot s \cdot t \cdot \log |t|`. Here $`d` is the $`S_1` location
+{forward_lean (ns := TauCeti.Probability)}`stableS1Location α β s m`: the sine compensation of the
+Lévy integral contributes exactly the $`S_0`-to-$`S_1` location shift.
 
 ## References
 
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge University Press,
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge University Press,
   1999, section 25.
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer, 2020,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer, 2020,
   chapter 1.
 -/
 
@@ -137,7 +141,7 @@ theorem cgf_id_stableMeasure_eq_integral
   rw [cgf, mgf_id_stableMeasure_eq_exp_integral hα hβ s m ht, log_exp]
 
 /-- Away from shape one, the moment-generating function of a totally skewed stable law on its
-allowed half-line, in terms of the `S₁` location. This includes zero scale, `t = 0`, and the
+allowed half-line, in terms of the $`S_1` location. This includes zero scale, $`t = 0`, and the
 Gaussian shape two. -/
 theorem mgf_id_stableMeasure_of_ne_one (hα : α ∈ Ioc 0 2) (hα1 : α ≠ 1) (hβ : |β| = 1)
     (s : ℝ≥0) (m : ℝ) (ht : β * t ≤ 0) :
@@ -158,7 +162,7 @@ theorem mgf_id_stableMeasure_of_ne_one (hα : α ∈ Ioc 0 2) (hα1 : α ≠ 1) 
   ring
 
 /-- Away from shape one, the cumulant-generating function of a totally skewed stable law on its
-allowed half-line, in terms of the `S₁` location. -/
+allowed half-line, in terms of the $`S_1` location. -/
 theorem cgf_id_stableMeasure_of_ne_one (hα : α ∈ Ioc 0 2) (hα1 : α ≠ 1) (hβ : |β| = 1)
     (s : ℝ≥0) (m : ℝ) (ht : β * t ≤ 0) :
     cgf id (stableMeasure α β s m) t =
@@ -166,7 +170,7 @@ theorem cgf_id_stableMeasure_of_ne_one (hα : α ∈ Ioc 0 2) (hα1 : α ≠ 1) 
   rw [cgf, mgf_id_stableMeasure_of_ne_one hα hα1 hβ s m ht, log_exp]
 
 /-- At shape one, the moment-generating function of a totally skewed stable law on its allowed
-half-line, in terms of the `S₁` location. This includes zero scale and `t = 0`. -/
+half-line, in terms of the $`S_1` location. This includes zero scale and $`t = 0`. -/
 theorem mgf_id_stableMeasure_one (hβ : |β| = 1) (s : ℝ≥0) (m : ℝ) (ht : β * t ≤ 0) :
     mgf id (stableMeasure 1 β s m) t =
       exp (stableS1Location 1 β s m * t - 2 / π * β * s * t * log |t|) := by
@@ -185,7 +189,7 @@ theorem mgf_id_stableMeasure_one (hβ : |β| = 1) (s : ℝ≥0) (m : ℝ) (ht : 
   ring
 
 /-- At shape one, the cumulant-generating function of a totally skewed stable law on its allowed
-half-line, in terms of the `S₁` location. -/
+half-line, in terms of the $`S_1` location. -/
 theorem cgf_id_stableMeasure_one (hβ : |β| = 1) (s : ℝ≥0) (m : ℝ) (ht : β * t ≤ 0) :
     cgf id (stableMeasure 1 β s m) t =
       stableS1Location 1 β s m * t - 2 / π * β * s * t * log |t| := by

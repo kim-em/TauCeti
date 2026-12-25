@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Gaussian.Mixture.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Continuity
 public import TauCeti.Probability.Distributions.Mixture.Continuity
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of Gaussian mixtures
 

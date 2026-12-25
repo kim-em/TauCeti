@@ -8,19 +8,21 @@ module
 public import TauCeti.Probability.Distributions.Semicircle.Basic
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 
+set_option doc.verso true
+
 /-!
 # Density of the semicircle law
 
-The unit-radius semicircle law has the continuous density `2 / π * √(1 - x²)`.
-The real square root makes this expression zero outside the open interval `(-1, 1)`,
-in particular at the endpoints `±1`.
+The unit-radius semicircle law has the continuous density $`2 / \pi \cdot \sqrt{1 - x^2}`.
+The real square root makes this expression zero outside the open interval $`(-1, 1)`,
+in particular at the endpoints $`\pm1`.
 The affine Beta realization gives the density-measure equality and the random-variable
 and Radon–Nikodym interfaces, and expresses integration against the law as an interval
 integral against the semicircle height.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, Chapter 25.
 -/
 
@@ -34,7 +36,7 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- The real density of the unit-radius semicircle law, zero outside `(-1, 1)`. -/
+/-- The real density of the unit-radius semicircle law, zero outside $`(-1, 1)`. -/
 def semicirclePDFReal (x : ℝ) : ℝ := 2 / π * √(1 - x ^ 2)
 
 /-- The extended nonnegative density of the unit-radius semicircle law. -/
@@ -44,7 +46,7 @@ def semicirclePDF (x : ℝ) : ℝ≥0∞ := ENNReal.ofReal (semicirclePDFReal x)
 theorem semicirclePDFReal_apply (x : ℝ) :
     semicirclePDFReal x = 2 / π * √(1 - x ^ 2) := (rfl)
 
-/-- The extended density is obtained from the real density by `ENNReal.ofReal`. -/
+/-- The extended density is obtained from the real density by {name}`ENNReal.ofReal`. -/
 @[simp]
 theorem semicirclePDF_apply (x : ℝ) :
     semicirclePDF x = ENNReal.ofReal (semicirclePDFReal x) := (rfl)

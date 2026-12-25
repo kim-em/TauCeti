@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.NegativeMultinomial.Basic
 public import TauCeti.Probability.Distributions.Gamma.Poisson
 public import TauCeti.Probability.Distributions.Poisson.Sum
 
+set_option doc.verso true
+
 /-!
 # Aggregation and marginals of negative-multinomial laws
 
@@ -23,7 +25,7 @@ vector to be coarsened and its scalar marginals to be analyzed with the negative
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley, 1997.
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley, 1997.
 -/
 
 public section

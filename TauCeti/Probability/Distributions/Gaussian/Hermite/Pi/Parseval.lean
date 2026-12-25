@@ -7,40 +7,46 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.Hermite.Parseval
 public import TauCeti.Probability.Distributions.Gaussian.Hermite.Pi.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parseval and expansions for the multivariate Gaussian Hermite basis
 
-`TauCeti.gaussianHermitePiBasis` exhibits the multi-index Hermite products
-`Ψ_a(x) = ∏ᵢ H_{aᵢ}(xᵢ)/√(aᵢ!)` as a Hilbert basis of `L²(γ^ι)`, `γ = N(0, 1)`. This file supplies
-the coefficient, Parseval, and reconstruction API for that basis: the expansion of an `L²` function
-of `ι` independent standard Gaussians into multivariate Hermite polynomials, the finite-dimensional
-form of a chaos expansion. It is the `Fintype`-indexed analogue of
-`TauCeti.hasSum_gaussianHermite_expansion` and its neighbours.
+{name}`TauCeti.gaussianHermitePiBasis` exhibits the multi-index Hermite products
+$`\Psi_a(x) = \prod_i H_{a_i}(x_i)/\sqrt{a_i!}` as a Hilbert basis of $`L^2(\gamma^{\iota})`,
+$`\gamma = N(0, 1)`. This file supplies the coefficient, Parseval, and reconstruction API for that
+basis: the expansion of an $`L^2` function of $`\iota` independent standard Gaussians into
+multivariate Hermite polynomials, the finite-dimensional form of a chaos expansion. It is the
+{name}`Fintype`-indexed analogue of {name}`TauCeti.hasSum_gaussianHermite_expansion` and its
+neighbours.
 
 As in one dimension the coefficient has no name of its own: it is spelled out as the integral
-against `∏ᵢ H_{aᵢ}/√(aᵢ!)`, and the Parseval-side lemmas are named after that integral.
+against $`\prod_i H_{a_i}/\sqrt{a_i!}`, and the Parseval-side lemmas are named after that integral.
 
 At this arity the file additionally gives the coordinate as an integral, proves that its integrand
-is integrable, and specializes `TauCeti.piHilbertBasis_repr_L2piMul` to factor the coordinates of a
-product function into the one-dimensional coordinates of its factors.
+is integrable, and specializes {name}`TauCeti.piHilbertBasis_repr_L2piMul` to factor the coordinates
+of a product function into the one-dimensional coordinates of its factors.
 
 ## Main statements
 
-* `TauCeti.gaussianHermitePiBasis_repr_apply` identifies each coordinate with its integral, whose
-  integrand is integrable by
-  `TauCeti.integrable_prod_hermite_div_sqrt_factorial_mul_pi_gaussianReal`.
-* `TauCeti.gaussianHermitePiBasis_repr_L2piMul` factors the coordinates of a product function.
-* `TauCeti.tsum_inner_mul_inner_L2piMul_gaussianHermiteHilbertBasis` is Parseval in polarized form.
-* `TauCeti.tsum_norm_sq_integral_prod_hermite_mul_pi_gaussianReal` is Parseval's identity for those
-  coefficients.
-* `TauCeti.summable_norm_sq_integral_prod_hermite_mul_pi_gaussianReal` gives square-summability of
-  the coefficients.
-* `TauCeti.hasSum_gaussianHermitePi_expansion` reconstructs every `L²(γ^ι)` vector from its
-  multivariate Hermite series.
+* {forward}`TauCeti.gaussianHermitePiBasis_repr_apply` identifies each coordinate with its integral,
+  whose integrand is integrable by
+  {forward}`TauCeti.integrable_prod_hermite_div_sqrt_factorial_mul_pi_gaussianReal`.
+* {forward}`TauCeti.gaussianHermitePiBasis_repr_L2piMul` factors the coordinates of a product
+  function.
+* {forward}`TauCeti.tsum_inner_mul_inner_L2piMul_gaussianHermiteHilbertBasis` is Parseval in
+  polarized form.
+* {forward}`TauCeti.tsum_norm_sq_integral_prod_hermite_mul_pi_gaussianReal` is Parseval's identity
+  for those coefficients.
+* {forward}`TauCeti.summable_norm_sq_integral_prod_hermite_mul_pi_gaussianReal` gives
+  square-summability of the coefficients.
+* {forward}`TauCeti.hasSum_gaussianHermitePi_expansion` reconstructs every $`L^2(\gamma^{\iota})`
+  vector from its multivariate Hermite series.
 
-All statements hold for an arbitrary `RCLike` scalar field, simultaneously covering real and
-complex-valued `L²` functions.
+All statements hold for an arbitrary {name}`RCLike` scalar field, simultaneously covering real and
+complex-valued $`L^2` functions.
 -/
 
 public section
@@ -52,7 +58,7 @@ open MeasureTheory Polynomial ProbabilityTheory
 variable {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι]
 
 /-- The integrand of the coordinate integral below is integrable: it is the pointwise inner product
-of two `L²` functions. -/
+of two $`L^2` functions. -/
 theorem integrable_prod_hermite_div_sqrt_factorial_mul_pi_gaussianReal
     (f : Lp 𝕜 2 (Measure.pi fun _ : ι => (gaussianReal 0 1 : Measure ℝ))) (a : ι → ℕ) :
     Integrable (fun x : ι → ℝ => (∏ i, (algebraMap ℝ 𝕜)
@@ -63,9 +69,9 @@ theorem integrable_prod_hermite_div_sqrt_factorial_mul_pi_gaussianReal
     coeFn_gaussianHermitePiBasis 𝕜 ι a] with x hprod hexplicit
   rw [← hprod, ← gaussianHermitePiBasis_apply, hexplicit]
 
-/-- The `a`-th multivariate Gaussian Hermite coordinate of `f` is the integral of `f` against the
-normalized multi-index Hermite product `∏ᵢ H_{aᵢ}(xᵢ)/√(aᵢ!)`. The polynomials are real, so no
-complex conjugate survives. -/
+/-- The {lean}`a`-th multivariate Gaussian Hermite coordinate of {lean}`f` is the integral of
+{lean}`f` against the normalized multi-index Hermite product $`\prod_i H_{a_i}(x_i)/\sqrt{a_i!}`.
+The polynomials are real, so no complex conjugate survives. -/
 theorem gaussianHermitePiBasis_repr_apply
     (f : Lp 𝕜 2 (Measure.pi fun _ : ι => (gaussianReal 0 1 : Measure ℝ))) (a : ι → ℕ) :
     (gaussianHermitePiBasis 𝕜 ι).repr f a
@@ -78,10 +84,10 @@ theorem gaussianHermitePiBasis_repr_apply
   rw [hx]
   simp [RCLike.algebraMap_eq_ofReal, map_prod, mul_comm]
 
-/-- **The multi-index coordinates of a product function factor.** If `f(x) = ∏ᵢ Fᵢ(xᵢ)` for
-one-dimensional `L²(N(0, 1))` factors `Fᵢ`, its `a`-th multivariate Hermite coordinate is the
-product of the `aᵢ`-th one-dimensional Hermite coordinates of the factors: a multivariate chaos
-expansion of a product of independent variables is computable from one-dimensional ones. -/
+/-- *The multi-index coordinates of a product function factor.* If $`f(x) = \prod_i F_i(x_i)` for
+one-dimensional $`L^2(N(0, 1))` factors $`F_i`, its {lean}`a`-th multivariate Hermite coordinate is
+the product of the $`a_i`-th one-dimensional Hermite coordinates of the factors: a multivariate
+chaos expansion of a product of independent variables is computable from one-dimensional ones. -/
 @[simp]
 theorem gaussianHermitePiBasis_repr_L2piMul
     (F : ι → Lp 𝕜 2 (gaussianReal 0 1)) (a : ι → ℕ) :
@@ -98,8 +104,8 @@ theorem gaussianHermitePiBasis_repr_L2piMul
     _ = _ := Finset.prod_congr rfl fun i _ => by
       rw [gaussianHermiteHilbertBasis_repr_apply]
 
-/-- **Parseval's identity for the multivariate Gaussian Hermite basis** (polarized form): the
-multi-index Gaussian Hermite coordinates of `f` and `g` pair to their inner product. -/
+/-- *Parseval's identity for the multivariate Gaussian Hermite basis* (polarized form): the
+multi-index Gaussian Hermite coordinates of {lean}`f` and {lean}`g` pair to their inner product. -/
 theorem tsum_inner_mul_inner_L2piMul_gaussianHermiteHilbertBasis
     (f g : Lp 𝕜 2 (Measure.pi fun _ : ι => (gaussianReal 0 1 : Measure ℝ))) :
     ∑' a : ι → ℕ, inner 𝕜 f (L2piMul fun i => gaussianHermiteHilbertBasis 𝕜 (a i))
@@ -107,8 +113,8 @@ theorem tsum_inner_mul_inner_L2piMul_gaussianHermiteHilbertBasis
   simpa only [gaussianHermitePiBasis_apply] using
     (gaussianHermitePiBasis 𝕜 ι).tsum_inner_mul_inner f g
 
-/-- **Parseval's identity for the multivariate Gaussian Hermite basis.** The squared coefficients
-of `f` against the multi-index Hermite products sum to `‖f‖²`. -/
+/-- *Parseval's identity for the multivariate Gaussian Hermite basis.* The squared coefficients
+of {lean}`f` against the multi-index Hermite products sum to $`\|f\|^2`. -/
 theorem tsum_norm_sq_integral_prod_hermite_mul_pi_gaussianReal
     (f : Lp 𝕜 2 (Measure.pi fun _ : ι => (gaussianReal 0 1 : Measure ℝ))) :
     ∑' a : ι → ℕ, ‖∫ x : ι → ℝ, (∏ i, (algebraMap ℝ 𝕜)
@@ -117,7 +123,7 @@ theorem tsum_norm_sq_integral_prod_hermite_mul_pi_gaussianReal
   simpa only [← HilbertBasis.repr_apply_apply, gaussianHermitePiBasis_repr_apply] using
     (gaussianHermitePiBasis 𝕜 ι).tsum_norm_inner_sq f
 
-/-- The squared multivariate Gaussian Hermite coefficients of an `L²(γ^ι)` function are
+/-- The squared multivariate Gaussian Hermite coefficients of an $`L^2(\gamma^{\iota})` function are
 summable. -/
 theorem summable_norm_sq_integral_prod_hermite_mul_pi_gaussianReal
     (f : Lp 𝕜 2 (Measure.pi fun _ : ι => (gaussianReal 0 1 : Measure ℝ))) :
@@ -127,8 +133,9 @@ theorem summable_norm_sq_integral_prod_hermite_mul_pi_gaussianReal
   simpa only [← HilbertBasis.repr_apply_apply, gaussianHermitePiBasis_repr_apply] using
     (gaussianHermitePiBasis 𝕜 ι).summable_norm_inner_sq f
 
-/-- **The multivariate Gaussian Hermite expansion.** Every `f ∈ L²(γ^ι; 𝕜)` is the sum of its
-multi-index Hermite series, summed over multi-indices `a : ι → ℕ` in the unordered sense. -/
+/-- *The multivariate Gaussian Hermite expansion.* Every $`f \in L^2(\gamma^{\iota}; 𝕜)` is the sum
+of its multi-index Hermite series, summed over multi-indices $`a : \iota \to \mathbb{N}` in the
+unordered sense. -/
 theorem hasSum_gaussianHermitePi_expansion
     (f : Lp 𝕜 2 (Measure.pi fun _ : ι => (gaussianReal 0 1 : Measure ℝ))) :
     HasSum (fun a : ι → ℕ =>

@@ -11,20 +11,23 @@ import TauCeti.MeasureTheory.Constructions.ProdProjective
 import TauCeti.Probability.Exchangeability.Arrays.Block.Independence
 import TauCeti.Probability.Independence.Conditional
 import TauCeti.Probability.Kernel.ConditionalRandomization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One cell kernel codes every visible cell of an exchangeable array
 
-Split the rows and the columns of a separately exchangeable array into the hidden indices
-enumerated by `e` and `f` and their visible complements. The *crossing strips* are all array
-positions lying in a hidden row or in a hidden column; a visible cell `(i, j)` meets them in its
-own `cellContext e f i j`, the hidden block together with the hidden part of row `i` and the
-hidden part of column `j`.
+Split the rows and the columns of a separately exchangeable array into the hidden indices enumerated
+by $`e` and $`f` and their visible complements. The _crossing strips_ are all array positions lying
+in a hidden row or in a hidden column; a visible cell $`(i, j)` meets them in its own
+{forward_lean (ns := TauCeti.Probability.SeparatelyExchangeable)}`cellContext e f i j`, the hidden
+block together with the hidden part of row $`i` and the hidden part of column $`j`.
 
 Given that context, the cell is conditionally independent of all the remaining crossing strips:
 the strips of the other visible rows and columns say nothing more about it. Together with the
 conditional independence of distinct visible cells and with the common conditional cell kernel,
-this turns the cell layer into a genuine coding: a **single** measurable function of a context
+this turns the cell layer into a genuine coding: a *single* measurable function of a context
 and a uniform variable generates every visible cell at once, each from its own context and its
 own fresh uniform variable, jointly with the crossing strips. That is the strengthening a
 representation needs over a family of codings chosen separately at each position, which is all
@@ -36,20 +39,20 @@ the row and column noises are supplied by the block and vertex strip codings.
 
 ## Main results
 
-* `TauCeti.Probability.SeparatelyExchangeable.condIndepFun_cell_crossingStrips` — a visible cell
-  is conditionally independent of the crossing strips given its own context.
-* `TauCeti.Probability.SeparatelyExchangeable.exists_common_visibleCells_coding` — one common
-  coding function generates every finite family of visible cells from their contexts and
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.condIndepFun_cell_crossingStrips` — a visible
+  cell is conditionally independent of the crossing strips given its own context.
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.exists_common_visibleCells_coding` — one
+  common coding function generates every finite family of visible cells from their contexts and
   independent uniform variables.
-* `TauCeti.Probability.SeparatelyExchangeable.exists_common_visibleArray_coding` — the same
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.exists_common_visibleArray_coding` — the same
   coding function generates all the visible cells at once, from i.i.d. uniform variables indexed
   by the visible positions.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581–598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+  _Journal of Multivariate Analysis_ 11 (1981), 581–598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -66,7 +69,7 @@ section Context
 
 variable (e f : ℕ → ℕ) (i j : ℕ)
 
-/-- The cell context of `(i, j)` read off the crossing strips: every position the context looks
+/-- The cell context of $`(i, j)` read off the crossing strips: every position the context looks
 at lies in a hidden row or in a hidden column. -/
 private def cellContextOfStrips
     (y : (((Set.univ ×ˢ Set.range f) ∪ (Set.range e ×ˢ Set.univ) : Set (ℕ × ℕ))) → α) :
@@ -91,7 +94,7 @@ private theorem cellContextOfStrips_comp :
   refine Prod.ext (Prod.ext (funext fun q => ?_) (funext fun b => ?_)) (funext fun a => ?_) <;>
     simp [cellContextOfStrips]
 
-/-- The entries on the strips adjacent to `(i, j)` read off the cell context, by inverting the
+/-- The entries on the strips adjacent to $`(i, j)` read off the cell context, by inverting the
 two hidden enumerations. -/
 private def cellStripsOfContext (z : ((ℕ × ℕ → α) × (ℕ → α)) × (ℕ → α)) :
     ((insert i (Set.range e) ×ˢ insert j (Set.range f) \ {(i, j)} : Set (ℕ × ℕ))) → α :=
@@ -132,12 +135,12 @@ variable [StandardBorelSpace α] [Nonempty α]
   {ρ : Measure (ℕ × ℕ → α)} [IsFiniteMeasure ρ]
 
 omit [Nonempty α] in
-/-- **A visible cell sees the crossing strips only through its own context.** Let `e` and `f`
-enumerate infinitely many hidden rows and hidden columns of a separately exchangeable array, and
-let `(i, j)` be a cell outside both hidden ranges. Given the hidden block together with the
-hidden part of row `i` and the hidden part of column `j`, the entry at `(i, j)` is conditionally
-independent of *all* entries in hidden rows or hidden columns: the strips of the other visible
-rows and columns carry no further information about it. -/
+/-- *A visible cell sees the crossing strips only through its own context.* Let {lean}`e` and
+{lean}`f` enumerate infinitely many hidden rows and hidden columns of a separately exchangeable
+array, and let $`(i, j)` be a cell outside both hidden ranges. Given the hidden block together with
+the hidden part of row {lean}`i` and the hidden part of column {lean}`j`, the entry at $`(i, j)` is
+conditionally independent of _all_ entries in hidden rows or hidden columns: the strips of the other
+visible rows and columns carry no further information about it. -/
 theorem SeparatelyExchangeable.condIndepFun_cell_crossingStrips
     (hρ : SeparatelyExchangeable ρ fun p x => x p) {e f : ℕ → ℕ}
     (he : (Set.range e).Infinite) (hf : (Set.range f).Infinite)
@@ -266,15 +269,15 @@ private theorem map_prod_cellCoding_eq
         rw [Measure.map_map hdrop hjointMeas]
         rfl
 
-/-- **Every visible cell of a separately exchangeable array is generated from its own hidden
-context by one common coding function and one fresh uniform variable.** Let `e` and `f` enumerate
-infinitely many hidden rows and hidden columns. There is a single measurable `g` such that, for
-every finite family of visible cells, feeding each cell's `cellContext` and its own independent
-uniform variable to `g` reproduces the joint law of the crossing strips and that whole family of
-cells.
+/-- *Every visible cell of a separately exchangeable array is generated from its own hidden context
+by one common coding function and one fresh uniform variable.* Let {lean}`e` and {lean}`f` enumerate
+infinitely many hidden rows and hidden columns. There is a single measurable $`g` such that, for
+every finite family of visible cells, feeding each cell's {name}`cellContext` and its own
+independent uniform variable to $`g` reproduces the joint law of the crossing strips and that whole
+family of cells.
 
 The coding function does not depend on the position of the cell, which is what lets it serve as
-the cell noise `U i j` of an Aldous–Hoover representation. -/
+the cell noise $`U(i, j)` of an Aldous–Hoover representation. -/
 theorem SeparatelyExchangeable.exists_common_visibleCells_coding
     (hρ : SeparatelyExchangeable ρ fun p x => x p) {e f : ℕ → ℕ}
     (he : (Set.range e).Infinite) (hf : (Set.range f).Infinite) :
@@ -323,15 +326,15 @@ theorem SeparatelyExchangeable.exists_common_visibleCells_coding
   exact congrArg (g · (q.2 p))
     (congrFun (cellContextOfStrips_comp (α := α) e f p.val.val.1 p.val.val.2) q.1).symm
 
-/-- **One common cell coding generates the whole visible array.** Let `e` and `f` enumerate
-infinitely many hidden rows and hidden columns. There is a single measurable `g` such that feeding
-every visible cell's `cellContext` and its own fresh uniform variable to `g`, the uniform variables
-being i.i.d. over *all* visible cells, reproduces the joint law of the crossing strips and of the
-entire visible part of the array.
+/-- *One common cell coding generates the whole visible array.* Let {lean}`e` and {lean}`f`
+enumerate infinitely many hidden rows and hidden columns. There is a single measurable $`g` such
+that feeding every visible cell's {name}`cellContext` and its own fresh uniform variable to $`g`,
+the uniform variables being i.i.d. over _all_ visible cells, reproduces the joint law of the
+crossing strips and of the entire visible part of the array.
 
-This is `SeparatelyExchangeable.exists_common_visibleCells_coding` for the infinite family of all
-visible cells at once: the crossing strips and the coded visible cells together recover the whole
-array law. -/
+This is {name}`SeparatelyExchangeable.exists_common_visibleCells_coding` for the infinite family of
+all visible cells at once: the crossing strips and the coded visible cells together recover the
+whole array law. -/
 theorem SeparatelyExchangeable.exists_common_visibleArray_coding
     (hρ : SeparatelyExchangeable ρ fun p x => x p) {e f : ℕ → ℕ}
     (he : (Set.range e).Infinite) (hf : (Set.range f).Infinite) :

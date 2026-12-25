@@ -7,21 +7,23 @@ module
 
 public import TauCeti.Probability.Distributions.Hypergeometric.Basic
 
+set_option doc.verso true
+
 /-!
 # Complementing hypergeometric counts
 
-If a sample of size `n` contains `X` marked objects, it contains `n - X` unmarked objects.
-Thus complementing a hypergeometric count replaces the marked population size `K` by `N - K`.
+If a sample of size $`n` contains $`X` marked objects, it contains $`n - X` unmarked objects.
+Thus complementing a hypergeometric count replaces the marked population size $`K` by $`N - K`.
 This file proves the native natural-valued pushforward identity, its real-cast reflection,
 and the corresponding random-variable laws. Natural subtraction agrees with real subtraction
 because the count is at most the sample size almost surely.
 
 The identities include empty and full samples and deterministic marked populations. They also
-hold when `n > N`, when both totalized laws are zero; the marked count must satisfy `K ≤ N`.
+hold when $`n > N`, when both totalized laws are zero; the marked count must satisfy $`K \le N`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -73,7 +75,7 @@ namespace ProbabilityTheory.HasLaw
 
 open TauCeti.Probability
 
-/-- Counting the unmarked objects in a hypergeometric sample replaces `K` by `N - K`.
+/-- Counting the unmarked objects in a hypergeometric sample replaces {lean}`K` by $`N - K`.
 Subtraction here is on the native natural-number carrier. -/
 theorem sub_hypergeometricMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℕ} {N K n : ℕ} (hX : HasLaw X (hypergeometricMeasure N K n) P)
@@ -83,7 +85,7 @@ theorem sub_hypergeometricMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure
     HasLaw (fun k ↦ n - k) (hypergeometricMeasure N (N - K) n)
       (hypergeometricMeasure N K n)).comp hX
 
-/-- A real-valued variable with the cast hypergeometric law is reflected by `x ↦ n - x`
+/-- A real-valued variable with the cast hypergeometric law is reflected by $`x \mapsto n - x`
 to the cast law with complementary marked population. -/
 theorem sub_map_cast_hypergeometricMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} {N K n : ℕ}

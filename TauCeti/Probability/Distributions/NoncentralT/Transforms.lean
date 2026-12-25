@@ -9,22 +9,24 @@ public import TauCeti.Probability.Distributions.NoncentralT.Moments
 public import Mathlib.Probability.Moments.IntegrableExpMul
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 
+set_option doc.verso true
+
 /-!
 # Exponential integrability of noncentral t laws
 
-A noncentral t law with positive degrees of freedom has no finite exponential moment at any
-nonzero real parameter, regardless of its noncentrality. Its exponential-integrability domain
-is therefore the singleton `{0}`. Nonpositive degrees give the zero measure, whose domain is
-all of `ℝ`.
+A noncentral t law with positive degrees of freedom has no finite exponential moment at any nonzero
+real parameter, regardless of its noncentrality. Its exponential-integrability domain is therefore
+the singleton {lean}`({0} : Set ℝ)`. Nonpositive degrees give the zero measure, whose domain is all
+of $`\mathbb{R}`.
 
 The Gaussian numerator in the independent-ratio construction takes both signs with positive
-probability. Exponential integrability would force every natural moment of the inverse
-chi-squared denominator to be finite, contradicting the sharp moment threshold from
-`integrable_pow_noncentralTMeasure_iff`.
+probability. Exponential integrability would force every natural moment of the inverse chi-squared
+denominator to be finite, contradicting the sharp moment threshold from
+{name (full := TauCeti.Probability.integrable_pow_noncentralTMeasure_iff)}`integrable_pow_noncentralTMeasure_iff`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 31.
 -/
 

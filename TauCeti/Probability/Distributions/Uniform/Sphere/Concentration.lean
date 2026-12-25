@@ -15,44 +15,48 @@ import TauCeti.Probability.Concentration.SubgaussianTail
 import TauCeti.Probability.Distributions.Chi.Moments
 import TauCeti.Probability.Distributions.Gaussian.Concentration
 import TauCeti.Probability.Distributions.Uniform.Sphere.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentration of Lipschitz functions on the sphere
 
-Let `σ` be the uniform law on the unit sphere of a real inner product space `E` of dimension
-`d ≥ 1`, and let `f` be an `L`-Lipschitz real function on the sphere. Then `f` concentrates
-around its mean at scale `L / √d`: `f - 𝔼 f` is sub-Gaussian with variance proxy `8 π² L² / d`,
-so that for `t ≥ 0`
+Let $`\sigma` be the uniform law on the unit sphere of a real inner product space $`E` of dimension
+$`d \ge 1`, and let $`f` be an $`L`-Lipschitz real function on the sphere. Then $`f` concentrates
+around its mean at scale $`L / \sqrt{d}`: $`f - \mathbb{E} f` is sub-Gaussian with variance proxy
+$`8 \pi^2 L^2 / d`, so that for $`t \ge 0`
 
-`σ {u | t ≤ |f u - 𝔼 f|} ≤ 2 exp (-d t² / (16 π² L²))`.
+$`\sigma\{u \mid t \le |f(u) - \mathbb{E} f|\} \le 2 \exp(-d t^2 / (16 \pi^2 L^2))`.
 
 This is the concentration of measure on the sphere behind Dvoretzky's theorem on almost Euclidean
 sections of finite-dimensional normed spaces. In dimension zero the sphere is empty and both
 statements hold trivially.
 
-The proof transfers Gaussian concentration to the sphere. The centred function `g = f - 𝔼 f` has
-`|g| ≤ 2L`, since the sphere has diameter `2`, so its positively homogeneous extension, the cone
-`G x = ‖x‖ g (x / ‖x‖)` over `g`, is `4L`-Lipschitz on `E` (`LipschitzWith.sphereCone`).
-Gaussian concentration of Lipschitz functions
-(`LipschitzWith.hasSubgaussianMGF_stdGaussian_sub_integral`) makes `G` sub-Gaussian with variance
-proxy `4 π² L²` under the standard Gaussian law, and the polar factorization of that law makes
-`G` have mean zero. Since the direction `x / ‖x‖` and the radius `‖x‖` of a standard Gaussian
-vector are independent, uniform on the sphere and chi distributed, Jensen's inequality in the
-radius gives `𝔼_σ exp (t m g) ≤ 𝔼 exp (t G)`, where `m ≥ √(d / 2)` is the mean of the chi law.
-Rescaling `t` by `m` turns the variance proxy `4 π² L²` of `G` into `8 π² L² / d` for `g`.
+The proof transfers Gaussian concentration to the sphere. The centred function
+$`g = f - \mathbb{E} f` has $`|g| \le 2L`, since the sphere has diameter $`2`, so its positively
+homogeneous extension, the cone $`G x = \|x\| g (x / \|x\|)` over $`g`, is $`4L`-Lipschitz on $`E`
+({name}`LipschitzWith.sphereCone`). Gaussian concentration of Lipschitz functions
+({name}`LipschitzWith.hasSubgaussianMGF_stdGaussian_sub_integral`) makes $`G` sub-Gaussian with
+variance proxy $`4 \pi^2 L^2` under the standard Gaussian law, and the polar factorization of that
+law makes $`G` have mean zero. Since the direction $`x / \|x\|` and the radius $`\|x\|` of a
+standard Gaussian vector are independent, uniform on the sphere and chi distributed, Jensen's
+inequality in the radius gives $`\mathbb{E}_\sigma \exp(t m g) \le \mathbb{E} \exp(t G)`, where
+$`m \ge \sqrt{d / 2}` is the mean of the chi law. Rescaling $`t` by $`m` turns the variance proxy
+$`4 \pi^2 L^2` of $`G` into $`8 \pi^2 L^2 / d` for $`g`.
 
 ## Main results
 
-* `LipschitzWith.hasSubgaussianMGF_uniformSphereMeasure_sub_integral`: an `L`-Lipschitz function
-  on the sphere is sub-Gaussian about its mean with variance proxy `8 π² L² / d`.
-* `LipschitzWith.measureReal_uniformSphereMeasure_setOf_le_abs_sub_integral_le`: the tail bound
-  `2 exp (-d t² / (16 π² L²))`.
+* {forward}`LipschitzWith.hasSubgaussianMGF_uniformSphereMeasure_sub_integral`: an $`L`-Lipschitz
+  function on the sphere is sub-Gaussian about its mean with variance proxy $`8 \pi^2 L^2 / d`.
+* {forward}`LipschitzWith.measureReal_uniformSphereMeasure_setOf_le_abs_sub_integral_le`: the tail
+  bound $`2 \exp (-d t^2 / (16 \pi^2 L^2))`.
 
 ## References
 
-* G. Pisier, *Probabilistic methods in the geometry of Banach spaces*, in Probability and
-  Analysis (Varenna, 1985), Lecture Notes in Math. **1206**, Springer, 1986, §2.
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §13.2.
+* G. Pisier, _Probabilistic methods in the geometry of Banach spaces_, in Probability and
+  Analysis (Varenna, 1985), Lecture Notes in Math. *1206*, Springer, 1986, §2.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §13.2.
 -/
 
 public section
@@ -67,8 +71,8 @@ namespace TauCeti.Probability
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- An `L`-Lipschitz function on the unit sphere stays within `2L` of its uniform mean, since the
-sphere has diameter at most `2`. -/
+/-- An {lean}`L`-Lipschitz function on the unit sphere stays within $`2L` of its uniform mean, since
+the sphere has diameter at most $`2`. -/
 private lemma abs_sub_integral_uniformSphereMeasure_le {f : sphere (0 : E) 1 → ℝ} {L : ℝ≥0}
     (hf : LipschitzWith L f) (u : sphere (0 : E) 1) :
     |f u - ∫ v, f v ∂uniformSphereMeasure E| ≤ 2 * L := by
@@ -90,9 +94,10 @@ private lemma abs_sub_integral_uniformSphereMeasure_le {f : sphere (0 : E) 1 →
   rwa [probReal_univ, mul_one, integral_sub (integrable_const _) hfi, integral_const,
     probReal_univ, one_smul, Real.norm_eq_abs] at h
 
-/-- **Jensen's inequality in the radius.** For the chi mean `m` of the radius of a standard
-Gaussian vector, the exponential moment `𝔼_σ exp (t m g)` of a measurable function `g` on the
-sphere is at most the Gaussian exponential moment of its cone `x ↦ ‖x‖ g (x / ‖x‖)`. -/
+/-- *Jensen's inequality in the radius.* For the chi mean $`m` of the radius of a standard Gaussian
+vector, the exponential moment $`\mathbb{E}_\sigma \exp(t m g)` of a measurable function {lean}`g`
+on the sphere is at most the Gaussian exponential moment of its cone
+$`x \mapsto \|x\| g (x / \|x\|)`. -/
 private lemma lintegral_exp_mul_integral_chiMeasure_le {g : sphere (0 : E) 1 → ℝ}
     (hg : Measurable g) (e : sphere (0 : E) 1) (t : ℝ) :
     ∫⁻ u, .ofReal (exp (t * (∫ r, r ∂chiMeasure (Module.finrank ℝ E) 1) * g u))
@@ -125,8 +130,9 @@ private lemma lintegral_exp_mul_integral_chiMeasure_le {g : sphere (0 : E) 1 →
   rw [← hmean]
   exact convexOn_exp.map_integral_le continuous_exp.continuousOn isClosed_univ (by simp) hid hint
 
-/-- The standard Gaussian integral of the cone `x ↦ ‖x‖ g (x / ‖x‖)` over a measurable function
-`g` on the sphere is the chi mean times the uniform spherical integral of `g`. -/
+/-- The standard Gaussian integral of the cone $`x \mapsto \|x\| g (x / \|x\|)` over a measurable
+function {lean}`g` on the sphere is the chi mean times the uniform spherical integral of {lean}`g`.
+-/
 private lemma integral_stdGaussian_sphereCone {g : sphere (0 : E) 1 → ℝ} (hg : Measurable g) :
     ∫ x, sphereCone g x ∂stdGaussian E =
       (∫ r, r ∂chiMeasure (Module.finrank ℝ E) 1) * ∫ u, g u ∂uniformSphereMeasure E := by
@@ -136,10 +142,10 @@ private lemma integral_stdGaussian_sphereCone {g : sphere (0 : E) 1 → ℝ} (hg
   rw [integral_stdGaussian_of_posHomog hmeas fun hr x ↦ sphereCone_smul hr.le x, smul_eq_mul]
   simp only [sphereCone_coe]
 
-/-- **Transfer of Gaussian concentration to the sphere.** If the cone `x ↦ ‖x‖ g (x / ‖x‖)` over a
-bounded measurable function `g` on the sphere is sub-Gaussian with variance proxy `c` under the
-standard Gaussian law in dimension `d`, then `g` itself is sub-Gaussian with variance proxy
-`2 c / d` under the uniform law on the sphere. -/
+/-- *Transfer of Gaussian concentration to the sphere.* If the cone $`x \mapsto \|x\| g (x / \|x\|)`
+over a bounded measurable function {lean}`g` on the sphere is sub-Gaussian with variance proxy
+{lean}`c` under the standard Gaussian law in dimension $`d`, then {lean}`g` itself is sub-Gaussian
+with variance proxy $`2 c / d` under the uniform law on the sphere. -/
 private lemma hasSubgaussianMGF_uniformSphereMeasure_of_stdGaussian {g : sphere (0 : E) 1 → ℝ}
     {M c : ℝ≥0} (hg : Measurable g) (hM : ∀ u, |g u| ≤ M) (e : sphere (0 : E) 1)
     (hG : HasSubgaussianMGF (sphereCone g) c (stdGaussian E)) :
@@ -190,9 +196,10 @@ open TauCeti.Probability
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {f : sphere (0 : E) 1 → ℝ} {L : ℝ≥0}
 
-/-- **Concentration of measure on the sphere, exponential-moment form.** In dimension `d`, an
-`L`-Lipschitz function `f` on the unit sphere is sub-Gaussian about its uniform mean with variance
-proxy `8 π² L² / d`: `𝔼 exp (t (f - 𝔼 f)) ≤ exp (4 π² L² t² / d)`. -/
+/-- *Concentration of measure on the sphere, exponential-moment form.* In dimension $`d`, an
+{lean}`L`-Lipschitz function {lean}`f` on the unit sphere is sub-Gaussian about its uniform mean
+with variance proxy $`8 \pi^2 L^2 / d`:
+$`\mathbb{E} \exp(t (f - \mathbb{E} f)) \le \exp(4 \pi^2 L^2 t^2 / d)`. -/
 theorem hasSubgaussianMGF_uniformSphereMeasure_sub_integral (hf : LipschitzWith L f) :
     HasSubgaussianMGF (fun u ↦ f u - ∫ v, f v ∂uniformSphereMeasure E)
       (8 * NNReal.pi ^ 2 * L ^ 2 / Module.finrank ℝ E) (uniformSphereMeasure E) := by
@@ -227,9 +234,10 @@ theorem hasSubgaussianMGF_uniformSphereMeasure_sub_integral (hf : LipschitzWith 
     using 2
   ring
 
-/-- **Concentration of measure on the sphere.** In dimension `d`, an `L`-Lipschitz function `f` on
-the unit sphere satisfies `σ {u | t ≤ |f u - 𝔼 f|} ≤ 2 exp (-d t² / (16 π² L²))` for `t ≥ 0`, where
-`σ` is the uniform law on the sphere. -/
+/-- *Concentration of measure on the sphere.* In dimension $`d`, an {lean}`L`-Lipschitz function
+{lean}`f` on the unit sphere satisfies
+$`\sigma\{u \mid t \le |f(u) - \mathbb{E} f|\} \le 2 \exp(-d t^2 / (16 \pi^2 L^2))` for $`t \ge 0`,
+where $`\sigma` is the uniform law on the sphere. -/
 theorem measureReal_uniformSphereMeasure_setOf_le_abs_sub_integral_le (hf : LipschitzWith L f)
     {t : ℝ} (ht : 0 ≤ t) :
     (uniformSphereMeasure E).real {u | t ≤ |f u - ∫ v, f v ∂uniformSphereMeasure E|} ≤

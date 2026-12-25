@@ -11,6 +11,8 @@ import TauCeti.Probability.Ergodic.InvariantSigma
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Coding
 import TauCeti.Probability.Kernel.ConditionalExpectation
 
+set_option doc.verso true
+
 /-!
 # Ergodic decomposition of a measurable endomorphism
 
@@ -20,7 +22,7 @@ detected by Birkhoff averages on a countable generating set algebra.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory* (2023), Theorem 2.5, pp. 43–44.
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (2023), Theorem 2.5, pp. 43–44.
 -/
 
 public section

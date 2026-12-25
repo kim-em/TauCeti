@@ -11,22 +11,24 @@ public import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Densities and support of generalized gamma laws
 
 On the positive half-line the generalized gamma density is
-`|c| / (s * Gamma a) * (x / s) ^ (a * c - 1) * exp (-(x / s) ^ c)`.
+{forward_lean (ns := Real)}`|c| / (s * Gamma a) * (x / s) ^ (a * c - 1) * exp (-(x / s) ^ c)`.
 The absolute value of the power parameter is essential when that parameter is negative.
 The density is zero at invalid parameters and at nonpositive arguments. This file identifies
 the power pushforward with its Lebesgue density and supplies its probability-density and
 Radon–Nikodym interfaces and exact topological support.
 
-The change of variables uses `TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul` on the
+The change of variables uses {name}`TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul` on the
 positive half-line, following the density-transport pattern of the log-normal law.
 
 ## References
 
-* E. W. Stacy, *A Generalization of the Gamma Distribution*, Annals of Mathematical
+* E. W. Stacy, _A Generalization of the Gamma Distribution_, Annals of Mathematical
   Statistics 33 (1962), 1187–1192. We also allow negative power parameters.
 -/
 
@@ -220,7 +222,7 @@ instance (a c s : ℝ) : NullSingletonClass (generalizedGammaMeasure a c s) := b
   rw [generalizedGammaMeasure_eq_withDensity]
   infer_instance
 
-/-- Valid generalized gamma laws have exact topological support `[0, ∞)`. -/
+/-- Valid generalized gamma laws have exact topological support $`[0, \infty)`. -/
 @[simp]
 theorem support_generalizedGammaMeasure (ha : 0 < a) (hc : c ≠ 0) (hs : 0 < s) :
     (generalizedGammaMeasure a c s).support = Ici 0 := by

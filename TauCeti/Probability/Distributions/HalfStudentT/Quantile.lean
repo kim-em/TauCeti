@@ -8,12 +8,14 @@ module
 public import TauCeti.Probability.Distributions.HalfStudentT.Basic
 public import TauCeti.Probability.Distributions.StudentT.Quantile
 
+set_option doc.verso true
+
 /-!
 # Cdfs and quantiles of half-Student t laws
 
 The cdf of a half-Student t variable at a nonnegative point is twice the Student t cdf at the
 standardized point minus one. Its interior quantile is the Student t quantile at level
-`(1 + u) / 2`, multiplied by the scale. This applies to the half-Cauchy specialization too.
+$`(1 + u) / 2`, multiplied by the scale. This applies to the half-Cauchy specialization too.
 The quantile is continuous and strictly increasing, with endpoint limits zero and infinity.
 -/
 

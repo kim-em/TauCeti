@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.PartialSums
 public import TauCeti.Probability.Distributions.Dirichlet.Density
 public import TauCeti.Probability.Distributions.OrderStatistic.Joint
 
+set_option doc.verso true
+
 /-!
 # Uniform spacings have a Dirichlet law
 
@@ -19,12 +21,14 @@ law follows by transporting the ordered-cube density through successive differen
 the inverse coordinate map takes partial sums and has determinant one. The empty
 sample has the single gap one.
 
-The density inputs are `map_orderStatistics_pi_uniformMeasure` and
-`dirichletMeasure_eq_map_withDensity_dirichletChartPDF`.
+The density inputs are
+{name (full := TauCeti.Probability.map_orderStatistics_pi_uniformMeasure)}`map_orderStatistics_pi_uniformMeasure`
+and
+{name (full := TauCeti.Probability.dirichletMeasure_eq_map_withDensity_dirichletChartPDF)}`dirichletMeasure_eq_map_withDensity_dirichletChartPDF`.
 
 ## References
 
-* H. A. David and H. N. Nagaraja, *Order Statistics*, 3rd ed., Wiley, 2003.
+* H. A. David and H. N. Nagaraja, _Order Statistics_, 3rd ed., Wiley, 2003.
 -/
 
 public section

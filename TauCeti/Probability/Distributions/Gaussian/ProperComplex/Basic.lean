@@ -8,27 +8,33 @@ module
 public import TauCeti.Analysis.Complex.Euclidean.Space
 public import TauCeti.Analysis.Matrix.Realify
 public import TauCeti.Probability.Distributions.Gaussian.Multivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper complex Gaussian laws
 
-A proper complex Gaussian vector with mean `m` and Hermitian positive semidefinite
-covariance `C` is a real Gaussian in split coordinates with covariance
-`(1 / 2) • !![Re C, -Im C; Im C, Re C]`. The factor one half ensures that the complex
-covariance is `C`, while the complex pseudocovariance vanishes.
+A proper complex Gaussian vector with mean $`m` and Hermitian positive semidefinite covariance $`C`
+is a real Gaussian in split coordinates with covariance
+$`\frac{1}{2} \begin{pmatrix} \operatorname{Re} C & -\operatorname{Im} C \\ \operatorname{Im} C & \operatorname{Re} C \end{pmatrix}`.
+The factor one half ensures that the complex covariance is $`C`, while the complex pseudocovariance
+vanishes.
 
-This file constructs the law on the product Borel space `ι → ℂ`, identifies its real
-coordinate law, and proves probability, the mean, parameter measurability, and the
-zero-covariance and invalid-covariance Dirac cases. Singular covariance matrices and
-empty coordinate types are included. `properComplexGaussianScalar` is the coordinate law
-with zero mean and unit covariance.
+This file constructs the law on the product Borel space $`\iota \to \mathbb{C}`, identifies its real
+coordinate law, and proves probability, the mean, parameter measurability, and the zero-covariance
+and invalid-covariance Dirac cases. Singular covariance matrices and empty coordinate types are
+included.
+{forward (full := TauCeti.Probability.properComplexGaussianScalar)}`properComplexGaussianScalar` is
+the coordinate law with zero mean and unit covariance.
 
-The construction uses `Matrix.realify`, `complexToRealEuclidean`, and Mathlib's
-`multivariateGaussian`.
+The construction uses {name}`Matrix.realify`,
+{forward_lean (ns := TauCeti.Probability)}`complexToRealEuclidean`, and Mathlib's
+{name}`ProbabilityTheory.multivariateGaussian`.
 
 ## References
 
-* D. Tse and P. Viswanath, *Fundamentals of Wireless Communication*, Cambridge University
+* D. Tse and P. Viswanath, _Fundamentals of Wireless Communication_, Cambridge University
   Press, 2005, appendix A.
 -/
 
@@ -43,7 +49,7 @@ namespace TauCeti.Probability
 
 variable {ι : Type*}
 
-/-- The real covariance of a proper complex Gaussian with complex covariance `C`, in
+/-- The real covariance of a proper complex Gaussian with complex covariance {lean}`C`, in
 real-then-imaginary coordinate order. -/
 def complexGaussianRealCovariance (C : Matrix ι ι ℂ) : Matrix (ι ⊕ ι) (ι ⊕ ι) ℝ :=
   (2⁻¹ : ℝ) • C.realify
@@ -113,8 +119,8 @@ theorem continuous_complexGaussianRealCovariance :
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- The proper complex Gaussian law with mean `m` and covariance `C`. For a covariance
-that is not Hermitian positive semidefinite, it is the Dirac law at `m`. -/
+/-- The proper complex Gaussian law with mean {lean}`m` and covariance {lean}`C`. For a covariance
+that is not Hermitian positive semidefinite, it is the Dirac law at {lean}`m`. -/
 def properComplexGaussianMeasure (m : ι → ℂ) (C : Matrix ι ι ℂ) : Measure (ι → ℂ) :=
   (multivariateGaussian (complexToRealEuclidean ι m) (complexGaussianRealCovariance C)).map
     (complexToRealEuclidean ι).symm

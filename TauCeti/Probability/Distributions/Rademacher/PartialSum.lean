@@ -9,16 +9,18 @@ public import TauCeti.Probability.Distributions.Rademacher.Moment
 import Mathlib.MeasureTheory.Integral.Layercake
 import TauCeti.Analysis.Normed.Module.RademacherSum.Levy
 
+set_option doc.verso true
+
 /-!
 # Moments of maximal partial Rademacher sums
 
 Lévy's reflection inequality bounds the Lᵖ seminorm of the largest partial signed sum by
-`2^(1/p)` times the seminorm of the full signed sum. The partial sums are represented as a
+$`2^{1/p}` times the seminorm of the full signed sum. The partial sums are represented as a
 vector with its supremum norm, including the empty index case.
 
 ## References
 
-* M. Ledoux and M. Talagrand, *Probability in Banach Spaces*, §4.1.
+* M. Ledoux and M. Talagrand, _Probability in Banach Spaces_, §4.1.
 -/
 
 public noncomputable section

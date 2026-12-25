@@ -10,37 +10,47 @@ public import TauCeti.Probability.Distributions.Gamma.Basic
 public import TauCeti.Probability.Distributions.Gamma.Measurability
 
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse-gamma distribution: measure and density
 
-The inverse-gamma law with shape `a` and scale `r` is the law of `X⁻¹` for
-`X ∼ gammaMeasure a r`, where `r` is the Gamma rate. This file defines that pushforward
-for positive parameters and uses the zero measure otherwise.  It derives the density
+The inverse-gamma law with shape $`a` and scale $`r` is the law of $`X^{-1}` for
+$`X \sim \operatorname{gammaMeasure}(a, r)`, where $`r` is the Gamma rate. This file defines that
+pushforward for positive parameters and uses the zero measure otherwise. It derives the density
 
-`r ^ a / Gamma a * x ^ (-a - 1) * exp (-r / x)`
+{forward_lean (ns := Real)}`(r : ℝ) ^ (a : ℝ) / Gamma a * (x : ℝ) ^ (-a - 1) * exp (-r / x)`
 
 on the positive half-line, proves its support and boundary behavior, identifies its
 Radon--Nikodym derivative, and proves parameter measurability.
 
-The density is derived from the pushforward definition.  On `(0, ∞)`, inversion is an involution
-with absolute derivative `x⁻²`; the one-dimensional change of variables
-`TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul` transports the Gamma density through this
-map.
+The density is derived from the pushforward definition. On $`(0, \infty)`, inversion is an
+involution with absolute derivative $`x^{-2}`; the one-dimensional change of variables
+{name}`TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul` transports the Gamma density through
+this map.
 
 ## Main declarations
 
-* `TauCeti.Probability.inverseGammaMeasure`, `inverseGammaPDFReal`, and `inverseGammaPDF` define
-  the law and its density;
-* `inverseGammaMeasure_eq_withDensity`, `hasPDF_of_hasLaw_inverseGammaMeasure`, and
-  `rnDeriv_inverseGammaMeasure` identify the density;
-* `inverseGammaMeasure_map_const_mul` and `ProbabilityTheory.HasLaw.const_mul_inverseGammaMeasure`
-  multiply the scale under positive scaling at the measure and random-variable levels;
-* `measurable_inverseGammaMeasure` makes the parameterized family available to kernels.
+* {forward}`TauCeti.Probability.inverseGammaMeasure`,
+  {forward (full := TauCeti.Probability.inverseGammaPDFReal)}`inverseGammaPDFReal`, and
+  {forward (full := TauCeti.Probability.inverseGammaPDF)}`inverseGammaPDF` define the law and its
+  density;
+* {forward (full := TauCeti.Probability.inverseGammaMeasure_eq_withDensity)}`inverseGammaMeasure_eq_withDensity`,
+  {forward (full := TauCeti.Probability.hasPDF_of_hasLaw_inverseGammaMeasure)}`hasPDF_of_hasLaw_inverseGammaMeasure`,
+  and
+  {forward (full := TauCeti.Probability.rnDeriv_inverseGammaMeasure)}`rnDeriv_inverseGammaMeasure`
+  identify the density;
+* {forward (full := TauCeti.Probability.inverseGammaMeasure_map_const_mul)}`inverseGammaMeasure_map_const_mul`
+  and {forward}`ProbabilityTheory.HasLaw.const_mul_inverseGammaMeasure` multiply the scale under
+  positive scaling at the measure and random-variable levels;
+* {forward (full := TauCeti.Probability.measurable_inverseGammaMeasure)}`measurable_inverseGammaMeasure`
+  makes the parameterized family available to kernels.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), chapter on inverse-gamma distributions.
 -/
 
@@ -59,17 +69,18 @@ variable {a r x : ℝ}
 
 /-! ### Definition and boundary behavior -/
 
-/-- The inverse-gamma law with shape `a` and scale `r`.
+/-- The inverse-gamma law with shape {lean}`a` and scale {lean}`r`.
 
-For positive parameters it is the pushforward of `gammaMeasure a r` by inversion, where `r` is the
-rate of the Gamma law.  It is the zero measure if either parameter is nonpositive. -/
+For positive parameters it is the pushforward of {lean}`gammaMeasure a r` by inversion, where
+{lean}`r` is the rate of the Gamma law. It is the zero measure if either parameter is nonpositive.
+-/
 def inverseGammaMeasure (a r : ℝ) : Measure ℝ :=
   if 0 < a ∧ 0 < r then (gammaMeasure a r).map Inv.inv else 0
 
 /-- At positive parameters the inverse-gamma law is the inversion pushforward of the Gamma law.
 
-This is not a `simp` lemma: `inverseGammaMeasure a r` is the simp-normal form, and unfolding it
-would shadow every `simp` lemma stated about the law at positive parameters. -/
+This is not a {tactic}`simp` lemma: {lean}`inverseGammaMeasure a r` is the simp-normal form, and
+unfolding it would shadow every {tactic}`simp` lemma stated about the law at positive parameters. -/
 theorem inverseGammaMeasure_of_pos (ha : 0 < a) (hr : 0 < r) :
     inverseGammaMeasure a r = (gammaMeasure a r).map Inv.inv := by
   rw [inverseGammaMeasure, ite_eq_left ⟨ha, hr⟩]
@@ -119,11 +130,12 @@ def inverseGammaPDFReal (a r x : ℝ) : ℝ :=
     r ^ a / Real.Gamma a * x ^ (-a - 1) * Real.exp (-r / x)
   else 0
 
-/-- The inverse-gamma density, valued in `ℝ≥0∞`. -/
+/-- The inverse-gamma density, valued in $`\mathbb{R}\ge0\infty`. -/
 def inverseGammaPDF (a r x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (inverseGammaPDFReal a r x)
 
-/-- The `ℝ≥0∞`-valued inverse-gamma density is the coercion of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued inverse-gamma density is the coercion of the real-valued one.
+-/
 theorem inverseGammaPDF_eq_ofReal (a r x : ℝ) :
     inverseGammaPDF a r x = ENNReal.ofReal (inverseGammaPDFReal a r x) := by
   rw [inverseGammaPDF]
@@ -176,7 +188,7 @@ theorem inverseGammaPDFReal_nonneg (a r x : ℝ) : 0 ≤ inverseGammaPDFReal a r
       (Real.exp_pos _).le
   · exact le_rfl
 
-/-- Converting the inverse-gamma density back to `ℝ` recovers its real-valued version. -/
+/-- Converting the inverse-gamma density back to $`\mathbb{R}` recovers its real-valued version. -/
 @[simp]
 theorem toReal_inverseGammaPDF (a r x : ℝ) :
     (inverseGammaPDF a r x).toReal = inverseGammaPDFReal a r x := by
@@ -202,7 +214,7 @@ theorem measurable_inverseGammaPDFReal (a r : ℝ) : Measurable (inverseGammaPDF
     rw [heq]
     fun_prop
 
-/-- The `ℝ≥0∞`-valued inverse-gamma density is measurable in the sample point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued inverse-gamma density is measurable in the sample point. -/
 @[fun_prop]
 theorem measurable_inverseGammaPDF (a r : ℝ) : Measurable (inverseGammaPDF a r) :=
   (measurable_inverseGammaPDFReal a r).ennreal_ofReal
@@ -216,7 +228,7 @@ theorem indicator_Ioi_inverseGammaPDF (a r : ℝ) :
   · simp [hy]
 
 /-- The inverse-gamma density is the Gamma density at the inverse point multiplied by the
-absolute Jacobian `x⁻²`. -/
+absolute Jacobian $`x^{-2}`. -/
 theorem inverseGammaPDFReal_eq_inv_sq_mul_gammaPDFReal
     (ha : 0 < a) (hr : 0 < r) :
     inverseGammaPDFReal a r x = (x ^ 2)⁻¹ * gammaPDFReal a r x⁻¹ := by
@@ -259,7 +271,7 @@ private lemma ofReal_abs_inv_deriv_mul_inverseGammaPDF
         inv_mul_cancel₀ (pow_ne_zero 2 hx.ne'), one_mul]
     _ = gammaPDF a r x := by rw [gammaPDF]
 
-/-- **The density of an inverse-gamma law**, including the zero density at invalid parameters. -/
+/-- *The density of an inverse-gamma law*, including the zero density at invalid parameters. -/
 theorem inverseGammaMeasure_eq_withDensity (a r : ℝ) :
     inverseGammaMeasure a r = volume.withDensity (inverseGammaPDF a r) := by
   by_cases h : 0 < a ∧ 0 < r
@@ -280,7 +292,7 @@ theorem inverseGammaMeasure_eq_withDensity (a r : ℝ) :
     ext s hs
     simp [withDensity_apply, hs, inverseGammaPDF_of_not_pos h]
 
-/-- **Scaling an inverse-gamma variable** by `b > 0` multiplies its scale by `b`. The identity
+/-- *Scaling an inverse-gamma variable* by $`b > 0` multiplies its scale by {lean}`b`. The identity
 also holds in the zero-measure invalid-parameter cases. -/
 @[simp]
 theorem inverseGammaMeasure_map_const_mul {b : ℝ} (hb : 0 < b) (a r : ℝ) :
@@ -304,7 +316,7 @@ theorem hasPDF_of_hasLaw_inverseGammaMeasure
   HasLaw.hasPDF (by rwa [inverseGammaMeasure_eq_withDensity a r] at hX)
     (measurable_inverseGammaPDF a r).aemeasurable
 
-/-- The density of a random variable with an inverse-gamma law is `inverseGammaPDF`. -/
+/-- The density of a random variable with an inverse-gamma law is {name}`inverseGammaPDF`. -/
 theorem pdf_eq_inverseGammaPDF_of_hasLaw_inverseGammaMeasure
     (hX : HasLaw X (inverseGammaMeasure a r) P) :
     pdf X P volume =ᵐ[volume] inverseGammaPDF a r :=

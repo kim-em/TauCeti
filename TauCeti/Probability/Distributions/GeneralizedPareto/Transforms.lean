@@ -11,20 +11,22 @@ import TauCeti.Probability.Distributions.GeneralizedPareto.Relations
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Exponential integrability of generalized Pareto laws
 
-At positive scale `s`, the exact exponential-integrability domain is the nonpositive
-half-line for positive shape, `Iio s⁻¹` for zero shape, and all of `ℝ` for negative shape.
-Thus positive shape has no positive exponential moment, including when its mean exists;
-negative shape has every exponential moment because its support is bounded.
+At positive scale $`s`, the exact exponential-integrability domain is the nonpositive half-line for
+positive shape, $`(-\infty, s^{-1})` for zero shape, and all of $`\mathbb{R}` for negative shape.
+Thus positive shape has no positive exponential moment, including when its mean exists; negative
+shape has every exponential moment because its support is bounded.
 
-The corresponding `ProbabilityTheory.HasLaw` declarations give the pointwise integrability
+The corresponding {name}`ProbabilityTheory.HasLaw` declarations give the pointwise integrability
 criterion and exact domain for random variables with a positive-scale generalized Pareto law.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 4.
 -/
 
@@ -77,7 +79,7 @@ open MeasureTheory TauCeti.Probability
 variable {s ξ : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
 /-- The exact exponential-integrability domain of a positive-scale generalized Pareto random
-variable is the nonpositive half-line for positive shape, the interval below `s⁻¹` at zero
+variable is the nonpositive half-line for positive shape, the interval below $`s^{-1}` at zero
 shape, and the whole line for negative shape. -/
 theorem integrableExpSet_generalizedParetoMeasure
     (hX : HasLaw X (generalizedParetoMeasure s ξ) P) (hs : 0 < s) :
@@ -86,8 +88,8 @@ theorem integrableExpSet_generalizedParetoMeasure
   rw [hX.integrableExpSet_eq,
     TauCeti.Probability.integrableExpSet_id_generalizedParetoMeasure hs]
 
-/-- A positive-scale generalized Pareto random variable has an exponential moment at `t` exactly
-when `t` belongs to the shape-dependent domain. -/
+/-- A positive-scale generalized Pareto random variable has an exponential moment at {lean}`t`
+exactly when {lean}`t` belongs to the shape-dependent domain. -/
 theorem integrable_exp_mul_generalizedParetoMeasure_iff
     (hX : HasLaw X (generalizedParetoMeasure s ξ) P) (hs : 0 < s) (t : ℝ) :
     Integrable (fun ω ↦ Real.exp (t * X ω)) P ↔

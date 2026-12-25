@@ -12,64 +12,72 @@ import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 import TauCeti.Probability.Distributions.Gaussian.Transforms
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Squares of Gaussian variables
 
-This file identifies the square of a standard real Gaussian variable with the chi-squared law
-of one degree of freedom. It then combines this identification with independence to prove that
-the sum of the squares of a finite independent standard Gaussian family has the chi-squared law
-whose degrees of freedom are the cardinality of the family. The empty family is included: both
-the empty sum and `chiSquaredMeasure 0` are the point mass at zero.
+This file identifies the square of a standard real Gaussian variable with the chi-squared law of one
+degree of freedom. It then combines this identification with independence to prove that the sum of
+the squares of a finite independent standard Gaussian family has the chi-squared law whose degrees
+of freedom are the cardinality of the family. The empty family is included: both the empty sum and
+{forward_lean (ns := TauCeti.Probability.iIndepFun)}`chiSquaredMeasure 0` are the point mass at
+zero.
 
 It also computes the exponential-integrability domain and the moment-generating function of a
-weighted square `w * x ^ 2` of a standard Gaussian variable, and of a weighted sum of squares
-`∑ j, w j * c j ^ 2` of finitely many independent ones, which is the form a Gaussian quadratic
-statistic takes in eigen-coordinates.
+weighted square $`w \cdot x^2` of a standard Gaussian variable, and of a weighted sum of squares
+$`\sum_j w(j) \cdot c(j)^2` of finitely many independent ones, which is the form a Gaussian
+quadratic statistic takes in eigen-coordinates.
 
 These laws identify Gaussian quadratic statistics with chi-squared distributions. In particular,
 they provide the scalar foundation for distributional results about Gaussian norms and Gaussian
 Gram matrices.
 
-For a unit-variance Gaussian with arbitrary mean `m`, the squared variable has mgf
-`(1 - 2 * t) ^ (-1 / 2) * exp (m ^ 2 * t / (1 - 2 * t))` for `t < 1 / 2`.
+For a unit-variance Gaussian with arbitrary mean $`m`, the squared variable has mgf
+$`(1 - 2 \cdot t)^{-1 / 2} \cdot \exp (m^2 \cdot t / (1 - 2 \cdot t))` for $`t < 1 / 2`.
 This also supplies the exponential moments used to identify noncentral Gaussian-square laws.
 
 ## Main results
 
-* `TauCeti.Probability.gaussianReal_map_sq` — the square of the standard Gaussian measure is
-  `chiSquaredMeasure 1`;
-* `TauCeti.Probability.iIndepFun.hasLaw_sum_sq_gaussian` — a finite sum of independent squared
-  standard Gaussian variables has the corresponding chi-squared law;
-* `TauCeti.Probability.map_sum_sq_pi_gaussianReal` — the same statement at the level of measures
-  and for an arbitrary common variance `v`: the sum of squares of the coordinates of a product of
-  `gaussianReal 0 v` laws is the chi-squared law scaled by `v`;
-* `TauCeti.Probability.mem_integrableExpSet_mul_sq_gaussianReal_iff` and
-  `TauCeti.Probability.mgf_mul_sq_gaussianReal` — the exponential moments of `w * x ^ 2` are
-  finite exactly when `2 * t * w < 1`, where the moment-generating function is
-  `(1 - 2 * t * w) ^ (-1 / 2)`;
-* `TauCeti.Probability.mem_integrableExpSet_sum_mul_sq_pi_gaussianReal_iff` and
-  `TauCeti.Probability.mgf_sum_mul_sq_pi_gaussianReal` — the same for a weighted sum of squares of
-  independent standard Gaussian coordinates, with the product of the one-dimensional values.
-* `TauCeti.Probability.mem_integrableExpSet_sq_sum_mul_pi_gaussianReal_iff` — the exponential
-  moments of the square of a linear form `∑ j, b j * c j` are finite exactly when
-  `2 * t * ∑ j, b j ^ 2 < 1`.
-* `TauCeti.Probability.integrable_exp_mul_pi_gaussianReal_of_le` and
-  `TauCeti.Probability.two_mul_mul_sum_sq_lt_one_of_integrable` — the resulting comparison bounds:
-  `exp (δ * h)` is integrable when `h` is almost everywhere nonnegative and dominated by `c` times
-  the squared Euclidean norm with `2 * δ * c < 1`, and its integrability forces
-  `2 * δ * ∑ j, b j ^ 2 < 1` when `h` almost everywhere dominates the squared linear form.
-* `TauCeti.Probability.variance_sq_gaussianReal_zero_one` and
-  `TauCeti.Probability.variance_sum_mul_sq_pi_gaussianReal` — the square of a standard Gaussian
-  variable has variance `2`, and the weighted sum of squares has variance `2 * ∑ j, w j ^ 2`.
+* {forward}`TauCeti.Probability.gaussianReal_map_sq` — the square of the standard Gaussian measure
+  is {forward_lean (ns := TauCeti.Probability.iIndepFun)}`chiSquaredMeasure 1`;
+* {forward}`TauCeti.Probability.iIndepFun.hasLaw_sum_sq_gaussian` — a finite sum of independent
+  squared standard Gaussian variables has the corresponding chi-squared law;
+* {forward}`TauCeti.Probability.map_sum_sq_pi_gaussianReal` — the same statement at the level of
+  measures and for an arbitrary common variance $`v`: the sum of squares of the coordinates of a
+  product of $`\operatorname{gaussianReal}(0, v)` laws is the chi-squared law scaled by $`v`;
+* {forward}`TauCeti.Probability.mem_integrableExpSet_mul_sq_gaussianReal_iff` and
+  {forward}`TauCeti.Probability.mgf_mul_sq_gaussianReal` — the exponential moments of $`w \cdot x^2`
+  are finite exactly when $`2 \cdot t \cdot w < 1`, where the moment-generating function is
+  $`(1 - 2 \cdot t \cdot w)^{-1 / 2}`;
+* {forward}`TauCeti.Probability.mem_integrableExpSet_sum_mul_sq_pi_gaussianReal_iff` and
+  {forward}`TauCeti.Probability.mgf_sum_mul_sq_pi_gaussianReal` — the same for a weighted sum of
+  squares of independent standard Gaussian coordinates, with the product of the one-dimensional
+  values.
+* {forward}`TauCeti.Probability.mem_integrableExpSet_sq_sum_mul_pi_gaussianReal_iff` — the
+  exponential moments of the square of a linear form $`\sum_j b(j) \cdot c(j)` are finite exactly
+  when $`2 \cdot t \cdot \sum_j b(j)^2 < 1`.
+* {forward}`TauCeti.Probability.integrable_exp_mul_pi_gaussianReal_of_le` and
+  {forward}`TauCeti.Probability.two_mul_mul_sum_sq_lt_one_of_integrable` — the resulting comparison
+  bounds: $`\exp (\delta \cdot h)` is integrable when $`h` is almost everywhere nonnegative and
+  dominated by $`c` times the squared Euclidean norm with $`2 \cdot \delta \cdot c < 1`, and its
+  integrability forces $`2 \cdot \delta \cdot \sum_j b(j)^2 < 1` when $`h` almost everywhere
+  dominates the squared linear form.
+* {forward}`TauCeti.Probability.variance_sq_gaussianReal_zero_one` and
+  {forward}`TauCeti.Probability.variance_sum_mul_sq_pi_gaussianReal` — the square of a standard
+  Gaussian variable has variance $`2`, and the weighted sum of squares has variance
+  $`2 \cdot \sum_j w(j)^2`.
 
-The variance results are adapted from B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), file `MSSS/Geostatistics/VariogramEstimation.lean`
-(`integral_variance_sum_mul_sq_pi_gaussianReal`).
+The variance results are adapted from B. Braams,
+[bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`), file MSSS/Geostatistics/VariogramEstimation.lean
+(the source's lemma on the variance of a weighted sum of squares of Gaussian coordinates).
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), ch. 18; vol. 2, 2nd ed., Wiley (1995), ch. 29.
 -/
 
@@ -157,8 +165,8 @@ section scalar
 
 variable {w t : ℝ}
 
-/-- The exponential moment of order `t` of `w * x ^ 2` under the standard Gaussian is finite
-exactly when `2 * t * w < 1`. -/
+/-- The exponential moment of order {lean}`t` of $`w \cdot x^2` under the standard Gaussian is
+finite exactly when $`2 \cdot t \cdot w < 1`. -/
 @[simp]
 theorem mem_integrableExpSet_mul_sq_gaussianReal_iff (w t : ℝ) :
     t ∈ integrableExpSet (fun x ↦ w * x ^ 2) (gaussianReal 0 1) ↔ 2 * t * w < 1 := by
@@ -171,8 +179,8 @@ theorem mem_integrableExpSet_mul_sq_gaussianReal_iff (w t : ℝ) :
   rw [key, integrableExpSet_id_chiSquaredMeasure zero_lt_one, Set.mem_Iio]
   constructor <;> intro h <;> linarith
 
-/-- The moment-generating function of `w * x ^ 2` under the standard Gaussian is
-`(1 - 2 * t * w) ^ (-1 / 2)` on its domain `2 * t * w < 1`. -/
+/-- The moment-generating function of $`w \cdot x^2` under the standard Gaussian is
+$`(1 - 2 \cdot t \cdot w)^{-1 / 2}` on its domain $`2 \cdot t \cdot w < 1`. -/
 @[simp]
 theorem mgf_mul_sq_gaussianReal (ht : 2 * t * w < 1) :
     mgf (fun x ↦ w * x ^ 2) (gaussianReal 0 1) t = (1 - 2 * t * w) ^ (-1 / 2 : ℝ) := by
@@ -180,7 +188,7 @@ theorem mgf_mul_sq_gaussianReal (ht : 2 * t * w < 1) :
     mgf_id_chiSquaredMeasure zero_le_one (by linarith), mul_comm w t, ← mul_assoc]
   norm_num
 
-/-- The square of a standard Gaussian variable has variance `2`. -/
+/-- The square of a standard Gaussian variable has variance $`2`. -/
 @[simp]
 theorem variance_sq_gaussianReal_zero_one : Var[fun x : ℝ ↦ x ^ 2; gaussianReal 0 1] = 2 := by
   rw [← variance_id_map (by fun_prop), gaussianReal_map_sq,
@@ -192,9 +200,9 @@ section pi
 
 variable {ι : Type*} [Fintype ι] {w : ι → ℝ} {t : ℝ}
 
-/-- The exponential moment of order `t` of the weighted sum of squares `∑ j, w j * c j ^ 2` of
-independent standard Gaussian coordinates is finite exactly when `2 * t * w j < 1` for every
-`j`. -/
+/-- The exponential moment of order {lean}`t` of the weighted sum of squares
+$`\sum_j w(j) \cdot c(j)^2` of independent standard Gaussian coordinates is finite exactly when
+$`2 \cdot t \cdot w(j) < 1` for every $`j`. -/
 @[simp]
 theorem mem_integrableExpSet_sum_mul_sq_pi_gaussianReal_iff (w : ι → ℝ) (t : ℝ) :
     t ∈ integrableExpSet (fun c : ι → ℝ ↦ ∑ j, w j * c j ^ 2)
@@ -203,9 +211,10 @@ theorem mem_integrableExpSet_sum_mul_sq_pi_gaussianReal_iff (w : ι → ℝ) (t 
   rw [integrableExpSet_sum_pi fun j (u : ℝ) ↦ w j * u ^ 2, Set.mem_iInter]
   simp only [mem_integrableExpSet_mul_sq_gaussianReal_iff]
 
-/-- The exponential moment of order `t` of the squared linear form `(∑ j, b j * c j) ^ 2` of
-independent standard Gaussian coordinates is finite exactly when `2 * t * ∑ j, b j ^ 2 < 1`: the
-linear form is a centered Gaussian of variance `∑ j, b j ^ 2`. -/
+/-- The exponential moment of order {lean}`t` of the squared linear form
+$`\left(\sum_j b(j) \cdot c(j)\right)^2` of independent standard Gaussian coordinates is finite
+exactly when {lean}`2 * t * ∑ j, b j ^ 2 < 1`: the linear form is a centered Gaussian of variance
+{lean}`∑ j, b j ^ 2`. -/
 @[simp]
 theorem mem_integrableExpSet_sq_sum_mul_pi_gaussianReal_iff (b : ι → ℝ) (t : ℝ) :
     t ∈ integrableExpSet (fun c : ι → ℝ ↦ (∑ j, b j * c j) ^ 2)
@@ -225,9 +234,9 @@ theorem mem_integrableExpSet_sq_sum_mul_pi_gaussianReal_iff (b : ι → ℝ) (t 
     exact hi
   rw [key, mem_integrableExpSet_mul_sq_gaussianReal_iff]
 
-/-- A function `h` of independent standard Gaussian coordinates that is almost everywhere
-nonnegative and almost everywhere dominated by `c` times their squared Euclidean norm has
-`exp (δ * h)` integrable when `2 * δ * c < 1`. -/
+/-- A function {lean}`h` of independent standard Gaussian coordinates that is almost everywhere
+nonnegative and almost everywhere dominated by {lean}`c` times their squared Euclidean norm has
+$`\exp (\delta \cdot h)` integrable when $`2 \cdot \delta \cdot c < 1`. -/
 theorem integrable_exp_mul_pi_gaussianReal_of_le {h : (ι → ℝ) → ℝ}
     (hh : AEMeasurable h (Measure.pi fun _ : ι ↦ gaussianReal 0 1))
     (h0 : ∀ᵐ u ∂(Measure.pi fun _ : ι ↦ gaussianReal 0 1), 0 ≤ h u) {c δ : ℝ}
@@ -241,9 +250,9 @@ theorem integrable_exp_mul_pi_gaussianReal_of_le {h : (ι → ℝ) → ℝ}
       (hb.mono fun u hu ↦ ?_)
     simpa only [add_zero, ← Finset.mul_sum] using mul_le_mul_of_nonneg_left hu hδ.le
 
-/-- If `exp (δ * h)` is integrable for independent standard Gaussian coordinates and `h`
-almost everywhere dominates the square of the linear form with coefficients `b`, then
-`2 * δ * ∑ j, b j ^ 2 < 1`. -/
+/-- If $`\exp (\delta \cdot h)` is integrable for independent standard Gaussian coordinates and
+{lean}`h` almost everywhere dominates the square of the linear form with coefficients {lean}`b`,
+then {lean}`2 * δ * ∑ j, b j ^ 2 < 1`. -/
 theorem two_mul_mul_sum_sq_lt_one_of_integrable {h : (ι → ℝ) → ℝ} {δ : ℝ}
     (hint : Integrable (fun u ↦ exp (δ * h u)) (Measure.pi fun _ : ι ↦ gaussianReal 0 1))
     (b : ι → ℝ)
@@ -256,8 +265,8 @@ theorem two_mul_mul_sum_sq_lt_one_of_integrable {h : (ι → ℝ) → ℝ} {δ :
     (by fun_prop : Measurable fun u : ι → ℝ ↦ δ * (∑ j, b j * u j) ^ 2).aemeasurable hint 0
     (hb.mono fun u hu ↦ by simpa only [add_zero] using mul_le_mul_of_nonneg_left hu hδ.le)
 
-/-- The moment-generating function of the weighted sum of squares `∑ j, w j * c j ^ 2` of
-independent standard Gaussian coordinates is `∏ j, (1 - 2 * t * w j) ^ (-1 / 2)` on its
+/-- The moment-generating function of the weighted sum of squares $`\sum_j w(j) \cdot c(j)^2` of
+independent standard Gaussian coordinates is {lean}`∏ j, (1 - 2 * t * w j) ^ (-1 / 2 : ℝ)` on its
 domain. -/
 @[simp]
 theorem mgf_sum_mul_sq_pi_gaussianReal (ht : ∀ j, 2 * t * w j < 1) :
@@ -267,8 +276,8 @@ theorem mgf_sum_mul_sq_pi_gaussianReal (ht : ∀ j, 2 * t * w j < 1) :
   rw [mgf_sum_pi fun j (u : ℝ) ↦ w j * u ^ 2]
   exact Finset.prod_congr rfl fun j _ ↦ mgf_mul_sq_gaussianReal (ht j)
 
-/-- The variance of the weighted sum of squares `∑ j, w j * c j ^ 2` of independent standard
-Gaussian coordinates is `2 * ∑ j, w j ^ 2`. -/
+/-- The variance of the weighted sum of squares $`\sum_j w(j) \cdot c(j)^2` of independent standard
+Gaussian coordinates is {lean}`2 * ∑ j, w j ^ 2`. -/
 @[simp]
 theorem variance_sum_mul_sq_pi_gaussianReal (w : ι → ℝ) :
     Var[fun c : ι → ℝ ↦ ∑ j, w j * c j ^ 2; Measure.pi fun _ : ι ↦ gaussianReal 0 1] =
@@ -309,10 +318,10 @@ theorem iIndepFun.hasLaw_sum_sq_gaussian (hindep : iIndepFun X P)
       hindep.comp (fun (_ : iota) (x : ℝ) ↦ x ^ 2) (fun _ ↦ by fun_prop)
   simpa using iIndepFun.hasLaw_sum_chiSquared hindepSq hlawSq
 
-/-- **The law of a sum of squared centred Gaussian coordinates of common variance.** Pushing a
-finite product of `gaussianReal 0 v` laws forward by the sum of the squared coordinates gives the
-chi-squared law with one degree of freedom per coordinate, scaled by `v`. For an empty index type
-both sides are the point mass at zero. -/
+/-- *The law of a sum of squared centred Gaussian coordinates of common variance.* Pushing a finite
+product of {lean}`gaussianReal 0 v` laws forward by the sum of the squared coordinates gives the
+chi-squared law with one degree of freedom per coordinate, scaled by {lean}`v`. For an empty index
+type both sides are the point mass at zero. -/
 theorem map_sum_sq_pi_gaussianReal {ι : Type*} [Fintype ι] (v : ℝ≥0) :
     (Measure.pi fun _ : ι ↦ gaussianReal 0 v).map (fun y ↦ ∑ i, y i ^ 2) =
       (chiSquaredMeasure (Fintype.card ι)).map ((v : ℝ) * ·) := by

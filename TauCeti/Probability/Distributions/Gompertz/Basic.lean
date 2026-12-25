@@ -9,19 +9,22 @@ public import TauCeti.Probability.Distributions.Exponential.Basic
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import TauCeti.MeasureTheory.Measure.Measurability
 
+set_option doc.verso true
+
 /-!
 # The Gompertz distribution
 
-For positive parameters `η` and `b`, the Gompertz law is the law of
-`log (1 + E / η) / b`, where `E` is a rate-one exponential variable. Its survival function
-is `exp (-η * (exp (b * x) - 1))` for `x ≥ 0`. Nonpositive parameters give zero measure.
+For positive parameters $`\eta` and $`b`, the Gompertz law is the law of $`\log (1 + E / \eta) / b`,
+where $`E` is a rate-one exponential variable. Its survival function is
+$`\exp (-\eta \cdot (\exp (b \cdot x) - 1))` for $`x \ge 0`. Nonpositive parameters give zero
+measure.
 
 This file constructs the law, proves probability and joint parameter measurability, and gives
 the exponential-variable construction and positive-scaling identity.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995).
 -/
 
@@ -35,7 +38,7 @@ namespace TauCeti.Probability
 
 variable {η b c : ℝ}
 
-/-- The Gompertz law with positive shape `η` and rate `b`, constructed from a rate-one
+/-- The Gompertz law with positive shape {lean}`η` and rate {lean}`b`, constructed from a rate-one
 exponential variable. Invalid parameters give zero measure. -/
 def gompertzMeasure (η b : ℝ) : Measure ℝ :=
   if 0 < η ∧ 0 < b then (expMeasure 1).map (fun e => Real.log (1 + e / η) / b) else 0

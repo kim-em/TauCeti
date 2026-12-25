@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.NegativeBinomial.Quantile
 public import TauCeti.Probability.Distributions.NegativeMultinomial.Aggregation
 
+set_option doc.verso true
+
 /-!
 # Quantiles of negative-multinomial observables
 
@@ -23,7 +25,7 @@ success weight is below one.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley, 1997,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley, 1997,
   Chapter 36.
 -/
 

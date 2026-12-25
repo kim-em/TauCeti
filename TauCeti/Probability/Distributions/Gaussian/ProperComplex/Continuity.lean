@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Continuity
 public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of proper complex Gaussian laws
 
@@ -15,14 +17,15 @@ Proper complex Gaussian laws depend jointly weakly continuously on their mean an
 positive semidefinite covariance. Singular and zero covariances, and empty coordinate types,
 are included. In particular, collapsing covariances give the point mass at the mean.
 
-The statements use `ProbabilityMeasure` and the inherited topology on the positive semidefinite
-cone. Realification and its inverse are continuous, so weak continuity follows from
-`TauCeti.Probability.continuous_multivariateGaussian` and Mathlib's
-`ProbabilityMeasure.continuous_map`.
+The statements use {name (full := MeasureTheory.ProbabilityMeasure)}`ProbabilityMeasure` and the
+inherited topology on the positive semidefinite cone. Realification and its inverse are continuous,
+so weak continuity follows from {name}`TauCeti.Probability.continuous_multivariateGaussian` and
+Mathlib's
+{name (full := MeasureTheory.ProbabilityMeasure.continuous_map)}`ProbabilityMeasure.continuous_map`.
 
 ## References
 
-* D. Tse and P. Viswanath, *Fundamentals of Wireless Communication*, Cambridge University
+* D. Tse and P. Viswanath, _Fundamentals of Wireless Communication_, Cambridge University
   Press, 2005, appendix A, for the realification convention of the proper complex Gaussian.
 -/
 

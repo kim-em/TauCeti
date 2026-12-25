@@ -10,81 +10,98 @@ public import TauCeti.Probability.Exchangeability.PathSpace.ContractableLaw
 public import TauCeti.Probability.Process.Cylinder
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
 import TauCeti.Data.Fin.StrictMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving a block through a reindexing, over an invariant event
 
-Over a shift-invariant event, a **law-preserving** reindexing that is eventually a translation
-changes no set-integral; so for a **contractable** law, where strict monotonicity supplies that
+Over a shift-invariant event, a *law-preserving* reindexing that is eventually a translation
+changes no set-integral; so for a *contractable* law, where strict monotonicity supplies that
 preservation, a strictly increasing finite selection may be displaced onto the prefix
-`0, 1, …, m - 1`.
+$`0, 1, \ldots, m - 1`.
 
-Measure preservation cannot be dropped: without it the first claim fails outright — take `ρ` a
-point mass at an alternating path, `A = univ` and `φ = (· + 1)`. Eventual translation is a
-*sufficient* condition for the reindexing to fix every invariant event, not a necessary one for the
-integral identity, which needs only `T ⁻¹' A = A`.
+Measure preservation cannot be dropped: without it the first claim fails outright — take $`\rho` a
+point mass at an alternating path, $`A = \operatorname{univ}` and $`\varphi = (\cdot + 1)`. Eventual
+translation is a _sufficient_ condition for the reindexing to fix every invariant event, not a
+necessary one for the integral identity, which needs only {forward_lean}`T ⁻¹' A = A`.
 
-The primitive, that such a reindexing preserves the restricted law, is the general path-space
-fact `MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add` in
-`TauCeti.Probability.Process.Tail.ShiftInvariant`; this file specializes it to contractable laws.
+The primitive, that such a reindexing preserves the restricted law, is the general path-space fact
+{name (full := MeasureTheory.MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add)}`MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add`
+in {module}`TauCeti.Probability.Process.Tail.ShiftInvariant`; this file specializes it to
+contractable laws.
 
 ## Main results
 
-* `ContractableLaw.map_restrict_prefixProj_of_strictMono_of_measurableSet_invariants` — the
-  finite-selection form as a measure equality on the **restricted** law: reading a strictly
-  increasing block and reading the prefix push `ρ.restrict A` to the same measure, so Bochner and
-  `Lᵖ` statements follow as well. The unrestricted counterpart is the existing
-  `ContractableLaw.map_prefixProj_of_strictMono`.
+* {forward (full := TauCeti.Probability.ContractableLaw.map_restrict_prefixProj_of_strictMono_of_measurableSet_invariants)}`ContractableLaw.map_restrict_prefixProj_of_strictMono_of_measurableSet_invariants`
+  — the finite-selection form as a measure equality on the *restricted* law: reading a strictly
+  increasing block and reading the prefix push the restriction
+  ({name}`MeasureTheory.Measure.restrict`) of $`\rho` to $`A` to the same measure, so Bochner
+  and $`L^p` statements follow as well. The unrestricted counterpart is the existing
+  {name (full := TauCeti.Probability.ContractableLaw.map_prefixProj_of_strictMono)}`ContractableLaw.map_prefixProj_of_strictMono`.
 
-* `integral_mul_block_eq_prefixProj_of_strictMono_of_measurable_invariants` and its set-integral
-  form `setIntegral_mul_block_eq_prefixProj_of_strictMono_of_measurable_invariants` (both in the
-  `ContractableLaw` namespace) — the same displacement against an **invariant weight**, which is
-  unchanged by the reindexing
-  (`comp_reindex_apply_eq_of_measurable_invariants_of_eventually_add`) and so rides through the
-  change of variables. An invariant event is a special invariant weight, so the second follows
-  from the first by applying it to `A.indicator w`. This is the form an induction peeling one
-  coordinate at a time needs, since the factors already peeled accumulate as such a weight.
+* {forward (full := TauCeti.Probability.ContractableLaw.integral_mul_block_eq_prefixProj_of_strictMono_of_measurable_invariants)}`integral_mul_block_eq_prefixProj_of_strictMono_of_measurable_invariants`
+  and its set-integral form
+  {forward (full := TauCeti.Probability.ContractableLaw.setIntegral_mul_block_eq_prefixProj_of_strictMono_of_measurable_invariants)}`setIntegral_mul_block_eq_prefixProj_of_strictMono_of_measurable_invariants`
+  (both in the {name (full := TauCeti.Probability.ContractableLaw)}`ContractableLaw` namespace) —
+  the same displacement against an *invariant weight*, which is unchanged by the reindexing
+  ({name (full := TauCeti.Probability.comp_reindex_apply_eq_of_measurable_invariants_of_eventually_add)}`comp_reindex_apply_eq_of_measurable_invariants_of_eventually_add`)
+  and so rides through the change of variables. An invariant event is a special invariant weight, so
+  the second follows from the first by applying it to $`\mathbf{1}_A \cdot w`
+  ({name}`Set.indicator`, the weight $`w` on $`A` and $`0` off it). This is the form an induction
+  peeling one coordinate at a time needs, since the factors already peeled accumulate as such a
+  weight.
 
-* `ContractableLaw.measure_inter_blockCylinder_eq_prefix_of_strictMono_of_measurableSet_invariants`
-  — the block-cylinder
-  corollary: over an invariant event, the mass of a block cylinder does not depend on which
-  strictly increasing selection cuts it, and may be read at the prefix.
+* {forward (full := TauCeti.Probability.ContractableLaw.measure_inter_blockCylinder_eq_prefix_of_strictMono_of_measurableSet_invariants)}`ContractableLaw.measure_inter_blockCylinder_eq_prefix_of_strictMono_of_measurableSet_invariants`
+  — the block-cylinder corollary: over an invariant event, the mass of a block cylinder does not
+  depend on which strictly increasing selection cuts it, and may be read at the prefix.
 
-The one `ℝ≥0∞` statement here is the block-cylinder mass corollary above, an equality of measure
-values. The transport results themselves are not restated in `ℝ≥0∞`: a
-consumer wanting that applies `.lintegral_comp` to
-`MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add`, or rewrites with
-`lintegral_map` through the measure equality. A weighted `ℝ≥0∞` form is available both ways: via
-`.lintegral_comp` together with `comp_reindex_apply_eq_of_measurable_invariants_of_eventually_add`,
-or as a measure equality on `ρ.withDensity w`, which the reindexing preserves because it preserves
-`ρ` and fixes `w`. It is the *signed real* weight that cannot ride in an equality of positive
-measures, which is why the `ℝ`-valued statements above are integral identities.
+The one $`\mathbb{R}\ge0\infty` statement here is the block-cylinder mass corollary above, an
+equality of measure values. The transport results themselves are not restated in
+$`\mathbb{R}\ge0\infty`: a consumer wanting that applies
+{name (full := MeasureTheory.MeasurePreserving.lintegral_comp)}`MeasurePreserving.lintegral_comp` to
+{name (full := MeasureTheory.MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add)}`MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add`,
+or rewrites with {name}`MeasureTheory.lintegral_map` through the measure equality. A weighted
+$`\mathbb{R}\ge0\infty` form is available both ways: via
+{name (full := MeasureTheory.MeasurePreserving.lintegral_comp)}`MeasurePreserving.lintegral_comp`
+together with
+{name (full := TauCeti.Probability.comp_reindex_apply_eq_of_measurable_invariants_of_eventually_add)}`comp_reindex_apply_eq_of_measurable_invariants_of_eventually_add`,
+or as a measure equality on $`\rho` with density $`w`, which the reindexing preserves because it
+preserves $`\rho` and fixes $`w`. It is the _signed real_ weight that cannot ride in an equality of
+positive measures, which is why the $`\mathbb{R}`-valued statements above are integral identities.
 
 The restricted measure preservation is taken from
-`MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add`, and Mathlib's
-`MeasurePreserving.lintegral_comp` gives the integral identity. This module restates no Mathlib
-API.
+{name (full := MeasureTheory.MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add)}`MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add`,
+and Mathlib's
+{name (full := MeasureTheory.MeasurePreserving.lintegral_comp)}`MeasurePreserving.lintegral_comp`
+gives the integral identity. This module restates no Mathlib API.
 
 Nothing here is specific to a de Finetti route. The statements mention a contractable path law, a
 shift-invariant event and a finite selection, and no Koopman operator; the Koopman route is the
-motivating consumer: `ViaKoopman/CylinderMass.lean` imports this for the block-cylinder corollary.
+motivating consumer: the Koopman route's CylinderMass file imports this for the block-cylinder
+corollary.
 
 ## Invariance, not tail-measurability
 
-⚠ These results rest on *invariance*: `shift ⁻¹' A = A`, in the
-`MeasurableSpace.invariants`-measurable form. A tail event need not satisfy it, and
-`invariants_shift_lt_pathTail` shows the inclusion is strict already over `Bool`. This is the
-substantive difference from the `L²` route, whose block comparison is distributional — an equality
-of conditional laws given the tail — rather than an actual invariance of the test event.
+⚠ These results rest on _invariance_: $`\operatorname{shift}^{-1}(A) = A`, in the
+{name}`MeasurableSpace.invariants`-measurable form. A tail event need not satisfy it, and
+{name (full := TauCeti.Probability.invariants_shift_lt_pathTail)}`invariants_shift_lt_pathTail`
+shows the inclusion is strict already over {name}`Bool`. This is the substantive difference from the
+$`L^2` route, whose block comparison is distributional — an equality of conditional laws given the
+tail — rather than an actual invariance of the test event.
 
 ## Source
 
-No material is adapted from `cameronfreer/exchangeability`. That development carries its own
-block-reindexing and factorization material for the Koopman argument; the statements here were
-assembled from Tau Ceti's own pieces — the eventual-translation extension
-`StrictMono.exists_strictMono_nat_extending_fin_eventually_add`, the restricted measure
-preservation `MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add`,
-and contractable reindexing `ContractableLaw.measurePreserving_reindex`.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability). That development
+carries its own block-reindexing and factorization material for the Koopman argument; the statements
+here were assembled from Tau Ceti's own pieces — the eventual-translation extension
+{name}`StrictMono.exists_strictMono_nat_extending_fin_eventually_add`, the restricted measure
+preservation
+{name (full := MeasureTheory.MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add)}`MeasurePreserving.restrict_reindex_of_measurableSet_invariants_of_eventually_add`,
+and contractable reindexing
+{name (full := TauCeti.Probability.ContractableLaw.measurePreserving_reindex)}`ContractableLaw.measurePreserving_reindex`.
 
 -/
 
@@ -111,11 +128,12 @@ private theorem prefixProj_reindex_apply_eq {m : ℕ} {k : Fin m → ℕ} {φ : 
   funext i
   simp only [prefixProj_apply, hφ_eq]
 
-/-- **The primitive measure equality.** Over an invariant event, reading a strictly increasing
-block and reading the prefix push the restricted law to the same measure on `Fin m → α`.
+/-- *The primitive measure equality.* Over an invariant event, reading a strictly increasing
+block and reading the prefix push the restricted law to the same measure on {lean}`Fin m → α`.
 
-This is the form that gives Bochner integrals and `Lᵖ` statements as well; an `ℝ≥0∞` identity
-follows by rewriting with `lintegral_map`, and is not restated here. -/
+This is the form that gives Bochner integrals and $`L^p` statements as well; an
+$`\mathbb{R}\ge0\infty` identity follows by rewriting with {name}`lintegral_map`, and is not
+restated here. -/
 theorem ContractableLaw.map_restrict_prefixProj_of_strictMono_of_measurableSet_invariants
     {ρ : Measure (ℕ → α)} (hρ : ContractableLaw ρ) {m : ℕ} {k : Fin m → ℕ} (hk : StrictMono k)
     {A : Set (ℕ → α)} (hA : MeasurableSet[MeasurableSpace.invariants (shift α)] A) :
@@ -131,15 +149,15 @@ theorem ContractableLaw.map_restrict_prefixProj_of_strictMono_of_measurableSet_i
 
 namespace ContractableLaw
 
-/-- **An invariants-measurable weight rides through the block-to-prefix change of variables.**
+/-- *An invariants-measurable weight rides through the block-to-prefix change of variables.*
 
-The unweighted statement is an equality of *positive* measures, so a signed real weight cannot ride
-in it; that is why this is an integral identity. (A **nonnegative** weight can: the reindexing
-preserves `ρ.withDensity w`, since it preserves `ρ` and fixes `w`. That is the route to an `ℝ≥0∞`
-weighted statement, and is not restated here.)
+The unweighted statement is an equality of _positive_ measures, so a signed real weight cannot ride
+in it; that is why this is an integral identity. (A *nonnegative* weight can: the reindexing
+preserves $`\rho` with density $`w`, since it preserves {lean}`ρ` and fixes {lean}`w`. That is the
+route to an $`\mathbb{R}\ge0\infty` weighted statement, and is not restated here.)
 
 The weight is unchanged by the reindexing, by
-`comp_reindex_apply_eq_of_measurable_invariants_of_eventually_add`, so it passes through the
+{name}`comp_reindex_apply_eq_of_measurable_invariants_of_eventually_add`, so it passes through the
 measure-preserving change of variables alongside the block observable. -/
 theorem integral_mul_block_eq_prefixProj_of_strictMono_of_measurable_invariants
     {ρ : Measure (ℕ → α)} (hρ : ContractableLaw ρ) {m : ℕ} {k : Fin m → ℕ} (hk : StrictMono k)
@@ -163,8 +181,8 @@ theorem integral_mul_block_eq_prefixProj_of_strictMono_of_measurable_invariants
   rw [key]
   exact (integral_congr_ae (Filter.Eventually.of_forall hpt)).symm
 
-/-- **The set-integral form over an invariant event.** An invariant event is just a special
-invariant weight: apply the unrestricted statement to `A.indicator w`. -/
+/-- *The set-integral form over an invariant event.* An invariant event is just a special
+invariant weight: apply the unrestricted statement to {lean}`A.indicator w`. -/
 theorem setIntegral_mul_block_eq_prefixProj_of_strictMono_of_measurable_invariants
     {ρ : Measure (ℕ → α)} (hρ : ContractableLaw ρ) {m : ℕ} {k : Fin m → ℕ} (hk : StrictMono k)
     {A : Set (ℕ → α)} (hA : MeasurableSet[MeasurableSpace.invariants (shift α)] A)
@@ -179,7 +197,7 @@ theorem setIntegral_mul_block_eq_prefixProj_of_strictMono_of_measurable_invarian
 
 end ContractableLaw
 
-/-- **The mass of a block cylinder met with an invariant event may be read at the prefix.**
+/-- *The mass of a block cylinder met with an invariant event may be read at the prefix.*
 
 For a contractable law, a shift-invariant event, measurable coordinate sets and a strictly
 increasing selection, the mass of the intersection equals that of the intersection with the prefix
@@ -210,9 +228,9 @@ theorem
   exact congrArg (fun μ : Measure (Fin r → α) => μ (Set.univ.pi B))
     (hρ.map_restrict_prefixProj_of_strictMono_of_measurableSet_invariants hk hA)
 
-/-- **Every coordinate has the same set-integral over an invariant event.** The single-coordinate
-instance of the block transport: reading coordinate `r` and reading coordinate `0` give the same
-integral of any measurable real observable, over any invariant event. -/
+/-- *Every coordinate has the same set-integral over an invariant event.* The single-coordinate
+instance of the block transport: reading coordinate {lean}`r` and reading coordinate $`0` give the
+same integral of any measurable real observable, over any invariant event. -/
 theorem ContractableLaw.setIntegral_comp_coord_eq_comp_zero_of_measurableSet_invariants
     {ρ : Measure (ℕ → α)} (hρ : ContractableLaw ρ) (r : ℕ)
     {A : Set (ℕ → α)} (hA : MeasurableSet[MeasurableSpace.invariants (shift α)] A)

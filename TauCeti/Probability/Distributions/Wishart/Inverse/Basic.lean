@@ -8,61 +8,59 @@ module
 public import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Inv
 public import TauCeti.MeasureTheory.Measure.WithDensity
 public import TauCeti.Probability.Distributions.Wishart.Congruence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse-Wishart density and measure
 
-The inverse-Wishart law `TauCeti.Probability.inverseWishartMeasure n S` is the image of the Wishart
-law of the
-inverted scale, `TauCeti.Probability.nonsingularWishartMeasure n S⁻¹`, under matrix inversion.
-Inversion is
-totalized to zero on singular matrices, which is harmless: the source law lives on the
+The inverse-Wishart law {forward_lean}`TauCeti.Probability.inverseWishartMeasure n S` is the image
+of the Wishart law of the inverted scale,
+{forward_lean}`TauCeti.Probability.nonsingularWishartMeasure n S⁻¹`, under matrix inversion.
+Inversion is totalized to zero on singular matrices, which is harmless: the source law lives on the
 positive-definite cone, where inversion is a bijection.
 
 Reading the density off the source law is the change of variables
-`TauCeti.map_symmetricInv_symmetricLebesgue`, whose Jacobian weight `(det B) ^ (-(p + 1))` combines
-with the Wishart exponent `(n - p - 1) / 2` at the inverted determinant to give the exponent
-`-((n + p + 1) / 2)`, while the scale determinant moves from the denominator of the Wishart
-constant to the numerator.
+{name}`TauCeti.map_symmetricInv_symmetricLebesgue`, whose Jacobian weight $`(\det B)^{-(p + 1)}`
+combines with the Wishart exponent $`(n - p - 1) / 2` at the inverted determinant to give the
+exponent $`-((n + p + 1) / 2)`, while the scale determinant moves from the denominator of the
+Wishart constant to the numerator.
 
 Since the source law is zero outside the classical parameter range — a scale that is not positive
-definite, or a degree at most `p - 1` — so is the inverse-Wishart law, and positive definiteness of
-`S` and of `S⁻¹` are equivalent, so the two families are invalid on exactly the same parameters.
+definite, or a degree at most $`p - 1` — so is the inverse-Wishart law, and positive definiteness of
+$`S` and of $`S^{-1}` are equivalent, so the two families are invalid on exactly the same
+parameters.
 
 ## Main definitions
 
-* `TauCeti.Probability.inverseWishartPDFReal` and `TauCeti.Probability.inverseWishartPDF` — the
-  inverse-Wishart density,
-  real- and `ℝ≥0∞`-valued.
-* `TauCeti.Probability.inverseWishartMeasure` — the inverse-Wishart law.
+* {forward}`TauCeti.Probability.inverseWishartPDFReal` and
+  {forward}`TauCeti.Probability.inverseWishartPDF` — the inverse-Wishart density, real- and
+  $`\mathbb{R}\ge0\infty`-valued.
+* {forward}`TauCeti.Probability.inverseWishartMeasure` — the inverse-Wishart law.
 
 ## Main results
 
-* `TauCeti.Probability.inverseWishartMeasure_of_posDef` — at a valid degree and scale the law is the
-  density
-  against `TauCeti.symmetricLebesgue`, while
-  `TauCeti.Probability.inverseWishartMeasure_of_not_posDef` and
-  `TauCeti.Probability.inverseWishartMeasure_of_le` describe the two invalid branches.
-* `TauCeti.Probability.isProbabilityMeasure_inverseWishartMeasure` — at those parameters the law has
-  total
-  mass one.
-* `TauCeti.Probability.hasPDF_of_hasLaw_inverseWishartMeasure` and
-  `TauCeti.Probability.rnDeriv_inverseWishartMeasure` —
-  an inverse-Wishart random matrix has a density against `TauCeti.symmetricLebesgue`, and at
-  those parameters the law's Radon–Nikodym derivative is `TauCeti.Probability.inverseWishartPDF`.
-* `TauCeti.Probability.ae_posDef_inverseWishartMeasure` — the sampled matrix is positive definite
-  almost
-  everywhere.
-* `TauCeti.Probability.map_symmetricCongruence_inverseWishartMeasure` — congruence by an invertible
-  matrix
-  carries the law of scale `S` to the law of scale `C * S * Cᵀ`.
-* `TauCeti.Probability.inverseWishartMeasure_zero` — in dimension zero the law is the Dirac mass at
-  the unique
-  symmetric matrix, hence a probability measure.
+* {forward}`TauCeti.Probability.inverseWishartMeasure_of_posDef` — at a valid degree and scale the
+  law is the density against {name}`TauCeti.symmetricLebesgue`, while
+  {forward}`TauCeti.Probability.inverseWishartMeasure_of_not_posDef` and
+  {forward}`TauCeti.Probability.inverseWishartMeasure_of_le` describe the two invalid branches.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_inverseWishartMeasure` — at those parameters
+  the law has total mass one.
+* {forward}`TauCeti.Probability.hasPDF_of_hasLaw_inverseWishartMeasure` and
+  {forward}`TauCeti.Probability.rnDeriv_inverseWishartMeasure` — an inverse-Wishart random matrix
+  has a density against {name}`TauCeti.symmetricLebesgue`, and at those parameters the law's
+  Radon–Nikodym derivative is {forward}`TauCeti.Probability.inverseWishartPDF`.
+* {forward}`TauCeti.Probability.ae_posDef_inverseWishartMeasure` — the sampled matrix is positive
+  definite almost everywhere.
+* {forward}`TauCeti.Probability.map_symmetricCongruence_inverseWishartMeasure` — congruence by an
+  invertible matrix carries the law of scale $`S` to the law of scale $`C \cdot S \cdot C^T`.
+* {forward}`TauCeti.Probability.inverseWishartMeasure_zero` — in dimension zero the law is the Dirac
+  mass at the unique symmetric matrix, hence a probability measure.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapters 2 and 3.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapters 2 and 3.
 -/
 
 public section
@@ -80,10 +78,10 @@ variable {p : ℕ} {n : ℝ} {S : Matrix (Fin p) (Fin p) ℝ}
 /-! ### The density -/
 
 open Classical in
-/-- The **inverse-Wishart density** of degree `n` and scale `S`, as a real-valued function of a
-symmetric matrix: on the positive-definite cone it is
-`(det S) ^ (n / 2) * (det B) ^ (-((n + p + 1) / 2)) * exp (-trace (S * B⁻¹) / 2)` divided by the
-constant `2 ^ (n p / 2) * Γ_p(n / 2)`, and it vanishes off the cone. -/
+/-- The *inverse-Wishart density* of degree {lean}`n` and scale {lean}`S`, as a real-valued function
+of a symmetric matrix: on the positive-definite cone it is
+{lean}`Matrix.det S ^ (n / 2) * Matrix.det (B : Matrix (Fin p) (Fin p) ℝ) ^ (-((n + p + 1) / 2)) * Real.exp (-Matrix.trace (S * (B : Matrix (Fin p) (Fin p) ℝ)⁻¹) / 2)`
+divided by the constant $`2^{n p / 2} \cdot \Gamma_p(n / 2)`, and it vanishes off the cone. -/
 def inverseWishartPDFReal (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     (B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) : ℝ :=
   if (B : Matrix (Fin p) (Fin p) ℝ).PosDef then
@@ -150,19 +148,20 @@ theorem inverseWishartPDFReal_pos_iff (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
       (Real.rpow_pos_of_pos hB.det_pos _)) (Real.exp_pos _)) ?_
     exact mul_pos (Real.rpow_pos_of_pos two_pos _) (multivariateGamma_pos (by linarith))
 
-/-- The `ℝ≥0∞`-valued inverse-Wishart density, the one that defines the measure. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued inverse-Wishart density, the one that defines the measure. -/
 def inverseWishartPDF (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     (B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) : ℝ≥0∞ :=
   ENNReal.ofReal (inverseWishartPDFReal n S B)
 
-/-- The `ℝ≥0∞`-valued inverse-Wishart density is `ENNReal.ofReal` of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued inverse-Wishart density is {name}`ENNReal.ofReal` of the
+real-valued one. -/
 theorem inverseWishartPDF_def (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     (B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     inverseWishartPDF n S B = ENNReal.ofReal (inverseWishartPDFReal n S B) :=
   (rfl)
 
-/-- On the positive-definite cone the `ℝ≥0∞`-valued inverse-Wishart density is its defining
-formula. -/
+/-- On the positive-definite cone the $`\mathbb{R}\ge0\infty`-valued inverse-Wishart density is its
+defining formula. -/
 @[simp]
 theorem inverseWishartPDF_of_posDef (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     {B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
@@ -174,7 +173,8 @@ theorem inverseWishartPDF_of_posDef (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
           ((2 : ℝ) ^ (n * (p : ℝ) / 2) * multivariateGamma p (n / 2))) := by
   rw [inverseWishartPDF_def, inverseWishartPDFReal_of_posDef n S hB]
 
-/-- Off the positive-definite cone the `ℝ≥0∞`-valued inverse-Wishart density vanishes. -/
+/-- Off the positive-definite cone the $`\mathbb{R}\ge0\infty`-valued inverse-Wishart density
+vanishes. -/
 @[simp]
 theorem inverseWishartPDF_of_not_posDef (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     {B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
@@ -182,8 +182,8 @@ theorem inverseWishartPDF_of_not_posDef (n : ℝ) (S : Matrix (Fin p) (Fin p) �
     inverseWishartPDF n S B = 0 := by
   simp [inverseWishartPDF_def, hB]
 
-/-- At a valid degree and scale the `ℝ≥0∞`-valued inverse-Wishart density is positive exactly on
-the positive-definite cone. -/
+/-- At a valid degree and scale the $`\mathbb{R}\ge0\infty`-valued inverse-Wishart density is
+positive exactly on the positive-definite cone. -/
 theorem inverseWishartPDF_pos_iff (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
     {B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)} :
     0 < inverseWishartPDF n S B ↔ (B : Matrix (Fin p) (Fin p) ℝ).PosDef := by
@@ -197,7 +197,7 @@ theorem inverseWishartPDF_ne_top (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     inverseWishartPDF n S B ≠ ⊤ :=
   ENNReal.ofReal_ne_top
 
-/-- At a valid degree and scale the `ℝ≥0∞`-valued density carries the real one. -/
+/-- At a valid degree and scale the $`\mathbb{R}\ge0\infty`-valued density carries the real one. -/
 theorem toReal_inverseWishartPDF (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
     (B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     (inverseWishartPDF n S B).toReal = inverseWishartPDFReal n S B :=
@@ -260,14 +260,14 @@ theorem measurable_uncurry_inverseWishartPDFReal (p : ℕ) :
   measurable_inverseWishartPDFReal_comp (measurable_fst.comp measurable_fst)
     (measurable_snd.comp measurable_fst) measurable_snd
 
-/-- The `ℝ≥0∞`-valued inverse-Wishart density is measurable in the point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued inverse-Wishart density is measurable in the point. -/
 @[fun_prop]
 theorem measurable_inverseWishartPDF (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ) :
     Measurable (inverseWishartPDF n S) :=
   measurable_inverseWishartPDF_comp measurable_const measurable_const measurable_id
 
-/-- The `ℝ≥0∞`-valued inverse-Wishart density is measurable jointly in its degree, its scale
-matrix and the point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued inverse-Wishart density is measurable jointly in its degree,
+its scale matrix and the point. -/
 @[fun_prop]
 theorem measurable_uncurry_inverseWishartPDF (p : ℕ) :
     Measurable fun q : (ℝ × Matrix (Fin p) (Fin p) ℝ) ×
@@ -278,11 +278,11 @@ theorem measurable_uncurry_inverseWishartPDF (p : ℕ) :
 
 /-! ### The measure -/
 
-/-- The **inverse-Wishart law** of real degree `n` and positive-definite scale `S`: the image of
-the Wishart law of the inverted scale under matrix inversion. Mathlib's totalized inverse, which
-is zero on singular matrices, is kept; the source law is carried by the positive-definite cone, on
-which inversion is a bijection. Outside the classical parameter range the source law, and hence
-this one, is zero. -/
+/-- The *inverse-Wishart law* of real degree {lean}`n` and positive-definite scale {lean}`S`: the
+image of the Wishart law of the inverted scale under matrix inversion. Mathlib's totalized inverse,
+which is zero on singular matrices, is kept; the source law is carried by the positive-definite
+cone, on which inversion is a bijection. Outside the classical parameter range the source law, and
+hence this one, is zero. -/
 def inverseWishartMeasure (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ) :
     Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :=
   (nonsingularWishartMeasure n S⁻¹).map symmetricInv
@@ -300,7 +300,7 @@ theorem inverseWishartMeasure_of_not_posDef (n : ℝ) (hS : ¬ S.PosDef) :
   rw [inverseWishartMeasure_def,
     nonsingularWishartMeasure_of_not_posDef n (by rwa [Matrix.posDef_inv_iff]), Measure.map_zero]
 
-/-- At a degree at most `p - 1` the inverse-Wishart law is zero, as the source Wishart law is. -/
+/-- At a degree at most $`p - 1` the inverse-Wishart law is zero, as the source Wishart law is. -/
 @[simp]
 theorem inverseWishartMeasure_of_le (S : Matrix (Fin p) (Fin p) ℝ) (hn : n ≤ (p : ℝ) - 1) :
     inverseWishartMeasure n S = 0 := by
@@ -328,9 +328,9 @@ theorem ae_posDef_inverseWishartMeasure (n : ℝ) (S : Matrix (Fin p) (Fin p) �
 /-! ### The density theorem -/
 
 /-- The exponent bookkeeping behind the inverse-Wishart density. Multiplying by the Jacobian
-`d ^ (-(q + 1))` of inversion turns the exponent `-((n + q + 1) / 2)` at the inverted determinant
-`d⁻¹` into `(n - q - 1) / 2` at `d`, while the scale determinant `s` moves from the denominator of
-the Wishart constant to the numerator. -/
+$`d^{-(q + 1)}` of inversion turns the exponent $`-((n + q + 1) / 2)` at the inverted determinant
+$`d^{-1}` into $`(n - q - 1) / 2` at {lean}`d`, while the scale determinant {lean}`s` moves from the
+denominator of the Wishart constant to the numerator. -/
 private theorem rpow_neg_mul_rpow_inv_neg {d s E K G : ℝ} (hd : 0 < d) (hs : 0 < s) (hK : 0 < K)
     (hG : 0 < G) (n q : ℝ) :
     d ^ (-(q + 1)) * (s ^ (n / 2) * d⁻¹ ^ (-((n + q + 1) / 2)) * E / (K * G)) =
@@ -341,9 +341,9 @@ private theorem rpow_neg_mul_rpow_inv_neg {d s E K G : ℝ} (hd : 0 < d) (hs : 0
     ← Real.rpow_add hd, show -(q + 1) + (n + q + 1) / 2 = (n - q - 1) / 2 by ring]
   field_simp
 
-/-- **The pointwise density identity behind the inverse-Wishart law.** At a positive-definite `A`,
-the Jacobian weight of inversion times the inverse-Wishart density at `A⁻¹` is the Wishart density
-of the inverted scale at `A`. -/
+/-- *The pointwise density identity behind the inverse-Wishart law.* At a positive-definite
+{lean}`A`, the Jacobian weight of inversion times the inverse-Wishart density at $`A^{-1}` is the
+Wishart density of the inverted scale at {lean}`A`. -/
 private theorem det_rpow_mul_inverseWishartPDFReal_symmetricInv (hS : S.PosDef)
     (hn : (p : ℝ) - 1 < n) {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
     (hA : (A : Matrix (Fin p) (Fin p) ℝ).PosDef) :
@@ -361,8 +361,8 @@ private theorem det_rpow_mul_inverseWishartPDFReal_symmetricInv (hS : S.PosDef)
   exact rpow_neg_mul_rpow_inv_neg hA.det_pos hS.det_pos (Real.rpow_pos_of_pos two_pos _)
     (multivariateGamma_pos (p := p) (a := n / 2) (by linarith)) n p
 
-/-- **The inverse-Wishart density.** In the classical parameter range the inverse-Wishart law is
-its density against `TauCeti.symmetricLebesgue`. -/
+/-- *The inverse-Wishart density.* In the classical parameter range the inverse-Wishart law is
+its density against {name}`TauCeti.symmetricLebesgue`. -/
 theorem inverseWishartMeasure_of_posDef (hS : S.PosDef) (hn : (p : ℝ) - 1 < n) :
     inverseWishartMeasure n S =
       (symmetricLebesgue p).withDensity (inverseWishartPDF n S) := by
@@ -416,8 +416,8 @@ theorem inverseWishartMeasure_of_posDef (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
     _ = (symmetricLebesgue p).withDensity (inverseWishartPDF n S) :=
         (hrestrict _ fun A hA => inverseWishartPDF_of_not_posDef n S hA).symm
 
-/-- **The inverse-Wishart law is a probability measure** at exactly the parameters where a density
-defines it: a positive-definite scale and a degree above `p - 1`. -/
+/-- *The inverse-Wishart law is a probability measure* at exactly the parameters where a density
+defines it: a positive-definite scale and a degree above $`p - 1`. -/
 theorem isProbabilityMeasure_inverseWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) - 1 < n) :
     IsProbabilityMeasure (inverseWishartMeasure n S) := by
   have := isProbabilityMeasure_nonsingularWishartMeasure hS.inv hn
@@ -434,8 +434,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {X : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
 
 /-- A random symmetric matrix with an inverse-Wishart law has a density against
-`TauCeti.symmetricLebesgue`, at every degree and scale: outside the classical parameter range the
-law is zero, which trivially has one. -/
+{name}`TauCeti.symmetricLebesgue`, at every degree and scale: outside the classical parameter range
+the law is zero, which trivially has one. -/
 theorem hasPDF_of_hasLaw_inverseWishartMeasure (hX : HasLaw X (inverseWishartMeasure n S) P) :
     HasPDF X P (symmetricLebesgue p) := by
   by_cases hS : S.PosDef
@@ -448,16 +448,16 @@ theorem hasPDF_of_hasLaw_inverseWishartMeasure (hX : HasLaw X (inverseWishartMea
   · refine HasLaw.hasPDF (f := 0) ?_ aemeasurable_const
     rwa [withDensity_zero, ← inverseWishartMeasure_of_not_posDef n hS]
 
-/-- The density against `TauCeti.symmetricLebesgue` of a random symmetric matrix with an
-inverse-Wishart law is `TauCeti.Probability.inverseWishartPDF`. -/
+/-- The density against {name}`TauCeti.symmetricLebesgue` of a random symmetric matrix with an
+inverse-Wishart law is {name}`TauCeti.Probability.inverseWishartPDF`. -/
 theorem pdf_eq_inverseWishartPDF_of_hasLaw_inverseWishartMeasure (hS : S.PosDef)
     (hn : (p : ℝ) - 1 < n) (hX : HasLaw X (inverseWishartMeasure n S) P) :
     pdf X P (symmetricLebesgue p) =ᵐ[symmetricLebesgue p] inverseWishartPDF n S :=
   HasLaw.pdf_eq (by rwa [← inverseWishartMeasure_of_posDef hS hn])
     (measurable_inverseWishartPDF n S).aemeasurable
 
-/-- **The Radon–Nikodym derivative of the inverse-Wishart law** against
-`TauCeti.symmetricLebesgue` is the inverse-Wishart density. -/
+/-- *The Radon–Nikodym derivative of the inverse-Wishart law* against
+{name}`TauCeti.symmetricLebesgue` is the inverse-Wishart density. -/
 theorem rnDeriv_inverseWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) - 1 < n) :
     (inverseWishartMeasure n S).rnDeriv (symmetricLebesgue p) =ᵐ[symmetricLebesgue p]
       inverseWishartPDF n S := by
@@ -468,9 +468,9 @@ end Density
 
 /-! ### Congruence -/
 
-/-- **Congruence carries the inverse-Wishart law of scale `S` to the one of scale `C * S * Cᵀ`.**
-On the Wishart side the same change of scale is the congruence by the inverse transpose of `C`,
-and inverting exchanges the two congruences. -/
+/-- *Congruence carries the inverse-Wishart law of scale {lean}`S` to the one of scale
+$`C \cdot S \cdot C^T`.* On the Wishart side the same change of scale is the congruence by the
+inverse transpose of {lean}`C`, and inverting exchanges the two congruences. -/
 theorem map_symmetricCongruence_inverseWishartMeasure (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     (C : Matrix.GeneralLinearGroup (Fin p) ℝ) :
     (inverseWishartMeasure n S).map (Matrix.GeneralLinearGroup.symmetricCongruence C) =
@@ -518,7 +518,7 @@ theorem inverseWishartMeasure_zero {n : ℝ} (hn : -1 < n) (S : Matrix (Fin 0) (
       selfAdjoint.submodule ℝ (Matrix (Fin 0) (Fin 0) ℝ))) 0]
 
 /-- In dimension zero the symmetric space is a single point and the real-valued inverse-Wishart
-density is `1` there. -/
+density is $`1` there. -/
 @[simp]
 theorem inverseWishartPDFReal_zero (n : ℝ) (S : Matrix (Fin 0) (Fin 0) ℝ)
     (B : selfAdjoint.submodule ℝ (Matrix (Fin 0) (Fin 0) ℝ)) :
@@ -528,7 +528,7 @@ theorem inverseWishartPDFReal_zero (n : ℝ) (S : Matrix (Fin 0) (Fin 0) ℝ)
   rw [inverseWishartPDFReal_of_posDef n S hB]
   simp [Matrix.det_isEmpty, Matrix.trace]
 
-/-- In dimension zero the symmetric space is a single point and the inverse-Wishart density is `1`
+/-- In dimension zero the symmetric space is a single point and the inverse-Wishart density is $`1`
 there. -/
 @[simp]
 theorem inverseWishartPDF_zero (n : ℝ) (S : Matrix (Fin 0) (Fin 0) ℝ)

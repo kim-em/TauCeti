@@ -12,43 +12,49 @@ import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Gaussian.Integrable
 import TauCeti.Topology.MetricSpace.Lipschitz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second derivative of the Stein solution
 
-Let `γ = gaussianReal 0 1`, `Φ = cdf γ` and `φ = gaussianPDFReal 0 1`, and let `f_h` be the
-solution `TauCeti.Probability.steinSolution h` of the Stein equation
-`f′(w) - w f(w) = h(w) - ∫ h dγ`. This file shows that the derivative of `f_h` is `2K`-Lipschitz
-when `h` is `K`-Lipschitz, the regularity of the Stein solution that Taylor expansions in
-Stein's method use.
+Let $`\gamma = \operatorname{gaussianReal}(0, 1)`, $`\Phi = \operatorname{cdf}(\gamma)` and
+$`\varphi = \operatorname{gaussianPDFReal}(0, 1)`, and let $`f_h` be the solution
+{forward_lean}`TauCeti.Probability.steinSolution h` of the Stein equation
+$`f'(w) - w f(w) = h(w) - \int h \, d\gamma`. This file shows that the derivative of $`f_h` is
+$`2K`-Lipschitz when $`h` is $`K`-Lipschitz, the regularity of the Stein solution that Taylor
+expansions in Stein's method use.
 
-Where `h` is differentiable, differentiating the Stein equation gives
-`f_h''(w) - h′(w) = (1 + w²) f_h(w) + w (h(w) - ∫ h dγ)`. Writing `f_h(w)` and `h(w) - ∫ h dγ`
-through the increments `h(w) - h(t)` on either side of `w`, the coefficients have signs given by
-the lower Mills ratio bound `w φ(w) ≤ (1 + w²) (1 - Φ(w))` and its reflection, so the right side
-is nonpositive whenever `h` is monotone, with no differentiability needed. Integrated, this says
-that `w ↦ w f_h(w)` is antitone for monotone `h`. If the slopes of `h` lie in `[a, b]`, applying
-this to `h(x) - a x` and `b x - h(x)`, whose Stein solutions are `f_h + a` and `-(f_h + b)`,
-bounds the increments of `f_h′ = w f_h + h - ∫ h dγ` by `(b - a)` times those of `w`.
+Where $`h` is differentiable, differentiating the Stein equation gives
+$`f_h''(w) - h'(w) = (1 + w^2) f_h(w) + w \left(h(w) - \int h \, d\gamma\right)`. Writing $`f_h(w)`
+and $`h(w) - \int h \, d\gamma` through the increments $`h(w) - h(t)` on either side of $`w`, the
+coefficients have signs given by the lower Mills ratio bound
+$`w \varphi(w) \le (1 + w^2) (1 - \Phi(w))` and its reflection, so the right side is nonpositive
+whenever $`h` is monotone, with no differentiability needed. Integrated, this says that
+$`w \mapsto w f_h(w)` is antitone for monotone $`h`. If the slopes of $`h` lie in $`[a, b]`,
+applying this to $`h(x) - a x` and $`b x - h(x)`, whose Stein solutions are $`f_h + a` and
+$`-(f_h + b)`, bounds the increments of $`f_h' = w f_h + h - \int h \, d\gamma` by $`(b - a)` times
+those of $`w`.
 
 ## Main results
 
-* `TauCeti.Probability.one_add_sq_mul_steinSolution_add_mul_nonpos`: for monotone `h`,
-  `(1 + w²) f_h(w) + w (h(w) - ∫ h dγ) ≤ 0`.
-* `TauCeti.Probability.antitone_mul_steinSolution`: for monotone `h`, `w ↦ w f_h(w)` is
-  antitone.
-* `TauCeti.Probability.abs_deriv_steinSolution_sub_le`: if `h(x) - a x` and `b x - h(x)` are
-  monotone, then `|f_h′(y) - f_h′(x)| ≤ (b - a) |y - x|`.
-* `TauCeti.Probability.lipschitzWith_deriv_steinSolution`: for `K`-Lipschitz `h`, `f_h′` is
-  `2K`-Lipschitz.
+* {forward}`TauCeti.Probability.one_add_sq_mul_steinSolution_add_mul_nonpos`: for monotone $`h`,
+  $`(1 + w^2) f_h(w) + w \left(h(w) - \int h \, d\gamma\right) \le 0`.
+* {forward}`TauCeti.Probability.antitone_mul_steinSolution`: for monotone $`h`,
+  $`w \mapsto w f_h(w)` is antitone.
+* {forward}`TauCeti.Probability.abs_deriv_steinSolution_sub_le`: if $`h(x) - a x` and $`b x - h(x)`
+  are monotone, then $`|f_h'(y) - f_h'(x)| \le (b - a) |y - x|`.
+* {forward}`TauCeti.Probability.lipschitzWith_deriv_steinSolution`: for $`K`-Lipschitz $`h`, $`f_h'`
+  is $`2K`-Lipschitz.
 
 ## References
 
-* L. H. Y. Chen, L. Goldstein and Q.-M. Shao, *Normal Approximation by Stein's Method*,
+* L. H. Y. Chen, L. Goldstein and Q.-M. Shao, _Normal Approximation by Stein's Method_,
   Springer, 2011, Lemma 2.4, p. 16.
-* F. Daly, *Upper bounds for Stein-type operators*, Electronic Journal of Probability 13 (2008),
+* F. Daly, _Upper bounds for Stein-type operators_, Electronic Journal of Probability 13 (2008),
   566–587, Theorem 1.1 and Lemmas 2.1 and 2.2.
-* N. Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210–293, Lemma 2.5.
+* N. Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210–293, Lemma 2.5.
 -/
 
 public section
@@ -58,9 +64,9 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- For a monotone test function `h` integrable against `γ`,
-`(1 + w²) f_h(w) + w (h(w) - ∫ h dγ) ≤ 0` at every `w`. If `h` is differentiable, the left
-side is `f_h''(w) - h′(w)`, so this says `f_h'' ≤ h′`. -/
+/-- For a monotone test function {lean}`h` integrable against $`\gamma`,
+$`(1 + w^2) f_h(w) + w \left(h(w) - \int h \, d\gamma\right) \le 0` at every {lean}`w`. If {lean}`h`
+is differentiable, the left side is $`f_h''(w) - h'(w)`, so this says $`f_h'' \le h'`. -/
 theorem one_add_sq_mul_steinSolution_add_mul_nonpos {h : ℝ → ℝ}
     (hh : Integrable h (gaussianReal 0 1)) (hm : Monotone h) (w : ℝ) :
     (1 + w ^ 2) * steinSolution h w + w * (h w - ∫ x, h x ∂gaussianReal 0 1) ≤ 0 := by
@@ -90,8 +96,8 @@ theorem one_add_sq_mul_steinSolution_add_mul_nonpos {h : ℝ → ℝ}
   · exact mul_nonpos_of_nonpos_of_nonneg hR (by linarith)
   · exact mul_nonpos_of_nonneg_of_nonpos hL (by linarith)
 
-/-- For a monotone test function `h` integrable against `γ`, the function `w ↦ w f_h(w)` is
-antitone. -/
+/-- For a monotone test function {lean}`h` integrable against $`\gamma`, the function
+$`w \mapsto w f_h(w)` is antitone. -/
 theorem antitone_mul_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1))
     (hm : Monotone h) : Antitone fun w => w * steinSolution h w := by
   intro x y hxy
@@ -108,8 +114,8 @@ theorem antitone_mul_steinSolution {h : ℝ → ℝ} (hh : Integrable h (gaussia
   dsimp only
   linarith
 
-/-- If the increments of `h` have slopes in `[a, b]`, that is, `x ↦ h(x) - a x` and
-`x ↦ b x - h(x)` are monotone, then `|f_h′(y) - f_h′(x)| ≤ (b - a) |y - x|`. -/
+/-- If the increments of {lean}`h` have slopes in $`[a, b]`, that is, $`x \mapsto h(x) - a x` and
+$`x \mapsto b x - h(x)` are monotone, then $`|f_h'(y) - f_h'(x)| \le (b - a) |y - x|`. -/
 theorem abs_deriv_steinSolution_sub_le {h : ℝ → ℝ} {a b : ℝ}
     (ha : Monotone fun x => h x - a * x) (hb : Monotone fun x => b * x - h x) (x y : ℝ) :
     |deriv (steinSolution h) y - deriv (steinSolution h) x| ≤ (b - a) * |y - x| := by
@@ -142,8 +148,8 @@ theorem abs_deriv_steinSolution_sub_le {h : ℝ → ℝ} {a b : ℝ}
     abs_le]
   constructor <;> linarith
 
-/-- **The Lipschitz bound on the Stein derivative.** If `h` is `K`-Lipschitz, then `f_h′` is
-`2K`-Lipschitz. See Ross, Lemma 2.5, and Daly, Theorem 1.1 with `k = 0`. -/
+/-- *The Lipschitz bound on the Stein derivative.* If {lean}`h` is {lean}`K`-Lipschitz, then $`f_h'`
+is $`2K`-Lipschitz. See Ross, Lemma 2.5, and Daly, Theorem 1.1 with $`k = 0`. -/
 theorem lipschitzWith_deriv_steinSolution {K : ℝ≥0} {h : ℝ → ℝ} (hh : LipschitzWith K h) :
     LipschitzWith (2 * K) (deriv (steinSolution h)) := by
   have ha : Monotone fun x => h x - (-(K : ℝ)) * x := by

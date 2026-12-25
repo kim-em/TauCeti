@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Semicircle.Basic
 public import TauCeti.Probability.Distributions.Uniform.Ball.Coordinate
 
+set_option doc.verso true
+
 /-!
 # The semicircle law from uniform disk coordinates
 
@@ -16,11 +18,12 @@ unit-radius semicircle law. This identifies the geometric marginal with the affi
 Beta realization, so the elementary semicircle density and cdf apply directly to
 disk coordinates.
 
-This is the two-dimensional case of the ball-coordinate law `map_eval_uniformBallMeasure`.
+This is the two-dimensional case of the ball-coordinate law
+{name (full := TauCeti.Probability.map_eval_uniformBallMeasure)}`map_eval_uniformBallMeasure`.
 
 ## References
 
-* K.-T. Fang, S. Kotz, K. W. Ng, *Symmetric Multivariate and Related Distributions*,
+* K.-T. Fang, S. Kotz, K. W. Ng, _Symmetric Multivariate and Related Distributions_,
   Chapman and Hall, 1990, Chapter 2.
 -/
 

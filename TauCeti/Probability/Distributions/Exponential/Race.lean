@@ -8,25 +8,28 @@ module
 public import TauCeti.Probability.Distributions.Exponential.Basic
 public import Mathlib.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential races
 
-Let `X j` be independent exponential clocks of positive rates `r j` indexed by a finite type, and
-let `R = ∑ j, r j`. On the event that clock `i` rings strictly before every other clock, the time
-`X i` of the first ring and the residual times `X j - X i` of all clocks are again independent:
-the first ring has the exponential law of rate `R`, the residual of the winner is zero, and the
-residual of every other clock `j` has its original exponential law of rate `r j`. The total mass
-of this event is `r i / R`. If some rate is nonpositive, the exponential law of that rate is the
-zero measure, so the product law is zero and the race identity holds trivially.
+Let $`X(j)` be independent exponential clocks of positive rates $`r(j)` indexed by a finite type,
+and let $`R = \sum_j r(j)`. On the event that clock $`i` rings strictly before every other clock,
+the time $`X(i)` of the first ring and the residual times $`X(j) - X(i)` of all clocks are again
+independent: the first ring has the exponential law of rate $`R`, the residual of the winner is
+zero, and the residual of every other clock $`j` has its original exponential law of rate $`r(j)`.
+The total mass of this event is $`r(i) / R`. If some rate is nonpositive, the exponential law of
+that rate is the zero measure, so the product law is zero and the race identity holds trivially.
 
-Integrating on the slice `X i = t`, each other clock contributes its survival probability
-`exp (-(r j * t))` times an independent fresh exponential by memorylessness
-(`TauCeti.Probability.expMeasure_Ioi_inter_preimage_sub`), and the remaining integral against
-the law of `X i` is an exponential tilt
-(`TauCeti.Probability.withDensity_exp_neg_mul_expMeasure`).
+Integrating on the slice $`X(i) = t`, each other clock contributes its survival probability
+$`\exp(-(r(j) \cdot t))` times an independent fresh exponential by memorylessness
+({name}`TauCeti.Probability.expMeasure_Ioi_inter_preimage_sub`), and the remaining integral against
+the law of $`X(i)` is an exponential tilt
+({name}`TauCeti.Probability.withDensity_exp_neg_mul_expMeasure`).
 
-For positive rates, since the masses `r i / R` sum to one, almost surely exactly one clock rings
+For positive rates, since the masses $`r(i) / R` sum to one, almost surely exactly one clock rings
 first: ties for the minimum have probability zero.
 
 This is the step that drives continuous-time constructions with competing exponential clocks,
@@ -35,15 +38,16 @@ winning clock is renewed and all other clocks continue with fresh exponential re
 
 ## Main results
 
-* `TauCeti.Probability.map_restrict_pi_expMeasure`: the joint law of the winning time and all
-  residual times, restricted to the event that a given clock wins.
-* `TauCeti.Probability.pi_expMeasure_setOf_forall_lt`: clock `i` wins with probability `r i / R`.
-* `TauCeti.Probability.ae_exists_forall_lt_pi_expMeasure`: almost surely some clock rings strictly
-  before all others.
+* {forward}`TauCeti.Probability.map_restrict_pi_expMeasure`: the joint law of the winning time and
+  all residual times, restricted to the event that a given clock wins.
+* {forward}`TauCeti.Probability.pi_expMeasure_setOf_forall_lt`: clock $`i` wins with probability
+  $`r(i) / R`.
+* {forward}`TauCeti.Probability.ae_exists_forall_lt_pi_expMeasure`: almost surely some clock rings
+  strictly before all others.
 
 ## References
 
-* N. Curien, *A random walk among random graphs*, arXiv:2412.19752v1 (2024), Proposition 11.1.
+* N. Curien, _A random walk among random graphs_, arXiv:2412.19752v1 (2024), Proposition 11.1.
 -/
 
 public section
@@ -55,9 +59,9 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The clocks other than `i`, all exceeding a nonnegative time `t` by residuals in `B j`: the
-survival probabilities multiply to `exp (-((∑ j, r j - r i) * t))`, and by memorylessness the
-residuals keep their exponential laws. -/
+/-- The clocks other than {lean}`i`, all exceeding a nonnegative time {lean}`t` by residuals in
+$`B(j)`: the survival probabilities multiply to {lean}`exp (-((∑ j, r j - r i) * t))`, and by
+memorylessness the residuals keep their exponential laws. -/
 private lemma pi_expMeasure_pi_Ioi_inter_preimage_sub [DecidableEq ι] {r : ι → ℝ}
     (hr : ∀ j, 0 < r j) (i : ι) {t : ℝ} (ht : 0 ≤ t) {B : ι → Set ℝ}
     (hB : ∀ j, MeasurableSet (B j)) :
@@ -75,8 +79,8 @@ private lemma pi_expMeasure_pi_Ioi_inter_preimage_sub [DecidableEq ι] {r : ι �
     ← Finset.sum_neg_distrib]
 
 omit [Fintype ι] in
-/-- The section of the race rectangle at a time `t` of the clock `i`, after splitting the clocks
-into clock `i` and the others. -/
+/-- The section of the race rectangle at a time {lean}`t` of the clock {lean}`i`, after splitting
+the clocks into clock {lean}`i` and the others. -/
 private lemma preimage_symm_piSplitAt_race [DecidableEq ι] (i : ι) (s : Set ℝ) (B : ι → Set ℝ)
     (t : ℝ) :
     Prod.mk t ⁻¹' ((MeasurableEquiv.piSplitAt i fun _ : ι => ℝ).symm ⁻¹'
@@ -98,8 +102,8 @@ private lemma preimage_symm_piSplitAt_race [DecidableEq ι] (i : ι) (s : Set �
       · simpa [hj] using (hy ⟨j, hj⟩).2
     · simpa [hj] using (hy ⟨j, hj⟩).1
 
-/-- The race on a rectangle: the probability that clock `i` wins at a time in `s` while every
-residual `X j - X i` lies in `B j`. -/
+/-- The race on a rectangle: the probability that clock {lean}`i` wins at a time in {lean}`s` while
+every residual $`X(j) - X(i)` lies in $`B(j)`. -/
 private lemma pi_expMeasure_race_rectangle [DecidableEq ι] {r : ι → ℝ} (hr : ∀ j, 0 < r j)
     (i : ι) {s : Set ℝ} (hs : MeasurableSet s) {B : ι → Set ℝ} (hB : ∀ j, MeasurableSet (B j)) :
     Measure.pi (fun j => expMeasure (r j))
@@ -153,12 +157,13 @@ private lemma pi_expMeasure_race_rectangle [DecidableEq ι] {r : ι → ℝ} (hr
         rw [withDensity_exp_neg_mul_expMeasure (by rwa [add_sub_cancel]), add_sub_cancel,
           smul_apply, smul_eq_mul]
 
-/-- **The exponential race.** Let the coordinates of `x : ι → ℝ` be independent exponential
-clocks of positive rates `r j`, and restrict to the event that clock `i` rings strictly first.
-The pair formed by the winning time `x i` and the vector of residual times `x j - x i` then has
-total mass `r i / R`, where `R = ∑ j, r j`, and is distributed as `r i / R` times the product of
-the exponential law of rate `R` with independent residuals: the point mass at zero for the winner
-and the original exponential law of rate `r j` for every other clock `j`.
+/-- *The exponential race.* Let the coordinates of $`x : \iota \to \mathbb{R}` be independent
+exponential clocks of positive rates $`r(j)`, and restrict to the event that clock {lean}`i` rings
+strictly first. The pair formed by the winning time $`x(i)` and the vector of residual times
+$`x(j) - x(i)` then has total mass $`r(i) / R`, where $`R = \sum_j r(j)`, and is distributed as
+$`r(i) / R` times the product of the exponential law of rate $`R` with independent residuals: the
+point mass at zero for the winner and the original exponential law of rate $`r(j)` for every other
+clock $`j`.
 
 The statement assumes no positivity of the rates: if some rate is nonpositive, then both sides
 are the zero measure. -/
@@ -204,8 +209,9 @@ theorem map_restrict_pi_expMeasure [DecidableEq ι] (r : ι → ℝ) (i : ι) :
     Finset.prod_congr rfl fun j _ => by rw [ite_eq_right j.property]
   simp only [↓reduceIte, hprod]
 
-/-- **The winner of an exponential race.** Among independent exponential clocks of positive
-rates `r j`, clock `i` rings strictly before all others with probability `r i / ∑ j, r j`. -/
+/-- *The winner of an exponential race.* Among independent exponential clocks of positive rates
+$`r(j)`, clock {lean}`i` rings strictly before all others with probability {lean}`r i / ∑ j, r j`.
+-/
 theorem pi_expMeasure_setOf_forall_lt {r : ι → ℝ} (hr : ∀ j, 0 < r j) (i : ι) :
     Measure.pi (fun j => expMeasure (r j)) {x | ∀ j, j ≠ i → x i < x j} =
       ENNReal.ofReal (r i / ∑ j, r j) := by
@@ -222,7 +228,7 @@ theorem pi_expMeasure_setOf_forall_lt {r : ι → ℝ} (hr : ∀ j, 0 < r j) (i 
     smul_apply, measure_univ, smul_eq_mul, mul_one] at h
   exact h
 
-/-- **Exponential races have no ties.** Almost surely, among finitely many independent exponential
+/-- *Exponential races have no ties.* Almost surely, among finitely many independent exponential
 clocks, exactly one clock rings strictly before all others. If some rate is nonpositive, the
 product measure is zero and the statement is trivial. -/
 theorem ae_exists_forall_lt_pi_expMeasure [Nonempty ι] (r : ι → ℝ) :

@@ -8,25 +8,27 @@ module
 public import TauCeti.Probability.Distributions.Gamma.Basic
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 
+set_option doc.verso true
+
 /-!
 # Generalized gamma laws
 
-The generalized gamma law with shape `a`, nonzero power parameter `c`, and scale `s` is
-obtained from a unit-rate Gamma variable `G` by `s * G ^ c⁻¹`. Negative power parameters
+The generalized gamma law with shape $`a`, nonzero power parameter $`c`, and scale $`s` is
+obtained from a unit-rate Gamma variable $`G` by $`s \cdot G^{c^{-1}}`. Negative power parameters
 are allowed; in particular, they give laws with only finitely many natural moments.
 Invalid parameters give the zero measure.
 
 This file supplies the construction, probability and positivity results, positive scaling,
 and recovery of the Gamma variable by taking a power, together with the corresponding
 random-variable laws.
-Real-power moments are developed in `GeneralizedGamma.Moments`.
+Real-power moments are developed in the companion GeneralizedGamma Moments file.
 
-The construction reuses Mathlib's `ProbabilityTheory.gammaMeasure` and its moment theory
-in `TauCeti.Probability.Distributions.Gamma.Basic`.
+The construction reuses Mathlib's {name}`ProbabilityTheory.gammaMeasure` and its moment theory
+in {module}`TauCeti.Probability.Distributions.Gamma.Basic`.
 
 ## References
 
-* E. W. Stacy, *A Generalization of the Gamma Distribution*, Annals of Mathematical
+* E. W. Stacy, _A Generalization of the Gamma Distribution_, Annals of Mathematical
   Statistics 33 (1962), 1187–1192. We also allow negative power parameters.
 -/
 
@@ -40,8 +42,8 @@ namespace TauCeti.Probability
 
 variable {a c s b : ℝ}
 
-/-- The law of `s * G ^ c⁻¹` for a unit-rate Gamma variable of shape `a`.
-It is zero unless `a > 0`, `c ≠ 0`, and `s > 0`. -/
+/-- The law of $`s \cdot G^{c^{-1}}` for a unit-rate Gamma variable of shape {lean}`a`.
+It is zero unless $`a > 0`, $`c \ne 0`, and $`s > 0`. -/
 def generalizedGammaMeasure (a c s : ℝ) : Measure ℝ :=
   if 0 < a ∧ c ≠ 0 ∧ 0 < s then
     (gammaMeasure a 1).map (fun x ↦ s * x ^ c⁻¹)
@@ -94,7 +96,7 @@ theorem ae_pos_generalizedGammaMeasure (a c s : ℝ) :
   filter_upwards [ae_pos_gammaMeasure a 1] with x hx
   exact mul_pos h.2.2 (rpow_pos_of_pos hx _)
 
-/-- Taking the standardized `c`th power recovers the unit-rate Gamma law. -/
+/-- Taking the standardized {lean}`c`th power recovers the unit-rate Gamma law. -/
 @[simp]
 theorem generalizedGammaMeasure_map_rpow
     (ha : 0 < a) (hc : c ≠ 0) (hs : 0 < s) :

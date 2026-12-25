@@ -9,24 +9,31 @@ public import TauCeti.Probability.Exchangeability.Contractability
 public import TauCeti.Probability.Exchangeability.FullyExchangeable
 public import TauCeti.Probability.Exchangeability.PathSpace.ContractableLaw
 public import TauCeti.Probability.Exchangeability.PathSpace.Law.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Process-level ↔ path-law bridges for exchangeability
 
-This file connects the process-level `FullyExchangeable`/`Exchangeable` predicates with the
-path-space `ExchangeableLaw` predicate: a process is fully exchangeable exactly when its
-`pathLaw` is an exchangeable path-space law, and (under a finite base law) finite exchangeability
-is the same statement. It also connects process-level contractability with the path-space
-`ContractableLaw` predicate.
+This file connects the process-level
+{name}`TauCeti.Probability.FullyExchangeable`/{name}`TauCeti.Probability.Exchangeable` predicates
+with the path-space {name}`TauCeti.Probability.ExchangeableLaw` predicate: a process is fully
+exchangeable exactly when its {name}`TauCeti.Probability.pathLaw` is an exchangeable path-space law,
+and (under a finite base law) finite exchangeability is the same statement. It also connects
+process-level contractability with the path-space {name}`TauCeti.Probability.ContractableLaw`
+predicate.
 
-`Contractable.coordinate_pathLaw` packages the form path-space arguments use: contractability
-transferred to the *coordinate* process under `pathLaw μ X`, so an argument may be run on path space
-and its conclusion carried back. It needs no finiteness hypothesis: contractability is a family of
-finite-dimensional map equalities.
+{forward (full := TauCeti.Probability.Contractable.coordinate_pathLaw)}`Contractable.coordinate_pathLaw`
+packages the form path-space arguments use: contractability transferred to the _coordinate_ process
+under $`\operatorname{pathLaw}(\mu, X)`, so an argument may be run on path space and its conclusion
+carried back. It needs no finiteness hypothesis: contractability is a family of finite-dimensional
+map equalities.
 
-The bridges reuse the existing `FullyExchangeable` path-law bridge from
-`FullyExchangeable.lean` and the contractability bridge from `Contractability.lean`; no
-measure-theoretic infrastructure is vendored.
+The bridges reuse the existing {name}`TauCeti.Probability.FullyExchangeable` path-law bridge from
+{module}`TauCeti.Probability.Exchangeability.FullyExchangeable` and the contractability bridge from
+{module}`TauCeti.Probability.Exchangeability.Contractability`; no measure-theoretic infrastructure
+is vendored.
 -/
 
 public section
@@ -93,9 +100,9 @@ theorem contractable_of_contractableLaw_pathLaw {μ : Measure Ω} {X : ℕ → �
     Contractable μ X :=
   contractable_of_forall_map_reindex_pathLaw hX_meas (contractableLaw_iff.1 hρ)
 
-/-- **The coordinate process under a contractable process's path law is contractable.** This is the
-form path-space arguments need: transfer the hypothesis to `pathLaw μ X`, work there — path space
-being standard Borel whenever the state space is — and carry the conclusion back. -/
+/-- *The coordinate process under a contractable process's path law is contractable.* This is the
+form path-space arguments need: transfer the hypothesis to {lean}`pathLaw μ X`, work there — path
+space being standard Borel whenever the state space is — and carry the conclusion back. -/
 theorem Contractable.coordinate_pathLaw {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX : Contractable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) :
     Contractable (pathLaw μ X) fun j (p : ℕ → α) => p j := by

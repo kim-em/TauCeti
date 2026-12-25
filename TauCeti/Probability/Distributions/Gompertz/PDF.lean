@@ -10,17 +10,20 @@ public import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.WithDensity
 import Mathlib.Probability.HasLaw
 
+set_option doc.verso true
+
 /-!
 # Gompertz densities and support
 
-The Gompertz density is `η * b * exp (b * x) * exp (-η * (exp (b * x) - 1))` on
-the positive half-line. We derive its measure identity from the exponential pushforward,
-following the change-of-variables pattern of `Gumbel/PDF.lean`. Its topological support is
-`[0, ∞)`, although its variables are almost surely strictly positive.
+The Gompertz density is
+$`\eta \cdot b \cdot \exp (b \cdot x) \cdot \exp (-\eta \cdot (\exp (b \cdot x) - 1))` on the
+positive half-line. We derive its measure identity from the exponential pushforward, following the
+change-of-variables pattern of {module -checked}`TauCeti.Probability.Distributions.Gumbel.PDF`. Its
+topological support is $`[0, \infty)`, although its variables are almost surely strictly positive.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995).
 -/
 

@@ -12,17 +12,18 @@ public import Mathlib.Probability.Moments.Basic
 public import Mathlib.Probability.Moments.IntegrableExpMul
 public import Mathlib.Probability.Moments.Variance
 public import Mathlib.Data.Nat.Choose.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hypergeometric distribution
 
-The hypergeometric law describes the number of marked objects in a sample of size `n`, drawn
-without replacement from a population of size `N` containing `K` marked objects.  For
-`K ≤ N` and `n ≤ N`, its mass at `k` is
+The hypergeometric law describes the number of marked objects in a sample of size $`n`, drawn
+without replacement from a population of size $`N` containing $`K` marked objects.  For
+$`K \le N` and $`n \le N`, its mass at $`k` is
 
-```text
-  choose K k * choose (N - K) (n - k) / choose N n.
-```
+$$`\frac{\binom{K}{k} \binom{N - K}{n - k}}{\binom{N}{n}}.`
 
 This file defines the law as a finite weighted sum of Dirac measures, proves its normalization
 from Vandermonde's identity, and provides its mass, support, cumulative-mass, finite-integral,
@@ -30,29 +31,35 @@ mean, variance, and transform APIs. Outside the classical parameter range the me
 
 ## Main definitions and results
 
-* `TauCeti.Probability.hypergeometricWeight`: the `ℝ≥0∞`-valued mass function.
-* `TauCeti.Probability.hypergeometricMeasure`: the totalized hypergeometric measure on `ℕ`.
-* `TauCeti.Probability.measurable_hypergeometricMeasure`: measurability in all three parameters.
-* `TauCeti.Probability.isProbabilityMeasure_hypergeometricMeasure`: normalization in the valid
-  parameter range.
-* `TauCeti.Probability.hypergeometricMeasure_singleton`: the exact singleton mass.
-* `TauCeti.Probability.hypergeometricWeight_ne_zero_iff`: the exact support.
-* `TauCeti.Probability.hypergeometricMeasure_eq_dirac_of_support`: a law supported at one count
-  is the corresponding Dirac measure.
-* `TauCeti.Probability.hypergeometricMeasure_zero_sample` and
-  `TauCeti.Probability.hypergeometricMeasure_full_sample`: the deterministic sample-size boundaries.
-* `TauCeti.Probability.hypergeometricMeasure_real_Iic`: the native cumulative mass.
-* `TauCeti.Probability.integral_hypergeometricMeasure`: integration as a finite weighted sum.
-* `TauCeti.Probability.integral_id_map_cast_hypergeometricMeasure`: the mean of the real cast law.
-* `TauCeti.Probability.variance_id_map_cast_hypergeometricMeasure`: its variance, including
+* {forward}`TauCeti.Probability.hypergeometricWeight`: the $`\mathbb{R}\ge0\infty`-valued mass
+  function.
+* {forward}`TauCeti.Probability.hypergeometricMeasure`: the totalized hypergeometric measure on
+  $`\mathbb{N}`.
+* {forward}`TauCeti.Probability.measurable_hypergeometricMeasure`: measurability in all three
+  parameters.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_hypergeometricMeasure`: normalization in the
+  valid parameter range.
+* {forward}`TauCeti.Probability.hypergeometricMeasure_singleton`: the exact singleton mass.
+* {forward}`TauCeti.Probability.hypergeometricWeight_ne_zero_iff`: the exact support.
+* {forward}`TauCeti.Probability.hypergeometricMeasure_eq_dirac_of_support`: a law supported at one
+  count is the corresponding Dirac measure.
+* {forward}`TauCeti.Probability.hypergeometricMeasure_zero_sample` and
+  {forward}`TauCeti.Probability.hypergeometricMeasure_full_sample`: the deterministic sample-size
+  boundaries.
+* {forward}`TauCeti.Probability.hypergeometricMeasure_real_Iic`: the native cumulative mass.
+* {forward}`TauCeti.Probability.integral_hypergeometricMeasure`: integration as a finite weighted
+  sum.
+* {forward}`TauCeti.Probability.integral_id_map_cast_hypergeometricMeasure`: the mean of the real
+  cast law.
+* {forward}`TauCeti.Probability.variance_id_map_cast_hypergeometricMeasure`: its variance, including
   populations of size zero and one.
-* `TauCeti.Probability.mgf_id_map_cast_hypergeometricMeasure` and
-  `TauCeti.Probability.charFun_map_cast_hypergeometricMeasure`: the finite transform formulas for
-  the real-valued cast law.
+* {forward}`TauCeti.Probability.mgf_id_map_cast_hypergeometricMeasure` and
+  {forward}`TauCeti.Probability.charFun_map_cast_hypergeometricMeasure`: the finite transform
+  formulas for the real-valued cast law.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -67,23 +74,23 @@ namespace TauCeti
 
 namespace Probability
 
-/-- The mass assigned to `k` by the hypergeometric parameters `(N, K, n)`.
+/-- The mass assigned to {lean}`k` by the hypergeometric parameters $`(N, K, n)`.
 
-The explicit `k ≤ n` branch is necessary because natural subtraction is totalized: without it,
-the displayed quotient would generally not vanish when `n < k`. -/
+The explicit $`k \le n` branch is necessary because natural subtraction is totalized: without it,
+the displayed quotient would generally not vanish when $`n < k`. -/
 def hypergeometricWeight (N K n k : ℕ) : ℝ≥0∞ :=
   if k ≤ n then
     (K.choose k : ℝ≥0∞) * ((N - K).choose (n - k) : ℝ≥0∞) / (N.choose n : ℝ≥0∞)
   else 0
 
-/-- The hypergeometric weight agrees with its defining ratio when `k ≤ n`. -/
+/-- The hypergeometric weight agrees with its defining ratio when $`k \le n`. -/
 @[simp]
 theorem hypergeometricWeight_of_le {N K n k : ℕ} (hkn : k ≤ n) :
     hypergeometricWeight N K n k =
       (K.choose k : ℝ≥0∞) * ((N - K).choose (n - k) : ℝ≥0∞) / (N.choose n : ℝ≥0∞) := by
   simp [hypergeometricWeight, hkn]
 
-/-- The hypergeometric weight vanishes when `n < k`. -/
+/-- The hypergeometric weight vanishes when $`n < k`. -/
 @[simp]
 theorem hypergeometricWeight_of_not_le {N K n k : ℕ} (hkn : ¬ k ≤ n) :
     hypergeometricWeight N K n k = 0 := by
@@ -99,7 +106,7 @@ theorem hypergeometricWeight_ne_zero_iff (N K n k : ℕ) :
   · simp [hkn, Nat.choose_ne_zero_iff]
   · simp [hkn]
 
-/-- When the sample size exceeds the population size and `K ≤ N`, every hypergeometric weight
+/-- When the sample size exceeds the population size and $`K \le N`, every hypergeometric weight
 vanishes, because the numerator of the defining ratio is zero. -/
 @[simp]
 theorem hypergeometricWeight_eq_zero_of_lt {N K n k : ℕ} (hK : K ≤ N) (hn : N < n) :
@@ -108,9 +115,10 @@ theorem hypergeometricWeight_eq_zero_of_lt {N K n k : ℕ} (hK : K ≤ N) (hn : 
   have := (hypergeometricWeight_ne_zero_iff N K n k).mp h
   omega
 
-/-- The hypergeometric measure with population size `N`, marked count `K`, and sample size `n`.
+/-- The hypergeometric measure with population size {lean}`N`, marked count {lean}`K`, and sample
+size {lean}`n`.
 
-It is the classical probability measure when `K ≤ N` and `n ≤ N`, and is the zero measure
+It is the classical probability measure when $`K \le N` and $`n \le N`, and is the zero measure
 otherwise. -/
 def hypergeometricMeasure (N K n : ℕ) : Measure ℕ :=
   if K ≤ N ∧ n ≤ N then
@@ -128,7 +136,7 @@ theorem hypergeometricMeasure_eq_zero_of_invalid {N K n : ℕ} (h : ¬ (K ≤ N 
     hypergeometricMeasure N K n = 0 := by
   simp [hypergeometricMeasure, h]
 
-/-- When `K ≤ N`, the hypergeometric measure is its defining finite sum. -/
+/-- When $`K \le N`, the hypergeometric measure is its defining finite sum. -/
 theorem hypergeometricMeasure_eq_sum_dirac {N K n : ℕ} (hK : K ≤ N) :
     hypergeometricMeasure N K n =
       ∑ k ∈ Finset.range (n + 1), hypergeometricWeight N K n k • Measure.dirac k := by
@@ -175,7 +183,7 @@ theorem isProbabilityMeasure_hypergeometricMeasure (hK : K ≤ N) (hn : n ≤ N)
   rw [isProbabilityMeasure_iff, hypergeometricMeasure_eq_sum_dirac hK]
   simpa [_root_.sum_apply] using sum_hypergeometricWeight hK hn
 
-/-- When `K ≤ N`, the singleton mass of a hypergeometric law is its defining weight. -/
+/-- When $`K \le N`, the singleton mass of a hypergeometric law is its defining weight. -/
 @[simp]
 theorem hypergeometricMeasure_singleton (hK : K ≤ N) (k : ℕ) :
     hypergeometricMeasure N K n {k} = hypergeometricWeight N K n k := by
@@ -192,7 +200,7 @@ theorem hypergeometricMeasure_singleton (hK : K ≤ N) (k : ℕ) :
         (lt_of_le_of_lt (Finset.mem_range_succ_iff.mp hj) (lt_of_not_ge hk))
       simp [hjk]
 
-/-- When `K ≤ N`, the real singleton mass of a hypergeometric law. -/
+/-- When $`K \le N`, the real singleton mass of a hypergeometric law. -/
 theorem hypergeometricMeasure_real_singleton (hK : K ≤ N) (k : ℕ) :
     (hypergeometricMeasure N K n).real {k} =
       if k ≤ n then
@@ -204,7 +212,7 @@ theorem hypergeometricMeasure_real_singleton (hK : K ≤ N) (k : ℕ) :
     norm_cast
   · simp
 
-/-- When `K ≤ N`, the singleton mass of a hypergeometric law is nonzero exactly on its classical
+/-- When $`K \le N`, the singleton mass of a hypergeometric law is nonzero exactly on its classical
 support. -/
 theorem hypergeometricMeasure_singleton_ne_zero_iff (hK : K ≤ N) (k : ℕ) :
     hypergeometricMeasure N K n {k} ≠ 0 ↔
@@ -261,8 +269,8 @@ theorem integrable_hypergeometricMeasure {E : Type*} [SeminormedAddGroup E]
         (hypergeometricWeight_ne_top N K n _ h.2)
   · simp
 
-/-- Every function on `ℝ` is integrable against the real-valued cast of a hypergeometric law,
-since the native law has finite support. -/
+/-- Every function on $`\mathbb{R}` is integrable against the real-valued cast of a hypergeometric
+law, since the native law has finite support. -/
 @[simp]
 theorem integrable_map_cast_hypergeometricMeasure {E : Type*} [SeminormedAddGroup E]
     (f : ℝ → E) (N K n : ℕ) :
@@ -270,7 +278,7 @@ theorem integrable_map_cast_hypergeometricMeasure {E : Type*} [SeminormedAddGrou
   rw [(MeasurableEmbedding.natCast (α := ℝ)).integrable_map_iff]
   exact integrable_hypergeometricMeasure (fun k ↦ f (k : ℝ)) N K n
 
-/-- When `K ≤ N`, integration against a hypergeometric measure is the corresponding finite
+/-- When $`K \le N`, integration against a hypergeometric measure is the corresponding finite
 weighted sum. -/
 theorem integral_hypergeometricMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (f : ℕ → E) (hK : K ≤ N) :
@@ -298,7 +306,7 @@ theorem hypergeometricMeasure_real_Iic (k : ℕ) :
     simp
   rw [hset, ← sum_measureReal_singleton]
 
-/-- When `K ≤ N`, the cumulative mass of a hypergeometric law as a finite sum of its explicit
+/-- When $`K \le N`, the cumulative mass of a hypergeometric law as a finite sum of its explicit
 weights. -/
 theorem hypergeometricMeasure_real_Iic_eq_sum (hK : K ≤ N) (k : ℕ) :
     (hypergeometricMeasure N K n).real {j | j ≤ k} =
@@ -433,7 +441,7 @@ private theorem sum_hypergeometricWeight_toReal_mul_pred {N K n : ℕ} (hK : K �
     have hnle : n ≤ 1 := by omega
     interval_cases n <;> norm_num [Finset.sum_range_succ, hypergeometricWeight]
 
-/-- The mean of the real cast of a valid hypergeometric law is `nK / N`.
+/-- The mean of the real cast of a valid hypergeometric law is $`nK / N`.
 For an empty population, both the mean and the totalized quotient are zero. -/
 @[simp]
 theorem integral_id_map_cast_hypergeometricMeasure {N K n : ℕ}
@@ -474,7 +482,7 @@ private theorem integral_sq_id_map_cast_hypergeometricMeasure {N K n : ℕ}
         sum_hypergeometricWeight_toReal_mul hK hn (by omega)]
 
 /-- The variance of the real cast of a valid hypergeometric law.
-The finite-population correction is `(N - n) / (N - 1)`. For populations of size zero or one,
+The finite-population correction is $`(N - n) / (N - 1)`. For populations of size zero or one,
 the variance and the totalized expression are both zero. -/
 @[simp]
 theorem variance_id_map_cast_hypergeometricMeasure {N K n : ℕ}
@@ -503,7 +511,7 @@ theorem variance_id_map_cast_hypergeometricMeasure {N K n : ℕ}
 
 /-! ## Transforms of the real-valued cast law -/
 
-/-- When `K ≤ N`, integration against the real-valued cast of a hypergeometric law is a finite
+/-- When $`K \le N`, integration against the real-valued cast of a hypergeometric law is a finite
 weighted sum. -/
 theorem integral_map_cast_hypergeometricMeasure {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (f : ℝ → E) (hK : K ≤ N) :
@@ -523,7 +531,7 @@ theorem integrableExpSet_id_map_cast_hypergeometricMeasure (N K n : ℕ) :
   simp only [integrableExpSet, Set.mem_univ, iff_true]
   exact integrable_map_cast_hypergeometricMeasure (fun x : ℝ ↦ Real.exp (t * id x)) N K n
 
-/-- When `K ≤ N`, the moment-generating function of the real-valued cast of a hypergeometric law,
+/-- When $`K \le N`, the moment-generating function of the real-valued cast of a hypergeometric law,
 as the finite sum of its masses against the exponential kernel. -/
 theorem mgf_id_map_cast_hypergeometricMeasure (hK : K ≤ N) (t : ℝ) :
     mgf id ((hypergeometricMeasure N K n).map (Nat.cast : ℕ → ℝ)) t =
@@ -532,15 +540,15 @@ theorem mgf_id_map_cast_hypergeometricMeasure (hK : K ≤ N) (t : ℝ) :
   rw [mgf, integral_map_cast_hypergeometricMeasure _ hK]
   simp only [id_eq, smul_eq_mul]
 
-/-- When `K ≤ N`, the cumulant-generating function of the real-valued cast of a hypergeometric law
-is the real logarithm of its finite-sum moment-generating function. -/
+/-- When $`K \le N`, the cumulant-generating function of the real-valued cast of a hypergeometric
+law is the real logarithm of its finite-sum moment-generating function. -/
 theorem cgf_id_map_cast_hypergeometricMeasure (hK : K ≤ N) (t : ℝ) :
     cgf id ((hypergeometricMeasure N K n).map (Nat.cast : ℕ → ℝ)) t =
       Real.log (∑ k ∈ Finset.range (n + 1),
         (hypergeometricWeight N K n k).toReal * Real.exp (t * (k : ℝ))) := by
   rw [cgf, mgf_id_map_cast_hypergeometricMeasure hK]
 
-/-- When `K ≤ N`, the characteristic function of the real-valued cast of a hypergeometric law, as
+/-- When $`K \le N`, the characteristic function of the real-valued cast of a hypergeometric law, as
 the finite sum of its masses against the complex exponential kernel. -/
 theorem charFun_map_cast_hypergeometricMeasure (hK : K ≤ N) (t : ℝ) :
     charFun ((hypergeometricMeasure N K n).map (Nat.cast : ℕ → ℝ)) t =

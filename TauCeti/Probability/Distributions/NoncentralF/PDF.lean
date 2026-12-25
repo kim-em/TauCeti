@@ -11,6 +11,8 @@ import TauCeti.Probability.Distributions.FisherSnedecor.Measurability
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import Mathlib.Analysis.SpecificLimits.Normed
 
+set_option doc.verso true
+
 /-!
 # Densities of noncentral F laws
 
@@ -24,7 +26,7 @@ Radon–Nikodym and random-variable density identities.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
 -/
 

@@ -8,19 +8,21 @@ module
 public import TauCeti.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Distributions.DiscreteGaussian.Basic
 
+set_option doc.verso true
+
 /-!
 # Topological support of discrete Gaussian laws
 
-At positive width, every integer has positive discrete Gaussian mass, so the native support is
-all of `ℤ`. After casting to the reals, the support is the closed integer lattice rather than the
-whole real line. At nonpositive width, the totalized law is zero and both supports are empty.
+At positive width, every integer has positive discrete Gaussian mass, so the native support is all
+of $`\mathbb{Z}`. After casting to the reals, the support is the closed integer lattice rather than
+the whole real line. At nonpositive width, the totalized law is zero and both supports are empty.
 
 ## References
 
-* C. L. Canonne, G. Kamath and T. Steinke, *The Discrete Gaussian for Differential Privacy*,
+* C. L. Canonne, G. Kamath and T. Steinke, _The Discrete Gaussian for Differential Privacy_,
   Advances in Neural Information Processing Systems 33 (2020), 15676--15688, Definition 1.
-* `SampCert` verifies samplers for integer Gaussian laws. The measure-theoretic development here is
-  independent of its programming and privacy interfaces.
+* [SampCert](https://github.com/leanprover/SampCert) verifies samplers for integer Gaussian laws.
+  The measure-theoretic development here is independent of its programming and privacy interfaces.
 -/
 
 public section

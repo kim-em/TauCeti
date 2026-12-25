@@ -11,57 +11,67 @@ public import TauCeti.Probability.Distributions.NoncentralChiSquared.Gaussian
 import TauCeti.Analysis.Matrix.Spectrum
 import TauCeti.Analysis.Matrix.Sqrt
 import TauCeti.Probability.Distributions.Gaussian.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laws of Gaussian quadratic forms
 
-Let `X` have the multivariate Gaussian law `N(m, S)` on `ℝᵏ`. This file identifies the laws of
-four quadratic statistics of `X`.
+Let $`X` have the multivariate Gaussian law $`N(m, S)` on $`\mathbb{R}^k`. This file identifies the
+laws of four quadratic statistics of $`X`.
 
-* For positive-definite `S`, the form `Xᵀ S⁻¹ X` has the noncentral chi-squared law with `k`
-  degrees of freedom and noncentrality `mᵀ S⁻¹ m`. The inverse square root of `S` carries `X` to
-  a Gaussian vector with identity covariance, whose squared norm is noncentral chi-squared.
-* For positive-semidefinite `S` and `m = 0`, the form `Xᵀ S⁺ X` in the Moore–Penrose inverse
-  `S⁺ = Matrix.covariancePseudoInverse S` has the chi-squared law with `rank S` degrees of
-  freedom. `X` has the same law as `√S Z` for `Z` standard Gaussian, and at `√S Z` the form is
-  `‖P Z‖²`, where `P = S⁺ S` is the orthogonal projection onto the range of `S`.
-* For any `S` and `m`, and `Θ` with `√S Θ √S` symmetric (for instance `Θ` symmetric), the
-  centred form `(X - m)ᵀ Θ (X - m)` has the law of `∑ⱼ λⱼ Zⱼ²`, where `λⱼ` are the eigenvalues
-  of `√S Θ √S` and the `Zⱼ` are independent standard normal variables.
-* For positive-semidefinite `S` and `m = 0`, the squared norm `‖X‖²` is the case `Θ = 1`: it
-  has the law of `∑ⱼ λⱼ Zⱼ²`, where `λⱼ` are the eigenvalues of `S`.
+* For positive-definite $`S`, the form $`X^T S^{-1} X` has the noncentral chi-squared law with $`k`
+  degrees of freedom and noncentrality $`m^T S^{-1} m`. The inverse square root of $`S` carries $`X`
+  to a Gaussian vector with identity covariance, whose squared norm is noncentral chi-squared.
+* For positive-semidefinite $`S` and $`m = 0`, the form $`X^T S^+ X` in the Moore–Penrose inverse
+  $`S^+` = {name}`Matrix.covariancePseudoInverse` $`S` has the chi-squared law with
+  $`\operatorname{rank} S` degrees of freedom. $`X` has the same law as $`\sqrt{S} Z` for $`Z`
+  standard Gaussian, and at $`\sqrt{S} Z` the form is $`\|P Z\|^2`, where $`P = S^+ S` is the
+  orthogonal projection onto the range of $`S`.
+* For any $`S` and $`m`, and $`\Theta` with $`\sqrt{S} \Theta \sqrt{S}` symmetric (for instance
+  $`\Theta` symmetric), the centred form $`(X - m)^T \Theta (X - m)` has the law of
+  $`\sum_j \lambda_j Z_j^2`, where $`\lambda_j` are the eigenvalues of $`\sqrt{S} \Theta \sqrt{S}`
+  and the $`Z_j` are independent standard normal variables.
+* For positive-semidefinite $`S` and $`m = 0`, the squared norm $`\|X\|^2` is the case
+  $`\Theta = 1`: it has the law of $`\sum_j \lambda_j Z_j^2`, where $`\lambda_j` are the eigenvalues
+  of $`S`.
 
-The `HasLaw` forms transfer the first two statements to random vectors on any probability
-space.
+The {name}`ProbabilityTheory.HasLaw` forms transfer the first two statements to random vectors on
+any probability space.
 
 The central case of the first statement is adapted from the lean-CKSD project
-(<https://github.com/bjbraams/lean-CKSD>, `CKSD/LinearModels/Multivariate/SampleLaws.lean`).
+({url}`https://github.com/bjbraams/lean-CKSD`,
+[CKSD/LinearModels/Multivariate/SampleLaws.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/LinearModels/Multivariate/SampleLaws.lean)).
 
-The eigenbasis law of the centred quadratic form is adapted from B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), file `MSSS/Geostatistics/VariogramEstimation.lean`
-(`map_matheronEstimator_gaussianLaw`).
+The eigenbasis law of the centred quadratic form is adapted from B. Braams,
+[bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`), file
+[MSSS/Geostatistics/VariogramEstimation.lean](https://github.com/bjbraams/lean-MSSS/blob/HEAD/MSSS/Geostatistics/VariogramEstimation.lean)
+(the source's lemma on the Gaussian law of the Matheron estimator).
 
 ## Main results
 
-* `TauCeti.Probability.map_quadForm_inv_multivariateGaussian`: the noncentral chi-squared law of
-  `Xᵀ S⁻¹ X`;
-* `TauCeti.Probability.map_quadForm_pseudoInverse_multivariateGaussian`: the chi-squared law of
-  `Xᵀ S⁺ X` for centred `X` and any positive-semidefinite `S`, singular or not;
-* `TauCeti.Probability.map_inner_toEuclideanLin_stdGaussian`,
-  `TauCeti.Probability.map_inner_toEuclideanLin_sub_multivariateGaussian`: the law of a
+* {forward}`TauCeti.Probability.map_quadForm_inv_multivariateGaussian`: the noncentral chi-squared
+  law of $`X^T S^{-1} X`;
+* {forward}`TauCeti.Probability.map_quadForm_pseudoInverse_multivariateGaussian`: the chi-squared
+  law of $`X^T S^+ X` for centred $`X` and any positive-semidefinite $`S`, singular or not;
+* {forward}`TauCeti.Probability.map_inner_toEuclideanLin_stdGaussian`,
+  {forward}`TauCeti.Probability.map_inner_toEuclideanLin_sub_multivariateGaussian`: the law of a
   quadratic form of a standard Gaussian vector, and of the centred quadratic form
-  `(X - m)ᵀ Θ (X - m)`, as a weighted sum of squares of independent standard normal variables;
-* `TauCeti.Probability.map_norm_sq_multivariateGaussian_eq_map_sum_eigenvalues_mul_sq`: the law
-  of `‖X‖²` as a weighted sum of squares of independent standard normal variables;
-* `ProbabilityTheory.HasLaw.quadForm_inv_multivariateGaussian`,
-  `ProbabilityTheory.HasLaw.quadForm_pseudoInverse_multivariateGaussian`: the first two laws for
-  a random vector `X` on any probability space, each with the hypotheses of its measure-level
-  counterpart (law `N(m, S)` with positive-definite `S` for the first; centred law `N(0, S)`
-  with positive-semidefinite `S` for the second).
+  $`(X - m)^T \Theta (X - m)`, as a weighted sum of squares of independent standard normal
+  variables;
+* {forward}`TauCeti.Probability.map_norm_sq_multivariateGaussian_eq_map_sum_eigenvalues_mul_sq`: the
+  law of $`\|X\|^2` as a weighted sum of squares of independent standard normal variables;
+* {forward}`ProbabilityTheory.HasLaw.quadForm_inv_multivariateGaussian`,
+  {forward}`ProbabilityTheory.HasLaw.quadForm_pseudoInverse_multivariateGaussian`: the first two
+  laws for a random vector $`X` on any probability space, each with the hypotheses of its
+  measure-level counterpart (law $`N(m, S)` with positive-definite $`S` for the first; centred law
+  $`N(0, S)` with positive-semidefinite $`S` for the second).
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press (1998), Lemma 17.1.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press (1998), Lemma 17.1.
 -/
 
 public section
@@ -75,15 +85,15 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Over the reals, the coordinate quadratic form `xᵀ A x` is the inner product `⟪x, A x⟫` on
-Euclidean space. -/
+/-- Over the reals, the coordinate quadratic form $`x^T A x` is the inner product
+{lean}`⟪x, A.toEuclideanLin x⟫` on Euclidean space. -/
 private theorem dotProduct_mulVec_eq_inner (A : Matrix ι ι ℝ) (x : EuclideanSpace ℝ ι) :
     WithLp.ofLp x ⬝ᵥ (A *ᵥ WithLp.ofLp x) = ⟪x, A.toEuclideanLin x⟫ := by
   simp [EuclideanSpace.inner_eq_star_dotProduct, Matrix.toLpLin_apply, dotProduct_comm]
 
-/-- **Gaussian quadratic form in the inverse covariance.** For positive-definite `S`, the
-quadratic form `xᵀ S⁻¹ x` under `N(m, S)` has the noncentral chi-squared law with `card ι`
-degrees of freedom and noncentrality `mᵀ S⁻¹ m`. -/
+/-- *Gaussian quadratic form in the inverse covariance.* For positive-definite {lean}`S`, the
+quadratic form $`x^T S^{-1} x` under $`N(m, S)` has the noncentral chi-squared law with
+$`\operatorname{card} \iota` degrees of freedom and noncentrality $`m^T S^{-1} m`. -/
 @[simp]
 theorem map_quadForm_inv_multivariateGaussian (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ)
     (hS : S.PosDef) :
@@ -109,9 +119,10 @@ theorem map_quadForm_inv_multivariateGaussian (m : EuclideanSpace ℝ ι) (S : M
             (WithLp.ofLp m ⬝ᵥ (S⁻¹ *ᵥ WithLp.ofLp m)).toNNReal := by
         rw [map_norm_sq_multivariateGaussian_noncentral, hnc]
 
-/-- **Gaussian quadratic form in the pseudoinverse.** Under `N(0, S)` with `S` positive
-semidefinite, the quadratic form `xᵀ S⁺ x` in the Moore–Penrose inverse `S⁺` has the
-chi-squared law with `rank S` degrees of freedom. Singular and zero `S` are included. -/
+/-- *Gaussian quadratic form in the pseudoinverse.* Under $`N(0, S)` with {lean}`S` positive
+semidefinite, the quadratic form $`x^T S^+ x` in the Moore–Penrose inverse $`S^+` has the
+chi-squared law with $`\operatorname{rank} S` degrees of freedom. Singular and zero {lean}`S` are
+included. -/
 @[simp]
 theorem map_quadForm_pseudoInverse_multivariateGaussian (S : Matrix ι ι ℝ)
     (hS : S.PosSemidef) :
@@ -148,9 +159,10 @@ theorem map_quadForm_pseudoInverse_multivariateGaussian (S : Matrix ι ι ℝ)
         rw [Submodule.map_norm_sq_starProjection_stdGaussian,
           Matrix.rank_eq_finrank_range_toEuclideanLin]
 
-/-- **Quadratic form of a standard Gaussian vector.** For a real symmetric matrix `B`, the
-quadratic form `⟪u, B u⟫` under the standard Gaussian law has the law of `∑ j, λ j * Z j ^ 2`,
-where `λ` are the eigenvalues of `B` and the `Z j` are independent standard normal variables. -/
+/-- *Quadratic form of a standard Gaussian vector.* For a real symmetric matrix {lean}`B`, the
+quadratic form $`\langle u, B u \rangle` under the standard Gaussian law has the law of
+$`\sum_j \lambda_j Z_j^2`, where $`\lambda` are the eigenvalues of {lean}`B` and the $`Z_j` are
+independent standard normal variables. -/
 theorem map_inner_toEuclideanLin_stdGaussian {B : Matrix ι ι ℝ}
     (hB : B.IsHermitian) :
     (stdGaussian (EuclideanSpace ℝ ι)).map (fun u ↦ ⟪u, B.toEuclideanLin u⟫) =
@@ -162,11 +174,12 @@ theorem map_inner_toEuclideanLin_stdGaussian {B : Matrix ι ι ℝ}
   simp only [Function.comp_apply, hB.inner_toEuclideanLin_sum_smul_eigenvectorBasis,
     RCLike.ofReal_real_eq_id, id_eq, Real.norm_eq_abs, sq_abs]
 
-/-- **Centred quadratic form of a Gaussian vector.** Under `N(m, S)`, if `√S * Θ * √S` is
-symmetric, the quadratic form `⟪x - m, Θ (x - m)⟫` has the law of `∑ j, λ j * Z j ^ 2`, where
-`λ` are the eigenvalues of `√S * Θ * √S` and the `Z j` are independent standard normal
-variables. No hypothesis on `S` is needed: for `S` not positive semidefinite, `√S = 0` and both
-laws are the point mass at `0`. -/
+/-- *Centred quadratic form of a Gaussian vector.* Under $`N(m, S)`, if
+$`\sqrt{S} \cdot \Theta \cdot \sqrt{S}` is symmetric, the quadratic form
+$`\langle x - m, \Theta (x - m) \rangle` has the law of $`\sum_j \lambda_j Z_j^2`, where $`\lambda`
+are the eigenvalues of $`\sqrt{S} \cdot \Theta \cdot \sqrt{S}` and the $`Z_j` are independent
+standard normal variables. No hypothesis on {lean}`S` is needed: for {lean}`S` not positive
+semidefinite, $`\sqrt{S} = 0` and both laws are the point mass at $`0`. -/
 theorem map_inner_toEuclideanLin_sub_multivariateGaussian
     (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) {Θ : Matrix ι ι ℝ}
     (hB : (CFC.sqrt S * Θ * CFC.sqrt S).IsHermitian) :
@@ -178,9 +191,9 @@ theorem map_inner_toEuclideanLin_sub_multivariateGaussian
   refine congrArg (Measure.map · _) (funext fun u ↦ ?_)
   rw [Function.comp_apply, add_sub_cancel_left, Matrix.inner_toEuclideanCLM_sqrt_toEuclideanLin]
 
-/-- **Squared norm of a centred Gaussian vector.** Under `N(0, S)` with `S` positive
-semidefinite, `‖x‖²` has the law of `∑ j, λ j * Z j ^ 2`, where `λ` are the eigenvalues of `S`
-and the `Z j` are independent standard normal variables. -/
+/-- *Squared norm of a centred Gaussian vector.* Under $`N(0, S)` with {lean}`S` positive
+semidefinite, $`\|x\|^2` has the law of $`\sum_j \lambda_j Z_j^2`, where $`\lambda` are the
+eigenvalues of {lean}`S` and the $`Z_j` are independent standard normal variables. -/
 theorem map_norm_sq_multivariateGaussian_eq_map_sum_eigenvalues_mul_sq {S : Matrix ι ι ℝ}
     (hS : S.PosSemidef) :
     (multivariateGaussian 0 S).map (fun x ↦ ‖x‖ ^ 2) =
@@ -207,8 +220,8 @@ open TauCeti.Probability
 variable {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω} [Fintype ι] [DecidableEq ι]
   {X : Ω → EuclideanSpace ℝ ι}
 
-/-- For a random vector `X` with law `N(m, S)` and positive-definite `S`, the quadratic form
-`Xᵀ S⁻¹ X` has the noncentral chi-squared law with noncentrality `mᵀ S⁻¹ m`. -/
+/-- For a random vector {lean}`X` with law $`N(m, S)` and positive-definite {lean}`S`, the quadratic
+form $`X^T S^{-1} X` has the noncentral chi-squared law with noncentrality $`m^T S^{-1} m`. -/
 theorem HasLaw.quadForm_inv_multivariateGaussian {m : EuclideanSpace ℝ ι} {S : Matrix ι ι ℝ}
     (hX : HasLaw X (multivariateGaussian m S) P) (hS : S.PosDef) :
     HasLaw (fun ω ↦ WithLp.ofLp (X ω) ⬝ᵥ (S⁻¹ *ᵥ WithLp.ofLp (X ω)))
@@ -216,9 +229,9 @@ theorem HasLaw.quadForm_inv_multivariateGaussian {m : EuclideanSpace ℝ ι} {S 
         (WithLp.ofLp m ⬝ᵥ (S⁻¹ *ᵥ WithLp.ofLp m)).toNNReal) P :=
   (HasLaw.mk (by fun_prop) (map_quadForm_inv_multivariateGaussian m S hS)).fun_comp hX
 
-/-- For a random vector `X` with law `N(0, S)` and positive-semidefinite `S`, the quadratic
-form `Xᵀ S⁺ X` in the Moore–Penrose inverse has the chi-squared law with `rank S` degrees of
-freedom. -/
+/-- For a random vector {lean}`X` with law $`N(0, S)` and positive-semidefinite {lean}`S`, the
+quadratic form $`X^T S^+ X` in the Moore–Penrose inverse has the chi-squared law with
+$`\operatorname{rank} S` degrees of freedom. -/
 theorem HasLaw.quadForm_pseudoInverse_multivariateGaussian {S : Matrix ι ι ℝ}
     (hX : HasLaw X (multivariateGaussian 0 S) P) (hS : S.PosSemidef) :
     HasLaw (fun ω ↦ WithLp.ofLp (X ω) ⬝ᵥ (S.covariancePseudoInverse *ᵥ WithLp.ofLp (X ω)))

@@ -8,11 +8,13 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Continuity
 public import TauCeti.Probability.Distributions.LogNormal.Basic
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of log-normal laws
 
 Log-normal laws depend jointly weakly continuously on their log-mean and nonnegative
-log-variance. This includes convergence to the Dirac law at `exp m` as the log-variance tends
+log-variance. This includes convergence to the Dirac law at $`\exp m` as the log-variance tends
 to zero.
 
 The result follows by pushing the weakly continuous Gaussian family forward along the fixed
@@ -40,7 +42,7 @@ theorem continuous_logNormalMeasure :
   exact (logNormalMeasure_map_exp p.1 p.2).symm
 
 /-- As the log-variance tends to zero, the log-normal law converges weakly to the point mass at
-`exp m`. -/
+$`\exp m`. -/
 theorem tendsto_logNormalMeasure_nhds_zero_dirac (m : ℝ) :
     Tendsto (fun v : ℝ≥0 ↦ (logNormalMeasure m v).toProbabilityMeasure) (nhds 0)
       (nhds (Measure.dirac (Real.exp m)).toProbabilityMeasure) := by

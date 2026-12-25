@@ -7,18 +7,21 @@ module
 
 public import Mathlib.Probability.Distributions.Poisson.Basic
 import TauCeti.Analysis.SpecialFunctions.Log.Factorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poisson mass at a natural mean
 
-For a natural number `n ≥ 1`, the Poisson law of mean `n` gives the point `n` the mass
-`e^(-n) n^n / n!`. The upper Stirling bound `n! ≤ e √n (n / e)^n` shows that this mass is at
-least `1 / (e √n)`.
+For a natural number $`n \ge 1`, the Poisson law of mean $`n` gives the point $`n` the mass
+$`e^{-n} n^n / n!`. The upper Stirling bound $`n! \le e \sqrt{n} (n / e)^n` shows that this mass is
+at least $`1 / (e \sqrt{n})`.
 
 ## Main statements
 
-* `TauCeti.Probability.inv_poissonMeasure_natCast_singleton_le`: for `n ≠ 0`,
-  `(Po(n){n})⁻¹ ≤ e √n`.
+* {forward}`TauCeti.Probability.inv_poissonMeasure_natCast_singleton_le`: for $`n \ne 0`,
+  $`(\operatorname{Po}(n)\{n\})^{-1} \le e \sqrt{n}`.
 -/
 
 public section
@@ -28,8 +31,8 @@ open scoped NNReal Nat
 
 namespace TauCeti.Probability
 
-/-- For `n ≠ 0`, the Poisson law of mean `n` gives the point `n` a mass of at least
-`1 / (e √n)`. -/
+/-- For $`n \ne 0`, the Poisson law of mean {lean}`n` gives the point {lean}`n` a mass of at least
+$`1 / (e \sqrt{n})`. -/
 theorem inv_poissonMeasure_natCast_singleton_le {n : ℕ} (hn : n ≠ 0) :
     (poissonMeasure (n : ℝ≥0) {n})⁻¹ ≤ ENNReal.ofReal (exp 1 * √(n : ℝ)) := by
   have hreal : 1 ≤ exp (-n) * n ^ n / n ! * (exp 1 * √n) := by

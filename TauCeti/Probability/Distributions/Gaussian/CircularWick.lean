@@ -7,42 +7,45 @@ module
 
 public import TauCeti.Combinatorics.Enumerative.PerfectMatching.Bipartite
 public import TauCeti.Probability.Distributions.Gaussian.Wick
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex Wick formula for circular Gaussian observables
 
-Let `μ` be a Gaussian measure on a real normed space and let `L a` (`a : α`) and `M b` (`b : β`)
-be real-linear complex observables. Suppose that within each family, centred pseudo-covariances
-at distinct positions vanish, `E[(L a - E L a) (L a' - E L a')] = 0` and
-likewise for `M`, for `a ≠ a'` and `b ≠ b'` respectively. Then the centred mixed moment of the
-`L a` and of the conjugates of the `M b` is a permanent:
+Let $`\mu` be a Gaussian measure on a real normed space and let $`L(a)` ($`a : \alpha`) and $`M(b)`
+($`b : \beta`) be real-linear complex observables. Suppose that within each family, centred
+pseudo-covariances at distinct positions vanish, $`E[(L(a) - E\,L(a))(L(a') - E\,L(a'))] = 0` and
+likewise for $`M`, for $`a \ne a'` and $`b \ne b'` respectively. Then the centred mixed moment of
+the $`L(a)` and of the conjugates of the $`M(b)` is a permanent:
 
-`E[∏ a, (L a - E L a) * ∏ b, conj (M b - E M b)]`
-`  = ∑ e : α ≃ β, ∏ a, E[(L a - E L a) conj (M (e a) - E M (e a))]`.
+$`E\left[\prod_{a} (L(a) - E\,L(a)) \cdot \prod_{b} \overline{M(b) - E\,M(b)}\right]`
+$`= \sum_{e : \alpha \simeq \beta} \prod_{a} E\left[(L(a) - E\,L(a))\,\overline{M(e(a)) - E\,M(e(a))}\right]`.
 
-In particular it vanishes unless `α` and `β` have the same cardinality. This is the complex
-Wick/Isserlis formula for circular complex Gaussian vectors (see Reed, 1962), such as
-the entries of a matrix from the complex Ginibre ensemble. It follows from the
-real-linear Wick formula over the positions `α ⊕ β`: the pairings inside `α` or inside `β`
-carry a vanishing pseudo-covariance, so only the matchings given by bijections `α ≃ β`
+In particular it vanishes unless $`\alpha` and $`\beta` have the same cardinality. This is the
+complex Wick/Isserlis formula for circular complex Gaussian vectors (see Reed, 1962), such as the
+entries of a matrix from the complex Ginibre ensemble. It follows from the real-linear Wick formula
+over the positions $`\alpha \oplus \beta`: the pairings inside $`\alpha` or inside $`\beta` carry a
+vanishing pseudo-covariance, so only the matchings given by bijections $`\alpha \simeq \beta`
 contribute.
 
 ## Main results
 
-* `ProbabilityTheory.IsGaussian.integral_prod_sub_mul_prod_conj_sub_eq_sum_equiv`:
+* {forward}`ProbabilityTheory.IsGaussian.integral_prod_sub_mul_prod_conj_sub_eq_sum_equiv`:
   the permanent formula for a Gaussian measure.
-* `ProbabilityTheory.HasGaussianLaw.integral_prod_sub_mul_prod_conj_sub_eq_sum_equiv`:
+* {forward}`ProbabilityTheory.HasGaussianLaw.integral_prod_sub_mul_prod_conj_sub_eq_sum_equiv`:
   the same formula for observables of a random variable with a Gaussian law.
-* `ProbabilityTheory.HasGaussianLaw.integral_prod_sub_mul_prod_conj_sub_eq_zero_of_card_ne`:
+* {forward}`ProbabilityTheory.HasGaussianLaw.integral_prod_sub_mul_prod_conj_sub_eq_zero_of_card_ne`:
   the moment vanishes when the numbers of plain and of conjugated factors differ.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, §2.4, Lemma 2.4.5 (Gaussian integration by parts).
 * L. Isserlis, *On a formula for the product-moment coefficient of any order of a normal
   frequency distribution in any number of variables*, Biometrika 12 (1918), 134–139.
-* I. S. Reed, *On a moment theorem for complex Gaussian processes*,
+* I. S. Reed, _On a moment theorem for complex Gaussian processes_,
   IRE Transactions on Information Theory 8 (1962), 194–195, doi:10.1109/TIT.1962.1057719.
 -/
 
@@ -56,12 +59,12 @@ namespace ProbabilityTheory.IsGaussian
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Complex Wick formula.** For a Gaussian measure `μ` and real-linear complex observables
-`L a` and `M b` whose centred pseudo-covariances `E[(L a - E L a) (L a' - E L a')]` and
-`E[(M b - E M b) (M b' - E M b')]` vanish at distinct positions, the centred moment of the
-`L a` and of the conjugates of the `M b` is the permanent
-`∑ e : α ≃ β, ∏ a, E[(L a - E L a) conj (M (e a) - E M (e a))]`, which is `0` when `α` and
-`β` have different cardinalities. -/
+/-- *Complex Wick formula.* For a Gaussian measure {lean}`μ` and real-linear complex observables
+$`L(a)` and $`M(b)` whose centred pseudo-covariances $`E[(L(a) - E\,L(a))(L(a') - E\,L(a'))]` and
+$`E[(M(b) - E\,M(b))(M(b') - E\,M(b'))]` vanish at distinct positions, the centred moment of the
+$`L(a)` and of the conjugates of the $`M(b)` is the permanent
+$`\sum_{e : \alpha \simeq \beta} \prod_{a} E\left[(L(a) - E\,L(a))\,\overline{M(e(a)) - E\,M(e(a))}\right]`,
+which is $`0` when {lean}`α` and {lean}`β` have different cardinalities. -/
 theorem integral_prod_sub_mul_prod_conj_sub_eq_sum_equiv (μ : Measure E) [IsGaussian μ]
     {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
     (L : α → E →L[ℝ] ℂ) (M : β → E →L[ℝ] ℂ)
@@ -90,11 +93,12 @@ namespace ProbabilityTheory.HasGaussianLaw
 variable {Ω E : Type*} [MeasurableSpace Ω] {P : Measure Ω} [NormedAddCommGroup E]
   [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {X : Ω → E}
 
-/-- **Complex Wick formula for a Gaussian random variable.** If `X` has a Gaussian law and the
-real-linear complex observables `L a (X ω)`, and also the `M b (X ω)`, have vanishing centred
-pseudo-covariances at distinct positions, then the centred moment of the `L a (X ω)` and of the
-conjugates of the `M b (X ω)` is the permanent of the centred covariances
-`E[(L a (X) - E L a (X)) conj (M b (X) - E M b (X))]`, summed over the bijections `α ≃ β`. -/
+/-- *Complex Wick formula for a Gaussian random variable.* If {lean}`X` has a Gaussian law and the
+real-linear complex observables $`L(a)(X(\omega))`, and also the $`M(b)(X(\omega))`, have vanishing
+centred pseudo-covariances at distinct positions, then the centred moment of the $`L(a)(X(\omega))`
+and of the conjugates of the $`M(b)(X(\omega))` is the permanent of the centred covariances
+$`E\left[(L(a)(X) - E\,L(a)(X))\,\overline{M(b)(X) - E\,M(b)(X)}\right]`, summed over the bijections
+$`\alpha \simeq \beta`. -/
 theorem integral_prod_sub_mul_prod_conj_sub_eq_sum_equiv (hX : HasGaussianLaw X P)
     {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
     (L : α → E →L[ℝ] ℂ) (M : β → E →L[ℝ] ℂ)

@@ -8,27 +8,30 @@ module
 public import TauCeti.Probability.Distributions.Semicircle.LocationScale
 import TauCeti.Analysis.SpecialFunctions.Integrals.Sqrt.OneSubSqDivLinear
 
+set_option doc.verso true
+
 /-!
 # The inverse moment of a semicircle law
 
-When the semicircle law with centre `a` and variance `v` is carried by `[0, ∞)`, that is when
-`2 * √v ≤ a`, the function `x ↦ x⁻¹` is integrable against it, and for `0 < v`
+When the semicircle law with centre $`a` and variance $`v` is carried by $`[0, \infty)`, that is
+when $`2 \cdot \sqrt{v} \le a`, the function $`x \mapsto x^{-1}` is integrable against it, and for
+$`0 < v`
 
-`∫ x⁻¹ d(semicircleReal a v) = (a - √(a² - 4v)) / (2v)`.
+$`\int x^{-1} \, d\operatorname{semicircleReal}(a, v) = \frac{a - \sqrt{a^2 - 4v}}{2v}`.
 
-At the boundary case `a = 2 * √v` the support touches `0` and `x⁻¹` is unbounded, but it remains
-integrable. These are the facts needed to normalize the Marchenko–Pastur law, whose absolutely
-continuous part is `x⁻¹` times a semicircle law.
+At the boundary case $`a = 2 \cdot \sqrt{v}` the support touches $`0` and $`x^{-1}` is unbounded,
+but it remains integrable. These are the facts needed to normalize the Marchenko–Pastur law, whose
+absolutely continuous part is $`x^{-1}` times a semicircle law.
 
-On the unit-radius law the integral becomes `∫_{-1}^{1} √(1 - t²) / (c + r t) dt` with
-`c = a` and `r = 2√v`, which `TauCeti.integral_sqrt_one_sub_sq_mul_inv` evaluates as
-`π (c - √(c² - r²)) / r²`.
+On the unit-radius law the integral becomes $`\int_{-1}^1 \sqrt{1 - t^2} / (c + r t) dt` with
+$`c = a` and $`r = 2\sqrt{v}`, which {name}`TauCeti.integral_sqrt_one_sub_sq_mul_inv` evaluates as
+$`\pi (c - \sqrt{c^2 - r^2}) / r^2`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.1.1.
-* Z. D. Bai, J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. D. Bai, J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   2nd ed., Springer, 2010, §3.1.
 -/
 
@@ -41,8 +44,9 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- The function `x ↦ x⁻¹` is integrable against a semicircle law carried by `[0, ∞)`. At
-`a = 2 * √v` it is unbounded near the lower edge `0`, but still integrable. -/
+/-- The function $`x \mapsto x^{-1}` is integrable against a semicircle law carried by
+$`[0, \infty)`. At $`a = 2 \cdot \sqrt{v}` it is unbounded near the lower edge $`0`, but still
+integrable. -/
 theorem integrable_inv_semicircleReal {a : ℝ} {v : ℝ≥0} (h : 2 * √v ≤ a) :
     Integrable (fun x ↦ x⁻¹) (semicircleReal a v) := by
   rcases eq_zero_or_pos v with rfl | hv
@@ -62,8 +66,10 @@ theorem integrable_inv_semicircleReal {a : ℝ} {v : ℝ≥0} (h : 2 * √v ≤ 
       rcases ht with ht | ht <;> nlinarith
     simp [semicirclePDFReal_apply, sqrt_eq_zero_of_nonpos ht']
 
-/-- The inverse moment of a semicircle law carried by `[0, ∞)`:
-`∫ x⁻¹ d(semicircleReal a v) = (a - √(a² - 4v)) / (2v)` for `0 < v` and `2 * √v ≤ a`. -/
+/-- The inverse moment of a semicircle law carried by $`[0, \infty)`:
+$`\int x^{-1} \, d\operatorname{semicircleReal}(a, v) = \frac{a - \sqrt{a^2 - 4v}}{2v}` for $`0 < v`
+and $`2 \cdot \sqrt{v} \le a`.
+-/
 theorem integral_inv_semicircleReal {a : ℝ} {v : ℝ≥0} (hv : 0 < v) (h : 2 * √v ≤ a) :
     ∫ x, x⁻¹ ∂semicircleReal a v = (a - √(a ^ 2 - 4 * v)) / (2 * v) := by
   have hr : 0 < 2 * √v := by positivity

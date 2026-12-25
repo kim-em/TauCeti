@@ -14,43 +14,51 @@ import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.Probability.Distributions.Beta.Symmetric
 import TauCeti.Probability.Distributions.MarchenkoPastur.Moments
 import TauCeti.Probability.Moments.CompactDeterminacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quarter-circle law
 
-The quarter-circle law is the law of `|X|` for `X` distributed as the semicircle law of variance
-one, which is supported on `[-2, 2]`. It has density `π⁻¹ √(4 - s²)` on `[0, 2]`.
+The quarter-circle law is the law of $`|X|` for $`X` distributed as the semicircle law of variance
+one, which is supported on $`[-2, 2]`. It has density $`\pi^{-1} \sqrt{4 - s^2}` on $`[0, 2]`.
 
-It is the limiting law of the singular values of `Xₙ / √n` for a square matrix `Xₙ` with i.i.d.
-entries of variance one; correspondingly, the square of a quarter-circle variable has the
-Marchenko–Pastur law of ratio one, the limiting eigenvalue law of `Xₙ Xₙ* / n`. The squared
-quarter-circle law and `marchenkoPastur 1` are both carried by `[0, 4]` and have the same moments,
-the Catalan numbers, which identifies them. The symmetric beta realization of the semicircle law
-gives the real moments of the quarter-circle law and shows that `marchenkoPastur 1` is the image of
-`Beta(1 / 2, 3 / 2)` under `t ↦ 4 t`.
+It is the limiting law of the singular values of $`X_n / \sqrt{n}` for a square matrix $`X_n` with
+i.i.d. entries of variance one; correspondingly, the square of a quarter-circle variable has the
+Marchenko–Pastur law of ratio one, the limiting eigenvalue law of $`X_n X_n^* / n`. The squared
+quarter-circle law and {forward_lean (ns := TauCeti.Probability)}`marchenkoPastur 1` are both
+carried by $`[0, 4]` and have the same moments, the Catalan numbers, which identifies them. The
+symmetric beta realization of the semicircle law gives the real moments of the quarter-circle law
+and shows that {forward_lean (ns := TauCeti.Probability)}`marchenkoPastur 1` is the image of
+$`\operatorname{Beta}(1 / 2, 3 / 2)` under $`t \mapsto 4 t`.
 
 ## Main definitions
 
-* `TauCeti.Probability.quarterCircle`: the image of `semicircleReal 0 1` under `x ↦ |x|`.
+* {forward}`TauCeti.Probability.quarterCircle`: the image of
+  {forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 1` under $`x \mapsto |x|`.
 
 ## Main results
 
-* `TauCeti.Probability.isProbabilityMeasure_quarterCircle`: total mass one.
-* `TauCeti.Probability.quarterCircle_eq_withDensity`: the density `π⁻¹ √(4 - s²)` on `(0, ∞)`.
-* `TauCeti.Probability.ae_mem_Icc_quarterCircle`: the law is carried by `[0, 2]`.
-* `TauCeti.Probability.support_quarterCircle`: its topological support is exactly `[0, 2]`.
-* `TauCeti.Probability.integral_pow_two_mul_quarterCircle`: even moments agree with those of the
-  semicircle law.
-* `TauCeti.Probability.integral_sq_quarterCircle`: the second moment is one.
-* `TauCeti.Probability.integral_rpow_quarterCircle`: the real moments
-  `∫ s ^ q = 2 ^ (q + 1) B((q + 1) / 2, 3 / 2) / π` for `q > -1`.
-* `TauCeti.Probability.integral_id_quarterCircle`: the mean is `8 / (3 π)`.
-* `TauCeti.Probability.map_sq_quarterCircle`: the square of a quarter-circle variable has law
-  `marchenkoPastur 1`.
-* `TauCeti.Probability.map_sqrt_marchenkoPastur_one`: conversely, the square root of a
-  `marchenkoPastur 1` variable has the quarter-circle law.
-* `TauCeti.Probability.marchenkoPastur_one_eq_map_betaMeasure`: `marchenkoPastur 1` is the image of
-  `Beta(1 / 2, 3 / 2)` under `t ↦ 4 t`.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_quarterCircle`: total mass one.
+* {forward}`TauCeti.Probability.quarterCircle_eq_withDensity`: the density
+  $`\pi^{-1} \sqrt{4 - s^2}` on $`(0, \infty)`.
+* {forward}`TauCeti.Probability.ae_mem_Icc_quarterCircle`: the law is carried by $`[0, 2]`.
+* {forward}`TauCeti.Probability.support_quarterCircle`: its topological support is exactly
+  $`[0, 2]`.
+* {forward}`TauCeti.Probability.integral_pow_two_mul_quarterCircle`: even moments agree with those
+  of the semicircle law.
+* {forward}`TauCeti.Probability.integral_sq_quarterCircle`: the second moment is one.
+* {forward}`TauCeti.Probability.integral_rpow_quarterCircle`: the real moments
+  $`\int s^q = 2^{q + 1} B((q + 1) / 2, 3 / 2) / \pi` for $`q > -1`.
+* {forward}`TauCeti.Probability.integral_id_quarterCircle`: the mean is $`8 / (3 \pi)`.
+* {forward}`TauCeti.Probability.map_sq_quarterCircle`: the square of a quarter-circle variable has
+  law {forward_lean (ns := TauCeti.Probability)}`marchenkoPastur 1`.
+* {forward}`TauCeti.Probability.map_sqrt_marchenkoPastur_one`: conversely, the square root of a
+  {forward_lean (ns := TauCeti.Probability)}`marchenkoPastur 1` variable has the quarter-circle law.
+* {forward}`TauCeti.Probability.marchenkoPastur_one_eq_map_betaMeasure`:
+  {forward_lean (ns := TauCeti.Probability)}`marchenkoPastur 1` is the image of
+  $`\operatorname{Beta}(1 / 2, 3 / 2)` under $`t \mapsto 4 t`.
 -/
 
 public section
@@ -62,7 +70,7 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Probability
 
-/-- The quarter-circle law: the law of `|X|` for `X` a semicircle variable of variance one. -/
+/-- The quarter-circle law: the law of $`|X|` for $`X` a semicircle variable of variance one. -/
 def quarterCircle : Measure ℝ := (semicircleReal 0 1).map fun x ↦ |x|
 
 theorem quarterCircle_def : quarterCircle = (semicircleReal 0 1).map fun x ↦ |x| := (rfl)
@@ -72,7 +80,7 @@ instance isProbabilityMeasure_quarterCircle : IsProbabilityMeasure quarterCircle
   ⟨by rw [quarterCircle_def, Measure.map_apply (continuous_abs.measurable) MeasurableSet.univ]
       simp⟩
 
-/-- The quarter-circle law has density `π⁻¹ √(4 - s²)` on the positive half-line. -/
+/-- The quarter-circle law has density $`\pi^{-1} \sqrt{4 - s^2}` on the positive half-line. -/
 theorem quarterCircle_eq_withDensity :
     quarterCircle = volume.withDensity
       ((Ioi 0).indicator fun s : ℝ ↦ ENNReal.ofReal (Real.pi⁻¹ * Real.sqrt (4 - s ^ 2))) := by
@@ -88,7 +96,7 @@ theorem quarterCircle_eq_withDensity :
     ring
   · simp [indicator_of_notMem hs]
 
-/-- The quarter-circle law is carried by `[0, 2]`. -/
+/-- The quarter-circle law is carried by $`[0, 2]`. -/
 theorem ae_mem_Icc_quarterCircle : ∀ᵐ s ∂quarterCircle, s ∈ Icc (0 : ℝ) 2 := by
   rw [quarterCircle_def]
   refine (ae_map_iff (continuous_abs.measurable.aemeasurable) measurableSet_Icc).2 ?_
@@ -96,7 +104,7 @@ theorem ae_mem_Icc_quarterCircle : ∀ᵐ s ∂quarterCircle, s ∈ Icc (0 : ℝ
   simp only [NNReal.coe_one, Real.sqrt_one, mul_one, zero_sub, zero_add, mem_Icc] at hx
   exact ⟨abs_nonneg x, abs_le.2 hx⟩
 
-/-- The `2k`th moment of the quarter-circle law is the Catalan number `catalan k`. -/
+/-- The $`2k`th moment of the quarter-circle law is the Catalan number {lean}`catalan k`. -/
 @[simp]
 theorem integral_pow_two_mul_quarterCircle (k : ℕ) :
     ∫ s, s ^ (2 * k) ∂quarterCircle = catalan k := by
@@ -112,7 +120,7 @@ theorem integral_pow_two_mul_quarterCircle (k : ℕ) :
 theorem integral_sq_quarterCircle : ∫ s, s ^ 2 ∂quarterCircle = 1 := by
   simpa using integral_pow_two_mul_quarterCircle 1
 
-/-- The topological support of the quarter-circle law is `[0, 2]`. -/
+/-- The topological support of the quarter-circle law is $`[0, 2]`. -/
 @[simp]
 theorem support_quarterCircle : quarterCircle.support = Icc 0 2 := by
   have himage : (fun x : ℝ ↦ |x|) '' Icc (-2) 2 = Icc 0 2 := by
@@ -124,8 +132,8 @@ theorem support_quarterCircle : quarterCircle.support = Icc 0 2 := by
     continuous_abs, support_semicircleReal]
   norm_num [himage]
 
-/-- The real moments of the quarter-circle law: for `q > -1`,
-`∫ s ^ q = 2 ^ (q + 1) B((q + 1) / 2, 3 / 2) / π`, with `B` Euler's beta function. -/
+/-- The real moments of the quarter-circle law: for $`q > -1`,
+$`\int s^q = 2^{q + 1} B((q + 1) / 2, 3 / 2) / \pi`, with $`B` Euler's beta function. -/
 theorem integral_rpow_quarterCircle {q : ℝ} (hq : -1 < q) :
     ∫ s, s ^ q ∂quarterCircle = 2 ^ (q + 1) * beta ((q + 1) / 2) (3 / 2) / π := by
   -- Write the quarter-circle law as the image of the centred `Beta(3/2, 3/2)` law under
@@ -147,7 +155,7 @@ theorem integral_rpow_quarterCircle {q : ℝ} (hq : -1 < q) :
   rw [integral_const_mul, hmom, hbeta, rpow_add_one two_ne_zero]
   field_simp
 
-/-- The mean of the quarter-circle law is `8 / (3 π)`. -/
+/-- The mean of the quarter-circle law is $`8 / (3 \pi)`. -/
 @[simp]
 theorem integral_id_quarterCircle : ∫ s, s ∂quarterCircle = 8 / (3 * π) := by
   have h := integral_rpow_quarterCircle (q := 1) (by norm_num)
@@ -172,13 +180,14 @@ theorem map_sq_quarterCircle : quarterCircle.map (· ^ 2) = marchenkoPastur 1 :=
   simp_rw [← pow_mul]
   exact integral_pow_two_mul_quarterCircle n
 
-/-- The square root of a `marchenkoPastur 1` variable has the quarter-circle law. -/
+/-- The square root of a {lean}`marchenkoPastur 1` variable has the quarter-circle law. -/
 @[simp]
 theorem map_sqrt_marchenkoPastur_one : (marchenkoPastur 1).map sqrt = quarterCircle := by
   rw [← map_sq_quarterCircle]
   exact Measure.map_sqrt_map_sq _ (ae_mem_Icc_quarterCircle.mono fun _ hs ↦ hs.1)
 
-/-- The Marchenko–Pastur law of ratio one is the image of `Beta(1 / 2, 3 / 2)` under `t ↦ 4 t`. -/
+/-- The Marchenko–Pastur law of ratio one is the image of $`\operatorname{Beta}(1 / 2, 3 / 2)` under
+$`t \mapsto 4 t`. -/
 theorem marchenkoPastur_one_eq_map_betaMeasure :
     marchenkoPastur 1 = (betaMeasure (1 / 2) (3 / 2)).map (4 * ·) := by
   rw [← map_sq_quarterCircle, ← betaMeasure_map_centered_sq,

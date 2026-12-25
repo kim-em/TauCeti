@@ -13,6 +13,8 @@ public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import TauCeti.Probability.Distributions.Exponential.Measurability
 import TauCeti.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Hyperexponential distributions
 
@@ -27,7 +29,7 @@ every active rate is positive.
 
 ## References
 
-* S. Asmussen, *Applied Probability and Queues*, 2nd ed., Springer (2003), Chapter III, §4,
+* S. Asmussen, _Applied Probability and Queues_, 2nd ed., Springer (2003), Chapter III, §4,
   on phase-type distributions and finite mixtures of exponentials.
 -/
 
@@ -43,8 +45,8 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι]
 variable {p : StdSimplex ℝ≥0 ι} {r : ι → ℝ} {x : ℝ}
 
-/-- The finite mixture of exponential laws with weights `p` and rates `r`. It is zero unless
-every positive-weight component has positive rate. -/
+/-- The finite mixture of exponential laws with weights {lean}`p` and rates {lean}`r`. It is zero
+unless every positive-weight component has positive rate. -/
 def hyperexponentialMeasure (p : StdSimplex ℝ≥0 ι) (r : ι → ℝ) : Measure ℝ :=
   if ∀ i, 0 < p.weights i → 0 < r i then
     ∑ i, (p.weights i : ℝ≥0∞) • expMeasure (r i)
@@ -290,7 +292,7 @@ theorem ae_pos_hyperexponentialMeasure (p : StdSimplex ℝ≥0 ι) (r : ι → �
     by_contra h
     exact hx (by simp [hyperexponentialPDF, hyperexponentialPDFReal, h])
 
-/-- The topological support is `[0, ∞)`: its boundary point zero is not an atom. -/
+/-- The topological support is $`[0, \infty)`: its boundary point zero is not an atom. -/
 @[simp]
 theorem support_hyperexponentialMeasure (hr : ∀ i, 0 < p.weights i → 0 < r i) :
     (hyperexponentialMeasure p r).support = Ici 0 := by

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.MultivariateT.Marginal
 public import TauCeti.Probability.Distributions.StudentT.Quantile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endpoint limits for multivariate t projection quantiles
@@ -18,14 +21,14 @@ lower and upper limits are respectively minus and plus infinity.
 
 ## Main results
 
-* `TauCeti.Probability.tendsto_quantile_multivariateTMeasure_projection_nhdsGT_zero` gives the
-  lower endpoint limit.
-* `TauCeti.Probability.tendsto_quantile_multivariateTMeasure_projection_nhdsLT_one` gives the
-  upper endpoint limit.
+* {forward}`TauCeti.Probability.tendsto_quantile_multivariateTMeasure_projection_nhdsGT_zero` gives
+  the lower endpoint limit.
+* {forward}`TauCeti.Probability.tendsto_quantile_multivariateTMeasure_projection_nhdsLT_one` gives
+  the upper endpoint limit.
 
 ## References
 
-* S. Kotz and S. Nadarajah, *Multivariate t Distributions and Their Applications*, Cambridge
+* S. Kotz and S. Nadarajah, _Multivariate t Distributions and Their Applications_, Cambridge
   University Press, 2004, chapter 1.
 -/
 

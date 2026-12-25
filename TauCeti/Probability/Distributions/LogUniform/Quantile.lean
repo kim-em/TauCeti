@@ -8,20 +8,22 @@ module
 public import TauCeti.Probability.Distributions.LogUniform.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Endpoint limits of log-uniform quantiles
 
-For valid endpoints `0 < a < b`, the log-uniform quantile is the geometric interpolation
-`a * (b / a) ^ u`. This file proves that its one-sided limits at probability levels zero and one
-are the support endpoints `a` and `b`, respectively.
+For valid endpoints $`0 < a < b`, the log-uniform quantile is the geometric interpolation
+$`a \cdot (b / a)^u`. This file proves that its one-sided limits at probability levels zero and one
+are the support endpoints $`a` and $`b`, respectively.
 
-The limits are stated in `EReal` to match the endpoint API for distributions whose support may be
-unbounded. They only use interior probability levels and therefore do not depend on the totalized
+The limits are stated in {name}`EReal` to match the endpoint API for distributions whose support may
+be unbounded. They only use interior probability levels and therefore do not depend on the totalized
 values of the quantile at zero and one.
 
 ## Reference
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1, 2nd ed.,
   Wiley (1994), section 15.5.
 -/
 
@@ -35,8 +37,8 @@ namespace TauCeti.Probability
 
 variable {a b : ℝ}
 
-/-- Log-uniform quantiles tend to the lower support endpoint `a` as the probability level tends
-to zero from above. -/
+/-- Log-uniform quantiles tend to the lower support endpoint {lean}`a` as the probability level
+tends to zero from above. -/
 theorem tendsto_quantile_logUniformMeasure_nhdsGT_zero (ha : 0 < a) (hab : a < b) :
     Tendsto (fun u ↦ ((logUniformMeasure a b).quantile u : EReal)) (𝓝[>] 0) (𝓝 (a : EReal)) := by
   have hb : 0 < b := ha.trans hab
@@ -48,8 +50,8 @@ theorem tendsto_quantile_logUniformMeasure_nhdsGT_zero (ha : 0 < a) (hab : a < b
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with u hu
   exact congrArg (fun x : ℝ ↦ (x : EReal)) (quantile_logUniformMeasure ha hab hu).symm
 
-/-- Log-uniform quantiles tend to the upper support endpoint `b` as the probability level tends
-to one from below. -/
+/-- Log-uniform quantiles tend to the upper support endpoint {lean}`b` as the probability level
+tends to one from below. -/
 theorem tendsto_quantile_logUniformMeasure_nhdsLT_one (ha : 0 < a) (hab : a < b) :
     Tendsto (fun u ↦ ((logUniformMeasure a b).quantile u : EReal)) (𝓝[<] 1) (𝓝 (b : EReal)) := by
   have hb : 0 < b := ha.trans hab

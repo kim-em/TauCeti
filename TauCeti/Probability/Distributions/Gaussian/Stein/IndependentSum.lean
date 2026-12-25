@@ -9,55 +9,61 @@ public import Mathlib.Probability.Independence.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Stein.Wasserstein
 import Mathlib.Probability.Independence.Integration
 import TauCeti.Probability.Moments.AbsThird
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Normal approximation of sums of independent variables in `W₁`
+# Normal approximation of sums of independent variables in $`W_1`
 
-Let `X₁, …, Xₙ` be independent real random variables with `E Xᵢ = 0`, `E|Xᵢ|³ < ∞` and
-`∑ E Xᵢ² = 1`, and let `W = ∑ Xᵢ`. Stein's method bounds the `1`-Wasserstein distance from the
-law of `W` to the standard normal law `γ`:
+Let $`X_1, \ldots, X_n` be independent real random variables with $`E X_i = 0`, $`E|X_i|^3 < \infty`
+and $`\sum E X_i^2 = 1`, and let $`W = \sum X_i`. Stein's method bounds the $`1`-Wasserstein
+distance from the law of $`W` to the standard normal law $`\gamma`:
 
     W₁(law of W, γ) ≤ 2 ∑ E Xᵢ² · E|Xᵢ| + ∑ E|Xᵢ|³ ≤ 3 ∑ E|Xᵢ|³.
 
-This is a quantitative central limit theorem: for `Xᵢ = ξᵢ / √n` with `ξᵢ` i.i.d., centred, of
-variance `1` and finite third moment, the right side is `3 E|ξ₁|³ / √n`.
+This is a quantitative central limit theorem: for $`X_i = \xi_i / \sqrt{n}` with $`\xi_i` i.i.d.,
+centred, of variance $`1` and finite third moment, the right side is $`3 E|\xi_1|^3 / \sqrt{n}`.
 
-The bound of `W₁(μ, γ)` through the Stein class reduces it to a bound on the Stein operator
-`|E f′(W) - E[W f(W)]|`, uniformly over the Stein class: the `f` with `|f| ≤ 1`, `|f′| ≤ √(2/π)`
-and `f′` `2`-Lipschitz.
+The bound of $`W_1(\mu, \gamma)` through the Stein class reduces it to a bound on the Stein operator
+$`|E f'(W) - E[W f(W)]|`, uniformly over the Stein class: the $`f` with $`|f| \le 1`,
+$`|f'| \le \sqrt{2/\pi}` and $`f'` $`2`-Lipschitz.
 
 ## Main results
 
-* `TauCeti.Probability.abs_integral_deriv_sub_mul_le_of_iIndepFun`: for `f` in the Stein class,
-  `|E f′(W) - E[W f(W)]| ≤ 2 ∑ E Xᵢ² · E|Xᵢ| + ∑ E|Xᵢ|³`.
-* `TauCeti.Probability.wassersteinEDist_map_sum_le`:
-  `W₁(law of W, γ) ≤ 2 ∑ E Xᵢ² · E|Xᵢ| + ∑ E|Xᵢ|³`.
-* `TauCeti.Probability.wassersteinEDist_map_sum_le_three_mul`:
-  `W₁(law of W, γ) ≤ 3 ∑ E|Xᵢ|³`.
+* {forward}`TauCeti.Probability.abs_integral_deriv_sub_mul_le_of_iIndepFun`: for $`f` in the Stein
+  class, $`|E f'(W) - E[W f(W)]| \le 2 \sum E X_i^2 \cdot E|X_i| + \sum E|X_i|^3`.
+* {forward}`TauCeti.Probability.wassersteinEDist_map_sum_le`:
+  $`W_1(\text{law of } W, \gamma) \le 2 \sum E X_i^2 \cdot E|X_i| + \sum E|X_i|^3`.
+* {forward}`TauCeti.Probability.wassersteinEDist_map_sum_le_three_mul`:
+  $`W_1(\text{law of } W, \gamma) \le 3 \sum E|X_i|^3`.
 
 ## Implementation notes
 
-The Stein operator is expanded by leaving one summand out. With `Wᵢ = W - Xᵢ`, which is
-independent of `Xᵢ`, the centring of `Xᵢ` and the first-order Taylor bound
-`|f(Wᵢ + Xᵢ) - f(Wᵢ) - Xᵢ f′(Wᵢ)| ≤ Xᵢ²` (`TauCeti.Probability.abs_sub_sub_mul_deriv_le_sq`, from
-the quadratic mean value inequality `Convex.norm_image_sub_sub_le_of_lipschitzOnWith`) give
+The Stein operator is expanded by leaving one summand out. With $`W_i = W - X_i`, which is
+independent of $`X_i`, the centring of $`X_i` and the first-order Taylor bound
+$`|f(W_i + X_i) - f(W_i) - X_i f'(W_i)| \le X_i^2`
+({name}`TauCeti.Probability.abs_sub_sub_mul_deriv_le_sq`, from the quadratic mean value inequality
+{name (scope := "TauCeti.Analysis.Calculus.MeanValue.Quadratic")}`Convex.norm_image_sub_sub_le_of_lipschitzOnWith`)
+give
 
-    E[Xᵢ f(W)] = E Xᵢ² · E f′(Wᵢ) + E[Xᵢ Rᵢ],   |Rᵢ| ≤ Xᵢ²,
+    E\[Xᵢ f(W)\] = E Xᵢ² · E f′(Wᵢ) + E\[Xᵢ Rᵢ\],   |Rᵢ| ≤ Xᵢ²,
 
-and with `∑ E Xᵢ² = 1`,
+and with $`\sum E X_i^2 = 1`,
 
-    E f′(W) - E[W f(W)] = ∑ E Xᵢ² · E[f′(W) - f′(Wᵢ)] - ∑ E[Xᵢ Rᵢ],
+    E f′(W) - E\[W f(W)\] = ∑ E Xᵢ² · E\[f′(W) - f′(Wᵢ)\] - ∑ E\[Xᵢ Rᵢ\],
 
-where `|f′(W) - f′(Wᵢ)| ≤ 2|Xᵢ|` and `|Xᵢ Rᵢ| ≤ |Xᵢ|³`.
+where $`|f'(W) - f'(W_i)| \le 2|X_i|` and $`|X_i R_i| \le |X_i|^3`.
 
-Ross proves the fourth-moment bound `n^(-3/2) ∑ E|Xᵢ|³ + √(2/π) n⁻¹ √(∑ E Xᵢ⁴)` for
-`n^(-1/2) ∑ Xᵢ` and remarks that a small modification needs only third moments; the expansion
-above, around `Wᵢ` rather than around `W`, is that modification. The third-moment hypothesis
-cannot be dropped: the integral of a non-integrable `|Xᵢ|³` is `0` in Lean.
+Ross proves the fourth-moment bound
+$`n^{-3/2} \sum E|X_i|^3 + \sqrt{2/\pi}\, n^{-1} \sqrt{\sum E X_i^4}` for $`n^{-1/2} \sum X_i` and
+remarks that a small modification needs only third moments; the expansion above, around $`W_i`
+rather than around $`W`, is that modification. The third-moment hypothesis cannot be dropped: the
+integral of a non-integrable $`|X_i|^3` is $`0` in Lean.
 
 ## References
 
-* N. Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210–293,
+* N. Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210–293,
   Theorem 3.2 and Lemma 3.4.
 -/
 
@@ -71,16 +77,16 @@ namespace TauCeti.Probability
 variable {Ω ι : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [IsProbabilityMeasure P]
 
 /-- The first-order Taylor remainder of a function in the Stein class, multiplied by the increment,
-is at most the cube of the increment: `|h (f (x + h) - f x - h f′(x))| ≤ |h|³`. -/
+is at most the cube of the increment: $`|h (f(x + h) - f(x) - h f'(x))| \le |h|^3`. -/
 private theorem norm_mul_sub_sub_mul_deriv_le {f : ℝ → ℝ} (hf : f ∈ steinClass) (x h : ℝ) :
     ‖h * (f (x + h) - f x - h * deriv f x)‖ ≤ ‖h‖ ^ 3 := by
   rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, pow_succ', sq_abs]
   exact mul_le_mul_of_nonneg_left (abs_sub_sub_mul_deriv_le_sq hf x h) (abs_nonneg h)
 
-/-- **The leave-one-out expansion.** Let `X` and `V` be independent, with `X` centred and with a
-finite third moment, and let `f` be in the Stein class. Then
-`E[X f(V + X)] = E X² · E f′(V) + E[X R]`, where `R = f(V + X) - f(V) - X f′(V)` is the
-first-order Taylor remainder of `f` around `V`. -/
+/-- *The leave-one-out expansion.* Let {lean}`X` and {lean}`V` be independent, with {lean}`X`
+centred and with a finite third moment, and let {lean}`f` be in the Stein class. Then
+$`E[X f(V + X)] = E X^2 \cdot E f'(V) + E[X R]`, where $`R = f(V + X) - f(V) - X f'(V)` is the
+first-order Taylor remainder of {lean}`f` around {lean}`V`. -/
 private theorem integral_mul_comp_add_eq {f : ℝ → ℝ} (hf : f ∈ steinClass) {X V : Ω → ℝ}
     (hXV : IndepFun X V P) (hX : MemLp X 3 P) (hV : AEMeasurable V P) (hX0 : ∫ ω, X ω ∂P = 0) :
     ∫ ω, X ω * f (V ω + X ω) ∂P = (∫ ω, X ω ^ 2 ∂P) * (∫ ω, deriv f (V ω) ∂P) +
@@ -121,9 +127,10 @@ private theorem integral_mul_comp_add_eq {f : ℝ → ℝ} (hf : f ∈ steinClas
     integral_add (f := fun ω => X ω * f (V ω) + X ω ^ 2 * deriv f (V ω)) (hI1.add hI2) hI3,
     integral_add hI1 hI2, hind1, hind2, zero_add]
 
-/-- **The leave-one-out estimate.** Let `X` and `V` be independent, with `X` centred and with a
-finite third moment, and let `f` be in the Stein class. Then `E X² · E f′(V + X)` differs from
-`E[X f(V + X)]` by at most `2 E X² · E|X| + E|X|³`. -/
+/-- *The leave-one-out estimate.* Let {lean}`X` and {lean}`V` be independent, with {lean}`X` centred
+and with a finite third moment, and let {lean}`f` be in the Stein class. Then
+$`E X^2 \cdot E f'(V + X)` differs from $`E[X f(V + X)]` by at most $`2 E X^2 \cdot E|X| + E|X|^3`.
+-/
 private theorem abs_integral_sq_mul_integral_deriv_sub_integral_mul_le {f : ℝ → ℝ}
     (hf : f ∈ steinClass) {X V : Ω → ℝ} (hXV : IndepFun X V P) (hX : MemLp X 3 P)
     (hV : AEMeasurable V P) (hX0 : ∫ ω, X ω ∂P = 0) :
@@ -160,9 +167,10 @@ private theorem abs_integral_sq_mul_integral_deriv_sub_integral_mul_le {f : ℝ 
 
 variable [Fintype ι]
 
-/-- **The Stein operator at a sum of independent variables.** Let `X₁, …, Xₙ` be independent,
-centred, with finite third moments and `∑ E Xᵢ² = 1`, and let `W = ∑ Xᵢ`. For every `f` in the
-Stein class, `|E f′(W) - E[W f(W)]| ≤ 2 ∑ E Xᵢ² · E|Xᵢ| + ∑ E|Xᵢ|³`. -/
+/-- *The Stein operator at a sum of independent variables.* Let $`X_1, \ldots, X_n` be independent,
+centred, with finite third moments and $`\sum E X_i^2 = 1`, and let $`W = \sum X_i`. For every
+{lean}`f` in the Stein class,
+$`|E f'(W) - E[W f(W)]| \le 2 \sum E X_i^2 \cdot E|X_i| + \sum E|X_i|^3`. -/
 theorem abs_integral_deriv_sub_mul_le_of_iIndepFun {f : ℝ → ℝ} (hf : f ∈ steinClass)
     {X : ι → Ω → ℝ} (hindep : iIndepFun X P) (hX : ∀ i, MemLp (X i) 3 P)
     (hX0 : ∀ i, ∫ ω, X i ω ∂P = 0) (hvar : ∑ i, ∫ ω, X i ω ^ 2 ∂P = 1) :
@@ -193,10 +201,10 @@ theorem abs_integral_deriv_sub_mul_le_of_iIndepFun {f : ℝ → ℝ} (hf : f ∈
     (hindep.indepFun_finsetSum_of_notMem₀ hXm (notMem_erase i univ)).symm (hX i)
     (Finset.aemeasurable_sum _ fun j _ => hXm j) (hX0 i)
 
-/-- **Normal approximation of a sum of independent variables in `W₁`.** Let `X₁, …, Xₙ` be
-independent real random variables with `E Xᵢ = 0`, `E|Xᵢ|³ < ∞` and `∑ E Xᵢ² = 1`. Then the
-`1`-Wasserstein distance from the law of `∑ Xᵢ` to the standard normal law is at most
-`2 ∑ E Xᵢ² · E|Xᵢ| + ∑ E|Xᵢ|³`. The third-moment form of Ross, Theorem 3.2. -/
+/-- *Normal approximation of a sum of independent variables in $`W_1`.* Let $`X_1, \ldots, X_n` be
+independent real random variables with $`E X_i = 0`, $`E|X_i|^3 < \infty` and $`\sum E X_i^2 = 1`.
+Then the $`1`-Wasserstein distance from the law of $`\sum X_i` to the standard normal law is at most
+$`2 \sum E X_i^2 \cdot E|X_i| + \sum E|X_i|^3`. The third-moment form of Ross, Theorem 3.2. -/
 theorem wassersteinEDist_map_sum_le {X : ι → Ω → ℝ} (hindep : iIndepFun X P)
     (hX : ∀ i, MemLp (X i) 3 P) (hX0 : ∀ i, ∫ ω, X i ω ∂P = 0)
     (hvar : ∑ i, ∫ ω, X i ω ^ 2 ∂P = 1) :
@@ -212,10 +220,10 @@ theorem wassersteinEDist_map_sum_le {X : ι → Ω → ℝ} (hindep : iIndepFun 
   rw [integral_map hW hc.aestronglyMeasurable, Real.eNorm_eq_ofReal_abs]
   exact ENNReal.ofReal_le_ofReal (abs_integral_deriv_sub_mul_le_of_iIndepFun hf hindep hX hX0 hvar)
 
-/-- **Normal approximation of a sum of independent variables in `W₁`, third-moment form.** Let
-`X₁, …, Xₙ` be independent real random variables with `E Xᵢ = 0`, `E|Xᵢ|³ < ∞` and
-`∑ E Xᵢ² = 1`. Then the `1`-Wasserstein distance from the law of `∑ Xᵢ` to the standard normal
-law is at most `3 ∑ E|Xᵢ|³`. -/
+/-- *Normal approximation of a sum of independent variables in $`W_1`, third-moment form.* Let
+$`X_1, \ldots, X_n` be independent real random variables with $`E X_i = 0`, $`E|X_i|^3 < \infty` and
+$`\sum E X_i^2 = 1`. Then the $`1`-Wasserstein distance from the law of $`\sum X_i` to the standard
+normal law is at most $`3 \sum E|X_i|^3`. -/
 theorem wassersteinEDist_map_sum_le_three_mul {X : ι → Ω → ℝ} (hindep : iIndepFun X P)
     (hX : ∀ i, MemLp (X i) 3 P) (hX0 : ∀ i, ∫ ω, X i ω ∂P = 0)
     (hvar : ∑ i, ∫ ω, X i ω ^ 2 ∂P = 1) :

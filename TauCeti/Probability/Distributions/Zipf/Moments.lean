@@ -14,34 +14,44 @@ import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.NumberTheory.LSeries.Dirichlet
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the Zipf distribution
 
-The Zipf mass `k ^ (-s) / ζ(s)` weighted by `k ^ m` is `k ^ (-(s - m)) / ζ(s)`, a shifted
-`p`-series. Hence the `m`-th moment of the Zipf law exists exactly when `m < s - 1`, in which case
-it is `E[X ^ m] = ζ(s - m) / ζ(s)`; here `ζ` denotes the real part of `riemannZeta` at a real
-argument. The mean `ζ(s - 1) / ζ(s)` exists exactly for `s > 2`, the variance
-`ζ(s - 2) / ζ(s) - (ζ(s - 1) / ζ(s)) ^ 2` exactly for `s > 3`, and the exponential moments exist
-exactly at nonpositive arguments.
+The Zipf mass $`k^{-s} / \zeta(s)` weighted by $`k^m` is $`k^{-(s - m)} / \zeta(s)`, a shifted
+$`p`-series. Hence the $`m`-th moment of the Zipf law exists exactly when $`m < s - 1`, in which
+case it is $`E[X^m] = \zeta(s - m) / \zeta(s)`; here $`\zeta` denotes the real part of
+{name}`riemannZeta` at a real argument. The mean $`\zeta(s - 1) / \zeta(s)` exists exactly for
+$`s > 2`, the variance $`\zeta(s - 2) / \zeta(s) - (\zeta(s - 1) / \zeta(s))^2` exactly for
+$`s > 3`, and the exponential moments exist exactly at nonpositive arguments.
 
 All statements concern the real cast of the law, which is its analytic interface.
 
 ## Main results
 
-* `integrable_pow_map_cast_zipfMeasure_iff`: the `m`-th moment exists exactly when `m < s - 1`;
-* `integral_pow_map_cast_zipfMeasure`: the raw moments `ζ(s - m) / ζ(s)`;
-* `integral_id_map_cast_zipfMeasure` and `variance_id_map_cast_zipfMeasure`: the mean and
-  variance, with `integrable_id_map_cast_zipfMeasure_iff` and
-  `memLp_two_id_map_cast_zipfMeasure_iff` giving their thresholds `s > 2` and `s > 3`;
-* `integrableExpSet_id_map_cast_zipfMeasure`: the exponential-integrability domain is
-  `(-∞, 0]`.
-* the corresponding theorems in `ProbabilityTheory.HasLaw` expose these moments and sharp
+* {forward (full := TauCeti.Probability.integrable_pow_map_cast_zipfMeasure_iff)}`integrable_pow_map_cast_zipfMeasure_iff`:
+  the $`m`-th moment exists exactly when $`m < s - 1`;
+* {forward (full := TauCeti.Probability.integral_pow_map_cast_zipfMeasure)}`integral_pow_map_cast_zipfMeasure`:
+  the raw moments $`\zeta(s - m) / \zeta(s)`;
+* {forward (full := TauCeti.Probability.integral_id_map_cast_zipfMeasure)}`integral_id_map_cast_zipfMeasure`
+  and
+  {forward (full := TauCeti.Probability.variance_id_map_cast_zipfMeasure)}`variance_id_map_cast_zipfMeasure`:
+  the mean and variance, with
+  {forward (full := TauCeti.Probability.integrable_id_map_cast_zipfMeasure_iff)}`integrable_id_map_cast_zipfMeasure_iff`
+  and
+  {forward (full := TauCeti.Probability.memLp_two_id_map_cast_zipfMeasure_iff)}`memLp_two_id_map_cast_zipfMeasure_iff`
+  giving their thresholds $`s > 2` and $`s > 3`;
+* {forward (full := TauCeti.Probability.integrableExpSet_id_map_cast_zipfMeasure)}`integrableExpSet_id_map_cast_zipfMeasure`:
+  the exponential-integrability domain is $`(-\infty, 0]`.
+* the corresponding theorems in {name}`ProbabilityTheory.HasLaw` expose these moments and sharp
   integrability thresholds for the real cast of a Zipf random variable.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, and S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, and S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, on zeta distributions.
 -/
 
@@ -57,7 +67,7 @@ namespace Probability
 
 variable {s : ℝ}
 
-/-- At a positive integer, the Zipf mass weighted by `k ^ m` is `k ^ (m - s) / ζ(s)`. -/
+/-- At a positive integer, the Zipf mass weighted by $`k^m` is $`k^{m - s} / \zeta(s)`. -/
 private theorem zipfWeightReal_succ_mul_pow (s : ℝ) (m n : ℕ) :
     zipfWeightReal s (n + 1) * ((n + 1 : ℕ) : ℝ) ^ m =
       ((n + 1 : ℕ) : ℝ) ^ ((m : ℝ) - s) / (riemannZeta s).re := by
@@ -65,8 +75,8 @@ private theorem zipfWeightReal_succ_mul_pow (s : ℝ) (m n : ℕ) :
   rw [zipfWeightReal_def, sub_eq_neg_add, rpow_add hn, rpow_natCast]
   ring
 
-/-- Below the pole `m = s`, the Zipf mass weighted by `k ^ m` is `k ^ (-(s - m)) / ζ(s)` at every
-natural number, including `k = 0`. -/
+/-- Below the pole $`m = s`, the Zipf mass weighted by $`k^m` is $`k^{-(s - m)} / \zeta(s)` at every
+natural number, including $`k = 0`. -/
 private theorem zipfWeightReal_mul_pow {m : ℕ} (hm : (m : ℝ) < s) (k : ℕ) :
     zipfWeightReal s k * (k : ℝ) ^ m = (k : ℝ) ^ (-(s - m)) / (riemannZeta s).re := by
   rcases k with _ | n
@@ -74,8 +84,8 @@ private theorem zipfWeightReal_mul_pow {m : ℕ} (hm : (m : ℝ) < s) (k : ℕ) 
     rw [Nat.cast_zero, zipfWeightReal_zero hs, zero_mul, zero_rpow (by linarith), zero_div]
   · rw [zipfWeightReal_succ_mul_pow, neg_sub]
 
-/-- On the natural numbers, the `m`-th power is integrable for a Zipf law exactly when
-`m < s - 1`. -/
+/-- On the natural numbers, the {lean}`m`-th power is integrable for a Zipf law exactly when
+$`m < s - 1`. -/
 private theorem integrable_pow_zipfMeasure_iff (hs : 1 < s) (m : ℕ) :
     Integrable (fun k : ℕ => (k : ℝ) ^ m) (zipfMeasure s) ↔ (m : ℝ) < s - 1 := by
   rw [zipfMeasure_eq_sum_dirac hs, integrable_sum_dirac_iff (zipfWeight_ne_top s),
@@ -85,14 +95,15 @@ private theorem integrable_pow_zipfMeasure_iff (hs : 1 < s) (m : ℕ) :
     summable_nat_add_iff (f := fun n : ℕ => (n : ℝ) ^ ((m : ℝ) - s)) 1, summable_nat_rpow]
   constructor <;> intro h <;> linarith
 
-/-- The `m`-th moment of the real cast of a Zipf law exists exactly when `m < s - 1`. -/
+/-- The {lean}`m`-th moment of the real cast of a Zipf law exists exactly when $`m < s - 1`. -/
 theorem integrable_pow_map_cast_zipfMeasure_iff (hs : 1 < s) (m : ℕ) :
     Integrable (fun x : ℝ => x ^ m) ((zipfMeasure s).map (Nat.cast : ℕ → ℝ)) ↔
       (m : ℝ) < s - 1 := by
   rw [MeasurableEmbedding.natCast.integrable_map_iff]
   exact integrable_pow_zipfMeasure_iff hs m
 
-/-- The `m`-th moment of the real cast of a Zipf law is `ζ(s - m) / ζ(s)` whenever `m < s - 1`. -/
+/-- The {lean}`m`-th moment of the real cast of a Zipf law is $`\zeta(s - m) / \zeta(s)` whenever
+$`m < s - 1`. -/
 theorem integral_pow_map_cast_zipfMeasure {m : ℕ} (hm : (m : ℝ) < s - 1) :
     ∫ x, x ^ m ∂((zipfMeasure s).map (Nat.cast : ℕ → ℝ)) =
       (riemannZeta (s - m : ℝ)).re / (riemannZeta s).re := by
@@ -104,20 +115,20 @@ theorem integral_pow_map_cast_zipfMeasure {m : ℕ} (hm : (m : ℝ) < s - 1) :
 
 /-! ### Mean and variance -/
 
-/-- The mean of the real cast of a Zipf law is `ζ(s - 1) / ζ(s)` for `s > 2`. -/
+/-- The mean of the real cast of a Zipf law is $`\zeta(s - 1) / \zeta(s)` for $`s > 2`. -/
 theorem integral_id_map_cast_zipfMeasure (hs : 2 < s) :
     ∫ x, x ∂((zipfMeasure s).map (Nat.cast : ℕ → ℝ)) =
       (riemannZeta (s - 1 : ℝ)).re / (riemannZeta s).re := by
   simpa using integral_pow_map_cast_zipfMeasure (m := 1) (s := s) (by norm_num; linarith)
 
-/-- The real cast of a Zipf law has a finite mean exactly when `s > 2`. -/
+/-- The real cast of a Zipf law has a finite mean exactly when $`s > 2`. -/
 theorem integrable_id_map_cast_zipfMeasure_iff (hs : 1 < s) :
     Integrable id ((zipfMeasure s).map (Nat.cast : ℕ → ℝ)) ↔ 2 < s := by
   have h := integrable_pow_map_cast_zipfMeasure_iff hs 1
   simp only [pow_one, Nat.cast_one] at h
   exact h.trans ⟨fun h => by linarith, fun h => by linarith⟩
 
-/-- The real cast of a Zipf law has finite variance exactly when `s > 3`. -/
+/-- The real cast of a Zipf law has finite variance exactly when $`s > 3`. -/
 theorem memLp_two_id_map_cast_zipfMeasure_iff (hs : 1 < s) :
     MemLp id 2 ((zipfMeasure s).map (Nat.cast : ℕ → ℝ)) ↔ 3 < s := by
   rw [memLp_two_iff_integrable_sq aestronglyMeasurable_id]
@@ -125,8 +136,8 @@ theorem memLp_two_id_map_cast_zipfMeasure_iff (hs : 1 < s) :
   rw [integrable_pow_map_cast_zipfMeasure_iff hs]
   constructor <;> intro h <;> push_cast at h ⊢ <;> linarith
 
-/-- The variance of the real cast of a Zipf law is `ζ(s - 2) / ζ(s) - (ζ(s - 1) / ζ(s)) ^ 2` for
-`s > 3`. -/
+/-- The variance of the real cast of a Zipf law is
+$`\zeta(s - 2) / \zeta(s) - (\zeta(s - 1) / \zeta(s))^2` for $`s > 3`. -/
 theorem variance_id_map_cast_zipfMeasure (hs : 3 < s) :
     variance id ((zipfMeasure s).map (Nat.cast : ℕ → ℝ)) =
       (riemannZeta (s - 2 : ℝ)).re / (riemannZeta s).re -

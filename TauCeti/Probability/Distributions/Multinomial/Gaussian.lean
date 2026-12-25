@@ -14,24 +14,29 @@ import TauCeti.Geometry.Convex.ConvexSpace.NNReal
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Projection
 import TauCeti.Probability.Distributions.Multinomial.Moments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian law of one multinomial trial
 
-The centred Gaussian law `N(0, diag(p) - p pᵀ)`, whose covariance is that of one multinomial
-trial with cell probabilities `pᵢ > 0`, is the law that the multivariate central limit theorem
-gives for the standardized multinomial counts; that convergence is not proved in this file.
-Scaling by `diag(p)^{-1/2}` turns its covariance into `I - √p √pᵀ`, the orthogonal projection
-onto `√p^⊥`, so the squared norm of the scaled vector has the chi-squared law with `k - 1`
-degrees of freedom, where `k` is the number of cells.
+The centred Gaussian law $`N(0, \operatorname{diag}(p) - p(p^T))`, whose covariance is that of one
+multinomial trial with cell probabilities $`p_i > 0`, is the law that the multivariate central limit
+theorem gives for the standardized multinomial counts; that convergence is not proved in this file.
+Scaling by $`\operatorname{diag}(p)^{-1/2}` turns its covariance into $`I - \sqrt{p} \sqrt{p}^T`,
+the orthogonal projection onto {forward_lean}`√p^⊥`, so the squared norm of the scaled vector has
+the chi-squared law with $`k - 1` degrees of freedom, where $`k` is the number of cells.
 
 ## Main results
 
-* `TauCeti.Probability.map_norm_sq_diagonal_multivariateGaussian_covMatrix_multinomialMeasure`:
-  the squared norm of `diag(p)^{-1/2} x` under `N(0, diag(p) - p pᵀ)` has law `χ²_{k-1}`.
+* {forward}`TauCeti.Probability.map_norm_sq_diagonal_multivariateGaussian_covMatrix_multinomialMeasure`:
+  the squared norm of $`\operatorname{diag}(p)^{-1/2} x` under
+  $`N(0, \operatorname{diag}(p) - p(p^T))` has law $`\chi^2_{k-1}`.
 
-The route follows `tendstoInDistribution_pearson_statistic` in
-`CKSD/Asymptotics/AsymptoticTheory.lean` of lean-CKSD (<https://github.com/bjbraams/lean-CKSD>).
+The route follows the convergence in distribution theorem for the Pearson statistic in
+the source's asymptotic theory file of lean-CKSD
+({url}`https://github.com/bjbraams/lean-CKSD`).
 -/
 
 public section
@@ -47,10 +52,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 namespace TauCeti.Probability
 
-/-- **Chi-squared law of the scaled one-trial Gaussian.** For cell probabilities
-`pᵢ > 0`, under the centred Gaussian law whose covariance is that of one multinomial trial,
-`diag(p) - p pᵀ`, the squared norm of `diag(p)^{-1/2} x` has the chi-squared law with `k - 1`
-degrees of freedom, where `k` is the number of cells. -/
+/-- *Chi-squared law of the scaled one-trial Gaussian.* For cell probabilities $`p_i > 0`, under the
+centred Gaussian law whose covariance is that of one multinomial trial,
+$`\operatorname{diag}(p) - p(p^T)`, the squared norm of $`\operatorname{diag}(p)^{-1/2} x` has the
+chi-squared law with $`k - 1` degrees of freedom, where $`k` is the number of cells. -/
 theorem map_norm_sq_diagonal_multivariateGaussian_covMatrix_multinomialMeasure
     (p : StdSimplex ℝ≥0 ι) (hp : ∀ i, 0 < p.weights i) :
     (multivariateGaussian 0 (covMatrix ((multinomialMeasure 1 p).map multinomialToEuclidean))).map

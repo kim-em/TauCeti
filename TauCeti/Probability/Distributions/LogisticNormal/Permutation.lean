@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.LogisticNormal.Basic
 import TauCeti.Probability.Distributions.Gaussian.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relabeling the categories of a logistic-normal law
@@ -15,17 +18,19 @@ Relabeling a simplex vector also relabels its reference category and its Gaussia
 coordinates. The logistic chart commutes with this operation, and the logistic-normal law
 transforms by reindexing its Gaussian mean and both covariance indices.
 
-`map_comp_logisticNormalMeasure` permits an equivalence between different finite category
-types, including a permutation of a single type. It holds for every covariance: relabeling
-preserves positive semidefiniteness in both directions, so the invalid-covariance Dirac
-fallback is preserved as well. Singular covariances and the one-category case are included.
+{forward (full := TauCeti.Probability.map_comp_logisticNormalMeasure)}`map_comp_logisticNormalMeasure`
+permits an equivalence between different finite category types, including a permutation of a single
+type. It holds for every covariance: relabeling preserves positive semidefiniteness in both
+directions, so the invalid-covariance Dirac fallback is preserved as well. Singular covariances and
+the one-category case are included.
 
-The Gaussian transport reuses `map_comp_multivariateGaussian`; the deleted-category
-bijection is Mathlib's `Equiv.subtypeEquiv`.
+The Gaussian transport reuses
+{name (full := TauCeti.Probability.map_comp_multivariateGaussian)}`map_comp_multivariateGaussian`;
+the deleted-category bijection is Mathlib's {name}`Equiv.subtypeEquiv`.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 -/
 

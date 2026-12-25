@@ -8,27 +8,29 @@ module
 public import TauCeti.Probability.Distributions.Affine
 public import TauCeti.Probability.Distributions.Triangular.Basic
 
+set_option doc.verso true
+
 /-!
 # Affine transport of triangular laws
 
-For a triangular variable with endpoints `a`, `b` and mode `c`, a positive affine map
-`x ↦ d + s * x` transforms all three parameters by the same map. A negative slope reverses
-the endpoints and transforms the mode. These identities include endpoint modes and invalid
+For a triangular variable with endpoints $`a`, $`b` and mode $`c`, a positive affine map
+$`x \mapsto d + s \cdot x` transforms all three parameters by the same map. A negative slope
+reverses the endpoints and transforms the mode. These identities include endpoint modes and invalid
 parameters, where both measures are zero.
 
-The real density identities give the corresponding change of variables pointwise, including
-at the mode. The measure identities and their `HasLaw` corollaries let callers transport the
-whole law and then use the generic affine formulas for moments, transforms and quantiles.
-For valid parameters, slope zero is covered by `MeasureTheory.Measure.map_const`, giving
-the Dirac mass at the intercept.
+The real density identities give the corresponding change of variables pointwise, including at the
+mode. The measure identities and their {name (full := ProbabilityTheory.HasLaw)}`HasLaw` corollaries
+let callers transport the whole law and then use the generic affine formulas for moments, transforms
+and quantiles. For valid parameters, slope zero is covered by
+{name}`MeasureTheory.Measure.map_const`, giving the Dirac mass at the intercept.
 
 The proof follows the density-transport pattern of
-`TauCeti.Probability.Distributions.AsymmetricLaplace.Affine`, using
-`TauCeti.Probability.map_affine_withDensity_volume`.
+{module -checked}`TauCeti.Probability.Distributions.AsymmetricLaplace.Affine`, using
+{name}`TauCeti.Probability.map_affine_withDensity_volume`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), Chapter 26, Section 9.
 -/
 

@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Distributions.MultivariateHypergeometric.Basic
 public import TauCeti.Probability.Distributions.Multinomial.Basic
 public import TauCeti.MeasureTheory.Measure.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological supports of multivariate hypergeometric laws
@@ -23,15 +26,15 @@ both empty.
 
 ## Main results
 
-* `TauCeti.Probability.support_multivariateHypergeometricMeasure`: exact native support.
-* `TauCeti.Probability.support_map_multivariateHypergeometricMeasure`: exact support under
+* {forward}`TauCeti.Probability.support_multivariateHypergeometricMeasure`: exact native support.
+* {forward}`TauCeti.Probability.support_map_multivariateHypergeometricMeasure`: exact support under
   arbitrary labels in a T₁ Borel space.
-* `TauCeti.Probability.support_map_multinomialToEuclidean_multivariateHypergeometricMeasure`:
+* {forward}`TauCeti.Probability.support_map_multinomialToEuclidean_multivariateHypergeometricMeasure`:
   exact support of the Euclidean count law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 39.
 -/
 

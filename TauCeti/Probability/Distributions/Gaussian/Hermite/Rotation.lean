@@ -11,28 +11,34 @@ import TauCeti.Analysis.SpecialFunctions.Hermite.Orthogonality
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 import TauCeti.RingTheory.Polynomial.Hermite.Real
 import TauCeti.RingTheory.Polynomial.Hermite.Rotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian averages of rotated Hermite polynomials
 
-If `c² + s² = 1` and `Z` is a standard Gaussian, then `E Heₙ(c a + s Z) = cⁿ Heₙ(a)` for the
-probabilists' Hermite polynomial `Heₙ = Polynomial.hermite n`. With `c = e^(-t)` and
-`s = √(1 - e^(-2t))` this says that `Heₙ` is an eigenfunction, with eigenvalue `e^(-n t)`, of
-Mehler's averaging operator `f ↦ (a ↦ E f(e^(-t) a + √(1 - e^(-2t)) Z))`, which is the
-one-dimensional Ornstein–Uhlenbeck semigroup.
+If $`c^2 + s^2 = 1` and $`Z` is a standard Gaussian, then
+$`E\,\operatorname{He}_n(c a + s Z) = c^n \operatorname{He}_n(a)` for the probabilists' Hermite
+polynomial $`\operatorname{He}_n`, which is {name}`Polynomial.hermite` applied to $`n`. With
+$`c = e^{-t}` and $`s = \sqrt{1 - e^{-2t}}` this says that $`\operatorname{He}_n` is an
+eigenfunction, with eigenvalue $`e^{-n t}`, of Mehler's averaging operator
+$`f \mapsto (a \mapsto E\, f(e^{-t} a + \sqrt{1 - e^{-2t}}\, Z))`, which is the one-dimensional
+Ornstein–Uhlenbeck semigroup.
 
-The proof expands `Heₙ(c a + s z)` by the rotation formula `Polynomial.hermite_aeval_mul_add_mul`
-and integrates term by term: `Heₘ` has mean zero under the standard Gaussian for `m ≥ 1`, by the
-orthogonality relation `TauCeti.integral_hermite_mul_hermite_gaussianReal` against `He₀ = 1`.
+The proof expands $`\operatorname{He}_n(c a + s z)` by the rotation formula
+{name}`Polynomial.hermite_aeval_mul_add_mul` and integrates term by term: $`\operatorname{He}_m` has
+mean zero under the standard Gaussian for $`m \ge 1`, by the orthogonality relation
+{name}`TauCeti.integral_hermite_mul_hermite_gaussianReal` against $`\operatorname{He}_0 = 1`.
 
 ## Main statements
 
-* `TauCeti.integral_aeval_hermite_mul_add_mul_gaussianReal`: `E Heₙ(c a + s Z) = cⁿ Heₙ(a)` when
-  `c² + s² = 1`.
+* {forward}`TauCeti.integral_aeval_hermite_mul_add_mul_gaussianReal`:
+  $`E\,\operatorname{He}_n(c a + s Z) = c^n \operatorname{He}_n(a)` when $`c^2 + s^2 = 1`.
 
 ## References
 
-* R. O'Donnell, *Analysis of Boolean Functions*, Cambridge University Press (2014),
+* R. O'Donnell, _Analysis of Boolean Functions_, Cambridge University Press (2014),
   Proposition 11.33.
 -/
 
@@ -42,8 +48,8 @@ open MeasureTheory ProbabilityTheory Polynomial
 
 namespace TauCeti
 
-/-- **Gaussian average of a rotated Hermite polynomial.** If `c² + s² = 1`, then the mean of
-`Heₙ(c a + s Z)` for a standard Gaussian `Z` is `cⁿ Heₙ(a)`. -/
+/-- *Gaussian average of a rotated Hermite polynomial.* If $`c^2 + s^2 = 1`, then the mean of
+$`\operatorname{He}_n(c a + s Z)` for a standard Gaussian $`Z` is $`c^n \operatorname{He}_n(a)`. -/
 theorem integral_aeval_hermite_mul_add_mul_gaussianReal {c s : ℝ} (h : c ^ 2 + s ^ 2 = 1)
     (n : ℕ) (a : ℝ) :
     ∫ z, aeval (c * a + s * z) (hermite n) ∂gaussianReal 0 1 = c ^ n * aeval a (hermite n) := by

@@ -11,13 +11,15 @@ public import TauCeti.Probability.Distributions.MultivariateLogNormal.Basic
 
 import Mathlib.MeasureTheory.Function.Jacobian
 
+set_option doc.verso true
+
 /-!
 # Densities of multivariate log-normal laws
 
 For positive-definite log-covariance, the multivariate log-normal density is the Gaussian
 density at the coordinatewise logarithm, divided by the product of the coordinates. It
 vanishes outside the positive orthant. The exponential and logarithmic Jacobians identify
-this density with the pushforward law, giving normalization, `HasPDF`, and the
+this density with the pushforward law, giving normalization, {name}`MeasureTheory.HasPDF`, and the
 Radon–Nikodym derivative against Euclidean volume.
 
 The density formula is totalized at every covariance parameter, but the density-measure
@@ -36,7 +38,7 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The multivariate log-normal density: Gaussian density at `log x` divided by `∏ i, x i`
+/-- The multivariate log-normal density: Gaussian density at $`\log x` divided by {lean}`∏ i, x i`
 on the positive orthant, and zero elsewhere. It represents the law when the log-covariance
 is positive definite. -/
 def multivariateLogNormalPDFReal (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ)
@@ -57,7 +59,7 @@ theorem multivariateLogNormalPDFReal_def (m : EuclideanSpace ℝ ι) (S : Matrix
       multivariateGaussianPDFReal m S (WithLp.toLp 2 (fun i ↦ Real.log (x i))) / ∏ i, x i
     else 0 := (rfl)
 
-/-- The extended-real density is obtained by applying `ENNReal.ofReal`. -/
+/-- The extended-real density is obtained by applying {name}`ENNReal.ofReal`. -/
 theorem multivariateLogNormalPDF_def (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ)
     (x : EuclideanSpace ℝ ι) :
     multivariateLogNormalPDF m S x = ENNReal.ofReal (multivariateLogNormalPDFReal m S x) := (rfl)

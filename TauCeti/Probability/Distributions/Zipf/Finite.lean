@@ -20,20 +20,22 @@ import TauCeti.Probability.Cdf
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.NumberTheory.LSeries.Dirichlet
 
+set_option doc.verso true
+
 /-!
 # Finite Zipf distributions
 
-The finite Zipf law on `1, …, N` assigns mass proportional to `k ^ (-s)`.
+The finite Zipf law on $`1, \ldots, N` assigns mass proportional to $`k^{-s}`.
 Unlike the infinite Zipf law, it is defined for every real exponent, including zero and
-negative exponents. At exponent zero it is uniform; at `N = 0` it is the zero measure.
+negative exponents. At exponent zero it is uniform; at $`N = 0` it is the zero measure.
 
 This file provides normalization, singleton masses, support, parameter measurability, and
 finite-sum integration. Every function on the finite support is integrable, giving all
 natural moments and the probability generating, moment generating, and characteristic
 functions as finite sums. Cumulative masses give the real cdf and least-crossing quantiles,
-whose one-sided limits are the support endpoints. For `s > 1`, conditioning the infinite
+whose one-sided limits are the support endpoints. For $`s > 1`, conditioning the infinite
 Zipf law gives the finite law, and the discarded tail mass gives an exact total variation
-distance and convergence as `N` tends to infinity.
+distance and convergence as $`N` tends to infinity.
 
 The construction and proofs adapt the finite Zipf formalization in
 [TauCetiProject/TauCeti#21232](https://github.com/TauCetiProject/TauCeti/pull/21232),
@@ -41,7 +43,7 @@ authored with Codex.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, and S. Kotz, *Univariate Discrete Distributions*, 3rd ed.,
+* N. L. Johnson, A. W. Kemp, and S. Kotz, _Univariate Discrete Distributions_, 3rd ed.,
   Wiley, 2005, on finite power-law distributions.
 -/
 
@@ -54,7 +56,7 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- The normalizing sum for the finite Zipf law on `1, …, N`. -/
+/-- The normalizing sum for the finite Zipf law on $`1, \ldots, N`. -/
 def finiteZipfNormalizer (N : ℕ) (s : ℝ) : ℝ :=
   ∑ k ∈ Finset.Icc 1 N, (k : ℝ) ^ (-s)
 
@@ -97,7 +99,7 @@ private theorem finiteZipfWeight_pos {N k : ℕ} (s : ℝ) (hk : k ∈ Finset.Ic
   exact div_pos (Real.rpow_pos_of_pos (Nat.cast_pos.mpr hk) _)
     (finiteZipfNormalizer_pos (hk.trans hkN) s)
 
-/-- The finite Zipf law, normalized on the positive integers at most `N`.
+/-- The finite Zipf law, normalized on the positive integers at most {lean}`N`.
 The empty support gives zero, and all real exponents are allowed. -/
 def finiteZipfMeasure (N : ℕ) (s : ℝ) : Measure ℕ :=
   ∑ k ∈ Finset.Icc 1 N,
@@ -154,7 +156,7 @@ theorem isProbabilityMeasure_finiteZipfMeasure_iff (N : ℕ) (s : ℝ) :
   · simp [isProbabilityMeasure_iff]
   · exact iff_of_true (isProbabilityMeasure_finiteZipfMeasure hN s) hN
 
-/-- Singleton masses are the normalized powers inside `1, …, N`, and zero outside. -/
+/-- Singleton masses are the normalized powers inside $`1, \ldots, N`, and zero outside. -/
 @[simp]
 theorem finiteZipfMeasure_singleton (N : ℕ) (s : ℝ) (k : ℕ) :
     finiteZipfMeasure N s {k} =
@@ -201,7 +203,7 @@ theorem support_finiteZipfMeasure (N : ℕ) (s : ℝ) :
       ((finiteZipfMeasure_singleton_ne_zero_iff N s k).mpr (Finset.mem_Icc.mpr hk))).trans_le
       (measure_mono (singleton_subset_iff.mpr (mem_of_mem_nhds hU)))
 
-/-- Exponent zero recovers the uniform measure on `1, …, N`, including the empty case. -/
+/-- Exponent zero recovers the uniform measure on $`1, \ldots, N`, including the empty case. -/
 @[simp]
 theorem finiteZipfMeasure_zero_right (N : ℕ) :
     finiteZipfMeasure N 0 = uniformOn (Finset.Icc 1 N : Set ℕ) := by
@@ -260,13 +262,13 @@ theorem integral_rpow_map_cast_finiteZipfMeasure (N : ℕ) (s q : ℝ) :
   ring
 
 /-- Every natural raw moment of the real cast law. Integrability holds for all functions by
-`integrable_map_cast_finiteZipfMeasure`. -/
+{name}`integrable_map_cast_finiteZipfMeasure`. -/
 theorem integral_pow_map_cast_finiteZipfMeasure (N : ℕ) (s : ℝ) (n : ℕ) :
     ∫ x, x ^ n ∂(finiteZipfMeasure N s).map (Nat.cast : ℕ → ℝ) =
       finiteZipfNormalizer N (s - n) / finiteZipfNormalizer N s := by
   simpa only [Real.rpow_natCast] using integral_rpow_map_cast_finiteZipfMeasure N s n
 
-/-- The mean is the ratio of the normalizers at exponents `s - 1` and `s`. -/
+/-- The mean is the ratio of the normalizers at exponents $`s - 1` and {lean}`s`. -/
 theorem integral_id_map_cast_finiteZipfMeasure (N : ℕ) (s : ℝ) :
     ∫ x, x ∂(finiteZipfMeasure N s).map (Nat.cast : ℕ → ℝ) =
       finiteZipfNormalizer N (s - 1) / finiteZipfNormalizer N s := by
@@ -299,7 +301,7 @@ theorem pgf_finiteZipfMeasure (N : ℕ) (s z : ℝ) :
   rw [pgf_def, integral_finiteZipfMeasure]
   simp only [id_eq, smul_eq_mul]
 
-/-- The moment generating function of the real cast law, valid on all of `ℝ`. -/
+/-- The moment generating function of the real cast law, valid on all of $`\mathbb{R}`. -/
 theorem mgf_id_map_cast_finiteZipfMeasure (N : ℕ) (s t : ℝ) :
     mgf id ((finiteZipfMeasure N s).map (Nat.cast : ℕ → ℝ)) t =
       ∑ k ∈ Finset.Icc 1 N,
@@ -399,7 +401,7 @@ theorem tendsto_quantile_map_cast_finiteZipfMeasure_nhdsGT_zero {N : ℕ} (hN : 
       hu.2.le.trans (min_le_left _ _)⟩
   simpa using hq.symm
 
-/-- As the probability level increases to one, finite Zipf quantiles tend to `N`. -/
+/-- As the probability level increases to one, finite Zipf quantiles tend to {lean}`N`. -/
 theorem tendsto_quantile_map_cast_finiteZipfMeasure_nhdsLT_one {N : ℕ} (hN : 0 < N)
     (s : ℝ) :
     Tendsto (fun u ↦ ((finiteZipfMeasure N s).map (Nat.cast : ℕ → ℝ)).quantile u)
@@ -415,7 +417,7 @@ theorem tendsto_quantile_map_cast_finiteZipfMeasure_nhdsLT_one {N : ℕ} (hN : 0
   exact (Measure.quantile_map_natCast_eq_of_measureReal_Iic_eq_one _ hu'
     (finiteZipfMeasure_real_Iic_self hN s) hu.1).symm
 
-/-- For `s > 1`, the finite Zipf law is the infinite law conditioned to be at most `N`. -/
+/-- For $`s > 1`, the finite Zipf law is the infinite law conditioned to be at most {lean}`N`. -/
 theorem finiteZipfMeasure_eq_cond (N : ℕ) {s : ℝ} (hs : 1 < s) :
     finiteZipfMeasure N s = cond (zipfMeasure s) (Iic N) := by
   rcases Nat.eq_zero_or_pos N with rfl | hN
@@ -463,7 +465,7 @@ theorem tvDist_finiteZipfMeasure_zipfMeasure {N : ℕ} (hN : 0 < N) {s : ℝ} (h
   rw [finiteZipfMeasure_eq_cond N hs]
   exact (zipfMeasure s).tvDist_cond_self (zipfMeasure_Iic_ne_zero hN hs)
 
-/-- Finite Zipf laws converge to the infinite Zipf law in total variation for `s > 1`. -/
+/-- Finite Zipf laws converge to the infinite Zipf law in total variation for $`s > 1`. -/
 theorem tendsto_tvDist_finiteZipfMeasure_zipfMeasure {s : ℝ} (hs : 1 < s) :
     Filter.Tendsto (fun N ↦ tvDist (finiteZipfMeasure N s) (zipfMeasure s))
       Filter.atTop (nhds 0) := by

@@ -11,29 +11,33 @@ public import TauCeti.Probability.Moments.CrossCovariance
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Independence.Conditional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian conditioning through an uncorrelated residual
 
-Let `X` be a random vector in `EuclideanSpace ℝ ι` and `Y` a finite family of random vectors in
-`EuclideanSpace ℝ κ`, jointly Gaussian, and let `g` be an affine map. If the residual `X - g Y`
-is uncorrelated with every member of the family `Y`, it is independent of `Y`. If moreover the
-residual has mean zero and covariance `S`, its law is `N(0, S)`, and the conditional law of `X`
-given `Y = t` is `N(g t, S)`.
+Let $`X` be a random vector in {forward_lean}`EuclideanSpace ℝ ι` and $`Y` a finite family of random
+vectors in {forward_lean}`EuclideanSpace ℝ κ`, jointly Gaussian, and let $`g` be an affine map. If
+the residual $`X - g(Y)` is uncorrelated with every member of the family $`Y`, it is independent of
+$`Y`. If moreover the residual has mean zero and covariance $`S`, its law is $`N(0, S)`, and the
+conditional law of $`X` given $`Y = t` is $`N(g(t), S)`.
 
-Here `g` need not be given by the regression formula. This is the form in which Gaussian
+Here $`g` need not be given by the regression formula. This is the form in which Gaussian
 conditioning is used when an estimator has been shown, by second-order arguments only, to leave
 an error that is centred and uncorrelated with the observations: the recursive estimators of the
 Kalman filter are of this kind.
 
 ## Main results
 
-* `ProbabilityTheory.HasGaussianLaw.hasGaussianLaw_sub_affineMap`: the residual and `Y` are
-  jointly Gaussian. This holds for `X` in any normed space and `Y` in any finite-dimensional one.
-* `ProbabilityTheory.HasGaussianLaw.indepFun_sub_affineMap`: a residual uncorrelated with every
-  member of `Y` is independent of `Y`.
-* `ProbabilityTheory.HasGaussianLaw.condDistrib_ae_eq_multivariateGaussian`: the conditional law
-  of `X` given `Y = t` is `N(g t, S)`.
+* {forward}`ProbabilityTheory.HasGaussianLaw.hasGaussianLaw_sub_affineMap`: the residual and $`Y`
+  are jointly Gaussian. This holds for $`X` in any normed space and $`Y` in any finite-dimensional
+  one.
+* {forward}`ProbabilityTheory.HasGaussianLaw.indepFun_sub_affineMap`: a residual uncorrelated with
+  every member of $`Y` is independent of $`Y`.
+* {forward}`ProbabilityTheory.HasGaussianLaw.condDistrib_ae_eq_multivariateGaussian`: the
+  conditional law of $`X` given $`Y = t` is $`N(g(t), S)`.
 -/
 
 public section
@@ -50,8 +54,8 @@ variable {Ω E F : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
   [MeasurableSpace F] [BorelSpace F] {X : Ω → E} {Y : Ω → F}
 
-/-- If `X` and `Y` are jointly Gaussian, so are the residual `X - g Y` and `Y`, for every affine
-map `g`. -/
+/-- If {lean}`X` and {lean}`Y` are jointly Gaussian, so are the residual $`X - g(Y)` and {lean}`Y`,
+for every affine map {lean}`g`. -/
 theorem hasGaussianLaw_sub_affineMap (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P)
     (g : F →ᵃ[ℝ] E) :
     HasGaussianLaw (fun ω ↦ (X ω - g (Y ω), Y ω)) P :=
@@ -68,9 +72,9 @@ variable {Ω ι κ σ : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} [Fint
   {Y : Ω → σ → EuclideanSpace ℝ κ}
 
 omit [DecidableEq ι] in
-/-- **Uncorrelated Gaussian residuals are independent.** If `X` and `Y` are jointly Gaussian and
-the residual `X - g Y` of an affine map `g` is uncorrelated with every member of the family `Y`,
-the residual is independent of `Y`. -/
+/-- *Uncorrelated Gaussian residuals are independent.* If {lean}`X` and {lean}`Y` are jointly
+Gaussian and the residual $`X - g(Y)` of an affine map {lean}`g` is uncorrelated with every member
+of the family {lean}`Y`, the residual is independent of {lean}`Y`. -/
 theorem indepFun_sub_affineMap (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P)
     (g : (σ → EuclideanSpace ℝ κ) →ᵃ[ℝ] EuclideanSpace ℝ ι)
     (h : ∀ j, HasCrossCov P (fun ω ↦ X ω - g (Y ω)) (fun ω ↦ Y ω j) 0) :
@@ -97,10 +101,10 @@ theorem indepFun_sub_affineMap (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P
   rw [h₁, h₂]
   exact hF
 
-/-- **Gaussian conditioning through an uncorrelated residual.** Let `X` and `Y` be jointly
-Gaussian and `g` an affine map. If the residual `X - g Y` has mean zero and covariance `S` and is
-uncorrelated with every member of the family `Y`, then the conditional law of `X` given `Y = t`
-is `N(g t, S)`, for almost every `t` under the law of `Y`. -/
+/-- *Gaussian conditioning through an uncorrelated residual.* Let {lean}`X` and {lean}`Y` be jointly
+Gaussian and {lean}`g` an affine map. If the residual $`X - g(Y)` has mean zero and covariance
+{lean}`S` and is uncorrelated with every member of the family {lean}`Y`, then the conditional law of
+{lean}`X` given $`Y = t` is $`N(g(t), S)`, for almost every $`t` under the law of {lean}`Y`. -/
 theorem condDistrib_ae_eq_multivariateGaussian [IsFiniteMeasure P]
     (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P)
     (g : (σ → EuclideanSpace ℝ κ) →ᵃ[ℝ] EuclideanSpace ℝ ι) {S : Matrix ι ι ℝ}

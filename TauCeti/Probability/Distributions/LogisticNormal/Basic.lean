@@ -9,6 +9,8 @@ public import TauCeti.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Probability.Distributions.Dirichlet.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Multivariate
 
+set_option doc.verso true
+
 /-!
 # Simplex logistic-normal laws
 
@@ -21,12 +23,14 @@ law, and proves probability, simplex concentration, joint parameter measurabilit
 Gaussian log-ratio law. Zero or invalid covariance gives a point mass. With one category the
 law is the point mass at one.
 
-The normalization reuses `dirichletNormalize`; Gaussian marginals use Mathlib's
-`measurePreserving_eval_multivariateGaussian`.
+The normalization reuses
+{name (full := TauCeti.Probability.dirichletNormalize)}`dirichletNormalize`; Gaussian marginals use
+Mathlib's
+{name (full := ProbabilityTheory.measurePreserving_eval_multivariateGaussian)}`measurePreserving_eval_multivariateGaussian`.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 -/
 
@@ -40,8 +44,9 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- Normalized exponentiation with reference coordinate `r` fixed to zero before exponentiating.
-The input consists of the log ratios of the other coordinates to the reference coordinate. -/
+/-- Normalized exponentiation with reference coordinate {lean}`r` fixed to zero before
+exponentiating. The input consists of the log ratios of the other coordinates to the reference
+coordinate. -/
 def logisticNormalChart (r : ι) (z : EuclideanSpace ℝ {i // i ≠ r}) :
     EuclideanSpace ℝ ι :=
   dirichletNormalize ((Equiv.funSplitAt r ℝ).symm (1, fun j ↦ Real.exp (z j)))
@@ -177,8 +182,8 @@ theorem range_logisticNormalChart (r : ι) :
   · rintro ⟨hx, hsum⟩
     exact ⟨logisticNormalLogRatio r x, logisticNormalChart_logRatio r hx hsum⟩
 
-/-- The simplex logistic-normal law with Gaussian log-ratio mean `m`, covariance `S`, and
-reference category `r`. Invalid covariance inherits the Gaussian point-mass fallback. -/
+/-- The simplex logistic-normal law with Gaussian log-ratio mean {lean}`m`, covariance {lean}`S`,
+and reference category {lean}`r`. Invalid covariance inherits the Gaussian point-mass fallback. -/
 def logisticNormalMeasure (r : ι) (m : EuclideanSpace ℝ {i // i ≠ r})
     (S : Matrix {i // i ≠ r} {i // i ≠ r} ℝ) : Measure (EuclideanSpace ℝ ι) :=
   (multivariateGaussian m S).map (logisticNormalChart r)

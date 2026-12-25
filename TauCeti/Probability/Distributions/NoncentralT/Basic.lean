@@ -10,46 +10,50 @@ public import TauCeti.Probability.Distributions.NoncentralF.Basic
 public import TauCeti.Probability.Distributions.StudentT.ChiSquared
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncentral t laws
 
-For positive degrees of freedom `ν` and real noncentrality `δ`, the noncentral t law is the law
-of `(Z + δ) / √(V / ν)`, where `Z` is a standard Gaussian variable and `V` is an independent
-chi-squared variable with `ν` degrees of freedom. Invalid degrees give the zero measure.
+For positive degrees of freedom $`\nu` and real noncentrality $`\delta`, the noncentral t law is the
+law of $`(Z + \delta) / \sqrt{V / \nu}`, where $`Z` is a standard Gaussian variable and $`V` is an
+independent chi-squared variable with $`\nu` degrees of freedom. Invalid degrees give the zero
+measure.
 
 Moving the noncentrality into the Gaussian factor presents the law as the Student-type ratio
-`Z' / √(V / ν)` with `Z'` Gaussian of mean `δ` and unit variance. From this presentation we
-derive the central case, the reflection `δ ↦ -δ`, and the identification of the square of a
-noncentral t variable with a noncentral F variable with numerator degree one and noncentrality
-`δ ^ 2`. Conditioning on the chi-squared factor shows that the law has a density with respect to
-Lebesgue measure.
+$`Z' / \sqrt{V / \nu}` with $`Z'` Gaussian of mean $`\delta` and unit variance. From this
+presentation we derive the central case, the reflection $`\delta \mapsto -\delta`, and the
+identification of the square of a noncentral t variable with a noncentral F variable with numerator
+degree one and noncentrality $`\delta^2`. Conditioning on the chi-squared factor shows that the law
+has a density with respect to Lebesgue measure.
 
 ## Main definitions
 
-* `TauCeti.Probability.noncentralTMeasure` — the noncentral t law.
+* {forward}`TauCeti.Probability.noncentralTMeasure` — the noncentral t law.
 
 ## Main results
 
-* `TauCeti.Probability.isProbabilityMeasure_noncentralTMeasure` — normalization.
-* `TauCeti.Probability.noncentralTMeasure_eq_map_gaussianReal` — the ratio of a Gaussian
-  variable with mean `δ` and the normalized chi-squared square root.
-* `TauCeti.Probability.noncentralTMeasure_eq_bind` — the chi-squared mixture of scaled Gaussian
-  laws obtained by conditioning on the chi-squared factor.
-* `TauCeti.Probability.noncentralTMeasure_zero_noncentrality` — zero noncentrality gives
+* {forward}`TauCeti.Probability.isProbabilityMeasure_noncentralTMeasure` — normalization.
+* {forward}`TauCeti.Probability.noncentralTMeasure_eq_map_gaussianReal` — the ratio of a Gaussian
+  variable with mean $`\delta` and the normalized chi-squared square root.
+* {forward}`TauCeti.Probability.noncentralTMeasure_eq_bind` — the chi-squared mixture of scaled
+  Gaussian laws obtained by conditioning on the chi-squared factor.
+* {forward}`TauCeti.Probability.noncentralTMeasure_zero_noncentrality` — zero noncentrality gives
   Student's t law.
-* `TauCeti.Probability.noncentralTMeasure_map_neg` — reflection negates the noncentrality.
-* `TauCeti.Probability.noncentralTMeasure_map_sq` — the square law is noncentral F with
-  degrees `1` and `ν` and noncentrality `δ ^ 2`.
-* `TauCeti.Probability.absolutelyContinuous_noncentralTMeasure` — the law has a density with
-  respect to Lebesgue measure.
-* `TauCeti.Probability.measurable_noncentralTMeasure` — joint parameter measurability.
-* `TauCeti.Probability.hasLaw_noncentralT_of_gaussian_chiSquared` — the random-variable form of
-  the defining ratio.
+* {forward}`TauCeti.Probability.noncentralTMeasure_map_neg` — reflection negates the noncentrality.
+* {forward}`TauCeti.Probability.noncentralTMeasure_map_sq` — the square law is noncentral F with
+  degrees $`1` and $`\nu` and noncentrality $`\delta^2`.
+* {forward}`TauCeti.Probability.absolutelyContinuous_noncentralTMeasure` — the law has a density
+  with respect to Lebesgue measure.
+* {forward}`TauCeti.Probability.measurable_noncentralTMeasure` — joint parameter measurability.
+* {forward}`TauCeti.Probability.hasLaw_noncentralT_of_gaussian_chiSquared` — the random-variable
+  form of the defining ratio.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 31.
 -/
 
@@ -64,9 +68,9 @@ namespace TauCeti.Probability
 
 variable {ν δ : ℝ}
 
-/-- The noncentral t law with `ν` degrees of freedom and noncentrality `δ`: the law of
-`(Z + δ) / √(V / ν)` for a standard Gaussian `Z` and an independent `V` with law
-`chiSquaredMeasure ν`. It is the zero measure unless `0 < ν`. -/
+/-- The noncentral t law with {lean}`ν` degrees of freedom and noncentrality {lean}`δ`: the law of
+$`(Z + \delta) / \sqrt{V / \nu}` for a standard Gaussian $`Z` and an independent $`V` with law
+{lean}`chiSquaredMeasure ν`. It is the zero measure unless $`0 < \nu`. -/
 def noncentralTMeasure (ν δ : ℝ) : Measure ℝ :=
   if 0 < ν then
     ((gaussianReal 0 1).prod (chiSquaredMeasure ν)).map (fun z ↦ (z.1 + δ) / √(z.2 / ν))
@@ -83,8 +87,9 @@ theorem noncentralTMeasure_eq_map (hν : 0 < ν) (δ : ℝ) :
 theorem noncentralTMeasure_of_nonpos (hν : ν ≤ 0) (δ : ℝ) : noncentralTMeasure ν δ = 0 := by
   rw [noncentralTMeasure, ite_eq_right hν.not_gt]
 
-/-- For positive degrees, the noncentral t law is the law of `Z / √(V / ν)` for a Gaussian `Z`
-with mean `δ` and unit variance and an independent `V` with law `chiSquaredMeasure ν`. -/
+/-- For positive degrees, the noncentral t law is the law of $`Z / \sqrt{V / \nu}` for a Gaussian
+$`Z` with mean {lean}`δ` and unit variance and an independent $`V` with law
+{lean}`chiSquaredMeasure ν`. -/
 theorem noncentralTMeasure_eq_map_gaussianReal (hν : 0 < ν) (δ : ℝ) :
     noncentralTMeasure ν δ =
       ((gaussianReal δ 1).prod (chiSquaredMeasure ν)).map (fun z ↦ z.1 / √(z.2 / ν)) := by
@@ -97,8 +102,8 @@ theorem noncentralTMeasure_eq_map_gaussianReal (hν : 0 < ν) (δ : ℝ) :
   congr 1
 
 /-- For positive degrees, the noncentral t law is a chi-squared mixture of scaled Gaussian laws:
-given that the chi-squared factor takes the value `v`, the ratio is a Gaussian variable with mean
-`δ` and unit variance divided by `√(v / ν)`. -/
+given that the chi-squared factor takes the value $`v`, the ratio is a Gaussian variable with mean
+{lean}`δ` and unit variance divided by $`\sqrt{v / \nu}`. -/
 theorem noncentralTMeasure_eq_bind (hν : 0 < ν) (δ : ℝ) :
     noncentralTMeasure ν δ =
       (chiSquaredMeasure ν).bind fun v ↦ (gaussianReal δ 1).map (· / √(v / ν)) := by
@@ -168,9 +173,9 @@ theorem noncentralTMeasure_map_neg (ν δ : ℝ) :
   funext z
   simp [neg_div]
 
-/-- The square of a noncentral t variable with `ν` degrees of freedom and noncentrality `δ` is a
-noncentral F variable with degrees `1` and `ν` and noncentrality `δ ^ 2`. Both sides are zero for
-`ν ≤ 0`. -/
+/-- The square of a noncentral t variable with {lean}`ν` degrees of freedom and noncentrality
+{lean}`δ` is a noncentral F variable with degrees $`1` and {lean}`ν` and noncentrality $`\delta^2`.
+Both sides are zero for $`\nu \le 0`. -/
 @[simp]
 theorem noncentralTMeasure_map_sq (ν δ : ℝ) :
     (noncentralTMeasure ν δ).map (fun x ↦ x ^ 2) = noncentralFMeasure 1 ν (‖δ‖₊ ^ 2) := by
@@ -266,9 +271,9 @@ theorem measurable_noncentralTMeasure :
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X Z V : Ω → ℝ}
 
-/-- If `Z` is standard Gaussian and `V` is an independent chi-squared variable with `ν > 0`
-degrees of freedom, then `(Z + δ) / √(V / ν)` has the noncentral t law with `ν` degrees of
-freedom and noncentrality `δ`. -/
+/-- If {lean}`Z` is standard Gaussian and {lean}`V` is an independent chi-squared variable with
+$`\nu > 0` degrees of freedom, then $`(Z + \delta) / \sqrt{V / \nu}` has the noncentral t law with
+{lean}`ν` degrees of freedom and noncentrality {lean}`δ`. -/
 theorem hasLaw_noncentralT_of_gaussian_chiSquared (hν : 0 < ν) (hZV : IndepFun Z V P)
     (hZ : HasLaw Z (gaussianReal 0 1) P) (hV : HasLaw V (chiSquaredMeasure ν) P) :
     HasLaw (fun ω ↦ (Z ω + δ) / √(V ω / ν)) (noncentralTMeasure ν δ) P := by

@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Transforms
 
+set_option doc.verso true
+
 /-!
 # Moments of noncentral chi-squared laws
 
-A noncentral chi-squared law with nonnegative degree `k` and noncentrality `l` has mean
-`k + l` and variance `2 * (k + 2 * l)`. Every natural moment is integrable, including at the
+A noncentral chi-squared law with nonnegative degree $`k` and noncentrality $`l` has mean $`k + l`
+and variance $`2 \cdot (k + 2 \cdot l)`. Every natural moment is integrable, including at the
 degree-zero mixed boundary and the double-zero point mass.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -115,14 +117,14 @@ theorem variance_id_noncentralChiSquaredMeasure (hk : 0 ≤ k) (l : ℝ≥0) :
       norm_num
       ring
 
-/-- A random variable with noncentral chi-squared law has mean `k + l`. -/
+/-- A random variable with noncentral chi-squared law has mean $`k + l`. -/
 theorem integral_of_hasLaw_noncentralChiSquaredMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℝ} {l : ℝ≥0} (hk : 0 ≤ k)
     (hX : HasLaw X (noncentralChiSquaredMeasure k l) P) :
     ∫ ω, X ω ∂P = k + l := by
   rw [hX.integral_eq, integral_id_noncentralChiSquaredMeasure hk]
 
-/-- A random variable with noncentral chi-squared law has variance `2 * (k + 2 * l)`. -/
+/-- A random variable with noncentral chi-squared law has variance $`2 \cdot (k + 2 \cdot l)`. -/
 theorem variance_of_hasLaw_noncentralChiSquaredMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℝ} {l : ℝ≥0} (hk : 0 ≤ k)
     (hX : HasLaw X (noncentralChiSquaredMeasure k l) P) :

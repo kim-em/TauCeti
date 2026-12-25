@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.PoissonBinomial.Basic
 public import TauCeti.MeasureTheory.Measure.Support
 
+set_option doc.verso true
+
 /-!
 # Topological support of Poisson-binomial laws
 
@@ -22,7 +24,7 @@ applies to targets of positive characteristic.
 
 ## References
 
-* Y. H. Wang, “On the number of successes in independent trials”, *Statistica Sinica* 3 (1993),
+* Y. H. Wang, “On the number of successes in independent trials”, _Statistica Sinica_ 3 (1993),
   295–312.
 -/
 

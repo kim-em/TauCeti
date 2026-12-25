@@ -6,20 +6,25 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Distributions.Gaussian.Complexification.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian complexifications as normed spaces
 
-`TauCeti.GaussianComplexification p X` is the algebraic complexification of a real normed
-space with the Gaussian norm at exponent `1 ≤ p < ∞`. Its coordinate projections are
+{forward_lean}`TauCeti.GaussianComplexification p X` is the algebraic complexification of a real
+normed space with the Gaussian norm at exponent $`1 \le p < \infty`. Its coordinate projections are
 contractions, and its real inclusion is an isometry. The bounded coordinate maps
-`reCLM` and `imCLM` are the maps through which the coordinate equivalence for Bochner spaces is
-built. Completeness follows from equivalence with the product norm. Conjugation is a
-norm-preserving conjugate-linear star structure, whose fixed points are exactly the real vectors.
+{forward (full := TauCeti.GaussianComplexification.reCLM)}`reCLM` and
+{forward (full := TauCeti.GaussianComplexification.imCLM)}`imCLM` are the maps through which the
+coordinate equivalence for Bochner spaces is built. Completeness follows from equivalence with the
+product norm. Conjugation is a norm-preserving conjugate-linear star structure, whose fixed points
+are exactly the real vectors.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 2.1 (Gaussian complexification).
 -/
 
@@ -30,8 +35,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The complexification of `X` equipped with the Gaussian norm at exponent `p`.
-The normed space instances require `1 ≤ p < ∞`. -/
+/-- The complexification of {lean}`X` equipped with the Gaussian norm at exponent $`p`.
+The normed space instances require $`1 \le p < \infty`. -/
 -- The carrier synonym is exposed so its algebraic structures can be reused definitionally.
 @[expose] def GaussianComplexification (_p : ℝ≥0∞) (X : Type*) := Complexification X
 
@@ -48,8 +53,8 @@ instance instModuleComplex : Module ℂ (GaussianComplexification p X) :=
 /-- The algebraic identification with the usual complexification. -/
 def equiv : GaussianComplexification p X ≃ₗ[ℂ] Complexification X := LinearEquiv.refl ℂ _
 
-/-- Conjugation `x + iy ↦ x - iy` on the Gaussian complexification, transported through
-`equiv`. It is conjugate-linear and preserves the Gaussian norm. -/
+/-- Conjugation $`x + iy \mapsto x - iy` on the Gaussian complexification, transported through
+{name}`equiv`. It is conjugate-linear and preserves the Gaussian norm. -/
 instance : StarAddMonoid (GaussianComplexification p X) where
   star z := equiv.symm (Complexification.conj X (equiv z))
   star_involutive z := by simp
@@ -144,7 +149,7 @@ theorem imCLM_complex_smul (z : GaussianComplexification p X) (c : ℂ) :
     ((reCLM_apply z).symm.trans (hr.trans (reCLM_apply w)))
     ((imCLM_apply z).symm.trans (hi.trans (imCLM_apply w))))
 
-/-- The real copy of `X` in its Gaussian complexification is isometric. -/
+/-- The real copy of {lean}`X` in its Gaussian complexification is isometric. -/
 def ofRealLI : X →ₗᵢ[ℝ] GaussianComplexification p X where
   toLinearMap := (equiv.symm.restrictScalars ℝ).toLinearMap ∘ₗ Complexification.ofRealLm X
   norm_map' x := by

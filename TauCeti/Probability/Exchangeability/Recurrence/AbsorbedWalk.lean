@@ -9,16 +9,18 @@ public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import TauCeti.Probability.Exchangeability.MarkovExchangeable
 public import TauCeti.Probability.Recurrent.Basic
 
+set_option doc.verso true
+
 /-!
 # A nonrecurrent Markov exchangeable process
 
 The deterministic path `false, true, true, …` is a Markov chain and hence Markov exchangeable,
-but it visits `false` only once. Thus recurrence is a genuine additional hypothesis in the
+but it visits {name}`false` only once. Thus recurrence is a genuine additional hypothesis in the
 Diaconis–Freedman representation theorem.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 -/
 
@@ -37,15 +39,15 @@ namespace Probability
 section AbsorbedWalk
 
 /-- The deterministic path `false, true, true, …`, on the one-point sample space. It is the
-Markov chain that leaves `false` at time `1` and is then absorbed at `true`. -/
+Markov chain that leaves {name}`false` at time $`1` and is then absorbed at {name}`true`. -/
 def absorbedWalk : ℕ → Unit → Bool := fun n _ => decide (n ≠ 0)
 
 @[simp]
 theorem absorbedWalk_apply (n : ℕ) (u : Unit) : absorbedWalk n u = decide (n ≠ 0) :=
   (rfl)
 
-/-- **The absorbed walk has the finite-dimensional laws of a Markov chain.** A path of length
-`n + 1` is possible only if it starts at `false` and is `true` from time `1` on. -/
+/-- *The absorbed walk has the finite-dimensional laws of a Markov chain.* A path of length
+$`n + 1` is possible only if it starts at {name}`false` and is {name}`true` from time $`1` on. -/
 theorem absorbedWalk_prefixLaw_singleton (n : ℕ) (w : Fin (n + 1) → Bool) :
     prefixLaw (Measure.dirac ()) absorbedWalk (n + 1) {w} =
       (if w 0 = false then 1 else 0) *
@@ -84,7 +86,7 @@ theorem absorbedWalk_prefixLaw_singleton (n : ℕ) (w : Fin (n + 1) → Bool) :
         Finset.prod_eq_zero (Finset.mem_univ i) (by simp [hi])
       rw [hmap, hset, measure_empty, hprod, mul_zero]
 
-/-- **The absorbed walk is Markov exchangeable**, being a Markov chain. -/
+/-- *The absorbed walk is Markov exchangeable*, being a Markov chain. -/
 theorem absorbedWalk_markovExchangeable :
     MarkovExchangeable (Measure.dirac ()) absorbedWalk :=
   markovExchangeable_of_prefixLaw_singleton_eq
@@ -92,9 +94,9 @@ theorem absorbedWalk_markovExchangeable :
     (fun a => if a = false then 1 else 0) (fun _ b => if b = true then 1 else 0)
     absorbedWalk_prefixLaw_singleton
 
-/-- **The absorbed walk is not recurrent**: it visits `false` only at time `0`. Together with
-`absorbedWalk_markovExchangeable` this shows that recurrence is a genuine extra hypothesis on a
-Markov exchangeable process, in contrast with `Exchangeable.recurrent`. -/
+/-- *The absorbed walk is not recurrent*: it visits {name}`false` only at time $`0`. Together with
+{name}`absorbedWalk_markovExchangeable` this shows that recurrence is a genuine extra hypothesis on
+a Markov exchangeable process, in contrast with `Exchangeable.recurrent`. -/
 theorem not_recurrent_absorbedWalk : ¬ Recurrent (Measure.dirac ()) absorbedWalk := by
   intro h
   rw [recurrent_def, MeasureTheory.ae_dirac_eq, Filter.eventually_pure] at h

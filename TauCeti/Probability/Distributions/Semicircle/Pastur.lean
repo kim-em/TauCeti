@@ -9,67 +9,78 @@ public import TauCeti.Probability.Distributions.Semicircle.ResolventTransform
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.UpperHalfPlane.IterateContraction
 import TauCeti.MeasureTheory.Measure.ResolventTransform.Ward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Pastur equation
 
-Let `ν` be a finite measure on `ℝ`, `t ≥ 0` and `z` in the upper half-plane. The *Pastur
-equation* asks for `m` in the upper half-plane with
+Let $`\nu` be a finite measure on $`\mathbb{R}`, $`t \ge 0` and $`z` in the upper half-plane. The
+*Pastur equation* asks for $`m` in the upper half-plane with
 
-`m = ∫ (x - z - t m)⁻¹ dν(x)`, that is, `m = m_ν(z + t m)`,
+$`m = \int (x - z - t m)^{-1} \, d\nu(x)`, that is, $`m = m_{\nu}(z + t m)`,
 
-where `m_ν` is the resolvent transform `MeasureTheory.resolventTransform ν`. When `ν` is the
-limiting spectral law of deterministic Hermitian matrices `Dₙ`, the resolvent transform of the
-limiting spectral law of the deformed Wigner matrices `Dₙ + √t Hₙ`, that is, of the free
-convolution of `ν` with the semicircle law of variance `t`, solves it (Pastur 1972). This file
-proves that the solution is unique and, for a nonzero finite measure, that it exists and is the
-limit of the fixed-point iteration `m ↦ m_ν(z + t m)` from any point of the closed upper
-half-plane. For `t = 0` the solution is `m_ν(z)`, and for `ν = δ_a` the equation is the quadratic
-equation `t m² + (z - a) m + 1 = 0` of the semicircle law of centre `a` and variance `t`, whose
-transform is therefore the unique solution.
+where $`m_{\nu}` is the resolvent transform {name}`MeasureTheory.resolventTransform` of $`\nu`.
+When $`\nu` is the limiting spectral law of deterministic Hermitian matrices $`D_n`, the resolvent
+transform of the limiting spectral law of the deformed Wigner matrices $`D_n + \sqrt{t} H_n`, that
+is, of the free convolution of $`\nu` with the semicircle law of variance $`t`, solves it (Pastur
+1972). This file proves that the solution is unique and, for a nonzero finite measure, that it
+exists and is the limit of the fixed-point iteration $`m \mapsto m_{\nu}(z + t m)` from any point
+of the closed upper half-plane. For $`t = 0` the solution is $`m_{\nu}(z)`, and for
+$`\nu = \delta_a` the equation is the quadratic equation $`t m^2 + (z - a) m + 1 = 0` of the
+semicircle law of centre $`a` and variance $`t`, whose transform is therefore the unique solution.
 
-Write `w = z + t m` and `J(w) = ∫ |x - w|⁻² dν(x)`. By the Ward identity
-`Im m_ν(w) = Im w J(w)` (`MeasureTheory.im_resolventTransform_eq_mul_integral_sq_norm_resolvent`),
-a solution has `Im m = (Im z + t Im m) J(w)`, so `t J(w) < 1` when `Im z > 0`. For two solutions,
-the resolvent identity gives `m₁ - m₂ = t (m₁ - m₂) ∫ (x - w₁)⁻¹ (x - w₂)⁻¹ dν(x)`, and the
-Cauchy–Schwarz inequality bounds the integral by `(J(w₁) J(w₂))^(1/2) < t⁻¹`, so `m₁ = m₂`.
+Write $`w = z + t m` and $`J(w) = \int |x - w|^{-2} \, d\nu(x)`. By the Ward identity
+$`\operatorname{Im} m_{\nu}(w) = \operatorname{Im} w J(w)`
+({name}`MeasureTheory.im_resolventTransform_eq_mul_integral_sq_norm_resolvent`), a solution has
+$`\operatorname{Im} m = (\operatorname{Im} z + t \operatorname{Im} m) J(w)`, so $`t J(w) < 1` when
+$`\operatorname{Im} z > 0`. For two solutions, the resolvent identity gives
+$`m_1 - m_2 = t (m_1 - m_2) \int (x - w_1)^{-1} (x - w_2)^{-1} \, d\nu(x)`, and the Cauchy–Schwarz
+inequality bounds the integral by $`(J(w_1) J(w_2))^{1/2} < t^{-1}`, so $`m_1 = m_2`.
 
-For existence, the map `Φ(m) = m_ν(z + t m)` sends the closed upper half-plane into the region
-`Im z |m|² ≤ ν(ℝ) Im m` of the upper half-plane, on which `Im m ≤ |m| ≤ ν(ℝ) / Im z`. The same
-two inequalities give `|Φ m₁ - Φ m₂|² Im m₁ Im m₂ ≤ c² |m₁ - m₂|² Im Φ(m₁) Im Φ(m₂)` there, with
-`c = t ν(ℝ) / ((Im z)² + t ν(ℝ)) < 1`, so the iterates converge
-(`Complex.exists_tendsto_iterate_of_sq_norm_sub_mul_im_le`) and their limit is a fixed point. Both
-arguments follow those for Silverstein's equation of sample covariance matrices in
-`TauCeti.Probability.Distributions.MarchenkoPastur.Silverstein`.
+For existence, the map $`\Phi(m) = m_{\nu}(z + t m)` sends the closed upper half-plane into the
+region $`\operatorname{Im} z \, |m|^2 \le \nu(\mathbb{R}) \operatorname{Im} m` of the upper
+half-plane, on which $`\operatorname{Im} m \le |m| \le \nu(\mathbb{R}) / \operatorname{Im} z`. The
+same two inequalities give
+$`|\Phi(m_1) - \Phi(m_2)|^2 \operatorname{Im} m_1 \operatorname{Im} m_2 \le c^2 |m_1 - m_2|^2 \operatorname{Im} \Phi(m_1) \operatorname{Im} \Phi(m_2)`
+there, with $`c = t \nu(\mathbb{R}) / ((\operatorname{Im} z)^2 + t \nu(\mathbb{R})) < 1`, so the
+iterates converge ({name}`Complex.exists_tendsto_iterate_of_sq_norm_sub_mul_im_le`) and their limit
+is a fixed point. Both arguments follow those for Silverstein's equation of sample covariance
+matrices in {module -checked}`TauCeti.Probability.Distributions.MarchenkoPastur.Silverstein`.
 
 ## Main definitions
 
-* `TauCeti.Probability.IsPasturSolution ν t z m`: `m` lies in the upper half-plane and solves the
-  Pastur equation `m = m_ν(z + t m)`.
+* {forward_lean}`TauCeti.Probability.IsPasturSolution ν t z m`: $`m` lies in the upper half-plane
+  and solves the Pastur equation $`m = m_{\nu}(z + t m)`.
 
 ## Main results
 
-* `TauCeti.Probability.IsPasturSolution.eq_integral_inv_sub`: the equation in the form
-  `m = ∫ (x - z - t m)⁻¹ dν(x)`.
-* `TauCeti.Probability.IsPasturSolution.im_eq`: the imaginary part of the equation.
-* `TauCeti.Probability.IsPasturSolution.mul_integral_sq_norm_resolvent_lt_one`: the strict bound
-  `t ∫ |x - z - t m|⁻² dν < 1`.
-* `TauCeti.Probability.IsPasturSolution.norm_le`: every solution has `|m| ≤ ν(ℝ) / Im z`.
-* `TauCeti.Probability.IsPasturSolution.unique`: there is at most one solution.
-* `TauCeti.Probability.existsUnique_isPasturSolution`: for a nonzero finite measure there is
-  exactly one solution.
-* `TauCeti.Probability.IsPasturSolution.tendsto_iterate`: the iterates of `m ↦ m_ν(z + t m)`
-  converge to the solution from any point of the closed upper half-plane.
-* `TauCeti.Probability.isPasturSolution_zero_variance_iff`: for `t = 0` the solution is `m_ν(z)`.
-* `TauCeti.Probability.isPasturSolution_dirac_iff`: for `ν = δ_a` the equation is
-  `t m² + (z - a) m + 1 = 0`.
-* `TauCeti.Probability.isPasturSolution_dirac_iff_eq_resolventTransform_semicircleReal`: for
-  `ν = δ_a` the solution is the resolvent transform of `semicircleReal a t`.
+* {forward}`TauCeti.Probability.IsPasturSolution.eq_integral_inv_sub`: the equation in the form
+  $`m = \int (x - z - t m)^{-1} \, d\nu(x)`.
+* {forward}`TauCeti.Probability.IsPasturSolution.im_eq`: the imaginary part of the equation.
+* {forward}`TauCeti.Probability.IsPasturSolution.mul_integral_sq_norm_resolvent_lt_one`: the strict
+  bound $`t \int |x - z - t m|^{-2} \, d\nu < 1`.
+* {forward}`TauCeti.Probability.IsPasturSolution.norm_le`: every solution has
+  $`|m| \le \nu(\mathbb{R}) / \operatorname{Im} z`.
+* {forward}`TauCeti.Probability.IsPasturSolution.unique`: there is at most one solution.
+* {forward}`TauCeti.Probability.existsUnique_isPasturSolution`: for a nonzero finite measure there
+  is exactly one solution.
+* {forward}`TauCeti.Probability.IsPasturSolution.tendsto_iterate`: the iterates of
+  $`m \mapsto m_{\nu}(z + t m)` converge to the solution from any point of the closed upper
+  half-plane.
+* {forward}`TauCeti.Probability.isPasturSolution_zero_variance_iff`: for $`t = 0` the solution is
+  $`m_{\nu}(z)`.
+* {forward}`TauCeti.Probability.isPasturSolution_dirac_iff`: for $`\nu = \delta_a` the equation is
+  $`t m^2 + (z - a) m + 1 = 0`.
+* {forward}`TauCeti.Probability.isPasturSolution_dirac_iff_eq_resolventTransform_semicircleReal`:
+  for $`\nu = \delta_a` the solution is the resolvent transform of
+  {forward_lean (ns := TauCeti.Probability.IsPasturSolution)}`semicircleReal a t`.
 
 ## References
 
-* L. A. Pastur, *On the spectrum of random matrices*, Theoret. and Math. Phys. 10 (1972), 67–74.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* L. A. Pastur, _On the spectrum of random matrices_, Theoret. and Math. Phys. 10 (1972), 67–74.
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, §5.4.
 -/
 
@@ -84,11 +95,11 @@ namespace TauCeti.Probability
 
 variable {ν : Measure ℝ} {t : ℝ≥0} {z m m₁ m₂ : ℂ}
 
-/-- `m` solves the *Pastur equation* for the measure `ν`, the variance `t` and the spectral
-parameter `z`: it lies in the upper half-plane and `m = m_ν(z + t m)`, that is,
-`m = ∫ (x - z - t m)⁻¹ dν(x)`. For deterministic Hermitian matrices `Dₙ` with limiting spectral law
-`ν`, the resolvent transform of the limiting spectral law of `Dₙ + √t Hₙ`, with `Hₙ` a Wigner
-matrix, solves it (Pastur 1972). -/
+/-- {lean}`m` solves the _Pastur equation_ for the measure {lean}`ν`, the variance {lean}`t` and the
+spectral parameter {lean}`z`: it lies in the upper half-plane and $`m = m_{\nu}(z + t m)`, that is,
+$`m = \int (x - z - t m)^{-1} \, d\nu(x)`. For deterministic Hermitian matrices $`D_n` with limiting
+spectral law {lean}`ν`, the resolvent transform of the limiting spectral law of
+$`D_n + \sqrt{t} H_n`, with $`H_n` a Wigner matrix, solves it (Pastur 1972). -/
 @[mk_iff]
 structure IsPasturSolution (ν : Measure ℝ) (t : ℝ≥0) (z m : ℂ) : Prop where
   /-- The solution lies in the upper half-plane. -/
@@ -96,18 +107,19 @@ structure IsPasturSolution (ν : Measure ℝ) (t : ℝ≥0) (z m : ℂ) : Prop w
   /-- The Pastur equation. -/
   eq_resolventTransform : m = resolventTransform ν (z + t * m)
 
-/-- The imaginary part of `z + t m` is `Im z + t Im m`. -/
+/-- The imaginary part of {lean}`z + t * m` is $`\operatorname{Im} z + t \operatorname{Im} m`. -/
 private lemma im_add_mul (z m : ℂ) (t : ℝ≥0) : (z + t * m).im = z.im + t * m.im := by
   simp
 
-/-- For `Im z > 0` and `Im m ≥ 0`, the point `z + t m` lies in the upper half-plane. -/
+/-- For $`\operatorname{Im} z > 0` and $`\operatorname{Im} m \ge 0`, the point {lean}`z + t * m`
+lies in the upper half-plane. -/
 private lemma im_add_mul_pos (hz : 0 < z.im) (hm : 0 ≤ m.im) : 0 < (z + t * m).im := by
   rw [im_add_mul]
   positivity
 
 namespace IsPasturSolution
 
-/-- The Pastur equation in integral form: `m = ∫ (x - z - t m)⁻¹ dν(x)`. -/
+/-- The Pastur equation in integral form: $`m = \int (x - z - t m)^{-1} \, d\nu(x)`. -/
 theorem eq_integral_inv_sub (h : IsPasturSolution ν t z m) :
     m = ∫ x, ((x : ℂ) - z - t * m)⁻¹ ∂ν := by
   conv_lhs => rw [h.eq_resolventTransform, resolventTransform_apply]
@@ -116,13 +128,14 @@ theorem eq_integral_inv_sub (h : IsPasturSolution ν t z m) :
 variable [IsFiniteMeasure ν]
 
 /-- The imaginary part of the Pastur equation:
-`Im m = (Im z + t Im m) ∫ |x - z - t m|⁻² dν(x)`. -/
+$`\operatorname{Im} m = (\operatorname{Im} z + t \operatorname{Im} m) \int |x - z - t m|^{-2} \, d\nu(x)`.
+-/
 theorem im_eq (h : IsPasturSolution ν t z m) :
     m.im = (z.im + t * m.im) * ∫ x, ‖resolvent (z + t * m) x‖ ^ 2 ∂ν := by
   conv_lhs => rw [h.eq_resolventTransform]
   rw [im_resolventTransform_eq_mul_integral_sq_norm_resolvent, im_add_mul]
 
-/-- At a solution with `Im z > 0`, `t ∫ |x - z - t m|⁻² dν(x) < 1`. -/
+/-- At a solution with $`\operatorname{Im} z > 0`, $`t \int |x - z - t m|^{-2} \, d\nu(x) < 1`. -/
 theorem mul_integral_sq_norm_resolvent_lt_one (h : IsPasturSolution ν t z m) (hz : 0 < z.im) :
     t * ∫ x, ‖resolvent (z + t * m) x‖ ^ 2 ∂ν < 1 := by
   have hw : 0 < z.im + t * m.im := by have := h.im_pos; positivity
@@ -134,7 +147,8 @@ theorem mul_integral_sq_norm_resolvent_lt_one (h : IsPasturSolution ν t z m) (h
   have := mul_nonneg (sub_nonneg.2 (not_lt.1 hc)) hw.le
   linarith
 
-/-- For `Im z > 0`, every solution of the Pastur equation satisfies `|m| ≤ ν(ℝ) / Im z`. -/
+/-- For $`\operatorname{Im} z > 0`, every solution of the Pastur equation satisfies
+$`|m| \le \nu(\mathbb{R}) / \operatorname{Im} z`. -/
 theorem norm_le (h : IsPasturSolution ν t z m) (hz : 0 < z.im) :
     ‖m‖ ≤ ν.real Set.univ / z.im := by
   have hw := im_add_mul_pos (t := t) hz h.im_pos.le
@@ -145,9 +159,9 @@ theorem norm_le (h : IsPasturSolution ν t z m) (hz : 0 < z.im) :
   have := h.im_pos
   nlinarith [t.coe_nonneg]
 
-/-- *Uniqueness of the solution of the Pastur equation*: for a finite measure `ν`, `t ≥ 0` and `z`
-in the upper half-plane, the equation `m = ∫ (x - z - t m)⁻¹ dν(x)` has at most one solution `m`
-in the upper half-plane. -/
+/-- _Uniqueness of the solution of the Pastur equation_: for a finite measure {lean}`ν`, $`t \ge 0`
+and {lean}`z` in the upper half-plane, the equation $`m = \int (x - z - t m)^{-1} \, d\nu(x)` has at
+most one solution $`m` in the upper half-plane. -/
 theorem unique (h₁ : IsPasturSolution ν t z m₁) (h₂ : IsPasturSolution ν t z m₂)
     (hz : 0 < z.im) : m₁ = m₂ := by
   by_contra hne
@@ -183,8 +197,9 @@ section Existence
 
 variable [IsFiniteMeasure ν]
 
-/-- For `Im z > 0`, the map `m ↦ m_ν(z + t m)` sends the closed upper half-plane into the region
-`Im z |m|² ≤ ν(ℝ) Im m` of the upper half-plane. -/
+/-- For $`\operatorname{Im} z > 0`, the map $`m \mapsto m_{\nu}(z + t m)` sends the closed upper
+half-plane into the region $`\operatorname{Im} z \, |m|^2 \le \nu(\mathbb{R}) \operatorname{Im} m`
+of the upper half-plane. -/
 private lemma mapsTo_region (hν : ν ≠ 0) (hz : 0 < z.im) (hm : 0 ≤ m.im) :
     0 < (resolventTransform ν (z + t * m)).im ∧
       z.im * ‖resolventTransform ν (z + t * m)‖ ^ 2 ≤
@@ -197,9 +212,10 @@ private lemma mapsTo_region (hν : ν ≠ 0) (hz : 0 < z.im) (hm : 0 ≤ m.im) :
   have : 0 ≤ (t : ℝ) * m.im := by positivity
   linarith
 
-/-- The contraction estimate for `Φ(m) = m_ν(z + t m)`: for `m₁`, `m₂` in the closed upper
-half-plane, `|Φ m₁ - Φ m₂|² Im m₁ Im m₂ ≤ |m₁ - m₂|² (t Im m₁ J₁) (t Im m₂ J₂)`, where
-`Jᵢ = ∫ |x - z - t mᵢ|⁻² dν(x)`. -/
+/-- The contraction estimate for $`\Phi(m) = m_{\nu}(z + t m)`: for {lean}`m₁`, {lean}`m₂` in the
+closed upper half-plane,
+$`|\Phi(m_1) - \Phi(m_2)|^2 \operatorname{Im} m_1 \operatorname{Im} m_2 \le |m_1 - m_2|^2 (t \operatorname{Im} m_1 J_1) (t \operatorname{Im} m_2 J_2)`,
+where $`J_i = \int |x - z - t m_i|^{-2} \, d\nu(x)`. -/
 private lemma sq_norm_sub_mul_le (hz : 0 < z.im) (hm₁ : 0 ≤ m₁.im) (hm₂ : 0 ≤ m₂.im) :
     ‖resolventTransform ν (z + t * m₁) - resolventTransform ν (z + t * m₂)‖ ^ 2 *
         (m₁.im * m₂.im) ≤
@@ -213,8 +229,10 @@ private lemma sq_norm_sub_mul_le (hz : 0 < z.im) (hm₁ : 0 ≤ m₁.im) (hm₂ 
   have h0 : 0 ≤ (t : ℝ) ^ 2 * ‖m₁ - m₂‖ ^ 2 * (m₁.im * m₂.im) := by positivity
   nlinarith [mul_le_mul_of_nonneg_left hCS h0]
 
-/-- On the region `Im z |m|² ≤ ν(ℝ) Im m`, the factor `t Im m J` of the contraction estimate is at
-most `c Im Φ(m)`, where `c = t B / (Im z + t B) < 1` and `B = ν(ℝ) / Im z`. -/
+/-- On the region $`\operatorname{Im} z \, |m|^2 \le \nu(\mathbb{R}) \operatorname{Im} m`, the
+factor $`t \operatorname{Im} m \, J` of the contraction estimate is at most
+$`c \operatorname{Im} \Phi(m)`, where $`c = t B / (\operatorname{Im} z + t B) < 1` and
+$`B = \nu(\mathbb{R}) / \operatorname{Im} z`. -/
 private lemma mul_im_mul_integral_le (hz : 0 < z.im)
     (hP : z.im * ‖m‖ ^ 2 ≤ ν.real Set.univ * m.im) :
     t * (m.im * ∫ x, ‖resolvent (z + t * m) x‖ ^ 2 ∂ν) ≤
@@ -232,8 +250,8 @@ private lemma mul_im_mul_integral_le (hz : 0 < z.im)
   have := mul_le_mul_of_nonneg_right this (mul_nonneg hz.le hJ)
   nlinarith
 
-/-- The iterates of `m ↦ m_ν(z + t m)` from a point of the closed upper half-plane converge to a
-solution of the Pastur equation. -/
+/-- The iterates of $`m \mapsto m_{\nu}(z + t m)` from a point of the closed upper half-plane
+converge to a solution of the Pastur equation. -/
 private lemma exists_tendsto_iterate (hν : ν ≠ 0) (hz : 0 < z.im) {m₀ : ℂ} (hm₀ : 0 ≤ m₀.im) :
     ∃ m, IsPasturSolution ν t z m ∧
       Tendsto (fun n ↦ (fun w ↦ resolventTransform ν (z + t * w))^[n] m₀) atTop (𝓝 m) := by
@@ -282,23 +300,23 @@ private lemma exists_tendsto_iterate (hν : ν ≠ 0) (hz : 0 < z.im) {m₀ : �
   rw [← hfix]
   exact im_resolventTransform_pos hν hw
 
-/-- *Existence of the solution of the Pastur equation*: for a nonzero finite measure `ν`, `t ≥ 0`
-and `z` in the upper half-plane, the equation `m = ∫ (x - z - t m)⁻¹ dν(x)` has a solution `m` in
-the upper half-plane. -/
+/-- _Existence of the solution of the Pastur equation_: for a nonzero finite measure {lean}`ν`,
+$`t \ge 0` and {lean}`z` in the upper half-plane, the equation
+$`m = \int (x - z - t m)^{-1} \, d\nu(x)` has a solution $`m` in the upper half-plane. -/
 theorem exists_isPasturSolution (hν : ν ≠ 0) (hz : 0 < z.im) : ∃ m, IsPasturSolution ν t z m :=
   let ⟨m, hm, _⟩ := exists_tendsto_iterate (t := t) hν hz (m₀ := 0) le_rfl
   ⟨m, hm⟩
 
-/-- *Existence and uniqueness for the Pastur equation*: for a nonzero finite measure `ν`, `t ≥ 0`
-and `z` in the upper half-plane, the equation `m = ∫ (x - z - t m)⁻¹ dν(x)` has exactly one
-solution in the upper half-plane. -/
+/-- _Existence and uniqueness for the Pastur equation_: for a nonzero finite measure {lean}`ν`,
+$`t \ge 0` and {lean}`z` in the upper half-plane, the equation
+$`m = \int (x - z - t m)^{-1} \, d\nu(x)` has exactly one solution in the upper half-plane. -/
 theorem existsUnique_isPasturSolution (hν : ν ≠ 0) (hz : 0 < z.im) :
     ∃! m, IsPasturSolution ν t z m :=
   let ⟨m, hm⟩ := exists_isPasturSolution (t := t) hν hz
   ⟨m, hm, fun _ h ↦ h.unique hm hz⟩
 
-/-- From any point of the closed upper half-plane, the iterates of `m ↦ m_ν(z + t m)` converge to
-the solution of the Pastur equation. -/
+/-- From any point of the closed upper half-plane, the iterates of $`m \mapsto m_{\nu}(z + t m)`
+converge to the solution of the Pastur equation. -/
 theorem IsPasturSolution.tendsto_iterate (h : IsPasturSolution ν t z m) (hz : 0 < z.im)
     {m₀ : ℂ} (hm₀ : 0 ≤ m₀.im) :
     Tendsto (fun n ↦ (fun w ↦ resolventTransform ν (z + t * w))^[n] m₀) atTop (𝓝 m) := by
@@ -314,8 +332,8 @@ end Existence
 
 /-! ### Special cases -/
 
-/-- For `t = 0` the Pastur equation reduces to `m = m_ν(z)`: for a nonzero finite measure and `z`
-in the upper half-plane, its solution is the resolvent transform of `ν`. -/
+/-- For $`t = 0` the Pastur equation reduces to $`m = m_{\nu}(z)`: for a nonzero finite measure and
+{lean}`z` in the upper half-plane, its solution is the resolvent transform of {lean}`ν`. -/
 theorem isPasturSolution_zero_variance_iff [IsFiniteMeasure ν] (hν : ν ≠ 0) (hz : 0 < z.im) :
     IsPasturSolution ν 0 z m ↔ m = resolventTransform ν z := by
   simp only [isPasturSolution_iff, NNReal.coe_zero, ofReal_zero, zero_mul, add_zero]
@@ -323,8 +341,8 @@ theorem isPasturSolution_zero_variance_iff [IsFiniteMeasure ν] (hν : ν ≠ 0)
   rw [h]
   exact im_resolventTransform_pos hν hz
 
-/-- For `ν = δ_a`, the Pastur equation is the quadratic equation `t m² + (z - a) m + 1 = 0` of the
-semicircle law of centre `a` and variance `t`. -/
+/-- For $`\nu = \delta_a`, the Pastur equation is the quadratic equation
+$`t m^2 + (z - a) m + 1 = 0` of the semicircle law of centre {lean}`a` and variance {lean}`t`. -/
 theorem isPasturSolution_dirac_iff (a : ℝ) :
     IsPasturSolution (Measure.dirac a) t z m ↔
       0 < m.im ∧ (t : ℂ) * (m * m) + (z - a) * m + 1 = 0 := by
@@ -339,8 +357,8 @@ theorem isPasturSolution_dirac_iff (a : ℝ) :
     linear_combination -h'
   · linear_combination -h
 
-/-- For `ν = δ_a` and `z` in the upper half-plane, the unique solution of the Pastur equation is the
-resolvent transform of the semicircle law `semicircleReal a t`. -/
+/-- For $`\nu = \delta_a` and {lean}`z` in the upper half-plane, the unique solution of the Pastur
+equation is the resolvent transform of the semicircle law {lean}`semicircleReal a t`. -/
 @[simp]
 theorem isPasturSolution_dirac_iff_eq_resolventTransform_semicircleReal (a : ℝ) (hz : 0 < z.im) :
     IsPasturSolution (Measure.dirac a) t z m ↔ m = resolventTransform (semicircleReal a t) z := by

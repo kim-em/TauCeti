@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Distributions.Semicircle.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semicircle laws with prescribed centre and variance
 
-`semicircleReal a v` is the affine image of the unit-radius law `semicircleMeasure` under
-`x ↦ a + 2 * √v * x`. The factor two makes `v` the variance, rather than the squared radius.
-The construction includes the point mass at `a` when `v = 0`.
+{forward_lean (ns := TauCeti.Probability)}`semicircleReal a v` is the affine image of the
+unit-radius law {forward_lean (ns := TauCeti.Probability)}`semicircleMeasure` under
+$`x \mapsto a + 2 \cdot \sqrt{v} \cdot x`. The factor two makes $`v` the variance, rather than the
+squared radius. The construction includes the point mass at $`a` when $`v = 0`.
 
-We give normalization, measurability in the parameters, support, integrability, mean and
-variance, and transport under every real affine map. For positive variance its density is
-obtained from the existing unit-radius density by `affineDensity`; no new density is defined.
-These laws provide the centre/variance normalization used for limiting spectral distributions.
-The `ProbabilityTheory.HasLaw` interface transfers the carrier, natural-power integrability,
-mean, variance, and exponential integrability to random variables with these laws.
+We give normalization, measurability in the parameters, support, integrability, mean and variance,
+and transport under every real affine map. For positive variance its density is obtained from the
+existing unit-radius density by {forward_lean (ns := TauCeti.Probability)}`affineDensity`; no new
+density is defined. These laws provide the centre/variance normalization used for limiting spectral
+distributions. The {name}`ProbabilityTheory.HasLaw` interface transfers the carrier, natural-power
+integrability, mean, variance, and exponential integrability to random variables with these laws.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.1.1.
 -/
 
@@ -36,7 +40,8 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- The semicircle law with centre `a` and variance `v`, including the Dirac law at `v = 0`. -/
+/-- The semicircle law with centre {lean}`a` and variance {lean}`v`, including the Dirac law at
+$`v = 0`. -/
 def semicircleReal (a : ℝ) (v : ℝ≥0) : Measure ℝ :=
   semicircleMeasure.map fun x ↦ a + 2 * Real.sqrt v * x
 
@@ -84,7 +89,7 @@ theorem ae_mem_Icc_semicircleReal (a : ℝ) (v : ℝ≥0) :
   filter_upwards [ae_mem_Ioo_semicircleMeasure] with x hx
   constructor <;> nlinarith [Real.sqrt_nonneg (v : ℝ), hx.1, hx.2]
 
-/-- A semicircle variable lies almost surely below the upper support edge `a + 2√v`. -/
+/-- A semicircle variable lies almost surely below the upper support edge $`a + 2\sqrt{v}`. -/
 theorem ae_le_add_two_mul_sqrt_semicircleReal (a : ℝ) (v : ℝ≥0) :
     ∀ᵐ x ∂semicircleReal a v, x ≤ a + 2 * Real.sqrt v := by
   filter_upwards [ae_mem_Icc_semicircleReal a v] with x hx using hx.2
@@ -106,13 +111,15 @@ theorem support_semicircleReal (a : ℝ) (v : ℝ≥0) :
     image_const_add_Icc]
   simp [sub_eq_add_neg]
 
-/-- A real point above the upper edge `a + 2√v` is outside the support of `semicircleReal a v`. -/
+/-- A real point above the upper edge $`a + 2\sqrt{v}` is outside the support of
+{lean}`semicircleReal a v`. -/
 theorem notMem_support_semicircleReal_of_lt {a x : ℝ} {v : ℝ≥0}
     (hx : a + 2 * Real.sqrt v < x) : x ∉ (semicircleReal a v).support := by
   rw [support_semicircleReal]
   exact fun h ↦ h.2.not_gt hx
 
-/-- A real point below the lower edge `a - 2√v` is outside the support of `semicircleReal a v`. -/
+/-- A real point below the lower edge $`a - 2\sqrt{v}` is outside the support of
+{lean}`semicircleReal a v`. -/
 theorem notMem_support_semicircleReal_of_lt_sub {a x : ℝ} {v : ℝ≥0}
     (hx : x < a - 2 * Real.sqrt v) : x ∉ (semicircleReal a v).support := by
   rw [support_semicircleReal]
@@ -178,7 +185,7 @@ theorem map_affine_semicircleReal (a b c : ℝ) (v : ℝ≥0) :
         ring
       _ = _ := by rw [map_neg_semicircleMeasure]
 
-/-- At positive variance the semicircle has density `(2πv)⁻¹ √(4v - (x - a)²)`.
+/-- At positive variance the semicircle has density $`(2\pi v)^{-1} \sqrt{4v - (x - a)^2}`.
 The real square root makes the density zero outside the support interval. -/
 theorem semicircleReal_eq_withDensity (a : ℝ) {v : ℝ≥0} (hv : 0 < v) :
     semicircleReal a v = volume.withDensity
@@ -240,7 +247,8 @@ theorem semicircleReal_le_smul_volume_restrict (a : ℝ) {v : ℝ≥0} (hv : 0 <
   rw [← restrict_Icc_semicircleReal a v, ← Measure.restrict_smul]
   exact Measure.restrict_mono_measure (semicircleReal_le_smul_volume a hv) _
 
-/-- A semicircle law carried by `[0, ∞)` with positive centre gives no mass to `(-∞, 0]`. -/
+/-- A semicircle law carried by $`[0, \infty)` with positive centre gives no mass to
+$`(-\infty, 0]`. -/
 theorem ae_pos_semicircleReal {a : ℝ} {v : ℝ≥0} (h : 2 * Real.sqrt v ≤ a) (ha : 0 < a) :
     ∀ᵐ x ∂semicircleReal a v, 0 < x := by
   rcases eq_zero_or_pos v with rfl | hv

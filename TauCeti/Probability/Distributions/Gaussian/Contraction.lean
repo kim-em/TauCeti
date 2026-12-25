@@ -10,6 +10,8 @@ import TauCeti.Probability.Distributions.Gaussian.Defect
 import TauCeti.Probability.Distributions.Gaussian.PrekopaLeindler
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
 
+set_option doc.verso true
+
 /-!
 # Gaussian contraction on symmetric convex sets
 
@@ -22,8 +24,8 @@ allowed. This is the coefficient-space comparison underlying Gaussian covariance
 ## References
 
 * T. W. Anderson, *The integral of a symmetric unimodal function over a symmetric convex set
-  and some probability inequalities*, Proc. Amer. Math. Soc. **6** (1955), 170–176.
-* G. Pisier, *Factorization of Linear Operators and Geometry of Banach Spaces*,
+  and some probability inequalities*, Proc. Amer. Math. Soc. *6* (1955), 170–176.
+* G. Pisier, _Factorization of Linear Operators and Geometry of Banach Spaces_,
   §3, Lemma 3.5, for the defect-Gaussian completion used here.
 -/
 

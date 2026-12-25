@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.HasLaw
 public import TauCeti.Probability.Distributions.DiscreteLaplace.Basic
 
+set_option doc.verso true
+
 /-!
 # Transport of discrete Laplace random variables
 
@@ -17,7 +19,7 @@ discrete Laplace law.
 
 ## References
 
-* S. Inusah and T. J. Kozubowski, *A discrete analogue of the Laplace distribution*, Journal of
+* S. Inusah and T. J. Kozubowski, _A discrete analogue of the Laplace distribution_, Journal of
   Statistical Planning and Inference 136 (2006), 1090--1102.
 -/
 

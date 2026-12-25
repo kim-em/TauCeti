@@ -8,22 +8,25 @@ module
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Gaussian
 public import TauCeti.Probability.Distributions.NoncentralChi.Basic
 
+set_option doc.verso true
+
 /-!
 # Gaussian constructions of noncentral chi laws
 
 The Euclidean norm of a Gaussian vector with spherical covariance has a noncentral chi law.
-For a vector with mean `s • m` and covariance `s ^ 2 • 1`, the degree is the dimension, the
-noncentrality is `‖m‖`, and the scale is `s`. This includes dimension zero.
+For a vector with mean $`s \cdot m` and covariance $`s^2 \cdot 1`, the degree is the dimension, the
+noncentrality is $`\|m\|`, and the scale is $`s`. This includes dimension zero.
 
 The results come in two forms: as identities of pushforward measures of
-`multivariateGaussian`, and as `HasLaw` statements for random vectors with such a Gaussian law.
-In dimension two they identify the radial distribution of a planar Gaussian as the Rice
-distribution, whose density in terms of the mean norm and coordinate scale is
-`noncentralChiPDFReal_two_div_scale_eq_besselI`.
+{name}`ProbabilityTheory.multivariateGaussian`, and as {name}`ProbabilityTheory.HasLaw` statements
+for random vectors with such a Gaussian law. In dimension two they identify the radial distribution
+of a planar Gaussian as the Rice distribution, whose density in terms of the mean norm and
+coordinate scale is
+{name (scope := "TauCeti.Probability.Distributions.NoncentralChi.PDF")}`ProbabilityTheory.noncentralChiPDFReal_two_div_scale_eq_besselI`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -70,8 +73,8 @@ private theorem map_norm_smul_multivariateGaussian_noncentral [DecidableEq ι]
     map_norm_multivariateGaussian_noncentral m,
     noncentralChiMeasure_map_const_mul (s := 1) hs, mul_one]
 
-/-- The norm of a Gaussian vector with mean `m` and spherical covariance `s ^ 2 • 1` has
-noncentral chi law with noncentrality `‖m‖ / s` and scale `s`. -/
+/-- The norm of a Gaussian vector with mean {lean}`m` and spherical covariance $`s^2 \cdot 1` has
+noncentral chi law with noncentrality $`\|m\| / s` and scale {lean}`s`. -/
 theorem map_norm_multivariateGaussian_noncentral_of_scale [DecidableEq ι]
     (m : EuclideanSpace ℝ ι) {s : ℝ} (hs : 0 < s) :
     (multivariateGaussian m (s ^ 2 • (1 : Matrix ι ι ℝ))).map (fun x ↦ ‖x‖) =

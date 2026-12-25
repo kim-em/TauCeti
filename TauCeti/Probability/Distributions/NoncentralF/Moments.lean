@@ -12,12 +12,14 @@ import TauCeti.Probability.Distributions.FisherSnedecor.Moments
 import TauCeti.Probability.Distributions.InverseGamma.Moments
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Moments of noncentral F laws
 
-For positive numerator and denominator degrees `m` and `n`, the natural moment of order `q`
-of the noncentral F law exists exactly when `2 * q < n`. In particular, its mean exists for
-`n > 2` and its variance for `n > 4`. Noncentrality changes their values but not these thresholds.
+For positive numerator and denominator degrees $`m` and $`n`, the natural moment of order $`q`
+of the noncentral F law exists exactly when $`2 \cdot q < n`. In particular, its mean exists for
+$`n > 2` and its variance for $`n > 4`. Noncentrality changes their values but not these thresholds.
 The exact exponential-integrability domain is the nonpositive half-line.
 
 The ratio construction separates moments into a noncentral chi-squared moment and an
@@ -25,7 +27,7 @@ inverse-gamma moment. Sharp divergence follows from the positive-weight central 
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
 -/
 
@@ -97,7 +99,7 @@ private theorem integral_pow_eq_prod (hm : 0 < m) (hn : 0 < n) (l : ℝ≥0) (q 
     chiSquaredMeasure_eq_gammaMeasure hn]
   simp only [inv_pow]
 
-/-- The mean of a noncentral F law is `n * (m + l) / (m * (n - 2))`. -/
+/-- The mean of a noncentral F law is $`n \cdot (m + l) / (m \cdot (n - 2))`. -/
 @[simp]
 theorem integral_id_noncentralFMeasure (hm : 0 < m) (hn : 2 < n) (l : ℝ≥0) :
     ∫ x, x ∂noncentralFMeasure m n l = n * (m + l) / (m * (n - 2)) := by

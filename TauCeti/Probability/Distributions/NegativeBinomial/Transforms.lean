@@ -10,31 +10,40 @@ public import TauCeti.Probability.Distributions.NegativeBinomial.Basic
 
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Probability.Distributions.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transforms and moments of the negative-binomial distribution
 
 This file develops the analytic API of the real cast of the negative-binomial law. For positive
-shape `r` and success probability `0 < p ≤ 1`, its exponential moments exist exactly when
-`(1 - p) exp t < 1`. The resulting moment-generating, cumulant-generating, and characteristic
-functions yield the usual mean `r(1 - p) / p` and variance `r(1 - p) / p²`.
+shape $`r` and success probability $`0 < p \le 1`, its exponential moments exist exactly when
+$`(1 - p) \exp(t) < 1`. The resulting moment-generating, cumulant-generating, and characteristic
+functions yield the usual mean $`r(1 - p) / p` and variance $`r(1 - p) / p^2`.
 
 The shape-zero formulas are recorded separately because that boundary law is Dirac at zero for
-valid success probabilities and hence has all exponential moments; when `p < 1`, this differs from
+valid success probabilities and hence has all exponential moments; when $`p < 1`, this differs from
 the positive-shape domain bounded by a pole. The statements respect the totalization of
-`negativeBinomialMeasure` outside its probability range.
+{forward_lean (ns := TauCeti.Probability)}`negativeBinomialMeasure` outside its probability range.
 
 ## Main results
 
-* `integrableExpSet_id_map_cast_negativeBinomialMeasure` gives the exact exponential-integrability
-  domain for positive shape.
-* `mgf_id_map_cast_negativeBinomialMeasure`, `cgf_id_map_cast_negativeBinomialMeasure`, and
-  `charFun_map_cast_negativeBinomialMeasure` compute the three standard transforms.
-* `integral_id_map_cast_negativeBinomialMeasure`, `integral_sq_map_cast_negativeBinomialMeasure`
-  and `variance_id_map_cast_negativeBinomialMeasure` compute the first two moments.
+* {forward (full := TauCeti.Probability.integrableExpSet_id_map_cast_negativeBinomialMeasure)}`integrableExpSet_id_map_cast_negativeBinomialMeasure`
+  gives the exact exponential-integrability domain for positive shape.
+* {forward (full := TauCeti.Probability.mgf_id_map_cast_negativeBinomialMeasure)}`mgf_id_map_cast_negativeBinomialMeasure`,
+  {forward (full := TauCeti.Probability.cgf_id_map_cast_negativeBinomialMeasure)}`cgf_id_map_cast_negativeBinomialMeasure`,
+  and
+  {forward (full := TauCeti.Probability.charFun_map_cast_negativeBinomialMeasure)}`charFun_map_cast_negativeBinomialMeasure`
+  compute the three standard transforms.
+* {forward (full := TauCeti.Probability.integral_id_map_cast_negativeBinomialMeasure)}`integral_id_map_cast_negativeBinomialMeasure`,
+  {forward (full := TauCeti.Probability.integral_sq_map_cast_negativeBinomialMeasure)}`integral_sq_map_cast_negativeBinomialMeasure`
+  and
+  {forward (full := TauCeti.Probability.variance_id_map_cast_negativeBinomialMeasure)}`variance_id_map_cast_negativeBinomialMeasure`
+  compute the first two moments.
 
 The transform formulas follow the generalized binomial series. See N. L. Johnson, A. W. Kemp,
-and S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley, 2005, Chapter 5.
+and S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley, 2005, Chapter 5.
 -/
 
 public section
@@ -49,7 +58,7 @@ namespace TauCeti
 namespace Probability
 
 /-- The exponential integrand for the real cast of a positive-shape negative-binomial law is
-integrable exactly when `(1 - p) exp t < 1`. For `1 < p` the law is the zero measure and both
+integrable exactly when $`(1 - p) \exp(t) < 1`. For $`1 < p` the law is the zero measure and both
 sides hold. -/
 theorem integrable_exp_mul_id_map_cast_negativeBinomialMeasure_iff
     {r p : ℝ} (hr : 0 < r) (hp : 0 < p) (t : ℝ) :
@@ -189,7 +198,7 @@ private theorem integral_id_map_cast_negativeBinomialMeasure_of_pos
       field_simp [hp.ne']
       ring
 
-/-- The mean of the real cast of a valid negative-binomial law is `r(1 - p) / p`. This includes
+/-- The mean of the real cast of a valid negative-binomial law is $`r(1 - p) / p`. This includes
 the shape-zero boundary. -/
 theorem integral_id_map_cast_negativeBinomialMeasure
     {r p : ℝ} (hr : 0 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) :
@@ -232,7 +241,7 @@ private theorem variance_id_map_cast_negativeBinomialMeasure_of_pos
       field_simp [hp.ne']
       ring
 
-/-- The variance of the real cast of a valid negative-binomial law is `r(1 - p) / p²`. This
+/-- The variance of the real cast of a valid negative-binomial law is $`r(1 - p) / p^2`. This
 includes the shape-zero boundary. -/
 theorem variance_id_map_cast_negativeBinomialMeasure
     {r p : ℝ} (hr : 0 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) :
@@ -244,7 +253,7 @@ theorem variance_id_map_cast_negativeBinomialMeasure
   · exact variance_id_map_cast_negativeBinomialMeasure_of_pos hr hp hp1
 
 /-- The second raw moment of the real cast of a valid negative-binomial law is
-`r(1 - p)(1 + r(1 - p)) / p ^ 2`. This includes the shape-zero boundary. -/
+$`r(1 - p)(1 + r(1 - p)) / p^2`. This includes the shape-zero boundary. -/
 theorem integral_sq_map_cast_negativeBinomialMeasure
     {r p : ℝ} (hr : 0 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) :
     ∫ x, x ^ 2 ∂((negativeBinomialMeasure r p).map (Nat.cast : ℕ → ℝ)) =
@@ -377,7 +386,7 @@ theorem charFun_map_cast_negativeBinomialMeasure_zero (p t : ℝ) :
   rw [negativeBinomialMeasure_zero_eq_ite]
   split_ifs <;> simp
 
-/-- A real random variable with a valid negative-binomial law has mean `r(1 - p) / p`. -/
+/-- A real random variable with a valid negative-binomial law has mean $`r(1 - p) / p`. -/
 theorem integral_of_hasLaw_map_cast_negativeBinomialMeasure
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ} {r p : ℝ}
     (hX : HasLaw X ((negativeBinomialMeasure r p).map (Nat.cast : ℕ → ℝ)) P)
@@ -385,7 +394,7 @@ theorem integral_of_hasLaw_map_cast_negativeBinomialMeasure
     P[X] = r * (1 - p) / p := by
   rw [hX.integral_eq, integral_id_map_cast_negativeBinomialMeasure hr hp hp1]
 
-/-- A real random variable with a valid negative-binomial law has variance `r(1 - p) / p²`. -/
+/-- A real random variable with a valid negative-binomial law has variance $`r(1 - p) / p^2`. -/
 theorem variance_of_hasLaw_map_cast_negativeBinomialMeasure
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ} {r p : ℝ}
     (hX : HasLaw X ((negativeBinomialMeasure r p).map (Nat.cast : ℕ → ℝ)) P)

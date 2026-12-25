@@ -7,18 +7,23 @@ module
 
 public import TauCeti.Probability.Distributions.Uniform.Basic
 public import TauCeti.MeasureTheory.Measure.AddCircle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform interval laws and Haar-uniform angles
 
 Reading a Haar-uniform circle point in any half-open chart gives the uniform interval law.
 Conversely, reducing a uniform interval of length one period modulo that period gives Haar
-probability. Although the chart uses `[a, a + T)` and `uniformMeasure` uses `(a, a + T]`, the
-endpoint difference is Lebesgue-null.
+probability. Although the chart uses $`[a, a + T)` and
+{forward_lean (ns := TauCeti.Probability)}`uniformMeasure` uses $`(a, a + T]`, the endpoint
+difference is Lebesgue-null.
 
-In particular, the representative of a Haar-uniform angle in `[-π, π)` has law
-`uniformMeasure (-π) π`. The general transport identities also give random-variable versions
-for arbitrary source measures, without an extra probability assumption on the source.
+In particular, the representative of a Haar-uniform angle in $`[-\pi, \pi)` has law
+{forward_lean (ns := TauCeti.Probability)}`uniformMeasure (-π) π`. The general transport identities
+also give random-variable versions for arbitrary source measures, without an extra probability
+assumption on the source.
 -/
 
 public section
@@ -31,7 +36,7 @@ namespace TauCeti.Probability
 
 variable {T : ℝ} [hT : Fact (0 < T)]
 
-/-- Reading Haar probability in the chart `[a, a + T)` gives the uniform interval law. -/
+/-- Reading Haar probability in the chart $`[a, a + T)` gives the uniform interval law. -/
 theorem map_coe_equivIco_haarAddCircle (a : ℝ) :
     (AddCircle.haarAddCircle : Measure (AddCircle T)).map
         (fun θ ↦ (AddCircle.equivIco T a θ : ℝ)) = uniformMeasure a (a + T) := by
@@ -40,7 +45,7 @@ theorem map_coe_equivIco_haarAddCircle (a : ℝ) :
   simpa [uniformMeasure_eq_smul, Measure.restrict_congr_set Ico_ae_eq_Ioc,
     withDensity_const] using h
 
-/-- Reducing a uniform interval of length `T` modulo `T` gives Haar probability. -/
+/-- Reducing a uniform interval of length {lean}`T` modulo {lean}`T` gives Haar probability. -/
 theorem map_coe_uniformMeasure (a : ℝ) :
     (uniformMeasure a (a + T)).map ((↑) : ℝ → AddCircle T) =
       AddCircle.haarAddCircle := by
@@ -52,7 +57,7 @@ theorem map_coe_uniformMeasure (a : ℝ) :
 
 local instance uniformAddCirclePeriodPos : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- The Haar-uniform angle representative in `[-π, π)` has the uniform law on `(-π, π]`.
+/-- The Haar-uniform angle representative in $`[-\pi, \pi)` has the uniform law on $`(-\pi, \pi]`.
 The two choices at the seam do not change the real measure. -/
 theorem map_angle_haarAddCircle :
     (AddCircle.haarAddCircle : Measure (AddCircle (2 * π))).map

@@ -11,25 +11,31 @@ public import TauCeti.MeasureTheory.Group.Convolution.Power
 import TauCeti.Probability.Independence.ConvolutionPower
 import TauCeti.Probability.Independence.Pi
 import TauCeti.Probability.Distributions.Gaussian.Transforms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sums and sample means of real Gaussian laws
 
-Iterating Mathlib's `ProbabilityTheory.gaussianReal_conv_gaussianReal`, the `n`-fold convolution
-power of `gaussianReal m v` is `gaussianReal (n * m) (n * v)`: this is the law of a sum of `n`
-independent random variables with common law `gaussianReal m v`. Rescaling, their sample mean has
-law `gaussianReal m (v / n)`. More generally, a linear combination `∑ i ∈ s, a i * X i` of
-independent variables `X i ∼ N(μ i, v i)` is Gaussian with mean `∑ i ∈ s, a i * μ i` and variance
-`∑ i ∈ s, v i * a i ^ 2`.
+Iterating Mathlib's {name}`ProbabilityTheory.gaussianReal_conv_gaussianReal`, the $`n`-fold
+convolution power of {forward_lean (ns := ProbabilityTheory.iIndepFun)}`gaussianReal m v` is
+$`\operatorname{gaussianReal}(n \cdot m, n \cdot v)`: this is the law of a sum of $`n` independent
+random variables with common law
+{forward_lean (ns := ProbabilityTheory.iIndepFun)}`gaussianReal m v`. Rescaling, their sample mean
+has law {forward_lean (ns := ProbabilityTheory.iIndepFun)}`gaussianReal m (v / n)`. More generally,
+a linear combination $`\sum_{i \in s} a(i) \cdot X(i)` of independent variables
+$`X i \sim N(\mu i, v i)` is Gaussian with mean $`\sum_{i \in s} a(i) \cdot \mu(i)` and variance
+$`\sum_{i \in s} v(i) \cdot a(i)^2`.
 
 ## Main results
 
-* `TauCeti.Probability.gaussianReal_convolutionPower`: the convolution powers of a real Gaussian
-  law.
-* `ProbabilityTheory.iIndepFun.hasLaw_finset_sum_div_card_gaussianReal`: the law of the sample
-  mean of independent random variables with a common real Gaussian law.
-* `ProbabilityTheory.iIndepFun.hasLaw_sum_mul_gaussianReal`: the law of a linear combination of
-  independent real Gaussian variables.
+* {forward}`TauCeti.Probability.gaussianReal_convolutionPower`: the convolution powers of a real
+  Gaussian law.
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_finset_sum_div_card_gaussianReal`: the law of the
+  sample mean of independent random variables with a common real Gaussian law.
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_sum_mul_gaussianReal`: the law of a linear
+  combination of independent real Gaussian variables.
 -/
 
 public section
@@ -39,7 +45,8 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- The `n`-fold convolution power of `gaussianReal m v` is `gaussianReal (n * m) (n * v)`. -/
+/-- The {lean}`n`-fold convolution power of {lean}`gaussianReal m v` is
+{lean}`gaussianReal (n * m) (n * v)`. -/
 @[simp]
 theorem gaussianReal_convolutionPower (m : ℝ) (v : ℝ≥0) (n : ℕ) :
     (gaussianReal m v).convolutionPower n = gaussianReal (n * m) (n * v) := by
@@ -55,9 +62,10 @@ namespace ProbabilityTheory.iIndepFun
 
 open TauCeti.Probability
 
-/-- The mean `(∑ i ∈ s, X i) / #s` of independent random variables with common law
-`gaussianReal m v`, over a nonempty finite set `s`, has law `gaussianReal m (v / #s)`. Only the
-variables indexed by `s` need be independent and Gaussian. -/
+/-- The mean $`\left(\sum_{i \in s} X(i)\right) / \#s` of independent random variables with common
+law {lean}`gaussianReal m v`, over a nonempty finite set {lean}`s`, has law
+{lean}`gaussianReal m (v / s.card)`. Only the variables indexed by {lean}`s` need be independent and
+Gaussian. -/
 theorem hasLaw_finset_sum_div_card_gaussianReal {ι Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : ι → Ω → ℝ} {s : Finset ι} (hind : iIndepFun (s.restrict X) P) {m : ℝ}
     {v : ℝ≥0} (hX : ∀ i ∈ s, HasLaw (X i) (gaussianReal m v) P) (hs : s.Nonempty) :
@@ -74,9 +82,10 @@ theorem hasLaw_finset_sum_div_card_gaussianReal {ι Ω : Type*} [MeasurableSpace
     simp only [NNReal.coe_div, NNReal.coe_mk, NNReal.coe_mul, NNReal.coe_inv, NNReal.coe_natCast]
     field_simp
 
-/-- **Linear combinations of independent real Gaussians.** If the variables indexed by `s` are
-independent with laws `gaussianReal (μ i) (v i)`, then `∑ i ∈ s, a i * X i` has law
-`gaussianReal (∑ i ∈ s, a i * μ i) (∑ i ∈ s, v i * ‖a i‖₊ ^ 2)`. -/
+/-- *Linear combinations of independent real Gaussians.* If the variables indexed by {lean}`s` are
+independent with laws $`\operatorname{gaussianReal}(\mu(i), v(i))`, then
+$`\sum_{i \in s} a(i) \cdot X(i)` has law
+{lean}`gaussianReal (∑ i ∈ s, a i * μ i) (∑ i ∈ s, v i * ‖a i‖₊ ^ 2)`. -/
 theorem hasLaw_sum_mul_gaussianReal {ι Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : ι → Ω → ℝ} {s : Finset ι} {μ : ι → ℝ} {v : ι → ℝ≥0} (hInd : iIndepFun (s.restrict X) P)
     (hLaw : ∀ i ∈ s, HasLaw (X i) (gaussianReal (μ i) (v i)) P) (a : ι → ℝ) :

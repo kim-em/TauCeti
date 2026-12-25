@@ -9,17 +9,19 @@ public import TauCeti.Probability.Distributions.DiscreteLaplace.Basic
 public import TauCeti.Probability.Cdf
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
 
+set_option doc.verso true
+
 /-!
 # Cumulative probabilities of discrete Laplace laws
 
 The cumulative mass of a discrete Laplace law is a geometric tail below its integer center,
 and one minus a geometric tail at or above the center. The real-cast cdf uses integer floor,
 including at negative arguments. These formulas retain the atom at each cutoff and include
-the point-mass boundary `q = 0`.
+the point-mass boundary $`q = 0`.
 
 ## References
 
-* S. Inusah and T. J. Kozubowski, *A discrete analogue of the Laplace distribution*, Journal of
+* S. Inusah and T. J. Kozubowski, _A discrete analogue of the Laplace distribution_, Journal of
   Statistical Planning and Inference 136 (2006), 1090–1102.
 -/
 
@@ -33,7 +35,7 @@ open scoped ENNReal
 namespace TauCeti.Probability
 
 /-- At or below the center, the cumulative discrete Laplace mass is a geometric tail.
-The exponent is a natural number because `k ≤ m`. -/
+The exponent is a natural number because $`k \le m`. -/
 theorem discreteLaplaceMeasure_real_Iic_of_le (m : ℤ) {q : ℝ} (hq0 : 0 ≤ q)
     (hq1 : q < 1) {k : ℤ} (hk : k ≤ m) :
     (discreteLaplaceMeasure m q).real (Iic k) = q ^ (m - k).toNat / (1 + q) := by
@@ -73,7 +75,7 @@ theorem discreteLaplaceMeasure_real_Iic_of_le (m : ℤ) {q : ℝ} (hq0 : 0 ≤ q
   rw [heq]
   field_simp
 
-/-- The cumulative discrete Laplace mass, including the point-mass parameter `q = 0`.
+/-- The cumulative discrete Laplace mass, including the point-mass parameter $`q = 0`.
 Natural conversion is applied only to the nonnegative distance from the center. -/
 theorem discreteLaplaceMeasure_real_Iic (m : ℤ) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q < 1)
     (k : ℤ) :

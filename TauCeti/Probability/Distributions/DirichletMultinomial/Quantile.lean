@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.BetaBinomial.Quantile
 public import TauCeti.Probability.Distributions.DirichletMultinomial.Aggregation
 public import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Quantiles of Dirichlet-multinomial coordinates
 
@@ -22,7 +24,7 @@ one-category case, while the upper endpoint is always the trial count.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 40.
 -/
 
@@ -61,7 +63,7 @@ theorem quantile_map_cast_eval_dirichletMultinomialMeasure_eq_iff [DecidableEq �
   rw [quantile_map_cast_eval_dirichletMultinomialMeasure ha n i,
     quantile_map_cast_betaBinomialMeasure_eq_iff (ha i) (Finset.sum_filter_ne_pos ha i) hu]
 
-/-- With one category, every coordinate quantile at a level in `(0, 1]` is the trial count. -/
+/-- With one category, every coordinate quantile at a level in $`(0, 1]` is the trial count. -/
 @[simp]
 theorem quantile_map_cast_eval_dirichletMultinomialMeasure_of_card_eq_one
     (ha : ∀ i, 0 < a i) (hcard : Fintype.card ι = 1) (n : ℕ) (i : ι)

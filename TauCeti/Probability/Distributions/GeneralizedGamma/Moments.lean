@@ -7,22 +7,24 @@ module
 
 public import TauCeti.Probability.Distributions.GeneralizedGamma.Basic
 
+set_option doc.verso true
+
 /-!
 # Real-power moments of generalized gamma laws
 
-For `c ≠ 0`, the `q`th real-power moment exists exactly when `a + q / c > 0`, and then equals
-`s ^ q * Gamma (a + q / c) / Gamma a`. This criterion covers negative power parameters
-as well as positive ones. Natural moments, the mean, and variance follow on their
-respective exact integrability domains. The integrability criteria hold for every exponent `c`,
-while the moment formulas assume `c ≠ 0`: for `c = 0` the law is the zero measure, so the
-integrability condition reduces to `0 < a` and every moment is zero.
+For $`c \ne 0`, the $`q`th real-power moment exists exactly when $`a + q / c > 0`, and then equals
+{forward_lean (ns := Real)}`(s : ℝ) ^ (q : ℝ) * Gamma ((a : ℝ) + q / (c : ℝ)) / Gamma a`. This
+criterion covers negative power parameters as well as positive ones. Natural moments, the mean, and
+variance follow on their respective exact integrability domains. The integrability criteria hold for
+every exponent $`c`, while the moment formulas assume $`c \ne 0`: for $`c = 0` the law is the zero
+measure, so the integrability condition reduces to $`0 < a` and every moment is zero.
 
 These results transfer the Gamma real-power moment criterion and formula through the
 power pushforward; no new improper-integral calculation is needed.
 
 ## References
 
-* E. W. Stacy, *A Generalization of the Gamma Distribution*, Annals of Mathematical
+* E. W. Stacy, _A Generalization of the Gamma Distribution_, Annals of Mathematical
   Statistics 33 (1962), 1187–1192. We also allow negative power parameters.
 -/
 
@@ -45,8 +47,8 @@ private theorem generalizedGamma_rpow_ae (hs : 0 < s) (q : ℝ) :
   ring
 
 /-- A real power is integrable exactly when its shifted Gamma shape is positive. No hypothesis on
-the exponent `c` is needed: for `c = 0` the law is the zero measure, and `q / 0 = 0` turns the
-condition into `0 < a`, so both sides hold. -/
+the exponent {lean}`c` is needed: for $`c = 0` the law is the zero measure, and $`q / 0 = 0` turns
+the condition into $`0 < a`, so both sides hold. -/
 @[simp]
 theorem integrable_rpow_generalizedGammaMeasure_iff
     (ha : 0 < a) (hs : 0 < s) (q : ℝ) :

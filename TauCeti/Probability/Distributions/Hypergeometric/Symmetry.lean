@@ -6,25 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Distributions.Hypergeometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry of the hypergeometric distribution
 
 The hypergeometric law is unchanged when the number of marked population elements and the sample
 size are exchanged. Combinatorially, both descriptions count the size of the intersection of a
-fixed `K`-element subset and a uniformly chosen `n`-element subset of an `N`-element population.
+fixed $`K`-element subset and a uniformly chosen $`n`-element subset of an $`N`-element population.
 
 ## Main results
 
-* `TauCeti.Probability.hypergeometricMeasure_comm` — exchanging the marked count and sample size
-  leaves the hypergeometric measure unchanged.
-* `TauCeti.Probability.hypergeometricMeasure_zero_marked` and
-  `TauCeti.Probability.hypergeometricMeasure_full_marked` — the deterministic marked-count
+* {forward}`TauCeti.Probability.hypergeometricMeasure_comm` — exchanging the marked count and sample
+  size leaves the hypergeometric measure unchanged.
+* {forward}`TauCeti.Probability.hypergeometricMeasure_zero_marked` and
+  {forward}`TauCeti.Probability.hypergeometricMeasure_full_marked` — the deterministic marked-count
   boundaries, obtained by exchanging marked count and sample size.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 

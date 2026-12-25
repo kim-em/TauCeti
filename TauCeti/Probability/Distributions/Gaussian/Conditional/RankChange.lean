@@ -7,29 +7,32 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.Continuity
 public import TauCeti.Probability.Distributions.Gaussian.LowDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian conditioning across a covariance rank change
 
-Let `Z` be standard Gaussian. The covariance of `(Z, tZ)` varies continuously with `t`, so the
-joint Gaussian laws converge weakly as `t` tends to zero. The pseudoinverse conditional kernel
+Let $`Z` be standard Gaussian. The covariance of $`(Z, tZ)` varies continuously with $`t`, so the
+joint Gaussian laws converge weakly as $`t` tends to zero. The pseudoinverse conditional kernel
 has different behaviour: conditioning the first coordinate on the second at zero gives the point
-mass at zero for `t ≠ 0`, but at `t = 0` the observation is constant and the kernel returns the
-unconditional standard Gaussian law. The observed covariance `[t²]` drops rank at zero, while the
-joint covariance retains rank one for every `t`.
+mass at zero for $`t \ne 0`, but at $`t = 0` the observation is constant and the kernel returns the
+unconditional standard Gaussian law. The observed covariance $`[t^2]` drops rank at zero, while the
+joint covariance retains rank one for every $`t`.
 
 This is the basic rank-change example showing why regular conditional distributions need not
 depend continuously on a covariance parameter, even when the corresponding joint laws do.
 
 ## Main results
 
-* `TauCeti.Probability.continuous_multivariateGaussian_gaussianRankChangeCovariance`: the joint
-  laws of `(Z, tZ)` vary weakly continuously with `t`;
-* `TauCeti.Probability.gaussianCondKernel_gaussianRankChangeCovariance_zero_of_ne_zero`: at
-  nonzero `t`, conditioning at zero gives `δ₀`;
-* `TauCeti.Probability.gaussianCondKernel_gaussianRankChangeCovariance_zero_zero`: at `t = 0`, the
-  same kernel is the unconditional standard Gaussian law;
-* `TauCeti.Probability.not_continuousAt_gaussianCondKernel_gaussianRankChangeCovariance_zero_zero`:
+* {forward}`TauCeti.Probability.continuous_multivariateGaussian_gaussianRankChangeCovariance`: the
+  joint laws of $`(Z, tZ)` vary weakly continuously with $`t`;
+* {forward}`TauCeti.Probability.gaussianCondKernel_gaussianRankChangeCovariance_zero_of_ne_zero`: at
+  nonzero $`t`, conditioning at zero gives $`\delta_0`;
+* {forward}`TauCeti.Probability.gaussianCondKernel_gaussianRankChangeCovariance_zero_zero`: at
+  $`t = 0`, the same kernel is the unconditional standard Gaussian law;
+* {forward}`TauCeti.Probability.not_continuousAt_gaussianCondKernel_gaussianRankChangeCovariance_zero_zero`:
   consequently, these conditional laws are not weakly continuous at zero.
 -/
 
@@ -41,48 +44,49 @@ open Filter Matrix MeasureTheory ProbabilityTheory Topology
 
 namespace TauCeti.Probability
 
-/-- The covariance matrix of the singular Gaussian pair `(Z, tZ)`, where `Z` is standard
+/-- The covariance matrix of the singular Gaussian pair $`(Z, tZ)`, where $`Z` is standard
 Gaussian. -/
 def gaussianRankChangeCovariance (t : ℝ) : Matrix (Unit ⊕ Unit) (Unit ⊕ Unit) ℝ :=
   Matrix.vecMulVec (Sum.elim (fun _ ↦ 1) fun _ ↦ t) (Sum.elim (fun _ ↦ 1) fun _ ↦ t)
 
-/-- `gaussianRankChangeCovariance t` is the outer product of the vector `(1, t)` with itself. -/
+/-- {lean}`gaussianRankChangeCovariance t` is the outer product of the vector $`(1, t)` with itself.
+-/
 theorem gaussianRankChangeCovariance_eq_vecMulVec (t : ℝ) :
     gaussianRankChangeCovariance t =
       Matrix.vecMulVec (Sum.elim (fun _ ↦ 1) fun _ ↦ t) (Sum.elim (fun _ ↦ 1) fun _ ↦ t) := by
   rw [gaussianRankChangeCovariance]
 
-/-- The first-coordinate variance in `gaussianRankChangeCovariance` is one. -/
+/-- The first-coordinate variance in {name}`gaussianRankChangeCovariance` is one. -/
 @[simp]
 theorem gaussianRankChangeCovariance_inl_inl (t : ℝ) (i j : Unit) :
     gaussianRankChangeCovariance t (Sum.inl i) (Sum.inl j) = 1 := by
   simp [gaussianRankChangeCovariance_eq_vecMulVec, Matrix.vecMulVec_apply]
 
-/-- The covariance from the first coordinate to the observed coordinate is `t`. -/
+/-- The covariance from the first coordinate to the observed coordinate is {lean}`t`. -/
 @[simp]
 theorem gaussianRankChangeCovariance_inl_inr (t : ℝ) (i j : Unit) :
     gaussianRankChangeCovariance t (Sum.inl i) (Sum.inr j) = t := by
   simp [gaussianRankChangeCovariance_eq_vecMulVec, Matrix.vecMulVec_apply]
 
-/-- The covariance from the observed coordinate to the first coordinate is `t`. -/
+/-- The covariance from the observed coordinate to the first coordinate is {lean}`t`. -/
 @[simp]
 theorem gaussianRankChangeCovariance_inr_inl (t : ℝ) (i j : Unit) :
     gaussianRankChangeCovariance t (Sum.inr i) (Sum.inl j) = t := by
   simp [gaussianRankChangeCovariance_eq_vecMulVec, Matrix.vecMulVec_apply]
 
-/-- The observed-coordinate variance in `gaussianRankChangeCovariance` is `t²`. -/
+/-- The observed-coordinate variance in {name}`gaussianRankChangeCovariance` is $`t^2`. -/
 @[simp]
 theorem gaussianRankChangeCovariance_inr_inr (t : ℝ) (i j : Unit) :
     gaussianRankChangeCovariance t (Sum.inr i) (Sum.inr j) = t ^ 2 := by
   simp [gaussianRankChangeCovariance_eq_vecMulVec, Matrix.vecMulVec_apply, pow_two]
 
-/-- The covariance matrix of `(Z, tZ)` is positive semidefinite for every real `t`. -/
+/-- The covariance matrix of $`(Z, tZ)` is positive semidefinite for every real {lean}`t`. -/
 theorem posSemidef_gaussianRankChangeCovariance (t : ℝ) :
     (gaussianRankChangeCovariance t).PosSemidef := by
   simpa [gaussianRankChangeCovariance_eq_vecMulVec] using Matrix.posSemidef_vecMulVec_self_star
     (Sum.elim (fun _ : Unit ↦ (1 : ℝ)) fun _ : Unit ↦ t)
 
-/-- The covariance matrix of `(Z, tZ)` depends continuously on `t`. -/
+/-- The covariance matrix of $`(Z, tZ)` depends continuously on $`t`. -/
 theorem continuous_gaussianRankChangeCovariance : Continuous gaussianRankChangeCovariance := by
   have hv : Continuous fun t : ℝ ↦ (Sum.elim (fun _ ↦ 1) fun _ ↦ t : Unit ⊕ Unit → ℝ) := by
     refine continuous_pi fun i ↦ ?_
@@ -91,8 +95,8 @@ theorem continuous_gaussianRankChangeCovariance : Continuous gaussianRankChangeC
     · exact continuous_id
   exact (hv.matrix_vecMulVec hv).congr fun t ↦ (gaussianRankChangeCovariance_eq_vecMulVec t).symm
 
-/-- The joint Gaussian laws of `(Z, tZ)` vary weakly continuously with `t`, including when the
-observed covariance drops rank at `t = 0`. -/
+/-- The joint Gaussian laws of $`(Z, tZ)` vary weakly continuously with $`t`, including when the
+observed covariance drops rank at $`t = 0`. -/
 theorem continuous_multivariateGaussian_gaussianRankChangeCovariance :
     Continuous (fun t : ℝ ↦
       (multivariateGaussian (0 : EuclideanSpace ℝ (Unit ⊕ Unit))
@@ -100,7 +104,7 @@ theorem continuous_multivariateGaussian_gaussianRankChangeCovariance :
   exact Continuous.multivariateGaussian continuous_const continuous_gaussianRankChangeCovariance
     posSemidef_gaussianRankChangeCovariance
 
-/-- At a nonzero rank parameter, observing `tZ = 0` determines `Z = 0`, so the displayed
+/-- At a nonzero rank parameter, observing $`tZ = 0` determines $`Z = 0`, so the displayed
 pseudoinverse conditional kernel is the point mass at zero. -/
 theorem gaussianCondKernel_gaussianRankChangeCovariance_zero_of_ne_zero {t : ℝ} (ht : t ≠ 0) :
     (0 : EuclideanSpace ℝ (Unit ⊕ Unit)).gaussianCondKernel
@@ -115,7 +119,7 @@ theorem gaussianCondKernel_gaussianRankChangeCovariance_zero_of_ne_zero {t : ℝ
   · simp [pow_two]
   · simp [Real.sqrt_sq_eq_abs]
 
-/-- At the rank parameter `t = 0`, the observed coordinate is constant, so the displayed
+/-- At the rank parameter $`t = 0`, the observed coordinate is constant, so the displayed
 conditional kernel returns the unconditional standard Gaussian first marginal. -/
 theorem gaussianCondKernel_gaussianRankChangeCovariance_zero_zero :
     (0 : EuclideanSpace ℝ (Unit ⊕ Unit)).gaussianCondKernel

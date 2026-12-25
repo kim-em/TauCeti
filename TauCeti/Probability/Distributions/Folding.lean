@@ -8,43 +8,55 @@ module
 public import Mathlib.Probability.ConditionalProbability
 public import TauCeti.MeasureTheory.Measure.WithDensity
 public import Mathlib.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Folding a real law
 
-For a measure `μ` on `ℝ`, the law of `|X|` for `X` with law `μ` is the pushforward
-`μ.map (|·|)`, the *folded* law. This file describes it in terms of `μ`.
+For a measure $`\mu` on $`\mathbb{R}`, the law of $`|X|` for $`X` with law $`\mu` is the pushforward
+$`\mu \circ |\cdot|^{-1}`, the _folded_ law. This file describes it in terms of $`\mu`.
 
-The basic identity decomposes the folded law as `μ.restrict (Ici 0) + μ.neg.restrict (Ioi 0)`:
-the nonnegative half of `μ` stays where it is and the negative half is reflected onto the positive
-half-line. The other results follow from it.
+The basic identity decomposes the folded law as
+$`\mu|_{[0, \infty)} + (\operatorname{neg}_* \mu)|_{(0, \infty)}`: the nonnegative half of $`\mu`
+stays where it is and the negative half is reflected onto the positive half-line. The other results
+follow from it.
 
-* The cdf of the folded law at `x ≥ 0` is `cdf μ x - μ.real (Iio (-x))`, the mass of `[-x, x]`,
-  and it vanishes below `0`. The atom of the folded law at `0` is the atom of `μ` there.
-* If `μ` has a density `f` with respect to Lebesgue measure, the folded law has density
-  `f x + f (-x)` on the positive half-line and `0` elsewhere.
-* If `μ` is symmetric, the folded law has cdf `2 * cdf μ x - 1` at `x ≥ 0`, and its quantile at
-  a positive level `u` is the quantile of `μ` at level `(1 + u) / 2`. If in addition `μ` has no
-  atom at `0`, folding is the same as conditioning `μ` on `[0, ∞)`.
+* The cdf of the folded law at $`x \ge 0` is $`\operatorname{cdf}(\mu, x) - \mu((-\infty, -x))`,
+  the mass of $`[-x, x]`, and it vanishes below $`0`. The atom of the folded law at $`0` is the
+  atom of $`\mu` there.
+* If $`\mu` has a density $`f` with respect to Lebesgue measure, the folded law has density
+  $`f(x) + f(-x)` on the positive half-line and $`0` elsewhere.
+* If $`\mu` is symmetric, the folded law has cdf $`2 \cdot \operatorname{cdf}(\mu, x) - 1` at
+  $`x \ge 0`, and its quantile at a positive level $`u` is the quantile of $`\mu` at level
+  $`(1 + u) / 2`. If in addition $`\mu` has no atom at $`0`, folding is the same as conditioning
+  $`\mu` on $`[0, \infty)`.
 
-Symmetry is expressed by Mathlib's `MeasureTheory.Measure.IsNegInvariant`. The folded normal,
-half-normal, half-Student t and half-Cauchy laws are folds of laws on `ℝ`, so their cdfs,
+Symmetry is expressed by Mathlib's {name}`MeasureTheory.Measure.IsNegInvariant`. The folded normal,
+half-normal, half-Student t and half-Cauchy laws are folds of laws on $`\mathbb{R}`, so their cdfs,
 densities and quantiles are instances of these formulas.
 
 ## Main results
 
-* `TauCeti.Probability.hasPDF_abs`, `TauCeti.Probability.pdf_abs` — the density of `|X|`;
-* `TauCeti.Probability.map_abs_eq_cond_Ici` — a symmetric law with no atom at `0` folds to its
-  conditioning on `[0, ∞)`.
+* {forward}`TauCeti.Probability.hasPDF_abs`, {forward}`TauCeti.Probability.pdf_abs` — the density of
+  $`|X|`;
+* {forward}`TauCeti.Probability.map_abs_eq_cond_Ici` — a symmetric law with no atom at $`0` folds to
+  its conditioning on $`[0, \infty)`.
 
-The identities about `μ.map (|·|)` that do not depend on a random variable live with the theory
-they belong to. The decomposition `MeasureTheory.Measure.map_abs_eq_restrict_add_restrict` and the
-atom `MeasureTheory.Measure.map_abs_apply_zero` are in `TauCeti.MeasureTheory.Measure.Real`, the
-density `TauCeti.Probability.map_abs_withDensity` is in `TauCeti.MeasureTheory.Measure.WithDensity`,
-the cdf formulas `MeasureTheory.Measure.cdf_map_abs_of_nonneg`,
-`MeasureTheory.Measure.cdf_map_abs_of_neg` and `MeasureTheory.Measure.cdf_map_abs_of_isNegInvariant`
-are in `TauCeti.Probability.Cdf`, and the quantile formula `MeasureTheory.Measure.quantile_map_abs`
-is in `TauCeti.Probability.Quantile`.
+The identities about the folded law $`\mu \circ |\cdot|^{-1}` that do not depend on a random
+variable live with the theory they belong to. The decomposition
+{name}`MeasureTheory.Measure.map_abs_eq_restrict_add_restrict` and the atom
+{name}`MeasureTheory.Measure.map_abs_apply_zero` are in
+{module}`TauCeti.MeasureTheory.Measure.Real`, the density
+{name}`TauCeti.Probability.map_abs_withDensity` is in
+{module}`TauCeti.MeasureTheory.Measure.WithDensity`, the cdf formulas
+{name (scope := "TauCeti.Probability.Cdf")}`MeasureTheory.Measure.cdf_map_abs_of_nonneg`,
+{name (scope := "TauCeti.Probability.Cdf")}`MeasureTheory.Measure.cdf_map_abs_of_neg` and
+{name (scope := "TauCeti.Probability.Cdf")}`MeasureTheory.Measure.cdf_map_abs_of_isNegInvariant` are
+in {module -checked}`TauCeti.Probability.Cdf`, and the quantile formula
+{name (scope := "TauCeti.Probability.Quantile")}`MeasureTheory.Measure.quantile_map_abs` is in
+{module -checked}`TauCeti.Probability.Quantile`.
 -/
 
 public section
@@ -60,7 +72,7 @@ variable {μ : Measure ℝ}
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
-/-- The law of `|X|` for a variable `X` with a density is the folded density. -/
+/-- The law of $`|X|` for a variable {lean}`X` with a density is the folded density. -/
 private theorem hasLaw_abs_withDensity [HasPDF X P] :
     HasLaw (fun ω => |X ω|)
       (volume.withDensity ((Ioi 0).indicator fun x => pdf X P volume x + pdf X P volume (-x)))
@@ -75,20 +87,21 @@ private theorem measurable_foldedPDF :
   ((measurable_pdf X P volume).add ((measurable_pdf X P volume).comp measurable_neg)).indicator
     measurableSet_Ioi
 
-/-- If `X` has a density, so does `|X|`. -/
+/-- If {lean}`X` has a density, so does $`|X|`. -/
 theorem hasPDF_abs [HasPDF X P] : HasPDF (fun ω => |X ω|) P :=
   hasLaw_abs_withDensity.hasPDF measurable_foldedPDF.aemeasurable
 
-/-- The density of `|X|` is `pdf X P x + pdf X P (-x)` on the positive half-line and `0`
-elsewhere. -/
+/-- The density of $`|X|` is $`\operatorname{pdf}(X, P, x) + \operatorname{pdf}(X, P, -x)` on the
+positive half-line and $`0` elsewhere. -/
 theorem pdf_abs [HasPDF X P] :
     pdf (fun ω => |X ω|) P volume =ᵐ[volume]
       (Ioi 0).indicator fun x => pdf X P volume x + pdf X P volume (-x) :=
   hasLaw_abs_withDensity.pdf_eq measurable_foldedPDF.aemeasurable
 
-/-! ### Symmetric laws -/
+/-! # Symmetric laws -/
 
-/-- **Folding a symmetric law is conditioning it on `[0, ∞)`**, provided it has no atom at `0`. -/
+/-- *Folding a symmetric law is conditioning it on $`[0, \infty)`*, provided it has no atom at $`0`.
+-/
 theorem map_abs_eq_cond_Ici [IsProbabilityMeasure μ] [μ.IsNegInvariant] (h0 : μ {0} = 0) :
     μ.map (|·|) = cond μ (Ici 0) := by
   have hIoi : μ.restrict (Ioi 0) = μ.restrict (Ici 0) :=

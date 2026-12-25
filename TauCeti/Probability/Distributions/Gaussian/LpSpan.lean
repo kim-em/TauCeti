@@ -15,58 +15,64 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Modulus
 import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Product
 import TauCeti.Probability.Distributions.Gaussian.Sum.Real
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Gaussian linear combinations in `Lᵖ`
+# Gaussian linear combinations in $`L^p`
 
-A linear combination `∑ i, a i * γ i` of independent centered Gaussians, real with a common
-variance or standard proper complex, has the law of `√(∑ i, ‖a i‖ ^ 2) * γ` for a single such
-Gaussian `γ` (`ProbabilityTheory.iIndepFun.hasLaw_sum_mul_gaussianReal`,
-`ProbabilityTheory.iIndepFun.hasLaw_sum_mul_properComplexGaussianScalar`). Hence, for every
-exponent `p`, its `Lᵖ` norm is `c * √(∑ i, ‖a i‖ ^ 2)`, where `c` is the `Lᵖ` norm of `γ`. For
-`0 < p < ∞` this constant is explicit:
+A linear combination $`\sum_i a_i \gamma_i` of independent centered Gaussians, real with a common
+variance or standard proper complex, has the law of $`\sqrt{\sum_i \|a_i\|^2} \, \gamma` for a
+single such Gaussian $`\gamma` ({name}`ProbabilityTheory.iIndepFun.hasLaw_sum_mul_gaussianReal`,
+{name}`ProbabilityTheory.iIndepFun.hasLaw_sum_mul_properComplexGaussianScalar`). Hence, for every
+exponent $`p`, its $`L^p` norm is $`c \sqrt{\sum_i \|a_i\|^2}`, where $`c` is the $`L^p` norm of
+$`\gamma`. For $`0 < p < \infty` this constant is explicit:
 
-* for a centered real Gaussian of variance `v`, `c = √(2 * v) * (Γ ((p + 1) / 2) / √π) ^ (1 / p)`;
-* for a standard proper complex Gaussian (`E ‖γ‖ ^ 2 = 1`), `c = Γ (1 + p / 2) ^ (1 / p)`.
+* for a centered real Gaussian of variance $`v`,
+  $`c = \sqrt{2 v} \left(\Gamma\left(\frac{p + 1}{2}\right) / \sqrt{\pi}\right)^{1 / p}`;
+* for a standard proper complex Gaussian ($`E \|\gamma\|^2 = 1`), $`c = \Gamma (1 + p / 2)^{1 / p}`.
 
-These values come from the absolute moments of `γ`, which are moments of the chi laws with one and
-two degrees of freedom.
+These values come from the absolute moments of $`\gamma`, which are moments of the chi laws with one
+and two degrees of freedom.
 
-Consequently, for `1 ≤ p < ∞`, an independent Gaussian family `g` of this kind in `Lᵖ`, real
-centered with a common variance `v ≠ 0` or standard proper complex, spans an isometric copy of
-`ℓ²` (a zero-variance family is zero, so its span is trivial): the map sending the `i`-th unit
-vector to `c⁻¹ • g i` extends to a linear isometry from `ℓ²(ι, 𝕜)` onto the closed linear span of
-the family, for `𝕜 = ℝ` and `𝕜 = ℂ`. The isometry is `TauCeti.lpSummation` at `q = 2`. Such Gaussian
-spans are the standard device for transferring estimates for scalar operators to Hilbert-valued
-functions.
+Consequently, for $`1 \le p < \infty`, an independent Gaussian family $`g` of this kind in $`L^p`,
+real centered with a common variance $`v \ne 0` or standard proper complex, spans an isometric copy
+of $`\mathcal{l}^2` (a zero-variance family is zero, so its span is trivial): the map sending the
+$`i`-th unit vector to $`c^{-1} \cdot g i` extends to a linear isometry from
+$`\mathcal{l}^2(\iota, \mathbb{k})` onto the closed linear span of the family, for
+$`\mathbb{k} = \mathbb{R}` and $`\mathbb{k} = \mathbb{C}`. The isometry is
+{name}`TauCeti.lpSummation` at $`q = 2`. Such Gaussian spans are the standard device for
+transferring estimates for scalar operators to Hilbert-valued functions.
 
 ## Main results
 
-* `TauCeti.Probability.eLpNorm_id_gaussianReal` and
-  `TauCeti.Probability.eLpNorm_id_properComplexGaussianScalar`: the `Lᵖ` norms of the laws.
-* `TauCeti.Probability.eLpNorm_id_gaussianReal_lt_top`,
-  `TauCeti.Probability.eLpNorm_id_gaussianReal_ne_zero` and
-  `TauCeti.Probability.toReal_eLpNorm_id_gaussianReal_pos`: the real Gaussian constant is finite
-  and, for nonzero variance, nonzero and positive.
-* `TauCeti.Probability.eLpNorm_id_properComplexGaussianScalar_ne_top`,
-  `TauCeti.Probability.eLpNorm_id_properComplexGaussianScalar_ne_zero` and
-  `TauCeti.Probability.toReal_eLpNorm_id_properComplexGaussianScalar_pos`: the same for the
+* {forward}`TauCeti.Probability.eLpNorm_id_gaussianReal` and
+  {forward}`TauCeti.Probability.eLpNorm_id_properComplexGaussianScalar`: the $`L^p` norms of the
+  laws.
+* {forward}`TauCeti.Probability.eLpNorm_id_gaussianReal_lt_top`,
+  {forward}`TauCeti.Probability.eLpNorm_id_gaussianReal_ne_zero` and
+  {forward}`TauCeti.Probability.toReal_eLpNorm_id_gaussianReal_pos`: the real Gaussian constant is
+  finite and, for nonzero variance, nonzero and positive.
+* {forward}`TauCeti.Probability.eLpNorm_id_properComplexGaussianScalar_ne_top`,
+  {forward}`TauCeti.Probability.eLpNorm_id_properComplexGaussianScalar_ne_zero` and
+  {forward}`TauCeti.Probability.toReal_eLpNorm_id_properComplexGaussianScalar_pos`: the same for the
   standard proper complex Gaussian constant.
-* `ProbabilityTheory.iIndepFun.eLpNorm_sum_mul_gaussianReal` and
-  `ProbabilityTheory.iIndepFun.eLpNorm_sum_mul_properComplexGaussianScalar`: the `Lᵖ` norm of a
-  linear combination of random variables.
-* `TauCeti.Probability.norm_sum_smul_gaussianReal` and
-  `TauCeti.Probability.norm_sum_smul_properComplexGaussianScalar`: the same identity for finite
-  combinations of elements of `Lᵖ`.
-* `TauCeti.Probability.exists_linearIsometry_lpTwo_gaussianReal` and
-  `TauCeti.Probability.exists_linearIsometry_lpTwo_properComplexGaussianScalar`: the Gaussian
-  span is isometric to `ℓ²`.
+* {forward}`ProbabilityTheory.iIndepFun.eLpNorm_sum_mul_gaussianReal` and
+  {forward}`ProbabilityTheory.iIndepFun.eLpNorm_sum_mul_properComplexGaussianScalar`: the $`L^p`
+  norm of a linear combination of random variables.
+* {forward}`TauCeti.Probability.norm_sum_smul_gaussianReal` and
+  {forward}`TauCeti.Probability.norm_sum_smul_properComplexGaussianScalar`: the same identity for
+  finite combinations of elements of $`L^p`.
+* {forward}`TauCeti.Probability.exists_linearIsometry_lpTwo_gaussianReal` and
+  {forward}`TauCeti.Probability.exists_linearIsometry_lpTwo_properComplexGaussianScalar`: the
+  Gaussian span is isometric to $`\mathcal{l}^2`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, Proposition E.2.3 and §2.1.
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   second edition, Wiley, 1994, chapter 18.
 -/
 
@@ -79,10 +85,10 @@ open scoped ENNReal NNReal Real
 
 namespace TauCeti.Probability
 
-/-! ### `Lᵖ` norms of the laws -/
+/-! ### $`L^p` norms of the laws -/
 
-/-- The `Lᵖ` norm of a centered real Gaussian of variance `v`, for `0 < p < ∞`, is
-`√(2 * v) * (Γ ((p + 1) / 2) / √π) ^ (1 / p)`. -/
+/-- The $`L^p` norm of a centered real Gaussian of variance {lean}`v`, for $`0 < p < \infty`, is
+$`\sqrt{2 v} \left(\Gamma\left(\frac{p + 1}{2}\right) / \sqrt{\pi}\right)^{1 / p}`. -/
 theorem eLpNorm_id_gaussianReal (v : ℝ≥0) {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp : p ≠ ∞) :
     eLpNorm id p (gaussianReal 0 v) =
       ENNReal.ofReal (√(2 * v) * (Real.Gamma ((p.toReal + 1) / 2) / √π) ^ p.toReal⁻¹) := by
@@ -97,12 +103,12 @@ theorem eLpNorm_id_gaussianReal (v : ℝ≥0) {p : ℝ≥0∞} (hp₀ : p ≠ 0)
     Real.mul_rpow (by positivity) hΓ, ← Real.rpow_mul (by positivity),
     div_mul_eq_mul_div, mul_inv_cancel₀ hp'.ne', ← Real.sqrt_eq_rpow]
 
-/-- The `Lᵖ` norm of a real Gaussian is finite, for `p < ∞`. -/
+/-- The $`L^p` norm of a real Gaussian is finite, for $`p < \infty`. -/
 theorem eLpNorm_id_gaussianReal_lt_top (m : ℝ) (v : ℝ≥0) {p : ℝ≥0∞} (hp : p ≠ ∞) :
     eLpNorm id p (gaussianReal m v) < ∞ :=
   (memLp_id_gaussianReal' p hp).eLpNorm_lt_top
 
-/-- The `Lᵖ` norm of a real Gaussian of variance `v ≠ 0` is nonzero, for `p ≠ 0`. -/
+/-- The $`L^p` norm of a real Gaussian of variance $`v \ne 0` is nonzero, for $`p \ne 0`. -/
 theorem eLpNorm_id_gaussianReal_ne_zero (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0) {p : ℝ≥0∞}
     (hp₀ : p ≠ 0) : eLpNorm id p (gaussianReal m v) ≠ 0 := by
   have := nullSingletonClass_gaussianReal (μ := m) hv
@@ -112,14 +118,14 @@ theorem eLpNorm_id_gaussianReal_ne_zero (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0) {
   have huniv := measure_union_le (μ := gaussianReal m v) {0} {0}ᶜ
   simp [hcompl] at huniv
 
-/-- The `Lᵖ` norm of a real Gaussian of variance `v ≠ 0` is positive, for `0 < p < ∞`. -/
+/-- The $`L^p` norm of a real Gaussian of variance $`v \ne 0` is positive, for $`0 < p < \infty`. -/
 theorem toReal_eLpNorm_id_gaussianReal_pos (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0) {p : ℝ≥0∞}
     (hp₀ : p ≠ 0) (hp : p ≠ ∞) : 0 < (eLpNorm id p (gaussianReal m v)).toReal :=
   ENNReal.toReal_pos (eLpNorm_id_gaussianReal_ne_zero m hv hp₀)
     (eLpNorm_id_gaussianReal_lt_top m v hp).ne
 
-/-- The `Lᵖ` norm of a standard proper complex Gaussian, for `0 < p < ∞`, is
-`Γ (1 + p / 2) ^ (1 / p)`. -/
+/-- The $`L^p` norm of a standard proper complex Gaussian, for $`0 < p < \infty`, is
+$`\Gamma (1 + p / 2)^{1 / p}`. -/
 theorem eLpNorm_id_properComplexGaussianScalar {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp : p ≠ ∞) :
     eLpNorm id p properComplexGaussianScalar =
       ENNReal.ofReal (Real.Gamma (1 + p.toReal / 2) ^ p.toReal⁻¹) := by
@@ -128,19 +134,19 @@ theorem eLpNorm_id_properComplexGaussianScalar {p : ℝ≥0∞} (hp₀ : p ≠ 0
   simp only [id]
   rw [integral_norm_rpow_properComplexGaussianScalar (by linarith)]
 
-/-- For `0 < p < ∞`, a standard proper complex Gaussian has positive finite `Lᵖ` norm. -/
+/-- For $`0 < p < \infty`, a standard proper complex Gaussian has positive finite $`L^p` norm. -/
 theorem toReal_eLpNorm_id_properComplexGaussianScalar_pos {p : ℝ≥0∞} (hp₀ : p ≠ 0)
     (hp : p ≠ ∞) : 0 < (eLpNorm id p properComplexGaussianScalar).toReal := by
   rw [eLpNorm_id_properComplexGaussianScalar hp₀ hp, ENNReal.toReal_ofReal (by positivity)]
   have : 0 < Real.Gamma (1 + p.toReal / 2) := Real.Gamma_pos_of_pos (by positivity)
   positivity
 
-/-- For `0 < p < ∞`, a standard proper complex Gaussian has nonzero `Lᵖ` norm. -/
+/-- For $`0 < p < \infty`, a standard proper complex Gaussian has nonzero $`L^p` norm. -/
 theorem eLpNorm_id_properComplexGaussianScalar_ne_zero {p : ℝ≥0∞} (hp₀ : p ≠ 0) (hp : p ≠ ∞) :
     eLpNorm id p properComplexGaussianScalar ≠ 0 :=
   (ENNReal.toReal_pos_iff.1 (toReal_eLpNorm_id_properComplexGaussianScalar_pos hp₀ hp)).1.ne'
 
-/-- For `p < ∞`, a standard proper complex Gaussian has finite `Lᵖ` norm. -/
+/-- For $`p < \infty`, a standard proper complex Gaussian has finite $`L^p` norm. -/
 theorem eLpNorm_id_properComplexGaussianScalar_ne_top {p : ℝ≥0∞} (hp : p ≠ ∞) :
     eLpNorm id p properComplexGaussianScalar ≠ ∞ := by
   rcases eq_or_ne p 0 with rfl | hp₀
@@ -156,9 +162,9 @@ open TauCeti.Probability
 
 variable {ι Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {s : Finset ι}
 
-/-- The `Lᵖ` norm, for every exponent, of a real linear combination of independent centered real
-Gaussians with a common variance `v` is `√(∑ i ∈ s, a i ^ 2)` times the `Lᵖ` norm of
-`gaussianReal 0 v`. -/
+/-- The $`L^p` norm, for every exponent, of a real linear combination of independent centered real
+Gaussians with a common variance {lean}`v` is {lean}`√(∑ i ∈ s, a i ^ 2)` times the $`L^p` norm of
+{lean}`gaussianReal 0 v`. -/
 theorem eLpNorm_sum_mul_gaussianReal {X : ι → Ω → ℝ} {v : ℝ≥0}
     (hInd : iIndepFun (s.restrict X) P) (hLaw : ∀ i ∈ s, HasLaw (X i) (gaussianReal 0 v) P)
     (a : ι → ℝ) (p : ℝ≥0∞) :
@@ -176,9 +182,9 @@ theorem eLpNorm_sum_mul_gaussianReal {X : ι → Ω → ℝ} {v : ℝ≥0}
   rw [hlaw] at h
   rw [h.eLpNorm_eq_enorm_mul_of_map_mul, Real.eNorm_of_nonneg (Real.sqrt_nonneg _)]
 
-/-- The `Lᵖ` norm, for every exponent, of a complex linear combination of independent standard
-proper complex Gaussians is `√(∑ i ∈ s, ‖a i‖ ^ 2)` times the `Lᵖ` norm of
-`properComplexGaussianScalar`. -/
+/-- The $`L^p` norm, for every exponent, of a complex linear combination of independent standard
+proper complex Gaussians is {lean}`√(∑ i ∈ s, ‖a i‖ ^ 2)` times the $`L^p` norm of
+{name}`properComplexGaussianScalar`. -/
 theorem eLpNorm_sum_mul_properComplexGaussianScalar {X : ι → Ω → ℂ}
     (hInd : iIndepFun (s.restrict X) P)
     (hLaw : ∀ i ∈ s, HasLaw (X i) properComplexGaussianScalar P) (a : ι → ℂ) (p : ℝ≥0∞) :
@@ -191,13 +197,13 @@ end ProbabilityTheory.iIndepFun
 
 namespace TauCeti.Probability
 
-/-! ### Gaussian families in `Lᵖ` -/
+/-! ### Gaussian families in $`L^p` -/
 
 variable {ι Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {p : ℝ≥0∞}
 
-/-- In `Lᵖ`, a real linear combination of independent centered real Gaussians with a common
-variance `v` has norm `‖γ‖ₚ * √(∑ i ∈ s, a i ^ 2)`, where `‖γ‖ₚ` is the `Lᵖ` norm of
-`gaussianReal 0 v`. -/
+/-- In $`L^p`, a real linear combination of independent centered real Gaussians with a common
+variance {lean}`v` has norm $`\|\gamma\|_p \sqrt{\sum_{i \in s} a_i^2}`, where $`\|\gamma\|_p` is
+the $`L^p` norm of {lean}`gaussianReal 0 v`. -/
 theorem norm_sum_smul_gaussianReal {v : ℝ≥0} (g : ι → Lp ℝ p P)
     (hInd : iIndepFun (fun i ↦ (g i : Ω → ℝ)) P)
     (hLaw : ∀ i, HasLaw (g i) (gaussianReal 0 v) P) (s : Finset ι) (a : ι → ℝ) :
@@ -207,9 +213,9 @@ theorem norm_sum_smul_gaussianReal {v : ℝ≥0} (g : ι → Lp ℝ p P)
   rw [(hInd.restrict s).eLpNorm_sum_mul_gaussianReal (fun i _ ↦ hLaw i) a p, ENNReal.toReal_mul,
     ENNReal.toReal_ofReal (Real.sqrt_nonneg _), mul_comm]
 
-/-- In `Lᵖ`, a complex linear combination of independent standard proper complex Gaussians has
-norm `‖γ‖ₚ * √(∑ i ∈ s, ‖a i‖ ^ 2)`, where `‖γ‖ₚ` is the `Lᵖ` norm of
-`properComplexGaussianScalar`. -/
+/-- In $`L^p`, a complex linear combination of independent standard proper complex Gaussians has
+norm $`\|\gamma\|_p \sqrt{\sum_{i \in s} \|a_i\|^2}`, where $`\|\gamma\|_p` is the $`L^p` norm of
+{name}`properComplexGaussianScalar`. -/
 theorem norm_sum_smul_properComplexGaussianScalar (g : ι → Lp ℂ p P)
     (hInd : iIndepFun (fun i ↦ (g i : Ω → ℂ)) P)
     (hLaw : ∀ i, HasLaw (g i) properComplexGaussianScalar P) (s : Finset ι) (a : ι → ℂ) :
@@ -220,10 +226,11 @@ theorem norm_sum_smul_properComplexGaussianScalar (g : ι → Lp ℂ p P)
   rw [(hInd.restrict s).eLpNorm_sum_mul_properComplexGaussianScalar (fun i _ ↦ hLaw i) a p,
     ENNReal.toReal_mul, ENNReal.toReal_ofReal (Real.sqrt_nonneg _), mul_comm]
 
-/-- **The real Gaussian span is isometric to `ℓ²`.** Let `1 ≤ p < ∞` and let `g` be an
-independent family in `Lᵖ` of centered real Gaussians with common variance `v ≠ 0`, and let
-`c = ‖γ‖ₚ` be the `Lᵖ` norm of `gaussianReal 0 v`. Then sending the `i`-th unit vector to
-`c⁻¹ • g i` extends to a linear isometry from `ℓ²(ι, ℝ)` onto the closed linear span of `g`. -/
+/-- *The real Gaussian span is isometric to $`\mathcal{l}^2`.* Let $`1 \le p < \infty` and let
+{lean}`g` be an independent family in $`L^p` of centered real Gaussians with common variance
+$`v \ne 0`, and let $`c = \|\gamma\|_p` be the $`L^p` norm of {lean}`gaussianReal 0 v`. Then sending
+the $`i`-th unit vector to $`c^{-1} \cdot g i` extends to a linear isometry from
+$`\mathcal{l}^2(\iota, \mathbb{R})` onto the closed linear span of {lean}`g`. -/
 theorem exists_linearIsometry_lpTwo_gaussianReal [Fact (1 ≤ p)] [DecidableEq ι] (hp : p ≠ ∞)
     {v : ℝ≥0} (hv : v ≠ 0)
     (g : ι → Lp ℝ p P) (hInd : iIndepFun (fun i ↦ (g i : Ω → ℝ)) P)
@@ -239,10 +246,11 @@ theorem exists_linearIsometry_lpTwo_gaussianReal [Fact (1 ≤ p)] [DecidableEq �
     simp only [ENNReal.toReal_ofNat, Real.rpow_two, ← Real.sqrt_eq_rpow, Real.norm_eq_abs, sq_abs]
     exact norm_sum_smul_gaussianReal g hInd hLaw s a
 
-/-- **The complex Gaussian span is isometric to `ℓ²`.** Let `1 ≤ p < ∞` and let `g` be an
-independent family in `Lᵖ` of standard proper complex Gaussians, and let `c = ‖γ‖ₚ` be the `Lᵖ`
-norm of `properComplexGaussianScalar`. Then sending the `i`-th unit vector to `c⁻¹ • g i`
-extends to a linear isometry from `ℓ²(ι, ℂ)` onto the closed linear span of `g`. -/
+/-- *The complex Gaussian span is isometric to $`\mathcal{l}^2`.* Let $`1 \le p < \infty` and let
+{lean}`g` be an independent family in $`L^p` of standard proper complex Gaussians, and let
+$`c = \|\gamma\|_p` be the $`L^p` norm of {name}`properComplexGaussianScalar`. Then sending the
+$`i`-th unit vector to $`c^{-1} \cdot g i` extends to a linear isometry from
+$`\mathcal{l}^2(\iota, \mathbb{C})` onto the closed linear span of {lean}`g`. -/
 theorem exists_linearIsometry_lpTwo_properComplexGaussianScalar [Fact (1 ≤ p)] [DecidableEq ι]
     (hp : p ≠ ∞)
     (g : ι → Lp ℂ p P) (hInd : iIndepFun (fun i ↦ (g i : Ω → ℂ)) P)

@@ -8,11 +8,13 @@ module
 public import TauCeti.Probability.Distributions.Poisson.Basic
 public import TauCeti.Analysis.SpecialFunctions.Exp.Negative
 
+set_option doc.verso true
+
 /-!
 # Extended nonnegative Laplace transform of a Poisson count
 
 The negative exponential convention at infinity makes the transform valid for every
-extended nonnegative parameter, including the void-probability parameter `∞`.
+extended nonnegative parameter, including the void-probability parameter $`\infty`.
 This is the scalar input to the Laplace functional of a Poisson random measure.
 -/
 
@@ -23,7 +25,7 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Probability
 
-/-- The extended nonnegative Laplace transform of a Poisson count, including parameter `∞`. -/
+/-- The extended nonnegative Laplace transform of a Poisson count, including parameter $`\infty`. -/
 theorem lintegral_expNeg_mul_natCast_poissonMeasure (r : ℝ≥0) (c : ℝ≥0∞) :
     ∫⁻ k : ℕ, (ENNReal.expNeg (c * k) : ℝ≥0∞) ∂poissonMeasure r =
       (ENNReal.expNeg ((r : ℝ≥0∞) * (1 - (ENNReal.expNeg c : ℝ≥0∞))) : ℝ≥0∞) := by

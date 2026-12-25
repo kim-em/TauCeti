@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.Logistic.Basic
 
+set_option doc.verso true
+
 /-!
 # Logistic quantile regularity
 
@@ -16,7 +18,7 @@ infinity, matching the full support of the law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley (1995), chapter 23.
 -/
 

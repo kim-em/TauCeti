@@ -8,14 +8,16 @@ module
 public import TauCeti.Probability.Distributions.Poisson.Sum
 public import TauCeti.Probability.Independence.ConvolutionPower
 
+set_option doc.verso true
+
 /-!
 # Convolution powers of Poisson laws
 
-The `k`-fold convolution power of the Poisson law of rate `r` is the Poisson law of rate `k r`,
-including the empty sum at exponent zero: the sum of `k` independent Poisson variables of rate `r`
-is Poisson of rate `k r`. It is the constant-rate case of
-`TauCeti.Probability.map_sum_pi_poissonMeasure`, transported to convolution powers by
-`MeasureTheory.Measure.map_sum_pi_eq_convolutionPower`; the law of the total progeny of a
+The $`k`-fold convolution power of the Poisson law of rate $`r` is the Poisson law of rate $`k r`,
+including the empty sum at exponent zero: the sum of $`k` independent Poisson variables of rate $`r`
+is Poisson of rate $`k r`. It is the constant-rate case of
+{name}`TauCeti.Probability.map_sum_pi_poissonMeasure`, transported to convolution powers by
+{name}`MeasureTheory.Measure.map_sum_pi_eq_convolutionPower`; the law of the total progeny of a
 Galton–Watson process with Poisson offspring (Borel's law) consumes it in this form.
 -/
 
@@ -26,8 +28,8 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- The convolution powers of a Poisson law are Poisson laws: `Po(r)^{*k} = Po(k r)`, including
-the empty sum at exponent zero. -/
+/-- The convolution powers of a Poisson law are Poisson laws:
+$`\operatorname{Po}(r)^{*k} = \operatorname{Po}(k r)`, including the empty sum at exponent zero. -/
 @[simp]
 theorem poissonMeasure_convolutionPower (r : ℝ≥0) (k : ℕ) :
     (poissonMeasure r).convolutionPower k = poissonMeasure (k * r) := by

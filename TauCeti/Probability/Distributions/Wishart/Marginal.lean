@@ -13,48 +13,53 @@ import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Order.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Congruence images and marginals of the nonsingular Wishart law
 
-Congruence `A ↦ M * A * Mᵀ` by a `q × p` matrix `M` of full row rank carries the nonsingular
-Wishart law of degree `n` and positive-definite scale `S` to the nonsingular Wishart law of the
-same degree and scale `M * S * Mᵀ`. Full row rank is what keeps the new scale positive definite,
-so that the image is again a law of the density family; a congruence of smaller rank makes the new
-scale singular and its image is carried by the singular matrices, where no density against
-`TauCeti.symmetricLebesgue` describes it.
+Congruence $`A \mapsto M \cdot A \cdot M^T` by a $`q \times p` matrix $`M` of full row rank carries
+the nonsingular Wishart law of degree $`n` and positive-definite scale $`S` to the nonsingular
+Wishart law of the same degree and scale $`M \cdot S \cdot M^T`. Full row rank is what keeps the new
+scale positive definite, so that the image is again a law of the density family; a congruence of
+smaller rank makes the new scale singular and its image is carried by the singular matrices, where
+no density against {name}`TauCeti.symmetricLebesgue` describes it.
 
-Selecting `q` of the `p` coordinates along an injective `f : Fin q → Fin p` is the special case
-in which `M` keeps only the rows of the identity matrix named by `f`; congruence by that matrix
-reads off the principal `q × q` submatrix at those coordinates, by
-`Matrix.submatrix_one_mul_mul_submatrix_one`. So every principal `q × q` submatrix of a Wishart
-matrix is again Wishart, of the same degree and with the corresponding submatrix of `S` as its
-scale: the Wishart family is closed under marginalisation.
+Selecting $`q` of the $`p` coordinates along an injective
+{forward_lean (ns := TauCeti.Probability)}`(f : Fin q → Fin p)` is the special case in which $`M`
+keeps only the rows of the identity matrix named by $`f`; congruence by that matrix reads off the
+principal $`q \times q` submatrix at those coordinates, by
+{name}`Matrix.submatrix_one_mul_mul_submatrix_one`. So every principal $`q \times q` submatrix of a
+Wishart matrix is again Wishart, of the same degree and with the corresponding submatrix of $`S` as
+its scale: the Wishart family is closed under marginalisation.
 
 The two statements are proved together, by reducing an arbitrary full-row-rank congruence to a
-coordinate selection at the standard scale. Write `S = R * Rᵀ` and `M * S * Mᵀ = T * Tᵀ` with `R`
-and `T` invertible. Then `M * R` has Gram matrix `T * Tᵀ`, so by its `LQ` decomposition
-`Matrix.exists_mul_conjTranspose_eq_one_and_eq_mul_submatrix` it equals `T * (E * Q)`, where
-`Q` is orthogonal and `E` is the row selection. Congruence by an invertible matrix is already
-understood, and congruence by `Q` fixes the standard law, which leaves the coordinate selection
-at the standard scale. There the Bartlett coordinates make it transparent: the leading block of
-the Cholesky factor of `A` is the Cholesky factor of the leading block of `A`, and the Bartlett
-coordinate laws in dimension `q` are literally those in dimension `p` at the retained
-positions.
+coordinate selection at the standard scale. Write $`S = R \cdot R^T` and
+$`M \cdot S \cdot M^T = T \cdot T^T` with $`R` and $`T` invertible. Then $`M \cdot R` has Gram
+matrix $`T \cdot T^T`, so by its $`LQ` decomposition
+{name}`Matrix.exists_mul_conjTranspose_eq_one_and_eq_mul_submatrix` it equals
+$`T \cdot (E \cdot Q)`, where $`Q` is orthogonal and $`E` is the row selection. Congruence by an
+invertible matrix is already understood, and congruence by $`Q` fixes the standard law, which leaves
+the coordinate selection at the standard scale. There the Bartlett coordinates make it transparent:
+the leading block of the Cholesky factor of $`A` is the Cholesky factor of the leading block of
+$`A`, and the Bartlett coordinate laws in dimension $`q` are literally those in dimension $`p` at
+the retained positions.
 
 ## Main results
 
-* `TauCeti.Probability.map_symmetricCongruenceLinearMap_nonsingularWishartMeasure` — congruence by a
-  matrix
-  of full row rank carries the law of scale `S` to the law of scale `M * S * Mᵀ`;
-* `TauCeti.Probability.map_symmetricCongruenceLinearMap_submatrix_one_nonsingularWishartMeasure` — a
-  principal `q × q` submatrix of a nonsingular Wishart matrix has the nonsingular Wishart law of
-  the corresponding submatrix of the scale.
+* {forward}`TauCeti.Probability.map_symmetricCongruenceLinearMap_nonsingularWishartMeasure` —
+  congruence by a matrix of full row rank carries the law of scale $`S` to the law of scale
+  $`M \cdot S \cdot M^T`;
+* {forward}`TauCeti.Probability.map_symmetricCongruenceLinearMap_submatrix_one_nonsingularWishartMeasure`
+  — a principal $`q \times q` submatrix of a nonsingular Wishart matrix has the nonsingular Wishart
+  law of the corresponding submatrix of the scale.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, Section 3.2.
-* M. L. Eaton, *Multivariate Statistics: A Vector Space Approach*, IMS Lecture Notes 53,
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, Section 3.2.
+* M. L. Eaton, _Multivariate Statistics: A Vector Space Approach_, IMS Lecture Notes 53,
   chapter 8.
 -/
 
@@ -72,7 +77,8 @@ variable {p q : ℕ} {n : ℝ} {S : Matrix (Fin p) (Fin p) ℝ}
 
 /-! ### Selecting coordinates at the standard scale -/
 
-/-- The on-or-below-diagonal positions of a `q × q` matrix sit among those of a `p × p` matrix. -/
+/-- The on-or-below-diagonal positions of a $`q \times q` matrix sit among those of a $`p \times p`
+matrix. -/
 private def lowerTriangleCastLE (hqp : q ≤ p) : lowerTriangle q ↪ lowerTriangle p where
   toFun ij := ⟨(Fin.castLE hqp ij.val.1, Fin.castLE hqp ij.val.2), ij.property⟩
   inj' ij kl h := by
@@ -80,8 +86,8 @@ private def lowerTriangleCastLE (hqp : q ≤ p) : lowerTriangle q ↪ lowerTrian
     · exact Fin.castLE_injective hqp (congrArg (fun x => x.val.1) h)
     · exact Fin.castLE_injective hqp (congrArg (fun x => x.val.2) h)
 
-/-- The leading `q × q` block of a lower-triangular matrix is read off by restricting its
-coordinates along `TauCeti.lowerTriangleCastLE`. -/
+/-- The leading $`q \times q` block of a lower-triangular matrix is read off by restricting its
+coordinates along {name}`lowerTriangleCastLE`. -/
 private theorem submatrix_castLE_lowerTriangleMatrix (hqp : q ≤ p) (x : lowerTriangle p → ℝ) :
     (lowerTriangleMatrix p x).submatrix (Fin.castLE hqp) (Fin.castLE hqp) =
       lowerTriangleMatrix q fun ij => x (lowerTriangleCastLE hqp ij) := by
@@ -97,7 +103,7 @@ private theorem submatrix_castLE_lowerTriangleMatrix (hqp : q ≤ p) (x : lowerT
       lowerTriangleMatrix_apply_of_lt _ (not_le.1 h)]
 
 /-- Congruence by the row selection turns the Gram map of the Bartlett coordinates in dimension
-`p` into the Gram map of the retained coordinates in dimension `q`. -/
+{lean}`p` into the Gram map of the retained coordinates in dimension {lean}`q`. -/
 private theorem symmetricCongruenceLinearMap_lowerTriangleGram (hqp : q ≤ p)
     (x : lowerTriangle p → ℝ) :
     Matrix.symmetricCongruenceLinearMap
@@ -124,8 +130,8 @@ private theorem bartlettCoordinateMeasure_lowerTriangleCastLE (hqp : q ≤ p) (n
       h (Fin.castLE_injective hqp hc)
     rw [bartlettCoordinateMeasure_of_ne n h', bartlettCoordinateMeasure_of_ne n h]
 
-/-- Restricting the Bartlett coordinates of dimension `p` to the positions of a `q × q` block
-gives the Bartlett coordinates of dimension `q`. -/
+/-- Restricting the Bartlett coordinates of dimension {lean}`p` to the positions of a $`q \times q`
+block gives the Bartlett coordinates of dimension {lean}`q`. -/
 private theorem map_lowerTriangleCastLE_pi_bartlettCoordinateMeasure (hqp : q ≤ p)
     (hn : (p : ℝ) - 1 < n) :
     (Measure.pi (bartlettCoordinateMeasure (p := p) n)).map
@@ -136,7 +142,7 @@ private theorem map_lowerTriangleCastLE_pi_bartlettCoordinateMeasure (hqp : q �
   rw [(measurePreserving_pi_comp_embedding _ (lowerTriangleCastLE hqp)).map_eq]
   exact congrArg Measure.pi (funext (bartlettCoordinateMeasure_lowerTriangleCastLE hqp n))
 
-/-- **The leading principal submatrix of a standard Wishart matrix is a standard Wishart matrix**
+/-- *The leading principal submatrix of a standard Wishart matrix is a standard Wishart matrix*
 of the same degree. -/
 private theorem map_submatrix_one_nonsingularWishartMeasure_one (hqp : q ≤ p)
     (hn : (p : ℝ) - 1 < n) :
@@ -164,9 +170,9 @@ private theorem map_submatrix_one_nonsingularWishartMeasure_one (hqp : q ≤ p)
 
 /-! ### Congruence by a matrix of full row rank -/
 
-/-- **Congruence by a matrix of full row rank carries the nonsingular Wishart law of scale `S` to
-the one of scale `M * S * Mᵀ`.** Full row rank keeps the new scale positive definite, so the
-image stays inside the density family. -/
+/-- *Congruence by a matrix of full row rank carries the nonsingular Wishart law of scale {lean}`S`
+to the one of scale $`M \cdot S \cdot M^T`.* Full row rank keeps the new scale positive definite, so
+the image stays inside the density family. -/
 theorem map_symmetricCongruenceLinearMap_nonsingularWishartMeasure
     (M : Matrix (Fin q) (Fin p) ℝ) (hM : M.rank = q) (hS : S.PosDef) (hn : (p : ℝ) - 1 < n) :
     (nonsingularWishartMeasure n S).map (Matrix.symmetricCongruenceLinearMap M) =
@@ -225,11 +231,12 @@ theorem map_symmetricCongruenceLinearMap_nonsingularWishartMeasure
 
 /-! ### Principal submatrices -/
 
-/-- **The principal submatrices of a nonsingular Wishart matrix are Wishart.** Reading the `q`
-coordinates named by an injective `f` of a Wishart matrix of degree `n` and positive-definite
-scale `S` gives the Wishart law of the same degree with the corresponding submatrix of `S` as its
-scale. The congruence matrix here is the identity with only the rows named by `f` kept, so
-congruence by it is that principal submatrix (`Matrix.submatrix_one_mul_mul_submatrix_one`). -/
+/-- *The principal submatrices of a nonsingular Wishart matrix are Wishart.* Reading the {lean}`q`
+coordinates named by an injective {lean}`f` of a Wishart matrix of degree {lean}`n` and
+positive-definite scale {lean}`S` gives the Wishart law of the same degree with the corresponding
+submatrix of {lean}`S` as its scale. The congruence matrix here is the identity with only the rows
+named by {lean}`f` kept, so congruence by it is that principal submatrix
+({name}`Matrix.submatrix_one_mul_mul_submatrix_one`). -/
 theorem map_symmetricCongruenceLinearMap_submatrix_one_nonsingularWishartMeasure
     (f : Fin q → Fin p) (hf : Function.Injective f) (hS : S.PosDef) (hn : (p : ℝ) - 1 < n) :
     (nonsingularWishartMeasure n S).map

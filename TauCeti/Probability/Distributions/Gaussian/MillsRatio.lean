@@ -12,50 +12,59 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.Basic
 import TauCeti.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Hazard
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mills ratio and the hazard rate of the standard normal law
 
-Write `Φ = cdf (gaussianReal 0 1)` and `φ = gaussianPDFReal 0 1` for the standard normal
-distribution function and density. This file studies the *Mills ratio* `R = (1 − Φ)/φ` and its
-reciprocal, the *hazard rate* `λ = φ/(1 − Φ)`, on the whole real line. Both denominators are
+Write $`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))` and
+$`\varphi = \operatorname{gaussianPDFReal}(0, 1)` for the standard normal distribution function and
+density. This file studies the _Mills ratio_ $`R = (1 - \Phi)/\varphi` and its reciprocal, the
+_hazard rate_ $`\lambda = \varphi/(1 - \Phi)`, on the whole real line. Both denominators are
 positive everywhere, so neither definition has a junk value.
 
-Since `(1 − Φ)′ = −φ` and `φ′(x) = −x φ(x)`, the Mills ratio solves `R′(x) = x R(x) − 1`. A
-comparison argument for this differential equation
-(`TauCeti.Probability.lt_millsRatio_of_hasDerivAt`) turns a function `u` with
-`x u − 1 − u′ < 0` into the lower bound `u < R`. With `u = (√(x² + 4) − x)/2` it gives
-`R(x) > (√(x² + 4) − x)/2` on the whole line, the Birnbaum–Komatu bound, and with it
-`R(x) > x/(1 + x²)`. Together with Gordon's bound `R(x) < 1/x` for `x > 0`, these are the
-shape theorems below:
+Since $`(1 - \Phi)' = -\varphi` and $`\varphi'(x) = -x \varphi(x)`, the Mills ratio solves
+$`R'(x) = x R(x) - 1`. A comparison argument for this differential equation
+({forward}`TauCeti.Probability.lt_millsRatio_of_hasDerivAt`) turns a function $`u` with
+$`x u - 1 - u' < 0` into the lower bound $`u < R`. With $`u = (\sqrt{x^2 + 4} - x)/2` it gives
+$`R(x) > (\sqrt{x^2 + 4} - x)/2` on the whole line, the Birnbaum–Komatu bound, and with it
+$`R(x) > x/(1 + x^2)`. Together with Gordon's bound $`R(x) < 1/x` for $`x > 0`, these are the shape
+theorems below:
 
-* the Mills ratio is strictly decreasing and strictly convex on `ℝ`;
-* the hazard rate has derivative `λ(x)(λ(x) − x)`, which lies strictly between `0` and `1`;
-* consequently `1 − Φ` and `Φ` are strictly log-concave on `ℝ`.
+* the Mills ratio is strictly decreasing and strictly convex on $`\mathbb{R}`;
+* the hazard rate has derivative $`\lambda(x)(\lambda(x) - x)`, which lies strictly between $`0` and
+  $`1`;
+* consequently $`1 - \Phi` and $`\Phi` are strictly log-concave on $`\mathbb{R}`.
 
 ## Main declarations
 
-* `TauCeti.Probability.millsRatio`, `TauCeti.Probability.gaussianHazard` — the Mills ratio and the
-  hazard rate of the standard normal law.
-* `TauCeti.Probability.hasDerivAt_millsRatio` — `R′(x) = x R(x) − 1`.
-* `TauCeti.Probability.lt_millsRatio_of_hasDerivAt` — the comparison lemma for this equation.
-* `TauCeti.Probability.sqrt_sq_add_four_sub_div_two_lt_millsRatio`,
-  `TauCeti.Probability.div_one_add_sq_lt_millsRatio`, `TauCeti.Probability.mul_millsRatio_lt_one`
-  — the strict bounds `(√(x² + 4) − x)/2 < R(x)` and `x/(1 + x²) < R(x)` for every real `x`, and
-  `x R(x) < 1`.
-* `TauCeti.Probability.strictAnti_millsRatio`, `TauCeti.Probability.strictConvexOn_millsRatio` —
-  the Mills ratio is strictly decreasing and strictly convex.
-* `TauCeti.Probability.hasDerivAt_gaussianHazard`, `TauCeti.Probability.gaussianHazard_mul_sub_pos`,
-  `TauCeti.Probability.gaussianHazard_mul_sub_lt_one` — `λ′ = λ(λ − x) ∈ (0, 1)`.
-* `TauCeti.Probability.strictConcaveOn_log_one_sub_cdf_gaussianReal`,
-  `TauCeti.Probability.strictConcaveOn_log_cdf_gaussianReal` — strict log-concavity of `1 − Φ`
-  and `Φ`.
+* {forward}`TauCeti.Probability.millsRatio`, {forward}`TauCeti.Probability.gaussianHazard` — the
+  Mills ratio and the hazard rate of the standard normal law.
+* {forward}`TauCeti.Probability.hasDerivAt_millsRatio` — $`R'(x) = x R(x) - 1`.
+* {forward}`TauCeti.Probability.lt_millsRatio_of_hasDerivAt` — the comparison lemma for this
+  equation.
+* {forward}`TauCeti.Probability.sqrt_sq_add_four_sub_div_two_lt_millsRatio`,
+  {forward}`TauCeti.Probability.div_one_add_sq_lt_millsRatio`,
+  {forward}`TauCeti.Probability.mul_millsRatio_lt_one` — the strict bounds
+  $`(\sqrt{x^2 + 4} - x)/2 < R(x)` and $`x/(1 + x^2) < R(x)` for every real $`x`, and $`x R(x) < 1`.
+* {forward}`TauCeti.Probability.strictAnti_millsRatio`,
+  {forward}`TauCeti.Probability.strictConvexOn_millsRatio` — the Mills ratio is strictly decreasing
+  and strictly convex.
+* {forward}`TauCeti.Probability.hasDerivAt_gaussianHazard`,
+  {forward}`TauCeti.Probability.gaussianHazard_mul_sub_pos`,
+  {forward}`TauCeti.Probability.gaussianHazard_mul_sub_lt_one` —
+  $`\lambda' = \lambda(\lambda - x) \in (0, 1)`.
+* {forward}`TauCeti.Probability.strictConcaveOn_log_one_sub_cdf_gaussianReal`,
+  {forward}`TauCeti.Probability.strictConcaveOn_log_cdf_gaussianReal` — strict log-concavity of
+  $`1 - \Phi` and $`\Phi`.
 
 ## References
 
-* L. Dümbgen, *Bounding standard Gaussian tail probabilities*, Technical Report 76, University of
+* L. Dümbgen, _Bounding standard Gaussian tail probabilities_, Technical Report 76, University of
   Bern, 2010, arXiv:1012.2063, inequalities (2) and (3) and identity (9).
-* A. Gasull and F. Utzet, *Approximating Mills ratio*, J. Math. Anal. Appl. 420 (2014),
+* A. Gasull and F. Utzet, _Approximating Mills ratio_, J. Math. Anal. Appl. 420 (2014),
   1832–1853, Corollary 2(i) and Section 5.
 -/
 
@@ -68,13 +77,13 @@ open scoped Topology
 
 namespace TauCeti.Probability
 
-/-- The **Mills ratio** `R(x) = (1 − Φ(x))/φ(x)` of the standard normal law, where `Φ` and `φ`
-are its distribution function and density. -/
+/-- The *Mills ratio* $`R(x) = (1 - \Phi(x))/\varphi(x)` of the standard normal law, where $`\Phi`
+and $`\varphi` are its distribution function and density. -/
 def millsRatio (x : ℝ) : ℝ :=
   (1 - cdf (gaussianReal 0 1) x) / gaussianPDFReal 0 1 x
 
-/-- The **hazard rate** `λ(x) = φ(x)/(1 − Φ(x))` of the standard normal law, the reciprocal of
-the Mills ratio. -/
+/-- The *hazard rate* $`\lambda(x) = \varphi(x)/(1 - \Phi(x))` of the standard normal law, the
+reciprocal of the Mills ratio. -/
 def gaussianHazard (x : ℝ) : ℝ :=
   gaussianPDFReal 0 1 x / (1 - cdf (gaussianReal 0 1) x)
 
@@ -102,17 +111,18 @@ theorem gaussianHazard_pos (x : ℝ) : 0 < gaussianHazard x := by
   rw [← inv_millsRatio]
   exact inv_pos.2 (millsRatio_pos x)
 
-/-- The upper tail is the Mills ratio times the density: `1 − Φ(x) = R(x) φ(x)`. -/
+/-- The upper tail is the Mills ratio times the density: $`1 - \Phi(x) = R(x) \varphi(x)`. -/
 theorem millsRatio_mul_gaussianPDFReal (x : ℝ) :
     millsRatio x * gaussianPDFReal 0 1 x = 1 - cdf (gaussianReal 0 1) x :=
   div_mul_cancel₀ _ (gaussianPDFReal_pos 0 1 x one_ne_zero).ne'
 
-/-- The density is the hazard rate times the upper tail: `φ(x) = λ(x) (1 − Φ(x))`. -/
+/-- The density is the hazard rate times the upper tail: $`\varphi(x) = \lambda(x) (1 - \Phi(x))`.
+-/
 theorem gaussianHazard_mul_one_sub_cdf (x : ℝ) :
     gaussianHazard x * (1 - cdf (gaussianReal 0 1) x) = gaussianPDFReal 0 1 x :=
   div_mul_cancel₀ _ (sub_pos.2 (cdf_gaussianReal_lt_one 0 one_ne_zero x)).ne'
 
-/-- At the mode, `R(0) = √(π/2)`. -/
+/-- At the mode, $`R(0) = \sqrt{\pi/2}`. -/
 @[simp] theorem millsRatio_zero : millsRatio 0 = √(π / 2) := by
   have h : √(2 * π) = 2 * √(π / 2) := by
     rw [show 2 * π = 2 ^ 2 * (π / 2) by ring, Real.sqrt_mul (by positivity),
@@ -122,11 +132,11 @@ theorem gaussianHazard_mul_one_sub_cdf (x : ℝ) :
   norm_num
   field_simp
 
-/-- At the mode, `λ(0) = 1/√(π/2)`. -/
+/-- At the mode, $`\lambda(0) = 1/\sqrt{\pi/2}`. -/
 @[simp] theorem gaussianHazard_zero : gaussianHazard 0 = (√(π / 2))⁻¹ := by
   rw [← inv_millsRatio, millsRatio_zero]
 
-/-- The Mills ratio solves `R′(x) = x R(x) − 1`. -/
+/-- The Mills ratio solves $`R'(x) = x R(x) - 1`. -/
 theorem hasDerivAt_millsRatio (x : ℝ) : HasDerivAt millsRatio (x * millsRatio x - 1) x := by
   have hφ := gaussianPDFReal_pos 0 1 x one_ne_zero
   have hfun : millsRatio = (fun y ↦ 1 - cdf (gaussianReal 0 1) y) / gaussianPDFReal 0 1 :=
@@ -139,9 +149,9 @@ theorem hasDerivAt_millsRatio (x : ℝ) : HasDerivAt millsRatio (x * millsRatio 
   field_simp
   ring
 
-/-- **Gordon's bound** on the whole line: `x R(x) < 1` for every real `x`. For `x > 0` this is
-`TauCeti.Probability.one_sub_cdf_gaussianReal_lt_gaussianPDFReal_div`; for `x ≤ 0` the left side
-is nonpositive. -/
+/-- *Gordon's bound* on the whole line: $`x R(x) < 1` for every real {lean}`x`. For $`x > 0` this is
+{name}`TauCeti.Probability.one_sub_cdf_gaussianReal_lt_gaussianPDFReal_div`; for $`x \le 0` the left
+side is nonpositive. -/
 theorem mul_millsRatio_lt_one (x : ℝ) : x * millsRatio x < 1 := by
   rcases le_or_gt x 0 with hx | hx
   · linarith [mul_nonpos_of_nonpos_of_nonneg hx (millsRatio_pos x).le]
@@ -150,10 +160,10 @@ theorem mul_millsRatio_lt_one (x : ℝ) : x * millsRatio x < 1 := by
   have hφ := gaussianPDFReal_pos 0 1 x one_ne_zero
   nlinarith
 
-/-- **Comparison lemma for the Mills ratio.** Let `u` be continuous on `[x, ∞)`, have derivative
-`u′` on `(x, ∞)`, be bounded above on `[x, ∞)`, and satisfy `y u(y) − 1 − u′(y) < 0` for
-`y > x`, that is, let `u` be a strict subsolution of `R′ = y R − 1` on `(x, ∞)`. Then
-`u(x) < R(x)`. -/
+/-- *Comparison lemma for the Mills ratio.* Let {lean}`u` be continuous on $`[x, \infty)`, have
+derivative $`u'` on $`(x, \infty)`, be bounded above on $`[x, \infty)`, and satisfy
+$`y u(y) - 1 - u'(y) < 0` for $`y > x`, that is, let {lean}`u` be a strict subsolution of
+$`R' = y R - 1` on $`(x, \infty)`. Then $`u(x) < R(x)`. -/
 theorem lt_millsRatio_of_hasDerivAt {u u' : ℝ → ℝ} {x : ℝ}
     (hc : ContinuousOn u (Ici x)) (hu : ∀ y ∈ Ioi x, HasDerivAt u (u' y) y)
     (hu' : ∀ y ∈ Ioi x, y * u y - 1 - u' y < 0)
@@ -208,8 +218,8 @@ theorem lt_millsRatio_of_hasDerivAt {u u' : ℝ → ℝ} {x : ℝ}
   linarith [(pos_and_pos_or_neg_and_neg_of_mul_pos hgx).resolve_right
     (fun h ↦ (Real.exp_pos _).not_gt h.2) |>.1]
 
-/-- The algebraic core of the lower bounds: `y (y² + 3) < √(y² + 4) (1 + y²)` for every real
-`y`; the squares of the two sides differ by `4`. -/
+/-- The algebraic core of the lower bounds: $`y (y^2 + 3) < \sqrt{y^2 + 4} (1 + y^2)` for every real
+{lean}`y`; the squares of the two sides differ by $`4`. -/
 private theorem mul_sq_add_three_lt_sqrt_mul (y : ℝ) :
     y * (y ^ 2 + 3) < √(y ^ 2 + 4) * (1 + y ^ 2) := by
   have hs : 0 < √(y ^ 2 + 4) := Real.sqrt_pos.2 (by positivity)
@@ -220,8 +230,10 @@ private theorem mul_sq_add_three_lt_sqrt_mul (y : ℝ) :
     rw [mul_pow, mul_pow, hs2]
     nlinarith [pow_pos hy 2]
 
-/-- **The Birnbaum–Komatu bound** on the whole line: `(√(x² + 4) − x)/2 < R(x)` for every real
-`x`. For `x ≥ 0` it is the normal-law form of DLMF 7.8.2 (`TauCeti.Real.millsRatio_bounds`). -/
+/-- *The Birnbaum–Komatu bound* on the whole line: $`(\sqrt{x^2 + 4} - x)/2 < R(x)` for every real
+{lean}`x`. For $`x \ge 0` it is the normal-law form of DLMF 7.8.2
+({name (scope := "TauCeti.Analysis.SpecialFunctions.Erf.Inequalities")}`TauCeti.Real.millsRatio_bounds`).
+-/
 theorem sqrt_sq_add_four_sub_div_two_lt_millsRatio (x : ℝ) :
     (√(x ^ 2 + 4) - x) / 2 < millsRatio x := by
   set s : ℝ → ℝ := fun y ↦ √(y ^ 2 + 4)
@@ -255,20 +267,21 @@ theorem sqrt_sq_add_four_sub_div_two_lt_millsRatio (x : ℝ) :
     · rw [abs_of_nonpos h0] at hsy
       linarith [neg_le_abs x]
 
-/-- The strict lower bound `x/(1 + x²) < R(x)` for every real `x`; Tau Ceti's
-`TauCeti.Probability.mul_gaussianPDFReal_le_one_add_sq_mul_one_sub_cdf` is its non-strict form. -/
+/-- The strict lower bound $`x/(1 + x^2) < R(x)` for every real {lean}`x`; Tau Ceti's
+{name}`TauCeti.Probability.mul_gaussianPDFReal_le_one_add_sq_mul_one_sub_cdf` is its non-strict
+form. -/
 theorem div_one_add_sq_lt_millsRatio (x : ℝ) : x / (1 + x ^ 2) < millsRatio x := by
   refine lt_of_le_of_lt ?_ (sqrt_sq_add_four_sub_div_two_lt_millsRatio x)
   rw [div_le_div_iff₀ (by positivity) two_pos]
   nlinarith [mul_sq_add_three_lt_sqrt_mul x]
 
-/-- The Mills ratio of the standard normal law is strictly decreasing on `ℝ`. -/
+/-- The Mills ratio of the standard normal law is strictly decreasing on $`\mathbb{R}`. -/
 theorem strictAnti_millsRatio : StrictAnti millsRatio :=
   strictAnti_of_hasDerivAt_neg hasDerivAt_millsRatio fun x ↦ by
     linarith [mul_millsRatio_lt_one x]
 
-/-- The Mills ratio of the standard normal law is strictly convex on `ℝ`; its second derivative
-`(1 + x²) R(x) − x` is positive. -/
+/-- The Mills ratio of the standard normal law is strictly convex on $`\mathbb{R}`; its second
+derivative $`(1 + x^2) R(x) - x` is positive. -/
 theorem strictConvexOn_millsRatio : StrictConvexOn ℝ univ millsRatio := by
   have hderiv : deriv millsRatio = fun x ↦ x * millsRatio x - 1 :=
     funext fun x ↦ (hasDerivAt_millsRatio x).deriv
@@ -282,7 +295,7 @@ theorem strictConvexOn_millsRatio : StrictConvexOn ℝ univ millsRatio := by
   simp only [id]
   nlinarith
 
-/-- The hazard rate of the standard normal law has derivative `λ(x)(λ(x) − x)`. -/
+/-- The hazard rate of the standard normal law has derivative $`\lambda(x)(\lambda(x) - x)`. -/
 theorem hasDerivAt_gaussianHazard (x : ℝ) :
     HasDerivAt gaussianHazard (gaussianHazard x * (gaussianHazard x - x)) x := by
   have hR := millsRatio_pos x
@@ -294,18 +307,20 @@ theorem hasDerivAt_gaussianHazard (x : ℝ) :
   field_simp
   ring
 
-/-- The hazard rate exceeds its argument: `x < λ(x)`, so that `λ′(x) = λ(x)(λ(x) − x) > 0`. -/
+/-- The hazard rate exceeds its argument: $`x < \lambda(x)`, so that
+$`\lambda'(x) = \lambda(x)(\lambda(x) - x) > 0`. -/
 theorem lt_gaussianHazard (x : ℝ) : x < gaussianHazard x := by
   have hR := millsRatio_pos x
   rw [← inv_millsRatio, ← one_div, lt_div_iff₀ hR]
   linarith [mul_millsRatio_lt_one x]
 
-/-- The derivative `λ(x)(λ(x) − x)` of the hazard rate is positive. -/
+/-- The derivative $`\lambda(x)(\lambda(x) - x)` of the hazard rate is positive. -/
 theorem gaussianHazard_mul_sub_pos (x : ℝ) : 0 < gaussianHazard x * (gaussianHazard x - x) :=
   mul_pos (gaussianHazard_pos x) (sub_pos.2 (lt_gaussianHazard x))
 
-/-- The derivative `λ(x)(λ(x) − x)` of the hazard rate is less than `1`. With `r = R(x)` this is
-`r² + x r − 1 > 0`, that is, `r` exceeds the positive root `(√(x² + 4) − x)/2`. -/
+/-- The derivative $`\lambda(x)(\lambda(x) - x)` of the hazard rate is less than $`1`. With
+$`r = R(x)` this is $`r^2 + x r - 1 > 0`, that is, $`r` exceeds the positive root
+$`(\sqrt{x^2 + 4} - x)/2`. -/
 theorem gaussianHazard_mul_sub_lt_one (x : ℝ) :
     gaussianHazard x * (gaussianHazard x - x) < 1 := by
   have hR := millsRatio_pos x
@@ -329,8 +344,8 @@ theorem gaussianHazard_mul_sub_lt_one (x : ℝ) :
 theorem strictMono_gaussianHazard : StrictMono gaussianHazard :=
   strictMono_of_hasDerivAt_pos hasDerivAt_gaussianHazard gaussianHazard_mul_sub_pos
 
-/-- The standard normal upper tail `1 − Φ` is strictly log-concave on `ℝ`: the derivative of
-`log (1 − Φ)` is `−λ`, which is strictly decreasing. -/
+/-- The standard normal upper tail $`1 - \Phi` is strictly log-concave on $`\mathbb{R}`: the
+derivative of $`\log (1 - \Phi)` is $`-\lambda`, which is strictly decreasing. -/
 theorem strictConcaveOn_log_one_sub_cdf_gaussianReal :
     StrictConcaveOn ℝ univ fun x ↦ Real.log (1 - cdf (gaussianReal 0 1) x) := by
   have h (x : ℝ) : HasDerivAt (fun x ↦ Real.log (1 - cdf (gaussianReal 0 1) x))
@@ -343,8 +358,8 @@ theorem strictConcaveOn_log_one_sub_cdf_gaussianReal :
   rw [funext fun x ↦ (h x).deriv]
   exact fun a b hab ↦ neg_lt_neg (strictMono_gaussianHazard hab)
 
-/-- The standard normal distribution function `Φ` is strictly log-concave on `ℝ`: the derivative
-of `log Φ` is `φ(x)/Φ(x) = λ(−x)`, which is strictly decreasing. -/
+/-- The standard normal distribution function $`\Phi` is strictly log-concave on $`\mathbb{R}`: the
+derivative of $`\log \Phi` is $`\varphi(x)/\Phi(x) = \lambda(-x)`, which is strictly decreasing. -/
 theorem strictConcaveOn_log_cdf_gaussianReal :
     StrictConcaveOn ℝ univ fun x ↦ Real.log (cdf (gaussianReal 0 1) x) := by
   have h (x : ℝ) : HasDerivAt (fun x ↦ Real.log (cdf (gaussianReal 0 1) x))

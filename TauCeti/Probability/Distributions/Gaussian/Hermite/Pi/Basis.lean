@@ -8,36 +8,45 @@ module
 public import TauCeti.Analysis.InnerProductSpace.L2.Pi
 public import TauCeti.Probability.Distributions.Gaussian.Hermite.Basis
 public import TauCeti.Probability.Distributions.Gaussian.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The multi-index Hermite basis of a multivariate Gaussian `L²`
+# The multi-index Hermite basis of a multivariate Gaussian $`L^2`
 
-The `Fintype`-indexed product of the one-dimensional Gaussian Hermite basis: the multi-index family
-`Ψ_a(x) = ∏ᵢ H_{aᵢ}(xᵢ)/√(aᵢ!)` is a Hilbert basis of `L²(γ^ι)`, the standard basis for
-multivariate Gaussian `L²` and for chaos expansions.
+The {name}`Fintype`-indexed product of the one-dimensional Gaussian Hermite basis: the multi-index
+family $`\Psi_a(x) = \prod_i H_{a_i}(x_i)/\sqrt{a_i!}` is a Hilbert basis of $`L^2(\gamma^{\iota})`,
+the standard basis for multivariate Gaussian $`L^2` and for chaos expansions.
 
-Both inputs are already in place, so the basis itself is a combination: `TauCeti.piHilbertBasis`
-builds a Hilbert basis of `L²(Measure.pi μ)` from coordinatewise bases, and
-`TauCeti.gaussianHermiteHilbertBasis` is the one-dimensional factor.
+Both inputs are already in place, so the basis itself is a combination:
+{name}`TauCeti.piHilbertBasis` builds a Hilbert basis of $`L^2(\operatorname{Measure.pi}\,\mu)`
+from coordinatewise bases, and {name}`TauCeti.gaussianHermiteHilbertBasis` is the
+one-dimensional factor.
 
 The file then relates this measure-side basis to the function-side multi-index Hermite-function
-basis `TauCeti.hermiteFunctionPiBasis` of `L²(volume^ι)`. As in one dimension
-(`TauCeti.coeFn_weightL2Isometry_gaussianHermiteHilbertBasis`), the two are *not* interchanged by
-the weight-to-function isometry alone: because `ψₙ` is built on the rescaled argument `x√2`, the
-image of `Ψ_a` under `TauCeti.weightL2Isometry` for the joint Gaussian density is the **dilated**
-product `∏ᵢ 2^{-1/4} ψ_{aᵢ}(xᵢ/√2)`. The dilation and the `2^{-1/4}` appear once per coordinate.
+basis
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hermite.Function.Pi.Basis")}`TauCeti.hermiteFunctionPiBasis`
+of $`L^2(\operatorname{volume}^{\iota})`. As in one dimension
+({name}`TauCeti.coeFn_weightL2Isometry_gaussianHermiteHilbertBasis`), the two are _not_ interchanged
+by the weight-to-function isometry alone: because $`\psi_n` is built on the rescaled argument
+$`x\sqrt{2}`, the image of $`\Psi_a` under {name}`TauCeti.weightL2Isometry` for the joint Gaussian
+density is the *dilated* product $`\prod_i 2^{-1/4} \psi_{a_i}(x_i/\sqrt{2})`. The dilation and the
+$`2^{-1/4}` appear once per coordinate.
 
 ## Main statements
 
-* `TauCeti.gaussianHermitePiBasis` — the multi-index basis.
-* `TauCeti.gaussianHermitePiBasis_apply` — the `a`-th vector is the tensor `TauCeti.L2piMul` of the
-  one-dimensional Gaussian Hermite vectors, as an equality of `L²` vectors.
-* `TauCeti.coeFn_gaussianHermitePiBasis` — the anti-vacuity pin: the `a`-th vector really is the
-  product `∏ᵢ H_{aᵢ}(xᵢ)/√(aᵢ!)`.
-* `TauCeti.sqrt_prod_gaussianPDFReal_smul_gaussianHermitePiBasis`: scaling the `a`-th vector by
-  the square root of the joint Gaussian density gives `∏ᵢ 2^{-1/4} ψ_{aᵢ}(xᵢ/√2)`.
-* `TauCeti.coeFn_weightL2Isometry_gaussianHermitePiBasis`: the same identification at the
-  `TauCeti.weightL2Isometry` level.
+* {forward}`TauCeti.gaussianHermitePiBasis` — the multi-index basis.
+* {forward}`TauCeti.gaussianHermitePiBasis_apply` — the $`a`-th vector is the tensor
+  {name}`TauCeti.L2piMul` of the one-dimensional Gaussian Hermite vectors, as an equality of $`L^2`
+  vectors.
+* {forward}`TauCeti.coeFn_gaussianHermitePiBasis` — the anti-vacuity pin: the $`a`-th vector really
+  is the product $`\prod_i H_{a_i}(x_i)/\sqrt{a_i!}`.
+* {forward}`TauCeti.sqrt_prod_gaussianPDFReal_smul_gaussianHermitePiBasis`: scaling the $`a`-th
+  vector by the square root of the joint Gaussian density gives
+  $`\prod_i 2^{-1/4} \psi_{a_i}(x_i/\sqrt{2})`.
+* {forward}`TauCeti.coeFn_weightL2Isometry_gaussianHermitePiBasis`: the same identification at the
+  {name}`TauCeti.weightL2Isometry` level.
 -/
 
 public section
@@ -48,25 +57,26 @@ open MeasureTheory Polynomial TauCeti.Probability ProbabilityTheory
 
 variable (𝕜 : Type*) [RCLike 𝕜] (ι : Type*) [Fintype ι]
 
-/-- **The multivariate Gaussian Hermite basis.** `piHilbertBasis` over the one-dimensional Gaussian
-Hermite basis in every coordinate. -/
+/-- *The multivariate Gaussian Hermite basis.* {name}`piHilbertBasis` over the one-dimensional
+Gaussian Hermite basis in every coordinate. -/
 noncomputable def gaussianHermitePiBasis :
     HilbertBasis (ι → ℕ) 𝕜 (Lp 𝕜 2 (Measure.pi fun _ : ι => (gaussianReal 0 1 : Measure ℝ))) :=
   piHilbertBasis fun _ => gaussianHermiteHilbertBasis 𝕜
 
-/-- **The `a`-th basis vector is the tensor of the one-dimensional Gaussian Hermite vectors.**
-Stated between `L²` vectors, this is what the expansion API rewrites with, since the inner product
-against a tensor factors coordinatewise (`TauCeti.inner_L2piMul`);
-`TauCeti.coeFn_gaussianHermitePiBasis` below refines it to a pointwise product of polynomials. -/
+/-- *The {lean}`a`-th basis vector is the tensor of the one-dimensional Gaussian Hermite vectors.*
+Stated between $`L^2` vectors, this is what the expansion API rewrites with, since the inner product
+against a tensor factors coordinatewise ({name}`TauCeti.inner_L2piMul`);
+{forward}`TauCeti.coeFn_gaussianHermitePiBasis` below refines it to a pointwise product of
+polynomials. -/
 @[simp]
 theorem gaussianHermitePiBasis_apply (a : ι → ℕ) :
     gaussianHermitePiBasis 𝕜 ι a = L2piMul fun i => gaussianHermiteHilbertBasis 𝕜 (a i) := by
   rw [gaussianHermitePiBasis, piHilbertBasis_apply]
 
-/-- **The basis vectors are the multi-index Hermite products.** Without this the construction would
-only exhibit *some* Hilbert basis of `L²(γ^ι)`. The coordinatewise identification transfers to the
-product measure because each evaluation map pushes the product's a.e. filter into the factor's
-(`MeasureTheory.Measure.tendsto_eval_ae_ae`). -/
+/-- *The basis vectors are the multi-index Hermite products.* Without this the construction would
+only exhibit _some_ Hilbert basis of $`L^2(\gamma^{\iota})`. The coordinatewise identification
+transfers to the product measure because each evaluation map pushes the product's a.e. filter into
+the factor's ({name}`MeasureTheory.Measure.tendsto_eval_ae_ae`). -/
 theorem coeFn_gaussianHermitePiBasis (a : ι → ℕ) :
     ⇑(gaussianHermitePiBasis 𝕜 ι a)
       =ᵐ[Measure.pi fun _ : ι => (gaussianReal 0 1 : Measure ℝ)]
@@ -85,16 +95,17 @@ theorem coeFn_gaussianHermitePiBasis (a : ι → ℕ) :
   rw [hx]
   exact Finset.prod_congr rfl fun i _ => hall i
 
-/-- **The joint Gaussian envelope of a multi-index basis vector is a dilated Hermite-function
-product.** Scaling the `a`-th vector of `L²(γ^ι)` by the square root of the joint density gives
-`∏ᵢ 2^{-1/4} ψ_{aᵢ}(xᵢ/√2)`, with `2^{-1/4}` written as `(√√2)⁻¹` to stay inside `Real.sqrt`.
+/-- *The joint Gaussian envelope of a multi-index basis vector is a dilated Hermite-function
+product.* Scaling the {lean}`a`-th vector of $`L^2(\gamma^{\iota})` by the square root of the joint
+density gives $`\prod_i 2^{-1/4} \psi_{a_i}(x_i/\sqrt{2})`, with $`2^{-1/4}` written as
+{lean}`(√√2)⁻¹` to stay inside {name}`Real.sqrt`.
 
-Stated `volume^ι`-almost everywhere, the measure the envelope lives on; the move from `γ^ι`-almost
-everywhere is legitimate because the joint density never vanishes
-(`TauCeti.Probability.pi_volume_absolutelyContinuous_pi_gaussianReal`). Every coordinate contributes
-one factor
-of the one-dimensional identity `TauCeti.sqrt_gaussianPDFReal_mul_hermiteℝ_div_sqrt_factorial`, so
-the dilation `xᵢ ↦ xᵢ/√2` really is coordinatewise. -/
+Stated $`\operatorname{volume}^{\iota}`-almost everywhere, the measure the envelope lives on; the
+move from $`\gamma^{\iota}`-almost everywhere is legitimate because the joint density never vanishes
+({name}`TauCeti.Probability.pi_volume_absolutelyContinuous_pi_gaussianReal`). Every coordinate
+contributes one factor of the one-dimensional identity
+{name}`TauCeti.sqrt_gaussianPDFReal_mul_hermiteℝ_div_sqrt_factorial`, so the dilation
+$`x_i \mapsto x_i/\sqrt{2}` really is coordinatewise. -/
 theorem sqrt_prod_gaussianPDFReal_smul_gaussianHermitePiBasis (a : ι → ℕ) :
     (fun x : ι → ℝ => Real.sqrt (∏ i, gaussianPDFReal 0 1 (x i))
         • (gaussianHermitePiBasis 𝕜 ι a : (ι → ℝ) → 𝕜) x)
@@ -114,19 +125,20 @@ theorem sqrt_prod_gaussianPDFReal_smul_gaussianHermitePiBasis (a : ι → ℕ) :
     (pi_volume_absolutelyContinuous_pi_gaussianReal ι).ae_le] with x hx
   rw [hx, Algebra.smul_def, ← map_prod, ← map_mul, hpt x, map_prod]
 
-/-- **The `TauCeti.weightL2Isometry`-image of the multi-index Gaussian Hermite basis is the dilated
-multi-index Hermite-function family.** The `a`-th vector goes to
-`∏ᵢ 2^{-1/4} • ψ_{aᵢ}(xᵢ/√2)`, pinning the measure-side basis of `L²(γ^ι)` to the function-side
-`TauCeti.hermiteFunctionPiBasis` of `L²(volume^ι)` up to that coordinatewise dilation and
-normalization.
+/-- *The {name}`TauCeti.weightL2Isometry`-image of the multi-index Gaussian Hermite basis is the
+dilated multi-index Hermite-function family.* The {lean}`a`-th vector goes to
+$`\prod_i 2^{-1/4} \cdot \psi_{a_i}(x_i/\sqrt{2})`, pinning the measure-side basis of
+$`L^2(\gamma^{\iota})` to the function-side
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hermite.Function.Pi.Basis")}`TauCeti.hermiteFunctionPiBasis`
+of $`L^2(\operatorname{volume}^{\iota})` up to that coordinatewise dilation and normalization.
 
-`TauCeti.weightL2Isometry` has `L²((volume^ι).withDensity …)` as its domain, whereas
-`TauCeti.gaussianHermitePiBasis` lives in the propositionally equal `L²(γ^ι)`, so the basis vector
-is transported along `TauCeti.Probability.pi_gaussianReal_eq_withDensity` before the isometry is
-applied. The
+{name}`TauCeti.weightL2Isometry` has $`L^2` of the {name}`MeasureTheory.Measure.withDensity` of
+$`\operatorname{volume}^{\iota}` as its domain, whereas {name}`TauCeti.gaussianHermitePiBasis` lives
+in the propositionally equal $`L^2(\gamma^{\iota})`, so the basis vector is transported along
+{name}`TauCeti.Probability.pi_gaussianReal_eq_withDensity` before the isometry is applied. The
 positivity and measurability of the joint density are supplied here rather than left to the caller;
-by proof irrelevance the statement still applies to `TauCeti.weightL2Isometry` built from any other
-proofs of those two side conditions. -/
+by proof irrelevance the statement still applies to {name}`TauCeti.weightL2Isometry` built from any
+other proofs of those two side conditions. -/
 theorem coeFn_weightL2Isometry_gaussianHermitePiBasis (a : ι → ℕ) :
     weightL2Isometry 𝕜 (Measure.pi fun _ : ι => (volume : Measure ℝ))
         (fun x : ι → ℝ => ∏ i, gaussianPDFReal 0 1 (x i))

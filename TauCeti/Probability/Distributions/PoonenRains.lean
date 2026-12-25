@@ -9,52 +9,58 @@ public import Mathlib.Analysis.RCLike.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 public import TauCeti.Analysis.RCLike.Basic
 public import TauCeti.Analysis.SpecialFunctions.QPochhammer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poonen–Rains distribution
 
-For an integer `p > 1` (in the arithmetic application a prime), the Poonen–Rains distribution is
-the law on `ℕ` with mass
-`a_d = c_p ∏_{j=1}^{d} p / (p^j - 1)` at `d`, where `c_p = ∏_{i ≥ 0} (1 + p^{-i})⁻¹`.
-Poonen and Rains obtain it as the limit, as `n → ∞`, of the law of `dim (Z ∩ W)` for a fixed and
-a uniformly random maximal isotropic subspace `W`, `Z` of a weakly metabolic quadratic space of
-dimension `2n` over `𝔽_p`, and conjecture that it is the law of the dimension of the `p`-Selmer
-group of an elliptic curve over `ℚ`.
+For an integer $`p > 1` (in the arithmetic application a prime), the Poonen–Rains distribution is
+the law on $`\mathbb{N}` with mass $`a_d = c_p \prod_{j=1}^d p / (p^j - 1)` at $`d`, where
+$`c_p = \prod_{i \ge 0} (1 + p^{-i})^{-1}`. Poonen and Rains obtain it as the limit, as
+$`n \to \infty`, of the law of $`\dim (Z \cap W)` for a fixed and a uniformly random maximal
+isotropic subspace $`W`, $`Z` of a weakly metabolic quadratic space of dimension $`2n` over
+$`\mathbb{F}_p`, and conjecture that it is the law of the dimension of the $`p`-Selmer group of an
+elliptic curve over $`\mathbb{Q}`.
 
-Writing `t = p⁻¹`, the weight is `a_d = c_p t^{d(d-1)/2} / (t; t)_d`, so Euler's expansion
-`∏_{i ≥ 0} (1 + z tⁱ) = ∑_d t^{d(d-1)/2} z^d / (t; t)_d` computes its generating function:
-`∑_d a_d z^d = c_p ∏_{i ≥ 0} (1 + z p^{-i})` for every real or complex `z`. Evaluating at `z = 1`
-shows that the weights sum to one, at `z = -1` that the even and odd dimensions each have mass
-one half, and at `z = p^m` that the `m`-th cardinality moment is `∏_{i=1}^{m} (p^i + 1)`.
+Writing $`t = p^{-1}`, the weight is $`a_d = c_p t^{d(d-1)/2} / (t; t)_d`, so Euler's expansion
+$`\prod_{i \ge 0} (1 + z t^i) = \sum_d t^{d(d-1)/2} z^d / (t; t)_d` computes its generating
+function: $`\sum_d a_d z^d = c_p \prod_{i \ge 0} (1 + z p^{-i})` for every real or complex $`z`.
+Evaluating at $`z = 1` shows that the weights sum to one, at $`z = -1` that the even and odd
+dimensions each have mass one half, and at $`z = p^m` that the $`m`-th cardinality moment is
+$`\prod_{i=1}^m (p^i + 1)`.
 
 ## Main definitions
 
-* `TauCeti.Probability.poonenRainsConstant p`: the normalizing constant
-  `c_p = ∏_{i ≥ 0} (1 + p^{-i})⁻¹`.
-* `TauCeti.Probability.poonenRainsWeight p d`: the weight `a_d = c_p ∏_{j=1}^{d} p / (p^j - 1)`.
-* `TauCeti.Probability.poonenRainsPMF p hp`: the weights packaged as a probability mass function
-  on `ℕ`.
+* {forward_lean}`TauCeti.Probability.poonenRainsConstant p`: the normalizing constant
+  $`c_p = \prod_{i \ge 0} (1 + p^{-i})^{-1}`.
+* {forward_lean}`TauCeti.Probability.poonenRainsWeight p d`: the weight
+  $`a_d = c_p \prod_{j=1}^d p / (p^j - 1)`.
+* {forward}`TauCeti.Probability.poonenRainsPMF` applied to $`p` and a proof hp of $`1 < p`: the
+  weights packaged as a probability mass function on $`\mathbb{N}`.
 
 ## Main results
 
-* `TauCeti.Probability.poonenRainsConstant_eq_half_mul_tprod`: the alternate product
-  `c_p = (1/2) ∏_{i ≥ 0} (1 - p^{-(2i+1)})`.
-* `TauCeti.Probability.poonenRainsWeight_succ`, `TauCeti.Probability.poonenRainsWeight_pos`: the
-  recurrence `a_{d+1} = a_d p / (p^{d+1} - 1)` and positivity of every weight, so that
-  `TauCeti.Probability.poonenRainsPMF` has full support
-  (`TauCeti.Probability.support_poonenRainsPMF`).
-* `TauCeti.Probability.hasSum_poonenRainsWeight_mul_pow`: the generating function
-  `∑_d a_d z^d = c_p ∏_{i ≥ 0} (1 + z p^{-i})`, over `ℝ` and `ℂ`.
-* `TauCeti.Probability.hasSum_poonenRainsWeight`: the weights sum to one.
-* `TauCeti.Probability.hasSum_poonenRainsWeight_two_mul`,
-  `TauCeti.Probability.hasSum_poonenRainsWeight_two_mul_add_one`: the even and the odd dimensions
-  each have total mass one half.
-* `TauCeti.Probability.hasSum_poonenRainsWeight_mul_pow_mul`: the moments
-  `∑_d a_d p^{m d} = ∏_{i=1}^{m} (p^i + 1)`.
+* {forward}`TauCeti.Probability.poonenRainsConstant_eq_half_mul_tprod`: the alternate product
+  $`c_p = (1/2) \prod_{i \ge 0} (1 - p^{-(2i+1)})`.
+* {forward}`TauCeti.Probability.poonenRainsWeight_succ`,
+  {forward}`TauCeti.Probability.poonenRainsWeight_pos`: the recurrence
+  $`a_{d+1} = a_d p / (p^{d+1} - 1)` and positivity of every weight, so that
+  {forward}`TauCeti.Probability.poonenRainsPMF` has full support
+  ({forward}`TauCeti.Probability.support_poonenRainsPMF`).
+* {forward}`TauCeti.Probability.hasSum_poonenRainsWeight_mul_pow`: the generating function
+  $`\sum_d a_d z^d = c_p \prod_{i \ge 0} (1 + z p^{-i})`, over $`\mathbb{R}` and $`\mathbb{C}`.
+* {forward}`TauCeti.Probability.hasSum_poonenRainsWeight`: the weights sum to one.
+* {forward}`TauCeti.Probability.hasSum_poonenRainsWeight_two_mul`,
+  {forward}`TauCeti.Probability.hasSum_poonenRainsWeight_two_mul_add_one`: the even and the odd
+  dimensions each have total mass one half.
+* {forward}`TauCeti.Probability.hasSum_poonenRainsWeight_mul_pow_mul`: the moments
+  $`\sum_d a_d p^{m d} = \prod_{i=1}^m (p^i + 1)`.
 
 ## References
 
-* B. Poonen and E. Rains, *Random maximal isotropic subspaces and Selmer groups*,
+* B. Poonen and E. Rains, _Random maximal isotropic subspaces and Selmer groups_,
   J. Amer. Math. Soc. 25 (2012), 245–269: Proposition 2.6(f), Definition 2.9 and
   Proposition 2.22.
 -/
@@ -69,12 +75,12 @@ namespace TauCeti.Probability
 
 /-! ### The weights -/
 
-/-- The normalizing constant `c_p = ∏_{i ≥ 0} (1 + p^{-i})⁻¹` of the Poonen–Rains distribution.
-Its `i = 0` factor is `1/2`. -/
+/-- The normalizing constant $`c_p = \prod_{i \ge 0} (1 + p^{-i})^{-1}` of the Poonen–Rains
+distribution. Its $`i = 0` factor is $`1/2`. -/
 def poonenRainsConstant (p : ℕ) : ℝ :=
   ∏' i : ℕ, (1 + (p : ℝ)⁻¹ ^ i)⁻¹
 
-/-- The Poonen–Rains weight `a_d = c_p ∏_{j=1}^{d} p / (p^j - 1)` of the dimension `d`. -/
+/-- The Poonen–Rains weight $`a_d = c_p \prod_{j=1}^d p / (p^j - 1)` of the dimension {lean}`d`. -/
 def poonenRainsWeight (p d : ℕ) : ℝ :=
   poonenRainsConstant p * ∏ j ∈ range d, (p : ℝ) / ((p : ℝ) ^ (j + 1) - 1)
 
@@ -91,31 +97,32 @@ theorem poonenRainsWeight_def (p d : ℕ) :
 theorem poonenRainsWeight_zero (p : ℕ) : poonenRainsWeight p 0 = poonenRainsConstant p := by
   simp [poonenRainsWeight_def]
 
-/-- The recurrence `a_{d+1} = a_d p / (p^{d+1} - 1)` of the Poonen–Rains weights. -/
+/-- The recurrence $`a_{d+1} = a_d p / (p^{d+1} - 1)` of the Poonen–Rains weights. -/
 theorem poonenRainsWeight_succ (p d : ℕ) :
     poonenRainsWeight p (d + 1) = poonenRainsWeight p d * ((p : ℝ) / ((p : ℝ) ^ (d + 1) - 1)) := by
   rw [poonenRainsWeight_def, poonenRainsWeight_def, prod_range_succ, mul_assoc]
 
-/-! ### The constant `c_p` -/
+/-! ### The constant $`c_p` -/
 
 section Constant
 
 variable {p : ℕ}
 
-/-- For `p > 1`, `c_p` is the inverse of the convergent product `∏_{i ≥ 0} (1 + p^{-i})`. -/
+/-- For $`p > 1`, $`c_p` is the inverse of the convergent product $`\prod_{i \ge 0} (1 + p^{-i})`.
+-/
 theorem poonenRainsConstant_eq_inv_tprod (hp : 1 < p) :
     poonenRainsConstant p = (∏' i : ℕ, (1 + (p : ℝ)⁻¹ ^ i))⁻¹ :=
   have hq := RCLike.norm_natCast_inv_lt_one (K := ℝ) hp
   (by simpa using multipliable_one_add_mul_pow hq 1 : Multipliable fun i : ℕ ↦ 1 + (p : ℝ)⁻¹ ^ i)
     |>.tprod_inv₀ (tprod_one_add_pow_zero_pos hq).ne'
 
-/-- For `p > 1` the Poonen–Rains constant is positive. -/
+/-- For $`p > 1` the Poonen–Rains constant is positive. -/
 theorem poonenRainsConstant_pos (hp : 1 < p) : 0 < poonenRainsConstant p := by
   rw [poonenRainsConstant_eq_inv_tprod hp]
   exact inv_pos.mpr (tprod_one_add_pow_zero_pos (RCLike.norm_natCast_inv_lt_one hp))
 
-/-- The alternate product `c_p = (1/2) ∏_{i ≥ 0} (1 - p^{-(2i+1)})`, from Euler's identity
-`∏_{i ≥ 1} (1 + tⁱ) ∏_{i ≥ 0} (1 - t^{2i+1}) = 1`. -/
+/-- The alternate product $`c_p = (1/2) \prod_{i \ge 0} (1 - p^{-(2i+1)})`, from Euler's identity
+$`\prod_{i \ge 1} (1 + t^i) \prod_{i \ge 0} (1 - t^{2i+1}) = 1`. -/
 theorem poonenRainsConstant_eq_half_mul_tprod (hp : 1 < p) :
     poonenRainsConstant p = 1 / 2 * ∏' i : ℕ, (1 - (p : ℝ)⁻¹ ^ (2 * i + 1)) := by
   have hq := RCLike.norm_natCast_inv_lt_one (K := ℝ) hp
@@ -131,7 +138,7 @@ section GeneratingFunction
 
 variable {p : ℕ}
 
-/-- For `p > 1` every Poonen–Rains weight is positive: no dimension is excluded. -/
+/-- For $`p > 1` every Poonen–Rains weight is positive: no dimension is excluded. -/
 theorem poonenRainsWeight_pos (hp : 1 < p) (d : ℕ) : 0 < poonenRainsWeight p d := by
   have hp' : (1 : ℝ) < p := by exact_mod_cast hp
   refine mul_pos (poonenRainsConstant_pos hp) (prod_pos fun j _ ↦ div_pos (by positivity) ?_)
@@ -140,9 +147,9 @@ theorem poonenRainsWeight_pos (hp : 1 < p) (d : ℕ) : 0 < poonenRainsWeight p d
 theorem poonenRainsWeight_nonneg (hp : 1 < p) (d : ℕ) : 0 ≤ poonenRainsWeight p d :=
   (poonenRainsWeight_pos hp d).le
 
-/-- The **generating function** of the Poonen–Rains distribution: for `p > 1` and every `z` in `ℝ`
-or `ℂ`, `∑_d a_d z^d = c_p ∏_{i ≥ 0} (1 + z p^{-i})`, which is
-`∏_{i ≥ 0} (1 + z p^{-i}) / (1 + p^{-i})`. -/
+/-- The *generating function* of the Poonen–Rains distribution: for $`p > 1` and every {lean}`z` in
+$`\mathbb{R}` or $`\mathbb{C}`, $`\sum_d a_d z^d = c_p \prod_{i \ge 0} (1 + z p^{-i})`, which is
+$`\prod_{i \ge 0} (1 + z p^{-i}) / (1 + p^{-i})`. -/
 theorem hasSum_poonenRainsWeight_mul_pow {𝕜 : Type*} [RCLike 𝕜] (hp : 1 < p) (z : 𝕜) :
     HasSum (fun d ↦ (poonenRainsWeight p d : 𝕜) * z ^ d)
       (poonenRainsConstant p * ∏' i : ℕ, (1 + z * (p : 𝕜)⁻¹ ^ i)) := by
@@ -160,7 +167,7 @@ theorem hasSum_poonenRainsWeight_mul_pow {𝕜 : Type*} [RCLike 𝕜] (hp : 1 < 
   rw [prod_div_pow_sub_one_eq hp0]
   ring
 
-/-- The real generating function `∑_d a_d z^d = c_p ∏_{i ≥ 0} (1 + z p^{-i})`. -/
+/-- The real generating function $`\sum_d a_d z^d = c_p \prod_{i \ge 0} (1 + z p^{-i})`. -/
 theorem hasSum_poonenRainsWeight_mul_pow_real (hp : 1 < p) (z : ℝ) :
     HasSum (fun d ↦ poonenRainsWeight p d * z ^ d)
       (poonenRainsConstant p * ∏' i : ℕ, (1 + z * (p : ℝ)⁻¹ ^ i)) := by
@@ -179,8 +186,8 @@ theorem summable_poonenRainsWeight (hp : 1 < p) : Summable (poonenRainsWeight p)
 theorem tsum_poonenRainsWeight (hp : 1 < p) : ∑' d, poonenRainsWeight p d = 1 :=
   (hasSum_poonenRainsWeight hp).tsum_eq
 
-/-- The alternating sum `∑_d (-1)^d a_d` vanishes: the generating function has the factor
-`1 + z` at `i = 0`. -/
+/-- The alternating sum $`\sum_d (-1)^d a_d` vanishes: the generating function has the factor
+$`1 + z` at $`i = 0`. -/
 theorem hasSum_neg_one_pow_mul_poonenRainsWeight (hp : 1 < p) :
     HasSum (fun d ↦ (-1) ^ d * poonenRainsWeight p d) 0 := by
   have h := hasSum_poonenRainsWeight_mul_pow_real hp (-1)
@@ -192,8 +199,8 @@ theorem hasSum_neg_one_pow_mul_poonenRainsWeight (hp : 1 < p) :
   · exact funext fun d ↦ mul_comm _ _
   · norm_num
 
-/-- The dimensions of parity `r ∈ {0, 1}` have total Poonen–Rains mass one half: average the
-normalization with `(-1)ʳ` times the vanishing alternating sum. -/
+/-- The dimensions of parity {lean}`r ∈ ({0, 1} : Set ℕ)` have total Poonen–Rains mass one half:
+average the normalization with $`(-1)^r` times the vanishing alternating sum. -/
 private theorem hasSum_poonenRainsWeight_two_mul_add (hp : 1 < p) {r : ℕ} (hr : r < 2) :
     HasSum (fun n ↦ poonenRainsWeight p (2 * n + r)) (1 / 2) := by
   have h := ((hasSum_poonenRainsWeight hp).add
@@ -220,9 +227,9 @@ theorem hasSum_poonenRainsWeight_two_mul_add_one (hp : 1 < p) :
     HasSum (fun n ↦ poonenRainsWeight p (2 * n + 1)) (1 / 2) :=
   hasSum_poonenRainsWeight_two_mul_add hp one_lt_two
 
-/-- The **Poonen–Rains moments**: for `p > 1` and every `m`,
-`∑_d a_d p^{m d} = ∏_{i=1}^{m} (p^i + 1)`. At `p = 2`, `m = 1` this is the average size `3` of
-`2`-Selmer groups found by Bhargava and Shankar. -/
+/-- The *Poonen–Rains moments*: for $`p > 1` and every {lean}`m`,
+$`\sum_d a_d p^{m d} = \prod_{i=1}^m (p^i + 1)`. At $`p = 2`, $`m = 1` this is the average size $`3`
+of $`2`-Selmer groups found by Bhargava and Shankar. -/
 theorem hasSum_poonenRainsWeight_mul_pow_mul (hp : 1 < p) (m : ℕ) :
     HasSum (fun d ↦ poonenRainsWeight p d * (p : ℝ) ^ (m * d))
       (∏ i ∈ range m, ((p : ℝ) ^ (i + 1) + 1)) := by
@@ -239,7 +246,7 @@ end GeneratingFunction
 
 /-! ### The probability mass function -/
 
-/-- The Poonen–Rains distribution on `ℕ`, as a probability mass function, for `p > 1`. -/
+/-- The Poonen–Rains distribution on $`\mathbb{N}`, as a probability mass function, for $`p > 1`. -/
 def poonenRainsPMF (p : ℕ) (hp : 1 < p) : PMF ℕ :=
   ⟨fun d ↦ ENNReal.ofReal (poonenRainsWeight p d), by
     rw [← ENNReal.ofReal_one, ← tsum_poonenRainsWeight hp,

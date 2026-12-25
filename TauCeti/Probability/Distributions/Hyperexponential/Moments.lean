@@ -7,21 +7,23 @@ module
 
 public import TauCeti.Probability.Distributions.Hyperexponential.Basic
 
+set_option doc.verso true
+
 /-!
 # Moments of hyperexponential distributions
 
-All natural moments of a hyperexponential law are finite. Its moment of order `n` is
-`n! * ∑ i, pᵢ / rᵢⁿ`, its mean is `∑ i, pᵢ / rᵢ`, and its variance is
-`2 * ∑ i, pᵢ / rᵢ² - (∑ i, pᵢ / rᵢ)²`.
+All natural moments of a hyperexponential law are finite. Its moment of order $`n` is
+$`n! \sum_i p_i / r_i^n`, its mean is $`\sum_i p_i / r_i`, and its variance is
+$`2 \sum_i p_i / r_i^2 - \left(\sum_i p_i / r_i\right)^2`.
 Only positive-weight components require positive rates; the formulas allow arbitrary
 inactive rates and coincident active rates. The zeroth-moment formula is included.
 
 The calculations use the exponential moment formulas and finite-mixture integration from
-`Hyperexponential.Basic`.
+{module}`TauCeti.Probability.Distributions.Hyperexponential.Basic`.
 
 ## References
 
-* S. Asmussen, *Applied Probability and Queues*, 2nd ed., Springer (2003), Chapter III, §4.
+* S. Asmussen, _Applied Probability and Queues_, 2nd ed., Springer (2003), Chapter III, §4.
 -/
 
 public section

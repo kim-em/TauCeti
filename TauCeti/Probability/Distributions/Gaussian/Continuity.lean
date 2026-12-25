@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Group.Convolution
 import Mathlib.MeasureTheory.Measure.FiniteMeasureProd
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 import TauCeti.Probability.Distributions.Gaussian.Multivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak continuity of Gaussian laws
@@ -20,17 +23,17 @@ Multivariate Gaussian laws depend jointly weakly continuously on their mean and 
 semidefinite covariance matrix. The covariance may be singular, zero, or indexed by an empty
 type. In particular, these results allow limits in which the covariance loses rank.
 
-Consequently the heat flow `μ ∗ N(0, t • 1)` of a probability measure `μ` on a Euclidean space,
-the law of `X + √t Z` for `X ∼ μ` and an independent standard Gaussian `Z`, tends weakly to `μ`
-as `t → 0⁺`
-(`MeasureTheory.ProbabilityMeasure.tendsto_conv_multivariateGaussian_smul_one_nhdsGE_zero`).
+Consequently the heat flow $`\mu * N(0, t \cdot 1)` of a probability measure $`\mu` on a Euclidean
+space, the law of $`X + \sqrt{t} Z` for $`X \sim \mu` and an independent standard Gaussian $`Z`,
+tends weakly to $`\mu` as $`t \to 0^+`
+({forward}`MeasureTheory.ProbabilityMeasure.tendsto_conv_multivariateGaussian_smul_one_nhdsGE_zero`).
 
-The statements use `ProbabilityMeasure`, with its topology of weak convergence, and the
-inherited topology on the positive semidefinite cone. No continuity across Mathlib's invalid
-covariance fallback is asserted.
+The statements use {forward_lean (ns := MeasureTheory.ProbabilityMeasure)}`ProbabilityMeasure`, with
+its topology of weak convergence, and the inherited topology on the positive semidefinite cone. No
+continuity across Mathlib's invalid covariance fallback is asserted.
 
 The proofs use Mathlib's Gaussian characteristic functions and Lévy convergence theorem
-`ProbabilityMeasure.tendsto_of_tendsto_charFun`.
+{name (full := MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_charFun)}`ProbabilityMeasure.tendsto_of_tendsto_charFun`.
 -/
 
 public section
@@ -102,9 +105,9 @@ end Continuous
 
 namespace MeasureTheory.ProbabilityMeasure
 
-/-- **Weak continuity of the heat flow at time zero.** For a probability measure `μ` on a
-Euclidean space, `μ ∗ N(0, t • 1)`, the law of `X + √t Z` for `X ∼ μ` and an independent
-standard Gaussian `Z`, tends weakly to `μ` as `t → 0⁺`. -/
+/-- *Weak continuity of the heat flow at time zero.* For a probability measure {lean}`μ` on a
+Euclidean space, $`\mu * N(0, t \cdot 1)`, the law of $`X + \sqrt{t} Z` for $`X \sim \mu` and an
+independent standard Gaussian $`Z`, tends weakly to {lean}`μ` as $`t \to 0^+`. -/
 theorem tendsto_conv_multivariateGaussian_smul_one_nhdsGE_zero {ι : Type*} [Fintype ι]
     [DecidableEq ι] (μ : ProbabilityMeasure (EuclideanSpace ℝ ι)) :
     Tendsto (fun t : ℝ ↦

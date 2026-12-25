@@ -11,6 +11,8 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 
 import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Quantiles of negative-binomial laws
 
@@ -25,7 +27,7 @@ boundary the upper endpoint is zero.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 5.
 -/
 

@@ -14,26 +14,39 @@ public import Mathlib.Probability.IdentDistrib
 import TauCeti.Probability.Exchangeability.ExchangeableAtMonotone
 import Mathlib.Order.Fin.Tuple
 import TauCeti.Probability.Process.PathLaw.FiniteMarginals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractability API
 
-This file records basic lemmas for `Contractable` processes. The definitions live in
-`TauCeti.Probability.Exchangeability.Basic`.
+This file records basic lemmas for {name (full := TauCeti.Probability.Contractable)}`Contractable`
+processes. The definitions live in {module}`TauCeti.Probability.Exchangeability.Basic`.
 
-The main result is `Exchangeable.contractable`: every exchangeable sequence with a.e. measurable
-coordinates is contractable. The file also provides
-`Exchangeable.blockLaw_eq_prefixLaw_of_injective` (the injective-selection analogue) and
-`Contractable.measurePreserving_reindex` / `Contractable.measurePreserving_shift` (a contractable
-path law is invariant under strictly monotone time-reindexing, in particular the shift), plus the
-converse characterization `contractable_iff_forall_map_reindex_pathLaw`.
+The main result is
+{forward (full := TauCeti.Probability.Exchangeable.contractable)}`Exchangeable.contractable`: every
+exchangeable sequence with a.e. measurable coordinates is contractable. The file also provides
+{forward (full := TauCeti.Probability.Exchangeable.blockLaw_eq_prefixLaw_of_injective)}`Exchangeable.blockLaw_eq_prefixLaw_of_injective`
+(the injective-selection analogue) and
+{forward (full := TauCeti.Probability.Contractable.measurePreserving_reindex)}`Contractable.measurePreserving_reindex`
+/
+{forward (full := TauCeti.Probability.Contractable.measurePreserving_shift)}`Contractable.measurePreserving_shift`
+(a contractable path law is invariant under strictly monotone time-reindexing, in particular the
+shift), plus the converse characterization
+{forward (full := TauCeti.Probability.contractable_iff_forall_map_reindex_pathLaw)}`contractable_iff_forall_map_reindex_pathLaw`.
 
-These declarations are adapted from the `cameronfreer/exchangeability` sources pinned
-at `e0532e59ceff23edab44dda9ab0655debbc9cc22`, with Tau Ceti API names and hypotheses; the
-combinatorial core, `StrictMono.exists_strictMono_nat_extending_fin`, now lives in
-`TauCeti.Data.Fin.StrictMono`. `Contractable.pairLaw_eq` is adapted
-from `DeFinetti/ViaMartingale/FutureRectangles.lean` (`contractable_dist_eq`) in the same repo,
-reproved via the reindexing route below rather than the reference's rectangle π-system.
+These declarations are adapted from the
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) sources pinned at
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/tree/e0532e59ceff23edab44dda9ab0655debbc9cc22),
+with Tau Ceti API names and hypotheses; the combinatorial core,
+{name (scope := "TauCeti.Data.Fin.StrictMono")}`StrictMono.exists_strictMono_nat_extending_fin`, now
+lives in {module}`TauCeti.Data.Fin.StrictMono`.
+{forward (full := TauCeti.Probability.Contractable.pairLaw_eq)}`Contractable.pairLaw_eq` is adapted
+from
+[DeFinetti/ViaMartingale/FutureRectangles.lean](https://github.com/cameronfreer/exchangeability/blob/e0532e59ceff23edab44dda9ab0655debbc9cc22/DeFinetti/ViaMartingale/FutureRectangles.lean)
+(the source's lemma on equality of contractable distributions) in the same repo, reproved via the
+reindexing route below rather than the reference's rectangle π-system.
 -/
 
 public section
@@ -69,8 +82,9 @@ theorem Contractable.map_pair {μ : Measure Ω} {X : ℕ → Ω → α} (h : Con
     blockLaw μ X ![i, j] = prefixLaw μ X 2 :=
   h.map (strictMono_vecEmpty.vecCons hij)
 
-/-- **Finite blocks of a contractable process are identically distributed.** For a contractable
-process `X`, any two strictly increasing finite coordinate selections have the same joint law. -/
+/-- *Finite blocks of a contractable process are identically distributed.* For a contractable
+process {lean}`X`, any two strictly increasing finite coordinate selections have the same joint law.
+-/
 theorem Contractable.identDistrib_block {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX : Contractable μ X) {m : ℕ} {k l : Fin m → ℕ} (hk : StrictMono k) (hl : StrictMono l)
     (hk_meas : ∀ r, AEMeasurable (X (k r)) μ)
@@ -81,8 +95,8 @@ theorem Contractable.identDistrib_block {μ : Measure Ω} {X : ℕ → Ω → α
   map_eq := by
     simpa [blockLaw_def] using (hX.map hk).trans (hX.map hl).symm
 
-/-- **Coordinates of a contractable process are identically distributed.** For a contractable
-process `X`, any two a.e. measurable coordinates `X i` and `X j` have the same law. -/
+/-- *Coordinates of a contractable process are identically distributed.* For a contractable process
+{lean}`X`, any two a.e. measurable coordinates {lean}`X i` and {lean}`X j` have the same law. -/
 theorem Contractable.identDistrib_coord {μ : Measure Ω} {X : ℕ → Ω → α} (hX : Contractable μ X)
     {i j : ℕ} (hi_meas : AEMeasurable (X i) μ) (hj_meas : AEMeasurable (X j) μ) :
     IdentDistrib (X i) (X j) μ μ := by
@@ -92,8 +106,9 @@ theorem Contractable.identDistrib_coord {μ : Measure Ω} {X : ℕ → Ω → α
   have hcomp := hblock.comp (measurable_pi_apply (0 : Fin 1))
   convert hcomp using 1 <;> funext ω <;> simp [Function.comp]
 
-/-- **Integrability of an observable is a coordinate-free property.** For a contractable process,
-integrability of `f ∘ X i` for one coordinate `i` gives it for every coordinate `j`. -/
+/-- *Integrability of an observable is a coordinate-free property.* For a contractable process,
+integrability of {lean}`f ∘ X i` for one coordinate {lean}`i` gives it for every coordinate
+{lean}`j`. -/
 theorem Contractable.integrable_comp {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
     [BorelSpace E] {μ : Measure Ω} {X : ℕ → Ω → α} (hX : Contractable μ X)
     (hX_ae : ∀ n, AEMeasurable (X n) μ) {f : α → E} (hf : Measurable f) {i : ℕ}
@@ -101,8 +116,10 @@ theorem Contractable.integrable_comp {E : Type*} [MeasurableSpace E] [NormedAddC
     Integrable (fun ω ↦ f (X j ω)) μ :=
   ((hX.identDistrib_coord (hX_ae i) (hX_ae j)).comp hf).integrable_snd hf_int
 
-/-- **Membership in `L^p` is a coordinate-free property of an observable.** For a contractable
-process, `MemLp (f ∘ X i) p` for one coordinate `i` gives it for every coordinate `j`. -/
+/-- *Membership in $`L^p` is a coordinate-free property of an observable.* For a contractable
+process, {lean}`MemLp (f ∘ X i) p μ` for one coordinate {lean}`i` gives it for every coordinate
+{lean}`j`.
+-/
 theorem Contractable.memLp_comp {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E]
     [BorelSpace E] {μ : Measure Ω} {X : ℕ → Ω → α} (hX : Contractable μ X)
     (hX_ae : ∀ n, AEMeasurable (X n) μ) {f : α → E} (hf : Measurable f) {p : ℝ≥0∞} {i : ℕ}
@@ -110,9 +127,9 @@ theorem Contractable.memLp_comp {E : Type*} [MeasurableSpace E] [NormedAddCommGr
     MemLp (fun ω ↦ f (X j ω)) p μ :=
   ((hX.identDistrib_coord (hX_ae i) (hX_ae j)).comp hf).memLp_snd hf_Lp
 
-/-- **Increasing pairs of a contractable process are identically distributed.** For a
-contractable process `X`, if the four selected coordinates are a.e. measurable and `i < j`,
-`k < l`, then `(X i, X j)` has the same joint law as `(X k, X l)`. -/
+/-- *Increasing pairs of a contractable process are identically distributed.* For a
+contractable process {lean}`X`, if the four selected coordinates are a.e. measurable and $`i < j`,
+$`k < l`, then {lean}`(X i, X j)` has the same joint law as {lean}`(X k, X l)`. -/
 theorem Contractable.identDistrib_pair {μ : Measure Ω} {X : ℕ → Ω → α} (hX : Contractable μ X)
     {i j k l : ℕ} (hi_meas : AEMeasurable (X i) μ) (hj_meas : AEMeasurable (X j) μ)
     (hk_meas : AEMeasurable (X k) μ) (hl_meas : AEMeasurable (X l) μ)
@@ -149,8 +166,8 @@ theorem Contractable.comp {μ : Measure Ω} {X : ℕ → Ω → α} (h : Contrac
     _ = prefixLaw μ (fun n ω ↦ X (φ n) ω) m := by
       simp only [prefixLaw_def]
 
-/-- **An exchangeable sequence has the prefix law along any injective finite selection:**
-`blockLaw μ X k = prefixLaw μ X n` for injective `k : Fin n → ℕ`. -/
+/-- *An exchangeable sequence has the prefix law along any injective finite selection:*
+{lean}`blockLaw μ X k = prefixLaw μ X n` for injective {lean}`k : Fin n → ℕ`. -/
 theorem Exchangeable.blockLaw_eq_prefixLaw_of_injective {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX : Exchangeable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ)
     {n : ℕ} (k : Fin n → ℕ) (hk : Function.Injective k) :
@@ -167,15 +184,15 @@ theorem Exchangeable.blockLaw_eq_prefixLaw_of_injective {μ : Measure Ω} {X : �
       (fun _ _ h ↦ hk (congrArg Fin.val h))
       (fun j : Fin N ↦ hX_meas j.val)
 
-/-- **Every exchangeable sequence with a.e. measurable coordinates is contractable**: along any
-strictly increasing finite selection `k`, `blockLaw μ X k = prefixLaw μ X m`. One direction of the
-de Finetti–Ryll-Nardzewski equivalence. -/
+/-- *Every exchangeable sequence with a.e. measurable coordinates is contractable*: along any
+strictly increasing finite selection {lean}`k`, {lean}`blockLaw μ X k = prefixLaw μ X m`. One
+direction of the de Finetti–Ryll-Nardzewski equivalence. -/
 theorem Exchangeable.contractable {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX : Exchangeable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) : Contractable μ X :=
   fun _ k hk ↦ Exchangeable.blockLaw_eq_prefixLaw_of_injective hX hX_meas k hk.injective
 
-/-- **A contractable process's path law is invariant under strictly monotone time-reindexing:** for
-`StrictMono φ`, the reindexing `x ↦ x ∘ φ` preserves `pathLaw μ X`. -/
+/-- *A contractable process's path law is invariant under strictly monotone time-reindexing:* for
+{lean}`StrictMono φ`, the reindexing $`x \mapsto x \circ \varphi` preserves {lean}`pathLaw μ X`. -/
 theorem Contractable.measurePreserving_reindex {μ : Measure Ω} {X : ℕ → Ω → α} [IsFiniteMeasure μ]
     (hX : Contractable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) {φ : ℕ → ℕ} (hφ : StrictMono φ) :
     MeasurePreserving (fun x : ℕ → α ↦ fun k ↦ x (φ k)) (pathLaw μ X) (pathLaw μ X) := by
@@ -190,7 +207,7 @@ theorem Contractable.measurePreserving_reindex {μ : Measure Ω} {X : ℕ → Ω
   exact hX n (fun i : Fin n ↦ φ i.val) (hφ.comp Fin.val_strictMono)
 
 /-- A process whose path law is invariant under every strictly increasing time-reindexing
-`ℕ → ℕ` is contractable. No finiteness of the base measure is needed. -/
+$`\mathbb{N} \to \mathbb{N}` is contractable. No finiteness of the base measure is needed. -/
 theorem contractable_of_forall_map_reindex_pathLaw {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX_meas : ∀ i, AEMeasurable (X i) μ)
     (hX : ∀ φ : ℕ → ℕ, StrictMono φ →
@@ -207,7 +224,8 @@ theorem contractable_of_forall_map_reindex_pathLaw {μ : Measure Ω} {X : ℕ �
   exact h
 
 /-- Contractability is equivalent to invariance of the path law under every strictly increasing
-time-reindexing `ℕ → ℕ`. This is the path-law form of spreadability/contractability. -/
+time-reindexing $`\mathbb{N} \to \mathbb{N}`. This is the path-law form of
+spreadability/contractability. -/
 theorem contractable_iff_forall_map_reindex_pathLaw {μ : Measure Ω} {X : ℕ → Ω → α}
     [IsFiniteMeasure μ] (hX_meas : ∀ i, AEMeasurable (X i) μ) :
     Contractable μ X ↔
@@ -217,7 +235,7 @@ theorem contractable_iff_forall_map_reindex_pathLaw {μ : Measure Ω} {X : ℕ �
     contractable_of_forall_map_reindex_pathLaw hX_meas⟩
 
 /-- Contractability is equivalent to preservation of the path law by every strictly increasing
-time-reindexing `ℕ → ℕ`. -/
+time-reindexing $`\mathbb{N} \to \mathbb{N}`. -/
 theorem contractable_iff_forall_measurePreserving_reindex {μ : Measure Ω} {X : ℕ → Ω → α}
     [IsFiniteMeasure μ] (hX_meas : ∀ i, AEMeasurable (X i) μ) :
     Contractable μ X ↔
@@ -230,8 +248,8 @@ theorem contractable_iff_forall_measurePreserving_reindex {μ : Measure Ω} {X :
   · intro hX φ hφ
     exact (hX φ hφ).map_eq
 
-/-- **A strictly monotone reindexing leaves the path law alone.** Reading a contractable process
-along `φ` gives the same path law as reading it along the identity. -/
+/-- *A strictly monotone reindexing leaves the path law alone.* Reading a contractable process
+along {lean}`φ` gives the same path law as reading it along the identity. -/
 theorem Contractable.map_reindex_pathLaw_eq {μ : Measure Ω} {X : ℕ → Ω → α} [IsFiniteMeasure μ]
     (hX : Contractable μ X) (hX_ae : ∀ i, AEMeasurable (X i) μ) {φ : ℕ → ℕ} (hφ : StrictMono φ) :
     μ.map (fun ω (i : ℕ) ↦ X (φ i) ω) = pathLaw μ X := by
@@ -240,17 +258,18 @@ theorem Contractable.map_reindex_pathLaw_eq {μ : Measure Ω} {X : ℕ → Ω �
         (map_reindex_pathLaw μ hX_ae φ).symm
     _ = pathLaw μ X := (hX.measurePreserving_reindex hX_ae hφ).map_eq
 
-/-- **A contractable process has a shift-invariant path law:** `shift` preserves `pathLaw μ X`. -/
+/-- *A contractable process has a shift-invariant path law:* {name}`shift` preserves
+{lean}`pathLaw μ X`. -/
 theorem Contractable.measurePreserving_shift {μ : Measure Ω} {X : ℕ → Ω → α} [IsFiniteMeasure μ]
     (hX : Contractable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) :
     MeasurePreserving (shift α) (pathLaw μ X) (pathLaw μ X) :=
   Contractable.measurePreserving_reindex hX hX_meas (φ := fun k ↦ k + 1)
     (fun _ _ h ↦ Nat.add_lt_add_right h 1)
 
-/-- **A head below the tail start joins the tail exactly as the path law does.** For a contractable
-process and a strictly increasing tail selection `g`, the joint law of `X h` with the tail
-`(X (g 0), X (g 1), …)`, for any head index `h` below `g 0`, is the path law pushed through the
-head/tail split `f ↦ (f 0, fun n ↦ f (n + 1))`. -/
+/-- *A head below the tail start joins the tail exactly as the path law does.* For a contractable
+process and a strictly increasing tail selection {lean}`g`, the joint law of {lean}`X h` with the
+tail $`(X (g 0), X (g 1), \ldots)`, for any head index {lean}`h` below {lean}`g 0`, is the path law
+pushed through the head/tail split {lean}`fun f : ℕ → α ↦ (f 0, fun n ↦ f (n + 1))`. -/
 private theorem map_prod_tail_eq_pathLaw_map {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α}
     (hX : Contractable μ X) (hX_ae : ∀ n, AEMeasurable (X n) μ) {g : ℕ → ℕ} (hg : StrictMono g)
     {h : ℕ} (hh : h < g 0) :
@@ -279,12 +298,12 @@ private theorem map_prod_tail_eq_pathLaw_map {μ : Measure Ω} [IsFiniteMeasure 
   rw [hfun, ← AEMeasurable.map_map_of_aemeasurable hheadTail_meas.aemeasurable hpath_ae,
     hreindex φ hφmono]
 
-/-- **Pair-law equality from contractability.** For a contractable process, a strictly increasing
-tail selection `g`, and two head indices `j, k` below the tail start `g 0`, the joint law of the
-head coordinate `X j` with the tail `(X (g 0), X (g 1), …)` equals the joint law of `X k` with
-the **same** tail:
-```
-μ.map (fun ω ↦ (X j ω, fun n ↦ X (g n) ω)) = μ.map (fun ω ↦ (X k ω, fun n ↦ X (g n) ω)).
+/-- *Pair-law equality from contractability.* For a contractable process, a strictly increasing tail
+selection {lean}`g`, and two head indices $`j, k` below the tail start {lean}`g 0`, the joint law of
+the head coordinate {lean}`X j` with the tail $`(X (g 0), X (g 1), \ldots)` equals the joint law of
+{lean}`X k` with the *same* tail:
+```leanTerm
+μ.map (fun ω ↦ (X j ω, fun n ↦ X (g n) ω)) = μ.map (fun ω ↦ (X k ω, fun n ↦ X (g n) ω))
 ```
 -/
 theorem Contractable.pairLaw_eq {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α}

@@ -11,65 +11,75 @@ import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.Complex.UpperHalfPlane.IterateContraction
 import TauCeti.Basic.Complex.OfRealSub
 import TauCeti.MeasureTheory.Integral.OneAddOfRealMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Silverstein's equation
 
-Let `ν` be a finite measure on `ℝ`, `y ≥ 0` and `z` in the upper half-plane. *Silverstein's
-equation* asks for `m` in the upper half-plane with
+Let $`\nu` be a finite measure on $`\mathbb{R}`, $`y \ge 0` and $`z` in the upper half-plane.
+*Silverstein's equation* asks for $`m` in the upper half-plane with
 
-`z = -m⁻¹ + y ∫ t / (1 + t m) dν(t)`.
+$`z = -m^{-1} + y \int \frac{t}{1 + t m} \, d\nu(t)`.
 
-When `ν` is the limiting spectral law of population covariance matrices `T_p` and `p / n → y`,
-the companion transform `-(1 - y) / z + y m(z)` of the limiting spectral law of
-`T_p^{1/2} X Xᴴ T_p^{1/2} / n` solves it (Bai 1999, (3.9)). This file proves that the solution is
-unique and, when `ν` has a finite second moment, that it exists and is the limit of the fixed-point
-iteration `m ↦ -(z - y ∫ t / (1 + t m) dν)⁻¹` from any point of the upper half-plane. For `ν = δ₁`
-the equation is the companion quadratic equation of the Marchenko–Pastur law, and its unique
-solution is `TauCeti.Probability.marchenkoPasturCompanion`.
+When $`\nu` is the limiting spectral law of population covariance matrices $`T_p` and
+$`p / n \to y`, the companion transform $`-(1 - y) / z + y \, m(z)` of the limiting spectral law of
+$`T_p^{1/2} X X^{\mathsf{H}} T_p^{1/2} / n` solves it (Bai 1999, (3.9)). This file proves that the
+solution is unique and, when $`\nu` has a finite second moment, that it exists and is the limit of
+the fixed-point iteration $`m \mapsto -\left(z - y \int \frac{t}{1 + t m} \, d\nu\right)^{-1}` from
+any point of the upper half-plane. For $`\nu = \delta_1` the equation is the companion quadratic
+equation of the Marchenko–Pastur law, and its unique solution is
+{name}`TauCeti.Probability.marchenkoPasturCompanion`.
 
-Write `f(t) = t / (1 + t m)`. Taking imaginary parts gives
-`Im z = Im m (|m|⁻² - y ∫ |f|² dν)`, so `y |m|² ∫ |f|² dν < 1` at every solution when
-`Im z > 0`. For such `z`, two solutions `m₁ ≠ m₂` would satisfy `1 = y m₁ m₂ ∫ f₁ f₂ dν`. By the
+Write $`f(t) = t / (1 + t m)`. Taking imaginary parts gives
+$`\operatorname{Im} z = \operatorname{Im} m \left(|m|^{-2} - y \int |f|^2 \, d\nu\right)`, so
+$`y |m|^2 \int |f|^2 \, d\nu < 1` at every solution when $`\operatorname{Im} z > 0`. For such $`z`,
+two solutions $`m_1 \ne m_2` would satisfy $`1 = y m_1 m_2 \int f_1 f_2 \, d\nu`. By the
 Cauchy–Schwarz inequality the right side has modulus at most
-`(y |m₁|² ∫ |f₁|² dν)^(1/2) (y |m₂|² ∫ |f₂|² dν)^(1/2) < 1`. The kernel estimates behind these
-steps are in `TauCeti.MeasureTheory.Integral.OneAddOfRealMul`.
+$`\left(y |m_1|^2 \int |f_1|^2 \, d\nu\right)^{1/2} \left(y |m_2|^2 \int |f_2|^2 \, d\nu\right)^{1/2} < 1`.
+The kernel estimates behind these steps are in
+{module}`TauCeti.MeasureTheory.Integral.OneAddOfRealMul`.
 
-For existence, let `Φ(m) = -(z - y ∫ f dν)⁻¹`. Then `Im Φ(m) = |Φ(m)|² (Im z + y Im m ∫ |f|² dν)`,
-so `Φ` maps the upper half-plane into the region `Im z |m|² ≤ Im m`. The same Cauchy–Schwarz
-argument gives `|Φ m₁ - Φ m₂|² / (Im Φ m₁ Im Φ m₂) ≤ c² |m₁ - m₂|² / (Im m₁ Im m₂)`. In that
-region the ratio `c = D / (Im z + D)`, with `D = y (Im z)⁻¹ ∫ t² dν`, is uniform. So the iterates
-converge (`Complex.exists_tendsto_iterate_of_sq_norm_sub_mul_im_le`), and their limit is a fixed
-point.
+For existence, let $`\Phi(m) = -\left(z - y \int f \, d\nu\right)^{-1}`. Then
+$`\operatorname{Im} \Phi(m) = |\Phi(m)|^2 \left(\operatorname{Im} z + y \operatorname{Im} m \int |f|^2 \, d\nu\right)`,
+so $`\Phi` maps the upper half-plane into the region
+$`\operatorname{Im} z \, |m|^2 \le \operatorname{Im} m`. The same Cauchy–Schwarz argument gives
+$`|\Phi(m_1) - \Phi(m_2)|^2 / (\operatorname{Im} \Phi(m_1) \operatorname{Im} \Phi(m_2)) \le c^2 |m_1 - m_2|^2 / (\operatorname{Im} m_1 \operatorname{Im} m_2)`.
+In that region the ratio $`c = D / (\operatorname{Im} z + D)`, with
+$`D = y (\operatorname{Im} z)^{-1} \int t^2 \, d\nu`, is uniform. So the iterates converge
+({name}`Complex.exists_tendsto_iterate_of_sq_norm_sub_mul_im_le`), and their limit is a fixed point.
 
 ## Main definitions
 
-* `TauCeti.Probability.IsSilversteinSolution ν y z m`: `m` lies in the upper half-plane and
-  solves Silverstein's equation.
-* `TauCeti.Probability.silversteinMap ν y z`: the fixed-point map
-  `m ↦ -(z - y ∫ t / (1 + t m) dν)⁻¹`.
+* {forward_lean}`TauCeti.Probability.IsSilversteinSolution ν y z m`: $`m` lies in the upper
+  half-plane and solves Silverstein's equation.
+* {forward_lean}`TauCeti.Probability.silversteinMap ν y z`: the fixed-point map
+  $`m \mapsto -\left(z - y \int \frac{t}{1 + t m} \, d\nu\right)^{-1}`.
 
 ## Main results
 
-* `TauCeti.Probability.IsSilversteinSolution.im_eq`: the imaginary part of the equation.
-* `TauCeti.Probability.IsSilversteinSolution.mul_sq_norm_mul_integral_lt_one`: the strict
-  bound `y |m|² ∫ |f|² dν < 1`.
-* `TauCeti.Probability.IsSilversteinSolution.norm_le_inv_im`: for `Im z > 0`, every solution has
-  `|m| ≤ (Im z)⁻¹`.
-* `TauCeti.Probability.IsSilversteinSolution.unique`: there is at most one solution.
-* `TauCeti.Probability.existsUnique_isSilversteinSolution`: if `∫ t² dν < ∞`, there is exactly
-  one solution.
-* `TauCeti.Probability.IsSilversteinSolution.tendsto_iterate_silversteinMap`: if
-  `∫ t² dν < ∞`, the iterates of `silversteinMap` converge to the solution from any starting
-  point of the upper half-plane.
-* `TauCeti.Probability.isSilversteinSolution_dirac_one_iff`: for `ν = δ₁` the equation is
-  `z m² + (z + 1 - y) m + 1 = 0`.
-* `TauCeti.Probability.isSilversteinSolution_dirac_one_iff_eq_marchenkoPasturCompanion`: for
-  `ν = δ₁` the unique solution is the companion transform of the Marchenko–Pastur law `MP_y`.
+* {forward}`TauCeti.Probability.IsSilversteinSolution.im_eq`: the imaginary part of the equation.
+* {forward}`TauCeti.Probability.IsSilversteinSolution.mul_sq_norm_mul_integral_lt_one`: the strict
+  bound $`y |m|^2 \int |f|^2 \, d\nu < 1`.
+* {forward}`TauCeti.Probability.IsSilversteinSolution.norm_le_inv_im`: for
+  $`\operatorname{Im} z > 0`, every solution has $`|m| \le (\operatorname{Im} z)^{-1}`.
+* {forward}`TauCeti.Probability.IsSilversteinSolution.unique`: there is at most one solution.
+* {forward}`TauCeti.Probability.existsUnique_isSilversteinSolution`: if
+  $`\int t^2 \, d\nu < \infty`, there is exactly one solution.
+* {forward}`TauCeti.Probability.IsSilversteinSolution.tendsto_iterate_silversteinMap`: if
+  $`\int t^2 \, d\nu < \infty`, the iterates of
+  {forward (full := TauCeti.Probability.silversteinMap)}`silversteinMap` converge to the solution
+  from any starting point of the upper half-plane.
+* {forward}`TauCeti.Probability.isSilversteinSolution_dirac_one_iff`: for $`\nu = \delta_1` the
+  equation is $`z m^2 + (z + 1 - y) m + 1 = 0`.
+* {forward}`TauCeti.Probability.isSilversteinSolution_dirac_one_iff_eq_marchenkoPasturCompanion`:
+  for $`\nu = \delta_1` the unique solution is the companion transform of the Marchenko–Pastur law
+  $`\operatorname{MP}_y`.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), §3.1.3, (3.9).
 * J. W. Silverstein, Z. D. Bai, *On the empirical distribution of eigenvalues of a class of large
   dimensional random matrices*, J. Multivariate Anal. 54 (1995), 175–192, §5.
@@ -86,16 +96,18 @@ namespace TauCeti.Probability
 
 variable {ν : Measure ℝ} {y : ℝ≥0} {z m m₁ m₂ : ℂ}
 
-/-- For `Im m ≥ 0`, `y Im m ∫ |t / (1 + t m)|² dν ≥ 0`. -/
+/-- For $`\operatorname{Im} m \ge 0`,
+$`y \operatorname{Im} m \int \left|\frac{t}{1 + t m}\right|^2 \, d\nu \ge 0`. -/
 private lemma mul_im_mul_integral_nonneg (hm : 0 ≤ m.im) :
     0 ≤ (y : ℝ) * (m.im * ∫ t, ‖(t : ℂ) / (1 + t * m)‖ ^ 2 ∂ν) :=
   mul_nonneg y.coe_nonneg (im_mul_integral_sq_norm_ofReal_div_one_add_ofReal_mul_nonneg hm)
 
-/-- `m` solves *Silverstein's equation* for the measure `ν`, the ratio `y` and the spectral
-parameter `z`: it lies in the upper half-plane and `z = -m⁻¹ + y ∫ t / (1 + t m) dν(t)`.
-For population covariance matrices `T_p` with limiting spectral law `ν` and `p / n → y`, the
-companion transform `-(1 - y) / z + y m(z)` of the limiting spectral law of
-`T_p^{1/2} X Xᴴ T_p^{1/2} / n` solves it (Bai 1999, (3.9)). -/
+/-- {lean}`m` solves _Silverstein's equation_ for the measure {lean}`ν`, the ratio {lean}`y` and the
+spectral parameter {lean}`z`: it lies in the upper half-plane and
+$`z = -m^{-1} + y \int \frac{t}{1 + t m} \, d\nu(t)`. For population covariance matrices $`T_p` with
+limiting spectral law {lean}`ν` and $`p / n \to y`, the companion transform
+$`-(1 - y) / z + y \, m(z)` of the limiting spectral law of
+$`T_p^{1/2} X X^{\mathsf{H}} T_p^{1/2} / n` solves it (Bai 1999, (3.9)). -/
 @[mk_iff]
 structure IsSilversteinSolution (ν : Measure ℝ) (y : ℝ≥0) (z m : ℂ) : Prop where
   /-- The solution lies in the upper half-plane. -/
@@ -109,7 +121,8 @@ namespace IsSilversteinSolution
 theorem ne_zero (h : IsSilversteinSolution ν y z m) : m ≠ 0 :=
   fun h' ↦ by simpa [h'] using h.im_pos
 
-/-- For `Im z > 0`, every solution of Silverstein's equation satisfies `|m| ≤ (Im z)⁻¹`. -/
+/-- For $`\operatorname{Im} z > 0`, every solution of Silverstein's equation satisfies
+$`|m| \le (\operatorname{Im} z)^{-1}`. -/
 theorem norm_le_inv_im (h : IsSilversteinSolution ν y z m) (hz : 0 < z.im) : ‖m‖ ≤ z.im⁻¹ := by
   -- By the equation, `-m⁻¹ = z - y ∫ t / (1 + t m) dν` has imaginary part at least `Im z`.
   have hw : z - y * ∫ t, (t : ℂ) / (1 + t * m) ∂ν = -m⁻¹ := by
@@ -124,7 +137,8 @@ theorem norm_le_inv_im (h : IsSilversteinSolution ν y z m) (hz : 0 < z.im) : �
 
 variable [IsFiniteMeasure ν]
 
-/-- The imaginary part of Silverstein's equation: `Im z = Im m (|m|⁻² - y ∫ |t / (1 + t m)|² dν)`.
+/-- The imaginary part of Silverstein's equation:
+$`\operatorname{Im} z = \operatorname{Im} m \left(|m|^{-2} - y \int \left|\frac{t}{1 + t m}\right|^2 \, d\nu\right)`.
 -/
 theorem im_eq (h : IsSilversteinSolution ν y z m) :
     z.im = m.im * ((‖m‖ ^ 2)⁻¹ - y * ∫ t, ‖(t : ℂ) / (1 + t * m)‖ ^ 2 ∂ν) := by
@@ -134,7 +148,8 @@ theorem im_eq (h : IsSilversteinSolution ν y z m) :
   rw [hw, neg_im, inv_im, ← Complex.sq_norm] at him
   linear_combination -him
 
-/-- At a solution with `Im z > 0`, `y |m|² ∫ |t / (1 + t m)|² dν < 1`. -/
+/-- At a solution with $`\operatorname{Im} z > 0`,
+$`y |m|^2 \int \left|\frac{t}{1 + t m}\right|^2 \, d\nu < 1`. -/
 theorem mul_sq_norm_mul_integral_lt_one (h : IsSilversteinSolution ν y z m) (hz : 0 < z.im) :
     y * ‖m‖ ^ 2 * ∫ t, ‖(t : ℂ) / (1 + t * m)‖ ^ 2 ∂ν < 1 := by
   have hm : 0 < ‖m‖ ^ 2 := pow_pos (norm_pos_iff.2 h.ne_zero) 2
@@ -145,9 +160,10 @@ theorem mul_sq_norm_mul_integral_lt_one (h : IsSilversteinSolution ν y z m) (hz
     _ < ‖m‖ ^ 2 * (‖m‖ ^ 2)⁻¹ := by gcongr
     _ = 1 := mul_inv_cancel₀ hm.ne'
 
-/-- *Uniqueness of the solution of Silverstein's equation*: for a finite measure `ν`, `y ≥ 0` and
-`z` in the upper half-plane, the equation `z = -m⁻¹ + y ∫ t / (1 + t m) dν(t)` has at most one
-solution `m` in the upper half-plane (Silverstein–Bai 1995, §5). -/
+/-- _Uniqueness of the solution of Silverstein's equation_: for a finite measure {lean}`ν`,
+$`y \ge 0` and {lean}`z` in the upper half-plane, the equation
+$`z = -m^{-1} + y \int \frac{t}{1 + t m} \, d\nu(t)` has at most one solution $`m` in the upper
+half-plane (Silverstein–Bai 1995, §5). -/
 theorem unique (h₁ : IsSilversteinSolution ν y z m₁) (h₂ : IsSilversteinSolution ν y z m₂)
     (hz : 0 < z.im) : m₁ = m₂ := by
   by_contra hne
@@ -186,19 +202,20 @@ end IsSilversteinSolution
 
 /-! ### Existence by iteration -/
 
-/-- The map `m ↦ -(z - y ∫ t / (1 + t m) dν)⁻¹`. Its fixed points in the upper half-plane are the
-solutions of Silverstein's equation, and for `Im z > 0` it maps the upper half-plane into itself.
+/-- The map $`m \mapsto -\left(z - y \int \frac{t}{1 + t m} \, d\nu\right)^{-1}`. Its fixed points
+in the upper half-plane are the solutions of Silverstein's equation, and for
+$`\operatorname{Im} z > 0` it maps the upper half-plane into itself.
 -/
 def silversteinMap (ν : Measure ℝ) (y : ℝ≥0) (z m : ℂ) : ℂ :=
   -(z - y * ∫ t, (t : ℂ) / (1 + t * m) ∂ν)⁻¹
 
-/-- The defining formula of `silversteinMap`. -/
+/-- The defining formula of {name}`silversteinMap`. -/
 theorem silversteinMap_def (ν : Measure ℝ) (y : ℝ≥0) (z m : ℂ) :
     silversteinMap ν y z m = -(z - y * ∫ t, (t : ℂ) / (1 + t * m) ∂ν)⁻¹ :=
   (rfl)
 
 /-- A point of the upper half-plane solves Silverstein's equation iff it is a fixed point of
-`silversteinMap`. -/
+{name}`silversteinMap`. -/
 theorem isSilversteinSolution_iff_silversteinMap_eq (hm : 0 < m.im) :
     IsSilversteinSolution ν y z m ↔ silversteinMap ν y z m = m := by
   refine ⟨fun h ↦ ?_, fun h ↦ ⟨hm, ?_⟩⟩
@@ -210,8 +227,8 @@ theorem isSilversteinSolution_iff_silversteinMap_eq (hm : 0 < m.im) :
     rw [inv_neg] at hw
     linear_combination hw
 
-/-- For `Im z > 0`, `silversteinMap` sends the closed upper half-plane into the region
-`Im z |m|² ≤ Im m` of the upper half-plane. -/
+/-- For $`\operatorname{Im} z > 0`, {name}`silversteinMap` sends the closed upper half-plane into
+the region $`\operatorname{Im} z \, |m|^2 \le \operatorname{Im} m` of the upper half-plane. -/
 theorem im_pos_and_im_mul_sq_norm_le_im_silversteinMap (hz : 0 < z.im) (hm : 0 ≤ m.im) :
     0 < (silversteinMap ν y z m).im ∧
       z.im * ‖silversteinMap ν y z m‖ ^ 2 ≤ (silversteinMap ν y z m).im := by
@@ -231,8 +248,9 @@ section Existence
 
 variable [IsFiniteMeasure ν]
 
-/-- The imaginary part of `silversteinMap ν y z m` is
-`|silversteinMap ν y z m|² (Im z + y Im m ∫ |t / (1 + t m)|² dν)`. -/
+/-- The imaginary part of {lean}`silversteinMap ν y z m` is
+$`|\operatorname{silversteinMap}(\nu, y, z, m)|^2 \left(\operatorname{Im} z + y \operatorname{Im} m \int \left|\frac{t}{1 + t m}\right|^2 \, d\nu\right)`.
+-/
 theorem im_silversteinMap :
     (silversteinMap ν y z m).im = ‖silversteinMap ν y z m‖ ^ 2 *
       (z.im + y * (m.im * ∫ t, ‖(t : ℂ) / (1 + t * m)‖ ^ 2 ∂ν)) := by
@@ -240,9 +258,11 @@ theorem im_silversteinMap :
   simp [inv_im, Complex.sq_norm]
   ring
 
-/-- The contraction estimate for `silversteinMap`: writing `Φ = silversteinMap ν y z` and
-`Jᵢ = ∫ |t / (1 + t mᵢ)|² dν`,
-`|Φ m₁ - Φ m₂|² Im m₁ Im m₂ ≤ |m₁ - m₂|² (y Im m₁ J₁ |Φ m₁|²) (y Im m₂ J₂ |Φ m₂|²)`. -/
+/-- The contraction estimate for {name}`silversteinMap`: writing
+{forward_lean}`Φ = silversteinMap ν y z` and
+$`J_i = \int \left|\frac{t}{1 + t m_i}\right|^2 \, d\nu`,
+$`|\Phi(m_1) - \Phi(m_2)|^2 \operatorname{Im} m_1 \operatorname{Im} m_2 \le |m_1 - m_2|^2 \left(y \operatorname{Im} m_1 J_1 |\Phi(m_1)|^2\right) \left(y \operatorname{Im} m_2 J_2 |\Phi(m_2)|^2\right)`.
+-/
 private lemma sq_norm_silversteinMap_sub_mul_le (hz : 0 < z.im) (hm₁ : 0 < m₁.im)
     (hm₂ : 0 < m₂.im) :
     ‖silversteinMap ν y z m₁ - silversteinMap ν y z m₂‖ ^ 2 * (m₁.im * m₂.im) ≤
@@ -273,8 +293,10 @@ private lemma sq_norm_silversteinMap_sub_mul_le (hz : 0 < z.im) (hm₁ : 0 < m�
   rw [hn]
   linarith [mul_le_mul_of_nonneg_left hCS h0]
 
-/-- In the region `Im z |m|² ≤ Im m`, the factor of `|Φ m|²` in the contraction estimate is at
-most `c Im Φ(m)`, where `c = D / (Im z + D) < 1` and `D = y (Im z)⁻¹ ∫ t² dν`. -/
+/-- In the region $`\operatorname{Im} z \, |m|^2 \le \operatorname{Im} m`, the factor of
+$`|\Phi(m)|^2` in the contraction estimate is at most $`c \operatorname{Im} \Phi(m)`, where
+$`c = D / (\operatorname{Im} z + D) < 1` and $`D = y (\operatorname{Im} z)^{-1} \int t^2 \, d\nu`.
+-/
 private lemma mul_sq_norm_silversteinMap_le (hν : Integrable (fun t : ℝ ↦ t ^ 2) ν)
     (hz : 0 < z.im) (hm : 0 < m.im) (hP : z.im * ‖m‖ ^ 2 ≤ m.im) :
     y * (m.im * ∫ t, ‖(t : ℂ) / (1 + t * m)‖ ^ 2 ∂ν) * ‖silversteinMap ν y z m‖ ^ 2 ≤
@@ -294,10 +316,11 @@ private lemma mul_sq_norm_silversteinMap_le (hν : Integrable (fun t : ℝ ↦ t
   have := mul_le_mul_of_nonneg_left hca (sq_nonneg ‖silversteinMap ν y z m‖)
   nlinarith
 
-/-- The contraction estimate on the region `Im z |m|² ≤ Im m`: by
-`sq_norm_silversteinMap_sub_mul_le` and `mul_sq_norm_silversteinMap_le`,
-`|Φ m₁ - Φ m₂|² Im m₁ Im m₂ ≤ c² |m₁ - m₂|² Im Φ(m₁) Im Φ(m₂)`, where `c = D / (Im z + D) < 1`
-and `D = y (Im z)⁻¹ ∫ t² dν`. -/
+/-- The contraction estimate on the region $`\operatorname{Im} z \, |m|^2 \le \operatorname{Im} m`:
+by {name}`sq_norm_silversteinMap_sub_mul_le` and {name}`mul_sq_norm_silversteinMap_le`,
+$`|\Phi(m_1) - \Phi(m_2)|^2 \operatorname{Im} m_1 \operatorname{Im} m_2 \le c^2 |m_1 - m_2|^2 \operatorname{Im} \Phi(m_1) \operatorname{Im} \Phi(m_2)`,
+where $`c = D / (\operatorname{Im} z + D) < 1` and
+$`D = y (\operatorname{Im} z)^{-1} \int t^2 \, d\nu`. -/
 private lemma sq_norm_silversteinMap_sub_mul_le_sq_mul (hν : Integrable (fun t : ℝ ↦ t ^ 2) ν)
     (hz : 0 < z.im) (hm₁ : 0 < m₁.im) (hP₁ : z.im * ‖m₁‖ ^ 2 ≤ m₁.im) (hm₂ : 0 < m₂.im)
     (hP₂ : z.im * ‖m₂‖ ^ 2 ≤ m₂.im) :
@@ -318,9 +341,12 @@ private lemma sq_norm_silversteinMap_sub_mul_le_sq_mul (hν : Integrable (fun t 
         mul_le_mul_of_nonneg_left (mul_le_mul hf₁ hf₂ h₀ hc₁) (sq_nonneg _)
     _ = _ := by ring
 
-/-- A lower bound for the imaginary part of `silversteinMap` on the region `Im z |m|² ≤ Im m`:
-there `|z - y ∫ t / (1 + t m) dν| ≤ A := |z| + y ∫ (|t| + t² / Im z) dν`, so
-`Im Φ(m) ≥ Im z |Φ(m)|² ≥ Im z / A²`. -/
+/-- A lower bound for the imaginary part of {name}`silversteinMap` on the region
+$`\operatorname{Im} z \, |m|^2 \le \operatorname{Im} m`: there
+$`\left|z - y \int \frac{t}{1 + t m} \, d\nu\right| \le A := |z| + y \int \left(|t| + \frac{t^2}{\operatorname{Im} z}\right) d\nu`,
+so
+$`\operatorname{Im} \Phi(m) \ge \operatorname{Im} z \, |\Phi(m)|^2 \ge \operatorname{Im} z / A^2`.
+-/
 private lemma div_sq_le_im_silversteinMap (hν : Integrable (fun t : ℝ ↦ t ^ 2) ν)
     (hz : 0 < z.im) (hm : 0 < m.im) (hP : z.im * ‖m‖ ^ 2 ≤ m.im) :
     z.im / (‖z‖ + y * ∫ t, (|t| + t ^ 2 / z.im) ∂ν) ^ 2 ≤ (silversteinMap ν y z m).im := by
@@ -343,11 +369,13 @@ private lemma div_sq_le_im_silversteinMap (hν : Integrable (fun t : ℝ ↦ t ^
     _ ≤ z.im * ‖silversteinMap ν y z m‖ ^ 2 := by gcongr
     _ ≤ _ := (im_pos_and_im_mul_sq_norm_le_im_silversteinMap hz hm.le).2
 
-/-- The iterates of `silversteinMap` from a point of the region `Im z |m|² ≤ Im m` of the upper
-half-plane converge to a solution of Silverstein's equation: they converge by
-`Complex.exists_tendsto_iterate_of_sq_norm_sub_mul_im_le` and
-`sq_norm_silversteinMap_sub_mul_le_sq_mul`, their imaginary parts stay above a positive constant
-by `div_sq_le_im_silversteinMap`, and dominated convergence passes the iteration to the limit. -/
+/-- The iterates of {name}`silversteinMap` from a point of the region
+$`\operatorname{Im} z \, |m|^2 \le \operatorname{Im} m` of the upper half-plane converge to a
+solution of Silverstein's equation: they converge by
+{name}`Complex.exists_tendsto_iterate_of_sq_norm_sub_mul_im_le` and
+{name}`sq_norm_silversteinMap_sub_mul_le_sq_mul`, their imaginary parts stay above a positive
+constant by {name}`div_sq_le_im_silversteinMap`, and dominated convergence passes the iteration to
+the limit. -/
 private lemma exists_tendsto_iterate_silversteinMap (hν : Integrable (fun t : ℝ ↦ t ^ 2) ν)
     (hz : 0 < z.im) {m₀ : ℂ} (hm₀ : 0 < m₀.im) (hP₀ : z.im * ‖m₀‖ ^ 2 ≤ m₀.im) :
     ∃ m, IsSilversteinSolution ν y z m ∧
@@ -394,9 +422,9 @@ private lemma exists_tendsto_iterate_silversteinMap (hν : Integrable (fun t : �
       (sub_mul_integral_ofReal_div_one_add_ofReal_mul_ne_zero y.coe_nonneg hz hmim.le)).neg
   exact tendsto_nhds_unique hΦ ((tendsto_add_atTop_iff_nat 1).2 hm)
 
-/-- *Existence of the solution of Silverstein's equation*: for a finite measure `ν` with finite
-second moment, `y ≥ 0` and `z` in the upper half-plane, the equation
-`z = -m⁻¹ + y ∫ t / (1 + t m) dν(t)` has a solution `m` in the upper half-plane. -/
+/-- _Existence of the solution of Silverstein's equation_: for a finite measure {lean}`ν` with
+finite second moment, $`y \ge 0` and {lean}`z` in the upper half-plane, the equation
+$`z = -m^{-1} + y \int \frac{t}{1 + t m} \, d\nu(t)` has a solution $`m` in the upper half-plane. -/
 theorem exists_isSilversteinSolution (hν : Integrable (fun t : ℝ ↦ t ^ 2) ν) (hz : 0 < z.im) :
     ∃ m, IsSilversteinSolution ν y z m := by
   have hi : (I * (z.im⁻¹ : ℝ)).im = z.im⁻¹ := by simp
@@ -405,16 +433,17 @@ theorem exists_isSilversteinSolution (hν : Integrable (fun t : ℝ ↦ t ^ 2) �
     (hi ▸ inv_pos.2 hz) (by rw [hi, hn, sq, ← mul_assoc, mul_inv_cancel₀ hz.ne', one_mul])
   exact ⟨m, hm⟩
 
-/-- *Existence and uniqueness for Silverstein's equation*: for a finite measure `ν` with finite
-second moment, `y ≥ 0` and `z` in the upper half-plane, the equation
-`z = -m⁻¹ + y ∫ t / (1 + t m) dν(t)` has exactly one solution in the upper half-plane. -/
+/-- _Existence and uniqueness for Silverstein's equation_: for a finite measure {lean}`ν` with
+finite second moment, $`y \ge 0` and {lean}`z` in the upper half-plane, the equation
+$`z = -m^{-1} + y \int \frac{t}{1 + t m} \, d\nu(t)` has exactly one solution in the upper
+half-plane. -/
 theorem existsUnique_isSilversteinSolution (hν : Integrable (fun t : ℝ ↦ t ^ 2) ν)
     (hz : 0 < z.im) : ∃! m, IsSilversteinSolution ν y z m :=
   let ⟨m, hm⟩ := exists_isSilversteinSolution hν hz
   ⟨m, hm, fun _ h ↦ h.unique hm hz⟩
 
-/-- From any point of the upper half-plane, the iterates of `silversteinMap` converge to the
-solution of Silverstein's equation, when `ν` is a finite measure with finite second moment. -/
+/-- From any point of the upper half-plane, the iterates of {name}`silversteinMap` converge to the
+solution of Silverstein's equation, when {lean}`ν` is a finite measure with finite second moment. -/
 theorem IsSilversteinSolution.tendsto_iterate_silversteinMap (h : IsSilversteinSolution ν y z m)
     (hν : Integrable (fun t : ℝ ↦ t ^ 2) ν) (hz : 0 < z.im) {m₀ : ℂ} (hm₀ : 0 < m₀.im) :
     Tendsto (fun n ↦ (silversteinMap ν y z)^[n] m₀) atTop (𝓝 m) := by
@@ -426,8 +455,8 @@ theorem IsSilversteinSolution.tendsto_iterate_silversteinMap (h : IsSilversteinS
 
 end Existence
 
-/-- For `ν = δ₁`, Silverstein's equation is the companion quadratic equation
-`z m² + (z + 1 - y) m + 1 = 0` of the Marchenko–Pastur law `MP_y`. -/
+/-- For $`\nu = \delta_1`, Silverstein's equation is the companion quadratic equation
+$`z m^2 + (z + 1 - y) m + 1 = 0` of the Marchenko–Pastur law $`\operatorname{MP}_y`. -/
 theorem isSilversteinSolution_dirac_one_iff :
     IsSilversteinSolution (Measure.dirac 1) y z m ↔
       0 < m.im ∧ z * (m * m) + (z + 1 - y) * m + 1 = 0 := by
@@ -448,8 +477,8 @@ theorem isSilversteinSolution_dirac_one_iff :
     field_simp
     linear_combination hq
 
-/-- In the upper half-plane, the companion transform of the Marchenko–Pastur law `MP_y` solves
-Silverstein's equation for `ν = δ₁`. -/
+/-- In the upper half-plane, the companion transform of the Marchenko–Pastur law
+$`\operatorname{MP}_y` solves Silverstein's equation for $`\nu = \delta_1`. -/
 theorem isSilversteinSolution_marchenkoPasturCompanion (hz : 0 < z.im) :
     IsSilversteinSolution (Measure.dirac 1) y z (marchenkoPasturCompanion y z) :=
   isSilversteinSolution_dirac_one_iff.2
@@ -457,8 +486,9 @@ theorem isSilversteinSolution_marchenkoPasturCompanion (hz : 0 < z.im) :
       marchenkoPasturCompanion_quadratic_eq_zero_of_notMem_image_support
         (Complex.notMem_image_ofReal_of_im_ne_zero hz.ne') fun h ↦ by simp [h] at hz⟩
 
-/-- For `ν = δ₁` and `z` in the upper half-plane, the unique solution of Silverstein's equation is
-the companion transform `y m_{MP_y}(z) - (1 - y) z⁻¹` of the Marchenko–Pastur law. -/
+/-- For $`\nu = \delta_1` and {lean}`z` in the upper half-plane, the unique solution of
+Silverstein's equation is the companion transform
+$`y \, m_{\operatorname{MP}_y}(z) - (1 - y) z^{-1}` of the Marchenko–Pastur law. -/
 @[simp]
 theorem isSilversteinSolution_dirac_one_iff_eq_marchenkoPasturCompanion (hz : 0 < z.im) :
     IsSilversteinSolution (Measure.dirac 1) y z m ↔ m = marchenkoPasturCompanion y z :=

@@ -7,51 +7,60 @@ module
 
 public import TauCeti.Probability.Process.BlockAverage.Measure
 public import TauCeti.Probability.Exchangeability.L2.Covariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-window L² bounds for block averages of a contractable sequence
 
 This file continues the L² route to de Finetti's theorem, building two-window L² bounds for block
 averages on top of the uniform covariance structure of a contractable L² sequence
-(`contractable_covariance_structure`).
+({name (full := TauCeti.Probability.contractable_covariance_structure)}`contractable_covariance_structure`).
 
-For a real-valued process `X : ℕ → Ω → ℝ` and a finite selection `k : Fin n → ℕ`, the
-*block average* `blockAverage X k = n⁻¹ • ∑ i, X (k i)` is the empirical mean of the block
-`(X (k i))ᵢ`; it is defined, with its measure-free algebra, in
-`TauCeti.Probability.Process.BlockAverage.Basic`.
-When `X` is contractable with `L²` coordinates, its second-moment structure is
-uniform: all coordinate variances agree and all off-diagonal covariances agree
-(`contractable_covariance_structure`). Writing `v = Var[X 0]` and `c = cov[X 0, X 1]`, this
-uniformity forces the block average to have the explicit variance
+For a real-valued process $`X : \mathbb{N} \to \Omega \to \mathbb{R}` and a finite selection
+$`k : \operatorname{Fin}(n) \to \mathbb{N}`, the _block average_
+$`\operatorname{blockAverage}(X, k) = n^{-1} \cdot \sum_i X(k(i))` is the empirical mean of the
+block $`(X (k i))_i`; it is defined, with its measure-free algebra, in
+{module}`TauCeti.Probability.Process.BlockAverage.Basic`. When $`X` is contractable with $`L^2`
+coordinates, its second-moment structure is uniform: all coordinate variances agree and all
+off-diagonal covariances agree
+({name (full := TauCeti.Probability.contractable_covariance_structure)}`contractable_covariance_structure`).
+Writing $`v = \operatorname{Var}[X(0)]` and $`c = \operatorname{cov}[X(0), X(1)]`, this uniformity
+forces the block average to have the explicit variance
 
-```text
+```
 Var[blockAverage X k] = (v - c) / n + c,
 ```
 
-and any two blocks over *disjoint* index sets to have covariance exactly `c`. Consequently two
-disjoint block averages of lengths `n` and `m` satisfy
+and any two blocks over _disjoint_ index sets to have covariance exactly $`c`. Consequently two
+disjoint block averages of lengths $`n` and $`m` satisfy
 
-```text
+```
 Var[blockAverage X k - blockAverage X k'] = (v - c) / n + (v - c) / m,
 ```
 
-and, since contractability makes the two averages share the common mean `μ[X 0]`, this is the
-squared `L²` distance `∫ (blockAverage X k - blockAverage X k')² dμ` itself. The squared
-distance vanishes like `1 / n + 1 / m` (equivalently, the `L²` norm like `n^(-1/2)` for equal
-windows), which is the quantitative averaging input the `L²` route runs on: it is what drives the
-convergence of `blockAverage X k` toward the common conditional mean.
+and, since contractability makes the two averages share the common mean $`\mu[X 0]`, this is the
+squared $`L^2` distance
+$`\int (\operatorname{blockAverage}(X, k) - \operatorname{blockAverage}(X, k'))^2 \, d\mu` itself.
+The squared distance vanishes like $`1 / n + 1 / m` (equivalently, the $`L^2` norm like $`n^{-1/2}`
+for equal windows), which is the quantitative averaging input the $`L^2` route runs on: it is what
+drives the convergence of $`\operatorname{blockAverage}(X, k)` toward the common conditional mean.
 
 The elementary L² route to de Finetti's theorem formalised here is the one presented in
-Kallenberg, *Probabilistic Symmetries and Invariance Principles* (Springer, 2005), Chapter 1
+Kallenberg, _Probabilistic Symmetries and Invariance Principles_ (Springer, 2005), Chapter 1
 (around Theorem 1.1); the Lean identities below were derived independently.
 
-The covariance/variance bilinearity (`ProbabilityTheory.covariance_sum_sum`,
-`variance_sum`, `covariance_smul_left`, `variance_const_mul`) and the integral manipulations are
-Mathlib's; the contractability input is the API in
-`TauCeti.Probability.Exchangeability.Contractability` and
-`TauCeti.Probability.Exchangeability.L2.Covariance`.
+The covariance/variance bilinearity ({name}`ProbabilityTheory.covariance_sum_sum`,
+{name (full := ProbabilityTheory.variance_sum)}`variance_sum`,
+{name (full := ProbabilityTheory.covariance_smul_left)}`covariance_smul_left`,
+{name (full := ProbabilityTheory.variance_const_mul)}`variance_const_mul`) and the integral
+manipulations are Mathlib's; the contractability input is the API in
+{module}`TauCeti.Probability.Exchangeability.Contractability` and
+{module}`TauCeti.Probability.Exchangeability.L2.Covariance`.
 
-The main result is `TauCeti.Probability.Contractable.integral_sq_blockAverage_sub_of_disjoint`.
+The main result is
+{forward}`TauCeti.Probability.Contractable.integral_sq_blockAverage_sub_of_disjoint`.
 -/
 
 public section
@@ -68,7 +77,7 @@ namespace Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℕ → Ω → ℝ}
 
 /-- The double sum of block covariances splits along the diagonal into the common variance and
-the common off-diagonal covariance of a contractable `L²` sequence. -/
+the common off-diagonal covariance of a contractable $`L^2` sequence. -/
 private theorem sum_sum_cov_eq (hX : Contractable μ X)
     (hmeas : ∀ m, AEMeasurable (X m) μ) {n : ℕ} {k : Fin n → ℕ} (hk : Function.Injective k) :
     ∑ i, ∑ j, cov[X (k i), X (k j); μ]
@@ -88,10 +97,11 @@ private theorem sum_sum_cov_eq (hX : Contractable μ X)
     ite_true, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   ring
 
-/-- **The variance of a block average of a contractable L² sequence.** For a contractable
-real-valued process with `L²` coordinates and an injective selection `k : Fin n → ℕ` (`0 < n`),
-the block average has the closed-form variance `(v - c) / n + c`, where `v = Var[X 0]` is the
-common coordinate variance and `c = cov[X 0, X 1]` is the common off-diagonal covariance. -/
+/-- *The variance of a block average of a contractable L² sequence.* For a contractable real-valued
+process with $`L^2` coordinates and an injective selection {lean}`k : Fin n → ℕ` ($`0 < n`), the
+block average has the closed-form variance $`(v - c) / n + c`, where $`v = \operatorname{Var}[X(0)]`
+is the common coordinate variance and $`c = \operatorname{cov}[X(0), X(1)]` is the common
+off-diagonal covariance. -/
 theorem Contractable.variance_blockAverage [IsFiniteMeasure μ] (hX : Contractable μ X)
     (hX_L2 : ∀ n, MemLp (X n) 2 μ) {n : ℕ} (hn : 0 < n) {k : Fin n → ℕ}
     (hk : Function.Injective k) :
@@ -103,8 +113,8 @@ theorem Contractable.variance_blockAverage [IsFiniteMeasure μ] (hX : Contractab
   field_simp
   ring
 
-/-- **The mean of a block average of a contractable process.** A block average over any
-selection of length `0 < n` has the common coordinate mean `μ[X 0]`. -/
+/-- *The mean of a block average of a contractable process.* A block average over any
+selection of length $`0 < n` has the common coordinate mean {lean}`μ[X 0]`. -/
 theorem Contractable.integral_blockAverage (hX : Contractable μ X)
     (hint0 : Integrable (X 0) μ) {n : ℕ} (hn : 0 < n) {k : Fin n → ℕ}
     (hint : ∀ i, Integrable (X (k i)) μ) :
@@ -116,10 +126,10 @@ theorem Contractable.integral_blockAverage (hX : Contractable μ X)
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul, ← mul_assoc,
     inv_mul_cancel₀ hne, one_mul]
 
-/-- **The covariance of two disjoint block averages of a contractable L² sequence.** Two block
-averages over selections `k : Fin n → ℕ` and `k' : Fin m → ℕ` with disjoint ranges
-(`0 < n`, `0 < m`) have covariance exactly the common off-diagonal covariance `c = cov[X 0, X 1]`,
-regardless of the two block lengths. -/
+/-- *The covariance of two disjoint block averages of a contractable L² sequence.* Two block
+averages over selections {lean}`k : Fin n → ℕ` and {lean}`k' : Fin m → ℕ` with disjoint ranges
+($`0 < n`, $`0 < m`) have covariance exactly the common off-diagonal covariance
+$`c = \operatorname{cov}[X(0), X(1)]`, regardless of the two block lengths. -/
 theorem Contractable.covariance_blockAverage_of_disjoint [IsFiniteMeasure μ] (hX : Contractable μ X)
     (hX_L2 : ∀ n, MemLp (X n) 2 μ) {n m : ℕ} (hn : 0 < n) (hm : 0 < m) {k : Fin n → ℕ}
     {k' : Fin m → ℕ} (hdisj : ∀ i j, k i ≠ k' j) :
@@ -136,16 +146,16 @@ theorem Contractable.covariance_blockAverage_of_disjoint [IsFiniteMeasure μ] (h
   simp only [Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
   field_simp
 
-/-- **The two-window L² bound for block averages.** For a contractable real-valued process with
-`L²` coordinates, two block averages over injective selections `k : Fin n → ℕ` and
-`k' : Fin m → ℕ` with disjoint ranges (`0 < n`, `0 < m`) satisfy
+/-- *The two-window L² bound for block averages.* For a contractable real-valued process with
+$`L^2` coordinates, two block averages over injective selections {lean}`k : Fin n → ℕ` and
+{lean}`k' : Fin m → ℕ` with disjoint ranges ($`0 < n`, $`0 < m`) satisfy
 
-```text
+```
 Var[blockAverage X k - blockAverage X k'] = (v - c) / n + (v - c) / m,
 ```
 
-where `v = Var[X 0]` and `c = cov[X 0, X 1]`. The bound vanishes as the block lengths grow, which
-is the analytic core of the L² route to de Finetti's theorem. -/
+where $`v = \operatorname{Var}[X(0)]` and $`c = \operatorname{cov}[X(0), X(1)]`. The bound vanishes
+as the block lengths grow, which is the analytic core of the L² route to de Finetti's theorem. -/
 theorem Contractable.variance_blockAverage_sub_of_disjoint [IsFiniteMeasure μ]
     (hX : Contractable μ X) (hX_L2 : ∀ n, MemLp (X n) 2 μ) {n m : ℕ} (hn : 0 < n) (hm : 0 < m)
     {k : Fin n → ℕ} {k' : Fin m → ℕ}
@@ -158,11 +168,11 @@ theorem Contractable.variance_blockAverage_sub_of_disjoint [IsFiniteMeasure μ]
     hX.covariance_blockAverage_of_disjoint hX_L2 hn hm hdisj]
   ring
 
-/-- **The two-window L² distance for block averages.** Since two disjoint block averages of a
-contractable process share the common mean `μ[X 0]`, the two-window variance bound is the
-squared `L²` distance between them:
+/-- *The two-window L² distance for block averages.* Since two disjoint block averages of a
+contractable process share the common mean {lean}`μ[X 0]`, the two-window variance bound is the
+squared $`L^2` distance between them:
 
-```text
+```
 ∫ (blockAverage X k - blockAverage X k')² dμ = (v - c) / n + (v - c) / m.
 ```
 -/

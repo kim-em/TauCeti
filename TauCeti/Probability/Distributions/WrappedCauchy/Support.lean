@@ -10,6 +10,8 @@ public import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.Probability.Distributions.Cauchy.Support
 import TauCeti.MeasureTheory.Measure.Support
 
+set_option doc.verso true
+
 /-!
 # Topological support of wrapped Cauchy laws
 
@@ -17,8 +19,8 @@ A wrapped Cauchy law with positive scale has the whole circle as its topological
 At zero scale its support is the singleton containing its location. These are supports on the
 circle itself, independently of any choice of real angle representatives.
 
-The result follows from `TauCeti.Probability.support_cauchyMeasure` and
-`MeasureTheory.Measure.support_map_eq_closure_range`: the quotient followed by a rotation is
+The result follows from {name}`TauCeti.Probability.support_cauchyMeasure` and
+{name}`MeasureTheory.Measure.support_map_eq_closure_range`: the quotient followed by a rotation is
 a continuous surjection from the real line onto the circle.
 -/
 

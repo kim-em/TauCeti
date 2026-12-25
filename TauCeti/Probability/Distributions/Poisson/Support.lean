@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.Measure.Dirac
 public import TauCeti.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Distributions.Poisson.Basic
 
+set_option doc.verso true
+
 /-!
 # Topological support of the Poisson distribution
 
@@ -26,8 +28,8 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- The support of a Poisson law is the whole of `ℕ` at positive rate and the singleton zero at
-rate zero. -/
+/-- The support of a Poisson law is the whole of $`\mathbb{N}` at positive rate and the singleton
+zero at rate zero. -/
 @[simp]
 theorem support_poissonMeasure (r : ℝ≥0) :
     (poissonMeasure r).support = if r = 0 then {0} else Set.univ := by

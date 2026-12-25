@@ -9,18 +9,21 @@ public import TauCeti.Probability.Distributions.LKJ.Basic
 public import TauCeti.Probability.Distributions.LKJ.Determinant
 import TauCeti.Probability.Distributions.LKJ.PartialCorrelation
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant moments of the LKJ law
 
-For an LKJ correlation matrix of positive shape `η`, a real determinant power `q` is
-integrable in dimensions at least two exactly when `-η < q`. On this sharp domain its
+For an LKJ correlation matrix of positive shape $`\eta`, a real determinant power $`q` is
+integrable in dimensions at least two exactly when $`-\eta < q`. On this sharp domain its
 expectation is the ratio of LKJ normalizing constants
 
-`lkjNormalizer p (η + q) / lkjNormalizer p η`.
+{forward_lean (ns := TauCeti.Probability)}`lkjNormalizer p (η + q) / lkjNormalizer p η`.
 
-The value follows directly by multiplying the LKJ density by the determinant power, which shifts
-its exponent from `η - 1` to `η + q - 1`. Sharpness follows from the independent centered-Beta
+The value follows directly by multiplying the LKJ density by the determinant power, which shifts its
+exponent from $`\eta - 1` to $`\eta + q - 1`. Sharpness follows from the independent centered-Beta
 partial-correlation representation of the LKJ law and the construction's exact integrability
 threshold.
 
@@ -44,8 +47,8 @@ namespace TauCeti.Probability
 
 variable {p : ℕ} {η q : ℝ}
 
-/-- **Determinant moments of the LKJ law.** If `η > 0` and `q > -η`, then the expectation of
-`det R ^ q` is the ratio of the LKJ normalizers at the shifted and original shapes. This includes
+/-- *Determinant moments of the LKJ law.* If $`\eta > 0` and $`q > -\eta`, then the expectation of
+$`\det R^q` is the ratio of the LKJ normalizers at the shifted and original shapes. This includes
 dimensions zero and one. -/
 theorem integral_rpow_det_lkjMeasure (hη : 0 < η) (hq : -η < q) :
     ∫ R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
@@ -103,9 +106,9 @@ private theorem map_det_lkjMeasure_eq_map_det_partialCorrelationGram (hη : 0 < 
     Measure.map_map (by fun_prop) (by fun_prop)]
   rfl
 
-/-- **Sharp determinant-power integrability for the LKJ law.** In dimension at least two and at
-positive shape `η`, `det R ^ q` is integrable exactly for `q > -η`. Equality at the endpoint is
-on the divergent side. -/
+/-- *Sharp determinant-power integrability for the LKJ law.* In dimension at least two and at
+positive shape {lean}`η`, $`\det R^q` is integrable exactly for $`q > -\eta`. Equality at the
+endpoint is on the divergent side. -/
 @[simp]
 theorem integrable_rpow_det_lkjMeasure_iff (hp : 2 ≤ p) (hη : 0 < η) (q : ℝ) :
     Integrable (fun R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -187,8 +190,8 @@ theorem integrable_rpow_det_lkjMeasure_iff (hX : HasLaw X (lkjMeasure p η) P)
     _ ↔ -η < q := by
       rw [hX.map_eq, TauCeti.Probability.integrable_rpow_det_lkjMeasure_iff hp hη q]
 
-/-- When `q > -η`, the determinant-power moment of a random matrix with positive-shape LKJ law is
-the ratio of the normalizers at the shifted and original shapes. -/
+/-- When $`q > -\eta`, the determinant-power moment of a random matrix with positive-shape LKJ law
+is the ratio of the normalizers at the shifted and original shapes. -/
 theorem integral_rpow_det_lkjMeasure (hX : HasLaw X (lkjMeasure p η) P)
     (hη : 0 < η) (hq : -η < q) :
     ∫ ω, (X ω : Matrix (Fin p) (Fin p) ℝ).det ^ q ∂P =

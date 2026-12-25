@@ -11,44 +11,49 @@ public import Mathlib.Probability.Moments.Variance
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import TauCeti.Analysis.ODE.ExpQuadratic
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The characteristic function of the real Gaussian law
 
-The characteristic function of the real Gaussian law `gaussianReal μ v` is
-`t ↦ exp (i t μ - v t² / 2)` (Mathlib's `charFun_gaussianReal`). For a nonzero variance it is
-integrable, and the Gaussian density is recovered from it by Fourier inversion:
+The characteristic function of the real Gaussian law $`\operatorname{gaussianReal}(\mu, v)` is
+$`t \mapsto \exp(i t \mu - v t^2 / 2)` (Mathlib's
+{name (full := ProbabilityTheory.charFun_gaussianReal)}`charFun_gaussianReal`). For a nonzero
+variance it is integrable, and the Gaussian density is recovered from it by Fourier inversion:
 
-`gaussianPDFReal μ v x = (2π)⁻¹ ∫ exp (-i t x) charFun (gaussianReal μ v) t dt`.
+$`\operatorname{gaussianPDFReal}(\mu, v, x) = (2\pi)^{-1} \int \exp(-i t x) \operatorname{charFun}(\operatorname{gaussianReal}(\mu, v))(t) \, dt`.
 
-The identity also holds for `v = 0`, where both sides vanish: the density is the zero function by
+The identity also holds for $`v = 0`, where both sides vanish: the density is the zero function by
 Lean's conventions, and the integrand has modulus one, so it is not integrable. Fourier-analytic
 proofs of local limit theorems compare an inversion integral of this shape with the one giving
 local probabilities or densities of normalized sums.
 
-Conversely, a law with a second moment is normal as soon as its characteristic function `φ`
-satisfies `φ'' φ - φ' ^ 2 = c φ ^ 2` wherever `φ ≠ 0`, that is, as soon as `log φ` has second
-derivative `c` away from the zeros of `φ`. Characterizations of the normal law, such as the one by
-the independence of the sample mean and the sum of squared deviations, reduce to this differential
-equation.
+Conversely, a law with a second moment is normal as soon as its characteristic function $`\varphi`
+satisfies $`\varphi'' \varphi - \varphi'^2 = c \varphi^2` wherever $`\varphi \ne 0`, that is, as
+soon as $`\log \varphi` has second derivative $`c` away from the zeros of $`\varphi`.
+Characterizations of the normal law, such as the one by the independence of the sample mean and the
+sum of squared deviations, reduce to this differential equation.
 
 ## Main results
 
-* `TauCeti.Probability.norm_charFun_gaussianReal`: the modulus of the characteristic function is
-  `exp (-v t² / 2)`.
-* `TauCeti.Probability.integrable_charFun_gaussianReal`: the characteristic function of a
+* {forward}`TauCeti.Probability.norm_charFun_gaussianReal`: the modulus of the characteristic
+  function is $`\exp(-v(t^2) / 2)`.
+* {forward}`TauCeti.Probability.integrable_charFun_gaussianReal`: the characteristic function of a
   Gaussian law with nonzero variance is integrable.
-* `TauCeti.Probability.gaussianPDFReal_eq_integral_cexp_mul_charFun`: the Gaussian density is the
-  Fourier inversion integral of the characteristic function.
-* `TauCeti.Probability.charFunDensity_gaussianReal`: the inversion density of a Gaussian law is
-  its density.
-* `TauCeti.Probability.abs_charFunDensity_sub_gaussianPDFReal_le`: the distance between the
-  inversion density of a measure and the normal density is at most `(2π)⁻¹` times the `L¹`
+* {forward}`TauCeti.Probability.gaussianPDFReal_eq_integral_cexp_mul_charFun`: the Gaussian density
+  is the Fourier inversion integral of the characteristic function.
+* {forward}`TauCeti.Probability.charFunDensity_gaussianReal`: the inversion density of a Gaussian
+  law is its density.
+* {forward}`TauCeti.Probability.abs_charFunDensity_sub_gaussianPDFReal_le`: the distance between the
+  inversion density of a measure and the normal density is at most $`(2\pi)^{-1}` times the $`L^1`
   distance between their characteristic functions.
-* `TauCeti.Probability.eq_gaussianReal_of_deriv_charFun`: a law on `ℝ` with a second moment whose
-  characteristic function `φ` satisfies `φ'' φ - φ' ^ 2 = c φ ^ 2` wherever `φ ≠ 0` is the normal
-  law with its own mean and variance. The proof solves the differential equation with
-  `TauCeti.eq_cexp_of_mul_sub_sq_eq_mul_sq`.
+* {forward}`TauCeti.Probability.eq_gaussianReal_of_deriv_charFun`: a law on $`\mathbb{R}` with a
+  second moment whose characteristic function $`\varphi` satisfies
+  $`\varphi'' \varphi - \varphi'^2 = c \varphi^2` wherever $`\varphi \ne 0` is the normal law with
+  its own mean and variance. The proof solves the differential equation with
+  {name}`TauCeti.eq_cexp_of_mul_sub_sq_eq_mul_sq`.
 -/
 
 public section
@@ -58,8 +63,8 @@ open scoped ENNReal NNReal Real
 
 namespace TauCeti.Probability
 
-/-- The modulus of the characteristic function of `gaussianReal μ v` at `t` is
-`exp (-v t² / 2)`; it does not depend on the mean. -/
+/-- The modulus of the characteristic function of {lean}`gaussianReal μ v` at {lean}`t` is
+$`\exp(-v(t^2) / 2)`; it does not depend on the mean. -/
 @[simp]
 theorem norm_charFun_gaussianReal (μ : ℝ) (v : ℝ≥0) (t : ℝ) :
     ‖charFun (gaussianReal μ v) t‖ = Real.exp (-(v * t ^ 2 / 2)) := by
@@ -77,9 +82,9 @@ theorem integrable_charFun_gaussianReal (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0) 
   refine le_of_eq (congrArg Real.exp ?_)
   ring
 
-/-- **Fourier inversion for the Gaussian law.** The density of `gaussianReal μ v` at `x` is
-`(2π)⁻¹ ∫ exp (-i t x) φ(t) dt`, with `φ` the characteristic function. For `v = 0` both sides
-are `0`. -/
+/-- *Fourier inversion for the Gaussian law.* The density of {lean}`gaussianReal μ v` at {lean}`x`
+is $`(2\pi)^{-1} \int \exp(-i t x) \varphi(t) \, dt`, with $`\varphi` the characteristic function.
+For $`v = 0` both sides are $`0`. -/
 theorem gaussianPDFReal_eq_integral_cexp_mul_charFun (μ : ℝ) (v : ℝ≥0) (x : ℝ) :
     (gaussianPDFReal μ v x : ℂ) =
       (2 * π : ℂ)⁻¹ * ∫ t : ℝ, cexp (-(t * x * I)) * charFun (gaussianReal μ v) t := by
@@ -116,8 +121,8 @@ theorem gaussianPDFReal_eq_integral_cexp_mul_charFun (μ : ℝ) (v : ℝ≥0) (x
   field_simp
   ring_nf
 
-/-- The inversion density of a real Gaussian law is its density. For `v = 0` both sides are
-`0`. -/
+/-- The inversion density of a real Gaussian law is its density. For $`v = 0` both sides are
+$`0`. -/
 theorem charFunDensity_gaussianReal (m : ℝ) (v : ℝ≥0) :
     (gaussianReal m v).charFunDensity = gaussianPDFReal m v := by
   funext x
@@ -127,7 +132,7 @@ theorem charFunDensity_gaussianReal (m : ℝ) (v : ℝ≥0) :
   rw [Measure.charFunDensity_def, h]
 
 /-- The distance between the inversion density of a finite measure with integrable characteristic
-function and the normal density is at most `(2π)⁻¹` times the `L¹` distance between their
+function and the normal density is at most $`(2\pi)^{-1}` times the $`L^1` distance between their
 characteristic functions. -/
 theorem abs_charFunDensity_sub_gaussianPDFReal_le {μ : Measure ℝ}
     (hμ : Integrable (charFun μ)) {m : ℝ} {v : ℝ≥0} (hv : v ≠ 0) (x : ℝ) :
@@ -136,9 +141,9 @@ theorem abs_charFunDensity_sub_gaussianPDFReal_le {μ : Measure ℝ}
   rw [← charFunDensity_gaussianReal]
   exact Measure.abs_charFunDensity_sub_le hμ (integrable_charFun_gaussianReal m hv) x
 
-/-- If the characteristic function `φ` of a probability measure `μ` on `ℝ` with a second moment
-satisfies `φ'' φ - φ' ^ 2 = c φ ^ 2` wherever `φ ≠ 0`, then `μ` is the normal law with the mean
-and the variance of `μ`. -/
+/-- If the characteristic function $`\varphi` of a probability measure {lean}`μ` on $`\mathbb{R}`
+with a second moment satisfies $`\varphi'' \varphi - \varphi'^2 = c \varphi^2` wherever
+$`\varphi \ne 0`, then {lean}`μ` is the normal law with the mean and the variance of {lean}`μ`. -/
 theorem eq_gaussianReal_of_deriv_charFun {μ : Measure ℝ} [IsProbabilityMeasure μ]
     (hμ : MemLp id 2 μ) {c : ℂ}
     (h : ∀ t, charFun μ t ≠ 0 → deriv (deriv (charFun μ)) t * charFun μ t -

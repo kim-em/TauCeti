@@ -12,24 +12,30 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Probability.ProductMeasure
 import Mathlib.Probability.Independence.InfinitePi
 import TauCeti.Probability.Kernel.Randomization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeable laws on path space
 
-This file adds the path-law formulation of full exchangeability for measures on `ℕ → α`.
-The process-level definitions in `TauCeti.Probability.Exchangeability.Basic` remain the main
-user-facing API for stochastic processes; `ExchangeableLaw` names the equivalent path-space
-viewpoint needed by π-system, invariant-σ-algebra, and shift arguments.
+This file adds the path-law formulation of full exchangeability for measures on
+$`\mathbb{N} \to \alpha`. The process-level definitions in
+{module}`TauCeti.Probability.Exchangeability.Basic` remain the main user-facing API for stochastic
+processes; {forward (full := TauCeti.Probability.ExchangeableLaw)}`ExchangeableLaw` names the
+equivalent path-space viewpoint needed by π-system, invariant-σ-algebra, and shift arguments.
 
 Everything here is pure path space: it depends only on the coordinate-reindexing and prefix
-machinery of `Basic` and Mathlib's finite permutation extension
-`Equiv.Perm.exists_extending_pair`. The process-level ↔ path-law bridges live in
-`TauCeti.Probability.Exchangeability.PathSpace.Law.Bridge`, which imports both this file and
-`FullyExchangeable`. No measure-theoretic infrastructure is vendored.
+machinery of {module -checked}`TauCeti.Probability.Exchangeability.PathSpace.Basic` and Mathlib's
+finite permutation extension {name}`Equiv.Perm.exists_extending_pair`. The process-level ↔ path-law
+bridges live in {module -checked}`TauCeti.Probability.Exchangeability.PathSpace.Law.Bridge`, which
+imports both this file and the module declaring {name}`TauCeti.Probability.FullyExchangeable`. No
+measure-theoretic infrastructure is vendored.
 
-The closure theorem `exchangeableLaw_map_prod_coding` records that applying one jointly measurable
-coding function coordinatewise to independent parameter and exchangeable-noise laws preserves
-exchangeability.
+The closure theorem
+{forward (full := TauCeti.Probability.exchangeableLaw_map_prod_coding)}`exchangeableLaw_map_prod_coding`
+records that applying one jointly measurable coding function coordinatewise to independent parameter
+and exchangeable-noise laws preserves exchangeability.
 -/
 
 public section
@@ -49,13 +55,13 @@ permutation of the time coordinate. -/
 def ExchangeableLaw (ρ : Measure (ℕ → α)) : Prop :=
   ∀ π : Equiv.Perm ℕ, ρ.map (permReindex (α := α) π) = ρ
 
-/-- Constructor for `ExchangeableLaw` from the defining map invariance. -/
+/-- Constructor for {name}`ExchangeableLaw` from the defining map invariance. -/
 theorem ExchangeableLaw.intro {ρ : Measure (ℕ → α)}
     (h : ∀ π : Equiv.Perm ℕ, ρ.map (permReindex (α := α) π) = ρ) :
     ExchangeableLaw ρ :=
   h
 
-/-- Simp normal form for `ExchangeableLaw`. -/
+/-- Simp normal form for {name}`ExchangeableLaw`. -/
 @[simp]
 theorem exchangeableLaw_iff {ρ : Measure (ℕ → α)} :
     ExchangeableLaw ρ ↔ ∀ π : Equiv.Perm ℕ, ρ.map (permReindex (α := α) π) = ρ :=
@@ -73,7 +79,7 @@ theorem ExchangeableLaw.measurePreserving_permReindex {ρ : Measure (ℕ → α)
     MeasurePreserving (permReindex (α := α) π) ρ ρ :=
   ⟨measurable_reindex π, hρ.map_permReindex π⟩
 
-/-- **An i.i.d. product law is exchangeable.** Reindexing a constant product law by a
+/-- *An i.i.d. product law is exchangeable.* Reindexing a constant product law by a
 permutation leaves every factor unchanged. -/
 theorem exchangeableLaw_infinitePi_const (P : ProbabilityMeasure α) :
     ExchangeableLaw (Measure.infinitePi fun _ : ℕ => (P : Measure α)) := by
@@ -86,7 +92,7 @@ theorem exchangeableLaw_infinitePi_const (P : ProbabilityMeasure α) :
     Measure.map_infinitePi_infinitePi_of_inj
       (P := fun _ : ℕ => (P : Measure α)) π.injective
 
-/-- **Coordinatewise coding preserves exchangeability.** Applying a jointly measurable `f`
+/-- *Coordinatewise coding preserves exchangeability.* Applying a jointly measurable {lean}`f`
 coordinatewise to a parameter and an independent exchangeable noise sequence gives an
 exchangeable law. -/
 theorem exchangeableLaw_map_prod_coding {T β : Type*} [MeasurableSpace T] [MeasurableSpace β]
@@ -120,7 +126,7 @@ theorem exchangeableLaw_iff_forall_measurePreserving_permReindex {ρ : Measure (
     exact (hρ π).map_eq
 
 /-- The finite marginal of an exchangeable path law along any injective selection
-`k : Fin n → ℕ` equals its first-`n` prefix marginal: an exchangeable law has the same
+{lean}`k : Fin n → ℕ` equals its first-{lean}`n` prefix marginal: an exchangeable law has the same
 finite-dimensional distribution along every injective finite selection of coordinates. -/
 theorem ExchangeableLaw.map_prefixProj_of_injective {ρ : Measure (ℕ → α)}
     (hρ : ExchangeableLaw ρ) {n : ℕ} (k : Fin n → ℕ) (hk : Function.Injective k) :
@@ -144,8 +150,8 @@ theorem ExchangeableLaw.map_prefixProj_of_injective {ρ : Measure (ℕ → α)}
     _ = ρ.map (prefixProj α n) := by rw [hρ.map_permReindex π]
 
 /-- The prefix marginal of an exchangeable path law is invariant under permutations of the
-finite prefix, the special case of `ExchangeableLaw.map_prefixProj_of_injective` along the
-injective selection `i ↦ (σ i).val`. -/
+finite prefix, the special case of {name}`ExchangeableLaw.map_prefixProj_of_injective` along the
+injective selection {lean}`fun i : Fin n => (σ i).val`. -/
 theorem ExchangeableLaw.map_prefixProj_perm {ρ : Measure (ℕ → α)} (hρ : ExchangeableLaw ρ)
     (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     ρ.map (fun x : ℕ → α => fun i : Fin n => x (σ i).val) =

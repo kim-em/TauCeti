@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.Wishart.Inverse.Basic
 
+set_option doc.verso true
+
 /-!
 # Topological support of the Wishart density families
 
@@ -16,11 +18,11 @@ cone: singular positive-semidefinite matrices have zero probability but every ne
 of one has positive probability.
 
 The formulas cover every parameter value. Invalid scales or degrees give empty support,
-and dimension zero gives the singleton symmetric space whenever the degree exceeds `-1`.
+and dimension zero gives the singleton symmetric space whenever the degree exceeds $`-1`.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapter 3.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapter 3.
 -/
 
 public section

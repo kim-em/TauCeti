@@ -6,31 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Distributions.MatrixNormal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Random-variable transport for matrix normal laws
 
-This file gives the `HasLaw` forms of the transport identities for matrix normal laws.
-Vectorization, row-major flattening, entry evaluation, transposition, row and column extraction,
-and two-sided affine maps preserve the corresponding Gaussian or matrix normal families. The
-covariance hypotheses are positive semidefiniteness, so the results include singular laws and zero
-covariance.
+This file gives the {name}`ProbabilityTheory.HasLaw` forms of the transport identities for matrix
+normal laws. Vectorization, row-major flattening, entry evaluation, transposition, row and column
+extraction, and two-sided affine maps preserve the corresponding Gaussian or matrix normal families.
+The covariance hypotheses are positive semidefiniteness, so the results include singular laws and
+zero covariance.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.matrixNormal_of_multivariateGaussian`: reshaping a Gaussian vector
-  gives a matrix normal random matrix.
-* `ProbabilityTheory.HasLaw.matrixNormal_vec`: vectorization gives a multivariate Gaussian.
-* `ProbabilityTheory.HasLaw.matrixNormal_of_multivariateGaussian_rowMajor`,
-  `ProbabilityTheory.HasLaw.matrixNormal_rowMajor`: the same in row-major order, with covariance
-  `U ⊗ₖ V`.
-* `ProbabilityTheory.HasLaw.matrixNormal_apply`: each entry is a scalar Gaussian.
-* `ProbabilityTheory.HasLaw.matrixNormal_transpose`: transposition exchanges row and column
+* {forward}`ProbabilityTheory.HasLaw.matrixNormal_of_multivariateGaussian`: reshaping a Gaussian
+  vector gives a matrix normal random matrix.
+* {forward}`ProbabilityTheory.HasLaw.matrixNormal_vec`: vectorization gives a multivariate Gaussian.
+* {forward}`ProbabilityTheory.HasLaw.matrixNormal_of_multivariateGaussian_rowMajor`,
+  {forward}`ProbabilityTheory.HasLaw.matrixNormal_rowMajor`: the same in row-major order, with
+  covariance $`U \otimes_k V`.
+* {forward}`ProbabilityTheory.HasLaw.matrixNormal_apply`: each entry is a scalar Gaussian.
+* {forward}`ProbabilityTheory.HasLaw.matrixNormal_transpose`: transposition exchanges row and column
   covariances.
-* `ProbabilityTheory.HasLaw.matrixNormal_row` and
-  `ProbabilityTheory.HasLaw.matrixNormal_col`: rows and columns are multivariate Gaussian.
-* `ProbabilityTheory.HasLaw.matrixNormal_mul_mul_add`: two-sided affine maps preserve matrix
-  normal laws.
+* {forward}`ProbabilityTheory.HasLaw.matrixNormal_row` and
+  {forward}`ProbabilityTheory.HasLaw.matrixNormal_col`: rows and columns are multivariate Gaussian.
+* {forward}`ProbabilityTheory.HasLaw.matrixNormal_mul_mul_add`: two-sided affine maps preserve
+  matrix normal laws.
 -/
 
 public section
@@ -68,8 +71,8 @@ theorem matrixNormal_vec (hX : HasLaw X (matrixNormalMeasure M U V) P)
       (multivariateGaussian (WithLp.toLp 2 M.vec) (V ⊗ₖ U)) P :=
   (HasLaw.mk (by fun_prop) (map_vec_matrixNormalMeasure M hU hV)).comp hX
 
-/-- Reshaping a multivariate Gaussian with covariance `U ⊗ₖ V` along the row-major flattening gives
-a random matrix with the corresponding matrix normal law. -/
+/-- Reshaping a multivariate Gaussian with covariance {lean}`U ⊗ₖ V` along the row-major flattening
+gives a random matrix with the corresponding matrix normal law. -/
 theorem matrixNormal_of_multivariateGaussian_rowMajor {Z : Ω → EuclideanSpace ℝ (ι × κ)}
     (hZ : HasLaw Z
       (multivariateGaussian (WithLp.toLp 2 fun ij : ι × κ ↦ M ij.1 ij.2) (U ⊗ₖ V)) P)
@@ -80,7 +83,7 @@ theorem matrixNormal_of_multivariateGaussian_rowMajor {Z : Ω → EuclideanSpace
   exact (hasLaw_map (MeasurableEquiv.measurable _).aemeasurable).comp hZ
 
 /-- Reading a random matrix with a matrix normal law in row-major order gives the multivariate
-Gaussian law with covariance `U ⊗ₖ V`. -/
+Gaussian law with covariance {lean}`U ⊗ₖ V`. -/
 theorem matrixNormal_rowMajor (hX : HasLaw X (matrixNormalMeasure M U V) P)
     (hU : U.PosSemidef) (hV : V.PosSemidef) :
     HasLaw (fun ω ↦ WithLp.toLp 2 fun ij : ι × κ ↦ X ω ij.1 ij.2)

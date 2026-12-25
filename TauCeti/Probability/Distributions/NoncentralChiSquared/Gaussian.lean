@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.Gaussian.Affine
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Transforms
 public import TauCeti.Probability.Moments.Determinacy
 
+set_option doc.verso true
+
 /-!
 # Gaussian constructions of noncentral chi-squared laws
 
@@ -17,16 +19,16 @@ A sum of squares of independent unit-variance real Gaussians has noncentral chi-
 Its degree is the number of coordinates and its noncentrality is the sum of squared means.
 Equivalently, the squared norm of a Gaussian vector with identity covariance has noncentrality
 equal to the squared norm of its mean. The empty coordinate type gives the point mass at zero.
-In one dimension, the square of a unit-variance Gaussian with mean `m` has degree one and
-noncentrality `m ^ 2`.
+In one dimension, the square of a unit-variance Gaussian with mean $`m` has degree one and
+noncentrality $`m^2`.
 
 The identification uses the Gaussian-square moment-generating function and
-`TauCeti.Measure.ext_of_mgf`. The product-law equality also yields the construction for an
+{name}`TauCeti.Measure.ext_of_mgf`. The product-law equality also yields the construction for an
 independent family of random variables.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -71,8 +73,8 @@ theorem map_sum_sq_pi_gaussianReal_noncentral (m : ι → ℝ) :
   congr 2
   ring
 
-/-- The square of a unit-variance real Gaussian with mean `m` has noncentral chi-squared law with
-degree one and noncentrality `m ^ 2`. -/
+/-- The square of a unit-variance real Gaussian with mean {lean}`m` has noncentral chi-squared law
+with degree one and noncentrality $`m^2`. -/
 theorem gaussianReal_map_sq_noncentral (m : ℝ) :
     (gaussianReal m 1).map (fun x : ℝ ↦ x ^ 2) = noncentralChiSquaredMeasure 1 (‖m‖₊ ^ 2) := by
   have hf : (fun x : ℝ ↦ x ^ 2) ∘ MeasurableEquiv.funUnique Unit ℝ =

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.LogisticNormal.Basic
 
+set_option doc.verso true
+
 /-!
 # Moments of simplex logistic-normal laws
 
@@ -17,12 +19,13 @@ has exponential moments at every real parameter because the simplex is bounded.
 
 The statements hold for every covariance parameter, including singular covariances and the
 invalid-covariance point-mass fallback. They also include the one-category law. The proofs use
-`ae_mem_simplex_logisticNormalMeasure` and the defining Gaussian pushforward, together with
-Mathlib's coordinatewise `MemLp` criterion and covariance identity.
+{name (full := TauCeti.Probability.ae_mem_simplex_logisticNormalMeasure)}`ae_mem_simplex_logisticNormalMeasure`
+and the defining Gaussian pushforward, together with Mathlib's coordinatewise
+{name (full := MeasureTheory.MemLp)}`MemLp` criterion and covariance identity.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 -/
 
@@ -38,7 +41,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (r : ι)
     (m : EuclideanSpace ℝ {i // i ≠ r}) (S : Matrix {i // i ≠ r} {i // i ≠ r} ℝ)
 
-/-- Each logistic-normal coordinate lies in `(0, 1]`, including in the one-category case. -/
+/-- Each logistic-normal coordinate lies in $`(0, 1]`, including in the one-category case. -/
 theorem ae_mem_Ioc_eval_logisticNormalMeasure (i : ι) :
     ∀ᵐ x ∂logisticNormalMeasure r m S, x i ∈ Ioc 0 1 := by
   filter_upwards [ae_mem_simplex_logisticNormalMeasure r m S] with x hx

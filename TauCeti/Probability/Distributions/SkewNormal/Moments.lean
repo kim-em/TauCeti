@@ -10,33 +10,48 @@ public import Mathlib.Probability.Moments.Variance
 import TauCeti.Probability.Distributions.Chi.Gaussian
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Gaussian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments and transforms of the skew-normal distribution
 
-Write `Φ = cdf (gaussianReal 0 1)` and `δ = α / √(1 + α ^ 2)`. The skew-normal law with
-location `m`, scale `s > 0` and shape `α` is the law of `m + s * (δ * |Z₁| + √(1 - δ ^ 2) * Z₂)`
-for independent standard Gaussians `Z₁` and `Z₂` (`map_prod_gaussianReal_eq_skewNormalMeasure`).
+Write $`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))` and
+$`\delta = \alpha / \sqrt{1 + \alpha^2}`. The skew-normal law with location $`m`, scale $`s > 0` and
+shape $`\alpha` is the law of $`m + s \cdot (\delta \cdot |Z_1| + \sqrt{1 - \delta^2} \cdot Z_2)`
+for independent standard Gaussians $`Z_1` and $`Z_2`
+({name (full := TauCeti.Probability.map_prod_gaussianReal_eq_skewNormalMeasure)}`map_prod_gaussianReal_eq_skewNormalMeasure`).
 Its moments and transforms split accordingly into a half-normal factor and a Gaussian factor. The
-half-normal factor has moment-generating function `E[exp (u * |Z₁|)] = 2 * exp (u ^ 2 / 2) * Φ(u)`
-(`integral_exp_mul_abs_gaussianReal`) and mean `√(2 / π)` (`integral_abs_gaussianReal`), and so
+half-normal factor has moment-generating function
+$`E[\exp (u \cdot |Z_1|)] = 2 \cdot \exp (u^2 / 2) \cdot \Phi(u)`
+({name (full := TauCeti.Probability.integral_exp_mul_abs_gaussianReal)}`integral_exp_mul_abs_gaussianReal`)
+and mean $`\sqrt{2 / \pi}`
+({name (full := TauCeti.Probability.integral_abs_gaussianReal)}`integral_abs_gaussianReal`), and so
 
-* `M(t) = 2 * exp (m * t + s ^ 2 * t ^ 2 / 2) * Φ(δ * s * t)` for every real `t`;
-* `K(t) = log 2 + m * t + s ^ 2 * t ^ 2 / 2 + log Φ(δ * s * t)`;
-* `E[X] = m + s * δ * √(2 / π)` and `Var X = s ^ 2 * (1 - 2 * δ ^ 2 / π)`.
+* $`M(t) = 2 \cdot \exp (m \cdot t + s^2 \cdot t^2 / 2) \cdot \Phi(\delta \cdot s \cdot t)` for
+  every real $`t`;
+* $`K(t) = \log 2 + m \cdot t + s^2 \cdot t^2 / 2 + \log \Phi(\delta \cdot s \cdot t)`;
+* $`E[X] = m + s \cdot \delta \cdot \sqrt{2 / \pi}` and
+  $`\operatorname{Var} X = s^2 \cdot (1 - 2 \cdot \delta^2 / \pi)`.
 
 ## Main results
 
-* `integrableExpSet_id_skewNormalMeasure` — every exponential moment is finite;
-* `mgf_id_skewNormalMeasure` and `cgf_id_skewNormalMeasure` — the moment- and
-  cumulant-generating functions;
-* `integral_id_skewNormalMeasure` and `variance_id_skewNormalMeasure` — the mean and variance.
+* {forward (full := TauCeti.Probability.integrableExpSet_id_skewNormalMeasure)}`integrableExpSet_id_skewNormalMeasure`
+  — every exponential moment is finite;
+* {forward (full := TauCeti.Probability.mgf_id_skewNormalMeasure)}`mgf_id_skewNormalMeasure` and
+  {forward (full := TauCeti.Probability.cgf_id_skewNormalMeasure)}`cgf_id_skewNormalMeasure` — the
+  moment- and cumulant-generating functions;
+* {forward (full := TauCeti.Probability.integral_id_skewNormalMeasure)}`integral_id_skewNormalMeasure`
+  and
+  {forward (full := TauCeti.Probability.variance_id_skewNormalMeasure)}`variance_id_skewNormalMeasure`
+  — the mean and variance.
 
 ## References
 
-* A. Azzalini, *A class of distributions which includes the normal ones*, Scandinavian Journal of
+* A. Azzalini, _A class of distributions which includes the normal ones_, Scandinavian Journal of
   Statistics 12 (1985), 171–178.
-* A. Azzalini and A. Capitanio, *The Skew-Normal and Related Families*, Cambridge University
+* A. Azzalini and A. Capitanio, _The Skew-Normal and Related Families_, Cambridge University
   Press, 2014, Section 2.1.
 -/
 
@@ -56,8 +71,8 @@ variable {s : ℝ}
 
 /-! ### Exponential moments -/
 
-/-- In the Gaussian construction, the exponential weight `exp (t * x)` splits into a function of
-the half-normal coordinate times a function of the Gaussian coordinate. -/
+/-- In the Gaussian construction, the exponential weight $`\exp (t \cdot x)` splits into a function
+of the half-normal coordinate times a function of the Gaussian coordinate. -/
 private theorem exp_mul_skewNormal_construction (m s δ c t : ℝ) (z : ℝ × ℝ) :
     exp (t * (m + s * (δ * |z.1| + c * z.2))) =
       exp (t * m) * exp (t * s * δ * |z.1|) * exp (t * s * c * z.2) := by
@@ -75,15 +90,17 @@ theorem integrable_exp_mul_id_skewNormalMeasure (m s α t : ℝ) :
   exact ((integrable_exp_mul_abs (X := fun x : ℝ => x) (integrable_exp_mul_gaussianReal _)
     (integrable_exp_mul_gaussianReal _)).const_mul _).mul_prod (integrable_exp_mul_gaussianReal _)
 
-/-- **The exponential-integrability domain of a skew-normal law is all of `ℝ`.** -/
+/-- *The exponential-integrability domain of a skew-normal law is all of $`\mathbb{R}`.* -/
 @[simp]
 theorem integrableExpSet_id_skewNormalMeasure (m s α : ℝ) :
     integrableExpSet id (skewNormalMeasure m s α) = univ := by
   ext t
   simpa [integrableExpSet] using integrable_exp_mul_id_skewNormalMeasure m s α t
 
-/-- **The skew-normal moment-generating function.** For `s > 0` and `δ = α / √(1 + α ^ 2)`,
-`M(t) = 2 * exp (m * t + s ^ 2 * t ^ 2 / 2) * Φ(δ * s * t)` for every real `t`. -/
+/-- *The skew-normal moment-generating function.* For $`s > 0` and
+$`\delta = \alpha / \sqrt{1 + \alpha^2}`,
+$`M(t) = 2 \cdot \exp (m \cdot t + s^2 \cdot t^2 / 2) \cdot \Phi(\delta \cdot s \cdot t)` for every
+real {lean}`t`. -/
 theorem mgf_id_skewNormalMeasure (hs : 0 < s) (m α t : ℝ) :
     mgf id (skewNormalMeasure m s α) t =
       2 * exp (m * t + s ^ 2 * t ^ 2 / 2) *
@@ -104,8 +121,10 @@ theorem mgf_id_skewNormalMeasure (hs : 0 < s) (m α t : ℝ) :
   rw [← hexp, exp_add, exp_add]
   ring
 
-/-- **The skew-normal cumulant-generating function.** For `s > 0` and `δ = α / √(1 + α ^ 2)`,
-`K(t) = log 2 + m * t + s ^ 2 * t ^ 2 / 2 + log Φ(δ * s * t)` for every real `t`. -/
+/-- *The skew-normal cumulant-generating function.* For $`s > 0` and
+$`\delta = \alpha / \sqrt{1 + \alpha^2}`,
+$`K(t) = \log 2 + m \cdot t + s^2 \cdot t^2 / 2 + \log \Phi(\delta \cdot s \cdot t)` for every real
+{lean}`t`. -/
 theorem cgf_id_skewNormalMeasure (hs : 0 < s) (m α t : ℝ) :
     cgf id (skewNormalMeasure m s α) t =
       log 2 + (m * t + s ^ 2 * t ^ 2 / 2) +
@@ -115,8 +134,8 @@ theorem cgf_id_skewNormalMeasure (hs : 0 < s) (m α t : ℝ) :
 
 /-! ### Mean and variance -/
 
-/-- The location-free, unit-scale part `δ * |z.1| + c * z.2` of the skew-normal construction is
-square-integrable for two standard Gaussian coordinates. -/
+/-- The location-free, unit-scale part $`\delta \cdot |z_1| + c \cdot z_2` of the skew-normal
+construction is square-integrable for two standard Gaussian coordinates. -/
 private theorem memLp_skewNormal_construction (δ c : ℝ) :
     MemLp (fun z : ℝ × ℝ => δ * |z.1| + c * z.2) 2
       ((gaussianReal 0 1).prod (gaussianReal 0 1)) := by
@@ -140,7 +159,7 @@ private theorem integral_skewNormal_construction (δ c : ℝ) :
   simp
 
 /-- The second moment of the location-free, unit-scale part of the skew-normal construction is
-`1` when `δ ^ 2 + c ^ 2 = 1`. -/
+$`1` when $`\delta^2 + c^2 = 1`. -/
 private theorem integral_sq_skewNormal_construction {δ c : ℝ} (hδc : δ ^ 2 + c ^ 2 = 1) :
     ∫ z, (δ * |z.1| + c * z.2) ^ 2 ∂(gaussianReal 0 1).prod (gaussianReal 0 1) = 1 := by
   set ρ := (gaussianReal 0 1).prod (gaussianReal 0 1)
@@ -166,8 +185,8 @@ private theorem integral_sq_skewNormal_construction {δ c : ℝ} (hδc : δ ^ 2 
     integral_prod_mul (fun x : ℝ => |x|) (fun x : ℝ => x), integral_id_gaussianReal, hsq]
   simp [hδc]
 
-/-- **The skew-normal mean.** For `s > 0` and `δ = α / √(1 + α ^ 2)`,
-`E[X] = m + s * δ * √(2 / π)`. -/
+/-- *The skew-normal mean.* For $`s > 0` and $`\delta = \alpha / \sqrt{1 + \alpha^2}`,
+$`E[X] = m + s \cdot \delta \cdot \sqrt{2 / \pi}`. -/
 @[simp]
 theorem integral_id_skewNormalMeasure (hs : 0 < s) (m α : ℝ) :
     ∫ x, x ∂skewNormalMeasure m s α = m + s * (α / √(1 + α ^ 2)) * √(2 / π) := by
@@ -179,8 +198,8 @@ theorem integral_id_skewNormalMeasure (hs : 0 < s) (m α : ℝ) :
   simp only [integral_const, probReal_univ, one_smul]
   ring
 
-/-- **The skew-normal variance.** For `s > 0` and `δ = α / √(1 + α ^ 2)`,
-`Var X = s ^ 2 * (1 - 2 * δ ^ 2 / π)`. -/
+/-- *The skew-normal variance.* For $`s > 0` and $`\delta = \alpha / \sqrt{1 + \alpha^2}`,
+$`\operatorname{Var} X = s^2 \cdot (1 - 2 \cdot \delta^2 / \pi)`. -/
 @[simp]
 theorem variance_id_skewNormalMeasure (hs : 0 < s) (m α : ℝ) :
     Var[id; skewNormalMeasure m s α] = s ^ 2 * (1 - 2 * (α / √(1 + α ^ 2)) ^ 2 / π) := by

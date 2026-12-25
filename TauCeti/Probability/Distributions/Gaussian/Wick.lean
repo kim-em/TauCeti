@@ -9,6 +9,9 @@ public import TauCeti.Combinatorics.Enumerative.PerfectMatching.Weighted
 public import TauCeti.Probability.Distributions.Gaussian.MomentRecursion
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wick--Isserlis formula for Gaussian mixed moments
@@ -21,23 +24,23 @@ also covers empty products, odd degrees, and singular positive-semidefinite cova
 
 ## Main results
 
-* `ProbabilityTheory.IsGaussian.integral_prod_sub_clm_eq_sum_perfectMatching` gives the
+* {forward}`ProbabilityTheory.IsGaussian.integral_prod_sub_clm_eq_sum_perfectMatching` gives the
   pairing formula for real or complex real-linear observables of a Gaussian measure.
-* `ProbabilityTheory.IsGaussian.integral_prod_sub_dual_eq_sum_perfectMatching` states the
+* {forward}`ProbabilityTheory.IsGaussian.integral_prod_sub_dual_eq_sum_perfectMatching` states the
   real-valued formula in terms of covariance.
-* `ProbabilityTheory.HasGaussianLaw.integral_prod_sub_dual_eq_sum_perfectMatching` transfers
-  the formula to linear observables of a Gaussian random variable on an arbitrary measurable
-  space.
-* `ProbabilityTheory.HasGaussianLaw.integral_prod_sub_eq_sum_perfectMatching` specializes it
-  to selected coordinates of a jointly Gaussian family of real random variables.
-* `TauCeti.Probability.integral_prod_sub_multivariateGaussian_eq_sum_perfectMatching`
+* {forward}`ProbabilityTheory.HasGaussianLaw.integral_prod_sub_dual_eq_sum_perfectMatching`
+  transfers the formula to linear observables of a Gaussian random variable on an arbitrary
+  measurable space.
+* {forward}`ProbabilityTheory.HasGaussianLaw.integral_prod_sub_eq_sum_perfectMatching` specializes
+  it to selected coordinates of a jointly Gaussian family of real random variables.
+* {forward}`TauCeti.Probability.integral_prod_sub_multivariateGaussian_eq_sum_perfectMatching`
   specializes the formula to coordinates of a multivariate Gaussian measure.
-* `TauCeti.Probability.integral_prod_multivariateGaussian_eq_sum_perfectMatching` is the
+* {forward}`TauCeti.Probability.integral_prod_multivariateGaussian_eq_sum_perfectMatching` is the
   centered case, stated for raw coordinate products.
-* `ProbabilityTheory.HasLaw.integral_prod_sub_multivariateGaussian_eq_sum_perfectMatching`
+* {forward}`ProbabilityTheory.HasLaw.integral_prod_sub_multivariateGaussian_eq_sum_perfectMatching`
   transfers the coordinate formula to a random vector with that law.
-* `ProbabilityTheory.HasLaw.integral_prod_multivariateGaussian_eq_sum_perfectMatching` is the
-  centered case for a random vector, stated for raw coordinate products.
+* {forward}`ProbabilityTheory.HasLaw.integral_prod_multivariateGaussian_eq_sum_perfectMatching` is
+  the centered case for a random vector, stated for raw coordinate products.
 
 The proof combines the Gaussian contraction recurrence with the recurrence for weighted
 perfect matchings at a distinguished vertex.
@@ -59,7 +62,7 @@ namespace ProbabilityTheory.IsGaussian
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **Wick–Isserlis formula.** The centered product moment of real or complex real-linear
+/-- *Wick–Isserlis formula.* The centered product moment of real or complex real-linear
 observables is the sum of bilinear centered second-moment products over perfect matchings.
 The pair coefficients use ordinary multiplication, without complex conjugation. -/
 theorem integral_prod_sub_clm_eq_sum_perfectMatching (μ : Measure E) [IsGaussian μ]
@@ -129,10 +132,10 @@ namespace ProbabilityTheory.HasGaussianLaw
 
 variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] [DecidableEq ι] {P : Measure Ω}
 
-/-- **Wick–Isserlis formula for a Gaussian random variable.** If `X` has a Gaussian law, the
-centered mixed moment of the linear observables `L i (X ω)` is the sum of covariance products
-over perfect matchings of the positions. Observables may repeat, and the law may be
-degenerate. -/
+/-- *Wick–Isserlis formula for a Gaussian random variable.* If {lean}`X` has a Gaussian law, the
+centered mixed moment of the linear observables {lean}`fun (i : ι) (ω : Ω) ↦ L i (X ω)` is the sum
+of covariance products over perfect matchings of the positions. Observables may repeat, and the law
+may be degenerate. -/
 theorem integral_prod_sub_dual_eq_sum_perfectMatching {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {X : Ω → E}
     (hX : HasGaussianLaw X P) (L : ι → StrongDual ℝ E) :
@@ -150,11 +153,12 @@ theorem integral_prod_sub_dual_eq_sum_perfectMatching {E : Type*} [NormedAddComm
   simp only [hmean, hcov] at h
   rwa [integral_map hX.aemeasurable (by fun_prop)] at h
 
-/-- **Wick–Isserlis formula for jointly Gaussian random variables.** If the family `X ω k` is
-jointly Gaussian, the centered mixed moment of the coordinates `X ω (f i)` is the sum of
-covariance products over perfect matchings of the positions. Joint Gaussianity is required;
-Gaussian marginal laws alone do not suffice. Arbitrary means and correlations, repeated
-coordinates, infinite coordinate families, and degenerate laws are allowed. -/
+/-- *Wick–Isserlis formula for jointly Gaussian random variables.* If the family $`X \omega k` is
+jointly Gaussian, the centered mixed moment of the coordinates
+{lean}`fun (i : ι) (ω : Ω) ↦ X ω (f i)` is the sum of covariance products over perfect matchings of
+the positions. Joint Gaussianity is required; Gaussian marginal laws alone do not suffice. Arbitrary
+means and correlations, repeated coordinates, infinite coordinate families, and degenerate laws are
+allowed. -/
 theorem integral_prod_sub_eq_sum_perfectMatching {κ : Type*} {X : Ω → κ → ℝ}
     (hX : HasGaussianLaw X P) (f : ι → κ) :
     (∫ ω, ∏ i, (X ω (f i) - ∫ ω', X ω' (f i) ∂P) ∂P) =

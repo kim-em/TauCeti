@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Skellam.Basic
 public import TauCeti.Probability.Cdf
 
+set_option doc.verso true
+
 /-!
 # Cumulative probabilities of Skellam laws
 

@@ -12,38 +12,49 @@ public import TauCeti.Analysis.Analytic.Binomial
 public import TauCeti.Probability.GeneratingFunction
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import TauCeti.RingTheory.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative-binomial distribution
 
-This file defines the negative-binomial family. The law counts failures before the `r`th success,
-with real shape `r` and success probability `p`. Its native mass is the Gamma-expression
-`Γ(k + r) / (k! Γ(r)) * p^r * (1 - p)^k`.
+This file defines the negative-binomial family. The law counts failures before the $`r`th success,
+with real shape $`r` and success probability $`p`. Its native mass is the Gamma-expression
+$`\frac{\Gamma(k + r)}{k!\,\Gamma(r)} p^r (1 - p)^k`.
 
-The definition is totalized explicitly: the positive family is used for `0 < r` and `0 < p ≤ 1`,
-the boundaries `r = 0` and `p = 1` are Dirac masses at zero, and every other parameter value gives
+The definition is totalized explicitly: the positive family is used for $`0 < r` and $`0 < p \le 1`,
+the boundaries $`r = 0` and $`p = 1` are Dirac masses at zero, and every other parameter value gives
 the zero measure. The file supplies the normalized measure, its native singleton and support
 interfaces, the exact integrability domain and closed form of its probability-generating function,
 and the additivity of the shape parameter under convolution.
 
 ## Main results
 
-* `negativeBinomialMeasure_singleton` and `negativeBinomialMeasure_real_singleton` compute the
-  native masses, and `negativeBinomialMeasure_real_singleton_natCast` gives them the binomial
-  coefficient form `C(n + k - 1, k) p^n (1 - p)^k` at a natural-number shape `n`;
-* `negativeBinomialMeasure_zero` and
-  `negativeBinomialMeasure_eq_dirac_of_successProbability_eq_one` identify the two Dirac boundary
+* {forward (full := TauCeti.Probability.negativeBinomialMeasure_singleton)}`negativeBinomialMeasure_singleton`
+  and
+  {forward (full := TauCeti.Probability.negativeBinomialMeasure_real_singleton)}`negativeBinomialMeasure_real_singleton`
+  compute the native masses, and
+  {forward (full := TauCeti.Probability.negativeBinomialMeasure_real_singleton_natCast)}`negativeBinomialMeasure_real_singleton_natCast`
+  gives them the binomial coefficient form $`C(n + k - 1, k) p^n (1 - p)^k` at a natural-number
+  shape $`n`;
+* {forward (full := TauCeti.Probability.negativeBinomialMeasure_zero)}`negativeBinomialMeasure_zero`
+  and
+  {forward (full := TauCeti.Probability.negativeBinomialMeasure_eq_dirac_of_successProbability_eq_one)}`negativeBinomialMeasure_eq_dirac_of_successProbability_eq_one`
+  identify the two Dirac boundary laws;
+* {forward (full := TauCeti.Probability.negativeBinomialMeasure_singleton_ne_zero_iff)}`negativeBinomialMeasure_singleton_ne_zero_iff`
+  characterizes their exact support, including the shape-zero and success-probability-one boundary
   laws;
-* `negativeBinomialMeasure_singleton_ne_zero_iff` characterizes their exact support, including the
-  shape-zero and success-probability-one boundary laws;
-* `pgf_negativeBinomialMeasure` computes the probability-generating function on its exact domain;
-* `negativeBinomialMeasure_conv_negativeBinomialMeasure` proves that convolution adds shapes;
-* `ProbabilityTheory.IndepFun.hasLaw_add_negativeBinomialMeasure` gives the corresponding law of
-  a sum of independent variables.
+* {forward (full := TauCeti.Probability.pgf_negativeBinomialMeasure)}`pgf_negativeBinomialMeasure`
+  computes the probability-generating function on its exact domain;
+* {forward (full := TauCeti.Probability.negativeBinomialMeasure_conv_negativeBinomialMeasure)}`negativeBinomialMeasure_conv_negativeBinomialMeasure`
+  proves that convolution adds shapes;
+* {forward}`ProbabilityTheory.IndepFun.hasLaw_add_negativeBinomialMeasure` gives the corresponding
+  law of a sum of independent variables.
 
 The normalization uses Mathlib's real binomial power series, after identifying its coefficients
 with the Gamma quotient. The distributional convention follows Johnson, Kemp, and Kotz,
-*Univariate Discrete Distributions*, 3rd ed., Chapter 5.
+_Univariate Discrete Distributions_, 3rd ed., Chapter 5.
 -/
 
 public section
@@ -57,19 +68,19 @@ namespace TauCeti
 
 namespace Probability
 
-/-- The real coefficient in the negative-binomial mass at `k`. -/
+/-- The real coefficient in the negative-binomial mass at {lean}`k`. -/
 def negativeBinomialWeightReal (r p : ℝ) (k : ℕ) : ℝ :=
   if r = 0 then if k = 0 then 1 else 0
   else Real.Gamma (k + r) / (k.factorial * Real.Gamma r) * Real.rpow p r * (1 - p) ^ k
 
-/-- The `ℝ≥0∞`-valued negative-binomial mass at `k`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued negative-binomial mass at {lean}`k`. -/
 def negativeBinomialWeight (r p : ℝ) (k : ℕ) : ℝ≥0∞ :=
   ENNReal.ofReal (negativeBinomialWeightReal r p k)
 
-/-- The negative-binomial law with real shape `r` and success probability `p`.
+/-- The negative-binomial law with real shape {lean}`r` and success probability {lean}`p`.
 
-For `0 < r` and `0 < p ≤ 1` this is the weighted Dirac sum with the usual Gamma masses.  The
-boundary shape `r = 0` is the Dirac law at zero; all remaining parameters are totalized to zero. -/
+For $`0 < r` and $`0 < p \le 1` this is the weighted Dirac sum with the usual Gamma masses.  The
+boundary shape $`r = 0` is the Dirac law at zero; all remaining parameters are totalized to zero. -/
 def negativeBinomialMeasure (r p : ℝ) : Measure ℕ :=
   if 0 < r ∧ 0 < p ∧ p ≤ 1 then
     Measure.sum (fun k => negativeBinomialWeight r p k • Measure.dirac k)
@@ -77,7 +88,7 @@ def negativeBinomialMeasure (r p : ℝ) : Measure ℕ :=
     Measure.dirac 0
   else 0
 
-/-- In the valid parameter range, the measure is its weighted Dirac sum, including `r = 0`. -/
+/-- In the valid parameter range, the measure is its weighted Dirac sum, including $`r = 0`. -/
 theorem negativeBinomialMeasure_eq_sum_dirac {r p : ℝ} (hr : 0 ≤ r) (hp : 0 < p) (hp1 : p ≤ 1) :
     negativeBinomialMeasure r p =
       Measure.sum (fun k => negativeBinomialWeight r p k • Measure.dirac k) := by
@@ -103,7 +114,7 @@ theorem negativeBinomialMeasure_eq_zero_of_invalid {r p : ℝ}
   · exact (h ⟨h₂.1.ge, h₂.2⟩).elim
   · rfl
 
-/-- The boundary shape `r = 0` is the Dirac law at zero in the valid probability range. -/
+/-- The boundary shape $`r = 0` is the Dirac law at zero in the valid probability range. -/
 @[simp]
 theorem negativeBinomialMeasure_zero {p : ℝ} (hp : 0 < p) (hp1 : p ≤ 1) :
     negativeBinomialMeasure 0 p = Measure.dirac 0 := by
@@ -185,7 +196,8 @@ private theorem negativeBinomialWeightReal_nonneg (hr : 0 ≤ r) (hp : 0 ≤ p) 
   exact mul_nonneg (mul_nonneg hcoeff (Real.rpow_pos_of_pos hp r).le)
     (pow_nonneg (by linarith) k)
 
-/-- The real-valued mass agrees with the `toReal` of the nonnegative mass, including boundaries. -/
+/-- The real-valued mass agrees with the {name (full := Real.Angle.toReal)}`toReal` of the
+nonnegative mass, including boundaries. -/
 theorem negativeBinomialWeight_toReal (hr : 0 ≤ r) (hp : 0 ≤ p) (hp1 : p ≤ 1) (k : ℕ) :
     (negativeBinomialWeight r p k).toReal =
       negativeBinomialWeightReal r p k := by
@@ -258,15 +270,15 @@ theorem negativeBinomialMeasure_real_singleton {r p : ℝ} (hr : 0 ≤ r) (hp : 
   rw [measureReal_def, negativeBinomialMeasure_singleton hr hp hp1,
     negativeBinomialWeight_toReal hr hp.le hp1]
 
-/-- The negative-binomial law in its valid parameter range has mass `p ^ r` at zero. -/
+/-- The negative-binomial law in its valid parameter range has mass $`p^r` at zero. -/
 theorem negativeBinomialMeasure_real_singleton_zero {r p : ℝ} (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) : (negativeBinomialMeasure r p).real {0} = p ^ r := by
   rw [negativeBinomialMeasure_real_singleton hr hp hp1, negativeBinomialWeightReal_eq_coeff hr]
   simp [Real.rpow_eq_pow]
 
-/-- At a natural-number shape `n`, the negative-binomial mass at `k` is
-`C(n + k - 1, k) p ^ n (1 - p) ^ k`, the probability of `k` failures before the `n`th success.
-At `n = 0` this is the Dirac mass at zero, since `C(k - 1, k) = 0` for `k ≠ 0`. -/
+/-- At a natural-number shape {lean}`n`, the negative-binomial mass at {lean}`k` is
+$`C(n + k - 1, k) p^n (1 - p)^k`, the probability of {lean}`k` failures before the {lean}`n`th
+success. At $`n = 0` this is the Dirac mass at zero, since $`C(k - 1, k) = 0` for $`k \ne 0`. -/
 @[simp]
 theorem negativeBinomialMeasure_real_singleton_natCast {p : ℝ} (hp : 0 < p) (hp1 : p ≤ 1)
     (n k : ℕ) :
@@ -277,7 +289,7 @@ theorem negativeBinomialMeasure_real_singleton_natCast {p : ℝ} (hp : 0 < p) (h
   rw [TauCeti.Ring.multichoose_natCast, Nat.multichoose_eq]
 
 /-- A valid negative-binomial law puts all its mass at zero exactly at the Dirac boundaries
-`r = 0` and `p = 1`. -/
+$`r = 0` and $`p = 1`. -/
 theorem negativeBinomialMeasure_singleton_zero_eq_one_iff {r p : ℝ} (hr : 0 ≤ r) (hp : 0 < p)
     (hp1 : p ≤ 1) : negativeBinomialMeasure r p {0} = 1 ↔ r = 0 ∨ p = 1 := by
   rw [← ENNReal.toReal_eq_one_iff, ← measureReal_def,
@@ -398,7 +410,7 @@ theorem pgf_negativeBinomialMeasure {r p : ℝ} (hr : 0 < r) (hp : 0 < p) (hp1 :
   rw [negativeBinomialWeight_toReal hr.le hp.le hp1]
 
 /-- At shape zero, the negative-binomial PGF is one in the valid probability range and zero
-outside it, in accordance with the totalization of `negativeBinomialMeasure`. -/
+outside it, in accordance with the totalization of {name}`negativeBinomialMeasure`. -/
 @[simp]
 theorem pgf_negativeBinomialMeasure_zero (p t : ℝ) :
     pgf id (negativeBinomialMeasure 0 p) t = if 0 < p ∧ p ≤ 1 then 1 else 0 := by

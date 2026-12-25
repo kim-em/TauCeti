@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.NegativeBinomial.Zero.Inflated
 public import TauCeti.Probability.Distributions.NegativeBinomial.Zero.Hurdle
 
+set_option doc.verso true
+
 /-!
 # Quantile endpoints of zero-modified negative-binomial laws
 
@@ -18,14 +20,14 @@ The real-cast zero-inflated negative-binomial law has lower quantile endpoint ze
 endpoint is positive infinity unless the shape is zero, the success probability is one, or the
 inflation weight is one, in which cases the law is Dirac at zero.
 
-For a negative-binomial hurdle law, the lower endpoint is one at zero hurdle weight and zero
-at positive weight. The upper endpoint is positive infinity except at weight one. The hurdle
-statements cover its whole probability range, including weight one even when truncation removes
-all mass from the base law. All limits are taken through interior probability levels in `EReal`.
+For a negative-binomial hurdle law, the lower endpoint is one at zero hurdle weight and zero at
+positive weight. The upper endpoint is positive infinity except at weight one. The hurdle statements
+cover its whole probability range, including weight one even when truncation removes all mass from
+the base law. All limits are taken through interior probability levels in {name}`EReal`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, section 8.2.3.
 -/
 

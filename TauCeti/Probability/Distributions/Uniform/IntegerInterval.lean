@@ -15,36 +15,41 @@ public import TauCeti.Probability.Quantile.Discrete
 import Mathlib.Algebra.Field.GeomSum
 import Mathlib.Order.Interval.Finset.Nat
 import TauCeti.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The uniform distribution on an integer interval
 
-For integers `a ≤ b`, the discrete uniform law on `{a, …, b}` is Mathlib's conditional counting
-measure `ProbabilityTheory.uniformOn (Set.Icc a b)` on `ℤ`. It gives mass `1 / N` to each of the
-`N = b - a + 1` integers of the interval; for `b < a` the interval is empty and the measure is
-zero. No new definition is introduced: this file computes the elementary theory of this measure.
+For integers $`a \le b`, the discrete uniform law on $`\{a, \ldots, b\}` is Mathlib's conditional
+counting measure
+{forward_lean (ns := TauCeti.Probability)}`ProbabilityTheory.uniformOn (Set.Icc (a : ℤ) b)` on
+$`\mathbb{Z}`. It gives mass $`1 / N` to each of the $`N = b - a + 1` integers of the interval; for
+$`b < a` the interval is empty and the measure is zero. No new definition is introduced: this file
+computes the elementary theory of this measure.
 
 ## Main results
 
-* `TauCeti.Probability.uniformOn_Icc_int_apply_singleton` and
-  `TauCeti.Probability.support_uniformOn_Icc_int`: the native masses and the support.
-* `TauCeti.Probability.map_add_const_uniformOn_Icc_int` and
-  `TauCeti.Probability.map_neg_uniformOn_Icc_int`: integer translations shift the endpoints and
-  reflection negates and exchanges them, with corresponding random-variable laws
-  `ProbabilityTheory.HasLaw.add_const_uniformOn_Icc_int` and
-  `ProbabilityTheory.HasLaw.neg_uniformOn_Icc_int`.
-* `TauCeti.Probability.map_toNat_sub_uniformOn_Icc_int`: translating by `-a` gives the uniform
-  law on `{0, …, N - 1} ⊆ ℕ`, whose probability generating function is
-  `TauCeti.Probability.pgf_uniformOn_Iio`.
-* `TauCeti.Probability.integral_intCast_uniformOn_Icc` and
-  `TauCeti.Probability.variance_intCast_uniformOn_Icc`: mean `(a + b) / 2` and variance
-  `(N ^ 2 - 1) / 12`.
-* `TauCeti.Probability.mgf_intCast_uniformOn_Icc` and
-  `TauCeti.Probability.charFun_map_intCast_uniformOn_Icc`: finite geometric sums for the moment
-  generating and characteristic functions.
-* `TauCeti.Probability.cdf_map_intCast_uniformOn_Icc` and
-  `TauCeti.Probability.quantile_map_intCast_uniformOn_Icc`: the cdf of the real cast law and its
-  lower quantile `a + ⌈N u⌉ - 1`.
+* {forward}`TauCeti.Probability.uniformOn_Icc_int_apply_singleton` and
+  {forward}`TauCeti.Probability.support_uniformOn_Icc_int`: the native masses and the support.
+* {forward}`TauCeti.Probability.map_add_const_uniformOn_Icc_int` and
+  {forward}`TauCeti.Probability.map_neg_uniformOn_Icc_int`: integer translations shift the endpoints
+  and reflection negates and exchanges them, with corresponding random-variable laws
+  {forward}`ProbabilityTheory.HasLaw.add_const_uniformOn_Icc_int` and
+  {forward}`ProbabilityTheory.HasLaw.neg_uniformOn_Icc_int`.
+* {forward}`TauCeti.Probability.map_toNat_sub_uniformOn_Icc_int`: translating by $`-a` gives the
+  uniform law on $`\{0, \ldots, N - 1\} \subseteq \mathbb{N}`, whose probability generating function
+  is {forward}`TauCeti.Probability.pgf_uniformOn_Iio`.
+* {forward}`TauCeti.Probability.integral_intCast_uniformOn_Icc` and
+  {forward}`TauCeti.Probability.variance_intCast_uniformOn_Icc`: mean $`(a + b) / 2` and variance
+  $`(N^2 - 1) / 12`.
+* {forward}`TauCeti.Probability.mgf_intCast_uniformOn_Icc` and
+  {forward}`TauCeti.Probability.charFun_map_intCast_uniformOn_Icc`: finite geometric sums for the
+  moment generating and characteristic functions.
+* {forward}`TauCeti.Probability.cdf_map_intCast_uniformOn_Icc` and
+  {forward}`TauCeti.Probability.quantile_map_intCast_uniformOn_Icc`: the cdf of the real cast law
+  and its lower quantile $`a + \lceil N u\rceil - 1`.
 -/
 
 public section
@@ -69,7 +74,8 @@ theorem isProbabilityMeasure_uniformOn_Icc_int {a b : ℤ} (h : a ≤ b) :
 theorem uniformOn_Icc_int_of_lt {a b : ℤ} (h : b < a) : uniformOn (Icc a b : Set ℤ) = 0 := by
   rw [Icc_eq_empty_of_lt h, uniformOn_empty_meas]
 
-/-- Each integer of `Icc a b` has mass `1 / (b + 1 - a)`; every other integer has mass zero. -/
+/-- Each integer of {lean}`Icc a b` has mass $`1 / (b + 1 - a)`; every other integer has mass zero.
+-/
 @[simp]
 theorem uniformOn_Icc_int_apply_singleton (k : ℤ) :
     uniformOn (Icc a b : Set ℤ) {k} =
@@ -77,12 +83,12 @@ theorem uniformOn_Icc_int_apply_singleton (k : ℤ) :
   simpa only [Finset.coe_Icc, Finset.mem_Icc, mem_Icc, Int.card_Icc] using
     Finset.uniformOn_coe_finset_apply_singleton (Finset.Icc a b) k
 
-/-- The topological support of the uniform law on `Icc a b` is the interval itself. -/
+/-- The topological support of the uniform law on {lean}`Icc a b` is the interval itself. -/
 @[simp]
 theorem support_uniformOn_Icc_int : (uniformOn (Icc a b : Set ℤ)).support = Icc a b := by
   rw [← Finset.coe_Icc, Finset.support_uniformOn_coe_finset]
 
-/-- An integer translation of the uniform law on `Icc a b` is uniform on the translated
+/-- An integer translation of the uniform law on {lean}`Icc a b` is uniform on the translated
 interval. -/
 @[simp]
 theorem map_add_const_uniformOn_Icc_int (c : ℤ) :
@@ -94,7 +100,8 @@ theorem map_add_const_uniformOn_Icc_int (c : ℤ) :
   · simp only [mem_Icc] at hk
     exact ⟨k - c, by simp only [mem_Icc]; omega, by simp⟩
 
-/-- Reflection maps the uniform law on `Icc a b` to the uniform law on `Icc (-b) (-a)`. -/
+/-- Reflection maps the uniform law on {lean}`Icc a b` to the uniform law on {lean}`Icc (-b) (-a)`.
+-/
 @[simp]
 theorem map_neg_uniformOn_Icc_int :
     (uniformOn (Icc a b : Set ℤ)).map (fun k ↦ -k) = uniformOn (Icc (-b) (-a) : Set ℤ) := by
@@ -105,8 +112,8 @@ theorem map_neg_uniformOn_Icc_int :
   · simp only [mem_Icc] at hk
     exact ⟨-k, by simp only [mem_Icc]; omega, by simp⟩
 
-/-- Translating the uniform law on `Icc a b` by `-a` gives the uniform law on the natural numbers
-below `b + 1 - a`. -/
+/-- Translating the uniform law on {lean}`Icc a b` by $`-a` gives the uniform law on the natural
+numbers below $`b + 1 - a`. -/
 theorem map_toNat_sub_uniformOn_Icc_int :
     (uniformOn (Icc a b : Set ℤ)).map (fun k ↦ (k - a).toNat) =
       uniformOn (Iio (b + 1 - a).toNat : Set ℕ) := by
@@ -121,21 +128,21 @@ theorem map_toNat_sub_uniformOn_Icc_int :
 
 /-! ### Integration -/
 
-/-- Integration against the uniform law on `Icc a b` is the average over the interval. -/
+/-- Integration against the uniform law on {lean}`Icc a b` is the average over the interval. -/
 theorem integral_uniformOn_Icc_int {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (f : ℤ → E) :
     ∫ k, f k ∂uniformOn (Icc a b : Set ℤ) =
       (((b + 1 - a).toNat : ℝ))⁻¹ • ∑ k ∈ Finset.Icc a b, f k := by
   rw [← Finset.coe_Icc, Finset.integral_uniformOn_finset, Int.card_Icc]
 
-/-- The average over `Icc a b`, reindexed by the offset from the left endpoint. -/
+/-- The average over {lean}`Icc a b`, reindexed by the offset from the left endpoint. -/
 private theorem integral_uniformOn_Icc_int_eq_sum_range {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (f : ℤ → E) :
     ∫ k, f k ∂uniformOn (Icc a b : Set ℤ) =
       (((b + 1 - a).toNat : ℝ))⁻¹ • ∑ j ∈ Finset.range (b + 1 - a).toNat, f (a + j) := by
   simp [integral_uniformOn_Icc_int, Int.Icc_eq_finset_map]
 
-/-- The mean of the uniform law on `Icc a b` is the midpoint `(a + b) / 2`. -/
+/-- The mean of the uniform law on {lean}`Icc a b` is the midpoint $`(a + b) / 2`. -/
 theorem integral_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) :
     ∫ k : ℤ, (k : ℝ) ∂uniformOn (Icc a b : Set ℤ) = (a + b) / 2 := by
   have hN : (((b + 1 - a).toNat : ℕ) : ℝ) = b - a + 1 := by norm_cast; omega
@@ -148,7 +155,7 @@ theorem integral_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) :
   field_simp
   ring
 
-/-- The variance of the uniform law on `Icc a b` is `(N ^ 2 - 1) / 12`, where `N = b - a + 1`
+/-- The variance of the uniform law on {lean}`Icc a b` is $`(N^2 - 1) / 12`, where $`N = b - a + 1`
 is the number of integers in the interval. -/
 theorem variance_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) :
     variance (Int.cast : ℤ → ℝ) (uniformOn (Icc a b : Set ℤ)) =
@@ -174,22 +181,22 @@ theorem variance_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) :
 
 /-! ### Generating functions -/
 
-/-- The probability generating function of the uniform law on `{0, …, N - 1}` is the
+/-- The probability generating function of the uniform law on $`\{0, \ldots, N - 1\}` is the
 normalized finite geometric sum. -/
 theorem pgf_uniformOn_Iio (N : ℕ) (z : ℝ) :
     pgf id (uniformOn (Iio N : Set ℕ)) z = (N : ℝ)⁻¹ * ∑ j ∈ Finset.range N, z ^ j := by
   simpa only [Finset.coe_range, Finset.card_range, id_eq] using
     (Finset.range N).pgf_uniformOn_finset id z
 
-/-- Away from `z = 1`, the probability generating function of the uniform law on
-`{0, …, N - 1}` is `(z ^ N - 1) / (N (z - 1))`. -/
+/-- Away from $`z = 1`, the probability generating function of the uniform law on
+$`\{0, \ldots, N - 1\}` is $`(z^N - 1) / (N (z - 1))`. -/
 theorem pgf_uniformOn_Iio_of_ne_one (N : ℕ) {z : ℝ} (hz : z ≠ 1) :
     pgf id (uniformOn (Iio N : Set ℕ)) z = (z ^ N - 1) / (N * (z - 1)) := by
   rw [pgf_uniformOn_Iio, geom_sum_eq hz, mul_comm (N : ℝ), ← div_div, inv_mul_eq_div]
 
-/-- Away from `t = 0`, the moment generating function of the uniform law on `Icc a b` is the
-finite geometric sum `e ^ (t a) (e ^ (t N) - 1) / (N (e ^ t - 1))`, where `N = b - a + 1`. At
-`t = 0` it is `1`, by `ProbabilityTheory.mgf_zero`. -/
+/-- Away from $`t = 0`, the moment generating function of the uniform law on {lean}`Icc a b` is the
+finite geometric sum $`e^{t a} (e^{t N} - 1) / (N (e^t - 1))`, where $`N = b - a + 1`. At
+$`t = 0` it is $`1`, by {name}`ProbabilityTheory.mgf_zero`. -/
 theorem mgf_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) {t : ℝ} (ht : t ≠ 0) :
     mgf (Int.cast : ℤ → ℝ) (uniformOn (Icc a b : Set ℤ)) t =
       exp (t * a) * (exp (t * (b - a + 1)) - 1) / ((b - a + 1) * (exp t - 1)) := by
@@ -209,8 +216,8 @@ theorem mgf_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) {t : ℝ} (ht : t �
   have hexp' : rexp t - 1 ≠ 0 := sub_ne_zero.mpr hexp
   field_simp
 
-/-- Away from `t = 0`, the cumulant generating function of the uniform law on `Icc a b` is the
-linear term `t a` plus the logarithm of the positive geometric ratio. -/
+/-- Away from $`t = 0`, the cumulant generating function of the uniform law on {lean}`Icc a b` is
+the linear term $`t a` plus the logarithm of the positive geometric ratio. -/
 theorem cgf_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) {t : ℝ} (ht : t ≠ 0) :
     cgf (Int.cast : ℤ → ℝ) (uniformOn (Icc a b : Set ℤ)) t =
       t * a + log ((exp (t * (b - a + 1)) - 1) / ((b - a + 1) * (exp t - 1))) := by
@@ -230,7 +237,7 @@ theorem cgf_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) {t : ℝ} (ht : t �
   rw [cgf, mgf_intCast_uniformOn_Icc h ht, mul_div_assoc,
     Real.log_mul (Real.exp_pos _).ne' hratio.ne', Real.log_exp]
 
-/-- The characteristic function of the real cast of the uniform law on `Icc a b` is the
+/-- The characteristic function of the real cast of the uniform law on {lean}`Icc a b` is the
 average of the characters over the interval. -/
 theorem charFun_map_intCast_uniformOn_Icc (t : ℝ) :
     charFun ((uniformOn (Icc a b : Set ℤ)).map (Int.cast : ℤ → ℝ)) t =
@@ -241,9 +248,9 @@ theorem charFun_map_intCast_uniformOn_Icc (t : ℝ) :
   push_cast
   ring
 
-/-- When `e ^ (i t) ≠ 1`, the characteristic function of the real cast of the uniform law on
-`Icc a b` is the finite geometric sum `e ^ (i t a) (e ^ (i t N) - 1) / (N (e ^ (i t) - 1))`,
-where `N = b - a + 1`. -/
+/-- When $`e^{i t} \ne 1`, the characteristic function of the real cast of the uniform law on
+{lean}`Icc a b` is the finite geometric sum $`e^{i t a} (e^{i t N} - 1) / (N (e^{i t} - 1))`,
+where $`N = b - a + 1`. -/
 theorem charFun_map_intCast_uniformOn_Icc_of_exp_ne_one {a b : ℤ} (h : a ≤ b) {t : ℝ}
     (ht : Complex.exp ((t : ℂ) * Complex.I) ≠ 1) :
     charFun ((uniformOn (Icc a b : Set ℤ)).map (Int.cast : ℤ → ℝ)) t =
@@ -270,8 +277,8 @@ theorem charFun_map_intCast_uniformOn_Icc_of_exp_ne_one {a b : ℤ} (h : a ≤ b
 
 /-! ### Cumulative distribution function and quantiles -/
 
-/-- The cumulative mass of the uniform law on `Icc a b` up to an integer `k`: zero below `a`,
-`(k - a + 1) / N` on the interval, and one above `b`, where `N = b - a + 1`. -/
+/-- The cumulative mass of the uniform law on {lean}`Icc a b` up to an integer {lean}`k`: zero below
+{lean}`a`, $`(k - a + 1) / N` on the interval, and one above {lean}`b`, where $`N = b - a + 1`. -/
 theorem uniformOn_Icc_int_real_Iic {a b : ℤ} (h : a ≤ b) (k : ℤ) :
     (uniformOn (Icc a b : Set ℤ)).real (Iic k) =
       if k < a then (0 : ℝ) else if k ≤ b then (k - a + 1 : ℝ) / (b - a + 1) else 1 := by
@@ -298,7 +305,7 @@ theorem uniformOn_Icc_int_real_Iic {a b : ℤ} (h : a ≤ b) (k : ℤ) :
       uniformOn_self (finite_Icc a b) (nonempty_Icc.mpr h)]
     simp
 
-/-- The cdf of the real cast of the uniform law on `Icc a b`, evaluated through the integer
+/-- The cdf of the real cast of the uniform law on {lean}`Icc a b`, evaluated through the integer
 floor of its argument. -/
 theorem cdf_map_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) (x : ℝ) :
     cdf ((uniformOn (Icc a b : Set ℤ)).map (Int.cast : ℤ → ℝ)) x =
@@ -306,8 +313,8 @@ theorem cdf_map_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) (x : ℝ) :
   have := isProbabilityMeasure_uniformOn_Icc_int h
   rw [Measure.cdf_map_intCast, uniformOn_Icc_int_real_Iic h]
 
-/-- For `0 < u < 1`, the lower quantile of the real cast of the uniform law on `Icc a b` is
-`a + ⌈N u⌉ - 1`, where `N = b - a + 1`. -/
+/-- For $`0 < u < 1`, the lower quantile of the real cast of the uniform law on {lean}`Icc a b` is
+$`a + \lceil N u\rceil - 1`, where $`N = b - a + 1`. -/
 theorem quantile_map_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) {u : ℝ} (hu : u ∈ Ioo 0 1) :
     ((uniformOn (Icc a b : Set ℤ)).map (Int.cast : ℤ → ℝ)).quantile u =
       ((a + ⌈(b - a + 1 : ℝ) * u⌉ - 1 : ℤ) : ℝ) := by
@@ -340,7 +347,8 @@ theorem quantile_map_intCast_uniformOn_Icc {a b : ℤ} (h : a ≤ b) {u : ℝ} (
       omega
     · omega
 
-/-- As the level tends to zero from above, the lower quantile tends to the left endpoint `a`. -/
+/-- As the level tends to zero from above, the lower quantile tends to the left endpoint {lean}`a`.
+-/
 theorem tendsto_quantile_map_intCast_uniformOn_Icc_nhdsGT_zero {a b : ℤ} (h : a ≤ b) :
     Tendsto ((uniformOn (Icc a b : Set ℤ)).map (Int.cast : ℤ → ℝ)).quantile (𝓝[>] 0)
       (𝓝 a) := by
@@ -364,7 +372,8 @@ theorem tendsto_quantile_map_intCast_uniformOn_Icc_nhdsGT_zero {a b : ℤ} (h : 
   rw [hc]
   simp
 
-/-- As the level tends to one from below, the lower quantile tends to the right endpoint `b`. -/
+/-- As the level tends to one from below, the lower quantile tends to the right endpoint {lean}`b`.
+-/
 theorem tendsto_quantile_map_intCast_uniformOn_Icc_nhdsLT_one {a b : ℤ} (h : a ≤ b) :
     Tendsto ((uniformOn (Icc a b : Set ℤ)).map (Int.cast : ℤ → ℝ)).quantile (𝓝[<] 1)
       (𝓝 b) := by
@@ -398,13 +407,14 @@ open TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℤ} {a b : ℤ}
 
-/-- Translating an integer-valued random variable uniform on `Icc a b` shifts both endpoints. -/
+/-- Translating an integer-valued random variable uniform on {lean}`Icc a b` shifts both endpoints.
+-/
 theorem HasLaw.add_const_uniformOn_Icc_int
     (hX : HasLaw X (uniformOn (Icc a b : Set ℤ)) P) (c : ℤ) :
     HasLaw (fun ω ↦ X ω + c) (uniformOn (Icc (a + c) (b + c) : Set ℤ)) P :=
   HasLaw.comp ⟨by fun_prop, map_add_const_uniformOn_Icc_int a b c⟩ hX
 
-/-- Negating an integer-valued random variable uniform on `Icc a b` reflects its endpoints. -/
+/-- Negating an integer-valued random variable uniform on {lean}`Icc a b` reflects its endpoints. -/
 theorem HasLaw.neg_uniformOn_Icc_int
     (hX : HasLaw X (uniformOn (Icc a b : Set ℤ)) P) :
     HasLaw (fun ω ↦ -X ω) (uniformOn (Icc (-b) (-a) : Set ℤ)) P :=

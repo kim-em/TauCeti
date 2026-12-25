@@ -18,45 +18,51 @@ import TauCeti.Probability.Distributions.Gaussian.Maximum
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
 import TauCeti.Probability.Distributions.Rademacher.Norm
 import TauCeti.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expected norms and seminorms of Gaussian vector sums
 
-Let `g i` be independent centered real Gaussian random variables and `v i` fixed vectors in a real
-vector space `E` carrying a seminorm `p`. Because each `g i` is symmetric, the tuple `(η i * g i)`
-has the same joint law as `(g i)` for every deterministic sign vector `η` with `|η i| = 1`
-(`ProbabilityTheory.iIndepFun.hasLaw_pi_mul_gaussianReal_of_abs_eq_one`).
-Introducing an independent Rademacher tuple, swapping the expectations by Fubini's theorem, and
-applying the Rademacher convexity inequality pointwise gives the unconditional lower bound
+Let $`g(i)` be independent centered real Gaussian random variables and $`v(i)` fixed vectors in a
+real vector space $`E` carrying a seminorm $`p`. Because each $`g(i)` is symmetric, the tuple
+$`(\eta(i) \cdot g(i))` has the same joint law as $`(g(i))` for every deterministic sign vector
+$`\eta` with $`|\eta i| = 1`
+({name}`ProbabilityTheory.iIndepFun.hasLaw_pi_mul_gaussianReal_of_abs_eq_one`). Introducing an
+independent Rademacher tuple, swapping the expectations by Fubini's theorem, and applying the
+Rademacher convexity inequality pointwise gives the unconditional lower bound
 
-`∫ ω, sup_i |g i ω| * p (v i) ∂P ≤ ∫ ω, p (∑ i, g i ω • v i) ∂P`.
+$`\int \sup_i |g(i)(\omega)| \cdot p(v(i)) \, \partial P \le \int p\left(\sum_i g(i)(\omega) \cdot v(i)\right) \partial P`.
 
-When the `g i` are standard Gaussian and every `p (v i) ≥ c ≥ 0`, combining this inequality with
-the expected-maximum estimate `√(log m) / 32 ≤ 𝔼 max_i |g i|` from
-`TauCeti.Probability.Distributions.Gaussian.Maximum` yields
+When the $`g(i)` are standard Gaussian and every $`p(v(i)) \ge c \ge 0`, combining this inequality
+with the expected-maximum estimate $`\sqrt{\log m} / 32 \le \mathbb{E} \max_i |g i|` from
+{module}`TauCeti.Probability.Distributions.Gaussian.Maximum` yields
 
-`c * √(log m) / 32 ≤ ∫ ω, p (∑ i, g i ω • v i) ∂P`,
+$`c \sqrt{\log m} / 32 \le \int p\left(\sum_i g(i)(\omega) \cdot v(i)\right) \partial P`,
 
-and hence `c * √(log (finrank ℝ E)) / 32 ≤ ∫ x, p x ∂stdGaussian E` whenever `E` admits an
-orthonormal basis on which `p` is bounded below by `c`. Specializing `p` to `normSeminorm` or to
-`(normSeminorm ℝ F).comp T` gives the corresponding norm estimates without requiring completeness or
-finite-dimensionality of the target space.
+and hence
+$`c \sqrt{\log(\operatorname{finrank}_{\mathbb{R}}(E))} / 32 \le \int p(x) \, \partial \operatorname{stdGaussian}(E)`
+whenever $`E` admits an orthonormal basis on which $`p` is bounded below by $`c`. Specializing $`p`
+to {name}`normSeminorm` or to $`\operatorname{normSeminorm}_{\mathbb{R}}(F) \circ T` gives the
+corresponding norm estimates without requiring completeness or finite-dimensionality of the target
+space.
 
 ## Main results
 
-* `Seminorm.integral_sup'_mul_seminorm_le_integral_seminorm_sum_smul_gaussianReal`:
+* {forward}`Seminorm.integral_sup'_mul_seminorm_le_integral_seminorm_sum_smul_gaussianReal`:
   expected seminorm of a centered Gaussian sum bounds the expected maximum summand seminorm.
-* `Seminorm.mul_sqrt_log_card_div_le_integral_seminorm_sum_smul_gaussianReal`:
-  logarithmic lower bound `c * √(log m) / 32` for standard Gaussian sums.
-* `Seminorm.mul_sqrt_log_finrank_div_le_integral_seminorm_stdGaussian`: logarithmic
+* {forward}`Seminorm.mul_sqrt_log_card_div_le_integral_seminorm_sum_smul_gaussianReal`:
+  logarithmic lower bound $`c \cdot \sqrt{\log m} / 32` for standard Gaussian sums.
+* {forward}`Seminorm.mul_sqrt_log_finrank_div_le_integral_seminorm_stdGaussian`: logarithmic
   lower bound for the standard Gaussian expectation of a seminorm on a finite-dimensional inner
   product space.
-* `LinearMap.mul_sqrt_log_finrank_div_le_integral_norm_comp_stdGaussian`: logarithmic lower
+* {forward}`LinearMap.mul_sqrt_log_finrank_div_le_integral_norm_comp_stdGaussian`: logarithmic lower
   bound for the standard Gaussian expected norm of a linear map.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §13.3.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §13.3.
 -/
 
 public section
@@ -199,10 +205,10 @@ private theorem integral_sup'_mul_seminorm_le_integral_pi_gaussianReal [Fintype 
   rw [← hlhs, integral_integral_swap hF_int]
   exact integral_mono hM_int hF_int.integral_prod_right hpt
 
-/-- **Unconditional comparison for centered Gaussian sums (seminorm form).** For centered real
-Gaussian variables `g i` that are independent on `s` and any real seminorm `p`, the expected
-seminorm of `∑ i ∈ s, g i ω • v i` bounds the expected largest summand seminorm
-`sup_{i ∈ s} |g i ω| * p (v i)`. -/
+/-- *Unconditional comparison for centered Gaussian sums (seminorm form).* For centered real
+Gaussian variables $`g(i)` that are independent on {lean}`s` and any real seminorm {lean}`p`, the
+expected seminorm of $`\sum_{i \in s} g(i)(\omega) \cdot v(i)` bounds the expected largest summand
+seminorm $`\sup_{i \in s} |g(i)(\omega)| \cdot p(v(i))`. -/
 theorem integral_sup'_mul_seminorm_le_integral_seminorm_sum_smul_gaussianReal
     [AddCommGroup E] [Module ℝ E] (p : Seminorm ℝ E) {s : Finset ι} (hs : s.Nonempty) (v : ι → E)
     (hindep : iIndepFun (fun i : s ↦ g i) P)
@@ -240,9 +246,10 @@ end Seminorm
 
 namespace TauCeti.Probability
 
-/-- **Unconditional comparison for centered Gaussian sums (norm form).** For centered real Gaussian
-variables `g i` that are independent on `s`, the expected norm of `∑ i ∈ s, g i ω • v i` bounds the
-expected maximum summand norm `sup_{i ∈ s} |g i ω| * ‖v i‖`. -/
+/-- *Unconditional comparison for centered Gaussian sums (norm form).* For centered real Gaussian
+variables $`g(i)` that are independent on {lean}`s`, the expected norm of
+$`\sum_{i \in s} g(i)(\omega) \cdot v(i)` bounds the expected maximum summand norm
+$`\sup_{i \in s} |g(i)(\omega)| \cdot \|v(i)\|`. -/
 theorem integral_sup'_mul_norm_le_integral_norm_sum_smul_gaussianReal
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] {s : Finset ι} (hs : s.Nonempty) (v : ι → E)
     (hindep : iIndepFun (fun i : s ↦ g i) P)
@@ -264,9 +271,9 @@ variable {Ω ι E : Type*} [MeasurableSpace Ω] [Fintype ι] [Nonempty ι] {P : 
 
 namespace Seminorm
 
-/-- **Logarithmic lower bound for standard Gaussian vector sums (seminorm form).** If `g i` are
-`m` independent standard Gaussian variables and `p (v i) ≥ c ≥ 0` for every `i`, then
-`c * √(log m) / 32 ≤ ∫ ω, p (∑ i, g i ω • v i) ∂P`. -/
+/-- *Logarithmic lower bound for standard Gaussian vector sums (seminorm form).* If $`g(i)` are
+$`m` independent standard Gaussian variables and $`p(v(i)) \ge c \ge 0` for every $`i`, then
+$`c \sqrt{\log m} / 32 \le \int p\left(\sum_i g(i)(\omega) \cdot v(i)\right) \partial P`. -/
 theorem mul_sqrt_log_card_div_le_integral_seminorm_sum_smul_gaussianReal
     [AddCommGroup E] [Module ℝ E] (p : Seminorm ℝ E) (v : ι → E)
     (hindep : iIndepFun g P) (hlaw : ∀ i, HasLaw (g i) (gaussianReal 0 1) P)
@@ -301,9 +308,9 @@ end Seminorm
 
 namespace TauCeti.Probability
 
-/-- **Logarithmic lower bound for standard Gaussian vector sums (norm form).** If `g i` are `m`
-independent standard Gaussian variables and `‖v i‖ ≥ c ≥ 0` for every `i`, then
-`c * √(log m) / 32 ≤ ∫ ω, ‖∑ i, g i ω • v i‖ ∂P`. -/
+/-- *Logarithmic lower bound for standard Gaussian vector sums (norm form).* If $`g(i)` are $`m`
+independent standard Gaussian variables and $`\|v i\| \ge c \ge 0` for every $`i`, then
+$`c \sqrt{\log m} / 32 \le \int \left\|\sum_i g(i)(\omega) \cdot v(i)\right\| \partial P`. -/
 theorem mul_sqrt_log_card_div_le_integral_norm_sum_smul_gaussianReal
     [SeminormedAddCommGroup E] [NormedSpace ℝ E] (v : ι → E)
     (hindep : iIndepFun g P) (hlaw : ∀ i, HasLaw (g i) (gaussianReal 0 1) P)
@@ -334,8 +341,10 @@ theorem integrable_seminorm_stdGaussian (p : Seminorm ℝ E) :
   rw [Real.norm_eq_abs, abs_of_nonneg (apply_nonneg p x)]
   exact hC x
 
-/-- If an orthonormal basis `b` of `E` satisfies `c ≤ p (b i)` for every `i`, then the expected
-value of `p` under `stdGaussian E` is at least `c * √(log (finrank ℝ E)) / 32`. -/
+/-- If an orthonormal basis {lean}`b` of {lean}`E` satisfies $`c \le p(b(i))` for every $`i`, then
+the expected value of {lean}`p` under {lean}`stdGaussian E` is at least
+{lean}`c * √(log (Module.finrank ℝ E)) / 32`.
+-/
 theorem mul_sqrt_log_finrank_div_le_integral_seminorm_stdGaussian [Fintype ι] [Nonempty ι]
     (p : Seminorm ℝ E) (b : OrthonormalBasis ι ℝ E) {c : ℝ} (hc : 0 ≤ c)
     (hb : ∀ i, c ≤ p (b i)) :
@@ -351,8 +360,9 @@ end Seminorm
 
 namespace LinearMap
 
-/-- If an orthonormal basis `b` of `E` satisfies `c ≤ ‖T (b i)‖` for every `i`, then the expected
-norm of `T x` under `stdGaussian E` is at least `c * √(log (finrank ℝ E)) / 32`. -/
+/-- If an orthonormal basis {lean}`b` of {lean}`E` satisfies $`c \le \|T (b i)\|` for every $`i`,
+then the expected norm of $`T(x)` under {lean}`stdGaussian E` is at least
+{lean}`c * √(log (Module.finrank ℝ E)) / 32`. -/
 theorem mul_sqrt_log_finrank_div_le_integral_norm_comp_stdGaussian [Fintype ι] [Nonempty ι]
     [SeminormedAddCommGroup F] [NormedSpace ℝ F] (T : E →ₗ[ℝ] F) (b : OrthonormalBasis ι ℝ E)
     {c : ℝ} (hc : 0 ≤ c) (hb : ∀ i, c ≤ ‖T (b i)‖) :

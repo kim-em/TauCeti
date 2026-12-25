@@ -9,13 +9,15 @@ public import TauCeti.Probability.Distributions.Hypoexponential.Cdf
 public import TauCeti.Probability.Distributions.Gamma.Quantile
 import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Quantiles of hypoexponential laws
 
-For a nonempty family of positive rates and an interior level `u`, the hypoexponential
-quantile is the unique root of `cdf (hypoexponentialMeasure r) x = u`, and every such root is
-positive. The quantile is continuous and strictly increasing in `u`, with one-sided limits
-zero and positive infinity. The empty family is the Dirac law at zero, whose interior
+For a nonempty family of positive rates and an interior level $`u`, the hypoexponential quantile is
+the unique root of $`\operatorname{cdf}(\operatorname{hypoexponentialMeasure}(r), x) = u`, and every
+such root is positive. The quantile is continuous and strictly increasing in $`u`, with one-sided
+limits zero and positive infinity. The empty family is the Dirac law at zero, whose interior
 quantiles are zero, and equal rates recover the Erlang quantile.
 
 The characterization uses only the qualitative cdf, so it covers repeated rates without a
@@ -23,7 +25,7 @@ partial-fraction expansion.
 
 ## References
 
-* S. M. Ross, *Introduction to Probability Models*, 12th ed., Academic Press (2019), Chapter 5.
+* S. M. Ross, _Introduction to Probability Models_, 12th ed., Academic Press (2019), Chapter 5.
 -/
 
 public section

@@ -13,44 +13,56 @@ public import Mathlib.MeasureTheory.Integral.Average
 public import Mathlib.MeasureTheory.MeasurableSpace.Invariants
 import Mathlib.Data.EReal.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant measurable representatives and pre-ergodic conditional expectations
 
-Within the ambient-almost-everywhere strongly measurable real-valued functions, this file
-identifies almost-everywhere invariance under a nonsingular endomorphism with almost-everywhere
-strong measurability for Mathlib's invariant σ-algebra. It also records that for a pre-ergodic map
-on a finite measure space, the invariant σ-algebra is `μ`-trivial, so conditional expectation given
-`MeasurableSpace.invariants T` collapses almost everywhere to the constant space average.
+Within the ambient-almost-everywhere strongly measurable real-valued functions, this file identifies
+almost-everywhere invariance under a nonsingular endomorphism with almost-everywhere strong
+measurability for Mathlib's invariant σ-algebra. It also records that for a pre-ergodic map on a
+finite measure space, the invariant σ-algebra is $`\mu`-trivial, so conditional expectation given
+{name}`MeasurableSpace.invariants` of $`T` collapses almost everywhere to the constant space
+average.
 
 The nontrivial direction replaces an almost invariant real-valued function by a pointwise
-invariant representative.  For an ambient-measurable representative `g`, the replacement is the
+invariant representative.  For an ambient-measurable representative $`g`, the replacement is the
 real part of
 
-`limsup (fun n => g (T^[n] ω))`.
+$`\limsup_{n} g(T^{n}(\omega))`.
 
 Dropping the first term does not change this limsup, so the replacement is pointwise invariant.
 Nonsingularity transports the original a.e. invariance along every iterate, making the replacement
-a.e. equal to `g`.
+a.e. equal to $`g`.
 
 ## Main results
 
-* `aestronglyMeasurable_invariants_of_comp_ae_eq` — an ambient-a.e. strongly measurable,
-  a.e. invariant function has an invariant measurable representative;
-* `aestronglyMeasurable_invariants_iff_comp_ae_eq` — the characteristic equivalence;
-* `fixedSpace_eq_lpMeas_invariants` — the `Lᵖ` fixed space is exactly Mathlib's `lpMeas` subspace
-  for the invariant σ-algebra;
-* `PreErgodic.condExp_invariants_ae_eq_average` and
-  `PreErgodic.condExp_invariants_ae_eq_integral` — conditional expectation given the invariant
-  σ-algebra of a pre-ergodic map is almost everywhere the space average / integral (requiring no
-  integrability hypothesis).
+* {forward (full := TauCeti.Probability.aestronglyMeasurable_invariants_of_comp_ae_eq)}`aestronglyMeasurable_invariants_of_comp_ae_eq`
+  — an ambient-a.e. strongly measurable, a.e. invariant function has an invariant measurable
+  representative;
+* {forward (full := TauCeti.Probability.aestronglyMeasurable_invariants_iff_comp_ae_eq)}`aestronglyMeasurable_invariants_iff_comp_ae_eq`
+  — the characteristic equivalence;
+* {forward (full := TauCeti.Probability.fixedSpace_eq_lpMeas_invariants)}`fixedSpace_eq_lpMeas_invariants`
+  — the $`L^p` fixed space is exactly Mathlib's
+  {forward_lean (ns := MeasureTheory.MeasurePreserving)}`lpMeas` subspace for the invariant
+  σ-algebra;
+* {forward}`PreErgodic.condExp_invariants_ae_eq_average` and
+  {forward}`PreErgodic.condExp_invariants_ae_eq_integral` — conditional expectation given the
+  invariant σ-algebra of a pre-ergodic map is almost everywhere the space average / integral
+  (requiring no integrability hypothesis).
 
-The invariant-representative construction and `Lᵖ` fixed-space proofs are adapted from
-`cameronfreer/exchangeability`, `Exchangeability/Ergodic/ShiftInvariantRepresentatives.lean` and
-`Exchangeability/Ergodic/InvariantSigma.lean`, at commit
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`.  This version is generalized from the path-space shift
-to an arbitrary nonsingular endomorphism at the function level (and a measure-preserving one on
-`Lᵖ`) and uses `MeasurableSpace.invariants` directly.
+The invariant-representative construction and $`L^p` fixed-space proofs are adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability),
+[Exchangeability/Ergodic/ShiftInvariantRepresentatives.lean](https://github.com/cameronfreer/exchangeability/blob/e0532e59ceff23edab44dda9ab0655debbc9cc22/Exchangeability/Ergodic/ShiftInvariantRepresentatives.lean)
+and
+[Exchangeability/Ergodic/InvariantSigma.lean](https://github.com/cameronfreer/exchangeability/blob/e0532e59ceff23edab44dda9ab0655debbc9cc22/Exchangeability/Ergodic/InvariantSigma.lean),
+at commit
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22).
+This version is generalized from the
+path-space shift to an arbitrary nonsingular endomorphism at the function level (and a
+measure-preserving one on $`L^p`) and uses {name}`MeasurableSpace.invariants` directly.
 -/
 
 public section
@@ -161,11 +173,11 @@ theorem aestronglyMeasurable_invariants_iff_comp_ae_eq {T : Ω → Ω} (hTm : Me
   ⟨fun h => AEStronglyMeasurable.comp_ae_eq_of_invariants hT h,
     aestronglyMeasurable_invariants_of_comp_ae_eq hTm hT hf⟩
 
-/-! ## The invariant subspace of `Lᵖ` -/
+/-! ## The invariant subspace of $`L^p` -/
 
 variable {p : ℝ≥0∞}
 
-/-- Membership in the `Lᵖ` fixed space is equivalent to almost-everywhere strong measurability for
+/-- Membership in the $`L^p` fixed space is equivalent to almost-everywhere strong measurability for
 the invariant σ-algebra. -/
 theorem mem_fixedSpace_iff_aestronglyMeasurable_invariants {T : Ω → Ω}
     (hT : MeasurePreserving T μ μ) (f : Lp ℝ p μ) :
@@ -176,7 +188,7 @@ theorem mem_fixedSpace_iff_aestronglyMeasurable_invariants {T : Ω → Ω}
     (aestronglyMeasurable_invariants_iff_comp_ae_eq hT.measurable hT.quasiMeasurePreserving
       (Lp.aestronglyMeasurable f)).symm
 
-/-- The `Lᵖ` fixed space of a measure-preserving endomorphism is the subspace of functions
+/-- The $`L^p` fixed space of a measure-preserving endomorphism is the subspace of functions
 almost-everywhere strongly measurable for its invariant σ-algebra. -/
 theorem fixedSpace_eq_lpMeas_invariants (T : Ω → Ω) (hT : MeasurePreserving T μ μ) :
     fixedSpace (𝕜 := ℝ) (E := ℝ) (p := p) T hT =
@@ -197,8 +209,8 @@ variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace
   [CompleteSpace E] {μ : Measure Ω} {T : Ω → Ω}
 
 /-- On a finite measure space, the conditional expectation of any function given the invariant
-σ-algebra of a pre-ergodic map is almost everywhere the constant space average `⨍ y, f y ∂μ`.
-No integrability hypothesis is needed: when `f` is not integrable, both sides vanish. -/
+σ-algebra of a pre-ergodic map is almost everywhere the constant space average {lean}`⨍ y, f y ∂μ`.
+No integrability hypothesis is needed: when {lean}`f` is not integrable, both sides vanish. -/
 theorem condExp_invariants_ae_eq_average [IsFiniteMeasure μ] (hT : PreErgodic T μ) (f : Ω → E) :
     μ[f | MeasurableSpace.invariants T] =ᵐ[μ] fun _ ↦ ⨍ y, f y ∂μ := by
   rcases eq_or_ne μ 0 with rfl | hμ
@@ -217,7 +229,7 @@ theorem condExp_invariants_ae_eq_average [IsFiniteMeasure μ] (hT : PreErgodic T
       smul_inv_smul₀ (measureReal_univ_ne_zero (μ := μ))]
 
 /-- On a probability space, the conditional expectation of any function given the invariant
-σ-algebra of a pre-ergodic map is almost everywhere the constant integral `∫ y, f y ∂μ`. -/
+σ-algebra of a pre-ergodic map is almost everywhere the constant integral {lean}`∫ y, f y ∂μ`. -/
 theorem condExp_invariants_ae_eq_integral [IsProbabilityMeasure μ] (hT : PreErgodic T μ)
     (f : Ω → E) :
     μ[f | MeasurableSpace.invariants T] =ᵐ[μ] fun _ ↦ ∫ y, f y ∂μ := by

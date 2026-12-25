@@ -8,16 +8,18 @@ module
 public import TauCeti.Probability.Distributions.Exponential.Basic
 public import TauCeti.Probability.Hazard
 
+set_option doc.verso true
+
 /-!
 # The exponential hazard
 
 The exponential law has constant hazard equal to its rate on the nonnegative half-line.
-Its integrated hazard is `r * x`. The survival is positive at every finite point, so the
+Its integrated hazard is $`r \cdot x`. The survival is positive at every finite point, so the
 density-based hazard is integrable on every compact interval.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, Vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, Vol. 1,
   2nd ed., Wiley, 1994.
 -/
 
@@ -57,7 +59,7 @@ theorem intervalIntegrable_exponentialPDFReal_div_one_sub_cdf (hr : 0 < r) (a b 
     (ae_of_all _ (exponentialPDFReal_nonneg hr)) a b
     (fun t _ => cdf_expMeasure_lt_one hr t)
 
-/-- The integrated exponential hazard on `[0, x]` is `r * x`. -/
+/-- The integrated exponential hazard on $`[0, x]` is $`r \cdot x`. -/
 @[simp]
 theorem integral_exponentialPDFReal_div_one_sub_cdf (hr : 0 < r) (hx : 0 ≤ x) :
     ∫ t in (0 : ℝ)..x, exponentialPDFReal r t / (1 - cdf (expMeasure r) t) = r * x := by

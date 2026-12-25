@@ -10,31 +10,40 @@ public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 public import TauCeti.Probability.Distributions.VonMisesFisher.Basic
 public import TauCeti.Probability.Distributions.VonMisesFisher.Moments
 import TauCeti.InformationTheory.KullbackLeibler.Tilted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximum entropy of the von Mises--Fisher law
 
-Let `σ` be the uniform probability on the unit sphere of a real inner product space `E` of
-dimension `d ≥ 2`. The mean resultant length `A_d(κ) = I_{d/2}(κ) / I_{d/2 - 1}(κ)` is the
-length of the mean of the von Mises--Fisher law of concentration `κ`. Among the probability laws
-`P` on the sphere with mean `A_d(κ) • m`, the von Mises--Fisher law of mean direction `m` and
-concentration `κ ≥ 0` has the least relative entropy with respect to `σ`, and it is the only law
+Let $`\sigma` be the uniform probability on the unit sphere of a real inner product space $`E` of
+dimension $`d \ge 2`. The mean resultant length
+$`A_d(\kappa) = I_{d/2}(\kappa) / I_{d/2 - 1}(\kappa)` is the length of the mean of the von
+Mises--Fisher law of concentration $`\kappa`. Among the probability laws $`P` on the sphere with
+mean $`A_d(\kappa) \cdot m`, the von Mises--Fisher law of mean direction $`m` and concentration
+$`\kappa \ge 0` has the least relative entropy with respect to $`\sigma`, and it is the only law
 with this value.
 
-The von Mises--Fisher law is the Gibbs measure `σ.tilted (-f)` of the nonnegative potential
-`f x = κ (1 - ⟪m, x⟫)`. The energy `∫ f dP` depends only on the mean of `P`, so the
-change-of-reference identity `TauCeti.klDiv_tilted_neg_add_ofReal_neg_log` gives the
-Pythagorean identity `klDiv P σ = klDiv P vMF + klDiv vMF σ`. Gibbs' inequality and its equality
-case `klDiv_eq_zero_iff` then give the result.
+The von Mises--Fisher law is the Gibbs measure, $`\sigma`
+{name (full := MeasureTheory.Measure.tilted)}`tilted` by $`-f`, of the nonnegative potential
+$`f(x) = \kappa (1 - \langle m, x \rangle)`. The energy $`\int f \, dP` depends only on the mean
+of $`P`, so the change-of-reference identity
+{name}`TauCeti.klDiv_tilted_neg_add_ofReal_neg_log` gives the Pythagorean identity
+$`\operatorname{klDiv}(P, \sigma) = \operatorname{klDiv}(P, \mathrm{vMF}) + \operatorname{klDiv}(\mathrm{vMF}, \sigma)`.
+Gibbs' inequality and its equality case
+{name (full := InformationTheory.klDiv_eq_zero_iff)}`klDiv_eq_zero_iff` then give the result.
 
 ## Main statements
 
-* `TauCeti.Probability.vonMisesFisherMeasure_eq_tilted`: the von Mises--Fisher law is the tilt of
-  `σ` by `-κ (1 - ⟪m, x⟫)`.
-* `TauCeti.Probability.klDiv_uniformSphereMeasure_eq_klDiv_vonMisesFisherMeasure_add`: the
-  Pythagorean identity `klDiv P σ = klDiv P vMF + klDiv vMF σ` for `P` with the mean of `vMF`.
-* `TauCeti.Probability.klDiv_vonMisesFisherMeasure_le`: the maximum entropy property, with its
-  equality case.
+* {forward}`TauCeti.Probability.vonMisesFisherMeasure_eq_tilted`: the von Mises--Fisher law is the
+  tilt of $`\sigma` by $`-\kappa (1 - \langle m, x \rangle)`.
+* {forward}`TauCeti.Probability.klDiv_uniformSphereMeasure_eq_klDiv_vonMisesFisherMeasure_add`: the
+  Pythagorean identity
+  $`\operatorname{klDiv}(P, \sigma) = \operatorname{klDiv}(P, \mathrm{vMF}) + \operatorname{klDiv}(\mathrm{vMF}, \sigma)`
+  for $`P` with the mean of $`\mathrm{vMF}`.
+* {forward}`TauCeti.Probability.klDiv_vonMisesFisherMeasure_le`: the maximum entropy property, with
+  its equality case.
 
 ## References
 
@@ -55,8 +64,8 @@ namespace TauCeti.Probability
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- For `κ ≥ 0`, the von Mises--Fisher law of direction `m` and concentration `κ` is the tilt of
-the uniform sphere law by `-κ (1 - ⟪m, x⟫)`. -/
+/-- For $`\kappa \ge 0`, the von Mises--Fisher law of direction {lean}`m` and concentration
+{lean}`κ` is the tilt of the uniform sphere law by $`-\kappa (1 - \langle m, x \rangle)`. -/
 theorem vonMisesFisherMeasure_eq_tilted (m : sphere (0 : E) 1) {κ : ℝ} (hκ : 0 ≤ κ) :
     vonMisesFisherMeasure m κ =
       (uniformSphereMeasure E).tilted fun x ↦ -(κ * (1 - ⟪(m : E), (x : E)⟫)) := by
@@ -73,14 +82,17 @@ theorem vonMisesFisherMeasure_eq_tilted (m : sphere (0 : E) 1) {κ : ℝ} (hκ :
   ring
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- For `κ ≥ 0` and a point `x` of the unit sphere, `κ (1 - ⟪m, x⟫)` is nonnegative. -/
+/-- For $`\kappa \ge 0` and a point {lean}`x` of the unit sphere,
+{lean}`κ * (1 - ⟪(m : E), (x : E)⟫)` is nonnegative.
+-/
 private theorem mul_one_sub_inner_nonneg (m x : sphere (0 : E) 1) {κ : ℝ} (hκ : 0 ≤ κ) :
     0 ≤ κ * (1 - ⟪(m : E), (x : E)⟫) :=
   mul_nonneg hκ (sub_nonneg.2 (real_inner_le_one_of_norm_eq_one (norm_eq_of_mem_sphere m)
     (norm_eq_of_mem_sphere x)))
 
-/-- The energy `∫ κ (1 - ⟪m, x⟫) dQ` of a probability law `Q` on the unit sphere, with the
-integrand cut at zero, is `κ (1 - ⟪m, ∫ x dQ⟫)` cut at zero. -/
+/-- The energy $`\int \kappa (1 - \langle m, x \rangle) \, dQ` of a probability law {lean}`Q` on the
+unit sphere, with the integrand cut at zero, is $`\kappa (1 - \langle m, \int x \, dQ \rangle)` cut
+at zero. -/
 private theorem lintegral_ofReal_mul_one_sub_inner (m : sphere (0 : E) 1) (κ : ℝ)
     (Q : Measure (sphere (0 : E) 1)) [IsProbabilityMeasure Q] :
     ∫⁻ x, ENNReal.ofReal (κ * (1 - ⟪(m : E), (x : E)⟫)) ∂Q =
@@ -106,8 +118,8 @@ private theorem lintegral_ofReal_mul_one_sub_inner (m : sphere (0 : E) 1) (κ : 
     refine (lintegral_congr fun x ↦ ENNReal.ofReal_of_nonpos ?_).trans lintegral_zero
     exact mul_nonpos_iff.2 (Or.inr ⟨hκ.le, sub_nonneg.2 (h1 x)⟩)
 
-/-- The von Mises--Fisher law with natural parameter `η` has finite relative entropy with respect
-to the uniform sphere law. -/
+/-- The von Mises--Fisher law with natural parameter {lean}`η` has finite relative entropy with
+respect to the uniform sphere law. -/
 theorem klDiv_vonMisesFisherNaturalMeasure_ne_top (η : E) :
     klDiv (vonMisesFisherNaturalMeasure η) (uniformSphereMeasure E) ≠ ∞ := by
   have hc : Continuous fun x : sphere (0 : E) 1 ↦ ⟪η, (x : E)⟫ := by fun_prop
@@ -115,9 +127,11 @@ theorem klDiv_vonMisesFisherNaturalMeasure_ne_top (η : E) :
   exact klDiv_tilted_left_ne_top
     (hc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
 
-/-- **Pythagorean identity.** Let `κ ≥ 0` and let `P` be a probability law on the unit sphere
-with the same mean as the von Mises--Fisher law `vMF` of direction `m` and concentration `κ`. Then
-`klDiv P σ = klDiv P vMF + klDiv vMF σ`, where `σ` is the uniform sphere law. -/
+/-- *Pythagorean identity.* Let $`\kappa \ge 0` and let {lean}`P` be a probability law on the unit
+sphere with the same mean as the von Mises--Fisher law $`\mathrm{vMF}` of direction {lean}`m` and
+concentration {lean}`κ`. Then
+$`\operatorname{klDiv}(P, \sigma) = \operatorname{klDiv}(P, \mathrm{vMF}) + \operatorname{klDiv}(\mathrm{vMF}, \sigma)`,
+where $`\sigma` is the uniform sphere law. -/
 theorem klDiv_uniformSphereMeasure_eq_klDiv_vonMisesFisherMeasure_add (m : sphere (0 : E) 1)
     {κ : ℝ} (hκ : 0 ≤ κ) (P : Measure (sphere (0 : E) 1)) [IsProbabilityMeasure P]
     (hP : ∫ x, (x : E) ∂P = ∫ x, (x : E) ∂vonMisesFisherMeasure m κ) :
@@ -141,9 +155,10 @@ theorem klDiv_uniformSphereMeasure_eq_klDiv_vonMisesFisherMeasure_add (m : spher
   rw [hVσ, ← add_assoc, add_comm (klDiv P _), add_assoc] at hPσ
   exact ((ENNReal.add_right_inj ENNReal.ofReal_ne_top).1 hPσ).symm
 
-/-- **Maximum entropy, inequality.** Let `κ ≥ 0` and let `P` be a probability law on the unit
-sphere with the same mean as the von Mises--Fisher law of direction `m` and concentration `κ`.
-Then this law has relative entropy with respect to the uniform sphere law at most that of `P`. -/
+/-- *Maximum entropy, inequality.* Let $`\kappa \ge 0` and let {lean}`P` be a probability law on the
+unit sphere with the same mean as the von Mises--Fisher law of direction {lean}`m` and concentration
+{lean}`κ`. Then this law has relative entropy with respect to the uniform sphere law at most that of
+{lean}`P`. -/
 theorem klDiv_vonMisesFisherMeasure_le_klDiv (m : sphere (0 : E) 1) {κ : ℝ} (hκ : 0 ≤ κ)
     (P : Measure (sphere (0 : E) 1)) [IsProbabilityMeasure P]
     (hP : ∫ x, (x : E) ∂P = ∫ x, (x : E) ∂vonMisesFisherMeasure m κ) :
@@ -152,10 +167,10 @@ theorem klDiv_vonMisesFisherMeasure_le_klDiv (m : sphere (0 : E) 1) {κ : ℝ} (
   rw [klDiv_uniformSphereMeasure_eq_klDiv_vonMisesFisherMeasure_add m hκ P hP]
   exact le_add_self
 
-/-- **Maximum entropy, equality case.** Let `κ ≥ 0` and let `P` be a probability law on the unit
-sphere with the same mean as the von Mises--Fisher law of direction `m` and concentration `κ`.
-Then `P` has the same relative entropy with respect to the uniform sphere law as this law if and
-only if `P` is this law. -/
+/-- *Maximum entropy, equality case.* Let $`\kappa \ge 0` and let {lean}`P` be a probability law on
+the unit sphere with the same mean as the von Mises--Fisher law of direction {lean}`m` and
+concentration {lean}`κ`. Then {lean}`P` has the same relative entropy with respect to the uniform
+sphere law as this law if and only if {lean}`P` is this law. -/
 theorem klDiv_eq_klDiv_vonMisesFisherMeasure_iff (m : sphere (0 : E) 1) {κ : ℝ} (hκ : 0 ≤ κ)
     (P : Measure (sphere (0 : E) 1)) [IsProbabilityMeasure P]
     (hP : ∫ x, (x : E) ∂P = ∫ x, (x : E) ∂vonMisesFisherMeasure m κ) :
@@ -170,10 +185,11 @@ theorem klDiv_eq_klDiv_vonMisesFisherMeasure_iff (m : sphere (0 : E) 1) {κ : �
   conv_lhs => rhs; rw [← zero_add (klDiv (vonMisesFisherMeasure m κ) _)]
   exact ENNReal.add_left_inj hne
 
-/-- **Maximum entropy of the von Mises--Fisher law.** Let `κ ≥ 0` and let `P` be a probability
-law on the unit sphere of a space of dimension `d ≥ 2` with mean `A_d(κ) • m`. Then the von
-Mises--Fisher law of direction `m` and concentration `κ` has relative entropy with respect to the
-uniform sphere law at most that of `P`, with equality if and only if `P` is this law. -/
+/-- *Maximum entropy of the von Mises--Fisher law.* Let $`\kappa \ge 0` and let {lean}`P` be a
+probability law on the unit sphere of a space of dimension $`d \ge 2` with mean
+$`A_d(\kappa) \cdot m`. Then the von Mises--Fisher law of direction {lean}`m` and concentration
+{lean}`κ` has relative entropy with respect to the uniform sphere law at most that of {lean}`P`,
+with equality if and only if {lean}`P` is this law. -/
 theorem klDiv_vonMisesFisherMeasure_le (hd : 2 ≤ Module.finrank ℝ E) (m : sphere (0 : E) 1)
     {κ : ℝ} (hκ : 0 ≤ κ) (P : Measure (sphere (0 : E) 1)) [IsProbabilityMeasure P]
     (hP : ∫ x, (x : E) ∂P = vmfMeanResultantLength (Module.finrank ℝ E) κ • (m : E)) :

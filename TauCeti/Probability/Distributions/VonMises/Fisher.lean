@@ -10,22 +10,27 @@ public import TauCeti.Probability.Distributions.VonMises.Basic
 public import TauCeti.Probability.Distributions.VonMisesFisher.Basic
 
 import TauCeti.MeasureTheory.Measure.Tilted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Von Mises laws as planar von Mises–Fisher laws
 
-The cosine-sine parametrization carries `vonMisesMeasure m κ` on the additive circle to
-`vonMisesFisherMeasure (circleSphereHomeomorph m) κ` on the planar unit sphere. The inverse
-homeomorphism recovers the circle law from every planar von Mises–Fisher law. Both identities
-include zero concentration and the zero measures at negative concentration, and have
-`HasLaw` forms for random variables on either carrier.
+The cosine-sine parametrization carries
+{forward_lean (ns := TauCeti.Probability)}`vonMisesMeasure m κ` on the additive circle to
+{forward_lean (ns := TauCeti.Probability)}`vonMisesFisherMeasure (circleSphereHomeomorph m) κ` on
+the planar unit sphere. The inverse homeomorphism recovers the circle law from every planar von
+Mises–Fisher law. Both identities include zero concentration and the zero measures at negative
+concentration, and have {name}`ProbabilityTheory.HasLaw` forms for random variables on either
+carrier.
 
 The identification uses the Haar-to-sphere transport, the cosine difference formula for
-the inner product, and `MeasureTheory.Measure.map_tilted`.
+the inner product, and {name}`MeasureTheory.Measure.map_tilted`.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), sections 3.5.4 and 9.3.2.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), sections 3.5.4 and 9.3.2.
 -/
 
 public section

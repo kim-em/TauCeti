@@ -9,41 +9,46 @@ public import TauCeti.Probability.Distributions.FisherSnedecor.ChiSquared
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Basic
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncentral F laws
 
-For positive degrees of freedom `m` and `n` and noncentrality `l ≥ 0`, the noncentral F law is
-the law of the variance ratio `(U / m) / (V / n)` of independent variables `U` and `V`, where
-`U` is noncentral chi-squared with degree `m` and noncentrality `l` and `V` is central
-chi-squared with degree `n`. Invalid degrees give the zero measure.
+For positive degrees of freedom $`m` and $`n` and noncentrality $`l \ge 0`, the noncentral F law is
+the law of the variance ratio $`(U / m) / (V / n)` of independent variables $`U` and $`V`, where
+$`U` is noncentral chi-squared with degree $`m` and noncentrality $`l` and $`V` is central
+chi-squared with degree $`n`. Invalid degrees give the zero measure.
 
 Since the noncentral chi-squared law is a Poisson mixture of central chi-squared laws, the
-noncentral F law is the Poisson mixture, with weights of rate `l / 2`, of the scaled central F
-laws `((m + 2 * j) / m) • F(m + 2 * j, n)`. This presentation is the route to the density,
+noncentral F law is the Poisson mixture, with weights of rate $`l / 2`, of the scaled central F laws
+$`((m + 2 \cdot j) / m) \cdot F(m + 2 \cdot j, n)`. This presentation is the route to the density,
 distribution function, quantile and moments of the family.
 
 ## Main definitions
 
-* `TauCeti.Probability.noncentralFMeasure` — the noncentral F law.
+* {forward}`TauCeti.Probability.noncentralFMeasure` — the noncentral F law.
 
 ## Main results
 
-* `TauCeti.Probability.isProbabilityMeasure_noncentralFMeasure` — normalization.
-* `TauCeti.Probability.noncentralFMeasure_eq_sum` and
-  `TauCeti.Probability.noncentralFMeasure_eq_bind` — the Poisson mixture of scaled central F laws.
-* `TauCeti.Probability.noncentralFMeasure_zero_noncentrality` — zero noncentrality gives
+* {forward}`TauCeti.Probability.isProbabilityMeasure_noncentralFMeasure` — normalization.
+* {forward}`TauCeti.Probability.noncentralFMeasure_eq_sum` and
+  {forward}`TauCeti.Probability.noncentralFMeasure_eq_bind` — the Poisson mixture of scaled central
+  F laws.
+* {forward}`TauCeti.Probability.noncentralFMeasure_zero_noncentrality` — zero noncentrality gives
   Fisher's F law.
-* `TauCeti.Probability.absolutelyContinuous_noncentralFMeasure` — the law has a density with
-  respect to Lebesgue measure.
-* `TauCeti.Probability.support_noncentralFMeasure` — the topological support is `[0, ∞)`.
-* `TauCeti.Probability.measurable_noncentralFMeasure` — joint parameter measurability.
-* `TauCeti.Probability.hasLaw_noncentralF_of_noncentralChiSquared` — the random-variable form of
-  the defining ratio.
+* {forward}`TauCeti.Probability.absolutelyContinuous_noncentralFMeasure` — the law has a density
+  with respect to Lebesgue measure.
+* {forward}`TauCeti.Probability.support_noncentralFMeasure` — the topological support is
+  $`[0, \infty)`.
+* {forward}`TauCeti.Probability.measurable_noncentralFMeasure` — joint parameter measurability.
+* {forward}`TauCeti.Probability.hasLaw_noncentralF_of_noncentralChiSquared` — the random-variable
+  form of the defining ratio.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
 -/
 
@@ -58,9 +63,10 @@ namespace TauCeti.Probability
 
 variable {m n : ℝ} {l : ℝ≥0}
 
-/-- The noncentral F law with numerator degree `m`, denominator degree `n` and noncentrality `l`:
-the law of `(U / m) / (V / n)` for independent `U` with law `noncentralChiSquaredMeasure m l` and
-`V` with law `chiSquaredMeasure n`. It is the zero measure unless `0 < m` and `0 < n`. -/
+/-- The noncentral F law with numerator degree {lean}`m`, denominator degree {lean}`n` and
+noncentrality {lean}`l`: the law of $`(U / m) / (V / n)` for independent $`U` with law
+{lean}`noncentralChiSquaredMeasure m l` and $`V` with law {lean}`chiSquaredMeasure n`. It is the
+zero measure unless $`0 < m` and $`0 < n`. -/
 def noncentralFMeasure (m n : ℝ) (l : ℝ≥0) : Measure ℝ :=
   if 0 < m ∧ 0 < n then
     ((noncentralChiSquaredMeasure m l).prod (chiSquaredMeasure n)).map
@@ -108,9 +114,9 @@ instance isFiniteMeasure_noncentralFMeasure (m n : ℝ) (l : ℝ≥0) :
 
 /-! ### The Poisson mixture of scaled central F laws -/
 
-/-- The noncentral F law is the Poisson-weighted sum, with weights of rate `l / 2`, of the
-central F laws `F(m + 2 * j, n)` scaled by `(m + 2 * j) / m`. For `n ≤ 0` both sides are
-zero. -/
+/-- The noncentral F law is the Poisson-weighted sum, with weights of rate $`l / 2`, of the central
+F laws $`F(m + 2 \cdot j, n)` scaled by $`(m + 2 \cdot j) / m`. For $`n \le 0` both sides are zero.
+-/
 theorem noncentralFMeasure_eq_sum (hm : 0 < m) (l : ℝ≥0) :
     noncentralFMeasure m n l = Measure.sum fun j : ℕ ↦
       poissonMeasure (l / 2) {j} •
@@ -132,8 +138,8 @@ theorem noncentralFMeasure_eq_sum (hm : 0 < m) (l : ℝ≥0) :
   simp only [Function.comp_apply]
   field_simp
 
-/-- The noncentral F law as a `Measure.bind` mixture of scaled central F laws over the Poisson
-law of rate `l / 2`. -/
+/-- The noncentral F law as a {name}`Measure.bind` mixture of scaled central F laws over the Poisson
+law of rate $`l / 2`. -/
 theorem noncentralFMeasure_eq_bind (hm : 0 < m) (l : ℝ≥0) :
     noncentralFMeasure m n l = (poissonMeasure (l / 2)).bind fun j ↦
       (fisherSnedecorMeasure (m + 2 * j) n).map (fun x ↦ (m + 2 * j) / m * x) := by
@@ -172,7 +178,7 @@ theorem noncentralFMeasure_zero_noncentrality (m n : ℝ) :
   · rw [noncentralFMeasure_of_not_pos h, fisherSnedecorMeasure_of_not_pos h]
 
 /-- The noncentral F law dominates its Poisson-zero component, the central F law with the same
-degrees weighted by `exp (-l / 2)`, for every choice of parameters. -/
+degrees weighted by {lean}`exp (-l / 2)`, for every choice of parameters. -/
 theorem smul_fisherSnedecorMeasure_le_noncentralFMeasure (m n : ℝ) (l : ℝ≥0) :
     ENNReal.ofReal (exp (-(l : ℝ) / 2)) • fisherSnedecorMeasure m n ≤
       noncentralFMeasure m n l := by
@@ -281,9 +287,9 @@ theorem measurable_noncentralFMeasure :
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X Y : Ω → ℝ}
 
-/-- If `X` is noncentral chi-squared with degree `m` and noncentrality `l`, and `Y` is an
-independent central chi-squared variable with degree `n`, then the variance ratio
-`(X / m) / (Y / n)` has the noncentral F law. -/
+/-- If {lean}`X` is noncentral chi-squared with degree {lean}`m` and noncentrality {lean}`l`, and
+{lean}`Y` is an independent central chi-squared variable with degree {lean}`n`, then the variance
+ratio $`(X / m) / (Y / n)` has the noncentral F law. -/
 theorem hasLaw_noncentralF_of_noncentralChiSquared (hm : 0 < m) (hn : 0 < n)
     (hXY : IndepFun X Y P) (hX : HasLaw X (noncentralChiSquaredMeasure m l) P)
     (hY : HasLaw Y (chiSquaredMeasure n) P) :

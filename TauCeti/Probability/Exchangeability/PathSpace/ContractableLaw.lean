@@ -8,20 +8,27 @@ module
 public import TauCeti.Probability.Process.PathLaw.FiniteMarginals
 public import TauCeti.Probability.Exchangeability.PathSpace.Law.Basic
 import TauCeti.Data.Fin.StrictMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contractable laws on path space
 
-This file adds the path-law formulation of contractability, also called spreadability:
-a measure on `ℕ → α` is invariant under every strictly increasing reindexing of time.
-The process-level predicate `Contractable μ X` remains the main stochastic-process API;
-`ContractableLaw` names the equivalent path-space viewpoint needed by the de Finetti
-factorization and path-space dynamics.
+This file adds the path-law formulation of contractability, also called spreadability: a measure on
+$`\mathbb{N} \to \alpha` is invariant under every strictly increasing reindexing of time. The
+process-level predicate {name (full := TauCeti.Probability.Contractable)}`Contractable` μ X remains
+the main stochastic-process API;
+{forward (full := TauCeti.Probability.ContractableLaw)}`ContractableLaw` names the equivalent
+path-space viewpoint needed by the de Finetti factorization and path-space dynamics.
 
-This is the contractability analogue of `ExchangeableLaw`. It characterizes contractability by
-strictly increasing maps `ℕ → ℕ`, with finite-dimensional marginal consequences. The
-process-level ↔ path-law bridges live in `TauCeti.Probability.Exchangeability.PathSpace.Law.Bridge`,
-which imports this file and `Contractability`; no Mathlib infrastructure is vendored.
+This is the contractability analogue of
+{name (full := TauCeti.Probability.ExchangeableLaw)}`ExchangeableLaw`. It characterizes
+contractability by strictly increasing maps $`\mathbb{N} \to \mathbb{N}`, with finite-dimensional
+marginal consequences. The process-level ↔ path-law bridges live in
+{module -checked}`TauCeti.Probability.Exchangeability.PathSpace.Law.Bridge`, which imports this file
+and {module -checked}`TauCeti.Probability.Exchangeability.Contractability`; no Mathlib
+infrastructure is vendored.
 -/
 
 public section
@@ -41,14 +48,14 @@ every strictly increasing reindexing of the time coordinate. -/
 def ContractableLaw (ρ : Measure (ℕ → α)) : Prop :=
   ∀ φ : ℕ → ℕ, StrictMono φ → ρ.map (fun x : ℕ → α => fun k => x (φ k)) = ρ
 
-/-- Constructor for `ContractableLaw` from the defining map invariance. -/
+/-- Constructor for {name}`ContractableLaw` from the defining map invariance. -/
 theorem ContractableLaw.intro {ρ : Measure (ℕ → α)}
     (h : ∀ φ : ℕ → ℕ, StrictMono φ →
       ρ.map (fun x : ℕ → α => fun k => x (φ k)) = ρ) :
     ContractableLaw ρ :=
   h
 
-/-- Simp normal form for `ContractableLaw`. -/
+/-- Simp normal form for {name}`ContractableLaw`. -/
 @[simp]
 theorem contractableLaw_iff {ρ : Measure (ℕ → α)} :
     ContractableLaw ρ ↔
@@ -82,7 +89,7 @@ theorem contractableLaw_iff_forall_measurePreserving_reindex {ρ : Measure (ℕ 
     exact (hρ φ hφ).map_eq
 
 /-- The finite marginal of a contractable path law along any strictly increasing selection
-`k : Fin n → ℕ` equals its first-`n` prefix marginal. -/
+{lean}`k : Fin n → ℕ` equals its first-{lean}`n` prefix marginal. -/
 theorem ContractableLaw.map_prefixProj_of_strictMono {ρ : Measure (ℕ → α)}
     (hρ : ContractableLaw ρ) {n : ℕ} {k : Fin n → ℕ} (hk : StrictMono k) :
     ρ.map (fun x : ℕ → α => fun i : Fin n => x (k i)) =

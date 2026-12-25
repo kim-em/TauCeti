@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.Mixture.Basic
 public import TauCeti.Probability.Quantile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of probability mixtures
@@ -14,17 +17,17 @@ public import TauCeti.Probability.Quantile
 The cdf of a probability mixture is the mixing integral of the component cdfs. Combining this
 identity with the quantile--cdf adjunction characterizes its lower quantile without continuity or
 atomlessness assumptions. For a finite mixture, the integral becomes the weighted sum of the
-component cdfs given by `TauCeti.Probability.cdf_finiteMixtureMeasure`.
+component cdfs given by {name}`TauCeti.Probability.cdf_finiteMixtureMeasure`.
 
 These are adjunction formulas rather than root characterizations: atoms and flat portions of a
 mixture cdf can prevent an interior level from being attained uniquely.
 
 ## Main results
 
-* `MeasureTheory.Measure.quantile_bind_le_iff` characterizes a general mixture quantile by the
-  integral of its component cdfs.
-* `TauCeti.Probability.quantile_finiteMixtureMeasure_le_iff` specializes the quantile adjunction
-  to that finite sum.
+* {forward}`MeasureTheory.Measure.quantile_bind_le_iff` characterizes a general mixture quantile by
+  the integral of its component cdfs.
+* {forward}`TauCeti.Probability.quantile_finiteMixtureMeasure_le_iff` specializes the quantile
+  adjunction to that finite sum.
 -/
 
 public section
@@ -54,8 +57,8 @@ namespace TauCeti.Probability
 
 variable {I : Type*} [Fintype I] {p : StdSimplex NNReal I} {K : I → Measure ℝ} {u x : ℝ}
 
-/-- At an interior level, the quantile of a finite probability mixture lies below `x` exactly
-when the weighted sum of component cdfs at `x` reaches that level. Only the positive-weight
+/-- At an interior level, the quantile of a finite probability mixture lies below {lean}`x` exactly
+when the weighted sum of component cdfs at {lean}`x` reaches that level. Only the positive-weight
 components need to be probability measures. -/
 theorem quantile_finiteMixtureMeasure_le_iff
     (hK : ∀ i, 0 < p.weights i → IsProbabilityMeasure (K i)) (hu : u ∈ Ioo 0 1) :

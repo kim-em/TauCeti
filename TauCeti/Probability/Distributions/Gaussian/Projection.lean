@@ -12,55 +12,60 @@ import TauCeti.Analysis.InnerProductSpace.Projection.Perturbed
 import TauCeti.Statistics.LinearModel.ResidualVariance
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal projections of standard Gaussian vectors
 
-The projection of a standard Gaussian onto a subspace is standard Gaussian on that subspace.
-Its squared norm therefore has chi-squared law with degrees of freedom equal to the dimension
-of the subspace. Projections onto any family of mutually orthogonal subspaces are jointly
-independent, as are their squared norms. The product-measure identities describe their joint
-laws, and the `HasLaw` results transfer them to random vectors on any probability space.
+The projection of a standard Gaussian onto a subspace is standard Gaussian on that subspace. Its
+squared norm therefore has chi-squared law with degrees of freedom equal to the dimension of the
+subspace. Projections onto any family of mutually orthogonal subspaces are jointly independent, as
+are their squared norms. The product-measure identities describe their joint laws, and the
+{name}`ProbabilityTheory.HasLaw` results transfer them to random vectors on any probability space.
 
-On `EuclideanSpace ℝ ι`, a centred Gaussian law `N(0, S)` whose covariance quadratic form is
-`‖P x‖²`, for the orthogonal projection `P` onto a subspace `K`, is the image of the standard
-Gaussian under `P`, so its squared norm is chi-squared with `dim K` degrees of freedom; in
-particular `N(0, I - u uᵀ)` for a unit vector `u` gives `k - 1` degrees of freedom.
+On {forward_lean}`EuclideanSpace ℝ ι`, a centred Gaussian law $`N(0, S)` whose covariance quadratic
+form is $`\|P x\|^2`, for the orthogonal projection $`P` onto a subspace $`K`, is the image of the
+standard Gaussian under $`P`, so its squared norm is chi-squared with $`\dim K` degrees of freedom;
+in particular $`N(0, I - u u^T)` for a unit vector $`u` gives $`k - 1` degrees of freedom.
 
 Zero subspaces, zero-dimensional ambient spaces, and empty projection families are included.
 No assumption that the subspaces span the ambient space is needed.
 
 The proofs use Mathlib's standard Gaussian covariance and joint Gaussian independence criterion,
-and the Gaussian radius identity `TauCeti.Probability.stdGaussian_map_norm`.
+and the Gaussian radius identity {name}`TauCeti.Probability.stdGaussian_map_norm`.
 
-The projection-covariance results for `multivariateGaussian` are adapted from the lean-CKSD
-project (<https://github.com/bjbraams/lean-CKSD>, `CKSD/Asymptotics/AsymptoticTheory.lean`,
-private helper `multivariateGaussian_map_norm_sq_of_quadratic_eq`), here generalized from
-`I - u uᵀ` to any covariance with projection quadratic form.
+The projection-covariance results for {name}`ProbabilityTheory.multivariateGaussian` are adapted
+from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`, the private helper in
+its asymptotic-theory file computing the law of the squared norm of a multivariate Gaussian with
+a quadratic-form identity), here generalized from $`I - u u^T` to any covariance with projection
+quadratic form.
 
 ## Main results
 
-* `Submodule.map_orthogonalProjectionOnto_stdGaussian`,
-  `Submodule.map_norm_sq_starProjection_stdGaussian`: the projected standard Gaussian and the
-  chi-squared law of its squared norm;
-* `Submodule.lintegral_exp_mul_norm_starProjection_sq_stdGaussian`: the exponential moment
-  `E exp (t ‖P_K ξ‖²) = (1 - 2 t) ^ (-dim K / 2)` for `t < 1 / 2`;
-* `Submodule.integral_norm_sub_starProjection_sq_stdGaussian_prod`: for the observation
-  `Y = f + σ ξ` and an independent copy `Y' = f + σ ξ'`, the expected prediction error
-  `E ‖Y' - P_K Y‖² = ‖f - P_K f‖² + σ² (dim E + dim K)`;
-* `TauCeti.Probability.iIndepFun_orthogonalProjectionOnto_stdGaussian`: independence of the
+* {forward}`Submodule.map_orthogonalProjectionOnto_stdGaussian`,
+  {forward}`Submodule.map_norm_sq_starProjection_stdGaussian`: the projected standard Gaussian and
+  the chi-squared law of its squared norm;
+* {forward}`Submodule.lintegral_exp_mul_norm_starProjection_sq_stdGaussian`: the exponential moment
+  $`\mathbb{E} \exp(t \|P_K \xi\|^2) = (1 - 2 t)^{-\dim K / 2}` for $`t < 1 / 2`;
+* {forward}`Submodule.integral_norm_sub_starProjection_sq_stdGaussian_prod`: for the observation
+  $`Y = f + \sigma \xi` and an independent copy $`Y' = f + \sigma \xi'`, the expected prediction
+  error $`\mathbb{E} \|Y' - P_K Y\|^2 = \|f - P_K f\|^2 + \sigma^2 (\dim E + \dim K)`;
+* {forward}`TauCeti.Probability.iIndepFun_orthogonalProjectionOnto_stdGaussian`: independence of the
   projections onto mutually orthogonal subspaces;
-* `TauCeti.Probability.multivariateGaussian_zero_eq_map_starProjection_stdGaussian`,
-  `TauCeti.Probability.map_norm_sq_multivariateGaussian_of_dotProduct_mulVec_eq`: a centred
-  Gaussian law whose covariance form is `‖P x‖²` for an orthogonal projection `P` onto `K` is the
-  image of the standard Gaussian under `P`, and its squared norm is chi-squared with `dim K`
+* {forward}`TauCeti.Probability.multivariateGaussian_zero_eq_map_starProjection_stdGaussian`,
+  {forward}`TauCeti.Probability.map_norm_sq_multivariateGaussian_of_dotProduct_mulVec_eq`: a centred
+  Gaussian law whose covariance form is $`\|P x\|^2` for an orthogonal projection $`P` onto $`K` is
+  the image of the standard Gaussian under $`P`, and its squared norm is chi-squared with $`\dim K`
   degrees of freedom;
-* `TauCeti.Probability.map_norm_sq_multivariateGaussian_one_sub_vecMulVec`: for a unit vector
-  `u`, the squared norm under `N(0, I - u uᵀ)` is chi-squared with `k - 1` degrees of freedom.
+* {forward}`TauCeti.Probability.map_norm_sq_multivariateGaussian_one_sub_vecMulVec`: for a unit
+  vector $`u`, the squared norm under $`N(0, I - u u^T)` is chi-squared with $`k - 1` degrees of
+  freedom.
 
 ## References
 
-* M. L. Eaton, *Multivariate Statistics: A Vector Space Approach*, Chapter 3.
+* M. L. Eaton, _Multivariate Statistics: A Vector Space Approach_, Chapter 3.
 -/
 
 public section
@@ -103,9 +108,9 @@ theorem map_norm_sq_starProjection_stdGaussian (K : Submodule ℝ E) :
 
 open scoped ENNReal
 
-/-- **Exponential moments of a projected standard Gaussian vector**: for `t < 1 / 2`,
-`E exp (t ‖P_K ξ‖²) = (1 - 2 t) ^ (-dim K / 2)`, the moment generating function of the
-chi-squared law with `dim K` degrees of freedom at `t`. -/
+/-- *Exponential moments of a projected standard Gaussian vector*: for $`t < 1 / 2`,
+$`\mathbb{E} \exp(t \|P_K \xi\|^2) = (1 - 2 t)^{-\dim K / 2}`, the moment generating function of the
+chi-squared law with $`\dim K` degrees of freedom at {lean}`t`. -/
 theorem lintegral_exp_mul_norm_starProjection_sq_stdGaussian (K : Submodule ℝ E) {t : ℝ}
     (ht : t < 2⁻¹) :
     ∫⁻ ξ, ENNReal.ofReal (Real.exp (t * ‖K.starProjection ξ‖ ^ 2)) ∂stdGaussian E =
@@ -131,16 +136,17 @@ theorem integrable_norm_starProjection_sq_stdGaussian (K : Submodule ℝ E) :
     Integrable (fun ξ ↦ ‖K.starProjection ξ‖ ^ 2) (stdGaussian E) :=
   (K.starProjection.comp_memLp' IsGaussian.memLp_two_id).integrable_norm_pow two_ne_zero
 
-/-- The squared residual `‖Y - P_K Y‖²` of a projection estimator is integrable, for `Y = f + σ ξ`
-with `ξ` standard Gaussian. -/
+/-- The squared residual $`\|Y - P_K Y\|^2` of a projection estimator is integrable, for
+$`Y = f + \sigma \xi` with $`\xi` standard Gaussian. -/
 theorem integrable_norm_sub_starProjection_sq_stdGaussian (K : Submodule ℝ E) (f : E) (σ : ℝ) :
     Integrable (fun ξ ↦ ‖f + σ • ξ - K.starProjection (f + σ • ξ)‖ ^ 2) (stdGaussian E) := by
   have hY : MemLp (fun ξ ↦ f + σ • ξ) 2 (stdGaussian E) :=
     (memLp_const f).add (IsGaussian.memLp_two_id.const_smul σ)
   exact (hY.sub (K.starProjection.comp_memLp' hY)).integrable_norm_pow two_ne_zero
 
-/-- The squared prediction error `‖Y' - P_K Y‖²` of a projection estimator is integrable, for
-`Y = f + σ ξ` and `Y' = f + σ ξ'` with independent standard Gaussian vectors `ξ` and `ξ'`. -/
+/-- The squared prediction error $`\|Y' - P_K Y\|^2` of a projection estimator is integrable, for
+$`Y = f + \sigma \xi` and $`Y' = f + \sigma \xi'` with independent standard Gaussian vectors $`\xi`
+and $`\xi'`. -/
 theorem integrable_norm_sub_starProjection_sq_stdGaussian_prod (K : Submodule ℝ E) (f : E)
     (σ : ℝ) :
     Integrable (fun q : E × E ↦ ‖f + σ • q.2 - K.starProjection (f + σ • q.1)‖ ^ 2)
@@ -154,9 +160,9 @@ theorem integrable_norm_sub_starProjection_sq_stdGaussian_prod (K : Submodule �
     (K.starProjection.comp_memLp' ((memLp_const f).add (h1.const_smul σ)))).integrable_norm_pow
       two_ne_zero
 
-/-- **Expected prediction error of a projection estimator**: for the observation `Y = f + σ ξ` and
-an independent copy `Y' = f + σ ξ'`, with `ξ` and `ξ'` independent standard Gaussian vectors,
-`E ‖Y' - P_K Y‖² = ‖f - P_K f‖² + σ² (dim E + dim K)`. -/
+/-- *Expected prediction error of a projection estimator*: for the observation $`Y = f + \sigma \xi`
+and an independent copy $`Y' = f + \sigma \xi'`, with $`\xi` and $`\xi'` independent standard
+Gaussian vectors, $`\mathbb{E} \|Y' - P_K Y\|^2 = \|f - P_K f\|^2 + \sigma^2 (\dim E + \dim K)`. -/
 theorem integral_norm_sub_starProjection_sq_stdGaussian_prod (K : Submodule ℝ E) (f : E) (σ : ℝ) :
     ∫ q, ‖f + σ • q.2 - K.starProjection (f + σ • q.1)‖ ^ 2
         ∂(stdGaussian E).prod (stdGaussian E) =
@@ -236,8 +242,8 @@ open scoped Matrix
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- A centred Gaussian law whose covariance quadratic form is `‖P x‖²`, for the orthogonal
-projection `P` onto a subspace `K`, is the image of the standard Gaussian under `P`. -/
+/-- A centred Gaussian law whose covariance quadratic form is $`\|P x\|^2`, for the orthogonal
+projection $`P` onto a subspace {lean}`K`, is the image of the standard Gaussian under $`P`. -/
 theorem multivariateGaussian_zero_eq_map_starProjection_stdGaussian {S : Matrix ι ι ℝ}
     (hS : S.PosSemidef) (K : Submodule ℝ (EuclideanSpace ℝ ι))
     (hSK : ∀ x, WithLp.ofLp x ⬝ᵥ (S *ᵥ WithLp.ofLp x) = ‖K.starProjection x‖ ^ 2) :
@@ -249,10 +255,10 @@ theorem multivariateGaussian_zero_eq_map_starProjection_stdGaussian {S : Matrix 
   rw [← charFun_apply, charFun_stdGaussian, hSK]
   simp [neg_div]
 
-/-- **Gaussian vectors with projection covariance.** Under `N(0, S)` with `S` positive
-semidefinite and covariance quadratic form `xᵀ S x = ‖P x‖²` for the orthogonal projection `P`
-onto a subspace `K`, the squared norm `‖x‖²` has the chi-squared law with `dim K` degrees of
-freedom. -/
+/-- *Gaussian vectors with projection covariance.* Under $`N(0, S)` with {lean}`S` positive
+semidefinite and covariance quadratic form $`x^T S x = \|P x\|^2` for the orthogonal projection $`P`
+onto a subspace {lean}`K`, the squared norm $`\|x\|^2` has the chi-squared law with $`\dim K`
+degrees of freedom. -/
 theorem map_norm_sq_multivariateGaussian_of_dotProduct_mulVec_eq {S : Matrix ι ι ℝ}
     (hS : S.PosSemidef) (K : Submodule ℝ (EuclideanSpace ℝ ι))
     (hSK : ∀ x, WithLp.ofLp x ⬝ᵥ (S *ᵥ WithLp.ofLp x) = ‖K.starProjection x‖ ^ 2) :
@@ -262,9 +268,9 @@ theorem map_norm_sq_multivariateGaussian_of_dotProduct_mulVec_eq {S : Matrix ι 
     Measure.map_map (by fun_prop) (by fun_prop)]
   exact Submodule.map_norm_sq_starProjection_stdGaussian K
 
-/-- For a unit vector `u`, under the Gaussian law `N(0, I - u uᵀ)`, whose covariance is the
-orthogonal projection onto `u⊥`, the squared norm has the chi-squared law with `k - 1` degrees
-of freedom, where `k` is the dimension. -/
+/-- For a unit vector {lean}`u`, under the Gaussian law $`N(0, I - u u^T)`, whose covariance is the
+orthogonal projection onto $`u\bot`, the squared norm has the chi-squared law with $`k - 1` degrees
+of freedom, where $`k` is the dimension. -/
 theorem map_norm_sq_multivariateGaussian_one_sub_vecMulVec {u : EuclideanSpace ℝ ι}
     (hu : ‖u‖ = 1) :
     (multivariateGaussian 0 (1 - Matrix.vecMulVec (WithLp.ofLp u) (WithLp.ofLp u))).map

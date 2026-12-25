@@ -8,12 +8,14 @@ module
 public import TauCeti.Probability.Distributions.Stable.LevyMeasure
 import TauCeti.MeasureTheory.Integral.NormRpow
 
+set_option doc.verso true
+
 /-!
 # Small-jump moments of stable Lévy measures
 
-On a neighbourhood of zero, the absolute `q`th jump moment of a non-Gaussian stable Lévy
-measure is finite exactly when `α < q`. Its value is independent of skewness and is a
-constant times `r ^ (q - α)`. In particular, the small-jump second moment tends to zero,
+On a neighbourhood of zero, the absolute $`q`th jump moment of a non-Gaussian stable Lévy
+measure is finite exactly when $`\alpha < q`. Its value is independent of skewness and is a
+constant times $`r^{q - \alpha}`. In particular, the small-jump second moment tends to zero,
 whereas the first absolute moment is finite exactly below shape one.
 
 These estimates supply variance control for centered small-jump sums and first-moment
@@ -23,7 +25,7 @@ integrability, with Mathlib's sharp interval-power criterion and power integral.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -123,7 +125,7 @@ theorem integrableOn_abs_rpow_stableLevyMeasure_iff (hα : α ∈ Ioo 0 2)
     exact lt_of_integrableOn_abs_rpow (β := -β) hα (by simpa using hβ)
       (by linarith [(abs_le.mp hβ).1]) hr (by simpa only [Function.comp_def, abs_neg] using hh)
 
-/-- The small-jump absolute `q`th moment is independent of skewness. The strict exponent
+/-- The small-jump absolute {lean}`q`th moment is independent of skewness. The strict exponent
 hypothesis ensures integrability, including at the singularity at zero. -/
 theorem integral_abs_rpow_stableLevyMeasure_ball (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1)
     (hq : α < q) (hr : 0 ≤ r) :
@@ -198,7 +200,7 @@ theorem memLp_two_id_cond_stableLevyMeasure_smallJumpBand {α β ε r : ℝ} :
       MeasurableSet {x : ℝ | ε < |x| ∧ |x| ≤ r})] with x hx
   simpa only [id_eq, Real.norm_eq_abs] using hx.2
 
-/-- The exact second moment of stable jumps smaller than `r`, the quantity controlling
+/-- The exact second moment of stable jumps smaller than {lean}`r`, the quantity controlling
 the variance of centered small-jump remainders. -/
 theorem integral_sq_stableLevyMeasure_ball (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1)
     (hr : 0 ≤ r) :

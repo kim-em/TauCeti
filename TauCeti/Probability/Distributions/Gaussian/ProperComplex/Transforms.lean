@@ -9,21 +9,24 @@ public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Transforms
 public import TauCeti.LinearAlgebra.Matrix.PosSemidef
 
+set_option doc.verso true
+
 /-!
 # Real projections of proper complex Gaussian laws
 
-For a complex vector `q`, the real linear observable `Re (qᴴ z)` of a proper complex
-Gaussian is a scalar Gaussian. Its mean is `Re (qᴴ m)` and its variance is
-`Re (qᴴ C q) / 2`. This identifies its moment- and cumulant-generating functions and
-characteristic function, including singular covariance and zero-variance directions.
-Every real exponential moment exists, even at the invalid-covariance Dirac fallback.
+For a complex vector $`q`, the real linear observable $`\operatorname{Re}(q^H z)` of a proper
+complex Gaussian is a scalar Gaussian. Its mean is $`\operatorname{Re}(q^H m)` and its variance is
+$`\operatorname{Re}(q^H C q) / 2`. This identifies its moment- and cumulant-generating functions and
+characteristic function, including singular covariance and zero-variance directions. Every real
+exponential moment exists, even at the invalid-covariance Dirac fallback.
 
-The scalar law is obtained from `map_inner_multivariateGaussian` in split real
-coordinates, using `Matrix.dotProduct_realify_mulVec` for the variance.
+The scalar law is obtained from
+{name (full := TauCeti.Probability.map_inner_multivariateGaussian)}`map_inner_multivariateGaussian`
+in split real coordinates, using {name}`Matrix.dotProduct_realify_mulVec` for the variance.
 
 ## References
 
-* D. Tse and P. Viswanath, *Fundamentals of Wireless Communication*, Cambridge University
+* D. Tse and P. Viswanath, _Fundamentals of Wireless Communication_, Cambridge University
   Press, 2005, appendix A.
 -/
 
@@ -113,8 +116,8 @@ theorem charFun_map_re_dotProduct_properComplexGaussianMeasure (m q : ι → ℂ
   congr 1
   ring
 
-/-- A real projection `Re (w * z)` of a standard scalar proper complex Gaussian is a centered
-Gaussian with variance `‖w‖ ^ 2 / 2`. -/
+/-- A real projection $`\operatorname{Re} (w \cdot z)` of a standard scalar proper complex Gaussian
+is a centered Gaussian with variance $`\|w\|^2 / 2`. -/
 theorem map_re_mul_properComplexGaussianScalar (w : ℂ) :
     properComplexGaussianScalar.map (fun z ↦ (w * z).re) =
       gaussianReal 0 (‖w‖ ^ 2 / 2).toNNReal := by

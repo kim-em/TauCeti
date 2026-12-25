@@ -8,15 +8,17 @@ module
 public import TauCeti.Probability.Distributions.InverseGaussian.Basic
 import TauCeti.Probability.Cdf
 
+set_option doc.verso true
+
 /-!
 # Strict increase of inverse Gaussian cdfs
 
-At positive mean and shape, the inverse Gaussian cdf increases strictly on `[0, ∞)`,
-is positive exactly on `(0, ∞)`, and stays below one at every finite cutoff.
+At positive mean and shape, the inverse Gaussian cdf increases strictly on $`[0, \infty)`,
+is positive exactly on $`(0, \infty)`, and stays below one at every finite cutoff.
 These properties identify interior quantiles as unique positive roots of the explicit cdf.
 
 The support argument follows the hyperexponential cdf API in
-`TauCeti.Probability.Distributions.Hyperexponential.Cdf`.
+{module -checked}`TauCeti.Probability.Distributions.Hyperexponential.Cdf`.
 
 ## References
 

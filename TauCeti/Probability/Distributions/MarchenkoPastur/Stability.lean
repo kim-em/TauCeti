@@ -10,21 +10,22 @@ public import TauCeti.MeasureTheory.Measure.ResolventTransform.WeakConvergence
 import TauCeti.Probability.Distributions.MarchenkoPastur.Continuity
 import TauCeti.Basic.Complex.OfRealSub
 
+set_option doc.verso true
+
 /-!
 # Stability of the Marchenko–Pastur equation
 
-Write `P(y,z,w) = y z w² + (z+y-1)w + 1` and `m = m_{MP_y}(z)`, with the resolvent convention
-`m_μ(z) = ∫ (x-z)⁻¹ dμ(x)`. For `Im z > 0`, a small residual `P(y,z,w)` forces every `w` in the
-closed upper half-plane to be close to `m`. In particular there is no extra boundedness or
-tightness hypothesis on the approximate solutions. The estimate also applies when `y = 0`,
-where the equation becomes linear and the law is `δ₁`.
+Write $`P(y,z,w) = y z w^2 + (z+y-1)w + 1` and $`m = m_{\operatorname{MP}_y}(z)`, with the resolvent
+convention $`m_\mu(z) = \int (x-z)^{-1} \, d\mu(x)`. For $`\operatorname{Im} z > 0`, a small
+residual $`P(y,z,w)` forces every $`w` in the closed upper half-plane to be close to $`m`. In
+particular there is no extra boundedness or tightness hypothesis on the approximate solutions. The
+estimate also applies when $`y = 0`, where the equation becomes linear and the law is $`\delta_1`.
 
-The key factorization is
-`P(y,z,w) = z (w-m) (y w - (z m)⁻¹)`.
-Since `Im (z m) > 0`, the imaginary part of the last factor is bounded below by the positive
-number `-Im ((z m)⁻¹)`, uniformly over `Im w ≥ 0`. This gives a quantitative residual estimate.
-Weak continuity of `MP_y` then permits varying aspect ratios, including passage through `y = 1`
-and to `y = 0`.
+The key factorization is $`P(y,z,w) = z (w-m) (y w - (z m)^{-1})`. Since
+$`\operatorname{Im}(z(m)) > 0`, the imaginary part of the last factor is bounded below by the
+positive number $`-\operatorname{Im} ((z m)^{-1})`, uniformly over $`\operatorname{Im} w \ge 0`.
+This gives a quantitative residual estimate. Weak continuity of $`\operatorname{MP}_y` then permits
+varying aspect ratios, including passage through $`y = 1` and to $`y = 0`.
 
 The consuming results identify weak limits of deterministic and random probability measures
 from vanishing residuals, on a determining set of spectral parameters. They do not assume the
@@ -32,9 +33,9 @@ self-consistent equation: probabilistic matrix arguments must establish its resi
 
 ## References
 
-* Z. D. Bai, J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. D. Bai, J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   2nd ed., Springer, 2010, §3.3.1.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.4.
 -/
 
@@ -73,10 +74,10 @@ private lemma marchenkoPastur_quadratic_factor (hz : 0 < z.im) :
   apply mul_right_cancel₀ hne
   linear_combination z * w * hq + z * (w - m) * hi
 
-/-- **Stability of the Marchenko–Pastur equation.** At an upper-half-plane spectral parameter,
+/-- *Stability of the Marchenko–Pastur equation.* At an upper-half-plane spectral parameter,
 the distance from any point in the closed upper half-plane to the Marchenko–Pastur transform
 is bounded by its quadratic residual divided by a strictly positive constant. This includes
-the linear equation at `y = 0`. -/
+the linear equation at $`y = 0`. -/
 theorem norm_sub_resolventTransform_marchenkoPastur_le (hz : 0 < z.im) (hw : 0 ≤ w.im) :
     ‖w - resolventTransform (marchenkoPastur y) z‖ ≤
       ‖(y : ℂ) * z * (w * w) + (z + y - 1) * w + 1‖ /

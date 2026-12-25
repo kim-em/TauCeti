@@ -10,29 +10,33 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Basic.Real.Sign
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.Calculus.DSlope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic exponents of scalar stable laws
 
-This file defines the characteristic exponent of a scalar stable law in Nolan's `S₀`
-parameterization. This convention is continuous through shape one: away from shape one the
-imaginary part contains
-`sign u * |u| ^ α - u`, while at shape one its limiting logarithmic term is used explicitly.
+This file defines the characteristic exponent of a scalar stable law in Nolan's $`S_0`
+parameterization. This convention is continuous through shape one: away from shape one the imaginary
+part contains $`\operatorname{sign}(u) |u|^{\alpha} - u`, while at shape one its limiting
+logarithmic term is used explicitly.
 
-`continuous_stableCharacteristicExponent_params` proves this parameter continuity at every
-fixed frequency, using Mathlib's `dslope` to remove the shape-one singularity.
+{forward (full := TauCeti.Probability.continuous_stableCharacteristicExponent_params)}`continuous_stableCharacteristicExponent_params`
+proves this parameter continuity at every fixed frequency, using Mathlib's {name}`dslope` to remove
+the shape-one singularity.
 
-The exponent has real part `-|u| ^ α`, is compatible with reflection and complex conjugation,
+The exponent has real part $`-|u|^{\alpha}`, is compatible with reflection and complex conjugation,
 and is continuous at the origin for every positive shape. Its exponential therefore has modulus
-`exp (-|u| ^ α)`. The Gaussian and symmetric Cauchy exponents occur at shapes two and one.
+$`\exp (-|u|^{\alpha})`. The Gaussian and symmetric Cauchy exponents occur at shapes two and one.
 
-`stableS1Location` records the location parameter in Nolan's `S₁` convention. The final two
-identities give the corresponding `S₁` characteristic exponent without introducing a second
-family of stable measures.
+{forward (full := TauCeti.Probability.stableS1Location)}`stableS1Location` records the location
+parameter in Nolan's $`S_1` convention. The final two identities give the corresponding $`S_1`
+characteristic exponent without introducing a second family of stable measures.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -45,7 +49,7 @@ open scoped NNReal Topology
 
 namespace TauCeti.Probability
 
-/-- The characteristic exponent of a standardized scalar stable law in Nolan's `S₀`
+/-- The characteristic exponent of a standardized scalar stable law in Nolan's $`S_0`
 parameterization. Its value at zero is specified separately from the two displayed formulas. -/
 def stableCharacteristicExponent (α β u : ℝ) : ℂ :=
   if u = 0 then 0
@@ -146,8 +150,8 @@ theorem stableCharacteristicExponent_neg_skew (α β u : ℝ) :
           Complex.I_im, Complex.I_re, mul_one, zero_mul, add_zero, Complex.conj_im]
         ring
 
-/-- Scaling the argument by `b` is scaling by `|b|` with the skewness multiplied by the sign of
-`b`. At `b = 0` both sides are the value zero at the origin. -/
+/-- Scaling the argument by {lean}`b` is scaling by $`|b|` with the skewness multiplied by the sign
+of {lean}`b`. At $`b = 0` both sides are the value zero at the origin. -/
 theorem stableCharacteristicExponent_mul (α β b u : ℝ) :
     stableCharacteristicExponent α β (b * u) =
       stableCharacteristicExponent α (Real.sign b * β) (|b| * u) := by
@@ -157,7 +161,7 @@ theorem stableCharacteristicExponent_mul (α β b u : ℝ) :
   · simp
   · rw [Real.sign_of_pos hb, abs_of_pos hb, one_mul]
 
-/-- The imaginary part of the stable exponent is linear in the skewness parameter: it is `β`
+/-- The imaginary part of the stable exponent is linear in the skewness parameter: it is {lean}`β`
 times the imaginary part of the totally skewed exponent. -/
 theorem stableCharacteristicExponent_im_eq_mul (α β u : ℝ) :
     (stableCharacteristicExponent α β u).im =
@@ -173,7 +177,7 @@ theorem stableCharacteristicExponent_im_eq_mul (α β u : ℝ) :
     ring
 
 /-- Away from shape one, the imaginary part of the stable exponent is
-`β tan (π α / 2) (u |u| ^ (α - 1) - u)`; this form also holds at the origin. -/
+$`\beta \tan (\pi \alpha / 2) (u |u|^{\alpha - 1} - u)`; this form also holds at the origin. -/
 theorem stableCharacteristicExponent_im_of_ne_one {α : ℝ} (hα : α ≠ 1) (β u : ℝ) :
     (stableCharacteristicExponent α β u).im =
       β * Real.tan (π * α / 2) * (u * |u| ^ (α - 1) - u) := by
@@ -190,7 +194,7 @@ theorem stableCharacteristicExponent_im_of_ne_one {α : ℝ} (hα : α ≠ 1) (�
     Complex.ofReal_im, Complex.mul_im, Complex.ofReal_re, Complex.I_im, Complex.I_re, hsign]
   ring
 
-/-- At zero skewness the stable exponent is the real number `-|u| ^ α`, for every nonzero
+/-- At zero skewness the stable exponent is the real number $`-|u|^{\alpha}`, for every nonzero
 shape. -/
 theorem stableCharacteristicExponent_zero_skew {α : ℝ} (hα : α ≠ 0) (u : ℝ) :
     stableCharacteristicExponent α 0 u = ((-|u| ^ α : ℝ) : ℂ) := by
@@ -199,7 +203,7 @@ theorem stableCharacteristicExponent_zero_skew {α : ℝ} (hα : α ≠ 0) (u : 
   · rw [stableCharacteristicExponent_im_eq_mul]
     simp
 
-/-- At shape two the exponent is the centered Gaussian exponent `-u²`, independently of
+/-- At shape two the exponent is the centered Gaussian exponent $`-u^2`, independently of
 skewness. -/
 @[simp]
 theorem stableCharacteristicExponent_two (β u : ℝ) :
@@ -220,7 +224,7 @@ theorem stableCharacteristicExponent_one_zero (u : ℝ) :
   · rw [stableCharacteristicExponent_one 0 u]
     simp
 
-/-- The modulus of the exponential of a stable exponent is `exp (-|u| ^ α)`. -/
+/-- The modulus of the exponential of a stable exponent is {lean}`exp (-|u| ^ α)`. -/
 @[simp]
 theorem norm_exp_stableCharacteristicExponent {α : ℝ} (hα : α ≠ 0) (β u : ℝ) :
     ‖Complex.exp (stableCharacteristicExponent α β u)‖ = exp (-|u| ^ α) := by
@@ -338,7 +342,7 @@ private theorem continuousAt_stableCharacteristicExponent_im_params_one {u : ℝ
       (continuous_sin.continuousAt.comp ((ha.const_mul π).div_const 2))).mul (hdc.div hcc hn)
 
 /-- At each fixed frequency, the stable exponent depends continuously on shape and skewness
-throughout `0 < α ≤ 2`. In particular, the logarithmic branch is the limit at shape one. -/
+throughout $`0 < \alpha \le 2`. In particular, the logarithmic branch is the limit at shape one. -/
 theorem continuous_stableCharacteristicExponent_params (u : ℝ) :
     Continuous (fun p : Set.Ioc (0 : ℝ) 2 × ℝ ↦
       stableCharacteristicExponent p.1.val p.2 u) := by
@@ -378,7 +382,8 @@ theorem continuous_stableCharacteristicExponent_params (u : ℝ) :
     rw [← stableCharacteristicExponent_re p.1.property.1.ne' p.2 u]
     exact (Complex.re_add_im _).symm
 
-/-- The location in Nolan's `S₁` parameterization corresponding to an `S₀` location `m`. -/
+/-- The location in Nolan's $`S_1` parameterization corresponding to an $`S_0` location {lean}`m`.
+-/
 def stableS1Location (α β : ℝ) (s : ℝ≥0) (m : ℝ) : ℝ :=
   m - if s = 0 then 0
     else if α = 1 then 2 / π * β * s * log s
@@ -388,14 +393,14 @@ def stableS1Location (α β : ℝ) (s : ℝ≥0) (m : ℝ) : ℝ :=
 theorem stableS1Location_zero_scale (α β m : ℝ) : stableS1Location α β 0 m = m := by
   simp [stableS1Location]
 
-/-- The `S₁` correction does not depend on the location: the `S₁` location is the `S₀` location
-plus the `S₁` location of the same law centred at zero. -/
+/-- The $`S_1` correction does not depend on the location: the $`S_1` location is the $`S_0`
+location plus the $`S_1` location of the same law centred at zero. -/
 theorem stableS1Location_eq_add (α β : ℝ) (s : ℝ≥0) (m : ℝ) :
     stableS1Location α β s m = m + stableS1Location α β s 0 := by
   unfold stableS1Location
   ring
 
-/-- The `S₁` location correction away from shape one. -/
+/-- The $`S_1` location correction away from shape one. -/
 theorem stableS1Location_of_ne_one {α : ℝ} (hα : α ≠ 1) (β : ℝ) {s : ℝ≥0}
     (m : ℝ) :
     stableS1Location α β s m = m - β * s * Real.tan (π * α / 2) := by
@@ -403,15 +408,15 @@ theorem stableS1Location_of_ne_one {α : ℝ} (hα : α ≠ 1) (β : ℝ) {s : �
   · simp [stableS1Location]
   · simp [stableS1Location, hs, hα]
 
-/-- The logarithmic `S₁` location correction at shape one. -/
+/-- The logarithmic $`S_1` location correction at shape one. -/
 theorem stableS1Location_one (β : ℝ) {s : ℝ≥0} (m : ℝ) :
     stableS1Location 1 β s m = m - 2 / π * β * s * log s := by
   rcases eq_or_ne s 0 with rfl | hs
   · simp [stableS1Location]
   · simp [stableS1Location, hs]
 
-/-- Away from shape one, adding an `S₀` location to the stable exponent gives the usual
-`S₁` exponent with the corrected location. -/
+/-- Away from shape one, adding an $`S_0` location to the stable exponent gives the usual
+$`S_1` exponent with the corrected location. -/
 theorem stableCharacteristicExponent_add_location_eq_s1_of_ne_one {α : ℝ} (hα : α ≠ 1)
     (hα0 : α ≠ 0) (β : ℝ) (s : ℝ≥0) (m t : ℝ) :
     ((m * t : ℝ) : ℂ) * Complex.I + stableCharacteristicExponent α β (s * t) =
@@ -440,7 +445,7 @@ theorem stableCharacteristicExponent_add_location_eq_s1_of_ne_one {α : ℝ} (h�
     rw [hsign]
     ring
 
-/-- At shape one, adding an `S₀` location to the stable exponent gives the logarithmic `S₁`
+/-- At shape one, adding an $`S_0` location to the stable exponent gives the logarithmic $`S_1`
 exponent with the corrected location. -/
 theorem stableCharacteristicExponent_add_location_eq_s1_one (β : ℝ) (s : ℝ≥0)
     (m t : ℝ) :

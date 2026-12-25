@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.NegativeHypergeometric.Basic
 public import TauCeti.Probability.GeneratingFunction
 
+set_option doc.verso true
+
 /-!
 # Probability-generating functions of negative hypergeometric laws
 
@@ -17,11 +19,11 @@ argument, including arguments outside the unit interval. The coefficients below 
 binomial-coefficient masses, with the zero-wait boundary included.
 
 When the success count exceeds the population size, both the totalized law and the displayed
-polynomial vanish: every coefficient has denominator `N.choose K = 0`.
+polynomial vanish: every coefficient has denominator {forward_lean}`(N : ℕ).choose K = 0`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Section 6.2.2.
 -/
 
@@ -35,7 +37,7 @@ namespace TauCeti.Probability
 
 /-- The negative hypergeometric probability-generating function is the finite polynomial in its
 binomial-coefficient masses, for every real argument. This includes waiting for zero successes
-and populations with `N < K`, where the law and polynomial are both zero. -/
+and populations with $`N < K`, where the law and polynomial are both zero. -/
 theorem pgf_negativeHypergeometricMeasure {N K r : ℕ} (hr : r ≤ K) (z : ℝ) :
     pgf id (negativeHypergeometricMeasure N K r) z =
       ∑ k ∈ Finset.range (N - K + 1),

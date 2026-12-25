@@ -12,13 +12,15 @@ import TauCeti.Probability.GeneratingFunction
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Moments of the inverse-gamma distribution
 
 This file proves the real and natural moments, mean, variance, sharp moment thresholds, and exact
 exponential-integrability domain of the inverse-gamma distribution. The results in
-`ProbabilityTheory.HasLaw` transfer this elementary observable theory to random variables with an
-inverse-gamma law.
+{name}`ProbabilityTheory.HasLaw` transfer this elementary observable theory to random variables with
+an inverse-gamma law.
 -/
 
 public section
@@ -34,7 +36,7 @@ namespace Probability
 
 variable {a r t : ℝ}
 
-/-! ### Moments -/
+/-! ## Moments -/
 
 /-- A real power is integrable under a valid inverse-gamma law exactly when its exponent is below
 the shape parameter. -/
@@ -49,8 +51,8 @@ theorem integrable_rpow_inverseGammaMeasure_iff (ha : 0 < a) (hr : 0 < r) (q : �
   rw [integrable_congr h_inv, integrable_rpow_gammaMeasure_iff ha hr]
   constructor <;> intro h <;> linarith
 
-/-- **Real-power moments of a valid inverse-gamma law.** The `q`th moment exists for `q < a` and
-equals `r ^ q * Gamma (a - q) / Gamma a`. -/
+/-- *Real-power moments of a valid inverse-gamma law.* The {lean}`q`th moment exists for $`q < a`
+and equals {lean}`r ^ q * Gamma (a - q) / Gamma a`. -/
 @[simp]
 theorem integral_rpow_inverseGammaMeasure (ha : 0 < a) (hr : 0 < r) (hq : q < a) :
     ∫ x, x ^ q ∂inverseGammaMeasure a r =
@@ -70,8 +72,8 @@ theorem integrable_pow_inverseGammaMeasure_iff (ha : 0 < a) (hr : 0 < r) (n : �
   simpa only [Real.rpow_natCast] using
     integrable_rpow_inverseGammaMeasure_iff ha hr (n : ℝ)
 
-/-- **Natural moments of a valid inverse-gamma law.**  The `n`th moment exists for `n < a` and
-equals `r ^ n * Gamma (a - n) / Gamma a`. -/
+/-- *Natural moments of a valid inverse-gamma law.*  The {lean}`n`th moment exists for $`n < a` and
+equals {lean}`r ^ n * Gamma (a - n) / Gamma a`. -/
 @[simp]
 theorem integral_pow_inverseGammaMeasure (hr : 0 < r) (n : ℕ)
     (hn : (n : ℝ) < a) :
@@ -81,7 +83,7 @@ theorem integral_pow_inverseGammaMeasure (hr : 0 < r) (n : ℕ)
   simpa only [Real.rpow_natCast] using
     integral_rpow_inverseGammaMeasure ha hr hn
 
-/-- The mean of an inverse-gamma law is `r / (a - 1)` when `1 < a`. -/
+/-- The mean of an inverse-gamma law is $`r / (a - 1)` when $`1 < a`. -/
 @[simp]
 theorem integral_id_inverseGammaMeasure (hr : 0 < r) (ha : 1 < a) :
     ∫ x, x ∂inverseGammaMeasure a r = r / (a - 1) := by
@@ -93,7 +95,7 @@ theorem integral_id_inverseGammaMeasure (hr : 0 < r) (ha : 1 < a) :
   field_simp [(Real.Gamma_pos_of_pos (by linarith : 0 < a - 1)).ne']
 
 /-- The second raw moment of an inverse-gamma law is
-`r² / ((a - 1) * (a - 2))` when `2 < a`. -/
+$`r^2 / ((a - 1) \cdot (a - 2))` when $`2 < a`. -/
 @[simp high]
 theorem integral_sq_inverseGammaMeasure (hr : 0 < r) (ha : 2 < a) :
     ∫ x, x ^ 2 ∂inverseGammaMeasure a r = r ^ 2 / ((a - 1) * (a - 2)) := by
@@ -108,7 +110,7 @@ theorem integral_sq_inverseGammaMeasure (hr : 0 < r) (ha : 2 < a) :
   field_simp [(Real.Gamma_pos_of_pos (by linarith : 0 < a - 2)).ne']
 
 /-- The variance of an inverse-gamma law is
-`r² / ((a - 1)² * (a - 2))` when `2 < a`. -/
+$`r^2 / ((a - 1)^2 \cdot (a - 2))` when $`2 < a`. -/
 @[simp]
 theorem variance_id_inverseGammaMeasure (hr : 0 < r) (ha : 2 < a) :
     variance id (inverseGammaMeasure a r) = r ^ 2 / ((a - 1) ^ 2 * (a - 2)) := by
@@ -158,7 +160,7 @@ theorem integrable_exp_mul_inverseGammaMeasure (ht : t ≤ 0) :
   · rw [inverseGammaMeasure_of_not_pos hv]
     exact integrable_zero_measure
 
-/-- **Positive exponential moments of a valid inverse-gamma law do not exist.** -/
+/-- *Positive exponential moments of a valid inverse-gamma law do not exist.* -/
 theorem not_integrable_exp_mul_inverseGammaMeasure (ha : 0 < a) (hr : 0 < r) (ht : 0 < t) :
     ¬ Integrable (fun x : ℝ ↦ Real.exp (t * x)) (inverseGammaMeasure a r) := by
   let _ := isProbabilityMeasure_inverseGammaMeasure ha hr
@@ -177,7 +179,7 @@ theorem integrable_exp_mul_inverseGammaMeasure_iff (ha : 0 < a) (hr : 0 < r) (t 
     exact not_lt.mp fun ht ↦ not_integrable_exp_mul_inverseGammaMeasure ha hr ht h
   · exact integrable_exp_mul_inverseGammaMeasure
 
-/-- **The exact exponential-integrability domain of a valid inverse-gamma law** is the
+/-- *The exact exponential-integrability domain of a valid inverse-gamma law* is the
 nonpositive half-line. -/
 @[simp]
 theorem integrableExpSet_id_inverseGammaMeasure (ha : 0 < a) (hr : 0 < r) :

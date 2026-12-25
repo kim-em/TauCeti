@@ -11,17 +11,19 @@ import TauCeti.Probability.Distributions.NoncentralChiSquared.CharFun
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of noncentral chi-squared laws
 
 Noncentral chi-squared laws depend jointly weakly continuously on their nonnegative degree
 and noncentrality. This includes the degree-zero laws with an atom at zero and the Dirac law
-when both parameters vanish. The topology is that of `ProbabilityMeasure ℝ`.
+when both parameters vanish. The topology is that of {lean}`MeasureTheory.ProbabilityMeasure ℝ`.
 
-The characteristic-function formula remains valid at these boundaries. Its principal complex
-power has a fixed base of real part one, so continuity in the exponent and in the exponential
-factor gives weak continuity through Mathlib's Lévy convergence theorem,
-`ProbabilityMeasure.tendsto_of_tendsto_charFun`.
+The characteristic-function formula remains valid at these boundaries. Its principal complex power
+has a fixed base of real part one, so continuity in the exponent and in the exponential factor gives
+weak continuity through Mathlib's Lévy convergence theorem,
+{name (full := MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_charFun)}`ProbabilityMeasure.tendsto_of_tendsto_charFun`.
 -/
 
 public section

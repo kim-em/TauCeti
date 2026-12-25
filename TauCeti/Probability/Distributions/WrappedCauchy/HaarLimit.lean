@@ -8,16 +8,18 @@ module
 public import TauCeti.Probability.Distributions.WrappedCauchy.Basic
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Fourier
 
+set_option doc.verso true
+
 /-!
 # The Haar limit of wrapped Cauchy laws
 
 As the Cauchy scale tends to infinity, its wrapped law tends weakly to Haar probability on
 the circle. Every nonconstant Fourier moment tends to zero, since its modulus is
-`exp (-γ * |n|)`. This complements the Dirac limit at scale zero.
+$`\exp (-\gamma \cdot |n|)`. This complements the Dirac limit at scale zero.
 
 ## References
 
-* K. V. Mardia and P. E. Jupp, *Directional Statistics*, Wiley, 2000, section 3.5.
+* K. V. Mardia and P. E. Jupp, _Directional Statistics_, Wiley, 2000, section 3.5.
 -/
 
 public section

@@ -10,14 +10,16 @@ import TauCeti.Probability.Distributions.BetaPrime.Moments
 import TauCeti.Probability.Distributions.StudentT.Moments
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Moments of half-Student t laws
 
-A half-Student t variable with degree `ν` and scale `s` has a finite real-power moment
-exactly for `-1 < q < ν`. The lower bound comes from the positive density near zero,
-and the upper bound from its polynomial tail. This file computes these moments, the mean
-and variance on their finite ranges, and the exact exponential-integrability domain `Iic 0`.
-Degree one specializes to the half-Cauchy law, which has no finite mean.
+A half-Student t variable with degree $`\nu` and scale $`s` has a finite real-power moment exactly
+for $`-1 < q < \nu`. The lower bound comes from the positive density near zero, and the upper bound
+from its polynomial tail. This file computes these moments, the mean and variance on their finite
+ranges, and the exact exponential-integrability domain {lean}`Set.Iic (0 : ℝ)`. Degree one
+specializes to the half-Cauchy law, which has no finite mean.
 
 The square of a Student t variable has an F law. Rescaling this identity identifies the
 half-Student t law as a square-root image of a beta-prime law, so its sharp real-power
@@ -25,7 +27,7 @@ moment theory follows from the existing beta-prime moments.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 28.
 -/
 

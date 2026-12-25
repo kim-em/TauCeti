@@ -10,40 +10,46 @@ public import TauCeti.Probability.Distributions.Stable.Exponent
 import TauCeti.Analysis.SpecialFunctions.Integrals.RationalMellin
 import TauCeti.MeasureTheory.Integral.RpowLaplace
 import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lévy–Khintchine formula for stable exponents
 
-For `0 < α < 2` and `|β| ≤ 1`, let `ν` be the stable Lévy measure `stableLevyMeasure α β`, with
-density `Γ(1 + α) sin(πα/2) / π * ((1 + β) 1_{x > 0} + (1 - β) 1_{x < 0}) |x| ^ (-1 - α)`.
-This file proves that for every real `t`,
+For $`0 < \alpha < 2` and $`|\beta| \le 1`, let $`\nu` be the stable Lévy measure
+{forward_lean (ns := TauCeti.Probability)}`stableLevyMeasure α β`, with density
+$`\Gamma(1 + \alpha) \sin(\pi\alpha/2) / \pi \cdot ((1 + \beta) 1_{x > 0} + (1 - \beta) 1_{x < 0}) |x|^{-1 - \alpha}`.
+This file proves that for every real $`t`,
 
-`∫ x, exp (i t x) - 1 - i t sin x ∂ν = stableCharacteristicExponent α β t`,
+$`\int (e^{i t x} - 1 - i t \sin x) \, d\nu(x)` $`=`
+{forward_lean (ns := TauCeti.Probability)}`stableCharacteristicExponent α β t`,
 
-so the sine-compensated Lévy integral is exactly the stable characteristic exponent `Ψ_{α,β}`
-in Nolan's `S₀` parameterization, including the logarithmic branch at `α = 1` and both
-full-skewness boundaries. Combined with the compensated compound-Poisson approximations, this
-identifies the limit of their characteristic functions as `exp (Ψ_{α,β} t)`.
+so the sine-compensated Lévy integral is exactly the stable characteristic exponent
+$`\Psi_{\alpha,\beta}` in Nolan's $`S_0` parameterization, including the logarithmic branch at
+$`\alpha = 1` and both full-skewness boundaries. Combined with the compensated compound-Poisson
+approximations, this identifies the limit of their characteristic functions as
+$`\exp (\Psi_{\alpha,\beta} t)`.
 
 ## Proof
 
 Reflection reduces the integral to the positive half-line
-(`TauCeti.Probability.integral_stableLevyMeasure_eq`), where the weight `x ^ (-(α + 1))`
-is written as a Gamma mixture of exponentials (`TauCeti.integral_Ioi_rpow_neg_smul`). The
+({name}`TauCeti.Probability.integral_stableLevyMeasure_eq`), where the weight $`x^{-(\alpha + 1)}`
+is written as a Gamma mixture of exponentials ({name}`TauCeti.integral_Ioi_rpow_neg_smul`). The
 Laplace transform of the compensated kernel is the rational function
-`(s - i t)⁻¹ - s⁻¹ - i t / (1 + s ^ 2)`
-(`TauCeti.integral_Ioi_exp_neg_mul_smul_cexp_sub_one_sub_sin`), and the remaining
-power-weighted integrals reduce to `∫ y in Ioi 0, y ^ (s - 1) / (y ^ 2 + t ^ 2)`, evaluated by
-Euler's reflection formula (`TauCeti.integral_rpow_div_sq_add_sq`). The imaginary part needs
-three cases: below and above shape one the integrand splits into two such integrals, and at
-shape one it has an elementary logarithmic primitive
-(`TauCeti.integral_mul_div_sq_add_sq_sub_div_one_add_sq`).
+$`(s - i t)^{-1} - s^{-1} - i t / (1 + s^2)`
+({name}`TauCeti.integral_Ioi_exp_neg_mul_smul_cexp_sub_one_sub_sin`), and the remaining
+power-weighted integrals reduce to $`\int_{(0, \infty)} \frac{y^{s - 1}}{y^2 + t^2} \, dy`,
+evaluated by Euler's reflection formula ({name}`TauCeti.integral_rpow_div_sq_add_sq`). The imaginary
+part needs three cases: below and above shape one the integrand splits into two such integrals, and
+at shape one it has an elementary logarithmic primitive
+({name}`TauCeti.integral_mul_div_sq_add_sq_sub_div_one_add_sq`).
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge University Press,
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge University Press,
   1999, section 14.
 -/
 
@@ -103,9 +109,9 @@ private lemma integral_rpow_smul_laplace {α : ℝ} (hα : 0 < α) (hα2 : α < 
 
 variable {α β : ℝ}
 
-/-- **The Lévy–Khintchine formula for stable exponents.** For `0 < α < 2` and `|β| ≤ 1`,
+/-- *The Lévy–Khintchine formula for stable exponents.* For $`0 < \alpha < 2` and $`|\beta| \le 1`,
 integrating the sine-compensated characteristic kernel against the stable Lévy measure gives
-the stable characteristic exponent in Nolan's `S₀` parameterization. -/
+the stable characteristic exponent in Nolan's $`S_0` parameterization. -/
 theorem integral_exp_sub_one_sub_sin_stableLevyMeasure (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1)
     (t : ℝ) :
     ∫ x, Complex.exp ((t * x : ℝ) * Complex.I) - 1 - (t * sin x : ℝ) * Complex.I

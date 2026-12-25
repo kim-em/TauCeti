@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Probability.Distributions.Kumaraswamy.Basic
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the Kumaraswamy distribution
 
-For positive shape parameters `a` and `b`, the real power `x ^ q` is integrable against the
-Kumaraswamy `(a, b)` law exactly when `-a < q`, and then its integral is
-`b * beta (1 + q / a) b`. Both facts transfer from the real-power moments of the Beta `(1, b)`
-law through the identity `x ^ q = (x ^ a) ^ (q / a)`, since `x ^ a` is Beta `(1, b)`
-distributed. The natural moments, the mean and the variance are special cases. The law is carried
-by the unit interval, so every exponential moment exists.
+For positive shape parameters $`a` and $`b`, the real power $`x^q` is integrable against the
+Kumaraswamy $`(a, b)` law exactly when $`-a < q`, and then its integral is
+$`b \cdot \operatorname{beta}(1 + q / a, b)`. Both facts transfer from the real-power moments of the
+Beta $`(1, b)` law through the identity $`x^q = (x^a)^{q / a}`, since $`x^a` is Beta $`(1, b)`
+distributed. The natural moments, the mean and the variance are special cases. The law is carried by
+the unit interval, so every exponential moment exists.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_rpow_kumaraswamyMeasure_iff` — the sharp integrability
-  threshold `-a < q` for real powers;
-* `TauCeti.Probability.integral_rpow_kumaraswamyMeasure` — the real-power moment
-  `b * beta (1 + q / a) b`;
-* `TauCeti.Probability.integral_id_kumaraswamyMeasure` and
-  `TauCeti.Probability.variance_id_kumaraswamyMeasure` — the mean and variance;
-* `TauCeti.Probability.integrableExpSet_id_kumaraswamyMeasure` — every exponential moment
+* {forward}`TauCeti.Probability.integrable_rpow_kumaraswamyMeasure_iff` — the sharp integrability
+  threshold $`-a < q` for real powers;
+* {forward}`TauCeti.Probability.integral_rpow_kumaraswamyMeasure` — the real-power moment
+  $`b \cdot \operatorname{beta}(1 + q / a, b)`;
+* {forward}`TauCeti.Probability.integral_id_kumaraswamyMeasure` and
+  {forward}`TauCeti.Probability.variance_id_kumaraswamyMeasure` — the mean and variance;
+* {forward}`TauCeti.Probability.integrableExpSet_id_kumaraswamyMeasure` — every exponential moment
   exists.
 
 ## References
@@ -45,8 +48,8 @@ namespace TauCeti.Probability
 
 variable {a b q : ℝ}
 
-/-- Against a Kumaraswamy law, the power `x ^ q` is almost everywhere the power `y ^ (q / a)` of
-the Beta-distributed variable `y = x ^ a`, written in the mixed-power form of the Beta moment
+/-- Against a Kumaraswamy law, the power $`x^q` is almost everywhere the power $`y^{q / a}` of
+the Beta-distributed variable $`y = x^a`, written in the mixed-power form of the Beta moment
 API. -/
 private theorem rpow_ae_eq_comp_rpow (ha : 0 < a) (b q : ℝ) :
     (fun x : ℝ ↦ x ^ q) =ᵐ[kumaraswamyMeasure a b]
@@ -55,14 +58,14 @@ private theorem rpow_ae_eq_comp_rpow (ha : 0 < a) (b q : ℝ) :
   rw [Function.comp_apply, Real.rpow_zero, mul_one, ← Real.rpow_mul hx.1.le,
     mul_div_cancel₀ q ha.ne']
 
-/-- The Beta exponent `1 + q / a` of the pushed-forward moment is positive exactly above the
-threshold `-a`. -/
+/-- The Beta exponent $`1 + q / a` of the pushed-forward moment is positive exactly above the
+threshold $`-a`. -/
 private theorem zero_lt_one_add_div_iff (ha : 0 < a) : 0 < 1 + q / a ↔ -a < q := by
   rw [one_add_div ha.ne', div_pos_iff_of_pos_right ha]
   constructor <;> intro h <;> linarith
 
-/-- The real power `x ^ q` is integrable against the Kumaraswamy `(a, b)` law exactly when
-`-a < q`. -/
+/-- The real power $`x^q` is integrable against the Kumaraswamy $`(a, b)` law exactly when
+$`-a < q`. -/
 @[simp]
 theorem integrable_rpow_kumaraswamyMeasure_iff (ha : 0 < a) (hb : 0 < b) (q : ℝ) :
     Integrable (fun x : ℝ ↦ x ^ q) (kumaraswamyMeasure a b) ↔ -a < q := by
@@ -73,7 +76,7 @@ theorem integrable_rpow_kumaraswamyMeasure_iff (ha : 0 < a) (hb : 0 < b) (q : �
     zero_lt_one_add_div_iff ha]
   exact and_iff_left hb
 
-/-- The real-power moment of a Kumaraswamy `(a, b)` variable above the threshold `-a`. -/
+/-- The real-power moment of a Kumaraswamy $`(a, b)` variable above the threshold $`-a`. -/
 theorem integral_rpow_kumaraswamyMeasure (ha : 0 < a) (hb : 0 < b) (hq : -a < q) :
     ∫ x, x ^ q ∂kumaraswamyMeasure a b = b * beta (1 + q / a) b := by
   have hg : Measurable fun y : ℝ ↦ y ^ (q / a) * (1 - y) ^ (0 : ℝ) := by fun_prop
@@ -95,20 +98,20 @@ theorem integrable_pow_kumaraswamyMeasure (a b : ℝ) (n : ℕ) :
   simpa only [Real.rpow_natCast] using (integrable_rpow_kumaraswamyMeasure_iff ha hb n).mpr
     (lt_of_lt_of_le (neg_neg_of_pos ha) n.cast_nonneg)
 
-/-- The `n`th raw moment of a Kumaraswamy `(a, b)` variable. -/
+/-- The {lean}`n`th raw moment of a Kumaraswamy $`(a, b)` variable. -/
 @[simp]
 theorem integral_pow_kumaraswamyMeasure (ha : 0 < a) (hb : 0 < b) (n : ℕ) :
     ∫ x, x ^ n ∂kumaraswamyMeasure a b = b * beta (1 + n / a) b := by
   simpa only [Real.rpow_natCast] using integral_rpow_kumaraswamyMeasure (q := n) ha hb
     (lt_of_lt_of_le (neg_neg_of_pos ha) n.cast_nonneg)
 
-/-- The mean of a Kumaraswamy `(a, b)` variable. -/
+/-- The mean of a Kumaraswamy $`(a, b)` variable. -/
 @[simp]
 theorem integral_id_kumaraswamyMeasure (ha : 0 < a) (hb : 0 < b) :
     ∫ x, x ∂kumaraswamyMeasure a b = b * beta (1 + 1 / a) b := by
   simpa using integral_pow_kumaraswamyMeasure ha hb 1
 
-/-- The variance of a Kumaraswamy `(a, b)` variable. -/
+/-- The variance of a Kumaraswamy $`(a, b)` variable. -/
 @[simp]
 theorem variance_id_kumaraswamyMeasure (ha : 0 < a) (hb : 0 < b) :
     variance id (kumaraswamyMeasure a b) =

@@ -11,16 +11,19 @@ import TauCeti.Analysis.Calculus.MeanValue.SecondDerivative
 import TauCeti.Analysis.SpecialFunctions.Log.SoftMaximum
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.Probability.Distributions.Gaussian.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Sudakov–Fernique inequality
 
-`Matrix.PosSemidef.sudakov_fernique` compares the expected coordinate maxima of centred
+{forward}`Matrix.PosSemidef.sudakov_fernique` compares the expected coordinate maxima of centred
 Gaussian vectors, applying Gaussian interpolation to the log-sum-exp soft maximum.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press, 2018,
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press, 2018,
   Theorem 7.2.11 (Sudakov–Fernique inequality).
 -/
 
@@ -30,11 +33,12 @@ open MeasureTheory ProbabilityTheory TauCeti TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Sudakov–Fernique inequality** (Vershynin, Theorem 7.2.11). If the entry combinations
-`S i i + S j j - 2 * S i j` are bounded by the corresponding combinations for a positive
-semidefinite `T`, the expected coordinate maximum under `multivariateGaussian 0 S` is at most
-that under `multivariateGaussian 0 T`. When `S` is positive semidefinite the hypothesis
-compares the two laws' increment variances; otherwise the law for `S` is Dirac at zero. -/
+/-- *Sudakov–Fernique inequality* (Vershynin, Theorem 7.2.11). If the entry combinations
+$`S(i, i) + S(j, j) - 2 \cdot S(i, j)` are bounded by the corresponding combinations for a positive
+semidefinite {lean}`T`, the expected coordinate maximum under {lean}`multivariateGaussian 0 S` is at
+most that under {lean}`multivariateGaussian 0 T`. When {lean}`S` is positive semidefinite the
+hypothesis compares the two laws' increment variances; otherwise the law for {lean}`S` is Dirac at
+zero. -/
 theorem Matrix.PosSemidef.sudakov_fernique [Nonempty ι] {S T : Matrix ι ι ℝ} (hT : T.PosSemidef)
     (h : ∀ i j, S i i + S j j - 2 * S i j ≤ T i i + T j j - 2 * T i j) :
     (∫ x, Finset.univ.sup' Finset.univ_nonempty (fun i ↦ x i) ∂multivariateGaussian 0 S) ≤

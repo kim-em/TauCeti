@@ -16,48 +16,52 @@ import TauCeti.MeasureTheory.Measure.Measurability
 -- Non-public: full exchangeability is used only to prove the finitary process predicate.
 import TauCeti.Probability.Exchangeability.FullyExchangeable
 import TauCeti.Probability.Exchangeability.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate marginals of an invariant random path measure
 
-A random probability measure `P` on path space need not be exchangeable almost surely even when
+A random probability measure $`P` on path space need not be exchangeable almost surely even when
 its law is invariant under coordinate permutations.  The distinction is essential for separately
 exchangeable arrays: their row-directing measure transforms equivariantly under column
 permutations, while its distribution is invariant.
 
 This file extracts the first exchangeable sequence carried by such a random measure: the path
-`P.coordinateMarginals` of one-coordinate pushforwards `j ↦ P.map (x ↦ x j)`, from
-`TauCeti.Probability.Process.PathLaw.Marginals`. It is equivariant under reindexing of `P`.
-Consequently, if a law `π` on random path measures is invariant under pushforward by every
-coordinate permutation, then the coordinate marginals, viewed as a process on the probability
-space `π`, are exchangeable. De Finetti therefore resolves these random marginals, after applying
-the measurable injective code `codedCoordinateMarginals`, into a directing law and, in the
-probability case, into a measurable function of one global parameter and independent uniform
-variables indexed by the coordinates. The code is necessary because Mathlib does not equip the
-Giry measurable space on `ProbabilityMeasure α` with a standard-Borel instance.
+`P.coordinateMarginals` of one-coordinate pushforwards $`j \mapsto (x \mapsto x(j))_* P`, from
+{module}`TauCeti.Probability.Process.PathLaw.Marginals`. It is equivariant under reindexing of $`P`.
+Consequently, if a law $`\pi` on random path measures is invariant under pushforward by every
+coordinate permutation, then the coordinate marginals, viewed as a process on the probability space
+$`\pi`, are exchangeable. De Finetti therefore resolves these random marginals, after applying the
+measurable injective code {forward}`MeasureTheory.ProbabilityMeasure.codedCoordinateMarginals`, into
+a directing law and, in the probability case, into a measurable function of one global parameter and
+independent uniform variables indexed by the coordinates. The code is necessary because Mathlib does
+not equip the Giry measurable space on `ProbabilityMeasure α` with a standard-Borel instance.
 
-The coordinate marginals do not in general determine `P`; `RandomMeasure.Block` carries out the
-same argument for the finite block marginals, which do.
+The coordinate marginals do not in general determine $`P`; the companion block-marginal file carries
+out the same argument for the finite block marginals, which do.
 
 ## Main definitions and results
 
-* `TauCeti.Probability.columnInvariantMixingProbabilityMeasures` -- the convex set of probability
-  laws on random path measures invariant under coordinate permutations;
-* `TauCeti.Probability.exchangeable_coordinateMarginals_of_invariant` -- an invariant law of
-  random path measures gives an exchangeable measure-valued sequence;
-* `TauCeti.Probability.conditionallyIID_codedCoordinateMarginals_of_invariant` -- the
+* {forward}`TauCeti.Probability.columnInvariantMixingProbabilityMeasures` -- the convex set of
+  probability laws on random path measures invariant under coordinate permutations;
+* {forward}`TauCeti.Probability.exchangeable_coordinateMarginals_of_invariant` -- an invariant law
+  of random path measures gives an exchangeable measure-valued sequence;
+* {forward}`TauCeti.Probability.conditionallyIID_codedCoordinateMarginals_of_invariant` -- the
   corresponding conditional de Finetti factorization of the coded marginals;
-* `TauCeti.Probability.exists_pathLaw_codedCoordinateMarginals_eq_map_unitIntervalCoding` -- the
-  functional representation by a global parameter and independent coordinate noise.
+* {forward}`TauCeti.Probability.exists_pathLaw_codedCoordinateMarginals_eq_map_unitIntervalCoding`
+  -- the functional representation by a global parameter and independent coordinate noise.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables", *Journal of
   Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats ordinary exchangeable
-sequences rather than invariant random measures.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+ordinary exchangeable sequences rather than invariant random measures.
 -/
 
 public section
@@ -101,10 +105,10 @@ theorem convex_columnInvariantMixingProbabilityMeasures :
   rw [Measure.map_add _ _ hf, Measure.map_smul _ hf.aemeasurable,
     Measure.map_smul _ hf.aemeasurable, hi₁ τ, hi₂ τ]
 
-/-- **The coordinate marginals of an invariant random path measure are fully exchangeable.**
+/-- *The coordinate marginals of an invariant random path measure are fully exchangeable.*
 
-The hypothesis is invariance of the *law* `π` under pushing a sampled path measure forward by a
-coordinate permutation; it does not assert that the sampled measure itself is exchangeable. -/
+The hypothesis is invariance of the _law_ {lean}`π` under pushing a sampled path measure forward by
+a coordinate permutation; it does not assert that the sampled measure itself is exchangeable. -/
 theorem fullyExchangeable_coordinateMarginals_of_invariant
     (π : Measure (ProbabilityMeasure (ℕ → α)))
     (hπ : ∀ τ : Equiv.Perm ℕ,
@@ -127,7 +131,7 @@ theorem fullyExchangeable_coordinateMarginals_of_invariant
     _ = π.map coordinateMarginals := by rw [hπ τ]
     _ = pathLaw π (fun i P => P.coordinateMarginals i) := (rfl)
 
-/-- **The coordinate marginals of an invariant random path measure are exchangeable.** -/
+/-- *The coordinate marginals of an invariant random path measure are exchangeable.* -/
 theorem exchangeable_coordinateMarginals_of_invariant
     (π : Measure (ProbabilityMeasure (ℕ → α)))
     (hπ : ∀ τ : Equiv.Perm ℕ,
@@ -137,7 +141,7 @@ theorem exchangeable_coordinateMarginals_of_invariant
     fun _ => ((measurable_pi_apply _).comp
       measurable_coordinateMarginals).aemeasurable
 
-/-- **The coded coordinate marginals of an invariant random path measure are exchangeable.**
+/-- *The coded coordinate marginals of an invariant random path measure are exchangeable.*
 The code loses no information about any coordinate marginal. -/
 theorem exchangeable_codedCoordinateMarginals_of_invariant
     [MeasurableSpace.CountablyGenerated α]
@@ -152,10 +156,9 @@ theorem exchangeable_codedCoordinateMarginals_of_invariant
         fun _ => ((measurable_pi_apply _).comp
           measurable_coordinateMarginals).aemeasurable
 
-/-- **Conditional de Finetti factorization of the coded coordinate marginals of an invariant
-random path measure.** Because the evaluation code is injective, this retains every
-one-coordinate marginal even though `ProbabilityMeasure α` itself is not available as a standard
-Borel value space. -/
+/-- *Conditional de Finetti factorization of the coded coordinate marginals of an invariant random
+path measure.* Because the evaluation code is injective, this retains every one-coordinate marginal
+even though {lean}`ProbabilityMeasure α` itself is not available as a standard Borel value space. -/
 theorem conditionallyIID_codedCoordinateMarginals_of_invariant
     [MeasurableSpace.CountablyGenerated α]
     (π : Measure (ProbabilityMeasure (ℕ → α))) [IsFiniteMeasure π]
@@ -167,8 +170,8 @@ theorem conditionallyIID_codedCoordinateMarginals_of_invariant
     fun _ => ((measurable_pi_apply _).comp
       measurable_codedCoordinateMarginals).aemeasurable
 
-/-- **Uniform-noise representation of the coded coordinate marginals of an invariant random path
-measure.** Under a probability law `π`, their whole path has the law obtained by drawing one
+/-- *Uniform-noise representation of the coded coordinate marginals of an invariant random path
+measure.* Under a probability law {lean}`π`, their whole path has the law obtained by drawing one
 global law on the code space and applying its canonical randomization to independent
 coordinate-indexed uniform variables. -/
 theorem exists_pathLaw_codedCoordinateMarginals_eq_map_unitIntervalCoding

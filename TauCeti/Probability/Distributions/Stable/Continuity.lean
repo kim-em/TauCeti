@@ -9,24 +9,27 @@ public import TauCeti.Probability.Distributions.Stable.Basic
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
 import TauCeti.Probability.Distributions.Affine
 import Mathlib.MeasureTheory.Measure.LevyConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak continuity of scalar stable laws
 
-Nolan's `S₀` stable laws depend jointly weakly continuously on their shape, skewness,
+Nolan's $`S_0` stable laws depend jointly weakly continuously on their shape, skewness,
 nonnegative scale, and location on the valid parameter domain. This includes shape one,
 the Gaussian endpoint at shape two, both full-skewness boundaries, and the zero-scale
-Dirac laws. The topology is that of `ProbabilityMeasure ℝ`.
+Dirac laws. The topology is that of {lean}`MeasureTheory.ProbabilityMeasure ℝ`.
 
-The shape-one continuity of `stableCharacteristicExponent` supplies pointwise convergence
-of the standardized characteristic functions. Mathlib's Lévy convergence theorem gives
-weak continuity of the standardized laws. Joint continuity of pushforward then transports
-this to the full family, including collapsing scales.
+The shape-one continuity of {forward_lean (ns := TauCeti.Probability)}`stableCharacteristicExponent`
+supplies pointwise convergence of the standardized characteristic functions. Mathlib's Lévy
+convergence theorem gives weak continuity of the standardized laws. Joint continuity of pushforward
+then transports this to the full family, including collapsing scales.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
-  2020, chapter 1, the `S₀` parameterization.
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
+  2020, chapter 1, the $`S_0` parameterization.
 -/
 
 public section
@@ -38,7 +41,7 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- Scalar stable laws in the `S₀` parameterization depend jointly weakly continuously on
+/-- Scalar stable laws in the $`S_0` parameterization depend jointly weakly continuously on
 all valid parameters, including shape one, shape two, and zero scale. -/
 theorem continuous_stableMeasure :
     Continuous (Y := ProbabilityMeasure ℝ) (fun p :

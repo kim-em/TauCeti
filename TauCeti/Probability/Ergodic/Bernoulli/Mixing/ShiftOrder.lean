@@ -14,40 +14,46 @@ import TauCeti.Logic.Function.Iterate
 import TauCeti.MeasureTheory.Measure.CorrelationApproximation
 import TauCeti.Order.Filter.AtTopBot.Translate
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernoulli shifts are mixing of every order
 
-Let `σ : ι → ι` be injective and let `T x = x ∘ σ` act on configurations `x : ι → S`. If the
-iterates of `σ` eventually move every finite set of indices off itself, then `T` is mixing of every
-order `k` (`TauCeti.IsMixingOfOrder`) for the product `ν^{⊗ι}` of a probability measure `ν`
-(`TauCeti.Probability.isMixingOfOrder_comp_infinitePi_const`).
+Let $`\sigma : \iota \to \iota` be injective and let $`T x = x \circ \sigma` act on configurations
+$`x : \iota \to S`. If the iterates of $`\sigma` eventually move every finite set of indices off
+itself, then $`T` is mixing of every order $`k` ({name}`TauCeti.IsMixingOfOrder`) for the product
+$`\nu^{\otimes\iota}` of a probability measure $`\nu`
+({forward}`TauCeti.Probability.isMixingOfOrder_comp_infinitePi_const`).
 
-The preimage of a cylinder over a finite set `I` under `T^[n]` reads only the coordinates in
-`σ^[n] '' I`. When all gaps of the times `n_0 = 0 < n_1 < ⋯ < n_k` are large, the blocks
-`σ^[n_i] '' I_i` are pairwise disjoint, so the preimages are independent under the product measure
-and the measure of their intersection is exactly the product of the measures of the cylinders
-(`TauCeti.infinitePi_iInter_preimage_reindex_eq_prod_cylinder`).
-Cylinders form a ring of sets generating the product σ-algebra, so the approximation lemma
-`TauCeti.tendsto_measureReal_iInter_preimage_of_isSetRing` extends this to all measurable sets.
+The preimage of a cylinder over a finite set $`I` under $`T^n` reads only the coordinates in
+{forward_lean}`σ^[n] '' I`. When all gaps of the times $`n_0 = 0 < n_1 < \cdots < n_k` are large,
+the blocks $`\sigma^{n_i}(I_i)` are pairwise disjoint, so the preimages are independent under the
+product measure and the measure of their intersection is exactly the product of the measures of the
+cylinders ({name}`TauCeti.infinitePi_iInter_preimage_reindex_eq_prod_cylinder`). Cylinders form a
+ring of sets generating the product σ-algebra, so the approximation lemma
+{name}`TauCeti.tendsto_measureReal_iInter_preimage_of_isSetRing` extends this to all measurable
+sets.
 
-This applies to the one-sided Bernoulli shift on `ℕ → α`
-(`MeasureTheory.Measure.isMixingOfOrder_shift_infinitePi_const`) and to the two-sided Bernoulli
-shift `x ↦ (n ↦ x (1 + n))` on `ℤ → A`
-(`MeasureTheory.Measure.isMixingOfOrder_shift_one_infinitePi_const`).
+This applies to the one-sided Bernoulli shift on $`\mathbb{N} \to \alpha`
+({forward}`MeasureTheory.Measure.isMixingOfOrder_shift_infinitePi_const`) and to the two-sided
+Bernoulli shift $`x \mapsto (n \mapsto x (1 + n))` on $`\mathbb{Z} \to A`
+({forward}`MeasureTheory.Measure.isMixingOfOrder_shift_one_infinitePi_const`).
 
 ## Main results
 
-* `TauCeti.Probability.isMixingOfOrder_comp_infinitePi_const`: reindexing along an injective map
-  whose iterates move finite sets off themselves is mixing of every order for `ν^{⊗ι}`.
-* `MeasureTheory.Measure.isMixingOfOrder_shift_infinitePi_const`: the one-sided Bernoulli shift is
-  mixing of every order.
-* `MeasureTheory.Measure.isMixingOfOrder_shift_one_infinitePi_const`: the two-sided Bernoulli shift
-  is mixing of every order.
+* {forward}`TauCeti.Probability.isMixingOfOrder_comp_infinitePi_const`: reindexing along an
+  injective map whose iterates move finite sets off themselves is mixing of every order for
+  $`\nu^{\otimes\iota}`.
+* {forward}`MeasureTheory.Measure.isMixingOfOrder_shift_infinitePi_const`: the one-sided Bernoulli
+  shift is mixing of every order.
+* {forward}`MeasureTheory.Measure.isMixingOfOrder_shift_one_infinitePi_const`: the two-sided
+  Bernoulli shift is mixing of every order.
 
 ## References
 
-* M. Einsiedler and T. Ward, *Ergodic Theory with a view towards Number Theory*, Springer, 2011,
+* M. Einsiedler and T. Ward, _Ergodic Theory with a view towards Number Theory_, Springer, 2011,
   §2.7 (mixing of Bernoulli shifts and mixing of all orders).
 -/
 
@@ -61,9 +67,9 @@ namespace Probability
 
 variable {ι S : Type*} [MeasurableSpace S] {ν : Measure S} [IsProbabilityMeasure ν]
 
-/-- If the iterates of an injective `σ` eventually move every finite set of indices off itself,
-then along the product of the `atTop` filters on the gaps, the blocks `σ^[n_i] '' I i` at the
-partial sums `n_i` are eventually pairwise disjoint. -/
+/-- If the iterates of an injective {lean}`σ` eventually move every finite set of indices off
+itself, then along the product of the {name}`atTop` filters on the gaps, the blocks
+$`\sigma^{n_i}(I(i))` at the partial sums $`n_i` are eventually pairwise disjoint. -/
 private theorem eventually_pairwise_disjoint_image_iterate {σ : ι → ι}
     (hσ : Function.Injective σ) (hmove : ∀ I : Finset ι, ∀ᶠ n in atTop, ∀ j ∈ I, σ^[n] j ∉ I)
     {k : ℕ} (I : Fin (k + 1) → Finset ι) :
@@ -94,11 +100,11 @@ private theorem eventually_pairwise_disjoint_image_iterate {σ : ι → ι}
   · exact key h
   · exact (key h).symm
 
-/-- **Reindexing along an injective map whose iterates move every finite set off itself is mixing
-of every order.** Let `σ : ι → ι` be injective and suppose that for every finite set `I` of
-indices, eventually no `σ^[n] j` with `j ∈ I` lies in `I`. Then for a probability measure `ν` on
-`S`, the map `x ↦ x ∘ σ` on `ι → S` is mixing of every order `k` for the product measure
-`ν^{⊗ι}`. -/
+/-- *Reindexing along an injective map whose iterates move every finite set off itself is mixing of
+every order.* Let $`\sigma : \iota \to \iota` be injective and suppose that for every finite set
+$`I` of indices, eventually no $`\sigma^n j` with $`j \in I` lies in $`I`. Then for a probability
+measure {lean}`ν` on {lean}`S`, the map $`x \mapsto x \circ \sigma` on $`\iota \to S` is mixing of
+every order {lean}`k` for the product measure $`\nu^{\otimes\iota}`. -/
 theorem isMixingOfOrder_comp_infinitePi_const {σ : ι → ι} (hσ : Function.Injective σ)
     (hmove : ∀ I : Finset ι, ∀ᶠ n in atTop, ∀ j ∈ I, σ^[n] j ∉ I) (k : ℕ) :
     IsMixingOfOrder (fun x : ι → S ↦ x ∘ σ) (Measure.infinitePi fun _ ↦ ν) k := by
@@ -137,8 +143,9 @@ section OneSided
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **The one-sided Bernoulli shift is mixing of every order.** For a probability measure `μ` on
-`α`, the shift on `ℕ → α` is mixing of every order `k` for the Bernoulli measure `μ^{⊗ℕ}`. -/
+/-- *The one-sided Bernoulli shift is mixing of every order.* For a probability measure {lean}`μ` on
+{lean}`α`, the shift on $`\mathbb{N} \to \alpha` is mixing of every order {lean}`k` for the
+Bernoulli measure $`\mu^{\otimes\mathbb{N}}`. -/
 theorem isMixingOfOrder_shift_infinitePi_const (μ : Measure α) [IsProbabilityMeasure μ] (k : ℕ) :
     TauCeti.IsMixingOfOrder (shift α) (Measure.infinitePi fun _ : ℕ ↦ μ) k := by
   have hshift : shift α = fun x ↦ x ∘ (· + 1) := funext fun x ↦ funext fun n ↦ shift_apply x n
@@ -155,9 +162,9 @@ open SymbolicDynamics.FullShift
 
 variable {A : Type*} [MeasurableSpace A]
 
-/-- **The two-sided Bernoulli shift is mixing of every order.** For a probability measure `p` on
-`A`, the shift `x ↦ (n ↦ x (1 + n))` on `ℤ → A` is mixing of every order `k` for the Bernoulli
-measure `p^{⊗ℤ}`. -/
+/-- *The two-sided Bernoulli shift is mixing of every order.* For a probability measure {lean}`p` on
+{lean}`A`, the shift $`x \mapsto (n \mapsto x (1 + n))` on $`\mathbb{Z} \to A` is mixing of every
+order {lean}`k` for the Bernoulli measure $`p^{\otimes\mathbb{Z}}`. -/
 theorem isMixingOfOrder_shift_one_infinitePi_const (p : Measure A) [IsProbabilityMeasure p]
     (k : ℕ) :
     TauCeti.IsMixingOfOrder (shift (A := A) (1 : ℤ)) (Measure.infinitePi fun _ : ℤ ↦ p) k := by

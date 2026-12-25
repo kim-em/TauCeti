@@ -6,27 +6,33 @@ Authors: Codex
 module
 
 public import TauCeti.Probability.Distributions.GeneralizedExtremeValue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cumulative distribution function of the generalized extreme-value law
 
 For positive scale, the generalized extreme-value cdf is
 
-`exp (-((1 + ξ * ((x - m) / s)) ^ (-1 / ξ)))`
+$`\exp (-((1 + \xi \cdot ((x - m) / s))^{-1 / \xi}))`
 
 where the parenthesized term is positive. At the finite endpoint it extends by zero for positive
 shape and by one for negative shape. At shape zero the law is Gumbel and uses the corresponding
 Gumbel cdf.
 
-The comparison theorem for `generalizedExtremeValueMap` records the inverse relation used both by
-the cdf here and by quantiles of the law.
-For nonzero shape, `measureReal_le_of_hasLaw_generalizedExtremeValueMeasure` applies the cdf to any
-random variable with this law; at shape zero, rewrite with `generalizedExtremeValueMeasure_zero`
-and use `measureReal_le_of_hasLaw_gumbelMeasure`.
+The comparison theorem for {forward_lean (ns := TauCeti.Probability)}`generalizedExtremeValueMap`
+records the inverse relation used both by the cdf here and by quantiles of the law. For nonzero
+shape,
+{forward (full := TauCeti.Probability.measureReal_le_of_hasLaw_generalizedExtremeValueMeasure)}`measureReal_le_of_hasLaw_generalizedExtremeValueMeasure`
+applies the cdf to any random variable with this law; at shape zero, rewrite with
+{name (full := TauCeti.Probability.generalizedExtremeValueMeasure_zero)}`generalizedExtremeValueMeasure_zero`
+and use
+{name (full := TauCeti.Probability.measureReal_le_of_hasLaw_gumbelMeasure)}`measureReal_le_of_hasLaw_gumbelMeasure`.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 3.
 -/
 
@@ -102,8 +108,8 @@ theorem not_generalizedExtremeValueMap_le_of_shape_pos_of_nonpos (hs : 0 < s) (h
   have hmul := mul_nonneg (div_pos hξ hs).le hD
   linarith [Real.exp_pos (-ξ * Real.log e), not_lt.mp hx]
 
-/-- On the interior of its support, the generalized extreme-value transformation is at most `x`
-exactly when the source exponential variable exceeds the inverse threshold. -/
+/-- On the interior of its support, the generalized extreme-value transformation is at most
+{lean}`x` exactly when the source exponential variable exceeds the inverse threshold. -/
 theorem generalizedExtremeValueMap_le_iff (hs : 0 < s) (hξ : ξ ≠ 0) (he : 0 < e)
     (hx : 0 < 1 + ξ * ((x - m) / s)) :
     generalizedExtremeValueMap m s ξ e ≤ x ↔

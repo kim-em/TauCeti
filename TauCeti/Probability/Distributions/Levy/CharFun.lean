@@ -13,26 +13,30 @@ import TauCeti.Probability.Distributions.Levy.Moments
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import Mathlib.Analysis.Complex.SqrtDeriv
 import Mathlib.Analysis.Complex.ReImTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characteristic function of the Lévy distribution
 
-The Lévy law with location `m` and positive scale `c` has characteristic function
-`exp (I * m * t - sqrt (-2 * I * c * t))`, with the principal complex square root.
-This connects the inverse-gamma construction of the law to stable characteristic exponents.
-On the closed left half-plane `Re z ≤ 0` the complex moment-generating function of the law is
-`exp (m z - √(-2 c z))` (`TauCeti.Probability.complexMGF_id_levyMeasure`). At location `0` this is
-the Laplace transform `∫₀^∞ e^{z t} f(t) dt = exp (-√(-2 c z))` of the Lévy density `f`
-(`TauCeti.Probability.integral_Ioi_cexp_mul_levyPDFReal`).
+The Lévy law with location $`m` and positive scale $`c` has characteristic function
+$`\exp(I \cdot m \cdot t - \operatorname{sqrt}(-2 \cdot I \cdot c \cdot t))`, with the principal
+complex square root. This connects the inverse-gamma construction of the law to stable
+characteristic exponents. On the closed left half-plane $`\operatorname{Re} z \le 0` the complex
+moment-generating function of the law is $`\exp (m z - \sqrt{-2 c z})`
+({forward}`TauCeti.Probability.complexMGF_id_levyMeasure`). At location $`0` this is the Laplace
+transform $`\int_0^\infty e^{z t} f(t) \, dt = \exp(-\sqrt{-2 c z})` of the Lévy density $`f`
+({forward}`TauCeti.Probability.integral_Ioi_cexp_mul_levyPDFReal`).
 
 The analytic-continuation argument follows the inverse Gaussian development in
-`TauCeti.Probability.Distributions.InverseGaussian.CharFun`. Here the imaginary axis is a
-boundary of the exponential-integrability domain, so continuity on the closed left
+{module -checked}`TauCeti.Probability.Distributions.InverseGaussian.CharFun`. Here the imaginary
+axis is a boundary of the exponential-integrability domain, so continuity on the closed left
 half-plane is also needed.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -91,9 +95,9 @@ theorem charFun_levyMeasure {c : ℝ} (hc : 0 < c) (m t : ℝ) :
   push_cast
   ring_nf
 
-/-- **The complex moment-generating function of a Lévy law** with location `m` and positive scale
-`c` is `exp (m z - √(-2 c z))` on the closed left half-plane `Re z ≤ 0`, with the principal
-square root. -/
+/-- *The complex moment-generating function of a Lévy law* with location {lean}`m` and positive
+scale {lean}`c` is $`\exp (m z - \sqrt{-2 c z})` on the closed left half-plane
+$`\operatorname{Re} z \le 0`, with the principal square root. -/
 theorem complexMGF_id_levyMeasure {c : ℝ} (hc : 0 < c) (m : ℝ) {z : ℂ} (hz : z.re ≤ 0) :
     complexMGF id (levyMeasure m c) z = Complex.exp (m * z - Complex.sqrt (-2 * c * z)) := by
   have hmeas : Measurable fun x : ℝ ↦ m + c * x := by fun_prop
@@ -112,8 +116,9 @@ theorem complexMGF_id_levyMeasure {c : ℝ} (hc : 0 < c) (m : ℝ) {z : ℂ} (hz
   simp only [id_eq, hexp, integral_const_mul] at h1 ⊢
   rw [h1, ← Complex.exp_add, sub_eq_add_neg, mul_assoc]
 
-/-- The Laplace transform of the Lévy density with location `0` and positive scale `c`:
-`∫₀^∞ e^{z t} f(t) dt = exp (-√(-2 c z))` for `Re z ≤ 0`, with the principal square root. -/
+/-- The Laplace transform of the Lévy density with location $`0` and positive scale {lean}`c`:
+$`\int_0^\infty e^{z t} f(t) \, dt = \exp(-\sqrt{-2 c z})` for $`\operatorname{Re} z \le 0`, with
+the principal square root. -/
 theorem integral_Ioi_cexp_mul_levyPDFReal {c : ℝ} (hc : 0 < c) {z : ℂ} (hz : z.re ≤ 0) :
     ∫ t in Ioi (0 : ℝ), Complex.exp (z * t) * (levyPDFReal 0 c t : ℂ) =
       Complex.exp (-Complex.sqrt (-2 * c * z)) := by

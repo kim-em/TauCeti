@@ -9,23 +9,25 @@ public import TauCeti.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Probability.Distributions.Rademacher.Basic
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 
+set_option doc.verso true
+
 /-!
 # The uniform sphere law in dimension one
 
-In a one-dimensional real inner product space, the unit sphere consists of two antipodal
-points. Its uniform law assigns mass one half to each point. Consequently, its coordinate
-along any unit vector has the Rademacher law, whose cumulative distribution, quantiles,
-moments and transforms are available in `TauCeti.Probability.Distributions.Rademacher.Basic`.
-Along an arbitrary representing vector, the law is scaled by that vector's norm.
-Its cdf and interior quantile are given explicitly, including the zero observable.
+In a one-dimensional real inner product space, the unit sphere consists of two antipodal points. Its
+uniform law assigns mass one half to each point. Consequently, its coordinate along any unit vector
+has the Rademacher law, whose cumulative distribution, quantiles, moments and transforms are
+available in {module}`TauCeti.Probability.Distributions.Rademacher.Basic`. Along an arbitrary
+representing vector, the law is scaled by that vector's norm. Its cdf and interior quantile are
+given explicitly, including the zero observable.
 
 The measure identity is stated both on the sphere and after embedding in the ambient space.
 These identities also describe the discrete direction in the Gaussian direction/radius
 factorization in dimension one.
 
 The argument uses the existing antipodal invariance of the uniform law,
-`TauCeti.eq_or_eq_neg_of_norm_eq_of_finrank_eq_one` for the geometry of the sphere, and
-Mathlib's `MeasureTheory.Measure.ae_eq_or_eq_iff_eq_dirac_add_dirac` for two-point measures.
+{name}`TauCeti.eq_or_eq_neg_of_norm_eq_of_finrank_eq_one` for the geometry of the sphere, and
+Mathlib's {name}`MeasureTheory.Measure.ae_eq_or_eq_iff_eq_dirac_add_dirac` for two-point measures.
 -/
 
 public section
@@ -166,7 +168,7 @@ theorem integral_exp_inner_uniformSphereMeasure_of_finrank_eq_one
   simp [Real.cosh_eq, inner_neg_right, smul_eq_mul]
   ring
 
-/-- The unit sphere of the real line, embedded in `ℝ`, has the Rademacher law. -/
+/-- The unit sphere of the real line, embedded in $`\mathbb{R}`, has the Rademacher law. -/
 @[simp]
 theorem map_coe_uniformSphereMeasure_real :
     (uniformSphereMeasure ℝ).map ((↑) : sphere (0 : ℝ) 1 → ℝ) = rademacherMeasure := by

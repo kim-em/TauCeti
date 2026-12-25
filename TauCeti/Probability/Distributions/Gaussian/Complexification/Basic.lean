@@ -21,62 +21,70 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Function.LpSeminorm.Reflection
 import TauCeti.Probability.Distributions.Gaussian.LpSpan
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian norm on the complexification of a real normed space
 
-Let `X` be a real normed space, `γ₁, γ₂` independent standard real Gaussians and `0 < p < ∞`. On
-the complexification `X_ℂ = X ⊕ i X` (`TauCeti.Complexification`) put
+Let $`X` be a real normed space, $`\gamma_1, \gamma_2` independent standard real Gaussians and
+$`0 < p < \infty`. On the complexification $`X_{\mathbb{C}} = X \oplus i X`
+({name}`TauCeti.Complexification`) put
 
-`Nₚ(x + i y) = ‖γ₁ x + γ₂ y‖_{Lᵖ} / cₚ`,  where `cₚ = ‖γ₁‖_{Lᵖ}`
+$`N_p(x + i y) = \|\gamma_1 x + \gamma_2 y\|_{L^p} / c_p`,  where $`c_p = \|\gamma_1\|_{L^p}`
 
-(its value is `TauCeti.Probability.eLpNorm_id_gaussianReal`).
+(its value is {name}`TauCeti.Probability.eLpNorm_id_gaussianReal`).
 
-The law of `(γ₁, γ₂)` is the product `(gaussianReal 0 1).prod (gaussianReal 0 1)` on `ℝ × ℝ`,
-which is invariant under rotations (`ProbabilityTheory.IsGaussian.map_rotation_eq_self`). Since
-multiplying `x + i y` by `c = ‖c‖ e^{iθ}` replaces `(γ₁, γ₂)` by `‖c‖` times its rotation by `θ`,
-this gives complex homogeneity, `Nₚ(c (x + i y)) = ‖c‖ Nₚ(x + i y)`, for every exponent. The
-reflection `(γ₁, γ₂) ↦ (γ₁, -γ₂)` preserves the law as well, so `2 γ₁ x` is a sum of two random
-vectors with the law of `γ₁ x + γ₂ y` and `γ₁ x - γ₂ y`; for `1 ≤ p < ∞`, Minkowski's inequality
-then gives
+The law of $`(\gamma_1, \gamma_2)` is the product
+{lean}`(ProbabilityTheory.gaussianReal 0 1).prod (ProbabilityTheory.gaussianReal 0 1)` on
+$`\mathbb{R} \times \mathbb{R}`, which is invariant under rotations
+({name}`ProbabilityTheory.IsGaussian.map_rotation_eq_self`). Since multiplying $`x + i y` by
+$`c = \|c\| e^{i\theta}` replaces $`(\gamma_1, \gamma_2)` by $`\|c\|` times its rotation by
+$`\theta`, this gives complex homogeneity, $`N_p(c (x + i y)) = \|c\| N_p(x + i y)`, for every
+exponent. The reflection $`(\gamma_1, \gamma_2) \mapsto (\gamma_1, -\gamma_2)` preserves the law as
+well, so $`2 \gamma_1 x` is a sum of two random vectors with the law of $`\gamma_1 x + \gamma_2 y`
+and $`\gamma_1 x - \gamma_2 y`; for $`1 \le p < \infty`, Minkowski's inequality then gives
 
-`max (‖x‖, ‖y‖) ≤ Nₚ(x + i y) ≤ ‖x‖ + ‖y‖`.
+$`\max (\|x\|, \|y\|) \le N_p(x + i y) \le \|x\| + \|y\|`.
 
-Hence `Nₚ` is a complex norm on `X_ℂ` extending the norm of `X`
-(`TauCeti.Complexification.gaussianPairNorm_ofReal`), equivalent to the product norm on `X × X`
-and complete when `X` is. For `X = ℝ` it is the modulus of `x + i y`
-(`TauCeti.Complexification.gaussianPairNorm_eq_sqrt_sq_add_sq`).
+Hence $`N_p` is a complex norm on $`X_{\mathbb{C}}` extending the norm of $`X`
+({forward}`TauCeti.Complexification.gaussianPairNorm_ofReal`), equivalent to the product norm on
+$`X \times X` and complete when $`X` is. For $`X = \mathbb{R}` it is the modulus of $`x + i y`
+({forward}`TauCeti.Complexification.gaussianPairNorm_eq_sqrt_sq_add_sq`).
 
 These Gaussian norms are the fibre norms used to complexify a bounded real operator on a Bochner
-space `Lᵖ(μ; X)` without changing its norm: applied to the real Gaussian combinations
-`γ₁ f + γ₂ g`, the operator acts coordinatewise and Fubini's theorem compares the resulting mixed
-norms.
+space $`L^p(\mu; X)` without changing its norm: applied to the real Gaussian combinations
+$`\gamma_1 f + \gamma_2 g`, the operator acts coordinatewise and Fubini's theorem compares the
+resulting mixed norms.
 
 ## Main definitions
 
-* `TauCeti.Complexification.gaussianPairNorm p z`: the Gaussian norm `Nₚ(z)`.
-* `TauCeti.Complexification.gaussianPairAddGroupNorm`: `Nₚ` as an `AddGroupNorm` on
-  `TauCeti.Complexification X`, for `1 ≤ p < ∞`.
+* {forward}`TauCeti.Complexification.gaussianPairNorm` applied to $`p` and $`z`: the Gaussian norm
+  $`N_p(z)`.
+* {forward}`TauCeti.Complexification.gaussianPairAddGroupNorm`: $`N_p` as an {name}`AddGroupNorm` on
+  {forward_lean}`TauCeti.Complexification X`, for $`1 \le p < \infty`.
 
 ## Main results
 
-* `TauCeti.Complexification.gaussianPairNorm_smul`: complex homogeneity.
-* `TauCeti.Complexification.gaussianPairNorm_add_le`: the triangle inequality.
-* `TauCeti.Complexification.norm_re_le_gaussianPairNorm`,
-  `TauCeti.Complexification.norm_im_le_gaussianPairNorm` and
-  `TauCeti.Complexification.gaussianPairNorm_le_norm_re_add_norm_im`: comparison with the
+* {forward}`TauCeti.Complexification.gaussianPairNorm_smul`: complex homogeneity.
+* {forward}`TauCeti.Complexification.gaussianPairNorm_add_le`: the triangle inequality.
+* {forward}`TauCeti.Complexification.norm_re_le_gaussianPairNorm`,
+  {forward}`TauCeti.Complexification.norm_im_le_gaussianPairNorm` and
+  {forward}`TauCeti.Complexification.gaussianPairNorm_le_norm_re_add_norm_im`: comparison with the
   coordinates.
-* `TauCeti.Complexification.completeSpace_gaussianPairAddGroupNorm`: completeness.
-* `TauCeti.Complexification.lintegral_eLpNorm_gaussianPair_rpow`: the mixed-norm identity
-  `𝔼 ‖γ₁ f + γ₂ g‖_{Lᵖ(μ)} ^ p = cₚ ^ p ‖s ↦ Nₚ(f s + i g s)‖_{Lᵖ(μ)} ^ p`.
-* `ContinuousLinearMap.eLpNorm_gaussianPairNorm_le` and
-  `ContinuousLinearMap.isLeast_opNNNorm_gaussianPairNorm`: for a bounded real operator `T` from a
-  subspace of `Lᵖ(μ; X)` to `Lᵖ(ν; Y)`, the coordinatewise extension `f + i g ↦ T f + i T g` is
-  bounded for the Gaussian fibre norms, with least constant `‖T‖`.
+* {forward}`TauCeti.Complexification.completeSpace_gaussianPairAddGroupNorm`: completeness.
+* {forward}`TauCeti.Complexification.lintegral_eLpNorm_gaussianPair_rpow`: the mixed-norm identity
+  $`\mathbb{E} \|\gamma_1 f + \gamma_2 g\|_{L^p(\mu)}^p = c_p^p \|s \mapsto N_p(f(s) + i g(s))\|_{L^p(\mu)}^p`.
+* {forward}`ContinuousLinearMap.eLpNorm_gaussianPairNorm_le` and
+  {forward}`ContinuousLinearMap.isLeast_opNNNorm_gaussianPairNorm`: for a bounded real operator $`T`
+  from a subspace of $`L^p(\mu; X)` to $`L^p(\nu; Y)`, the coordinatewise extension
+  $`f + i g \mapsto T f + i T g` is bounded for the Gaussian fibre norms, with least constant
+  $`\|T\|`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, Chapter 2 (operators on Bochner spaces).
 -/
 
@@ -93,9 +101,10 @@ namespace TauCeti.Complexification
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The Gaussian norm `Nₚ(x + i y) = ‖γ₁ x + γ₂ y‖_{Lᵖ} / ‖γ₁‖_{Lᵖ}` on the complexification
-of a real normed space, where `γ₁, γ₂` are independent standard real Gaussians. It is a complex
-norm for `1 ≤ p < ∞` (`TauCeti.Complexification.gaussianPairAddGroupNorm`). -/
+/-- The Gaussian norm $`N_p(x + i y) = \|\gamma_1 x + \gamma_2 y\|_{L^p} / \|\gamma_1\|_{L^p}` on
+the complexification of a real normed space, where $`\gamma_1, \gamma_2` are independent standard
+real Gaussians. It is a complex norm for $`1 \le p < \infty`
+({forward}`TauCeti.Complexification.gaussianPairAddGroupNorm`). -/
 def gaussianPairNorm (p : ℝ≥0∞) (z : Complexification X) : ℝ :=
   (eLpNorm (fun a : ℝ × ℝ ↦ a.1 • z.re + a.2 • z.im) p
       ((gaussianReal 0 1).prod (gaussianReal 0 1))).toReal /
@@ -146,8 +155,8 @@ private theorem eLpNorm_gaussianPair_lt_top (hp : p ≠ ⊤) (x y : X) :
     exact ENNReal.mul_lt_top (eLpNorm_id_gaussianReal_lt_top 0 1 hp) eNorm_lt_top
   exact eLpNorm_add_lt_top hx hy
 
-/-- Multiplication by `c = ‖c‖ e^{iθ}` replaces the Gaussian pair by `‖c‖` times its rotation by
-`θ`, which has the same law up to the factor `‖c‖`. -/
+/-- Multiplication by $`c = \|c\| e^{i\theta}` replaces the Gaussian pair by $`\|c\|` times its
+rotation by $`\theta`, which has the same law up to the factor $`\|c\|`. -/
 private theorem eLpNorm_gaussianPair_smul (p : ℝ≥0∞) (c : ℂ) (z : Complexification X) :
     eLpNorm (fun a : ℝ × ℝ ↦ a.1 • (c • z).re + a.2 • (c • z).im) p
         ((gaussianReal 0 1).prod (gaussianReal 0 1)) =
@@ -167,7 +176,8 @@ private theorem eLpNorm_gaussianPair_smul (p : ℝ≥0∞) (c : ℂ) (z : Comple
   rw [hfun, eLpNorm_const_smul, eNorm_norm,
     eLpNorm_comp_measurePreserving (aestronglyMeasurable_gaussianPair z.re z.im) hrot]
 
-/-- For `1 ≤ p`, the `Lᵖ` norm of `γ₁ x` is at most that of `γ₁ x + γ₂ y`. -/
+/-- For $`1 \le p`, the $`L^p` norm of $`\gamma_1 x` is at most that of $`\gamma_1 x + \gamma_2 y`.
+-/
 private theorem eLpNorm_fst_smul_le (hp : 1 ≤ p) (x y : X) :
     eLpNorm (fun a : ℝ × ℝ ↦ a.1 • x) p ((gaussianReal 0 1).prod (gaussianReal 0 1)) ≤
       eLpNorm (fun a : ℝ × ℝ ↦ a.1 • x + a.2 • y) p
@@ -214,7 +224,7 @@ theorem gaussianPairNorm_neg (p : ℝ≥0∞) (z : Complexification X) :
   simpa [gaussianPairNorm_def, Function.comp_def] using congrArg
       (fun a : ℝ≥0∞ ↦ a.toReal / (eLpNorm id p (gaussianReal 0 1)).toReal) h
 
-/-- The Gaussian norm extends the norm of `X`. -/
+/-- The Gaussian norm extends the norm of {lean}`X`. -/
 @[simp]
 theorem gaussianPairNorm_ofReal (hp₀ : p ≠ 0) (hp : p ≠ ⊤) (x : X) :
     gaussianPairNorm p (ofReal x) = ‖x‖ := by
@@ -222,7 +232,7 @@ theorem gaussianPairNorm_ofReal (hp₀ : p ≠ 0) (hp : p ≠ ⊤) (x : X) :
     ENNReal.toReal_mul, toReal_eNorm]
   rw [mul_div_cancel_left₀ _ (toReal_eLpNorm_id_gaussianReal_pos 0 one_ne_zero hp₀ hp).ne']
 
-/-- The triangle inequality for the Gaussian norm, by Minkowski's inequality in `Lᵖ`. -/
+/-- The triangle inequality for the Gaussian norm, by Minkowski's inequality in $`L^p`. -/
 theorem gaussianPairNorm_add_le (hp : 1 ≤ p) (hfin : p ≠ ⊤) (z w : Complexification X) :
     gaussianPairNorm p (z + w) ≤ gaussianPairNorm p z + gaussianPairNorm p w := by
   simp only [gaussianPairNorm_def, ← add_div, add_re, add_im]
@@ -237,7 +247,7 @@ theorem gaussianPairNorm_add_le (hp : 1 ≤ p) (hfin : p ≠ ⊤) (z w : Complex
   rw [hfun]
   exact eLpNorm_add_le hp
 
-/-- For `1 ≤ p < ∞`, the Gaussian norm dominates the norm of the real part. -/
+/-- For $`1 \le p < \infty`, the Gaussian norm dominates the norm of the real part. -/
 theorem norm_re_le_gaussianPairNorm (hp : 1 ≤ p) (hfin : p ≠ ⊤) (z : Complexification X) :
     ‖z.re‖ ≤ gaussianPairNorm p z := by
   have hc := toReal_eLpNorm_id_gaussianReal_pos 0 one_ne_zero (zero_lt_one.trans_le hp).ne' hfin
@@ -246,12 +256,12 @@ theorem norm_re_le_gaussianPairNorm (hp : 1 ≤ p) (hfin : p ≠ ⊤) (z : Compl
     (eLpNorm_fst_smul_le hp z.re z.im)
   rwa [eLpNorm_fst_smul, ENNReal.toReal_mul, toReal_eNorm, mul_comm] at h
 
-/-- For `1 ≤ p < ∞`, the Gaussian norm dominates the norm of the imaginary part. -/
+/-- For $`1 \le p < \infty`, the Gaussian norm dominates the norm of the imaginary part. -/
 theorem norm_im_le_gaussianPairNorm (hp : 1 ≤ p) (hfin : p ≠ ⊤) (z : Complexification X) :
     ‖z.im‖ ≤ gaussianPairNorm p z := by
   simpa [smul_re] using norm_re_le_gaussianPairNorm hp hfin (Complex.I • z)
 
-/-- For `1 ≤ p < ∞`, the Gaussian norm of `x + i y` is at most `‖x‖ + ‖y‖`. -/
+/-- For $`1 \le p < \infty`, the Gaussian norm of $`x + i y` is at most $`\|x\| + \|y\|`. -/
 theorem gaussianPairNorm_le_norm_re_add_norm_im (hp : 1 ≤ p) (hfin : p ≠ ⊤)
     (z : Complexification X) :
     gaussianPairNorm p z ≤ ‖z.re‖ + ‖z.im‖ := by
@@ -268,15 +278,16 @@ theorem gaussianPairNorm_le_norm_re_add_norm_im (hp : 1 ≤ p) (hfin : p ≠ ⊤
   simp only [ENNReal.toReal_mul, toReal_eNorm] at h'
   linarith
 
-/-- For `1 ≤ p < ∞`, the Gaussian norm of `x + i y` is at most `2 * max ‖x‖ ‖y‖`. -/
+/-- For $`1 \le p < \infty`, the Gaussian norm of $`x + i y` is at most $`2 \cdot \max \|x\| \|y\|`.
+-/
 theorem gaussianPairNorm_le_two_mul_max (hp : 1 ≤ p) (hfin : p ≠ ⊤) (z : Complexification X) :
     gaussianPairNorm p z ≤ 2 * max ‖z.re‖ ‖z.im‖ :=
   (gaussianPairNorm_le_norm_re_add_norm_im hp hfin z).trans <| by
     rw [two_mul]
     exact add_le_add (le_max_left _ _) (le_max_right _ _)
 
-/-- For the complexification of `ℝ`, the Gaussian norm of `x + i y` is the modulus
-`√(x ^ 2 + y ^ 2)`. -/
+/-- For the complexification of $`\mathbb{R}`, the Gaussian norm of $`x + i y` is the modulus
+$`\sqrt{x^2 + y^2}`. -/
 theorem gaussianPairNorm_eq_sqrt_sq_add_sq (hp₀ : p ≠ 0) (hp : p ≠ ⊤)
     (z : Complexification ℝ) :
     gaussianPairNorm p z = √(z.re ^ 2 + z.im ^ 2) := by
@@ -286,8 +297,8 @@ theorem gaussianPairNorm_eq_sqrt_sq_add_sq (hp₀ : p ≠ 0) (hp : p ≠ ⊤)
     Complex.norm_def, Complex.normSq_mk, ← sq, ← sq]
   simp
 
-/-- The Gaussian norm `Nₚ` on the complexification, for `1 ≤ p < ∞`, as an additive group
-norm. It is complex homogeneous (`TauCeti.Complexification.gaussianPairNorm_smul`). -/
+/-- The Gaussian norm $`N_p` on the complexification, for $`1 \le p < \infty`, as an additive group
+norm. It is complex homogeneous ({name}`TauCeti.Complexification.gaussianPairNorm_smul`). -/
 def gaussianPairAddGroupNorm (hp : 1 ≤ p) (hfin : p ≠ ⊤) : AddGroupNorm (Complexification X) where
   toFun := gaussianPairNorm p
   map_zero' := gaussianPairNorm_zero p
@@ -304,7 +315,7 @@ theorem coe_gaussianPairAddGroupNorm (hp : 1 ≤ p) (hfin : p ≠ ⊤) :
   (rfl)
 
 /-- The complexification of a real Banach space is complete for the Gaussian norm, since the
-Gaussian norm is equivalent to the product norm on `X × X`. -/
+Gaussian norm is equivalent to the product norm on $`X \times X`. -/
 theorem completeSpace_gaussianPairAddGroupNorm [CompleteSpace X] (hp : 1 ≤ p) (hfin : p ≠ ⊤) :
     @CompleteSpace (Complexification X)
       (gaussianPairAddGroupNorm (X := X) hp hfin).toNormedAddCommGroup.toUniformSpace := by
@@ -322,7 +333,7 @@ theorem completeSpace_gaussianPairAddGroupNorm [CompleteSpace X] (hp : 1 ≤ p) 
     (hanti.isUniformEmbedding hlip.uniformContinuous)).2 inferInstance
 
 
-/-- The Gaussian norm of `x + i y` depends continuously on `(x, y)`. -/
+/-- The Gaussian norm of $`x + i y` depends continuously on $`(x, y)`. -/
 theorem continuous_gaussianPairNorm (hp : 1 ≤ p) (hfin : p ≠ ⊤) :
     Continuous fun q : X × X ↦ gaussianPairNorm p ⟨q.1, q.2⟩ := by
   refine (LipschitzWith.of_dist_le_mul fun q q' ↦ ?_).continuous (K := 2)
@@ -335,19 +346,19 @@ end Norm
 
 /-! ### Mixed norms and the complexification of operators
 
-Write `cₚ = ‖γ₁‖_{Lᵖ}`. For functions `f, g : S → X`, Tonelli's theorem identifies the `p`-th power
-of the `Lᵖ(μ)` norm of `s ↦ Nₚ(f s + i g s)`, multiplied by `cₚ ^ p`, with the average over the
-Gaussian pair `(a₁, a₂)` of `‖a₁ f + a₂ g‖_{Lᵖ(μ)} ^ p`. A bounded real-linear `T` with values
-in `Lᵖ(ν; Y)` maps `a₁ f + a₂ g` to `a₁ T f + a₂ T g`, so its complexification has the same bound
-for the Gaussian fibre norms. -/
+Write $`c_p = \|\gamma_1\|_{L^p}`. For functions $`f, g : S \to X`, Tonelli's theorem identifies the
+$`p`-th power of the $`L^p(\mu)` norm of $`s \mapsto N_p(f s + i g s)`, multiplied by $`c_p^p`, with
+the average over the Gaussian pair $`(a_1, a_2)` of $`\|a_1 f + a_2 g\|_{L^p(\mu)}^p`. A bounded
+real-linear $`T` with values in $`L^p(\nu; Y)` maps $`a_1 f + a_2 g` to $`a_1 T f + a_2 T g`, so its
+complexification has the same bound for the Gaussian fibre norms. -/
 
 section Operator
 
 variable {S R Y : Type*} [MeasurableSpace S] [MeasurableSpace R] {μ : Measure S} {ν : Measure R}
   [NormedAddCommGroup Y] [NormedSpace ℝ Y] {p : ℝ≥0∞}
 
-/-- `cₚ ^ p` times the `p`-th power of the Gaussian norm of `x + i y` is the `p`-th moment of
-`γ₁ x + γ₂ y`. -/
+/-- $`c_p^p` times the {lean}`p`-th power of the Gaussian norm of $`x + i y` is the {lean}`p`-th
+moment of $`\gamma_1 x + \gamma_2 y`. -/
 private theorem rpow_mul_eNorm_gaussianPairNorm_rpow (hp₀ : p ≠ 0) (hp : p ≠ ⊤) (x y : X) :
     eLpNorm id p (gaussianReal 0 1) ^ p.toReal *
         ‖gaussianPairNorm p (⟨x, y⟩ : Complexification X)‖ₑ ^ p.toReal =
@@ -361,9 +372,10 @@ private theorem rpow_mul_eNorm_gaussianPairNorm_rpow (hp₀ : p ≠ 0) (hp : p �
     ENNReal.ofReal_toReal (eLpNorm_id_gaussianReal_lt_top 0 1 hp).ne,
     ENNReal.mul_div_cancel hcne (eLpNorm_id_gaussianReal_lt_top 0 1 hp).ne]
 
-/-- **Mixed norms of Gaussian combinations.** For a.e. strongly measurable `f, g : S → X`, the
-average over the Gaussian pair `(a₁, a₂)` of `‖a₁ f + a₂ g‖_{Lᵖ(μ)} ^ p` is `cₚ ^ p` times the
-`p`-th power of the `Lᵖ(μ)` norm of `s ↦ Nₚ(f s + i g s)`, where `cₚ = ‖γ₁‖_{Lᵖ}`. -/
+/-- *Mixed norms of Gaussian combinations.* For a.e. strongly measurable $`f, g : S \to X`, the
+average over the Gaussian pair $`(a_1, a_2)` of $`\|a_1 f + a_2 g\|_{L^p(\mu)}^p` is $`c_p^p` times
+the {lean}`p`-th power of the $`L^p(\mu)` norm of $`s \mapsto N_p(f s + i g s)`, where
+$`c_p = \|\gamma_1\|_{L^p}`. -/
 theorem lintegral_eLpNorm_gaussianPair_rpow [SFinite μ] (hp : 1 ≤ p) (hfin : p ≠ ⊤)
     {f g : S → X} (hf : AEStronglyMeasurable f μ) (hg : AEStronglyMeasurable g μ) :
     ∫⁻ a, eLpNorm (fun s ↦ a.1 • f s + a.2 • g s) p μ ^ p.toReal
@@ -405,7 +417,7 @@ variable {X Y S R : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAdd
   [NormedSpace ℝ Y] [MeasurableSpace S] [MeasurableSpace R] {μ : Measure S} {ν : Measure R}
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- The Gaussian fibre norms of `u + i 0` have `Lᵖ` norm `‖u‖ₑ`. -/
+/-- The Gaussian fibre norms of $`u + i 0` have $`L^p` norm {lean}`‖u‖ₑ`. -/
 private theorem eLpNorm_gaussianPairNorm_mk_zero {E W : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [MeasurableSpace W] {m : Measure W} (hp : p ≠ ⊤) (u : Lp E p m) :
     eLpNorm (fun s ↦ gaussianPairNorm p (⟨u s, (0 : Lp E p m) s⟩ : Complexification E)) p m =
@@ -418,8 +430,8 @@ private theorem eLpNorm_gaussianPairNorm_mk_zero {E W : Type*} [NormedAddCommGro
   congr 1
   ext <;> simp
 
-/-- In `Lᵖ`, the combination `a₁ T f + a₂ T g` is `T (a₁ f + a₂ g)`, so its norm is at most
-`‖T‖ ‖a₁ f + a₂ g‖`. -/
+/-- In $`L^p`, the combination $`a_1 T f + a_2 T g` is $`T(a_1 f + a_2 g)`, so its norm is at most
+$`\|T\| \|a_1 f + a_2 g\|`. -/
 private theorem eLpNorm_smul_add_smul_apply_le {M : Submodule ℝ (Lp X p μ)}
     (T : M →L[ℝ] Lp Y p ν) (f g : M) (a : ℝ × ℝ) :
     eLpNorm (fun t ↦ a.1 • T f t + a.2 • T g t) p ν ≤
@@ -429,10 +441,10 @@ private theorem eLpNorm_smul_add_smul_apply_le {M : Submodule ℝ (Lp X p μ)}
     Submodule.eNorm_coe]
   exact T.le_opENorm _
 
-/-- **Complexification of a bounded real operator on Bochner spaces.** Let `T` be a bounded real
-operator from a subspace `M` of `Lᵖ(μ; X)` to `Lᵖ(ν; Y)`, `1 ≤ p < ∞`. For the Gaussian fibre
-norms `Nₚ` on the complexifications, the coordinatewise extension `f + i g ↦ T f + i T g` has
-norm at most `‖T‖`. -/
+/-- *Complexification of a bounded real operator on Bochner spaces.* Let {lean}`T` be a bounded real
+operator from a subspace {lean}`M` of $`L^p(\mu; X)` to $`L^p(\nu; Y)`, $`1 \le p < \infty`. For the
+Gaussian fibre norms $`N_p` on the complexifications, the coordinatewise extension
+$`f + i g \mapsto T f + i T g` has norm at most $`\|T\|`. -/
 theorem eLpNorm_gaussianPairNorm_le [SFinite μ] [SFinite ν] (hp : p ≠ ⊤)
     {M : Submodule ℝ (Lp X p μ)} (T : M →L[ℝ] Lp Y p ν) (f g : M) :
     eLpNorm (fun t ↦ gaussianPairNorm p (⟨T f t, T g t⟩ : Complexification Y)) p ν ≤
@@ -458,9 +470,11 @@ theorem eLpNorm_gaussianPairNorm_le [SFinite μ] [SFinite ν] (hp : p ≠ ⊤)
   gcongr
   exact T.eLpNorm_smul_add_smul_apply_le f g a
 
-/-- **The complexified operator has the same norm.** For a bounded real operator `T` from a
-subspace `M` of `Lᵖ(μ; X)` to `Lᵖ(ν; Y)`, `1 ≤ p < ∞`, the least constant in the bound of
-`ContinuousLinearMap.eLpNorm_gaussianPairNorm_le` for the Gaussian fibre norms is `‖T‖`. -/
+/-- *The complexified operator has the same norm.* For a bounded real operator {lean}`T` from a
+subspace {lean}`M` of $`L^p(\mu; X)` to $`L^p(\nu; Y)`, $`1 \le p < \infty`, the least constant in
+the bound of {name}`ContinuousLinearMap.eLpNorm_gaussianPairNorm_le` for the Gaussian fibre norms is
+$`\|T\|`.
+-/
 theorem isLeast_opNNNorm_gaussianPairNorm [SFinite μ] [SFinite ν] (hp : p ≠ ⊤)
     {M : Submodule ℝ (Lp X p μ)} (T : M →L[ℝ] Lp Y p ν) :
     IsLeast {C : ℝ≥0 | ∀ f g : M,

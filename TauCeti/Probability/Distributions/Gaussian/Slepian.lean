@@ -13,42 +13,48 @@ import TauCeti.Analysis.Calculus.FDeriv.Pi.Lp
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition.Product
 import TauCeti.Probability.Distributions.Gaussian.Interpolation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slepian's lemma
 
-Let `S` and `T` be positive semidefinite matrices with equal diagonals, and suppose that the
-increments of `N(0, S)` are dominated by those of `N(0, T)`:
-`S i i + S j j - 2 S i j ≤ T i i + T j j - 2 T i j` for all `i, j`. Then for every real `τ`, the
-`N(0, S)`-probability that some coordinate reaches `τ` is at most the same `N(0, T)`-probability.
+Let $`S` and $`T` be positive semidefinite matrices with equal diagonals, and suppose that the
+increments of $`N(0, S)` are dominated by those of $`N(0, T)`:
+$`S i i + S j j - 2 S i j \le T i i + T j j - 2 T i j` for all $`i, j`. Then for every real $`\tau`,
+the $`N(0, S)`-probability that some coordinate reaches $`\tau` is at most the same
+$`N(0, T)`-probability.
 
 ## Main statements
 
-* `TauCeti.Probability.sum_sum_mul_iteratedFDeriv_two_prod_smoothTransition_nonneg`: for the
-  smooth cutoff `x ↦ ∏ k, ψ (c (τ - x k))` on Euclidean space, the sum
-  `∑ᵢ ∑ⱼ (S i j - T i j) ∂ᵢ∂ⱼ f` of the Gaussian interpolation formula is nonnegative under the
-  hypotheses of Slepian's lemma.
-* `TauCeti.Probability.slepian`: Slepian's lemma.
+* {forward}`TauCeti.Probability.sum_sum_mul_iteratedFDeriv_two_prod_smoothTransition_nonneg`: for
+  the smooth cutoff $`x \mapsto \prod_k \psi(c(\tau - x_k))` on Euclidean space, the sum
+  $`\sum_i \sum_j (S_{ij} - T_{ij}) \partial_i \partial_j f` of the Gaussian interpolation formula
+  is nonnegative under the hypotheses of Slepian's lemma.
+* {forward}`TauCeti.Probability.slepian`: Slepian's lemma.
 
 ## Implementation notes
 
-Under equal variances the increment hypothesis says `T i j ≤ S i j`. For `n : ℕ` the cutoff
-`fₙ x = ∏ k, ψ ((n + 1) (τ - x k))`, with `ψ = Real.smoothTransition`, is a product of
-nonincreasing factors, so its mixed partial derivatives `∂ᵢ∂ⱼ fₙ`, `i ≠ j`, are nonnegative
-(`TauCeti.fderiv_fderiv_prod_smoothTransition_apply_single_single_nonneg`), and the diagonal
-terms carry the factor `S i i - T i i = 0`. The comparison principle
-`TauCeti.Probability.integral_le_integral_multivariateGaussian_of_sum_nonneg` then gives
-`∫ fₙ dN(0, T) ≤ ∫ fₙ dN(0, S)`. As `n → ∞`, `fₙ` tends pointwise to the indicator of
-`{x | ∀ k, x k < τ}` (`Real.smoothTransition.tendsto_prod_indicator`), with `|fₙ| ≤ 1`, so
-dominated convergence compares the probabilities of this orthant; the claim is the complement.
+Under equal variances the increment hypothesis says $`T i j \le S i j`. For $`n : \mathbb{N}` the
+cutoff $`f_n(x) = \prod_k \psi((n + 1)(\tau - x_k))`, with
+{forward_lean}`ψ = Real.smoothTransition`, is a product of nonincreasing factors, so its mixed
+partial derivatives $`\partial_i \partial_j f_n`, $`i \ne j`, are nonnegative
+({name}`TauCeti.fderiv_fderiv_prod_smoothTransition_apply_single_single_nonneg`), and the diagonal
+terms carry the factor $`S i i - T i i = 0`. The comparison principle
+{name}`TauCeti.Probability.integral_le_integral_multivariateGaussian_of_sum_nonneg` then gives
+$`\int f_n \, dN(0, T) \le \int f_n \, dN(0, S)`. As $`n \to \infty`, $`f_n` tends pointwise to the
+indicator of $`\{x \mid \forall k, x_k < \tau\}`
+({name}`Real.smoothTransition.tendsto_prod_indicator`), with $`|f_n| \le 1`, so dominated
+convergence compares the probabilities of this orthant; the claim is the complement.
 
 ## References
 
 * Roman Vershynin, *High-Dimensional Probability: An Introduction with Applications in Data
   Science*, Cambridge University Press, 2018, Theorem 7.2.1 (p. 161) and Theorem 7.2.9 (p. 165).
 * Kenneth R. Davidson and Stanislaw J. Szarek, *Local operator theory, random matrices and Banach
-  spaces*, in *Handbook of the Geometry of Banach Spaces*, Vol. I, North-Holland, 2001, Remark
-  II.10 of the preprint *Banach space theory and local operator theory*.
+  spaces*, in _Handbook of the Geometry of Banach Spaces_, Vol. I, North-Holland, 2001, Remark
+  II.10 of the preprint _Banach space theory and local operator theory_.
 -/
 
 public section
@@ -59,10 +65,10 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **The Slepian sign condition for a product of smooth cutoffs.** If `S` and `T` have equal
-diagonals and `S i i + S j j - 2 S i j ≤ T i i + T j j - 2 T i j`, then for every real `c` the
-cutoff `f x = ∏ k, ψ (c (τ - x k))` satisfies `∑ᵢ ∑ⱼ (S i j - T i j) ∂ᵢ∂ⱼ f(x) ≥ 0` at every
-`x`. -/
+/-- *The Slepian sign condition for a product of smooth cutoffs.* If {lean}`S` and {lean}`T` have
+equal diagonals and $`S i i + S j j - 2 S i j \le T i i + T j j - 2 T i j`, then for every real
+{lean}`c` the cutoff $`f(x) = \prod_k \psi(c(\tau - x_k))` satisfies
+$`\sum_i \sum_j (S i j - T i j) \partial_i \partial_j f(x) \ge 0` at every {lean}`x`. -/
 theorem sum_sum_mul_iteratedFDeriv_two_prod_smoothTransition_nonneg [DecidableEq ι]
     {S T : Matrix ι ι ℝ} (hdiag : ∀ i, S i i = T i i)
     (hinc : ∀ i j, S i i + S j j - 2 * S i j ≤ T i i + T j j - 2 * T i j)
@@ -79,10 +85,10 @@ theorem sum_sum_mul_iteratedFDeriv_two_prod_smoothTransition_nonneg [DecidableEq
     PiLp.ofLp_single, PiLp.ofLp_single]
   exact fderiv_fderiv_prod_smoothTransition_apply_single_single_nonneg c τ _ hij
 
-/-- **Slepian's lemma.** If two centred Gaussian vectors have equal variances and the increments
-of the first are dominated by those of the second, then for every real `τ` the probability that
-some coordinate of the first reaches `τ` is at most the same probability for the second
-(Vershynin, *High-Dimensional Probability*, Theorem 7.2.1 and Theorem 7.2.9). -/
+/-- *Slepian's lemma.* If two centred Gaussian vectors have equal variances and the increments of
+the first are dominated by those of the second, then for every real {lean}`τ` the probability that
+some coordinate of the first reaches {lean}`τ` is at most the same probability for the second
+(Vershynin, _High-Dimensional Probability_, Theorem 7.2.1 and Theorem 7.2.9). -/
 theorem slepian [DecidableEq ι] {S T : Matrix ι ι ℝ} (hS : S.PosSemidef) (hT : T.PosSemidef)
     (hdiag : ∀ i, S i i = T i i)
     (hinc : ∀ i j, S i i + S j j - 2 * S i j ≤ T i i + T j j - 2 * T i j) (τ : ℝ) :

@@ -9,11 +9,13 @@ public import TauCeti.Probability.Distributions.NoncentralChiSquared.Cdf
 public import TauCeti.Probability.Quantile
 import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Quantiles of noncentral chi-squared laws
 
 At positive degree every interior quantile is the unique positive root of the Poisson-series
-cdf. At degree zero the quantile is zero through the atom of mass `exp (-l / 2)` and is the
+cdf. At degree zero the quantile is zero through the atom of mass $`\exp (-l / 2)` and is the
 unique positive cdf root above that mass. The quantile is continuous even across this transition
 and strictly increasing on its positive range.
 
@@ -22,7 +24,7 @@ the double-zero Dirac law, whose quantiles are constantly zero.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -71,7 +73,7 @@ theorem cdf_quantile_noncentralChiSquaredMeasure (hk : 0 ≤ k) (hu : u ∈ Ioo 
     (noncentralChiSquaredMeasure_singleton_of_ne_zero hpos.ne' k l)
 
 /-- Above the atom, the quantile is the unique positive root of the cdf. Together with
-`cdf_noncentralChiSquaredMeasure_eq` and `cdf_noncentralChiSquaredMeasure_zero_degree`,
+{name}`cdf_noncentralChiSquaredMeasure_eq` and {name}`cdf_noncentralChiSquaredMeasure_zero_degree`,
 this characterizes it by the explicit Poisson series. -/
 theorem quantile_noncentralChiSquaredMeasure_eq_iff (hk : 0 ≤ k) (hu : u ∈ Ioo 0 1)
     (hcut : (if k = 0 then exp (-(l : ℝ) / 2) else 0) < u) :

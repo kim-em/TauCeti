@@ -9,39 +9,44 @@ public import TauCeti.MeasureTheory.Measure.Real
 public import TauCeti.MeasureTheory.Measure.WithDensity
 public import TauCeti.Probability.Distributions.ChiSquared.Basic
 public import TauCeti.Probability.Distributions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square roots of gamma variables
 
-A positive variable whose square is gamma has a density of its own: substituting `x = t ^ 2` in
-the gamma density and multiplying by the Jacobian `2 * t` turns
-`r ^ a / Γ a * x ^ (a - 1) * exp (-(r * x))` into
-`2 * r ^ a / Γ a * t ^ (2 * a - 1) * exp (-(r * t ^ 2))` on the positive half-line. This file
-proves that correspondence in both directions: squaring carries the latter law to `gammaMeasure`,
-and taking square roots carries `gammaMeasure` back.
+A positive variable whose square is gamma has a density of its own: substituting $`x = t^2` in the
+gamma density and multiplying by the Jacobian $`2 \cdot t` turns
+$`r^a / \Gamma(a) \cdot x^{a - 1} \cdot \exp(-(r \cdot x))` into
+$`2 \cdot r^a / \Gamma(a) \cdot t^{2 \cdot a - 1} \cdot \exp(-(r \cdot t^2))` on the positive
+half-line. This file proves that correspondence in both directions: squaring carries the latter law
+to {name}`ProbabilityTheory.gammaMeasure`, and taking square roots carries
+{name}`ProbabilityTheory.gammaMeasure` back.
 
-At shape `k / 2` and rate `1 / 2` the source law is the chi law with `k` degrees of freedom, whose
-density is `2 ^ (1 - k / 2) / Γ (k / 2) * t ^ (k - 1) * exp (-t ^ 2 / 2)`, and the target law is
-`TauCeti.Probability.chiSquaredMeasure k`. That is the shape in which a triangular factorisation
-meets a chi-squared law: the diagonal entries of a Cholesky factor carry the chi density directly,
-and it is their squares that are chi-squared.
+At shape $`k / 2` and rate $`1 / 2` the source law is the chi law with $`k` degrees of freedom,
+whose density is $`2^{1 - k / 2} / \Gamma(k / 2) \cdot t^{k - 1} \cdot \exp(-t^2 / 2)`, and the
+target law is {forward_lean}`TauCeti.Probability.chiSquaredMeasure k`. That is the shape in which a
+triangular factorisation meets a chi-squared law: the diagonal entries of a Cholesky factor carry
+the chi density directly, and it is their squares that are chi-squared.
 
 ## Main results
 
-* `TauCeti.Probability.map_sq_withDensity_eq_gammaMeasure` — squaring sends the root-gamma law to
-  `gammaMeasure a r`;
-* `TauCeti.Probability.map_sqrt_gammaMeasure` — the inverse correspondence, the image of
-  `gammaMeasure a r`
-  under `Real.sqrt`;
-* `TauCeti.Probability.map_sq_withDensity_eq_chiSquaredMeasure` and
-  `TauCeti.Probability.map_sqrt_chiSquaredMeasure` — the same pair for the chi and chi-squared
-  laws;
-* `TauCeti.Probability.isProbabilityMeasure_withDensity_rootGamma` and
-  `TauCeti.Probability.isProbabilityMeasure_withDensity_chi` — both source laws are normalised.
+* {forward}`TauCeti.Probability.map_sq_withDensity_eq_gammaMeasure` — squaring sends the root-gamma
+  law to $`\operatorname{gammaMeasure}(a, r)`;
+* {forward}`TauCeti.Probability.map_sqrt_gammaMeasure` — the inverse correspondence, the image of
+  $`\operatorname{gammaMeasure}(a, r)`
+  under {name}`Real.sqrt`;
+* {forward}`TauCeti.Probability.map_sq_withDensity_eq_chiSquaredMeasure` and
+  {forward}`TauCeti.Probability.map_sqrt_chiSquaredMeasure` — the same pair for the chi and
+  chi-squared laws;
+* {forward}`TauCeti.Probability.isProbabilityMeasure_withDensity_rootGamma` and
+  {forward}`TauCeti.Probability.isProbabilityMeasure_withDensity_chi` — both source laws are
+  normalised.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley, 1994, ch. 18 (the chi distribution) and ch. 17 (the gamma family).
 -/
 
@@ -57,9 +62,9 @@ namespace TauCeti.Probability
 
 variable {a r : ℝ}
 
-/-- **The square of a root-gamma variable is gamma.** On the positive half-line the density
-`2 * r ^ a / Γ a * t ^ (2 * a - 1) * exp (-(r * t ^ 2))` is carried by squaring to the gamma law
-of shape `a` and rate `r`. -/
+/-- *The square of a root-gamma variable is gamma.* On the positive half-line the density
+$`2 \cdot r^a / \Gamma(a) \cdot t^{2 \cdot a - 1} \cdot \exp(-(r \cdot t^2))` is carried by squaring
+to the gamma law of shape {lean}`a` and rate {lean}`r`. -/
 theorem map_sq_withDensity_eq_gammaMeasure (a r : ℝ) :
     ((volume.restrict (Ioi (0 : ℝ))).withDensity fun t ↦ ENNReal.ofReal
         (2 * r ^ a / Real.Gamma a * t ^ (2 * a - 1) * exp (-(r * t ^ 2)))).map (fun t ↦ t ^ 2) =
@@ -81,8 +86,8 @@ theorem map_sq_withDensity_eq_gammaMeasure (a r : ℝ) :
   rw [hsq, hsplit]
   ring
 
-/-- **The square root of a gamma variable has the root-gamma density.** This inverts
-`TauCeti.Probability.map_sq_withDensity_eq_gammaMeasure`. -/
+/-- *The square root of a gamma variable has the root-gamma density.* This inverts
+{name}`TauCeti.Probability.map_sq_withDensity_eq_gammaMeasure`. -/
 theorem map_sqrt_gammaMeasure (a r : ℝ) :
     (gammaMeasure a r).map Real.sqrt =
       (volume.restrict (Ioi (0 : ℝ))).withDensity fun t ↦ ENNReal.ofReal
@@ -93,8 +98,8 @@ theorem map_sqrt_gammaMeasure (a r : ℝ) :
     ae_restrict_mem measurableSet_Ioi
   filter_upwards [(withDensity_absolutelyContinuous _ _).ae_le hae] with t ht using le_of_lt ht
 
-/-- **The root-gamma density is normalised**: for a positive shape and rate it carries total mass
-one, which is what makes the constant `2 * r ^ a / Γ a` the right one. -/
+/-- *The root-gamma density is normalised*: for a positive shape and rate it carries total mass
+one, which is what makes the constant $`2 \cdot r^a / \Gamma(a)` the right one. -/
 theorem isProbabilityMeasure_withDensity_rootGamma (ha : 0 < a) (hr : 0 < r) :
     IsProbabilityMeasure ((volume.restrict (Ioi (0 : ℝ))).withDensity fun t ↦ ENNReal.ofReal
       (2 * r ^ a / Real.Gamma a * t ^ (2 * a - 1) * exp (-(r * t ^ 2)))) := by
@@ -104,9 +109,9 @@ theorem isProbabilityMeasure_withDensity_rootGamma (ha : 0 < a) (hr : 0 < r) :
 
 variable {k : ℝ}
 
-/-- **The square of a chi variable is chi-squared.** On the positive half-line the chi density
-`2 ^ (1 - k / 2) / Γ (k / 2) * t ^ (k - 1) * exp (-t ^ 2 / 2)` is carried by squaring to the
-chi-squared law with `k` degrees of freedom. -/
+/-- *The square of a chi variable is chi-squared.* On the positive half-line the chi density
+$`2^{1 - k / 2} / \Gamma(k / 2) \cdot t^{k - 1} \cdot \exp(-t^2 / 2)` is carried by squaring to the
+chi-squared law with {lean}`k` degrees of freedom. -/
 theorem map_sq_withDensity_eq_chiSquaredMeasure (hk : 0 < k) :
     ((volume.restrict (Ioi (0 : ℝ))).withDensity fun t ↦ ENNReal.ofReal
         ((2 : ℝ) ^ (1 - k / 2) / Real.Gamma (k / 2) * t ^ (k - 1) * exp (-t ^ 2 / 2))).map
@@ -123,8 +128,8 @@ theorem map_sq_withDensity_eq_chiSquaredMeasure (hk : 0 < k) :
   rw [← hrate]
   ring_nf
 
-/-- **The square root of a chi-squared variable has the chi density.** This inverts
-`TauCeti.Probability.map_sq_withDensity_eq_chiSquaredMeasure`. -/
+/-- *The square root of a chi-squared variable has the chi density.* This inverts
+{name}`TauCeti.Probability.map_sq_withDensity_eq_chiSquaredMeasure`. -/
 theorem map_sqrt_chiSquaredMeasure (hk : 0 < k) :
     (chiSquaredMeasure k).map Real.sqrt =
       (volume.restrict (Ioi (0 : ℝ))).withDensity fun t ↦ ENNReal.ofReal
@@ -135,8 +140,8 @@ theorem map_sqrt_chiSquaredMeasure (hk : 0 < k) :
     ae_restrict_mem measurableSet_Ioi
   filter_upwards [(withDensity_absolutelyContinuous _ _).ae_le hae] with t ht using le_of_lt ht
 
-/-- **The chi density is normalised**: for positive degrees of freedom it carries total mass one,
-which is what makes the constant `2 ^ (1 - k / 2) / Γ (k / 2)` the right one. -/
+/-- *The chi density is normalised*: for positive degrees of freedom it carries total mass one,
+which is what makes the constant $`2^{1 - k / 2} / \Gamma (k / 2)` the right one. -/
 theorem isProbabilityMeasure_withDensity_chi (hk : 0 < k) :
     IsProbabilityMeasure ((volume.restrict (Ioi (0 : ℝ))).withDensity fun t ↦ ENNReal.ofReal
       ((2 : ℝ) ^ (1 - k / 2) / Real.Gamma (k / 2) * t ^ (k - 1) * exp (-t ^ 2 / 2))) := by

@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Probability.Exchangeability.Arrays.AldousHoover.Dissociated
 public import TauCeti.Probability.Exchangeability.Arrays.AldousHoover.Separate.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dissociated separately exchangeable arrays need no global variable
 
-A separately exchangeable, dissociated array law on a standard Borel space is the law of a
-separate Aldous–Hoover coding with no global variable,
-`X i j = g(U_row i, U_col j, U_cell i j)` under independent uniform noise
-(`SeparatelyExchangeable.exists_map_separateArray_snd_eq_of_jointlyDissociated`). This is the
-ergodic form of the separate Aldous–Hoover representation, stated for the law itself.
+A separately exchangeable, dissociated array law on a standard Borel space is the law of a separate
+Aldous–Hoover coding with no global variable,
+$`X_{ij} = g(U^{\mathrm{row}}_i, U^{\mathrm{col}}_j, U^{\mathrm{cell}}_{ij})` under independent
+uniform noise
+({forward (full := TauCeti.Probability.SeparatelyExchangeable.exists_map_separateArray_snd_eq_of_jointlyDissociated)}`SeparatelyExchangeable.exists_map_separateArray_snd_eq_of_jointlyDissociated`).
+This is the ergodic form of the separate Aldous–Hoover representation, stated for the law itself.
 
 ## Main results
 
-* `TauCeti.Probability.SeparatelyExchangeable.exists_map_separateArray_snd_eq_of_jointlyDissociated`
-  — **a dissociated separately exchangeable array law has a coding with no global variable.**
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.exists_map_separateArray_snd_eq_of_jointlyDissociated`
+  — *a dissociated separately exchangeable array law has a coding with no global variable.*
 
 ## References
 
-* D. Aldous, ["Representations for partially exchangeable arrays of random variables"]
-  (https://doi.org/10.1016/0047-259X(81)90099-3), *Journal of Multivariate Analysis* 11
+* D. Aldous, \["Representations for partially exchangeable arrays of random variables"\]
+  (https://doi.org/10.1016/0047-259X(81)90099-3), _Journal of Multivariate Analysis_ 11
   (1981), 581--598.
-* O. Kallenberg, [*Probabilistic Symmetries and Invariance Principles*]
+* O. Kallenberg, \[_Probabilistic Symmetries and Invariance Principles_\]
   (https://doi.org/10.1007/0-387-28836-4), Springer, 2005, Chapter 7.
 -/
 
@@ -43,10 +47,11 @@ open AldousHoover
 
 variable {α : Type*} [MeasurableSpace α] [StandardBorelSpace α] {ρ : Measure (ℕ × ℕ → α)}
 
-/-- **A dissociated separately exchangeable array law has a coding with no global variable.** A
-separately exchangeable, jointly dissociated probability law `ρ` on arrays with values in a
-standard Borel space is the law of `X i j = g(U_row i, U_col j, U_cell i j)` under independent
-uniform noise, for a measurable `g`. -/
+/-- *A dissociated separately exchangeable array law has a coding with no global variable.* A
+separately exchangeable, jointly dissociated probability law {lean}`ρ` on arrays with values in a
+standard Borel space is the law of
+$`X_{ij} = g(U^{\mathrm{row}}_i, U^{\mathrm{col}}_j, U^{\mathrm{cell}}_{ij})` under independent
+uniform noise, for a measurable $`g`. -/
 theorem SeparatelyExchangeable.exists_map_separateArray_snd_eq_of_jointlyDissociated
     [IsProbabilityMeasure ρ] (hρ : SeparatelyExchangeable ρ fun p x => x p)
     (hd : JointlyDissociated ρ fun p x => x p) :

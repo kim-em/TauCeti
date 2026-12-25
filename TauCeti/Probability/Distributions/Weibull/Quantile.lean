@@ -9,19 +9,21 @@ public import TauCeti.Probability.Distributions.Weibull.Basic
 public import TauCeti.Probability.Quantile
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Quantiles of Weibull laws
 
-For positive shape `k` and scale `s`, the Weibull quantile at an interior level `u` is
-`s * (-log (1 - u)) ^ (1 / k)`. This explicit inverse of the cdf gives the thresholds
+For positive shape $`k` and scale $`s`, the Weibull quantile at an interior level $`u` is
+$`s \cdot (-\log (1 - u))^{1 / k}`. This explicit inverse of the cdf gives the thresholds
 corresponding to prescribed cumulative probabilities.
 
-The one-sided limits in `EReal` are the support endpoints `0` and `⊤`. These limits
-concern interior levels, independently of the totalized quantile values at `0` and `1`.
+The one-sided limits in {name}`EReal` are the support endpoints $`0` and {lean}`(⊤ : EReal)`. These
+limits concern interior levels, independently of the totalized quantile values at $`0` and $`1`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), chapter on Weibull distributions.
 -/
 
@@ -61,7 +63,7 @@ theorem quantile_weibullMeasure (hk : 0 < k) (hs : 0 < s) {u : ℝ}
       _ ↔ s * (-log (1 - u)) ^ (1 / k) ≤ x := by
         rw [le_div_iff₀ hs, mul_comm]
 
-/-- Weibull quantiles tend to the lower support endpoint `0` as the level tends to `0`
+/-- Weibull quantiles tend to the lower support endpoint $`0` as the level tends to $`0`
 from above. -/
 theorem tendsto_quantile_weibullMeasure_nhdsGT_zero (hk : 0 < k) (hs : 0 < s) :
     Tendsto (fun u ↦ ((weibullMeasure k s).quantile u : EReal)) (𝓝[>] 0) (𝓝 0) := by
@@ -76,7 +78,7 @@ theorem tendsto_quantile_weibullMeasure_nhdsGT_zero (hk : 0 < k) (hs : 0 < s) :
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with u hu
   exact congrArg (fun x : ℝ ↦ (x : EReal)) (quantile_weibullMeasure hk hs hu).symm
 
-/-- Weibull quantiles tend to plus infinity as the level tends to `1` from below. -/
+/-- Weibull quantiles tend to plus infinity as the level tends to $`1` from below. -/
 theorem tendsto_quantile_weibullMeasure_nhdsLT_one (hk : 0 < k) (hs : 0 < s) :
     Tendsto (fun u ↦ ((weibullMeasure k s).quantile u : EReal)) (𝓝[<] 1) (𝓝 ⊤) := by
   let := isProbabilityMeasure_weibullMeasure hk hs

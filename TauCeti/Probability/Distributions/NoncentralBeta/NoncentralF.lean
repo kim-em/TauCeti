@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Probability.Distributions.NoncentralBeta.Basic
 public import TauCeti.Probability.Distributions.NoncentralF.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncentral Beta and noncentral F laws
 
-If `X = U / (U + V)` has the noncentral Beta law with positive shapes `a` and `b`, then
-`X / (1 - X) = U / V`, so `(b / a) * X / (1 - X)` is the variance ratio
-`(U / (2 * a)) / (V / (2 * b))`, which has the noncentral F law with degrees `2 * a` and `2 * b`
-and the same noncentrality.
+If $`X = U / (U + V)` has the noncentral Beta law with positive shapes $`a` and $`b`, then
+$`X / (1 - X) = U / V`, so $`(b / a) \cdot X / (1 - X)` is the variance ratio
+$`(U / (2 \cdot a)) / (V / (2 \cdot b))`, which has the noncentral F law with degrees $`2 \cdot a`
+and $`2 \cdot b` and the same noncentrality.
 
-The measure identity is accompanied by `HasLaw.mul_div_one_sub_noncentralBetaMeasure`, so the
-relationship can be applied directly to a random variable with the noncentral Beta law.
+The measure identity is accompanied by
+{forward (full := ProbabilityTheory.HasLaw.mul_div_one_sub_noncentralBetaMeasure)}`HasLaw.mul_div_one_sub_noncentralBetaMeasure`,
+so the relationship can be applied directly to a random variable with the noncentral Beta law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
 -/
 
@@ -36,9 +40,10 @@ namespace TauCeti.Probability
 
 variable {a b : ℝ}
 
-/-- For a nonzero first shape, the noncentral F law with degrees `2 * a` and `2 * b` is the image
-of the noncentral Beta law with shapes `a` and `b` under `x ↦ (b / a) * x / (1 - x)`, with the
-same noncentrality. Outside the positive-shape range, both sides are zero. -/
+/-- For a nonzero first shape, the noncentral F law with degrees $`2 \cdot a` and $`2 \cdot b` is
+the image of the noncentral Beta law with shapes {lean}`a` and {lean}`b` under
+$`x \mapsto (b / a) \cdot x / (1 - x)`, with the same noncentrality. Outside the positive-shape
+range, both sides are zero. -/
 theorem noncentralFMeasure_eq_map_noncentralBetaMeasure (ha : a ≠ 0) (b : ℝ) (l : ℝ≥0) :
     noncentralFMeasure (2 * a) (2 * b) l =
       (noncentralBetaMeasure a b l).map (fun x ↦ b / a * (x / (1 - x))) := by
@@ -68,10 +73,11 @@ namespace ProbabilityTheory
 
 open TauCeti.Probability
 
-/-- If `X` has a noncentral Beta law with nonzero first shape `a`, then
-`(b / a) * X / (1 - X)` has the noncentral F law with degrees `2 * a` and `2 * b` and the same
-noncentrality. Outside the positive-shape range, the source law and target law are both zero, so
-the statement also respects the families' totalizations outside their probability ranges. -/
+/-- If {lean}`X` has a noncentral Beta law with nonzero first shape {lean}`a`, then
+$`(b / a) \cdot X / (1 - X)` has the noncentral F law with degrees $`2 \cdot a` and $`2 \cdot b` and
+the same noncentrality. Outside the positive-shape range, the source law and target law are both
+zero, so the statement also respects the families' totalizations outside their probability ranges.
+-/
 theorem HasLaw.mul_div_one_sub_noncentralBetaMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℝ} {a b : ℝ} {l : ℝ≥0}
     (hX : HasLaw X (noncentralBetaMeasure a b l) P) (ha : a ≠ 0) :

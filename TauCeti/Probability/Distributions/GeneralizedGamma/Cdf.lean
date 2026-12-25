@@ -8,17 +8,19 @@ module
 public import TauCeti.Probability.Distributions.GeneralizedGamma.Basic
 public import TauCeti.Probability.Distributions.Gamma.Cdf
 
+set_option doc.verso true
+
 /-!
 # Generalized gamma cumulative distribution functions
 
-The cdf of `s * G ^ c⁻¹`, for a unit-rate Gamma variable `G`, is the regularized
-Gamma function at `(x / s) ^ c` when `c > 0`, and its complement when `c < 0`.
+The cdf of $`s \cdot G^{c^{-1}}`, for a unit-rate Gamma variable $`G`, is the regularized
+Gamma function at $`(x / s)^c` when $`c > 0`, and its complement when $`c < 0`.
 Both branches vanish on the nonpositive half-line. The sign change records the
 reversal of order by a negative power and is needed to invert the cdf correctly.
 
 ## References
 
-* E. W. Stacy, *A Generalization of the Gamma Distribution*, Annals of Mathematical
+* E. W. Stacy, _A Generalization of the Gamma Distribution_, Annals of Mathematical
   Statistics 33 (1962), 1187–1192. We also allow negative power parameters.
 -/
 

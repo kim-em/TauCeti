@@ -8,21 +8,23 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Quantile
 public import TauCeti.Probability.Distributions.MatrixNormal.Transforms
 
+set_option doc.verso true
+
 /-!
 # Quantiles of matrix normal linear statistics
 
-For a matrix normal matrix `X` with mean `M`, row covariance `U` and column covariance `V`, the
-Frobenius linear statistic `trace (Tᵀ X)` is Gaussian. Its lower quantile is its mean plus the
-square root of its covariance quadratic form times the standard Gaussian quantile. This remains
-valid for singular positive-semidefinite covariances, when a statistic may be constant.
+For a matrix normal matrix $`X` with mean $`M`, row covariance $`U` and column covariance $`V`, the
+Frobenius linear statistic $`\operatorname{trace}(T^T(X))` is Gaussian. Its lower quantile is its
+mean plus the square root of its covariance quadratic form times the standard Gaussian quantile.
+This remains valid for singular positive-semidefinite covariances, when a statistic may be constant.
 
-The coordinate specialization gives the quantile of `X i j`, whose variance is
-`U i i * V j j`. One-sided endpoint limits distinguish a constant statistic from a
+The coordinate specialization gives the quantile of $`X(i, j)`, whose variance is
+$`U(i, i) \cdot V(j, j)`. One-sided endpoint limits distinguish a constant statistic from a
 positive-variance Gaussian statistic.
 
 ## References
 
-* A. K. Gupta and D. K. Nagar, *Matrix Variate Distributions*, Chapman & Hall/CRC, 2000,
+* A. K. Gupta and D. K. Nagar, _Matrix Variate Distributions_, Chapman & Hall/CRC, 2000,
   chapter 2.
 -/
 

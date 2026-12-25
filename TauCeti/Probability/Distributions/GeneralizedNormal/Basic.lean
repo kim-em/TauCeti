@@ -14,30 +14,32 @@ import TauCeti.MeasureTheory.Integral.Gamma
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 
+set_option doc.verso true
+
 /-!
 # The generalized normal distribution
 
-The generalized normal (exponential power) law with location `m`, scale `s` and shape `p` has
-density `p / (2 * s * Γ (1 / p)) * exp (-|(x - m) / s| ^ p)` on the whole real line. Shape `1`
-gives the Laplace law and shape `2` a Gaussian law; both identifications are in
-`TauCeti.Probability.Distributions.GeneralizedNormal.Relations`.
+The generalized normal (exponential power) law with location $`m`, scale $`s` and shape $`p` has
+density $`\frac{p}{2 s \Gamma(1 / p)} \exp(-|(x - m) / s|^p)` on the whole real line. Shape $`1`
+gives the Laplace law and shape $`2` a Gaussian law; both identifications are in
+{module -checked}`TauCeti.Probability.Distributions.GeneralizedNormal.Relations`.
 
-This file defines the density and the law, proves that the law is a probability measure for
-`0 < s` and `0 < p`, connects it to `MeasureTheory.HasPDF`, and proves that the family is
-measurable in its three parameters. It also computes the absolute central moments: `E |X - m| ^ q`
-is finite exactly for `-1 < q`, and then equals `s ^ q * Γ ((q + 1) / p) / Γ (1 / p)`. The total
-mass of the density is the case `q = 0`.
+This file defines the density and the law, proves that the law is a probability measure for $`0 < s`
+and $`0 < p`, connects it to {name}`MeasureTheory.HasPDF`, and proves that the family is measurable
+in its three parameters. It also computes the absolute central moments: $`E |X - m|^q` is finite
+exactly for $`-1 < q`, and then equals $`s^q \cdot \Gamma((q + 1) / p) / \Gamma(1 / p)`. The total
+mass of the density is the case $`q = 0`.
 
-**Boundary.** Outside `0 < s ∧ 0 < p` the density, and hence the law, is zero.
+*Boundary.* Outside $`0 < s \land 0 < p` the density, and hence the law, is zero.
 
 ## Implementation
 
-After translating by `m` and rescaling by `s`, every absolute moment is the two-sided Gamma
-integral `TauCeti.integral_abs_rpow_mul_exp_neg_abs_rpow`.
+After translating by $`m` and rescaling by $`s`, every absolute moment is the two-sided Gamma
+integral {name}`TauCeti.integral_abs_rpow_mul_exp_neg_abs_rpow`.
 
 ## References
 
-* S. Nadarajah, *A generalized normal distribution*, Journal of Applied Statistics 32(7),
+* S. Nadarajah, _A generalized normal distribution_, Journal of Applied Statistics 32(7),
   685–694 (2005).
 -/
 
@@ -55,16 +57,16 @@ variable {m s p q : ℝ}
 
 /-! ### The density -/
 
-/-- The density of the generalized normal law with location `m`, scale `s` and shape `p`, as a
-real-valued function. It vanishes unless `0 < s` and `0 < p`. -/
+/-- The density of the generalized normal law with location {lean}`m`, scale {lean}`s` and shape
+{lean}`p`, as a real-valued function. It vanishes unless $`0 < s` and $`0 < p`. -/
 def generalizedNormalPDFReal (m s p x : ℝ) : ℝ :=
   if 0 < s ∧ 0 < p then p / (2 * s * Real.Gamma p⁻¹) * Real.exp (-|(x - m) / s| ^ p) else 0
 
-/-- The density of the generalized normal law, as a function valued in `ℝ≥0∞`. -/
+/-- The density of the generalized normal law, as a function valued in $`\mathbb{R}\ge0\infty`. -/
 def generalizedNormalPDF (m s p x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (generalizedNormalPDFReal m s p x)
 
-/-- The `ℝ≥0∞`-valued density is the coercion of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density is the coercion of the real-valued one. -/
 theorem generalizedNormalPDF_eq_ofReal (m s p x : ℝ) :
     generalizedNormalPDF m s p x = ENNReal.ofReal (generalizedNormalPDFReal m s p x) := by
   rw [generalizedNormalPDF]
@@ -82,14 +84,15 @@ theorem generalizedNormalPDFReal_of_not_pos (h : ¬ (0 < s ∧ 0 < p)) (m x : �
     generalizedNormalPDFReal m s p x = 0 := by
   rw [generalizedNormalPDFReal, ite_eq_right h]
 
-/-- For positive scale and shape the `ℝ≥0∞`-valued density is the exponential power formula. -/
+/-- For positive scale and shape the $`\mathbb{R}\ge0\infty`-valued density is the exponential power
+formula. -/
 @[simp]
 theorem generalizedNormalPDF_of_pos (hs : 0 < s) (hp : 0 < p) (m x : ℝ) :
     generalizedNormalPDF m s p x =
       ENNReal.ofReal (p / (2 * s * Real.Gamma p⁻¹) * Real.exp (-|(x - m) / s| ^ p)) := by
   rw [generalizedNormalPDF_eq_ofReal, generalizedNormalPDFReal_of_pos hs hp]
 
-/-- Outside the valid parameter range the `ℝ≥0∞`-valued density vanishes. -/
+/-- Outside the valid parameter range the $`\mathbb{R}\ge0\infty`-valued density vanishes. -/
 @[simp]
 theorem generalizedNormalPDF_of_not_pos (h : ¬ (0 < s ∧ 0 < p)) (m x : ℝ) :
     generalizedNormalPDF m s p x = 0 := by
@@ -114,7 +117,7 @@ theorem generalizedNormalPDFReal_pos (hs : 0 < s) (hp : 0 < p) (m x : ℝ) :
   rw [generalizedNormalPDFReal_of_pos hs hp]
   exact mul_pos (generalizedNormal_const_pos hs hp) (Real.exp_pos _)
 
-/-- The two densities agree under `ENNReal.toReal`; the density is never infinite. -/
+/-- The two densities agree under {name}`ENNReal.toReal`; the density is never infinite. -/
 @[simp]
 theorem toReal_generalizedNormalPDF (m s p x : ℝ) :
     (generalizedNormalPDF m s p x).toReal = generalizedNormalPDFReal m s p x :=
@@ -136,15 +139,15 @@ theorem measurable_generalizedNormalPDFReal (m s p : ℝ) :
   measurable_uncurry_generalizedNormalPDFReal.comp
     ((measurable_const (a := ((m, s, p) : ℝ × ℝ × ℝ))).prodMk measurable_id)
 
-/-- The `ℝ≥0∞`-valued density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density is measurable. -/
 @[fun_prop]
 theorem measurable_generalizedNormalPDF (m s p : ℝ) : Measurable (generalizedNormalPDF m s p) :=
   (measurable_generalizedNormalPDFReal m s p).ennreal_ofReal
 
 /-! ### Absolute moments of the density -/
 
-/-- The density weighted by `|x - m| ^ q` is a rescaled two-sided Gamma integrand evaluated at
-`(x - m) / s`. -/
+/-- The density weighted by $`|x - m|^q` is a rescaled two-sided Gamma integrand evaluated at
+$`(x - m) / s`. -/
 private lemma generalizedNormalPDFReal_mul_rpow_abs_sub (hs : 0 < s) (hp : 0 < p) (m q x : ℝ) :
     generalizedNormalPDFReal m s p x * |x - m| ^ q =
       p / (2 * s * Real.Gamma p⁻¹) * s ^ q *
@@ -155,7 +158,7 @@ private lemma generalizedNormalPDFReal_mul_rpow_abs_sub (hs : 0 < s) (hp : 0 < p
   rw [generalizedNormalPDFReal_of_pos hs hp, habs]
   ring
 
-/-- The density weighted by `|x - m| ^ q` is integrable exactly when `-1 < q`, for positive
+/-- The density weighted by $`|x - m|^q` is integrable exactly when $`-1 < q`, for positive
 scale and shape. -/
 private lemma integrable_generalizedNormalPDFReal_mul_rpow_abs_sub_iff (hs : 0 < s) (hp : 0 < p)
     (m : ℝ) :
@@ -168,8 +171,8 @@ private lemma integrable_generalizedNormalPDFReal_mul_rpow_abs_sub_iff (hs : 0 <
     ← integrable_comp_div_iff (fun y : ℝ => |y| ^ q * Real.exp (-|y| ^ p)) hs.ne']
   exact ⟨fun h => by simpa using h.comp_sub_right (-m), fun h => h.comp_sub_right m⟩
 
-/-- The density-weighted absolute moments: for positive scale and shape and `-1 < q`,
-`∫ x, f x * |x - m| ^ q = s ^ q * Γ ((q + 1) / p) / Γ (1 / p)`. -/
+/-- The density-weighted absolute moments: for positive scale and shape and $`-1 < q`,
+$`\int f(x) |x - m|^q \, dx = s^q \Gamma((q + 1) / p) / \Gamma(1 / p)`. -/
 private lemma integral_generalizedNormalPDFReal_mul_rpow_abs_sub (hs : 0 < s) (hp : 0 < p)
     (hq : -1 < q) (m : ℝ) :
     ∫ x, generalizedNormalPDFReal m s p x * |x - m| ^ q =
@@ -192,14 +195,14 @@ theorem integrable_generalizedNormalPDFReal (m s p : ℝ) :
       funext fun x => generalizedNormalPDFReal_of_not_pos h m x]
     exact integrable_zero _ _ _
 
-/-- For positive scale and shape the density integrates to `1`. -/
+/-- For positive scale and shape the density integrates to $`1`. -/
 theorem integral_generalizedNormalPDFReal_eq_one (hs : 0 < s) (hp : 0 < p) (m : ℝ) :
     ∫ x, generalizedNormalPDFReal m s p x = 1 := by
   have h := integral_generalizedNormalPDFReal_mul_rpow_abs_sub (q := 0) hs hp (by norm_num) m
   simp only [Real.rpow_zero, mul_one, zero_add, one_div, one_mul] at h
   rw [h, div_self (Real.Gamma_pos_of_pos (inv_pos.mpr hp)).ne']
 
-/-- For positive scale and shape the `ℝ≥0∞`-valued density has total mass `1`. -/
+/-- For positive scale and shape the $`\mathbb{R}\ge0\infty`-valued density has total mass $`1`. -/
 theorem lintegral_generalizedNormalPDF_eq_one (hs : 0 < s) (hp : 0 < p) (m : ℝ) :
     ∫⁻ x, generalizedNormalPDF m s p x = 1 := by
   simp_rw [generalizedNormalPDF_eq_ofReal]
@@ -209,12 +212,12 @@ theorem lintegral_generalizedNormalPDF_eq_one (hs : 0 < s) (hp : 0 < p) (m : ℝ
 
 /-! ### The law -/
 
-/-- The generalized normal law with location `m`, scale `s` and shape `p`. It is the zero
-measure unless `0 < s` and `0 < p`. -/
+/-- The generalized normal law with location {lean}`m`, scale {lean}`s` and shape {lean}`p`. It is
+the zero measure unless $`0 < s` and $`0 < p`. -/
 def generalizedNormalMeasure (m s p : ℝ) : Measure ℝ :=
   volume.withDensity (generalizedNormalPDF m s p)
 
-/-- The defining presentation of the generalized normal law as a `Measure.withDensity`. -/
+/-- The defining presentation of the generalized normal law as a {name}`Measure.withDensity`. -/
 theorem generalizedNormalMeasure_eq_withDensity (m s p : ℝ) :
     generalizedNormalMeasure m s p = volume.withDensity (generalizedNormalPDF m s p) := by
   rw [generalizedNormalMeasure]
@@ -284,16 +287,16 @@ end Transfer
 
 /-! ### Absolute central moments -/
 
-/-- **The absolute-moment threshold.** For positive scale and shape, `|X - m| ^ q` is integrable
-under the generalized normal law exactly when `-1 < q`. -/
+/-- *The absolute-moment threshold.* For positive scale and shape, $`|X - m|^q` is integrable
+under the generalized normal law exactly when $`-1 < q`. -/
 theorem integrable_rpow_abs_sub_generalizedNormalMeasure_iff (hs : 0 < s) (hp : 0 < p) (m : ℝ) :
     Integrable (fun x => |x - m| ^ q) (generalizedNormalMeasure m s p) ↔ -1 < q := by
   rw [integrable_generalizedNormalMeasure_iff]
   simp_rw [smul_eq_mul]
   exact integrable_generalizedNormalPDFReal_mul_rpow_abs_sub_iff hs hp m
 
-/-- **The absolute central moments of a generalized normal law.** For positive scale and shape
-and `-1 < q`, `E |X - m| ^ q = s ^ q * Γ ((q + 1) / p) / Γ (1 / p)`. -/
+/-- *The absolute central moments of a generalized normal law.* For positive scale and shape
+and $`-1 < q`, $`E |X - m|^q = s^q \Gamma((q + 1) / p) / \Gamma(1 / p)`. -/
 theorem integral_rpow_abs_sub_generalizedNormalMeasure (hs : 0 < s) (hp : 0 < p) (hq : -1 < q)
     (m : ℝ) :
     ∫ x, |x - m| ^ q ∂generalizedNormalMeasure m s p =
@@ -313,7 +316,7 @@ theorem hasPDF_of_hasLaw_generalizedNormalMeasure
     (hX : HasLaw X (generalizedNormalMeasure m s p) P) : HasPDF X P volume :=
   hX.hasPDF (measurable_generalizedNormalPDF m s p).aemeasurable
 
-/-- The density of a generalized normal law is `generalizedNormalPDF`. -/
+/-- The density of a generalized normal law is {name}`generalizedNormalPDF`. -/
 theorem pdf_eq_generalizedNormalPDF_of_hasLaw_generalizedNormalMeasure
     (hX : HasLaw X (generalizedNormalMeasure m s p) P) :
     pdf X P volume =ᵐ[volume] generalizedNormalPDF m s p :=
@@ -322,7 +325,7 @@ theorem pdf_eq_generalizedNormalPDF_of_hasLaw_generalizedNormalMeasure
 end Density
 
 /-- The Radon–Nikodym derivative of a generalized normal law against Lebesgue measure is
-`generalizedNormalPDF`. -/
+{name}`generalizedNormalPDF`. -/
 theorem rnDeriv_generalizedNormalMeasure (m s p : ℝ) :
     (generalizedNormalMeasure m s p).rnDeriv volume =ᵐ[volume] generalizedNormalPDF m s p := by
   rw [generalizedNormalMeasure_eq_withDensity]

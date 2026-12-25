@@ -11,6 +11,8 @@ import TauCeti.Probability.Distributions.Gaussian.Support
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.MeasureTheory.Measure.Support
 
+set_option doc.verso true
+
 /-!
 # Topological support of wrapped normal laws
 

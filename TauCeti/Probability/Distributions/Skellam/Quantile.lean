@@ -10,6 +10,8 @@ public import TauCeti.Probability.Quantile.Discrete
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Probability.Distributions.Poisson.Quantile
 
+set_option doc.verso true
+
 /-!
 # Quantiles of Skellam laws
 
@@ -17,7 +19,7 @@ The quantile of a real-cast Skellam law at an interior probability level is the 
 whose Poisson-conditioned cumulative series reaches that level. Equality at a cumulative jump
 is retained. No strict monotonicity or continuous inverse is asserted for this discrete law.
 
-The one-sided limits in `EReal` are minus infinity at level zero when the subtracted rate is
+The one-sided limits in {name}`EReal` are minus infinity at level zero when the subtracted rate is
 positive, and plus infinity at level one when the first rate is positive. A zero rate instead
 gives the corresponding finite endpoint zero, including the two-zero-rate Dirac law.
 

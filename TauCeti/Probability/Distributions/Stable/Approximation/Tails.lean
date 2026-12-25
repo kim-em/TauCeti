@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.Stable.Tails
 import TauCeti.Probability.ConditionalProbability
 import TauCeti.Probability.Distributions.CompoundPoisson.Tail
 
+set_option doc.verso true
+
 /-!
 # Tail constants of stable large-jump components
 
@@ -23,7 +25,7 @@ law additionally requires control of the independent small-jump remainder.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 

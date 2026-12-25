@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Matrix.SchurComplement
 public import Mathlib.Probability.Kernel.CondDistrib
 
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional multivariate Gaussian distributions
@@ -23,30 +26,32 @@ A positive-definite observed block recovers the ordinary inverse formula.
 
 ## Main definitions
 
-* `EuclideanSpace.gaussianCondMean` — the affine conditional mean;
-* `Matrix.gaussianCondCov` — the conditional covariance, as a generalized (pseudoinverse)
+* {forward}`EuclideanSpace.gaussianCondMean` — the affine conditional mean;
+* {forward}`Matrix.gaussianCondCov` — the conditional covariance, as a generalized (pseudoinverse)
   Schur complement;
-* `EuclideanSpace.gaussianCondKernel` — the corresponding Markov kernel.
+* {forward}`EuclideanSpace.gaussianCondKernel` — the corresponding Markov kernel.
 
 ## Main results
 
-* `TauCeti.Probability.condDistrib_multivariateGaussian` — the conditional-distribution formula.
-* `TauCeti.Probability.condDistrib_sumEquivProd_of_hasLaw_dirac` — the point-mass conditional
-  law of a vector whose law is a point mass.
-* `EuclideanSpace.map_snd_fst_multivariateGaussian` — the joint-law factorization into the
+* {forward}`TauCeti.Probability.condDistrib_multivariateGaussian` — the conditional-distribution
+  formula.
+* {forward}`TauCeti.Probability.condDistrib_sumEquivProd_of_hasLaw_dirac` — the point-mass
+  conditional law of a vector whose law is a point mass.
+* {forward}`EuclideanSpace.map_snd_fst_multivariateGaussian` — the joint-law factorization into the
   observed marginal and conditional kernel.
-* `ProbabilityTheory.HasLaw.indepFun_gaussianResidual` — independence of the centered
+* {forward}`ProbabilityTheory.HasLaw.indepFun_gaussianResidual` — independence of the centered
   regression residual and the observed block.
-* `EuclideanSpace.gaussianCondKernel_of_submatrix_eq_zero` — the unconditional first-block
+* {forward}`EuclideanSpace.gaussianCondKernel_of_submatrix_eq_zero` — the unconditional first-block
   Gaussian law when the observed covariance block is zero.
-* `EuclideanSpace.gaussianCondKernel_inv_smul` — scaling the joint covariance by `τ⁻¹` keeps
-  the regression mean and scales the conditional covariance by `τ⁻¹`.
-* `EuclideanSpace.gaussianCondMean_of_posDef` and `Matrix.gaussianCondCov_of_posDef` —
-  the ordinary-inverse formulas for a positive-definite observed covariance block.
+* {forward}`EuclideanSpace.gaussianCondKernel_inv_smul` — scaling the joint covariance by
+  $`\tau^{-1}` keeps the regression mean and scales the conditional covariance by $`\tau^{-1}`.
+* {forward}`EuclideanSpace.gaussianCondMean_of_posDef` and
+  {forward}`Matrix.gaussianCondCov_of_posDef` — the ordinary-inverse formulas for a
+  positive-definite observed covariance block.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley, 2003.
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley, 2003.
 -/
 
 public section
@@ -60,10 +65,10 @@ namespace EuclideanSpace
 
 variable {ι κ : Type*}
 
-/-- The affine conditional-mean formula for the `ι`-block given the `κ`-block.
+/-- The affine conditional-mean formula for the {lean}`ι`-block given the {lean}`κ`-block.
 Its interpretation as a conditional-law parameter requires a positive-semidefinite joint
 covariance, including a singular observed covariance block, as in
-`TauCeti.Probability.condDistrib_multivariateGaussian`. -/
+{forward}`TauCeti.Probability.condDistrib_multivariateGaussian`. -/
 noncomputable def gaussianCondMean [Fintype ι] [Fintype κ] [DecidableEq κ]
     (m : EuclideanSpace ℝ (ι ⊕ κ))
     (S : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ) (x₂ : EuclideanSpace ℝ κ) :
@@ -100,10 +105,10 @@ namespace Matrix
 
 variable {ι κ : Type*}
 
-/-- The generalized Schur-complement formula for the conditional covariance of the `ι`-block.
+/-- The generalized Schur-complement formula for the conditional covariance of the {lean}`ι`-block.
 Its interpretation as a conditional-law parameter requires a positive-semidefinite joint
 covariance, including a singular observed covariance block, as in
-`TauCeti.Probability.condDistrib_multivariateGaussian`. -/
+{forward}`TauCeti.Probability.condDistrib_multivariateGaussian`. -/
 noncomputable def gaussianCondCov [Fintype κ] [DecidableEq κ]
     (S : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ) : Matrix ι ι ℝ :=
   S.submatrix Sum.inl Sum.inl -
@@ -190,7 +195,7 @@ namespace EuclideanSpace
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
 /-- The Gaussian Markov kernel given by the conditional-law formula.
-`TauCeti.Probability.condDistrib_multivariateGaussian` identifies it with the conditional
+{forward}`TauCeti.Probability.condDistrib_multivariateGaussian` identifies it with the conditional
 distribution when the joint covariance is positive semidefinite. The formula specifies the kernel
 on the entire observed space, even outside the affine support. -/
 noncomputable def gaussianCondKernel (m : EuclideanSpace ℝ (ι ⊕ κ))
@@ -228,8 +233,8 @@ theorem gaussianCondKernel_of_submatrix_eq_zero (m : EuclideanSpace ℝ (ι ⊕ 
       multivariateGaussian (EuclideanSpace.sumEquivProd m).1 (S.submatrix Sum.inl Sum.inl) := by
   simp [gaussianCondKernel_apply, gaussianCondMean_def, Matrix.gaussianCondCov_def, hS₂₂]
 
-/-- Scaling the joint covariance by `τ⁻¹` leaves the Gaussian regression mean unchanged and
-scales the conditional covariance by `τ⁻¹`. -/
+/-- Scaling the joint covariance by $`\tau^{-1}` leaves the Gaussian regression mean unchanged and
+scales the conditional covariance by $`\tau^{-1}`. -/
 theorem gaussianCondKernel_inv_smul (m : EuclideanSpace ℝ (ι ⊕ κ))
     {S : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ} {τ : ℝ} (hτ : 0 < τ) (x₂ : EuclideanSpace ℝ κ) :
     m.gaussianCondKernel (τ⁻¹ • S) x₂ =
@@ -496,7 +501,7 @@ theorem _root_.EuclideanSpace.map_snd_fst_multivariateGaussian
   ext <;> simp
 
 /-- The centered regression residual of a jointly Gaussian vector is independent of its
-observed block, even when that block has singular covariance. If `S` is not positive
+observed block, even when that block has singular covariance. If {lean}`S` is not positive
 semidefinite the law is a Dirac mass and both functions are almost surely constant. -/
 theorem _root_.ProbabilityTheory.HasLaw.indepFun_gaussianResidual {Ω : Type*}
     [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → EuclideanSpace ℝ (ι ⊕ κ)}
@@ -534,10 +539,11 @@ theorem _root_.ProbabilityTheory.HasLaw.indepFun_gaussianResidual {Ω : Type*}
     simp [hω]
 
 omit [DecidableEq ι] [DecidableEq κ] in
-/-- If a vector has the point-mass law at `m`, then almost every observation of its second block
-is the second block of `m`, and the regular conditional law of the first block given it is the
-point mass at the first block of `m`. This is the conditioning of a Gaussian vector whose
-totalized law is a point mass, as for a covariance that is zero or not positive semidefinite. -/
+/-- If a vector has the point-mass law at {lean}`m`, then almost every observation of its second
+block is the second block of {lean}`m`, and the regular conditional law of the first block given it
+is the point mass at the first block of {lean}`m`. This is the conditioning of a Gaussian vector
+whose totalized law is a point mass, as for a covariance that is zero or not positive semidefinite.
+-/
 theorem condDistrib_sumEquivProd_of_hasLaw_dirac {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsFiniteMeasure P] (X : Ω → EuclideanSpace ℝ (ι ⊕ κ))
     (m : EuclideanSpace ℝ (ι ⊕ κ)) (hX : HasLaw X (Measure.dirac m) P) :

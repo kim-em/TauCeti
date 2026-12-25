@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Weibull.Basic
 import TauCeti.Probability.Distributions.GeneralizedGamma.Relations
 
+set_option doc.verso true
+
 /-!
 # Positive scaling of Weibull laws
 
@@ -15,13 +17,15 @@ Multiplying a Weibull variable by a positive constant preserves its shape and mu
 its scale by that constant. This allows the unit-scale law to represent every positive
 scale and gives the corresponding transport rule for random variables.
 
-The measure identity specializes `generalizedGammaMeasure_map_const_mul` through
-`generalizedGammaMeasure_one_shape_eq_weibullMeasure`. It also holds for nonpositive
-shape or scale, where the Weibull law is zero.
+The measure identity specializes
+{name (full := TauCeti.Probability.generalizedGammaMeasure_map_const_mul)}`generalizedGammaMeasure_map_const_mul`
+through
+{name (full := TauCeti.Probability.generalizedGammaMeasure_one_shape_eq_weibullMeasure)}`generalizedGammaMeasure_one_shape_eq_weibullMeasure`.
+It also holds for nonpositive shape or scale, where the Weibull law is zero.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), chapter on Weibull distributions.
 -/
 

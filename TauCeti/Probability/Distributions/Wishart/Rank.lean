@@ -9,23 +9,28 @@ public import TauCeti.Probability.Distributions.Wishart.Basic
 
 import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Rank
 import TauCeti.Probability.Distributions.MatrixNormal.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-sure rank of Gaussian-Gram Wishart matrices
 
 This file proves that the upper rank bound for the Gaussian-Gram Wishart family is sharp.  For a
-positive-semidefinite scale matrix `S`, a Wishart matrix of degree `ν` has rank
-`min ν S.rank` almost surely.
+positive-semidefinite scale matrix $`S`, a Wishart matrix of degree $`\nu` has rank
+$`\min(\nu, \operatorname{rank} S)` almost surely.
 
-The proof writes the Gaussian sample matrix as `sqrt S * Z`.  An exact rank factorization of
-`sqrt S` reduces this product to a matrix normal law with positive-definite row covariance.  That
-law has a density, hence maximal rank almost surely; the full-column-rank factor preserves rank.
+The proof writes the Gaussian sample matrix as $`\operatorname{sqrt}(S) \cdot Z`. An exact rank
+factorization of $`\operatorname{sqrt}(S)` reduces this product to a matrix normal law with
+positive-definite row covariance. That law has a density, hence maximal rank almost surely; the
+full-column-rank factor preserves rank.
 
 ## Main results
 
-* `TauCeti.Probability.wishartGramMeasure_setOf_rank_eq` — the exact-rank stratum has full
+* {forward}`TauCeti.Probability.wishartGramMeasure_setOf_rank_eq` — the exact-rank stratum has full
   measure.
-* `TauCeti.Probability.ae_rank_eq_wishartGramMeasure` — the almost-sure exact-rank statement.
+* {forward}`TauCeti.Probability.ae_rank_eq_wishartGramMeasure` — the almost-sure exact-rank
+  statement.
 -/
 
 public section
@@ -113,8 +118,9 @@ private theorem map_wishartSampleMatrix_pi_one :
   exact MeasurableEquiv.piCongrLeft_apply_apply
     (β := fun _ : (Σ _ : Fin ν, Fin p) ↦ ℝ) e z (r, i)
 
-/-- **A Gaussian-Gram Wishart matrix almost surely has the largest rank allowed by its degree and
-scale.** For a positive-semidefinite scale `S`, its rank is `min ν S.rank` almost everywhere. -/
+/-- *A Gaussian-Gram Wishart matrix almost surely has the largest rank allowed by its degree and
+scale.* For a positive-semidefinite scale {lean}`S`, its rank is {lean}`min ν S.rank` almost
+everywhere. -/
 theorem ae_rank_eq_wishartGramMeasure (ν : ℕ) {S : Matrix (Fin p) (Fin p) ℝ}
     (hS : S.PosSemidef) :
     ∀ᵐ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ∂wishartGramMeasure ν S,
@@ -140,9 +146,9 @@ theorem ae_rank_eq_wishartGramMeasure (ν : ℕ) {S : Matrix (Fin p) (Fin p) ℝ
   simp only [Function.comp_apply]
   rw [rank_coe_symmetricCongruence_wishartGram_eq, hX, Fintype.card_fin, min_comm]
 
-/-- **The Gaussian-Gram Wishart law is carried by its exact-rank stratum.** For a
-positive-semidefinite scale `S`, the almost-sure rank is `min ν S.rank`; this includes singular
-scales and the degree-zero law. -/
+/-- *The Gaussian-Gram Wishart law is carried by its exact-rank stratum.* For a
+positive-semidefinite scale {lean}`S`, the almost-sure rank is {lean}`min ν S.rank`; this includes
+singular scales and the degree-zero law. -/
 theorem wishartGramMeasure_setOf_rank_eq (ν : ℕ) {S : Matrix (Fin p) (Fin p) ℝ}
     (hS : S.PosSemidef) :
     wishartGramMeasure ν S

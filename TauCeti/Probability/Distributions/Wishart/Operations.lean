@@ -11,6 +11,8 @@ public import TauCeti.Probability.Distributions.Wishart.Nonsingular
 import TauCeti.Probability.Distributions.Wishart.CharFun
 import TauCeti.Probability.Distributions.Wishart.Marginal
 
+set_option doc.verso true
+
 /-!
 # Random-variable operations for nonsingular Wishart laws
 
@@ -26,7 +28,7 @@ outside the valid range.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, Chapter 3.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, Chapter 3.
 -/
 
 public section
@@ -41,8 +43,8 @@ namespace ProbabilityTheory.IndepFun
 open TauCeti.Probability
 
 /-- The sum of independent nonsingular Wishart matrices with a common scale has the sum of their
-real degrees. The output degree condition is needed in dimension zero, where two valid degrees
-need not have a valid sum. The probability source and the two `HasLaw` hypotheses force the input
+real degrees. The output degree condition is needed in dimension zero, where two valid degrees need
+not have a valid sum. The probability source and the two {name}`HasLaw` hypotheses force the input
 degrees and common scale to be valid. -/
 theorem hasLaw_add_nonsingularWishartMeasure {p : ℕ} {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsProbabilityMeasure P]

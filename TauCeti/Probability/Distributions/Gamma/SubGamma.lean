@@ -9,15 +9,18 @@ public import TauCeti.Probability.Distributions.Gamma.Basic
 public import TauCeti.Probability.Moments.SubGamma
 import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gamma variables are sub-gamma
 
-A centred gamma variable with positive shape `a` and positive rate `r` is sub-gamma on the right
-with variance factor `a / r ^ 2` and scale parameter `1 / r`
-(`TauCeti.Probability.hasSubgammaMGF_gammaMeasure`), and for any constant shift `m`, its scale
-parameter cannot be reduced below `1 / r`
-(`TauCeti.Probability.not_hasSubgammaMGF_gammaMeasure_of_lt`).
+A centred gamma variable with positive shape $`a` and positive rate $`r` is sub-gamma on the right
+with variance factor $`a / r^2` and scale parameter $`1 / r`
+({forward}`TauCeti.Probability.hasSubgammaMGF_gammaMeasure`), and for any constant shift $`m`, its
+scale parameter cannot be reduced below $`1 / r`
+({forward}`TauCeti.Probability.not_hasSubgammaMGF_gammaMeasure_of_lt`).
 
 ## References
 
@@ -32,8 +35,8 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- A centred gamma variable with shape `a > 0` and rate `r > 0` is sub-gamma on the right with
-variance factor `a / r ^ 2` and scale parameter `1 / r`. -/
+/-- A centred gamma variable with shape $`a > 0` and rate $`r > 0` is sub-gamma on the right with
+variance factor $`a / r^2` and scale parameter $`1 / r`. -/
 theorem hasSubgammaMGF_gammaMeasure {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
     TauCeti.HasSubgammaMGF (fun x ↦ x - a / r) (a / r ^ 2).toNNReal r⁻¹.toNNReal
       (gammaMeasure a r) := by
@@ -63,8 +66,9 @@ theorem hasSubgammaMGF_gammaMeasure {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
     _ ≤ a * ((t / r) ^ 2 / (2 * (1 - t / r))) := by gcongr
     _ = a / r ^ 2 * t ^ 2 / (2 * (1 - r⁻¹ * t)) := by field_simp
 
-/-- For any shape `a > 0`, rate `r`, and constant shift `m`, `gammaMeasure a r` is not sub-gamma
-on the right with any scale parameter `c < 1 / r`, regardless of the variance factor `v`. -/
+/-- For any shape $`a > 0`, rate {lean}`r`, and constant shift {lean}`m`, {lean}`gammaMeasure a r`
+is not sub-gamma on the right with any scale parameter $`c < 1 / r`, regardless of the variance
+factor {lean}`v`. -/
 theorem not_hasSubgammaMGF_gammaMeasure_of_lt {a r : ℝ} (ha : 0 < a) (m : ℝ) (v : ℝ≥0)
     {c : ℝ≥0} (hc : (c : ℝ) < r⁻¹) :
     ¬ TauCeti.HasSubgammaMGF (fun x ↦ x - m) v c (gammaMeasure a r) := by

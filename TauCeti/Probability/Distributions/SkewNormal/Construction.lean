@@ -6,38 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Distributions.SkewNormal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skew-normal law from two independent Gaussians
 
-Write `φ = gaussianPDFReal 0 1` and `Φ = cdf (gaussianReal 0 1)`, and for a shape `α` put
-`δ = α / √(1 + α ^ 2)`, so that `|δ| < 1`. If `Z₁` and `Z₂` are independent standard Gaussians,
-then `m + s * (δ * |Z₁| + √(1 - δ ^ 2) * Z₂)` has the skew-normal law with location `m`, scale
-`s > 0` and shape `α`.
+Write $`\varphi = \operatorname{gaussianPDFReal}(0, 1)` and
+$`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))`, and for a shape $`\alpha` put
+$`\delta = \alpha / \sqrt{1 + \alpha^2}`, so that $`|\delta| < 1`. If $`Z_1` and $`Z_2` are
+independent standard Gaussians, then
+$`m + s \cdot (\delta \cdot |Z_1| + \sqrt{1 - \delta^2} \cdot Z_2)` has the skew-normal law with
+location $`m`, scale $`s > 0` and shape $`\alpha`.
 
-Conditionally on `Z₁ = z`, the variable `δ * |z| + √(1 - δ ^ 2) * Z₂` is Gaussian with mean
-`δ * |z|` and variance `1 - δ ^ 2`. Completing the square exchanges the roles of `y` and `|z|` in
-the joint density, `φ(z) * N(δ * |z|, 1 - δ ^ 2)(y) = φ(y) * N(δ * y, 1 - δ ^ 2)(|z|)`, and
-integrating out `z` leaves `2 * φ(y) * Φ(δ * y / √(1 - δ ^ 2)) = 2 * φ(y) * Φ(α * y)`, the
-standard skew-normal density.
+Conditionally on $`Z_1 = z`, the variable $`\delta \cdot |z| + \sqrt{1 - \delta^2} \cdot Z_2` is
+Gaussian with mean $`\delta \cdot |z|` and variance $`1 - \delta^2`. Completing the square exchanges
+the roles of $`y` and $`|z|` in the joint density,
+$`\varphi(z) \cdot N(\delta \cdot |z|, 1 - \delta^2)(y) = \varphi(y) \cdot N(\delta \cdot y, 1 - \delta^2)(|z|)`,
+and integrating out $`z` leaves
+$`2 \cdot \varphi(y) \cdot \Phi(\delta \cdot y / \sqrt{1 - \delta^2}) = 2 \cdot \varphi(y) \cdot \Phi(\alpha \cdot y)`,
+the standard skew-normal density.
 
 This presentation is the source of the skew-normal moments and transforms: it splits the law into
 a scaled half-normal part and an independent Gaussian part.
 
 ## Main results
 
-* `map_prod_gaussianReal_eq_skewNormalMeasure` — the product of two standard Gaussian laws,
-  pushed forward by `z ↦ m + s * (δ * |z.1| + √(1 - δ ^ 2) * z.2)`, is `skewNormalMeasure m s α`;
-* `hasLaw_skewNormalMeasure_of_indepFun` — the same statement for independent standard Gaussian
-  random variables;
-* `sqrt_one_sub_sq_div_sqrt_one_add_sq` and `sq_div_sqrt_one_add_sq_add_sq_sqrt_one_sub_sq` — the
-  coefficients `δ` and `√(1 - δ ^ 2)` are the sine and cosine of `arctan α`.
+* {forward (full := TauCeti.Probability.map_prod_gaussianReal_eq_skewNormalMeasure)}`map_prod_gaussianReal_eq_skewNormalMeasure`
+  — the product of two standard Gaussian laws, pushed forward by
+  $`z \mapsto m + s \left(\delta \, |z_1| + \sqrt{1 - \delta^2} \, z_2\right)`, is
+  {forward_lean (ns := TauCeti.Probability)}`skewNormalMeasure m s α`;
+* {forward (full := TauCeti.Probability.hasLaw_skewNormalMeasure_of_indepFun)}`hasLaw_skewNormalMeasure_of_indepFun`
+  — the same statement for independent standard Gaussian random variables;
+* {forward (full := TauCeti.Probability.sqrt_one_sub_sq_div_sqrt_one_add_sq)}`sqrt_one_sub_sq_div_sqrt_one_add_sq`
+  and
+  {forward (full := TauCeti.Probability.sq_div_sqrt_one_add_sq_add_sq_sqrt_one_sub_sq)}`sq_div_sqrt_one_add_sq_add_sq_sqrt_one_sub_sq`
+  — the coefficients $`\delta` and $`\sqrt{1 - \delta^2}` are the sine and cosine of
+  $`\operatorname{arctan}(\alpha)`.
 
 ## References
 
-* A. Azzalini, *A class of distributions which includes the normal ones*, Scandinavian Journal of
+* A. Azzalini, _A class of distributions which includes the normal ones_, Scandinavian Journal of
   Statistics 12 (1985), 171–178.
-* A. Azzalini and A. Capitanio, *The Skew-Normal and Related Families*, Cambridge University
+* A. Azzalini and A. Capitanio, _The Skew-Normal and Related Families_, Cambridge University
   Press, 2014, Section 2.1.
 -/
 
@@ -56,21 +68,23 @@ namespace Probability
 variable {s : ℝ}
 
 /-- The complementary coefficient of the skew-normal construction:
-`√(1 - δ ^ 2) = 1 / √(1 + α ^ 2)` for `δ = α / √(1 + α ^ 2)`. These are the sine and cosine of
-`arctan α`. -/
+$`\sqrt{1 - \delta^2} = 1 / \sqrt{1 + \alpha^2}` for $`\delta = \alpha / \sqrt{1 + \alpha^2}`. These
+are the sine and cosine of {lean}`arctan α`. -/
 theorem sqrt_one_sub_sq_div_sqrt_one_add_sq (α : ℝ) :
     √(1 - (α / √(1 + α ^ 2)) ^ 2) = (√(1 + α ^ 2))⁻¹ := by
   rw [← sin_arctan, ← cos_sq', sqrt_sq (cos_arctan_pos α).le, cos_arctan, one_div]
 
-/-- The two coefficients of the skew-normal construction, `δ = α / √(1 + α ^ 2)` and
-`√(1 - δ ^ 2)`, have squares summing to `1`: they are the sine and cosine of `arctan α`. -/
+/-- The two coefficients of the skew-normal construction, $`\delta = \alpha / \sqrt{1 + \alpha^2}`
+and $`\sqrt{1 - \delta^2}`, have squares summing to $`1`: they are the sine and cosine of
+{lean}`arctan α`. -/
 theorem sq_div_sqrt_one_add_sq_add_sq_sqrt_one_sub_sq (α : ℝ) :
     (α / √(1 + α ^ 2)) ^ 2 + √(1 - (α / √(1 + α ^ 2)) ^ 2) ^ 2 = 1 := by
   rw [sqrt_one_sub_sq_div_sqrt_one_add_sq, ← sin_arctan, ← one_div, ← cos_arctan,
     sin_sq_add_cos_sq]
 
-/-- Completing the square: the joint density of `Z₁ = z` and `δ * |z| + √w * Z₂ = y`, for
-`δ ^ 2 + w = 1`, is symmetric in `y` and `|z|`. -/
+/-- Completing the square: the joint density of $`Z_1 = z` and
+$`\delta \cdot |z| + \sqrt{w} \cdot Z_2 = y`, for $`\delta^2 + w = 1`, is symmetric in {lean}`y` and
+$`|z|`. -/
 private theorem gaussianPDFReal_mul_gaussianPDFReal_abs {δ : ℝ} {w : ℝ≥0} (hw : w ≠ 0)
     (hδw : δ ^ 2 + w = 1) (y z : ℝ) :
     gaussianPDFReal 0 1 z * gaussianPDFReal (δ * |z|) w y =
@@ -83,8 +97,9 @@ private theorem gaussianPDFReal_mul_gaussianPDFReal_abs {δ : ℝ} {w : ℝ≥0}
   field_simp
   linear_combination (y ^ 2 - z ^ 2) * hδw + (1 - δ ^ 2) * hz
 
-/-- Integrating out `z` from the joint density of `Z₁ = z` and `δ * |z| + √w * Z₂ = y` leaves
-`2 * φ(y) * Φ(δ * y / √w)`. -/
+/-- Integrating out $`z` from the joint density of $`Z_1 = z` and
+$`\delta \cdot |z| + \sqrt{w} \cdot Z_2 = y` leaves
+$`2 \cdot \varphi(y) \cdot \Phi(\delta \cdot y / \sqrt{w})`. -/
 private theorem integral_gaussianPDFReal_mul_gaussianPDFReal_abs {δ : ℝ} {w : ℝ≥0} (hw : w ≠ 0)
     (hδw : δ ^ 2 + w = 1) (y : ℝ) :
     ∫ z, gaussianPDFReal 0 1 z * gaussianPDFReal (δ * |z|) w y =
@@ -94,7 +109,7 @@ private theorem integral_gaussianPDFReal_mul_gaussianPDFReal_abs {δ : ℝ} {w :
     integral_Ioi_gaussianPDFReal_eq_cdf _ hw, sub_zero]
   ring
 
-/-- The lower-integral form of `integral_gaussianPDFReal_mul_gaussianPDFReal_abs`. -/
+/-- The lower-integral form of {name}`integral_gaussianPDFReal_mul_gaussianPDFReal_abs`. -/
 private theorem lintegral_gaussianPDF_mul_gaussianPDF_abs {δ : ℝ} {w : ℝ≥0} (hw : w ≠ 0)
     (hδw : δ ^ 2 + w = 1) (y : ℝ) :
     ∫⁻ z, gaussianPDF 0 1 z * gaussianPDF (δ * |z|) w y =
@@ -113,8 +128,8 @@ private theorem lintegral_gaussianPDF_mul_gaussianPDF_abs {δ : ℝ} {w : ℝ≥
     (ae_of_all _ fun z => mul_nonneg (gaussianPDFReal_nonneg _ _ _) (gaussianPDFReal_nonneg _ _ _)),
     integral_gaussianPDFReal_mul_gaussianPDFReal_abs hw hδw]
 
-/-- The standard case of `map_prod_gaussianReal_eq_skewNormalMeasure`: location `0` and
-scale `1`. -/
+/-- The standard case of {forward}`map_prod_gaussianReal_eq_skewNormalMeasure`: location $`0` and
+scale $`1`. -/
 private theorem map_prod_gaussianReal_eq_skewNormalMeasure_zero_one (α : ℝ) :
     ((gaussianReal 0 1).prod (gaussianReal 0 1)).map
         (fun z : ℝ × ℝ => α / √(1 + α ^ 2) * |z.1| + √(1 - (α / √(1 + α ^ 2)) ^ 2) * z.2) =
@@ -169,10 +184,10 @@ private theorem map_prod_gaussianReal_eq_skewNormalMeasure_zero_one (α : ℝ) :
     skewNormalPDF_apply]
   simp
 
-/-- **The skew-normal law from two independent Gaussians.** For `s > 0` and
-`δ = α / √(1 + α ^ 2)`, the product of two standard Gaussian laws pushed forward by
-`z ↦ m + s * (δ * |z.1| + √(1 - δ ^ 2) * z.2)` is the skew-normal law with location `m`, scale `s`
-and shape `α`. -/
+/-- *The skew-normal law from two independent Gaussians.* For $`s > 0` and
+$`\delta = \alpha / \sqrt{1 + \alpha^2}`, the product of two standard Gaussian laws pushed forward
+by $`z \mapsto m + s \left(\delta \, |z_1| + \sqrt{1 - \delta^2} \, z_2\right)` is the skew-normal
+law with location {lean}`m`, scale {lean}`s` and shape {lean}`α`. -/
 theorem map_prod_gaussianReal_eq_skewNormalMeasure (hs : 0 < s) (m α : ℝ) :
     ((gaussianReal 0 1).prod (gaussianReal 0 1)).map
         (fun z : ℝ × ℝ =>
@@ -188,10 +203,11 @@ theorem map_prod_gaussianReal_eq_skewNormalMeasure (hs : 0 < s) (m α : ℝ) :
     map_affine_skewNormalMeasure 0 1 α hs.ne']
   simp [abs_of_pos hs, hs]
 
-/-- **The skew-normal law from two independent Gaussians**, for random variables: if `Z₁` and
-`Z₂` are independent standard Gaussians, `s > 0` and `δ = α / √(1 + α ^ 2)`, then
-`m + s * (δ * |Z₁| + √(1 - δ ^ 2) * Z₂)` is skew-normal with location `m`, scale `s` and
-shape `α`. -/
+/-- *The skew-normal law from two independent Gaussians*, for random variables: if {lean}`Z₁` and
+{lean}`Z₂` are independent standard Gaussians, $`s > 0` and
+$`\delta = \alpha / \sqrt{1 + \alpha^2}`, then
+$`m + s \cdot (\delta \cdot |Z_1| + \sqrt{1 - \delta^2} \cdot Z_2)` is skew-normal with location
+{lean}`m`, scale {lean}`s` and shape {lean}`α`. -/
 theorem hasLaw_skewNormalMeasure_of_indepFun {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {Z₁ Z₂ : Ω → ℝ} (h₁ : HasLaw Z₁ (gaussianReal 0 1) P)
     (h₂ : HasLaw Z₂ (gaussianReal 0 1) P) (hindep : Z₁ ⟂ᵢ[P] Z₂) (hs : 0 < s) (m α : ℝ) :

@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Distributions.Weibull.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support of Weibull distributions
@@ -19,13 +22,14 @@ positive point. Invalid parameters give the zero measure and hence empty support
 
 ## Main results
 
-* `TauCeti.Probability.support_weibullPDF` — the density is nonzero exactly on `(0, ∞)`;
-* `TauCeti.Probability.support_weibullMeasure` — the law has support `[0, ∞)` exactly when both
-  parameters are positive, and empty support otherwise.
+* {forward}`TauCeti.Probability.support_weibullPDF` — the density is nonzero exactly on
+  $`(0, \infty)`;
+* {forward}`TauCeti.Probability.support_weibullMeasure` — the law has support $`[0, \infty)` exactly
+  when both parameters are positive, and empty support otherwise.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   second edition, Wiley, 1994, chapter 21.
 -/
 

@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 
+set_option doc.verso true
+
 /-!
 # Surface densities of uniform sphere laws
 
-The uniform law on the unit sphere in real dimension `d` has constant density
-`Γ(d / 2) / (2 * π ^ (d / 2))` relative to the polar-coordinate surface measure
-`volume.toSphere`. This is a density on the sphere subtype, not relative to ambient volume.
-The measure identity, Radon–Nikodym derivative, and native sphere-valued `HasLaw` density
-interfaces below use this reference measure explicitly.
+The uniform law on the unit sphere in real dimension $`d` has constant density
+$`\Gamma(d / 2) / (2 \cdot \pi^{d / 2})` relative to the polar-coordinate surface measure
+{name (scope := "Mathlib.MeasureTheory.Constructions.HaarToSphere")}`MeasureTheory.Measure.toSphere`
+of {name}`MeasureTheory.volume`. This is a density on the sphere subtype, not relative to ambient
+volume. The measure identity, Radon–Nikodym derivative, and native sphere-valued
+{name}`ProbabilityTheory.HasLaw` density interfaces below use this reference measure explicitly.
 
 The statements include dimension one, where the sphere has two points, and dimension zero,
 where the sphere is empty and its uniform law and surface measure are both zero. No probability
@@ -22,7 +25,7 @@ claim is made in dimension zero.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, section 1.5.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, section 1.5.
 -/
 
 public section

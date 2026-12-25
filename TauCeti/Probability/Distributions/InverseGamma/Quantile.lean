@@ -8,14 +8,17 @@ module
 public import TauCeti.Probability.Distributions.InverseGamma.Cdf
 public import TauCeti.Probability.Distributions.Gamma.Quantile
 public import Mathlib.Topology.Instances.EReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of inverse-gamma laws
 
-For positive shape `a` and scale `r`, the inverse-gamma quantile at an interior level `u` is
-`r / inverseRegularizedGamma a (1 - u)`. Here `r` is the rate of the Gamma law whose reciprocal
-defines the inverse-gamma law. The quantile tends to `0` and `+∞` at the two endpoints,
-respectively; these one-sided limits are stated in `EReal`.
+For positive shape $`a` and scale $`r`, the inverse-gamma quantile at an interior level $`u` is
+{forward_lean (ns := TauCeti.Probability)}`r / inverseRegularizedGamma a (1 - u)`. Here $`r` is the
+rate of the Gamma law whose reciprocal defines the inverse-gamma law. The quantile tends to $`0` and
+$`+\infty` at the two endpoints, respectively; these one-sided limits are stated in {name}`EReal`.
 
 The formula uses the existing inverse regularized Gamma function and the inverse-gamma cdf.
 It also supplies the scalar quantile formula for inverse-gamma marginals of matrix laws.
@@ -33,7 +36,7 @@ variable {a r u : ℝ}
 
 /-- The quantile of an inverse-gamma law with positive scale is the scale divided by the inverse
 regularized Gamma function at the complementary level. Outside the valid range of the shape and of
-the level both sides take the junk value `0`. -/
+the level both sides take the junk value $`0`. -/
 theorem quantile_inverseGammaMeasure (hr : 0 < r) :
     (inverseGammaMeasure a r).quantile u = r / inverseRegularizedGamma a (1 - u) := by
   by_cases h : 0 < a ∧ u ∈ Ioo 0 1
@@ -71,8 +74,8 @@ theorem quantile_inverseGammaMeasure (hr : 0 < r) :
         rw [Measure.quantile_def, hset, Real.sInf_empty]
     · rw [inverseGammaMeasure_of_not_pos fun h' ↦ ha h'.1, Measure.quantile_zero]
 
-/-- The inverse-gamma quantile tends to the lower support endpoint `0` as the level tends to
-`0` from above. -/
+/-- The inverse-gamma quantile tends to the lower support endpoint $`0` as the level tends to
+$`0` from above. -/
 theorem tendsto_quantile_inverseGammaMeasure_nhdsGT_zero (ha : 0 < a) (hr : 0 < r) :
     Tendsto (fun u ↦ ((inverseGammaMeasure a r).quantile u : EReal)) (𝓝[>] 0) (𝓝 0) := by
   have hcomp : Tendsto (fun u : ℝ ↦ 1 - u) (𝓝[>] 0) (𝓝[<] 1) := by
@@ -86,7 +89,7 @@ theorem tendsto_quantile_inverseGammaMeasure_nhdsGT_zero (ha : 0 < a) (hr : 0 < 
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with u _
   exact (quantile_inverseGammaMeasure hr).symm
 
-/-- The inverse-gamma quantile tends to infinity as the level tends to `1` from below. -/
+/-- The inverse-gamma quantile tends to infinity as the level tends to $`1` from below. -/
 theorem tendsto_quantile_inverseGammaMeasure_nhdsLT_one (ha : 0 < a) (hr : 0 < r) :
     Tendsto (fun u ↦ ((inverseGammaMeasure a r).quantile u : EReal)) (𝓝[<] 1) (𝓝 ⊤) := by
   have hcomp : Tendsto (fun u : ℝ ↦ 1 - u) (𝓝[<] 1) (𝓝[>] 0) := by

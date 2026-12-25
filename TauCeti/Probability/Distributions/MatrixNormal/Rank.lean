@@ -11,13 +11,16 @@ import TauCeti.Analysis.Matrix.Sqrt
 import TauCeti.LinearAlgebra.Matrix.PosDef.Rank
 import TauCeti.MeasureTheory.Measure.Matrix.Basic
 
+set_option doc.verso true
+
 /-!
 # Almost-sure rank of matrix normal laws
 
 A matrix normal law with positive-definite row and column covariances has a density and therefore
-has maximal rank almost surely. When the law is centered, the column covariance is the identity,
-and the row covariance `U` is positive semidefinite, its rank is almost surely
-`min U.rank (Fintype.card n)`.
+has maximal rank almost surely. When the law is centered, the column covariance is the identity, and
+the row covariance $`U` is positive semidefinite, its rank is almost surely
+$`\min(\operatorname{rank}(U), \operatorname{card}(n))`, the minimum of {name}`Matrix.rank` of $`U`
+and {name}`Fintype.card` of $`n`.
 -/
 
 public section

@@ -11,6 +11,9 @@ public import TauCeti.Probability.Distributions.Gaussian.Multivariate
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import TauCeti.Probability.Independence.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independence of linear images of a Gaussian vector
@@ -20,25 +23,25 @@ vector.  The images are independent exactly when their cross-covariance matrix v
 result applies to singular covariance matrices and to maps with arbitrary finite-dimensional
 codomains.
 
-It also proves the Gaussian regression decomposition along a continuous linear functional `L`:
-for a Gaussian random vector `X` in a separable Banach space and the covariance vector `c` of `L`,
-with `L c ≠ 0`, the residual `X - L X • (L c)⁻¹ • c` is independent of `L X`.
+It also proves the Gaussian regression decomposition along a continuous linear functional $`L`: for
+a Gaussian random vector $`X` in a separable Banach space and the covariance vector $`c` of $`L`,
+with $`L c \ne 0`, the residual $`X - L X \cdot (L c)^{-1} \cdot c` is independent of $`L X`.
 
 ## Main results
 
-* `TauCeti.Probability.indepFun_matrix_multivariateGaussian_iff` characterizes independence under
-  the Gaussian measure itself.
-* `TauCeti.Probability.indepFun_matrix_of_hasLaw_multivariateGaussian_iff` gives the corresponding
-  statement for a random vector with that law.
-* `TauCeti.Probability.indepFun_comp_multivariateGaussian_iff`: two coordinate selections are
-  independent exactly when the covariances between the selected coordinates vanish.
-* `ProbabilityTheory.HasGaussianLaw.indepFun_sub_smul_of_covariance`: the residual of a Gaussian
-  random vector after regression on a continuous linear functional is independent of that
+* {forward}`TauCeti.Probability.indepFun_matrix_multivariateGaussian_iff` characterizes independence
+  under the Gaussian measure itself.
+* {forward}`TauCeti.Probability.indepFun_matrix_of_hasLaw_multivariateGaussian_iff` gives the
+  corresponding statement for a random vector with that law.
+* {forward}`TauCeti.Probability.indepFun_comp_multivariateGaussian_iff`: two coordinate selections
+  are independent exactly when the covariances between the selected coordinates vanish.
+* {forward}`ProbabilityTheory.HasGaussianLaw.indepFun_sub_smul_of_covariance`: the residual of a
+  Gaussian random vector after regression on a continuous linear functional is independent of that
   functional.
 
 ## References
 
-* M. L. Eaton, *Multivariate Statistics: A Vector Space Approach*.
+* M. L. Eaton, _Multivariate Statistics: A Vector Space Approach_.
 -/
 
 public section
@@ -178,9 +181,10 @@ variable {Ω E : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [CompleteSpace E] [SecondCountableTopology E] {X : Ω → E}
 
-/-- Gaussian regression along a continuous linear functional: if `c` is the covariance vector of
-`L`, that is `L' c = cov[L' X, L X]` for every continuous linear functional `L'`, and `L c ≠ 0`,
-then the residual `X - L X • (L c)⁻¹ • c` is independent of `L X`. -/
+/-- Gaussian regression along a continuous linear functional: if {lean}`c` is the covariance vector
+of {lean}`L`, that is $`L' c = \operatorname{cov}[L' X, L X]` for every continuous linear functional
+$`L'`, and {lean}`L c ≠ 0`, then the residual $`X - L X \cdot (L c)^{-1} \cdot c` is independent of
+$`L X`. -/
 theorem indepFun_sub_smul_of_covariance (hX : HasGaussianLaw X P) (L : StrongDual ℝ E)
     {c : E} (hc : ∀ L' : StrongDual ℝ E, L' c = cov[fun ω ↦ L' (X ω), fun ω ↦ L (X ω); P])
     (hLc : L c ≠ 0) :

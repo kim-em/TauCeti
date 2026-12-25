@@ -7,19 +7,22 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.Probability.Distributions.Beta.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The LKJ normalizing constant
 
-The density of the LKJ law of shape `η` on `p × p` correlation matrices is proportional to
-`det R ^ (η - 1)`.  In partial-correlation coordinates its normalizing constant is a finite
+The density of the LKJ law of shape $`\eta` on $`p \times p` correlation matrices is proportional to
+$`\det R^{\eta - 1}`.  In partial-correlation coordinates its normalizing constant is a finite
 product of Euler beta functions.  This file defines that product and records the algebraic API
 needed to normalize the density.
 
-We index the factors by `k = p - j`, where `j` is the one-based column index in the usual
+We index the factors by $`k = p - j`, where $`j` is the one-based column index in the usual
 partial-correlation formula.  Thus
 
-`lkjNormalizer p η = ∏ k ∈ Finset.Ico 1 p, beta (1 / 2) (η + (k - 1) / 2) ^ k`.
+$`\operatorname{lkjNormalizer}(p, \eta) = \prod_{k \in \operatorname{Ico}(1, p)} \operatorname{beta}\left(\frac{1}{2}, \eta + \frac{k - 1}{2}\right)^k`.
 
 The reflected-index theorem gives the equivalent column-indexed form.  Legendre's duplication
 formula also rewrites every factor as the normalizer of a symmetric beta law; this is the form
@@ -27,11 +30,11 @@ used by the independent-beta construction of LKJ partial correlations.
 
 ## Main declarations
 
-* `TauCeti.Probability.lkjNormalizer` — the LKJ normalizing constant.
-* `TauCeti.Probability.lkjNormalizer_eq_prod_columns` — the conventional one-based
+* {forward}`TauCeti.Probability.lkjNormalizer` — the LKJ normalizing constant.
+* {forward}`TauCeti.Probability.lkjNormalizer_eq_prod_columns` — the conventional one-based
   column-indexed formula.
-* `TauCeti.Probability.lkjNormalizer_succ` — the recurrence in the matrix dimension.
-* `TauCeti.Probability.lkjNormalizer_eq_prod_beta_self` — the symmetric-beta form of the
+* {forward}`TauCeti.Probability.lkjNormalizer_succ` — the recurrence in the matrix dimension.
+* {forward}`TauCeti.Probability.lkjNormalizer_eq_prod_beta_self` — the symmetric-beta form of the
   product.
 
 ## References
@@ -48,11 +51,11 @@ open scoped BigOperators
 
 namespace TauCeti.Probability
 
-/-- The normalizing constant for the `p × p` LKJ correlation-matrix law of shape `η`.
+/-- The normalizing constant for the $`p \times p` LKJ correlation-matrix law of shape {lean}`η`.
 
-The factor indexed by `k` occurs once for each of the `k` partial correlations in the
+The factor indexed by $`k` occurs once for each of the $`k` partial correlations in the
 corresponding column of the triangular parametrization.  The intended parameter range is
-`0 < η`; the formula is left total outside that range. -/
+$`0 < \eta`; the formula is left total outside that range. -/
 def lkjNormalizer (p : ℕ) (η : ℝ) : ℝ :=
   ∏ k ∈ Finset.Ico 1 p,
     ProbabilityTheory.beta (1 / 2) (η + ((k : ℝ) - 1) / 2) ^ k
@@ -64,9 +67,9 @@ theorem lkjNormalizer_def (p : ℕ) (η : ℝ) :
         ProbabilityTheory.beta (1 / 2) (η + ((k : ℝ) - 1) / 2) ^ k := by
   rw [lkjNormalizer]
 
-/-- The LKJ normalizer in the conventional one-based column indexing.  The column `j` contributes
-`p - j` partial correlations, each with second beta parameter
-`η + (p - j - 1) / 2`. -/
+/-- The LKJ normalizer in the conventional one-based column indexing.  The column $`j` contributes
+$`p - j` partial correlations, each with second beta parameter
+$`\eta + (p - j - 1) / 2`. -/
 theorem lkjNormalizer_eq_prod_columns (p : ℕ) (η : ℝ) :
     lkjNormalizer p η =
       ∏ j ∈ Finset.Ico 1 p,
@@ -86,14 +89,14 @@ theorem lkjNormalizer_zero (η : ℝ) : lkjNormalizer 0 η = 1 := by
 theorem lkjNormalizer_one (η : ℝ) : lkjNormalizer 1 η = 1 := by
   simp [lkjNormalizer]
 
-/-- In dimension two the single free correlation has beta normalizer `B(1/2, η)`. -/
+/-- In dimension two the single free correlation has beta normalizer $`B(1/2, \eta)`. -/
 @[simp]
 theorem lkjNormalizer_two (η : ℝ) :
     lkjNormalizer 2 η = ProbabilityTheory.beta (1 / 2) η := by
   norm_num [lkjNormalizer]
 
-/-- Increasing the matrix dimension appends the `k = p` product factor, corresponding after
-reindexing to the first column in dimension `p + 1`. -/
+/-- Increasing the matrix dimension appends the $`k = p` product factor, corresponding after
+reindexing to the first column in dimension $`p + 1`. -/
 theorem lkjNormalizer_succ (p : ℕ) (η : ℝ) :
     lkjNormalizer (p + 1) η = lkjNormalizer p η *
       ProbabilityTheory.beta (1 / 2) (η + ((p : ℝ) - 1) / 2) ^ p := by
@@ -129,7 +132,7 @@ theorem measurable_lkjNormalizer (p : ℕ) : Measurable (lkjNormalizer p) := by
 
 /-- Legendre's duplication formula rewrites the LKJ normalizer as a product of symmetric-beta
 normalizers.  This is the factorization used when partial correlations are constructed from
-independent symmetric beta variables on `(0, 1)`. -/
+independent symmetric beta variables on $`(0, 1)`. -/
 theorem lkjNormalizer_eq_prod_beta_self (p : ℕ) (η : ℝ) :
     lkjNormalizer p η =
       ∏ k ∈ Finset.Ico 1 p,

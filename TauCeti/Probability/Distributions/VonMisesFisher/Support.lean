@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.VonMisesFisher.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support of von Mises--Fisher distributions
@@ -19,14 +22,14 @@ negative concentrations give the zero measure and empty support.
 
 ## Main results
 
-* `TauCeti.Probability.support_vonMisesFisherNaturalMeasure` identifies the support of the
+* {forward}`TauCeti.Probability.support_vonMisesFisherNaturalMeasure` identifies the support of the
   natural-parameter law.
-* `TauCeti.Probability.support_vonMisesFisherMeasure` identifies the support for every
+* {forward}`TauCeti.Probability.support_vonMisesFisherMeasure` identifies the support for every
   direction and concentration.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), section 9.3.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), section 9.3.
 -/
 
 public section

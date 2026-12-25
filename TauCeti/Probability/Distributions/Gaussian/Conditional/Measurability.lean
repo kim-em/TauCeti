@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Conditional.Basic
 import TauCeti.Topology.Instances.Matrix
 
+set_option doc.verso true
+
 /-!
 # Measurability of conditional Gaussian parameters
 
@@ -17,9 +19,9 @@ statements hold on the entire parameter space, so restricting to positive-semide
 covariances gives a measurable family of conditional probability laws even when rank changes.
 The formula specifies a Gaussian kernel at observations outside the affine support as well.
 
-The proofs combine `Matrix.measurable_covariancePseudoInverse` with polynomial matrix operations
-and `ProbabilityTheory.measurable_multivariateGaussian`. Measurability does not assert continuity
-at a change of covariance rank.
+The proofs combine {name}`Matrix.measurable_covariancePseudoInverse` with polynomial matrix
+operations and {name}`ProbabilityTheory.measurable_multivariateGaussian`. Measurability does not
+assert continuity at a change of covariance rank.
 -/
 
 public section

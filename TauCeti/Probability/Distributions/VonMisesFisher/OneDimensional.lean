@@ -8,21 +8,26 @@ module
 public import TauCeti.Probability.Distributions.VonMisesFisher.Basic
 public import TauCeti.Probability.Distributions.Uniform.Sphere.OneDimensional
 public import Mathlib.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Von Mises–Fisher laws in dimension one
 
-Choose a unit vector `e` in a one-dimensional real inner product space and put `a = ⟪η, e⟫`.
-The natural-parameter von Mises–Fisher law assigns masses `exp a / (exp a + exp (-a))` and
-`exp (-a) / (exp a + exp (-a))` to `e` and `-e`. Its coordinate along `e` has mean `tanh a`,
-variance `1 - tanh a ^ 2`, and a two-step quantile. All formulas allow either sign of `a`.
+Choose a unit vector $`e` in a one-dimensional real inner product space and put
+$`a = \langle \eta, e \rangle`. The natural-parameter von Mises–Fisher law assigns masses
+$`\exp a / (\exp a + \exp (-a))` and $`\exp (-a) / (\exp a + \exp (-a))` to $`e` and $`-e`. Its
+coordinate along $`e` has mean $`\operatorname{tanh}(a)`, variance $`1 - \operatorname{tanh}(a)^2`,
+and a two-step quantile. All formulas allow either sign of $`a`.
 
-The calculation uses the two-point identity for `uniformSphereMeasure`, together with
-Mathlib's exponential-tilting and Bochner integration APIs.
+The calculation uses the two-point identity for
+{forward_lean (ns := TauCeti.Probability)}`uniformSphereMeasure`, together with Mathlib's
+exponential-tilting and Bochner integration APIs.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), §9.3.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), §9.3.
 -/
 
 public section
@@ -99,7 +104,8 @@ theorem integral_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one
   rw [h, tanh_eq]
   ring
 
-/-- The coordinate variance of a one-dimensional von Mises–Fisher law is `1 - tanh a ^ 2`. -/
+/-- The coordinate variance of a one-dimensional von Mises–Fisher law is
+{forward_lean}`1 - tanh a ^ 2`. -/
 theorem variance_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one
     (hdim : Module.finrank ℝ E = 1) (η : E) (e : sphere (0 : E) 1) :
     variance (fun x : sphere (0 : E) 1 ↦ ⟪(e : E), (x : E)⟫_ℝ)
@@ -112,7 +118,7 @@ theorem variance_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one
   simp only [one_pow, neg_one_sq, smul_eq_mul, mul_one]
   rw [← add_div, div_self (by positivity)]
 
-/-- The one-dimensional directional mgf is the ratio `cosh (a + t) / cosh a`. -/
+/-- The one-dimensional directional mgf is the ratio {forward_lean}`cosh (a + t) / cosh a`. -/
 theorem mgf_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one
     (hdim : Module.finrank ℝ E = 1) (η : E) (e : sphere (0 : E) 1) (t : ℝ) :
     mgf (fun x : sphere (0 : E) 1 ↦ ⟪(e : E), (x : E)⟫_ℝ)
@@ -131,7 +137,7 @@ theorem cgf_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one
   rw [cgf, mgf_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one hdim η e,
     log_div (cosh_pos _).ne' (cosh_pos _).ne']
 
-/-- The coordinate law is the pair of atoms at `1` and `-1` with exponential weights. -/
+/-- The coordinate law is the pair of atoms at $`1` and $`-1` with exponential weights. -/
 theorem map_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one
     (hdim : Module.finrank ℝ E = 1) (η : E) (e : sphere (0 : E) 1) :
     (vonMisesFisherNaturalMeasure η).map (fun x : sphere (0 : E) 1 ↦ ⟪(e : E), (x : E)⟫_ℝ) =
@@ -145,7 +151,7 @@ theorem map_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one
     Measure.map_smul _ hm.aemeasurable]
   simp
 
-/-- The coordinate cdf of a one-dimensional von Mises–Fisher law has jumps at `-1` and `1`. -/
+/-- The coordinate cdf of a one-dimensional von Mises–Fisher law has jumps at $`-1` and $`1`. -/
 theorem cdf_map_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one
     (hdim : Module.finrank ℝ E = 1) (η : E) (e : sphere (0 : E) 1) (z : ℝ) :
     cdf ((vonMisesFisherNaturalMeasure η).map
@@ -161,7 +167,7 @@ theorem cdf_map_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one
   simp only [indicator_apply, mem_Iic, Pi.one_apply, smul_eq_mul]
   split_ifs <;> first | grind | field_simp
 
-/-- The interior coordinate quantile is `-1` through the mass of the negative atom and `1`
+/-- The interior coordinate quantile is $`-1` through the mass of the negative atom and $`1`
 above it. In particular the cumulative jump itself belongs to the lower branch. -/
 theorem quantile_map_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one
     (hdim : Module.finrank ℝ E = 1) (η : E) (e : sphere (0 : E) 1) {u : ℝ} (hu : u ∈ Ioo 0 1) :
@@ -175,7 +181,7 @@ theorem quantile_map_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one
     cdf_map_inner_vonMisesFisherNaturalMeasure_of_finrank_eq_one hdim η e]
   split_ifs <;> grind
 
-/-- The lower support endpoint of the one-dimensional coordinate law is `-1`. -/
+/-- The lower support endpoint of the one-dimensional coordinate law is $`-1`. -/
 theorem tendsto_quantile_map_inner_vonMisesFisherNaturalMeasure_nhdsGT_zero
     (hdim : Module.finrank ℝ E = 1) (η : E) (e : sphere (0 : E) 1) :
     Tendsto (fun u ↦ (((vonMisesFisherNaturalMeasure η).map
@@ -190,7 +196,7 @@ theorem tendsto_quantile_map_inner_vonMisesFisherNaturalMeasure_nhdsGT_zero
     ⟨hu.1, hu.2.trans hw₁⟩, ite_eq_left hu.2.le]
   norm_num
 
-/-- The upper support endpoint of the one-dimensional coordinate law is `1`. -/
+/-- The upper support endpoint of the one-dimensional coordinate law is $`1`. -/
 theorem tendsto_quantile_map_inner_vonMisesFisherNaturalMeasure_nhdsLT_one
     (hdim : Module.finrank ℝ E = 1) (η : E) (e : sphere (0 : E) 1) :
     Tendsto (fun u ↦ (((vonMisesFisherNaturalMeasure η).map

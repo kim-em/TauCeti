@@ -11,6 +11,9 @@ import Mathlib.Probability.Independence.Conditional
 import TauCeti.Data.Finset.Basic
 import TauCeti.Probability.Kernel.Invariant
 import TauCeti.Probability.Martingale.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional array laws given the corner tail
@@ -25,38 +28,40 @@ corner-tail event is fixed by relabelling the two axes independently, and not on
 relabellings. Its conditional laws are therefore separately exchangeable and jointly dissociated,
 which is the pair of properties the global-variable-free separate coding asks for.
 
-We use Mathlib's `condExpKernel` on array path space. Although the conditioning σ-algebra need
-not be standard Borel, the space of arrays is standard Borel when the value space is. Thus no
-regularity assumption is imposed on a sample space carrying an original array process.
+We use Mathlib's {name (full := ProbabilityTheory.condExpKernel)}`condExpKernel` on array path
+space. Although the conditioning σ-algebra need not be standard Borel, the space of arrays is
+standard Borel when the value space is. Thus no regularity assumption is imposed on a sample space
+carrying an original array process.
 
 The corner-tail events are fixed by every finitely supported permutation. Disintegration
 uniqueness gives invariance of the conditional laws under each such permutation; countability
 puts these statements on one almost-sure set. Finite-dimensional determinacy then gives full
 joint exchangeability, including permutations with infinite support.
 
-For dissociation, fix disjoint finite index sets `I` and `J`. Permutations fixing `I` and pushing
-`J` past `n` leave conditional probabilities given the tail unchanged and move the square block
-over `J` into the `n`-th corner-tail family. The conditional form of Lévy's downward factorization,
-`MeasureTheory.condExp_inter_ae_eq_mul_iInf`, then makes the square blocks over `I` and `J`
-conditionally independent given the tail. Mathlib's description of conditional independence through
-`condExpKernel` turns this into independence under almost every conditional law. Countably many
-pairs `I`, `J` share one null set, and independence of finite square blocks gives joint
-dissociation (`jointlyDissociated_iff_indepFun_restrict`).
+For dissociation, fix disjoint finite index sets $`I` and $`J`. Permutations fixing $`I` and pushing
+$`J` past $`n` leave conditional probabilities given the tail unchanged and move the square block
+over $`J` into the $`n`-th corner-tail family. The conditional form of Lévy's downward
+factorization, {name}`MeasureTheory.condExp_inter_ae_eq_mul_iInf`, then makes the square blocks over
+$`I` and $`J` conditionally independent given the tail. Mathlib's description of conditional
+independence through {name (full := ProbabilityTheory.condExpKernel)}`condExpKernel` turns this into
+independence under almost every conditional law. Countably many pairs $`I`, $`J` share one null set,
+and independence of finite square blocks gives joint dissociation
+({name (full := TauCeti.Probability.jointlyDissociated_iff_indepFun_restrict)}`jointlyDissociated_iff_indepFun_restrict`).
 
 ## Main results
 
-* `TauCeti.Probability.JointlyExchangeable.ae_jointlyExchangeable_condExpKernel_arrayTail` —
-  almost every conditional law given the corner tail is jointly exchangeable;
-* `TauCeti.Probability.SeparatelyExchangeable.ae_separatelyExchangeable_condExpKernel_arrayTail` —
-  almost every conditional law of a separately exchangeable law is separately exchangeable;
-* `TauCeti.Probability.JointlyExchangeable.ae_jointlyDissociated_condExpKernel_arrayTail` —
+* {forward}`TauCeti.Probability.JointlyExchangeable.ae_jointlyExchangeable_condExpKernel_arrayTail`
+  — almost every conditional law given the corner tail is jointly exchangeable;
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.ae_separatelyExchangeable_condExpKernel_arrayTail`
+  — almost every conditional law of a separately exchangeable law is separately exchangeable;
+* {forward}`TauCeti.Probability.JointlyExchangeable.ae_jointlyDissociated_condExpKernel_arrayTail` —
   almost every conditional law given the corner tail is jointly dissociated.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+  _Journal of Multivariate Analysis_ 11 (1981), 581--598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -90,8 +95,8 @@ theorem JointlyExchangeable.ae_jointlyExchangeable_condExpKernel_arrayTail
     rw [← Measure.map_apply (measurable_const_smul g) hs, hx g]
   exact jointlyExchangeable_of_smulInvariantMeasure
 
-/-- **Almost every conditional law of a separately exchangeable array, given its corner tail, is
-separately exchangeable.** A corner-tail event is fixed by relabelling the two axes independently,
+/-- *Almost every conditional law of a separately exchangeable array, given its corner tail, is
+separately exchangeable.* A corner-tail event is fixed by relabelling the two axes independently,
 not only diagonally, so the stronger symmetry survives the conditioning. The almost-sure set works
 simultaneously for all pairs of coordinate permutations. -/
 theorem SeparatelyExchangeable.ae_separatelyExchangeable_condExpKernel_arrayTail
@@ -188,10 +193,10 @@ private theorem JointlyExchangeable.condExp_restrict_inter_arrayTail
         (((Finset.measurable_restrict _) hs).inter ((Finset.measurable_restrict _) ht)))
   rwa [← arrayTail_eq_iInf_arrayTailFamily] at key
 
-/-- **Almost every conditional law of a jointly exchangeable array, given its corner tail, is
-jointly dissociated.** Together with
-`JointlyExchangeable.ae_jointlyExchangeable_condExpKernel_arrayTail`, almost every conditional law
-is a jointly exchangeable, jointly dissociated array law. -/
+/-- *Almost every conditional law of a jointly exchangeable array, given its corner tail, is jointly
+dissociated.* Together with
+{name}`JointlyExchangeable.ae_jointlyExchangeable_condExpKernel_arrayTail`, almost every conditional
+law is a jointly exchangeable, jointly dissociated array law. -/
 theorem JointlyExchangeable.ae_jointlyDissociated_condExpKernel_arrayTail
     (hρ : JointlyExchangeable ρ fun p x ↦ x p) :
     ∀ᵐ x ∂ρ, JointlyDissociated

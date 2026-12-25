@@ -10,31 +10,35 @@ public import TauCeti.Probability.Distributions.Gaussian.Stein.Factor
 public import TauCeti.Probability.Distributions.Gaussian.Stein.Wasserstein
 import TauCeti.Analysis.Calculus.MeanValue.PolynomialGrowth
 import TauCeti.Probability.Distributions.Gaussian.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distances to the normal law through the Gaussian Stein factor
 
-Let `Z` be a standard Gaussian vector in a finite-dimensional real inner product space and `g` a
-centred `C¹` function whose gradient grows at most polynomially, with Stein factor
-`T_g = gaussianSteinFactor g`. By the covariance representation
-`E[g(Z) f(g(Z))] = E[f'(g(Z)) T_g(Z)]`, the Stein operator `v f' - x f` of the centred normal
-law of variance `v`, integrated against the law of `g(Z)`, is `E[f'(g(Z)) (v - T_g(Z))]`. A bound
-`|f'| ≤ B` turns it into `B E|v - T_g(Z)|`. With the Stein classes of the total variation and of
+Let $`Z` be a standard Gaussian vector in a finite-dimensional real inner product space and $`g` a
+centred $`C^1` function whose gradient grows at most polynomially, with Stein factor
+$`T_g = \operatorname{gaussianSteinFactor}(g)`. By the covariance representation
+$`E[g(Z) f(g(Z))] = E[f'(g(Z)) T_g(Z)]`, the Stein operator $`v f' - x f` of the centred normal
+law of variance $`v`, integrated against the law of $`g(Z)`, is $`E[f'(g(Z)) (v - T_g(Z))]`. A bound
+$`|f'| \le B` turns it into $`B E|v - T_g(Z)|`. With the Stein classes of the total variation and of
 the Wasserstein distance this gives
 
-* `tvDist (g(Z), N(0, v)) ≤ (4 / v) E|v - T_g(Z)|` for every `v > 0`, and
-* `W₁ (g(Z), N(0, 1)) ≤ √(2/π) E|1 - T_g(Z)|`.
+* $`\operatorname{tvDist}(g(Z), N(0, v)) \le (4 / v) E|v - T_g(Z)|` for every $`v > 0`, and
+* $`W_1 (g(Z), N(0, 1)) \le \sqrt{2/\pi} E|1 - T_g(Z)|`.
 
-Neither bound assumes that `v` is the variance of `g(Z)`. They are the step from the Stein factor
-to distances in the second-order Poincaré inequalities, which then bound `E|v - T_g(Z)|` by the
-first and second derivatives of `g`.
+Neither bound assumes that $`v` is the variance of $`g(Z)`. They are the step from the Stein factor
+to distances in the second-order Poincaré inequalities, which then bound $`E|v - T_g(Z)|` by the
+first and second derivatives of $`g`.
 
 ## Main results
 
-* `ContDiff.abs_integral_stein_map_stdGaussian_le`: the Stein operator against the law of `g(Z)`
-  is at most `B E|v - T_g(Z)|` for a `C¹` test function with `|f'| ≤ B`.
-* `ContDiff.tvDist_map_stdGaussian_le_integral_gaussianSteinFactor`: the total variation bound.
-* `ContDiff.wassersteinEDist_map_stdGaussian_le_integral_gaussianSteinFactor`: the
+* {forward}`ContDiff.abs_integral_stein_map_stdGaussian_le`: the Stein operator against the law of
+  $`g(Z)` is at most $`B E|v - T_g(Z)|` for a $`C^1` test function with $`|f'| \le B`.
+* {forward}`ContDiff.tvDist_map_stdGaussian_le_integral_gaussianSteinFactor`: the total variation
+  bound.
+* {forward}`ContDiff.wassersteinEDist_map_stdGaussian_le_integral_gaussianSteinFactor`: the
   Wasserstein bound.
 
 ## References
@@ -42,7 +46,7 @@ first and second derivatives of `g`.
 * I. Nourdin and G. Peccati, *Normal Approximations with Malliavin Calculus: From Stein's Method
   to Universality*, Cambridge Tracts in Mathematics 192, Cambridge University Press, 2012,
   Section 5.3 and Theorem 5.3.3, p. 103.
-* S. Chatterjee, *Fluctuations of eigenvalues and second order Poincaré inequalities*, Probab.
+* S. Chatterjee, _Fluctuations of eigenvalues and second order Poincaré inequalities_, Probab.
   Theory Related Fields 143 (2009), 1–40.
 -/
 
@@ -58,10 +62,10 @@ namespace TauCeti.Probability
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **The Stein operator against the law of a function of a Gaussian vector.** For a centred
-`C¹` function `g` with polynomially growing gradient, `Z` standard Gaussian, any `v` and a `C¹`
-function `f` with `|f'| ≤ B`, `|E[v f'(g(Z)) - g(Z) f(g(Z))]| ≤ B E|v - T_g(Z)|`, where `T_g` is
-the Stein factor of `g`. -/
+/-- *The Stein operator against the law of a function of a Gaussian vector.* For a centred $`C^1`
+function {lean}`g` with polynomially growing gradient, $`Z` standard Gaussian, any {lean}`v` and a
+$`C^1` function {lean}`f` with $`|f'| \le B`, $`|E[v f'(g(Z)) - g(Z) f(g(Z))]| \le B E|v - T_g(Z)|`,
+where $`T_g` is the Stein factor of {lean}`g`. -/
 theorem _root_.ContDiff.abs_integral_stein_map_stdGaussian_le {g : E → ℝ} (hg : ContDiff ℝ 1 g)
     (hg' : ∃ (C : ℝ) (m : ℕ), ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m)
     (hg0 : ∫ x, g x ∂stdGaussian E = 0) (v : ℝ) {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) {B : ℝ}
@@ -102,10 +106,10 @@ theorem _root_.ContDiff.abs_integral_stein_map_stdGaussian_le {g : E → ℝ} (h
   rw [norm_mul, Real.norm_eq_abs (v - _)]
   exact mul_le_mul_of_nonneg_right hx (abs_nonneg _)
 
-/-- **Total variation to a normal law through the Stein factor.** For a centred `C¹` function `g`
-with polynomially growing gradient and `Z` standard Gaussian, the total variation distance from
-the law of `g(Z)` to `N(0, v)`, for any `v > 0`, is at most `(4 / v) E|v - T_g(Z)|`, where `T_g`
-is the Stein factor of `g`. -/
+/-- *Total variation to a normal law through the Stein factor.* For a centred $`C^1` function
+{lean}`g` with polynomially growing gradient and $`Z` standard Gaussian, the total variation
+distance from the law of $`g(Z)` to $`N(0, v)`, for any $`v > 0`, is at most
+$`(4 / v) E|v - T_g(Z)|`, where $`T_g` is the Stein factor of {lean}`g`. -/
 theorem _root_.ContDiff.tvDist_map_stdGaussian_le_integral_gaussianSteinFactor {g : E → ℝ}
     (hg : ContDiff ℝ 1 g) (hg' : ∃ (C : ℝ) (m : ℕ), ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m)
     (hg0 : ∫ x, g x ∂stdGaussian E = 0) {v : ℝ≥0} (hv : v ≠ 0) :
@@ -122,10 +126,10 @@ theorem _root_.ContDiff.tvDist_map_stdGaussian_le_integral_gaussianSteinFactor {
   rw [← ENNReal.ofReal_ofNat, ← ENNReal.ofReal_mul zero_le_two]
   ring_nf
 
-/-- **Wasserstein distance to the standard normal law through the Stein factor.** For a centred
-`C¹` function `g` with polynomially growing gradient and `Z` standard Gaussian, the Wasserstein
-distance `W₁` from the law of `g(Z)` to `N(0, 1)` is at most `√(2/π) E|1 - T_g(Z)|`, where `T_g`
-is the Stein factor of `g`. -/
+/-- *Wasserstein distance to the standard normal law through the Stein factor.* For a centred $`C^1`
+function {lean}`g` with polynomially growing gradient and $`Z` standard Gaussian, the Wasserstein
+distance $`W_1` from the law of $`g(Z)` to $`N(0, 1)` is at most $`\sqrt{2/\pi} E|1 - T_g(Z)|`,
+where $`T_g` is the Stein factor of {lean}`g`. -/
 theorem _root_.ContDiff.wassersteinEDist_map_stdGaussian_le_integral_gaussianSteinFactor
     {g : E → ℝ} (hg : ContDiff ℝ 1 g)
     (hg' : ∃ (C : ℝ) (m : ℕ), ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m)

@@ -13,54 +13,65 @@ import TauCeti.Probability.Distributions.Chi.Gaussian
 import TauCeti.Probability.Distributions.NoncentralChiSquared.Gaussian
 import TauCeti.MeasureTheory.Measure.WithDensity
 import Mathlib.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Folded normal distributions
 
-For a real Gaussian variable `X` with mean `m` and positive standard deviation `s`, the magnitude
-`|X|` has the folded normal law `foldedNormalMeasure m s`. Nonpositive scales are totalized to the
-zero measure so that the Lebesgue density identity, the central half-normal specialization, and the
-identification with the degree-one noncentral chi family hold across all real parameter pairs.
+For a real Gaussian variable $`X` with mean $`m` and positive standard deviation $`s`, the magnitude
+$`|X|` has the folded normal law
+{forward_lean (ns := TauCeti.Probability)}`foldedNormalMeasure m s`. Nonpositive scales are
+totalized to the zero measure so that the Lebesgue density identity, the central half-normal
+specialization, and the identification with the degree-one noncentral chi family hold across all
+real parameter pairs.
 
 On the positive half-line and at positive scale, folding adds the two reflected Gaussian branches:
-`foldedNormalPDFReal m s x = (φ ((x - m) / s) + φ ((x + m) / s)) / s`, which factors as the
-hyperbolic-cosine kernel
-`√(2 / π) / s * exp (-(x ^ 2 + m ^ 2) / (2 * s ^ 2)) * cosh (m * x / s ^ 2)`.
-Reversing the sign of `m` leaves the law unchanged, setting `m = 0` recovers the half-normal law
-`chiMeasure 1 s`, and rescaling `X` by `b > 0` sends `(m, s)` to `(b * m, b * s)`. Equivalently,
-`foldedNormalMeasure m s` is `noncentralChiMeasure 1 ‖m / s‖₊ s`.
+$`\operatorname{foldedNormalPDFReal}(m, s, x) = (\varphi((x - m) / s) + \varphi((x + m) / s)) / s`,
+which factors as the hyperbolic-cosine kernel
+$`\sqrt{2 / \pi} / s \cdot \exp(-(x^2 + m^2) / (2 \cdot s^2)) \cdot \operatorname{cosh}(m \cdot x / s^2)`.
+Reversing the sign of $`m` leaves the law unchanged, setting $`m = 0` recovers the half-normal law
+{forward_lean (ns := TauCeti.Probability)}`chiMeasure 1 s`, and rescaling $`X` by $`b > 0` sends
+$`(m, s)` to $`(b \cdot m, b \cdot s)`. Equivalently,
+{forward_lean (ns := TauCeti.Probability)}`foldedNormalMeasure m s` is
+{forward_lean (ns := TauCeti.Probability)}`noncentralChiMeasure 1 ‖m / s‖₊ s`.
 
-Within the positive-scale regime the family depends jointly weakly continuously on `(m, s)`, and as
-`s → 0⁺` it converges weakly to the point mass `Measure.dirac |m|`.
+Within the positive-scale regime the family depends jointly weakly continuously on $`(m, s)`, and as
+$`s \to 0^+` it converges weakly to the point mass $`\delta_{|m|}`.
 
 ## Main definitions
 
-* `TauCeti.Probability.foldedNormalMeasure`: the folded normal law on `ℝ` with location parameter
-  `m` and scale `s`, equal to `(gaussianReal m (s ^ 2).toNNReal).map (|·|)` for `0 < s` and `0` for
-  `s ≤ 0`.
-* `TauCeti.Probability.foldedNormalPDFReal` and `TauCeti.Probability.foldedNormalPDF`: the real and
-  `ℝ≥0∞`-valued Lebesgue densities on `(0, ∞)`.
+* {forward}`TauCeti.Probability.foldedNormalMeasure`: the folded normal law on $`\mathbb{R}` with
+  location parameter $`m` and scale $`s`, equal to the pushforward of
+  $`\operatorname{gaussianReal}(m, s^2)` under $`x \mapsto |x|` for $`0 < s` and $`0` for
+  $`s \le 0`.
+* {forward}`TauCeti.Probability.foldedNormalPDFReal` and
+  {forward}`TauCeti.Probability.foldedNormalPDF`: the real and $`\mathbb{R}\ge0\infty`-valued
+  Lebesgue densities on $`(0, \infty)`.
 
 ## Main results
 
-* `TauCeti.Probability.gaussianReal_map_abs_eq_foldedNormalMeasure`: folding `gaussianReal m v` for
-  `v ≠ 0` gives `foldedNormalMeasure m √v`.
-* `TauCeti.Probability.foldedNormalMeasure_eq_noncentralChiMeasure` and
-  `TauCeti.Probability.noncentralChiMeasure_one`: reciprocal identifications between folded normal
-  laws and degree-one noncentral chi laws.
-* `TauCeti.Probability.foldedNormalMeasure_eq_withDensity`: `foldedNormalMeasure m s` is Lebesgue
-  measure weighted by `foldedNormalPDF m s` for all `(m, s)`.
-* `TauCeti.Probability.foldedNormalMeasure_map_const_mul`: positive scaling multiplies both `m` and
-  `s`.
-* `TauCeti.Probability.continuous_foldedNormalMeasure` and
-  `TauCeti.Probability.tendsto_foldedNormalMeasure_nhdsGT_zero_dirac`: joint weak continuity at
-  positive scale and the small-scale Dirac limit at `|m|`.
+* {forward}`TauCeti.Probability.gaussianReal_map_abs_eq_foldedNormalMeasure`: folding
+  {forward_lean (ns := ProbabilityTheory.HasLaw)}`gaussianReal m v` for $`v \ne 0` gives
+  {forward_lean (ns := TauCeti.Probability)}`foldedNormalMeasure m √v`.
+* {forward}`TauCeti.Probability.foldedNormalMeasure_eq_noncentralChiMeasure` and
+  {forward}`TauCeti.Probability.noncentralChiMeasure_one`: reciprocal identifications between folded
+  normal laws and degree-one noncentral chi laws.
+* {forward}`TauCeti.Probability.foldedNormalMeasure_eq_withDensity`:
+  {forward_lean (ns := TauCeti.Probability)}`foldedNormalMeasure m s` is Lebesgue measure weighted
+  by {forward_lean (ns := TauCeti.Probability)}`foldedNormalPDF m s` for all $`(m, s)`.
+* {forward}`TauCeti.Probability.foldedNormalMeasure_map_const_mul`: positive scaling multiplies both
+  $`m` and $`s`.
+* {forward}`TauCeti.Probability.continuous_foldedNormalMeasure` and
+  {forward}`TauCeti.Probability.tendsto_foldedNormalMeasure_nhdsGT_zero_dirac`: joint weak
+  continuity at positive scale and the small-scale Dirac limit at $`|m|`.
 
 ## References
 
-* F. C. Leone, L. S. Nelson, R. B. Nottingham, *The folded normal distribution*, Technometrics 3
+* F. C. Leone, L. S. Nelson, R. B. Nottingham, _The folded normal distribution_, Technometrics 3
   (1961), 543–550.
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1, second
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1, second
   edition, Wiley, 1994, chapter 13, and vol. 2, second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -75,13 +86,13 @@ namespace TauCeti.Probability
 
 variable {m s b x : ℝ}
 
-/-- The folded normal law with location parameter `m` and scale `s`: the distribution of `|X|` for
-`X ∼ N(m, s ^ 2)` when `0 < s`, and the zero measure when `s ≤ 0`. -/
+/-- The folded normal law with location parameter {lean}`m` and scale {lean}`s`: the distribution of
+$`|X|` for $`X \sim N(m, s^2)` when $`0 < s`, and the zero measure when $`s \le 0`. -/
 def foldedNormalMeasure (m s : ℝ) : Measure ℝ :=
   if 0 < s then (gaussianReal m (s ^ 2).toNNReal).map (|·|) else 0
 
-/-- At positive scale, `foldedNormalMeasure m s` is the pushforward of `gaussianReal m (s ^ 2)` by
-absolute value. -/
+/-- At positive scale, {lean}`foldedNormalMeasure m s` is the pushforward of
+{forward_lean}`gaussianReal m (s ^ 2)` by absolute value. -/
 theorem foldedNormalMeasure_of_scale_pos (hs : 0 < s) :
     foldedNormalMeasure m s = (gaussianReal m (s ^ 2).toNNReal).map (|·|) := by
   rw [foldedNormalMeasure, ite_eq_left hs]
@@ -107,8 +118,8 @@ theorem isProbabilityMeasure_foldedNormalMeasure_iff :
   rw [foldedNormalMeasure_of_scale_nonpos (not_lt.mp hs)] at hp
   exact not_isProbabilityMeasure_zero hp
 
-/-- Folding a real Gaussian measure with nonzero variance `v` yields the folded normal law with
-scale `√v`. -/
+/-- Folding a real Gaussian measure with nonzero variance {lean}`v` yields the folded normal law
+with scale $`\sqrt{v}`. -/
 theorem gaussianReal_map_abs_eq_foldedNormalMeasure (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0) :
     (gaussianReal m v).map (|·|) = foldedNormalMeasure m √(v : ℝ) := by
   have hs : 0 < √(v : ℝ) := sqrt_pos.2 (NNReal.coe_pos.2 (pos_iff_ne_zero.2 hv))
@@ -138,7 +149,7 @@ theorem foldedNormalMeasure_abs_loc (m s : ℝ) :
   · rw [abs_of_nonneg hm]
   · rw [abs_of_neg hm, foldedNormalMeasure_neg_loc]
 
-/-- At zero location parameter the folded normal law is the half-normal law `chiMeasure 1 s`,
+/-- At zero location parameter the folded normal law is the half-normal law {lean}`chiMeasure 1 s`,
 including on the nonpositive-scale zero branch. -/
 @[simp]
 theorem foldedNormalMeasure_zero_loc (s : ℝ) :
@@ -150,8 +161,8 @@ theorem foldedNormalMeasure_zero_loc (s : ℝ) :
   · simp [foldedNormalMeasure_of_scale_nonpos (not_lt.mp hs),
       chiMeasure_of_scale_nonpos (not_lt.mp hs)]
 
-/-- Every folded normal law is a degree-one noncentral chi law with noncentrality `‖m / s‖₊` and
-scale `s`, including when `s ≤ 0`. -/
+/-- Every folded normal law is a degree-one noncentral chi law with noncentrality {lean}`‖m / s‖₊`
+and scale {lean}`s`, including when $`s \le 0`. -/
 theorem foldedNormalMeasure_eq_noncentralChiMeasure (m s : ℝ) :
     foldedNormalMeasure m s = noncentralChiMeasure 1 ‖m / s‖₊ s := by
   by_cases hs : 0 < s
@@ -168,8 +179,8 @@ theorem foldedNormalMeasure_eq_noncentralChiMeasure (m s : ℝ) :
   · simp [foldedNormalMeasure_of_scale_nonpos (not_lt.mp hs),
       noncentralChiMeasure_of_scale_nonpos (not_lt.mp hs)]
 
-/-- Reciprocally, every degree-one noncentral chi law with noncentrality `δ` and scale `s` is the
-folded normal law with location `δ * s` and scale `s`. -/
+/-- Reciprocally, every degree-one noncentral chi law with noncentrality {lean}`δ` and scale
+{lean}`s` is the folded normal law with location $`\delta \cdot s` and scale {lean}`s`. -/
 theorem noncentralChiMeasure_one (δ : ℝ≥0) (s : ℝ) :
     noncentralChiMeasure 1 δ s = foldedNormalMeasure (δ * s) s := by
   by_cases hs : 0 < s
@@ -178,15 +189,16 @@ theorem noncentralChiMeasure_one (δ : ℝ≥0) (s : ℝ) :
   · simp [foldedNormalMeasure_of_scale_nonpos (not_lt.mp hs),
       noncentralChiMeasure_of_scale_nonpos (not_lt.mp hs)]
 
-/-- Multiplying by a positive constant `b` sends `foldedNormalMeasure m s` to
-`foldedNormalMeasure (b * m) (b * s)` across all parameter regimes. -/
+/-- Multiplying by a positive constant {lean}`b` sends {lean}`foldedNormalMeasure m s` to
+{lean}`foldedNormalMeasure (b * m) (b * s)` across all parameter regimes. -/
 @[simp]
 theorem foldedNormalMeasure_map_const_mul (hb : 0 < b) (m s : ℝ) :
     (foldedNormalMeasure m s).map (fun x ↦ b * x) = foldedNormalMeasure (b * m) (b * s) := by
   rw [foldedNormalMeasure_eq_noncentralChiMeasure, noncentralChiMeasure_map_const_mul hb,
     foldedNormalMeasure_eq_noncentralChiMeasure, mul_div_mul_left _ _ hb.ne']
 
-/-- Taking `x ↦ |b * x|` for any nonzero `b` scales the location by `b` and the scale by `|b|`. -/
+/-- Taking $`x \mapsto |b \cdot x|` for any nonzero {lean}`b` scales the location by {lean}`b` and
+the scale by $`|b|`. -/
 theorem foldedNormalMeasure_map_abs_const_mul (hb : b ≠ 0) (m s : ℝ) :
     (foldedNormalMeasure m s).map (fun x ↦ |b * x|) = foldedNormalMeasure (b * m) (|b| * s) := by
   have habs : 0 < |b| := abs_pos.mpr hb
@@ -206,9 +218,9 @@ theorem foldedNormalMeasure_map_abs_const_mul (hb : b ≠ 0) (m s : ℝ) :
 
 /-! ### Lebesgue density -/
 
-/-- The real-valued density of the folded normal law `foldedNormalMeasure m s`: on `(0, ∞)` for
-`0 < s`, the sum of the two reflected Gaussian branches with mean `m` and variance `s ^ 2`, and `0`
-elsewhere. -/
+/-- The real-valued density of the folded normal law {lean}`foldedNormalMeasure m s`: on
+$`(0, \infty)` for $`0 < s`, the sum of the two reflected Gaussian branches with mean {lean}`m` and
+variance $`s^2`, and $`0` elsewhere. -/
 def foldedNormalPDFReal (m s x : ℝ) : ℝ :=
   if 0 < s ∧ 0 < x then
     (√(2 * π) * s)⁻¹ *
@@ -219,12 +231,12 @@ def foldedNormalPDFReal (m s x : ℝ) : ℝ :=
 def foldedNormalPDF (m s x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (foldedNormalPDFReal m s x)
 
-/-- The extended folded normal density is `ENNReal.ofReal` of the real density. -/
+/-- The extended folded normal density is {name}`ENNReal.ofReal` of the real density. -/
 theorem foldedNormalPDF_eq_ofReal (m s x : ℝ) :
     foldedNormalPDF m s x = ENNReal.ofReal (foldedNormalPDFReal m s x) := (rfl)
 
-/-- On the positive half-line at positive scale, `foldedNormalPDFReal` unfolds to its two-branch
-Gaussian exponential sum. -/
+/-- On the positive half-line at positive scale, {name}`foldedNormalPDFReal` unfolds to its
+two-branch Gaussian exponential sum. -/
 theorem foldedNormalPDFReal_of_pos (hs : 0 < s) (hx : 0 < x) :
     foldedNormalPDFReal m s x =
       (√(2 * π) * s)⁻¹ *
@@ -265,8 +277,8 @@ theorem foldedNormalPDF_of_scale_nonpos (hs : s ≤ 0) :
     foldedNormalPDF m s x = 0 := by
   rw [foldedNormalPDF_eq_ofReal, foldedNormalPDFReal_of_scale_nonpos hs, ENNReal.ofReal_zero]
 
-/-- On the positive half-line, `foldedNormalPDF` is `ENNReal.ofReal` of the two-branch Gaussian
-exponential sum. At nonpositive scale both sides vanish. -/
+/-- On the positive half-line, {name}`foldedNormalPDF` is {name}`ENNReal.ofReal` of the two-branch
+Gaussian exponential sum. At nonpositive scale both sides vanish. -/
 theorem foldedNormalPDF_of_pos (hx : 0 < x) :
     foldedNormalPDF m s x = ENNReal.ofReal ((√(2 * π) * s)⁻¹ *
       (exp (-(x - m) ^ 2 / (2 * s ^ 2)) + exp (-(x + m) ^ 2 / (2 * s ^ 2)))) := by
@@ -284,7 +296,7 @@ theorem foldedNormalPDFReal_nonneg (m s x : ℝ) : 0 ≤ foldedNormalPDFReal m s
     positivity
   · rw [foldedNormalPDFReal_of_not_pos h]
 
-/-- At positive scale, the real density is strictly positive exactly on `(0, ∞)`. -/
+/-- At positive scale, the real density is strictly positive exactly on $`(0, \infty)`. -/
 theorem foldedNormalPDFReal_pos_iff (hs : 0 < s) :
     0 < foldedNormalPDFReal m s x ↔ 0 < x := by
   by_cases hx : 0 < x
@@ -293,14 +305,15 @@ theorem foldedNormalPDFReal_pos_iff (hs : 0 < s) :
   · rw [foldedNormalPDFReal_of_nonpos (not_lt.mp hx)]
     exact iff_of_false (lt_irrefl 0) hx
 
-/-- Converting `foldedNormalPDF` back to `ℝ` recovers `foldedNormalPDFReal`. -/
+/-- Converting {name}`foldedNormalPDF` back to $`\mathbb{R}` recovers {name}`foldedNormalPDFReal`.
+-/
 @[simp]
 theorem toReal_foldedNormalPDF (m s x : ℝ) :
     (foldedNormalPDF m s x).toReal = foldedNormalPDFReal m s x :=
   ENNReal.toReal_ofReal (foldedNormalPDFReal_nonneg m s x)
 
-/-- On `(0, ∞)` at positive scale, the folded normal density is the sum of `gaussianPDFReal` at `x`
-and `-x`. -/
+/-- On $`(0, \infty)` at positive scale, the folded normal density is the sum of
+{name}`gaussianPDFReal` at {lean}`x` and $`-x`. -/
 theorem foldedNormalPDFReal_eq_add_gaussianPDFReal (hs : 0 < s) (hx : 0 < x) :
     foldedNormalPDFReal m s x =
       gaussianPDFReal m (s ^ 2).toNNReal x + gaussianPDFReal m (s ^ 2).toNNReal (-x) := by
@@ -311,7 +324,8 @@ theorem foldedNormalPDFReal_eq_add_gaussianPDFReal (hs : 0 < s) (hx : 0 < x) :
   have hneg : -(-x - m) ^ 2 = -(x + m) ^ 2 := by ring
   rw [hrad, hneg, mul_add]
 
-/-- Standardized form of the folded normal density in terms of the standard Gaussian density `φ`. -/
+/-- Standardized form of the folded normal density in terms of the standard Gaussian density
+$`\varphi`. -/
 theorem foldedNormalPDFReal_eq_gaussianPDFReal_zero_one (hs : 0 < s) (hx : 0 < x) :
     foldedNormalPDFReal m s x =
       (gaussianPDFReal 0 1 ((x - m) / s) + gaussianPDFReal 0 1 ((x + m) / s)) / s := by
@@ -322,7 +336,7 @@ theorem foldedNormalPDFReal_eq_gaussianPDFReal_zero_one (hs : 0 < s) (hx : 0 < x
   have hneg : (-x - m) / s = -((x + m) / s) := by ring
   rw [hneg, gaussianPDFReal_zero_neg, ← add_div]
 
-/-- Hyperbolic-cosine factorization of the folded normal density on `(0, ∞)`. -/
+/-- Hyperbolic-cosine factorization of the folded normal density on $`(0, \infty)`. -/
 theorem foldedNormalPDFReal_eq_cosh (hs : 0 < s) (hx : 0 < x) :
     foldedNormalPDFReal m s x =
       √(2 / π) / s * exp (-(x ^ 2 + m ^ 2) / (2 * s ^ 2)) * cosh (m * x / s ^ 2) := by
@@ -351,7 +365,7 @@ theorem foldedNormalPDFReal_neg_loc (m s x : ℝ) :
     rw [h1, h2, add_comm]
   · rw [foldedNormalPDFReal_of_not_pos h, foldedNormalPDFReal_of_not_pos h]
 
-/-- Replacing `m` by `|m|` leaves the real density unchanged. -/
+/-- Replacing {lean}`m` by $`|m|` leaves the real density unchanged. -/
 @[simp]
 theorem foldedNormalPDFReal_abs_loc (m s x : ℝ) :
     foldedNormalPDFReal |m| s x = foldedNormalPDFReal m s x := by
@@ -359,8 +373,8 @@ theorem foldedNormalPDFReal_abs_loc (m s x : ℝ) :
   · rw [abs_of_nonneg hm]
   · rw [abs_of_neg hm, foldedNormalPDFReal_neg_loc]
 
-/-- At `m = 0`, the real folded normal density specializes to the half-normal density
-`chiPDFReal 1 s`. -/
+/-- At $`m = 0`, the real folded normal density specializes to the half-normal density
+{lean}`chiPDFReal 1 s`. -/
 @[simp]
 theorem foldedNormalPDFReal_zero_loc (s x : ℝ) :
     foldedNormalPDFReal 0 s x = chiPDFReal 1 s x := by
@@ -379,19 +393,19 @@ theorem foldedNormalPDF_neg_loc (m s x : ℝ) :
     foldedNormalPDF (-m) s x = foldedNormalPDF m s x := by
   rw [foldedNormalPDF_eq_ofReal, foldedNormalPDF_eq_ofReal, foldedNormalPDFReal_neg_loc]
 
-/-- Replacing `m` by `|m|` leaves the extended density unchanged. -/
+/-- Replacing {lean}`m` by $`|m|` leaves the extended density unchanged. -/
 @[simp]
 theorem foldedNormalPDF_abs_loc (m s x : ℝ) :
     foldedNormalPDF |m| s x = foldedNormalPDF m s x := by
   rw [foldedNormalPDF_eq_ofReal, foldedNormalPDF_eq_ofReal, foldedNormalPDFReal_abs_loc]
 
-/-- At `m = 0`, the extended folded normal density specializes to `chiPDF 1 s`. -/
+/-- At $`m = 0`, the extended folded normal density specializes to {lean}`chiPDF 1 s`. -/
 @[simp]
 theorem foldedNormalPDF_zero_loc (s x : ℝ) :
     foldedNormalPDF 0 s x = chiPDF 1 s x := by
   rw [foldedNormalPDF_eq_ofReal, chiPDF_eq_ofReal, foldedNormalPDFReal_zero_loc]
 
-/-- The real folded normal density is continuous on `(0, ∞)` for all parameters. -/
+/-- The real folded normal density is continuous on $`(0, \infty)` for all parameters. -/
 theorem continuousOn_foldedNormalPDFReal (m s : ℝ) :
     ContinuousOn (foldedNormalPDFReal m s) (Ioi 0) := by
   by_cases hs : 0 < s
@@ -425,8 +439,8 @@ theorem measurable_foldedNormalPDF (m s : ℝ) :
     Measurable (foldedNormalPDF m s) :=
   (measurable_foldedNormalPDFReal m s).ennreal_ofReal
 
-/-- For every location `m` and scale `s`, `foldedNormalMeasure m s` is Lebesgue measure weighted by
-`foldedNormalPDF m s`. -/
+/-- For every location {lean}`m` and scale {lean}`s`, {lean}`foldedNormalMeasure m s` is Lebesgue
+measure weighted by {lean}`foldedNormalPDF m s`. -/
 theorem foldedNormalMeasure_eq_withDensity (m s : ℝ) :
     foldedNormalMeasure m s = volume.withDensity (foldedNormalPDF m s) := by
   by_cases hs : 0 < s
@@ -475,7 +489,8 @@ theorem noncentralChiPDFReal_one (δ : ℝ≥0) (s x : ℝ) :
   exact volume.eqOn_open_of_ae_eq (ae_restrict_of_ae hae_real) isOpen_Ioi
     (continuousOn_noncentralChiPDFReal 1 δ s) (continuousOn_foldedNormalPDFReal _ _) hx
 
-/-- The extended degree-one noncentral chi density coincides pointwise with `foldedNormalPDF`. -/
+/-- The extended degree-one noncentral chi density coincides pointwise with {name}`foldedNormalPDF`.
+-/
 theorem noncentralChiPDF_one (δ : ℝ≥0) (s x : ℝ) :
     noncentralChiPDF 1 δ s x = foldedNormalPDF (δ * s) s x := by
   rw [noncentralChiPDF_eq_ofReal, foldedNormalPDF_eq_ofReal, noncentralChiPDFReal_one]
@@ -505,8 +520,8 @@ theorem measurable_foldedNormalMeasure :
   simp_rw [foldedNormalMeasure_eq_withDensity]
   exact measurable_withDensity measurable_uncurry_foldedNormalPDF
 
-/-- The Radon–Nikodym derivative of `foldedNormalMeasure m s` with respect to Lebesgue measure is
-`foldedNormalPDF m s` for all parameters. -/
+/-- The Radon–Nikodym derivative of {lean}`foldedNormalMeasure m s` with respect to Lebesgue measure
+is {lean}`foldedNormalPDF m s` for all parameters. -/
 theorem rnDeriv_foldedNormalMeasure (m s : ℝ) :
     (foldedNormalMeasure m s).rnDeriv volume =ᵐ[volume] foldedNormalPDF m s := by
   rw [foldedNormalMeasure_eq_withDensity]
@@ -518,7 +533,7 @@ instance nullSingletonClass_foldedNormalMeasure (m s : ℝ) :
   rw [foldedNormalMeasure_eq_withDensity]
   infer_instance
 
-/-- At positive scale, the topological support of the folded normal law is `[0, ∞)`. -/
+/-- At positive scale, the topological support of the folded normal law is $`[0, \infty)`. -/
 @[simp]
 theorem support_foldedNormalMeasure (m : ℝ) {s : ℝ} (hs : 0 < s) :
     (foldedNormalMeasure m s).support = Ici 0 := by
@@ -560,8 +575,8 @@ theorem continuous_foldedNormalMeasure :
     Measure.coe_toProbabilityMeasure, ProbabilityMeasure.coe_mk,
     foldedNormalMeasure_of_scale_pos p.2.property]
 
-/-- As the positive scale `s → 0`, `foldedNormalMeasure m s` converges weakly to the point mass at
-`|m|`. -/
+/-- As the positive scale $`s \to 0`, {forward_lean}`foldedNormalMeasure m s` converges weakly to
+the point mass at $`|m|`. -/
 theorem tendsto_foldedNormalMeasure_nhdsGT_zero_dirac (m : ℝ) :
     Tendsto (β := ProbabilityMeasure ℝ)
       (fun s : Ioi (0 : ℝ) ↦
@@ -612,8 +627,8 @@ open TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ} {m s c : ℝ}
 
-/-- The absolute value of a real Gaussian variable with mean `m` and nonzero variance `v` has law
-`foldedNormalMeasure m √v`. -/
+/-- The absolute value of a real Gaussian variable with mean {lean}`m` and nonzero variance
+{lean}`v` has law {lean}`foldedNormalMeasure m √v`. -/
 theorem HasLaw.abs_gaussianReal_foldedNormalMeasure {v : ℝ≥0}
     (hX : HasLaw X (gaussianReal m v) P) (hv : v ≠ 0) :
     HasLaw (fun ω ↦ |X ω|) (foldedNormalMeasure m √(v : ℝ)) P :=
@@ -627,15 +642,15 @@ theorem HasLaw.hasPDF_foldedNormalMeasure
   exact hX.hasPDF (measurable_foldedNormalPDF m s).aemeasurable
 
 /-- The canonical density of a folded normal variable agrees almost everywhere with
-`foldedNormalPDF m s`. -/
+{lean}`foldedNormalPDF m s`. -/
 theorem HasLaw.pdf_eq_foldedNormalPDF
     (hX : HasLaw X (foldedNormalMeasure m s) P) :
     pdf X P volume =ᵐ[volume] foldedNormalPDF m s := by
   rw [foldedNormalMeasure_eq_withDensity] at hX
   exact hX.pdf_eq (measurable_foldedNormalPDF m s).aemeasurable
 
-/-- Multiplying a folded normal variable by `c > 0` scales both its location and scale parameters
-by `c`. -/
+/-- Multiplying a folded normal variable by $`c > 0` scales both its location and scale parameters
+by {lean}`c`. -/
 theorem HasLaw.const_mul_foldedNormalMeasure
     (hX : HasLaw X (foldedNormalMeasure m s) P) (hc : 0 < c) :
     HasLaw (fun ω ↦ c * X ω) (foldedNormalMeasure (c * m) (c * s)) P :=

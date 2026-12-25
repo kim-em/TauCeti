@@ -16,40 +16,46 @@ import TauCeti.Probability.Distributions.Binomial.Basic
 import TauCeti.Probability.Distributions.Gamma.Basic
 import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Poisson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential tilts of the Gaussian, gamma, Poisson, and binomial laws
 
-When `exp (t * x)` is `μ`-integrable, tilting a law `μ` on `ℝ` or `ℕ` by `exp (t * x)` gives the
-probability law with density `exp (t * x) / ∫ exp (t * y) ∂μ` with respect to `μ`; otherwise
-`Measure.tilted` returns the zero measure. Each of the four families below is closed under this
-operation, and the tilt acts on the parameters as follows.
+When $`\exp (t \cdot x)` is $`\mu`-integrable, tilting a law $`\mu` on $`\mathbb{R}` or
+$`\mathbb{N}` by $`\exp (t \cdot x)` gives the probability law with density
+$`\exp (t \cdot x) / \int \exp (t \cdot y) \, d\mu` with respect to $`\mu`; otherwise
+{name (full := MeasureTheory.Measure.tilted)}`Measure.tilted` returns the zero measure. Each of the
+four families below is closed under this operation, and the tilt acts on the parameters as follows.
 
-* `TauCeti.Probability.gaussianReal_tilted_mul`: the Gaussian `N(m, v)` tilts to
-  `N(m + v t, v)`, including the point mass at variance zero, with the pointwise density identity
-  `TauCeti.Probability.gaussianPDFReal_mul_exp_div_mgf`, and
-  `TauCeti.Probability.setIntegral_exp_mul_gaussianReal` reads this off as a weighted set
+* {forward}`TauCeti.Probability.gaussianReal_tilted_mul`: the Gaussian $`N(m, v)` tilts to
+  $`N(m + v t, v)`, including the point mass at variance zero, with the pointwise density identity
+  {forward}`TauCeti.Probability.gaussianPDFReal_mul_exp_div_mgf`, and
+  {forward}`TauCeti.Probability.setIntegral_exp_mul_gaussianReal` reads this off as a weighted set
   integral. With the density normalized by the moment-generating function this is the
-  one-dimensional Cameron–Martin formula `TauCeti.Probability.withDensity_exp_mul_sub_gaussianReal`;
-  translating back by `v t` recovers `N(m, v)`
-  (`TauCeti.Probability.lintegral_ofReal_exp_mul_comp_sub_gaussianReal`);
-* `TauCeti.Probability.gammaMeasure_tilted_mul`: the gamma law of shape `a` and rate `r` tilts
-  to rate `r - t`, for `t < r`, which is exactly the range where the tilt is a probability law;
-* `TauCeti.Probability.poissonMeasure_tilted_mul`: the native Poisson law of rate `r` tilts to
-  rate `r * exp t`, including the point mass at rate zero;
-* `TauCeti.Probability.binomial_tilted_mul`: the native binomial law with success probability `p`
-  tilts to success probability `p * exp t / (1 - p + p * exp t)`, including the point masses at
-  `p = 0` and `p = 1`.
+  one-dimensional Cameron–Martin formula
+  {forward}`TauCeti.Probability.withDensity_exp_mul_sub_gaussianReal`; translating back by $`v t`
+  recovers $`N(m, v)`
+  ({forward}`TauCeti.Probability.lintegral_ofReal_exp_mul_comp_sub_gaussianReal`);
+* {forward}`TauCeti.Probability.gammaMeasure_tilted_mul`: the gamma law of shape $`a` and rate $`r`
+  tilts to rate $`r - t`, for $`t < r`, which is exactly the range where the tilt is a probability
+  law;
+* {forward}`TauCeti.Probability.poissonMeasure_tilted_mul`: the native Poisson law of rate $`r`
+  tilts to rate $`r \cdot \exp t`, including the point mass at rate zero;
+* {forward}`TauCeti.Probability.binomial_tilted_mul`: the native binomial law with success
+  probability $`p` tilts to success probability $`p \cdot \exp t / (1 - p + p \cdot \exp t)`,
+  including the point masses at $`p = 0` and $`p = 1`.
 
-The continuous identities compare densities through `TauCeti.tilted_withDensity`, and the discrete
-ones compare singleton masses through `TauCeti.tilted_singleton`; in each case the normalizing
-constant is the family's known moment-generating function.
+The continuous identities compare densities through {name}`TauCeti.tilted_withDensity`, and the
+discrete ones compare singleton masses through {name}`TauCeti.tilted_singleton`; in each case the
+normalizing constant is the family's known moment-generating function.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, Vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, Vol. 1,
   2nd ed., Wiley, 1994.
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005.
 -/
 
@@ -61,9 +67,9 @@ open scoped ENNReal NNReal unitInterval
 
 namespace TauCeti.Probability
 
-/-- Multiplying the Gaussian density of `N(m, v)` by `exp (t * x)` divided by the
-moment-generating function `exp (m t + v t² / 2)` gives the density of `N(m + v t, v)`. At variance
-zero both densities vanish. -/
+/-- Multiplying the Gaussian density of $`N(m, v)` by {lean}`exp (t * x)` divided by the
+moment-generating function $`\exp(m(t) + v(t^2) / 2)` gives the density of $`N(m + v t, v)`. At
+variance zero both densities vanish. -/
 theorem gaussianPDFReal_mul_exp_div_mgf (m : ℝ) (v : ℝ≥0) (t x : ℝ) :
     gaussianPDFReal m v x * (exp (t * x) / exp (m * t + v * t ^ 2 / 2)) =
       gaussianPDFReal (m + v * t) v x := by
@@ -74,8 +80,9 @@ theorem gaussianPDFReal_mul_exp_div_mgf (m : ℝ) (v : ℝ≥0) (t x : ℝ) :
   field_simp
   ring
 
-/-- **Exponential tilting of a Gaussian law shifts its mean.** Tilting `N(m, v)` by
-`exp (t * x)` gives `N(m + v t, v)`; at variance zero both sides are the point mass at `m`. -/
+/-- *Exponential tilting of a Gaussian law shifts its mean.* Tilting $`N(m, v)` by
+$`\exp (t \cdot x)` gives $`N(m + v t, v)`; at variance zero both sides are the point mass at
+{lean}`m`. -/
 @[simp]
 theorem gaussianReal_tilted_mul (m : ℝ) (v : ℝ≥0) (t : ℝ) :
     (gaussianReal m v).tilted (t * ·) = gaussianReal (m + v * t) v := by
@@ -88,9 +95,9 @@ theorem gaussianReal_tilted_mul (m : ℝ) (v : ℝ≥0) (t : ℝ) :
   rw [gaussianPDF, gaussianPDF, ← ENNReal.ofReal_mul (gaussianPDFReal_nonneg _ _ _),
     gaussianPDFReal_mul_exp_div_mgf]
 
-/-- Integrating the exponential weight `exp (t * x)` against `N(m, v)` over a set `s` gives the
-moment-generating function `exp (m t + v t² / 2)` times the mass of `s` under the tilted law
-`N(m + v t, v)`. -/
+/-- Integrating the exponential weight $`\exp (t \cdot x)` against $`N(m, v)` over a set {lean}`s`
+gives the moment-generating function $`\exp(m(t) + v(t^2) / 2)` times the mass of {lean}`s` under
+the tilted law $`N(m + v t, v)`. -/
 theorem setIntegral_exp_mul_gaussianReal (m : ℝ) (v : ℝ≥0) (t : ℝ) (s : Set ℝ) :
     ∫ x in s, exp (t * x) ∂gaussianReal m v =
       exp (m * t + v * t ^ 2 / 2) * (gaussianReal (m + v * t) v).real s := by
@@ -100,8 +107,8 @@ theorem setIntegral_exp_mul_gaussianReal (m : ℝ) (v : ℝ≥0) (t : ℝ) (s : 
   rw [h]
   field_simp
 
-/-- **One-dimensional Cameron–Martin formula.** Weighting `N(m, v)` by the normalized density
-`exp (t * x - (m * t + v * t ^ 2 / 2))` gives `N(m + v t, v)`. -/
+/-- *One-dimensional Cameron–Martin formula.* Weighting $`N(m, v)` by the normalized density
+$`\exp (t \cdot x - (m \cdot t + v \cdot t^2 / 2))` gives $`N(m + v t, v)`. -/
 theorem withDensity_exp_mul_sub_gaussianReal (m : ℝ) (v : ℝ≥0) (t : ℝ) :
     (gaussianReal m v).withDensity
         (fun x ↦ ENNReal.ofReal (exp (t * x - (m * t + v * t ^ 2 / 2)))) =
@@ -110,9 +117,10 @@ theorem withDensity_exp_mul_sub_gaussianReal (m : ℝ) (v : ℝ≥0) (t : ℝ) :
   simp only [Measure.tilted, integral_exp_mul_gaussianReal, exp_sub] at h ⊢
   exact h
 
-/-- Weighting `N(m, v)` by the normalized density `exp (t * x - (m * t + v * t ^ 2 / 2))` and
-translating back by `v * t` preserves the law: for every `g`, measurable or not, the weighted
-lower integral of `g (x - v * t)` is the lower integral of `g`. -/
+/-- Weighting $`N(m, v)` by the normalized density
+$`\exp (t \cdot x - (m \cdot t + v \cdot t^2 / 2))` and translating back by $`v \cdot t` preserves
+the law: for every {lean}`g`, measurable or not, the weighted lower integral of $`g(x - v \cdot t)`
+is the lower integral of {lean}`g`. -/
 theorem lintegral_ofReal_exp_mul_comp_sub_gaussianReal (m : ℝ) (v : ℝ≥0) (t : ℝ)
     (g : ℝ → ℝ≥0∞) :
     ∫⁻ x, ENNReal.ofReal (exp (t * x - (m * t + v * t ^ 2 / 2))) * g (x - v * t)
@@ -127,8 +135,9 @@ theorem lintegral_ofReal_exp_mul_comp_sub_gaussianReal (m : ℝ) (v : ℝ≥0) (
       ((measurableEmbedding_subRight _).lintegral_map g).symm
     _ = _ := by rw [gaussianReal_map_sub_const, add_sub_cancel_right]
 
-/-- **Exponential tilting of a gamma law lowers its rate.** For `t < r`, tilting the gamma law of
-shape `a` and rate `r` by `exp (t * x)` gives the gamma law of shape `a` and rate `r - t`. -/
+/-- *Exponential tilting of a gamma law lowers its rate.* For $`t < r`, tilting the gamma law of
+shape {lean}`a` and rate {lean}`r` by $`\exp (t \cdot x)` gives the gamma law of shape {lean}`a` and
+rate $`r - t`. -/
 theorem gammaMeasure_tilted_mul {a r t : ℝ} (ha : 0 < a) (hr : 0 < r) (ht : t < r) :
     (gammaMeasure a r).tilted (t * ·) = gammaMeasure a (r - t) := by
   have hZ : ∫ x, exp (t * x) ∂gammaMeasure a r = (1 - t / r) ^ (-a) := by
@@ -148,9 +157,9 @@ theorem gammaMeasure_tilted_mul {a r t : ℝ} (ha : 0 < a) (hr : 0 < r) (ht : t 
   rw [show -((r * (1 - t / r)) * x) = -(r * x) + t * x by field_simp; ring, exp_add]
   ring
 
-/-- **Exponential tilting of a Poisson law scales its rate.** Tilting the native Poisson law of
-rate `r` by `exp (t * n)` gives the Poisson law of rate `r * exp t`; at rate zero both sides are the
-point mass at `0`. -/
+/-- *Exponential tilting of a Poisson law scales its rate.* Tilting the native Poisson law of rate
+{lean}`r` by $`\exp (t \cdot n)` gives the Poisson law of rate {lean}`r * exp t`; at rate zero both
+sides are the point mass at $`0`. -/
 @[simp]
 theorem poissonMeasure_tilted_mul (r : ℝ≥0) (t : ℝ) :
     (poissonMeasure r).tilted (fun n ↦ t * n) = poissonMeasure (r * (exp t).toNNReal) := by
@@ -164,10 +173,10 @@ theorem poissonMeasure_tilted_mul (r : ℝ≥0) (t : ℝ) :
   rw [show -(r * exp t : ℝ) = -r - r * (exp t - 1) by ring, exp_sub, mul_comm (n : ℝ) t]
   field_simp
 
-/-- **Exponential tilting of a binomial law.** Tilting the native binomial law with `n` trials and
-success probability `p` by `exp (t * k)` gives the binomial law with `n` trials and success
-probability `q = p * exp t / (1 - p + p * exp t)`. The boundary cases `p = 0` and `p = 1` are
-included, where `q = p`. -/
+/-- *Exponential tilting of a binomial law.* Tilting the native binomial law with {lean}`n` trials
+and success probability {lean}`p` by $`\exp (t \cdot k)` gives the binomial law with {lean}`n`
+trials and success probability {lean}`q = p * exp t / (1 - p + p * exp t)`. The boundary cases
+$`p = 0` and $`p = 1` are included, where $`q = p`. -/
 theorem binomial_tilted_mul (n : ℕ) (p : I) (t : ℝ) {q : I}
     (hq : (q : ℝ) = p * exp t / (1 - p + p * exp t)) :
     (binomial n p).tilted (fun k ↦ t * k) = binomial n q := by

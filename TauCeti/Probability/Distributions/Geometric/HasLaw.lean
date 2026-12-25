@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Distributions.Geometric.Basic
 
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Observable formulas for the geometric distribution
@@ -21,23 +24,29 @@ zero.
 
 ## Main results
 
-* `TauCeti.Probability.integral_of_hasLaw_map_cast_geometricMeasure` and
-  `TauCeti.Probability.variance_of_hasLaw_map_cast_geometricMeasure` give the mean and variance;
-* `ProbabilityTheory.HasLaw.integrable_pow_geometricMeasure_iff` gives the sharp native
+* {forward}`TauCeti.Probability.integral_of_hasLaw_map_cast_geometricMeasure` and
+  {forward}`TauCeti.Probability.variance_of_hasLaw_map_cast_geometricMeasure` give the mean and
+  variance;
+* {forward}`ProbabilityTheory.HasLaw.integrable_pow_geometricMeasure_iff` gives the sharp native
   power-integrability domain;
-* `ProbabilityTheory.HasLaw.pgf_geometricMeasure` gives the probability-generating function on its
-  sharp convergence domain;
-* `ProbabilityTheory.HasLaw.integrable_exp_mul_id_map_cast_geometricMeasure_iff` and
-  `ProbabilityTheory.HasLaw.integrableExpSet_id_map_cast_geometricMeasure` give the exact
+* {forward}`ProbabilityTheory.HasLaw.pgf_geometricMeasure` gives the probability-generating function
+  on its sharp convergence domain;
+* {forward}`ProbabilityTheory.HasLaw.integrable_exp_mul_id_map_cast_geometricMeasure_iff` and
+  {forward}`ProbabilityTheory.HasLaw.integrableExpSet_id_map_cast_geometricMeasure` give the exact
   exponential-integrability domain of the real cast;
-* `ProbabilityTheory.HasLaw.mgf_id_map_cast_geometricMeasure`,
-  `ProbabilityTheory.HasLaw.cgf_id_map_cast_geometricMeasure`, and
-  `ProbabilityTheory.HasLaw.charFun_map_cast_geometricMeasure` give the transforms;
-* the corresponding `_zero` theorems cover the totalized zero parameter.
+* {forward}`ProbabilityTheory.HasLaw.mgf_id_map_cast_geometricMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.cgf_id_map_cast_geometricMeasure`, and
+  {forward}`ProbabilityTheory.HasLaw.charFun_map_cast_geometricMeasure` give the transforms;
+* {forward}`ProbabilityTheory.HasLaw.pgf_geometricMeasure_zero`,
+  {forward}`ProbabilityTheory.HasLaw.integrableExpSet_id_map_cast_geometricMeasure_zero`,
+  {forward}`ProbabilityTheory.HasLaw.mgf_id_map_cast_geometricMeasure_zero`,
+  {forward}`ProbabilityTheory.HasLaw.cgf_id_map_cast_geometricMeasure_zero`, and
+  {forward}`ProbabilityTheory.HasLaw.charFun_map_cast_geometricMeasure_zero`
+  cover the totalized zero parameter.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed.,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed.,
   Wiley, 2005.
 -/
 
@@ -53,8 +62,8 @@ open TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- For a nonzero success probability, `t ^ X` is integrable for a natural-valued geometric random
-variable exactly when `|(1 - p) * t| < 1`. -/
+/-- For a nonzero success probability, $`t^X` is integrable for a natural-valued geometric random
+variable exactly when $`|(1 - p) \cdot t| < 1`. -/
 theorem integrable_pow_geometricMeasure_iff {X : Ω → ℕ} {p : unitInterval}
     (hX : HasLaw X (geometricMeasure p) P) (hp : p ≠ 0) (t : ℝ) :
     Integrable (fun ω ↦ t ^ X ω) P ↔ |(1 - (p : ℝ)) * t| < 1 := by
@@ -160,14 +169,14 @@ open MeasureTheory ProbabilityTheory
 
 variable {p : unitInterval}
 
-/-- A real random variable with a geometric law has mean `(1 - p) / p`. -/
+/-- A real random variable with a geometric law has mean $`(1 - p) / p`. -/
 theorem integral_of_hasLaw_map_cast_geometricMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℝ}
     (hX : HasLaw X ((geometricMeasure p).map (Nat.cast : ℕ → ℝ)) P) :
     P[X] = (1 - (p : ℝ)) / (p : ℝ) := by
   rw [hX.integral_eq, integral_id_map_cast_geometricMeasure]
 
-/-- A real random variable with a geometric law has variance `(1 - p) / p²`. -/
+/-- A real random variable with a geometric law has variance $`(1 - p) / p^2`. -/
 theorem variance_of_hasLaw_map_cast_geometricMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℝ}
     (hX : HasLaw X ((geometricMeasure p).map (Nat.cast : ℕ → ℝ)) P) :

@@ -7,10 +7,12 @@ module
 
 public import TauCeti.Probability.Distributions.TruncatedNormal.Basic
 
+set_option doc.verso true
+
 /-!
 # Regularity of truncated normal cumulative distribution functions
 
-For positive variance, truncation to an interval with extended bounds `l < r` has a
+For positive variance, truncation to an interval with extended bounds $`l < r` has a
 continuous cdf, strictly increasing between the bounds. Its value is positive exactly
 above the lower bound and less than one exactly below the upper bound. These statements
 include one-sided and unbounded intervals, and are independent of endpoint conventions.
@@ -18,7 +20,7 @@ They give the range and uniqueness criteria needed to invert the truncated cdf.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), Chapter 13.
 -/
 

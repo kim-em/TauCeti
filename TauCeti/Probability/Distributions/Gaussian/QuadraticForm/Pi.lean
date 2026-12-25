@@ -8,30 +8,36 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.QuadraticForm.Basic
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.Matrix.PosSemidef.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic forms of a vector of independent standard Gaussian coordinates
 
-Let `z` be a vector of `ℝ^ι` whose coordinates are independent standard Gaussian variables, and
-let `A` be a real matrix. This file computes the moment-generating function of the quadratic form
-`z ⬝ᵥ A *ᵥ z` and bounds it by the trace of `A` when `A` is positive semidefinite.
+Let $`z` be a vector of $`\mathbb{R}^{\iota}` whose coordinates are independent standard Gaussian
+variables, and let $`A` be a real matrix. This file computes the moment-generating function of the
+quadratic form $`z \cdot (A z)` and bounds it by the trace of $`A` when $`A` is positive
+semidefinite.
 
 ## Main statements
 
-* `TauCeti.Probability.mgf_dotProduct_mulVec_pi_gaussianReal`: for a real symmetric `A` with
-  eigenvalues `λ j`, the moment-generating function is `∏ j, (1 - 2 t λ j) ^ (-1 / 2)`; off the
-  domain `∀ j, 2 t λ j < 1` both sides are `0`.
-* `TauCeti.Probability.mgf_dotProduct_mulVec_pi_gaussianReal_le`: for a positive semidefinite `A`
-  and `2 t tr A < 1`, the moment-generating function is at most `(1 - 2 t tr A) ^ (-1 / 2)`, the
-  moment-generating function of `tr A` times a chi-squared variable with one degree of freedom.
-* `TauCeti.Probability.mgf_sum_dotProduct_mulVec_pi_gaussianReal_le`: for `k` independent such
-  vectors `W i`, the moment-generating function of `∑ i, W i ⬝ᵥ A *ᵥ W i` is at most
-  `(1 - 2 t tr A) ^ (-(k / 2))`.
+* {forward}`TauCeti.Probability.mgf_dotProduct_mulVec_pi_gaussianReal`: for a real symmetric $`A`
+  with eigenvalues $`\lambda(j)`, the moment-generating function is
+  $`\prod_j (1 - 2 t \lambda(j))^{-1 / 2}`; off the domain $`\forall j,\ 2 t \lambda(j) < 1` both
+  sides are $`0`.
+* {forward}`TauCeti.Probability.mgf_dotProduct_mulVec_pi_gaussianReal_le`: for a positive
+  semidefinite $`A` and $`2 t \operatorname{tr} A < 1`, the moment-generating function is at most
+  $`(1 - 2 t tr A)^{-1 / 2}`, the moment-generating function of $`\operatorname{tr} A` times a
+  chi-squared variable with one degree of freedom.
+* {forward}`TauCeti.Probability.mgf_sum_dotProduct_mulVec_pi_gaussianReal_le`: for $`k` independent
+  such vectors $`W(i)`, the moment-generating function of $`\sum_i W(i) \cdot (A W(i))` is at most
+  $`(1 - 2 t tr A)^{-(k / 2)}`.
 
 The exponential moments are finite on the same domains
-(`TauCeti.Probability.mem_integrableExpSet_dotProduct_mulVec_pi_gaussianReal_iff`,
-`TauCeti.Probability.mem_integrableExpSet_dotProduct_mulVec_pi_gaussianReal` and
-`TauCeti.Probability.mem_integrableExpSet_sum_dotProduct_mulVec_pi_gaussianReal`).
+({forward}`TauCeti.Probability.mem_integrableExpSet_dotProduct_mulVec_pi_gaussianReal_iff`,
+{forward}`TauCeti.Probability.mem_integrableExpSet_dotProduct_mulVec_pi_gaussianReal` and
+{forward}`TauCeti.Probability.mem_integrableExpSet_sum_dotProduct_mulVec_pi_gaussianReal`).
 -/
 
 public section
@@ -45,9 +51,9 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {A : Matrix ι ι ℝ} {t : ℝ}
 
-/-- The exponential moment of order `t` of the quadratic form of a real symmetric matrix `A`
-under independent standard Gaussian coordinates is finite exactly when `2 * t * λ < 1` for every
-eigenvalue `λ` of `A`. -/
+/-- The exponential moment of order {lean}`t` of the quadratic form of a real symmetric matrix
+{lean}`A` under independent standard Gaussian coordinates is finite exactly when
+$`2 \cdot t \cdot \lambda < 1` for every eigenvalue $`\lambda` of {lean}`A`. -/
 theorem mem_integrableExpSet_dotProduct_mulVec_pi_gaussianReal_iff (hA : A.IsHermitian)
     (t : ℝ) :
     t ∈ integrableExpSet (fun x : ι → ℝ ↦ x ⬝ᵥ (A *ᵥ x))
@@ -60,11 +66,12 @@ theorem mem_integrableExpSet_dotProduct_mulVec_pi_gaussianReal_iff (hA : A.IsHer
   simp only [real_inner_comm (A.toEuclideanLin _),
     Matrix.inner_toEuclideanLin_toLp_eq_dotProduct_mulVec]
 
-/-- The moment-generating function of the quadratic form of a real symmetric matrix `A` under
-independent standard Gaussian coordinates is `∏ j, (1 - 2 * t * λ j) ^ (-1 / 2)` over the
-eigenvalues `λ j` of `A`. Off the domain `∀ j, 2 * t * λ j < 1` both sides are `0`: the
-moment-generating function of a non-integrable exponential is `0`, and a factor with
-`1 - 2 * t * λ j ≤ 0` is `0` by the conventions of `Real.rpow`. -/
+/-- The moment-generating function of the quadratic form of a real symmetric matrix {lean}`A` under
+independent standard Gaussian coordinates is $`\prod_j (1 - 2 \cdot t \cdot \lambda(j))^{-1 / 2}`
+over the eigenvalues $`\lambda(j)` of {lean}`A`. Off the domain
+$`\forall j,\ 2 \cdot t \cdot \lambda(j) < 1` both sides are $`0`: the moment-generating function of
+a non-integrable exponential is $`0`, and a factor with $`1 - 2 \cdot t \cdot \lambda(j) \le 0` is
+$`0` by the conventions of {name}`Real.rpow`. -/
 theorem mgf_dotProduct_mulVec_pi_gaussianReal (hA : A.IsHermitian) (t : ℝ) :
     mgf (fun x : ι → ℝ ↦ x ⬝ᵥ (A *ᵥ x)) (Measure.pi fun _ : ι ↦ gaussianReal 0 1) t =
       ∏ j, (1 - 2 * t * hA.eigenvalues j) ^ (-1 / 2 : ℝ) := by
@@ -84,9 +91,9 @@ theorem mgf_dotProduct_mulVec_pi_gaussianReal (hA : A.IsHermitian) (t : ℝ) :
   · rw [h, Real.zero_rpow (by norm_num)]
 
 omit [DecidableEq ι] in
-/-- For a positive semidefinite matrix `A` and `2 * t * tr A < 1`, the exponential moment of
-order `t` of the quadratic form of `A` under independent standard Gaussian coordinates is
-finite. -/
+/-- For a positive semidefinite matrix {lean}`A` and $`2 \cdot t \cdot \operatorname{tr} A < 1`, the
+exponential moment of order {lean}`t` of the quadratic form of {lean}`A` under independent standard
+Gaussian coordinates is finite. -/
 theorem mem_integrableExpSet_dotProduct_mulVec_pi_gaussianReal (hA : A.PosSemidef)
     (ht : 2 * t * A.trace < 1) :
     t ∈ integrableExpSet (fun x : ι → ℝ ↦ x ⬝ᵥ (A *ᵥ x))
@@ -96,9 +103,9 @@ theorem mem_integrableExpSet_dotProduct_mulVec_pi_gaussianReal (hA : A.PosSemide
     (hA.mul_eigenvalues_lt_one (by rwa [RCLike.re_to_real]))
 
 omit [DecidableEq ι] in
-/-- For a positive semidefinite matrix `A` and `2 * t * tr A < 1`, the moment-generating function
-of the quadratic form of `A` under independent standard Gaussian coordinates is at most
-`(1 - 2 * t * tr A) ^ (-1 / 2)`. -/
+/-- For a positive semidefinite matrix {lean}`A` and $`2 \cdot t \cdot \operatorname{tr} A < 1`, the
+moment-generating function of the quadratic form of {lean}`A` under independent standard Gaussian
+coordinates is at most $`(1 - 2 \cdot t \cdot tr A)^{-1 / 2}`. -/
 theorem mgf_dotProduct_mulVec_pi_gaussianReal_le (hA : A.PosSemidef)
     (ht : 2 * t * A.trace < 1) :
     mgf (fun x : ι → ℝ ↦ x ⬝ᵥ (A *ᵥ x)) (Measure.pi fun _ : ι ↦ gaussianReal 0 1) t ≤
@@ -112,9 +119,9 @@ theorem mgf_dotProduct_mulVec_pi_gaussianReal_le (hA : A.PosSemidef)
   exact Real.rpow_le_rpow_of_nonpos (sub_pos.2 ht) hprod (by norm_num)
 
 omit [DecidableEq ι] in
-/-- For a positive semidefinite matrix `A` and `2 * t * tr A < 1`, the exponential moment of
-order `t` of the sum `∑ i, W i ⬝ᵥ A *ᵥ W i` of the quadratic forms of independent vectors `W i`
-of independent standard Gaussian coordinates is finite. -/
+/-- For a positive semidefinite matrix {lean}`A` and $`2 \cdot t \cdot \operatorname{tr} A < 1`, the
+exponential moment of order {lean}`t` of the sum $`\sum_i W(i) \cdot (A W(i))` of the quadratic
+forms of independent vectors $`W(i)` of independent standard Gaussian coordinates is finite. -/
 theorem mem_integrableExpSet_sum_dotProduct_mulVec_pi_gaussianReal {κ : Type*} [Fintype κ]
     (hA : A.PosSemidef) (ht : 2 * t * A.trace < 1) :
     t ∈ integrableExpSet (fun W : κ → ι → ℝ ↦ ∑ i, W i ⬝ᵥ (A *ᵥ W i))
@@ -123,10 +130,11 @@ theorem mem_integrableExpSet_sum_dotProduct_mulVec_pi_gaussianReal {κ : Type*} 
   exact Set.mem_iInter.2 fun _ ↦ mem_integrableExpSet_dotProduct_mulVec_pi_gaussianReal hA ht
 
 omit [DecidableEq ι] in
-/-- For a positive semidefinite matrix `A` and `2 * t * tr A < 1`, the moment-generating function
-of the sum `∑ i, W i ⬝ᵥ A *ᵥ W i` of the quadratic forms of `k` independent vectors `W i` of
-independent standard Gaussian coordinates is at most `(1 - 2 * t * tr A) ^ (-(k / 2))`, the
-moment-generating function of `tr A` times a chi-squared variable with `k` degrees of freedom. -/
+/-- For a positive semidefinite matrix {lean}`A` and $`2 \cdot t \cdot \operatorname{tr} A < 1`, the
+moment-generating function of the sum $`\sum_i W(i) \cdot (A W(i))` of the quadratic forms of $`k`
+independent vectors $`W(i)` of independent standard Gaussian coordinates is at most
+$`(1 - 2 \cdot t \cdot tr A)^{-(k / 2)}`, the moment-generating function of $`\operatorname{tr} A`
+times a chi-squared variable with $`k` degrees of freedom. -/
 theorem mgf_sum_dotProduct_mulVec_pi_gaussianReal_le {κ : Type*} [Fintype κ]
     (hA : A.PosSemidef) (ht : 2 * t * A.trace < 1) :
     mgf (fun W : κ → ι → ℝ ↦ ∑ i, W i ⬝ᵥ (A *ᵥ W i))

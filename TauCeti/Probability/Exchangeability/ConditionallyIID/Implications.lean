@@ -10,6 +10,9 @@ public import TauCeti.Probability.Exchangeability.Family
 -- Non-public: the mixture-side bridges `MixedIIDWith.exchangeable` and `MixedIIDWith.contractable`
 -- are used only inside the proofs below.
 import TauCeti.Probability.Exchangeability.MixedIID.Implications
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic implications from conditional i.i.d.-ness
@@ -23,11 +26,15 @@ both for a named directing measure and in the existential form.
 
 ## Main results
 
-* `ConditionallyIIDWith.exchangeable`, `ConditionallyIIDWith.contractable` — at a named directing
-  measure.
-* `ConditionallyIID.exchangeable`, `ConditionallyIID.contractable` — their existential corollaries.
-* `ConditionallyIIDWith.exchangeableFamily`, `ConditionallyIID.exchangeableFamily` — the same
-  implication for families over an arbitrary index type.
+* {forward (full := TauCeti.Probability.ConditionallyIIDWith.exchangeable)}`ConditionallyIIDWith.exchangeable`,
+  {forward (full := TauCeti.Probability.ConditionallyIIDWith.contractable)}`ConditionallyIIDWith.contractable`
+  — at a named directing measure.
+* {forward (full := TauCeti.Probability.ConditionallyIID.exchangeable)}`ConditionallyIID.exchangeable`,
+  {forward (full := TauCeti.Probability.ConditionallyIID.contractable)}`ConditionallyIID.contractable`
+  — their existential corollaries.
+* {forward (full := TauCeti.Probability.ConditionallyIIDWith.exchangeableFamily)}`ConditionallyIIDWith.exchangeableFamily`,
+  {forward (full := TauCeti.Probability.ConditionallyIID.exchangeableFamily)}`ConditionallyIID.exchangeableFamily`
+  — the same implication for families over an arbitrary index type.
 -/
 
 public section

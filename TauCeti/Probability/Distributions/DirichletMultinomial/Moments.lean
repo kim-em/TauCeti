@@ -10,21 +10,23 @@ public import TauCeti.Probability.Distributions.Multinomial.Moments
 public import TauCeti.Probability.Distributions.Dirichlet.Moments
 import TauCeti.Probability.Moments.Mixture
 
+set_option doc.verso true
+
 /-!
 # Mean and covariance of Dirichlet-multinomial laws
 
-For total concentration `A = ∑ i, a i` and cell shares `p i = a i / A`, the Euclidean
-cast of a Dirichlet-multinomial count vector has mean `n p` and covariance
-`n (A + n) / (A + 1) • (diag(p) - p pᵀ)`. These formulas include zero trials and
-the one-category law. Finite native support supplies all integrability needed below.
+For total concentration $`A = \sum_i a_i` and cell shares $`p_i = a_i / A`, the Euclidean cast of a
+Dirichlet-multinomial count vector has mean $`n p` and covariance
+$`n(A + n) / (A + 1) \cdot (\operatorname{diag}(p) - p(p^T))`. These formulas include zero trials
+and the one-category law. Finite native support supplies all integrability needed below.
 
-The calculation uses the existing multinomial and Dirichlet moments through the law of
-total covariance `covariance_bind`. The covariance is also packaged as a matrix and as
-Mathlib's basis-free covariance bilinear form.
+The calculation uses the existing multinomial and Dirichlet moments through the law of total
+covariance {name (full := TauCeti.Probability.covariance_bind)}`covariance_bind`. The covariance is
+also packaged as a matrix and as Mathlib's basis-free covariance bilinear form.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 40.
 -/
 
@@ -133,8 +135,8 @@ private theorem covariance_cast_dirichletMultinomialMeasure {a : ι → ℝ}
     rw [integral_mul_eval_dirichletMeasure ha]
     ring
 
-/-- A Euclidean Dirichlet-multinomial coordinate has variance `n pᵢ (1 - pᵢ) (A+n)/(A+1)`,
-where `A` is the total concentration and `pᵢ = a i / A`. -/
+/-- A Euclidean Dirichlet-multinomial coordinate has variance $`n p_i (1 - p_i) (A+n)/(A+1)`,
+where $`A` is the total concentration and $`p_i = a i / A`. -/
 @[simp]
 theorem variance_eval_map_multinomialToEuclidean_dirichletMultinomialMeasure
     {a : ι → ℝ} (ha : ∀ i, 0 < a i) (n : ℕ) (i : ι) :
@@ -153,7 +155,7 @@ theorem variance_eval_map_multinomialToEuclidean_dirichletMultinomialMeasure
   ring
 
 /-- Distinct Euclidean Dirichlet-multinomial coordinates have covariance
-`-n pᵢ pⱼ (A+n)/(A+1)`, where `A` is the total concentration and `pᵢ = a i / A`. -/
+$`-n p_i p_j (A+n)/(A+1)`, where $`A` is the total concentration and $`p_i = a i / A`. -/
 @[simp]
 theorem covariance_eval_map_multinomialToEuclidean_dirichletMultinomialMeasure_of_ne
     {a : ι → ℝ} (ha : ∀ i, 0 < a i) (n : ℕ) {i j : ι} (hij : i ≠ j) :
@@ -172,7 +174,7 @@ theorem covariance_eval_map_multinomialToEuclidean_dirichletMultinomialMeasure_o
 
 open scoped Classical in
 /-- Each covariance entry has the multinomial covariance shape, inflated by
-`(A + n) / (A + 1)` where `A` is the total concentration. -/
+$`(A + n) / (A + 1)` where $`A` is the total concentration. -/
 @[simp]
 theorem covariance_eval_map_multinomialToEuclidean_dirichletMultinomialMeasure
     {a : ι → ℝ} (ha : ∀ i, 0 < a i) (n : ℕ) (i j : ι) :

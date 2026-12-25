@@ -15,48 +15,51 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import TauCeti.MeasureTheory.Measure.ResolventTransform.Real
 import TauCeti.Probability.Distributions.Semicircle.Moments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic potential of the semicircle law
 
-For the standard law `semicircleReal 0 1`, the logarithmic potential is
-`x ^ 2 / 4 - 1 / 2` on `[-2, 2]`, and off the support it is
-`x ^ 2 / 4 - 1 / 2 - |x| √(x ^ 2 - 4) / 4 + log ((|x| + √(x ^ 2 - 4)) / 2)`, which is strictly
-smaller. Hence the effective potential `x ^ 2 / 2 - 2 ∫ log |x - y| dμ(y)` of the Gaussian beta
-gas equals `1` on the support and exceeds `1` off it: these are the equality and inequality
-conditions of the equilibrium criterion for the quadratic potential. Integrating the potential
-over the law gives the double logarithmic integral `∫∫ log |x - y| dμ dμ = -1 / 4`.
+For the standard law {forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 1`, the logarithmic
+potential is $`x^2 / 4 - 1 / 2` on $`[-2, 2]`, and off the support it is
+$`x^2 / 4 - 1 / 2 - |x| \sqrt{x^2 - 4} / 4 + \log ((|x| + \sqrt{x^2 - 4}) / 2)`, which is strictly
+smaller. Hence the effective potential $`x^2 / 2 - 2 \int \log |x - y| \, d\mu(y)` of the Gaussian
+beta gas equals $`1` on the support and exceeds $`1` off it: these are the equality and inequality
+conditions of the equilibrium criterion for the quadratic potential. Integrating the potential over
+the law gives the double logarithmic integral $`\iint \log |x - y| \, d\mu \, d\mu = -1 / 4`.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_log_abs_sub_semicircleReal`: the logarithmic kernel is
+* {forward}`TauCeti.Probability.integrable_log_abs_sub_semicircleReal`: the logarithmic kernel is
   integrable against the semicircle law.
-* `TauCeti.Probability.tendsto_integral_log_norm_sub_semicircleReal`: convergence to the real-axis
-  potential at every real point, including outside the support.
-* `TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one`: the logarithmic potential
-  on the support of the standard semicircle law.
-* `TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_of_two_le_abs`: the
+* {forward}`TauCeti.Probability.tendsto_integral_log_norm_sub_semicircleReal`: convergence to the
+  real-axis potential at every real point, including outside the support.
+* {forward}`TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one`: the logarithmic
+  potential on the support of the standard semicircle law.
+* {forward}`TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_of_two_le_abs`: the
   logarithmic potential off the support.
-* `TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_lt`,
-  `TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_le` and
-  `TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_eq_iff`: the potential lies
-  on the parabola `x ^ 2 / 4 - 1 / 2` exactly on `[-2, 2]`, and strictly below it elsewhere.
-* `TauCeti.Probability.integral_log_abs_sub_prod_semicircleReal_zero_one`: the double logarithmic
-  integral `-1 / 4`.
+* {forward}`TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_lt`,
+  {forward}`TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_le` and
+  {forward}`TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_eq_iff`: the potential
+  lies on the parabola $`x^2 / 4 - 1 / 2` exactly on $`[-2, 2]`, and strictly below it elsewhere.
+* {forward}`TauCeti.Probability.integral_log_abs_sub_prod_semicircleReal_zero_one`: the double
+  logarithmic integral $`-1 / 4`.
 
 ## Implementation notes
 
-Let `m z = ∫ (y - z)⁻¹ dμ(y)` be the resolvent transform, which satisfies `m² + z m + 1 = 0` and
-has positive imaginary part in the upper half-plane. The complex logarithmic potential
-`H z = ∫ log (z - y) dμ(y)` has derivative `-m`, as does the primitive
-`-z m / 2 - log (-m) - 1 / 2`; the two agree up to a constant whose real part vanishes at
-infinity. Taking real parts gives the potential in the upper half-plane. The quadratic equation
-identifies the boundary values of `m` on `(-2, 2)`, whose modulus is `1` and whose real part is
-`-x / 2`. The potential is continuous up to the real axis by dominated convergence.
+Let $`m(z) = \int (y - z)^{-1} \, d\mu(y)` be the resolvent transform, which satisfies
+$`m^2 + z m + 1 = 0` and has positive imaginary part in the upper half-plane. The complex
+logarithmic potential $`H(z) = \int \log (z - y) \, d\mu(y)` has derivative $`-m`, as does the
+primitive $`-z m / 2 - \log (-m) - 1 / 2`; the two agree up to a constant whose real part vanishes
+at infinity. Taking real parts gives the potential in the upper half-plane. The quadratic equation
+identifies the boundary values of $`m` on $`(-2, 2)`, whose modulus is $`1` and whose real part is
+$`-x / 2`. The potential is continuous up to the real axis by dominated convergence.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.6.
 -/
 
@@ -69,7 +72,7 @@ open scoped NNReal Topology
 
 namespace TauCeti.Probability
 
-/-- The logarithmic kernel `y ↦ log |x - y|` is integrable against the semicircle law. -/
+/-- The logarithmic kernel $`y \mapsto \log |x - y|` is integrable against the semicircle law. -/
 theorem integrable_log_abs_sub_semicircleReal (x a : ℝ) (v : ℝ≥0) :
     Integrable (fun y : ℝ ↦ Real.log |x - y|) (semicircleReal a v) := by
   rcases eq_zero_or_pos v with rfl | hv
@@ -78,8 +81,8 @@ theorem integrable_log_abs_sub_semicircleReal (x a : ℝ) (v : ℝ≥0) :
   · exact Measure.integrable_log_abs_sub_of_le_smul_volume_restrict _ x _ _ _
       ENNReal.ofReal_ne_top (semicircleReal_le_smul_volume_restrict a hv)
 
-/-- The logarithmic kernel `(x, y) ↦ log |x - y|` is integrable against the square of a semicircle
-law. -/
+/-- The logarithmic kernel $`(x, y) \mapsto \log |x - y|` is integrable against the square of a
+semicircle law. -/
 theorem integrable_log_abs_sub_prod_semicircleReal (a : ℝ) (v : ℝ≥0) :
     Integrable (fun z : ℝ × ℝ ↦ Real.log |z.1 - z.2|)
       ((semicircleReal a v).prod (semicircleReal a v)) := by
@@ -385,7 +388,7 @@ private theorem integral_log_abs_sub_semicircleReal_zero_one_of_two_lt {x : ℝ}
   linear_combination (-x / 4) * hrs
 
 /-- Above the support, the logarithmic potential of the standard semicircle law lies strictly
-below the parabola `x² / 4 - 1 / 2` that it equals on the support. -/
+below the parabola $`x^2 / 4 - 1 / 2` that it equals on the support. -/
 private theorem integral_log_abs_sub_semicircleReal_zero_one_lt_of_two_lt {x : ℝ} (hx : 2 < x) :
     (∫ y : ℝ, Real.log |x - y| ∂semicircleReal 0 1) < x ^ 2 / 4 - 1 / 2 := by
   rw [integral_log_abs_sub_semicircleReal_zero_one_of_two_lt hx]
@@ -417,8 +420,9 @@ private theorem integral_log_abs_neg_sub_semicircleReal_zero_one (x : ℝ) :
   rw [← abs_neg]
   ring_nf
 
-/-- **The logarithmic potential of the standard semicircle law off its support.** For `|x| ≥ 2`,
-`∫ log |x - y| dμ(y) = x² / 4 - 1 / 2 - |x| √(x² - 4) / 4 + log ((|x| + √(x² - 4)) / 2)`. -/
+/-- *The logarithmic potential of the standard semicircle law off its support.* For $`|x| \ge 2`,
+$`\int \log |x - y| \, d\mu(y) = x^2 / 4 - 1 / 2 - |x| \sqrt{x^2 - 4} / 4 + \log ((|x| + \sqrt{x^2 - 4}) / 2)`.
+-/
 theorem integral_log_abs_sub_semicircleReal_zero_one_of_two_le_abs {x : ℝ} (hx : 2 ≤ |x|) :
     (∫ y : ℝ, Real.log |x - y| ∂semicircleReal 0 1) =
       x ^ 2 / 4 - 1 / 2 - |x| * √(x ^ 2 - 4) / 4 + Real.log ((|x| + √(x ^ 2 - 4)) / 2) := by
@@ -433,10 +437,10 @@ theorem integral_log_abs_sub_semicircleReal_zero_one_of_two_le_abs {x : ℝ} (hx
     rw [← integral_log_abs_neg_sub_semicircleReal_zero_one,
       integral_log_abs_sub_semicircleReal_zero_one_of_two_lt hx, neg_sq]
 
-/-- **The semicircle logarithmic potential lies below its parabola off the support.** For
-`|x| > 2`, `∫ log |x - y| dμ(y) < x² / 4 - 1 / 2` for the standard semicircle law `μ`.
-Equivalently, the effective potential `x² / 2 - 2 ∫ log |x - y| dμ(y)` of the Gaussian beta gas
-exceeds its value `1` on the support. -/
+/-- *The semicircle logarithmic potential lies below its parabola off the support.* For $`|x| > 2`,
+$`\int \log |x - y| \, d\mu(y) < x^2 / 4 - 1 / 2` for the standard semicircle law $`\mu`.
+Equivalently, the effective potential $`x^2 / 2 - 2 \int \log |x - y| \, d\mu(y)` of the Gaussian
+beta gas exceeds its value $`1` on the support. -/
 theorem integral_log_abs_sub_semicircleReal_zero_one_lt {x : ℝ} (hx : 2 < |x|) :
     (∫ y : ℝ, Real.log |x - y| ∂semicircleReal 0 1) < x ^ 2 / 4 - 1 / 2 := by
   rcases le_or_gt 0 x with h0 | h0
@@ -446,7 +450,7 @@ theorem integral_log_abs_sub_semicircleReal_zero_one_lt {x : ℝ} (hx : 2 < |x|)
     exact integral_log_abs_sub_semicircleReal_zero_one_lt_of_two_lt
       (by rwa [abs_of_neg h0] at hx)
 
-/-- The logarithmic potential of the standard semicircle law is at most `x² / 4 - 1 / 2` at every
+/-- The logarithmic potential of the standard semicircle law is at most $`x^2 / 4 - 1 / 2` at every
 real point. -/
 theorem integral_log_abs_sub_semicircleReal_zero_one_le (x : ℝ) :
     (∫ y : ℝ, Real.log |x - y| ∂semicircleReal 0 1) ≤ x ^ 2 / 4 - 1 / 2 := by
@@ -454,8 +458,8 @@ theorem integral_log_abs_sub_semicircleReal_zero_one_le (x : ℝ) :
   · exact (integral_log_abs_sub_semicircleReal_zero_one x (abs_le.mp hx)).le
   · exact (integral_log_abs_sub_semicircleReal_zero_one_lt hx).le
 
-/-- The logarithmic potential of the standard semicircle law equals `x² / 4 - 1 / 2` exactly on
-the support `[-2, 2]`. -/
+/-- The logarithmic potential of the standard semicircle law equals $`x^2 / 4 - 1 / 2` exactly on
+the support $`[-2, 2]`. -/
 theorem integral_log_abs_sub_semicircleReal_zero_one_eq_iff (x : ℝ) :
     (∫ y : ℝ, Real.log |x - y| ∂semicircleReal 0 1) = x ^ 2 / 4 - 1 / 2 ↔ x ∈ Icc (-2) 2 := by
   refine ⟨fun h ↦ abs_le.mp (not_lt.mp fun hx ↦ ?_),
@@ -463,7 +467,7 @@ theorem integral_log_abs_sub_semicircleReal_zero_one_eq_iff (x : ℝ) :
   exact (integral_log_abs_sub_semicircleReal_zero_one_lt hx).ne h
 
 /-- The double logarithmic integral of the standard semicircle law is
-`∫∫ log |x - y| dμ(x) dμ(y) = -1 / 4`. -/
+$`\iint \log |x - y| \, d\mu(x) \, d\mu(y) = -1 / 4`. -/
 theorem integral_log_abs_sub_prod_semicircleReal_zero_one :
     ∫ z : ℝ × ℝ, Real.log |z.1 - z.2| ∂(semicircleReal 0 1).prod (semicircleReal 0 1) =
       -1 / 4 := by

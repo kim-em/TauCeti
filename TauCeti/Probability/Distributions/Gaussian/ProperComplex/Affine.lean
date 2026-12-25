@@ -9,12 +9,14 @@ public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Basic
 import TauCeti.Analysis.Complex.Euclidean.Matrix
 import TauCeti.Probability.Distributions.Gaussian.Affine
 
+set_option doc.verso true
+
 /-!
 # Affine images of proper complex Gaussians
 
-A complex affine map `z ↦ L *ᵥ z + c` sends a proper complex Gaussian with mean `m`
-and positive semidefinite covariance `C` to the proper complex Gaussian with mean
-`L *ᵥ m + c` and covariance `L * C * Lᴴ`. Rectangular maps allow singular images
+A complex affine map $`z \mapsto L z + c` sends a proper complex Gaussian with mean $`m`
+and positive semidefinite covariance $`C` to the proper complex Gaussian with mean
+$`L m + c` and covariance $`L C L^{\mathsf{H}}`. Rectangular maps allow singular images
 and coordinate restrictions. The real and imaginary parts of a coordinate have a planar
 Gaussian law with spherical covariance equal to half the complex variance. Multiplication
 by a unit complex scalar preserves a centered proper complex Gaussian law. Complex conjugation
@@ -22,12 +24,12 @@ conjugates the mean and transposes the covariance; in particular it preserves th
 scalar law.
 
 The affine identity follows by realification from
-`TauCeti.Probability.map_affine_multivariateGaussian`. The planar marginal uses
-`TauCeti.Probability.map_comp_multivariateGaussian` after realification.
+{name}`TauCeti.Probability.map_affine_multivariateGaussian`. The planar marginal uses
+{name}`TauCeti.Probability.map_comp_multivariateGaussian` after realification.
 
 ## References
 
-* D. Tse and P. Viswanath, *Fundamentals of Wireless Communication*, Cambridge University
+* D. Tse and P. Viswanath, _Fundamentals of Wireless Communication_, Cambridge University
   Press, 2005, appendix A.
 -/
 
@@ -134,7 +136,7 @@ theorem properComplexGaussianMeasure_centered_rotation (C : Matrix ι ι ℂ)
       Measure.map_dirac' (by fun_prop : Measurable (fun z : ι → ℂ ↦ u • z))]
 
 /-- Complex conjugation sends a proper complex Gaussian to the proper complex Gaussian with
-conjugated mean and transposed covariance. For Hermitian `C`, the transpose is the entrywise
+conjugated mean and transposed covariance. For Hermitian {lean}`C`, the transpose is the entrywise
 conjugate; invalid covariance parameters give the conjugated Dirac law. -/
 @[simp]
 theorem map_star_properComplexGaussianMeasure (m : ι → ℂ) (C : Matrix ι ι ℂ) :

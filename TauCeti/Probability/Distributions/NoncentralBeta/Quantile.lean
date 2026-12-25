@@ -8,37 +8,42 @@ module
 public import TauCeti.Probability.Distributions.NoncentralBeta.Cdf
 public import TauCeti.Probability.Quantile
 import TauCeti.Probability.Distributions.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of noncentral Beta laws
 
-Every interior quantile of a valid noncentral Beta law lies in `[0, 1)`. At positive first shape
-it is the unique root in `(0, 1)` of the Poisson-series cdf. At first shape zero the quantile is
-zero through the atom of mass `exp (-l / 2)` at zero, and above that mass it is again the unique
-cdf root in `(0, 1)`. The quantile is continuous on all interior levels, even across this
+Every interior quantile of a valid noncentral Beta law lies in $`[0, 1)`. At positive first shape
+it is the unique root in $`(0, 1)` of the Poisson-series cdf. At first shape zero the quantile is
+zero through the atom of mass $`\exp (-l / 2)` at zero, and above that mass it is again the unique
+cdf root in $`(0, 1)`. The quantile is continuous on all interior levels, even across this
 transition, and strictly increasing on its positive range.
 
 As the level tends to zero the quantile tends to zero. As the level tends to one it tends to one,
-except for the Dirac law at `a = l = 0`, whose quantiles are constantly zero.
+except for the Dirac law at $`a = l = 0`, whose quantiles are constantly zero.
 
 ## Main results
 
-* `TauCeti.Probability.quantile_noncentralBetaMeasure_eq_zero_iff` — the quantile vanishes
+* {forward}`TauCeti.Probability.quantile_noncentralBetaMeasure_eq_zero_iff` — the quantile vanishes
   exactly through the atom at zero.
-* `TauCeti.Probability.quantile_noncentralBetaMeasure_eq_iff` — above the atom, the quantile is
-  the unique cdf root in `(0, 1)`.
-* `TauCeti.Probability.strictMonoOn_quantile_noncentralBetaMeasure` and
-  `TauCeti.Probability.continuousOn_quantile_noncentralBetaMeasure` — monotonicity and
+* {forward}`TauCeti.Probability.quantile_noncentralBetaMeasure_eq_iff` — above the atom, the
+  quantile is the unique cdf root in $`(0, 1)`.
+* {forward}`TauCeti.Probability.strictMonoOn_quantile_noncentralBetaMeasure` and
+  {forward}`TauCeti.Probability.continuousOn_quantile_noncentralBetaMeasure` — monotonicity and
   continuity in the level.
-* `TauCeti.Probability.tendsto_quantile_noncentralBetaMeasure_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_noncentralBetaMeasure_nhdsLT_one` — the endpoint limits.
+* {forward}`TauCeti.Probability.tendsto_quantile_noncentralBetaMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_noncentralBetaMeasure_nhdsLT_one` — the endpoint
+  limits.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
-* The structure follows `TauCeti.Probability.Distributions.NoncentralChiSquared.Quantile`, the
-  quantile theory of the noncentral chi-squared law, which has the same kind of atom at zero.
+* The structure follows
+  {module -checked}`TauCeti.Probability.Distributions.NoncentralChiSquared.Quantile`, the quantile
+  theory of the noncentral chi-squared law, which has the same kind of atom at zero.
 -/
 
 public section
@@ -95,8 +100,8 @@ theorem cdf_quantile_noncentralBetaMeasure (ha : 0 ≤ a) (hb : 0 < b) (hu : u �
   exact Measure.cdf_quantile' _ hu.1 hu.2
     (noncentralBetaMeasure_singleton_of_ne_zero hpos.ne' a b l)
 
-/-- Above the atom, the quantile is the unique root of the cdf in the open unit interval.
-Together with `cdf_noncentralBetaMeasure_eq` and `cdf_noncentralBetaMeasure_zero_shape`, this
+/-- Above the atom, the quantile is the unique root of the cdf in the open unit interval. Together
+with {name}`cdf_noncentralBetaMeasure_eq` and {name}`cdf_noncentralBetaMeasure_zero_shape`, this
 characterizes it by the explicit Poisson series of incomplete Beta functions. -/
 theorem quantile_noncentralBetaMeasure_eq_iff (ha : 0 ≤ a) (hb : 0 < b) (hu : u ∈ Ioo 0 1)
     (hcut : (if a = 0 then exp (-(l : ℝ) / 2) else 0) < u) :
@@ -150,7 +155,7 @@ theorem tendsto_quantile_noncentralBetaMeasure_nhdsGT_zero (ha : 0 ≤ a) (hb : 
     ((ae_mem_Icc_noncentralBetaMeasure a b l).mono fun _ hx ↦ hx.1)
     (fun _ hx ↦ cdf_noncentralBetaMeasure_pos ha hb l hx)
 
-/-- At the upper endpoint, the quantile tends to one, except for the Dirac law at `a = l = 0`,
+/-- At the upper endpoint, the quantile tends to one, except for the Dirac law at $`a = l = 0`,
 whose quantiles are constantly zero. -/
 theorem tendsto_quantile_noncentralBetaMeasure_nhdsLT_one (ha : 0 ≤ a) (hb : 0 < b)
     (l : ℝ≥0) :

@@ -11,21 +11,23 @@ import TauCeti.MeasureTheory.Measure.PiWithDensity
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Independence.Pi
 
+set_option doc.verso true
+
 /-!
 # Products of standard proper complex Gaussian laws
 
-The centered identity-covariance proper complex Gaussian is the product of its scalar
-coordinate laws. It can also be obtained by pairing independent standard real Gaussian
-coordinates and scaling by `1 / √2`.
-Consequently complex linear maps of independent standard coordinates have covariance `L * Lᴴ`.
-This identifies independent-entry matrix models with the multivariate Gaussian model and supplies
-their unitary invariance, including empty coordinate types and singular linear images. In
-particular a linear combination `∑ i, a i * Z i` of independent standard coordinates is a standard
-coordinate scaled by `√(∑ i, ‖a i‖ ^ 2)`, also when stated for independent random variables.
+The centered identity-covariance proper complex Gaussian is the product of its scalar coordinate
+laws. It can also be obtained by pairing independent standard real Gaussian coordinates and scaling
+by $`1 / \sqrt{2}`. Consequently complex linear maps of independent standard coordinates have
+covariance $`L L^{\mathsf{H}}`. This identifies independent-entry matrix models with the
+multivariate Gaussian model and supplies their unitary invariance, including empty coordinate types
+and singular linear images. In particular a linear combination $`\sum_i a(i) Z(i)` of independent
+standard coordinates is a standard coordinate scaled by $`\sqrt{\sum_i \|a(i)\|^2}`, also when
+stated for independent random variables.
 
 ## References
 
-* D. Tse and P. Viswanath, *Fundamentals of Wireless Communication*, Cambridge University
+* D. Tse and P. Viswanath, _Fundamentals of Wireless Communication_, Cambridge University
   Press, 2005, appendix A.
 -/
 
@@ -62,7 +64,7 @@ theorem properComplexGaussianMeasure_zero_one_eq_pi :
   simp [Finset.prod_div_distrib, ← Real.exp_sum, ← Finset.sum_neg_distrib]
 
 /-- Pairing independent standard real Gaussian coordinates and scaling each pair by
-`1 / √2` gives the centered proper complex Gaussian law with identity covariance. -/
+$`1 / \sqrt{2}` gives the centered proper complex Gaussian law with identity covariance. -/
 theorem properComplexGaussianMeasure_zero_one_eq_map_pi_gaussianReal :
     properComplexGaussianMeasure (0 : ι → ℂ) 1 =
       (Measure.pi fun _ : ι ⊕ ι ↦ gaussianReal 0 1).map
@@ -93,7 +95,7 @@ theorem properComplexGaussianMeasure_zero_one_eq_map_pi_gaussianReal :
   simp only [Pi.smul_apply, complexToRealEuclidean_symm_apply, σ]
 
 omit [DecidableEq ι] in
-/-- A complex linear image of independent standard coordinates has covariance `L * Lᴴ`.
+/-- A complex linear image of independent standard coordinates has covariance {lean}`L * Lᴴ`.
 The target dimension may exceed the source dimension. -/
 theorem map_mulVec_pi_properComplexGaussianScalar (L : Matrix κ ι ℂ) :
     (Measure.pi fun _ : ι ↦ properComplexGaussianScalar).map (fun z ↦ L *ᵥ z) =
@@ -116,7 +118,7 @@ theorem map_mulVec_pi_properComplexGaussianScalar_of_mul_conjTranspose_eq_one
 
 omit [DecidableEq ι] in
 /-- A complex linear combination of independent standard proper complex Gaussian coordinates is a
-standard proper complex Gaussian scaled by the Euclidean norm `√(∑ i, ‖a i‖ ^ 2)` of the
+standard proper complex Gaussian scaled by the Euclidean norm {lean}`√(∑ i, ‖a i‖ ^ 2)` of the
 coefficients. -/
 theorem map_sum_mul_pi_properComplexGaussianScalar (a : ι → ℂ) :
     (Measure.pi fun _ : ι ↦ properComplexGaussianScalar).map (fun z ↦ ∑ i, a i * z i) =
@@ -155,9 +157,9 @@ namespace ProbabilityTheory.iIndepFun
 
 open TauCeti.Probability
 
-/-- **Linear combinations of independent proper complex Gaussians.** If the variables indexed by
-`s` are independent standard proper complex Gaussians, then `∑ i ∈ s, a i * X i` has the law of
-a standard proper complex Gaussian scaled by `√(∑ i ∈ s, ‖a i‖ ^ 2)`. -/
+/-- *Linear combinations of independent proper complex Gaussians.* If the variables indexed by
+{lean}`s` are independent standard proper complex Gaussians, then $`\sum_{i \in s} a(i) X(i)` has
+the law of a standard proper complex Gaussian scaled by {lean}`√(∑ i ∈ s, ‖a i‖ ^ 2)`. -/
 theorem hasLaw_sum_mul_properComplexGaussianScalar {ι Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : ι → Ω → ℂ} {s : Finset ι} (hInd : iIndepFun (s.restrict X) P)
     (hLaw : ∀ i ∈ s, HasLaw (X i) properComplexGaussianScalar P) (a : ι → ℂ) :

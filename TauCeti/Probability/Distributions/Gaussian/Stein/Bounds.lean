@@ -13,58 +13,67 @@ import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Gaussian.Integrable
 import TauCeti.Probability.Distributions.Gaussian.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for the Stein solution of bounded and Lipschitz test functions
 
-Let `γ = gaussianReal 0 1`, `Φ = cdf γ` and `φ = gaussianPDFReal 0 1`, and let `f_h` be the
-solution `TauCeti.Probability.steinSolution h` of the Stein equation
-`f′(w) - w f(w) = h(w) - ∫ h dγ`. If `h` is integrable against `γ` and `|h - ∫ h dγ| ≤ M`
-everywhere, then `f_h` is controlled by the Gaussian tail ratio:
-`|f_h(w)| ≤ M (1 - Φ(|w|)) / φ(w)`. Mills' ratio bounds this ratio by `√(π/2)`, and `|w|` times it
-by `1` (`TauCeti.Probability.one_sub_cdf_abs_div_gaussianPDFReal_le` and
-`TauCeti.Probability.abs_mul_one_sub_cdf_abs_div_gaussianPDFReal_le`), so `|f_h| ≤ M √(π/2)`,
-`|w f_h(w)| ≤ M`, and by the Stein equation in integrated form `f_h` is `2M`-Lipschitz. For an
-almost everywhere strongly measurable `h` with values in `[0, 1]` (which is then integrable) this
-is the bound `|f_h| ≤ √(π/2)` with the Lipschitz constant `2`.
+Let $`\gamma = \operatorname{gaussianReal}(0, 1)`, $`\Phi = \operatorname{cdf}(\gamma)` and
+$`\varphi = \operatorname{gaussianPDFReal}(0, 1)`, and let $`f_h` be the solution
+{forward_lean}`TauCeti.Probability.steinSolution h` of the Stein equation
+$`f'(w) - w f(w) = h(w) - \int h \, d\gamma`. If $`h` is integrable against $`\gamma` and
+$`|h - \int h \, d\gamma| \le M` everywhere, then $`f_h` is controlled by the Gaussian tail ratio:
+$`|f_h(w)| \le M (1 - \Phi(|w|)) / \varphi(w)`. Mills' ratio bounds this ratio by $`\sqrt{\pi/2}`,
+and $`|w|` times it by $`1` ({name}`TauCeti.Probability.one_sub_cdf_abs_div_gaussianPDFReal_le` and
+{name}`TauCeti.Probability.abs_mul_one_sub_cdf_abs_div_gaussianPDFReal_le`), so
+$`|f_h| \le M \sqrt{\pi/2}`, $`|w f_h(w)| \le M`, and by the Stein equation in integrated form
+$`f_h` is $`2M`-Lipschitz. For an almost everywhere strongly measurable $`h` with values in
+$`[0, 1]` (which is then integrable) this is the bound $`|f_h| \le \sqrt{\pi/2}` with the Lipschitz
+constant $`2`.
 
-For the indicator of a half-line `(-∞, z]` the solution has the closed form
-`f_z(w) = Φ(min(w, z)) (1 - Φ(max(w, z))) / φ(w)`. It is nonnegative, increasing up to `z` and
-decreasing after, so its maximum is `Φ(z) (1 - Φ(z)) / φ(z) ≤ √(2π)/4`, and the version
-`w f_z(w) + 1_{w ≤ z} - Φ(z)` of its derivative lies in `[-1, 1]`, so `f_z` is `1`-Lipschitz.
+For the indicator of a half-line $`(-\infty, z]` the solution has the closed form
+$`f_z(w) = \Phi(\min(w, z)) (1 - \Phi(\max(w, z))) / \varphi(w)`. It is nonnegative, increasing up
+to $`z` and decreasing after, so its maximum is
+$`\Phi(z) (1 - \Phi(z)) / \varphi(z) \le \sqrt{2\pi}/4`, and the version
+$`w f_z(w) + 1_{w \le z} - \Phi(z)` of its derivative lies in $`[-1, 1]`, so $`f_z` is
+$`1`-Lipschitz.
 
-For a `K`-Lipschitz test function, `|f_h| ≤ K`, by comparison with the identity test function
+For a $`K`-Lipschitz test function, $`|f_h| \le K`, by comparison with the identity test function
 using the two integral forms of the Stein solution.
 
 ## Main results
 
-* `TauCeti.Probability.steinSolution_nonpos_of_monotone`: a monotone test function integrable
-  against `γ` has a nonpositive Stein solution.
-* `TauCeti.Probability.abs_steinSolution_le`: a `K`-Lipschitz test function satisfies `|f_h| ≤ K`.
+* {forward}`TauCeti.Probability.steinSolution_nonpos_of_monotone`: a monotone test function
+  integrable against $`\gamma` has a nonpositive Stein solution.
+* {forward}`TauCeti.Probability.abs_steinSolution_le`: a $`K`-Lipschitz test function satisfies
+  $`|f_h| \le K`.
 
-* `TauCeti.Probability.abs_steinSolution_le_mul_one_sub_cdf_div`: if `h` is integrable against
-  `γ` and `|h - ∫ h dγ| ≤ M`, then `|f_h(w)| ≤ M (1 - Φ(|w|)) / φ(w)`.
-* `TauCeti.Probability.lipschitzWith_steinSolution_of_abs_le`: if `|w f_h(w) + h(w) - ∫ h dγ| ≤ C`
-  everywhere, then `f_h` is `C`-Lipschitz.
-* `TauCeti.Probability.abs_steinSolution_le_of_abs_sub_le`: under the same hypotheses as above,
-  `|f_h| ≤ M √(π/2)`, `|w f_h(w)| ≤ M`, and `f_h` is `2M`-Lipschitz.
-* `TauCeti.Probability.abs_steinSolution_le_of_mem_Icc`: for an almost everywhere strongly
-  measurable `h` with values in `[0, 1]`, `|f_h| ≤ √(π/2)` and `f_h` is `2`-Lipschitz.
-* `TauCeti.Probability.steinSolution_indicator_Iic_of_le`,
-  `TauCeti.Probability.steinSolution_indicator_Iic_of_lt`: the closed form of the Stein solution
-  of the indicator of `(-∞, z]`.
-* `TauCeti.Probability.steinSolution_indicator_Iic`: for the indicator of `(-∞, z]`,
-  `|f_z| ≤ √(2π)/4` and `f_z` is `1`-Lipschitz; `TauCeti.Probability.steinSolution_indicator_Ioi`
-  is the same for `(z, ∞)`.
+* {forward}`TauCeti.Probability.abs_steinSolution_le_mul_one_sub_cdf_div`: if $`h` is integrable
+  against $`\gamma` and $`|h - \int h \, d\gamma| \le M`, then
+  $`|f_h(w)| \le M (1 - \Phi(|w|)) / \varphi(w)`.
+* {forward}`TauCeti.Probability.lipschitzWith_steinSolution_of_abs_le`: if
+  $`|w f_h(w) + h(w) - \int h \, d\gamma| \le C` everywhere, then $`f_h` is $`C`-Lipschitz.
+* {forward}`TauCeti.Probability.abs_steinSolution_le_of_abs_sub_le`: under the same hypotheses as
+  above, $`|f_h| \le M \sqrt{\pi/2}`, $`|w f_h(w)| \le M`, and $`f_h` is $`2M`-Lipschitz.
+* {forward}`TauCeti.Probability.abs_steinSolution_le_of_mem_Icc`: for an almost everywhere strongly
+  measurable $`h` with values in $`[0, 1]`, $`|f_h| \le \sqrt{\pi/2}` and $`f_h` is $`2`-Lipschitz.
+* {forward}`TauCeti.Probability.steinSolution_indicator_Iic_of_le`,
+  {forward}`TauCeti.Probability.steinSolution_indicator_Iic_of_lt`: the closed form of the Stein
+  solution of the indicator of $`(-\infty, z]`.
+* {forward}`TauCeti.Probability.steinSolution_indicator_Iic`: for the indicator of $`(-\infty, z]`,
+  $`|f_z| \le \sqrt{2\pi}/4` and $`f_z` is $`1`-Lipschitz;
+  {forward}`TauCeti.Probability.steinSolution_indicator_Ioi` is the same for $`(z, \infty)`.
 
 ## References
 
-* I. Nourdin and G. Peccati, *Normal Approximations with Malliavin Calculus*, Cambridge
+* I. Nourdin and G. Peccati, _Normal Approximations with Malliavin Calculus_, Cambridge
   University Press, 2012, Theorem 3.3.1, p. 63, and its proof, p. 64; Theorem 3.4.2 and (3.4.1),
   p. 65.
-* L. H. Y. Chen, L. Goldstein and Q.-M. Shao, *Normal Approximation by Stein's Method*,
+* L. H. Y. Chen, L. Goldstein and Q.-M. Shao, _Normal Approximation by Stein's Method_,
   Springer, 2011, Lemma 2.3, p. 16, and Lemma 2.4, p. 16.
-* F. Daly, *Upper bounds for Stein-type operators*, Electronic Journal of Probability 13 (2008),
+* F. Daly, _Upper bounds for Stein-type operators_, Electronic Journal of Probability 13 (2008),
   566–587, equation (1.6).
 -/
 
@@ -75,8 +84,9 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- The integrand of the Stein solution of `h` with `|h - ∫ h dγ| ≤ M` is bounded on every set
-`S` by `M` times the integral of `exp (-(t ^ 2 / 2))` over `S`. -/
+/-- The integrand of the Stein solution of {lean}`h` with $`|h - \int h \, d\gamma| \le M` is
+bounded on every set {lean}`S` by {lean}`M` times the integral of $`\exp (-(t^2 / 2))` over
+{lean}`S`. -/
 private theorem abs_setIntegral_steinSolution_integrand_le {h : ℝ → ℝ} {M : ℝ}
     (hM : ∀ t, |h t - ∫ x, h x ∂gaussianReal 0 1| ≤ M) (S : Set ℝ) :
     |∫ t in S, (h t - ∫ x, h x ∂gaussianReal 0 1) * exp (-(t ^ 2 / 2))| ≤
@@ -93,8 +103,9 @@ private theorem abs_setIntegral_steinSolution_integrand_le {h : ℝ → ℝ} {M 
     exact mul_le_mul_of_nonneg_right (hM t) (exp_pos _).le
   · simp_rw [exp_neg_sq_div_two_eq_mul_gaussianPDFReal, integral_const_mul]
 
-/-- **The Stein solution of a bounded test function.** If `h` is integrable against the standard
-normal law `γ` and `|h - ∫ h dγ| ≤ M` everywhere, then `|f_h(w)| ≤ M (1 - Φ(|w|)) / φ(w)`. -/
+/-- *The Stein solution of a bounded test function.* If {lean}`h` is integrable against the standard
+normal law $`\gamma` and $`|h - \int h \, d\gamma| \le M` everywhere, then
+$`|f_h(w)| \le M (1 - \Phi(|w|)) / \varphi(w)`. -/
 theorem abs_steinSolution_le_mul_one_sub_cdf_div {h : ℝ → ℝ}
     (hh : Integrable h (gaussianReal 0 1)) {M : ℝ}
     (hM : ∀ t, |h t - ∫ x, h x ∂gaussianReal 0 1| ≤ M) (w : ℝ) :
@@ -119,9 +130,9 @@ theorem abs_steinSolution_le_mul_one_sub_cdf_div {h : ℝ → ℝ}
     rw [integral_Ioi_gaussianPDFReal_eq_cdf 0 one_ne_zero, abs_of_nonneg hw]
     simp [cdf_gaussianReal_zero_one_neg]
 
-/-- **Lipschitz bound from the Stein equation.** If `h` is integrable against the standard normal
-law `γ` and the version `w f_h(w) + h(w) - ∫ h dγ` of `f_h′` is bounded by `C` everywhere, then
-`f_h` is `C`-Lipschitz. -/
+/-- *Lipschitz bound from the Stein equation.* If {lean}`h` is integrable against the standard
+normal law $`\gamma` and the version $`w f_h(w) + h(w) - \int h \, d\gamma` of $`f_h'` is bounded by
+{lean}`C` everywhere, then $`f_h` is {lean}`C`-Lipschitz. -/
 theorem lipschitzWith_steinSolution_of_abs_le {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1))
     {C : ℝ≥0} (hC : ∀ w, |w * steinSolution h w + h w - ∫ x, h x ∂gaussianReal 0 1| ≤ C) :
     LipschitzWith C (steinSolution h) := by
@@ -131,9 +142,9 @@ theorem lipschitzWith_steinSolution_of_abs_le {h : ℝ → ℝ} (hh : Integrable
     rw [Real.norm_eq_abs]
     exact hC w
 
-/-- **Bounds for the Stein solution of a bounded test function.** If `h` is integrable against the
-standard normal law `γ` and `|h - ∫ h dγ| ≤ M` everywhere, then `|f_h| ≤ M √(π/2)`,
-`|w f_h(w)| ≤ M` for every `w`, and `f_h` is `2M`-Lipschitz. -/
+/-- *Bounds for the Stein solution of a bounded test function.* If {lean}`h` is integrable against
+the standard normal law $`\gamma` and $`|h - \int h \, d\gamma| \le M` everywhere, then
+$`|f_h| \le M \sqrt{\pi/2}`, $`|w f_h(w)| \le M` for every $`w`, and $`f_h` is $`2M`-Lipschitz. -/
 theorem abs_steinSolution_le_of_abs_sub_le {h : ℝ → ℝ} (hh : Integrable h (gaussianReal 0 1))
     {M : ℝ≥0} (hM : ∀ t, |h t - ∫ x, h x ∂gaussianReal 0 1| ≤ M) :
     (∀ w, |steinSolution h w| ≤ M * √(π / 2)) ∧ (∀ w, |w * steinSolution h w| ≤ M) ∧
@@ -155,9 +166,9 @@ theorem abs_steinSolution_le_of_abs_sub_le {h : ℝ → ℝ} (hh : Integrable h 
   rw [add_sub_assoc, NNReal.coe_mul, NNReal.coe_ofNat]
   exact (abs_add_le _ _).trans (by linarith [hwf w, hM w])
 
-/-- **Indicator-type test functions.** For an `h` with values in `[0, 1]` that is almost everywhere
-strongly measurable for the standard normal law (for instance a measurable `h`), the Stein
-solution satisfies `|f_h| ≤ √(π/2)` and is `2`-Lipschitz. -/
+/-- *Indicator-type test functions.* For an {lean}`h` with values in $`[0, 1]` that is almost
+everywhere strongly measurable for the standard normal law (for instance a measurable {lean}`h`),
+the Stein solution satisfies $`|f_h| \le \sqrt{\pi/2}` and is $`2`-Lipschitz. -/
 theorem abs_steinSolution_le_of_mem_Icc {h : ℝ → ℝ} (hm : AEStronglyMeasurable h (gaussianReal 0 1))
     (hh : ∀ x, h x ∈ Icc (0 : ℝ) 1) :
     (∀ x, |steinSolution h x| ≤ √(π / 2)) ∧ LipschitzWith 2 (steinSolution h) := by
@@ -177,7 +188,8 @@ theorem abs_steinSolution_le_of_mem_Icc {h : ℝ → ℝ} (hm : AEStronglyMeasur
 
 /-! ### Half-lines -/
 
-/-- `e^{w²/2}` times the integral of `c e^{-t²/2}` over `S` is `c γ(S) / φ(w)`. -/
+/-- $`e^{w^2/2}` times the integral of $`c e^{-t^2/2}` over {lean}`S` is
+$`c \gamma(S) / \varphi(w)`. -/
 private theorem exp_mul_setIntegral_const_mul_exp (w c : ℝ) (S : Set ℝ) :
     exp (w ^ 2 / 2) * ∫ t in S, c * exp (-(t ^ 2 / 2)) =
       c * (gaussianReal 0 1).real S / gaussianPDFReal 0 1 w := by
@@ -191,7 +203,8 @@ private theorem exp_mul_setIntegral_const_mul_exp (w c : ℝ) (S : Set ℝ) :
     div_eq_mul_inv _ (gaussianPDFReal 0 1 w), ← exp_sq_div_two_mul_sqrt_eq_inv_gaussianPDFReal]
   ring
 
-/-- The Stein solution of the indicator of `(-∞, z]` at `w ≤ z` is `(1 - Φ(z)) Φ(w) / φ(w)`. -/
+/-- The Stein solution of the indicator of $`(-\infty, z]` at $`w \le z` is
+$`(1 - \Phi(z)) \Phi(w) / \varphi(w)`. -/
 theorem steinSolution_indicator_Iic_of_le {z w : ℝ} (hwz : w ≤ z) :
     steinSolution ((Iic z).indicator 1) w =
       (1 - cdf (gaussianReal 0 1) z) * (cdf (gaussianReal 0 1) w / gaussianPDFReal 0 1 w) := by
@@ -201,7 +214,8 @@ theorem steinSolution_indicator_Iic_of_le {z w : ℝ} (hwz : w ≤ z) :
   · ring
   · simp [indicator_of_mem (mem_Iic.2 (le_trans (mem_Iic.1 ht) hwz))]
 
-/-- The Stein solution of the indicator of `(-∞, z]` at `w > z` is `Φ(z) (1 - Φ(w)) / φ(w)`. -/
+/-- The Stein solution of the indicator of $`(-\infty, z]` at $`w > z` is
+$`\Phi(z) (1 - \Phi(w)) / \varphi(w)`. -/
 theorem steinSolution_indicator_Iic_of_lt {z w : ℝ} (hzw : z < w) :
     steinSolution ((Iic z).indicator 1) w =
       cdf (gaussianReal 0 1) z * ((1 - cdf (gaussianReal 0 1) w) / gaussianPDFReal 0 1 w) := by
@@ -216,7 +230,7 @@ theorem steinSolution_indicator_Iic_of_lt {z w : ℝ} (hzw : z < w) :
     ring
   · simp [indicator_of_notMem (notMem_Iic.2 (hzw.trans (mem_Ioi.1 ht)))]
 
-/-- For `w ≤ z`, `0 ≤ (1 - Φ(z)) (1 + w Φ(w)/φ(w)) ≤ 1`. -/
+/-- For $`w \le z`, $`0 \le (1 - \Phi(z)) (1 + w \Phi(w)/\varphi(w)) \le 1`. -/
 private theorem one_sub_cdf_mul_one_add_mul_mem_Icc {w z : ℝ} (hwz : w ≤ z) :
     (1 - cdf (gaussianReal 0 1) z) *
       (1 + w * (cdf (gaussianReal 0 1) w / gaussianPDFReal 0 1 w)) ∈ Icc (0 : ℝ) 1 := by
@@ -240,8 +254,9 @@ private theorem one_sub_cdf_mul_one_add_mul_mem_Icc {w z : ℝ} (hwz : w ≤ z) 
         gaussianPDFReal 0 1 w)) := by ring
     nlinarith [mul_le_mul_of_nonneg_left hM hΦw, hk, e]
 
-/-- The Stein solution of the indicator of `(-∞, z]` takes values in
-`[0, Φ(z) (1 - Φ(z)) / φ(z)]`: it is nonnegative, increasing up to `z` and decreasing after. -/
+/-- The Stein solution of the indicator of $`(-\infty, z]` takes values in
+$`[0, \Phi(z) (1 - \Phi(z)) / \varphi(z)]`: it is nonnegative, increasing up to {lean}`z` and
+decreasing after. -/
 private theorem steinSolution_indicator_Iic_mem_Icc (z w : ℝ) :
     steinSolution ((Iic z).indicator 1) w ∈ Icc 0
       (cdf (gaussianReal 0 1) z * (1 - cdf (gaussianReal 0 1) z) / gaussianPDFReal 0 1 z) := by
@@ -263,8 +278,8 @@ private theorem steinSolution_indicator_Iic_mem_Icc (z w : ℝ) :
     refine ⟨mul_nonneg hΦz' (hF _), ?_⟩
     exact mul_le_mul_of_nonneg_left (monotone_cdf_div_gaussianPDFReal (by linarith)) hΦz'
 
-/-- **Half-line test functions.** For the indicator of a half-line `(-∞, z]`, the Stein solution
-satisfies `|f_z| ≤ √(2π)/4` and is `1`-Lipschitz. -/
+/-- *Half-line test functions.* For the indicator of a half-line $`(-\infty, z]`, the Stein solution
+satisfies $`|f_z| \le \sqrt{2\pi}/4` and is $`1`-Lipschitz. -/
 theorem steinSolution_indicator_Iic (z : ℝ) :
     (∀ x, |steinSolution ((Iic z).indicator 1) x| ≤ √(2 * π) / 4) ∧
       LipschitzWith 1 (steinSolution ((Iic z).indicator 1)) := by
@@ -291,8 +306,8 @@ theorem steinSolution_indicator_Iic (z : ℝ) :
       rw [steinSolution_indicator_Iic_of_lt hzw, indicator_of_notMem (notMem_Iic.2 hzw)]
       constructor <;> nlinarith [h.1, h.2]
 
-/-- **Upper half-lines.** The Stein solution of the indicator of `(z, ∞)` is the negative of that
-of `(-∞, z]`, so it also satisfies `|f| ≤ √(2π)/4` and is `1`-Lipschitz. -/
+/-- *Upper half-lines.* The Stein solution of the indicator of $`(z, \infty)` is the negative of
+that of $`(-\infty, z]`, so it also satisfies $`|f| \le \sqrt{2\pi}/4` and is $`1`-Lipschitz. -/
 theorem steinSolution_indicator_Ioi (z : ℝ) :
     (∀ x, |steinSolution ((Ioi z).indicator 1) x| ≤ √(2 * π) / 4) ∧
       LipschitzWith 1 (steinSolution ((Ioi z).indicator 1)) := by
@@ -320,8 +335,8 @@ theorem steinSolution_nonpos_of_monotone {h : ℝ → ℝ} (hh : Integrable h (g
     refine neg_nonpos.mpr (mul_nonneg (exp_pos _).le (setIntegral_nonneg measurableSet_Ioi ?_))
     exact fun t ht => mul_nonneg (sub_nonneg.mpr (hw.trans (hm (le_of_lt ht)))) (exp_pos _).le
 
-/-- For a `K`-Lipschitz test function, the Stein solution has absolute value at most `K`.
-See Daly, (1.6) with `j = 1`. -/
+/-- For a {lean}`K`-Lipschitz test function, the Stein solution has absolute value at most
+{lean}`K`. See Daly, (1.6) with $`j = 1`. -/
 theorem abs_steinSolution_le {K : ℝ≥0} {h : ℝ → ℝ} (hh : LipschitzWith K h) (w : ℝ) :
     |steinSolution h w| ≤ K := by
   have hid : MemLp (id : ℝ → ℝ) 1 (gaussianReal 0 1) := memLp_id_gaussianReal 1

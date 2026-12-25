@@ -6,16 +6,17 @@ Authors: Claude
 module
 
 public import TauCeti.Probability.Distributions.Wishart.Inverse.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter measurability of the inverse-Wishart family
 
-This file proves that `TauCeti.Probability.inverseWishartMeasure` is measurable jointly in its real
-degree
-and scale matrix.
-The scale is first presented by all its coordinates,
-as required for a matrix-parameterized probability kernel.
-A second theorem restricts the scale to the symmetric-matrix carrier.
+This file proves that {name}`TauCeti.Probability.inverseWishartMeasure` is measurable jointly in its
+real degree and scale matrix. The scale is first presented by all its coordinates, as required for a
+matrix-parameterized probability kernel. A second theorem restricts the scale to the
+symmetric-matrix carrier.
 
 These results are what is needed to use the inverse-Wishart law as a probability kernel
 whose degree and scale are themselves random, for instance as a conjugate prior in hierarchical
@@ -23,12 +24,10 @@ models.
 
 ## Main results
 
-* `TauCeti.Probability.measurable_inverseWishartMeasure` gives joint measurability in the degree and
-  all
-  coordinates of the scale matrix.
-* `TauCeti.Probability.measurable_inverseWishartMeasure_selfAdjoint` gives the corresponding result
-  when the
-  scale ranges over the symmetric-matrix carrier.
+* {forward}`TauCeti.Probability.measurable_inverseWishartMeasure` gives joint measurability in the
+  degree and all coordinates of the scale matrix.
+* {forward}`TauCeti.Probability.measurable_inverseWishartMeasure_selfAdjoint` gives the
+  corresponding result when the scale ranges over the symmetric-matrix carrier.
 -/
 
 public section
@@ -45,7 +44,7 @@ variable {p : ℕ}
 
 /-! ### Parameter measurability -/
 
-/-- **Parameter measurability of the inverse-Wishart law.** The law is measurable jointly in its
+/-- *Parameter measurability of the inverse-Wishart law.* The law is measurable jointly in its
 real degree and every coordinate of its scale matrix, which is what an inverse-Wishart kernel with
 a random degree and scale needs. -/
 @[fun_prop]

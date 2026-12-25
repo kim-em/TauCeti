@@ -8,17 +8,19 @@ module
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Basic
 public import TauCeti.Probability.Distributions.Poisson.Basic
 
+set_option doc.verso true
+
 /-!
 # Exponential moments of noncentral chi-squared laws
 
-For nonnegative degree `k` and noncentrality `l`, the moment-generating function is
-`(1 - 2 * t) ^ (-(k / 2)) * exp (l * t / (1 - 2 * t))` below `1 / 2`.
+For nonnegative degree $`k` and noncentrality $`l`, the moment-generating function is
+$`(1 - 2 \cdot t)^{-(k / 2)} \cdot \exp (l \cdot t / (1 - 2 \cdot t))` below $`1 / 2`.
 The exponential-integrability domain is exactly this half-line unless both parameters vanish,
 when the law is the point mass at zero and every exponential moment exists.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -68,7 +70,7 @@ private theorem lintegral_exp_mul_noncentralChiSquaredMeasure (hk : 0 ≤ k)
     lintegral_ofReal_poissonMeasure (by intro n; positivity) (l / 2)
       (hasSum_pow_poissonMeasure (l / 2) ((1 - 2 * t)⁻¹)), hparam]
 
-/-- Every exponential moment below `1 / 2` exists, including at the double-zero Dirac boundary
+/-- Every exponential moment below $`1 / 2` exists, including at the double-zero Dirac boundary
 and at negative degrees, where the law is zero. -/
 theorem integrable_exp_mul_noncentralChiSquaredMeasure
     (l : ℝ≥0) (ht : t < 2⁻¹) :
@@ -82,7 +84,7 @@ theorem integrable_exp_mul_noncentralChiSquaredMeasure
     lintegral_exp_mul_noncentralChiSquaredMeasure hk l ht]
   exact ENNReal.ofReal_lt_top
 
-/-- The noncentral chi-squared mgf, valid below `1 / 2` even when the law is Dirac. -/
+/-- The noncentral chi-squared mgf, valid below $`1 / 2` even when the law is Dirac. -/
 @[simp]
 theorem mgf_id_noncentralChiSquaredMeasure (hk : 0 ≤ k) (l : ℝ≥0) (ht : t < 2⁻¹) :
     mgf id (noncentralChiSquaredMeasure k l) t =
@@ -107,7 +109,7 @@ theorem cgf_id_noncentralChiSquaredMeasure (hk : 0 ≤ k) (l : ℝ≥0) (ht : t 
   rw [cgf, mgf_id_noncentralChiSquaredMeasure hk l ht,
     log_mul (Real.rpow_pos_of_pos hb _).ne' (exp_pos _).ne', log_rpow hb, log_exp]
 
-/-- At or above `1 / 2`, the exponential integrand is not integrable under any valid
+/-- At or above $`1 / 2`, the exponential integrand is not integrable under any valid
 noncentral chi-squared law other than the double-zero Dirac law. -/
 theorem not_integrable_exp_mul_noncentralChiSquaredMeasure (hk : 0 ≤ k)
     (hne : k ≠ 0 ∨ l ≠ 0) (ht : 2⁻¹ ≤ t) :
@@ -121,8 +123,8 @@ theorem not_integrable_exp_mul_noncentralChiSquaredMeasure (hk : 0 ≤ k)
   rw [integrableExpSet_id_chiSquaredMeasure hdeg] at hmem
   exact (not_lt.mpr ht) (by simpa only [mem_Iio, one_div] using hmem)
 
-/-- The exact exponential domain is all of `ℝ` at the double-zero boundary and `(-∞, 1/2)`
-at every other valid degree and noncentrality. -/
+/-- The exact exponential domain is all of $`\mathbb{R}` at the double-zero boundary and
+$`(-\infty, 1/2)` at every other valid degree and noncentrality. -/
 @[simp]
 theorem integrableExpSet_id_noncentralChiSquaredMeasure (hk : 0 ≤ k) (l : ℝ≥0) :
     integrableExpSet id (noncentralChiSquaredMeasure k l) =

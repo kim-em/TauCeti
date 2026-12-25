@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Probability.Distributions.Multinomial.Transforms
 public import Mathlib.Topology.Algebra.Monoid.FunOnFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aggregation of multinomial cells
 
 Combining cells of a multinomial count vector again gives a multinomial distribution. For a map
-`f : ι → κ`, the count in a target cell `j` is the sum of all source counts over the fibre of
-`j`, which is Mathlib's `FunOnFinite.map f`, while `Convexity.StdSimplex.map f` sums the
-corresponding cell probabilities.
+$`f : \iota \to \kappa`, the count in a target cell $`j` is the sum of all source counts over the
+fibre of $`j`, which is Mathlib's {name}`FunOnFinite.map` applied to $`f`, while
+{name}`Convexity.StdSimplex.map` applied to $`f` sums the corresponding cell probabilities.
 
 This aggregation law supports coarsening a multinomial model by merging categories while
 preserving its multinomial form.
 
 ## Main results
 
-* `TauCeti.Probability.map_funOnFinite_map_multinomialMeasure`: aggregation sends a
+* {forward}`TauCeti.Probability.map_funOnFinite_map_multinomialMeasure`: aggregation sends a
   multinomial law to the multinomial law with aggregated probabilities.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley, 1997,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley, 1997,
   Chapter 35.
 -/
 
@@ -91,9 +94,9 @@ private theorem sum_map_weights_mul_cexp (f : ι → κ) (p : StdSimplex NNReal 
       rw [Finsupp.sum_fintype]
       simp
 
-/-- **Aggregation law for the multinomial distribution.** Combining cells along `f` gives the
+/-- *Aggregation law for the multinomial distribution.* Combining cells along {lean}`f` gives the
 multinomial law whose target-cell probabilities are the sums of the source probabilities over
-the fibres of `f`. -/
+the fibres of {lean}`f`. -/
 @[simp]
 theorem map_funOnFinite_map_multinomialMeasure (f : ι → κ) (n : ℕ)
     (p : StdSimplex NNReal ι) :

@@ -13,27 +13,31 @@ import TauCeti.Probability.Distributions.Beta.Product
 import TauCeti.Probability.Distributions.Beta.Square
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Coordinates and projections of a uniform ball point
 
-In dimension `d ≥ 1`, a coordinate `Xᵢ` of a uniform point of the centered unit ball satisfies
-`(Xᵢ + 1) / 2 ∼ Beta ((d + 1) / 2) ((d + 1) / 2)`. Real linear observables of any uniform ball
-law are affine images of this symmetric Beta law. For nonconstant projections of positive-radius
-balls, their cdfs follow from the incomplete Beta function. Quantiles follow from its inverse,
-including constant observables and balls of radius zero.
+In dimension $`d \ge 1`, a coordinate $`X_i` of a uniform point of the centered unit ball satisfies
+$`(X_i + 1) / 2 \sim \operatorname{Beta}\left(\frac{d + 1}{2}, \frac{d + 1}{2}\right)`. Real linear
+observables of any uniform ball law are affine images of this symmetric Beta law. For nonconstant
+projections of positive-radius balls, their cdfs follow from the incomplete Beta function. Quantiles
+follow from its inverse, including constant observables and balls of radius zero.
 
 The squared coordinate is the product of the independent squared radius and squared sphere
 coordinate. The Beta product identity identifies its law; antipodal symmetry then determines
 the signed coordinate. The one-dimensional case uses that the squared coordinate is the
 squared radius.
 
-The proof reuses `map_sphereDirection_prod_uniformBallMeasure`, `map_mul_prod_betaMeasure`, and
-`MeasureTheory.Measure.eq_of_map_sq_eq_of_map_neg_eq_self`. The projection argument uses an
-orthonormal coordinate system and Mathlib's `Submodule.reflection_sub`.
+The proof reuses
+{name (full := TauCeti.Probability.map_sphereDirection_prod_uniformBallMeasure)}`map_sphereDirection_prod_uniformBallMeasure`,
+{name (full := TauCeti.Probability.map_mul_prod_betaMeasure)}`map_mul_prod_betaMeasure`, and
+{name}`MeasureTheory.Measure.eq_of_map_sq_eq_of_map_neg_eq_self`. The projection argument uses an
+orthonormal coordinate system and Mathlib's {name}`Submodule.reflection_sub`.
 
 ## References
 
-* K.-T. Fang, S. Kotz, K. W. Ng, *Symmetric Multivariate and Related Distributions*,
+* K.-T. Fang, S. Kotz, K. W. Ng, _Symmetric Multivariate and Related Distributions_,
   Chapman and Hall, 1990, Chapter 2.
 -/
 
@@ -49,7 +53,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι]
 
 /-- The square of a coordinate of a uniform point in the unit ball has Beta law with
-shapes `1 / 2` and `(d + 1) / 2`, including dimension one. -/
+shapes $`1 / 2` and $`(d + 1) / 2`, including dimension one. -/
 @[simp]
 theorem map_sq_eval_uniformBallMeasure (i : ι) :
     (uniformBallMeasure (0 : EuclideanSpace ℝ ι) 1).map (fun x ↦ x i ^ 2) =
@@ -107,7 +111,7 @@ theorem map_sq_eval_uniformBallMeasure (i : ι) :
         ring
 
 /-- A coordinate of a uniform unit-ball point is a symmetric Beta variable affinely
-transported from `(0, 1)` to `(-1, 1)`. -/
+transported from $`(0, 1)` to $`(-1, 1)`. -/
 theorem map_eval_uniformBallMeasure (i : ι) :
     (uniformBallMeasure (0 : EuclideanSpace ℝ ι) 1).map (fun x ↦ x i) =
       (betaMeasure (((Fintype.card ι : ℝ) + 1) / 2)
@@ -129,8 +133,8 @@ theorem map_eval_uniformBallMeasure (i : ι) :
         simp only [Function.comp_def, PiLp.neg_apply]
       _ = _ := by rw [hneg]
 
-/-- Rescaling a unit-ball coordinate to `(0, 1)` gives the symmetric Beta law with
-shape `(d + 1) / 2`. -/
+/-- Rescaling a unit-ball coordinate to $`(0, 1)` gives the symmetric Beta law with
+shape $`(d + 1) / 2`. -/
 @[simp]
 theorem map_add_one_div_two_eval_uniformBallMeasure (i : ι) :
     (uniformBallMeasure (0 : EuclideanSpace ℝ ι) 1).map (fun x ↦ (x i + 1) / 2) =
@@ -141,8 +145,8 @@ theorem map_add_one_div_two_eval_uniformBallMeasure (i : ι) :
   have hinv : (fun x : ℝ ↦ ((-1 + 2 * x) + 1) / 2) = id := by ext x; dsimp; ring
   simpa only [Function.comp_def, hinv, Measure.map_id] using h
 
-/-- The cdf of a unit-ball coordinate is the symmetric incomplete Beta cdf at `(x + 1) / 2`,
-including the constant extensions outside `[-1, 1]`. -/
+/-- The cdf of a unit-ball coordinate is the symmetric incomplete Beta cdf at $`(x + 1) / 2`,
+including the constant extensions outside $`[-1, 1]`. -/
 theorem cdf_map_eval_uniformBallMeasure (i : ι) (x : ℝ) :
     cdf ((uniformBallMeasure (0 : EuclideanSpace ℝ ι) 1).map (fun x ↦ x i)) x =
       regularizedIncompleteBeta (((Fintype.card ι : ℝ) + 1) / 2)

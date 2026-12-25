@@ -18,10 +18,11 @@ $`\nu(\operatorname{univ})` and normalized jump measure
 $`\operatorname{cond}(\nu, \operatorname{univ})`. Adding two intensities convolves their laws, so
 jumps in disjoint measurable regions can be separated into independent compound Poisson sums. Zero
 intensity gives the point mass at zero, even though its normalized jump measure is zero. For any
-intensity $`\nu` and set $`s`, the rate `(ν s).toNNReal` and jump law {forward_lean}`cond ν s` give
-a probability law
+intensity $`\nu` and set $`s`, the rate {name}`ENNReal.toNNReal` of $`\nu(s)` and jump law
+{forward_lean}`cond ν s` give a probability law
 ({forward (full := TauCeti.Probability.isProbabilityMeasure_compoundPoissonMeasure_cond)}`isProbabilityMeasure_compoundPoissonMeasure_cond`):
-when $`\nu s` is zero or infinite, `(ν s).toNNReal` vanishes and the law is the point mass at zero.
+when $`\nu s` is zero or infinite, {name}`ENNReal.toNNReal` of $`\nu(s)` vanishes and the law is the
+point mass at zero.
 
 The characteristic-function formula uses the unnormalized intensity directly. This avoids
 requiring positive mass for each part when decomposing an intensity.

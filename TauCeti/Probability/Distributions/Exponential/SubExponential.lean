@@ -10,10 +10,12 @@ public import TauCeti.Probability.Moments.SubExponential
 public import TauCeti.Analysis.SpecialFunctions.Exp.CenteredBound
 public import Mathlib.Probability.Moments.SubGaussian
 
+set_option doc.verso true
+
 /-!
 # Exponential variables are sub-exponential
 
-For a positive rate `r`, the exponential law is sub-exponential with parameter `2 / r`,
+For a positive rate $`r`, the exponential law is sub-exponential with parameter $`2 / r`,
 but neither it nor its centered version is sub-Gaussian.
 -/
 
@@ -24,7 +26,7 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- A quadratic MGF bound for `t ≤ r/2`. -/
+/-- A quadratic MGF bound for $`t \le r/2`. -/
 theorem mgf_centered_expMeasure_le {r t : ℝ} (hr : 0 < r) (ht : t ≤ r / 2) :
     mgf (fun x : ℝ => x - r⁻¹) (expMeasure r) t ≤ exp (2 * (t / r) ^ 2) := by
   have ht1 : t < r := by linarith
@@ -38,7 +40,7 @@ theorem mgf_centered_expMeasure_le {r t : ℝ} (hr : 0 < r) (ht : t ≤ r / 2) :
   rw [heq]
   simpa [div_eq_mul_inv] using Real.exp_neg_div_one_sub_le htr
 
-/-- Every positive-rate exponential law is sub-exponential with parameter `2 / r`. -/
+/-- Every positive-rate exponential law is sub-exponential with parameter $`2 / r`. -/
 theorem hasSubexponentialMGF_expMeasure {r : ℝ} (hr : 0 < r) :
     letI : IsProbabilityMeasure (expMeasure r) := isProbabilityMeasure_expMeasure hr
     HasSubexponentialMGF (fun x : ℝ => x) (2 / r) (expMeasure r) := by

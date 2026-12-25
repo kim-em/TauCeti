@@ -9,30 +9,36 @@ public import TauCeti.Analysis.SpecialFunctions.IncompleteBeta.Basic
 public import TauCeti.Probability.Cdf
 public import TauCeti.Probability.Distributions.NegativeBinomial.Basic
 import TauCeti.Probability.Distributions.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The negative-binomial cumulative distribution function
 
-For a positive real shape `r` and a success probability `p` in `(0, 1]`, the cumulative mass of
-the negative-binomial law through `k` is the regularized incomplete beta value `I_p(r, k + 1)`.
+For a positive real shape $`r` and a success probability $`p` in $`(0, 1]`, the cumulative mass of
+the negative-binomial law through $`k` is the regularized incomplete beta value $`I_p(r, k + 1)`.
 This is the discrete counterpart of the beta integral: it identifies the lower tail of a
 negative-binomial law with a beta probability, so that questions about how much mass sits below a
 cutoff become questions about the incomplete beta function.
 
-Everything else here is read off from that identity.  The cdf of the real-valued pushforward is
-zero below the origin and, at a nonnegative point `x`, is `I_p(r, ⌊x⌋₊ + 1)`, and the same
-statement in `HasLaw` form measures the event `{X ≤ k}` for a negative-binomial random variable.
+Everything else here is read off from that identity. The cdf of the real-valued pushforward is zero
+below the origin and, at a nonnegative point $`x`, is $`I_p(r, \lfloor x\rfloor_+ + 1)`, and the
+same statement in {name}`ProbabilityTheory.HasLaw` form measures the event $`\{X \le k\}` for a
+negative-binomial random variable.
 
 ## Main results
 
-* `TauCeti.Probability.negativeBinomialMeasure_real_Iic` computes the native cumulative mass;
-* `TauCeti.Probability.cdf_map_cast_negativeBinomialMeasure` computes the cdf of the cast law;
-* `TauCeti.Probability.measureReal_le_of_hasLaw_negativeBinomialMeasure` gives the corresponding
-  random-variable statement.
+* {forward}`TauCeti.Probability.negativeBinomialMeasure_real_Iic` computes the native cumulative
+  mass;
+* {forward}`TauCeti.Probability.cdf_map_cast_negativeBinomialMeasure` computes the cdf of the cast
+  law;
+* {forward}`TauCeti.Probability.measureReal_le_of_hasLaw_negativeBinomialMeasure` gives the
+  corresponding random-variable statement.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 5.
 -/
 
@@ -138,8 +144,8 @@ theorem cdf_map_cast_negativeBinomialMeasure_of_neg {x : ℝ} (hx : x < 0) :
 
 /-! ### Random-variable corollary -/
 
-/-- A natural-valued random variable with a negative-binomial law is at most `k` with probability
-`I_p(r, k + 1)`. -/
+/-- A natural-valued random variable with a negative-binomial law is at most {lean}`k` with
+probability $`I_p(r, k + 1)`. -/
 theorem measureReal_le_of_hasLaw_negativeBinomialMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℕ} (hX : HasLaw X (negativeBinomialMeasure r p) P)
     (hr : 0 < r) (hp : 0 < p) (hp1 : p ≤ 1) (k : ℕ) :

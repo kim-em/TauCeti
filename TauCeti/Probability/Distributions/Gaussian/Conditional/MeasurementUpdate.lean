@@ -7,26 +7,29 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.Control.Riccati
 public import TauCeti.Probability.Distributions.Gaussian.Conditional.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The measurement update as a Gaussian conditional covariance
 
-A state with covariance `P`, observed through `C` with independent noise of covariance `R`, forms
-with the observation a jointly Gaussian vector whose covariance has the blocks `P`, `P Cᵀ`, `C P`
-and the innovation covariance `C P Cᵀ + R`. When the innovation covariance is positive definite,
-the conditional covariance of the state given the observation, `Matrix.gaussianCondCov` of that
-block matrix, is the measurement update of the Kalman filter. This identifies the covariance
-update of one filter step with the Schur-complement conditional covariance
-`Matrix.gaussianCondCov` of the joint block covariance.
+A state with covariance $`P`, observed through $`C` with independent noise of covariance $`R`, forms
+with the observation a jointly Gaussian vector whose covariance has the blocks $`P`, $`P C^T`,
+$`C P` and the innovation covariance $`C P C^T + R`. When the innovation covariance is positive
+definite, the conditional covariance of the state given the observation,
+{name}`Matrix.gaussianCondCov` of that block matrix, is the measurement update of the Kalman filter.
+This identifies the covariance update of one filter step with the Schur-complement conditional
+covariance {name}`Matrix.gaussianCondCov` of the joint block covariance.
 
 ## Main results
 
-* `Matrix.gaussianCondCov_fromBlocks_innovationCov`: the conditional covariance of the state given
-  one observation is `Matrix.measurementUpdate C R P`.
+* {forward}`Matrix.gaussianCondCov_fromBlocks_innovationCov`: the conditional covariance of the
+  state given one observation is {name}`Matrix.measurementUpdate` applied to $`C`, $`R` and $`P`.
 
 ## References
 
-* Brian D. O. Anderson and John B. Moore, *Optimal Filtering*, Prentice-Hall, 1979, §3.1.
+* Brian D. O. Anderson and John B. Moore, _Optimal Filtering_, Prentice-Hall, 1979, §3.1.
 -/
 
 public section
@@ -36,10 +39,10 @@ namespace Matrix
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq κ]
   {P : Matrix ι ι ℝ} {C : Matrix κ ι ℝ} {R : Matrix κ κ ℝ}
 
-/-- When the innovation covariance `S = C P Cᵀ + R` is positive definite, the conditional
-covariance of the first block of the block matrix with blocks `P`, `P Cᵀ`, `C P` and `S`, which is
-the joint covariance of a state and of its observation through `C` with noise covariance `R`, is
-the measurement update of `P`. -/
+/-- When the innovation covariance $`S = C P C^T + R` is positive definite, the conditional
+covariance of the first block of the block matrix with blocks {lean}`P`, $`P C^T`, $`C P` and $`S`,
+which is the joint covariance of a state and of its observation through {lean}`C` with noise
+covariance {lean}`R`, is the measurement update of {lean}`P`. -/
 theorem gaussianCondCov_fromBlocks_innovationCov (hS : (innovationCov C R P).PosDef) :
     (fromBlocks P (P * Cᵀ) (C * P) (innovationCov C R P)).gaussianCondCov =
       measurementUpdate C R P := by

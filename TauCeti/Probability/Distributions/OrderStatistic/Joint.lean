@@ -11,29 +11,32 @@ public import TauCeti.Probability.Distributions.Uniform.Basic
 import TauCeti.Probability.Independence.InfinitePi
 import TauCeti.Data.Fin.Tuple.Sort
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint laws of order statistics
 
 Sorting an iid sample from an atomless law restricts its product law to the strictly
 increasing chamber and multiplies it by the factorial of the sample size. For unit
-uniform samples this gives density `n!` on the ordered open unit cube, relative to
+uniform samples this gives density $`n!` on the ordered open unit cube, relative to
 product Lebesgue measure. The joint density, unlike the individual beta marginals,
 retains the dependence needed to compute the law of the spacings.
 
-The chamber decomposition uses Mathlib's `Tuple.sort` and measure-preserving
+The chamber decomposition uses Mathlib's {name}`Tuple.sort` and measure-preserving
 coordinate permutations: a measure under which almost every tuple has distinct entries is the sum
 of its restrictions to the strictly increasing chambers
-(`TauCeti.Probability.eq_sum_restrict_setOf_strictMono_comp`). Ties form a null set by
-`TauCeti.Probability.ae_injective_infinitePi`. If such a measure is moreover invariant under
-permutations of the coordinates, a permutation-invariant set or statistic has `n!` times its mass
+({forward}`TauCeti.Probability.eq_sum_restrict_setOf_strictMono_comp`). Ties form a null set by
+{name}`TauCeti.Probability.ae_injective_infinitePi`. If such a measure is moreover invariant under
+permutations of the coordinates, a permutation-invariant set or statistic has $`n!` times its mass
 or law on any one chamber
-(`TauCeti.Probability.measure_eq_factorial_mul_measure_inter_setOf_strictMono_comp`,
-`TauCeti.Probability.map_eq_nsmul_map_restrict_setOf_strictMono_comp`).
+({forward}`TauCeti.Probability.measure_eq_factorial_mul_measure_inter_setOf_strictMono_comp`,
+{forward}`TauCeti.Probability.map_eq_nsmul_map_restrict_setOf_strictMono_comp`).
 
 ## References
 
-* H. A. David and H. N. Nagaraja, *Order Statistics*, 3rd ed., Wiley, 2003, §2.1.
+* H. A. David and H. N. Nagaraja, _Order Statistics_, 3rd ed., Wiley, 2003, §2.1.
 -/
 
 public section
@@ -66,15 +69,16 @@ theorem map_orderStatistics_pi_restrict_strictMono_comp [OpensMeasurableSpace α
   rw [orderStatistic_def]
   exact congrFun (Tuple.unique_monotone (Tuple.monotone_sort x) hx.monotone) i
 
-/-- The strictly increasing chamber of a coordinate permutation `σ`, the set of tuples `x` with
-`x ∘ σ` strictly increasing, is measurable. -/
+/-- The strictly increasing chamber of a coordinate permutation {lean}`σ`, the set of tuples $`x`
+with $`x \circ \sigma` strictly increasing, is measurable. -/
 theorem measurableSet_setOf_strictMono_comp [OpensMeasurableSpace α] (σ : Equiv.Perm (Fin n)) :
     MeasurableSet {x : Fin n → α | StrictMono (x ∘ σ)} :=
   measurableSet_setOf_strictMono.preimage (Measurable.of_eval fun i ↦ measurable_pi_apply (σ i))
 
 /-- A measure on tuples under which almost every tuple has distinct entries is the sum of its
-restrictions to the strictly increasing chambers `{x | StrictMono (x ∘ σ)}`, one for each
-permutation `σ`: the chambers are disjoint and cover every tuple with distinct entries. -/
+restrictions to the strictly increasing chambers
+{lean}`fun σ : Equiv.Perm (Fin n) ↦ {x : Fin n → α | StrictMono (x ∘ σ)}`, one for each permutation
+$`\sigma`: the chambers are disjoint and cover every tuple with distinct entries. -/
 theorem eq_sum_restrict_setOf_strictMono_comp [OpensMeasurableSpace α]
     {ρ : Measure (Fin n → α)} (hinj : ∀ᵐ x ∂ρ, Injective x) :
     ρ = Measure.sum fun σ : Equiv.Perm (Fin n) ↦ ρ.restrict {x | StrictMono (x ∘ σ)} := by
@@ -116,7 +120,7 @@ theorem measure_inter_setOf_strictMono_comp_eq
   rw [← hpre, (hρ _).measure_preimage_emb (hemb _)]
 
 /-- A measure invariant under all permutations of the coordinates, under which almost every
-tuple has distinct entries, gives a permutation-invariant set `n!` times the mass of its
+tuple has distinct entries, gives a permutation-invariant set $`n!` times the mass of its
 intersection with any one strictly increasing chamber. -/
 theorem measure_eq_factorial_mul_measure_inter_setOf_strictMono_comp
     (hρ : ∀ σ : Equiv.Perm (Fin n), MeasurePreserving (fun x : Fin n → α ↦ x ∘ σ) ρ ρ)
@@ -130,9 +134,9 @@ theorem measure_eq_factorial_mul_measure_inter_setOf_strictMono_comp
     measure_inter_setOf_strictMono_comp_eq hρ hSσ _ τ]
   rw [Finset.sum_const, Finset.card_univ, Fintype.card_perm, Fintype.card_fin, nsmul_eq_mul]
 
-/-- **Laws of symmetric statistics of an exchangeable measure.** For a measure invariant under all
+/-- *Laws of symmetric statistics of an exchangeable measure.* For a measure invariant under all
 permutations of the coordinates, under which almost every tuple has distinct entries, the law of
-a permutation-invariant statistic is `n!` times its law on any one strictly increasing chamber. -/
+a permutation-invariant statistic is $`n!` times its law on any one strictly increasing chamber. -/
 theorem map_eq_nsmul_map_restrict_setOf_strictMono_comp {β : Type*} [MeasurableSpace β]
     (hρ : ∀ σ : Equiv.Perm (Fin n), MeasurePreserving (fun x : Fin n → α ↦ x ∘ σ) ρ ρ)
     (hinj : ∀ᵐ x ∂ρ, Injective x) {F : (Fin n → α) → β} (hF : Measurable F)
@@ -152,7 +156,7 @@ section Atomless
 variable [BorelSpace α] [IsProbabilityMeasure μ] [NullSingletonClass μ]
 
 /-- Sorting an atomless iid sample multiplies the product law restricted to the strictly
-increasing chamber by `n!`. This includes the empty sample. -/
+increasing chamber by $`n!`. This includes the empty sample. -/
 theorem map_orderStatistics_pi :
     (Measure.pi fun _ : Fin n => μ).map (fun x i => orderStatistic i x) =
       n.factorial • (Measure.pi fun _ : Fin n => μ).restrict {x | StrictMono x} := by
@@ -174,7 +178,7 @@ theorem map_orderStatistics_pi :
 
 end Atomless
 
-/-- The joint density of the increasingly sorted unit-uniform sample is `n!` on the
+/-- The joint density of the increasingly sorted unit-uniform sample is $`n!` on the
 strictly increasing open unit cube and zero elsewhere, relative to product volume.
 The formula also holds for the empty tuple. -/
 theorem map_orderStatistics_pi_uniformMeasure (n : ℕ) :

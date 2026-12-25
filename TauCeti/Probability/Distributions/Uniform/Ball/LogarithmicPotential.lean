@@ -19,51 +19,57 @@ import TauCeti.MeasureTheory.Integral.PolarCoord
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Probability.ConditionalProbability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic potential of the uniform law on a disc
 
-Let `c : ℂ` and `r > 0`. The uniform probability measure on the disc of center `c` and radius `r`
-has logarithmic potential `U(z) = ∫ log ‖z - w‖`, with respect to that measure, equal to
+Let $`c : \mathbb{C}` and $`r > 0`. The uniform probability measure on the disc of center $`c` and
+radius $`r` has logarithmic potential $`U(z) = \int \log \|z - w\|`, with respect to that measure,
+equal to
 
-* `log ‖z - c‖` for `r ≤ ‖z - c‖`, the potential of the point mass at `c`;
-* `log r + (‖z - c‖ ^ 2 / r ^ 2 - 1) / 2` for `‖z - c‖ < r`, a quadratic function of the
+* $`\log \|z - c\|` for $`r \le \|z - c\|`, the potential of the point mass at $`c`;
+* $`\log r + (\|z - c\|^2 / r^2 - 1) / 2` for $`\|z - c\| < r`, a quadratic function of the
   distance to the center.
 
-The kernel `w ↦ log ‖z - w‖` is integrable against the law at every point `z`, so these formulas
-hold everywhere, not only for almost every `z`. For `c = 0` and `r = 1` the law is the circular law,
-and these formulas are the limiting potential against which the potentials of random eigenvalue
-distributions are compared to prove weak convergence to it.
+The kernel $`w \mapsto \log \|z - w\|` is integrable against the law at every point $`z`, so these
+formulas hold everywhere, not only for almost every $`z`. For $`c = 0` and $`r = 1` the law is the
+circular law, and these formulas are the limiting potential against which the potentials of random
+eigenvalue distributions are compared to prove weak convergence to it.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_log_norm_sub_uniformBallMeasure`: the logarithmic kernel is
-  integrable against the uniform law on a disc.
-* `TauCeti.Probability.setIntegral_ball_log_norm_sub_eq_logarithmicPotential`: the integral of the
-  logarithmic kernel over the disc is its area times the potential.
-* `TauCeti.Probability.logarithmicPotential_uniformBallMeasure_of_le_norm_sub`: the potential
-  outside the open disc.
-* `TauCeti.Probability.logarithmicPotential_uniformBallMeasure_of_norm_sub_lt`: the potential
-  inside the disc.
-* `TauCeti.Probability.log_norm_sub_le_logarithmicPotential_uniformBallMeasure`: the potential is
-  at least that of the point mass at the center, the sub-mean-value inequality for the logarithmic
-  kernel.
-* `TauCeti.Probability.laplacian_logarithmicPotential_uniformBallMeasure_of_norm_sub_lt` and
-  `TauCeti.Probability.harmonicAt_logarithmicPotential_uniformBallMeasure_of_lt_norm_sub`: inside
-  the disc the Laplacian of the potential is `2 / r ^ 2`, which is `2π` times the density
-  `(π r ^ 2)⁻¹` of the law, and off the closed disc the potential is harmonic.
+* {forward}`TauCeti.Probability.integrable_log_norm_sub_uniformBallMeasure`: the logarithmic kernel
+  is integrable against the uniform law on a disc.
+* {forward}`TauCeti.Probability.setIntegral_ball_log_norm_sub_eq_logarithmicPotential`: the integral
+  of the logarithmic kernel over the disc is its area times the potential.
+* {forward}`TauCeti.Probability.logarithmicPotential_uniformBallMeasure_of_le_norm_sub`: the
+  potential outside the open disc.
+* {forward}`TauCeti.Probability.logarithmicPotential_uniformBallMeasure_of_norm_sub_lt`: the
+  potential inside the disc.
+* {forward}`TauCeti.Probability.log_norm_sub_le_logarithmicPotential_uniformBallMeasure`: the
+  potential is at least that of the point mass at the center, the sub-mean-value inequality for the
+  logarithmic kernel.
+* {forward}`TauCeti.Probability.laplacian_logarithmicPotential_uniformBallMeasure_of_norm_sub_lt`
+  and
+  {forward}`TauCeti.Probability.harmonicAt_logarithmicPotential_uniformBallMeasure_of_lt_norm_sub`:
+  inside the disc the Laplacian of the potential is $`2 / r^2`, which is $`2\pi` times the density
+  $`(\pi r^2)^{-1}` of the law, and off the closed disc the potential is harmonic.
 
 ## Implementation notes
 
-The computation uses polar coordinates about `c`. By Jensen's formula, the average of
-`log ‖z - w‖` over the circle of radius `ρ` about `c` is `log (max ρ ‖z - c‖)`; this is
-`TauCeti.circleAverage_log_norm_sub_const_eq_log_max`, a form of Mathlib's
-`circleAverage_log_norm_sub_const_eq_log_radius_add_posLog`. What remains is the radial integral
-`2 / r ^ 2 * ∫ ρ in 0..r, ρ * log (max ρ ‖z - c‖)`.
+The computation uses polar coordinates about $`c`. By Jensen's formula, the average of
+$`\log \|z - w\|` over the circle of radius $`\rho` about $`c` is $`\log (\max \rho \|z - c\|)`;
+this is {name}`TauCeti.circleAverage_log_norm_sub_const_eq_log_max`, a form of Mathlib's
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Integrals.PosLog")}`circleAverage_log_norm_sub_const_eq_log_radius_add_posLog`.
+What remains is the radial integral
+$`\frac{2}{r^2} \int_0^r \rho \log (\max(\rho, \|z - c\|)) \, d\rho`.
 
 ## References
 
-* C. Bordenave, D. Chafaï, *Around the circular law*, Probab. Surveys 9 (2012), §4.1, (4.2),
+* C. Bordenave, D. Chafaï, _Around the circular law_, Probab. Surveys 9 (2012), §4.1, (4.2),
   where the potential is defined with the opposite sign.
 -/
 
@@ -76,9 +82,9 @@ open scoped ENNReal
 
 namespace TauCeti.Probability
 
-/-- For every `z : ℂ`, the logarithmic kernel `w ↦ log ‖z - w‖` is integrable against the uniform
-law on a disc of any radius, so the logarithmic potential of the law is a genuine integral at every
-point. -/
+/-- For every $`z : \mathbb{C}`, the logarithmic kernel $`w \mapsto \log \|z - w\|` is integrable
+against the uniform law on a disc of any radius, so the logarithmic potential of the law is a
+genuine integral at every point. -/
 theorem integrable_log_norm_sub_uniformBallMeasure (c z : ℂ) (r : ℝ) :
     Integrable (fun w ↦ log ‖z - w‖) (uniformBallMeasure c r) := by
   rcases lt_trichotomy r 0 with hr | rfl | hr
@@ -88,8 +94,8 @@ theorem integrable_log_norm_sub_uniformBallMeasure (c z : ℂ) (r : ℝ) :
   exact (integrableOn_ball_log_norm_sub z c r).smul_measure
     (ENNReal.inv_ne_top.2 (measure_ball_pos volume c hr).ne')
 
-/-- The integral of the logarithmic kernel `w ↦ log ‖z - w‖` over the disc `B(c, r)` is the area
-`π r ^ 2` of the disc times the logarithmic potential of the uniform law on it. -/
+/-- The integral of the logarithmic kernel $`w \mapsto \log \|z - w\|` over the disc $`B(c, r)` is
+the area $`\pi r^2` of the disc times the logarithmic potential of the uniform law on it. -/
 theorem setIntegral_ball_log_norm_sub_eq_logarithmicPotential (c z : ℂ) (r : ℝ) :
     ∫ w in ball c r, log ‖z - w‖ = π * r ^ 2 * (uniformBallMeasure c r).logarithmicPotential z := by
   rcases lt_trichotomy r 0 with hr | rfl | hr
@@ -101,8 +107,8 @@ theorem setIntegral_ball_log_norm_sub_eq_logarithmicPotential (c z : ℂ) (r : �
     Complex.volume_real_ball c hr.le, smul_eq_mul] at hcond
   rw [Measure.logarithmicPotential_def, uniformBallMeasure_of_ne_zero hr.ne', hcond]
 
-/-- The logarithmic potential of the uniform law on a disc of radius `r > 0` as the radial
-integral `2 / r ^ 2 * ∫ ρ in 0..r, ρ * log (max ρ ‖z - c‖)`. -/
+/-- The logarithmic potential of the uniform law on a disc of radius $`r > 0` as the radial
+integral {lean}`2 / r ^ 2 * ∫ ρ in 0..r, ρ * log (max ρ ‖z - c‖)`. -/
 private theorem logarithmicPotential_uniformBallMeasure_eq_integral (c z : ℂ) {r : ℝ}
     (hr : 0 < r) :
     (uniformBallMeasure c r).logarithmicPotential z =
@@ -130,9 +136,10 @@ private theorem logarithmicPotential_uniformBallMeasure_eq_integral (c z : ℂ) 
     ← setIntegral_ball_log_norm_sub_eq_logarithmicPotential, hpolar]
   field_simp
 
-/-- **The logarithmic potential of the uniform law on a disc, outside the disc.** For a radius
-`r ≥ 0` and a point `z` at distance at least `r` from the center `c`, the potential is
-`log ‖z - c‖`: on the logarithmic kernel the law acts like the point mass at its center. -/
+/-- *The logarithmic potential of the uniform law on a disc, outside the disc.* For a radius
+$`r \ge 0` and a point {lean}`z` at distance at least {lean}`r` from the center {lean}`c`, the
+potential is $`\log \|z - c\|`: on the logarithmic kernel the law acts like the point mass at its
+center. -/
 theorem logarithmicPotential_uniformBallMeasure_of_le_norm_sub (c : ℂ) {r : ℝ} {z : ℂ}
     (hr : 0 ≤ r) (hz : r ≤ ‖z - c‖) :
     (uniformBallMeasure c r).logarithmicPotential z = log ‖z - c‖ := by
@@ -146,9 +153,9 @@ theorem logarithmicPotential_uniformBallMeasure_of_le_norm_sub (c : ℂ) {r : �
   · rw [uIcc_of_le hr.le] at hρ
     simp only [max_eq_right (hρ.2.trans hz)]
 
-/-- **The logarithmic potential of the uniform law on a disc, inside the disc.** For a point `z`
-at distance less than `r` from the center `c`, the potential is
-`log r + (‖z - c‖ ^ 2 / r ^ 2 - 1) / 2`. -/
+/-- *The logarithmic potential of the uniform law on a disc, inside the disc.* For a point {lean}`z`
+at distance less than {lean}`r` from the center {lean}`c`, the potential is
+{lean}`log r + (‖z - c‖ ^ 2 / r ^ 2 - 1) / 2`. -/
 theorem logarithmicPotential_uniformBallMeasure_of_norm_sub_lt (c : ℂ) {r : ℝ} {z : ℂ}
     (hz : ‖z - c‖ < r) :
     (uniformBallMeasure c r).logarithmicPotential z =
@@ -178,12 +185,13 @@ theorem logarithmicPotential_uniformBallMeasure_of_norm_sub_lt (c : ℂ) {r : �
   field_simp
   ring
 
-/-- **The sub-mean-value inequality for the logarithmic kernel on discs.** For a radius `r ≥ 0`
-and a point `z ≠ c`, the potential of the uniform law on the disc of center `c` and radius `r` at
-`z` is at least `log ‖z - c‖`, the potential of the point mass at the center. Equivalently, the
-average of the subharmonic function `w ↦ log ‖z - w‖` over the disc is at least its value at the
-center. The hypothesis `z ≠ c` excludes the pole, where `log ‖z - c‖` is `-∞` and Lean's
-`log 0 = 0` would make the inequality false for small `r`. -/
+/-- *The sub-mean-value inequality for the logarithmic kernel on discs.* For a radius $`r \ge 0` and
+a point $`z \ne c`, the potential of the uniform law on the disc of center {lean}`c` and radius
+{lean}`r` at {lean}`z` is at least $`\log \|z - c\|`, the potential of the point mass at the center.
+Equivalently, the average of the subharmonic function $`w \mapsto \log \|z - w\|` over the disc is
+at least its value at the center. The hypothesis $`z \ne c` excludes the pole, where
+$`\log \|z - c\|` is $`-\infty` and Lean's {lean}`log 0 = 0` would make the inequality false for
+small {lean}`r`. -/
 theorem log_norm_sub_le_logarithmicPotential_uniformBallMeasure (c : ℂ) {r : ℝ} {z : ℂ}
     (hr : 0 ≤ r) (hz : z ≠ c) :
     log ‖z - c‖ ≤ (uniformBallMeasure c r).logarithmicPotential z := by
@@ -202,9 +210,9 @@ theorem log_norm_sub_le_logarithmicPotential_uniformBallMeasure (c : ℂ) {r : �
   linarith [log_le_sub_one_of_pos ht]
 
 open Filter InnerProductSpace Topology Laplacian in
-/-- **The Laplacian of the potential of the uniform law on a disc, inside the disc.** For a point
-`z` at distance less than `r` from the center `c`, the Laplacian of the potential at `z` is
-`2 / r ^ 2`, which is `2π` times the density `(π r ^ 2)⁻¹` of the law. -/
+/-- *The Laplacian of the potential of the uniform law on a disc, inside the disc.* For a point
+{lean}`z` at distance less than {lean}`r` from the center {lean}`c`, the Laplacian of the potential
+at {lean}`z` is $`2 / r^2`, which is $`2\pi` times the density $`(\pi r^2)^{-1}` of the law. -/
 theorem laplacian_logarithmicPotential_uniformBallMeasure_of_norm_sub_lt (c : ℂ) {r : ℝ} {z : ℂ}
     (hz : ‖z - c‖ < r) :
     Δ (uniformBallMeasure c r).logarithmicPotential z = 2 / r ^ 2 := by
@@ -230,8 +238,8 @@ theorem laplacian_logarithmicPotential_uniformBallMeasure_of_norm_sub_lt (c : �
   norm_num
 
 open Filter InnerProductSpace Topology in
-/-- **The potential of the uniform law on a disc is harmonic off the closed disc**, where it is
-`log ‖z - c‖`. For a negative radius the law is zero and so is its potential. -/
+/-- *The potential of the uniform law on a disc is harmonic off the closed disc*, where it is
+$`\log \|z - c\|`. For a negative radius the law is zero and so is its potential. -/
 theorem harmonicAt_logarithmicPotential_uniformBallMeasure_of_lt_norm_sub (c : ℂ) {r : ℝ}
     {z : ℂ} (hz : r < ‖z - c‖) :
     HarmonicAt (uniformBallMeasure c r).logarithmicPotential z := by

@@ -11,14 +11,17 @@ public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inverse Gaussian distribution
 
-For a mean `μ > 0` and a shape `lam > 0`, the inverse Gaussian law is the law on the
+For a mean $`\mu > 0` and a shape $`\mathit{lam} > 0`, the inverse Gaussian law is the law on the
 positive half-line with density
 
-`√(lam / (2π x³)) * exp (-lam (x - μ)² / (2 μ² x))`.
+$`\sqrt{\frac{\mathit{lam}}{2\pi x^3}} \exp\left(-\frac{\mathit{lam}(x - \mu)^2}{2 \mu^2 x}\right)`.
 
 It is the law of the time at which a Brownian motion with positive drift first reaches a fixed
 positive level. This file defines it by its density, which vanishes at invalid parameters, and
@@ -26,37 +29,38 @@ develops the density API, normalization, support, cumulative distribution functi
 measurability, and positive scaling.
 
 Normalization and the cumulative distribution function come from one explicit antiderivative of
-the density on `(0, ∞)`, the classical closed form
+the density on $`(0, \infty)`, the classical closed form
 
-`F(x) = Φ(√(lam / x) (x / μ - 1)) + exp (2 lam / μ) Φ(-√(lam / x) (x / μ + 1))`,
+$`F(x) = \Phi\left(\sqrt{\mathit{lam} / x}\,(x / \mu - 1)\right) + \exp(2\,\mathit{lam} / \mu)\,\Phi\left(-\sqrt{\mathit{lam} / x}\,(x / \mu + 1)\right)`,
 
-where `Φ` is the standard Gaussian cdf. It tends to `0` at `0⁺` and to `1` at infinity, so the
-improper fundamental theorem of calculus gives total mass one and identifies `F` with the cdf.
+where $`\Phi` is the standard Gaussian cdf. It tends to $`0` at $`0^+` and to $`1` at infinity, so
+the improper fundamental theorem of calculus gives total mass one and identifies $`F` with the cdf.
 
 ## Main definitions
 
-* `TauCeti.Probability.inverseGaussianMeasure` — the inverse Gaussian law;
-* `TauCeti.Probability.inverseGaussianPDFReal` and `TauCeti.Probability.inverseGaussianPDF` — its
-  densities.
+* {forward}`TauCeti.Probability.inverseGaussianMeasure` — the inverse Gaussian law;
+* {forward}`TauCeti.Probability.inverseGaussianPDFReal` and
+  {forward}`TauCeti.Probability.inverseGaussianPDF` — its densities.
 
 ## Main results
 
-* `TauCeti.Probability.integral_inverseGaussianPDFReal` and
-  `TauCeti.Probability.isProbabilityMeasure_inverseGaussianMeasure_iff` — normalization, and
-  probability exactly at positive parameters;
-* `TauCeti.Probability.ae_pos_inverseGaussianMeasure` and
-  `TauCeti.Probability.support_inverseGaussianMeasure` — the almost-sure carrier `(0, ∞)` and the
-  topological support `[0, ∞)`;
-* `TauCeti.Probability.hasPDF_of_hasLaw_inverseGaussianMeasure` and
-  `TauCeti.Probability.rnDeriv_inverseGaussianMeasure` — the density interfaces;
-* `TauCeti.Probability.cdf_inverseGaussianMeasure_of_pos` — the closed-form cdf;
-* `TauCeti.Probability.measurable_inverseGaussianMeasure` — joint measurability in the parameters;
-* `TauCeti.Probability.inverseGaussianMeasure_map_const_mul` — multiplication by `b > 0` sends the
-  parameters `(μ, lam)` to `(b μ, b lam)`.
+* {forward}`TauCeti.Probability.integral_inverseGaussianPDFReal` and
+  {forward}`TauCeti.Probability.isProbabilityMeasure_inverseGaussianMeasure_iff` — normalization,
+  and probability exactly at positive parameters;
+* {forward}`TauCeti.Probability.ae_pos_inverseGaussianMeasure` and
+  {forward}`TauCeti.Probability.support_inverseGaussianMeasure` — the almost-sure carrier
+  $`(0, \infty)` and the topological support $`[0, \infty)`;
+* {forward}`TauCeti.Probability.hasPDF_of_hasLaw_inverseGaussianMeasure` and
+  {forward}`TauCeti.Probability.rnDeriv_inverseGaussianMeasure` — the density interfaces;
+* {forward}`TauCeti.Probability.cdf_inverseGaussianMeasure_of_pos` — the closed-form cdf;
+* {forward}`TauCeti.Probability.measurable_inverseGaussianMeasure` — joint measurability in the
+  parameters;
+* {forward}`TauCeti.Probability.inverseGaussianMeasure_map_const_mul` — multiplication by $`b > 0`
+  sends the parameters $`(\mu, \mathit{lam})` to $`(b \mu, b\,\mathit{lam})`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), chapter 15.
 * R. S. Chhikara, J. L. Folks, *The Inverse Gaussian Distribution: Theory, Methodology, and
   Applications*, Marcel Dekker (1989).
@@ -75,19 +79,20 @@ variable {μ lam x : ℝ}
 
 /-! ### Density -/
 
-/-- The real-valued inverse Gaussian density with mean `μ` and shape `lam`, equal to
-`√(lam / (2π x³)) * exp (-lam (x - μ)² / (2 μ² x))` on the positive half-line. It vanishes
-for `x ≤ 0` and unless both parameters are positive. -/
+/-- The real-valued inverse Gaussian density with mean {lean}`μ` and shape {lean}`lam`, equal to
+$`\sqrt{\frac{\mathit{lam}}{2\pi x^3}} \exp\left(-\frac{\mathit{lam}(x - \mu)^2}{2 \mu^2 x}\right)`
+on the positive half-line. It vanishes for $`x \le 0` and unless both parameters are positive. -/
 def inverseGaussianPDFReal (μ lam x : ℝ) : ℝ :=
   if 0 < μ ∧ 0 < lam ∧ 0 < x then
     √(lam / (2 * π * x ^ 3)) * exp (-(lam * (x - μ) ^ 2) / (2 * μ ^ 2 * x))
   else 0
 
-/-- The inverse Gaussian density, valued in `ℝ≥0∞`. -/
+/-- The inverse Gaussian density, valued in $`\mathbb{R}\ge0\infty`. -/
 def inverseGaussianPDF (μ lam x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (inverseGaussianPDFReal μ lam x)
 
-/-- The `ℝ≥0∞`-valued inverse Gaussian density is the coercion of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued inverse Gaussian density is the coercion of the real-valued
+one. -/
 theorem inverseGaussianPDF_eq_ofReal (μ lam x : ℝ) :
     inverseGaussianPDF μ lam x = ENNReal.ofReal (inverseGaussianPDFReal μ lam x) := (rfl)
 
@@ -122,7 +127,8 @@ theorem inverseGaussianPDFReal_pos (hμ : 0 < μ) (hlam : 0 < lam) (hx : 0 < x) 
 theorem inverseGaussianPDFReal_nonneg (μ lam x : ℝ) : 0 ≤ inverseGaussianPDFReal μ lam x := by
   unfold inverseGaussianPDFReal; positivity
 
-/-- Converting the inverse Gaussian density back to `ℝ` recovers its real-valued version. -/
+/-- Converting the inverse Gaussian density back to $`\mathbb{R}` recovers its real-valued version.
+-/
 @[simp]
 theorem toReal_inverseGaussianPDF (μ lam x : ℝ) :
     (inverseGaussianPDF μ lam x).toReal = inverseGaussianPDFReal μ lam x :=
@@ -159,8 +165,8 @@ theorem measurable_uncurry_inverseGaussianPDFReal :
   exact (measurableSet_lt hzero measurable_fst.fst).inter
     ((measurableSet_lt hzero measurable_fst.snd).inter (measurableSet_lt hzero measurable_snd))
 
-/-- The `ℝ≥0∞`-valued inverse Gaussian density is jointly measurable in its parameters and the
-sample point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued inverse Gaussian density is jointly measurable in its
+parameters and the sample point. -/
 @[fun_prop]
 theorem measurable_uncurry_inverseGaussianPDF :
     Measurable fun q : (ℝ × ℝ) × ℝ ↦ inverseGaussianPDF q.1.1 q.1.2 q.2 :=
@@ -179,15 +185,15 @@ theorem measurable_inverseGaussianPDF (μ lam : ℝ) : Measurable (inverseGaussi
 
 /-! ### An antiderivative of the density -/
 
-/-- For `y > 0`, the Gaussian argument `√(lam / y) * (y / μ + c)` of the cdf, rewritten in
-terms of `√y`. -/
+/-- For $`y > 0`, the Gaussian argument {lean}`√(lam / y) * (y / μ + c)` of the cdf, rewritten in
+terms of $`\sqrt{y}`. -/
 private theorem sqrt_div_mul_eq (lam μ c : ℝ) {y : ℝ} (hy : 0 < y) :
     √(lam / y) * (y / μ + c) = √lam * (√y / μ + c / √y) := by
   rw [sqrt_div' lam hy.le]
   field_simp
   rw [sq_sqrt hy.le]
 
-/-- The derivative of `y ↦ √(lam / y) * (y / μ + c)` on the positive half-line. -/
+/-- The derivative of {lean}`fun y ↦ √(lam / y) * (y / μ + c)` on the positive half-line. -/
 private theorem hasDerivAt_sqrt_div_mul (hlam : 0 < lam) (μ c : ℝ) {y : ℝ} (hy : 0 < y) :
     HasDerivAt (fun y ↦ √(lam / y) * (y / μ + c)) (√(lam / y) * (1 / μ - c / y) / 2) y := by
   have hpos : 0 < lam / y := div_pos hlam hy
@@ -203,14 +209,14 @@ private theorem hasDerivAt_sqrt_div_mul (hlam : 0 < lam) (μ c : ℝ) {y : ℝ} 
   field_simp
   ring
 
-/-- The closed-form inverse Gaussian cdf on the positive half-line. At `x ≤ 0` the expression is
-meaningless; see `cdfFormulaExt`. -/
+/-- The closed-form inverse Gaussian cdf on the positive half-line. At $`x \le 0` the expression is
+meaningless; see {forward}`TauCeti.Probability.cdfFormulaExt`. -/
 private def cdfFormula (μ lam x : ℝ) : ℝ :=
   cdf (gaussianReal 0 1) (√(lam / x) * (x / μ - 1)) +
     exp (2 * lam / μ) * cdf (gaussianReal 0 1) (-(√(lam / x) * (x / μ + 1)))
 
 /-- The square root in the inverse Gaussian density splits as a quotient: writing the radicand as a
-quotient by the perfect square `(√(2 π) x) ^ 2`. -/
+quotient by the perfect square $`(\sqrt{2 \pi} x)^2`. -/
 private theorem sqrt_div_two_pi_mul_pow_three_eq (hx : 0 < x) :
     √(lam / (2 * π * x ^ 3)) = √(lam / x) / (√(2 * π) * x) := by
   have hrad : lam / (2 * π * x ^ 3) = (lam / x) / (√(2 * π) * x) ^ 2 := by
@@ -219,9 +225,10 @@ private theorem sqrt_div_two_pi_mul_pow_three_eq (hx : 0 < x) :
   rw [hrad, sqrt_div' _ (sq_nonneg _), sqrt_sq (by positivity)]
 
 /-- On the positive half-line, the closed-form cdf has the density as its derivative. The two
-Gaussian arguments `w₁ = √(lam / x) (x / μ - 1)` and `w₂ = √(lam / x) (x / μ + 1)` satisfy
-`w₂ ^ 2 - w₁ ^ 2 = 4 lam / μ`, so the factor `exp (2 lam / μ)` turns `φ(w₂)` into `φ(w₁)` and the
-two chain-rule terms combine. -/
+Gaussian arguments $`w_1 = \sqrt{\mathit{lam} / x}\,(x / \mu - 1)` and
+$`w_2 = \sqrt{\mathit{lam} / x}\,(x / \mu + 1)` satisfy $`w_2^2 - w_1^2 = 4\,\mathit{lam} / \mu`, so
+the factor $`\exp(2\,\mathit{lam} / \mu)` turns $`\varphi(w_2)` into $`\varphi(w_1)` and the two
+chain-rule terms combine. -/
 private theorem hasDerivAt_cdfFormula (hμ : 0 < μ) (hlam : 0 < lam) (hx : 0 < x) :
     HasDerivAt (cdfFormula μ lam) (inverseGaussianPDFReal μ lam x) x := by
   set r := √(lam / x) with hr_def
@@ -255,8 +262,8 @@ private theorem hasDerivAt_cdfFormula (hμ : 0 < μ) (hlam : 0 < lam) (hx : 0 < 
   field_simp
   ring
 
-/-- The closed-form cdf tends to `0` at `0` from the right: both Gaussian arguments tend to
-`-∞`. -/
+/-- The closed-form cdf tends to $`0` at $`0` from the right: both Gaussian arguments tend to
+$`-\infty`. -/
 private theorem tendsto_cdfFormula_nhdsGT_zero (hlam : 0 < lam) (μ : ℝ) :
     Tendsto (cdfFormula μ lam) (𝓝[>] 0) (𝓝 0) := by
   have hr : Tendsto (fun y ↦ √(lam / y)) (𝓝[>] 0) atTop :=
@@ -275,7 +282,7 @@ private theorem tendsto_cdfFormula_nhdsGT_zero (hlam : 0 < lam) (μ : ℝ) :
   rw [mul_zero, add_zero] at h
   exact h
 
-/-- The closed-form cdf tends to `1` at infinity. -/
+/-- The closed-form cdf tends to $`1` at infinity. -/
 private theorem tendsto_cdfFormula_atTop (hμ : 0 < μ) (hlam : 0 < lam) :
     Tendsto (cdfFormula μ lam) atTop (𝓝 1) := by
   have hs : Tendsto (fun y ↦ √y) atTop atTop := tendsto_sqrt_atTop
@@ -294,8 +301,8 @@ private theorem tendsto_cdfFormula_atTop (hμ : 0 < μ) (hlam : 0 < lam) :
   rw [mul_zero, add_zero] at h
   exact h
 
-/-- The density restricted to a half-line `(a, ∞)` inside the positive half-line integrates to
-one minus the closed-form cdf at `a`. -/
+/-- The density restricted to a half-line $`(a, \infty)` inside the positive half-line integrates to
+one minus the closed-form cdf at {lean}`a`. -/
 private theorem integral_Ioi_inverseGaussianPDFReal_of_pos (hμ : 0 < μ) (hlam : 0 < lam)
     {a : ℝ} (ha : 0 < a) :
     ∫ x in Ioi a, inverseGaussianPDFReal μ lam x = 1 - cdfFormula μ lam a :=
@@ -304,7 +311,7 @@ private theorem integral_Ioi_inverseGaussianPDFReal_of_pos (hμ : 0 < μ) (hlam 
     (fun x _ ↦ inverseGaussianPDFReal_nonneg μ lam x) (tendsto_cdfFormula_atTop hμ hlam)
 
 /-- The closed-form cdf extended by zero to the nonpositive half-line, an antiderivative of the
-density on `(0, ∞)` that is right-continuous at `0`. -/
+density on $`(0, \infty)` that is right-continuous at $`0`. -/
 private def cdfFormulaExt (μ lam : ℝ) : ℝ → ℝ := (Ioi 0).indicator (cdfFormula μ lam)
 
 private theorem cdfFormulaExt_zero (μ lam : ℝ) : cdfFormulaExt μ lam 0 = 0 :=
@@ -350,7 +357,7 @@ theorem integrable_inverseGaussianPDFReal (μ lam : ℝ) :
   · rw [funext (inverseGaussianPDFReal_of_not_pos h)]
     exact integrable_zero _ _ _
 
-/-- **Normalization of the inverse Gaussian density.** At positive parameters the real density
+/-- *Normalization of the inverse Gaussian density.* At positive parameters the real density
 integrates to one. -/
 theorem integral_inverseGaussianPDFReal (hμ : 0 < μ) (hlam : 0 < lam) :
     ∫ x, inverseGaussianPDFReal μ lam x = 1 := by
@@ -368,8 +375,8 @@ theorem lintegral_inverseGaussianPDF (hμ : 0 < μ) (hlam : 0 < lam) :
 
 /-! ### The law -/
 
-/-- The inverse Gaussian law with mean `μ` and shape `lam`: Lebesgue measure weighted by
-`inverseGaussianPDF μ lam`. It is the zero measure unless both parameters are positive. -/
+/-- The inverse Gaussian law with mean {lean}`μ` and shape {lean}`lam`: Lebesgue measure weighted by
+{lean}`inverseGaussianPDF μ lam`. It is the zero measure unless both parameters are positive. -/
 def inverseGaussianMeasure (μ lam : ℝ) : Measure ℝ :=
   volume.withDensity (inverseGaussianPDF μ lam)
 
@@ -426,7 +433,7 @@ theorem ae_pos_inverseGaussianMeasure (μ lam : ℝ) :
   simpa only [not_lt, ← Iic_def] using inverseGaussianMeasure_Iic_zero μ lam
 
 /-- At positive parameters, the topological support of the inverse Gaussian law is the closed
-half-line `[0, ∞)`. -/
+half-line $`[0, \infty)`. -/
 theorem support_inverseGaussianMeasure (hμ : 0 < μ) (hlam : 0 < lam) :
     (inverseGaussianMeasure μ lam).support = Ici 0 := by
   have hsupp : Function.support (inverseGaussianPDF μ lam) = Ioi 0 := by
@@ -453,7 +460,7 @@ section Transfer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Integrability transfer.** A function is integrable against an inverse Gaussian law exactly
+/-- *Integrability transfer.* A function is integrable against an inverse Gaussian law exactly
 when its density-weighted version is Lebesgue integrable, at every parameter. -/
 theorem integrable_inverseGaussianMeasure_iff (μ lam : ℝ) {g : ℝ → E} :
     Integrable g (inverseGaussianMeasure μ lam) ↔
@@ -463,7 +470,7 @@ theorem integrable_inverseGaussianMeasure_iff (μ lam : ℝ) {g : ℝ → E} :
     (measurable_inverseGaussianPDFReal μ lam).aemeasurable
     (ae_of_all _ (inverseGaussianPDFReal_nonneg μ lam))
 
-/-- **Integral transfer.** An integral against an inverse Gaussian law is the density-weighted
+/-- *Integral transfer.* An integral against an inverse Gaussian law is the density-weighted
 Lebesgue integral, at every parameter. -/
 theorem integral_inverseGaussianMeasure_eq (μ lam : ℝ) (g : ℝ → E) :
     ∫ x, g x ∂inverseGaussianMeasure μ lam = ∫ x, inverseGaussianPDFReal μ lam x • g x := by
@@ -483,7 +490,7 @@ theorem hasPDF_of_hasLaw_inverseGaussianMeasure
     (hX : HasLaw X (inverseGaussianMeasure μ lam) P) : HasPDF X P volume :=
   hX.hasPDF (measurable_inverseGaussianPDF μ lam).aemeasurable
 
-/-- The density of a random variable with an inverse Gaussian law is `inverseGaussianPDF`. -/
+/-- The density of a random variable with an inverse Gaussian law is {name}`inverseGaussianPDF`. -/
 theorem pdf_eq_inverseGaussianPDF_of_hasLaw_inverseGaussianMeasure
     (hX : HasLaw X (inverseGaussianMeasure μ lam) P) :
     pdf X P volume =ᵐ[volume] inverseGaussianPDF μ lam :=
@@ -504,9 +511,9 @@ theorem measurable_inverseGaussianMeasure :
 
 /-! ### Cumulative distribution function -/
 
-/-- **The inverse Gaussian cdf.** At positive parameters and a positive point,
-`F(x) = Φ(√(lam / x) (x / μ - 1)) + exp (2 lam / μ) Φ(-√(lam / x) (x / μ + 1))`, where `Φ` is
-the standard Gaussian cdf. -/
+/-- *The inverse Gaussian cdf.* At positive parameters and a positive point,
+$`F(x) = \Phi\left(\sqrt{\mathit{lam} / x}\,(x / \mu - 1)\right) + \exp(2\,\mathit{lam} / \mu)\,\Phi\left(-\sqrt{\mathit{lam} / x}\,(x / \mu + 1)\right)`,
+where $`\Phi` is the standard Gaussian cdf. -/
 theorem cdf_inverseGaussianMeasure_of_pos (hμ : 0 < μ) (hlam : 0 < lam) (hx : 0 < x) :
     cdf (inverseGaussianMeasure μ lam) x =
       cdf (gaussianReal 0 1) (√(lam / x) * (x / μ - 1)) +
@@ -526,7 +533,7 @@ theorem cdf_inverseGaussianMeasure_of_nonpos (hμ : 0 < μ) (hlam : 0 < lam) (hx
     measure_mono_null (Iic_subset_Iic.mpr hx) (inverseGaussianMeasure_Iic_zero μ lam),
     ENNReal.toReal_zero]
 
-/-- **The inverse Gaussian cdf.** At positive parameters, it vanishes on the nonpositive half-line
+/-- *The inverse Gaussian cdf.* At positive parameters, it vanishes on the nonpositive half-line
 and has the classical closed form on the positive half-line. -/
 theorem cdf_inverseGaussianMeasure_eq (hμ : 0 < μ) (hlam : 0 < lam) (x : ℝ) :
     cdf (inverseGaussianMeasure μ lam) x =
@@ -539,9 +546,9 @@ theorem cdf_inverseGaussianMeasure_eq (hμ : 0 < μ) (hlam : 0 < lam) (x : ℝ) 
 
 /-! ### Positive scaling -/
 
-/-- The inverse Gaussian density satisfies the scaling identity: for `b > 0`, the density with
-parameters `(b μ, b lam)` at `x` is `b⁻¹` times the density with parameters `(μ, lam)` at
-`x / b`. -/
+/-- The inverse Gaussian density satisfies the scaling identity: for $`b > 0`, the density with
+parameters $`(b \mu, b\,\mathit{lam})` at {lean}`x` is $`b^{-1}` times the density with parameters
+{lean}`(μ, lam)` at $`x / b`. -/
 theorem inverseGaussianPDFReal_mul_mul {b : ℝ} (hb : 0 < b) (μ lam x : ℝ) :
     inverseGaussianPDFReal (b * μ) (b * lam) x =
       b⁻¹ * inverseGaussianPDFReal μ lam (x / b) := by
@@ -563,9 +570,9 @@ theorem inverseGaussianPDFReal_mul_mul {b : ℝ} (hb : 0 < b) (μ lam x : ℝ) :
     rw [inverseGaussianPDFReal, ite_eq_right h', inverseGaussianPDFReal, ite_eq_right h'',
       mul_zero]
 
-/-- **Positive scaling.** For `b > 0`, the law of `b X` for an inverse Gaussian variable `X` with
-parameters `(μ, lam)` is the inverse Gaussian law with parameters `(b μ, b lam)`. The identity
-also holds on the invalid zero branch. -/
+/-- *Positive scaling.* For $`b > 0`, the law of $`b X` for an inverse Gaussian variable $`X` with
+parameters {lean}`(μ, lam)` is the inverse Gaussian law with parameters $`(b \mu, b\,\mathit{lam})`.
+The identity also holds on the invalid zero branch. -/
 theorem inverseGaussianMeasure_map_const_mul {b : ℝ} (hb : 0 < b) (μ lam : ℝ) :
     (inverseGaussianMeasure μ lam).map (fun x ↦ b * x) =
       inverseGaussianMeasure (b * μ) (b * lam) := by

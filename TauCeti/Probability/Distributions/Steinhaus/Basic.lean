@@ -15,52 +15,60 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.MeasureTheory.Function.LpSeminorm.MidpointConvex
 import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent unit-circle variables and the contraction principle
 
-A family `r : ι → Ω → Circle` of *independent phases* (Steinhaus variables) consists of
-independent measurable random variables with values in the complex unit circle whose individual
+A family {forward_lean}`(r : ι → Ω → Circle)` of _independent phases_ (Steinhaus variables) consists
+of independent measurable random variables with values in the complex unit circle whose individual
 laws are invariant under rotations; by uniqueness of Haar measure each law is then the normalized
 Haar measure of the circle. They are the complex counterpart of independent random signs.
 
-This file proves the **contraction principle** for phase sums with complex coefficients: for
-vectors `xᵢ` of a complex normed space, complex numbers `cᵢ` with `‖cᵢ‖ ≤ 1` and `1 ≤ p ≤ ∞`,
-`‖∑ i, (cᵢ rᵢ) • xᵢ‖_{Lᵖ} ≤ ‖∑ i, rᵢ • xᵢ‖_{Lᵖ}`. The constant `1` is attained at `cᵢ = 1`.
+This file proves the *contraction principle* for phase sums with complex coefficients: for vectors
+$`x_i` of a complex normed space, complex numbers $`c_i` with $`\|c_i\| \le 1` and
+$`1 \le p \le \infty`,
+$`\left\|\sum_i (c_i r_i) \cdot x_i\right\|_{L^p} \le \left\|\sum_i r_i \cdot x_i\right\|_{L^p}`.
+The constant $`1` is attained at $`c_i = 1`.
 
-If every `cᵢ` lies on the unit circle, multiplying the phases by the `cᵢ` does not change their
-joint law, so the two norms agree. Every complex number in the closed unit disc is the midpoint
-of two points of the circle (`Complex.exists_circle_eq_add_div_two`), and the `Lᵖ` norm is convex
-in each coefficient (`TauCeti.eLpNorm_sum_update_add_div_two_le`), so the general case follows
-by replacing the coefficients by unimodular ones one at a time. Both statements hold whenever
-the joint law of the phases is invariant under coordinatewise rotations, which is the case for
-independent phases (`TauCeti.IndependentPhases.map_mul_eq`).
+If every $`c_i` lies on the unit circle, multiplying the phases by the $`c_i` does not change their
+joint law, so the two norms agree. Every complex number in the closed unit disc is the midpoint of
+two points of the circle ({name}`Complex.exists_circle_eq_add_div_two`), and the $`L^p` norm is
+convex in each coefficient ({name}`TauCeti.eLpNorm_sum_update_add_div_two_le`), so the general case
+follows by replacing the coefficients by unimodular ones one at a time. Both statements hold
+whenever the joint law of the phases is invariant under coordinatewise rotations, which is the case
+for independent phases ({forward}`TauCeti.IndependentPhases.map_mul_eq`).
 
 ## Main declarations
 
-* `TauCeti.IndependentPhases`: independent, rotation-invariant unit-circle variables.
-* `TauCeti.independentPhases_pi`: the coordinates of a finite product of a left-invariant
+* {forward}`TauCeti.IndependentPhases`: independent, rotation-invariant unit-circle variables.
+* {forward}`TauCeti.independentPhases_pi`: the coordinates of a finite product of a left-invariant
   probability measure on the circle are independent phases.
-* `TauCeti.independentPhases_addCircle`: the coordinate phases `ω ↦ (ω i).toCircle` on a finite
-  torus `ι → AddCircle (1 : ℝ)` with product Haar measure are independent phases.
-* `TauCeti.IndependentPhases.map_mul_eq`: rotating independent phases coordinatewise preserves
-  their joint law.
-* `TauCeti.IndependentPhases.map_units_smul_eq`: so does changing their signs coordinatewise.
-* `TauCeti.IndependentPhases.precomp`: independent phases along an injective reindexing.
-* `TauCeti.IndependentPhases.integral_re_eq_zero`,
-  `TauCeti.IndependentPhases.integral_im_eq_zero`: the real components are centred.
-* `TauCeti.IndependentPhases.integral_re_sq`, `TauCeti.IndependentPhases.integral_im_sq`,
-  `TauCeti.IndependentPhases.integral_re_mul_im_eq_zero`: their second moments are `1 / 2`,
-  and their mixed second moment is zero.
-* `TauCeti.eLpNorm_sum_mul_smul_eq_of_map_mul_eq`,
-  `TauCeti.IndependentPhases.eLpNorm_sum_mul_smul_eq`: unimodular coefficients preserve the `Lᵖ`
-  norm of a phase sum.
-* `TauCeti.eLpNorm_sum_mul_smul_le_of_map_mul_eq`,
-  `TauCeti.IndependentPhases.eLpNorm_sum_mul_smul_le`: the contraction principle.
+* {forward}`TauCeti.independentPhases_addCircle`: the coordinate phases
+  {forward_lean}`fun (ω : ι → AddCircle (1 : ℝ)) => (ω i).toCircle` on a finite torus
+  {forward_lean}`ι → AddCircle (1 : ℝ)` with product Haar measure are independent phases.
+* {forward}`TauCeti.IndependentPhases.map_mul_eq`: rotating independent phases coordinatewise
+  preserves their joint law.
+* {forward}`TauCeti.IndependentPhases.map_units_smul_eq`: so does changing their signs
+  coordinatewise.
+* {forward}`TauCeti.IndependentPhases.precomp`: independent phases along an injective reindexing.
+* {forward}`TauCeti.IndependentPhases.integral_re_eq_zero`,
+  {forward}`TauCeti.IndependentPhases.integral_im_eq_zero`: the real components are centred.
+* {forward}`TauCeti.IndependentPhases.integral_re_sq`,
+  {forward}`TauCeti.IndependentPhases.integral_im_sq`,
+  {forward}`TauCeti.IndependentPhases.integral_re_mul_im_eq_zero`: their second moments are
+  $`1 / 2`, and their mixed second moment is zero.
+* {forward}`TauCeti.eLpNorm_sum_mul_smul_eq_of_map_mul_eq`,
+  {forward}`TauCeti.IndependentPhases.eLpNorm_sum_mul_smul_eq`: unimodular coefficients preserve the
+  $`L^p` norm of a phase sum.
+* {forward}`TauCeti.eLpNorm_sum_mul_smul_le_of_map_mul_eq`,
+  {forward}`TauCeti.IndependentPhases.eLpNorm_sum_mul_smul_le`: the contraction principle.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.2, pp. 181–186.
 -/
 
@@ -75,7 +83,7 @@ namespace TauCeti
 
 variable {Ω ι X : Type*} [MeasurableSpace Ω]
 
-/-- A family of **independent phases** (Steinhaus variables): independent measurable random
+/-- A family of *independent phases* (Steinhaus variables): independent measurable random
 variables with values in the complex unit circle, each of whose laws is invariant under all
 rotations. On a probability space every such law is the normalized Haar measure of the
 circle. -/
@@ -102,8 +110,8 @@ theorem independentPhases_pi [Fintype ι] (ν : Measure Circle) [IsProbabilityMe
       _ = (Measure.pi fun _ : ι => ν).map (Function.eval i) := by
           rw [he, map_mul_left_eq_self]
 
-/-- The coordinate phases `ω ↦ (ω i).toCircle` on a finite torus `ι → AddCircle (1 : ℝ)` with
-product Haar measure are independent phases. -/
+/-- The coordinate phases {forward_lean}`fun (ω : ι → AddCircle (1 : ℝ)) => (ω i).toCircle` on a
+finite torus {lean}`ι → AddCircle (1 : ℝ)` with product Haar measure are independent phases. -/
 theorem independentPhases_addCircle [Fintype ι] :
     IndependentPhases (volume : Measure (ι → AddCircle (1 : ℝ)))
       (fun i ω => (ω i).toCircle) where
@@ -162,7 +170,7 @@ section OnePhase
 
 variable {κ : Type*} {μ : Measure Ω} {r : κ → Ω → Circle}
 
-/-- A continuous function of one phase into a normed group is in every `Lᵖ`. -/
+/-- A continuous function of one phase into a normed group is in every $`L^p`. -/
 theorem IndependentPhases.memLp_comp (hr : IndependentPhases μ r) (k : κ)
     {F : Type*} [NormedAddCommGroup F] {f : Circle → F}
     (hf : Continuous f) (q : ℝ≥0∞) : MemLp (fun ω ↦ f (r k ω)) q μ := by
@@ -172,7 +180,7 @@ theorem IndependentPhases.memLp_comp (hr : IndependentPhases μ r) (k : κ)
     (hf.stronglyMeasurable.comp_measurable (hr.measurable k)).aestronglyMeasurable C
     (.of_forall fun ω ↦ hC _ (Set.mem_univ _))
 
-/-- Rotating one phase by the quarter turn, multiplication by `I`, does not change the integral of
+/-- Rotating one phase by the quarter turn, multiplication by $`I`, does not change the integral of
 a continuous real function of it. -/
 private theorem IndependentPhases.integral_comp_I_mul (hr : IndependentPhases μ r)
     (k : κ) {f : ℂ → ℝ} (hf : Continuous f) :
@@ -213,7 +221,7 @@ theorem IndependentPhases.integral_re_mul_im_eq_zero (hr : IndependentPhases μ 
     integral_congr_ae (.of_forall fun ω ↦ mul_comm _ _)
   linarith
 
-/-- The real part of a uniform phase has second moment `1 / 2`. -/
+/-- The real part of a uniform phase has second moment $`1 / 2`. -/
 @[simp]
 theorem IndependentPhases.integral_re_sq (hr : IndependentPhases μ r) (k : κ) :
     ∫ ω, (r k ω : ℂ).re ^ 2 ∂μ = 1 / 2 := by
@@ -227,7 +235,7 @@ theorem IndependentPhases.integral_re_sq (hr : IndependentPhases μ r) (k : κ) 
     (by fun_prop) 1).integrable le_rfl)] at hsum
   linarith
 
-/-- The imaginary part of a uniform phase has second moment `1 / 2`. -/
+/-- The imaginary part of a uniform phase has second moment $`1 / 2`. -/
 @[simp]
 theorem IndependentPhases.integral_im_sq (hr : IndependentPhases μ r) (k : κ) :
     ∫ ω, (r k ω : ℂ).im ^ 2 ∂μ = 1 / 2 := by
@@ -240,7 +248,7 @@ end OnePhase
 variable [Fintype ι] [NormedAddCommGroup X] [NormedSpace ℂ X]
 
 /-- If the joint law of the phases is invariant under coordinatewise rotations, multiplying the
-coefficients of a phase sum by points of the circle does not change its `Lᵖ` norm. -/
+coefficients of a phase sum by points of the circle does not change its $`L^p` norm. -/
 theorem eLpNorm_sum_mul_smul_eq_of_map_mul_eq {μ : Measure Ω} {r : ι → Ω → Circle}
     (hr : ∀ i, AEMeasurable (r i) μ)
     (hrot : ∀ a : ι → Circle, μ.map (fun ω i => a i * r i ω) = μ.map (fun ω i => r i ω))
@@ -261,9 +269,9 @@ theorem eLpNorm_sum_mul_smul_eq_of_map_mul_eq {μ : Measure Ω} {r : ι → Ω �
   simp only [Pi.one_apply, one_mul, Circle.coe_mul] at h₁ h₂
   rw [h₁, h₂, hrot a, ← hrot 1]
 
-/-- **Contraction principle for phase sums.** If the joint law of the phases is invariant under
-coordinatewise rotations, then for complex coefficients in the closed unit disc and `1 ≤ p`,
-the `Lᵖ` norm of a phase sum does not increase when its terms are multiplied by the
+/-- *Contraction principle for phase sums.* If the joint law of the phases is invariant under
+coordinatewise rotations, then for complex coefficients in the closed unit disc and $`1 \le p`,
+the $`L^p` norm of a phase sum does not increase when its terms are multiplied by the
 coefficients. -/
 theorem eLpNorm_sum_mul_smul_le_of_map_mul_eq {μ : Measure Ω} {r : ι → Ω → Circle}
     (hr : ∀ i, AEMeasurable (r i) μ)
@@ -306,7 +314,7 @@ theorem eLpNorm_sum_mul_smul_le_of_map_mul_eq {μ : Measure Ω} {r : ι → Ω �
   exact main Finset.univ c hc fun i hi => absurd (Finset.mem_univ i) hi
 
 /-- Multiplying the coefficients of a sum of independent phases by points of the circle does
-not change its `Lᵖ` norm. -/
+not change its $`L^p` norm. -/
 theorem IndependentPhases.eLpNorm_sum_mul_smul_eq {μ : Measure Ω} {r : ι → Ω → Circle}
     (hr : IndependentPhases μ r) (a : ι → Circle) (x : ι → X) (p : ℝ≥0∞) :
     eLpNorm (fun ω => ∑ i, ((a i : ℂ) * r i ω) • x i) p μ =
@@ -314,9 +322,10 @@ theorem IndependentPhases.eLpNorm_sum_mul_smul_eq {μ : Measure Ω} {r : ι → 
   eLpNorm_sum_mul_smul_eq_of_map_mul_eq (fun i => (hr.measurable i).aemeasurable) hr.map_mul_eq
     a x p
 
-/-- **Contraction principle for independent phases.** For independent phases `rᵢ`, vectors
-`xᵢ` of a complex normed space, complex coefficients `cᵢ` in the closed unit disc and
-`1 ≤ p ≤ ∞`, `‖∑ i, (cᵢ rᵢ) • xᵢ‖_{Lᵖ} ≤ ‖∑ i, rᵢ • xᵢ‖_{Lᵖ}`. -/
+/-- *Contraction principle for independent phases.* For independent phases $`r_i`, vectors $`x_i` of
+a complex normed space, complex coefficients $`c_i` in the closed unit disc and
+$`1 \le p \le \infty`,
+$`\left\|\sum_i (c_i r_i) \cdot x_i\right\|_{L^p} \le \left\|\sum_i r_i \cdot x_i\right\|_{L^p}`. -/
 theorem IndependentPhases.eLpNorm_sum_mul_smul_le {μ : Measure Ω} {r : ι → Ω → Circle}
     (hr : IndependentPhases μ r) (x : ι → X) {c : ι → ℂ} (hc : ∀ i, ‖c i‖ ≤ 1) {p : ℝ≥0∞}
     (hp : 1 ≤ p) :

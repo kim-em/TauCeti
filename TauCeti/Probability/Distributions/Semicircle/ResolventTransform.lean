@@ -20,90 +20,97 @@ import TauCeti.Analysis.Calculus.Deriv.Quadratic
 import TauCeti.Basic.Complex.OfRealSub
 import TauCeti.Analysis.SpecificLimits.Catalan
 import TauCeti.MeasureTheory.Measure.ResolventTransform.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The resolvent transform of the semicircle law
 
-For the semicircle law `semicircleReal a v` with centre `a` and variance `v`, the resolvent
-transform `m(z) = ∫ (x - z)⁻¹ d(semicircleReal a v)(x)` (Mathlib's
-`MeasureTheory.resolventTransform` with base field `ℝ`, values in `ℂ`) satisfies the quadratic
-equation
+For the semicircle law {forward_lean (ns := TauCeti.Probability)}`semicircleReal a v` with centre
+$`a` and variance $`v`, the resolvent transform
+$`m(z) = \int (x - z)^{-1} \, d\operatorname{semicircleReal}(a, v)(x)` (Mathlib's
+{name}`MeasureTheory.resolventTransform` with base field $`\mathbb{R}`, values in $`\mathbb{C}`)
+satisfies the quadratic equation
 
-`v * (m(z) * m(z)) + (z - a) * m(z) + 1 = 0`
+$`v \cdot (m(z) \cdot m(z)) + (z - a) \cdot m(z) + 1 = 0`
 
-at every `z` off the support `[a - 2√v, a + 2√v]`. For the standard law `semicircleReal 0 1` this
-is `m² + z m + 1 = 0`. In the upper half-plane `m(z)` is the unique root with positive imaginary
-part: for `v > 0` the other root `1 / (v m(z))` has negative imaginary part, and for zero variance
-the equation is linear, with `m(z) = 1 / (a - z)` its only root. This is the self-consistent
-equation that the resolvent method for Wigner matrices identifies in the limit; the sign of the
-imaginary part selects the root without a pointwise choice of complex square root. The quadratic
-is written as `v * (m * m) + (z - a) * m + 1`, the shape used by Mathlib's `discrim` API.
+at every $`z` off the support $`[a - 2\sqrt{v}, a + 2\sqrt{v}]`. For the standard law
+{forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 1` this is $`m^2 + z m + 1 = 0`. In the
+upper half-plane $`m(z)` is the unique root with positive imaginary part: for $`v > 0` the other
+root $`1 / (v m(z))` has negative imaginary part, and for zero variance the equation is linear, with
+$`m(z) = 1 / (a - z)` its only root. This is the self-consistent equation that the resolvent method
+for Wigner matrices identifies in the limit; the sign of the imaginary part selects the root without
+a pointwise choice of complex square root. The quadratic is written as
+$`v \cdot (m \cdot m) + (z - a) \cdot m + 1`, the shape used by Mathlib's {name}`discrim` API.
 
-At a real point `x` off the support, the real transform
-`m(x) = ∫ (t - x)⁻¹ d(semicircleReal a v)(t)` satisfies the same quadratic. Above the upper edge
-it is the root that vanishes at infinity, `2 v m(x) + (x - a) = √((x - a)² - 4 v)`; there it is
-negative, strictly increasing and satisfies `-1 < √v m(x)` (for `v > 0`, `m(x) > -1 / √v`).
-Reflecting the law through the origin, which sends centre `a` to `-a`
-(`m_{-a,v}(-x) = -m_{a,v}(x)`), gives the other root below the lower edge, where `m` is positive
-and strictly increasing. These are the facts behind the outliers of spiked Wigner matrices.
+At a real point $`x` off the support, the real transform
+$`m(x) = \int (t - x)^{-1} \, d\operatorname{semicircleReal}(a, v)(t)` satisfies the same quadratic.
+Above the upper edge it is the root that vanishes at infinity,
+$`2 v m(x) + (x - a) = \sqrt{(x - a)^2 - 4 v}`; there it is negative, strictly increasing and
+satisfies $`-1 < \sqrt{v} m(x)` (for $`v > 0`, $`m(x) > -1 / \sqrt{v}`). Reflecting the law through
+the origin, which sends centre $`a` to $`-a` ($`m_{-a,v}(-x) = -m_{a,v}(x)`), gives the other root
+below the lower edge, where $`m` is positive and strictly increasing. These are the facts behind the
+outliers of spiked Wigner matrices.
 
 ## Main results
 
-* `TauCeti.Probability.hasSum_resolventTransform_semicircleReal`: the expansion of `m` at infinity,
-  `m(z) = -∑ₙ vⁿ Cₙ (z - a)^(-(2n+1))` for `|z - a| > 2√v`, whose coefficients are the
-  Catalan moments.
-* `TauCeti.Probability.resolventTransform_semicircleReal_quadratic_eq_zero`: the quadratic
+* {forward}`TauCeti.Probability.hasSum_resolventTransform_semicircleReal`: the expansion of $`m` at
+  infinity, $`m(z) = -\sum_n v^n C_n (z - a)^{-(2n+1)}` for $`|z - a| > 2\sqrt{v}`, whose
+  coefficients are the Catalan moments.
+* {forward}`TauCeti.Probability.resolventTransform_semicircleReal_quadratic_eq_zero`: the quadratic
   equation off the support.
-* `TauCeti.Probability.eq_resolventTransform_semicircleReal_iff`: in the upper half-plane, `m(z)`
-  is the only root of the quadratic with positive imaginary part.
-* `TauCeti.Probability.deriv_resolventTransform_semicircleReal`: the derivative
-  `m'(z) = -m(z) / (2 v m(z) + (z - a))` off the support, whose denominator does not vanish
-  (`TauCeti.Probability.two_mul_mul_resolventTransform_semicircleReal_add_ne_zero`).
-* `TauCeti.Probability.hasDerivWithinAt_resolventTransform_semicircleReal_variance`: Burgers'
-  equation, the variance derivative of `m(z)` is `m(z) m'(z)`.
-* `TauCeti.Probability.resolventTransform_semicircleReal_zero_one_I`: for the standard law,
-  `m(i) = i (√5 - 1) / 2`.
-* `TauCeti.Probability.resolventTransform_semicircleReal_quadratic_eq_zero_of_notMem_support`:
+* {forward}`TauCeti.Probability.eq_resolventTransform_semicircleReal_iff`: in the upper half-plane,
+  $`m(z)` is the only root of the quadratic with positive imaginary part.
+* {forward}`TauCeti.Probability.deriv_resolventTransform_semicircleReal`: the derivative
+  $`m'(z) = -m(z) / (2 v m(z) + (z - a))` off the support, whose denominator does not vanish
+  ({forward}`TauCeti.Probability.two_mul_mul_resolventTransform_semicircleReal_add_ne_zero`).
+* {forward}`TauCeti.Probability.hasDerivWithinAt_resolventTransform_semicircleReal_variance`:
+  Burgers' equation, the variance derivative of $`m(z)` is $`m(z) m'(z)`.
+* {forward}`TauCeti.Probability.resolventTransform_semicircleReal_zero_one_I`: for the standard law,
+  $`m(i) = i (\sqrt{5} - 1) / 2`.
+* {forward}`TauCeti.Probability.resolventTransform_semicircleReal_quadratic_eq_zero_of_notMem_support`:
   the quadratic equation of the real transform off the support.
-* `TauCeti.Probability.two_mul_mul_resolventTransform_semicircleReal_add_eq_sqrt`,
-  `TauCeti.Probability.two_mul_mul_resolventTransform_semicircleReal_add_eq_neg_sqrt`: the choice
-  of root above and below the support.
-* `TauCeti.Probability.hasDerivAt_resolventTransform_semicircleReal_of_notMem_support`: the
-  derivative `m'(x) = -m(x) / (2 v m(x) + (x - a))` of the real transform off the support.
-* `TauCeti.Probability.hasDerivAt_resolventTransform_semicircleReal_of_lt`,
-  `TauCeti.Probability.strictMonoOn_resolventTransform_semicircleReal_Ioi`: the derivative
-  `m'(x) = -m(x) / √((x - a)² - 4 v)` and the monotonicity of `m` above the edge.
-* `TauCeti.Probability.hasDerivAt_resolventTransform_semicircleReal_of_lt_sub`,
-  `TauCeti.Probability.strictMonoOn_resolventTransform_semicircleReal_Iio`: the derivative
-  `m'(x) = m(x) / √((x - a)² - 4 v)` and the monotonicity of `m` below the edge.
-* `TauCeti.Probability.resolventTransform_semicircleReal_neg`,
-  `TauCeti.Probability.neg_one_lt_sqrt_mul_resolventTransform_semicircleReal`,
-  `TauCeti.Probability.resolventTransform_semicircleReal_pos`: the bounds `m(x) < 0` and
-  `-1 < √v m(x)` above the edge, and `0 < m(x)` below it.
-* `TauCeti.Probability.resolventTransform_semicircleReal_neg_neg`: reflection through the origin
-  (`semicircleReal a v` to `semicircleReal (-a) v`).
+* {forward}`TauCeti.Probability.two_mul_mul_resolventTransform_semicircleReal_add_eq_sqrt`,
+  {forward}`TauCeti.Probability.two_mul_mul_resolventTransform_semicircleReal_add_eq_neg_sqrt`: the
+  choice of root above and below the support.
+* {forward}`TauCeti.Probability.hasDerivAt_resolventTransform_semicircleReal_of_notMem_support`: the
+  derivative $`m'(x) = -m(x) / (2 v m(x) + (x - a))` of the real transform off the support.
+* {forward}`TauCeti.Probability.hasDerivAt_resolventTransform_semicircleReal_of_lt`,
+  {forward}`TauCeti.Probability.strictMonoOn_resolventTransform_semicircleReal_Ioi`: the derivative
+  $`m'(x) = -m(x) / \sqrt{(x - a)^2 - 4 v}` and the monotonicity of $`m` above the edge.
+* {forward}`TauCeti.Probability.hasDerivAt_resolventTransform_semicircleReal_of_lt_sub`,
+  {forward}`TauCeti.Probability.strictMonoOn_resolventTransform_semicircleReal_Iio`: the derivative
+  $`m'(x) = m(x) / \sqrt{(x - a)^2 - 4 v}` and the monotonicity of $`m` below the edge.
+* {forward}`TauCeti.Probability.resolventTransform_semicircleReal_neg`,
+  {forward}`TauCeti.Probability.neg_one_lt_sqrt_mul_resolventTransform_semicircleReal`,
+  {forward}`TauCeti.Probability.resolventTransform_semicircleReal_pos`: the bounds $`m(x) < 0` and
+  $`-1 < \sqrt{v} m(x)` above the edge, and $`0 < m(x)` below it.
+* {forward}`TauCeti.Probability.resolventTransform_semicircleReal_neg_neg`: reflection through the
+  origin ({forward_lean (ns := TauCeti.Probability)}`semicircleReal a v` to
+  {forward_lean (ns := TauCeti.Probability)}`semicircleReal (-a) v`).
 
 ## Implementation notes
 
-Outside the disc `|z - a| ≤ 2√v` the transform is the integral of a geometric series, and the
-quadratic equation is the quadratic equation of the Catalan generating function. The transform is
-analytic off the support, so the identity theorem on each half-plane, which meets the exterior of
-the disc, extends the equation to every non-real `z`.
+Outside the disc $`|z - a| \le 2\sqrt{v}` the transform is the integral of a geometric series, and
+the quadratic equation is the quadratic equation of the Catalan generating function. The transform
+is analytic off the support, so the identity theorem on each half-plane, which meets the exterior of
+the disc, extends the equation to every non-real $`z`.
 
-On the real half-line above the upper edge, `2 v m(x) + (x - a)` is continuous and its square is
-`(x - a)² - 4 v > 0`, so it has constant sign there (`IsPreconnected.eq_or_eq_neg_of_sq_eq`); far
-from the edge the bound `m(x) ≥ -1 / (x - a - 2√v)` makes it positive. Differentiating the
-quadratic (`HasDerivAt.eq_neg_div_of_quadratic_eq_zero`) gives
-`m'(z) (2 v m(z) + (z - a)) = -m(z)` off the support, both for the complex transform and for the
-real transform on the real axis; the factor `2 v m(z) + (z - a)` cannot vanish, since `m(z) ≠ 0`
-there. The strict monotonicity on either side of the support is the case of
-`MeasureTheory.strictMonoOn_resolventTransform`, which holds for every nonzero finite measure.
-In the lower half-plane the variance statements follow from the upper half-plane ones by
-conjugation (`MeasureTheory.Measure.resolventTransform_conj`).
+On the real half-line above the upper edge, $`2 v m(x) + (x - a)` is continuous and its square is
+$`(x - a)^2 - 4 v > 0`, so it has constant sign there
+({name}`IsPreconnected.eq_or_eq_neg_of_sq_eq`); far from the edge the bound
+$`m(x) \ge -1 / (x - a - 2\sqrt{v})` makes it positive. Differentiating the quadratic
+({name}`HasDerivAt.eq_neg_div_of_quadratic_eq_zero`) gives $`m'(z) (2 v m(z) + (z - a)) = -m(z)` off
+the support, both for the complex transform and for the real transform on the real axis; the factor
+$`2 v m(z) + (z - a)` cannot vanish, since $`m(z) \ne 0` there. The strict monotonicity on either
+side of the support is the case of {name}`MeasureTheory.strictMonoOn_resolventTransform`, which
+holds for every nonzero finite measure. In the lower half-plane the variance statements follow from
+the upper half-plane ones by conjugation ({name}`MeasureTheory.Measure.resolventTransform_conj`).
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.4.1.
 -/
 
@@ -116,8 +123,8 @@ open scoped NNReal Topology ComplexConjugate
 
 namespace Real
 
-/-- If `q = a² + b²`, `a(q + 1) = -xq`, and `x² ≤ 4`, then
-`q(1 - q)² ≤ b²(q + 1)²`. -/
+/-- If $`q = a^2 + b^2`, $`a(q + 1) = -xq`, and $`x^2 \le 4`, then
+$`q(1 - q)^2 \le b^2(q + 1)^2`. -/
 theorem mul_one_sub_sq_le_sq_mul_add_one_sq_of_sq_le_four {a b q x : ℝ}
     (hqdef : q = a ^ 2 + b ^ 2) (hreal : a * (q + 1) = -x * q) (hx2 : x ^ 2 ≤ 4) :
     q * (1 - q) ^ 2 ≤ b ^ 2 * (q + 1) ^ 2 := by
@@ -140,8 +147,10 @@ namespace TauCeti.Probability
 
 variable {a : ℝ} {v : ℝ≥0} {z : ℂ}
 
-/-- Outside the disc `|z - a| ≤ 2√v`, the resolvent transform of `semicircleReal a v` is the
-Laurent series `-∑ₙ vⁿ Cₙ (z - a)^(-(2n+1))` whose coefficients are the even central moments. -/
+/-- Outside the disc $`|z - a| \le 2\sqrt{v}`, the resolvent transform of {lean}`semicircleReal a v`
+is the Laurent series $`-\sum_n v^n C_n (z - a)^{-(2n+1)}` whose coefficients are the even central
+moments.
+-/
 theorem hasSum_resolventTransform_semicircleReal (hz : 2 * √(v : ℝ) < ‖z - a‖) :
     HasSum (fun n ↦ -((v : ℂ) ^ n * catalan n) * (z - a)⁻¹ ^ (2 * n + 1))
       (resolventTransform (semicircleReal a v) z) := by
@@ -161,7 +170,7 @@ theorem hasSum_resolventTransform_semicircleReal (hz : 2 * √(v : ℝ) < ‖z -
     simp
   · simp
 
-/-- The quadratic equation outside the disc `|z - a| ≤ 2√v`, from the Catalan generating
+/-- The quadratic equation outside the disc $`|z - a| \le 2\sqrt{v}`, from the Catalan generating
 function. -/
 private lemma quadratic_eq_zero_of_lt_norm (hz : 2 * √(v : ℝ) < ‖z - a‖) :
     (v : ℂ) * (resolventTransform (semicircleReal a v) z *
@@ -192,7 +201,7 @@ private lemma quadratic_eq_zero_of_lt_norm (hz : 2 * √(v : ℝ) < ‖z - a‖)
   linear_combination hc - c * hww
 
 /-- The quadratic equation propagates by analytic continuation through an open convex set of
-non-real points which meets the exterior of the disc `|z - a| ≤ 2√v`. -/
+non-real points which meets the exterior of the disc $`|z - a| \le 2\sqrt{v}`. -/
 private lemma quadratic_eq_zero_of_convex {H : Set ℂ} (hHo : IsOpen H) (hHc : Convex ℝ H)
     (hHim : ∀ z ∈ H, z.im ≠ 0) {z₀ : ℂ} (hz₀ : z₀ ∈ H) (hR₀ : 2 * √(v : ℝ) < ‖z₀ - a‖)
     (hz : z ∈ H) :
@@ -211,14 +220,14 @@ private lemma quadratic_eq_zero_of_convex {H : Set ℂ} (hHo : IsOpen H) (hHc : 
     |>.eqOn_zero_of_preconnected_of_eventuallyEq_zero hHc.isPreconnected hz₀
       (Filter.eventually_of_mem hext fun _ ↦ quadratic_eq_zero_of_lt_norm) hz
 
-/-- The point `a + t i` lies outside the disc `|z - a| ≤ 2√v` when `2√v < |t|`. -/
+/-- The point $`a + t i` lies outside the disc $`|z - a| \le 2\sqrt{v}` when $`2\sqrt{v} < |t|`. -/
 private lemma lt_norm_mk_sub {t : ℝ} (ht : 2 * √(v : ℝ) < |t|) :
     2 * √(v : ℝ) < ‖(⟨a, t⟩ : ℂ) - a‖ := by
   simpa [mk_eq_add_mul_I] using ht
 
-/-- The resolvent transform `m` of `semicircleReal a v` satisfies
-`v * (m * m) + (z - a) * m + 1 = 0` off the support `[a - 2√v, a + 2√v]`; for the standard law
-this is `m² + z m + 1 = 0`. -/
+/-- The resolvent transform $`m` of {lean}`semicircleReal a v` satisfies
+$`v \cdot (m \cdot m) + (z - a) \cdot m + 1 = 0` off the support $`[a - 2\sqrt{v}, a + 2\sqrt{v}]`;
+for the standard law this is $`m^2 + z m + 1 = 0`. -/
 theorem resolventTransform_semicircleReal_quadratic_eq_zero
     (hz : z ∉ ((↑) : ℝ → ℂ) '' Icc (a - 2 * √(v : ℝ)) (a + 2 * √(v : ℝ))) :
     (v : ℂ) * (resolventTransform (semicircleReal a v) z *
@@ -241,8 +250,8 @@ theorem resolventTransform_semicircleReal_quadratic_eq_zero
       (convex_halfSpace_im_gt 0) (fun _ h ↦ h.ne') (z₀ := ⟨a, R + 1⟩)
       (show (0 : ℝ) < R + 1 by linarith) (lt_norm_mk_sub (lt_abs.2 (.inl (by linarith)))) him
 
-/-- In the upper half-plane, the resolvent transform of `semicircleReal a v` is the unique root of
-`v * (w * w) + (z - a) * w + 1 = 0` with positive imaginary part. -/
+/-- In the upper half-plane, the resolvent transform of {lean}`semicircleReal a v` is the unique
+root of $`v \cdot (w \cdot w) + (z - a) \cdot w + 1 = 0` with positive imaginary part. -/
 theorem eq_resolventTransform_semicircleReal_iff (hz : 0 < z.im) {w : ℂ} :
     w = resolventTransform (semicircleReal a v) z ↔
       0 < w.im ∧ (v : ℂ) * (w * w) + (z - a) * w + 1 = 0 := by
@@ -285,7 +294,7 @@ theorem norm_sub_resolventTransform_semicircleReal_le
   exact mul_le_mul_of_nonneg_left (him.trans (im_le_norm _)) (norm_nonneg _)
 
 /-- Changing the semicircle variance at fixed centre changes the upper-half-plane
-transform by at most the variance difference divided by `(Im z)^3`. -/
+transform by at most the variance difference divided by $`(\operatorname{Im} z)^3`. -/
 theorem norm_resolventTransform_semicircleReal_sub_le
     (hz : 0 < z.im) (v' : ℝ≥0) :
     ‖resolventTransform (semicircleReal a v') z -
@@ -304,7 +313,8 @@ theorem norm_resolventTransform_semicircleReal_sub_le
     _ ≤ |(v' : ℝ) - v| * (z.im⁻¹ * z.im⁻¹) / z.im := by gcongr
     _ = _ := by simp only [div_eq_mul_inv, ← inv_pow]; ring
 
-/-- Off the support the transform of `semicircleReal a v` satisfies its quadratic near `z`. -/
+/-- Off the support the transform of {lean}`semicircleReal a v` satisfies its quadratic near
+{lean}`z`. -/
 private lemma eventually_resolventTransform_semicircleReal_quadratic_eq_zero
     (hz : z ∉ ((↑) : ℝ → ℂ) '' (semicircleReal a v).support) :
     ∀ᶠ w in 𝓝 z, (v : ℂ) * (resolventTransform (semicircleReal a v) w *
@@ -315,8 +325,8 @@ private lemma eventually_resolventTransform_semicircleReal_quadratic_eq_zero
     with w hw
   exact resolventTransform_semicircleReal_quadratic_eq_zero hw
 
-/-- Off the support the factor `2 v m(z) + (z - a)` of the transform `m` of `semicircleReal a v`
-does not vanish. -/
+/-- Off the support the factor $`2 v m(z) + (z - a)` of the transform $`m` of
+{lean}`semicircleReal a v` does not vanish. -/
 theorem two_mul_mul_resolventTransform_semicircleReal_add_ne_zero
     (hz : z ∉ ((↑) : ℝ → ℂ) '' (semicircleReal a v).support) :
     2 * (v : ℂ) * resolventTransform (semicircleReal a v) z + (z - a) ≠ 0 :=
@@ -324,8 +334,8 @@ theorem two_mul_mul_resolventTransform_semicircleReal_add_ne_zero
     |>.two_mul_mul_add_sub_ne_zero_of_quadratic_eq_zero
       (eventually_resolventTransform_semicircleReal_quadratic_eq_zero hz)
 
-/-- Off the support the derivative of the transform `m` of `semicircleReal a v` is
-`m'(z) = -m(z) / (2 v m(z) + (z - a))`. -/
+/-- Off the support the derivative of the transform $`m` of {lean}`semicircleReal a v` is
+$`m'(z) = -m(z) / (2 v m(z) + (z - a))`. -/
 theorem deriv_resolventTransform_semicircleReal
     (hz : z ∉ ((↑) : ℝ → ℂ) '' (semicircleReal a v).support) :
     deriv (resolventTransform (semicircleReal a v)) z =
@@ -335,7 +345,8 @@ theorem deriv_resolventTransform_semicircleReal
     |>.eq_neg_div_of_quadratic_eq_zero
       (eventually_resolventTransform_semicircleReal_quadratic_eq_zero hz)
 
-/-- At a nonreal point the transform of `semicircleReal a v` is continuous in the variance `v`. -/
+/-- At a nonreal point the transform of {forward_lean}`semicircleReal a v` is continuous in the
+variance $`v`. -/
 theorem continuous_resolventTransform_semicircleReal_variance (hz : z.im ≠ 0) :
     Continuous fun v : ℝ≥0 ↦ resolventTransform (semicircleReal a v) z := by
   -- In the lower half-plane, conjugate the statement at `conj z`.
@@ -347,8 +358,8 @@ theorem continuous_resolventTransform_semicircleReal_variance (hz : z.im ≠ 0) 
   rw [dist_eq_norm, NNReal.dist_eq, Real.coe_toNNReal _ (by positivity), ← div_eq_inv_mul]
   exact norm_resolventTransform_semicircleReal_sub_le hz' v'
 
-/-- At a nonreal point the derivative of the transform of `semicircleReal a v` is continuous in
-the variance `v`. -/
+/-- At a nonreal point the derivative of the transform of {forward_lean}`semicircleReal a v` is
+continuous in the variance $`v`. -/
 theorem continuous_deriv_resolventTransform_semicircleReal_variance (hz : z.im ≠ 0) :
     Continuous fun v : ℝ≥0 ↦ deriv (resolventTransform (semicircleReal a v)) z := by
   have hz' (s : Set ℝ) : z ∉ ((↑) : ℝ → ℂ) '' s := notMem_image_ofReal_of_im_ne_zero hz
@@ -358,8 +369,9 @@ theorem continuous_deriv_resolventTransform_semicircleReal_variance (hz : z.im �
     |>.add continuous_const) fun _ ↦
       two_mul_mul_resolventTransform_semicircleReal_add_ne_zero (hz' _)
 
-/-- **Burgers' equation for the semicircle laws.** At a nonreal point `z` the transform `m_v(z)`
-of `semicircleReal a v` has right derivative `m_v(z) m_v'(z)` in the variance `v ≥ 0`. -/
+/-- *Burgers' equation for the semicircle laws.* At a nonreal point {lean}`z` the transform
+$`m_v(z)` of {forward_lean}`semicircleReal a v` has right derivative $`m_v(z) m_v'(z)` in the
+variance $`v \ge 0`. -/
 theorem hasDerivWithinAt_resolventTransform_semicircleReal_variance (hz : z.im ≠ 0) {u : ℝ}
     (hu : 0 ≤ u) :
     HasDerivWithinAt (fun s : ℝ ↦ resolventTransform (semicircleReal a s.toNNReal) z)
@@ -413,8 +425,8 @@ theorem hasDerivWithinAt_resolventTransform_semicircleReal_variance (hz : z.im �
   field_simp
   linear_combination -key
 
-/-- The transform of the standard semicircle law at `i` is `i (√5 - 1) / 2`, the root of
-`m² + i m + 1 = 0` with positive imaginary part; the other root is `-i (√5 + 1) / 2`. -/
+/-- The transform of the standard semicircle law at $`i` is $`i (\sqrt{5} - 1) / 2`, the root of
+$`m^2 + i m + 1 = 0` with positive imaginary part; the other root is $`-i (\sqrt{5} + 1) / 2`. -/
 theorem resolventTransform_semicircleReal_zero_one_I :
     resolventTransform (semicircleReal 0 1) I = ((√5 - 1) / 2 : ℝ) * I := by
   have h5 : (1 : ℝ) < √5 := (Real.lt_sqrt zero_le_one).2 (by norm_num)
@@ -485,8 +497,9 @@ private theorem standard_boundary_normSq_lt_one {x ε : ℝ} (hε : 0 < ε) :
   rw [himag] at hnonpos
   linarith
 
-/-- If `0 < q < 1`, `q * (1 - q) ^ 2 ≤ b ^ 2 * (q + 1) ^ 2` and `b * (1 - q) = ε * q` with
-`0 < ε`, then `(1 - q) ^ 2 ≤ 2 * ε`. -/
+/-- If $`0 < q < 1`, $`q \cdot (1 - q)^2 \le b^2 \cdot (q + 1)^2` and
+$`b \cdot (1 - q) = \varepsilon \cdot q` with $`0 < \varepsilon`, then
+$`(1 - q)^2 \le 2 \cdot \varepsilon`. -/
 private theorem one_sub_sq_le_two_mul_of_mul_one_sub_sq_le {q b ε : ℝ} (hε : 0 < ε)
     (hq : 0 < q) (hq_lt : q < 1) (hbound : q * (1 - q) ^ 2 ≤ b ^ 2 * (q + 1) ^ 2)
     (himag : b * (1 - q) = ε * q) :
@@ -581,7 +594,7 @@ private theorem tendsto_standard_resolvent_normSq_of_mem_Icc {x : ℝ}
     have : q < c := hqbound.trans hc1
     simpa [q] using this
 
-/-- The real part of the standard semicircle resolvent tends to `-x / 2` on its support. -/
+/-- The real part of the standard semicircle resolvent tends to $`-x / 2` on its support. -/
 private theorem tendsto_standard_resolvent_re_of_mem_Icc {x : ℝ}
     (hx : x ∈ Icc (-2) 2) :
     Tendsto (fun ε : ℝ ↦ (standardSemicircleResolventAt x ε).re)
@@ -646,8 +659,8 @@ private theorem tendsto_standard_resolvent_im_of_mem_Icc {x : ℝ}
     simpa [A, Q, a, b, q] using hEq'
   exact Filter.Tendsto.congr' (EventuallyEq.symm hEq) hroot
 
-/-- On `[-2, 2]`, the standard semicircle resolvent has boundary value
-`-x / 2 + i √(1 - x² / 4)` when approached from the upper half-plane. -/
+/-- On $`[-2, 2]`, the standard semicircle resolvent has boundary value
+$`-x / 2 + i \sqrt{1 - x^2 / 4}` when approached from the upper half-plane. -/
 theorem tendsto_resolventTransform_semicircleReal_zero_one_of_mem_Icc {x : ℝ}
     (hx : x ∈ Icc (-2) 2) :
     Tendsto
@@ -666,8 +679,8 @@ section RealAxis
 
 variable {x : ℝ}
 
-/-- The real resolvent transform of `semicircleReal a v` satisfies
-`v * (m * m) + (x - a) * m + 1 = 0` at every real point off the support. -/
+/-- The real resolvent transform of {lean}`semicircleReal a v` satisfies
+$`v \cdot (m \cdot m) + (x - a) \cdot m + 1 = 0` at every real point off the support. -/
 theorem resolventTransform_semicircleReal_quadratic_eq_zero_of_notMem_support
     (hx : x ∉ (semicircleReal a v).support) :
     (v : ℝ) * (resolventTransform (semicircleReal a v) x *
@@ -681,15 +694,15 @@ theorem resolventTransform_semicircleReal_quadratic_eq_zero_of_notMem_support
   rw [Measure.resolventTransform_ofReal] at h
   exact_mod_cast h
 
-/-- Off the support, the real transform of `semicircleReal a v` is differentiable. -/
+/-- Off the support, the real transform of {lean}`semicircleReal a v` is differentiable. -/
 private lemma hasDerivAt_deriv_resolventTransform_semicircleReal
     (hx : x ∉ (semicircleReal a v).support) :
     HasDerivAt (resolventTransform (semicircleReal a v))
       (deriv (resolventTransform (semicircleReal a v)) x) x :=
   (hasDerivAt_resolventTransform x (by simpa using hx)).differentiableAt.hasDerivAt
 
-/-- Off the support the real transform `m` of `semicircleReal a v` has derivative
-`m'(x) = -m(x) / (2 v m(x) + (x - a))`. -/
+/-- Off the support the real transform $`m` of {lean}`semicircleReal a v` has derivative
+$`m'(x) = -m(x) / (2 v m(x) + (x - a))`. -/
 theorem hasDerivAt_resolventTransform_semicircleReal_of_notMem_support
     (hx : x ∉ (semicircleReal a v).support) :
     HasDerivAt (resolventTransform (semicircleReal a v))
@@ -700,9 +713,9 @@ theorem hasDerivAt_resolventTransform_semicircleReal_of_notMem_support
   filter_upwards [Measure.isClosed_support.isOpen_compl.mem_nhds hx] with y hy
   exact resolventTransform_semicircleReal_quadratic_eq_zero_of_notMem_support hy
 
-/-- Above the upper edge `a + 2√v`, the real transform `m` of `semicircleReal a v` is the root of
-`v m² + (x - a) m + 1 = 0` that vanishes at infinity:
-`2 v m(x) + (x - a) = √((x - a)² - 4 v)`. -/
+/-- Above the upper edge $`a + 2\sqrt{v}`, the real transform $`m` of {lean}`semicircleReal a v` is
+the root of $`v m^2 + (x - a) m + 1 = 0` that vanishes at infinity:
+$`2 v m(x) + (x - a) = \sqrt{(x - a)^2 - 4 v}`. -/
 theorem two_mul_mul_resolventTransform_semicircleReal_add_eq_sqrt
     (hx : a + 2 * √(v : ℝ) < x) :
     2 * v * resolventTransform (semicircleReal a v) x + (x - a) = √((x - a) ^ 2 - 4 * v) := by
@@ -742,7 +755,7 @@ theorem two_mul_mul_resolventTransform_semicircleReal_add_eq_sqrt
   simp only [Pi.neg_apply] at this
   linarith [Real.sqrt_nonneg ((y - a) ^ 2 - 4 * v)]
 
-/-- Above the upper edge the real transform of `semicircleReal a v` is negative. -/
+/-- Above the upper edge the real transform of {lean}`semicircleReal a v` is negative. -/
 theorem resolventTransform_semicircleReal_neg (hx : a + 2 * √(v : ℝ) < x) :
     resolventTransform (semicircleReal a v) x < 0 := by
   refine (resolventTransform_nonpos_of_ae_le (ae_le_add_two_mul_sqrt_semicircleReal a v)
@@ -752,8 +765,8 @@ theorem resolventTransform_semicircleReal_neg (hx : a + 2 * √(v : ℝ) < x) :
   rw [h] at hq
   norm_num at hq
 
-/-- Above the upper edge the real transform `m` of `semicircleReal a v` satisfies `-1 < √v m(x)`;
-for `v > 0` this is `m(x) > -1 / √v`. -/
+/-- Above the upper edge the real transform $`m` of {lean}`semicircleReal a v` satisfies
+$`-1 < \sqrt{v} m(x)`; for $`v > 0` this is $`m(x) > -1 / \sqrt{v}`. -/
 theorem neg_one_lt_sqrt_mul_resolventTransform_semicircleReal (hx : a + 2 * √(v : ℝ) < x) :
     -1 < √(v : ℝ) * resolventTransform (semicircleReal a v) x := by
   set m := resolventTransform (semicircleReal a v) x
@@ -769,8 +782,8 @@ theorem neg_one_lt_sqrt_mul_resolventTransform_semicircleReal (hx : a + 2 * √(
   by_contra! h
   nlinarith [mul_le_mul_of_nonneg_left h (by positivity : (0 : ℝ) ≤ 2 * √(v : ℝ))]
 
-/-- Above the upper edge the real transform `m` of `semicircleReal a v` has derivative
-`m'(x) = -m(x) / √((x - a)² - 4 v)`. -/
+/-- Above the upper edge the real transform $`m` of {lean}`semicircleReal a v` has derivative
+$`m'(x) = -m(x) / \sqrt{(x - a)^2 - 4 v}`. -/
 theorem hasDerivAt_resolventTransform_semicircleReal_of_lt (hx : a + 2 * √(v : ℝ) < x) :
     HasDerivAt (resolventTransform (semicircleReal a v))
       (-resolventTransform (semicircleReal a v) x / √((x - a) ^ 2 - 4 * v)) x := by
@@ -778,14 +791,14 @@ theorem hasDerivAt_resolventTransform_semicircleReal_of_lt (hx : a + 2 * √(v :
   exact hasDerivAt_resolventTransform_semicircleReal_of_notMem_support
     (notMem_support_semicircleReal_of_lt hx)
 
-/-- The real transform of `semicircleReal a v` is strictly increasing above the upper edge. -/
+/-- The real transform of {lean}`semicircleReal a v` is strictly increasing above the upper edge. -/
 theorem strictMonoOn_resolventTransform_semicircleReal_Ioi :
     StrictMonoOn (resolventTransform (semicircleReal a v)) (Ioi (a + 2 * √(v : ℝ))) :=
   strictMonoOn_resolventTransform (IsProbabilityMeasure.ne_zero _) (convex_Ioi _)
     (disjoint_left.2 fun _ ↦ notMem_support_semicircleReal_of_lt)
 
-/-- **Reflection.** The real transform of `semicircleReal (-a) v` at `-x` is the negative of the
-real transform of `semicircleReal a v` at `x`. -/
+/-- *Reflection.* The real transform of {lean}`semicircleReal (-a) v` at $`-x` is the negative of
+the real transform of {lean}`semicircleReal a v` at {lean}`x`. -/
 theorem resolventTransform_semicircleReal_neg_neg (a : ℝ) (v : ℝ≥0) (x : ℝ) :
     resolventTransform (semicircleReal (-a) v) (-x) =
       -resolventTransform (semicircleReal a v) x := by
@@ -793,8 +806,8 @@ theorem resolventTransform_semicircleReal_neg_neg (a : ℝ) (v : ℝ≥0) (x : �
   simp only [zero_add, neg_one_mul, neg_one_sq, Real.toNNReal_one, one_mul] at h
   rw [← h, Measure.resolventTransform_map_neg]
 
-/-- Below the lower edge `a - 2√v`, the real transform `m` of `semicircleReal a v` satisfies
-`2 v m(x) + (x - a) = -√((x - a)² - 4 v)`. -/
+/-- Below the lower edge $`a - 2\sqrt{v}`, the real transform $`m` of {lean}`semicircleReal a v`
+satisfies $`2 v m(x) + (x - a) = -\sqrt{(x - a)^2 - 4 v}`. -/
 theorem two_mul_mul_resolventTransform_semicircleReal_add_eq_neg_sqrt
     (hx : x < a - 2 * √(v : ℝ)) :
     2 * v * resolventTransform (semicircleReal a v) x + (x - a) = -√((x - a) ^ 2 - 4 * v) := by
@@ -804,15 +817,15 @@ theorem two_mul_mul_resolventTransform_semicircleReal_add_eq_neg_sqrt
   rw [resolventTransform_semicircleReal_neg_neg, hsq] at h
   linarith
 
-/-- Below the lower edge the real transform of `semicircleReal a v` is positive. -/
+/-- Below the lower edge the real transform of {lean}`semicircleReal a v` is positive. -/
 theorem resolventTransform_semicircleReal_pos (hx : x < a - 2 * √(v : ℝ)) :
     0 < resolventTransform (semicircleReal a v) x := by
   have h := resolventTransform_semicircleReal_neg (a := -a) (v := v) (x := -x) (by linarith)
   rw [resolventTransform_semicircleReal_neg_neg] at h
   linarith
 
-/-- Below the lower edge the real transform `m` of `semicircleReal a v` has derivative
-`m'(x) = m(x) / √((x - a)² - 4 v)`. -/
+/-- Below the lower edge the real transform $`m` of {lean}`semicircleReal a v` has derivative
+$`m'(x) = m(x) / \sqrt{(x - a)^2 - 4 v}`. -/
 theorem hasDerivAt_resolventTransform_semicircleReal_of_lt_sub (hx : x < a - 2 * √(v : ℝ)) :
     HasDerivAt (resolventTransform (semicircleReal a v))
       (resolventTransform (semicircleReal a v) x / √((x - a) ^ 2 - 4 * v)) x := by
@@ -820,7 +833,7 @@ theorem hasDerivAt_resolventTransform_semicircleReal_of_lt_sub (hx : x < a - 2 *
   exact hasDerivAt_resolventTransform_semicircleReal_of_notMem_support
     (notMem_support_semicircleReal_of_lt_sub hx)
 
-/-- The real transform of `semicircleReal a v` is strictly increasing below the lower edge. -/
+/-- The real transform of {lean}`semicircleReal a v` is strictly increasing below the lower edge. -/
 theorem strictMonoOn_resolventTransform_semicircleReal_Iio :
     StrictMonoOn (resolventTransform (semicircleReal a v)) (Iio (a - 2 * √(v : ℝ))) :=
   strictMonoOn_resolventTransform (IsProbabilityMeasure.ne_zero _) (convex_Iio _)

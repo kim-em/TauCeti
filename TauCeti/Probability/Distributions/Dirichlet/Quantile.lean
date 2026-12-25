@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.Beta.Quantile
 public import TauCeti.Probability.Distributions.Dirichlet.Marginal
 public import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Quantiles of Dirichlet coordinates
 
@@ -21,12 +23,14 @@ law is instead constant at one; it must not be treated as a Beta law with zero s
 This file gives these scalar quantiles and their one-sided endpoint limits. For at least two
 coordinates the endpoints are zero and one; for one coordinate both endpoints are one.
 
-The formulas use `map_eval_dirichletMeasure`, `quantile_betaMeasure`, and the existing
+The formulas use
+{name (full := TauCeti.Probability.map_eval_dirichletMeasure)}`map_eval_dirichletMeasure`,
+{name (full := TauCeti.Probability.quantile_betaMeasure)}`quantile_betaMeasure`, and the existing
 one-coordinate Dirac identity.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 

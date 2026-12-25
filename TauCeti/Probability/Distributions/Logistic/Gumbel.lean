@@ -10,21 +10,23 @@ public import TauCeti.Probability.Distributions.Logistic.Basic
 import TauCeti.Probability.Distributions.Beta.Uniform
 import TauCeti.Probability.Distributions.Gamma.Beta
 
+set_option doc.verso true
+
 /-!
 # Differences of independent Gumbel variables
 
-The difference of independent Gumbel variables with a common positive scale `s` has a logistic
-law with scale `s` and location the difference of the two locations. We give the product-measure
+The difference of independent Gumbel variables with a common positive scale $`s` has a logistic
+law with scale $`s` and location the difference of the two locations. We give the product-measure
 pushforward identity and its random-variable formulation.
 
 The construction uses the Gamma–Beta factorization: for independent rate-one exponentials
-`E₁, E₂`, the ratio `E₂ / (E₁ + E₂)` is uniform on the unit interval. Its logit is
-`log E₂ - log E₁`, giving the Gumbel difference. Positivity holds almost surely, so the
+$`E_1, E_2`, the ratio $`E_2 / (E_1 + E_2)` is uniform on the unit interval. Its logit is
+$`\log E_2 - \log E_1`, giving the Gumbel difference. Positivity holds almost surely, so the
 totalized logarithm and division at zero do not affect the law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), ch. 23.
 -/
 

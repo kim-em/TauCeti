@@ -6,30 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Exchangeability.Contractability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The covariance structure of a contractable L² sequence
 
-This file proves the *uniform covariance structure of a contractable L² sequence*
-(`contractable_covariance_structure`), the first analytic input of the L² route to de Finetti's
-theorem. It also supplies two preliminaries: equality of means and integrals from equal
-one-dimensional laws, and equality of pair covariances from equal two-dimensional laws.
+This file proves the _uniform covariance structure of a contractable L² sequence_
+({forward (full := TauCeti.Probability.contractable_covariance_structure)}`contractable_covariance_structure`),
+the first analytic input of the L² route to de Finetti's theorem. It also supplies two
+preliminaries: equality of means and integrals from equal one-dimensional laws, and equality of pair
+covariances from equal two-dimensional laws.
 
-For a real-valued contractable sequence, the one- and two-coordinate `IdentDistrib` facts in
-`TauCeti.Probability.Exchangeability.Contractability` give the uniform first- and second-moment
-structure:
+For a real-valued contractable sequence, the one- and two-coordinate
+{name}`ProbabilityTheory.IdentDistrib` facts in
+{module}`TauCeti.Probability.Exchangeability.Contractability` give the uniform first- and
+second-moment structure:
 
-* `Contractable.integral_coord_eq`: all coordinate means agree;
-* `Contractable.variance_coord_eq`: all coordinate variances agree;
-* `Contractable.covariance_eq_of_ne`: any two off-diagonal covariances agree,
-  `cov[X i, X j; μ] = cov[X k, X l; μ]` for `i ≠ j` and `k ≠ l`.
+* {forward (full := TauCeti.Probability.Contractable.integral_coord_eq)}`Contractable.integral_coord_eq`:
+  all coordinate means agree;
+* {forward (full := TauCeti.Probability.Contractable.variance_coord_eq)}`Contractable.variance_coord_eq`:
+  all coordinate variances agree;
+* {forward (full := TauCeti.Probability.Contractable.covariance_eq_of_ne)}`Contractable.covariance_eq_of_ne`:
+  any two off-diagonal covariances agree,
+  $`\operatorname{cov}[X_i, X_j; \mu] = \operatorname{cov}[X_k, X_l; \mu]` for $`i \ne j` and
+  $`k \ne l`.
 
-The `IdentDistrib` and moment machinery is Mathlib's (`ProbabilityTheory.IdentDistrib`,
-`ProbabilityTheory.covariance`, `ProbabilityTheory.variance`); the contractability input is
-the API in `TauCeti.Probability.Exchangeability.Contractability`. No material from
-`cameronfreer/exchangeability` is used: the source's L² development carries the real-valued
-statement through block averages, whereas this file records only the elementary
-moment-uniformity that seeds it.
+The {name}`ProbabilityTheory.IdentDistrib` and moment machinery is Mathlib's
+({name}`ProbabilityTheory.IdentDistrib`, {name}`ProbabilityTheory.covariance`,
+{name}`ProbabilityTheory.variance`); the contractability input is the API in
+{module}`TauCeti.Probability.Exchangeability.Contractability`. No material from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) is used: the
+source's L² development carries the real-valued statement through block averages, whereas this file
+records only the elementary moment-uniformity that seeds it.
 -/
 
 public section
@@ -47,7 +57,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 variable {γ : Type*} [MeasurableSpace γ] [NormedAddCommGroup γ] [NormedSpace ℝ γ]
   [BorelSpace γ] {Z : ℕ → Ω → γ}
 
-/-- **Equal means from contractability.** For a contractable process with values in a normed
+/-- *Equal means from contractability.* For a contractable process with values in a normed
 real vector space, all coordinate expectations agree. -/
 theorem Contractable.integral_coord_eq (hZ : Contractable μ Z)
     {i j : ℕ} (hi_meas : AEMeasurable (Z i) μ) (hj_meas : AEMeasurable (Z j) μ) :
@@ -58,16 +68,16 @@ section Real
 
 variable {X : ℕ → Ω → ℝ}
 
-/-- **Equal variances from contractability.** For a contractable real-valued process, all
+/-- *Equal variances from contractability.* For a contractable real-valued process, all
 coordinate variances agree. -/
 theorem Contractable.variance_coord_eq (hX : Contractable μ X)
     {i j : ℕ} (hi_meas : AEMeasurable (X i) μ) (hj_meas : AEMeasurable (X j) μ) :
     Var[X i; μ] = Var[X j; μ] :=
   (hX.identDistrib_coord hi_meas hj_meas).variance_eq
 
-/-- **Uniform covariances from contractability.** For a contractable real-valued process with
+/-- *Uniform covariances from contractability.* For a contractable real-valued process with
 a.e. measurable coordinates, any two off-diagonal covariances agree:
-`cov[X i, X j; μ] = cov[X k, X l; μ]` whenever `i < j` and `k < l`. -/
+{lean}`cov[X i, X j; μ] = cov[X k, X l; μ]` whenever $`i < j` and $`k < l`. -/
 theorem Contractable.covariance_eq_of_lt (hX : Contractable μ X)
     {i j k l : ℕ} (hi_meas : AEMeasurable (X i) μ) (hj_meas : AEMeasurable (X j) μ)
     (hk_meas : AEMeasurable (X k) μ) (hl_meas : AEMeasurable (X l) μ)
@@ -88,9 +98,9 @@ theorem Contractable.covariance_eq_of_lt (hX : Contractable μ X)
       simpa [G] using
         hG.covariance_fun_comp measurable_fst.aemeasurable measurable_snd.aemeasurable
 
-/-- **Uniform off-diagonal covariances from contractability.** For a contractable real-valued
+/-- *Uniform off-diagonal covariances from contractability.* For a contractable real-valued
 process with a.e. measurable coordinates, any two off-diagonal covariances agree:
-`cov[X i, X j; μ] = cov[X k, X l; μ]` whenever `i ≠ j` and `k ≠ l`. -/
+{lean}`cov[X i, X j; μ] = cov[X k, X l; μ]` whenever $`i \ne j` and $`k \ne l`. -/
 theorem Contractable.covariance_eq_of_ne (hX : Contractable μ X)
     {i j k l : ℕ} (hi_meas : AEMeasurable (X i) μ) (hj_meas : AEMeasurable (X j) μ)
     (hk_meas : AEMeasurable (X k) μ) (hl_meas : AEMeasurable (X l) μ)
@@ -107,8 +117,8 @@ theorem Contractable.covariance_eq_of_ne (hX : Contractable μ X)
     · rw [covariance_comm (X k) (X l)]
       exact hX.covariance_eq_of_lt hj_meas hi_meas hl_meas hk_meas hji_lt hlk_lt
 
-/-- **The uniform covariance structure of a contractable L² sequence.** A contractable
-real-valued process with `L²` coordinates has constant coordinate means and variances, and a
+/-- *The uniform covariance structure of a contractable L² sequence.* A contractable
+real-valued process with $`L^2` coordinates has constant coordinate means and variances, and a
 single common off-diagonal covariance: any two unequal-index pairs have equal covariance. This
 is the seed of the L² route to de Finetti. -/
 theorem contractable_covariance_structure (hX : Contractable μ X) (hX_L2 : ∀ n, MemLp (X n) 2 μ) :

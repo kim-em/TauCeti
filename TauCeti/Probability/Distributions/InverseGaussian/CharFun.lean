@@ -10,12 +10,14 @@ public import TauCeti.Probability.Moments.ComplexMGF
 public import Mathlib.Analysis.RCLike.Sqrt
 import Mathlib.Analysis.Complex.SqrtDeriv
 
+set_option doc.verso true
+
 /-!
 # Characteristic function of the inverse Gaussian distribution
 
-For positive mean `μ` and shape `lam`, the inverse Gaussian characteristic function is
+For positive mean $`\mu` and shape $`\mathrm{lam}`, the inverse Gaussian characteristic function is
 
-`exp ((lam / μ) * (1 - sqrt (1 - 2 * I * μ ^ 2 * t / lam)))`.
+$`\exp\left(\frac{\mathrm{lam}}{\mu}\left(1 - \sqrt{1 - \frac{2 I \mu^2 t}{\mathrm{lam}}}\right)\right)`.
 
 The square root is the principal complex square root.  Its argument has positive real part on
 the half-plane where the inverse Gaussian moment-generating function is finite in the interior.

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Gaussian.Mixture.Quantile
 public import TauCeti.Probability.Distributions.Categorical.Support
 import TauCeti.Probability.Quantile.Finite
 
+set_option doc.verso true
+
 /-!
 # Support and quantile endpoints of scalar Gaussian mixtures
 
@@ -18,13 +20,14 @@ its means: its support consists of the distinct positive-weight means, and its q
 endpoints are their minimum and maximum. These formulas cover all simplex weights and
 nonnegative variances, including repeated means and arbitrary zero-weight components.
 
-The categorical identification is `gaussianMixtureMeasure_eq_map_categoricalMeasure`.
-The finite endpoint formulas use the finite-support quantile theory, so zero-weight means
-are excluded before taking extrema.
+The categorical identification is
+{name (full := TauCeti.Probability.gaussianMixtureMeasure_eq_map_categoricalMeasure)}`gaussianMixtureMeasure_eq_map_categoricalMeasure`.
+The finite endpoint formulas use the finite-support quantile theory, so zero-weight means are
+excluded before taking extrema.
 
 ## References
 
-* G. McLachlan and D. Peel, *Finite Mixture Models*, Wiley (2000), Chapter 1.
+* G. McLachlan and D. Peel, _Finite Mixture Models_, Wiley (2000), Chapter 1.
 -/
 
 public section

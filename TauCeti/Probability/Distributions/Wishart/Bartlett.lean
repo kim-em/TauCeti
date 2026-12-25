@@ -17,68 +17,68 @@ import Mathlib.Algebra.Order.Star.Real
 import TauCeti.LinearAlgebra.Matrix.Cholesky.Coordinates
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Measure.PiWithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard Wishart density in Cholesky coordinates
 
-A positive-definite symmetric `p × p` matrix `A` is `L * Lᵀ` for a unique lower-triangular `L`
-with positive diagonal. This file shows that the standard Wishart density of real degree `n`,
+A positive-definite symmetric $`p \times p` matrix $`A` is $`L \cdot L^T` for a unique
+lower-triangular $`L` with positive diagonal. This file shows that the standard Wishart density of
+real degree $`n`,
 
-`(det A) ^ ((n - p - 1) / 2) * exp (-trace A / 2) / (2 ^ (n * p / 2) * Γ_p (n / 2))`
+$`\det(A)^{(n - p - 1)/2} \exp(-\operatorname{trace}(A)/2) / (2^{n p/2} \Gamma_p(n/2))`
 
-against `TauCeti.symmetricLebesgue p` on the positive-definite cone, becomes a product density in
-the entries of `L`. Precisely, assume `(p : ℝ) - 1 < n`, so that every `n - i` with `i < p` is
-positive, and take independent real coordinates indexed by the on-or-below diagonal positions
-`(i, j)`, `j ≤ i`, of a `p × p` matrix, where
+against {forward_lean}`TauCeti.symmetricLebesgue p` on the positive-definite cone, becomes a product
+density in the entries of $`L`. Precisely, assume $`(p : \mathbb{R}) - 1 < n`, so that every
+$`n - i` with $`i < p` is positive, and take independent real coordinates indexed by the on-or-below
+diagonal positions $`(i, j)`, $`j \le i`, of a $`p \times p` matrix, where
 
-* the diagonal coordinate `(i, i)` has the chi density with `n - i` degrees of freedom,
-  `2 ^ (1 - k / 2) / Γ (k / 2) * t ^ (k - 1) * exp (-t ^ 2 / 2)` on `t > 0` with `k = n - i`,
-  and
-* a strictly lower coordinate has the standard Gaussian law `gaussianReal 0 1`.
+* the diagonal coordinate $`(i, i)` has the chi density with $`n - i` degrees of freedom,
+  $`2^{1 - k / 2} / \Gamma(k / 2) \cdot t^{k - 1} \cdot \exp(-t^2 / 2)` on $`t > 0` with
+  $`k = n - i`, and
+* a strictly lower coordinate has the standard Gaussian law $`\operatorname{gaussianReal}(0, 1)`.
 
-Then the random symmetric matrix `L * Lᵀ` built from these coordinates has the standard Wishart
-density, which is the law `TauCeti.Probability.nonsingularWishartMeasure n 1`. Since `L ↦ L * Lᵀ` is
-the
-inverse of the Cholesky factorization on the positive-definite cone, reading the implication
-backwards gives the Bartlett decomposition: lift the Wishart law to the cone, factor, and the
-on-or-below-diagonal entries of the Cholesky factor are independent, the diagonal entry `T i i`
-having `(T i i) ^ 2` chi-squared with `n - i` degrees of freedom and each strictly lower entry
-standard Gaussian.
+Then the random symmetric matrix $`L \cdot L^T` built from these coordinates has the standard
+Wishart density, which is the law {forward_lean}`TauCeti.Probability.nonsingularWishartMeasure n 1`.
+Since $`L \mapsto L \cdot L^T` is the inverse of the Cholesky factorization on the positive-definite
+cone, reading the implication backwards gives the Bartlett decomposition: lift the Wishart law to
+the cone, factor, and the on-or-below-diagonal entries of the Cholesky factor are independent, the
+diagonal entry $`T i i` having $`(T i i)^2` chi-squared with $`n - i` degrees of freedom and each
+strictly lower entry standard Gaussian.
 
-In the coordinates of `L` the determinant of `L * Lᵀ` is the square of the product of the
+In the coordinates of $`L` the determinant of $`L \cdot L^T` is the square of the product of the
 diagonal entries and its trace is the sum of the squares of all entries, so, multiplied by the
-Jacobian `2 ^ p * ∏ i, (L i i) ^ (p - i)` of the Cholesky change of variables
-`TauCeti.map_cholesky_symmetricLebesgue`, the Wishart density becomes one factor per coordinate.
+Jacobian $`2^p \prod_i (L i i)^{p - i}` of the Cholesky change of variables
+{name}`TauCeti.map_cholesky_symmetricLebesgue`, the Wishart density becomes one factor per
+coordinate.
 
 ## Main declarations
 
-* `TauCeti.Probability.bartlettCoordinateMeasure` — the coordinate measure of one Cholesky
+* {forward}`TauCeti.Probability.bartlettCoordinateMeasure` — the coordinate measure of one Cholesky
   coordinate; for
-  `(p : ℝ) - 1 < n` it is the chi or standard Gaussian law of that coordinate.
-* `TauCeti.Probability.map_lowerTriangleGram_pi_bartlettCoordinateMeasure` — the Gram matrix of
-  independent
-  coordinates with these laws has the standard Wishart density.
-* `TauCeti.Probability.map_sq_bartlettCoordinateMeasure_of_eq` and
-  `TauCeti.Probability.isProbabilityMeasure_bartlettCoordinateMeasure` — the square of a diagonal
-  coordinate
-  is chi-squared, and every coordinate law is normalized.
-* `TauCeti.Probability.map_diagonal_sq_pi_bartlettCoordinateMeasure` — the diagonal squares
+  $`(p : \mathbb{R}) - 1 < n` it is the chi or standard Gaussian law of that coordinate.
+* {forward}`TauCeti.Probability.map_lowerTriangleGram_pi_bartlettCoordinateMeasure` — the Gram
+  matrix of independent coordinates with these laws has the standard Wishart density.
+* {forward}`TauCeti.Probability.map_sq_bartlettCoordinateMeasure_of_eq` and
+  {forward}`TauCeti.Probability.isProbabilityMeasure_bartlettCoordinateMeasure` — the square of a
+  diagonal coordinate is chi-squared, and every coordinate law is normalized.
+* {forward}`TauCeti.Probability.map_diagonal_sq_pi_bartlettCoordinateMeasure` — the diagonal squares
   of independent Bartlett coordinates have the product of their chi-squared laws.
-* `TauCeti.Probability.nonsingularWishartMeasure_one_eq_map_lowerTriangleGram` — the standard
-  Wishart law is
-  the Gram image of the product of the coordinate laws.
-* `TauCeti.Probability.map_choleskyLowerCoordinates_comap_nonsingularWishartMeasure` — the Cholesky
-  coordinates of the lifted standard Wishart law are that product, the Bartlett decomposition at
-  the level of measures.
-* `TauCeti.Probability.bartlett_nonsingularWishartMeasure` — its random-variable form: independence
-  of the
-  Cholesky entries together with their chi-squared and standard Gaussian laws.
+* {forward}`TauCeti.Probability.nonsingularWishartMeasure_one_eq_map_lowerTriangleGram` — the
+  standard Wishart law is the Gram image of the product of the coordinate laws.
+* {forward}`TauCeti.Probability.map_choleskyLowerCoordinates_comap_nonsingularWishartMeasure` — the
+  Cholesky coordinates of the lifted standard Wishart law are that product, the Bartlett
+  decomposition at the level of measures.
+* {forward}`TauCeti.Probability.bartlett_nonsingularWishartMeasure` — its random-variable form:
+  independence of the Cholesky entries together with their chi-squared and standard Gaussian laws.
 
 ## References
 
-* M. S. Bartlett, *On the theory of statistical regression*, Proc. Roy. Soc. Edinburgh 53 (1933),
+* M. S. Bartlett, _On the theory of statistical regression_, Proc. Roy. Soc. Edinburgh 53 (1933),
   260–283.
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, Section 3.2.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, Section 3.2.
 -/
 
 public section
@@ -93,13 +93,13 @@ namespace TauCeti.Probability
 
 variable {p : ℕ} {n : ℝ}
 
-/-- The coordinate measure at the on-or-below-diagonal position `ij` of the Cholesky factor of a
-standard Wishart matrix of real degree `n`. At a diagonal position `(i, i)` it is Lebesgue measure
-on the positive half-line with the chi density formula for `n - i` degrees of freedom, and at a
-strictly lower position it is the standard Gaussian law. The definition places no condition on
-`n`: the diagonal measure is the chi probability law only when `0 < n - i`, which holds for every
-`i < p` under the nonzero-dimensional hypothesis `(p : ℝ) - 1 < n` of
-`TauCeti.Probability.map_lowerTriangleGram_pi_bartlettCoordinateMeasure`. -/
+/-- The coordinate measure at the on-or-below-diagonal position {lean}`ij` of the Cholesky factor of
+a standard Wishart matrix of real degree {lean}`n`. At a diagonal position $`(i, i)` it is Lebesgue
+measure on the positive half-line with the chi density formula for $`n - i` degrees of freedom, and
+at a strictly lower position it is the standard Gaussian law. The definition places no condition on
+{lean}`n`: the diagonal measure is the chi probability law only when $`0 < n - i`, which holds for
+every $`i < p` under the nonzero-dimensional hypothesis $`(p : \mathbb{R}) - 1 < n` of
+{forward}`TauCeti.Probability.map_lowerTriangleGram_pi_bartlettCoordinateMeasure`. -/
 def bartlettCoordinateMeasure (n : ℝ) (ij : lowerTriangle p) : Measure ℝ :=
   if ij.val.1 = ij.val.2 then
     (volume.restrict (Ioi (0 : ℝ))).withDensity fun t ↦ ENNReal.ofReal
@@ -107,9 +107,9 @@ def bartlettCoordinateMeasure (n : ℝ) (ij : lowerTriangle p) : Measure ℝ :=
         t ^ (n - ij.val.1 - 1) * exp (-t ^ 2 / 2))
   else gaussianReal 0 1
 
-/-- At a diagonal position `(i, i)` the coordinate measure is Lebesgue measure on the positive
-half-line with the chi density formula for `n - i` degrees of freedom; it is the chi law when
-`0 < n - i`. -/
+/-- At a diagonal position $`(i, i)` the coordinate measure is Lebesgue measure on the positive
+half-line with the chi density formula for $`n - i` degrees of freedom; it is the chi law when
+$`0 < n - i`. -/
 @[simp]
 theorem bartlettCoordinateMeasure_of_eq (n : ℝ) {ij : lowerTriangle p} (h : ij.val.1 = ij.val.2) :
     bartlettCoordinateMeasure n ij =
@@ -124,7 +124,7 @@ theorem bartlettCoordinateMeasure_of_ne (n : ℝ) {ij : lowerTriangle p} (h : ij
     bartlettCoordinateMeasure n ij = gaussianReal 0 1 :=
   ite_eq_right_iff.2 fun h' ↦ absurd h' h
 
-/-- The real density of `TauCeti.Probability.bartlettCoordinateMeasure n ij` against Lebesgue
+/-- The real density of {lean}`TauCeti.Probability.bartlettCoordinateMeasure n ij` against Lebesgue
 measure. -/
 private def bartlettCoordinatePDFReal (n : ℝ) (ij : lowerTriangle p) (t : ℝ) : ℝ :=
   if ij.val.1 = ij.val.2 then
@@ -151,13 +151,13 @@ private theorem bartlettCoordinateMeasure_eq_withDensity (n : ℝ) (ij : lowerTr
   · rw [gaussianReal_of_var_ne_zero 0 one_ne_zero, gaussianPDF_def]
 
 /-- Every Bartlett coordinate measure is sigma-finite, enabling their product over the
-lower-triangular coordinates to be formed with `Measure.pi`. -/
+lower-triangular coordinates to be formed with {name}`Measure.pi`. -/
 instance (n : ℝ) (ij : lowerTriangle p) : SigmaFinite (bartlettCoordinateMeasure n ij) := by
   rw [bartlettCoordinateMeasure_eq_withDensity]
   infer_instance
 
-/-- One row of constants: the chi normalizer of the diagonal coordinate `(i, i)` together with the
-`i` Gaussian normalizers of the strictly lower coordinates of row `i`. -/
+/-- One row of constants: the chi normalizer of the diagonal coordinate $`(i, i)` together with the
+{lean}`i` Gaussian normalizers of the strictly lower coordinates of row {lean}`i`. -/
 private theorem bartlett_row_const (n : ℝ) (i : ℕ) :
     (2 : ℝ) ^ (1 - (n - i) / 2) / Real.Gamma ((n - i) / 2) * (√(2 * π))⁻¹ ^ i =
       2 / (2 ^ (n / 2) * π ^ ((i : ℝ) / 2) * Real.Gamma (n / 2 - (i : ℝ) / 2)) := by
@@ -186,7 +186,7 @@ private theorem pi_bartlettCoordinateMeasure_eq_withDensity (n : ℝ) :
     pi_withDensity _ fun ij ↦ (measurable_bartlettCoordinatePDFReal n ij).ennreal_ofReal]
 
 /-- On the positive-diagonal region the product of the coordinate densities is the standard
-Wishart density of `L * Lᵀ` times the Cholesky Jacobian. -/
+Wishart density of $`L \cdot L^T` times the Cholesky Jacobian. -/
 private theorem prod_bartlettCoordinatePDFReal {x : lowerTriangle p → ℝ}
     (hx : x ∈ posDiagLowerRegion p) :
     ∏ ij, bartlettCoordinatePDFReal n ij (x ij) =
@@ -240,8 +240,8 @@ private theorem prod_bartlettCoordinatePDFReal {x : lowerTriangle p → ℝ}
   rw [Finset.prod_congr rfl fun ij _ ↦ hfac ij, hcore, hconst]
   ring
 
-/-- For `(p : ℝ) - 1 < n` every chi coordinate has positive degrees of freedom, so the coordinate
-densities are nonnegative. -/
+/-- For $`(p : \mathbb{R}) - 1 < n` every chi coordinate has positive degrees of freedom, so the
+coordinate densities are nonnegative. -/
 private theorem bartlettCoordinatePDFReal_nonneg (hn : (p : ℝ) - 1 < n) (ij : lowerTriangle p)
     (t : ℝ) : 0 ≤ bartlettCoordinatePDFReal n ij t := by
   unfold bartlettCoordinatePDFReal
@@ -263,13 +263,14 @@ private theorem prod_ofReal_bartlettCoordinatePDFReal_of_notMem {x : lowerTriang
   have hmem : x (⟨(i, i), le_rfl⟩ : lowerTriangle p) ∉ Ioi (0 : ℝ) := by simpa using hi
   simp [bartlettCoordinatePDFReal, Set.indicator_of_notMem hmem]
 
-/-- **The standard Wishart law in Cholesky coordinates.** Let the on-or-below-diagonal entries of
-a lower-triangular `p × p` matrix `L` be independent, the diagonal entry `L i i` with the chi
-density with `n - i` degrees of freedom and each strictly lower entry standard Gaussian. If `p = 0`,
-the equality below holds for every `n`; otherwise assume `(p : ℝ) - 1 < n`. Then the symmetric
-matrix `L * Lᵀ` has the standard Wishart density of degree `n`,
-`(det A) ^ ((n - p - 1) / 2) * exp (-trace A / 2) / (2 ^ (n * p / 2) * Γ_p (n / 2))` on the
-positive-definite cone, against `TauCeti.symmetricLebesgue p`. -/
+/-- *The standard Wishart law in Cholesky coordinates.* Let the on-or-below-diagonal entries of a
+lower-triangular $`p \times p` matrix $`L` be independent, the diagonal entry $`L i i` with the chi
+density with $`n - i` degrees of freedom and each strictly lower entry standard Gaussian. If
+$`p = 0`, the equality below holds for every {lean}`n`; otherwise assume
+$`(p : \mathbb{R}) - 1 < n`. Then the symmetric matrix $`L \cdot L^T` has the standard Wishart
+density of degree {lean}`n`,
+$`\det(A)^{(n - p - 1)/2} \exp(-\operatorname{trace}(A)/2) / (2^{n p/2} \Gamma_p(n/2))` on the
+positive-definite cone, against {lean}`TauCeti.symmetricLebesgue p`. -/
 theorem map_lowerTriangleGram_pi_bartlettCoordinateMeasure
     (hn : p = 0 ∨ (p : ℝ) - 1 < n) :
     (Measure.pi (bartlettCoordinateMeasure (p := p) n)).map (lowerTriangleGram p) =
@@ -321,14 +322,14 @@ theorem map_lowerTriangleGram_pi_bartlettCoordinateMeasure
 
 /-! ### The coordinate laws -/
 
-/-- Under `(p : ℝ) - 1 < n` the diagonal Cholesky coordinate in row `i` has positive degrees of
-freedom `n - i`, since `i` ranges only over `0, …, p - 1`. -/
+/-- Under $`(p : \mathbb{R}) - 1 < n` the diagonal Cholesky coordinate in row {lean}`i` has positive
+degrees of freedom $`n - i`, since {lean}`i` ranges only over $`0, \ldots, p - 1`. -/
 private theorem bartlett_degreesOfFreedom_pos (hn : (p : ℝ) - 1 < n) (i : Fin p) : 0 < n - i.val
     := by
   have h : ((i : ℕ) : ℝ) + 1 ≤ (p : ℝ) := by exact_mod_cast Nat.succ_le_of_lt i.isLt
   linarith
 
-/-- **The square of a diagonal Bartlett coordinate is chi-squared** with `n - i` degrees of
+/-- *The square of a diagonal Bartlett coordinate is chi-squared* with $`n - i` degrees of
 freedom: squaring carries the chi density to the chi-squared density. -/
 theorem map_sq_bartlettCoordinateMeasure_of_eq (hn : (p : ℝ) - 1 < n) {ij : lowerTriangle p}
     (h : ij.val.1 = ij.val.2) :
@@ -386,12 +387,11 @@ theorem pi_bartlettCoordinateMeasure_compl_posDiagLowerRegion :
 
 /-! ### The Bartlett decomposition -/
 
-/-- **The standard Wishart law is the Gram image of the Bartlett coordinates.** This is
-`TauCeti.Probability.map_lowerTriangleGram_pi_bartlettCoordinateMeasure` with the density on the
-right
-recognised as `TauCeti.Probability.nonsingularWishartMeasure n 1`: at the scale `1` both the inverse
-scale in
-the exponential weight and the scale determinant in the normalizing constant disappear. -/
+/-- *The standard Wishart law is the Gram image of the Bartlett coordinates.* This is
+{name}`TauCeti.Probability.map_lowerTriangleGram_pi_bartlettCoordinateMeasure` with the density on
+the right recognised as {lean}`TauCeti.Probability.nonsingularWishartMeasure n 1`: at the scale $`1`
+both the inverse scale in the exponential weight and the scale determinant in the normalizing
+constant disappear. -/
 theorem nonsingularWishartMeasure_one_eq_map_lowerTriangleGram (hn : (p : ℝ) - 1 < n) :
     nonsingularWishartMeasure n (1 : Matrix (Fin p) (Fin p) ℝ) =
       (Measure.pi (bartlettCoordinateMeasure (p := p) n)).map (lowerTriangleGram p) := by
@@ -407,13 +407,12 @@ theorem nonsingularWishartMeasure_one_eq_map_lowerTriangleGram (hn : (p : ℝ) -
     simp
   · rw [nonsingularWishartPDF_of_not_posDef n _ hA]
 
-/-- **The Bartlett decomposition of the standard Wishart law.** Lift
-`TauCeti.Probability.nonsingularWishartMeasure n 1` to the positive-definite cone, where Cholesky
-factorization is defined, and read the on-or-below-diagonal entries of the factor: the resulting
-law is the product of the Bartlett coordinate laws. Cholesky factorization inverts the Gram map
-of `TauCeti.Probability.map_lowerTriangleGram_pi_bartlettCoordinateMeasure`, and the product law
-lives on the
-positive-diagonal region where that inversion is valid. -/
+/-- *The Bartlett decomposition of the standard Wishart law.* Lift
+{lean}`TauCeti.Probability.nonsingularWishartMeasure n 1` to the positive-definite cone, where
+Cholesky factorization is defined, and read the on-or-below-diagonal entries of the factor: the
+resulting law is the product of the Bartlett coordinate laws. Cholesky factorization inverts the
+Gram map of {name}`TauCeti.Probability.map_lowerTriangleGram_pi_bartlettCoordinateMeasure`, and the
+product law lives on the positive-diagonal region where that inversion is valid. -/
 theorem map_choleskyLowerCoordinates_comap_nonsingularWishartMeasure (hn : (p : ℝ) - 1 < n) :
     ((nonsingularWishartMeasure n (1 : Matrix (Fin p) (Fin p) ℝ)).comap
         (Subtype.val : PosDefMatrix p → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ))).map
@@ -446,12 +445,12 @@ theorem map_choleskyLowerCoordinates_comap_nonsingularWishartMeasure (hn : (p : 
     Measure.map_apply (measurable_lowerTriangleGram p) hE, ← hres,
     Measure.restrict_apply (measurable_lowerTriangleGram p hE), Measure.restrict_apply hs, hset]
 
-/-- **The Bartlett decomposition.** Let `A` be a random positive-definite symmetric matrix whose
-law is the standard Wishart law of degree `n` read on the cone, and let `T` be its Cholesky
-factor. Then the on-or-below-diagonal entries of `T` are independent, the square of the `i`-th
-diagonal entry is chi-squared with `n - i` degrees of freedom, and every strictly lower entry is
+/-- *The Bartlett decomposition.* Let {lean}`A` be a random positive-definite symmetric matrix whose
+law is the standard Wishart law of degree {lean}`n` read on the cone, and let $`T` be its Cholesky
+factor. Then the on-or-below-diagonal entries of $`T` are independent, the square of the $`i`-th
+diagonal entry is chi-squared with $`n - i` degrees of freedom, and every strictly lower entry is
 standard Gaussian. The degrees of freedom decrease along the diagonal because the zero-based
-index `i` counts the coordinates already consumed by the preceding rows. -/
+index $`i` counts the coordinates already consumed by the preceding rows. -/
 theorem bartlett_nonsingularWishartMeasure {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     (hn : (p : ℝ) - 1 < n) {A : Ω → PosDefMatrix p}
     (hA : HasLaw A ((nonsingularWishartMeasure n (1 : Matrix (Fin p) (Fin p) ℝ)).comap

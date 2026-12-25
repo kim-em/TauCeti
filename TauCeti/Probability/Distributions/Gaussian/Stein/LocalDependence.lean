@@ -12,37 +12,43 @@ import TauCeti.Algebra.BigOperators.Group.Finset.Subtype
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.Probability.Independence.Integration
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal approximation of sums with dependency neighbourhoods
 
-Let `X : ι → Ω → ℝ` be a finite family of centred random variables with finite fourth moments,
-and let `N : ι → Finset ι` assign to each index `i` a *dependency neighbourhood* `N i`: the
-variable `X i` is independent of the family `(X j)_{j ∉ N i}`. With `σ² = Var(∑ᵢ Xᵢ) > 0` and
-`T = ∑ᵢ Xᵢ ∑_{j ∈ N i} Xⱼ`, the law of `σ⁻¹ ∑ᵢ Xᵢ` is within
+Let $`X : \iota \to \Omega \to \mathbb{R}` be a finite family of centred random variables with
+finite fourth moments, and let $`N : \iota \to \operatorname{Finset}(\iota)` assign to each index
+$`i` a _dependency neighbourhood_ $`N i`: the variable $`X i` is independent of the family
+$`(X j)_{j \notin N i}`. With $`\sigma^2 = \operatorname{Var}(\sum_i X_i) > 0` and
+$`T = \sum_i X_i \sum_{j \in N i} X_j`, the law of $`\sigma^{-1} \sum_i X_i` is within
 
-  `σ⁻³ ∑ᵢ E[|Xᵢ| (∑_{j ∈ N i} Xⱼ)²] + √(2/π) σ⁻² √(Var T)`
+  $`\sigma^{-3} \sum_i E[|X_i| (\sum_{j \in N i} X_j)^2] + \sqrt{2/\pi}\, \sigma^{-2} \sqrt{\operatorname{Var} T}`
 
-of the standard normal law `γ = gaussianReal 0 1` in the `1`-Wasserstein distance. Neither term
-needs the neighbourhoods to be symmetric, and `i ∈ N i` is not assumed: when `i ∉ N i` the
-variable `X i` is independent of itself, hence almost surely `0`.
+of the standard normal law $`\gamma = \operatorname{gaussianReal}(0, 1)` in the $`1`-Wasserstein
+distance. Neither term needs the neighbourhoods to be symmetric, and $`i \in N i` is not assumed:
+when $`i \notin N i` the variable $`X i` is independent of itself, hence almost surely $`0`.
 
-The proof is Stein's method. By
-`TauCeti.Probability.wassersteinEDist_le_iSup_steinClass` it suffices to bound
-`|E[f′(W) - W f(W)]|` for `W = σ⁻¹ ∑ᵢ Xᵢ` and every `f` in the Stein class. Since `X i` is
-centred and independent of `Wᵢ = σ⁻¹ ∑_{j ∉ N i} Xⱼ`, the term `E[Xᵢ f(Wᵢ)]` vanishes, and
-Taylor's formula around `W` gives `E[W f(W)] = σ⁻² E[T f′(W)] + σ⁻¹ ∑ᵢ E[Rᵢ]` with
-`|Rᵢ| ≤ σ⁻² |Xᵢ| (∑_{j ∈ N i} Xⱼ)²`. The same independence gives `E[T] = σ²`, so
-`E[f′(W) - W f(W)] = σ⁻² E[f′(W) (E T - T)] - σ⁻¹ ∑ᵢ E[Rᵢ]`, and `|f′| ≤ √(2/π)` with
-`E|T - E T| ≤ √(Var T)` bounds the first term.
+The proof is Stein's method. By {name}`TauCeti.Probability.wassersteinEDist_le_iSup_steinClass` it
+suffices to bound $`|E[f'(W) - W f(W)]|` for $`W = \sigma^{-1} \sum_i X_i` and every $`f` in the
+Stein class. Since $`X i` is centred and independent of
+$`W_i = \sigma^{-1} \sum_{j \notin N i} X_j`, the term $`E[X_i f(W_i)]` vanishes, and Taylor's
+formula around $`W` gives $`E[W f(W)] = \sigma^{-2} E[T f'(W)] + \sigma^{-1} \sum_i E[R_i]` with
+$`|R_i| \le \sigma^{-2} |X_i| (\sum_{j \in N i} X_j)^2`. The same independence gives
+$`E[T] = \sigma^2`, so
+$`E[f'(W) - W f(W)] = \sigma^{-2} E[f'(W) (E T - T)] - \sigma^{-1} \sum_i E[R_i]`, and
+$`|f'| \le \sqrt{2/\pi}` with $`E|T - E T| \le \sqrt{\operatorname{Var} T}` bounds the first term.
 
 ## Main results
 
-* `TauCeti.Probability.wassersteinEDist_map_sum_le_of_dependencyNeighbourhoods`: the bound above.
+* {forward}`TauCeti.Probability.wassersteinEDist_map_sum_le_of_dependencyNeighbourhoods`: the bound
+  above.
 
 ## References
 
-* N. Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210–293, the proof of
+* N. Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210–293, the proof of
   Theorem 3.5, the bounds (3.11) and (3.12).
 -/
 
@@ -56,13 +62,15 @@ namespace TauCeti.Probability
 variable {ι Ω : Type*} [Fintype ι] {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {X : ι → Ω → ℝ} {N : ι → Finset ι}
 
-/-- With finite fourth moments, `T = ∑ᵢ Xᵢ ∑_{j ∈ N i} Xⱼ` is square integrable. -/
+/-- With finite fourth moments, $`T = \sum_i X_i \sum_{j \in N i} X_j` is square integrable. -/
 private theorem memLp_two_sum_mul_sum (hX : ∀ i, MemLp (X i) 4 P) :
     MemLp (fun ω => ∑ i, X i ω * ∑ j ∈ N i, X j ω) 2 P :=
   memLp_finsetSum _ fun i _ => (hX i).mul (memLp_finsetSum _ fun j _ => hX j) (r := 2)
 
-/-- If each `X i` is centred, square integrable and independent of the family `(X j)_{j ∉ N i}`,
-then `E[∑ᵢ Xᵢ ∑_{j ∈ N i} Xⱼ] = Var(∑ᵢ Xᵢ)`: the covariances `E[Xᵢ Xⱼ]` with `j ∉ N i` vanish. -/
+/-- If each $`X i` is centred, square integrable and independent of the family
+$`(X j)_{j \notin N i}`, then
+$`E[\sum_i X_i \sum_{j \in N i} X_j] = \operatorname{Var}(\sum_i X_i)`: the covariances
+$`E[X_i X_j]` with $`j \notin N i` vanish. -/
 private theorem integral_sum_mul_sum_eq_variance [IsProbabilityMeasure P]
     (hX : ∀ i, MemLp (X i) 2 P) (hc : ∀ i, P[X i] = 0)
     (hind : ∀ i, IndepFun (X i) (fun ω (j : {j // j ∉ N i}) => X j ω) P) :
@@ -92,7 +100,8 @@ private theorem integral_sum_mul_sum_eq_variance [IsProbabilityMeasure P]
       (AEMeasurable.of_eval fun j => hm j) (hc i) (by fun_prop)
   rw [integral_add (hint i _) (hint' i), h0, add_zero]
 
-/-- For `f` in the Stein class, `|E[f′(W) (E Y - Y)]| ≤ √(2/π) √(Var Y)`. -/
+/-- For {lean}`f` in the Stein class,
+$`|E[f'(W) (E Y - Y)]| \le \sqrt{2/\pi} \sqrt{\operatorname{Var} Y}`. -/
 private theorem abs_integral_deriv_mul_sub_le [IsProbabilityMeasure P] {f : ℝ → ℝ}
     (hf : f ∈ steinClass) (W : Ω → ℝ) {Y : Ω → ℝ} (hY : MemLp Y 2 P) :
     |∫ ω, deriv f (W ω) * (P[Y] - Y ω) ∂P| ≤ √(2 / π) * √(variance Y P) := by
@@ -112,9 +121,9 @@ private theorem abs_integral_deriv_mul_sub_le [IsProbabilityMeasure P] {f : ℝ 
       gcongr
       exact integral_abs_sub_integral_le_sqrt_variance hY
 
-/-- The Taylor remainder `x (f(s/σ) - f(u/σ) - (d/σ) f′(s/σ))` of a function `f` of the Stein
-class, for `s = d + u`, is integrable, and its integral is at most `E[|x| d²] / σ²` in absolute
-value. -/
+/-- The Taylor remainder $`x (f(s/\sigma) - f(u/\sigma) - (d/\sigma) f'(s/\sigma))` of a function
+{lean}`f` of the Stein class, for $`s = d + u`, is integrable, and its integral is at most
+$`E[|x| d^2] / \sigma^2` in absolute value. -/
 private theorem abs_integral_mul_sub_sub_div_mul_deriv_le {f : ℝ → ℝ}
     (hf : f ∈ steinClass) (σ : ℝ) {x d s u : Ω → ℝ} (hx : MemLp x 2 P) (hd : MemLp d 4 P)
     (hs : AEStronglyMeasurable s P) (hu : AEStronglyMeasurable u P)
@@ -153,9 +162,9 @@ private theorem abs_integral_mul_sub_sub_div_mul_deriv_le {f : ℝ → ℝ}
   rw [← integral_div, ← Real.norm_eq_abs]
   exact norm_integral_le_of_norm_le hB (.of_forall hpt)
 
-/-- The Taylor remainder `Xᵢ (f(W) - f(Wᵢ) - σ⁻¹ (∑_{j ∈ N i} Xⱼ) f′(W))` between
-`W = σ⁻¹ ∑ⱼ Xⱼ` and `Wᵢ = σ⁻¹ ∑_{j ∉ N i} Xⱼ` is integrable, and its integral is at most
-`E[|Xᵢ| (∑_{j ∈ N i} Xⱼ)²] / σ²` in absolute value. -/
+/-- The Taylor remainder $`X_i (f(W) - f(W_i) - \sigma^{-1} (\sum_{j \in N i} X_j) f'(W))` between
+$`W = \sigma^{-1} \sum_j X_j` and $`W_i = \sigma^{-1} \sum_{j \notin N i} X_j` is integrable, and
+its integral is at most $`E[|X_i| (\sum_{j \in N i} X_j)^2] / \sigma^2` in absolute value. -/
 private theorem integrable_and_abs_integral_remainder_le [DecidableEq ι] [IsFiniteMeasure P]
     {f : ℝ → ℝ} (hf : f ∈ steinClass) (σ : ℝ) (hX : ∀ i, MemLp (X i) 4 P) (i : ι) :
     Integrable (fun ω => X i ω * (f ((∑ j, X j ω) / σ) - f ((∑ j : {j // j ∉ N i}, X j ω) / σ) -
@@ -168,9 +177,11 @@ private theorem integrable_and_abs_integral_remainder_le [DecidableEq ι] [IsFin
     (memLp_finsetSum _ fun (j : {j // j ∉ N i}) _ => hX j).aestronglyMeasurable
     fun ω => (Finset.sum_add_sum_subtype_notMem _ _).symm
 
-/-- The pointwise identity behind the Stein operator at `w = σ⁻¹ ∑ᵢ xᵢ`: with `t = ∑ᵢ xᵢ dᵢ`,
-`dᵢ = ∑_{j ∈ N i} xⱼ` and `wᵢ = σ⁻¹ ∑_{j ∉ N i} xⱼ`, the Stein operator `f′(w) - w f(w)` equals
-`σ⁻² f′(w) (σ² - t) - σ⁻¹ ∑ᵢ xᵢ (f(w) - f(wᵢ) - σ⁻¹ dᵢ f′(w)) - σ⁻¹ ∑ᵢ xᵢ f(wᵢ)`. -/
+/-- The pointwise identity behind the Stein operator at $`w = \sigma^{-1} \sum_i x_i`: with
+$`t = \sum_i x_i d_i`, $`d_i = \sum_{j \in N i} x_j` and
+$`w_i = \sigma^{-1} \sum_{j \notin N i} x_j`, the Stein operator $`f'(w) - w f(w)` equals
+$`\sigma^{-2} f'(w) (\sigma^2 - t) - \sigma^{-1} \sum_i x_i (f(w) - f(w_i) - \sigma^{-1} d_i f'(w)) - \sigma^{-1} \sum_i x_i f(w_i)`.
+-/
 private theorem stein_sum_eq_sub_sub [DecidableEq ι] (f : ℝ → ℝ) {σ : ℝ} (hσ : σ ≠ 0)
     (N : ι → Finset ι) (x : ι → ℝ) :
     deriv f ((∑ i, x i) / σ) - (∑ i, x i) / σ * f ((∑ i, x i) / σ) =
@@ -189,10 +200,10 @@ private theorem stein_sum_eq_sub_sub [DecidableEq ι] (f : ℝ → ℝ) {σ : �
   field_simp
   ring
 
-/-- Independence and Taylor's formula split the Stein operator at `W = σ⁻¹ ∑ᵢ Xᵢ` into a
-derivative term and the Taylor remainders:
-`E[f′(W) - W f(W)] = σ⁻² E[f′(W) (σ² - T)] - σ⁻¹ ∑ᵢ E[Xᵢ (f(W) - f(Wᵢ) - (W - Wᵢ) f′(W))]`, with
-`Wᵢ = σ⁻¹ ∑_{j ∉ N i} Xⱼ` and `T = ∑ᵢ Xᵢ ∑_{j ∈ N i} Xⱼ`. -/
+/-- Independence and Taylor's formula split the Stein operator at $`W = \sigma^{-1} \sum_i X_i` into
+a derivative term and the Taylor remainders:
+$`E[f'(W) - W f(W)] = \sigma^{-2} E[f'(W) (\sigma^2 - T)] - \sigma^{-1} \sum_i E[X_i (f(W) - f(W_i) - (W - W_i) f'(W))]`,
+with $`W_i = \sigma^{-1} \sum_{j \notin N i} X_j` and $`T = \sum_i X_i \sum_{j \in N i} X_j`. -/
 private theorem integral_stein_sum_eq [DecidableEq ι] [IsProbabilityMeasure P]
     (hX : ∀ i, MemLp (X i) 4 P) (hc : ∀ i, P[X i] = 0)
     (hind : ∀ i, IndepFun (X i) (fun ω (j : {j // j ∉ N i}) => X j ω) P)
@@ -232,8 +243,8 @@ private theorem integral_stein_sum_eq [DecidableEq ι] [IsProbabilityMeasure P]
     integral_finsetSum _ fun i _ => hIb i]
   simp [hb0]
 
-/-- For `f` in the Stein class and `W = σ⁻¹ ∑ᵢ Xᵢ`, the Stein operator `E[f′(W) - W f(W)]` is
-bounded by the two terms of the dependency-neighbourhood bound. -/
+/-- For {lean}`f` in the Stein class and $`W = \sigma^{-1} \sum_i X_i`, the Stein operator
+$`E[f'(W) - W f(W)]` is bounded by the two terms of the dependency-neighbourhood bound. -/
 private theorem abs_integral_stein_sum_le [IsProbabilityMeasure P] (hX : ∀ i, MemLp (X i) 4 P)
     (hc : ∀ i, P[X i] = 0) (hind : ∀ i, IndepFun (X i) (fun ω (j : {j // j ∉ N i}) => X j ω) P)
     {σ : ℝ} (hσ : 0 < σ) (hvar : variance (fun ω => ∑ i, X i ω) P = σ ^ 2)
@@ -260,13 +271,14 @@ private theorem abs_integral_stein_sum_le [IsProbabilityMeasure P] (hX : ∀ i, 
       exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum fun i _ => hR i)
     _ = _ := by ring
 
-/-- **Normal approximation with dependency neighbourhoods.** Let `X : ι → Ω → ℝ` be a finite
-family of centred random variables with finite fourth moments, and let each `X i` be independent
-of the family `(X j)_{j ∉ N i}`. If `Var(∑ᵢ Xᵢ) = σ²` with `σ > 0`, then, with
-`T = ∑ᵢ Xᵢ ∑_{j ∈ N i} Xⱼ`, the law of `σ⁻¹ ∑ᵢ Xᵢ` is within
-`σ⁻³ ∑ᵢ E[|Xᵢ| (∑_{j ∈ N i} Xⱼ)²] + √(2/π) σ⁻² √(Var T)` of the standard normal law in the
-`1`-Wasserstein distance. These are the bounds (3.11) and (3.12) in Ross's proof of his
-Theorem 3.5. -/
+/-- *Normal approximation with dependency neighbourhoods.* Let
+$`X : \iota \to \Omega \to \mathbb{R}` be a finite family of centred random variables with finite
+fourth moments, and let each $`X i` be independent of the family $`(X j)_{j \notin N i}`. If
+$`\operatorname{Var}(\sum_i X_i) = \sigma^2` with $`\sigma > 0`, then, with
+$`T = \sum_i X_i \sum_{j \in N i} X_j`, the law of $`\sigma^{-1} \sum_i X_i` is within
+$`\sigma^{-3} \sum_i E[|X_i| (\sum_{j \in N i} X_j)^2] + \sqrt{2/\pi}\, \sigma^{-2} \sqrt{\operatorname{Var} T}`
+of the standard normal law in the $`1`-Wasserstein distance. These are the bounds (3.11) and (3.12)
+in Ross's proof of his Theorem 3.5. -/
 theorem wassersteinEDist_map_sum_le_of_dependencyNeighbourhoods [IsProbabilityMeasure P]
     (hX : ∀ i, MemLp (X i) 4 P) (hc : ∀ i, P[X i] = 0)
     (hind : ∀ i, IndepFun (X i) (fun ω (j : {j // j ∉ N i}) => X j ω) P)

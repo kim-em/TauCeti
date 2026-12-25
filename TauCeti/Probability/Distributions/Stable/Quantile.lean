@@ -10,16 +10,19 @@ public import TauCeti.Probability.Distributions.Stable.Support
 public import TauCeti.Probability.Quantile
 import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Quantiles of stable laws
 
 For a valid zero-scale stable law, every positive quantile level at most one gives its location,
 and both one-sided endpoint limits remain at that location.
 
-For a positive-scale stable law with strict interior skewness `|β| < 1`, the cdf is strictly
-increasing on the whole real line. Every interior probability level therefore has a unique
-real cdf root, given by `Measure.quantile`. The quantile is continuous and strictly increasing
-on `(0, 1)`, tending to minus and plus infinity at the respective endpoints.
+For a positive-scale stable law with strict interior skewness $`|\beta| < 1`, the cdf is strictly
+increasing on the whole real line. Every interior probability level therefore has a unique real cdf
+root, given by {name (full := MeasureTheory.Measure.quantile)}`Measure.quantile`. The quantile is
+continuous and strictly increasing on $`(0, 1)`, tending to minus and plus infinity at the
+respective endpoints.
 
 From shape one onward these conclusions also hold at full skewness, because the stable density
 is then strictly positive on the whole real line.
@@ -34,7 +37,7 @@ statements specialize the general measure-level quantile API.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1 and section 3.2.
 -/
 
@@ -74,8 +77,8 @@ theorem tendsto_quantile_stableMeasure_zero_scale_nhdsLT_one (hα : α ∈ Ioc 0
 
 /-! ### Positive-scale laws -/
 
-/-- A positive-scale stable cdf with strict interior skewness is strictly increasing on `ℝ`,
-including at shapes one and two. -/
+/-- A positive-scale stable cdf with strict interior skewness is strictly increasing on
+$`\mathbb{R}`, including at shapes one and two. -/
 theorem strictMono_cdf_stableMeasure_of_abs_lt_one (hα : α ∈ Ioc 0 2) (hβ : |β| < 1)
     (hs : 0 < s) (m : ℝ) : StrictMono (cdf (stableMeasure α β s m)) := by
   let := isProbabilityMeasure_stableMeasure hα hβ.le s m

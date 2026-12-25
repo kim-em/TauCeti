@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Hyperexponential.Basic
 import TauCeti.Geometry.Convex.ConvexSpace.Defs
 
+set_option doc.verso true
+
 /-!
 # Operations on hyperexponential laws
 
@@ -19,12 +21,14 @@ An independent categorical variable and a rate-one exponential variable construc
 divide the exponential variable by the rate selected by the category. Zero-weight categories
 may have arbitrary rates, since they are selected with probability zero.
 
-The constructions use `map_categoricalMeasure`, `hyperexponentialMeasure_eq_bind`, and
-`expMeasure_map_const_mul`.
+The constructions use
+{name (full := TauCeti.Probability.map_categoricalMeasure)}`map_categoricalMeasure`,
+{name (full := TauCeti.Probability.hyperexponentialMeasure_eq_bind)}`hyperexponentialMeasure_eq_bind`,
+and {name (full := TauCeti.Probability.expMeasure_map_const_mul)}`expMeasure_map_const_mul`.
 
 ## References
 
-* S. Asmussen, *Applied Probability and Queues*, 2nd ed., Springer (2003), Chapter III, §4.
+* S. Asmussen, _Applied Probability and Queues_, 2nd ed., Springer (2003), Chapter III, §4.
 -/
 
 public section

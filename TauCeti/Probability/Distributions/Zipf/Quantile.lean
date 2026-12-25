@@ -8,22 +8,25 @@ module
 public import TauCeti.Probability.Distributions.Zipf.Cdf
 public import TauCeti.Probability.Quantile.Discrete
 
+set_option doc.verso true
+
 /-!
 # Quantiles of Zipf laws
 
 An interior lower quantile of a real-cast Zipf law is the least natural index whose normalized
 power sum reaches the level. Equality at a cumulative jump belongs to the lower index. The
-quantile is one through the first-atom mass `1 / ζ(s)`; its one-sided endpoint limits are one
+quantile is one through the first-atom mass $`1 / \zeta(s)`; its one-sided endpoint limits are one
 and positive infinity.
 
-The crossing characterization specializes `Measure.quantile_map_natCast_eq_iff`. The initial
-constant segment follows the argument for Yule–Simon quantiles in
-`TauCeti.Probability.Distributions.YuleSimon.Quantile`; the infinite endpoint uses
-`Measure.tendsto_quantile_nhdsLT_one_of_cdf_lt_one`.
+The crossing characterization specializes
+{name (full := MeasureTheory.Measure.quantile_map_natCast_eq_iff)}`Measure.quantile_map_natCast_eq_iff`.
+The initial constant segment follows the argument for Yule–Simon quantiles in
+{module -checked}`TauCeti.Probability.Distributions.YuleSimon.Quantile`; the infinite endpoint uses
+{name (full := MeasureTheory.Measure.tendsto_quantile_nhdsLT_one_of_cdf_lt_one)}`Measure.tendsto_quantile_nhdsLT_one_of_cdf_lt_one`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, on zeta distributions.
 -/
 
@@ -57,7 +60,7 @@ theorem quantile_map_cast_zipfMeasure_eq_succ_iff (hs : 1 < s) (hu : u ∈ Ioo 0
   rw [Measure.quantile_map_natCast_eq_succ_iff _ hu]
   simp only [zipfMeasure_real_Iic hs]
 
-/-- The first constant segment of a Zipf quantile includes the full mass `1 / ζ(s)` at one. -/
+/-- The first constant segment of a Zipf quantile includes the full mass $`1 / \zeta(s)` at one. -/
 @[simp]
 theorem quantile_map_cast_zipfMeasure_eq_one_iff (hs : 1 < s) (hu : u ∈ Ioo 0 1) :
     ((zipfMeasure s).map (Nat.cast : ℕ → ℝ)).quantile u = 1 ↔

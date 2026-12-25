@@ -10,29 +10,33 @@ public import Mathlib.Probability.Distributions.Gaussian.Basic
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import TauCeti.Analysis.Calculus.Taylor.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of functions of polynomial growth against Gaussian measures
 
 A Gaussian measure on a separable Banach space has finite moments of every order, by Fernique's
-theorem (Mathlib's `ProbabilityTheory.IsGaussian.memLp_id`). In particular every almost everywhere
-strongly measurable function bounded by `a + b ‖x‖ + c ‖x‖²` is integrable
-(`ProbabilityTheory.IsGaussian.integrable_of_norm_le_quadratic`). This covers the test functions
-with bounded second derivative of Gaussian integration by parts and interpolation, and their first
-and second derivatives.
+theorem (Mathlib's {name}`ProbabilityTheory.IsGaussian.memLp_id`). In particular every almost
+everywhere strongly measurable function bounded by $`a + b \|x\| + c \|x\|^2` is integrable
+({forward}`ProbabilityTheory.IsGaussian.integrable_of_norm_le_quadratic`). This covers the test
+functions with bounded second derivative of Gaussian integration by parts and interpolation, and
+their first and second derivatives.
 
-More generally, `ProbabilityTheory.HasGaussianLaw.memLp_comp_of_norm_le` shows that a function
-of polynomial growth of a Gaussian random variable has moments of every finite order; in particular
-a function of polynomial growth is integrable for a Gaussian measure
-(`ProbabilityTheory.IsGaussian.integrable_of_norm_le_mul_one_add_norm_pow`), for instance the
-polynomial weights `(1 + ‖x‖) ^ n` (`ProbabilityTheory.IsGaussian.integrable_one_add_norm_pow`).
+More generally, {forward}`ProbabilityTheory.HasGaussianLaw.memLp_comp_of_norm_le` shows that a
+function of polynomial growth of a Gaussian random variable has moments of every finite order; in
+particular a function of polynomial growth is integrable for a Gaussian measure
+({forward}`ProbabilityTheory.IsGaussian.integrable_of_norm_le_mul_one_add_norm_pow`), for instance
+the polynomial weights $`(1 + \|x\|)^n`
+({forward}`ProbabilityTheory.IsGaussian.integrable_one_add_norm_pow`).
 
-On `ℝ`, a function whose derivatives `h, h′, …, h^(k)` are differentiable and whose `(k + 1)`-st
-derivative is bounded differs from its Taylor polynomial of order `k` at `0` by at most a constant
-times `|x|^(k+1)`, by the Lagrange form of the remainder. The finite moment of order `k + 1`
-therefore makes the function integrable for every Gaussian measure on `ℝ`
-(`ProbabilityTheory.IsGaussian.integrable_of_iteratedDeriv_mem_Icc`). These are
-the smooth test functions of Stein's method for higher derivatives.
+On $`\mathbb{R}`, a function whose derivatives $`h, h', \ldots, h^k` are differentiable and whose
+$`(k + 1)`-st derivative is bounded differs from its Taylor polynomial of order $`k` at $`0` by at
+most a constant times $`|x|^{k+1}`, by the Lagrange form of the remainder. The finite moment of
+order $`k + 1` therefore makes the function integrable for every Gaussian measure on $`\mathbb{R}`
+({forward}`ProbabilityTheory.IsGaussian.integrable_of_iteratedDeriv_mem_Icc`). These are the smooth
+test functions of Stein's method for higher derivatives.
 -/
 
 public section
@@ -77,8 +81,8 @@ variable {Ω E F : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E]
   [CompleteSpace E] [SecondCountableTopology E] [NormedAddCommGroup F] {X : Ω → E}
 
-/-- A function of polynomial growth of a Gaussian random variable lies in `Lᵖ` for every
-finite `p`, provided the composition is almost everywhere strongly measurable. -/
+/-- A function of polynomial growth of a Gaussian random variable lies in $`L^p` for every
+finite {lean}`p`, provided the composition is almost everywhere strongly measurable. -/
 theorem memLp_comp_of_norm_le (hX : HasGaussianLaw X P) {g : E → F}
     (hg : AEStronglyMeasurable (g ∘ X) P) {C : ℝ} {m : ℕ}
     (hgC : ∀ x, ‖g x‖ ≤ C * (1 + ‖x‖) ^ m) {p : ℝ≥0∞} (hp : p ≠ ∞) :
@@ -114,7 +118,7 @@ theorem integrable_of_norm_le_mul_one_add_norm_pow {g : E → F} (hg : AEStrongl
     {C : ℝ} {m : ℕ} (hgC : ∀ x, ‖g x‖ ≤ C * (1 + ‖x‖) ^ m) : Integrable g μ :=
   memLp_one_iff_integrable.1 (hasGaussianLaw_id.memLp_comp_of_norm_le hg hgC ENNReal.one_ne_top)
 
-/-- The polynomial weight `(1 + ‖x‖) ^ n` is integrable for a Gaussian measure. -/
+/-- The polynomial weight $`(1 + \|x\|)^n` is integrable for a Gaussian measure. -/
 theorem integrable_one_add_norm_pow (n : ℕ) : Integrable (fun x : E ↦ (1 + ‖x‖) ^ n) μ :=
   integrable_of_norm_le_mul_one_add_norm_pow (C := 1) (m := n) (by fun_prop)
     (fun x ↦ by simp [abs_of_nonneg (by positivity : (0 : ℝ) ≤ 1 + ‖x‖)])
@@ -133,10 +137,10 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.integrable_prod_of_isGaussian_
 
 end PolynomialGrowth
 
-/-- A function on `ℝ` whose derivatives `h, h′, …, h^(k)` are differentiable and whose
-`(k + 1)`-st derivative takes values in `[a, b]` is integrable for every Gaussian measure on `ℝ`:
-by the Lagrange form of the remainder it differs from its Taylor polynomial of order `k` at `0` by
-at most `max (-a) b |x|^(k+1) / (k+1)!`. -/
+/-- A function on $`\mathbb{R}` whose derivatives $`h, h', \ldots, h^k` are differentiable and whose
+$`(k + 1)`-st derivative takes values in $`[a, b]` is integrable for every Gaussian measure on
+$`\mathbb{R}`: by the Lagrange form of the remainder it differs from its Taylor polynomial of order
+{lean}`k` at $`0` by at most $`\max (-a) b |x|^{k+1} / (k+1)!`. -/
 theorem integrable_of_iteratedDeriv_mem_Icc {μ : Measure ℝ} [IsGaussian μ] {h : ℝ → ℝ} {k : ℕ}
     {a b : ℝ} (hd : ∀ j ≤ k, Differentiable ℝ (iteratedDeriv j h))
     (hab : ∀ x, iteratedDeriv (k + 1) h x ∈ Set.Icc a b) : Integrable h μ := by

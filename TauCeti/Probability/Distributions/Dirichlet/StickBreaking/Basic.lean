@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Probability.Distributions.Dirichlet.Factorization
 public import TauCeti.Probability.Distributions.Gamma.Beta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A single step of Dirichlet stick breaking
 
-Separate the coordinate `none` of a Dirichlet vector indexed by `Option ι`. It has a Beta
-law and is independent of the remaining coordinates after renormalization. Conversely, an
-independent Beta variable and Dirichlet vector reconstruct the original Dirichlet law by
-allocating the remaining stick to the smaller vector.
+Separate the coordinate {name}`none` of a Dirichlet vector indexed by {forward_lean}`Option ι`. It
+has a Beta law and is independent of the remaining coordinates after renormalization. Conversely, an
+independent Beta variable and Dirichlet vector reconstruct the original Dirichlet law by allocating
+the remaining stick to the smaller vector.
 
 The maps are total: splitting a vector with zero remaining sum returns zero in its second
 component. For positive shapes and a nonempty remainder this branch is null. The inverse
@@ -26,7 +29,7 @@ coordinates and the Gamma–Beta ratio identity.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 
@@ -40,11 +43,11 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Split off the `none` coordinate and renormalize the remaining coordinates. -/
+/-- Split off the {name}`none` coordinate and renormalize the remaining coordinates. -/
 def dirichletStickSplit (x : EuclideanSpace ℝ (Option ι)) : ℝ × EuclideanSpace ℝ ι :=
   (x none, dirichletNormalize fun i ↦ x (some i))
 
-/-- Reconstruct a vector by allocating a fraction of the stick to `none` and distributing
+/-- Reconstruct a vector by allocating a fraction of the stick to {name}`none` and distributing
 the remainder according to the second component. -/
 def dirichletStickInsert (z : ℝ × EuclideanSpace ℝ ι) : EuclideanSpace ℝ (Option ι) :=
   (EuclideanSpace.equiv (Option ι) ℝ).symm (Option.elim · z.1 fun i ↦ (1 - z.1) * z.2 i)
@@ -203,7 +206,7 @@ theorem HasLaw.dirichletStickSplit {X : Ω → EuclideanSpace ℝ (Option ι)}
 
 omit [Nonempty ι] in
 /-- A Dirichlet coordinate is independent of the normalized remaining coordinates. For an invalid
-concentration vector the law is zero, so `P` is the zero measure; for an empty remaining index
+concentration vector the law is zero, so {lean}`P` is the zero measure; for an empty remaining index
 type the normalized remaining coordinates are constant. -/
 theorem HasLaw.indepFun_dirichletStickSplit {X : Ω → EuclideanSpace ℝ (Option ι)}
     (hX : HasLaw X (dirichletMeasure a) P) :

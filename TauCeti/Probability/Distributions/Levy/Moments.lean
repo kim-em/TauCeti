@@ -10,15 +10,17 @@ public import Mathlib.Probability.Moments.IntegrableExpMul
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.InverseGamma.Moments
 
+set_option doc.verso true
+
 /-!
 # Moment thresholds of the Lévy distribution
 
-A Lévy variable `X` with location `m` and positive scale is heavy-tailed: its density decays like
-`(x - m) ^ (-3 / 2)`. The real power `|X - m| ^ q` is integrable exactly when `q < 1 / 2`, so in
-particular `X` has no mean. Its exponential moments `E[exp (t X)]` exist exactly for `t ≤ 0`.
+A Lévy variable $`X` with location $`m` and positive scale is heavy-tailed: its density decays like
+$`(x - m)^{-3 / 2}`. The real power $`|X - m|^q` is integrable exactly when $`q < 1 / 2`, so in
+particular $`X` has no mean. Its exponential moments $`E[\exp(t(X))]` exist exactly for $`t \le 0`.
 
-Both facts are transported from the inverse-gamma law of shape `1 / 2`, which is the law of
-`X - m`.
+Both facts are transported from the inverse-gamma law of shape $`1 / 2`, which is the law of
+$`X - m`.
 -/
 
 public section
@@ -33,8 +35,8 @@ namespace Probability
 
 variable {m c : ℝ}
 
-/-- **The moment threshold of the Lévy law.** For a Lévy law with location `m` and positive scale,
-the real power `|x - m| ^ q` is integrable exactly when `q < 1 / 2`. -/
+/-- *The moment threshold of the Lévy law.* For a Lévy law with location {lean}`m` and positive
+scale, the real power $`|x - m|^q` is integrable exactly when $`q < 1 / 2`. -/
 @[simp]
 theorem integrable_rpow_abs_sub_levyMeasure_iff (hc : 0 < c) (m q : ℝ) :
     Integrable (fun x : ℝ ↦ |x - m| ^ q) (levyMeasure m c) ↔ q < 1 / 2 := by
@@ -48,7 +50,7 @@ theorem integrable_rpow_abs_sub_levyMeasure_iff (hc : 0 < c) (m q : ℝ) :
     Function.comp_def, integrable_congr hcongr,
     integrable_rpow_inverseGammaMeasure_iff one_half_pos (half_pos hc)]
 
-/-- **A Lévy law has no mean.** -/
+/-- *A Lévy law has no mean.* -/
 theorem not_integrable_id_levyMeasure (hc : 0 < c) (m : ℝ) :
     ¬ Integrable id (levyMeasure m c) := by
   intro h
@@ -59,7 +61,7 @@ theorem not_integrable_id_levyMeasure (hc : 0 < c) (m : ℝ) :
   have hlt := (integrable_rpow_abs_sub_levyMeasure_iff hc m 1).mp habs
   norm_num at hlt
 
-/-- **The exact exponential-integrability domain of a Lévy law** with positive scale is the
+/-- *The exact exponential-integrability domain of a Lévy law* with positive scale is the
 nonpositive half-line. -/
 @[simp]
 theorem integrableExpSet_id_levyMeasure (hc : 0 < c) (m : ℝ) :

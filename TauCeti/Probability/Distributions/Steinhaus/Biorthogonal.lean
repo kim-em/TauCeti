@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Steinhaus.Basic
 public import TauCeti.Probability.Independence.Integration
 
+set_option doc.verso true
+
 /-!
 # Self-biorthogonality of independent phases
 
@@ -17,7 +19,7 @@ they supply tests at every conjugate exponent pair in finite coefficient project
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Proposition 6.3.4 and Remark 6.3.6, pp. 29–33.
 -/
 

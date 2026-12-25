@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Hyperexponential.Basic
 import TauCeti.Probability.Cdf
 
+set_option doc.verso true
+
 /-!
 # Strict increase of hyperexponential cdfs
 
@@ -18,7 +20,7 @@ Only positive-weight components need positive rates.
 
 ## References
 
-* S. Asmussen, *Applied Probability and Queues*, 2nd ed., Springer (2003), Chapter III, §4.
+* S. Asmussen, _Applied Probability and Queues_, 2nd ed., Springer (2003), Chapter III, §4.
 -/
 
 public section

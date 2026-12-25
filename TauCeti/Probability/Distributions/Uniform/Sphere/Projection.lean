@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Uniform.Sphere.Coordinate
 public import TauCeti.Probability.Distributions.Uniform.Sphere.OneDimensional
 
+set_option doc.verso true
+
 /-!
 # Quantile endpoints of uniform sphere projections
 
@@ -17,14 +19,18 @@ inverse-Beta values. In dimension one its law is a scaled Rademacher law, with a
 of its lower quantile at probability one half. The one-sided quantile limits are the two
 extreme values in every positive dimension, including the constant-zero observable.
 
-The measure identifications are those of `map_inner_uniformSphereMeasure` and
-`map_inner_uniformSphereMeasure_of_finrank_eq_one`; the quantile formulas are provided by
-`quantile_map_inner_uniformSphereMeasure` and
-`quantile_map_inner_uniformSphereMeasure_of_finrank_eq_one`.
+The measure identifications are those of
+{name (full := TauCeti.Probability.map_inner_uniformSphereMeasure)}`map_inner_uniformSphereMeasure`
+and
+{name (full := TauCeti.Probability.map_inner_uniformSphereMeasure_of_finrank_eq_one)}`map_inner_uniformSphereMeasure_of_finrank_eq_one`;
+the quantile formulas are provided by
+{name (full := TauCeti.Probability.quantile_map_inner_uniformSphereMeasure)}`quantile_map_inner_uniformSphereMeasure`
+and
+{name (full := TauCeti.Probability.quantile_map_inner_uniformSphereMeasure_of_finrank_eq_one)}`quantile_map_inner_uniformSphereMeasure_of_finrank_eq_one`.
 
 ## References
 
-* K.-T. Fang, S. Kotz, K. W. Ng, *Symmetric Multivariate and Related Distributions*,
+* K.-T. Fang, S. Kotz, K. W. Ng, _Symmetric Multivariate and Related Distributions_,
   Chapman and Hall, 1990, Chapter 2.
 -/
 

@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.LKJ.Basic
 public import Mathlib.Probability.Moments.IntegrableExpMul
 import Mathlib.Probability.Moments.Basic
 import TauCeti.Analysis.Matrix.PosSemidef.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential integrability of LKJ linear observables
@@ -18,9 +21,10 @@ all orders. We express these observables by the Frobenius trace pairing with a b
 matrix, as for Wishart laws. The bound on correlation entries gives a uniform bound on each trace
 statistic; there is no claim of a closed-form moment-generating function.
 
-`integrableExpSet_trace_mul_lkjMeasure` gives the exact domain, including the zero measure at
-invalid shapes and the Dirac laws in dimensions zero and one. The `HasLaw` version transfers
-this domain to random matrices on an arbitrary probability space.
+{forward_lean (ns := TauCeti.Probability)}`integrableExpSet_trace_mul_lkjMeasure` gives the exact
+domain, including the zero measure at invalid shapes and the Dirac laws in dimensions zero and one.
+The {name}`ProbabilityTheory.HasLaw` version transfers this domain to random matrices on an
+arbitrary probability space.
 -/
 
 public section
@@ -31,7 +35,7 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti.Probability
 
-/-- Every real trace statistic under an LKJ law has exponential-integrability domain `ℝ`.
+/-- Every real trace statistic under an LKJ law has exponential-integrability domain $`\mathbb{R}`.
 This also holds for nonpositive shapes, where the measure is zero. -/
 @[simp]
 theorem integrableExpSet_trace_mul_lkjMeasure (p : ℕ) (η : ℝ)

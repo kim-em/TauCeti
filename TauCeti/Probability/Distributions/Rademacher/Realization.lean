@@ -9,27 +9,31 @@ public import TauCeti.Probability.Distributions.Rademacher.Moment
 public import TauCeti.Probability.Distributions.Rademacher.Int
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Basic
 public import TauCeti.Probability.RandomSums.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizations of Rademacher moments
 
-The product of the real Rademacher laws gives the same positive finite moment as the
-uniform cube of integer signs. Consequently, a sum with any independent realization of
-real Rademacher coefficients has exactly the finite-average `TauCeti.rademacherMoment`.
-The identities include exponents below one and require neither completeness nor a
-measurable-space structure on the target. They allow finite-average moment estimates to
-be applied directly to random sums on an arbitrary probability space. In the language of
-coefficient laws, `MeasureTheory.Measure.lawNorm_rademacherMeasure` says that the random norm
-`rademacherMeasure.lawNorm` is the Rademacher moment; at exponent two it is the Rademacher
-second moment (`MeasureTheory.Measure.lawNorm_rademacherMeasure_two`).
+The product of the real Rademacher laws gives the same positive finite moment as the uniform cube of
+integer signs. Consequently, a sum with any independent realization of real Rademacher coefficients
+has exactly the finite-average {name}`TauCeti.rademacherMoment`. The identities include exponents
+below one and require neither completeness nor a measurable-space structure on the target. They
+allow finite-average moment estimates to be applied directly to random sums on an arbitrary
+probability space. In the language of coefficient laws,
+{forward}`MeasureTheory.Measure.lawNorm_rademacherMeasure` says that the random norm
+{name}`MeasureTheory.Measure.lawNorm` of {name}`TauCeti.Probability.rademacherMeasure` is the
+Rademacher moment; at exponent two it is the Rademacher second moment
+({forward}`MeasureTheory.Measure.lawNorm_rademacherMeasure_two`).
 
 The product-law calculation uses the integer sign law and its real pushforward from
-`TauCeti.Probability.Distributions.Rademacher.Int`, and the cube moment identity from
-`TauCeti.Probability.Distributions.Rademacher.Moment`.
+{module}`TauCeti.Probability.Distributions.Rademacher.Int`, and the cube moment identity from
+{module}`TauCeti.Probability.Distributions.Rademacher.Moment`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.2, pp. 18–26.
 -/
 
@@ -91,7 +95,7 @@ theorem _root_.MeasureTheory.Measure.lawNorm_rademacherMeasure
     rademacherMeasure.lawNorm (.ofReal p) x = ENNReal.ofReal (rademacherMoment p x) := by
   rw [Measure.lawNorm_def, eLpNorm_sum_smul_pi_rademacherMeasure_eq hp x]
 
-/-- The random `L²` norm with independent real Rademacher coefficients is the Rademacher second
+/-- The random $`L^2` norm with independent real Rademacher coefficients is the Rademacher second
 moment. -/
 theorem _root_.MeasureTheory.Measure.lawNorm_rademacherMeasure_two
     {ι E : Type*} [Fintype ι] [DecidableEq ι] [SeminormedAddCommGroup E] [NormedSpace ℝ E]

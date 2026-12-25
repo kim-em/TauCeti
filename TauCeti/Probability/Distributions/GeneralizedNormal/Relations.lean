@@ -9,13 +9,15 @@ public import TauCeti.Probability.Distributions.GeneralizedNormal.Basic
 public import TauCeti.Probability.Distributions.Laplace.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
 
+set_option doc.verso true
+
 /-!
 # Laplace and Gaussian laws as generalized normal laws
 
 The generalized normal family interpolates between two classical laws:
 
-* at shape `1` it is the Laplace law with the same location and scale;
-* at shape `2` and scale `s > 0` it is the Gaussian law with variance `s ^ 2 / 2`.
+* at shape $`1` it is the Laplace law with the same location and scale;
+* at shape $`2` and scale $`s > 0` it is the Gaussian law with variance $`s^2 / 2`.
 
 Both are identities of measures, proved by comparing densities.
 -/
@@ -26,8 +28,8 @@ open MeasureTheory ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- **Shape one is Laplace.** The generalized normal law of shape `1` is the Laplace law with the
-same location and scale. This holds at every scale: both sides vanish for `s ≤ 0`. -/
+/-- *Shape one is Laplace.* The generalized normal law of shape $`1` is the Laplace law with the
+same location and scale. This holds at every scale: both sides vanish for $`s \le 0`. -/
 theorem generalizedNormalMeasure_one (m s : ℝ) :
     generalizedNormalMeasure m s 1 = laplaceMeasure m s := by
   rw [generalizedNormalMeasure_eq_withDensity, laplaceMeasure_eq_withDensity]
@@ -38,8 +40,8 @@ theorem generalizedNormalMeasure_one (m s : ℝ) :
     simp [abs_div, abs_of_pos hs, neg_div]
   · rw [generalizedNormalPDF_of_not_pos (fun h => hs h.1), laplacePDF_of_nonpos (not_lt.mp hs)]
 
-/-- **Shape two is Gaussian.** For positive scale `s`, the generalized normal law of shape `2` is
-the Gaussian law with the same mean and variance `s ^ 2 / 2`. -/
+/-- *Shape two is Gaussian.* For positive scale {lean}`s`, the generalized normal law of shape $`2`
+is the Gaussian law with the same mean and variance $`s^2 / 2`. -/
 theorem generalizedNormalMeasure_two {s : ℝ} (hs : 0 < s) (m : ℝ) :
     generalizedNormalMeasure m s 2 = gaussianReal m (s ^ 2 / 2).toNNReal := by
   have hv : ((s ^ 2 / 2).toNNReal : ℝ) = s ^ 2 / 2 := Real.coe_toNNReal _ (by positivity)

@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Probability.Distributions.StudentT.ChiSquared
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ratios of standard Gaussian variables
 
 This file proves that the quotient of two independent standard real Gaussian variables has the
-standard Cauchy law. The measure-level identity is primary, and a `HasLaw` formulation records the
-independence assumptions needed for random variables.
+standard Cauchy law. The measure-level identity is primary, and a {name}`ProbabilityTheory.HasLaw`
+formulation records the independence assumptions needed for random variables.
 
 Ratios of independent standard Gaussian variables provide a standard construction of Cauchy random
 variables. The measure identity is useful for distributional calculations on product spaces, while
-the `HasLaw` theorem lets probabilistic arguments recognize a quotient of independent standard
-Gaussians as Cauchy.
+the {name}`ProbabilityTheory.HasLaw` theorem lets probabilistic arguments recognize a quotient of
+independent standard Gaussians as Cauchy.
 
 ## Main results
 
-* `TauCeti.Probability.map_div_prod_gaussianReal` -- mapping the product of two standard Gaussian
-  measures under division gives the standard Cauchy measure;
-* `TauCeti.Probability.hasLaw_ratio_gaussian_cauchy` -- the corresponding random-variable theorem.
+* {forward}`TauCeti.Probability.map_div_prod_gaussianReal` -- mapping the product of two standard
+  Gaussian measures under division gives the standard Cauchy measure;
+* {forward}`TauCeti.Probability.hasLaw_ratio_gaussian_cauchy` -- the corresponding random-variable
+  theorem.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994).
 -/
 
@@ -74,8 +78,8 @@ theorem map_div_prod_gaussianReal :
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X Y : Ω → ℝ}
 
-/-- If `X` and `Y` are independent standard Gaussian variables, then `X / Y` has the standard
-Cauchy law. -/
+/-- If {lean}`X` and {lean}`Y` are independent standard Gaussian variables, then $`X / Y` has the
+standard Cauchy law. -/
 theorem hasLaw_ratio_gaussian_cauchy (hXY : IndepFun X Y P)
     (hX : HasLaw X (gaussianReal 0 1) P) (hY : HasLaw Y (gaussianReal 0 1) P) :
     HasLaw (fun ω ↦ X ω / Y ω) (cauchyMeasure 0 1) P := by

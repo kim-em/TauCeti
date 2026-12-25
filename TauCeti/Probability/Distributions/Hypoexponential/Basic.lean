@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.Exponential.Basic
 import TauCeti.Probability.Distributions.Gamma.Pi
 import TauCeti.Probability.Distributions.Gamma.Measurability
 
+set_option doc.verso true
+
 /-!
 # Hypoexponential distributions
 
@@ -34,7 +36,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι]
 
 open Classical in
-/-- The sum of independent exponential variables with rates `r`. Invalid rates give zero;
+/-- The sum of independent exponential variables with rates {lean}`r`. Invalid rates give zero;
 the empty family gives the point mass at zero. Repeated rates are allowed. -/
 def hypoexponentialMeasure (r : ι → ℝ) : Measure ℝ :=
   if ∀ i, 0 < r i then (Measure.pi fun i ↦ expMeasure (r i)).map (fun x ↦ ∑ i, x i)

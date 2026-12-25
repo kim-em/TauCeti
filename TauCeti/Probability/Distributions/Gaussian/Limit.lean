@@ -15,33 +15,37 @@ import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import TauCeti.Analysis.SpecialFunctions.Exp.CharacterLimit
 import TauCeti.MeasureTheory.Measure.CharacteristicFunction.LocallyUniform
 import TauCeti.Probability.Distributions.Gaussian.CharFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of Gaussian laws
 
 Gaussian laws are closed under limits. If the characteristic functions of real Gaussian laws
-`N(mₙ, vₙ)` converge pointwise to the characteristic function of a measure `μ`, then the means
-`mₙ` and the variances `vₙ` converge, and `μ` is the Gaussian law with the limit parameters
-(`ProbabilityTheory.exists_tendsto_and_eq_gaussianReal_of_tendsto_charFun`). Degenerate laws are
-allowed throughout: a limit of variances may be `0`, and then `μ` is a Dirac mass.
+$`N(m_n, v_n)` converge pointwise to the characteristic function of a measure $`\mu`, then the means
+$`m_n` and the variances $`v_n` converge, and $`\mu` is the Gaussian law with the limit parameters
+({forward}`ProbabilityTheory.exists_tendsto_and_eq_gaussianReal_of_tendsto_charFun`). Degenerate
+laws are allowed throughout: a limit of variances may be $`0`, and then $`\mu` is a Dirac mass.
 
 Consequently an almost sure limit of random vectors with Gaussian laws has a Gaussian law
-(`ProbabilityTheory.hasGaussianLaw_of_ae_tendsto`), and an almost sure limit, index by index, of
-Gaussian processes is a Gaussian process (`ProbabilityTheory.isGaussianProcess_of_ae_tendsto`). No
-moment assumption is made on the limit. This is how sums of Gaussian series, such as random power
-series with independent Gaussian coefficients, are shown to be Gaussian processes.
+({forward}`ProbabilityTheory.hasGaussianLaw_of_ae_tendsto`), and an almost sure limit, index by
+index, of Gaussian processes is a Gaussian process
+({forward}`ProbabilityTheory.isGaussianProcess_of_ae_tendsto`). No moment assumption is made on the
+limit. This is how sums of Gaussian series, such as random power series with independent Gaussian
+coefficients, are shown to be Gaussian processes.
 
 ## Implementation notes
 
-The variances are recovered from the modulus `exp (-vₙ u² / 2)` of the characteristic functions
-at a point `u ≠ 0` where the limit does not vanish. Dividing out this factor, `exp (i u mₙ)`
-converges for every `u`; averaging over `u ∈ [0, a]` for small `a` bounds the means, and the limit
-of the characteristic functions identifies every cluster point of `(mₙ)` as the mean of `μ`. The
-bound on the means is `TauCeti.exists_eventually_abs_le_of_tendsto_cexp`.
+The variances are recovered from the modulus $`\exp(-v_n(u^2) / 2)` of the characteristic functions
+at a point $`u \ne 0` where the limit does not vanish. Dividing out this factor, $`\exp(i(u, m_n))`
+converges for every $`u`; averaging over $`u \in [0, a]` for small $`a` bounds the means, and the
+limit of the characteristic functions identifies every cluster point of $`(m_n)` as the mean of
+$`\mu`. The bound on the means is {name}`TauCeti.exists_eventually_abs_le_of_tendsto_cexp`.
 
 ## References
 
-* P. Billingsley, *Probability and Measure*, 3rd ed., Wiley, 1995, §26 (characteristic functions).
+* P. Billingsley, _Probability and Measure_, 3rd ed., Wiley, 1995, §26 (characteristic functions).
 -/
 
 public section
@@ -53,8 +57,8 @@ namespace ProbabilityTheory
 
 variable {ι : Type*} {l : Filter ι}
 
-/-- If the characteristic functions of `N(mₙ, vₙ)` converge at a point `u₀ ≠ 0` to a nonzero
-limit `z`, then the variances `vₙ` converge, to `-2 log ‖z‖ / u₀²`. -/
+/-- If the characteristic functions of $`N(m_n, v_n)` converge at a point $`u_0 \ne 0` to a nonzero
+limit {lean}`z`, then the variances $`v_n` converge, to $`-2 \log \|z\| / u_0^2`. -/
 private lemma tendsto_variance_of_tendsto_charFun_gaussianReal {m : ι → ℝ} {v : ι → ℝ≥0}
     {u₀ : ℝ} {z : ℂ} (hu₀ : u₀ ≠ 0) (hz : z ≠ 0)
     (h : Tendsto (fun n ↦ charFun (gaussianReal (m n) (v n)) u₀) l (𝓝 z)) :
@@ -66,10 +70,11 @@ private lemma tendsto_variance_of_tendsto_charFun_gaussianReal {m : ι → ℝ} 
   simp_rw [hv_eq]
   exact ((h.norm.log (norm_ne_zero_iff.2 hz)).const_mul (-2)).div_const _
 
-/-- **Limits of real Gaussian laws are Gaussian.** If the characteristic functions of the real
-Gaussian laws `N(mₙ, vₙ)` converge pointwise to the characteristic function of a measure `μ` on
-`ℝ`, then the means and the variances converge, and `μ` is the Gaussian law with the limit mean and
-the limit variance. The limit variance may be `0`, in which case `μ` is a Dirac mass. -/
+/-- *Limits of real Gaussian laws are Gaussian.* If the characteristic functions of the real
+Gaussian laws $`N(m_n, v_n)` converge pointwise to the characteristic function of a measure
+{lean}`μ` on $`\mathbb{R}`, then the means and the variances converge, and {lean}`μ` is the Gaussian
+law with the limit mean and the limit variance. The limit variance may be $`0`, in which case
+{lean}`μ` is a Dirac mass. -/
 theorem exists_tendsto_and_eq_gaussianReal_of_tendsto_charFun [l.NeBot] [l.IsCountablyGenerated]
     {μ : Measure ℝ} {m : ι → ℝ} {v : ι → ℝ≥0}
     (h : ∀ u : ℝ, Tendsto (fun n ↦ charFun (gaussianReal (m n) (v n)) u) l (𝓝 (charFun μ u))) :
@@ -128,9 +133,9 @@ theorem exists_tendsto_and_eq_gaussianReal_of_tendsto_charFun [l.NeBot] [l.IsCou
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 
-/-- **Almost sure limits of Gaussian random vectors are Gaussian.** If random vectors `X n` with
-Gaussian laws converge almost surely to an almost everywhere measurable `Y`, then `Y` has a Gaussian
-law. -/
+/-- *Almost sure limits of Gaussian random vectors are Gaussian.* If random vectors $`X(n)` with
+Gaussian laws converge almost surely to an almost everywhere measurable {lean}`Y`, then {lean}`Y`
+has a Gaussian law. -/
 theorem hasGaussianLaw_of_ae_tendsto [l.NeBot] [l.IsCountablyGenerated] {F : Type*}
     [TopologicalSpace F] [AddCommMonoid F] [Module ℝ F] [MeasurableSpace F]
     [OpensMeasurableSpace F] {X : ι → Ω → F} {Y : Ω → F} (hX : ∀ n, HasGaussianLaw (X n) P)
@@ -153,9 +158,9 @@ theorem hasGaussianLaw_of_ae_tendsto [l.NeBot] [l.IsCountablyGenerated] {F : Typ
         TauCeti.tendsto_charFun_apply_of_tendsto hconv.tendsto (tendsto_const_nhds (x := u))
   exact ⟨m₀, v₀, h⟩
 
-/-- **Almost sure limits of Gaussian processes are Gaussian.** If Gaussian processes `X n` converge
-almost surely to `Y t` at every index `t`, then `Y` is a Gaussian process. The processes need not be
-centred, and their laws may be degenerate. -/
+/-- *Almost sure limits of Gaussian processes are Gaussian.* If Gaussian processes $`X(n)` converge
+almost surely to $`Y(t)` at every index $`t`, then {lean}`Y` is a Gaussian process. The processes
+need not be centred, and their laws may be degenerate. -/
 theorem isGaussianProcess_of_ae_tendsto [l.NeBot] [l.IsCountablyGenerated] {T E : Type*}
     [TopologicalSpace E] [AddCommMonoid E] [Module ℝ E] [MeasurableSpace E] [BorelSpace E]
     [TopologicalSpace.PseudoMetrizableSpace E] [SecondCountableTopology E]

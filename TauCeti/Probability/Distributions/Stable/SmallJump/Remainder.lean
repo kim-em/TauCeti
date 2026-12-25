@@ -12,22 +12,24 @@ import TauCeti.Probability.ConditionalProbability
 import TauCeti.Probability.Distributions.CompoundPoisson.Intensity
 import TauCeti.Probability.Distributions.Affine
 
+set_option doc.verso true
+
 /-!
 # Finite small-jump remainders for scalar stable laws
 
 The compensated compound-Poisson approximation to a scalar stable law splits at two positive
-cutoffs.  This file names the factor made from jumps in the band `ε < |x| ≤ r` and controls its
-first two moments.  Its mean is the integral of `x - sin x` over that band, while its variance is
-the band integral of `x²`.
+cutoffs. This file names the factor made from jumps in the band $`\varepsilon < |x| \le r` and
+controls its first two moments. Its mean is the integral of $`x - \sin x` over that band, while its
+variance is the band integral of $`x^2`.
 
-The sine compensation is third order at the origin.  Consequently both the mean and variance of
-the band factor are bounded by quantities that vanish with the outer cutoff `r`, uniformly in the
-inner cutoff `ε`.  This is the quantitative small-jump input for passing finite-cutoff support
+The sine compensation is third order at the origin. Consequently both the mean and variance of the
+band factor are bounded by quantities that vanish with the outer cutoff $`r`, uniformly in the inner
+cutoff $`\varepsilon`. This is the quantitative small-jump input for passing finite-cutoff support
 decompositions to stable laws.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -40,9 +42,9 @@ open scoped ENNReal Topology
 
 namespace TauCeti.Probability
 
-/-- The compensated compound-Poisson law of stable jumps in the band `ε < |x| ≤ r`.
+/-- The compensated compound-Poisson law of stable jumps in the band $`\varepsilon < |x| \le r`.
 
-Its useful parameter range is `0 < α < 2`, `|β| ≤ 1`, and `0 < ε ≤ r`. -/
+Its useful parameter range is $`0 < \alpha < 2`, $`|\beta| \le 1`, and $`0 < \varepsilon \le r`. -/
 def stableSmallJumpRemainderMeasure (α β ε r : ℝ) : Measure ℝ :=
   let ν := stableLevyMeasure α β
   let band := {x : ℝ | ε < |x| ∧ |x| ≤ r}
@@ -72,8 +74,8 @@ theorem stableSmallJumpRemainderMeasure_self (α β r : ℝ) :
   rw [stableSmallJumpRemainderMeasure_def, smallJumpBand_self]
   simp
 
-/-- The compensated small-jump remainder is a probability measure for all cutoffs. When the
-Lévy mass of the band is zero or infinite, the jump rate (its `ENNReal.toNNReal`) is zero and the
+/-- The compensated small-jump remainder is a probability measure for all cutoffs. When the Lévy
+mass of the band is zero or infinite, the jump rate (its {name}`ENNReal.toNNReal`) is zero and the
 law is a point mass. -/
 instance isProbabilityMeasure_stableSmallJumpRemainderMeasure (α β ε r : ℝ) :
     IsProbabilityMeasure (stableSmallJumpRemainderMeasure α β ε r) := by
@@ -97,7 +99,7 @@ theorem memLp_two_id_stableSmallJumpRemainderMeasure {α β ε r : ℝ}
     (memLp_id_map_affine_iff (a := -(∫ y in band, sin y ∂ν))
       (b := 1) one_ne_zero).2 hsum
 
-/-- The mean of the compensated small-jump remainder is the band integral of `x - sin x`. -/
+/-- The mean of the compensated small-jump remainder is the band integral of $`x - \sin x`. -/
 theorem integral_id_stableSmallJumpRemainderMeasure {α β ε r : ℝ}
     (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1) (hε : 0 < ε) (hεr : ε ≤ r) :
     ∫ x, x ∂stableSmallJumpRemainderMeasure α β ε r =
@@ -198,7 +200,7 @@ theorem variance_id_stableSmallJumpRemainderMeasure_le {α β ε r : ℝ}
   exact setIntegral_mono_set (integrableOn_sq_stableLevyMeasure α β r)
     (ae_of_all _ fun x ↦ sq_nonneg x) hae
 
-/-- Sine compensation makes the mean third order: it is at most `r / 6` times the
+/-- Sine compensation makes the mean third order: it is at most $`r / 6` times the
 variance. -/
 theorem abs_integral_id_stableSmallJumpRemainderMeasure_le {α β ε r : ℝ}
     (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1) (hε : 0 < ε) (hεr : ε ≤ r) :

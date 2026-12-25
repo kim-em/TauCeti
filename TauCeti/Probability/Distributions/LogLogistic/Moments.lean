@@ -11,30 +11,32 @@ public import Mathlib.Probability.Moments.Variance
 import TauCeti.Probability.Distributions.Logistic.Transforms
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Moments of the log-logistic distribution
 
-The log-logistic law with scale `a > 0` and shape `b > 0` has a finite real-power moment of order
-`q` exactly when `|q| < b`, and then
+The log-logistic law with scale $`a > 0` and shape $`b > 0` has a finite real-power moment of order
+$`q` exactly when $`|q| < b`, and then
 
-`E[X ^ q] = a ^ q * Γ(1 + q / b) * Γ(1 - q / b)`.
+$`E[X^q] = a^q \cdot \Gamma(1 + q / b) \cdot \Gamma(1 - q / b)`.
 
-Both thresholds are sharp: the density behaves like `x ^ (b - 1)` at zero and like `x ^ (-b - 1)`
+Both thresholds are sharp: the density behaves like $`x^{b - 1}` at zero and like $`x^{-b - 1}`
 at infinity. This file proves that criterion, the moment formula, its natural-power forms, the
-mean (for `b > 1`) and the variance (for `b > 2`), and the exact exponential-integrability domain
-`Set.Iic 0`: the polynomial tail rules out every positive exponential moment.
+mean (for $`b > 1`) and the variance (for $`b > 2`), and the exact exponential-integrability domain
+{lean}`Set.Iic 0`: the polynomial tail rules out every positive exponential moment.
 
 ## Implementation
 
-Since a log-logistic variable is `exp Y` for a logistic `Y` with location `log a` and scale `b⁻¹`,
-its real power `X ^ q` is `exp (q * Y)`. The moment criterion and formula are therefore the exact
-domain and the value of the logistic moment-generating function, from
-`TauCeti.Probability.integrable_exp_mul_id_logisticMeasure_iff` and
-`TauCeti.Probability.mgf_id_logisticMeasure`.
+Since a log-logistic variable is $`\exp Y` for a logistic $`Y` with location $`\log a` and scale
+$`b^{-1}`, its real power $`X^q` is $`\exp (q \cdot Y)`. The moment criterion and formula are
+therefore the exact domain and the value of the logistic moment-generating function, from
+{name}`TauCeti.Probability.integrable_exp_mul_id_logisticMeasure_iff` and
+{name}`TauCeti.Probability.mgf_id_logisticMeasure`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 23.
 -/
 
@@ -50,8 +52,8 @@ variable {a b q : ℝ}
 
 /-! ### Real-power moments -/
 
-/-- **The sharp real-power moment criterion.** A real power `X ^ q` of a log-logistic variable is
-integrable exactly when `|q| < b`. -/
+/-- *The sharp real-power moment criterion.* A real power $`X^q` of a log-logistic variable is
+integrable exactly when $`|q| < b`. -/
 @[simp]
 theorem integrable_rpow_logLogisticMeasure_iff (ha : 0 < a) (hb : 0 < b) (q : ℝ) :
     Integrable (fun x : ℝ => x ^ q) (logLogisticMeasure a b) ↔ |q| < b := by
@@ -64,8 +66,8 @@ theorem integrable_rpow_logLogisticMeasure_iff (ha : 0 < a) (hb : 0 < b) (q : �
     integrable_exp_mul_id_logisticMeasure_iff (inv_pos.mpr hb), div_inv_eq_mul, neg_one_mul,
     one_div, inv_inv, abs_lt]
 
-/-- **The real-power moments of the log-logistic law.** For `|q| < b`,
-`E[X ^ q] = a ^ q * Γ(1 + q / b) * Γ(1 - q / b)`. -/
+/-- *The real-power moments of the log-logistic law.* For $`|q| < b`,
+$`E[X^q] = a^q \cdot \Gamma(1 + q / b) \cdot \Gamma(1 - q / b)`. -/
 theorem integral_rpow_logLogisticMeasure (ha : 0 < a) (hq : |q| < b) :
     ∫ x, x ^ q ∂logLogisticMeasure a b =
       a ^ q * Real.Gamma (1 + q / b) * Real.Gamma (1 - q / b) := by
@@ -82,15 +84,15 @@ theorem integral_rpow_logLogisticMeasure (ha : 0 < a) (hq : |q| < b) :
     mgf_id_logisticMeasure hmem, Real.rpow_def_of_pos ha, inv_mul_eq_div]
   ring_nf
 
-/-- A natural power `X ^ n` of a log-logistic variable is integrable exactly when `n < b`. -/
+/-- A natural power $`X^n` of a log-logistic variable is integrable exactly when $`n < b`. -/
 @[simp]
 theorem integrable_pow_logLogisticMeasure_iff (ha : 0 < a) (hb : 0 < b) (n : ℕ) :
     Integrable (fun x : ℝ => x ^ n) (logLogisticMeasure a b) ↔ (n : ℝ) < b := by
   simpa only [Real.rpow_natCast, Nat.abs_cast] using
     integrable_rpow_logLogisticMeasure_iff ha hb (n : ℝ)
 
-/-- The natural raw moments of the log-logistic law: for `n < b`,
-`E[X ^ n] = a ^ n * Γ(1 + n / b) * Γ(1 - n / b)`. -/
+/-- The natural raw moments of the log-logistic law: for $`n < b`,
+$`E[X^n] = a^n \cdot \Gamma(1 + n / b) \cdot \Gamma(1 - n / b)`. -/
 theorem integral_pow_logLogisticMeasure (ha : 0 < a) {n : ℕ} (hn : (n : ℝ) < b) :
     ∫ x, x ^ n ∂logLogisticMeasure a b =
       a ^ n * Real.Gamma (1 + n / b) * Real.Gamma (1 - n / b) := by
@@ -99,7 +101,7 @@ theorem integral_pow_logLogisticMeasure (ha : 0 < a) {n : ℕ} (hn : (n : ℝ) <
 
 /-! ### Mean and variance -/
 
-/-- A log-logistic variable is integrable exactly when its shape exceeds `1`. -/
+/-- A log-logistic variable is integrable exactly when its shape exceeds $`1`. -/
 @[simp]
 theorem integrable_id_logLogisticMeasure_iff (ha : 0 < a) (hb : 0 < b) :
     Integrable id (logLogisticMeasure a b) ↔ 1 < b := by
@@ -107,20 +109,22 @@ theorem integrable_id_logLogisticMeasure_iff (ha : 0 < a) (hb : 0 < b) :
   simp only [pow_one, Nat.cast_one] at h
   exact h
 
-/-- **The mean of the log-logistic law** is `a * Γ(1 + 1 / b) * Γ(1 - 1 / b)` for `b > 1`. -/
+/-- *The mean of the log-logistic law* is $`a \cdot \Gamma(1 + 1 / b) \cdot \Gamma(1 - 1 / b)` for
+$`b > 1`. -/
 theorem integral_id_logLogisticMeasure (ha : 0 < a) (hb : 1 < b) :
     ∫ x, x ∂logLogisticMeasure a b = a * Real.Gamma (1 + 1 / b) * Real.Gamma (1 - 1 / b) := by
   simpa using integral_pow_logLogisticMeasure ha (n := 1) (by simpa)
 
-/-- The second raw moment of the log-logistic law is `a ^ 2 * Γ(1 + 2 / b) * Γ(1 - 2 / b)` for
-`b > 2`. -/
+/-- The second raw moment of the log-logistic law is
+$`a^2 \cdot \Gamma(1 + 2 / b) \cdot \Gamma(1 - 2 / b)` for $`b > 2`. -/
 theorem integral_sq_logLogisticMeasure (ha : 0 < a) (hb : 2 < b) :
     ∫ x, x ^ 2 ∂logLogisticMeasure a b =
       a ^ 2 * Real.Gamma (1 + 2 / b) * Real.Gamma (1 - 2 / b) := by
   simpa using integral_pow_logLogisticMeasure ha (n := 2) (by simpa)
 
-/-- **The variance of the log-logistic law** for `b > 2` is
-`a ^ 2 * (Γ(1 + 2 / b) * Γ(1 - 2 / b) - (Γ(1 + 1 / b) * Γ(1 - 1 / b)) ^ 2)`. -/
+/-- *The variance of the log-logistic law* for $`b > 2` is
+$`a^2 \cdot (\Gamma(1 + 2 / b) \cdot \Gamma(1 - 2 / b) - (\Gamma(1 + 1 / b) \cdot \Gamma(1 - 1 / b))^2)`.
+-/
 theorem variance_id_logLogisticMeasure (ha : 0 < a) (hb : 2 < b) :
     Var[id; logLogisticMeasure a b] =
       a ^ 2 * (Real.Gamma (1 + 2 / b) * Real.Gamma (1 - 2 / b) -
@@ -142,8 +146,8 @@ theorem variance_id_logLogisticMeasure (ha : 0 < a) (hb : 2 < b) :
 
 /-! ### Exponential moments -/
 
-/-- **The exponential moments of a log-logistic law exist exactly at nonpositive rates.**
-`exp (t * X)` is integrable if and only if `t ≤ 0`. -/
+/-- *The exponential moments of a log-logistic law exist exactly at nonpositive rates.*
+$`\exp (t \cdot X)` is integrable if and only if $`t \le 0`. -/
 @[simp]
 theorem integrable_exp_mul_id_logLogisticMeasure_iff (ha : 0 < a) (hb : 0 < b) (t : ℝ) :
     Integrable (fun x : ℝ => Real.exp (t * x)) (logLogisticMeasure a b) ↔ t ≤ 0 := by

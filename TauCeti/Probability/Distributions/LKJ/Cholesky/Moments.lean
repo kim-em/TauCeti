@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.PartialCorrelation.Powers
 public import TauCeti.Probability.Distributions.Beta.Symmetric
 
+set_option doc.verso true
+
 /-!
 # Moments of partial-correlation Cholesky factors
 
@@ -19,7 +21,7 @@ joint moment is a finite product of Beta quotients when every coordinate power i
 vanishes when any coordinate power is odd.
 
 These joint moments are the building blocks for mixed moments of LKJ correlation matrices: after
-expanding `R = L Lᵀ`, each summand is a product of powers of Cholesky entries.
+expanding $`R = L L^T`, each summand is a product of powers of Cholesky entries.
 
 ## References
 

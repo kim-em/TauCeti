@@ -9,14 +9,18 @@ public import TauCeti.Probability.Distributions.Rademacher.Basic
 public import Mathlib.Probability.Distributions.Uniform
 import TauCeti.MeasureTheory.Group.Arithmetic
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fair-sign law on the integers
 
-The integer Rademacher law `signLaw` assigns half the mass to each of `1` and `-1`.
-It is invariant under negation, and its image in the reals is `rademacherMeasure`.
-It is the image of the uniform law on the signs `ℤˣ`, and on a finite product the image of the
-uniform law on sign vectors is the product of copies of `signLaw`.
+The integer Rademacher law {forward (full := TauCeti.Probability.signLaw)}`signLaw` assigns half the
+mass to each of $`1` and $`-1`. It is invariant under negation, and its image in the reals is
+{forward_lean (ns := TauCeti.Probability)}`rademacherMeasure`. It is the image of the uniform law on
+the signs $`\mathbb{Z}^x`, and on a finite product the image of the uniform law on sign vectors is
+the product of copies of {forward (full := TauCeti.Probability.signLaw)}`signLaw`.
 -/
 
 public section
@@ -26,11 +30,11 @@ open scoped ENNReal NNReal unitInterval
 
 namespace TauCeti.Probability
 
-/-- The fair-sign law on `ℤ`, given by a Bernoulli measure with parameter `1 / 2`. -/
+/-- The fair-sign law on $`\mathbb{Z}`, given by a Bernoulli measure with parameter $`1 / 2`. -/
 noncomputable def signLaw : Measure ℤ :=
   Ber((-1 : ℤ), 1, ⟨(1 / 2 : ℝ), by constructor <;> norm_num⟩)
 
-/-- The fair-sign law is the equally weighted sum of the Dirac masses at `-1` and `1`. -/
+/-- The fair-sign law is the equally weighted sum of the Dirac masses at $`-1` and $`1`. -/
 theorem signLaw_eq :
     signLaw =
       (1 / 2 : ℝ≥0) • Measure.dirac (-1 : ℤ) + (1 / 2 : ℝ≥0) • Measure.dirac 1 := by
@@ -39,7 +43,7 @@ theorem signLaw_eq :
   · ext
     norm_num
 
-/-- The mass of a set under `signLaw` is half the number of signs it contains. -/
+/-- The mass of a set under {name}`signLaw` is half the number of signs it contains. -/
 @[simp low] theorem signLaw_apply {s : Set ℤ} :
     signLaw s = (2 : ℝ≥0∞)⁻¹ * (s.indicator 1 (1 : ℤ) + s.indicator 1 (-1)) := by
   rw [signLaw_eq, mul_add]
@@ -52,7 +56,7 @@ instance isProbabilityMeasure_signLaw : IsProbabilityMeasure signLaw := by
   rw [signLaw]
   infer_instance
 
-/-- A singleton has mass `2⁻¹` at either sign and zero elsewhere. -/
+/-- A singleton has mass $`2^{-1}` at either sign and zero elsewhere. -/
 @[simp] theorem signLaw_singleton (x : ℤ) :
     signLaw {x} = if x = 1 ∨ x = -1 then (2 : ℝ≥0∞)⁻¹ else 0 := by
   rw [signLaw_apply]
@@ -70,7 +74,7 @@ theorem signLaw_map_neg : signLaw.map (fun x : ℤ ↦ -x) = signLaw := by
 instance : signLaw.IsNegInvariant :=
   ⟨by simpa only [Measure.neg_def] using signLaw_map_neg⟩
 
-/-- Casting the integer fair-sign law to `ℝ` gives the Rademacher law. -/
+/-- Casting the integer fair-sign law to $`\mathbb{R}` gives the Rademacher law. -/
 @[simp] theorem signLaw_map_intCast : signLaw.map (Int.cast : ℤ → ℝ) = rademacherMeasure := by
   rw [signLaw, map_bernoulliMeasure, Int.cast_neg, Int.cast_one]
   rw [rademacherMeasure_eq, bernoulliMeasure_def]
@@ -78,7 +82,7 @@ instance : signLaw.IsNegInvariant :=
   ext
   norm_num
 
-/-- An integer variable with the fair-sign law equals `1` or `-1` almost surely. -/
+/-- An integer variable with the fair-sign law equals $`1` or $`-1` almost surely. -/
 theorem _root_.ProbabilityTheory.HasLaw.ae_eq_one_or_eq_neg_one_of_signLaw {Ω : Type*}
     [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℤ} (h : HasLaw X signLaw P) :
     ∀ᵐ ω ∂P, X ω = 1 ∨ X ω = -1 := by
@@ -88,7 +92,7 @@ theorem _root_.ProbabilityTheory.HasLaw.ae_eq_one_or_eq_neg_one_of_signLaw {Ω :
   simp only [Function.comp_apply] at hω
   exact_mod_cast hω
 
-/-- The uniform law on the signs `ℤˣ`, viewed in `ℤ`, is the fair-sign law. -/
+/-- The uniform law on the signs $`\mathbb{Z}^x`, viewed in $`\mathbb{Z}`, is the fair-sign law. -/
 theorem uniformOfFinset_univ_map_val_eq_signLaw :
     (Measure.uniformOfFinset (Finset.univ : Finset ℤˣ)).map Units.val = signLaw := by
   simp only [Measure.uniformOfFinset,
@@ -98,8 +102,8 @@ theorem uniformOfFinset_univ_map_val_eq_signLaw :
   ext s
   simp [UnitsInt.univ, signLaw_eq, add_comm, ENNReal.smul_def]
 
-/-- The uniform law on sign vectors indexed by a finite type, viewed in `ℤ`, is the product of
-copies of the fair-sign law. -/
+/-- The uniform law on sign vectors indexed by a finite type, viewed in $`\mathbb{Z}`, is the
+product of copies of the fair-sign law. -/
 theorem uniformOfFinset_univ_map_pi_val_eq_pi_signLaw {ι : Type*} [Fintype ι] [DecidableEq ι] :
     (Measure.uniformOfFinset (Finset.univ : Finset (ι → ℤˣ))).map (fun ε i ↦ (ε i : ℤ)) =
       Measure.pi fun _ : ι ↦ signLaw := by

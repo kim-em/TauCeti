@@ -11,30 +11,41 @@ public import TauCeti.Probability.GeneratingFunction
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic-series distribution
 
-For `0 < q < 1`, the logarithmic-series law is the probability measure on `ℕ` with mass
-`-q ^ k / (k log (1 - q))` at every positive integer `k` and no mass at zero. Its normalization is
-the power series `∑ qᵏ / k = -log (1 - q)`. Every other parameter value gives the zero measure.
+For $`0 < q < 1`, the logarithmic-series law is the probability measure on $`\mathbb{N}` with mass
+$`-q^k / (k \log (1 - q))` at every positive integer $`k` and no mass at zero. Its normalization is
+the power series $`\sum_k q^k / k = -\log (1 - q)`. Every other parameter value gives the zero
+measure.
 
 The file supplies the normalized measure, its native singleton and support interfaces,
-measurability of the totalized family in the parameter `q`, and the exact integrability domain
-and closed form `log (1 - q t) / log (1 - q)` of its probability-generating function.
+measurability of the totalized family in the parameter $`q`, and the exact integrability domain
+and closed form $`\log(1 - q(t)) / \log(1 - q)` of its probability-generating function.
 
 ## Main results
 
-* `isProbabilityMeasure_logarithmicSeriesMeasure` proves normalization;
-* `logarithmicSeriesMeasure_singleton` and `logarithmicSeriesMeasure_real_singleton` compute the
-  native masses, and `logarithmicSeriesMeasure_singleton_ne_zero_iff` identifies the support as
-  the positive integers;
-* `measurable_logarithmicSeriesMeasure` proves parameter measurability of the totalized family;
-* `integrable_pow_logarithmicSeriesMeasure_iff` and `pgf_logarithmicSeriesMeasure` give the exact
-  domain `|q t| < 1` and the value of the probability-generating function.
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_logarithmicSeriesMeasure)}`isProbabilityMeasure_logarithmicSeriesMeasure`
+  proves normalization;
+* {forward (full := TauCeti.Probability.logarithmicSeriesMeasure_singleton)}`logarithmicSeriesMeasure_singleton`
+  and
+  {forward (full := TauCeti.Probability.logarithmicSeriesMeasure_real_singleton)}`logarithmicSeriesMeasure_real_singleton`
+  compute the native masses, and
+  {forward (full := TauCeti.Probability.logarithmicSeriesMeasure_singleton_ne_zero_iff)}`logarithmicSeriesMeasure_singleton_ne_zero_iff`
+  identifies the support as the positive integers;
+* {forward (full := TauCeti.Probability.measurable_logarithmicSeriesMeasure)}`measurable_logarithmicSeriesMeasure`
+  proves parameter measurability of the totalized family;
+* {forward (full := TauCeti.Probability.integrable_pow_logarithmicSeriesMeasure_iff)}`integrable_pow_logarithmicSeriesMeasure_iff`
+  and
+  {forward (full := TauCeti.Probability.pgf_logarithmicSeriesMeasure)}`pgf_logarithmicSeriesMeasure`
+  give the exact domain $`|q t| < 1` and the value of the probability-generating function.
 
 The distributional convention follows N. L. Johnson, A. W. Kemp, and S. Kotz,
-*Univariate Discrete Distributions*, 3rd ed., Wiley, 2005, Chapter 7.
+_Univariate Discrete Distributions_, 3rd ed., Wiley, 2005, Chapter 7.
 -/
 
 public section
@@ -48,20 +59,20 @@ namespace TauCeti
 
 namespace Probability
 
-/-- The real logarithmic-series mass `-q ^ k / (k log (1 - q))` at `k`.
+/-- The real logarithmic-series mass $`-q^k / (k \log (1 - q))` at {lean}`k`.
 
-At `k = 0` the denominator vanishes, so the mass there is zero by the convention `a / 0 = 0`;
-see `logarithmicSeriesWeightReal_zero`. -/
+At $`k = 0` the denominator vanishes, so the mass there is zero by the convention $`a / 0 = 0`;
+see {forward}`logarithmicSeriesWeightReal_zero`. -/
 def logarithmicSeriesWeightReal (q : ℝ) (k : ℕ) : ℝ :=
   -q ^ k / (k * Real.log (1 - q))
 
-/-- The `ℝ≥0∞`-valued logarithmic-series mass at `k`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued logarithmic-series mass at {lean}`k`. -/
 def logarithmicSeriesWeight (q : ℝ) (k : ℕ) : ℝ≥0∞ :=
   ENNReal.ofReal (logarithmicSeriesWeightReal q k)
 
-/-- The logarithmic-series law with parameter `q`.
+/-- The logarithmic-series law with parameter {lean}`q`.
 
-For `0 < q < 1` this is the weighted Dirac sum with masses `-q ^ k / (k log (1 - q))` on the
+For $`0 < q < 1` this is the weighted Dirac sum with masses $`-q^k / (k \log (1 - q))` on the
 positive integers; every other parameter value gives the zero measure. -/
 def logarithmicSeriesMeasure (q : ℝ) : Measure ℕ :=
   if 0 < q ∧ q < 1 then
@@ -74,7 +85,7 @@ theorem logarithmicSeriesMeasure_eq_sum_dirac {q : ℝ} (hq0 : 0 < q) (hq1 : q <
       Measure.sum (fun k => logarithmicSeriesWeight q k • Measure.dirac k) := by
   simp [logarithmicSeriesMeasure, hq0, hq1]
 
-/-- Outside the parameter range `0 < q < 1`, the measure is explicitly totalized to zero. -/
+/-- Outside the parameter range $`0 < q < 1`, the measure is explicitly totalized to zero. -/
 @[simp]
 theorem logarithmicSeriesMeasure_eq_zero_of_invalid {q : ℝ} (h : ¬ (0 < q ∧ q < 1)) :
     logarithmicSeriesMeasure q = 0 := by
@@ -85,8 +96,8 @@ theorem logarithmicSeriesMeasure_eq_zero_of_invalid {q : ℝ} (h : ¬ (0 < q ∧
 theorem logarithmicSeriesWeightReal_zero (q : ℝ) : logarithmicSeriesWeightReal q 0 = 0 := by
   simp [logarithmicSeriesWeightReal]
 
-/-- The real mass written as `(q ^ k / k) / (-log (1 - q))`, a term of the series for
-`-log (1 - q)` divided by its sum. -/
+/-- The real mass written as $`(q^k / k) / (-\log (1 - q))`, a term of the series for
+$`-\log (1 - q)` divided by its sum. -/
 theorem logarithmicSeriesWeightReal_eq_div (q : ℝ) (k : ℕ) :
     logarithmicSeriesWeightReal q k = q ^ k / k / -Real.log (1 - q) := by
   rw [logarithmicSeriesWeightReal]
@@ -108,13 +119,13 @@ private theorem logarithmicSeriesWeightReal_nonneg {q : ℝ} (hq0 : 0 < q) (hq1 
   · simp
   · exact ((logarithmicSeriesWeightReal_pos_iff hq0 hq1 k).mpr hk).le
 
-/-- The real-valued mass agrees with the `toReal` of the nonnegative mass. -/
+/-- The real-valued mass agrees with the {name}`ENNReal.toReal` of the nonnegative mass. -/
 theorem logarithmicSeriesWeight_toReal {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (k : ℕ) :
     (logarithmicSeriesWeight q k).toReal = logarithmicSeriesWeightReal q k := by
   rw [logarithmicSeriesWeight, ENNReal.toReal_ofReal (logarithmicSeriesWeightReal_nonneg hq0 hq1 k)]
 
-/-- Weighting the masses by `t ^ k` gives the series `∑ (q t)ᵏ / k = -log (1 - q t)`, divided by
-the normalizing constant `-log (1 - q)`. -/
+/-- Weighting the masses by $`t^k` gives the series $`\sum_k (q t)^k / k = -\log (1 - q t)`, divided
+by the normalizing constant $`-\log (1 - q)`. -/
 private theorem hasSum_logarithmicSeriesWeightReal_mul_pow {q t : ℝ} (ht : |q * t| < 1) :
     HasSum (fun k => logarithmicSeriesWeightReal q k * t ^ k)
       (Real.log (1 - q * t) / Real.log (1 - q)) := by
@@ -124,7 +135,7 @@ private theorem hasSum_logarithmicSeriesWeightReal_mul_pow {q t : ℝ} (ht : |q 
   rw [logarithmicSeriesWeightReal_eq_div, mul_pow]
   ring
 
-/-- The logarithmic-series measure is a probability measure for `0 < q < 1`. -/
+/-- The logarithmic-series measure is a probability measure for $`0 < q < 1`. -/
 theorem isProbabilityMeasure_logarithmicSeriesMeasure {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
     IsProbabilityMeasure (logarithmicSeriesMeasure q) := by
   rw [logarithmicSeriesMeasure_eq_sum_dirac hq0 hq1]
@@ -170,7 +181,7 @@ theorem ae_pos_logarithmicSeriesMeasure (q : ℝ) : ∀ᵐ k ∂logarithmicSerie
 /-! ### Parameter measurability -/
 
 /-- The logarithmic-series family is measurable in its parameter, including the totalized zero
-measure outside `0 < q < 1`. -/
+measure outside $`0 < q < 1`. -/
 @[fun_prop]
 theorem measurable_logarithmicSeriesMeasure : Measurable logarithmicSeriesMeasure := by
   have hweight (k : ℕ) : Measurable fun q : ℝ => logarithmicSeriesWeight q k := by
@@ -185,7 +196,7 @@ theorem measurable_logarithmicSeriesMeasure : Measurable logarithmicSeriesMeasur
 /-! ### Probability-generating function -/
 
 /-- The logarithmic-series probability-generating-function integrand is integrable exactly when
-`|q t| < 1`; it is non-integrable on and beyond the boundary of that disk. -/
+$`|q t| < 1`; it is non-integrable on and beyond the boundary of that disk. -/
 theorem integrable_pow_logarithmicSeriesMeasure_iff {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
     (t : ℝ) :
     Integrable (fun k : ℕ => t ^ k) (logarithmicSeriesMeasure q) ↔ |q * t| < 1 := by
@@ -202,7 +213,7 @@ theorem integrable_pow_logarithmicSeriesMeasure_iff {q : ℝ} (hq0 : 0 < q) (hq1
     abs_abs]
 
 /-- The probability-generating function of a logarithmic-series law on its exact domain
-`|q t| < 1`. -/
+$`|q t| < 1`. -/
 theorem pgf_logarithmicSeriesMeasure {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) {t : ℝ}
     (ht : |q * t| < 1) :
     pgf id (logarithmicSeriesMeasure q) t = Real.log (1 - q * t) / Real.log (1 - q) := by

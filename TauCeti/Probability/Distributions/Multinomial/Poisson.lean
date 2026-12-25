@@ -11,24 +11,27 @@ public import TauCeti.Probability.HasLaw
 import TauCeti.Geometry.Convex.ConvexSpace.NNReal
 import TauCeti.Probability.Distributions.Poisson.MeanMass
 
+set_option doc.verso true
+
 /-!
 # Poisson allocation and conditioning
 
-Allocating a Poisson total among finitely many categories with fixed multinomial weights
-produces independent Poisson counts. Conversely, conditioning independent Poisson counts on
-their total gives a multinomial law with weights proportional to their rates. So, when the total
-has nonzero Poisson mass, the multinomial law is at most the product of the Poisson laws divided
-by that mass.
-For `m ≥ 1` trials, the rate `m` and the total `m`, the inverse of this mass is at most `e √m`, so
-the multinomial law is at most `e √m` times the product of the Poisson laws of means `m * pᵢ`.
+Allocating a Poisson total among finitely many categories with fixed multinomial weights produces
+independent Poisson counts. Conversely, conditioning independent Poisson counts on their total gives
+a multinomial law with weights proportional to their rates. So, when the total has nonzero Poisson
+mass, the multinomial law is at most the product of the Poisson laws divided by that mass. For
+$`m \ge 1` trials, the rate $`m` and the total $`m`, the inverse of this mass is at most
+$`e \sqrt{m}`, so the multinomial law is at most $`e \sqrt{m}` times the product of the Poisson laws
+of means $`m \cdot p_i`.
 
-The measure identity uses `Measure.bind` for allocation and `Measure.pi` for independence.
-Zero category weights and zero rates are allowed; conditioning is asserted to be a probability
-law only when the conditioning event has positive mass.
+The measure identity uses {name (full := MeasureTheory.Measure.bind)}`Measure.bind` for allocation
+and {name (full := MeasureTheory.Measure.pi)}`Measure.pi` for independence. Zero category weights
+and zero rates are allowed; conditioning is asserted to be a probability law only when the
+conditioning event has positive mass.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed.,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed.,
   Wiley (2005), Chapter 4.
 -/
 
@@ -43,9 +46,10 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- **Poisson allocation at a single count vector.** The probability that a Poisson total of rate
-`r` equals `∑ i, k i`, times the multinomial weight of `k` for the weights of `p`, is the
-probability that independent Poisson counts of rates `r * p.weights i` equal `k`. -/
+/-- *Poisson allocation at a single count vector.* The probability that a Poisson total of rate
+{lean}`r` equals {lean}`∑ i, k i`, times the multinomial weight of {lean}`k` for the weights of
+{lean}`p`, is the probability that independent Poisson counts of rates
+{lean}`fun i => r * p.weights i` equal {lean}`k`. -/
 theorem poissonMeasure_singleton_mul_multinomialWeight (r : ℝ≥0) (p : StdSimplex ℝ≥0 ι)
     (k : ι → ℕ) :
     poissonMeasure r {∑ i, k i} * multinomialWeight p.weights k =
@@ -95,9 +99,9 @@ theorem bind_poissonMeasure_multinomialMeasure (r : ℝ≥0) (p : StdSimplex ℝ
   · intro n hn
     simp [Ne.symm hn]
 
-/-- On the event that the total is `n`, the product of Poisson laws with rates `r * pᵢ`
+/-- On the event that the total is {lean}`n`, the product of Poisson laws with rates $`r \cdot p_i`
 is the multinomial law scaled by the probability of that Poisson total. The identity also
-holds at `r = 0`, including the null positive-total events. -/
+holds at $`r = 0`, including the null positive-total events. -/
 theorem restrict_pi_poissonMeasure_mul_weights (r : ℝ≥0) (p : StdSimplex ℝ≥0 ι) (n : ℕ) :
     (Measure.pi (fun i => poissonMeasure (r * p.weights i))).restrict {k | ∑ i, k i = n} =
       poissonMeasure r {n} • multinomialMeasure n p := by
@@ -112,8 +116,8 @@ theorem restrict_pi_poissonMeasure_mul_weights (r : ℝ≥0) (p : StdSimplex ℝ
   · rw [Set.singleton_inter_of_notMem (s := {l : ι → ℕ | ∑ i, l i = n}) hk]
     simp [hk]
 
-/-- If the Poisson total `n` has nonzero mass, then the restriction of the Poisson product to
-the total `n`, divided by that mass, is the multinomial law of `n` trials. -/
+/-- If the Poisson total {lean}`n` has nonzero mass, then the restriction of the Poisson product to
+the total {lean}`n`, divided by that mass, is the multinomial law of {lean}`n` trials. -/
 private theorem inv_smul_restrict_pi_poissonMeasure_mul_weights {r : ℝ≥0} (p : StdSimplex ℝ≥0 ι)
     (n : ℕ) (hn : poissonMeasure r {n} ≠ 0) :
     (poissonMeasure r {n})⁻¹ •
@@ -122,9 +126,9 @@ private theorem inv_smul_restrict_pi_poissonMeasure_mul_weights {r : ℝ≥0} (p
   rw [restrict_pi_poissonMeasure_mul_weights, smul_smul,
     ENNReal.inv_mul_cancel hn (measure_ne_top _ _), one_smul]
 
-/-- If the Poisson law of rate `r` gives the total `n` a nonzero mass, then the multinomial law of
-`n` trials is at most the product of the Poisson laws of rates `r * pᵢ`, scaled by the inverse
-of that mass. -/
+/-- If the Poisson law of rate {lean}`r` gives the total {lean}`n` a nonzero mass, then the
+multinomial law of {lean}`n` trials is at most the product of the Poisson laws of rates
+$`r \cdot p_i`, scaled by the inverse of that mass. -/
 theorem _root_.Convexity.StdSimplex.multinomialMeasure_le_smul_pi_poissonMeasure {r : ℝ≥0}
     (p : StdSimplex ℝ≥0 ι) (n : ℕ) (hn : poissonMeasure r {n} ≠ 0) :
     multinomialMeasure n p ≤
@@ -132,8 +136,8 @@ theorem _root_.Convexity.StdSimplex.multinomialMeasure_le_smul_pi_poissonMeasure
   rw [← inv_smul_restrict_pi_poissonMeasure_mul_weights p n hn]
   exact smul_le_smul_left _ Measure.restrict_le_self
 
-/-- For `m ≥ 1`, the multinomial law of `m` trials with weights `p` is at most `e √m` times the
-product of the Poisson laws of means `m * pᵢ`. -/
+/-- For $`m \ge 1`, the multinomial law of {lean}`m` trials with weights {lean}`p` is at most
+$`e \sqrt{m}` times the product of the Poisson laws of means $`m \cdot p_i`. -/
 theorem _root_.Convexity.StdSimplex.multinomialMeasure_le_exp_one_mul_sqrt_smul_pi_poissonMeasure
     (p : StdSimplex ℝ≥0 ι) {m : ℕ} (hm : 1 ≤ m) :
     multinomialMeasure m p ≤ ENNReal.ofReal (Real.exp 1 * √(m : ℝ)) •
@@ -146,7 +150,7 @@ theorem _root_.Convexity.StdSimplex.multinomialMeasure_le_exp_one_mul_sqrt_smul_
   simp only [smul_apply, smul_eq_mul]
   exact mul_le_mul_left hinv _
 
-/-- Conditioning independent Poisson counts of rates `r * pᵢ` on a total with nonzero
+/-- Conditioning independent Poisson counts of rates $`r \cdot p_i` on a total with nonzero
 probability gives the multinomial law. At rate zero, this includes conditioning on total zero. -/
 theorem cond_pi_poissonMeasure_mul_weights {r : ℝ≥0} (p : StdSimplex ℝ≥0 ι) (n : ℕ)
     (hn : poissonMeasure r {n} ≠ 0) :

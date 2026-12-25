@@ -10,17 +10,20 @@ import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.Probability.Distributions.Gamma.Basic
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generalized Pareto distribution
 
-The generalized Pareto law with scale `s > 0` and shape `ξ` is obtained from a rate-one
-exponential variable `E`. For nonzero shape, the transformation is
+The generalized Pareto law with scale $`s > 0` and shape $`\xi` is obtained from a rate-one
+exponential variable $`E`. For nonzero shape, the transformation is
 
-`s * (exp (ξ * E) - 1) / ξ`,
+$`s \cdot (\exp (\xi \cdot E) - 1) / \xi`,
 
-while at shape zero it is `s * E`. Thus the zero-shape law is the exponential law with rate
-`s⁻¹`. A nonpositive scale gives the zero measure.
+while at shape zero it is $`s \cdot E`. Thus the zero-shape law is the exponential law with rate
+$`s^{-1}`. A nonpositive scale gives the zero measure.
 
 This file provides the construction, its probability and parameter-measurability interfaces,
 and closure under positive scaling. These are the measure-level foundations for the density,
@@ -28,24 +31,30 @@ cdf, quantile, moment, threshold-stability, and exponential-integrability theory
 
 ## Main definitions
 
-* `TauCeti.Probability.generalizedParetoMap` is the transformation of a rate-one exponential
-  variable.
-* `TauCeti.Probability.generalizedParetoMeasure` is its pushforward law.
+* {forward}`TauCeti.Probability.generalizedParetoMap` is the transformation of a rate-one
+  exponential variable.
+* {forward}`TauCeti.Probability.generalizedParetoMeasure` is its pushforward law.
 
 ## Main results
 
-* `generalizedParetoMeasure_zero` identifies the zero-shape law with an exponential law.
-* `generalizedParetoMap_log_div` gives the logarithmic inverse at nonzero shape.
-* `isProbabilityMeasure_generalizedParetoMeasure` proves normalization at positive scale.
-* `hasLaw_generalizedParetoMeasure_of_hasLaw_expMeasure` gives the random-variable construction.
-* `map_mul_generalizedParetoMeasure` gives positive scaling.
-* `measurable_generalizedParetoMeasure` proves joint parameter measurability.
-* `ProbabilityTheory.HasLaw.ae_pos_and_one_add_mul_div_pos_generalizedParetoMeasure` transfers the
-  almost-sure carrier to every random variable with a generalized Pareto law.
+* {forward (full := TauCeti.Probability.generalizedParetoMeasure_zero)}`generalizedParetoMeasure_zero`
+  identifies the zero-shape law with an exponential law.
+* {forward (full := TauCeti.Probability.generalizedParetoMap_log_div)}`generalizedParetoMap_log_div`
+  gives the logarithmic inverse at nonzero shape.
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_generalizedParetoMeasure)}`isProbabilityMeasure_generalizedParetoMeasure`
+  proves normalization at positive scale.
+* {forward (full := TauCeti.Probability.hasLaw_generalizedParetoMeasure_of_hasLaw_expMeasure)}`hasLaw_generalizedParetoMeasure_of_hasLaw_expMeasure`
+  gives the random-variable construction.
+* {forward (full := TauCeti.Probability.map_mul_generalizedParetoMeasure)}`map_mul_generalizedParetoMeasure`
+  gives positive scaling.
+* {forward (full := TauCeti.Probability.measurable_generalizedParetoMeasure)}`measurable_generalizedParetoMeasure`
+  proves joint parameter measurability.
+* {forward}`ProbabilityTheory.HasLaw.ae_pos_and_one_add_mul_div_pos_generalizedParetoMeasure`
+  transfers the almost-sure carrier to every random variable with a generalized Pareto law.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 4.
 -/
 
@@ -60,7 +69,7 @@ namespace TauCeti.Probability
 /-- The exponential-variable transformation defining the generalized Pareto family.
 
 At shape zero this is multiplication by the scale. At nonzero shape it is
-`e ↦ s * (exp (ξ * e) - 1) / ξ`. -/
+$`e \mapsto s \cdot (\exp (\xi \cdot e) - 1) / \xi`. -/
 def generalizedParetoMap (s ξ e : ℝ) : ℝ :=
   if ξ = 0 then s * e else s * (Real.exp (ξ * e) - 1) / ξ
 
@@ -137,7 +146,8 @@ theorem generalizedParetoMap_log_div {s ξ x : ℝ} (hs : s ≠ 0) (hξ : ξ ≠
   field_simp
   ring
 
-/-- The generalized Pareto transformation has derivative `s * exp (ξ * e)` at every input. -/
+/-- The generalized Pareto transformation has derivative $`s \cdot \exp (\xi \cdot e)` at every
+input. -/
 theorem hasDerivAt_generalizedParetoMap (s ξ e : ℝ) :
     HasDerivAt (generalizedParetoMap s ξ) (s * Real.exp (ξ * e)) e := by
   by_cases hξ : ξ = 0
@@ -208,15 +218,16 @@ theorem image_generalizedParetoMap_univ {s : ℝ} (hs : s ≠ 0) (ξ : ℝ) :
       exact ⟨x / s, mem_univ _, by rw [generalizedParetoMap_zero, mul_div_cancel₀ _ hs]⟩
     · exact ⟨_, mem_univ _, generalizedParetoMap_log_div hs hξ hx⟩
 
-/-- The generalized Pareto measure with scale `s` and shape `ξ`.
+/-- The generalized Pareto measure with scale {lean}`s` and shape {lean}`ξ`.
 
 For positive scale this is the pushforward of a rate-one exponential law by
-`generalizedParetoMap`. For nonpositive scale it is the zero measure.
+{name}`generalizedParetoMap`. For nonpositive scale it is the zero measure.
 
-At positive scale this is the textbook law with survival function `(1 + ξ * x / s) ^ (-1 / ξ)` on
-`{x | 0 < x ∧ 0 < 1 + ξ * x / s}` (`exp (-x / s)` at shape zero):
-`TauCeti.Probability.cdf_generalizedParetoMeasure_eq`, in
-`TauCeti.Probability.Distributions.GeneralizedPareto.Cdf`, proves it. -/
+At positive scale this is the textbook law with survival function
+$`(1 + \xi \cdot x / s)^{-1 / \xi}` on {lean}`{x | 0 < x ∧ 0 < 1 + ξ * x / s}` ($`\exp (-x / s)` at
+shape zero):
+{name (scope := "TauCeti.Probability.Distributions.GeneralizedPareto.Cdf")}`TauCeti.Probability.cdf_generalizedParetoMeasure_eq`,
+in {module -checked}`TauCeti.Probability.Distributions.GeneralizedPareto.Cdf`, proves it. -/
 def generalizedParetoMeasure (s ξ : ℝ) : Measure ℝ :=
   if 0 < s then (expMeasure 1).map (generalizedParetoMap s ξ) else 0
 
@@ -231,7 +242,7 @@ theorem generalizedParetoMeasure_of_nonpos {s : ℝ} (hs : s ≤ 0) (ξ : ℝ) :
     generalizedParetoMeasure s ξ = 0 := by
   simp [generalizedParetoMeasure, not_lt.mpr hs]
 
-/-- The zero-shape generalized Pareto law is the exponential law with rate `s⁻¹`. At nonpositive
+/-- The zero-shape generalized Pareto law is the exponential law with rate $`s^{-1}`. At nonpositive
 scale both sides are the zero measure. -/
 @[simp]
 theorem generalizedParetoMeasure_zero {s : ℝ} :
@@ -250,7 +261,7 @@ theorem generalizedParetoMeasure_zero {s : ℝ} :
       simpa only [expMeasure, one_div] using gammaMeasure_map_const_mul (a := 1) (r := 1) hs
 
 /-- For nonzero shape and positive scale, the generalized Pareto law is the pushforward of a
-rate-one exponential law under `e ↦ s * (exp (ξ * e) - 1) / ξ`. -/
+rate-one exponential law under $`e \mapsto s \cdot (\exp (\xi \cdot e) - 1) / \xi`. -/
 theorem generalizedParetoMeasure_of_shape_ne_zero {s ξ : ℝ} (hs : 0 < s) (hξ : ξ ≠ 0) :
     generalizedParetoMeasure s ξ =
       (expMeasure 1).map fun e => s * (Real.exp (ξ * e) - 1) / ξ := by

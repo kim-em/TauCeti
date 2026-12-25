@@ -15,69 +15,79 @@ import TauCeti.Probability.Process.Array.RowCoding
 -- Non-public: the mixture form of a row path law is used only inside proofs.
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.Probability.Exchangeability.MixedIID.Mixture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coding representation of a separately exchangeable array
 
 De Finetti's theorem turns an exchangeable sequence into a fixed measurable function of its
-directing measure and independent uniform noise (`deFinetti_coding`). This file does the same for
-the rows of a **separately exchangeable array**: an array `X : ℕ × ℕ → Ω → α` over a nonempty
-standard Borel state space satisfies
+directing measure and independent uniform noise
+({name (full := TauCeti.Probability.deFinetti_coding)}`deFinetti_coding`). This file does the same
+for the rows of a *separately exchangeable array*: an array
+$`X : \mathbb{N} \times \mathbb{N} \to \Omega \to \alpha` over a nonempty standard Borel state space
+satisfies
 
-```text
+```
 X (i, j)  =ᵈ  f P (ϑ i) j,
 ```
 
-for the canonical coding map `f = unitIntervalCoding (ℕ → α)`, a single random parameter
-`P : ProbabilityMeasure (ℕ → α)` drawn from a mixing law `π`, and an independent i.i.d. uniform
-sequence `ϑ` carrying one variable per row. All the randomness of the array beyond the global
-parameter sits in the per-row noise, which is the shape the Aldous–Hoover representation takes;
-the finer resolution of a row path into a per-column and a per-cell source is not carried out
-here, and the column symmetry enters only through the invariance of `π`.
+for the canonical coding map $`f = \operatorname{unitIntervalCoding}(\mathbb{N} \to \alpha)`, a
+single random parameter $`P`, a {name}`MeasureTheory.ProbabilityMeasure` on
+$`\mathbb{N} \to \alpha`, drawn from a mixing law $`\pi`, and an independent i.i.d. uniform sequence
+$`\vartheta` carrying one variable per row. All the randomness of the array beyond the global
+parameter sits in the per-row noise, which is the shape the Aldous–Hoover representation takes; the
+finer resolution of a row path into a per-column and a per-cell source is not carried out here, and
+the column symmetry enters only through the invariance of $`\pi`.
 
-That invariance is what makes the representation exact rather than one-directional. The mixing
-law of the rows is invariant under pushing a path law forward by a permutation of the time
-coordinate (`SeparatelyExchangeable.mixingLaw_map_permReindex_arrayRow_eq`), and, conversely,
-coding *any* mixing law with that invariance produces a separately exchangeable array. So over a
-nonempty standard Borel state space, separate exchangeability of an array is exactly codability by
-a permutation-invariant mixing law (`separatelyExchangeable_iff_exists_coding`).
+That invariance is what makes the representation exact rather than one-directional. The mixing law
+of the rows is invariant under pushing a path law forward by a permutation of the time coordinate
+({name (full := TauCeti.Probability.SeparatelyExchangeable.mixingLaw_map_permReindex_arrayRow_eq)}`SeparatelyExchangeable.mixingLaw_map_permReindex_arrayRow_eq`),
+and, conversely, coding _any_ mixing law with that invariance produces a separately exchangeable
+array. So over a nonempty standard Borel state space, separate exchangeability of an array is
+exactly codability by a permutation-invariant mixing law
+({forward (full := TauCeti.Probability.separatelyExchangeable_iff_exists_coding)}`separatelyExchangeable_iff_exists_coding`).
 
 ## Main results
 
-* `TauCeti.Probability.SeparatelyExchangeable.exists_arrayLaw_eq_map_unitIntervalCoding` — **the
-  representation**: the law of a separately exchangeable array is the law of the array coded by a
-  permutation-invariant mixing law.
-* `TauCeti.Probability.separatelyExchangeable_unitIntervalCoding` — the converse: the
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.exists_arrayLaw_eq_map_unitIntervalCoding` —
+  *the representation*: the law of a separately exchangeable array is the law of the array coded by
+  a permutation-invariant mixing law.
+* {forward}`TauCeti.Probability.separatelyExchangeable_unitIntervalCoding` — the converse: the
   array coded by a permutation-invariant mixing law is separately exchangeable.
-* `TauCeti.Probability.separatelyExchangeable_iff_exists_coding` — the resulting
+* {forward}`TauCeti.Probability.separatelyExchangeable_iff_exists_coding` — the resulting
   characterization.
 
 ## Implementation
 
-The row process of the coded array is the coded sequence in path space, so its law is the
-de Finetti barycenter of the mixing law
-(`Measure.map_prod_unitIntervalCoding_eq_deFinettiBarycenter` at value space `ℕ → α`).
-Both array symmetries are therefore read off that barycenter: permuting the
-rows is exchangeability of the barycenter (`exchangeableLaw_deFinettiBarycenter`), and permuting
-the columns is a coordinatewise pushforward, which by naturality
-(`Measure.map_pi_deFinettiBarycenter`) is the barycenter of the pushed-forward mixing law. Only the
-second uses the hypothesis on `π`. The
-transport from the row process back to the array is `map_uncurry_pathLaw_arrayRow`, along which
-every statement here is read.
+The row process of the coded array is the coded sequence in path space, so its law is the de Finetti
+barycenter of the mixing law
+({name (full := MeasureTheory.Measure.map_prod_unitIntervalCoding_eq_deFinettiBarycenter)}`Measure.map_prod_unitIntervalCoding_eq_deFinettiBarycenter`
+at value space $`\mathbb{N} \to \alpha`). Both array symmetries are therefore read off that
+barycenter: permuting the rows is exchangeability of the barycenter
+({name (full := TauCeti.Probability.exchangeableLaw_deFinettiBarycenter)}`exchangeableLaw_deFinettiBarycenter`),
+and permuting the columns is a coordinatewise pushforward, which by naturality
+({name (full := MeasureTheory.Measure.map_pi_deFinettiBarycenter)}`Measure.map_pi_deFinettiBarycenter`)
+is the barycenter of the pushed-forward mixing law. Only the second uses the hypothesis on $`\pi`.
+The transport from the row process back to the array is
+{name (full := TauCeti.Probability.map_uncurry_pathLaw_arrayRow)}`map_uncurry_pathLaw_arrayRow`,
+along which every statement here is read.
 
-The unit interval is written out rather than through the `unitInterval` scoped notation `I`, whose
-namespace also carries a `σ` notation that would collide with the permutation names used by the
-neighbouring array files.
+The unit interval is written out rather than through the {name}`unitInterval` scoped notation $`I`,
+whose namespace also carries a $`\sigma` notation that would collide with the permutation names used
+by the neighbouring array files.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 * D. Aldous, "Representations for partially exchangeable arrays of random variables", *Journal of
   Multivariate Analysis* 11 (1981), 581–598.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Lemma 4.22, for the coding map.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Lemma 4.22, for the coding map.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats exchangeable sequences
-rather than arrays.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+exchangeable sequences rather than arrays.
 -/
 
 public section
@@ -116,11 +126,12 @@ private theorem map_prod_unitIntervalCoding_array_pairReindex
   funext q ⟨i, j⟩
   simp
 
-/-- **Coding a permutation-invariant mixing law gives a separately exchangeable array.** Draw a
-path law `P` from `π` and one uniform variable `ϑ i` per row, and let the `(i, j)`-entry be
-`unitIntervalCoding (ℕ → α) P (ϑ i) j`. Permuting the rows permutes the i.i.d. noise, so it always
-leaves the law alone; permuting the columns pushes `P` forward by that time permutation, so it
-leaves the law alone exactly because `π` is invariant under that pushforward. -/
+/-- *Coding a permutation-invariant mixing law gives a separately exchangeable array.* Draw a path
+law $`P` from {lean}`π` and one uniform variable $`\vartheta i` per row, and let the $`(i, j)`-entry
+be $`\operatorname{unitIntervalCoding}(\mathbb{N} \to \alpha, P, \vartheta(i), j)`. Permuting the
+rows permutes the i.i.d. noise, so it always leaves the law alone; permuting the columns pushes $`P`
+forward by that time permutation, so it leaves the law alone exactly because {lean}`π` is invariant
+under that pushforward. -/
 theorem separatelyExchangeable_unitIntervalCoding
     (π : Measure (ProbabilityMeasure (ℕ → α)))
     (hπ : ∀ τ : Equiv.Perm ℕ,
@@ -147,12 +158,12 @@ theorem separatelyExchangeable_unitIntervalCoding
           fun q p => unitIntervalCoding (ℕ → α) q.1 (q.2 p.1) p.2 := by
         rw [← rowCodingArrayLaw_def, rowCodingArrayLaw_eq_map_snd, map_snd_arrayRowCodingLaw]
 
-/-- **The coding representation of a separately exchangeable array.** Over a nonempty standard
+/-- *The coding representation of a separately exchangeable array.* Over a nonempty standard
 Borel state space, the law of a separately exchangeable array is the law of the array coded by a
-single random path law `P` and one independent uniform variable per row: the `(i, j)`-entry is
-`unitIntervalCoding (ℕ → α) P (ϑ i) j`.
+single random path law $`P` and one independent uniform variable per row: the $`(i, j)`-entry is
+$`\operatorname{unitIntervalCoding}(\mathbb{N} \to \alpha, P, \vartheta(i), j)`.
 
-The mixing law `π` of `P` is the law of a directing measure for the row process, and it inherits
+The mixing law $`\pi` of $`P` is the law of a directing measure for the row process, and it inherits
 the column symmetry as invariance under pushing a path law forward by a time permutation. -/
 theorem SeparatelyExchangeable.exists_arrayLaw_eq_map_unitIntervalCoding
     {μ : Measure Ω} [IsProbabilityMeasure μ] {X : ℕ × ℕ → Ω → α}
@@ -185,7 +196,7 @@ theorem SeparatelyExchangeable.exists_arrayLaw_eq_map_unitIntervalCoding
     rw [← rowCodingArrayLaw_def, rowCodingArrayLaw_eq_map_snd, map_snd_arrayRowCodingLaw,
       ← hpath, map_uncurry_pathLaw_arrayRow hX]
 
-/-- **Separate exchangeability is exactly codability by a permutation-invariant mixing law.** Over
+/-- *Separate exchangeability is exactly codability by a permutation-invariant mixing law.* Over
 a nonempty standard Borel state space, an array has the law of a coded array — one random path law
 and one independent uniform variable per row — exactly when it is separately exchangeable, the
 mixing law being invariant under pushing a path law forward by a time permutation. -/

@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Distributions.Exponential
 
 import TauCeti.Probability.Distributions.Gamma.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # Parameter measurability for the exponential distribution
 
@@ -18,9 +21,10 @@ public section
 noncomputable section
 open MeasureTheory ProbabilityTheory
 namespace TauCeti.Probability
-/-- **The exponential family is measurable in its rate.**
+/-- *The exponential family is measurable in its rate.*
 
-`expMeasure r` is `gammaMeasure 1 r`, so this is `measurable_gammaMeasure` along the line `a = 1`.
+{forward_lean}`expMeasure r` is {forward_lean}`gammaMeasure 1 r`, so this is
+{name}`measurable_gammaMeasure` along the line $`a = 1`.
 -/
 @[fun_prop] theorem measurable_expMeasure : Measurable fun r : ℝ => expMeasure r := by
   have h : (fun r : ℝ => expMeasure r) =

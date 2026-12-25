@@ -12,43 +12,61 @@ import TauCeti.Probability.Distributions.Chi.Moments
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the real Gaussian distribution
 
-This file computes the centered moments of a variable `X` with Mathlib's real Gaussian law
-`gaussianReal m v`: the absolute moments `E|X - m| ^ r` of every real order `r > -1`, the even
-moments `E (X - m)²ⁿ = vⁿ (2n - 1)‼`, and the vanishing of the odd ones. These closed forms are
-what moment-based arguments about Gaussian variables consume, for instance Kolmogorov-type
-continuity bounds and quadratic-variation estimates for Brownian increments, the half-normal mean
-`E|X - m| = √(2v/π)`, `Lᵖ` norms of Gaussian variables, and comparisons with the moments of other
-laws.
+This file computes the centered moments of a variable $`X` with Mathlib's real Gaussian law
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`gaussianReal m v`: the absolute moments
+$`E|X - m|^r` of every real order $`r > -1`, the even moments $`E(X - m)^{2n} = v^n (2n - 1)!!`, and
+the vanishing of the odd ones. These closed forms are what moment-based arguments about Gaussian
+variables consume, for instance Kolmogorov-type continuity bounds and quadratic-variation estimates
+for Brownian increments, the half-normal mean $`E|X - m| = \sqrt{2v/\pi}`, $`L^p` norms of Gaussian
+variables, and comparisons with the moments of other laws.
 
-The absolute centered moment is obtained by folding. For positive variance `v`, after centering,
-`|X - m|` has the half-normal law `chiMeasure 1 √v`, whose moments are known; for `v = 0` the
-folded law is the point mass at `0`. The even centered moments follow from this formula, and the
-odd ones vanish because a centered Gaussian law is symmetric.
+The absolute centered moment is obtained by folding. For positive variance $`v`, after centering,
+$`|X - m|` has the half-normal law {forward_lean (ns := TauCeti.Probability)}`chiMeasure 1 √v`,
+whose moments are known; for $`v = 0` the folded law is the point mass at $`0`. The even centered
+moments follow from this formula, and the odd ones vanish because a centered Gaussian law is
+symmetric.
 
 The formulas follow the standard calculation in, for example, Johnson, Kotz, and Balakrishnan,
-*Continuous Univariate Distributions*, volume 1, Chapter 13.
+_Continuous Univariate Distributions_, volume 1, Chapter 13.
 
 ## Main results
 
-* `integral_abs_sub_rpow_gaussianReal` evaluates every absolute centered moment of real order
-  `r > -1`, and `integral_abs_sub_pow_gaussianReal` specializes it to natural orders.
-* `integral_abs_pow_three_gaussianReal` evaluates the third absolute moment of a centered law.
-* `integral_sub_pow_two_mul_gaussianReal` and `centralMoment_id_two_mul_gaussianReal` evaluate
-  the even centered moments.
-* `integral_sub_pow_two_mul_add_one_gaussianReal` and
-  `centralMoment_id_two_mul_add_one_gaussianReal` say that every odd centered moment vanishes.
-* `integral_sq_gaussianReal` evaluates the second raw moment, and
-  `lintegral_ofReal_sq_gaussianReal` gives it as a lower Lebesgue integral.
-* `setIntegral_sq_tail_gaussianReal_le` and `sqrt_setIntegral_sq_tail_gaussianReal_le` bound the
-  quadratic tail integral of `gaussianReal 0 1` by `3 / t²` and its square root by `√3 / t`.
-* `integrable_abs_gaussianReal` and `integrable_abs_add_abs_gaussianReal` give absolute
-  first-moment integrability for one or two Gaussian coordinates.
-* `isMomentDeterminate_gaussianReal`: a real Gaussian law is determined by its moments, so the
-  method of moments applies to Gaussian limits.
+* {forward (full := TauCeti.Probability.integral_abs_sub_rpow_gaussianReal)}`integral_abs_sub_rpow_gaussianReal`
+  evaluates every absolute centered moment of real order $`r > -1`, and
+  {forward_lean (ns := TauCeti.Probability)}`integral_abs_sub_pow_gaussianReal` specializes it to
+  natural orders.
+* {forward (full := TauCeti.Probability.integral_abs_pow_three_gaussianReal)}`integral_abs_pow_three_gaussianReal`
+  evaluates the third absolute moment of a centered law.
+* {forward_lean (ns := TauCeti.Probability)}`integral_sub_pow_two_mul_gaussianReal` and
+  {forward (full := TauCeti.Probability.centralMoment_id_two_mul_gaussianReal)}`centralMoment_id_two_mul_gaussianReal`
+  evaluate the even centered moments.
+* {forward_lean (ns := TauCeti.Probability)}`integral_sub_pow_two_mul_add_one_gaussianReal` and
+  {forward (full := TauCeti.Probability.centralMoment_id_two_mul_add_one_gaussianReal)}`centralMoment_id_two_mul_add_one_gaussianReal`
+  say that every odd centered moment vanishes.
+* {forward_lean (ns := TauCeti.Probability)}`integral_sq_gaussianReal` evaluates the second raw
+  moment, and
+  {forward (full := TauCeti.Probability.lintegral_ofReal_sq_gaussianReal)}`lintegral_ofReal_sq_gaussianReal`
+  gives it as a lower Lebesgue integral.
+* {forward (full := TauCeti.Probability.setIntegral_sq_tail_gaussianReal_le)}`setIntegral_sq_tail_gaussianReal_le`
+  and
+  {forward (full := TauCeti.Probability.sqrt_setIntegral_sq_tail_gaussianReal_le)}`sqrt_setIntegral_sq_tail_gaussianReal_le`
+  bound the quadratic tail integral of
+  {forward_lean (ns := ProbabilityTheory.HasLaw)}`gaussianReal 0 1` by $`3 / t^2` and its square
+  root by $`\sqrt{3} / t`.
+* {forward (full := TauCeti.Probability.integrable_abs_gaussianReal)}`integrable_abs_gaussianReal`
+  and
+  {forward (full := TauCeti.Probability.integrable_abs_add_abs_gaussianReal)}`integrable_abs_add_abs_gaussianReal`
+  give absolute first-moment integrability for one or two Gaussian coordinates.
+* {forward (full := TauCeti.Probability.isMomentDeterminate_gaussianReal)}`isMomentDeterminate_gaussianReal`:
+  a real Gaussian law is determined by its moments, so the method of moments applies to Gaussian
+  limits.
 -/
 
 public section
@@ -72,8 +90,8 @@ theorem integrable_abs_add_abs_gaussianReal (μ₁ μ₂ : ℝ) (v₁ v₂ : ℝ
   ((integrable_abs_gaussianReal μ₁ v₁).comp_fst _).add
     ((integrable_abs_gaussianReal μ₂ v₂).comp_snd _)
 
-/-- The absolute centered moment of order `r > -1` of a real Gaussian distribution:
-`E|X - m| ^ r = (2 * v) ^ (r / 2) * Γ ((r + 1) / 2) / √π`, including at zero variance. -/
+/-- The absolute centered moment of order $`r > -1` of a real Gaussian distribution:
+$`E|X - m|^r = (2v)^{r/2} \Gamma((r + 1)/2) / \sqrt{\pi}`, including at zero variance. -/
 theorem integral_abs_sub_rpow_gaussianReal (m : ℝ) (v : ℝ≥0) {r : ℝ} (hr : -1 < r) :
     ∫ x, |x - m| ^ r ∂gaussianReal m v = (2 * (v : ℝ)) ^ (r / 2) * Gamma ((r + 1) / 2) / √π := by
   rcases eq_or_ne v 0 with rfl | hv
@@ -95,7 +113,7 @@ theorem integral_abs_sub_rpow_gaussianReal (m : ℝ) (v : ℝ≥0) {r : ℝ} (hr
         add_comm (1 : ℝ)]
       ring_nf
 
-/-- The `n`th absolute centered moment of a real Gaussian distribution. -/
+/-- The {lean}`n`th absolute centered moment of a real Gaussian distribution. -/
 @[simp]
 theorem integral_abs_sub_pow_gaussianReal (m : ℝ) (v : ℝ≥0) (n : ℕ) :
     ∫ x, |x - m| ^ n ∂gaussianReal m v =
@@ -104,15 +122,15 @@ theorem integral_abs_sub_pow_gaussianReal (m : ℝ) (v : ℝ≥0) (n : ℕ) :
     integral_abs_sub_rpow_gaussianReal m v (r := n) (by linarith [n.cast_nonneg (α := ℝ)])
 
 /-- The mean of the absolute value of a centered real Gaussian, the half-normal mean:
-`E|X| = √(2 * v / π)` for `X ∼ N(0, v)`. -/
+$`E|X| = \sqrt{2 \cdot v / \pi}` for $`X \sim N(0, v)`. -/
 theorem integral_abs_gaussianReal (v : ℝ≥0) : ∫ x, |x| ∂gaussianReal 0 v = √(2 * v / π) := by
   have h := integral_abs_sub_pow_gaussianReal 0 v 1
   simp only [sub_zero, pow_one, Nat.cast_one] at h
   rw [h, show ((1 : ℝ) + 1) / 2 = 1 by norm_num, Gamma_one, mul_one, ← sqrt_eq_rpow,
     sqrt_div' _ pi_pos.le]
 
-/-- The third absolute moment of a centered real Gaussian: `E|X|³ = 2 v √(2 * v / π)` for
-`X ∼ N(0, v)`. -/
+/-- The third absolute moment of a centered real Gaussian: $`E|X|^3 = 2 v \sqrt{2v/\pi}` for
+$`X \sim N(0, v)`. -/
 theorem integral_abs_pow_three_gaussianReal (v : ℝ≥0) :
     ∫ x, |x| ^ 3 ∂gaussianReal 0 v = 2 * v * √(2 * v / π) := by
   have h := integral_abs_sub_pow_gaussianReal 0 v 3
@@ -123,8 +141,8 @@ theorem integral_abs_pow_three_gaussianReal (v : ℝ≥0) :
     sq_sqrt (by positivity), sqrt_div' _ pi_pos.le]
   ring
 
-/-- The integral of the `2n`th power about the mean of a real Gaussian distribution is
-`vⁿ (2n - 1)‼`. -/
+/-- The integral of the $`2n`th power about the mean of a real Gaussian distribution is
+$`v^n (2n - 1)!!`. -/
 @[simp]
 theorem integral_sub_pow_two_mul_gaussianReal (m : ℝ) (v : ℝ≥0) (n : ℕ) :
     (∫ x, (x - m) ^ (2 * n) ∂gaussianReal m v) =
@@ -140,8 +158,8 @@ theorem integral_sub_pow_two_mul_gaussianReal (m : ℝ) (v : ℝ≥0) (n : ℕ) 
   field_simp [Real.sqrt_ne_zero'.mpr pi_pos]
   simp only [mul_pow]
 
-/-- The `2n`th centered moment of a real Gaussian distribution is
-`vⁿ (2n - 1)‼`. -/
+/-- The $`2n`th centered moment of a real Gaussian distribution is
+$`v^n (2n - 1)!!`. -/
 @[simp]
 theorem centralMoment_id_two_mul_gaussianReal (m : ℝ) (v : ℝ≥0) (n : ℕ) :
     centralMoment id (2 * n) (gaussianReal m v) =
@@ -189,8 +207,8 @@ theorem centralMoment_id_two_mul_add_one_gaussianReal (m : ℝ) (v : ℝ≥0) (n
   (centralMoment_eq_integral_sub_pow (X := id) integral_id_gaussianReal _).trans
     (integral_sub_pow_two_mul_add_one_gaussianReal m v n)
 
-/-- **A real Gaussian law is determined by its moments**: every measure on `ℝ` with the finite
-moments of `gaussianReal m v` is `gaussianReal m v`. -/
+/-- *A real Gaussian law is determined by its moments*: every measure on $`\mathbb{R}` with the
+finite moments of {lean}`gaussianReal m v` is {lean}`gaussianReal m v`. -/
 @[simp]
 theorem isMomentDeterminate_gaussianReal (m : ℝ) (v : ℝ≥0) :
     (gaussianReal m v).IsMomentDeterminate :=

@@ -10,23 +10,27 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 public import Mathlib.Probability.Process.Adapted
 import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.ContinuousMap.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability and adaptedness of truncated Dyson trajectories
 
-The solution of the truncated Dyson equation at time `t` is a measurable function of the initial
-configuration and the forcing restricted to `[0, t]`. Consequently continuous adapted forcing and
+The solution of the truncated Dyson equation at time $`t` is a measurable function of the initial
+configuration and the forcing restricted to $`[0, t]`. Consequently continuous adapted forcing and
 an initial configuration measurable at time zero give strongly adapted, strongly progressively
-measurable truncated trajectories. These conclusions hold on the original filtration, without
-usual conditions or completion, and for random initial configurations. As in `truncatedDysonPath`,
-the time-zero value is `x ω + w 0 ω`; it equals `x ω` when the forcing starts at zero.
+measurable truncated trajectories. These conclusions hold on the original filtration, without usual
+conditions or completion, and for random initial configurations. As in
+{forward_lean (ns := TauCeti.Probability)}`truncatedDysonPath`, the time-zero value is
+$`x \omega + w 0 \omega`; it equals $`x \omega` when the forcing starts at zero.
 
-The finite-horizon solution operator is continuous in the uniform topology by the Grönwall
-estimate for `truncatedDysonPath`. Causality permits extending a restricted forcing constantly
-past the horizon, so no measurability of future forcing is needed.
+The finite-horizon solution operator is continuous in the uniform topology by the Grönwall estimate
+for {forward_lean (ns := TauCeti.Probability)}`truncatedDysonPath`. Causality permits extending a
+restricted forcing constantly past the horizon, so no measurability of future forcing is needed.
 
 The truncation construction follows G. W. Anderson, A. Guionnet, O. Zeitouni,
-*An Introduction to Random Matrices* (2010), §4.3.1.
+_An Introduction to Random Matrices_ (2010), §4.3.1.
 -/
 
 public section
@@ -59,8 +63,9 @@ private theorem continuous_truncatedDysonPath_extend {ε : ℝ} (hε : 0 < ε) (
       · exact le_max_right _ _
     _ = (K : ℝ) * dist p q := by rw [NNReal.coe_mk]; ring
 
-/-- The truncated trajectory at `t` is measurable using only a measurable initial configuration
-and measurable forcing values up to `t`. Every sample path of the forcing is continuous. -/
+/-- The truncated trajectory at {lean}`t` is measurable using only a measurable initial
+configuration and measurable forcing values up to {lean}`t`. Every sample path of the forcing is
+continuous. -/
 theorem measurable_truncatedDysonPath {Ω : Type*} [MeasurableSpace Ω]
     {ε : ℝ} (hε : 0 < ε) (n : ℕ) {x : Ω → Fin n → ℝ}
     {w : ℝ≥0 → Ω → Fin n → ℝ} (hw : ∀ ω, Continuous (w · ω)) (t : ℝ≥0)

@@ -14,48 +14,51 @@ import TauCeti.Probability.Distributions.Exponential.Basic
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.Basic
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential moments of the Weibull distribution
 
 The exponential moments of a Weibull law exhibit three different regimes according to its shape
-`k`. They are finite at every real argument when `1 < k`, finite precisely below the reciprocal
-scale when `k = 1`, and finite precisely at nonpositive arguments when `0 < k < 1`.
+$`k`. They are finite at every real argument when $`1 < k`, finite precisely below the reciprocal
+scale when $`k = 1`, and finite precisely at nonpositive arguments when $`0 < k < 1`.
 
 This file proves that trichotomy. The superlinear case follows by comparison with a Weibull tail
 whose exponent has been halved; the sublinear case follows because every positive exponential
 eventually dominates the density's stretched-exponential decay. At shape one, identifying the
-Weibull law with an exponential law also gives the mgf `(1 - lam * t)⁻¹` and cgf
-`-log (1 - lam * t)`. In the superlinear case, integrating the exponential series term by term
-expresses the mgf as the exponential generating function of the Weibull moments. The final section
-transfers these transform results to random variables with a Weibull law.
+Weibull law with an exponential law also gives the mgf $`(1 - \mathit{lam} \cdot t)^{-1}` and cgf
+$`-\log(1 - \mathit{lam} \cdot t)`. In the superlinear case, integrating the exponential series term
+by term expresses the mgf as the exponential generating function of the Weibull moments. The final
+section transfers these transform results to random variables with a Weibull law.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_exp_mul_id_weibullMeasure_of_nonpos`: every nonpositive
+* {forward}`TauCeti.Probability.integrable_exp_mul_id_weibullMeasure_of_nonpos`: every nonpositive
   exponential rate is integrable;
-* `TauCeti.Probability.integrable_exp_mul_id_weibullMeasure_of_one_lt` and
-  `TauCeti.Probability.not_integrable_exp_mul_id_weibullMeasure_of_lt_one`: the one-sided
+* {forward}`TauCeti.Probability.integrable_exp_mul_id_weibullMeasure_of_one_lt` and
+  {forward}`TauCeti.Probability.not_integrable_exp_mul_id_weibullMeasure_of_lt_one`: the one-sided
   statements in the superlinear and sublinear regimes;
-* `TauCeti.Probability.integrable_exp_mul_id_weibullMeasure_iff_of_lt_one` and
-  `TauCeti.Probability.integrable_exp_mul_id_weibullMeasure_one_iff`: the exact integrability
-  criteria in the sublinear and shape-one regimes;
-* `TauCeti.Probability.integrableExpSet_id_weibullMeasure`: the complete three-regime
+* {forward}`TauCeti.Probability.integrable_exp_mul_id_weibullMeasure_iff_of_lt_one` and
+  {forward}`TauCeti.Probability.integrable_exp_mul_id_weibullMeasure_one_iff`: the exact
+  integrability criteria in the sublinear and shape-one regimes;
+* {forward}`TauCeti.Probability.integrableExpSet_id_weibullMeasure`: the complete three-regime
   exponential-integrability trichotomy;
-* `TauCeti.Probability.integrableExpSet_id_weibullMeasure_of_one_lt` and
-  `TauCeti.Probability.integrableExpSet_id_weibullMeasure_of_lt_one`: the superlinear and
+* {forward}`TauCeti.Probability.integrableExpSet_id_weibullMeasure_of_one_lt` and
+  {forward}`TauCeti.Probability.integrableExpSet_id_weibullMeasure_of_lt_one`: the superlinear and
   sublinear domains;
-* `TauCeti.Probability.integrableExpSet_id_weibullMeasure_one`: the shape-one domain is
-  `(-∞, lam⁻¹)`;
-* `TauCeti.Probability.mgf_id_weibullMeasure_one` and
-  `TauCeti.Probability.cgf_id_weibullMeasure_one`: the shape-one transforms.
-* `TauCeti.Probability.mgf_id_weibullMeasure_of_one_lt` and
-  `TauCeti.Probability.cgf_id_weibullMeasure_of_one_lt`: the superlinear transforms as a
+* {forward}`TauCeti.Probability.integrableExpSet_id_weibullMeasure_one`: the shape-one domain is
+  $`(-\infty, \mathit{lam}^{-1})`;
+* {forward}`TauCeti.Probability.mgf_id_weibullMeasure_one` and
+  {forward}`TauCeti.Probability.cgf_id_weibullMeasure_one`: the shape-one transforms.
+* {forward}`TauCeti.Probability.mgf_id_weibullMeasure_of_one_lt` and
+  {forward}`TauCeti.Probability.cgf_id_weibullMeasure_of_one_lt`: the superlinear transforms as a
   convergent Gamma-coefficient series.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), chapter on Weibull distributions.
 -/
 
@@ -129,7 +132,7 @@ private lemma tendsto_mul_rpow_mul_exp_atTop (hk : 0 < k)
   exact (mul_rpow_mul_exp_eq hx hlam k t).symm
 
 /-- Halving the Weibull decay only rescales the law: it is twice the Weibull density at scale
-`lam * 2 ^ k⁻¹`, whose integrability is `integrable_weibullPDFReal`. -/
+{lean}`lam * 2 ^ k⁻¹`, whose integrability is {name}`integrable_weibullPDFReal`. -/
 private lemma two_mul_weibullPDFReal_scale_eq (hk : 0 < k) (hlam : 0 < lam) (hx : 0 < x) :
     2 * weibullPDFReal k (lam * 2 ^ k⁻¹) x =
       (k / lam) * (x / lam) ^ (k - 1) * Real.exp (-(x / lam) ^ k / 2) := by
@@ -217,7 +220,7 @@ theorem integrable_exp_mul_id_weibullMeasure_of_one_lt (hk : 1 < k) (t : ℝ) :
   · rw [weibullMeasure_of_not_pos (by simp [hlam])]
     exact integrable_zero_measure
 
-/-- For a superlinear Weibull law, the exponential-integrability domain is all of `ℝ`. -/
+/-- For a superlinear Weibull law, the exponential-integrability domain is all of $`\mathbb{R}`. -/
 @[simp]
 theorem integrableExpSet_id_weibullMeasure_of_one_lt (hk : 1 < k) :
     integrableExpSet id (weibullMeasure k lam) = univ := by
@@ -266,7 +269,7 @@ theorem integrable_exp_mul_id_weibullMeasure_iff_of_lt_one (hk : 0 < k) (hk' : k
     not_integrable_exp_mul_id_weibullMeasure_of_lt_one hk hk' hlam ht h,
     integrable_exp_mul_id_weibullMeasure_of_nonpos k lam⟩
 
-/-- For a sublinear Weibull law, the exponential-integrability domain is `(-∞, 0]`. -/
+/-- For a sublinear Weibull law, the exponential-integrability domain is $`(-\infty, 0]`. -/
 @[simp]
 theorem integrableExpSet_id_weibullMeasure_of_lt_one (hk : 0 < k) (hk' : k < 1)
     (hlam : 0 < lam) : integrableExpSet id (weibullMeasure k lam) = Iic 0 := by
@@ -282,14 +285,14 @@ theorem integrable_exp_mul_id_weibullMeasure_one_iff (hlam : 0 < lam) (t : ℝ) 
   exact integrable_exp_mul_expMeasure_iff (inv_pos.mpr hlam)
 
 /-- The exact exponential-integrability domain of a shape-one Weibull law. This is the shape-one
-branch of `integrableExpSet_id_weibullMeasure`, which is the `simp` form. -/
+branch of {forward}`integrableExpSet_id_weibullMeasure`, which is the {tactic}`simp` form. -/
 theorem integrableExpSet_id_weibullMeasure_one (hlam : 0 < lam) :
     integrableExpSet id (weibullMeasure 1 lam) = Iio lam⁻¹ := by
   rw [weibullMeasure_one_eq_expMeasure, integrableExpSet_id_expMeasure (inv_pos.mpr hlam)]
 
-/-- **The exponential-integrability trichotomy for a valid Weibull law.** The domain is all of
-`ℝ` above shape one, is open with endpoint `lam⁻¹` at shape one, and is `(-∞, 0]` below shape
-one. -/
+/-- *The exponential-integrability trichotomy for a valid Weibull law.* The domain is all of
+$`\mathbb{R}` above shape one, is open with endpoint {lean}`lam⁻¹` at shape one, and is
+$`(-\infty, 0]` below shape one. -/
 @[simp]
 theorem integrableExpSet_id_weibullMeasure (hk : 0 < k) (hlam : 0 < lam) :
     integrableExpSet id (weibullMeasure k lam) =

@@ -12,31 +12,40 @@ public import Mathlib.MeasureTheory.Measure.Tilted
 
 import Mathlib.Probability.Moments.IntegrableExpMul
 import TauCeti.MeasureTheory.Integral.Exp.StrongConvex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gibbs law of a potential
 
-For a potential `V : E → ℝ` on a measure space `E`, the Gibbs law `TauCeti.gibbsMeasure V` is the
-probability measure with density `exp (-V) / Z` against the reference measure `volume`, where
-`Z = ∫ exp (-V)`: it is Mathlib's exponential tilt `volume.tilted (-V)`
-(`TauCeti.gibbsMeasure_def`). It is a probability measure when `volume` is nonzero and
-`exp (-V)` is `volume`-integrable (`TauCeti.isProbabilityMeasure_gibbsMeasure`), the zero measure
-when `exp (-V)` is not integrable (`TauCeti.gibbsMeasure_of_not_integrable`), and it is absolutely
-continuous with respect to `volume` (`TauCeti.gibbsMeasure_absolutelyContinuous`). Measures of
-sets, integrals, integrability and the Radon-Nikodym derivative against the Gibbs law are given by
-the density `exp (-V) / Z` (`TauCeti.gibbsMeasure_apply`, `TauCeti.integral_gibbsMeasure`,
-`TauCeti.integrable_gibbsMeasure_iff`, `TauCeti.rnDeriv_gibbsMeasure`).
+For a potential $`V : E \to \mathbb{R}` on a measure space $`E`, the Gibbs law
+{forward}`TauCeti.gibbsMeasure` of $`V` is the probability measure with density $`\exp (-V) / Z`
+against the reference measure {name (full := MeasureTheory.MeasureSpace.volume)}`volume`, where
+$`Z = \int \exp(-V)`: it is Mathlib's exponential tilt
+{name}`MeasureTheory.Measure.tilted` of {name (full := MeasureTheory.MeasureSpace.volume)}`volume`
+by $`-V` ({forward}`TauCeti.gibbsMeasure_def`). It is a probability measure when
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume` is nonzero and $`\exp (-V)` is
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`-integrable
+({forward}`TauCeti.isProbabilityMeasure_gibbsMeasure`), the zero measure when $`\exp (-V)` is not
+integrable ({forward}`TauCeti.gibbsMeasure_of_not_integrable`), and it is absolutely continuous with
+respect to {name (full := MeasureTheory.MeasureSpace.volume)}`volume`
+({forward}`TauCeti.gibbsMeasure_absolutelyContinuous`). Measures of sets, integrals, integrability
+and the Radon-Nikodym derivative against the Gibbs law are given by the density $`\exp (-V) / Z`
+({forward}`TauCeti.gibbsMeasure_apply`, {forward}`TauCeti.integral_gibbsMeasure`,
+{forward}`TauCeti.integrable_gibbsMeasure_iff`, {forward}`TauCeti.rnDeriv_gibbsMeasure`).
 
-On a finite-dimensional real inner product space with an additive Haar measure as `volume`, the
-Gibbs law of an `m`-strongly convex potential with `m > 0`, a strongly log-concave law, is a
-probability measure (`StrongConvexOn.isProbabilityMeasure_gibbsMeasure`). It has Gaussian moments:
-`exp (c ‖x‖ ^ 2)` is integrable for every `c < m / 2`
-(`StrongConvexOn.integrable_exp_mul_sq_norm_gibbsMeasure`), and hence so is every power `‖x‖ ^ n`
-(`StrongConvexOn.integrable_norm_pow_gibbsMeasure`).
+On a finite-dimensional real inner product space with an additive Haar measure as
+{name (full := MeasureTheory.MeasureSpace.volume)}`volume`, the Gibbs law of an $`m`-strongly convex
+potential with $`m > 0`, a strongly log-concave law, is a probability measure
+({forward}`StrongConvexOn.isProbabilityMeasure_gibbsMeasure`). It has Gaussian moments:
+$`\exp (c \|x\|^2)` is integrable for every $`c < m / 2`
+({forward}`StrongConvexOn.integrable_exp_mul_sq_norm_gibbsMeasure`), and hence so is every power
+$`\|x\|^n` ({forward}`StrongConvexOn.integrable_norm_pow_gibbsMeasure`).
 
 ## References
 
-* N. Gozlan and C. Léonard, *Transport inequalities. A survey*, Markov Processes and Related
+* N. Gozlan and C. Léonard, _Transport inequalities. A survey_, Markov Processes and Related
   Fields 16 (2010), 635–736, Section 7.
 -/
 
@@ -50,25 +59,25 @@ section MeasureSpace
 
 variable {E : Type*} [MeasureSpace E] {V : E → ℝ}
 
-/-- The Gibbs law of a potential `V`, with density `exp (-V) / ∫ exp (-V)` against `volume`:
-Mathlib's exponential tilt `volume.tilted (-V)`. It is a probability measure when `volume` is
-nonzero and `exp (-V)` is `volume`-integrable, and the zero measure when `exp (-V)` is not
-integrable. -/
+/-- The Gibbs law of a potential {lean}`V`, with density $`\exp(-V) / \int \exp(-V)` against
+{name}`volume`: Mathlib's exponential tilt {lean}`volume.tilted (-V)`. It is a probability measure
+when {name}`volume` is nonzero and $`\exp (-V)` is {name}`volume`-integrable, and the zero measure
+when $`\exp (-V)` is not integrable. -/
 noncomputable def gibbsMeasure (V : E → ℝ) : Measure E :=
   (volume : Measure E).tilted fun x ↦ -V x
 
-/-- The Gibbs law of `V` is the exponential tilt of `volume` by `-V`. -/
+/-- The Gibbs law of {lean}`V` is the exponential tilt of {name}`volume` by $`-V`. -/
 theorem gibbsMeasure_def (V : E → ℝ) :
     gibbsMeasure V = (volume : Measure E).tilted fun x ↦ -V x := (rfl)
 
-/-- The Gibbs law of a potential whose `exp (-V)` is not integrable is the zero measure. -/
+/-- The Gibbs law of a potential whose $`\exp (-V)` is not integrable is the zero measure. -/
 @[simp]
 theorem gibbsMeasure_of_not_integrable (hV : ¬Integrable fun x ↦ Real.exp (-V x)) :
     gibbsMeasure V = 0 :=
   tilted_of_not_integrable hV
 
-/-- When `volume` is nonzero, the Gibbs law of a potential `V` with `volume`-integrable
-`exp (-V)` is a probability measure. -/
+/-- When {name}`volume` is nonzero, the Gibbs law of a potential {lean}`V` with
+{name}`volume`-integrable $`\exp (-V)` is a probability measure. -/
 theorem isProbabilityMeasure_gibbsMeasure [NeZero (volume : Measure E)]
     (hV : Integrable fun x ↦ Real.exp (-V x)) : IsProbabilityMeasure (gibbsMeasure V) :=
   isProbabilityMeasure_tilted hV
@@ -78,18 +87,19 @@ instance : IsZeroOrProbabilityMeasure (gibbsMeasure V) := by
   rw [gibbsMeasure_def]
   infer_instance
 
-/-- A Gibbs law is absolutely continuous with respect to the reference measure `volume`. -/
+/-- A Gibbs law is absolutely continuous with respect to the reference measure {name}`volume`. -/
 theorem gibbsMeasure_absolutelyContinuous (V : E → ℝ) : gibbsMeasure V ≪ volume :=
   tilted_absolutelyContinuous _ _
 
-/-- The Gibbs law of a set `s` is the integral over `s` of the density `exp (-V) / ∫ exp (-V)`. -/
+/-- The Gibbs law of a set {lean}`s` is the integral over {lean}`s` of the density
+$`\exp(-V) / \int \exp(-V)`. -/
 theorem gibbsMeasure_apply [SFinite (volume : Measure E)] (V : E → ℝ) (s : Set E) :
     gibbsMeasure V s =
       ∫⁻ x in s, ENNReal.ofReal (Real.exp (-V x) / ∫ y, Real.exp (-V y)) :=
   tilted_apply _ _ _
 
-/-- The Radon-Nikodym derivative of the Gibbs law of an a.e.-measurable potential `V` with respect
-to `volume` is the density `exp (-V) / ∫ exp (-V)`. -/
+/-- The Radon-Nikodym derivative of the Gibbs law of an a.e.-measurable potential {lean}`V` with
+respect to {name}`volume` is the density $`\exp(-V) / \int \exp(-V)`. -/
 theorem rnDeriv_gibbsMeasure [SigmaFinite (volume : Measure E)] (hV : AEMeasurable V) :
     (gibbsMeasure V).rnDeriv volume =ᵐ[volume]
       fun x ↦ ENNReal.ofReal (Real.exp (-V x) / ∫ y, Real.exp (-V y)) :=
@@ -99,14 +109,14 @@ section integral
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Integrating against the Gibbs law of `V` is integrating against `volume` with the density
-`exp (-V) / ∫ exp (-V)`. -/
+/-- Integrating against the Gibbs law of {lean}`V` is integrating against {name}`volume` with the
+density $`\exp(-V) / \int \exp(-V)`. -/
 theorem integral_gibbsMeasure (V : E → ℝ) (g : E → F) :
     ∫ x, g x ∂gibbsMeasure V = ∫ x, (Real.exp (-V x) / ∫ y, Real.exp (-V y)) • g x :=
   integral_tilted _ _
 
-/-- When `exp (-V)` is integrable, a function is integrable against the Gibbs law of `V` if and
-only if its product with `exp (-V)` is integrable against `volume`. -/
+/-- When $`\exp (-V)` is integrable, a function is integrable against the Gibbs law of {lean}`V` if
+and only if its product with $`\exp (-V)` is integrable against {name}`volume`. -/
 theorem integrable_gibbsMeasure_iff (hV : Integrable fun x ↦ Real.exp (-V x)) {g : E → F} :
     Integrable g (gibbsMeasure V) ↔ Integrable fun x ↦ Real.exp (-V x) • g x :=
   integrable_tilted_iff hV g
@@ -124,14 +134,14 @@ namespace StrongConvexOn
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasureSpace E] [BorelSpace E] [(volume : Measure E).IsAddHaarMeasure] {V : E → ℝ} {m c : ℝ}
 
-/-- The Gibbs law of an `m`-strongly convex potential with `m > 0` on a finite-dimensional real
-inner product space is a probability measure. -/
+/-- The Gibbs law of an {lean}`m`-strongly convex potential with $`m > 0` on a finite-dimensional
+real inner product space is a probability measure. -/
 theorem isProbabilityMeasure_gibbsMeasure (hV : StrongConvexOn univ m V) (hm : 0 < m) :
     IsProbabilityMeasure (gibbsMeasure V) :=
   TauCeti.isProbabilityMeasure_gibbsMeasure (hV.integrable_exp_neg hm volume)
 
-/-- The Gibbs law of an `m`-strongly convex potential on a finite-dimensional real inner product
-space integrates `exp (c ‖x‖ ^ 2)` for every `c < m / 2`. -/
+/-- The Gibbs law of an {lean}`m`-strongly convex potential on a finite-dimensional real inner
+product space integrates $`\exp (c \|x\|^2)` for every $`c < m / 2`. -/
 theorem integrable_exp_mul_sq_norm_gibbsMeasure (hV : StrongConvexOn univ m V) (hc : c < m / 2) :
     Integrable (fun x ↦ Real.exp (c * ‖x‖ ^ 2)) (gibbsMeasure V) := by
   by_cases hZ : Integrable fun x ↦ Real.exp (-V x)
@@ -141,8 +151,9 @@ theorem integrable_exp_mul_sq_norm_gibbsMeasure (hV : StrongConvexOn univ m V) (
   · rw [gibbsMeasure_of_not_integrable hZ]
     exact integrable_zero_measure
 
-/-- The Gibbs law of an `m`-strongly convex potential with `m > 0` on a finite-dimensional real
-inner product space has moments of every order: it integrates `‖x‖ ^ n` for every `n`. -/
+/-- The Gibbs law of an {lean}`m`-strongly convex potential with $`m > 0` on a finite-dimensional
+real inner product space has moments of every order: it integrates $`\|x\|^n` for every {lean}`n`.
+-/
 theorem integrable_norm_pow_gibbsMeasure (hV : StrongConvexOn univ m V) (hm : 0 < m) (n : ℕ) :
     Integrable (fun x ↦ ‖x‖ ^ n) (gibbsMeasure V) := by
   have hc : 0 < m / 4 := by positivity

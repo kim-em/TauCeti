@@ -11,51 +11,56 @@ public import Mathlib.Probability.HasLaw
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triangular distribution
 
-For endpoints `a < b` and a mode `c` with `a ≤ c ≤ b`, the triangular law has the tent-shaped
-density which rises linearly from `0` at `a` towards the value `2 / (b - a)` at `c` and falls
-linearly back to `0` at `b`:
+For endpoints $`a < b` and a mode $`c` with $`a \le c \le b`, the triangular law has the tent-shaped
+density which rises linearly from $`0` at $`a` towards the value $`2 / (b - a)` at $`c` and falls
+linearly back to $`0` at $`b`:
 
-* `2 * (x - a) / ((b - a) * (c - a))` on `(a, c)`;
-* `2 * (b - x) / ((b - a) * (b - c))` on `[c, b) ∩ (a, b)`;
-* `0` off the open interval `(a, b)`, including at both endpoints.
+* $`2 \cdot (x - a) / ((b - a) \cdot (c - a))` on $`(a, c)`;
+* $`2 \cdot (b - x) / ((b - a) \cdot (b - c))` on $`[c, b) \cap (a, b)`;
+* $`0` off the open interval $`(a, b)`, including at both endpoints.
 
-When `a < c < b` the peak `2 / (b - a)` is attained at the mode. When the mode sits at an endpoint
-(`c = a` or `c = b`) only the nonempty branch is present, so the density is a single linear ramp on
-the open interval `(a, b)`; it vanishes at the endpoints themselves, and `2 / (b - a)` is then only
-its supremum, approached but not attained.
+When $`a < c < b` the peak $`2 / (b - a)` is attained at the mode. When the mode sits at an endpoint
+($`c = a` or $`c = b`) only the nonempty branch is present, so the density is a single linear ramp
+on the open interval $`(a, b)`; it vanishes at the endpoints themselves, and $`2 / (b - a)` is then
+only its supremum, approached but not attained.
 
 This file defines the law by its density, which vanishes at invalid parameters, and proves its
 density API, normalization, support, and parameter measurability. The cumulative distribution
-function is the piecewise quadratic `(x - a) ^ 2 / ((b - a) * (c - a))` on `[a, c]` and
-`1 - (b - x) ^ 2 / ((b - a) * (b - c))` on `[c, b]`; it is obtained from the fundamental theorem of
-calculus, using that the density is the right derivative of this quadratic spline inside `(a, b)`.
-The same computation at `x = b` gives the normalization.
+function is the piecewise quadratic $`(x - a)^2 / ((b - a) \cdot (c - a))` on $`[a, c]` and
+$`1 - (b - x)^2 / ((b - a) \cdot (b - c))` on $`[c, b]`; it is obtained from the fundamental theorem
+of calculus, using that the density is the right derivative of this quadratic spline inside
+$`(a, b)`. The same computation at $`x = b` gives the normalization.
 
 ## Main definitions
 
-* `TauCeti.Probability.triangularMeasure` — the triangular law;
-* `TauCeti.Probability.triangularPDFReal` and `TauCeti.Probability.triangularPDF` — its
-  densities.
+* {forward}`TauCeti.Probability.triangularMeasure` — the triangular law;
+* {forward}`TauCeti.Probability.triangularPDFReal` and {forward}`TauCeti.Probability.triangularPDF`
+  — its densities.
 
 ## Main results
 
-* `TauCeti.Probability.isProbabilityMeasure_triangularMeasure_iff` — the law is a probability
-  measure exactly when `a < b` and `a ≤ c ≤ b`;
-* `TauCeti.Probability.support_triangularMeasure` — the topological support is `[a, b]`;
-* `TauCeti.Probability.integrable_triangularMeasure_iff` and
-  `TauCeti.Probability.integral_triangularMeasure_eq` — integrability and integration against the
-  law, transferred to the real density;
-* `TauCeti.Probability.cdf_triangularMeasure_eq` — the piecewise-quadratic cdf, which takes the
-  value `(c - a) / (b - a)` at the mode (`TauCeti.Probability.cdf_triangularMeasure_mode`);
-* `TauCeti.Probability.measurable_triangularMeasure` — joint measurability in the parameters.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_triangularMeasure_iff` — the law is a
+  probability measure exactly when $`a < b` and $`a \le c \le b`;
+* {forward}`TauCeti.Probability.support_triangularMeasure` — the topological support is $`[a, b]`;
+* {forward}`TauCeti.Probability.integrable_triangularMeasure_iff` and
+  {forward}`TauCeti.Probability.integral_triangularMeasure_eq` — integrability and integration
+  against the law, transferred to the real density;
+* {forward}`TauCeti.Probability.cdf_triangularMeasure_eq` — the piecewise-quadratic cdf, which takes
+  the value $`(c - a) / (b - a)` at the mode
+  ({forward}`TauCeti.Probability.cdf_triangularMeasure_mode`);
+* {forward}`TauCeti.Probability.measurable_triangularMeasure` — joint measurability in the
+  parameters.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley, 1995, Chapter 26, Section 9.
 -/
 
@@ -72,10 +77,11 @@ variable {a b c x : ℝ}
 
 /-! ### Density -/
 
-/-- The real-valued triangular density with endpoints `a`, `b` and mode `c`: it is
-`2 * (x - a) / ((b - a) * (c - a))` on `(a, c)`, `2 * (b - x) / ((b - a) * (b - c))` on
-`[c, b) ∩ (a, b)`, and zero off `(a, b)` (in particular at both endpoints, even when the mode is an
-endpoint). It vanishes identically unless `a ≤ c ≤ b`. -/
+/-- The real-valued triangular density with endpoints {lean}`a`, {lean}`b` and mode {lean}`c`: it is
+$`2 \cdot (x - a) / ((b - a) \cdot (c - a))` on $`(a, c)`,
+$`2 \cdot (b - x) / ((b - a) \cdot (b - c))` on $`[c, b) \cap (a, b)`, and zero off $`(a, b)` (in
+particular at both endpoints, even when the mode is an endpoint). It vanishes identically unless
+$`a \le c \le b`. -/
 def triangularPDFReal (a b c x : ℝ) : ℝ :=
   if a ≤ c ∧ c ≤ b ∧ x ∈ Ioo a b then
     if x < c then 2 * (x - a) / ((b - a) * (c - a)) else 2 * (b - x) / ((b - a) * (b - c))
@@ -95,21 +101,21 @@ def triangularPDF (a b c x : ℝ) : ℝ≥0∞ := ENNReal.ofReal (triangularPDFR
 theorem triangularPDF_eq_ofReal (a b c x : ℝ) :
     triangularPDF a b c x = ENNReal.ofReal (triangularPDFReal a b c x) := (rfl)
 
-/-- On the rising branch `(a, c)`, the real triangular density is
-`2 * (x - a) / ((b - a) * (c - a))`. -/
+/-- On the rising branch $`(a, c)`, the real triangular density is
+$`2 \cdot (x - a) / ((b - a) \cdot (c - a))`. -/
 theorem triangularPDFReal_of_mem_Ioo_left (hcb : c ≤ b) (hx : x ∈ Ioo a c) :
     triangularPDFReal a b c x = 2 * (x - a) / ((b - a) * (c - a)) := by
   rw [triangularPDFReal,
     ite_eq_left ⟨hx.1.le.trans hx.2.le, hcb, hx.1, hx.2.trans_le hcb⟩, ite_eq_left hx.2]
 
-/-- On the falling branch `[c, b)`, away from the lower endpoint, the real triangular density is
-`2 * (b - x) / ((b - a) * (b - c))`. -/
+/-- On the falling branch $`[c, b)`, away from the lower endpoint, the real triangular density is
+$`2 \cdot (b - x) / ((b - a) \cdot (b - c))`. -/
 theorem triangularPDFReal_of_mem_Ico_right (hac : a ≤ c) (hax : a < x) (hx : x ∈ Ico c b) :
     triangularPDFReal a b c x = 2 * (b - x) / ((b - a) * (b - c)) := by
   rw [triangularPDFReal, ite_eq_left ⟨hac, hx.1.trans hx.2.le, hax, hx.2⟩,
     ite_eq_right (not_lt.2 hx.1)]
 
-/-- The real triangular density vanishes outside the open interval `(a, b)`. -/
+/-- The real triangular density vanishes outside the open interval $`(a, b)`. -/
 @[simp]
 theorem triangularPDFReal_of_notMem_Ioo (hx : x ∉ Ioo a b) (c : ℝ) :
     triangularPDFReal a b c x = 0 :=
@@ -121,7 +127,7 @@ theorem triangularPDFReal_of_not_le (h : ¬ (a ≤ c ∧ c ≤ b)) (x : ℝ) :
     triangularPDFReal a b c x = 0 :=
   ite_eq_right fun h' ↦ h ⟨h'.1, h'.2.1⟩
 
-/-- The real triangular density is positive on the open interval `(a, b)` whenever the mode lies
+/-- The real triangular density is positive on the open interval $`(a, b)` whenever the mode lies
 between the endpoints. -/
 theorem triangularPDFReal_pos (hac : a ≤ c) (hcb : c ≤ b) (hx : x ∈ Ioo a b) :
     0 < triangularPDFReal a b c x := by
@@ -137,7 +143,7 @@ theorem triangularPDFReal_pos (hac : a ≤ c) (hcb : c ≤ b) (hx : x ∈ Ioo a 
     positivity
 
 /-- When the mode lies between the endpoints, the real triangular density is positive exactly on
-the open interval `(a, b)`. -/
+the open interval $`(a, b)`. -/
 theorem triangularPDFReal_pos_iff (hac : a ≤ c) (hcb : c ≤ b) :
     0 < triangularPDFReal a b c x ↔ x ∈ Ioo a b := by
   refine ⟨fun h ↦ ?_, triangularPDFReal_pos hac hcb⟩
@@ -151,9 +157,9 @@ theorem triangularPDFReal_nonneg (a b c x : ℝ) : 0 ≤ triangularPDFReal a b c
   · exact (triangularPDFReal_pos h.1 h.2.1 h.2.2).le
   · rw [triangularPDFReal, ite_eq_right h]
 
-/-- The real triangular density is bounded by `2 / (b - a)`. This is its value at the mode when
-`a < c < b`, and its supremum whenever `a < b` and `a ≤ c ≤ b`; for other modes the density is
-identically zero. -/
+/-- The real triangular density is bounded by $`2 / (b - a)`. This is its value at the mode when
+$`a < c < b`, and its supremum whenever $`a < b` and $`a \le c \le b`; for other modes the density
+is identically zero. -/
 theorem triangularPDFReal_le (hab : a ≤ b) (c x : ℝ) :
     triangularPDFReal a b c x ≤ 2 / (b - a) := by
   by_cases h : a ≤ c ∧ c ≤ b ∧ x ∈ Ioo a b
@@ -171,13 +177,13 @@ theorem triangularPDFReal_le (hab : a ≤ b) (c x : ℝ) :
   · rw [triangularPDFReal, ite_eq_right h]
     exact div_nonneg zero_le_two (sub_nonneg.2 hab)
 
-/-- Converting the triangular density back to `ℝ` recovers its real-valued version. -/
+/-- Converting the triangular density back to $`\mathbb{R}` recovers its real-valued version. -/
 @[simp]
 theorem toReal_triangularPDF (a b c x : ℝ) :
     (triangularPDF a b c x).toReal = triangularPDFReal a b c x :=
   ENNReal.toReal_ofReal (triangularPDFReal_nonneg a b c x)
 
-/-- The triangular density vanishes outside the open interval `(a, b)`. -/
+/-- The triangular density vanishes outside the open interval $`(a, b)`. -/
 @[simp]
 theorem triangularPDF_of_notMem_Ioo (hx : x ∉ Ioo a b) (c : ℝ) : triangularPDF a b c x = 0 := by
   rw [triangularPDF_eq_ofReal, triangularPDFReal_of_notMem_Ioo hx, ENNReal.ofReal_zero]
@@ -236,16 +242,17 @@ theorem integrable_triangularPDFReal (a b c : ℝ) : Integrable (triangularPDFRe
 
 /-! ### The cumulative quadratic spline -/
 
-/-- The cumulative quadratic spline of the triangular law: `0` up to `a`, then
-`(x - a) ^ 2 / ((b - a) * (c - a))` up to `c`, then `1 - (b - x) ^ 2 / ((b - a) * (b - c))` up
-to `b`, and `1` afterwards. It is the cumulative distribution function of the law. -/
+/-- The cumulative quadratic spline of the triangular law: $`0` up to {lean}`a`, then
+$`(x - a)^2 / ((b - a) \cdot (c - a))` up to {lean}`c`, then
+$`1 - (b - x)^2 / ((b - a) \cdot (b - c))` up to {lean}`b`, and $`1` afterwards. It is the
+cumulative distribution function of the law. -/
 private def triangularSpline (a b c x : ℝ) : ℝ :=
   if x ≤ a then 0
   else if x ≤ c then (x - a) ^ 2 / ((b - a) * (c - a))
   else if x ≤ b then 1 - (b - x) ^ 2 / ((b - a) * (b - c))
   else 1
 
-/-- Both quadratic pieces of the spline take the value `(c - a) / (b - a)` at the mode. -/
+/-- Both quadratic pieces of the spline take the value $`(c - a) / (b - a)` at the mode. -/
 private theorem rising_eq_falling (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b) :
     (c - a) ^ 2 / ((b - a) * (c - a)) = 1 - (b - c) ^ 2 / ((b - a) * (b - c)) := by
   have hba : b - a ≠ 0 := (sub_pos.2 hab).ne'
@@ -290,7 +297,7 @@ private theorem continuous_triangularSpline (hab : a < b) (hac : a ≤ c) (hcb :
     rw [ite_eq_left hac, sub_self]
     simp
 
-/-- Inside `(a, b)`, the triangular density is the right derivative of the cumulative quadratic
+/-- Inside $`(a, b)`, the triangular density is the right derivative of the cumulative quadratic
 spline. -/
 private theorem hasDerivWithinAt_triangularSpline (hac : a ≤ c) (hcb : c ≤ b)
     (hx : x ∈ Ioo a b) :
@@ -324,7 +331,8 @@ private theorem hasDerivWithinAt_triangularSpline (hac : a ≤ c) (hcb : c ≤ b
       rw [ite_eq_left le_rfl, rising_eq_falling (hx.1.trans hx.2) hac hcb]
     · rw [ite_eq_right hyc, ite_eq_left hyb.le]
 
-/-- The integral of the triangular density over `(-∞, x]` is the cumulative quadratic spline. -/
+/-- The integral of the triangular density over $`(-\infty, x]` is the cumulative quadratic spline.
+-/
 private theorem integral_Iic_triangularPDFReal (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b)
     (x : ℝ) : ∫ y in Iic x, triangularPDFReal a b c y = triangularSpline a b c x := by
   set L := min a x
@@ -355,8 +363,8 @@ private theorem integral_Iic_triangularPDFReal (hab : a < b) (hac : a ≤ c) (hc
 
 /-! ### The law -/
 
-/-- The triangular law with endpoints `a`, `b` and mode `c`: Lebesgue measure weighted by
-`triangularPDF a b c`. It is zero unless `a < b` and `a ≤ c ≤ b`. -/
+/-- The triangular law with endpoints {lean}`a`, {lean}`b` and mode {lean}`c`: Lebesgue measure
+weighted by {lean}`triangularPDF a b c`. It is zero unless $`a < b` and $`a \le c \le b`. -/
 def triangularMeasure (a b c : ℝ) : Measure ℝ :=
   volume.withDensity (triangularPDF a b c)
 
@@ -375,14 +383,14 @@ theorem triangularMeasure_eq_zero_of_not (h : ¬ (a < b ∧ a ≤ c ∧ c ≤ b)
     · exact triangularPDF_of_not_le hmode x
   rw [triangularMeasure_eq_withDensity, hpdf, withDensity_zero]
 
-/-- A triangular law lies almost everywhere in the open interval `(a, b)`, for all parameter
+/-- A triangular law lies almost everywhere in the open interval $`(a, b)`, for all parameter
 values. -/
 theorem ae_mem_Ioo_triangularMeasure (a b c : ℝ) :
     ∀ᵐ x ∂triangularMeasure a b c, x ∈ Ioo a b := by
   rw [triangularMeasure_eq_withDensity, ae_withDensity_iff (measurable_triangularPDF a b c)]
   exact ae_of_all _ fun x hx ↦ by_contra fun h ↦ hx (triangularPDF_of_notMem_Ioo h c)
 
-/-- A triangular law is carried by the closed interval `[a, b]`. -/
+/-- A triangular law is carried by the closed interval $`[a, b]`. -/
 theorem ae_mem_Icc_triangularMeasure (a b c : ℝ) :
     ∀ᵐ x ∂triangularMeasure a b c, x ∈ Icc a b := by
   filter_upwards [ae_mem_Ioo_triangularMeasure a b c] with x hx
@@ -392,7 +400,7 @@ section Transfer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Integrability transfer.** A function is integrable against a triangular law exactly when
+/-- *Integrability transfer.* A function is integrable against a triangular law exactly when
 its density-weighted version is Lebesgue integrable. This holds at every parameter, the zero
 measure included. -/
 theorem integrable_triangularMeasure_iff {g : ℝ → E} :
@@ -403,7 +411,7 @@ theorem integrable_triangularMeasure_iff {g : ℝ → E} :
     (measurable_triangularPDFReal a b c).aemeasurable
     (ae_of_all _ (triangularPDFReal_nonneg a b c))
 
-/-- **Integral transfer.** An integral against a triangular law is the density-weighted Lebesgue
+/-- *Integral transfer.* An integral against a triangular law is the density-weighted Lebesgue
 integral. This holds at every parameter, the zero measure included. -/
 theorem integral_triangularMeasure_eq (a b c : ℝ) (g : ℝ → E) :
     ∫ x, g x ∂triangularMeasure a b c = ∫ x, triangularPDFReal a b c x • g x := by
@@ -413,7 +421,7 @@ theorem integral_triangularMeasure_eq (a b c : ℝ) (g : ℝ → E) :
 
 end Transfer
 
-/-- The triangular law gives the ray `(-∞, x]` the mass of the cumulative quadratic spline. -/
+/-- The triangular law gives the ray $`(-\infty, x]` the mass of the cumulative quadratic spline. -/
 private theorem measure_Iic_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b)
     (x : ℝ) :
     triangularMeasure a b c (Iic x) = ENNReal.ofReal (triangularSpline a b c x) := by
@@ -422,7 +430,7 @@ private theorem measure_Iic_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb
     (ae_of_all _ (triangularPDFReal_nonneg a b c)), triangularMeasure_eq_withDensity,
     withDensity_apply _ measurableSet_Iic, funext (triangularPDF_eq_ofReal a b c)]
 
-/-- The triangular law is a probability measure when `a < b` and `a ≤ c ≤ b`. -/
+/-- The triangular law is a probability measure when $`a < b` and $`a \le c \le b`. -/
 theorem isProbabilityMeasure_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b) :
     IsProbabilityMeasure (triangularMeasure a b c) := by
   constructor
@@ -433,7 +441,7 @@ theorem isProbabilityMeasure_triangularMeasure (hab : a < b) (hac : a ≤ c) (hc
   rw [← measure_congr (ae_eq_univ.2 hnull), measure_Iic_triangularMeasure hab hac hcb,
     triangularSpline_of_le hab hac hcb le_rfl, ENNReal.ofReal_one]
 
-/-- The triangular law is a probability measure exactly when `a < b` and `a ≤ c ≤ b`. -/
+/-- The triangular law is a probability measure exactly when $`a < b` and $`a \le c \le b`. -/
 @[simp]
 theorem isProbabilityMeasure_triangularMeasure_iff :
     IsProbabilityMeasure (triangularMeasure a b c) ↔ a < b ∧ a ≤ c ∧ c ≤ b := by
@@ -459,8 +467,8 @@ theorem integral_triangularPDFReal (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b)
   simp only [← triangularPDF_eq_ofReal, lintegral_triangularPDF_eq_one hab hac hcb,
     ENNReal.toReal_one]
 
-/-- When the mode lies between the endpoints `a < b`, the topological support of the triangular
-law is the closed interval `[a, b]`. -/
+/-- When the mode lies between the endpoints $`a < b`, the topological support of the triangular
+law is the closed interval $`[a, b]`. -/
 theorem support_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b) :
     (triangularMeasure a b c).support = Icc a b := by
   have hsupp : Function.support (triangularPDF a b c) = Ioo a b := by
@@ -480,7 +488,7 @@ theorem hasPDF_of_hasLaw_triangularMeasure (hX : HasLaw X (triangularMeasure a b
     HasPDF X P volume :=
   hX.hasPDF (measurable_triangularPDF a b c).aemeasurable
 
-/-- The density of a random variable with a triangular law is `triangularPDF`. -/
+/-- The density of a random variable with a triangular law is {name}`triangularPDF`. -/
 theorem pdf_eq_triangularPDF_of_hasLaw_triangularMeasure
     (hX : HasLaw X (triangularMeasure a b c) P) :
     pdf X P volume =ᵐ[volume] triangularPDF a b c :=
@@ -512,9 +520,9 @@ private theorem cdf_triangularMeasure_eq_triangularSpline (hab : a < b) (hac : a
       nullMeasurableSet_Iic (measurable_triangularPDFReal a b c).aemeasurable,
     integral_Iic_triangularPDFReal hab hac hcb]
 
-/-- The triangular cdf in closed form at every point: `0` up to the lower endpoint, the rising
-quadratic `(x - a) ^ 2 / ((b - a) * (c - a))` up to the mode, the falling quadratic
-`1 - (b - x) ^ 2 / ((b - a) * (b - c))` up to the upper endpoint, and `1` afterwards. -/
+/-- The triangular cdf in closed form at every point: $`0` up to the lower endpoint, the rising
+quadratic $`(x - a)^2 / ((b - a) \cdot (c - a))` up to the mode, the falling quadratic
+$`1 - (b - x)^2 / ((b - a) \cdot (b - c))` up to the upper endpoint, and $`1` afterwards. -/
 theorem cdf_triangularMeasure_eq (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b) (x : ℝ) :
     cdf (triangularMeasure a b c) x =
       if x ≤ a then 0
@@ -530,7 +538,7 @@ theorem cdf_triangularMeasure_of_le_left (hab : a < b) (hac : a ≤ c) (hcb : c 
   rw [cdf_triangularMeasure_eq hab hac hcb, ite_eq_left hx]
 
 /-- Between the lower endpoint and the mode, the triangular cdf is the rising quadratic
-`(x - a) ^ 2 / ((b - a) * (c - a))`. -/
+$`(x - a)^2 / ((b - a) \cdot (c - a))`. -/
 theorem cdf_triangularMeasure_of_mem_Icc_left (hab : a < b) (hcb : c ≤ b) (hx : x ∈ Icc a c) :
     cdf (triangularMeasure a b c) x = (x - a) ^ 2 / ((b - a) * (c - a)) := by
   rw [cdf_triangularMeasure_eq hab (hx.1.trans hx.2) hcb]
@@ -539,7 +547,7 @@ theorem cdf_triangularMeasure_of_mem_Icc_left (hab : a < b) (hcb : c ≤ b) (hx 
   · rw [ite_eq_right hax.not_ge, ite_eq_left hx.2]
 
 /-- Between the mode and the upper endpoint, the triangular cdf is the falling quadratic
-`1 - (b - x) ^ 2 / ((b - a) * (b - c))`. -/
+$`1 - (b - x)^2 / ((b - a) \cdot (b - c))`. -/
 theorem cdf_triangularMeasure_of_mem_Icc_right (hab : a < b) (hac : a ≤ c) (hx : x ∈ Icc c b) :
     cdf (triangularMeasure a b c) x = 1 - (b - x) ^ 2 / ((b - a) * (b - c)) := by
   have hcb := hx.1.trans hx.2
@@ -562,7 +570,8 @@ theorem continuous_cdf_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb : c 
   simpa only [← funext (cdf_triangularMeasure_eq_triangularSpline hab hac hcb)] using
     continuous_triangularSpline hab hac hcb
 
-/-- The triangular law gives the ray `(-∞, c]` up to its mode the mass `(c - a) / (b - a)`. -/
+/-- The triangular law gives the ray $`(-\infty, c]` up to its mode the mass $`(c - a) / (b - a)`.
+-/
 @[simp]
 theorem cdf_triangularMeasure_mode (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b) :
     cdf (triangularMeasure a b c) c = (c - a) / (b - a) := by

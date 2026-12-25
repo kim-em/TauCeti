@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Probability.Exchangeability.L2.Covariance
 import TauCeti.Probability.Exchangeability.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded observables of contractable processes in L²
 
 This file supplies the bounded-observable entry point to the L² route to de Finetti's theorem.
-Applying a measurable real-valued observable coordinatewise to a contractable process
-preserves contractability, so whenever the mapped coordinates are square-integrable the process
-inherits the uniform covariance structure of
-`TauCeti.Probability.Exchangeability.L2.Covariance`: the means agree across all coordinates, so do
-the variances, and every off-diagonal covariance takes a single common value.
+Applying a measurable real-valued observable coordinatewise to a contractable process preserves
+contractability, so whenever the mapped coordinates are square-integrable the process inherits the
+uniform covariance structure of {module}`TauCeti.Probability.Exchangeability.L2.Covariance`: the
+means agree across all coordinates, so do the variances, and every off-diagonal covariance takes a
+single common value.
 
-* `Contractable.covariance_structure_comp` records this for any observable whose coordinates lie in
-  L².
-* `Contractable.covariance_structure_comp_of_bound` specializes it to a bounded observable, whose
-  coordinates are square-integrable automatically on a finite measure space.
+* {forward (full := TauCeti.Probability.Contractable.covariance_structure_comp)}`Contractable.covariance_structure_comp`
+  records this for any observable whose coordinates lie in L².
+* {forward (full := TauCeti.Probability.Contractable.covariance_structure_comp_of_bound)}`Contractable.covariance_structure_comp_of_bound`
+  specializes it to a bounded observable, whose coordinates are square-integrable automatically on a
+  finite measure space.
 
 Credit for the reused material goes to the Tau Ceti covariance and map APIs; no material from
-`cameronfreer/exchangeability` is used.
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) is used.
 -/
 
 public section

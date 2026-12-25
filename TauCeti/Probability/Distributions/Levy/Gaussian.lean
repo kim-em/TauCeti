@@ -9,14 +9,18 @@ public import TauCeti.Probability.Distributions.Levy.Basic
 public import Mathlib.Probability.Distributions.Gaussian.Real
 import TauCeti.Probability.Distributions.Gaussian.ChiSquared
 
+set_option doc.verso true
+
 /-!
 # The Gaussian construction of the Lévy distribution
 
-If `Z` is a standard Gaussian variable, then `m + c / Z ^ 2` has the Lévy law with location `m`
-and scale `c > 0`. The square `Z ^ 2` is chi-squared with one degree of freedom, that is, Gamma
-with shape and rate `1 / 2` (`gaussianReal_map_sq`), so `1 / Z ^ 2` is inverse-gamma with shape
-and scale `1 / 2`, which is the standard Lévy law; positive affine transport then gives the
-general case. The value of `c / Z ^ 2` at `Z = 0` is irrelevant, since that event is null.
+If $`Z` is a standard Gaussian variable, then $`m + c / Z^2` has the Lévy law with location $`m` and
+scale $`c > 0`. The square $`Z^2` is chi-squared with one degree of freedom, that is, Gamma with
+shape and rate $`1 / 2`
+({name (full := TauCeti.Probability.gaussianReal_map_sq)}`gaussianReal_map_sq`), so $`1 / Z^2` is
+inverse-gamma with shape and scale $`1 / 2`, which is the standard Lévy law; positive affine
+transport then gives the general case. The value of $`c / Z^2` at $`Z = 0` is irrelevant, since that
+event is null.
 -/
 
 public section
@@ -31,8 +35,8 @@ namespace Probability
 
 variable {m c : ℝ}
 
-/-- **The Gaussian construction of the Lévy law.** If `Z` is standard Gaussian and `c > 0`, then
-`m + c / Z ^ 2` has the Lévy law with location `m` and scale `c`. -/
+/-- *The Gaussian construction of the Lévy law.* If $`Z` is standard Gaussian and $`c > 0`, then
+$`m + c / Z^2` has the Lévy law with location {lean}`m` and scale {lean}`c`. -/
 theorem gaussianReal_map_add_div_sq (hc : 0 < c) (m : ℝ) :
     (gaussianReal 0 1).map (fun z ↦ m + c / z ^ 2) = levyMeasure m c := by
   have hfun : (fun z : ℝ ↦ m + c / z ^ 2) =
@@ -48,8 +52,8 @@ theorem gaussianReal_map_add_div_sq (hc : 0 < c) (m : ℝ) :
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Z : Ω → ℝ}
 
-/-- The random-variable form of the Gaussian construction: if `Z` is standard Gaussian and
-`c > 0`, then `m + c / Z ^ 2` has the Lévy law with location `m` and scale `c`. -/
+/-- The random-variable form of the Gaussian construction: if {lean}`Z` is standard Gaussian and
+$`c > 0`, then $`m + c / Z^2` has the Lévy law with location {lean}`m` and scale {lean}`c`. -/
 theorem hasLaw_levyMeasure_of_hasLaw_gaussianReal (hc : 0 < c) (m : ℝ)
     (hZ : HasLaw Z (gaussianReal 0 1) P) :
     HasLaw (fun ω ↦ m + c / Z ω ^ 2) (levyMeasure m c) P :=

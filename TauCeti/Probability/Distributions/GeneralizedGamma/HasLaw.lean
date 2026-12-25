@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.GeneralizedGamma.Transforms
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Observables of random variables with generalized gamma laws
 
@@ -16,13 +18,14 @@ This file transfers the support, sharp real- and natural-power moment thresholds
 formulas, mean, variance, and exact exponential-integrability domain of generalized gamma
 measures to random variables carrying those laws.
 
-For a generalized gamma law with shape `a`, power `c`, and scale `s`, the real-power moment of
-order `q` exists exactly when `0 < a + q / c`. The exponential-integrability domain is all of
-`ℝ` for `1 < c`, the interval below `s⁻¹` for `c = 1`, and the nonpositive half-line for `c < 1`.
+For a generalized gamma law with shape $`a`, power $`c`, and scale $`s`, the real-power moment of
+order $`q` exists exactly when $`0 < a + q / c`. The exponential-integrability domain is all of
+$`\mathbb{R}` for $`1 < c`, the interval below $`s^{-1}` for $`c = 1`, and the nonpositive half-line
+for $`c < 1`.
 
 ## References
 
-* E. W. Stacy, *A Generalization of the Gamma Distribution*, Annals of Mathematical
+* E. W. Stacy, _A Generalization of the Gamma Distribution_, Annals of Mathematical
   Statistics 33 (1962), 1187–1192.
 -/
 
@@ -114,8 +117,8 @@ theorem integrableExpSet_generalizedGammaMeasure
   hX.integrableExpSet_eq.trans
     (TauCeti.Probability.integrableExpSet_id_generalizedGammaMeasure ha hc hs)
 
-/-- A generalized gamma random variable has an exponential moment at `t` exactly when `t`
-belongs to its power-dependent exponential-integrability domain. -/
+/-- A generalized gamma random variable has an exponential moment at {lean}`t` exactly when
+{lean}`t` belongs to its power-dependent exponential-integrability domain. -/
 theorem integrable_exp_mul_generalizedGammaMeasure_iff
     (hX : HasLaw X (generalizedGammaMeasure a c s) P) (ha : 0 < a) (hc : c ≠ 0)
     (hs : 0 < s) (t : ℝ) :

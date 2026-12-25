@@ -8,13 +8,16 @@ module
 public import TauCeti.Probability.Distributions.Uniform.Basic
 public import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 public import TauCeti.Probability.Quantile.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of uniform laws
 
 This file computes the lower quantile of the uniform probability measure on a nondegenerate real
-interval. At an interior probability level `u`, the quantile is the affine interpolation
-`a + (b - a) * u`. Consequently the quantiles tend to the two interval endpoints as the level
+interval. At an interior probability level $`u`, the quantile is the affine interpolation
+$`a + (b - a) \cdot u`. Consequently the quantiles tend to the two interval endpoints as the level
 tends to zero from above or to one from below.
 
 For finite uniform sampling with arbitrary real labels, quantiles are the least distinct labels
@@ -23,13 +26,16 @@ labels. Their endpoint limits are the smallest and largest attained labels.
 
 ## Main results
 
-* `TauCeti.Probability.quantile_uniformMeasure` gives the explicit quantile formula;
-* `TauCeti.Probability.tendsto_quantile_uniformMeasure_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_uniformMeasure_nhdsLT_one` give its endpoint limits;
-* `Finset.quantile_map_uniformOn_finset_eq_iff` and `Finset.quantile_map_uniformOn_finset`
-  characterize and compute finite uniform quantiles by cumulative counts;
-* `Finset.tendsto_quantile_map_uniformOn_finset_nhdsGT_zero` and
-  `Finset.tendsto_quantile_map_uniformOn_finset_nhdsLT_one` give the finite uniform endpoint limits.
+* {forward}`TauCeti.Probability.quantile_uniformMeasure` gives the explicit quantile formula;
+* {forward}`TauCeti.Probability.tendsto_quantile_uniformMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_uniformMeasure_nhdsLT_one` give its endpoint
+  limits;
+* {forward}`Finset.quantile_map_uniformOn_finset_eq_iff` and
+  {forward}`Finset.quantile_map_uniformOn_finset` characterize and compute finite uniform quantiles
+  by cumulative counts;
+* {forward}`Finset.tendsto_quantile_map_uniformOn_finset_nhdsGT_zero` and
+  {forward}`Finset.tendsto_quantile_map_uniformOn_finset_nhdsLT_one` give the finite uniform
+  endpoint limits.
 -/
 
 public section
@@ -42,7 +48,7 @@ namespace TauCeti.Probability
 
 variable {a b u : ℝ}
 
-/-- The lower quantile of the uniform probability measure on `Set.Ioc a b` is affine
+/-- The lower quantile of the uniform probability measure on {lean}`Set.Ioc a b` is affine
 interpolation between the endpoints. -/
 @[simp]
 theorem quantile_uniformMeasure (hab : a < b) (hu : u ∈ Ioo 0 1) :
@@ -99,7 +105,7 @@ namespace TauCeti.Probability
 
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
 
-/-- At a level in `(0, 1]`, the endpoint level `1` included, a real number is the quantile of a
+/-- At a level in $`(0, 1]`, the endpoint level $`1` included, a real number is the quantile of a
 uniformly sampled finite collection of supplied labels exactly when the level strictly exceeds the
 proportion of smaller labels and is at most the proportion of labels no larger than it. This is
 the cumulative-crossing description obtained by sorting the distinct labels and aggregating equal
@@ -158,7 +164,7 @@ namespace Finset
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
 
 open Classical in
-/-- At a level in `(0, 1]`, the endpoint level `1` included, the uniform quantile is the least
+/-- At a level in $`(0, 1]`, the endpoint level $`1` included, the uniform quantile is the least
 distinct label whose cumulative input count reaches the requested fraction of the sample size.
 This retains multiplicities of repeated labels. -/
 theorem quantile_map_uniformOn_finset_eq_iff (s : Finset α) (hs : s.Nonempty) (f : α → ℝ)
@@ -172,7 +178,7 @@ theorem quantile_map_uniformOn_finset_eq_iff (s : Finset α) (hs : s.Nonempty) (
       (s.ae_mem_image_map_uniformOn_finset f) hu
 
 open Classical in
-/-- Compute a finite uniform quantile at a level in `(0, 1]`, the endpoint level `1` included, by
+/-- Compute a finite uniform quantile at a level in $`(0, 1]`, the endpoint level $`1` included, by
 a minimum over distinct labels, with cumulative counts including every input carrying each
 label. -/
 theorem quantile_map_uniformOn_finset (s : Finset α) (hs : s.Nonempty) (f : α → ℝ)

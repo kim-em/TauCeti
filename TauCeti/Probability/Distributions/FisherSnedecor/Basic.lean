@@ -12,49 +12,67 @@ import TauCeti.Analysis.Calculus.RealCharts
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fisher's F distribution
 
 ## Main definitions
 
-* `fisherSnedecorMeasure` — the Fisher--Snedecor probability measure.
-* `fisherSnedecorPDFReal` and `fisherSnedecorPDF` — its real- and extended-nonnegative-valued
-  densities.
-* `fisherSnedecorMap` — the beta-to-F transformation.
-* `fisherSnedecorMapInv` — its inverse on the positive half-line.
+* {forward (full := TauCeti.Probability.fisherSnedecorMeasure)}`fisherSnedecorMeasure` — the
+  Fisher--Snedecor probability measure.
+* {forward (full := TauCeti.Probability.fisherSnedecorPDFReal)}`fisherSnedecorPDFReal` and
+  {forward (full := TauCeti.Probability.fisherSnedecorPDF)}`fisherSnedecorPDF` — its real- and
+  extended-nonnegative-valued densities.
+* {forward (full := TauCeti.Probability.fisherSnedecorMap)}`fisherSnedecorMap` — the beta-to-F
+  transformation.
+* {forward (full := TauCeti.Probability.fisherSnedecorMapInv)}`fisherSnedecorMapInv` — its inverse
+  on the positive half-line.
 
 ## Main results
 
-* `fisherSnedecorMeasure_eq_map` — the beta pushforward characterization.
-* `isProbabilityMeasure_fisherSnedecorMeasure_iff` — the exact parameter range for a probability
-  measure.
-* `fisherSnedecorMap_image_Ioo` — the image of the open unit interval.
-* `fisherSnedecorMap_strictMonoOn` — strict monotonicity below one.
-* `fisherSnedecorMapInv_map` and `fisherSnedecorMap_mapInv` — the inverse identities.
-* `fisherSnedecorMap_div_add` — the beta-to-F image of a ratio-to-sum is the scaled quotient.
-* `ae_mem_Ioi_fisherSnedecorMeasure` — positivity almost surely.
-* `fisherSnedecorMeasure_eq_withDensity` — the density representation with respect to Lebesgue
-  measure.
-* `integrable_fisherSnedecorMeasure_iff` and `integral_fisherSnedecorMeasure_eq` — integrability
-  and integration transferred to the real density.
-* `hasPDF_of_hasLaw_fisherSnedecorMeasure` and `rnDeriv_fisherSnedecorMeasure` — the
-  random-variable and Radon--Nikodym density interfaces.
+* {forward (full := TauCeti.Probability.fisherSnedecorMeasure_eq_map)}`fisherSnedecorMeasure_eq_map`
+  — the beta pushforward characterization.
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_fisherSnedecorMeasure_iff)}`isProbabilityMeasure_fisherSnedecorMeasure_iff`
+  — the exact parameter range for a probability measure.
+* {forward (full := TauCeti.Probability.fisherSnedecorMap_image_Ioo)}`fisherSnedecorMap_image_Ioo` —
+  the image of the open unit interval.
+* {forward (full := TauCeti.Probability.fisherSnedecorMap_strictMonoOn)}`fisherSnedecorMap_strictMonoOn`
+  — strict monotonicity below one.
+* {forward (full := TauCeti.Probability.fisherSnedecorMapInv_map)}`fisherSnedecorMapInv_map` and
+  {forward (full := TauCeti.Probability.fisherSnedecorMap_mapInv)}`fisherSnedecorMap_mapInv` — the
+  inverse identities.
+* {forward (full := TauCeti.Probability.fisherSnedecorMap_div_add)}`fisherSnedecorMap_div_add` — the
+  beta-to-F image of a ratio-to-sum is the scaled quotient.
+* {forward (full := TauCeti.Probability.ae_mem_Ioi_fisherSnedecorMeasure)}`ae_mem_Ioi_fisherSnedecorMeasure`
+  — positivity almost surely.
+* {forward (full := TauCeti.Probability.fisherSnedecorMeasure_eq_withDensity)}`fisherSnedecorMeasure_eq_withDensity`
+  — the density representation with respect to Lebesgue measure.
+* {forward (full := TauCeti.Probability.integrable_fisherSnedecorMeasure_iff)}`integrable_fisherSnedecorMeasure_iff`
+  and
+  {forward (full := TauCeti.Probability.integral_fisherSnedecorMeasure_eq)}`integral_fisherSnedecorMeasure_eq`
+  — integrability and integration transferred to the real density.
+* {forward (full := TauCeti.Probability.hasPDF_of_hasLaw_fisherSnedecorMeasure)}`hasPDF_of_hasLaw_fisherSnedecorMeasure`
+  and
+  {forward (full := TauCeti.Probability.rnDeriv_fisherSnedecorMeasure)}`rnDeriv_fisherSnedecorMeasure`
+  — the random-variable and Radon--Nikodym density interfaces.
 
-This file begins the elementary API for Fisher's F law.  For positive degrees of freedom `m` and
-`n`, it realizes the law as the image of `betaMeasure (m / 2) (n / 2)` under
-`u ↦ (n / m) * u / (1 - u)`.  This gives a probability measure without introducing a second
-probability-law abstraction.  The density is derived from
-this pushforward by the same beta-to-F change of variables, rather than being used as a second
-definition of the law.
+This file begins the elementary API for Fisher's F law. For positive degrees of freedom $`m` and
+$`n`, it realizes the law as the image of $`\operatorname{betaMeasure}(m / 2, n / 2)` under
+$`u \mapsto (n / m) \cdot u / (1 - u)`. This gives a probability measure without introducing a
+second probability-law abstraction. The density is derived from this pushforward by the same
+beta-to-F change of variables, rather than being used as a second definition of the law.
 
 The change of variables is useful in its own right: the inverse map on the positive half-line is
-`x ↦ m * x / (n + m * x)`.  The cumulative distribution function, which reads the beta
-distribution function at this inverse, is in `TauCeti.Probability.Distributions.FisherSnedecor.Cdf`.
+$`x \mapsto m \cdot x / (n + m \cdot x)`. The cumulative distribution function, which reads the beta
+distribution function at this inverse, is in
+{module -checked}`TauCeti.Probability.Distributions.FisherSnedecor.Cdf`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, and N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 27.
 -/
 
@@ -75,27 +93,27 @@ variable {m n x : ℝ}
 
 /-- The formula for the transformation from a beta variable to an F variable.
 
-For positive `m` and `n`, this function is strictly monotone on `Iio 1` and maps `Ioo 0 1`
-onto `Ioi 0`. -/
+For positive {lean}`m` and {lean}`n`, this function is strictly monotone on {lean}`Iio 1` and maps
+{lean}`Ioo 0 1` onto {lean}`Ioi 0`. -/
 def fisherSnedecorMap (m n : ℝ) (u : ℝ) : ℝ := (n / m) * u / (1 - u)
 
-/-- The defining formula for `fisherSnedecorMap`. -/
+/-- The defining formula for {name}`fisherSnedecorMap`. -/
 theorem fisherSnedecorMap_def (m n u : ℝ) :
     fisherSnedecorMap m n u = (n / m) * u / (1 - u) := (rfl)
 
 /-- The formula for the inverse transformation on the positive half-line.
 
-For positive `m` and `n`, this is the inverse of `fisherSnedecorMap m n` between `Ioi 0` and
-`Ioo 0 1`. -/
+For positive {lean}`m` and {lean}`n`, this is the inverse of {lean}`fisherSnedecorMap m n` between
+{lean}`Ioi 0` and {lean}`Ioo 0 1`. -/
 def fisherSnedecorMapInv (m n : ℝ) (x : ℝ) : ℝ := m * x / (n + m * x)
 
-/-- The defining formula for `fisherSnedecorMapInv`. -/
+/-- The defining formula for {name}`fisherSnedecorMapInv`. -/
 theorem fisherSnedecorMapInv_def (m n x : ℝ) :
     fisherSnedecorMapInv m n x = m * x / (n + m * x) := (rfl)
 
-/-- The Fisher--Snedecor law with numerator degrees of freedom `m` and denominator degrees of
-freedom `n`.  It is the law of `(U / m) / (V / n)` for independent chi-squared variables with
-degrees of freedom `m` and `n`; it is the zero measure unless `0 < m` and `0 < n`. -/
+/-- The Fisher--Snedecor law with numerator degrees of freedom {lean}`m` and denominator degrees of
+freedom {lean}`n`.  It is the law of $`(U / m) / (V / n)` for independent chi-squared variables with
+degrees of freedom {lean}`m` and {lean}`n`; it is the zero measure unless $`0 < m` and $`0 < n`. -/
 def fisherSnedecorMeasure (m n : ℝ) : Measure ℝ :=
   if 0 < m ∧ 0 < n then
     (betaMeasure (m / 2) (n / 2)).map (fisherSnedecorMap m n)
@@ -150,7 +168,7 @@ theorem measurable_fisherSnedecorMapInv (m n : ℝ) :
 
 /-! ### Support and the inverse -/
 
-/-- For positive degrees of freedom, the beta-to-F map sends `Ioo 0 1` into `Ioi 0`. -/
+/-- For positive degrees of freedom, the beta-to-F map sends {lean}`Ioo 0 1` into {lean}`Ioi 0`. -/
 theorem fisherSnedecorMap_mem_Ioi (hm : 0 < m) (hn : 0 < n) {u : ℝ}
     (hu : u ∈ Ioo (0 : ℝ) 1) :
     fisherSnedecorMap m n u ∈ Ioi 0 := by
@@ -158,7 +176,7 @@ theorem fisherSnedecorMap_mem_Ioi (hm : 0 < m) (hn : 0 < n) {u : ℝ}
   rw [fisherSnedecorMap_def]
   exact div_pos (mul_pos (div_pos hn hm) hu0) (sub_pos.mpr hu1)
 
-/-- For positive degrees of freedom, the beta-to-F map is strictly monotone on `Iio 1`. -/
+/-- For positive degrees of freedom, the beta-to-F map is strictly monotone on {lean}`Iio 1`. -/
 theorem fisherSnedecorMap_strictMonoOn (hm : 0 < m) (hn : 0 < n) :
     StrictMonoOn (fisherSnedecorMap m n) (Iio (1 : ℝ)) := by
   intro u hu v hv huv
@@ -177,7 +195,7 @@ theorem hasDerivAt_fisherSnedecorMap (m n : ℝ) {u : ℝ} (hu : u ≠ 1) :
   rw [hfun]
   exact (hasDerivAt_div_one_sub hu).const_mul (n / m)
 
-/-- If `m ≠ 0`, `n ≠ 0`, and `u ≠ 1`, the inverse transformation after the
+/-- If $`m \ne 0`, $`n \ne 0`, and $`u \ne 1`, the inverse transformation after the
 beta-to-F map is the identity. -/
 @[simp]
 theorem fisherSnedecorMapInv_map (hm : m ≠ 0) (hn : n ≠ 0) {u : ℝ}
@@ -187,7 +205,7 @@ theorem fisherSnedecorMapInv_map (hm : m ≠ 0) (hn : n ≠ 0) {u : ℝ}
   field_simp [hm, hn, sub_ne_zero.mpr (Ne.symm hu)]
   ring
 
-/-- If `m ≠ 0`, `n ≠ 0`, and `n + m * x ≠ 0`, the beta-to-F map after the
+/-- If $`m \ne 0`, $`n \ne 0`, and $`n + m \cdot x \ne 0`, the beta-to-F map after the
 inverse transformation is the identity. -/
 @[simp]
 theorem fisherSnedecorMap_mapInv (hm : m ≠ 0) (hn : n ≠ 0) {x : ℝ}
@@ -197,9 +215,10 @@ theorem fisherSnedecorMap_mapInv (hm : m ≠ 0) (hn : n ≠ 0) {x : ℝ}
   field_simp [hm, hn, hden]
   ring
 
-/-- If `u + v ≠ 0`, the beta-to-F transformation with `m` and `n` degrees of freedom sends the
-ratio-to-sum `u / (u + v)` to the variance ratio `(u / m) / (v / n)`; equivalently, it inverts the
-passage from a variance ratio to the fraction of the total that its numerator carries. -/
+/-- If $`u + v \ne 0`, the beta-to-F transformation with {lean}`m` and {lean}`n` degrees of freedom
+sends the ratio-to-sum $`u / (u + v)` to the variance ratio $`(u / m) / (v / n)`; equivalently, it
+inverts the passage from a variance ratio to the fraction of the total that its numerator carries.
+-/
 @[simp]
 theorem fisherSnedecorMap_div_add {u v : ℝ} (huv : u + v ≠ 0) :
     fisherSnedecorMap m n (u / (u + v)) = u / m / (v / n) := by
@@ -210,7 +229,8 @@ theorem fisherSnedecorMap_div_add {u v : ℝ} (huv : u + v ≠ 0) :
   simp only [div_eq_mul_inv, mul_inv, inv_inv]
   ring
 
-/-- For positive degrees of freedom, the inverse transformation maps `Ioi 0` into `Ioo 0 1`. -/
+/-- For positive degrees of freedom, the inverse transformation maps {lean}`Ioi 0` into
+{lean}`Ioo 0 1`. -/
 theorem fisherSnedecorMapInv_mem_Ioo (hm : 0 < m) (hn : 0 < n) {x : ℝ} (hx : 0 < x) :
     fisherSnedecorMapInv m n x ∈ Ioo (0 : ℝ) 1 := by
   rw [fisherSnedecorMapInv_def]
@@ -219,7 +239,7 @@ theorem fisherSnedecorMapInv_mem_Ioo (hm : 0 < m) (hn : 0 < n) {x : ℝ} (hx : 0
   · rw [div_lt_one (by positivity)]
     nlinarith
 
-/-- For positive degrees of freedom, the beta-to-F map sends `Ioo 0 1` onto `Ioi 0`. -/
+/-- For positive degrees of freedom, the beta-to-F map sends {lean}`Ioo 0 1` onto {lean}`Ioi 0`. -/
 theorem fisherSnedecorMap_image_Ioo (hm : 0 < m) (hn : 0 < n) :
     fisherSnedecorMap m n '' Ioo (0 : ℝ) 1 = Ioi 0 := by
   ext x
@@ -245,8 +265,8 @@ theorem ae_mem_Ioi_fisherSnedecorMeasure (m n : ℝ) :
 
 /-! ### Density -/
 
-/-- The real-valued Fisher--Snedecor density with numerator degrees of freedom `m` and
-denominator degrees of freedom `n`.
+/-- The real-valued Fisher--Snedecor density with numerator degrees of freedom {lean}`m` and
+denominator degrees of freedom {lean}`n`.
 
 It is zero unless both parameters and the sample point are positive. -/
 def fisherSnedecorPDFReal (m n x : ℝ) : ℝ :=
@@ -256,12 +276,12 @@ def fisherSnedecorPDFReal (m n x : ℝ) : ℝ :=
         (1 + m * x / n) ^ (-((m + n) / 2))
   else 0
 
-/-- The Fisher--Snedecor density, valued in `ℝ≥0∞`. -/
+/-- The Fisher--Snedecor density, valued in $`\mathbb{R}\ge0\infty`. -/
 def fisherSnedecorPDF (m n x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (fisherSnedecorPDFReal m n x)
 
-/-- The `ℝ≥0∞`-valued Fisher--Snedecor density is the nonnegative coercion of its real-valued
-version. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Fisher--Snedecor density is the nonnegative coercion of its
+real-valued version. -/
 theorem fisherSnedecorPDF_eq_ofReal (m n x : ℝ) :
     fisherSnedecorPDF m n x = ENNReal.ofReal (fisherSnedecorPDFReal m n x) := (rfl)
 
@@ -287,8 +307,8 @@ theorem fisherSnedecorPDFReal_of_not_pos (h : ¬ (0 < m ∧ 0 < n)) (x : ℝ) :
   rw [fisherSnedecorPDFReal, ite_eq_right]
   exact fun hx ↦ h ⟨hx.1, hx.2.1⟩
 
-/-- The `ℝ≥0∞`-valued density has its usual formula at valid parameters and a positive
-point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density has its usual formula at valid parameters and a
+positive point. -/
 @[simp]
 theorem fisherSnedecorPDF_of_pos (hm : 0 < m) (hn : 0 < n) (hx : 0 < x) :
     fisherSnedecorPDF m n x = ENNReal.ofReal
@@ -297,13 +317,14 @@ theorem fisherSnedecorPDF_of_pos (hm : 0 < m) (hn : 0 < n) (hx : 0 < x) :
           (1 + m * x / n) ^ (-((m + n) / 2))) := by
   rw [fisherSnedecorPDF, fisherSnedecorPDFReal_of_pos hm hn hx]
 
-/-- The `ℝ≥0∞`-valued density vanishes on the nonpositive half-line. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density vanishes on the nonpositive half-line. -/
 @[simp]
 theorem fisherSnedecorPDF_of_nonpos (hx : x ≤ 0) (m n : ℝ) :
     fisherSnedecorPDF m n x = 0 := by
   rw [fisherSnedecorPDF, fisherSnedecorPDFReal_of_nonpos hx, ENNReal.ofReal_zero]
 
-/-- The `ℝ≥0∞`-valued density vanishes unless both degrees of freedom are positive. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density vanishes unless both degrees of freedom are positive.
+-/
 @[simp]
 theorem fisherSnedecorPDF_of_not_pos (h : ¬ (0 < m ∧ 0 < n)) (x : ℝ) :
     fisherSnedecorPDF m n x = 0 := by
@@ -329,7 +350,8 @@ theorem fisherSnedecorPDFReal_nonneg (m n x : ℝ) : 0 ≤ fisherSnedecorPDFReal
       (Real.rpow_nonneg hbase.le _)
   · exact le_rfl
 
-/-- Converting the Fisher--Snedecor density back to `ℝ` recovers its real-valued version. -/
+/-- Converting the Fisher--Snedecor density back to $`\mathbb{R}` recovers its real-valued version.
+-/
 @[simp]
 theorem toReal_fisherSnedecorPDF (m n x : ℝ) :
     (fisherSnedecorPDF m n x).toReal = fisherSnedecorPDFReal m n x :=
@@ -342,7 +364,8 @@ theorem measurable_fisherSnedecorPDFReal (m n : ℝ) :
   unfold fisherSnedecorPDFReal
   exact Measurable.ite (by measurability) (by fun_prop) measurable_const
 
-/-- The `ℝ≥0∞`-valued Fisher--Snedecor density is measurable in the sample point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Fisher--Snedecor density is measurable in the sample point.
+-/
 @[fun_prop]
 theorem measurable_fisherSnedecorPDF (m n : ℝ) : Measurable (fisherSnedecorPDF m n) :=
   (measurable_fisherSnedecorPDFReal m n).ennreal_ofReal
@@ -420,7 +443,7 @@ private theorem ofReal_abs_deriv_mul_fisherSnedecorPDF (hm : 0 < m) (hn : 0 < n)
   rw [fisherSnedecorPDF, betaPDF, ← ENNReal.ofReal_mul (abs_nonneg _),
     abs_deriv_mul_fisherSnedecorPDFReal hm hn hu]
 
-/-- **The density of the Fisher--Snedecor law**, including the zero density at invalid
+/-- *The density of the Fisher--Snedecor law*, including the zero density at invalid
 parameters. -/
 theorem fisherSnedecorMeasure_eq_withDensity (m n : ℝ) :
     fisherSnedecorMeasure m n = volume.withDensity (fisherSnedecorPDF m n) := by
@@ -446,7 +469,7 @@ section Transfer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Integrability transfer.** A function is integrable against a Fisher--Snedecor law exactly
+/-- *Integrability transfer.* A function is integrable against a Fisher--Snedecor law exactly
 when its density-weighted version is Lebesgue integrable. This holds at every parameter, the zero
 measure included. -/
 theorem integrable_fisherSnedecorMeasure_iff (m n : ℝ) {g : ℝ → E} :
@@ -457,7 +480,7 @@ theorem integrable_fisherSnedecorMeasure_iff (m n : ℝ) {g : ℝ → E} :
     (measurable_fisherSnedecorPDFReal m n).aemeasurable
     (ae_of_all _ (fisherSnedecorPDFReal_nonneg m n))
 
-/-- **Integral transfer.** An integral against a Fisher--Snedecor law is the density-weighted
+/-- *Integral transfer.* An integral against a Fisher--Snedecor law is the density-weighted
 Lebesgue integral. This holds at every parameter, the zero measure included. -/
 theorem integral_fisherSnedecorMeasure_eq (m n : ℝ) (g : ℝ → E) :
     ∫ x, g x ∂fisherSnedecorMeasure m n = ∫ x, fisherSnedecorPDFReal m n x • g x := by
@@ -478,7 +501,7 @@ theorem hasPDF_of_hasLaw_fisherSnedecorMeasure
   HasLaw.hasPDF (by rwa [fisherSnedecorMeasure_eq_withDensity m n] at hX)
     (measurable_fisherSnedecorPDF m n).aemeasurable
 
-/-- The density of a random variable with a Fisher--Snedecor law is `fisherSnedecorPDF`. -/
+/-- The density of a random variable with a Fisher--Snedecor law is {name}`fisherSnedecorPDF`. -/
 theorem pdf_eq_fisherSnedecorPDF_of_hasLaw_fisherSnedecorMeasure
     (hX : HasLaw X (fisherSnedecorMeasure m n) P) :
     pdf X P volume =ᵐ[volume] fisherSnedecorPDF m n :=

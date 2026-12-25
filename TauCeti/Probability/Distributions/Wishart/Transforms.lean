@@ -13,65 +13,68 @@ import TauCeti.Analysis.SpecialFunctions.MultivariateGamma.Divergence
 import TauCeti.Analysis.SpecialFunctions.MultivariateGamma.Integral
 import TauCeti.LinearAlgebra.Matrix.InvSub
 import TauCeti.Probability.Moments.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential moments of the Wishart families
 
-A symmetric matrix `Θ` pairs with a Wishart matrix `A` through the real trace statistic
-`A ↦ trace (Θ * A)`; by `selfAdjoint.inner_eq_trace_mul` this is the Frobenius inner product of
-the symmetric subspace, so it is the pairing that `MeasureTheory.charFun` uses there. This file
-determines exactly when that statistic has finite exponential moments under each of the two
-Wishart families, and computes its moment- and cumulant-generating functions. Both answers are
-governed by one matrix, the pencil `1 - (2 * t) • (√S * Θ * √S)`: at a positive Gaussian-Gram
-degree, and for the density family at a positive-definite scale and a degree in the classical
-range `p - 1 < n`, the moment is finite exactly when that pencil is positive definite, and there
-the transform is a negative half-power of its determinant, with the degree as exponent.
-Gaussian-Gram degree zero is the one exception, where the law is a Dirac mass and every order has
-a finite moment whether or not the pencil is positive definite.
+A symmetric matrix $`\Theta` pairs with a Wishart matrix $`A` through the real trace statistic
+$`A \mapsto \operatorname{trace}(\Theta \cdot A)`; by {name}`selfAdjoint.inner_eq_trace_mul` this is
+the Frobenius inner product of the symmetric subspace, so it is the pairing that
+{name}`MeasureTheory.charFun` uses there. This file determines exactly when that statistic has
+finite exponential moments under each of the two Wishart families, and computes its moment- and
+cumulant-generating functions. Both answers are governed by one matrix, the pencil
+$`1 - (2 \cdot t) \cdot (\sqrt{S} \cdot \Theta \cdot \sqrt{S})`: at a positive Gaussian-Gram degree,
+and for the density family at a positive-definite scale and a degree in the classical range
+$`p - 1 < n`, the moment is finite exactly when that pencil is positive definite, and there the
+transform is a negative half-power of its determinant, with the degree as exponent. Gaussian-Gram
+degree zero is the one exception, where the law is a Dirac mass and every order has a finite moment
+whether or not the pencil is positive definite.
 
-For the Gaussian-Gram family, writing the law as the image of a product of `ν` centred Gaussian
-factors turns the trace statistic into a sum of `ν` independent Gaussian quadratic forms, which
+For the Gaussian-Gram family, writing the law as the image of a product of $`\nu` centred Gaussian
+factors turns the trace statistic into a sum of $`\nu` independent Gaussian quadratic forms, which
 reduces all three answers to the one-factor answers of
-`TauCeti.Probability.Distributions.Gaussian.QuadraticForm.Basic`. The factors being identically
-distributed, the domain of the sum is their common domain; the moment-generating function is the
-`ν`-th power of the one-factor one; and the cumulant-generating function is `ν` times the
-one-factor one. At degree zero the law is a Dirac mass and the statistic vanishes identically, so
-the domain is all of `ℝ` and the transforms are constant; those statements need no hypothesis and
-are recorded separately.
+{module}`TauCeti.Probability.Distributions.Gaussian.QuadraticForm.Basic`. The factors being
+identically distributed, the domain of the sum is their common domain; the moment-generating
+function is the $`\nu`-th power of the one-factor one; and the cumulant-generating function is
+$`\nu` times the one-factor one. At degree zero the law is a Dirac mass and the statistic vanishes
+identically, so the domain is all of $`\mathbb{R}` and the transforms are constant; those statements
+need no hypothesis and are recorded separately.
 
 For the nonsingular density family the computation is the multivariate Gamma integral instead.
-Tilting the density by `exp (t * trace (Θ * A))` replaces the inverse scale `S⁻¹` in its
-exponential weight by `S⁻¹ - (2 * t) • Θ`, which is the congruence of the pencil by
-`(CFC.sqrt S)⁻¹` and so positive definite exactly when the pencil is. Where it is, the tilted
-density is again a Wishart density, at the scale `(S⁻¹ - (2 * t) • Θ)⁻¹`, and the ratio of the
-two normalizing constants is the determinant power; where it is not, the cone integral diverges.
+Tilting the density by $`\exp(t \cdot \operatorname{trace}(\Theta \cdot A))` replaces the inverse
+scale $`S^{-1}` in its exponential weight by $`S^{-1} - (2 \cdot t) \cdot \Theta`, which is the
+congruence of the pencil by $`(\sqrt{S})^{-1}` and so positive definite exactly when the pencil is.
+Where it is, the tilted density is again a Wishart density, at the scale
+$`(S^{-1} - (2 \cdot t) \cdot \Theta)^{-1}`, and the ratio of the two normalizing constants is the
+determinant power; where it is not, the cone integral diverges.
 
 ## Main results
 
-* `TauCeti.Probability.mem_integrableExpSet_trace_mul_wishartGramMeasure_iff` — at a positive
-  degree, the
-  exact exponential-integrability domain of the trace statistic;
-* `TauCeti.Probability.mgf_trace_mul_wishartGramMeasure_sqrt` and
-  `TauCeti.Probability.mgf_trace_mul_wishartGramMeasure` — its moment-generating function on that
-  domain, in
-  terms of the sandwich `√S * Θ * √S` and, for positive-semidefinite `S`, of `Θ * S`;
-* `TauCeti.Probability.cgf_trace_mul_wishartGramMeasure_sqrt` and
-  `TauCeti.Probability.cgf_trace_mul_wishartGramMeasure` — the matching cumulant-generating
+* {forward}`TauCeti.Probability.mem_integrableExpSet_trace_mul_wishartGramMeasure_iff` — at a
+  positive degree, the exact exponential-integrability domain of the trace statistic;
+* {forward}`TauCeti.Probability.mgf_trace_mul_wishartGramMeasure_sqrt` and
+  {forward}`TauCeti.Probability.mgf_trace_mul_wishartGramMeasure` — its moment-generating function
+  on that domain, in terms of the sandwich $`\sqrt{S} \cdot \Theta \cdot \sqrt{S}` and, for
+  positive-semidefinite $`S`, of $`\Theta \cdot S`;
+* {forward}`TauCeti.Probability.cgf_trace_mul_wishartGramMeasure_sqrt` and
+  {forward}`TauCeti.Probability.cgf_trace_mul_wishartGramMeasure` — the matching cumulant-generating
   functions;
-* `TauCeti.Probability.integral_exp_neg_trace_mul_wishartGramMeasure` — the Laplace transform over
-  the
-  positive-semidefinite cone, the specialization of the moment-generating function to `t = -1`;
-* `TauCeti.Probability.mem_integrableExpSet_trace_mul_nonsingularWishartMeasure_iff`,
-  `TauCeti.Probability.mgf_trace_mul_nonsingularWishartMeasure` with its sandwich form
-  `TauCeti.Probability.mgf_trace_mul_nonsingularWishartMeasure_sqrt`,
-  `TauCeti.Probability.cgf_trace_mul_nonsingularWishartMeasure` and
-  `TauCeti.Probability.integral_exp_neg_trace_mul_nonsingularWishartMeasure` — the same four results
-  for the
-  nonsingular density family, with its real degree in place of the natural one.
+* {forward}`TauCeti.Probability.integral_exp_neg_trace_mul_wishartGramMeasure` — the Laplace
+  transform over the positive-semidefinite cone, the specialization of the moment-generating
+  function to $`t = -1`;
+* {forward}`TauCeti.Probability.mem_integrableExpSet_trace_mul_nonsingularWishartMeasure_iff`,
+  {forward}`TauCeti.Probability.mgf_trace_mul_nonsingularWishartMeasure` with its sandwich form
+  {forward}`TauCeti.Probability.mgf_trace_mul_nonsingularWishartMeasure_sqrt`,
+  {forward}`TauCeti.Probability.cgf_trace_mul_nonsingularWishartMeasure` and
+  {forward}`TauCeti.Probability.integral_exp_neg_trace_mul_nonsingularWishartMeasure` — the same
+  four results for the nonsingular density family, with its real degree in place of the natural one.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley (1982), Theorem 3.2.3.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley (1982), Theorem 3.2.3.
 -/
 
 public section
@@ -102,7 +105,7 @@ theorem integrableExpSet_trace_mul_wishartGramMeasure_zero
     eNorm_lt_top
 
 /-- At degree zero the trace statistic vanishes almost everywhere, so its moment-generating
-function is constantly `1`. -/
+function is constantly $`1`. -/
 theorem mgf_trace_mul_wishartGramMeasure_zero
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) (S : Matrix (Fin p) (Fin p) ℝ)
     (t : ℝ) :
@@ -113,7 +116,7 @@ theorem mgf_trace_mul_wishartGramMeasure_zero
     integral_dirac' _ _ (selfAdjoint.continuous_exp_trace_mul_coe Θ t).stronglyMeasurable]
   simp
 
-/-- At degree zero the cumulant-generating function is constantly `0`. -/
+/-- At degree zero the cumulant-generating function is constantly $`0`. -/
 theorem cgf_trace_mul_wishartGramMeasure_zero
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) (S : Matrix (Fin p) (Fin p) ℝ)
     (t : ℝ) :
@@ -124,15 +127,16 @@ theorem cgf_trace_mul_wishartGramMeasure_zero
 
 /-! ### The exponential-integrability domain -/
 
-/-- **The exponential-integrability domain of a Wishart trace statistic.** At a positive degree
-the exponential moment of order `t` of `A ↦ trace (Θ * A)` under the Gaussian-Gram law is finite
-exactly when the pencil `1 - (2 * t) • (√S * Θ * √S)` of a single Gaussian factor is positive
-definite: the statistic is a sum of `ν` independent copies of that factor's quadratic form, so
-the domain of the sum is their common domain.
+/-- *The exponential-integrability domain of a Wishart trace statistic.* At a positive degree the
+exponential moment of order {lean}`t` of $`A \mapsto \operatorname{trace}(\Theta \cdot A)` under the
+Gaussian-Gram law is finite exactly when the pencil
+$`1 - (2 \cdot t) \cdot (\sqrt{S} \cdot \Theta \cdot \sqrt{S})` of a single Gaussian factor is
+positive definite: the statistic is a sum of {lean}`ν` independent copies of that factor's quadratic
+form, so the domain of the sum is their common domain.
 
-No hypothesis on the scale matrix `S` is needed. Where `S` is not positive semidefinite it is not
-the covariance of the Gaussian factors: Mathlib totalizes them to Dirac masses, `CFC.sqrt S` is
-zero, and the pencil is the identity. -/
+No hypothesis on the scale matrix {lean}`S` is needed. Where {lean}`S` is not positive semidefinite
+it is not the covariance of the Gaussian factors: Mathlib totalizes them to Dirac masses,
+{lean}`CFC.sqrt S` is zero, and the pencil is the identity. -/
 theorem mem_integrableExpSet_trace_mul_wishartGramMeasure_iff (hν : 0 < ν)
     (S : Matrix (Fin p) (Fin p) ℝ) (t : ℝ) :
     t ∈ integrableExpSet (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -164,9 +168,10 @@ theorem mem_integrableExpSet_trace_mul_wishartGramMeasure_iff (hν : 0 < ν)
 
 /-! ### The moment- and cumulant-generating functions -/
 
-/-- **The moment-generating function of a Wishart trace statistic.** On its
-exponential-integrability domain it is the `-ν / 2` power of the determinant of the pencil
-`1 - (2 * t) • (√S * Θ * √S)`, for every degree and every scale matrix. -/
+/-- *The moment-generating function of a Wishart trace statistic.* On its exponential-integrability
+domain it is the $`-\nu / 2` power of the determinant of the pencil
+$`1 - (2 \cdot t) \cdot (\sqrt{S} \cdot \Theta \cdot \sqrt{S})`, for every degree and every scale
+matrix. -/
 theorem mgf_trace_mul_wishartGramMeasure_sqrt (ν : ℕ) (S : Matrix (Fin p) (Fin p) ℝ)
     (ht : (1 - (2 * t) • (CFC.sqrt S * (Θ : Matrix (Fin p) (Fin p) ℝ) * CFC.sqrt S)).PosDef) :
     mgf (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -184,7 +189,7 @@ theorem mgf_trace_mul_wishartGramMeasure_sqrt (ν : ℕ) (S : Matrix (Fin p) (Fi
     mgf_inner_toEuclideanLin_multivariateGaussian_sqrt S (selfAdjoint.isHermitian_coe Θ) ht,
     hexponent, Real.rpow_mul ht.det_pos.le, Real.rpow_natCast]
 
-/-- **The cumulant-generating function of a Wishart trace statistic**, the real logarithm of the
+/-- *The cumulant-generating function of a Wishart trace statistic*, the real logarithm of the
 moment-generating function on the same domain. -/
 theorem cgf_trace_mul_wishartGramMeasure_sqrt (ν : ℕ) (S : Matrix (Fin p) (Fin p) ℝ)
     (ht : (1 - (2 * t) • (CFC.sqrt S * (Θ : Matrix (Fin p) (Fin p) ℝ) * CFC.sqrt S)).PosDef) :
@@ -197,8 +202,8 @@ theorem cgf_trace_mul_wishartGramMeasure_sqrt (ν : ℕ) (S : Matrix (Fin p) (Fi
   rw [cgf, mgf_trace_mul_wishartGramMeasure_sqrt ν S ht, Real.log_rpow ht.det_pos]
 
 /-- For a positive-semidefinite scale matrix the pencil of the sandwich may be replaced by the
-pencil of the product `Θ * S`, which is the classical form of the Wishart moment-generating
-function. -/
+pencil of the product $`\Theta \cdot S`, which is the classical form of the Wishart
+moment-generating function. -/
 theorem mgf_trace_mul_wishartGramMeasure (ν : ℕ) (hS : S.PosSemidef)
     (ht : (1 - (2 * t) • (CFC.sqrt S * (Θ : Matrix (Fin p) (Fin p) ℝ) * CFC.sqrt S)).PosDef) :
     mgf (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -208,8 +213,8 @@ theorem mgf_trace_mul_wishartGramMeasure (ν : ℕ) (hS : S.PosSemidef)
   rw [mgf_trace_mul_wishartGramMeasure_sqrt ν S ht,
     hS.det_one_sub_smul_sqrt_mul_mul_sqrt_eq_det_one_sub_smul_mul _ (2 * t)]
 
-/-- For a positive-semidefinite scale matrix the cumulant-generating function is `-ν / 2` times
-the real logarithm of the determinant of the pencil of `Θ * S`. -/
+/-- For a positive-semidefinite scale matrix the cumulant-generating function is $`-\nu / 2` times
+the real logarithm of the determinant of the pencil of $`\Theta \cdot S`. -/
 theorem cgf_trace_mul_wishartGramMeasure (ν : ℕ) (hS : S.PosSemidef)
     (ht : (1 - (2 * t) • (CFC.sqrt S * (Θ : Matrix (Fin p) (Fin p) ℝ) * CFC.sqrt S)).PosDef) :
     cgf (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -221,10 +226,10 @@ theorem cgf_trace_mul_wishartGramMeasure (ν : ℕ) (hS : S.PosSemidef)
 
 /-! ### The Laplace transform on the positive-semidefinite cone -/
 
-/-- **The Laplace transform of the Gaussian-Gram Wishart law over the positive-semidefinite
-cone**, the specialization of the moment-generating function to `t = -1`. For a
-positive-semidefinite `Θ` the exponent `-trace (Θ * A)` is nonpositive on the support of the law,
-so the integral is finite at every degree and every positive-semidefinite scale. -/
+/-- *The Laplace transform of the Gaussian-Gram Wishart law over the positive-semidefinite cone*,
+the specialization of the moment-generating function to $`t = -1`. For a positive-semidefinite
+{lean}`Θ` the exponent $`-\operatorname{trace}(\Theta \cdot A)` is nonpositive on the support of the
+law, so the integral is finite at every degree and every positive-semidefinite scale. -/
 theorem integral_exp_neg_trace_mul_wishartGramMeasure (ν : ℕ) (hS : S.PosSemidef)
     (hΘ : (Θ : Matrix (Fin p) (Fin p) ℝ).PosSemidef) :
     ∫ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
@@ -251,9 +256,10 @@ theorem integral_exp_neg_trace_mul_wishartGramMeasure (ν : ℕ) (hS : S.PosSemi
 
 variable {n : ℝ}
 
-/-- Tilting the Wishart density by `exp (t * trace (Θ * A))` replaces the inverse scale `S⁻¹` in
-its exponential weight by the pencil `S⁻¹ - (2 * t) • Θ`, leaving the determinant factor and the
-normalizing constant untouched. -/
+/-- Tilting the Wishart density by $`\exp(t \cdot \operatorname{trace}(\Theta \cdot A))` replaces
+the inverse scale $`S^{-1}` in its exponential weight by the pencil
+$`S^{-1} - (2 \cdot t) \cdot \Theta`, leaving the determinant factor and the normalizing constant
+untouched. -/
 private theorem nonsingularWishartPDFReal_mul_exp_trace_mul (n t : ℝ)
     (S : Matrix (Fin p) (Fin p) ℝ)
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
@@ -285,9 +291,9 @@ private theorem nonsingularWishartPDFReal_mul_exp_trace_mul (n t : ℝ)
         (A : Matrix (Fin p) (Fin p) ℝ).PosDef}) hA,
       nonsingularWishartPDFReal_of_not_posDef n S hA, zero_mul]
 
-/-- The tilted Wishart integrand is the cone integrand of the multivariate Gamma integral with
-the scale matrix `(S⁻¹ - (2 * t) • Θ)⁻¹`, so on the positive-definite pencil its integral is that
-scale's determinant power. -/
+/-- The tilted Wishart integrand is the cone integrand of the multivariate Gamma integral with the
+scale matrix $`(S^{-1} - (2 \cdot t) \cdot \Theta)^{-1}`, so on the positive-definite pencil its
+integral is that scale's determinant power. -/
 private theorem integral_posDef_det_rpow_mul_exp_neg_trace_pencil (hn : (p : ℝ) - 1 < n)
     (hB : (S⁻¹ - (2 * t) • (Θ : Matrix (Fin p) (Fin p) ℝ)).PosDef) :
     ∫ A in {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
@@ -304,7 +310,7 @@ private theorem integral_posDef_det_rpow_mul_exp_neg_trace_pencil (hn : (p : ℝ
   exact key
 
 /-- The exponential moment of the trace statistic under the Wishart law is the integral of the
-tilted cone integrand against `TauCeti.symmetricLebesgue`, up to the Wishart constant. -/
+tilted cone integrand against {name}`TauCeti.symmetricLebesgue`, up to the Wishart constant. -/
 private theorem integrable_exp_trace_mul_nonsingularWishartMeasure_iff_integrableOn
     (hS : S.PosDef) (hn : (p : ℝ) - 1 < n) (t : ℝ) :
     Integrable (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -332,16 +338,16 @@ private theorem integrable_exp_trace_mul_nonsingularWishartMeasure_iff_integrabl
 
 /-! #### The exponential-integrability domain -/
 
-/-- **The exponential-integrability domain of a nonsingular Wishart trace statistic.** At a
-positive-definite scale and a degree in the classical range, the exponential moment of order `t`
-of `A ↦ trace (Θ * A)` under the density family is finite exactly when the pencil
-`1 - (2 * t) • (√S * Θ * √S)` is positive definite, the same condition as for the Gaussian-Gram
-family.
+/-- *The exponential-integrability domain of a nonsingular Wishart trace statistic.* At a
+positive-definite scale and a degree in the classical range, the exponential moment of order
+{lean}`t` of $`A \mapsto \operatorname{trace}(\Theta \cdot A)` under the density family is finite
+exactly when the pencil $`1 - (2 \cdot t) \cdot (\sqrt{S} \cdot \Theta \cdot \sqrt{S})` is positive
+definite, the same condition as for the Gaussian-Gram family.
 
-Tilting the density by `exp (t * trace (Θ * A))` turns its exponential weight into
-`exp (-trace ((S⁻¹ - (2 * t) • Θ) * A) / 2)`, and the cone integral of such a weight converges
-exactly when its matrix is positive definite; that matrix is the congruence of the pencil by
-`(CFC.sqrt S)⁻¹`. -/
+Tilting the density by $`\exp(t \cdot \operatorname{trace}(\Theta \cdot A))` turns its exponential
+weight into $`\exp(-\operatorname{trace}((S^{-1} - (2 \cdot t) \cdot \Theta) \cdot A) / 2)`, and the
+cone integral of such a weight converges exactly when its matrix is positive definite; that matrix
+is the congruence of the pencil by {lean}`(CFC.sqrt S)⁻¹`. -/
 theorem mem_integrableExpSet_trace_mul_nonsingularWishartMeasure_iff (hS : S.PosDef)
     (hn : (p : ℝ) - 1 < n) (t : ℝ) :
     t ∈ integrableExpSet (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -376,13 +382,13 @@ theorem mem_integrableExpSet_trace_mul_nonsingularWishartMeasure_iff (hS : S.Pos
 
 /-! #### The moment- and cumulant-generating functions -/
 
-/-- **The moment-generating function of a nonsingular Wishart trace statistic.** On its
-exponential-integrability domain it is the `-n / 2` power of the determinant of the pencil
-`1 - (2 * t) • (Θ * S)`.
+/-- *The moment-generating function of a nonsingular Wishart trace statistic.* On its
+exponential-integrability domain it is the $`-n / 2` power of the determinant of the pencil
+$`1 - (2 \cdot t) \cdot (\Theta \cdot S)`.
 
 The tilted density integrates to the multivariate Gamma integral at the scale
-`(S⁻¹ - (2 * t) • Θ)⁻¹`, whose determinant power is exactly the Wishart constant divided by that
-pencil determinant. -/
+$`(S^{-1} - (2 \cdot t) \cdot \Theta)^{-1}`, whose determinant power is exactly the Wishart constant
+divided by that pencil determinant. -/
 theorem mgf_trace_mul_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
     (ht : (1 - (2 * t) • (CFC.sqrt S * (Θ : Matrix (Fin p) (Fin p) ℝ) * CFC.sqrt S)).PosDef) :
     mgf (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -415,8 +421,9 @@ theorem mgf_trace_mul_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) 
   have hg : multivariateGamma p (n / 2) ≠ 0 := multivariateGamma_ne_zero (by linarith)
   field_simp
 
-/-- The moment-generating function in terms of the Hermitian sandwich `√S * Θ * √S`, the form
-that the spectral characteristic function continues. -/
+/-- The moment-generating function in terms of the Hermitian sandwich
+$`\sqrt{S} \cdot \Theta \cdot \sqrt{S}`, the form that the spectral characteristic function
+continues. -/
 theorem mgf_trace_mul_nonsingularWishartMeasure_sqrt (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
     (ht : (1 - (2 * t) • (CFC.sqrt S * (Θ : Matrix (Fin p) (Fin p) ℝ) * CFC.sqrt S)).PosDef) :
     mgf (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -427,7 +434,7 @@ theorem mgf_trace_mul_nonsingularWishartMeasure_sqrt (hS : S.PosDef) (hn : (p : 
   rw [hS.posSemidef.det_one_sub_smul_sqrt_mul_mul_sqrt_eq_det_one_sub_smul_mul _ (2 * t),
     mgf_trace_mul_nonsingularWishartMeasure hS hn ht]
 
-/-- **The cumulant-generating function of a nonsingular Wishart trace statistic**, the real
+/-- *The cumulant-generating function of a nonsingular Wishart trace statistic*, the real
 logarithm of the moment-generating function on the same domain. -/
 theorem cgf_trace_mul_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
     (ht : (1 - (2 * t) • (CFC.sqrt S * (Θ : Matrix (Fin p) (Fin p) ℝ) * CFC.sqrt S)).PosDef) :
@@ -442,10 +449,10 @@ theorem cgf_trace_mul_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) 
 
 /-! #### The Laplace transform on the positive-semidefinite cone -/
 
-/-- **The Laplace transform of the nonsingular Wishart law over the positive-semidefinite cone**,
-the specialization of the moment-generating function to `t = -1`. For a positive-semidefinite `Θ`
-the exponent `-trace (Θ * A)` is nonpositive on the support of the law, so no further condition
-on `Θ` is needed. -/
+/-- *The Laplace transform of the nonsingular Wishart law over the positive-semidefinite cone*, the
+specialization of the moment-generating function to $`t = -1`. For a positive-semidefinite {lean}`Θ`
+the exponent $`-\operatorname{trace}(\Theta \cdot A)` is nonpositive on the support of the law, so
+no further condition on {lean}`Θ` is needed. -/
 theorem integral_exp_neg_trace_mul_nonsingularWishartMeasure (hS : S.PosDef)
     (hn : (p : ℝ) - 1 < n) (hΘ : (Θ : Matrix (Fin p) (Fin p) ℝ).PosSemidef) :
     ∫ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),

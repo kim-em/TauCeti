@@ -9,13 +9,15 @@ public import TauCeti.Probability.Distributions.Hypoexponential.PDF
 import TauCeti.Probability.Distributions.Gamma.Pi
 import TauCeti.Probability.Distributions.Gamma.PDF
 
+set_option doc.verso true
+
 /-!
 # Strict positivity of hypoexponential densities
 
 The density of a nonempty sum of independent positive-rate exponential variables is strictly
-positive at every positive point, even when rates coincide. More precisely, if `R` bounds all
+positive at every positive point, even when rates coincide. More precisely, if $`R` bounds all
 rates from above, the density dominates the Erlang density of the same number of summands and
-rate `R`, multiplied by `∏ i, r i / R`.
+rate $`R`, multiplied by $`\prod_i r_i / R`.
 
 This comparison first holds for the product exponential measures and survives the sum
 pushforward. Continuity on the positive half-line upgrades the resulting almost-everywhere
@@ -24,7 +26,7 @@ partial-fraction coefficients.
 
 ## References
 
-* S. M. Ross, *Introduction to Probability Models*, 12th ed., Academic Press (2019), Chapter 5.
+* S. M. Ross, _Introduction to Probability Models_, 12th ed., Academic Press (2019), Chapter 5.
 -/
 
 public section
@@ -107,7 +109,7 @@ theorem mul_gammaPDFReal_le_hypoexponentialPDFReal [Nonempty ι]
     isOpen_Ioi (hleft.sup hright) hright hx
   exact (max_eq_right_iff).1 heq
 
-/-- The density of a nonempty valid hypoexponential law is strictly positive on `(0, ∞)`. -/
+/-- The density of a nonempty valid hypoexponential law is strictly positive on $`(0, \infty)`. -/
 theorem hypoexponentialPDFReal_pos [Nonempty ι] (hr : ∀ i, 0 < r i) (hx : 0 < x) :
     0 < hypoexponentialPDFReal r x := by
   have hR : ∀ i, r i ≤ ∑ j, r j := fun i ↦

@@ -9,18 +9,22 @@ public import TauCeti.Probability.Ergodic.FixedSpace
 public import Mathlib.Dynamics.BirkhoffSum.NormedSpace
 public import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Analysis.InnerProductSpace.MeanErgodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean ergodic projection for measure-preserving maps
 
-This file defines the orthogonal projection from vector-valued `L²` onto the fixed space of the
+This file defines the orthogonal projection from vector-valued $`L^2` onto the fixed space of the
 composition operator associated to a measure-preserving endomorphism. It characterizes the
 projection by membership, fixed points, its range, and the orthogonal error.
 
-The main theorem, `birkhoffAverage_tendsto_metProjection`, says that the Birkhoff averages of the
-composition operator converge in `L²` to this projection. It specializes Mathlib's von Neumann
-mean ergodic theorem
-`ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection` to the `L²` composition
+The main theorem,
+{forward (full := TauCeti.Probability.birkhoffAverage_tendsto_metProjection)}`birkhoffAverage_tendsto_metProjection`,
+says that the Birkhoff averages of the composition operator converge in $`L^2` to this projection.
+It specializes Mathlib's von Neumann mean ergodic theorem
+{name}`ContinuousLinearMap.tendsto_birkhoffAverage_orthogonalProjection` to the $`L^2` composition
 isometry.
 -/
 
@@ -39,7 +43,7 @@ variable {Ω 𝕜 E : Type*} [MeasurableSpace Ω] [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   {μ : Measure Ω}
 
-/-- The mean-ergodic projection onto the `L²` observables fixed by composition with `T`. -/
+/-- The mean-ergodic projection onto the $`L^2` observables fixed by composition with {lean}`T`. -/
 def metProjection (T : Ω → Ω) (hT : MeasurePreserving T μ μ) :
     Lp E 2 μ →L[𝕜] Lp E 2 μ :=
   (fixedSpace (𝕜 := 𝕜) (E := E) (p := 2) T hT).starProjection
@@ -50,7 +54,7 @@ theorem metProjection_mem_fixedSpace (T : Ω → Ω) (hT : MeasurePreserving T �
   rw [metProjection]
   exact Submodule.starProjection_apply_mem _ _
 
-/-- The mean-ergodic projection fixes exactly the invariant `L²` observables. -/
+/-- The mean-ergodic projection fixes exactly the invariant $`L^2` observables. -/
 @[simp]
 theorem metProjection_eq_self_iff (T : Ω → Ω) (hT : MeasurePreserving T μ μ) (g : Lp E 2 μ) :
     metProjection (𝕜 := 𝕜) T hT g = g ↔
@@ -86,7 +90,7 @@ theorem metProjection_id :
     ((mem_fixedSpace_iff (𝕜 := 𝕜) (E := E) (p := 2) (MeasurePreserving.id μ) g).2
       (Lp.compMeasurePreserving_id_apply g))
 
-/-- The Birkhoff averages of the `L²` composition operator converge to the mean-ergodic
+/-- The Birkhoff averages of the $`L^2` composition operator converge to the mean-ergodic
 projection onto its fixed space. -/
 theorem birkhoffAverage_tendsto_metProjection (T : Ω → Ω)
     (hT : MeasurePreserving T μ μ) (g : Lp E 2 μ) :

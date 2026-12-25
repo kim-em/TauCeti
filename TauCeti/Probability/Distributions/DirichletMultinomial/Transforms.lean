@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.DirichletMultinomial.Basic
 public import Mathlib.Probability.Moments.Basic
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Transforms of Dirichlet-multinomial laws
 
@@ -20,7 +22,7 @@ one category; integrability also holds at invalid concentrations, whose measure 
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 40.
 -/
 
@@ -36,7 +38,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] [Nonempty ι]
 
 /-- Every real observable of the Euclidean Dirichlet-multinomial count vector has exponential
-integrability domain all of `ℝ`, including invalid concentration parameters. -/
+integrability domain all of $`\mathbb{R}`, including invalid concentration parameters. -/
 @[simp]
 theorem integrableExpSet_map_multinomialToEuclidean_dirichletMultinomialMeasure
     (n : ℕ) (a : ι → ℝ) (f : EuclideanSpace ℝ ι → ℝ) :
@@ -61,7 +63,7 @@ theorem mgf_inner_dirichletMultinomialMeasure {a : ι → ℝ} (ha : ∀ i, 0 < 
 
 open Classical in
 /-- The directional cgf is the logarithm of the finite Gamma-ratio exponential sum,
-on its full domain `ℝ`. -/
+on its full domain $`\mathbb{R}`. -/
 theorem cgf_inner_dirichletMultinomialMeasure {a : ι → ℝ} (ha : ∀ i, 0 < a i)
     (n : ℕ) (θ : EuclideanSpace ℝ ι) (t : ℝ) :
     cgf (fun x ↦ ⟪θ, x⟫)

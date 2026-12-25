@@ -8,46 +8,48 @@ module
 public import TauCeti.Data.Nat.Choose.Vandermonde
 public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multivariate hypergeometric distribution
 
-A population of `N = ∑ i, K i` objects is split into finitely many categories, category `i`
-containing `K i` objects.  Drawing `n` objects uniformly without replacement, the vector `k` of
+A population of $`N = \sum_i K(i)` objects is split into finitely many categories, category $`i`
+containing $`K(i)` objects.  Drawing $`n` objects uniformly without replacement, the vector $`k` of
 counts drawn from each category has the multivariate hypergeometric law, with mass
 
-```text
-  (∏ i, choose (K i) (k i)) / choose N n
-```
+$$`\frac{\prod_i \binom{K(i)}{k(i)}}{\binom{N}{n}}`
 
-at count vectors `k` whose coordinates sum to `n`, and zero mass elsewhere.  Since a count vector
-with `k i ≤ K i` for all `i` has total at most `N`, the law is the zero measure when `n > N`.
+at count vectors $`k` whose coordinates sum to $`n`, and zero mass elsewhere.  Since a count vector
+with $`k i \le K i` for all $`i` has total at most $`N`, the law is the zero measure when $`n > N`.
 
-This file defines the law as a finite weighted sum of Dirac measures on count vectors `ι → ℕ`,
-proves its normalization from the multivariate Vandermonde identity, and provides its singleton
-masses, exact support, deterministic boundary laws, finite-sum integration formula and parameter
-measurability.
+This file defines the law as a finite weighted sum of Dirac measures on count vectors
+$`\iota \to \mathbb{N}`, proves its normalization from the multivariate Vandermonde identity, and
+provides its singleton masses, exact support, deterministic boundary laws, finite-sum integration
+formula and parameter measurability.
 
 ## Main definitions and results
 
-* `TauCeti.Probability.multivariateHypergeometricWeight`: the `ℝ≥0∞`-valued mass of a count
-  vector.
-* `TauCeti.Probability.multivariateHypergeometricMeasure`: the multivariate hypergeometric
+* {forward}`TauCeti.Probability.multivariateHypergeometricWeight`: the
+  $`\mathbb{R}\ge0\infty`-valued mass of a count vector.
+* {forward}`TauCeti.Probability.multivariateHypergeometricMeasure`: the multivariate hypergeometric
   measure on count vectors.
-* `TauCeti.Probability.isProbabilityMeasure_multivariateHypergeometricMeasure`: normalization
-  when the sample size does not exceed the population size.
-* `TauCeti.Probability.multivariateHypergeometricMeasure_singleton`: the exact singleton mass.
-* `TauCeti.Probability.multivariateHypergeometricMeasure_singleton_ne_zero_iff`: the exact
+* {forward}`TauCeti.Probability.isProbabilityMeasure_multivariateHypergeometricMeasure`:
+  normalization when the sample size does not exceed the population size.
+* {forward}`TauCeti.Probability.multivariateHypergeometricMeasure_singleton`: the exact singleton
+  mass.
+* {forward}`TauCeti.Probability.multivariateHypergeometricMeasure_singleton_ne_zero_iff`: the exact
   support.
-* `TauCeti.Probability.multivariateHypergeometricMeasure_zero_sample` and
-  `TauCeti.Probability.multivariateHypergeometricMeasure_full_sample`: the deterministic
+* {forward}`TauCeti.Probability.multivariateHypergeometricMeasure_zero_sample` and
+  {forward}`TauCeti.Probability.multivariateHypergeometricMeasure_full_sample`: the deterministic
   sample-size boundaries.
-* `TauCeti.Probability.integral_multivariateHypergeometricMeasure`: integration as a finite
+* {forward}`TauCeti.Probability.integral_multivariateHypergeometricMeasure`: integration as a finite
   weighted sum.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 39.
 -/
 
@@ -67,10 +69,11 @@ variable {ι : Type*} [Fintype ι]
 open scoped Classical in
 section
 
-/-- The mass assigned to a count vector `k` by category sizes `K`, for the sample size `∑ i, k i`.
+/-- The mass assigned to a count vector {lean}`k` by category sizes {lean}`K`, for the sample size
+{lean}`∑ i, k i`.
 
-The multivariate hypergeometric measure of sample size `n` assigns this mass to the count vectors
-of total `n`. -/
+The multivariate hypergeometric measure of sample size $`n` assigns this mass to the count vectors
+of total $`n`. -/
 def multivariateHypergeometricWeight (K k : ι → ℕ) : ℝ≥0∞ :=
   (∏ i, ((K i).choose (k i) : ℝ≥0∞)) / ((∑ i, K i).choose (∑ i, k i) : ℝ≥0∞)
 
@@ -104,8 +107,8 @@ theorem multivariateHypergeometricWeight_toReal (K k : ι → ℕ) :
       (∏ i, ((K i).choose (k i) : ℝ)) / ((∑ i, K i).choose (∑ i, k i) : ℝ) := by
   simp [multivariateHypergeometricWeight, ENNReal.toReal_div, ENNReal.toReal_prod]
 
-/-- The multivariate hypergeometric weights of the count vectors of total `n` sum to one when
-`n` does not exceed the population size. -/
+/-- The multivariate hypergeometric weights of the count vectors of total {lean}`n` sum to one when
+{lean}`n` does not exceed the population size. -/
 theorem sum_multivariateHypergeometricWeight (K : ι → ℕ) {n : ℕ} (hn : n ≤ ∑ i, K i) :
     ∑ k ∈ Finset.piAntidiag Finset.univ n, multivariateHypergeometricWeight K k = 1 := by
   calc
@@ -119,11 +122,12 @@ theorem sum_multivariateHypergeometricWeight (K : ι → ℕ) {n : ℕ} (hn : n 
         (Finset.sum_piAntidiag_prod_choose Finset.univ K n)
     _ = 1 := ENNReal.div_self (by exact_mod_cast Nat.choose_ne_zero hn) (by simp)
 
-/-- The multivariate hypergeometric distribution with category sizes `K` and sample size `n`.
+/-- The multivariate hypergeometric distribution with category sizes {lean}`K` and sample size
+{lean}`n`.
 
-It is the law of the category counts in a uniform sample of size `n` drawn without replacement
-from a population with `K i` objects in category `i`.  It is a probability measure when
-`n ≤ ∑ i, K i`, and the zero measure otherwise. -/
+It is the law of the category counts in a uniform sample of size {lean}`n` drawn without replacement
+from a population with $`K(i)` objects in category $`i`.  It is a probability measure when
+{lean}`n ≤ ∑ i, K i`, and the zero measure otherwise. -/
 def multivariateHypergeometricMeasure (K : ι → ℕ) (n : ℕ) : Measure (ι → ℕ) :=
   ∑ k ∈ Finset.piAntidiag Finset.univ n, multivariateHypergeometricWeight K k • Measure.dirac k
 
@@ -161,7 +165,7 @@ theorem multivariateHypergeometricMeasure_real_singleton (K : ι → ℕ) (n : �
   · simp
 
 /-- The singleton mass of a multivariate hypergeometric law is nonzero exactly for the count
-vectors of total `n` which overdraw no category. -/
+vectors of total {lean}`n` which overdraw no category. -/
 theorem multivariateHypergeometricMeasure_singleton_ne_zero_iff (K : ι → ℕ) (n : ℕ)
     (k : ι → ℕ) :
     multivariateHypergeometricMeasure K n {k} ≠ 0 ↔ ∑ i, k i = n ∧ ∀ i, k i ≤ K i := by
@@ -195,7 +199,7 @@ theorem isProbabilityMeasure_multivariateHypergeometricMeasure_iff (K : ι → �
   rw [multivariateHypergeometricMeasure_eq_zero_of_lt (lt_of_not_ge hn)] at h
   exact IsProbabilityMeasure.ne_zero (0 : Measure (ι → ℕ)) rfl
 
-/-- A multivariate hypergeometric law is concentrated on count vectors of total `n` which
+/-- A multivariate hypergeometric law is concentrated on count vectors of total {lean}`n` which
 overdraw no category. -/
 theorem ae_multivariateHypergeometricMeasure (K : ι → ℕ) (n : ℕ) :
     ∀ᵐ k ∂multivariateHypergeometricMeasure K n, ∑ i, k i = n ∧ ∀ i, k i ≤ K i := by
@@ -241,7 +245,7 @@ theorem integrable_multivariateHypergeometricMeasure {E : Type*} [SeminormedAddG
     (integrable_dirac (by simp)).smul_measure (multivariateHypergeometricWeight_ne_top K k)
 
 /-- Integration against a multivariate hypergeometric law is the corresponding finite weighted
-sum over the count vectors of total `n`. -/
+sum over the count vectors of total {lean}`n`. -/
 theorem integral_multivariateHypergeometricMeasure {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (f : (ι → ℕ) → E) (K : ι → ℕ) (n : ℕ) :
     ∫ k, f k ∂multivariateHypergeometricMeasure K n =

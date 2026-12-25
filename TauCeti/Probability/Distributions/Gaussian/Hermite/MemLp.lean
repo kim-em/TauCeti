@@ -9,21 +9,27 @@ public import Mathlib.RingTheory.Polynomial.Hermite.Basic
 public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 public import TauCeti.RingTheory.Polynomial.Hermite.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `L²` membership of the Hermite polynomials against a Gaussian measure
+# $`L^2` membership of the Hermite polynomials against a Gaussian measure
 
-This file specializes the generic Gaussian/polynomial `L²` membership of
-`TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp` to the probabilists' Hermite
-polynomials `Polynomial.hermite n`.  The Hermite statement `memLp_hermite_gaussianReal` is the
-variance-general `L²` membership of the normalized Hermite polynomials `Hₙ / √(n!)` under
-`gaussianReal 0 v`.
+This file specializes the generic Gaussian/polynomial $`L^2` membership of
+{module}`TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp` to the probabilists' Hermite
+polynomials {forward_lean}`Polynomial.hermite n`. The Hermite statement
+{forward (full := TauCeti.memLp_hermite_gaussianReal)}`memLp_hermite_gaussianReal` is the
+variance-general $`L^2` membership of the normalized Hermite polynomials $`H_n / \sqrt{n!}` under
+$`\operatorname{gaussianReal}(0, v)`.
 
-The scalar-generic cast to `[RCLike 𝕜]` (so that the statement serves `Lp 𝕜 2 μ` uniformly for
-`𝕜 = ℝ` and `𝕜 = ℂ`) reuses Mathlib's `MemLp.ofReal`, rewriting the `algebraMap ℝ 𝕜` cast to
-`RCLike.ofReal`.
+The scalar-generic cast to {forward_lean}`[RCLike 𝕜]` (so that the statement serves
+$`L^2(\mu; \mathbb{k})` uniformly for $`\mathbb{k} = \mathbb{R}` and $`\mathbb{k} = \mathbb{C}`)
+reuses Mathlib's {name (full := MeasureTheory.MemLp.ofReal)}`MemLp.ofReal`, rewriting the
+$`\operatorname{algebraMap}(\mathbb{R}, \mathbb{k})` cast to {name}`RCLike.ofReal`.
 
-The `Polynomial` evaluation API and `MemLp.ofReal` are consumed, not re-derived.
+The {name}`Polynomial` evaluation API and {name (full := MeasureTheory.MemLp.ofReal)}`MemLp.ofReal`
+are consumed, not re-derived.
 -/
 
 public section
@@ -38,10 +44,10 @@ open scoped NNReal ENNReal
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- **Variance-general `L²` membership.** The normalized probabilists' Hermite polynomial
-`Hₙ / √(n!)`, cast into `𝕜`, is square-integrable against every centred real Gaussian
-`gaussianReal 0 v`.  Immediate from `memLp_eval_gaussianReal` (Hermite is a polynomial) and the
-scalar cast `MemLp.ofReal`. -/
+/-- *Variance-general $`L^2` membership.* The normalized probabilists' Hermite polynomial
+$`H_n / \sqrt{n!}`, cast into {lean}`𝕜`, is square-integrable against every centred real Gaussian
+{lean}`gaussianReal 0 v`. Immediate from {name}`memLp_eval_gaussianReal` (Hermite is a polynomial)
+and the scalar cast {name}`MemLp.ofReal`. -/
 theorem memLp_hermite_gaussianReal (n : ℕ) (v : ℝ≥0) :
     MemLp (fun x => (algebraMap ℝ 𝕜) (aeval x (hermite n) / Real.sqrt (n.factorial))) 2
       (gaussianReal 0 v) := by

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.TruncatedNormal.Basic
 public import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.Dirac
 
+set_option doc.verso true
+
 /-!
 # Support of interval-truncated normal laws
 
@@ -23,7 +25,7 @@ open and closed intervals.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), Chapter 13.
 -/
 
@@ -35,9 +37,9 @@ open scoped ENNReal NNReal
 namespace TauCeti.Probability
 
 open Classical in
-/-- The support of a normal law truncated between extended bounds `l < r`. At positive
+/-- The support of a normal law truncated between extended bounds $`l < r`. At positive
 variance it is the closed interval, independently of endpoint conventions. At zero variance
-it is `{m}` or empty according to whether the truncation retains the location. -/
+it is {lean}`({m} : Set ℝ)` or empty according to whether the truncation retains the location. -/
 theorem support_truncatedNormalMeasure (m : ℝ) (v : ℝ≥0) {s : Set ℝ} {l r : EReal}
     (hlr : l < r) (hs₁ : Real.toEReal ⁻¹' Ioo l r ⊆ s)
     (hs₂ : s ⊆ Real.toEReal ⁻¹' Icc l r) :

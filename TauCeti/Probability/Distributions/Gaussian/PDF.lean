@@ -7,20 +7,27 @@ module
 
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Distributions.Gaussian.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 /-!
 # Density API for the real Gaussian distribution
 
-This file connects nondegenerate real Gaussian laws to `HasPDF` and identifies `pdf` at every
-variance, including the singular zero-variance boundary. It also computes the logarithm of the
-density and, for a nonzero variance, writes the real mass of a set as the integral of the density
-over it (`measureReal_gaussianReal_eq_setIntegral`), and shows that a weighted geometric mean of
-two Gaussian densities of a common variance is a multiple of a Gaussian density
-(`gaussianPDFReal_rpow_mul_rpow_one_sub`, `gaussianPDF_rpow_mul_rpow_one_sub`), as is the geometric
-mean of two Gaussian densities of arbitrary variances (`sqrt_gaussianPDFReal_mul_gaussianPDFReal`).
-For `w ≠ 0` it also shows that the law `N(m, v)` weighted by `p_w(x, y) / p_{v+w}(m, y)`, with
-`p_t(x, y)` the Gaussian density of mean `x` and variance `t` at `y`, is the Gaussian law of mean
-`(w m + v y) / (v + w)` and variance `v w / (v + w)`
-(`withDensity_gaussianPDFReal_div_gaussianReal`).
+This file connects nondegenerate real Gaussian laws to {name}`MeasureTheory.HasPDF` and identifies
+{name}`MeasureTheory.pdf` at every variance, including the singular zero-variance boundary. It also
+computes the logarithm of the density and, for a nonzero variance, writes the real mass of a set as
+the integral of the density over it
+({forward (full := TauCeti.Probability.measureReal_gaussianReal_eq_setIntegral)}`measureReal_gaussianReal_eq_setIntegral`),
+and shows that a weighted geometric mean of two Gaussian densities of a common variance is a
+multiple of a Gaussian density
+({forward (full := TauCeti.Probability.gaussianPDFReal_rpow_mul_rpow_one_sub)}`gaussianPDFReal_rpow_mul_rpow_one_sub`,
+{forward (full := TauCeti.Probability.gaussianPDF_rpow_mul_rpow_one_sub)}`gaussianPDF_rpow_mul_rpow_one_sub`),
+as is the geometric mean of two Gaussian densities of arbitrary variances
+({forward (full := TauCeti.Probability.sqrt_gaussianPDFReal_mul_gaussianPDFReal)}`sqrt_gaussianPDFReal_mul_gaussianPDFReal`).
+For $`w \ne 0` it also shows that the law $`N(m, v)` weighted by $`p_w(x, y) / p_{v+w}(m, y)`, with
+$`p_t(x, y)` the Gaussian density of mean $`x` and variance $`t` at $`y`, is the Gaussian law of
+mean $`(w m + v y) / (v + w)` and variance $`v w / (v + w)`
+({forward (full := TauCeti.Probability.withDensity_gaussianPDFReal_div_gaussianReal)}`withDensity_gaussianPDFReal_div_gaussianReal`).
 -/
 public section
 noncomputable section
@@ -30,20 +37,20 @@ namespace TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 /-- A variable with a nondegenerate Gaussian law has a density.
 
-`v ≠ 0` is required, not merely convenient: `gaussianReal m 0` is `Measure.dirac m`, which is
-singular with respect to `volume`. -/
+$`v \ne 0` is required, not merely convenient: {lean}`gaussianReal m 0` is {lean}`Measure.dirac m`,
+which is singular with respect to {name}`volume`. -/
 theorem hasPDF_of_hasLaw_gaussianReal {m : ℝ} {v : ℝ≥0} (hv : v ≠ 0)
     (hX : HasLaw X (gaussianReal m v) P) : HasPDF X P :=
   HasLaw.hasPDF (by rwa [gaussianReal_of_var_ne_zero _ hv] at hX)
     (measurable_gaussianPDF m v).aemeasurable
-/-- The density of a Gaussian law is `gaussianPDF`, at **every** variance. -/
+/-- The density of a Gaussian law is {name}`gaussianPDF`, at *every* variance. -/
 theorem pdf_eq_gaussianPDF_of_hasLaw_gaussianReal {m : ℝ} {v : ℝ≥0}
     (hX : HasLaw X (gaussianReal m v) P) : pdf X P =ᵐ[volume] gaussianPDF m v := by
   rw [pdf_def, hX.map_eq]
   exact rnDeriv_gaussianReal m v
 /-- The logarithm of the Gaussian density is
-`log (gaussianPDFReal m w y) = -log (2πw) / 2 - (y - m)² / (2w)`. At `w = 0` both sides are `0`,
-since `Real.log 0 = 0` and division by `0` gives `0`. -/
+$`\log(\operatorname{gaussianPDFReal}(m, w, y)) = -\log(2\pi w) / 2 - (y - m)^2 / (2w)`. At $`w = 0`
+both sides are $`0`, since {lean}`Real.log 0 = 0` and division by $`0` gives $`0`. -/
 theorem log_gaussianPDFReal (m : ℝ) (w : ℝ≥0) (y : ℝ) :
     Real.log (gaussianPDFReal m w y) = -Real.log (2 * π * w) / 2 - (y - m) ^ 2 / (2 * w) := by
   rcases eq_or_ne w 0 with rfl | hw
@@ -51,16 +58,17 @@ theorem log_gaussianPDFReal (m : ℝ) (w : ℝ≥0) (y : ℝ) :
   rw [gaussianPDFReal_def, Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_inv,
     Real.log_sqrt (by positivity), Real.log_exp]
   ring
-/-- For a nonzero variance, the real mass of a set `s` under `gaussianReal m v` is the integral
-of the Gaussian density over `s`. -/
+/-- For a nonzero variance, the real mass of a set {lean}`s` under {lean}`gaussianReal m v` is the
+integral of the Gaussian density over {lean}`s`. -/
 theorem measureReal_gaussianReal_eq_setIntegral (m : ℝ) {v : ℝ≥0} (hv : v ≠ 0) (s : Set ℝ) :
     (gaussianReal m v).real s = ∫ t in s, gaussianPDFReal m v t := by
   rw [measureReal_def, gaussianReal_apply_eq_integral m hv,
     ENNReal.toReal_ofReal (integral_nonneg fun t => gaussianPDFReal_nonneg m v t)]
-/-- A weighted geometric mean of two Gaussian densities of a common variance `v` is a
-multiple of the Gaussian density at the weighted mean:
-`φ_{m₀}^α φ_{m₁}^(1-α) = exp (α (α - 1) (m₀ - m₁)² / (2v)) φ_{α m₀ + (1 - α) m₁}`, for every real
-`α`. This is completing the square in the exponent. At `v = 0` both sides are `0`. -/
+/-- A weighted geometric mean of two Gaussian densities of a common variance {lean}`v` is a multiple
+of the Gaussian density at the weighted mean:
+$`\varphi_{m_0}^{\alpha} \varphi_{m_1}^{1-\alpha} = \exp (\alpha (\alpha - 1) (m_0 - m_1)^2 / (2v)) \varphi_{\alpha m_0 + (1 - \alpha) m_1}`,
+for every real {lean}`α`. This is completing the square in the exponent. At $`v = 0` both sides are
+$`0`. -/
 theorem gaussianPDFReal_rpow_mul_rpow_one_sub (m₀ m₁ : ℝ) (v : ℝ≥0) (α y : ℝ) :
     gaussianPDFReal m₀ v y ^ α * gaussianPDFReal m₁ v y ^ (1 - α) =
       Real.exp (α * (α - 1) * (m₀ - m₁) ^ 2 / (2 * v)) *
@@ -75,9 +83,9 @@ theorem gaussianPDFReal_rpow_mul_rpow_one_sub (m₀ m₁ : ℝ) (v : ℝ≥0) (�
     log_gaussianPDFReal, log_gaussianPDFReal, log_gaussianPDFReal]
   congr 1
   ring
-/-- The `ℝ≥0∞`-valued form of `gaussianPDFReal_rpow_mul_rpow_one_sub`:
-`φ_{m₀}^α φ_{m₁}^(1-α) = exp (α (α - 1) (m₀ - m₁)² / (2v)) φ_{α m₀ + (1 - α) m₁}` for every
-variance `v` and every real `α`. At `v = 0` both sides are `0`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued form of {name}`gaussianPDFReal_rpow_mul_rpow_one_sub`:
+$`\varphi_{m_0}^{\alpha} \varphi_{m_1}^{1-\alpha} = \exp (\alpha (\alpha - 1) (m_0 - m_1)^2 / (2v)) \varphi_{\alpha m_0 + (1 - \alpha) m_1}`
+for every variance {lean}`v` and every real {lean}`α`. At $`v = 0` both sides are $`0`. -/
 theorem gaussianPDF_rpow_mul_rpow_one_sub (m₀ m₁ : ℝ) (v : ℝ≥0) (α y : ℝ) :
     gaussianPDF m₀ v y ^ α * gaussianPDF m₁ v y ^ (1 - α) =
       ENNReal.ofReal (Real.exp (α * (α - 1) * (m₀ - m₁) ^ 2 / (2 * v))) *
@@ -94,10 +102,11 @@ theorem gaussianPDF_rpow_mul_rpow_one_sub (m₀ m₁ : ℝ) (v : ℝ≥0) (α y 
     ← ENNReal.ofReal_mul (Real.rpow_nonneg (gaussianPDFReal_nonneg _ _ _) _),
     ← ENNReal.ofReal_mul (Real.exp_pos _).le,
     gaussianPDFReal_rpow_mul_rpow_one_sub m₀ m₁ v]
-/-- The geometric mean of the Gaussian densities `φ_{a,v}` and `φ_{b,w}` is a multiple of a
-Gaussian density: `√(φ_{a,v} φ_{b,w}) = √(2√(vw)/(v + w)) exp(-(a - b)²/(4(v + w))) φ_{c,u}`, with
-mean `c = (w a + v b)/(v + w)` and variance `u = 2vw/(v + w)`. This is completing the square in
-the exponent. It holds for all variances: when `v = 0` or `w = 0` both sides are `0`. -/
+/-- The geometric mean of the Gaussian densities $`\varphi_{a,v}` and $`\varphi_{b,w}` is a multiple
+of a Gaussian density:
+$`\sqrt{\varphi_{a,v} \varphi_{b,w}} = \sqrt{2\sqrt{vw}/(v + w)} \exp(-(a - b)^2/(4(v + w))) \varphi_{c,u}`,
+with mean $`c = (w a + v b)/(v + w)` and variance $`u = 2vw/(v + w)`. This is completing the square
+in the exponent. It holds for all variances: when $`v = 0` or $`w = 0` both sides are $`0`. -/
 theorem sqrt_gaussianPDFReal_mul_gaussianPDFReal (a b : ℝ) (v w : ℝ≥0) (x : ℝ) :
     √(gaussianPDFReal a v x * gaussianPDFReal b w x) =
       √(2 * √((v : ℝ) * w) / (v + w)) * Real.exp (-(a - b) ^ 2 / (4 * (v + w))) *
@@ -138,11 +147,11 @@ theorem sqrt_gaussianPDFReal_mul_gaussianPDFReal (a b : ℝ) (v w : ℝ≥0) (x 
   linear_combination rexp (-(x - a) ^ 2 / (2 * V)) * rexp (-(x - b) ^ 2 / (2 * W)) * hconst +
     (√(2 * √(V * W) / (V + W)) * (√(2 * π * U))⁻¹) ^ 2 * hexp
 
-/-- **Completing the square for Gaussian laws.** For `w ≠ 0`, the Gaussian law `N(m, v)` with
-density `x ↦ p_w(x, y) / p_{v+w}(m, y)` is `N((w m + v y) / (v + w), v w / (v + w))`, where
-`p_t(x, y)` is `gaussianPDFReal x t y`. This is the law of a Gaussian variable `X` of law `N(m, v)`
-given that `X + Z = y`, for an independent `Z` of law `N(0, w)`. The variance `v = 0` is included:
-both sides are the Dirac law at `m`. -/
+/-- *Completing the square for Gaussian laws.* For $`w \ne 0`, the Gaussian law $`N(m, v)` with
+density $`x \mapsto p_w(x, y) / p_{v+w}(m, y)` is $`N((w m + v y) / (v + w), v w / (v + w))`, where
+$`p_t(x, y)` is {forward_lean}`gaussianPDFReal x t y`. This is the law of a Gaussian variable $`X`
+of law $`N(m, v)` given that $`X + Z = y`, for an independent $`Z` of law $`N(0, w)`. The variance
+$`v = 0` is included: both sides are the Dirac law at {lean}`m`. -/
 theorem withDensity_gaussianPDFReal_div_gaussianReal (m y : ℝ) (v : ℝ≥0) {w : ℝ≥0} (hw : w ≠ 0) :
     (gaussianReal m v).withDensity
         (fun x ↦ ENNReal.ofReal (gaussianPDFReal x w y / gaussianPDFReal m (v + w) y)) =

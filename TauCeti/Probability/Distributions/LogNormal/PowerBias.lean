@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.LogNormal.Basic
 import TauCeti.MeasureTheory.Measure.Tilted
 import TauCeti.Probability.Distributions.Tilted
 
+set_option doc.verso true
+
 /-!
 # Power biasing of log-normal laws
 
@@ -25,7 +27,7 @@ open MeasureTheory ProbabilityTheory Real Set
 
 namespace TauCeti.Probability
 
-/-- Power biasing a log-normal law shifts its log-mean by `q * v`. -/
+/-- Power biasing a log-normal law shifts its log-mean by $`q \cdot v`. -/
 @[simp]
 theorem powerBias_logNormalMeasure (m : ℝ) (v : ℝ≥0) (q : ℝ) :
     (logNormalMeasure m v).powerBias q = logNormalMeasure (m + q * v) v := by

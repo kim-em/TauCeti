@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Uniform.Basic
 public import TauCeti.Probability.Moments.Variance
 
+set_option doc.verso true
+
 /-!
 # Centered moments of uniform intervals
 

@@ -9,21 +9,24 @@ public import TauCeti.Probability.Distributions.MatrixNormal.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Transforms
 public import TauCeti.LinearAlgebra.Matrix.Vec
 
+set_option doc.verso true
+
 /-!
 # Directional transforms of matrix normal laws
 
-For a matrix normal matrix `X` with mean `M`, row covariance `U` and column covariance `V`,
-the real linear statistic `trace (Tᵀ * X)` is Gaussian with mean `trace (Tᵀ * M)` and variance
-`trace (Tᵀ * U * T * V)`. This identifies its moment-generating, cumulant-generating and
-characteristic functions through column-stacking vectorization. Positive semidefinite
-covariances suffice, including singular covariances and empty row or column types.
+For a matrix normal matrix $`X` with mean $`M`, row covariance $`U` and column covariance $`V`, the
+real linear statistic $`\operatorname{trace}(T^T \cdot X)` is Gaussian with mean
+$`\operatorname{trace}(T^T \cdot M)` and variance
+$`\operatorname{trace}(T^T \cdot U \cdot T \cdot V)`. This identifies its moment-generating,
+cumulant-generating and characteristic functions through column-stacking vectorization. Positive
+semidefinite covariances suffice, including singular covariances and empty row or column types.
 
 Every directional exponential moment exists, also for invalid covariance parameters, where
 the matrix normal law is the point mass at its mean.
 
 ## References
 
-* A. K. Gupta and D. K. Nagar, *Matrix Variate Distributions*, Chapman & Hall/CRC, 2000,
+* A. K. Gupta and D. K. Nagar, _Matrix Variate Distributions_, Chapman & Hall/CRC, 2000,
   chapter 2.
 -/
 
@@ -149,7 +152,7 @@ theorem cgf_trace_transpose_mul_matrixNormalMeasure (M T : Matrix ι κ ℝ)
       (Tᵀ * M).trace * t + (Tᵀ * U * T * V).trace * t ^ 2 / 2 := by
   rw [cgf, mgf_trace_transpose_mul_matrixNormalMeasure M T hU hV, Real.log_exp]
 
-/-- The characteristic function of a matrix normal linear statistic, with kernel `exp (itx)`.
+/-- The characteristic function of a matrix normal linear statistic, with kernel $`\exp(itx)`.
 The variance term retains its value at singular covariance parameters. -/
 theorem charFun_map_trace_transpose_mul_matrixNormalMeasure (M T : Matrix ι κ ℝ)
     {U : Matrix ι ι ℝ} {V : Matrix κ κ ℝ} (hU : U.PosSemidef) (hV : V.PosSemidef) (t : ℝ) :

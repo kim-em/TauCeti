@@ -10,57 +10,62 @@ public import Mathlib.Probability.UniformOn
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Cdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform measures on finite types
 
 This file develops uniform probability measures on finite discrete spaces.  It identifies the
-conditional counting measure `ProbabilityTheory.uniformOn` with Mathlib's finite Dirac-sum
+conditional counting measure {name}`ProbabilityTheory.uniformOn` with Mathlib's finite Dirac-sum
 measure, computes its masses and Bochner integrals, and shows that embeddings transport finite
-uniform measures to uniform measures on their images, including uniform `n`-element subsets. For
+uniform measures to uniform measures on their images, including uniform $`n`-element subsets. For
 labels in a measurable space, it computes masses by counting inputs, retaining multiplicities of
 repeated labels; for real labels, it also computes the cdf. Quantile formulas and endpoint limits
-are in `TauCeti.Probability.Distributions.Uniform.Quantile`.
+are in {module -checked}`TauCeti.Probability.Distributions.Uniform.Quantile`.
 
 ## Main results
 
-* `Finset.uniformOn_coe_finset_eq_uniformOfFinset`: the conditional-counting and
+* {forward}`Finset.uniformOn_coe_finset_eq_uniformOfFinset`: the conditional-counting and
   finite Dirac-sum constructions agree.
-* `Finset.support_uniformOn_coe_finset`: in a T₁ space, the topological support of a finite
+* {forward}`Finset.support_uniformOn_coe_finset`: in a T₁ space, the topological support of a finite
   uniform law is its finite set.
-* `Finset.uniformOn_univ_real_finset`: finite-type uniform masses are normalized cardinalities.
-* `Finset.integral_uniformOn_finset`: integration against a finite uniform law is a
+* {forward}`Finset.uniformOn_univ_real_finset`: finite-type uniform masses are normalized
+  cardinalities.
+* {forward}`Finset.integral_uniformOn_finset`: integration against a finite uniform law is a
   normalized finite sum.
-* `TauCeti.Probability.integral_uniformOn_univ_eq_expect`: on a finite type it is the average
-  `𝔼 x, f x`.
-* `TauCeti.Probability.setIntegral_uniformOn_univ_prod`: a set integral on the product with a
-  finite uniform law is the average of the integrals over the sections.
-* `Finset.measureReal_map_uniformOn_finset_apply` and `Finset.cdf_map_uniformOn_finset`:
-  label masses and cumulative masses are proportions of inputs.
-* `Set.integrable_map_uniformOn` and `Finset.integral_map_uniformOn_finset`:
+* {forward}`TauCeti.Probability.integral_uniformOn_univ_eq_expect`: on a finite type it is the
+  average $`\mathbb{E} x, f x`.
+* {forward}`TauCeti.Probability.setIntegral_uniformOn_univ_prod`: a set integral on the product with
+  a finite uniform law is the average of the integrals over the sections.
+* {forward}`Finset.measureReal_map_uniformOn_finset_apply` and
+  {forward}`Finset.cdf_map_uniformOn_finset`: label masses and cumulative masses are proportions of
+  inputs.
+* {forward}`Set.integrable_map_uniformOn` and {forward}`Finset.integral_map_uniformOn_finset`:
   every labelled observable is integrable, with expectation given by its average over inputs.
-* `Set.BijOn.map_uniformOn`: a bijection between sets pushes a uniform law to
+* {forward}`Set.BijOn.map_uniformOn`: a bijection between sets pushes a uniform law to
   the uniform law on its target, with no finiteness restriction.
-* `Equiv.measurePreserving_uniformOn_univ`: a measurable bijection is measure preserving
-  between the `uniformOn univ` measures on its domain and codomain (both are zero when the
-  carriers are infinite or empty).
-* `TauCeti.Probability.smulInvariantMeasure_uniformOn`,
-  `TauCeti.Probability.vaddInvariantMeasure_uniformOn`: the uniform law on a set that every group
-  element maps onto itself is invariant under the group.
-* `TauCeti.Probability.isMulLeftInvariant_uniformOn_univ`,
-  `TauCeti.Probability.isAddLeftInvariant_uniformOn_univ`: in particular the uniform law on a
-  group is left-invariant (an instance), so on a nonempty finite group it is the left-invariant
+* {forward}`Equiv.measurePreserving_uniformOn_univ`: a measurable bijection is measure preserving
+  between the {name}`ProbabilityTheory.uniformOn` {name}`Set.univ` measures on its domain and
+  codomain (both are zero when the carriers are infinite or empty).
+* {forward}`TauCeti.Probability.smulInvariantMeasure_uniformOn`,
+  {forward}`TauCeti.Probability.vaddInvariantMeasure_uniformOn`: the uniform law on a set that every
+  group element maps onto itself is invariant under the group.
+* {forward}`TauCeti.Probability.isMulLeftInvariant_uniformOn_univ`,
+  {forward}`TauCeti.Probability.isAddLeftInvariant_uniformOn_univ`: in particular the uniform law on
+  a group is left-invariant (an instance), so on a nonempty finite group it is the left-invariant
   probability measure.
-* `TauCeti.Probability.uniformOn_univ_pi` identifies the uniform law on a finite dependent product
-  with the product of the uniform laws on its factors.
-* `TauCeti.Probability.uniformOn_univ_prod`: the uniform law on a product `α × β` is the
-  product of the uniform laws on `α` and on `β`.
-* `TauCeti.Probability.measureReal_pi_uniformOn_univ_bool_pi_singleton` and
-  `TauCeti.Probability.measureReal_pi_uniformOn_univ_bool_setOf_forall_eq_le`: under independent
-  fair coins, prescribed values at `n` coins have probability `2⁻¹ ^ n`, and `n` coins all agree
-  with probability at most `2 * 2⁻¹ ^ n`.
-* `TauCeti.Probability.uniformOfFinset_univ_fin_two_prod_offDiagonal`: two independent uniform
-  samples from `Fin 2` differ with probability `1 / 2`.
+* {forward}`TauCeti.Probability.uniformOn_univ_pi` identifies the uniform law on a finite dependent
+  product with the product of the uniform laws on its factors.
+* {forward}`TauCeti.Probability.uniformOn_univ_prod`: the uniform law on a product
+  $`\alpha \times \beta` is the product of the uniform laws on $`\alpha` and on $`\beta`.
+* {forward}`TauCeti.Probability.measureReal_pi_uniformOn_univ_bool_pi_singleton` and
+  {forward}`TauCeti.Probability.measureReal_pi_uniformOn_univ_bool_setOf_forall_eq_le`: under
+  independent fair coins, prescribed values at $`n` coins have probability $`{2^{-1}}^n`, and $`n`
+  coins all agree with probability at most $`2 \cdot {2^{-1}}^n`.
+* {forward}`TauCeti.Probability.uniformOfFinset_univ_fin_two_prod_offDiagonal`: two independent
+  uniform samples from {lean}`Fin 2` differ with probability $`1 / 2`.
 -/
 
 public section
@@ -126,7 +131,7 @@ end Finset
 
 namespace Set
 
-/-- Every function is integrable against `uniformOn`, which vanishes on infinite sets. -/
+/-- Every function is integrable against {name}`uniformOn`, which vanishes on infinite sets. -/
 @[simp]
 theorem integrable_uniformOn [SeminormedAddGroup E] (s : Set α) (f : α → E) :
     Integrable f (uniformOn s) := by
@@ -137,7 +142,7 @@ theorem integrable_uniformOn [SeminormedAddGroup E] (s : Set α) (f : α → E) 
       (integrable_dirac (by simp)).smul_measure (by simp [hs.toFinset.ne_empty_of_mem hx])
   · simp [(uniformOn_eq_zero).2 (Or.inl hs)]
 
-/-- Every function is almost everywhere measurable against `uniformOn`, including on infinite
+/-- Every function is almost everywhere measurable against {name}`uniformOn`, including on infinite
 sets, where the measure is zero. -/
 @[fun_prop]
 theorem aemeasurable_uniformOn [MeasurableSpace β] (s : Set α) (f : α → β) :
@@ -160,7 +165,7 @@ theorem integral_uniformOn_univ [Fintype α] [NormedAddCommGroup E] [NormedSpace
   simpa using Finset.integral_uniformOn_finset (Finset.univ : Finset α) f
 
 open scoped BigOperators in
-/-- Integration against the uniform law on a finite type is the average `𝔼 x, f x`. -/
+/-- Integration against the uniform law on a finite type is the average {lean}`𝔼 x, f x`. -/
 theorem integral_uniformOn_univ_eq_expect [Fintype α] [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] [Module ℚ≥0 E] (f : α → E) :
     ∫ x, f x ∂uniformOn (Set.univ : Set α) = 𝔼 x, f x := by
@@ -224,9 +229,9 @@ variable {γ δ : Type*}
     [MeasurableSpace (Finset γ)] [MeasurableSingletonClass (Finset γ)]
     [MeasurableSpace (Finset δ)] [MeasurableSingletonClass (Finset δ)]
 
-/-- An embedding sends a uniform `n`-element subset of a finset `s` to a uniform `n`-element
-subset of the image of `s`. For example, `Fin.valEmbedding` moves positions indexed by `Fin N`
-into `ℕ`. -/
+/-- An embedding sends a uniform {lean}`n`-element subset of a finset {lean}`s` to a uniform
+{lean}`n`-element subset of the image of {lean}`s`. For example, {name}`Fin.valEmbedding` moves
+positions indexed by {forward_lean}`Fin N` into $`\mathbb{N}`. -/
 theorem map_finsetMap_uniformOn_powersetCard (f : γ ↪ δ) (s : Finset γ) (n : ℕ) :
     (uniformOn (s.powersetCard n : Set (Finset γ))).map (Finset.map f) =
       uniformOn ((s.map f).powersetCard n : Set (Finset δ)) := by
@@ -242,9 +247,10 @@ namespace Equiv
 variable [MeasurableSpace β]
 
 omit [MeasurableSingletonClass α] in
-/-- A measurable bijection is measure preserving from the `uniformOn univ` measure on its domain
-to the `uniformOn univ` measure on its codomain, for arbitrary measurable-space structures on
-both types. When the carriers are infinite or empty, both measures are zero. -/
+/-- A measurable bijection is measure preserving from the {name}`ProbabilityTheory.uniformOn`
+{name}`Set.univ` measure on its domain to the {name}`ProbabilityTheory.uniformOn` {name}`Set.univ`
+measure on its codomain, for arbitrary measurable-space structures on both types. When the carriers
+are infinite or empty, both measures are zero. -/
 theorem measurePreserving_uniformOn_univ (e : α ≃ β) (he : Measurable e) :
     MeasurePreserving e (uniformOn (_root_.Set.univ : Set α))
       (uniformOn (_root_.Set.univ : Set β)) := by
@@ -323,16 +329,16 @@ open scoped Finset
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Under independent fair coins indexed by a finite type, the coins at the points of `s` show the
-prescribed values `b i` with probability `2⁻¹ ^ #s`. -/
+/-- Under independent fair coins indexed by a finite type, the coins at the points of {lean}`s` show
+the prescribed values $`b(i)` with probability {lean}`(2⁻¹ : ℝ) ^ #s`. -/
 theorem measureReal_pi_uniformOn_univ_bool_pi_singleton (s : Finset ι) (b : ι → Bool) :
     (Measure.pi fun _ : ι ↦ uniformOn (Set.univ : Set Bool)).real
       ((s : Set ι).pi fun i ↦ {b i}) = (2⁻¹ : ℝ) ^ #s := by
   simp only [measureReal_def, Measure.pi_pi_finset, uniformOn_univ]
   simp
 
-/-- Under independent fair coins indexed by a finite type, the coins at the points of `s` all
-agree with probability at most `2 * 2⁻¹ ^ #s`. -/
+/-- Under independent fair coins indexed by a finite type, the coins at the points of {lean}`s` all
+agree with probability at most {lean}`2 * (2⁻¹ : ℝ) ^ #s`. -/
 theorem measureReal_pi_uniformOn_univ_bool_setOf_forall_eq_le (s : Finset ι) :
     (Measure.pi fun _ : ι ↦ uniformOn (Set.univ : Set Bool)).real
       {ω | ∀ u v : s, ω u = ω v} ≤ 2 * (2⁻¹ : ℝ) ^ #s := by
@@ -386,7 +392,7 @@ instance isProbabilityMeasure_uniformOfFinset_univ {α : Type*} [Fintype α] [No
   simp [Measure.uniformOfFinset, _root_.sum_apply, Finset.sum_const, nsmul_eq_mul,
     ENNReal.mul_inv_cancel, Fintype.card_ne_zero]
 
-/-- Two independent uniform samples from `Fin 2` differ with probability `1 / 2`. -/
+/-- Two independent uniform samples from {lean}`Fin 2` differ with probability $`1 / 2`. -/
 @[simp]
 theorem uniformOfFinset_univ_fin_two_prod_offDiagonal :
     ((Measure.uniformOfFinset (Finset.univ : Finset (Fin 2))).prod

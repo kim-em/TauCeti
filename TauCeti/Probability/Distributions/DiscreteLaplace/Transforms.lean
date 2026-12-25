@@ -11,20 +11,22 @@ import TauCeti.Analysis.SpecialFunctions.Log.MulExpLtOne
 import TauCeti.Probability.Distributions.Sums
 import TauCeti.Probability.Distributions.NegativeBinomial.Transforms
 
+set_option doc.verso true
+
 /-!
 # Moments and transforms of the discrete Laplace law
 
 The real cast of a discrete Laplace count is a translated difference of independent geometric
-counts. This gives its mean, variance, and characteristic function. For `0 < q < 1`, its exact
-exponential-integrability domain is `|t| < -log q`; at `q = 0` it is all of `ℝ`.
+counts. This gives its mean, variance, and characteristic function. For $`0 < q < 1`, its exact
+exponential-integrability domain is $`|t| < -\log q`; at $`q = 0` it is all of $`\mathbb{R}`.
 All natural moments are absolutely integrable, including the point-mass boundary.
 
-The proofs reuse the geometric-difference identity in `Distributions.Sums` and the geometric
-moment and transform formulas.
+The proofs reuse the geometric-difference identity in
+{module}`TauCeti.Probability.Distributions.Sums` and the geometric moment and transform formulas.
 
 ## References
 
-* S. Inusah and T. J. Kozubowski, *A discrete analogue of the Laplace distribution*, Journal of
+* S. Inusah and T. J. Kozubowski, _A discrete analogue of the Laplace distribution_, Journal of
   Statistical Planning and Inference 136 (2006), 1090–1102.
 -/
 
@@ -71,7 +73,7 @@ private theorem mgf_intCast_discreteLaplaceMeasure_eq_product (m : ℤ) {p : uni
   ring
 
 /-- For valid parameters, exponential integrability is exactly the intersection of the two
-geometric domains. This form includes the full domain at `q = 0`. -/
+geometric domains. This form includes the full domain at $`q = 0`. -/
 theorem integrable_exp_mul_intCast_discreteLaplaceMeasure_iff (m : ℤ) {q : ℝ}
     (hq0 : 0 ≤ q) (hq1 : q < 1) (t : ℝ) :
     Integrable (fun k : ℤ => exp (t * k)) (discreteLaplaceMeasure m q) ↔
@@ -101,8 +103,8 @@ theorem integrableExpSet_intCast_discreteLaplaceMeasure (m : ℤ) {q : ℝ}
   rw [mul_exp_lt_one_iff hq0, mul_exp_lt_one_iff hq0, abs_lt]
   constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
 
-/-- The exact-domain condition `q * exp t < 1 ∧ q * exp (-t) < 1` forces `q < 1`, since the
-product of the two bounds is `q ^ 2 < 1`. -/
+/-- The exact-domain condition {lean}`q * exp t < 1 ∧ q * exp (-t) < 1` forces $`q < 1`, since the
+product of the two bounds is $`q^2 < 1`. -/
 private theorem lt_one_of_mul_exp_lt_one {q t : ℝ} (hq0 : 0 ≤ q)
     (ht : q * exp t < 1 ∧ q * exp (-t) < 1) : q < 1 := by
   have h : q ^ 2 < 1 := by
@@ -112,7 +114,7 @@ private theorem lt_one_of_mul_exp_lt_one {q t : ℝ} (hq0 : 0 ≤ q)
       _ < 1 := by nlinarith [ht.1, ht.2]
   nlinarith
 
-/-- The moment-generating function of the signed count, on its exact domain, including `q = 0`. -/
+/-- The moment-generating function of the signed count, on its exact domain, including $`q = 0`. -/
 theorem mgf_intCast_discreteLaplaceMeasure (m : ℤ) {q t : ℝ} (hq0 : 0 ≤ q)
     (ht : q * exp t < 1 ∧ q * exp (-t) < 1) :
     mgf (Int.cast : ℤ → ℝ) (discreteLaplaceMeasure m q) t =

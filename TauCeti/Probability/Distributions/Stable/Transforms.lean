@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Stable.Basic
 import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Boundary transforms of scalar stable laws
 
@@ -17,14 +19,14 @@ cumulant-generating functions of scalar stable laws at the two light-tailed boun
 At zero scale every valid stable law is a Dirac measure at its location, so all exponential
 moments exist and the cumulant-generating function is linear. At shape two every valid stable
 law is Gaussian with variance twice the squared stable scale, so all exponential moments exist
-and the cumulant-generating function is `m * t + s ^ 2 * t ^ 2`.
+and the cumulant-generating function is $`m \cdot t + s^2 \cdot t^2`.
 
 These formulas provide the boundary cases for the exponential-integrability theory of stable
 laws. Positive-scale stable laws of shape below two require separate tail arguments.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -69,7 +71,7 @@ theorem integrableExpSet_id_stableMeasure_two {β : ℝ} (hβ : |β| ≤ 1)
   exact integrableExpSet_id_gaussianReal
 
 /-- The moment-generating function of a shape-two stable law is Gaussian with variance
-`2 * s ^ 2`. -/
+$`2 \cdot s^2`. -/
 theorem mgf_id_stableMeasure_two {β : ℝ} (hβ : |β| ≤ 1) (s : ℝ≥0) (m t : ℝ) :
     mgf id (stableMeasure 2 β s m) t = Real.exp (m * t + (s : ℝ) ^ 2 * t ^ 2) := by
   rw [stableMeasure_two hβ, congrFun mgf_id_gaussianReal t]
@@ -77,7 +79,7 @@ theorem mgf_id_stableMeasure_two {β : ℝ} (hβ : |β| ≤ 1) (s : ℝ≥0) (m 
   ring_nf
 
 /-- The cumulant-generating function of a shape-two stable law is the Gaussian quadratic
-`m * t + s ^ 2 * t ^ 2`. -/
+$`m \cdot t + s^2 \cdot t^2`. -/
 theorem cgf_id_stableMeasure_two {β : ℝ} (hβ : |β| ≤ 1) (s : ℝ≥0) (m t : ℝ) :
     cgf id (stableMeasure 2 β s m) t = m * t + (s : ℝ) ^ 2 * t ^ 2 := by
   rw [cgf, mgf_id_stableMeasure_two hβ, Real.log_exp]

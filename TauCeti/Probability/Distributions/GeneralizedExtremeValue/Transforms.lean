@@ -11,23 +11,25 @@ public import TauCeti.Probability.Distributions.Gumbel.Transforms
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Exponential integrability of generalized extreme-value laws
 
 The maximum-convention generalized extreme-value law has five different exponential-moment
 domains. Positive shape admits exactly the nonpositive rates; zero shape has the Gumbel
-cutoff. Negative shape has all exponential moments between shapes `-1` and `0`, an open
-lower cutoff at shape `-1`, and exactly the nonnegative rates below shape `-1`.
+cutoff. Negative shape has all exponential moments between shapes $`-1` and $`0`, an open
+lower cutoff at shape $`-1`, and exactly the nonnegative rates below shape $`-1`.
 
 At nonzero shape the law is an affine image of a shape-one generalized gamma law.
 This identity transfers the sharp generalized gamma domains, with the negative affine
 slope reversing the allowed rates when the extreme-value shape is negative.
-The `ProbabilityTheory.HasLaw` corollary gives the same exact domain for any random variable
+The {name}`ProbabilityTheory.HasLaw` corollary gives the same exact domain for any random variable
 with this law.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 3, for the maximum-convention extreme-value parameterization.
 -/
 
@@ -55,7 +57,7 @@ theorem integrableExpSet_id_generalizedExtremeValueMeasure_of_shape_pos
   ext t
   simp [div_pos hs hξ]
 
-/-- Shapes strictly between `-1` and `0` have exponential moments at every real rate. -/
+/-- Shapes strictly between $`-1` and $`0` have exponential moments at every real rate. -/
 @[simp]
 theorem integrableExpSet_id_generalizedExtremeValueMeasure_of_neg_one_lt
     (hs : 0 < s) (hξ : -1 < ξ) (hξ0 : ξ < 0) (m : ℝ) :
@@ -66,7 +68,7 @@ theorem integrableExpSet_id_generalizedExtremeValueMeasure_of_neg_one_lt
     integrableExpSet_id_generalizedGammaMeasure_of_one_lt hc]
   exact preimage_univ
 
-/-- Shape `-1` has the strict lower cutoff `-1 / s`. The endpoint itself is not integrable. -/
+/-- Shape $`-1` has the strict lower cutoff $`-1 / s`. The endpoint itself is not integrable. -/
 theorem integrableExpSet_id_generalizedExtremeValueMeasure_neg_one
     (hs : 0 < s) (m : ℝ) :
     integrableExpSet id (generalizedExtremeValueMeasure m s (-1)) = Ioi (-1 / s) := by
@@ -79,7 +81,7 @@ theorem integrableExpSet_id_generalizedExtremeValueMeasure_neg_one
   rw [div_lt_iff₀ hs]
   constructor <;> intro h <;> nlinarith
 
-/-- Shapes below `-1` admit exactly the nonnegative exponential rates. -/
+/-- Shapes below $`-1` admit exactly the nonnegative exponential rates. -/
 @[simp]
 theorem integrableExpSet_id_generalizedExtremeValueMeasure_of_lt_neg_one
     (hs : 0 < s) (hξ : ξ < -1) (m : ℝ) :

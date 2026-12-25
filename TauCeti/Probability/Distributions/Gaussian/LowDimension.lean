@@ -9,53 +9,57 @@ public import TauCeti.Analysis.Matrix.PosSemidef.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Conditional.Basic
 
 import TauCeti.MeasureTheory.Constructions.PiLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-dimensional Gaussian laws and conditioning on one coordinate
 
-A multivariate Gaussian law over a one-element index type is a real Gaussian law read on the
-single coordinate.  Splitting a two-element index type into two singleton blocks turns the
-conditional-law formulas of `TauCeti/Probability/Distributions/Gaussian/Conditional/Basic.lean` into
-the classical bivariate ones: writing `v₁`, `v₂` for the two variances, `c` for the covariance
-and `ρ = c / √(v₁ v₂)` for the correlation, the conditional mean of the first coordinate given
-the second is the regression line `m₁ + ρ √(v₁ / v₂) (x₂ - m₂)` and the conditional variance is
-`v₁ (1 - ρ ^ 2)`.
+A multivariate Gaussian law over a one-element index type is a real Gaussian law read on the single
+coordinate. Splitting a two-element index type into two singleton blocks turns the conditional-law
+formulas of {module}`TauCeti.Probability.Distributions.Gaussian.Conditional.Basic` into the
+classical bivariate ones: writing $`v_1`, $`v_2` for the two variances, $`c` for the covariance and
+$`\rho = c / \sqrt{v_1 v_2}` for the correlation, the conditional mean of the first coordinate given
+the second is the regression line $`m_1 + \rho \sqrt{v_1 / v_2} (x_2 - m_2)` and the conditional
+variance is $`v_1 (1 - \rho^2)`.
 
-When the observed block has one coordinate, the retained block can have any finite dimension;
-the covariance formulas also allow arbitrary retained index types. When the observed block is
-positive semidefinite, the mean at retained coordinate `i` has slope `Sᵢ₂ / S₂₂`, and the
-conditional covariance entry at `(i, j)` is `Sᵢⱼ - Sᵢ₂ S₂ⱼ / S₂₂`. These formulas include zero
-observed variance. For a positive-semidefinite covariance, the mean and diagonal
-covariance entries also have the correlation forms above: symmetry identifies `S₂ᵢ` with `Sᵢ₂`,
-and a vanishing variance forces the corresponding covariance to vanish. The variances and
-correlation are named through defining hypotheses to keep the formulas readable.
+When the observed block has one coordinate, the retained block can have any finite dimension; the
+covariance formulas also allow arbitrary retained index types. When the observed block is positive
+semidefinite, the mean at retained coordinate $`i` has slope $`S_{i2} / S_{22}`, and the conditional
+covariance entry at $`(i, j)` is $`S_{ij} - S_{i2} S_{2j} / S_{22}`. These formulas include zero
+observed variance. For a positive-semidefinite covariance, the mean and diagonal covariance entries
+also have the correlation forms above: symmetry identifies $`S_{2i}` with $`S_{i2}`, and a vanishing
+variance forces the corresponding covariance to vanish. The variances and correlation are named
+through defining hypotheses to keep the formulas readable.
 
-`ρ` is the correlation of the pair only when both variances are positive.  When one of them
-vanishes there is no correlation to speak of and `ρ` is instead the totalized value `0 / 0 = 0`;
-the correlation forms are then still true, but as algebraic identities in which every term
-carrying `ρ` has disappeared.  Likewise, the conditional-law statement below is an identity of
-kernels for any positive semidefinite covariance. The regular-conditional-distribution theorem
+$`\rho` is the correlation of the pair only when both variances are positive. When one of them
+vanishes there is no correlation to speak of and $`\rho` is instead the totalized value
+$`0 / 0 = 0`; the correlation forms are then still true, but as algebraic identities in which every
+term carrying $`\rho` has disappeared. Likewise, the conditional-law statement below is an identity
+of kernels for any positive semidefinite covariance. The regular-conditional-distribution theorem
 includes zero observed variance.
 
 ## Main results
 
-* `EuclideanSpace.multivariateGaussian_eq_map_single` — over a one-element index type the
+* {forward}`EuclideanSpace.multivariateGaussian_eq_map_single` — over a one-element index type the
   multivariate Gaussian law is a real Gaussian law carried to the unique coordinate;
-* `Matrix.gaussianCondCov_apply_of_unique` — with one observed coordinate, the Schur correction
-  formula for any pair of retained coordinates when the observed variance is nonnegative;
-* `EuclideanSpace.gaussianCondMean_apply_of_unique` — the regression formula at each retained
-  coordinate when there is one observed coordinate;
-* `EuclideanSpace.gaussianCondMean_apply_of_unique_of_posSemidef` and
-  `Matrix.gaussianCondCov_apply_of_unique_of_posSemidef` — the conditional mean and variance at
-  any retained coordinate, in terms of its correlation with the unique observed coordinate;
-* `EuclideanSpace.gaussianCondKernel_apply_of_unique_of_posSemidef` — the bivariate conditional
-  law itself;
-* `TauCeti.Probability.condDistrib_multivariateGaussian_of_unique` — that law as the regular
-  conditional distribution of a bivariate Gaussian pair, including zero observed variance.
+* {forward}`Matrix.gaussianCondCov_apply_of_unique` — with one observed coordinate, the Schur
+  correction formula for any pair of retained coordinates when the observed variance is nonnegative;
+* {forward}`EuclideanSpace.gaussianCondMean_apply_of_unique` — the regression formula at each
+  retained coordinate when there is one observed coordinate;
+* {forward}`EuclideanSpace.gaussianCondMean_apply_of_unique_of_posSemidef` and
+  {forward}`Matrix.gaussianCondCov_apply_of_unique_of_posSemidef` — the conditional mean and
+  variance at any retained coordinate, in terms of its correlation with the unique observed
+  coordinate;
+* {forward}`EuclideanSpace.gaussianCondKernel_apply_of_unique_of_posSemidef` — the bivariate
+  conditional law itself;
+* {forward}`TauCeti.Probability.condDistrib_multivariateGaussian_of_unique` — that law as the
+  regular conditional distribution of a bivariate Gaussian pair, including zero observed variance.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley, 2003,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley, 2003,
   Chapter 2.
 -/
 
@@ -71,12 +75,13 @@ namespace EuclideanSpace
 
 /-! ### The one-dimensional multivariate Gaussian -/
 
-/-- **Over a one-element index type the multivariate Gaussian law is a real Gaussian law.**  It is
-the image of `gaussianReal` with mean `μ default` and variance `S default default` under the
-inclusion of the unique coordinate.
+/-- *Over a one-element index type the multivariate Gaussian law is a real Gaussian law.* It is the
+image of {name}`gaussianReal` with mean {lean}`μ default` and variance {lean}`S default default`
+under the inclusion of the unique coordinate.
 
-No hypothesis on `S` is needed because the two totalizations agree: a negative `S default default`
-makes the left-hand side the Dirac law at `μ` and truncates the variance on the right to zero. -/
+No hypothesis on {lean}`S` is needed because the two totalizations agree: a negative
+{lean}`S default default` makes the left-hand side the Dirac law at {lean}`μ` and truncates the
+variance on the right to zero. -/
 theorem multivariateGaussian_eq_map_single [Unique ι] [DecidableEq ι]
     (μ : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) :
     multivariateGaussian μ S =
@@ -116,12 +121,12 @@ theorem gaussianCondMean_apply_of_unique [Fintype ι] [Unique κ] [DecidableEq �
   simp [Matrix.toLpLin_apply, Matrix.mulVec, dotProduct, Matrix.mul_apply,
     EuclideanSpace.sumEquivProd, div_eq_mul_inv, Matrix.inv_subsingleton]
 
-/-- With one observed coordinate, write `v₁` for the variance of retained coordinate `i`, `v₂`
-for the observed variance, and `ρ` for their correlation. The conditional mean at `i` is the
-regression line `m₁ + ρ √(v₁ / v₂) (x₂ - m₂)`.
+/-- With one observed coordinate, write {lean}`v₁` for the variance of retained coordinate
+{lean}`i`, {lean}`v₂` for the observed variance, and {lean}`ρ` for their correlation. The
+conditional mean at {lean}`i` is the regression line $`m_1 + \rho \sqrt{v_1 / v_2} (x_2 - m_2)`.
 
-`ρ` is the correlation only when both variances are positive; when one of them vanishes it is the
-totalized `0 / 0 = 0`, and the identity holds because the regression slope vanishes as well. -/
+{lean}`ρ` is the correlation only when both variances are positive; when one of them vanishes it is
+the totalized $`0 / 0 = 0`, and the identity holds because the regression slope vanishes as well. -/
 theorem gaussianCondMean_apply_of_unique_of_posSemidef [Fintype ι] [Unique κ] [DecidableEq κ]
     (m : EuclideanSpace ℝ (ι ⊕ κ)) {S : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ} (hS : S.PosSemidef)
     (x₂ : EuclideanSpace ℝ κ) (i : ι) {v₁ v₂ ρ : ℝ}
@@ -156,8 +161,8 @@ end EuclideanSpace
 namespace Matrix
 
 /-- With one observed coordinate, each entry of the conditional covariance is the original
-covariance minus the Schur correction `Sᵢ₂ S₂ⱼ / S₂₂`. The retained block can have arbitrary
-dimension; the observed variance is assumed nonnegative. -/
+covariance minus the Schur correction $`S_{i2} S_{2j} / S_{22}`. The retained block can have
+arbitrary dimension; the observed variance is assumed nonnegative. -/
 theorem gaussianCondCov_apply_of_unique [Unique κ] [DecidableEq κ]
     {S : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ}
     (hS₂₂ : (S.submatrix Sum.inr Sum.inr).PosSemidef) (i j : ι) :
@@ -171,12 +176,13 @@ theorem gaussianCondCov_apply_of_unique [Unique κ] [DecidableEq κ]
     Fintype.sum_unique, ite_true, Ring.inverse_eq_inv, div_eq_mul_inv]
   ring
 
-/-- With the notation of `EuclideanSpace.gaussianCondMean_apply_of_unique_of_posSemidef`, the
-conditional variance of retained coordinate `i` given the unique observed coordinate is
-`v₁ (1 - ρ ^ 2)`.
+/-- With the notation of {name}`EuclideanSpace.gaussianCondMean_apply_of_unique_of_posSemidef`, the
+conditional variance of retained coordinate {lean}`i` given the unique observed coordinate is
+$`v_1 (1 - \rho^2)`.
 
-As there, `ρ` is the correlation only when both variances are positive; when one of them vanishes
-it is the totalized `0 / 0 = 0`, and the identity reduces to one with no `ρ` left in it. -/
+As there, {lean}`ρ` is the correlation only when both variances are positive; when one of them
+vanishes it is the totalized $`0 / 0 = 0`, and the identity reduces to one with no {lean}`ρ` left in
+it. -/
 theorem gaussianCondCov_apply_of_unique_of_posSemidef [Unique κ] [DecidableEq κ]
     {S : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ} (hS : S.PosSemidef) (i : ι) {v₁ v₂ ρ : ℝ}
     (hv₁ : v₁ = S (Sum.inl i) (Sum.inl i))
@@ -208,13 +214,13 @@ end Matrix
 
 namespace EuclideanSpace
 
-/-- For a positive-semidefinite bivariate covariance, the conditional Gaussian kernel at `x₂`
-is a real Gaussian law with mean `m₁ + ρ √(v₁ / v₂) (x₂ - m₂)` and variance
-`v₁ (1 - ρ ^ 2)`, read on the unique coordinate of the retained block.
+/-- For a positive-semidefinite bivariate covariance, the conditional Gaussian kernel at {lean}`x₂`
+is a real Gaussian law with mean $`m_1 + \rho \sqrt{v_1 / v_2} (x_2 - m_2)` and variance
+$`v_1 (1 - \rho^2)`, read on the unique coordinate of the retained block.
 
 This is an identity between the conditional Gaussian kernel and a real Gaussian law, and as such
 includes zero observed variance. The same formula represents the regular conditional distribution
-in `TauCeti.Probability.condDistrib_multivariateGaussian_of_unique`. -/
+in {forward}`TauCeti.Probability.condDistrib_multivariateGaussian_of_unique`. -/
 theorem gaussianCondKernel_apply_of_unique_of_posSemidef [Unique ι] [Unique κ] [DecidableEq ι]
     [DecidableEq κ] (m : EuclideanSpace ℝ (ι ⊕ κ)) {S : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ}
     (hS : S.PosSemidef) (x₂ : EuclideanSpace ℝ κ) {v₁ v₂ ρ : ℝ}
@@ -233,12 +239,12 @@ end EuclideanSpace
 
 namespace TauCeti.Probability
 
-/-- **The regular conditional distribution of a bivariate Gaussian pair.**  For a jointly Gaussian
-pair with positive-semidefinite covariance, the conditional law
-of the first coordinate given the second is the real Gaussian law with mean
-`m₁ + ρ √(v₁ / v₂) (x₂ - m₂)` and variance `v₁ (1 - ρ ^ 2)`, read on the unique coordinate of the
-first block. At zero observed variance the conditional law is the unconditional first marginal.
-At zero retained variance it is the Dirac law at `m₁`. -/
+/-- *The regular conditional distribution of a bivariate Gaussian pair.* For a jointly Gaussian pair
+with positive-semidefinite covariance, the conditional law of the first coordinate given the second
+is the real Gaussian law with mean $`m_1 + \rho \sqrt{v_1 / v_2} (x_2 - m_2)` and variance
+$`v_1 (1 - \rho^2)`, read on the unique coordinate of the first block. At zero observed variance the
+conditional law is the unconditional first marginal. At zero retained variance it is the Dirac law
+at $`m_1`. -/
 theorem condDistrib_multivariateGaussian_of_unique {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} [IsFiniteMeasure P] [Unique ι] [Unique κ] [DecidableEq ι] [DecidableEq κ]
     (X : Ω → EuclideanSpace ℝ (ι ⊕ κ)) (m : EuclideanSpace ℝ (ι ⊕ κ))

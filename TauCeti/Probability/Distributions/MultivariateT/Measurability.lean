@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.MultivariateT.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
 
+set_option doc.verso true
+
 /-!
 # Parameter measurability of multivariate t laws
 
@@ -22,7 +24,7 @@ for a jointly varying probability measure and measurable pushforward map.
 
 ## References
 
-* S. Kotz and S. Nadarajah, *Multivariate t Distributions and Their Applications*, Cambridge
+* S. Kotz and S. Nadarajah, _Multivariate t Distributions and Their Applications_, Cambridge
   University Press, 2004, chapter 1.
 -/
 

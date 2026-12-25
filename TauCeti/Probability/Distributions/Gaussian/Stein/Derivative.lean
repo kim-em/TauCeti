@@ -13,41 +13,47 @@ import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Gaussian.Integrable
 import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.OwensT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Stein derivative of a Lipschitz test function
 
-For the standard Gaussian density `φ` and distribution function `Φ`, the derivative of the
-Stein solution of a `K`-Lipschitz test function is bounded by `K g(w)`, where
+For the standard Gaussian density $`\varphi` and distribution function $`\Phi`, the derivative of
+the Stein solution of a $`K`-Lipschitz test function is bounded by $`K g(w)`, where
 
-`g(w) = 2 φ(w) + 2 w (2 Φ(w) - 1) - 2 w² Φ(w) (1 - Φ(w)) / φ(w)`.
+$`g(w) = 2 \varphi(w) + 2 w (2 \Phi(w) - 1) - 2 w^2 \Phi(w) (1 - \Phi(w)) / \varphi(w)`.
 
-This envelope is exact: the test function `x ↦ |x - w|` attains it at `w`. The representation
-of the derivative by two integrals of increments of the test function isolates nonnegative
-coefficients, whose signs follow from Mills' inequality.
+This envelope is exact: the test function $`x \mapsto |x - w|` attains it at $`w`. The
+representation of the derivative by two integrals of increments of the test function isolates
+nonnegative coefficients, whose signs follow from Mills' inequality.
 
-The envelope is also the average `g(w) = ∫₀¹ 4 (1 - s²) / (1 + s²)² φ(w s) ds` of the Gaussian
-density against a nonnegative kernel of total mass `2`. Its proof uses Owen's T function at
-`a = 1`, `T(w, 1) = Φ(w) (1 - Φ(w)) / 2`, as an antiderivative of `s ↦ φ(w) φ(w s) / (1 + s²)`.
-Since `φ(w s)` decreases in `|w|`, so does `g`, and its maximum is `g(0) = 2 φ(0) = √(2/π)`.
-This gives the uniform bound `|f_h′| ≤ √(2/π) K`.
+The envelope is also the average
+$`g(w) = \int_0^1 \frac{4 (1 - s^2)}{(1 + s^2)^2} \varphi(w s) \, ds` of the Gaussian density
+against a nonnegative kernel of total mass $`2`. Its proof uses Owen's T function at $`a = 1`,
+$`T(w, 1) = \Phi(w) (1 - \Phi(w)) / 2`, as an antiderivative of
+$`s \mapsto \varphi(w) \varphi(w s) / (1 + s^2)`. Since $`\varphi(w s)` decreases in $`|w|`, so does
+$`g`, and its maximum is $`g(0) = 2 \varphi(0) = \sqrt{2/\pi}`. This gives the uniform bound
+$`|f_h'| \le \sqrt{2/\pi} K`.
 
 ## Main results
 
-* `TauCeti.Probability.abs_deriv_steinSolution_le_envelope`: `|f_h′(w)| ≤ K g(w)`.
-* `TauCeti.Probability.abs_deriv_steinSolution_abs_sub`: the test function `x ↦ |x - w|`
-  attains the envelope at `w`.
-* `TauCeti.Probability.steinDerivativeEnvelope_eq_intervalIntegral`: the integral form of `g`.
-* `TauCeti.Probability.steinDerivativeEnvelope_le_of_sq_le`,
-  `TauCeti.Probability.antitoneOn_steinDerivativeEnvelope`: `g` decreases in `|w|`.
-* `TauCeti.Probability.abs_deriv_steinSolution_le`: `|f_h′(w)| ≤ K √(2/π)`.
+* {forward}`TauCeti.Probability.abs_deriv_steinSolution_le_envelope`: $`|f_h'(w)| \le K g(w)`.
+* {forward}`TauCeti.Probability.abs_deriv_steinSolution_abs_sub`: the test function
+  $`x \mapsto |x - w|` attains the envelope at $`w`.
+* {forward}`TauCeti.Probability.steinDerivativeEnvelope_eq_intervalIntegral`: the integral form of
+  $`g`.
+* {forward}`TauCeti.Probability.steinDerivativeEnvelope_le_of_sq_le`,
+  {forward}`TauCeti.Probability.antitoneOn_steinDerivativeEnvelope`: $`g` decreases in $`|w|`.
+* {forward}`TauCeti.Probability.abs_deriv_steinSolution_le`: $`|f_h'(w)| \le K \sqrt{2/\pi}`.
 
 ## References
 
-* L. H. Y. Chen, L. Goldstein and Q.-M. Shao, *Normal Approximation by Stein's Method*,
+* L. H. Y. Chen, L. Goldstein and Q.-M. Shao, _Normal Approximation by Stein's Method_,
   Springer, 2011, Lemma 2.4.
-* N. Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), Lemma 2.5.
-* D. B. Owen, *Tables for computing bivariate normal probabilities*, Annals of Mathematical
+* N. Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), Lemma 2.5.
+* D. B. Owen, _Tables for computing bivariate normal probabilities_, Annals of Mathematical
   Statistics 27 (1956), 1075–1090.
 -/
 
@@ -58,7 +64,7 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- The exact pointwise envelope for the first Stein derivative over `1`-Lipschitz tests. -/
+/-- The exact pointwise envelope for the first Stein derivative over $`1`-Lipschitz tests. -/
 noncomputable def steinDerivativeEnvelope (w : ℝ) : ℝ :=
   2 * gaussianPDFReal 0 1 w + 2 * w * (2 * cdf (gaussianReal 0 1) w - 1) -
     2 * w ^ 2 * cdf (gaussianReal 0 1) w * (1 - cdf (gaussianReal 0 1) w) /
@@ -107,7 +113,7 @@ theorem steinDerivativeEnvelope_eq_integral (w : ℝ) :
   field_simp
   ring
 
-/-- A `K`-Lipschitz test function has first Stein derivative bounded by `K` times the
+/-- A {lean}`K`-Lipschitz test function has first Stein derivative bounded by {lean}`K` times the
 explicit Gaussian envelope. -/
 theorem abs_deriv_steinSolution_le_envelope {K : ℝ≥0} {h : ℝ → ℝ}
     (hh : LipschitzWith K h) (w : ℝ) :
@@ -200,8 +206,8 @@ theorem steinDerivativeEnvelope_zero : steinDerivativeEnvelope 0 = √(2 / π) :
   · exact (memLp_one_iff_integrable.mp (memLp_id_gaussianReal 1)).abs.integrableOn
   · exact (memLp_one_iff_integrable.mp (memLp_id_gaussianReal 1)).abs.integrableOn
 
-/-- The integrand `s ↦ 4 (1 - s²) / (1 + s²)² φ(w s)` of the integral form of the envelope is
-continuous. -/
+/-- The integrand $`s \mapsto 4 (1 - s^2) / (1 + s^2)^2 \varphi(w s)` of the integral form of the
+envelope is continuous. -/
 private theorem continuous_steinDerivativeEnvelope_integrand (w : ℝ) :
     Continuous fun s : ℝ => 4 * (1 - s ^ 2) / (1 + s ^ 2) ^ 2 * gaussianPDFReal 0 1 (w * s) := by
   have hφ : Continuous (gaussianPDFReal 0 1) :=
@@ -210,9 +216,9 @@ private theorem continuous_steinDerivativeEnvelope_integrand (w : ℝ) :
   have hden : Continuous fun s : ℝ => (1 + s ^ 2) ^ 2 := by fun_prop
   exact (hnum.div hden fun s => by positivity).mul (hφ.comp (continuous_const.mul continuous_id))
 
-/-- **The envelope as a Gaussian average.** The envelope is the integral of the standard Gaussian
-density at `w s` against the kernel `4 (1 - s²) / (1 + s²)²` on `[0, 1]`, which is nonnegative
-there and has total mass `2`. -/
+/-- *The envelope as a Gaussian average.* The envelope is the integral of the standard Gaussian
+density at $`w s` against the kernel $`4 (1 - s^2) / (1 + s^2)^2` on $`[0, 1]`, which is nonnegative
+there and has total mass $`2`. -/
 theorem steinDerivativeEnvelope_eq_intervalIntegral (w : ℝ) :
     steinDerivativeEnvelope w =
       ∫ s in (0 : ℝ)..1, 4 * (1 - s ^ 2) / (1 + s ^ 2) ^ 2 * gaussianPDFReal 0 1 (w * s) := by
@@ -241,7 +247,7 @@ theorem steinDerivativeEnvelope_eq_intervalIntegral (w : ℝ) :
   field_simp
   ring
 
-/-- The envelope decreases with `|w|`: if `w² ≤ v²`, then `g(v) ≤ g(w)`. -/
+/-- The envelope decreases with $`|w|`: if $`w^2 \le v^2`, then $`g(v) \le g(w)`. -/
 theorem steinDerivativeEnvelope_le_of_sq_le {v w : ℝ} (h : w ^ 2 ≤ v ^ 2) :
     steinDerivativeEnvelope v ≤ steinDerivativeEnvelope w := by
   rw [steinDerivativeEnvelope_eq_intervalIntegral, steinDerivativeEnvelope_eq_intervalIntegral]
@@ -253,17 +259,17 @@ theorem steinDerivativeEnvelope_le_of_sq_le {v w : ℝ} (h : w ^ 2 ≤ v ^ 2) :
     (div_nonneg (by linarith) (by positivity))
   simpa only [sub_zero, mul_pow] using mul_le_mul_of_nonneg_right h (sq_nonneg s)
 
-/-- The envelope is decreasing on `[0, ∞)`. -/
+/-- The envelope is decreasing on $`[0, \infty)`. -/
 theorem antitoneOn_steinDerivativeEnvelope : AntitoneOn steinDerivativeEnvelope (Ici 0) :=
   fun _ hw _ _ hwv => steinDerivativeEnvelope_le_of_sq_le (pow_le_pow_left₀ hw hwv 2)
 
-/-- The envelope is largest at zero, where it is `√(2/π)`. -/
+/-- The envelope is largest at zero, where it is $`\sqrt{2/\pi}`. -/
 theorem steinDerivativeEnvelope_le (w : ℝ) : steinDerivativeEnvelope w ≤ √(2 / π) :=
   steinDerivativeEnvelope_zero ▸ steinDerivativeEnvelope_le_of_sq_le (by simpa using sq_nonneg w)
 
-/-- **The uniform first Stein derivative bound.** A `K`-Lipschitz test function has
-`|f_h′(w)| ≤ K √(2/π)` at every `w`. The constant is sharp: the test function `x ↦ |x|` attains
-it at `0`. -/
+/-- *The uniform first Stein derivative bound.* A {lean}`K`-Lipschitz test function has
+$`|f_h'(w)| \le K \sqrt{2/\pi}` at every {lean}`w`. The constant is sharp: the test function
+$`x \mapsto |x|` attains it at $`0`. -/
 theorem abs_deriv_steinSolution_le {K : ℝ≥0} {h : ℝ → ℝ} (hh : LipschitzWith K h) (w : ℝ) :
     |deriv (steinSolution h) w| ≤ K * √(2 / π) :=
   (abs_deriv_steinSolution_le_envelope hh w).trans

@@ -8,23 +8,25 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.LpSpan
 import TauCeti.Analysis.SpecialFunctions.Airy.Coefficients
 
+set_option doc.verso true
+
 /-!
 # Scalar real and circular Gaussian moment comparison
 
 The ratio of the moment norm of a standard real Gaussian to that of a standard
-circular complex Gaussian tends to `√2` as the exponent tends to infinity.
+circular complex Gaussian tends to $`\sqrt{2}` as the exponent tends to infinity.
 Consequently, a comparison valid at arbitrarily large finite exponents must have
-factor at least `√2`, already for a single scalar coefficient. This supplies the
+factor at least $`\sqrt{2}`, already for a single scalar coefficient. This supplies the
 obstruction to improving the real-to-circular comparison uniformly in the exponent.
 It does not assert optimality at any one fixed exponent.
 
 Both Gaussian laws have second absolute moment one. The calculation uses their
 absolute-moment formulas and the large-argument asymptotic of the Gamma quotient
-`Real.airyChi`, a consequence of Wendel's inequalities.
+{name}`Real.airyChi`, a consequence of Wendel's inequalities.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, pp. 12–14.
 -/
 
@@ -54,7 +56,7 @@ theorem toReal_eLpNorm_id_gaussianReal_div_properComplexGaussianScalar {p : ℝ}
     Real.mul_rpow hπ.le hΓ₂.le]
   field_simp
 
-/-- The real-to-circular scalar Gaussian moment-norm ratio tends to `√2` as the finite
+/-- The real-to-circular scalar Gaussian moment-norm ratio tends to $`\sqrt{2}` as the finite
 exponent tends to infinity. -/
 theorem tendsto_toReal_eLpNorm_id_gaussianReal_div_properComplexGaussianScalar :
     Tendsto (fun p : ℝ ↦
@@ -73,7 +75,7 @@ theorem tendsto_toReal_eLpNorm_id_gaussianReal_div_properComplexGaussianScalar :
   rw [Pi.div_apply, toReal_eLpNorm_id_gaussianReal_div_properComplexGaussianScalar hp, hΓ]
 
 /-- Any real-to-circular Gaussian comparison factor valid at arbitrarily large finite
-exponents is at least `√2`, even if only scalar Gaussian variables are tested. -/
+exponents is at least $`\sqrt{2}`, even if only scalar Gaussian variables are tested. -/
 theorem sqrt_two_le_of_frequently_toReal_eLpNorm_id_gaussianReal_le {C : ℝ}
     (hC : ∃ᶠ p : ℝ in atTop,
       (eLpNorm id (ENNReal.ofReal p) (gaussianReal 0 1)).toReal ≤

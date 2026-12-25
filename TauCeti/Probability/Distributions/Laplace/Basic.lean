@@ -21,70 +21,87 @@ import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.Probability.GeneratingFunction
 import TauCeti.Probability.Moments.IntegrableExpMul
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Laplace distribution
 
-The Laplace law with location `μ` and scale `b` is the two-sided exponential law: its density is
-`(2 * b)⁻¹ * exp (-|x - μ| / b)`. This file defines it, proves it is a probability measure for
-`0 < b`, identifies it as a `MeasureTheory.HasPDF` law with that density, and computes the cdf,
-every absolute central moment, the mean, and the variance. The variance is derived from the second
-absolute central moment. It also identifies the exact exponential-integrability domain and computes
-the moment-generating, cumulant-generating, and characteristic functions.
+The Laplace law with location $`\mu` and scale $`b` is the two-sided exponential law: its density is
+$`(2 \cdot b)^{-1} \cdot \exp (-|x - \mu| / b)`. This file defines it, proves it is a probability
+measure for $`0 < b`, identifies it as a {name}`MeasureTheory.HasPDF` law with that density, and
+computes the cdf, every absolute central moment, the mean, and the variance. The variance is derived
+from the second absolute central moment. It also identifies the exact exponential-integrability
+domain and computes the moment-generating, cumulant-generating, and characteristic functions.
 
-**Boundary.** The scale must be positive for the two-sided exponential formula to normalize to a
-probability density, so both
-`laplacePDFReal` and `laplaceMeasure` are *defined* to vanish for `b ≤ 0`
-(`laplaceMeasure_of_nonpos`); formulas that describe the probability law carry `0 < b` as a
-hypothesis.
+*Boundary.* The scale must be positive for the two-sided exponential formula to normalize to a
+probability density, so both {forward (full := TauCeti.Probability.laplacePDFReal)}`laplacePDFReal`
+and {forward (full := TauCeti.Probability.laplaceMeasure)}`laplaceMeasure` are _defined_ to vanish
+for $`b \le 0`
+({forward (full := TauCeti.Probability.laplaceMeasure_of_nonpos)}`laplaceMeasure_of_nonpos`);
+formulas that describe the probability law carry $`0 < b` as a hypothesis.
 
 ## Main definitions
 
-* `TauCeti.Probability.laplacePDFReal` — the real-valued density;
-* `TauCeti.Probability.laplacePDF` — its `ℝ≥0∞`-valued companion;
-* `TauCeti.Probability.laplaceMeasure` — the law, as `volume.withDensity laplacePDF`.
+* {forward}`TauCeti.Probability.laplacePDFReal` — the real-valued density;
+* {forward}`TauCeti.Probability.laplacePDF` — its $`\mathbb{R}\ge0\infty`-valued companion;
+* {forward}`TauCeti.Probability.laplaceMeasure` — the law, as
+  {name}`MeasureTheory.Measure.withDensity` of {forward}`TauCeti.Probability.laplacePDF` with
+  respect to {name (full := MeasureTheory.MeasureSpace.volume)}`volume`.
 
 ## Main results
 
-* `isProbabilityMeasure_laplaceMeasure` — it is a probability measure when `0 < b`;
-* `laplacePDF_le_exp_mul_laplacePDF` — moving the location by `δ` changes the density by at most
-  the factor `exp (|δ| / b)`;
-* `hasPDF_of_hasLaw_laplaceMeasure`, `pdf_eq_laplacePDF_of_hasLaw_laplaceMeasure` and
-  `rnDeriv_laplaceMeasure` — the `HasPDF` bridge, the density, and the Radon–Nikodym derivative;
-* `cdf_laplaceMeasure_eq` — the cdf is `exp ((x - μ) / b) / 2` below the location and
-  `1 - exp (-(x - μ) / b) / 2` above it;
-* `integral_pow_abs_sub_laplaceMeasure` — the absolute central moments are `n ! * b ^ n`;
-* `integral_id_laplaceMeasure` — the mean is `μ`;
-* `variance_id_laplaceMeasure` — the variance is `2 * b ^ 2`;
-* `laplaceMeasure_map_add_const` — translation adds to the location parameter;
-* `integrableExpSet_id_laplaceMeasure` — exponential moments are finite exactly on
-  `(-b⁻¹, b⁻¹)`;
-* `mgf_id_laplaceMeasure`, `cgf_id_laplaceMeasure`, and `charFun_laplaceMeasure` — the three
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_laplaceMeasure)}`isProbabilityMeasure_laplaceMeasure`
+  — it is a probability measure when $`0 < b`;
+* {forward (full := TauCeti.Probability.laplacePDF_le_exp_mul_laplacePDF)}`laplacePDF_le_exp_mul_laplacePDF`
+  — moving the location by $`\delta` changes the density by at most the factor
+  $`\exp (|\delta| / b)`;
+* {forward (full := TauCeti.Probability.hasPDF_of_hasLaw_laplaceMeasure)}`hasPDF_of_hasLaw_laplaceMeasure`,
+  {forward (full := TauCeti.Probability.pdf_eq_laplacePDF_of_hasLaw_laplaceMeasure)}`pdf_eq_laplacePDF_of_hasLaw_laplaceMeasure`
+  and {forward (full := TauCeti.Probability.rnDeriv_laplaceMeasure)}`rnDeriv_laplaceMeasure` — the
+  {name (full := MeasureTheory.HasPDF)}`HasPDF` bridge, the density, and the Radon–Nikodym
+  derivative;
+* {forward (full := TauCeti.Probability.cdf_laplaceMeasure_eq)}`cdf_laplaceMeasure_eq` — the cdf is
+  $`\exp ((x - \mu) / b) / 2` below the location and $`1 - \exp (-(x - \mu) / b) / 2` above it;
+* {forward_lean (ns := TauCeti.Probability)}`integral_pow_abs_sub_laplaceMeasure` — the absolute
+  central moments are $`n! \cdot b^n`;
+* {forward (full := TauCeti.Probability.integral_id_laplaceMeasure)}`integral_id_laplaceMeasure` —
+  the mean is $`\mu`;
+* {forward (full := TauCeti.Probability.variance_id_laplaceMeasure)}`variance_id_laplaceMeasure` —
+  the variance is $`2 \cdot b^2`;
+* {forward (full := TauCeti.Probability.laplaceMeasure_map_add_const)}`laplaceMeasure_map_add_const`
+  — translation adds to the location parameter;
+* {forward (full := TauCeti.Probability.integrableExpSet_id_laplaceMeasure)}`integrableExpSet_id_laplaceMeasure`
+  — exponential moments are finite exactly on $`(-b^{-1}, b^{-1})`;
+* {forward (full := TauCeti.Probability.mgf_id_laplaceMeasure)}`mgf_id_laplaceMeasure`,
+  {forward (full := TauCeti.Probability.cgf_id_laplaceMeasure)}`cgf_id_laplaceMeasure`, and
+  {forward (full := TauCeti.Probability.charFun_laplaceMeasure)}`charFun_laplaceMeasure` — the three
   standard transforms;
-* `measurable_laplaceMeasure` — the family is measurable in its two parameters, so it can be used
-  as a kernel.
-* the corresponding declarations in `ProbabilityTheory.HasLaw` transfer the cdf, moment,
+* {forward (full := TauCeti.Probability.measurable_laplaceMeasure)}`measurable_laplaceMeasure` — the
+  family is measurable in its two parameters, so it can be used as a kernel.
+* the corresponding declarations in {name}`ProbabilityTheory.HasLaw` transfer the cdf, moment,
   exponential-integrability-domain, MGF, and CGF formulas to random variables carrying a Laplace
   law.
 
 ## Implementation
 
 Resolving the absolute value on either side of the location turns the density into a constant
-multiple of `x ↦ exp (r * x)` with `r = b⁻¹` of one sign or the other, so Mathlib's
-`integral_exp_mul_Iic` and `integral_exp_mul_Ioi` give the two tail masses directly; the total
-mass `1` is the sum of the two halves at `x = μ`.
+multiple of $`x \mapsto \exp (r \cdot x)` with $`r = b^{-1}` of one sign or the other, so Mathlib's
+{name}`integral_exp_mul_Iic` and {name}`integral_exp_mul_Ioi` give the two tail masses directly; the
+total mass $`1` is the sum of the two halves at $`x = \mu`.
 
 The moments take a different route. Translating by the location with
-`MeasureTheory.integral_sub_right_eq_self` makes the integrand a function of `|x|`, and Mathlib's
-`integral_comp_abs` folds that onto the positive half-line, where the moment is the polynomially
-weighted exponential integral `TauCeti.integral_pow_mul_exp_neg_mul_Ioi`. The mean is *not*
-computed from a first moment: the translated integrand is odd, so the whole integral vanishes by
-the reflection invariance of Lebesgue measure, and the variance is the second absolute central
-moment.
+{name}`MeasureTheory.integral_sub_right_eq_self` makes the integrand a function of $`|x|`, and
+Mathlib's {name}`integral_comp_abs` folds that onto the positive half-line, where the moment is the
+polynomially weighted exponential integral {name}`TauCeti.integral_pow_mul_exp_neg_mul_Ioi`. The
+mean is _not_ computed from a first moment: the translated integrand is odd, so the whole integral
+vanishes by the reflection invariance of Lebesgue measure, and the variance is the second absolute
+central moment.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 24.
 -/
 
@@ -104,17 +121,18 @@ variable {μ b x : ℝ}
 
 /-! ### The density -/
 
-/-- The density of the Laplace law with location `μ` and scale `b`, as a real-valued function.
+/-- The density of the Laplace law with location {lean}`μ` and scale {lean}`b`, as a real-valued
+function.
 
-For `b ≤ 0` there is no such law and the density is `0`. -/
+For $`b \le 0` there is no such law and the density is $`0`. -/
 def laplacePDFReal (μ b x : ℝ) : ℝ :=
   if 0 < b then (2 * b)⁻¹ * Real.exp (-|x - μ| / b) else 0
 
-/-- The density of the Laplace law, as a function valued in `ℝ≥0∞`. -/
+/-- The density of the Laplace law, as a function valued in $`\mathbb{R}\ge0\infty`. -/
 def laplacePDF (μ b x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (laplacePDFReal μ b x)
 
-/-- The `ℝ≥0∞`-valued Laplace density is the coercion of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Laplace density is the coercion of the real-valued one. -/
 theorem laplacePDF_eq_ofReal (μ b x : ℝ) :
     laplacePDF μ b x = ENNReal.ofReal (laplacePDFReal μ b x) := by
   rw [laplacePDF]
@@ -130,12 +148,13 @@ theorem laplacePDFReal_of_pos (hb : 0 < b) (μ x : ℝ) :
     laplacePDFReal μ b x = (2 * b)⁻¹ * Real.exp (-|x - μ| / b) := by
   rw [laplacePDFReal, ite_eq_left hb]
 
-/-- Outside the valid parameter range the `ℝ≥0∞`-valued density vanishes. -/
+/-- Outside the valid parameter range the $`\mathbb{R}\ge0\infty`-valued density vanishes. -/
 @[simp]
 theorem laplacePDF_of_nonpos (hb : b ≤ 0) (μ x : ℝ) : laplacePDF μ b x = 0 := by
   rw [laplacePDF_eq_ofReal, laplacePDFReal_of_nonpos hb, ENNReal.ofReal_zero]
 
-/-- For a positive scale the `ℝ≥0∞`-valued density is the two-sided exponential formula. -/
+/-- For a positive scale the $`\mathbb{R}\ge0\infty`-valued density is the two-sided exponential
+formula. -/
 @[simp]
 theorem laplacePDF_of_pos (hb : 0 < b) (μ x : ℝ) :
     laplacePDF μ b x = ENNReal.ofReal ((2 * b)⁻¹ * Real.exp (-|x - μ| / b)) := by
@@ -154,7 +173,7 @@ theorem laplacePDFReal_pos (hb : 0 < b) (μ x : ℝ) : 0 < laplacePDFReal μ b x
   rw [laplacePDFReal_of_pos hb]
   exact mul_pos (inv_pos.mpr (by linarith)) (Real.exp_pos _)
 
-/-- The two Laplace densities agree under `ENNReal.toReal`; the density is never infinite. -/
+/-- The two Laplace densities agree under {name}`ENNReal.toReal`; the density is never infinite. -/
 @[simp]
 theorem toReal_laplacePDF (μ b x : ℝ) : (laplacePDF μ b x).toReal = laplacePDFReal μ b x :=
   ENNReal.toReal_ofReal (laplacePDFReal_nonneg μ b x)
@@ -172,16 +191,18 @@ theorem measurable_laplacePDFReal (μ b : ℝ) : Measurable (laplacePDFReal μ b
     rw [h]
     exact measurable_const
 
-/-- The `ℝ≥0∞`-valued Laplace density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Laplace density is measurable. -/
 @[fun_prop]
 theorem measurable_laplacePDF (μ b : ℝ) : Measurable (laplacePDF μ b) :=
   (measurable_laplacePDFReal μ b).ennreal_ofReal
 
-/-- Moving the location of the Laplace density from `μ'` to `μ` multiplies it by at most
-`exp (|μ - μ'| / b)`. For `b ≤ 0` both densities vanish.
+/-- Moving the location of the Laplace density from {lean}`μ'` to {lean}`μ` multiplies it by at most
+$`\exp (|\mu - \mu'| / b)`. For $`b \le 0` both densities vanish.
 
-Adapted from `CKSD.laplacePDF_le_exp_mul` in lean-CKSD
-(<https://github.com/bjbraams/lean-CKSD>), file `CKSD/Learning/Privacy/Mechanisms.lean`. -/
+Adapted from the source's lemma bounding the density under a shift of the location in lean-CKSD
+({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Learning/Privacy/Mechanisms.lean](https://github.com/bjbraams/lean-CKSD/blob/main/CKSD/Learning/Privacy/Mechanisms.lean).
+-/
 theorem laplacePDF_le_exp_mul_laplacePDF (μ μ' b x : ℝ) :
     laplacePDF μ b x ≤ ENNReal.ofReal (Real.exp (|μ - μ'| / b)) * laplacePDF μ' b x := by
   rcases le_or_gt b 0 with hb | hb
@@ -215,14 +236,14 @@ private lemma laplacePDFReal_eq_right (hb : 0 < b) {y : ℝ} (hy : μ ≤ y) :
 
 /-! ### The measure and its total mass -/
 
-/-- The Laplace probability measure with location `μ` and scale `b`.
+/-- The Laplace probability measure with location {lean}`μ` and scale {lean}`b`.
 
-For `b ≤ 0` this is the zero measure, not a probability measure; see
-`laplaceMeasure_of_nonpos`. -/
+For $`b \le 0` this is the zero measure, not a probability measure; see
+{forward}`laplaceMeasure_of_nonpos`. -/
 def laplaceMeasure (μ b : ℝ) : Measure ℝ :=
   volume.withDensity (laplacePDF μ b)
 
-/-- The defining presentation of the Laplace law as a `MeasureTheory.Measure.withDensity`. -/
+/-- The defining presentation of the Laplace law as a {name}`MeasureTheory.Measure.withDensity`. -/
 theorem laplaceMeasure_eq_withDensity (μ b : ℝ) :
     laplaceMeasure μ b = volume.withDensity (laplacePDF μ b) := by
   rw [laplaceMeasure]
@@ -290,21 +311,21 @@ theorem integral_laplacePDFReal_Ioi (hb : 0 < b) (hx : μ ≤ x) :
     Real.exp_add]
   field_simp
 
-/-- The Laplace density integrates to `1`: the two halves each carry mass `1 / 2`. -/
+/-- The Laplace density integrates to $`1`: the two halves each carry mass $`1 / 2`. -/
 theorem integral_laplacePDFReal (hb : 0 < b) (μ : ℝ) : ∫ y, laplacePDFReal μ b y = 1 := by
   rw [← integral_add_compl (s := Iic μ) measurableSet_Iic
       (integrable_laplacePDFReal (b := b) μ),
     compl_Iic, integral_laplacePDFReal_Iic hb le_rfl, integral_laplacePDFReal_Ioi hb le_rfl]
   norm_num
 
-/-- The `ℝ≥0∞`-valued Laplace density has total mass `1`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Laplace density has total mass $`1`. -/
 theorem lintegral_laplacePDF_eq_one (hb : 0 < b) (μ : ℝ) : ∫⁻ y, laplacePDF μ b y = 1 := by
   simp_rw [laplacePDF_eq_ofReal]
   rw [← ofReal_integral_eq_lintegral_ofReal (integrable_laplacePDFReal (b := b) μ)
       (ae_of_all _ fun y => laplacePDFReal_nonneg μ b y),
     integral_laplacePDFReal hb μ, ENNReal.ofReal_one]
 
-/-- **For a positive scale the Laplace law is a probability measure.** -/
+/-- *For a positive scale the Laplace law is a probability measure.* -/
 theorem isProbabilityMeasure_laplaceMeasure (hb : 0 < b) (μ : ℝ) :
     IsProbabilityMeasure (laplaceMeasure μ b) := by
   constructor
@@ -327,9 +348,9 @@ section Transfer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Integrability transfer.** A function is integrable against a Laplace measure exactly when
+/-- *Integrability transfer.* A function is integrable against a Laplace measure exactly when
 its density-weighted version is Lebesgue integrable. This holds at every scale, the zero measure
-included, and is the form in which downstream files should meet `laplaceMeasure`. -/
+included, and is the form in which downstream files should meet {name}`laplaceMeasure`. -/
 theorem integrable_laplaceMeasure_iff (μ b : ℝ) {g : ℝ → E} :
     Integrable g (laplaceMeasure μ b) ↔
       Integrable fun y ↦ laplacePDFReal μ b y • g y := by
@@ -337,7 +358,7 @@ theorem integrable_laplaceMeasure_iff (μ b : ℝ) {g : ℝ → E} :
   exact MeasureTheory.integrable_withDensity_ofReal_iff (measurable_laplacePDFReal μ b).aemeasurable
     (ae_of_all _ (laplacePDFReal_nonneg μ b))
 
-/-- **Integral transfer.** An integral against a Laplace measure is the density-weighted Lebesgue
+/-- *Integral transfer.* An integral against a Laplace measure is the density-weighted Lebesgue
 integral. This holds at every scale, the zero measure included. -/
 theorem integral_laplaceMeasure_eq (μ b : ℝ) (g : ℝ → E) :
     ∫ y, g y ∂laplaceMeasure μ b = ∫ y, laplacePDFReal μ b y • g y := by
@@ -356,12 +377,12 @@ theorem hasPDF_of_hasLaw_laplaceMeasure (hX : HasLaw X (laplaceMeasure μ b) P) 
     HasPDF X P volume :=
   hX.hasPDF (measurable_laplacePDF μ b).aemeasurable
 
-/-- The density of a Laplace law is `laplacePDF`. -/
+/-- The density of a Laplace law is {name}`laplacePDF`. -/
 theorem pdf_eq_laplacePDF_of_hasLaw_laplaceMeasure (hX : HasLaw X (laplaceMeasure μ b) P) :
     pdf X P volume =ᵐ[volume] laplacePDF μ b :=
   hX.pdf_eq (measurable_laplacePDF μ b).aemeasurable
 
-/-- The Radon–Nikodym derivative of a Laplace law against Lebesgue measure is `laplacePDF`. -/
+/-- The Radon–Nikodym derivative of a Laplace law against Lebesgue measure is {name}`laplacePDF`. -/
 theorem rnDeriv_laplaceMeasure (μ b : ℝ) :
     (laplaceMeasure μ b).rnDeriv volume =ᵐ[volume] laplacePDF μ b :=
   Measure.rnDeriv_withDensity volume (measurable_laplacePDF μ b)
@@ -387,7 +408,7 @@ theorem measureReal_Iic_laplaceMeasure_of_le (hb : 0 < b) (hx : x ≤ μ) :
   rw [measureReal_laplaceMeasure measurableSet_Iic,
     integral_laplacePDFReal_Iic hb hx]
 
-/-- **The cumulative distribution function of the Laplace law.** -/
+/-- *The cumulative distribution function of the Laplace law.* -/
 theorem cdf_laplaceMeasure_eq (hb : 0 < b) (μ x : ℝ) :
     cdf (laplaceMeasure μ b) x =
       if x < μ then Real.exp ((x - μ) / b) / 2 else 1 - Real.exp (-(x - μ) / b) / 2 := by
@@ -405,7 +426,7 @@ theorem cdf_laplaceMeasure_eq (hb : 0 < b) (μ x : ℝ) :
 private lemma neg_div_eq_neg_inv_mul (t b : ℝ) : -t / b = -b⁻¹ * t := by
   ring
 
-/-- **The absolute central moments of a Laplace law** are `n ! * b ^ n`. -/
+/-- *The absolute central moments of a Laplace law* are {lean}`n ! * b ^ n`. -/
 theorem integral_pow_abs_sub_laplaceMeasure (hb : 0 < b) (μ : ℝ) (n : ℕ) :
     ∫ y, |y - μ| ^ n ∂laplaceMeasure μ b = n ! * b ^ n := by
   have hb0 : b ≠ 0 := hb.ne'
@@ -470,15 +491,16 @@ theorem integrable_id_laplaceMeasure (μ : ℝ) : Integrable id (laplaceMeasure 
   ((integrable_sub_const_laplaceMeasure (b := b) μ).add (integrable_const μ)).congr
     (ae_of_all _ fun y => by simp)
 
-/-- **The mean deviation of a Laplace law from its location vanishes.**
+/-- *The mean deviation of a Laplace law from its location vanishes.*
 
 This is the vanishing first central moment, and it is what turns the location parameter into the
-mean: `integral_id_laplaceMeasure` is this result together with the total mass of the law. Reach for
-it directly when centring an integrand on `μ`; for the absolute central moments of every order, see
-`integral_pow_abs_sub_laplaceMeasure`.
+mean: {forward}`integral_id_laplaceMeasure` is this result together with the total mass of the law.
+Reach for it directly when centring an integrand on {lean}`μ`; for the absolute central moments of
+every order, see {name}`integral_pow_abs_sub_laplaceMeasure`.
 
-This needs no positivity hypothesis, unlike the moment formulas around it: for `b ≤ 0` the law
-degenerates to the zero measure (`laplaceMeasure_of_nonpos`), whose integral is `0` as well. -/
+This needs no positivity hypothesis, unlike the moment formulas around it: for $`b \le 0` the law
+degenerates to the zero measure ({name}`laplaceMeasure_of_nonpos`), whose integral is $`0` as well.
+-/
 theorem integral_sub_const_laplaceMeasure (μ : ℝ) :
     ∫ y, (y - μ) ∂laplaceMeasure μ b = 0 := by
   rcases le_or_gt b 0 with hb | hb
@@ -500,7 +522,7 @@ theorem integral_sub_const_laplaceMeasure (μ : ℝ) :
   rw [integral_neg] at hrefl
   linarith
 
-/-- **The mean of a Laplace law is its location.** -/
+/-- *The mean of a Laplace law is its location.* -/
 theorem integral_id_laplaceMeasure (hb : 0 < b) (μ : ℝ) :
     ∫ y, y ∂laplaceMeasure μ b = μ := by
   have hp : IsProbabilityMeasure (laplaceMeasure μ b) := isProbabilityMeasure_laplaceMeasure hb μ
@@ -511,7 +533,7 @@ theorem integral_id_laplaceMeasure (hb : 0 < b) (μ : ℝ) :
     integral_const]
   simp
 
-/-- **The variance of a Laplace law with scale `b` is `2 * b ^ 2`.** -/
+/-- *The variance of a Laplace law with scale {lean}`b` is $`2 \cdot b^2`.* -/
 theorem variance_id_laplaceMeasure (hb : 0 < b) (μ : ℝ) :
     variance id (laplaceMeasure μ b) = 2 * b ^ 2 := by
   have _ : IsProbabilityMeasure (laplaceMeasure μ b) := isProbabilityMeasure_laplaceMeasure hb μ
@@ -560,8 +582,8 @@ private lemma laplacePDFReal_mul_exp_eq_right (hb : 0 < b) {y : ℝ} (hy : μ �
       congr 2
       ring
 
-/-- **The exact exponential-integrability threshold for a Laplace law.** For positive scale `b`,
-`exp (t * x)` is integrable exactly when `-b⁻¹ < t < b⁻¹`. -/
+/-- *The exact exponential-integrability threshold for a Laplace law.* For positive scale {lean}`b`,
+$`\exp (t \cdot x)` is integrable exactly when $`-b^{-1} < t < b^{-1}`. -/
 @[simp]
 lemma integrable_exp_mul_laplaceMeasure_iff (hb : 0 < b) (μ t : ℝ) :
     Integrable (fun x : ℝ => Real.exp (t * x)) (laplaceMeasure μ b) ↔
@@ -601,16 +623,16 @@ lemma integrable_exp_mul_laplaceMeasure_iff (hb : 0 < b) (μ t : ℝ) :
     rw [← integrableOn_univ, ← Iic_union_Ioi (a := μ)]
     exact hl.union hr
 
-/-- **The exact exponential-integrability domain** of a Laplace law with positive scale `b` is
-`(-b⁻¹, b⁻¹)`. -/
+/-- *The exact exponential-integrability domain* of a Laplace law with positive scale {lean}`b` is
+$`(-b^{-1}, b^{-1})`. -/
 @[simp]
 theorem integrableExpSet_id_laplaceMeasure (hb : 0 < b) (μ : ℝ) :
     integrableExpSet id (laplaceMeasure μ b) = Set.Ioo (-b⁻¹) b⁻¹ := by
   ext t
   simpa [integrableExpSet] using integrable_exp_mul_laplaceMeasure_iff hb μ t
 
-/-- **The moment-generating function of a Laplace law** with location `μ` and positive scale `b`,
-on its exact finiteness domain. -/
+/-- *The moment-generating function of a Laplace law* with location {lean}`μ` and positive scale
+{lean}`b`, on its exact finiteness domain. -/
 @[simp]
 theorem mgf_id_laplaceMeasure (μ : ℝ) {t : ℝ}
     (ht : t ∈ Set.Ioo (-b⁻¹) b⁻¹) :
@@ -659,7 +681,7 @@ theorem mgf_id_laplaceMeasure (μ : ℝ) {t : ℝ}
   rw [hexp_left, mul_assoc (b * t + 1), hexp_right]
   ring
 
-/-- **The cumulant-generating function of a Laplace law** is the real logarithm of its mgf on
+/-- *The cumulant-generating function of a Laplace law* is the real logarithm of its mgf on
 the exact finiteness domain. -/
 @[simp]
 theorem cgf_id_laplaceMeasure (μ : ℝ) {t : ℝ}
@@ -696,8 +718,8 @@ private theorem charFun_laplaceMeasure_zero_loc (hb : 0 < b) (t : ℝ) :
       have _ : b⁻¹ ^ 2 + t ^ 2 ≠ 0 := by positivity
       field_simp
 
-/-- **The characteristic function of a Laplace law** with location `μ` and positive scale `b` is
-`exp (i μ t) / (1 + b²t²)`. -/
+/-- *The characteristic function of a Laplace law* with location {lean}`μ` and positive scale
+{lean}`b` is $`\exp(i(\mu, t)) / (1 + b^2t^2)`. -/
 @[simp]
 theorem charFun_laplaceMeasure (hb : 0 < b) (μ t : ℝ) :
     charFun (laplaceMeasure μ b) t =
@@ -720,7 +742,7 @@ theorem measurable_uncurry_laplacePDF :
     measurable_const).ennreal_ofReal
   fun_prop
 
-/-- **The Laplace family is measurable in its parameters**, so it can be packaged as a kernel. -/
+/-- *The Laplace family is measurable in its parameters*, so it can be packaged as a kernel. -/
 @[fun_prop]
 theorem measurable_laplaceMeasure : Measurable fun p : ℝ × ℝ => laplaceMeasure p.1 p.2 :=
   measurable_withDensity (μ := volume) measurable_uncurry_laplacePDF
@@ -745,7 +767,7 @@ theorem integrable_pow_abs_sub_laplaceMeasure
     (TauCeti.Probability.integrable_pow_abs_sub_laplaceMeasure m n)
 
 /-- At positive scale, the absolute central moments of a Laplace random variable are
-`n ! * b ^ n`. -/
+{lean}`n ! * b ^ n`. -/
 theorem integral_pow_abs_sub_laplaceMeasure
     (hX : HasLaw X (laplaceMeasure m b) P) (hb : 0 < b) (n : ℕ) :
     ∫ omega, |X omega - m| ^ n ∂P = n ! * b ^ n := by
@@ -804,13 +826,13 @@ theorem integrable_exp_mul_laplaceMeasure_iff
       (TauCeti.Probability.integrable_exp_mul_laplaceMeasure_iff hb m t)
 
 /-- At positive scale, the exact exponential-integrability domain of a Laplace random variable is
-`(-b⁻¹, b⁻¹)`. -/
+$`(-b^{-1}, b^{-1})`. -/
 theorem integrableExpSet_laplaceMeasure
     (hX : HasLaw X (laplaceMeasure m b) P) (hb : 0 < b) :
     integrableExpSet X P = Set.Ioo (-b⁻¹) b⁻¹ := by
   exact hX.integrableExpSet_eq.trans (TauCeti.Probability.integrableExpSet_id_laplaceMeasure hb m)
 
-/-- On the positive-scale exponential-integrability domain `(-b⁻¹, b⁻¹)`, the
+/-- On the positive-scale exponential-integrability domain $`(-b^{-1}, b^{-1})`, the
 moment-generating function of a Laplace random variable is an exponential factor times a rational
 function. -/
 theorem mgf_laplaceMeasure (hX : HasLaw X (laplaceMeasure m b) P) {t : ℝ}
@@ -819,9 +841,9 @@ theorem mgf_laplaceMeasure (hX : HasLaw X (laplaceMeasure m b) P) {t : ℝ}
   rw [← mgf_id_map hX.aemeasurable, hX.map_eq,
     TauCeti.Probability.mgf_id_laplaceMeasure m ht]
 
-/-- On the positive-scale exponential-integrability domain `(-b⁻¹, b⁻¹)`, the
+/-- On the positive-scale exponential-integrability domain $`(-b^{-1}, b^{-1})`, the
 cumulant-generating function of a Laplace random variable is
-`Real.log (Real.exp (m * t) / (1 - b ^ 2 * t ^ 2))`. -/
+{lean}`Real.log (Real.exp (m * t) / (1 - b ^ 2 * t ^ 2))`. -/
 theorem cgf_laplaceMeasure (hX : HasLaw X (laplaceMeasure m b) P) {t : ℝ}
     (ht : t ∈ Set.Ioo (-b⁻¹) b⁻¹) :
     cgf X P t = Real.log (Real.exp (m * t) / (1 - b ^ 2 * t ^ 2)) := by

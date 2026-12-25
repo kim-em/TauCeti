@@ -12,6 +12,8 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Probability.Distributions.Dirac
 import TauCeti.Probability.Distributions.Poisson.Basic
 
+set_option doc.verso true
+
 /-!
 # Quantiles of Poisson laws
 
@@ -21,13 +23,13 @@ least index at which the regularized lower incomplete Gamma function is at most 
 level.
 Both characterizations retain equality at a cumulative jump, as required for lower quantiles.
 
-The quantile is zero through the mass `exp (-r)` of the origin. Its one-sided limit at level
+The quantile is zero through the mass $`\exp (-r)` of the origin. Its one-sided limit at level
 zero is therefore zero for every nonnegative rate. At level one the limit is positive infinity
 for positive rate, and zero at the rate-zero Dirac boundary.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, chapter 4.
 -/
 

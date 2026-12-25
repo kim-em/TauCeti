@@ -9,19 +9,21 @@ public import TauCeti.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Distributions.DiscreteLaplace.Basic
 import TauCeti.MeasureTheory.Measure.Dirac
 
+set_option doc.verso true
+
 /-!
 # Topological support of discrete Laplace laws
 
-For `0 < q < 1`, the discrete Laplace law assigns positive mass to every integer. Its native
-support is therefore all of `ℤ`, and its real-cast support is the integer lattice. At `q = 0`,
-both supports reduce to the center; invalid parameters give empty support.
+For $`0 < q < 1`, the discrete Laplace law assigns positive mass to every integer. Its native
+support is therefore all of $`\mathbb{Z}`, and its real-cast support is the integer lattice. At
+$`q = 0`, both supports reduce to the center; invalid parameters give empty support.
 
 The real support is a closed discrete set, rather than the whole real line. These formulas
 include all parameter values and distinguish the point-mass boundary from positive parameters.
 
 ## References
 
-* S. Inusah and T. J. Kozubowski, *A discrete analogue of the Laplace distribution*, Journal of
+* S. Inusah and T. J. Kozubowski, _A discrete analogue of the Laplace distribution_, Journal of
   Statistical Planning and Inference 136 (2006), 1090–1102.
 -/
 
@@ -33,8 +35,8 @@ open MeasureTheory Set
 
 namespace TauCeti.Probability
 
-/-- The native support of a discrete Laplace law is all integers for `0 < q < 1`, the singleton
-center for `q = 0`, and empty for invalid parameters. -/
+/-- The native support of a discrete Laplace law is all integers for $`0 < q < 1`, the singleton
+center for $`q = 0`, and empty for invalid parameters. -/
 @[simp]
 theorem support_discreteLaplaceMeasure (m : ℤ) (q : ℝ) :
     (discreteLaplaceMeasure m q).support =
@@ -50,8 +52,8 @@ theorem support_discreteLaplaceMeasure (m : ℤ) (q : ℝ) :
         (lt_of_le_of_ne hvalid.1 (Ne.symm hq)) hvalid.2 k).ne'
   · simp [hvalid]
 
-/-- The real-cast support of a discrete Laplace law is the integer lattice for `0 < q < 1`,
-the singleton cast center for `q = 0`, and empty for invalid parameters. -/
+/-- The real-cast support of a discrete Laplace law is the integer lattice for $`0 < q < 1`,
+the singleton cast center for $`q = 0`, and empty for invalid parameters. -/
 @[simp]
 theorem support_map_cast_discreteLaplaceMeasure (m : ℤ) (q : ℝ) :
     ((discreteLaplaceMeasure m q).map (Int.cast : ℤ → ℝ)).support =

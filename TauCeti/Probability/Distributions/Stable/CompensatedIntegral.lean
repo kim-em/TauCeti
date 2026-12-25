@@ -9,22 +9,23 @@ public import TauCeti.Probability.Distributions.Stable.SmallJump.Basic
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
+set_option doc.verso true
+
 /-!
 # Integrability of the compensated stable characteristic kernel
 
-For non-Gaussian stable parameters, the Lévy measure has infinite mass near zero. Its
-second moment on a bounded neighbourhood of zero is nevertheless finite. Consequently the
-compensation
-`exp (t * x * I) - 1 - t * sin x * I` is absolutely integrable: it vanishes quadratically
-at zero and is bounded outside a neighbourhood of zero. The same argument applies along any
-complex direction `u` in place of `I` once the exponential term is essentially bounded,
-which covers the real kernel `exp (t * x) - 1 - t * sin x` on a half-line carrying the Lévy
-measure. The cutoff integrals converge to this integral,
-which is the analytic input to compensated compound Poisson approximations.
+For non-Gaussian stable parameters, the Lévy measure has infinite mass near zero. Its second moment
+on a bounded neighbourhood of zero is nevertheless finite. Consequently the compensation
+$`\exp (t \cdot x \cdot I) - 1 - t \cdot \sin x \cdot I` is absolutely integrable: it vanishes
+quadratically at zero and is bounded outside a neighbourhood of zero. The same argument applies
+along any complex direction $`u` in place of $`I` once the exponential term is essentially bounded,
+which covers the real kernel $`\exp (t \cdot x) - 1 - t \cdot \sin x` on a half-line carrying the
+Lévy measure. The cutoff integrals converge to this integral, which is the analytic input to
+compensated compound Poisson approximations.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -99,10 +100,10 @@ private theorem integrableOn_abs_gt_cexp_sub_one_sub_sin_stableLevyMeasure
       nlinarith [abs_sin_le_one x, mul_nonneg (abs_nonneg t) (norm_nonneg u),
         mul_le_mul_of_nonneg_left (abs_sin_le_one x) (mul_nonneg (abs_nonneg t) (norm_nonneg u))]
 
-/-- Along a complex direction `u`, the sine-compensated exponential kernel
-`exp (t * x * u) - 1 - t * sin x * u` is absolutely integrable against the stable Lévy measure
-whenever its exponential term is essentially bounded. The direction `u = I` gives the
-characteristic kernel and `u = 1` the real exponential kernel. -/
+/-- Along a complex direction {lean}`u`, the sine-compensated exponential kernel
+$`\exp (t \cdot x \cdot u) - 1 - t \cdot \sin x \cdot u` is absolutely integrable against the stable
+Lévy measure whenever its exponential term is essentially bounded. The direction $`u = I` gives the
+characteristic kernel and $`u = 1` the real exponential kernel. -/
 theorem integrable_cexp_mul_sub_one_sub_mul_sin_mul_stableLevyMeasure {α β t C : ℝ} {u : ℂ}
     (hexp : ∀ᵐ x ∂stableLevyMeasure α β, ‖Complex.exp ((t * x : ℝ) * u)‖ ≤ C) :
     Integrable (fun x : ℝ ↦ Complex.exp ((t * x : ℝ) * u) - 1 - (t * sin x : ℝ) * u)
@@ -127,8 +128,9 @@ theorem integrable_exp_sub_one_sub_sin_stableLevyMeasure (α β t : ℝ) :
   integrable_cexp_mul_sub_one_sub_mul_sin_mul_stableLevyMeasure
     (ae_of_all _ fun _ ↦ (Complex.norm_exp_ofReal_mul_I _).le)
 
-/-- If `t * x ≤ 0` for almost every jump `x` of the stable Lévy measure, then the real
-compensated kernel `exp (t * x) - 1 - t * sin x` is integrable against the Lévy measure. -/
+/-- If $`t \cdot x \le 0` for almost every jump $`x` of the stable Lévy measure, then the real
+compensated kernel $`\exp (t \cdot x) - 1 - t \cdot \sin x` is integrable against the Lévy measure.
+-/
 theorem integrable_exp_mul_sub_one_sub_mul_sin_stableLevyMeasure {α β t : ℝ}
     (ht : ∀ᵐ x ∂stableLevyMeasure α β, t * x ≤ 0) :
     Integrable (fun x : ℝ ↦ exp (t * x) - 1 - t * sin x) (stableLevyMeasure α β) := by
@@ -151,7 +153,7 @@ theorem tendsto_integral_exp_sub_one_sub_sin_stableLevyMeasure (α β t : ℝ) :
   exact tendsto_integral_abs_gt
     (integrable_exp_sub_one_sub_sin_stableLevyMeasure α β t) (by simp)
 
-/-- If `t * x ≤ 0` for almost every jump, removing a shrinking neighbourhood of zero
+/-- If $`t \cdot x \le 0` for almost every jump, removing a shrinking neighbourhood of zero
 recovers the real compensated Lévy integral. No one-sided restriction on the cutoff is needed. -/
 theorem tendsto_integral_exp_mul_sub_one_sub_mul_sin_stableLevyMeasure {α β t : ℝ}
     (ht : ∀ᵐ x ∂stableLevyMeasure α β, t * x ≤ 0) :

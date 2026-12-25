@@ -9,23 +9,26 @@ public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Density
 public import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 
+set_option doc.verso true
+
 /-!
 # Densities of proper complex Gaussian laws
 
-For Hermitian positive-definite covariance `C`, the proper complex Gaussian law has density
-`exp (-Re ((z-m)ᴴ C⁻¹ (z-m))) / (π^d * Re (det C))` relative to real product volume
-on `ι → ℂ`. The determinant factor is positive. The chosen densities are zero at other
-covariance parameters; the density identity is asserted only in the positive-definite case.
-Empty coordinate types are included, with density one and the unique-point probability law.
+For Hermitian positive-definite covariance $`C`, the proper complex Gaussian law has density
+$`\exp(-\operatorname{Re}((z-m)^{H} C^{-1} (z-m))) / (\pi^d \operatorname{Re}(\det C))` relative to
+real product volume on $`\iota \to \mathbb{C}`. The determinant factor is positive. The chosen
+densities are zero at other covariance parameters; the density identity is asserted only in the
+positive-definite case. Empty coordinate types are included, with density one and the unique-point
+probability law.
 
 The real-coordinate equivalence preserves volume. Its covariance is half the realification
-of `C`, whose determinant is the squared modulus of the complex determinant. These facts
-transfer `TauCeti.Probability.multivariateGaussian_eq_withDensity` to complex coordinates,
-with the normalization `π^d` rather than `(2π)^d`.
+of $`C`, whose determinant is the squared modulus of the complex determinant. These facts
+transfer {name}`TauCeti.Probability.multivariateGaussian_eq_withDensity` to complex coordinates,
+with the normalization $`\pi^d` rather than $`(2\pi)^d`.
 
 ## References
 
-* D. Tse and P. Viswanath, *Fundamentals of Wireless Communication*, Cambridge University
+* D. Tse and P. Viswanath, _Fundamentals of Wireless Communication_, Cambridge University
   Press, 2005, appendix A.
 -/
 
@@ -65,7 +68,7 @@ theorem properComplexGaussianPDFReal_of_posDef (m z : ι → ℂ) (hC : C.PosDef
 theorem properComplexGaussianPDFReal_of_not_posDef (m z : ι → ℂ) (hC : ¬ C.PosDef) :
     properComplexGaussianPDFReal m C z = 0 := ite_eq_right hC
 
-/-- The extended density is the `ENNReal.ofReal` lift of the real density. -/
+/-- The extended density is the {name}`ENNReal.ofReal` lift of the real density. -/
 theorem properComplexGaussianPDF_eq_ofReal (m : ι → ℂ) (C : Matrix ι ι ℂ) :
     properComplexGaussianPDF m C = fun z ↦ ENNReal.ofReal (properComplexGaussianPDFReal m C z) :=
   (rfl)
@@ -95,7 +98,7 @@ theorem properComplexGaussianPDF_pos (m z : ι → ℂ) (hC : C.PosDef) :
     0 < properComplexGaussianPDF m C z :=
   ENNReal.ofReal_pos.mpr (properComplexGaussianPDFReal_pos m z hC)
 
-/-- Taking `toReal` recovers the real density. -/
+/-- Taking {name (full := Real.Angle.toReal)}`toReal` recovers the real density. -/
 @[simp]
 theorem toReal_properComplexGaussianPDF (m : ι → ℂ) (C : Matrix ι ι ℂ) (z : ι → ℂ) :
     (properComplexGaussianPDF m C z).toReal = properComplexGaussianPDFReal m C z := by
@@ -236,7 +239,7 @@ theorem integrable_properComplexGaussianPDFReal (m : ι → ℂ) (C : Matrix ι 
     exact integrable_zero _ _ _
 
 /-- The unit-covariance proper complex Gaussian density is the exponential of the negative
-sum of squared distances from the mean, divided by `π ^ card ι`. -/
+sum of squared distances from the mean, divided by {lean}`π ^ Fintype.card ι`. -/
 theorem properComplexGaussianPDFReal_one (m z : ι → ℂ) :
     properComplexGaussianPDFReal m 1 z =
       exp (-(∑ i, ‖z i - m i‖ ^ 2)) / π ^ Fintype.card ι := by
@@ -247,13 +250,13 @@ theorem properComplexGaussianPDFReal_one (m z : ι → ℂ) :
     Pi.sub_apply]
 
 /-- The extended unit-covariance density is the nonnegative lift of the exponential
-of the negative sum of squared distances from the mean, divided by `π ^ card ι`. -/
+of the negative sum of squared distances from the mean, divided by {lean}`π ^ Fintype.card ι`. -/
 theorem properComplexGaussianPDF_one (m z : ι → ℂ) :
     properComplexGaussianPDF m 1 z =
       ENNReal.ofReal (exp (-(∑ i, ‖z i - m i‖ ^ 2)) / π ^ Fintype.card ι) := by
   simp only [properComplexGaussianPDF_eq_ofReal, properComplexGaussianPDFReal_one]
 
-/-- The scalar standard proper complex Gaussian has density `π⁻¹ exp(-‖z‖²)` with respect
+/-- The scalar standard proper complex Gaussian has density $`\pi^{-1} \exp(-\|z\|^2)` with respect
 to planar Lebesgue measure. -/
 theorem properComplexGaussianScalar_eq_withDensity :
     properComplexGaussianScalar =

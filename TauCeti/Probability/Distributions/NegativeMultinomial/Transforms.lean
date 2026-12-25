@@ -9,14 +9,16 @@ public import TauCeti.Probability.Distributions.NegativeMultinomial.Basic
 import TauCeti.Probability.Distributions.Poisson.Transforms
 import TauCeti.MeasureTheory.Integral.Bind
 
+set_option doc.verso true
+
 /-!
 # Directional real transforms of negative-multinomial laws
 
-For a negative-multinomial count vector with shape `r`, success weight `p₀` and category weights
-`p`, the observable `∑ i, θ i * k i` has exponential-integrability domain
-`{t | ∑ i, p i * exp (t * θ i) < 1}` at positive shape. Its moment generating function there is
-`(p₀ / (1 - ∑ i, p i * exp (t * θ i))) ^ r`. Shape zero has full domain and constant transform
-one, including at parameters on or outside the positive-shape domain.
+For a negative-multinomial count vector with shape $`r`, success weight $`p_0` and category weights
+$`p`, the observable $`\sum_i \theta_i k_i` has exponential-integrability domain
+$`\{t \mid \sum_i p_i \exp(t \theta_i) < 1\}` at positive shape. Its moment generating function
+there is $`\left(\frac{p_0}{1 - \sum_i p_i \exp(t \theta_i)}\right)^r`. Shape zero has full domain
+and constant transform one, including at parameters on or outside the positive-shape domain.
 
 The exact domain follows by integrating the nonnegative component exponentials in the defining
 Gamma–Poisson mixture. The component Poisson transform reduces the outer integrability question
@@ -25,7 +27,7 @@ weights and empty coordinate types, and keep the observable on the native count 
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley, 1997.
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley, 1997.
 -/
 
 public section

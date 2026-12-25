@@ -10,11 +10,13 @@ public import Mathlib.Probability.Distributions.Exponential
 
 import TauCeti.Probability.Distributions.Gamma.PDF
 
+set_option doc.verso true
+
 /-!
 # Density API for the exponential distribution
 
-This file connects Mathlib's exponential law to `MeasureTheory.HasPDF`, identifies its density,
-and computes its Radon--Nikodym derivative with respect to Lebesgue measure.
+This file connects Mathlib's exponential law to {name}`MeasureTheory.HasPDF`, identifies its
+density, and computes its Radon--Nikodym derivative with respect to Lebesgue measure.
 -/
 
 public section
@@ -32,7 +34,7 @@ theorem hasPDF_of_hasLaw_expMeasure {r : ℝ} (hX : HasLaw X (expMeasure r) P) :
   HasLaw.hasPDF (by simpa only [expMeasure, gammaMeasure] using hX)
     (measurable_gammaPDF 1 r).aemeasurable
 
-/-- The density of an exponential law is `exponentialPDF`. -/
+/-- The density of an exponential law is {name}`exponentialPDF`. -/
 theorem pdf_eq_exponentialPDF_of_hasLaw_expMeasure {r : ℝ} (hX : HasLaw X (expMeasure r) P) :
     pdf X P =ᵐ[volume] exponentialPDF r := by
   filter_upwards [HasLaw.pdf_eq (by simpa only [expMeasure, gammaMeasure] using hX)
@@ -40,8 +42,8 @@ theorem pdf_eq_exponentialPDF_of_hasLaw_expMeasure {r : ℝ} (hX : HasLaw X (exp
   simpa only [exponentialPDF_eq, gammaPDF_eq, Real.rpow_one, Real.Gamma_one, div_one, sub_self,
     Real.rpow_zero, mul_one] using hx
 
-/-- The Radon--Nikodym derivative of an exponential law is `exponentialPDF`, which is `gammaPDF 1`
-by definition. -/
+/-- The Radon--Nikodym derivative of an exponential law is {name}`exponentialPDF`, which is
+{lean}`gammaPDF 1` by definition. -/
 theorem rnDeriv_expMeasure (r : ℝ) :
     (expMeasure r).rnDeriv volume =ᵐ[volume] exponentialPDF r := by
   filter_upwards [rnDeriv_gammaMeasure 1 r] with x hx

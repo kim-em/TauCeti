@@ -12,29 +12,34 @@ public import TauCeti.Probability.Exchangeability.Arrays.Basic
 public import TauCeti.Probability.Process.Array.Context
 public import Mathlib.Probability.Kernel.CondDistrib
 public import TauCeti.Probability.Kernel.Randomization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A common conditional cell kernel for exchangeable arrays
 
-Fix two sequences of hidden row and column indices, `e` and `f`. A visible cell `(i,j)` is
-observed together with the hidden block, its row against the hidden columns, and its column
-against the hidden rows. `cellContext e f i j` packages these three observations in the same
-measurable space for every visible cell. These observations and their deterministic transport
-identities are defined in `TauCeti.Probability.Process.Array.Context`.
+Fix two sequences of hidden row and column indices, $`e` and $`f`. A visible cell $`(i,j)` is
+observed together with the hidden block, its row against the hidden columns, and its column against
+the hidden rows.
+{forward_lean (ns := TauCeti.Probability.SeparatelyExchangeable)}`cellContext e f i j` packages
+these three observations in the same measurable space for every visible cell. These observations and
+their deterministic transport identities are defined in
+{module}`TauCeti.Probability.Process.Array.Context`.
 
-For a separately exchangeable array law, the joint law of this context and the cell is
-independent of the choice of `i` and `j`, as long as they lie outside the two hidden index
-ranges. In particular, Mathlib's canonical `condDistrib` yields **one and the same kernel**
-for every visible cell. This is the kernel that a cell-noise randomization can use after the
-hidden block and the row and column strips have been generated. The statement is about the
-one-cell conditional law; conditional independence of different visible cells is a separate
-input to their simultaneous coding.
+For a separately exchangeable array law, the joint law of this context and the cell is independent
+of the choice of $`i` and $`j`, as long as they lie outside the two hidden index ranges. In
+particular, Mathlib's canonical {name}`ProbabilityTheory.condDistrib` yields *one and the same
+kernel* for every visible cell. This is the kernel that a cell-noise randomization can use after the
+hidden block and the row and column strips have been generated. The statement is about the one-cell
+conditional law; conditional independence of different visible cells is a separate input to their
+simultaneous coding.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581–598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005,
+  _Journal of Multivariate Analysis_ 11 (1981), 581–598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005,
   Chapter 7.
 -/
 
@@ -104,7 +109,7 @@ theorem SeparatelyExchangeable.condDistrib_cellContext_eq
   -- `condDistrib` chooses its kernel from the joint law, which the preceding theorem identifies.
   simp only [condDistrib, hρ.map_cellContext_cell_eq e f hi hi' hj hj']
 
-/-- **A single measurable cell coding realizes every visible cell's conditional law.** The
+/-- *A single measurable cell coding realizes every visible cell's conditional law.* The
 canonical conditional kernel of a reference visible cell can be randomized by a uniform
 variable. The common-kernel theorem makes the same coding work at every other visible position,
 with its own hidden block and adjacent strips as input. If every row or every column is hidden,

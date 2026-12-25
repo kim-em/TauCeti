@@ -11,24 +11,27 @@ public import TauCeti.MeasureTheory.Measure.Lebesgue.Matrix
 
 import TauCeti.LinearAlgebra.Matrix.Vec
 
+set_option doc.verso true
+
 /-!
 # Densities of matrix normal laws
 
-For positive-definite row and column covariances `U` and `V`, the matrix normal law has density
-`(2π)^(-rc/2) det(U)^(-c/2) det(V)^(-r/2)` times
-`exp (-trace (V⁻¹ * (X-M)ᵀ * U⁻¹ * (X-M)) / 2)` relative to product Lebesgue measure on entries.
-The real and extended nonnegative densities are chosen to be zero outside this parameter range;
-no density identity is asserted there, since the law can be singular or a point mass.
+For positive-definite row and column covariances $`U` and $`V`, the matrix normal law has density
+$`(2\pi)^{-rc/2} \det(U)^{-c/2} \det(V)^{-r/2}` times
+$`\exp(-\operatorname{trace}(V^{-1} (X-M)^\top U^{-1} (X-M)) / 2)` relative to product Lebesgue
+measure on entries. The real and extended nonnegative densities are chosen to be zero outside this
+parameter range; no density identity is asserted there, since the law can be singular or a point
+mass.
 
-Vectorization preserves volume and turns the trace into the quadratic form of the inverse
-Kronecker covariance. This transfers `TauCeti.Probability.multivariateGaussian_eq_withDensity`
-to matrices and supplies the `HasPDF`, `pdf`, and Radon–Nikodym interfaces. Empty row or column
-types are included: their product volume and their normal law are the unique-point probability
-measure, with density one at positive-definite parameters.
+Vectorization preserves volume and turns the trace into the quadratic form of the inverse Kronecker
+covariance. This transfers {name}`TauCeti.Probability.multivariateGaussian_eq_withDensity` to
+matrices and supplies the {name}`MeasureTheory.HasPDF`, {name}`MeasureTheory.pdf`, and Radon–Nikodym
+interfaces. Empty row or column types are included: their product volume and their normal law are
+the unique-point probability measure, with density one at positive-definite parameters.
 
 ## References
 
-* A. K. Gupta and D. K. Nagar, *Matrix Variate Distributions*, Chapman & Hall/CRC, 2000,
+* A. K. Gupta and D. K. Nagar, _Matrix Variate Distributions_, Chapman & Hall/CRC, 2000,
   chapter 2.
 -/
 
@@ -73,7 +76,7 @@ theorem matrixNormalPDFReal_of_posDef (M X : Matrix ι κ ℝ) (hU : U.PosDef) (
 theorem matrixNormalPDFReal_of_not_posDef (M X : Matrix ι κ ℝ)
     (h : ¬(U.PosDef ∧ V.PosDef)) : matrixNormalPDFReal M U V X = 0 := ite_eq_right h
 
-/-- The extended density is the `ENNReal.ofReal` lift of the real density. -/
+/-- The extended density is the {name}`ENNReal.ofReal` lift of the real density. -/
 theorem matrixNormalPDF_eq_ofReal (M : Matrix ι κ ℝ) (U : Matrix ι ι ℝ) (V : Matrix κ κ ℝ) :
     matrixNormalPDF M U V = fun X => ENNReal.ofReal (matrixNormalPDFReal M U V X) := (rfl)
 
@@ -107,7 +110,7 @@ theorem matrixNormalPDF_pos (M X : Matrix ι κ ℝ) (hU : U.PosDef) (hV : V.Pos
     0 < matrixNormalPDF M U V X :=
   ENNReal.ofReal_pos.mpr (matrixNormalPDFReal_pos M X hU hV)
 
-/-- Taking `toReal` recovers the real matrix normal density. -/
+/-- Taking {name (full := Real.Angle.toReal)}`toReal` recovers the real matrix normal density. -/
 @[simp]
 theorem toReal_matrixNormalPDF (M : Matrix ι κ ℝ) (U : Matrix ι ι ℝ) (V : Matrix κ κ ℝ)
     (X : Matrix ι κ ℝ) : (matrixNormalPDF M U V X).toReal = matrixNormalPDFReal M U V X := by

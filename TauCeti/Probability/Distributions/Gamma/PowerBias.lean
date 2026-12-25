@@ -9,11 +9,13 @@ public import TauCeti.MeasureTheory.Measure.PowerBias
 public import TauCeti.Probability.Distributions.Gamma.Basic
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 
+set_option doc.verso true
+
 /-!
 # Power biasing of Gamma laws
 
-Power biasing a Gamma law of shape `a` by exponent `q` changes its shape to `a + q` when
-`q > -a`. At or below this sharp threshold, the normalizing power moment is infinite, so the
+Power biasing a Gamma law of shape $`a` by exponent $`q` changes its shape to $`a + q` when
+$`q > -a`. At or below this sharp threshold, the normalizing power moment is infinite, so the
 totalized power bias is the zero measure.
 -/
 

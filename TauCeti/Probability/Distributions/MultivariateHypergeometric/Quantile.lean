@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Hypergeometric.Quantile
 public import TauCeti.Probability.Distributions.MultivariateHypergeometric.Marginal
 
+set_option doc.verso true
+
 /-!
 # Quantiles of multivariate hypergeometric coordinates
 
@@ -21,7 +23,7 @@ category and the largest possible count from that category.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 39.
 -/
 

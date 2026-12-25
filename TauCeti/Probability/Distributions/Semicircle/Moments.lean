@@ -9,43 +9,56 @@ public import TauCeti.Combinatorics.Enumerative.Catalan.Basic
 public import TauCeti.Probability.Distributions.Semicircle.LocationScale
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the semicircle law
 
 The odd moments of the semicircle law about its centre vanish, and its even moments are Catalan
-numbers: for the law `semicircleReal a v` with centre `a` and variance `v`,
-`∫ (x - a) ^ (2 * n) = v ^ n * catalan n`. In particular the standard law `semicircleReal 0 1`
-has moments `catalan n` in degree `2 * n`. These are the limiting moments in the moment-method
-proof of Wigner's semicircle law, where `catalan n` counts the noncrossing pairings of `2 * n`
-points.
+numbers: for the law {forward_lean (ns := TauCeti.Probability)}`semicircleReal a v` with centre $`a`
+and variance $`v`,
+{forward_lean (ns := TauCeti.Probability)}`∫ x, (x - a) ^ (2 * n) ∂(semicircleReal a v) = v ^ n * catalan n`.
+In particular the standard law {forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 1` has
+moments {forward_lean}`catalan n` in degree $`2 \cdot n`. These are the limiting moments in the
+moment-method proof of Wigner's semicircle law, where {forward_lean}`catalan n` counts the
+noncrossing pairings of $`2 \cdot n` points.
 
 ## Main results
 
-* `integral_pow_add_two_semicircleMeasure`: the moment recurrence of the unit-radius law.
-* `integral_pow_two_mul_semicircleMeasure`, `integral_pow_two_mul_add_one_semicircleMeasure`:
-  the even and odd moments of the unit-radius law.
-* `integral_sub_pow_two_mul_semicircleReal`, `centralMoment_id_two_mul_semicircleReal`: the even
-  moments about the centre are `v ^ n * catalan n`.
-* `integral_sub_pow_two_mul_add_one_semicircleReal`,
-  `centralMoment_id_two_mul_add_one_semicircleReal`: the odd moments about the centre vanish.
-* `integral_pow_two_mul_semicircleReal_zero`, `integral_pow_two_mul_add_one_semicircleReal_zero`:
-  the moments of a centred semicircle law; `integral_sq_semicircleReal_zero` is its second
-  moment.
-* the results in `ProbabilityTheory.HasLaw` transfer the even and odd raw and central moment
+* {forward (full := TauCeti.Probability.integral_pow_add_two_semicircleMeasure)}`integral_pow_add_two_semicircleMeasure`:
+  the moment recurrence of the unit-radius law.
+* {forward_lean (ns := TauCeti.Probability)}`integral_pow_two_mul_semicircleMeasure`,
+  {forward_lean (ns := TauCeti.Probability)}`integral_pow_two_mul_add_one_semicircleMeasure`: the
+  even and odd moments of the unit-radius law.
+* {forward_lean (ns := TauCeti.Probability)}`integral_sub_pow_two_mul_semicircleReal`,
+  {forward (full := TauCeti.Probability.centralMoment_id_two_mul_semicircleReal)}`centralMoment_id_two_mul_semicircleReal`:
+  the even moments about the centre are {forward_lean}`v ^ n * catalan n`.
+* {forward_lean (ns := TauCeti.Probability)}`integral_sub_pow_two_mul_add_one_semicircleReal`,
+  {forward (full := TauCeti.Probability.centralMoment_id_two_mul_add_one_semicircleReal)}`centralMoment_id_two_mul_add_one_semicircleReal`:
+  the odd moments about the centre vanish.
+* {forward (full := TauCeti.Probability.integral_pow_two_mul_semicircleReal_zero)}`integral_pow_two_mul_semicircleReal_zero`,
+  {forward (full := TauCeti.Probability.integral_pow_two_mul_add_one_semicircleReal_zero)}`integral_pow_two_mul_add_one_semicircleReal_zero`:
+  the moments of a centred semicircle law;
+  {forward (full := TauCeti.Probability.integral_sq_semicircleReal_zero)}`integral_sq_semicircleReal_zero`
+  is its second moment.
+* the results in {name}`ProbabilityTheory.HasLaw` transfer the even and odd raw and central moment
   formulas to random variables with semicircle laws.
 
 ## Implementation notes
 
-The computation starts from the density `2 / π * √(1 - x ^ 2)` of the unit-radius law
-`semicircleMeasure`. Integrating by parts against `(1 - x ^ 2) ^ (3 / 2)` gives the recurrence
-`(n + 4) Mₙ₊₂ = (n + 1) Mₙ` for its moments `Mₙ`; starting from total mass one and mean zero,
-it yields `M₂ₙ₊₁ = 0` and `M₂ₙ = catalan n / 4 ^ n`, through the first-order recurrence of the
-Catalan numbers. The affine realization of `semicircleReal a v` transports these formulas.
+The computation starts from the density $`2 / \pi \cdot \sqrt{1 - x^2}` of the unit-radius law
+{forward_lean (ns := TauCeti.Probability)}`semicircleMeasure`. Integrating by parts against
+$`(1 - x^2)^{3 / 2}` gives the recurrence $`(n + 4) M_{n+2} = (n + 1) M_n` for its moments $`M_n`;
+starting from total mass one and mean zero, it yields $`M_{2n+1} = 0` and
+{forward_lean}`M₂ₙ = catalan n / 4 ^ n`, through the first-order recurrence of the Catalan numbers.
+The affine realization of {forward_lean (ns := TauCeti.Probability)}`semicircleReal a v` transports
+these formulas.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.1.1.
 -/
 
@@ -58,7 +71,8 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- The moments `Mₙ` of the unit-radius semicircle law satisfy `(n + 4) Mₙ₊₂ = (n + 1) Mₙ`. -/
+/-- The moments $`M_n` of the unit-radius semicircle law satisfy $`(n + 4) M_{n+2} = (n + 1) M_n`.
+-/
 theorem integral_pow_add_two_semicircleMeasure (n : ℕ) :
     (n + 4 : ℝ) * ∫ x, x ^ (n + 2) ∂semicircleMeasure =
       (n + 1) * ∫ x, x ^ n ∂semicircleMeasure := by
@@ -78,7 +92,7 @@ theorem integral_pow_two_mul_add_one_semicircleMeasure (n : ℕ) :
     rw [ih, mul_zero, hdeg] at h
     exact (mul_eq_zero.1 h).resolve_left (by positivity)
 
-/-- The `2n`th moment of the unit-radius semicircle law is `catalan n / 4 ^ n`. -/
+/-- The $`2n`th moment of the unit-radius semicircle law is {lean}`catalan n / 4 ^ n`. -/
 @[simp]
 theorem integral_pow_two_mul_semicircleMeasure (n : ℕ) :
     ∫ x, x ^ (2 * n) ∂semicircleMeasure = catalan n / 4 ^ n := by
@@ -97,8 +111,8 @@ theorem integral_pow_two_mul_semicircleMeasure (n : ℕ) :
     field_simp
     linear_combination (-2 : ℝ) * hcat
 
-/-- The `k`th moment of `semicircleReal a v` about its centre is `(2 √v) ^ k` times the `k`th
-moment of the unit-radius law. -/
+/-- The {lean}`k`th moment of {lean}`semicircleReal a v` about its centre is $`(2 \sqrt{v})^k` times
+the {lean}`k`th moment of the unit-radius law. -/
 private lemma integral_sub_pow_semicircleReal (a : ℝ) (v : ℝ≥0) (k : ℕ) :
     ∫ x, (x - a) ^ k ∂semicircleReal a v =
       (2 * √(v : ℝ)) ^ k * ∫ x, x ^ k ∂semicircleMeasure := by
@@ -107,7 +121,8 @@ private lemma integral_sub_pow_semicircleReal (a : ℝ) (v : ℝ≥0) (k : ℕ) 
   congr with x
   ring
 
-/-- The `2n`th moment of `semicircleReal a v` about its centre is `v ^ n * catalan n`. -/
+/-- The $`2n`th moment of {lean}`semicircleReal a v` about its centre is {lean}`v ^ n * catalan n`.
+-/
 @[simp]
 theorem integral_sub_pow_two_mul_semicircleReal (a : ℝ) (v : ℝ≥0) (n : ℕ) :
     ∫ x, (x - a) ^ (2 * n) ∂semicircleReal a v = (v : ℝ) ^ n * catalan n := by
@@ -116,28 +131,29 @@ theorem integral_sub_pow_two_mul_semicircleReal (a : ℝ) (v : ℝ≥0) (n : ℕ
   field_simp
   ring
 
-/-- Every odd moment of `semicircleReal a v` about its centre vanishes. -/
+/-- Every odd moment of {lean}`semicircleReal a v` about its centre vanishes. -/
 @[simp]
 theorem integral_sub_pow_two_mul_add_one_semicircleReal (a : ℝ) (v : ℝ≥0) (n : ℕ) :
     ∫ x, (x - a) ^ (2 * n + 1) ∂semicircleReal a v = 0 := by
   rw [integral_sub_pow_semicircleReal, integral_pow_two_mul_add_one_semicircleMeasure, mul_zero]
 
-/-- The `2n`th central moment of `semicircleReal a v` is `v ^ n * catalan n`. -/
+/-- The $`2n`th central moment of {lean}`semicircleReal a v` is {lean}`v ^ n * catalan n`. -/
 @[simp]
 theorem centralMoment_id_two_mul_semicircleReal (a : ℝ) (v : ℝ≥0) (n : ℕ) :
     centralMoment id (2 * n) (semicircleReal a v) = (v : ℝ) ^ n * catalan n :=
   (centralMoment_eq_integral_sub_pow (X := id) (integral_id_semicircleReal a v) _).trans
     (integral_sub_pow_two_mul_semicircleReal a v n)
 
-/-- Every odd central moment of `semicircleReal a v` vanishes. -/
+/-- Every odd central moment of {lean}`semicircleReal a v` vanishes. -/
 @[simp]
 theorem centralMoment_id_two_mul_add_one_semicircleReal (a : ℝ) (v : ℝ≥0) (n : ℕ) :
     centralMoment id (2 * n + 1) (semicircleReal a v) = 0 :=
   (centralMoment_eq_integral_sub_pow (X := id) (integral_id_semicircleReal a v) _).trans
     (integral_sub_pow_two_mul_add_one_semicircleReal a v n)
 
-/-- The `2n`th moment of a centred semicircle law of variance `v` is `v ^ n * catalan n`; for the
-standard law `semicircleReal 0 1` it is the Catalan number `catalan n`. -/
+/-- The $`2n`th moment of a centred semicircle law of variance {lean}`v` is
+{lean}`v ^ n * catalan n`; for the standard law {lean}`semicircleReal 0 1` it is the Catalan number
+{lean}`catalan n`. -/
 @[simp]
 theorem integral_pow_two_mul_semicircleReal_zero (v : ℝ≥0) (n : ℕ) :
     ∫ x, x ^ (2 * n) ∂semicircleReal 0 v = (v : ℝ) ^ n * catalan n := by

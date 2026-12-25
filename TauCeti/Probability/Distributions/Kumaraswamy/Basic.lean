@@ -13,41 +13,46 @@ import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Probability.Cdf
 import Mathlib.Probability.HasLaw
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kumaraswamy distribution
 
-For positive shape parameters `a` and `b`, the Kumaraswamy law on the unit interval has density
-`a * b * x ^ (a - 1) * (1 - x ^ a) ^ (b - 1)` on `(0, 1)`. Unlike the Beta law it has the
-elementary cumulative distribution function `1 - (1 - x ^ a) ^ b` on `[0, 1]`.
+For positive shape parameters $`a` and $`b`, the Kumaraswamy law on the unit interval has density
+$`a \cdot b \cdot x^{a - 1} \cdot (1 - x^a)^{b - 1}` on $`(0, 1)`. Unlike the Beta law it has the
+elementary cumulative distribution function $`1 - (1 - x^a)^b` on $`[0, 1]`.
 
 This file defines the law by its density, which vanishes at invalid parameters, and proves its
-density API and parameter measurability. The central identity is that `X ^ a` has the Beta
-`(1, b)` law when `X` is Kumaraswamy `(a, b)`. It is proved by the substitution `y = x ^ a`, and
+density API and parameter measurability. The central identity is that $`X^a` has the Beta
+$`(1, b)` law when $`X` is Kumaraswamy $`(a, b)`. It is proved by the substitution $`y = x^a`, and
 it yields normalization, the cumulative distribution function, and the moments in
-`TauCeti.Probability.Distributions.Kumaraswamy.Moments`.
+{module -checked}`TauCeti.Probability.Distributions.Kumaraswamy.Moments`.
 
 ## Main definitions
 
-* `TauCeti.Probability.kumaraswamyMeasure` — the Kumaraswamy law;
-* `TauCeti.Probability.kumaraswamyPDFReal` and `TauCeti.Probability.kumaraswamyPDF` — its
-  densities.
+* {forward}`TauCeti.Probability.kumaraswamyMeasure` — the Kumaraswamy law;
+* {forward}`TauCeti.Probability.kumaraswamyPDFReal` and
+  {forward}`TauCeti.Probability.kumaraswamyPDF` — its densities.
 
 ## Main results
 
-* `TauCeti.Probability.map_rpow_kumaraswamyMeasure` — the power `x ^ a` pushes the Kumaraswamy
-  `(a, b)` law to the Beta `(1, b)` law;
-* `TauCeti.Probability.kumaraswamyMeasure_one_left` — the Kumaraswamy `(1, b)` law is Beta
-  `(1, b)`;
-* `TauCeti.Probability.isProbabilityMeasure_kumaraswamyMeasure_iff` — the law is a probability
-  measure exactly at positive parameters;
-* `TauCeti.Probability.support_kumaraswamyMeasure` — the topological support is `[0, 1]`;
-* `TauCeti.Probability.integrable_kumaraswamyMeasure_iff` and
-  `TauCeti.Probability.integral_kumaraswamyMeasure_eq` — integrability and integration against the
-  law, transferred to the real density;
-* `TauCeti.Probability.cdf_kumaraswamyMeasure_of_mem_Icc` — the cdf `1 - (1 - x ^ a) ^ b` on the
-  unit interval, and `TauCeti.Probability.cdf_kumaraswamyMeasure_eq` its closed form everywhere;
-* `TauCeti.Probability.measurable_kumaraswamyMeasure` — joint measurability in the parameters.
+* {forward}`TauCeti.Probability.map_rpow_kumaraswamyMeasure` — the power $`x^a` pushes the
+  Kumaraswamy $`(a, b)` law to the Beta $`(1, b)` law;
+* {forward}`TauCeti.Probability.kumaraswamyMeasure_one_left` — the Kumaraswamy $`(1, b)` law is Beta
+  $`(1, b)`;
+* {forward}`TauCeti.Probability.isProbabilityMeasure_kumaraswamyMeasure_iff` — the law is a
+  probability measure exactly at positive parameters;
+* {forward}`TauCeti.Probability.support_kumaraswamyMeasure` — the topological support is $`[0, 1]`;
+* {forward}`TauCeti.Probability.integrable_kumaraswamyMeasure_iff` and
+  {forward}`TauCeti.Probability.integral_kumaraswamyMeasure_eq` — integrability and integration
+  against the law, transferred to the real density;
+* {forward}`TauCeti.Probability.cdf_kumaraswamyMeasure_of_mem_Icc` — the cdf $`1 - (1 - x^a)^b` on
+  the unit interval, and {forward}`TauCeti.Probability.cdf_kumaraswamyMeasure_eq` its closed form
+  everywhere;
+* {forward}`TauCeti.Probability.measurable_kumaraswamyMeasure` — joint measurability in the
+  parameters.
 
 ## References
 
@@ -70,8 +75,8 @@ variable {a b x : ℝ}
 
 /-! ### Density -/
 
-/-- The real-valued Kumaraswamy density `a * b * x ^ (a - 1) * (1 - x ^ a) ^ (b - 1)` on the open
-unit interval. It vanishes off `(0, 1)` and unless both shape parameters are positive. -/
+/-- The real-valued Kumaraswamy density $`a \cdot b \cdot x^{a - 1} \cdot (1 - x^a)^{b - 1}` on the
+open unit interval. It vanishes off $`(0, 1)` and unless both shape parameters are positive. -/
 def kumaraswamyPDFReal (a b x : ℝ) : ℝ :=
   if 0 < a ∧ 0 < b ∧ 0 < x ∧ x < 1 then
     a * b * x ^ (a - 1) * (1 - x ^ a) ^ (b - 1)
@@ -126,15 +131,15 @@ theorem kumaraswamyPDFReal_nonneg (a b x : ℝ) : 0 ≤ kumaraswamyPDFReal a b x
   · exact (kumaraswamyPDFReal_pos h.1 h.2.1 ⟨h.2.2.1, h.2.2.2⟩).le
   · rw [kumaraswamyPDFReal, ite_eq_right h]
 
-/-- Converting the Kumaraswamy density back to `ℝ` recovers its real-valued version. -/
+/-- Converting the Kumaraswamy density back to $`\mathbb{R}` recovers its real-valued version. -/
 @[simp]
 theorem toReal_kumaraswamyPDF (a b x : ℝ) :
     (kumaraswamyPDF a b x).toReal = kumaraswamyPDFReal a b x :=
   ENNReal.toReal_ofReal (kumaraswamyPDFReal_nonneg a b x)
 
 /-- At a positive first shape parameter and inside the unit interval, the Kumaraswamy density has
-its classical formula, which is nonpositive and so vanishes after `ENNReal.ofReal` when the second
-shape parameter is not positive. -/
+its classical formula, which is nonpositive and so vanishes after {name}`ENNReal.ofReal` when the
+second shape parameter is not positive. -/
 @[simp]
 theorem kumaraswamyPDF_of_mem_Ioo (ha : 0 < a) (hx : x ∈ Ioo 0 1) :
     kumaraswamyPDF a b x = ENNReal.ofReal (a * b * x ^ (a - 1) * (1 - x ^ a) ^ (b - 1)) := by
@@ -190,8 +195,8 @@ theorem measurable_kumaraswamyPDF (a b : ℝ) : Measurable (kumaraswamyPDF a b) 
 
 /-! ### The law -/
 
-/-- The Kumaraswamy law with shape parameters `a` and `b`: Lebesgue measure weighted by
-`kumaraswamyPDF a b`. It is zero unless both parameters are positive. -/
+/-- The Kumaraswamy law with shape parameters {lean}`a` and {lean}`b`: Lebesgue measure weighted by
+{lean}`kumaraswamyPDF a b`. It is zero unless both parameters are positive. -/
 def kumaraswamyMeasure (a b : ℝ) : Measure ℝ :=
   volume.withDensity (kumaraswamyPDF a b)
 
@@ -232,7 +237,7 @@ section Transfer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Integrability transfer.** A function is integrable against a Kumaraswamy law exactly when
+/-- *Integrability transfer.* A function is integrable against a Kumaraswamy law exactly when
 its density-weighted version is Lebesgue integrable. This holds at every parameter, the zero
 measure included. -/
 theorem integrable_kumaraswamyMeasure_iff (a b : ℝ) {g : ℝ → E} :
@@ -242,7 +247,7 @@ theorem integrable_kumaraswamyMeasure_iff (a b : ℝ) {g : ℝ → E} :
   exact MeasureTheory.integrable_withDensity_ofReal_iff
     (measurable_kumaraswamyPDFReal a b).aemeasurable (ae_of_all _ (kumaraswamyPDFReal_nonneg a b))
 
-/-- **Integral transfer.** An integral against a Kumaraswamy law is the density-weighted Lebesgue
+/-- *Integral transfer.* An integral against a Kumaraswamy law is the density-weighted Lebesgue
 integral. This holds at every parameter, the zero measure included. -/
 theorem integral_kumaraswamyMeasure_eq (a b : ℝ) (g : ℝ → E) :
     ∫ x, g x ∂kumaraswamyMeasure a b = ∫ x, kumaraswamyPDFReal a b x • g x := by
@@ -270,10 +275,10 @@ theorem support_kumaraswamyMeasure (ha : 0 < a) (hb : 0 < b) :
     Measure.support_withDensity_eq_closure (measurable_kumaraswamyPDF a b) isOpen_Ioo hsupp,
     closure_Ioo zero_ne_one]
 
-/-! ### The power map to the Beta `(1, b)` law -/
+/-! ### The power map to the Beta $`(1, b)` law -/
 
-/-- On the open unit interval, the Kumaraswamy density is the Beta `(1, b)` density at `x ^ a`
-times the Jacobian `a * x ^ (a - 1)` of the substitution `y = x ^ a`. -/
+/-- On the open unit interval, the Kumaraswamy density is the Beta $`(1, b)` density at $`x^a`
+times the Jacobian $`a \cdot x^{a - 1}` of the substitution $`y = x^a`. -/
 private theorem kumaraswamyPDF_eq_jacobian_mul_betaPDF (ha : 0 < a) (hb : 0 < b)
     (hx : x ∈ Ioo 0 1) :
     kumaraswamyPDF a b x = ENNReal.ofReal |a * x ^ (a - 1)| * betaPDF 1 b (x ^ a) := by
@@ -285,8 +290,8 @@ private theorem kumaraswamyPDF_eq_jacobian_mul_betaPDF (ha : 0 < a) (hb : 0 < b)
   congr 1
   field_simp
 
-/-- **Kumaraswamy and Beta laws.** If `X` is Kumaraswamy `(a, b)`, then `X ^ a` is Beta
-`(1, b)`. -/
+/-- *Kumaraswamy and Beta laws.* If $`X` is Kumaraswamy $`(a, b)`, then $`X^a` is Beta
+$`(1, b)`. -/
 theorem map_rpow_kumaraswamyMeasure (ha : 0 < a) (hb : 0 < b) :
     (kumaraswamyMeasure a b).map (fun x ↦ x ^ a) = betaMeasure 1 b := by
   have hweight : kumaraswamyPDF a b =ᵐ[volume.restrict (Ioo 0 1)]
@@ -330,7 +335,7 @@ theorem isProbabilityMeasure_kumaraswamyMeasure_iff :
   rw [kumaraswamyMeasure_of_not_pos hab] at h
   exact not_isProbabilityMeasure_zero h
 
-/-- With first shape parameter `1`, the Kumaraswamy law is the Beta `(1, b)` law. -/
+/-- With first shape parameter $`1`, the Kumaraswamy law is the Beta $`(1, b)` law. -/
 @[simp]
 theorem kumaraswamyMeasure_one_left (hb : 0 < b) : kumaraswamyMeasure 1 b = betaMeasure 1 b := by
   simpa using map_rpow_kumaraswamyMeasure zero_lt_one hb
@@ -339,7 +344,7 @@ section RandomVariables
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
-/-- If `X` has a Kumaraswamy `(a, b)` law, then `X ^ a` has the Beta `(1, b)` law. -/
+/-- If {lean}`X` has a Kumaraswamy $`(a, b)` law, then $`X^a` has the Beta $`(1, b)` law. -/
 theorem hasLaw_rpow_of_hasLaw_kumaraswamyMeasure (ha : 0 < a) (hb : 0 < b)
     (hX : HasLaw X (kumaraswamyMeasure a b) P) :
     HasLaw (fun ω ↦ X ω ^ a) (betaMeasure 1 b) P :=
@@ -351,7 +356,7 @@ theorem hasPDF_of_hasLaw_kumaraswamyMeasure (hX : HasLaw X (kumaraswamyMeasure a
     HasPDF X P volume :=
   hX.hasPDF (measurable_kumaraswamyPDF a b).aemeasurable
 
-/-- The density of a random variable with a Kumaraswamy law is `kumaraswamyPDF`. -/
+/-- The density of a random variable with a Kumaraswamy law is {name}`kumaraswamyPDF`. -/
 theorem pdf_eq_kumaraswamyPDF_of_hasLaw_kumaraswamyMeasure
     (hX : HasLaw X (kumaraswamyMeasure a b) P) :
     pdf X P volume =ᵐ[volume] kumaraswamyPDF a b :=
@@ -373,7 +378,7 @@ theorem measurable_kumaraswamyMeasure :
 
 /-! ### Cumulative distribution function -/
 
-/-- On the nonnegative half-line, the Kumaraswamy cdf is the Beta `(1, b)` cdf at `x ^ a`. -/
+/-- On the nonnegative half-line, the Kumaraswamy cdf is the Beta $`(1, b)` cdf at $`x^a`. -/
 theorem cdf_kumaraswamyMeasure_of_nonneg (ha : 0 < a) (hb : 0 < b) (hx : 0 ≤ x) :
     cdf (kumaraswamyMeasure a b) x = regularizedIncompleteBeta 1 b (x ^ a) := by
   have := isProbabilityMeasure_kumaraswamyMeasure ha hb
@@ -384,7 +389,7 @@ theorem cdf_kumaraswamyMeasure_of_nonneg (ha : 0 < a) (hb : 0 < b) (hx : 0 ≤ x
     ← map_rpow_kumaraswamyMeasure ha hb, measureReal_def, measureReal_def,
     Measure.map_apply (by fun_prop) measurableSet_Iic, measure_congr hset]
 
-/-- On the unit interval, the Kumaraswamy cdf is `1 - (1 - x ^ a) ^ b`. -/
+/-- On the unit interval, the Kumaraswamy cdf is $`1 - (1 - x^a)^b`. -/
 theorem cdf_kumaraswamyMeasure_of_mem_Icc (ha : 0 < a) (hb : 0 < b) (hx : x ∈ Icc 0 1) :
     cdf (kumaraswamyMeasure a b) x = 1 - (1 - x ^ a) ^ b := by
   rw [cdf_kumaraswamyMeasure_of_nonneg ha hb hx.1, regularizedIncompleteBeta_one_left hb
@@ -400,7 +405,7 @@ theorem cdf_kumaraswamyMeasure_of_nonpos (ha : 0 < a) (hb : 0 < b) (hx : x ≤ 0
       rw [cdf_kumaraswamyMeasure_of_mem_Icc ha hb ⟨le_rfl, zero_le_one⟩,
         Real.zero_rpow ha.ne', sub_zero, Real.one_rpow, sub_self]
 
-/-- The Kumaraswamy cdf is one from the upper endpoint `1` on. At invalid parameters the law is
+/-- The Kumaraswamy cdf is one from the upper endpoint $`1` on. At invalid parameters the law is
 zero and its cdf is one on the nonnegative half-line by convention. -/
 theorem cdf_kumaraswamyMeasure_of_one_le (hx : 1 ≤ x) :
     cdf (kumaraswamyMeasure a b) x = 1 := by
@@ -414,8 +419,8 @@ theorem cdf_kumaraswamyMeasure_of_one_le (hx : 1 ≤ x) :
   · rw [kumaraswamyMeasure_of_not_pos hab, cdf_zero]
     simp [zero_le_one.trans hx]
 
-/-- The Kumaraswamy cdf in closed form at every point: `0` on the nonpositive half-line,
-`1 - (1 - x ^ a) ^ b` on `(0, 1)`, and `1` from the upper endpoint on. -/
+/-- The Kumaraswamy cdf in closed form at every point: $`0` on the nonpositive half-line,
+$`1 - (1 - x^a)^b` on $`(0, 1)`, and $`1` from the upper endpoint on. -/
 @[simp]
 theorem cdf_kumaraswamyMeasure_eq (ha : 0 < a) (hb : 0 < b) (x : ℝ) :
     cdf (kumaraswamyMeasure a b) x =

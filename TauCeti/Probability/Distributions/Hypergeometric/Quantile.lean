@@ -9,13 +9,15 @@ public import TauCeti.Probability.Distributions.Hypergeometric.Cdf
 public import TauCeti.Probability.Quantile.Discrete
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Quantiles of hypergeometric laws
 
 An interior lower quantile of a real-cast hypergeometric law is the least natural number at
 which its explicit finite cumulative sum reaches the requested level.  The support runs from
-`n - (N - K)` to `min K n`: the lower endpoint is the number of marked objects forced into a
-sample of size `n`, and the upper endpoint is the largest possible number of marked draws.
+$`n - (N - K)` to $`\min(K, n)`: the lower endpoint is the number of marked objects forced into a
+sample of size $`n`, and the upper endpoint is the largest possible number of marked draws.
 
 This file gives the least-crossing characterization and proves that the quantiles tend to those
 two support endpoints as the probability level approaches zero and one.  The formulas include
@@ -23,7 +25,7 @@ all valid degenerate populations and samples.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -69,7 +71,7 @@ private theorem hypergeometricMeasure_real_singleton_pos (hK : K ≤ N) (hn : n 
     (hypergeometricWeight_ne_top N K n k hn)
 
 /-- At sufficiently small positive levels, a valid hypergeometric quantile is the lower support
-endpoint `n - (N - K)`. -/
+endpoint $`n - (N - K)`. -/
 theorem quantile_map_cast_hypergeometricMeasure_eq_lower (hK : K ≤ N) (hn : n ≤ N)
     (hu : u ∈ Ioo 0 1)
     (hlevel : u ≤ (hypergeometricMeasure N K n).real {n - (N - K)}) :
@@ -88,7 +90,7 @@ theorem quantile_map_cast_hypergeometricMeasure_eq_lower (hK : K ≤ N) (hn : n 
     exact hu.1.not_ge hj
 
 /-- Above one minus the mass at the upper support endpoint, a valid hypergeometric quantile is
-`min K n`. -/
+{lean}`min K n`. -/
 theorem quantile_map_cast_hypergeometricMeasure_eq_upper (hK : K ≤ N) (hn : n ≤ N)
     (hu : u ∈ Ioo 0 1)
     (hlevel : 1 - (hypergeometricMeasure N K n).real {min K n} < u) :
@@ -98,7 +100,7 @@ theorem quantile_map_cast_hypergeometricMeasure_eq_upper (hK : K ≤ N) (hn : n 
     (hypergeometricMeasure_real_Iic_eq_one_of_upper_le hK hn le_rfl) hlevel
 
 /-- As the level tends to zero from above, valid hypergeometric quantiles tend to the smallest
-possible marked count `n - (N - K)`. -/
+possible marked count $`n - (N - K)`. -/
 theorem tendsto_quantile_map_cast_hypergeometricMeasure_nhdsGT_zero
     (hK : K ≤ N) (hn : n ≤ N) :
     Tendsto
@@ -119,7 +121,7 @@ theorem tendsto_quantile_map_cast_hypergeometricMeasure_nhdsGT_zero
   norm_cast
 
 /-- As the level tends to one from below, valid hypergeometric quantiles tend to the largest
-possible marked count `min K n`. -/
+possible marked count {lean}`min K n`. -/
 theorem tendsto_quantile_map_cast_hypergeometricMeasure_nhdsLT_one
     (hK : K ≤ N) (hn : n ≤ N) :
     Tendsto

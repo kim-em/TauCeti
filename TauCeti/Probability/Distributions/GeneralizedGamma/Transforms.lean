@@ -8,12 +8,14 @@ module
 public import TauCeti.Probability.Distributions.GeneralizedGamma.Moments
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Exponential integrability of generalized gamma laws
 
 The power parameter determines the exact exponential-integrability domain: the whole real
-line for `c > 1`, the open half-line below the reciprocal scale for `c = 1`, and the closed
-nonpositive half-line for every other nonzero `c < 1`.
+line for $`c > 1`, the open half-line below the reciprocal scale for $`c = 1`, and the closed
+nonpositive half-line for every other nonzero $`c < 1`.
 
 For positive powers this follows by comparing the power transform of the underlying Gamma
 variable with a linear function, on a bounded initial interval and on the tail separately.
@@ -23,7 +25,7 @@ from those having exponential moments of every order.
 
 ## References
 
-* E. W. Stacy, *A Generalization of the Gamma Distribution*, Annals of Mathematical
+* E. W. Stacy, _A Generalization of the Gamma Distribution_, Annals of Mathematical
   Statistics 33 (1962), 1187–1192. We also allow negative power parameters.
 -/
 
@@ -127,7 +129,7 @@ theorem not_integrable_exp_mul_id_generalizedGammaMeasure_of_lt_one
   · exact not_integrable_exp_mul_id_generalizedGammaMeasure_of_pos_lt_one
       ha hcpos hc1 hs ht
 
-/-- Above power parameter one, the exponential-integrability domain is all of `ℝ`,
+/-- Above power parameter one, the exponential-integrability domain is all of $`\mathbb{R}`,
 including for invalid zero laws. -/
 @[simp]
 theorem integrableExpSet_id_generalizedGammaMeasure_of_one_lt
@@ -145,7 +147,7 @@ theorem integrable_exp_mul_id_generalizedGammaMeasure_iff_of_lt_one
     not_integrable_exp_mul_id_generalizedGammaMeasure_of_lt_one ha hc hc1 hs ht h,
     integrable_exp_mul_id_generalizedGammaMeasure_of_nonpos a c s⟩
 
-/-- Below power parameter one, the exponential-integrability domain is `(-∞, 0]`. -/
+/-- Below power parameter one, the exponential-integrability domain is $`(-\infty, 0]`. -/
 @[simp]
 theorem integrableExpSet_id_generalizedGammaMeasure_of_lt_one
     (ha : 0 < a) (hc : c ≠ 0) (hc1 : c < 1) (hs : 0 < s) :
@@ -155,7 +157,7 @@ theorem integrableExpSet_id_generalizedGammaMeasure_of_lt_one
     integrable_exp_mul_id_generalizedGammaMeasure_iff_of_lt_one ha hc hc1 hs t
 
 /-- At power parameter one, the exponential-integrability domain excludes the reciprocal scale.
-For `simp`, `generalizedGammaMeasure_one` reduces this to the Gamma domain theorem. -/
+For {tactic}`simp`, {name}`generalizedGammaMeasure_one` reduces this to the Gamma domain theorem. -/
 theorem integrableExpSet_id_generalizedGammaMeasure_one (ha : 0 < a) (hs : 0 < s) :
     integrableExpSet id (generalizedGammaMeasure a 1 s) = Iio s⁻¹ := by
   rw [generalizedGammaMeasure_one ha hs, integrableExpSet_id_gammaMeasure ha (inv_pos.2 hs)]

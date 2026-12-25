@@ -11,6 +11,8 @@ public import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
 
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 
+set_option doc.verso true
+
 /-!
 # The Skellam distribution
 
@@ -23,7 +25,7 @@ The construction includes zero rates and is measurable jointly in both rates.
 * J. G. Skellam, *The frequency distribution of the difference between two Poisson variates
   belonging to different populations*, Journal of the Royal Statistical Society 109 (1946), 296.
 
-The measure construction reuses Mathlib's `ProbabilityTheory.poissonMeasure`.
+The measure construction reuses Mathlib's {name}`ProbabilityTheory.poissonMeasure`.
 -/
 
 public section

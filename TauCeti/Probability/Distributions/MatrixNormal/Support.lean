@@ -14,33 +14,38 @@ import TauCeti.LinearAlgebra.Matrix.Vec
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support of matrix normal laws
 
-For positive semidefinite row and column covariances `U` and `V`, the support of the matrix
-normal law with mean `M` is the affine set `{M + U * B * V}` of matrices. Under vectorization this
-is the affine range of the Kronecker covariance `V ⊗ₖ U`, the support of the vectorized Gaussian,
-because `V ⊗ₖ U` maps `vec B` to `vec (U * B * V)`. The law is concentrated on this set for all
-parameters, which gives an almost-sure carrier for random matrices with that law.
+For positive semidefinite row and column covariances $`U` and $`V`, the support of the matrix normal
+law with mean $`M` is the affine set $`\{M + U \cdot B \cdot V\}` of matrices. Under vectorization
+this is the affine range of the Kronecker covariance $`V \otimes_k U`, the support of the vectorized
+Gaussian, because $`V \otimes_k U` maps $`\operatorname{vec}(B)` to
+$`\operatorname{vec}(U \cdot B \cdot V)`. The law is concentrated on this set for all parameters,
+which gives an almost-sure carrier for random matrices with that law.
 
-If the Kronecker covariance is not positive definite, the matrix normal law is singular with
-respect to product Lebesgue measure on matrix entries. This includes zero and other singular
-covariances; invalid covariance parameters instead give the point mass at the mean. When both
-index types are nonempty, `V ⊗ₖ U` is positive definite for positive semidefinite `U` and `V`
-only if both are, so the law is singular as soon as `U` or `V` is not positive definite.
+If the Kronecker covariance is not positive definite, the matrix normal law is singular with respect
+to product Lebesgue measure on matrix entries. This includes zero and other singular covariances;
+invalid covariance parameters instead give the point mass at the mean. When both index types are
+nonempty, $`V \otimes_k U` is positive definite for positive semidefinite $`U` and $`V` only if both
+are, so the law is singular as soon as $`U` or $`V` is not positive definite.
 
 ## Main results
 
-* `TauCeti.Probability.support_matrixNormalMeasure`: the support is `{M + U * B * V}`.
-* `TauCeti.Probability.ae_mem_range_matrixNormalMeasure`: the law is concentrated on
-  `{M + U * B * V}`.
-* `TauCeti.Probability.mutuallySingular_matrixNormalMeasure_volume_of_not_posDef`: singularity
-  when `U` or `V` is not positive definite.
+* {forward}`TauCeti.Probability.support_matrixNormalMeasure`: the support is
+  $`\{M + U \cdot B \cdot V\}`.
+* {forward}`TauCeti.Probability.ae_mem_range_matrixNormalMeasure`: the law is concentrated on
+  $`\{M + U \cdot B \cdot V\}`.
+* {forward}`TauCeti.Probability.mutuallySingular_matrixNormalMeasure_volume_of_not_posDef`:
+  singularity when $`U` or $`V` is not positive definite.
 
 ## References
 
-* A. K. Gupta and D. K. Nagar, *Matrix Variate Distributions*, Chapman & Hall/CRC, 2000,
+* A. K. Gupta and D. K. Nagar, _Matrix Variate Distributions_, Chapman & Hall/CRC, 2000,
   chapter 2.
 -/
 
@@ -55,9 +60,9 @@ namespace TauCeti.Probability
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-/-- The support of a matrix normal law with positive semidefinite covariances `U` and `V` is the
-affine set `{M + U * B * V}`, the inverse vectorization of the affine range of its Kronecker
-covariance. -/
+/-- The support of a matrix normal law with positive semidefinite covariances {lean}`U` and
+{lean}`V` is the affine set $`\{M + U \cdot B \cdot V\}`, the inverse vectorization of the affine
+range of its Kronecker covariance. -/
 @[simp]
 theorem support_matrixNormalMeasure (M : Matrix ι κ ℝ) {U : Matrix ι ι ℝ}
     {V : Matrix κ κ ℝ} (hU : U.PosSemidef) (hV : V.PosSemidef) :
@@ -91,8 +96,8 @@ theorem support_matrixNormalMeasure (M : Matrix ι κ ℝ) {U : Matrix ι ι ℝ
   -- The inverse of `e` is definitionally column-stacking vectorization.
   rfl
 
-/-- A matrix normal law is almost surely in the affine set `{M + U * B * V}`, including at invalid
-parameters where the law is the Dirac fallback. -/
+/-- A matrix normal law is almost surely in the affine set $`\{M + U \cdot B \cdot V\}`, including
+at invalid parameters where the law is the Dirac fallback. -/
 theorem ae_mem_range_matrixNormalMeasure (M : Matrix ι κ ℝ) (U : Matrix ι ι ℝ)
     (V : Matrix κ κ ℝ) :
     ∀ᵐ X ∂matrixNormalMeasure M U V, X ∈ Set.range fun B : Matrix ι κ ℝ => M + U * B * V := by
@@ -168,7 +173,7 @@ variable {ι κ Ω : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [Decidabl
   {U : Matrix ι ι ℝ} {V : Matrix κ κ ℝ}
 
 /-- A random matrix with a matrix normal law lies almost surely in the affine set
-`{M + U * B * V}`. -/
+$`\{M + U \cdot B \cdot V\}`. -/
 theorem HasLaw.ae_mem_range_matrixNormalMeasure (hX : HasLaw X (matrixNormalMeasure M U V) P) :
     ∀ᵐ ω ∂P, X ω ∈ Set.range fun B : Matrix ι κ ℝ => M + U * B * V :=
   ae_of_ae_map hX.aemeasurable <| hX.map_eq ▸

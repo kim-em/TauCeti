@@ -15,67 +15,73 @@ import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Integrable
 import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Linear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian interpolation
 
-For positive semidefinite matrices `S` and `T`, the centred Gaussian laws
-`N(0, s S + (1 - s) T)`, `s ∈ [0, 1]`, interpolate between `N(0, T)` and `N(0, S)`. For a `C²`
-function `f` with bounded second derivative, the expectation `Φ(s) = ∫ f dN(0, s S + (1 - s) T)`
-is differentiable on `(0, 1)` with
-`Φ'(t) = (1/2) ∑ᵢ ∑ⱼ (S i j - T i j) ∫ ∂ᵢ∂ⱼ f dN(0, t S + (1 - t) T)`.
-The covariances may be singular. This interpolation formula is the source of the Gaussian
-comparison inequalities of Slepian, Sudakov–Fernique, Gordon and Kahane: when the sum on the right
-has a sign for every point, `Φ` is monotone on `[0, 1]`, which compares the expectations of `f`
-under `N(0, T)` and `N(0, S)`. When instead that sum is bounded in absolute value by `M` at every
-point, `Φ` is `M / 2`-Lipschitz on `[0, 1]`, so the two expectations differ by at most `M / 2`;
-this quantitative form holds for any common mean `m` in place of `0`.
-The quantitative form applies when the sum is small through cancellation rather than of one sign,
-as for a function of complex Gaussian entries whose pseudo-variances `E g²` change along the
-interpolation.
+For positive semidefinite matrices $`S` and $`T`, the centred Gaussian laws
+$`N(0, s S + (1 - s) T)`, $`s \in [0, 1]`, interpolate between $`N(0, T)` and $`N(0, S)`. For a
+$`C^2` function $`f` with bounded second derivative, the expectation
+$`\Phi(s) = \int f \, dN(0, s S + (1 - s) T)` is differentiable on $`(0, 1)` with
+$`\Phi'(t) = \frac{1}{2} \sum_i \sum_j (S(i, j) - T(i, j)) \int \partial_i \partial_j f \, dN(0, t S + (1 - t) T)`.
+The covariances may be singular. This interpolation formula is the source of the Gaussian comparison
+inequalities of Slepian, Sudakov–Fernique, Gordon and Kahane: when the sum on the right has a sign
+for every point, $`\Phi` is monotone on $`[0, 1]`, which compares the expectations of $`f` under
+$`N(0, T)` and $`N(0, S)`. When instead that sum is bounded in absolute value by $`M` at every
+point, $`\Phi` is $`M / 2`-Lipschitz on $`[0, 1]`, so the two expectations differ by at most
+$`M / 2`; this quantitative form holds for any common mean $`m` in place of $`0`. The quantitative
+form applies when the sum is small through cancellation rather than of one sign, as for a function
+of complex Gaussian entries whose pseudo-variances $`E g^2` change along the interpolation.
 
 ## Main results
 
-* `TauCeti.Probability.map_toEuclideanLin_multivariateGaussian_fromBlocks`: for `s ∈ [0, 1]`,
-  `N(0, s S + (1 - s) T)` is the image of the block-diagonal Gaussian `N(0, diag(S, T))` under
-  `w ↦ √s w₁ + √(1 - s) w₂`.
-* `TauCeti.Probability.hasDerivAt_integral_multivariateGaussian_interpolate`: the interpolation
-  formula.
-* `TauCeti.Probability.continuousOn_integral_multivariateGaussian_interpolate`: `Φ` is continuous
-  on `[0, 1]` for continuous `f` of at most quadratic growth.
-* `TauCeti.Probability.monotoneOn_integral_multivariateGaussian_interpolate`: if
-  `∑ᵢ ∑ⱼ (S i j - T i j) ∂ᵢ∂ⱼ f ≥ 0` everywhere, then `Φ` is monotone on `[0, 1]`.
-* `TauCeti.Probability.integral_le_integral_multivariateGaussian_of_sum_nonneg`: the comparison
-  principle `∫ f dN(0, T) ≤ ∫ f dN(0, S)` under the same hypothesis.
-* `TauCeti.Probability.lipschitzOnWith_integral_multivariateGaussian_interpolate`: if
-  `|∑ᵢ ∑ⱼ (S i j - T i j) ∂ᵢ∂ⱼ f| ≤ M` everywhere, then `s ↦ ∫ f dN(m, s S + (1 - s) T)` is
-  `M / 2`-Lipschitz on `[0, 1]`, for any common mean `m`.
-* `TauCeti.Probability.abs_integral_sub_integral_multivariateGaussian_le`: under the same
-  hypothesis, `|∫ f dN(m, S) - ∫ f dN(m, T)| ≤ M / 2`.
+* {forward}`TauCeti.Probability.map_toEuclideanLin_multivariateGaussian_fromBlocks`: for
+  $`s \in [0, 1]`, $`N(0, s S + (1 - s) T)` is the image of the block-diagonal Gaussian
+  $`N(0, \operatorname{diag}(S, T))` under $`w \mapsto \sqrt{s} w_1 + \sqrt{1 - s} w_2`.
+* {forward}`TauCeti.Probability.hasDerivAt_integral_multivariateGaussian_interpolate`: the
+  interpolation formula.
+* {forward}`TauCeti.Probability.continuousOn_integral_multivariateGaussian_interpolate`: $`\Phi` is
+  continuous on $`[0, 1]` for continuous $`f` of at most quadratic growth.
+* {forward}`TauCeti.Probability.monotoneOn_integral_multivariateGaussian_interpolate`: if
+  $`\sum_i \sum_j (S(i, j) - T(i, j)) \partial_i \partial_j f \ge 0` everywhere, then $`\Phi` is
+  monotone on $`[0, 1]`.
+* {forward}`TauCeti.Probability.integral_le_integral_multivariateGaussian_of_sum_nonneg`: the
+  comparison principle $`\int f \, dN(0, T) \le \int f \, dN(0, S)` under the same hypothesis.
+* {forward}`TauCeti.Probability.lipschitzOnWith_integral_multivariateGaussian_interpolate`: if
+  $`\left|\sum_i \sum_j (S(i, j) - T(i, j)) \partial_i \partial_j f\right| \le M` everywhere, then
+  $`s \mapsto \int f \, dN(m, s S + (1 - s) T)` is $`M / 2`-Lipschitz on $`[0, 1]`, for any common
+  mean $`m`.
+* {forward}`TauCeti.Probability.abs_integral_sub_integral_multivariateGaussian_le`: under the same
+  hypothesis, $`\left|\int f \, dN(m, S) - \int f \, dN(m, T)\right| \le M / 2`.
 
 ## Implementation notes
 
-Both laws are realised on one Gaussian vector `w ~ N(0, B)` indexed by `ι ⊕ ι`, with the
-block-diagonal covariance `B = diag(S, T) = Uᵀ S U + Vᵀ T V` for the two block projections `U` and
-`V`. The interpolating vector is `√s U w + √(1 - s) V w`, of law `N(0, s S + (1 - s) T)`, so that
-`Φ` is a single integral against `N(0, B)`. It is differentiated under the integral sign, and the
-derivative `f'(√t U w + √(1 - t) V w) ((2√t)⁻¹ U w - (2√(1 - t))⁻¹ V w)` is integrated by parts
-with `TauCeti.Probability.integral_fderiv_toEuclideanLin_multivariateGaussian`.
-The bounded second derivative makes `f'` grow at most linearly and `f` at most quadratically
-(`ContDiff.norm_fderiv_le_of_norm_iteratedFDeriv_two_le`,
-`ContDiff.norm_le_of_norm_iteratedFDeriv_two_le`), which gives the integrability of `f` and the
-domination of the derivative near `t`. The same coupling, with dominated convergence, gives the
-continuity of `Φ` on the closed interval, and the comparison principle follows from the mean value
-theorem. For the quantitative form, Mathlib's Lipschitz form of the mean value theorem on `(0, 1)`
-(`Convex.lipschitzOnWith_of_nnNorm_deriv_le`) extends to `[0, 1]` by this continuity
-(`LipschitzOnWith.closure`), and a common mean `m` is removed by translating `f` by `m`
-(`TauCeti.Probability.integral_multivariateGaussian_eq_integral_add`).
+Both laws are realised on one Gaussian vector $`w \sim N(0, B)` indexed by $`\iota \oplus \iota`,
+with the block-diagonal covariance $`B = \operatorname{diag}(S, T) = U^T(S, U) + V^T(T, V)` for the
+two block projections $`U` and $`V`. The interpolating vector is $`\sqrt{s} U w + \sqrt{1 - s} V w`,
+of law $`N(0, s S + (1 - s) T)`, so that $`\Phi` is a single integral against $`N(0, B)`. It is
+differentiated under the integral sign, and the derivative
+$`f'(\sqrt{t} U w + \sqrt{1 - t} V w) ((2\sqrt{t})^{-1} U w - (2\sqrt{1 - t})^{-1} V w)` is
+integrated by parts with
+{name}`TauCeti.Probability.integral_fderiv_toEuclideanLin_multivariateGaussian`. The bounded second
+derivative makes $`f'` grow at most linearly and $`f` at most quadratically
+({name}`ContDiff.norm_fderiv_le_of_norm_iteratedFDeriv_two_le`,
+{name}`ContDiff.norm_le_of_norm_iteratedFDeriv_two_le`), which gives the integrability of $`f` and
+the domination of the derivative near $`t`. The same coupling, with dominated convergence, gives the
+continuity of $`\Phi` on the closed interval, and the comparison principle follows from the mean
+value theorem. For the quantitative form, Mathlib's Lipschitz form of the mean value theorem on
+$`(0, 1)` ({name}`Convex.lipschitzOnWith_of_nnNorm_deriv_le`) extends to $`[0, 1]` by this
+continuity ({name}`LipschitzOnWith.closure`), and a common mean $`m` is removed by translating $`f`
+by $`m` ({name}`TauCeti.Probability.integral_multivariateGaussian_eq_integral_add`).
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press, 2018, Lemmas 7.2.7
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press, 2018, Lemmas 7.2.7
   and 7.2.8.
-* J.-P. Kahane, *Une inégalité du type de Slepian et Gordon sur les processus gaussiens*, Israel
+* J.-P. Kahane, _Une inégalité du type de Slepian et Gordon sur les processus gaussiens_, Israel
   J. Math. 55 (1986), 109–110.
 -/
 
@@ -88,9 +94,9 @@ namespace TauCeti.Probability
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
 omit [DecidableEq κ] in
-/-- The covariance computation behind the coupling of `N(0, S)` and `N(0, T)`: if the rows of
-`U` and of `V` are orthonormal and those of `U` are orthogonal to those of `V`, then
-`(a U + b V) (Uᵀ S U + Vᵀ T V) (c U + d V)ᵀ = a c S + b d T`. -/
+/-- The covariance computation behind the coupling of $`N(0, S)` and $`N(0, T)`: if the rows of
+{lean}`U` and of {lean}`V` are orthonormal and those of {lean}`U` are orthogonal to those of
+{lean}`V`, then $`(a U + b V) (U^T S U + V^T T V) (c U + d V)^T = a c S + b d T`. -/
 private lemma smul_add_smul_mul_mul_transpose {U V : Matrix ι κ ℝ} (hUU : U * U.transpose = 1)
     (hUV : U * V.transpose = 0) (hVV : V * V.transpose = 1) (S T : Matrix ι ι ℝ)
     (a b c d : ℝ) :
@@ -111,23 +117,24 @@ private lemma smul_add_smul_mul_mul_transpose {U V : Matrix ι κ ℝ} (hUU : U 
         simp [smul_smul, mul_comm]
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- `Matrix.toEuclideanLin` of a linear combination of two matrices, applied to a vector. -/
+/-- {name}`Matrix.toEuclideanLin` of a linear combination of two matrices, applied to a vector. -/
 private lemma toEuclideanLin_smul_add_smul_apply (a b : ℝ) (U V : Matrix ι κ ℝ)
     (w : EuclideanSpace ℝ κ) :
     (a • U + b • V).toEuclideanLin w = a • U.toEuclideanLin w + b • V.toEuclideanLin w := by
   rw [map_add, map_smul, map_smul, LinearMap.add_apply, LinearMap.smul_apply,
     LinearMap.smul_apply]
 
-/-- The block-diagonal matrix `diag(S, T)` is `Uᵀ S U + Vᵀ T V` for the two block projections
-`U = [1 0]` and `V = [0 1]`. -/
+/-- The block-diagonal matrix $`\operatorname{diag}(S, T)` is $`U^T S U + V^T T V` for the two block
+projections $`U = [1 \; 0]` and $`V = [0 \; 1]`. -/
 private lemma fromBlocks_eq_transpose_mul_mul_add (S T : Matrix ι ι ℝ) :
     Matrix.fromBlocks S 0 0 T =
       (Matrix.fromCols (1 : Matrix ι ι ℝ) 0).transpose * S * Matrix.fromCols 1 0 +
         (Matrix.fromCols (0 : Matrix ι ι ℝ) 1).transpose * T * Matrix.fromCols 0 1 := by
   ext (i | i) (j | j) <;> simp [Matrix.transpose_fromCols, Matrix.fromRows_mul]
 
-/-- The covariance computation for the block-diagonal covariance `diag(S, T)` and the two block
-projections `U = [1 0]` and `V = [0 1]`: `(a U + b V) diag(S, T) (c U + d V)ᵀ = a c S + b d T`. -/
+/-- The covariance computation for the block-diagonal covariance $`\operatorname{diag}(S, T)` and
+the two block projections $`U = [1 \; 0]` and $`V = [0 \; 1]`:
+$`(a U + b V) \operatorname{diag}(S, T) (c U + d V)^T = a c S + b d T`. -/
 private lemma smul_add_smul_mul_fromBlocks_mul_transpose (S T : Matrix ι ι ℝ) (a b c d : ℝ) :
     (a • Matrix.fromCols (1 : Matrix ι ι ℝ) 0 + b • Matrix.fromCols (0 : Matrix ι ι ℝ) 1) *
         Matrix.fromBlocks S 0 0 T *
@@ -140,9 +147,10 @@ private lemma smul_add_smul_mul_fromBlocks_mul_transpose (S T : Matrix ι ι ℝ
     (by simp [Matrix.transpose_fromCols, Matrix.fromCols_mul_fromRows])
     (by simp [Matrix.transpose_fromCols, Matrix.fromCols_mul_fromRows]) S T a b c d
 
-/-- **Coupling of `N(0, S)` and `N(0, T)`.** For `s ∈ [0, 1]`, the law `N(0, s S + (1 - s) T)` is
-the image of the block-diagonal Gaussian `N(0, diag(S, T))` on `EuclideanSpace ℝ (ι ⊕ ι)` under
-`w ↦ √s w₁ + √(1 - s) w₂`, where `w₁` and `w₂` are the two blocks of `w`. -/
+/-- *Coupling of $`N(0, S)` and $`N(0, T)`.* For $`s \in [0, 1]`, the law $`N(0, s S + (1 - s) T)`
+is the image of the block-diagonal Gaussian $`N(0, \operatorname{diag}(S, T))` on
+{lean}`EuclideanSpace ℝ (ι ⊕ ι)` under $`w \mapsto \sqrt{s} w_1 + \sqrt{1 - s} w_2`, where $`w_1`
+and $`w_2` are the two blocks of $`w`. -/
 theorem map_toEuclideanLin_multivariateGaussian_fromBlocks {S T : Matrix ι ι ℝ}
     (hS : S.PosSemidef) (hT : T.PosSemidef) {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1) :
     (multivariateGaussian 0 (Matrix.fromBlocks S 0 0 T)).map
@@ -155,8 +163,8 @@ theorem map_toEuclideanLin_multivariateGaussian_fromBlocks {S T : Matrix ι ι �
   rw [h, smul_add_smul_mul_fromBlocks_mul_transpose, Real.mul_self_sqrt hs.1,
     Real.mul_self_sqrt (by linarith [hs.2])]
 
-/-- The coefficients of the derivative of `s ↦ √s • x + √(1 - s) • y` stay bounded on
-`[t / 2, (1 + t) / 2]`. -/
+/-- The coefficients of the derivative of $`s \mapsto \sqrt{s} \cdot x + \sqrt{1 - s} \cdot y` stay
+bounded on $`[t / 2, (1 + t) / 2]`. -/
 private lemma max_abs_inv_two_mul_sqrt_le {t s : ℝ} (ht₀ : 0 < t) (ht₁ : t < 1)
     (hs : s ∈ Set.Icc (t / 2) ((1 + t) / 2)) :
     max |(2 * √s)⁻¹| |-(2 * √(1 - s))⁻¹| ≤ (2 * √(t / 2))⁻¹ + (2 * √((1 - t) / 2))⁻¹ := by
@@ -189,8 +197,8 @@ private lemma norm_smul_add_smul_le {E : Type*} [NormedAddCommGroup E] [NormedSp
     _ = max |c₁| |c₂| * ((‖P‖ + ‖Q‖) * ‖w‖) := by ring
 
 omit [DecidableEq ι] [DecidableEq κ] in
-/-- For `s ∈ [0, 1]`, the interpolating path `√s P w + √(1 - s) Q w` has norm at most
-`(‖P‖ + ‖Q‖) ‖w‖`. -/
+/-- For $`s \in [0, 1]`, the interpolating path $`\sqrt{s} P w + \sqrt{1 - s} Q w` has norm at most
+$`(\|P\| + \|Q\|) \|w\|`. -/
 private lemma norm_sqrt_smul_add_sqrt_smul_le {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (P Q : E →L[ℝ] EuclideanSpace ℝ ι) {s : ℝ} (hs : s ∈ Set.Icc (0 : ℝ) 1)
     (w : E) : ‖√s • P w + √(1 - s) • Q w‖ ≤ (‖P‖ + ‖Q‖) * ‖w‖ := by
@@ -200,8 +208,9 @@ private lemma norm_sqrt_smul_add_sqrt_smul_le {E : Type*} [NormedAddCommGroup E]
     exact (Real.sqrt_le_sqrt (by linarith [hs.1, hs.2])).trans_eq Real.sqrt_one
 
 omit [Fintype κ] [DecidableEq ι] [DecidableEq κ] in
-/-- Differentiation under the integral sign of `s ↦ E f(√s P w + √(1 - s) Q w)` for a Gaussian `w`:
-on `[t / 2, (1 + t) / 2]` the derivative is dominated by a quadratic in `‖w‖`. -/
+/-- Differentiation under the integral sign of $`s \mapsto E f(\sqrt{s} P w + \sqrt{1 - s} Q w)` for
+a Gaussian $`w`: on $`[t / 2, (1 + t) / 2]` the derivative is dominated by a quadratic in $`\|w\|`.
+-/
 private lemma hasDerivAt_integral_sqrt_smul_add_sqrt_smul [Finite κ]
     {μ : Measure (EuclideanSpace ℝ κ)} [IsGaussian μ]
     (P Q : EuclideanSpace ℝ κ →L[ℝ] EuclideanSpace ℝ ι)
@@ -257,11 +266,11 @@ private lemma hasDerivAt_integral_sqrt_smul_add_sqrt_smul [Finite κ]
       all_goals simp [one_div]
     exact (hf.differentiable (by norm_num) _).hasFDerivAt.comp_hasDerivAt s hpath'
 
-/-- **Gaussian interpolation.** For positive semidefinite `S` and `T` and a `C²` function `f`
-with bounded second derivative, the map `s ↦ ∫ f dN(0, s S + (1 - s) T)` has, at every
-`t ∈ (0, 1)`, the derivative
-`(1/2) ∑ᵢ ∑ⱼ (S i j - T i j) ∫ ∂ᵢ∂ⱼ f dN(0, t S + (1 - t) T)`.
-The covariances may be singular (Vershynin, *High-Dimensional Probability*, Lemma 7.2.7). -/
+/-- *Gaussian interpolation.* For positive semidefinite {lean}`S` and {lean}`T` and a $`C^2`
+function {lean}`f` with bounded second derivative, the map
+$`s \mapsto \int f \, dN(0, s S + (1 - s) T)` has, at every $`t \in (0, 1)`, the derivative
+$`\frac{1}{2} \sum_i \sum_j (S(i, j) - T(i, j)) \int \partial_i \partial_j f \, dN(0, t S + (1 - t) T)`.
+The covariances may be singular (Vershynin, _High-Dimensional Probability_, Lemma 7.2.7). -/
 theorem hasDerivAt_integral_multivariateGaussian_interpolate {S T : Matrix ι ι ℝ}
     (hS : S.PosSemidef) (hT : T.PosSemidef) {f : EuclideanSpace ℝ ι → ℝ} (hf : ContDiff ℝ 2 f)
     (hf₂ : ∃ C, ∀ x, ‖iteratedFDeriv ℝ 2 f x‖ ≤ C) {t : ℝ} (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
@@ -306,8 +315,8 @@ theorem hasDerivAt_integral_multivariateGaussian_interpolate {S T : Matrix ι ι
       (LinearMap.toContinuousLinearMap U.toEuclideanLin)
       (LinearMap.toContinuousLinearMap V.toEuclideanLin) hf hC₂ ht₀ ht₁
 
-/-- The interpolated expectation `s ↦ ∫ f dN(0, s S + (1 - s) T)` is continuous on `[0, 1]` for
-every continuous `f` of at most quadratic growth. -/
+/-- The interpolated expectation $`s \mapsto \int f \, dN(0, s S + (1 - s) T)` is continuous on
+$`[0, 1]` for every continuous {lean}`f` of at most quadratic growth. -/
 theorem continuousOn_integral_multivariateGaussian_interpolate {S T : Matrix ι ι ℝ}
     (hS : S.PosSemidef) (hT : T.PosSemidef) {f : EuclideanSpace ℝ ι → ℝ} (hf : Continuous f)
     {a b c : ℝ} (hfq : ∀ x, ‖f x‖ ≤ a + b * ‖x‖ + c * ‖x‖ ^ 2) :
@@ -343,7 +352,8 @@ theorem continuousOn_integral_multivariateGaussian_interpolate {S T : Matrix ι 
     ring
 
 /-- The interpolation formula with the derivative written as the integral of the pointwise sum
-`∑ᵢ ∑ⱼ (S i j - T i j) ∂ᵢ∂ⱼ f`, the form used by the comparison principles. -/
+$`\sum_i \sum_j (S(i, j) - T(i, j)) \partial_i \partial_j f`, the form used by the comparison
+principles. -/
 private lemma hasDerivAt_integral_multivariateGaussian_interpolate_integral_sum
     {S T : Matrix ι ι ℝ} (hS : S.PosSemidef) (hT : T.PosSemidef) {f : EuclideanSpace ℝ ι → ℝ}
     (hf : ContDiff ℝ 2 f) {C : ℝ} (hf₂ : ∀ x, ‖iteratedFDeriv ℝ 2 f x‖ ≤ C) {t : ℝ}
@@ -366,9 +376,10 @@ private lemma hasDerivAt_integral_multivariateGaussian_interpolate_integral_sum
   rw [integral_finsetSum _ fun j _ ↦ hint i j]
   simp_rw [integral_const_mul]
 
-/-- **Monotonicity of Gaussian interpolation.** For positive semidefinite `S` and `T` and a `C²`
-function `f` with bounded second derivative, if `∑ᵢ ∑ⱼ (S i j - T i j) ∂ᵢ∂ⱼ f(x) ≥ 0` for every
-`x`, then `s ↦ ∫ f dN(0, s S + (1 - s) T)` is monotone on `[0, 1]`. -/
+/-- *Monotonicity of Gaussian interpolation.* For positive semidefinite {lean}`S` and {lean}`T` and
+a $`C^2` function {lean}`f` with bounded second derivative, if
+$`\sum_i \sum_j (S(i, j) - T(i, j)) \partial_i \partial_j f(x) \ge 0` for every $`x`, then
+$`s \mapsto \int f \, dN(0, s S + (1 - s) T)` is monotone on $`[0, 1]`. -/
 theorem monotoneOn_integral_multivariateGaussian_interpolate {S T : Matrix ι ι ℝ}
     (hS : S.PosSemidef) (hT : T.PosSemidef) {f : EuclideanSpace ℝ ι → ℝ} (hf : ContDiff ℝ 2 f)
     (hf₂ : ∃ C, ∀ x, ‖iteratedFDeriv ℝ 2 f x‖ ≤ C)
@@ -387,11 +398,14 @@ theorem monotoneOn_integral_multivariateGaussian_interpolate {S T : Matrix ι ι
   rw [(hd t ht).deriv]
   exact mul_nonneg (by norm_num) (integral_nonneg hsum)
 
-/-- **Gaussian comparison principle.** For positive semidefinite `S` and `T` and a `C²` function
-`f` with bounded second derivative, if `∑ᵢ ∑ⱼ (S i j - T i j) ∂ᵢ∂ⱼ f(x) ≥ 0` for every `x`, then
-`∫ f dN(0, T) ≤ ∫ f dN(0, S)`. The covariances may be singular. This is the form of the comparison
-principle due to Kahane (Vershynin, *High-Dimensional Probability*, Lemma 7.2.8, under the
-stronger hypotheses `S i i = T i i`, `S i j ≥ T i j` and `∂ᵢ∂ⱼ f ≥ 0` for `i ≠ j`). -/
+/-- *Gaussian comparison principle.* For positive semidefinite {lean}`S` and {lean}`T` and a $`C^2`
+function {lean}`f` with bounded second derivative, if
+$`\sum_i \sum_j (S(i, j) - T(i, j)) \partial_i \partial_j f(x) \ge 0` for every $`x`, then
+$`\int f \, dN(0, T) \le \int f \, dN(0, S)`. The covariances may be singular. This is the form of
+the comparison principle due to Kahane (Vershynin, _High-Dimensional Probability_, Lemma 7.2.8,
+under the stronger hypotheses $`S(i, i) = T(i, i)`, $`S i j \ge T i j` and
+$`\partial_i \partial_j f \ge 0` for $`i \ne j`).
+-/
 theorem integral_le_integral_multivariateGaussian_of_sum_nonneg {S T : Matrix ι ι ℝ}
     (hS : S.PosSemidef) (hT : T.PosSemidef) {f : EuclideanSpace ℝ ι → ℝ} (hf : ContDiff ℝ 2 f)
     (hf₂ : ∃ C, ∀ x, ‖iteratedFDeriv ℝ 2 f x‖ ≤ C)
@@ -401,10 +415,10 @@ theorem integral_le_integral_multivariateGaussian_of_sum_nonneg {S T : Matrix ι
   simpa using monotoneOn_integral_multivariateGaussian_interpolate hS hT hf hf₂ hsum
     (Set.left_mem_Icc.2 zero_le_one) (Set.right_mem_Icc.2 zero_le_one) zero_le_one
 
-/-- **Quantitative Gaussian interpolation.** For positive semidefinite `S` and `T`, a common mean
-`m` and a `C²` function `f` with bounded second derivative, if
-`|∑ᵢ ∑ⱼ (S i j - T i j) ∂ᵢ∂ⱼ f(x)| ≤ M` for every `x`, then `s ↦ ∫ f dN(m, s S + (1 - s) T)` is
-`M / 2`-Lipschitz on `[0, 1]`. -/
+/-- *Quantitative Gaussian interpolation.* For positive semidefinite {lean}`S` and {lean}`T`, a
+common mean {lean}`m` and a $`C^2` function {lean}`f` with bounded second derivative, if
+$`\left|\sum_i \sum_j (S(i, j) - T(i, j)) \partial_i \partial_j f(x)\right| \le M` for every
+{lean}`x`, then $`s \mapsto \int f \, dN(m, s S + (1 - s) T)` is $`M / 2`-Lipschitz on $`[0, 1]`. -/
 theorem lipschitzOnWith_integral_multivariateGaussian_interpolate (m : EuclideanSpace ℝ ι)
     {S T : Matrix ι ι ℝ} (hS : S.PosSemidef) (hT : T.PosSemidef) {f : EuclideanSpace ℝ ι → ℝ}
     (hf : ContDiff ℝ 2 f) (hf₂ : ∃ C, ∀ x, ‖iteratedFDeriv ℝ 2 f x‖ ≤ C) {M : ℝ}
@@ -438,10 +452,11 @@ theorem lipschitzOnWith_integral_multivariateGaussian_interpolate (m : Euclidean
     (by simp)
   simpa only [Real.norm_eq_abs, iteratedFDeriv_comp_add_left] using hM (m + x)
 
-/-- **Quantitative Gaussian comparison.** For positive semidefinite `S` and `T`, a common mean `m`
-and a `C²` function `f` with bounded second derivative, if
-`|∑ᵢ ∑ⱼ (S i j - T i j) ∂ᵢ∂ⱼ f(x)| ≤ M` for every `x`, then
-`|∫ f dN(m, S) - ∫ f dN(m, T)| ≤ M / 2`. The covariances may be singular. -/
+/-- *Quantitative Gaussian comparison.* For positive semidefinite {lean}`S` and {lean}`T`, a common
+mean {lean}`m` and a $`C^2` function {lean}`f` with bounded second derivative, if
+$`\left|\sum_i \sum_j (S(i, j) - T(i, j)) \partial_i \partial_j f(x)\right| \le M` for every $`x`,
+then $`\left|\int f \, dN(m, S) - \int f \, dN(m, T)\right| \le M / 2`. The covariances may be
+singular. -/
 theorem abs_integral_sub_integral_multivariateGaussian_le (m : EuclideanSpace ℝ ι)
     {S T : Matrix ι ι ℝ} (hS : S.PosSemidef) (hT : T.PosSemidef) {f : EuclideanSpace ℝ ι → ℝ}
     (hf : ContDiff ℝ 2 f) (hf₂ : ∃ C, ∀ x, ‖iteratedFDeriv ℝ 2 f x‖ ≤ C) {M : ℝ}

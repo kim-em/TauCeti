@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.Hypoexponential.Transforms
 
+set_option doc.verso true
+
 /-!
 # Closure properties of hypoexponential laws
 
@@ -14,7 +16,7 @@ Reindexing a finite rate family preserves its hypoexponential law. Convolution c
 rate families, and multiplying a variable by a positive constant divides all of its rates
 by that constant. These identities allow sums to be regrouped without requiring distinct
 rates and retain empty families as convolution units. The corresponding random-variable
-theorems transport independent sums and positive scalings through `HasLaw`.
+theorems transport independent sums and positive scalings through {name}`ProbabilityTheory.HasLaw`.
 -/
 
 public section

@@ -12,41 +12,50 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.FDeriv.Analytic
 import Mathlib.Probability.Moments.Tilted
 import Mathlib.Topology.Order.IntermediateValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean resultant length of the von Mises–Fisher law
 
-On the unit sphere of a `d`-dimensional real inner product space, `d ≥ 2`, the von Mises–Fisher
-law with mean direction `m` and concentration `κ ≥ 0` has mean `A_d(κ) • m`, where
-`A_d(κ) = I_{d/2}(κ) / I_{d/2-1}(κ)` is a ratio of modified Bessel functions of the first kind.
-This ratio is `TauCeti.Probability.vmfMeanResultantLength d`, defined in
-`VonMisesFisher.Moments`. This file proves that it is a strictly increasing continuous function
-on `[0, ∞)` that maps `[0, ∞)` onto `[0, 1)`, with `A_d(0) = 0` and `A_d(κ) → 1` as `κ → ∞`.
-These facts make the concentration of a von Mises–Fisher law a function of its mean resultant
-length, which is what the likelihood equation `A_d(κ̂) = ‖x₁ + ⋯ + xₙ‖ / n` of the concentration
-requires.
+On the unit sphere of a $`d`-dimensional real inner product space, $`d \ge 2`, the von Mises–Fisher
+law with mean direction $`m` and concentration $`\kappa \ge 0` has mean $`A_d(\kappa) \cdot m`,
+where $`A_d(\kappa) = I_{d/2}(\kappa) / I_{d/2-1}(\kappa)` is a ratio of modified Bessel functions
+of the first kind. This ratio is {forward_lean}`TauCeti.Probability.vmfMeanResultantLength d`,
+defined in {module}`TauCeti.Probability.Distributions.VonMisesFisher.Moments`. This file proves that
+it is a strictly increasing continuous function on $`[0, \infty)` that maps $`[0, \infty)` onto
+$`[0, 1)`, with $`A_d(0) = 0` and $`A_d(\kappa) \to 1` as $`\kappa \to \infty`. These facts make the
+concentration of a von Mises–Fisher law a function of its mean resultant length, which is what the
+likelihood equation $`A_d(\hat{\kappa}) = \|x_1 + \cdots + x_n\| / n` of the concentration requires.
 
-The proof does not use Bessel function asymptotics. Let `σ` be the uniform law on the sphere and
-`c(t) = log ∫ exp (t ⟪m, x⟫) dσ(x)` the cumulant generating function of the observable `⟪m, ·⟫`.
-Tilting `σ` by `t ⟪m, ·⟫` gives the von Mises–Fisher law with natural parameter `t • m`, so `c'`
-is the mean of `⟪m, ·⟫` under that law and `c''` is its variance. Hence `c' = A_d` on `[0, ∞)`,
-and `c'` is strictly increasing because a continuous observable that is not constant has positive
-variance under a law of full support. The value `c'(t) ≤ 1` comes from `⟪m, x⟫ ≤ 1`, and the
-limit `c'(t) → 1` from the mean value theorem `c(t) ≤ t c'(t)` together with the Chernoff lower
-bound `c(t) ≥ log σ {⟪m, ·⟫ ≥ 1 - δ} + t (1 - δ)`, valid for each `δ > 0`.
+The proof does not use Bessel function asymptotics. Let $`\sigma` be the uniform law on the sphere
+and $`c(t) = \log \int \exp(t \langle m, x \rangle) \, d\sigma(x)` the cumulant generating function
+of the observable $`\langle m, \cdot \rangle`. Tilting $`\sigma` by $`t \langle m, \cdot \rangle`
+gives the von Mises–Fisher law with natural parameter $`t \cdot m`, so $`c'` is the mean of
+$`\langle m, \cdot \rangle` under that law and $`c''` is its variance. Hence $`c' = A_d` on
+$`[0, \infty)`, and $`c'` is strictly increasing because a continuous observable that is not
+constant has positive variance under a law of full support. The value $`c'(t) \le 1` comes from
+$`\langle m, x \rangle \le 1`, and the limit $`c'(t) \to 1` from the mean value theorem
+$`c(t) \le t c'(t)` together with the Chernoff lower bound
+$`c(t) \ge \log \sigma\{\langle m, \cdot \rangle \ge 1 - \delta\} + t (1 - \delta)`, valid for each
+$`\delta > 0`.
 
 ## Main definitions and results
 
-* `TauCeti.Probability.deriv_cgf_inner_uniformSphereMeasure`: `A_d` is the derivative of the
-  cumulant generating function of `⟪m, ·⟫` under the uniform sphere law on `[0, ∞)`.
-* `TauCeti.Probability.strictMonoOn_vmfMeanResultantLength`: `A_d` is strictly increasing on
-  `[0, ∞)`.
-* `TauCeti.Probability.tendsto_vmfMeanResultantLength_atTop`: `A_d(κ) → 1` as `κ → ∞`.
-* `TauCeti.Probability.image_vmfMeanResultantLength_Ici`: `A_d` maps `[0, ∞)` onto `[0, 1)`.
+* {forward}`TauCeti.Probability.deriv_cgf_inner_uniformSphereMeasure`: $`A_d` is the derivative of
+  the cumulant generating function of $`\langle m, \cdot \rangle` under the uniform sphere law on
+  $`[0, \infty)`.
+* {forward}`TauCeti.Probability.strictMonoOn_vmfMeanResultantLength`: $`A_d` is strictly increasing
+  on $`[0, \infty)`.
+* {forward}`TauCeti.Probability.tendsto_vmfMeanResultantLength_atTop`: $`A_d(\kappa) \to 1` as
+  $`\kappa \to \infty`.
+* {forward}`TauCeti.Probability.image_vmfMeanResultantLength_Ici`: $`A_d` maps $`[0, \infty)` onto
+  $`[0, 1)`.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), where `A_p` is the mean
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), where $`A_p` is the mean
   resultant length of the von Mises–Fisher distribution.
 -/
 
@@ -64,16 +73,18 @@ section Sphere
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The derivative of the cumulant generating function of `⟪θ, ·⟫` at `t` is the mean of
-`⟪θ, ·⟫` under the natural-parameter law at `t • θ`. -/
+/-- The derivative of the cumulant generating function of $`\langle \theta, \cdot \rangle` at
+{lean}`t` is the mean of $`\langle \theta, \cdot \rangle` under the natural-parameter law at
+$`t \cdot \theta`. -/
 private theorem deriv_cgf_inner_uniformSphereMeasure_eq_integral (θ : E) (t : ℝ) :
     deriv (cgf (fun x : sphere (0 : E) 1 ↦ ⟪θ, (x : E)⟫) (uniformSphereMeasure E)) t =
       ∫ x : sphere (0 : E) 1, ⟪θ, (x : E)⟫ ∂vonMisesFisherNaturalMeasure (t • θ) := by
   rw [← integral_tilted_mul_self (by simp [integrableExpSet_inner_uniformSphereMeasure]),
     uniformSphereMeasure_tilted_mul_inner]
 
-/-- In dimension `d ≥ 2` and for `κ ≥ 0`, the mean resultant length `A_d(κ)` is the derivative at
-`κ` of the cumulant generating function of `⟪m, ·⟫` under the uniform sphere law. -/
+/-- In dimension $`d \ge 2` and for $`\kappa \ge 0`, the mean resultant length $`A_d(\kappa)` is the
+derivative at {lean}`κ` of the cumulant generating function of $`\langle m, \cdot \rangle` under the
+uniform sphere law. -/
 theorem deriv_cgf_inner_uniformSphereMeasure (hd : 2 ≤ Module.finrank ℝ E)
     (m : sphere (0 : E) 1) {κ : ℝ} (hκ : 0 ≤ κ) :
     deriv (cgf (fun x : sphere (0 : E) 1 ↦ ⟪(m : E), (x : E)⟫) (uniformSphereMeasure E)) κ =
@@ -83,9 +94,9 @@ theorem deriv_cgf_inner_uniformSphereMeasure (hd : 2 ≤ Module.finrank ℝ E)
     ← vonMisesFisherMeasure_of_nonneg m hκ, integral_coe_vonMisesFisherMeasure hd m hκ,
     real_inner_smul_right, inner_self_eq_one_of_norm_eq_one (norm_eq_of_mem_sphere m), mul_one]
 
-/-- The second derivative of the cumulant generating function of `⟪m, ·⟫` under the uniform
-sphere law is positive everywhere: it is the variance of the nonconstant observable `⟪m, ·⟫`
-under a von Mises–Fisher law, which has full support. -/
+/-- The second derivative of the cumulant generating function of $`\langle m, \cdot \rangle` under
+the uniform sphere law is positive everywhere: it is the variance of the nonconstant observable
+$`\langle m, \cdot \rangle` under a von Mises–Fisher law, which has full support. -/
 theorem iteratedDeriv_two_cgf_inner_uniformSphereMeasure_pos (m : sphere (0 : E) 1) (t : ℝ) :
     0 < iteratedDeriv 2
       (cgf (fun x : sphere (0 : E) 1 ↦ ⟪(m : E), (x : E)⟫) (uniformSphereMeasure E)) t := by
@@ -103,15 +114,16 @@ theorem iteratedDeriv_two_cgf_inner_uniformSphereMeasure_pos (m : sphere (0 : E)
   simp only [coe_neg_sphere, inner_neg_right, hm] at h1 h2
   linarith
 
-/-- The derivative of the cumulant generating function of `⟪m, ·⟫` under the uniform sphere law
-is strictly increasing on `ℝ`. -/
+/-- The derivative of the cumulant generating function of $`\langle m, \cdot \rangle` under the
+uniform sphere law is strictly increasing on $`\mathbb{R}`. -/
 theorem strictMono_deriv_cgf_inner_uniformSphereMeasure (m : sphere (0 : E) 1) :
     StrictMono
       (deriv (cgf (fun x : sphere (0 : E) 1 ↦ ⟪(m : E), (x : E)⟫) (uniformSphereMeasure E))) :=
   strictMono_of_deriv_pos fun t ↦ by
     simpa [iteratedDeriv_succ] using iteratedDeriv_two_cgf_inner_uniformSphereMeasure_pos m t
 
-/-- The derivative of the cumulant generating function of `⟪m, ·⟫` is at most `1`. -/
+/-- The derivative of the cumulant generating function of $`\langle m, \cdot \rangle` is at most
+$`1`. -/
 private theorem deriv_cgf_inner_uniformSphereMeasure_le_one [Nontrivial E] (m : sphere (0 : E) 1)
     (t : ℝ) :
     deriv (cgf (fun x : sphere (0 : E) 1 ↦ ⟪(m : E), (x : E)⟫) (uniformSphereMeasure E)) t ≤
@@ -122,8 +134,8 @@ private theorem deriv_cgf_inner_uniformSphereMeasure_le_one [Nontrivial E] (m : 
           (integrable_const 1) fun x ↦ (real_inner_le_norm _ _).trans (by simp)
     _ = 1 := by simp
 
-/-- Since the cumulant generating function `c` of `⟪m, ·⟫` vanishes at `0` and has an increasing
-derivative, the mean value theorem gives `c t ≤ t c'(t)` for `t > 0`. -/
+/-- Since the cumulant generating function $`c` of $`\langle m, \cdot \rangle` vanishes at $`0` and
+has an increasing derivative, the mean value theorem gives $`c t \le t c'(t)` for $`t > 0`. -/
 private theorem cgf_inner_uniformSphereMeasure_le_mul_deriv [Nontrivial E] (m : sphere (0 : E) 1)
     {t : ℝ} (ht : 0 < t) :
     cgf (fun x : sphere (0 : E) 1 ↦ ⟪(m : E), (x : E)⟫) (uniformSphereMeasure E) t ≤
@@ -137,9 +149,9 @@ private theorem cgf_inner_uniformSphereMeasure_le_mul_deriv [Nontrivial E] (m : 
   rw [hslope, cgf_zero, sub_zero, sub_zero, div_le_iff₀ ht] at hmono
   linarith
 
-/-- **Chernoff lower bound.** For `δ > 0` the cap `{⟪m, ·⟫ ≥ 1 - δ}` has positive uniform mass
-`p`, and the cumulant generating function of `⟪m, ·⟫` is at least `log p + t (1 - δ)` at every
-`t ≥ 0`. -/
+/-- *Chernoff lower bound.* For $`\delta > 0` the cap $`\{\langle m, \cdot \rangle \ge 1 - \delta\}`
+has positive uniform mass $`p`, and the cumulant generating function of $`\langle m, \cdot \rangle`
+is at least $`\log p + t (1 - \delta)` at every $`t \ge 0`. -/
 private theorem exists_log_add_mul_le_cgf_inner_uniformSphereMeasure (m : sphere (0 : E) 1)
     {δ : ℝ} (hδ : 0 < δ) : ∃ p : ℝ, 0 < p ∧ ∀ t, 0 ≤ t →
       log p + t * (1 - δ) ≤
@@ -162,8 +174,8 @@ private theorem exists_log_add_mul_le_cgf_inner_uniformSphereMeasure (m : sphere
     (integrable_of_mem_integrableExpSet (by simp [X, σ])))
   linarith
 
-/-- The derivative of the cumulant generating function of `⟪m, ·⟫` under the uniform sphere law
-tends to `1` at infinity. -/
+/-- The derivative of the cumulant generating function of $`\langle m, \cdot \rangle` under the
+uniform sphere law tends to $`1` at infinity. -/
 theorem tendsto_deriv_cgf_inner_uniformSphereMeasure_atTop (m : sphere (0 : E) 1) :
     Tendsto
       (deriv (cgf (fun x : sphere (0 : E) 1 ↦ ⟪(m : E), (x : E)⟫) (uniformSphereMeasure E)))
@@ -181,8 +193,8 @@ theorem tendsto_deriv_cgf_inner_uniformSphereMeasure_atTop (m : sphere (0 : E) 1
 
 end Sphere
 
-/-- The properties of `A_d` are read off a derivative of a cumulant generating function, through
-a model sphere of dimension `d`. -/
+/-- The properties of $`A_d` are read off a derivative of a cumulant generating function, through
+a model sphere of dimension {lean}`d`. -/
 private theorem exists_eqOn_vmfMeanResultantLength {d : ℕ} (hd : 2 ≤ d) :
     ∃ f : ℝ → ℝ, StrictMono f ∧ Continuous f ∧ Tendsto f atTop (𝓝 1) ∧
       EqOn (vmfMeanResultantLength d) f (Ici 0) := by
@@ -196,34 +208,34 @@ private theorem exists_eqOn_vmfMeanResultantLength {d : ℕ} (hd : 2 ≤ d) :
 
 variable {d : ℕ}
 
-/-- In dimension `d ≥ 2`, the mean resultant length is strictly increasing on `[0, ∞)`. -/
+/-- In dimension $`d \ge 2`, the mean resultant length is strictly increasing on $`[0, \infty)`. -/
 theorem strictMonoOn_vmfMeanResultantLength (hd : 2 ≤ d) :
     StrictMonoOn (vmfMeanResultantLength d) (Ici 0) := by
   obtain ⟨f, hf, -, -, heq⟩ := exists_eqOn_vmfMeanResultantLength hd
   exact (hf.strictMonoOn _).congr heq.symm
 
-/-- In dimension `d ≥ 2`, the mean resultant length is continuous on `[0, ∞)`. -/
+/-- In dimension $`d \ge 2`, the mean resultant length is continuous on $`[0, \infty)`. -/
 theorem continuousOn_vmfMeanResultantLength (hd : 2 ≤ d) :
     ContinuousOn (vmfMeanResultantLength d) (Ici 0) := by
   obtain ⟨f, -, hf, -, heq⟩ := exists_eqOn_vmfMeanResultantLength hd
   exact hf.continuousOn.congr heq
 
-/-- In dimension `d ≥ 2`, the mean resultant length tends to `1` as the concentration tends to
+/-- In dimension $`d \ge 2`, the mean resultant length tends to $`1` as the concentration tends to
 infinity. -/
 theorem tendsto_vmfMeanResultantLength_atTop (hd : 2 ≤ d) :
     Tendsto (vmfMeanResultantLength d) atTop (𝓝 1) := by
   obtain ⟨f, -, -, hf, heq⟩ := exists_eqOn_vmfMeanResultantLength hd
   exact hf.congr' ((eventually_ge_atTop 0).mono fun κ hκ ↦ (heq hκ).symm)
 
-/-- In dimension `d ≥ 2`, the mean resultant length is less than `1` at every concentration
-`κ ≥ 0`. -/
+/-- In dimension $`d \ge 2`, the mean resultant length is less than $`1` at every concentration
+$`\kappa \ge 0`. -/
 theorem vmfMeanResultantLength_lt_one (hd : 2 ≤ d) {κ : ℝ} (hκ : 0 ≤ κ) :
     vmfMeanResultantLength d κ < 1 := by
   obtain ⟨f, hf, -, hlim, heq⟩ := exists_eqOn_vmfMeanResultantLength hd
   rw [heq hκ]
   exact (hf (lt_add_one κ)).trans_le (hf.monotone.ge_of_tendsto hlim _)
 
-/-- In dimension `d ≥ 2`, the mean resultant length maps `[0, ∞)` onto `[0, 1)`. -/
+/-- In dimension $`d \ge 2`, the mean resultant length maps $`[0, \infty)` onto $`[0, 1)`. -/
 theorem image_vmfMeanResultantLength_Ici (hd : 2 ≤ d) :
     vmfMeanResultantLength d '' Ici 0 = Ico 0 1 := by
   refine Subset.antisymm ?_ fun y ⟨hy0, hy1⟩ ↦ ?_

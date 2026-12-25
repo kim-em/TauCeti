@@ -10,21 +10,24 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Probability.Distributions.Gaussian.Quantile
 import TauCeti.Probability.Quantile.Map
 
+set_option doc.verso true
+
 /-!
 # Quantiles of log-normal laws
 
-At every level `0 < u < 1`, the quantile of the log-normal law with log-mean `m` and
-nonnegative log-variance `v` is
-`exp (m + sqrt (2 * v) * erfInv (2 * u - 1))`. This includes zero log-variance, where the law
-is the Dirac mass at `exp m`.
+At every level $`0 < u < 1`, the quantile of the log-normal law with log-mean $`m` and nonnegative
+log-variance $`v` is
+$`\exp(m + \operatorname{sqrt}(2 \cdot v) \cdot \operatorname{erfInv}(2 \cdot u - 1))`. This
+includes zero log-variance, where the law is the Dirac mass at $`\exp m`.
 
-The one-sided endpoint limits are stated in `EReal`: a positive-log-variance law has limits `0`
-and `⊤`, while both limits of the zero-log-variance law are `exp m`. These are limits through
-interior levels and do not depend on the totalized quantile values at `0` and `1`.
+The one-sided endpoint limits are stated in {name}`EReal`: a positive-log-variance law has limits
+$`0` and {lean}`(⊤ : EReal)`, while both limits of the zero-log-variance law are $`\exp m`. These
+are limits through interior levels and do not depend on the totalized quantile values at $`0` and
+$`1`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), chapter 14.
 -/
 
@@ -45,7 +48,7 @@ theorem quantile_logNormalMeasure (m : ℝ) (v : ℝ≥0) {u : ℝ} (hu : u ∈ 
     quantile_gaussianReal m v hu]
 
 /-- The lower endpoint limit of a log-normal quantile is zero at positive log-variance and the
-atom `exp m` at zero log-variance. -/
+atom $`\exp m` at zero log-variance. -/
 theorem tendsto_quantile_logNormalMeasure_nhdsGT_zero (m : ℝ) (v : ℝ≥0) :
     Tendsto (fun u ↦ ((logNormalMeasure m v).quantile u : EReal)) (nhdsWithin 0 (Ioi 0))
       (nhds (if v = 0 then (Real.exp m : EReal) else 0)) := by
@@ -80,7 +83,7 @@ theorem tendsto_quantile_logNormalMeasure_nhdsGT_zero (m : ℝ) (v : ℝ≥0) :
     exact congrArg (fun x : ℝ ↦ (x : EReal)) (quantile_logNormalMeasure m v hu).symm
 
 /-- The upper endpoint limit of a log-normal quantile is plus infinity at positive log-variance
-and the atom `exp m` at zero log-variance. -/
+and the atom $`\exp m` at zero log-variance. -/
 theorem tendsto_quantile_logNormalMeasure_nhdsLT_one (m : ℝ) (v : ℝ≥0) :
     Tendsto (fun u ↦ ((logNormalMeasure m v).quantile u : EReal)) (nhdsWithin 1 (Iio 1))
       (nhds (if v = 0 then (Real.exp m : EReal) else ⊤)) := by

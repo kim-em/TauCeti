@@ -9,18 +9,20 @@ public import TauCeti.Probability.Distributions.NoncentralChi.Basic
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Quantile
 import TauCeti.Probability.Quantile.Map
 
+set_option doc.verso true
+
 /-!
 # Quantiles of noncentral chi laws
 
 Interior noncentral chi quantiles are scaled square roots of noncentral chi-squared quantiles.
-They are zero through the degree-zero atom `exp (-δ ^ 2 / 2)` and otherwise the unique positive
+They are zero through the degree-zero atom $`\exp (-\delta^2 / 2)` and otherwise the unique positive
 roots of the noncentral chi cdf. The quantile function is strictly increasing and continuous
 above the atom; its endpoint limits are zero and positive infinity, except for the Dirac law at
 zero degree and noncentrality, whose quantiles vanish.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -36,7 +38,7 @@ namespace TauCeti.Probability
 variable {k s u x : ℝ} {δ : ℝ≥0}
 
 /-- The noncentral chi quantile is the scaled square root of the noncentral chi-squared quantile
-of noncentrality `δ ^ 2`, including the degree-zero boundary. -/
+of noncentrality $`\delta^2`, including the degree-zero boundary. -/
 theorem quantile_noncentralChiMeasure (hk : 0 ≤ k) (hs : 0 < s) (hu : u ∈ Ioo 0 1) :
     (noncentralChiMeasure k δ s).quantile u =
       s * √((noncentralChiSquaredMeasure k (δ ^ 2)).quantile u) := by

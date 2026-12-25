@@ -6,46 +6,63 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Exchangeability.MixedIID.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditionally i.i.d. families
 
-The **conditional** strengthening of the mixture identity: a family is *conditionally i.i.d.*
-with directing measure `ν` when, along every finite selection of distinct coordinates, the
-**joint** law of `(ν, block)` is the disintegration `∫ δ_{ν ω} ⊗ (ν ω)^{⊗m} dμ(ω)` — conditionally
-on `ν`, the block is i.i.d. `ν` (Kallenberg 2005, §1.1 eq. (2)). The definition also requires
-every coordinate to be `μ`-a.e. measurable and `ν` itself to be measurable.
+The *conditional* strengthening of the mixture identity: a family is _conditionally i.i.d._ with
+directing measure $`\nu` when, along every finite selection of distinct coordinates, the *joint* law
+of $`(\nu, \text{block})` is the disintegration
+$`\int \delta_{\nu(\omega)} \otimes (\nu(\omega))^{\otimes m} \, d\mu(\omega)` — conditionally on
+$`\nu`, the block is i.i.d. $`\nu` (Kallenberg 2005, §1.1 eq. (2)). The definition also requires
+every coordinate to be $`\mu`-a.e. measurable and $`\nu` itself to be measurable.
 
-Stating it as a joint-law identity means the definition needs no conditional expectations, and
-sits in the same `bind`/`pi` vocabulary as `MixedIIDWith`.
+Stating it as a joint-law identity means the definition needs no conditional expectations, and sits
+in the same {name}`bind`/{name (full := MeasureTheory.Measure.pi)}`pi` vocabulary as
+{name (full := TauCeti.Probability.MixedIIDWith)}`MixedIIDWith`.
 
-## Why this is stronger than `MixedIIDWith`
+## Why this is stronger than {name (full := TauCeti.Probability.MixedIIDWith)}`MixedIIDWith`
 
-`MixedIIDWith μ X ν` constrains only each block's **marginal** law. It therefore does not pin down
-how `X` relates to `ν`: for a nondegenerate mixing law, an *independent copy* of a directing
-measure also witnesses `MixedIIDWith`, while the process is not conditionally i.i.d. given that
-copy. The arrow runs one way only, and `mixedIIDWith_of_conditionallyIIDWith` is that arrow —
-obtained by integrating the `ν` coordinate out.
+{name (full := TauCeti.Probability.MixedIIDWith)}`MixedIIDWith` for $`\mu`, $`X` and $`\nu`
+constrains only each block's *marginal* law. It therefore does not pin down how $`X` relates to
+$`\nu`: for a nondegenerate mixing law, an _independent copy_ of a directing measure
+also witnesses {name (full := TauCeti.Probability.MixedIIDWith)}`MixedIIDWith`, while the process is
+not conditionally i.i.d. given that copy. The arrow runs one way only, and
+{forward (full := TauCeti.Probability.mixedIIDWith_of_conditionallyIIDWith)}`mixedIIDWith_of_conditionallyIIDWith`
+is that arrow — obtained by integrating the $`\nu` coordinate out.
 
-A `ν` witnessing only the mixture identity is called a *mixing representative*, whereas `ν` here
-is a genuine **directing measure**.
+A $`\nu` witnessing only the mixture identity is called a _mixing representative_, whereas $`\nu`
+here is a genuine *directing measure*.
 
 ## Main results
 
-* `ConditionallyIIDWith`, `ConditionallyIID` — the index-generic predicate and its existential
-  wrapper, with their constructor, accessor, simp-normal-form, and injective-reindexing API.
-* `mixedIIDWith_of_conditionallyIIDWith`, `mixedIID_of_conditionallyIID` — the easy projection down
-  to the mixture identity. Both predicates are index-generic, so the projection is too.
+* {forward (full := TauCeti.Probability.ConditionallyIIDWith)}`ConditionallyIIDWith`,
+  {forward (full := TauCeti.Probability.ConditionallyIID)}`ConditionallyIID` — the index-generic
+  predicate and its existential wrapper, with their constructor, accessor, simp-normal-form, and
+  injective-reindexing API.
+* {forward (full := TauCeti.Probability.mixedIIDWith_of_conditionallyIIDWith)}`mixedIIDWith_of_conditionallyIIDWith`,
+  {forward (full := TauCeti.Probability.mixedIID_of_conditionallyIID)}`mixedIID_of_conditionallyIID`
+  — the easy projection down to the mixture identity. Both predicates are index-generic, so the
+  projection is too.
 
 The projection rests on the joint-kernel lemma
-`measurable_dirac_prod_probabilityMeasure_pi_const_toMeasure`.
+{name (full := TauCeti.MeasureTheory.measurable_dirac_prod_probabilityMeasure_pi_const_toMeasure)}`measurable_dirac_prod_probabilityMeasure_pi_const_toMeasure`.
 
-The joint-rectangle common ending `conditionallyIID_of_jointRectangles` lives in
-`TauCeti.Probability.DeFinetti.ConditionalCommonEnding`. The de Finetti theorems that conclude
-this predicate, together with the `deFinetti*` equivalence handles, live in
-`TauCeti.Probability.DeFinetti.Theorem`. A.e. uniqueness of the directing measure
-(`conditionallyIID_ae_unique`) lives in
-`TauCeti.Probability.Exchangeability.ConditionallyIID.Unique`.
+The joint-rectangle common ending
+{name (scope := "TauCeti.Probability.DeFinetti.ConditionalCommonEnding")}`TauCeti.Probability.conditionallyIID_of_jointRectangles`
+lives in {module -checked}`TauCeti.Probability.DeFinetti.ConditionalCommonEnding`. The de Finetti
+theorems that conclude this predicate, together with the equivalence handles
+{name (scope := "TauCeti.Probability.DeFinetti.Theorem")}`TauCeti.Probability.deFinetti`,
+{name (scope := "TauCeti.Probability.DeFinetti.Theorem")}`TauCeti.Probability.deFinetti_equivalence`
+and
+{name (scope := "TauCeti.Probability.DeFinetti.Theorem")}`TauCeti.Probability.deFinetti_RyllNardzewski_equivalence`,
+live in {module -checked}`TauCeti.Probability.DeFinetti.Theorem`. A.e. uniqueness of the
+directing measure
+({name (scope := "TauCeti.Probability.Exchangeability.ConditionallyIID.Unique")}`TauCeti.Probability.conditionallyIID_ae_unique`)
+lives in {module -checked}`TauCeti.Probability.Exchangeability.ConditionallyIID.Unique`.
 -/
 
 public section
@@ -60,18 +77,19 @@ namespace Probability
 
 variable {Ω α ι κ : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- Conditional i.i.d.-ness with a specified directing measure `ν`: the coordinates are a.e.
-measurable, the random measure `ν` is measurable, and along every finite selection `k` of
-**distinct** coordinates the *joint* law of `(ν, block)` is the `ν`-disintegration
-`∫ δ_{ν ω} ⊗ (ν ω)^{⊗m} dμ(ω)`.
+/-- Conditional i.i.d.-ness with a specified directing measure {lean}`ν`: the coordinates are a.e.
+measurable, the random measure {lean}`ν` is measurable, and along every finite selection $`k` of
+*distinct* coordinates the _joint_ law of $`(\nu, \text{block})` is the {lean}`ν`-disintegration
+$`\int \delta_{\nu(\omega)} \otimes (\nu(\omega))^{\otimes m} \, d\mu(\omega)`.
 
 Constraining the joint law, rather than just the block's marginal, is exactly what makes this the
-conditional statement: see `MixedIIDWith` for the marginal-only version and
-`mixedIIDWith_of_conditionallyIIDWith` for the arrow between them.
+conditional statement: see {name}`MixedIIDWith` for the marginal-only version and
+{forward}`mixedIIDWith_of_conditionallyIIDWith` for the arrow between them.
 
-Coordinatewise a.e. measurability is part of the definition because `Measure.map` sends a
-function that is not a.e. measurable to a junk Dirac mass, so the joint-law identity alone
-cannot see measurability; compare `ProbabilityTheory.HasLaw` in Mathlib. -/
+Coordinatewise a.e. measurability is part of the definition because {name}`Measure.map` sends a
+function that is not a.e. measurable to a junk Dirac mass, so the joint-law identity alone cannot
+see measurability; compare {name (scope := "Mathlib.Probability.HasLaw")}`ProbabilityTheory.HasLaw`
+in Mathlib. -/
 @[grind unfold]
 def ConditionallyIIDWith (μ : Measure Ω) (X : ι → Ω → α) (ν : Ω → ProbabilityMeasure α) : Prop :=
   (∀ i, AEMeasurable (X i) μ) ∧ Measurable ν ∧
@@ -92,7 +110,7 @@ theorem ConditionallyIIDWith.intro {μ : Measure Ω} {X : ι → Ω → α}
     ConditionallyIIDWith μ X ν :=
   ⟨hX, hν, h⟩
 
-/-- Simp normal form for `ConditionallyIIDWith`. -/
+/-- Simp normal form for {name}`ConditionallyIIDWith`. -/
 @[simp]
 theorem conditionallyIIDWith_iff {μ : Measure Ω} {X : ι → Ω → α}
     {ν : Ω → ProbabilityMeasure α} :
@@ -123,31 +141,31 @@ theorem ConditionallyIID.of_isEmpty [IsEmpty Ω] {μ : Measure Ω} {X : ι → �
       fun m k _ => ?_)
   simp [Measure.eq_zero_of_isEmpty μ]
 
-/-- Simp normal form for the existential wrapper `ConditionallyIID`. -/
+/-- Simp normal form for the existential wrapper {name}`ConditionallyIID`. -/
 @[simp]
 theorem conditionallyIID_iff {μ : Measure Ω} {X : ι → Ω → α} :
     ConditionallyIID μ X ↔ ∃ ν : Ω → ProbabilityMeasure α, ConditionallyIIDWith μ X ν :=
   Iff.rfl
 
-/-- The coordinates of a `ConditionallyIIDWith` family are a.e. measurable. -/
+/-- The coordinates of a {name}`ConditionallyIIDWith` family are a.e. measurable. -/
 theorem ConditionallyIIDWith.aemeasurable {μ : Measure Ω} {X : ι → Ω → α}
     {ν : Ω → ProbabilityMeasure α} (h : ConditionallyIIDWith μ X ν) (i : ι) :
     AEMeasurable (X i) μ :=
   h.1 i
 
-/-- The directing measure of a `ConditionallyIIDWith` witness is measurable. -/
+/-- The directing measure of a {name}`ConditionallyIIDWith` witness is measurable. -/
 theorem ConditionallyIIDWith.measurable_directing {μ : Measure Ω} {X : ι → Ω → α}
     {ν : Ω → ProbabilityMeasure α} (h : ConditionallyIIDWith μ X ν) : Measurable ν :=
   h.2.1
 
-/-- The directing measure together with the path of a `ConditionallyIIDWith` family is almost
+/-- The directing measure together with the path of a {name}`ConditionallyIIDWith` family is almost
 everywhere measurable. -/
 theorem ConditionallyIIDWith.aemeasurable_directing_path [Countable ι] {μ : Measure Ω}
     {X : ι → Ω → α} {ν : Ω → ProbabilityMeasure α} (h : ConditionallyIIDWith μ X ν) :
     AEMeasurable (fun ω => (ν ω, fun i => X i ω)) μ :=
   h.measurable_directing.aemeasurable.prodMk (AEMeasurable.of_eval h.aemeasurable)
 
-/-- The defining joint-law disintegration of a `ConditionallyIIDWith` witness. -/
+/-- The defining joint-law disintegration of a {name}`ConditionallyIIDWith` witness. -/
 theorem ConditionallyIIDWith.jointLaw_eq_disintegration {μ : Measure Ω} {X : ι → Ω → α}
     {ν : Ω → ProbabilityMeasure α} (h : ConditionallyIIDWith μ X ν)
     {m : ℕ} (k : Fin m → ι) (hk : Function.Injective k) :
@@ -156,7 +174,7 @@ theorem ConditionallyIIDWith.jointLaw_eq_disintegration {μ : Measure Ω} {X : �
         (Measure.dirac (ν ω)).prod (ProbabilityMeasure.pi fun _ : Fin m => ν ω).toMeasure :=
   h.2.2 m k hk
 
-/-- A `ConditionallyIID` family has a directing measure. -/
+/-- A {name}`ConditionallyIID` family has a directing measure. -/
 theorem ConditionallyIID.exists_directing {μ : Measure Ω} {X : ι → Ω → α}
     (h : ConditionallyIID μ X) :
     ∃ ν : Ω → ProbabilityMeasure α, ConditionallyIIDWith μ X ν :=
@@ -181,13 +199,13 @@ theorem ConditionallyIID.comp_injective
   let ⟨_, hν⟩ := h.exists_directing
   ConditionallyIID.of_directing (hν.comp_injective hf)
 
-/-- **The easy arrow.** A directing measure is in particular a mixing representative: the mixture
-identity is the joint disintegration with the `ν` coordinate integrated out.
+/-- *The easy arrow.* A directing measure is in particular a mixing representative: the mixture
+identity is the joint disintegration with the {lean}`ν` coordinate integrated out.
 
-Taking the second marginal of both sides does exactly that. On the left, `Measure.snd_map_prodMk₀`
-discards the `ν` coordinate needing only measurability of `ν` itself, which the predicate
-supplies. On the right, naturality of `bind` pushes the marginal inside the mixture, where each
-`δ_{ν ω}` factor integrates away. -/
+Taking the second marginal of both sides does exactly that. On the left,
+{name}`Measure.snd_map_prodMk₀` discards the {lean}`ν` coordinate needing only measurability of
+{lean}`ν` itself, which the predicate supplies. On the right, naturality of {name}`bind` pushes the
+marginal inside the mixture, where each $`\delta_{\nu \omega}` factor integrates away. -/
 theorem mixedIIDWith_of_conditionallyIIDWith {μ : Measure Ω} {X : ι → Ω → α}
     {ν : Ω → ProbabilityMeasure α} (h : ConditionallyIIDWith μ X ν) : MixedIIDWith μ X ν := by
   refine MixedIIDWith.intro h.aemeasurable h.measurable_directing fun m k hk => ?_

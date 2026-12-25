@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.MultivariateLogNormal.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Sum.Multivariate
 
+set_option doc.verso true
+
 /-!
 # Products of independent multivariate log-normal vectors
 
@@ -16,8 +18,9 @@ and log-covariances. Both the product-measure pushforward and the random-variabl
 here, including singular and zero covariances and empty coordinate types.
 
 The underlying construction is coordinatewise exponentiation of a Gaussian sum, using
-`multivariateLogNormalMeasure_def`, `multivariateGaussian_conv_multivariateGaussian`, and
-Mathlib's `Measure.map_prod_map`.
+{name (full := TauCeti.Probability.multivariateLogNormalMeasure_def)}`multivariateLogNormalMeasure_def`,
+{name (full := TauCeti.Probability.multivariateGaussian_conv_multivariateGaussian)}`multivariateGaussian_conv_multivariateGaussian`,
+and Mathlib's {name (full := MeasureTheory.Measure.map_prod_map)}`Measure.map_prod_map`.
 -/
 
 public section

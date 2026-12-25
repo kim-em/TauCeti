@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Basic
 public import TauCeti.Analysis.SpecialFunctions.Bessel.I
 
+set_option doc.verso true
+
 /-!
 # Densities of noncentral chi-squared laws
 
@@ -20,7 +22,7 @@ Chosen densities vanish at nonpositive arguments and at negative degrees.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -236,8 +238,8 @@ theorem noncentralChiSquaredMeasure_eq_withDensity (hk : 0 < k) (l : ℝ≥0) :
   funext n
   rw [chiSquaredMeasure_eq_withDensity (by positivity)]
 
-/-- At degree zero, the atom has mass `exp (-l / 2)` and the density describes the
-remaining continuous component, including the pure-atom case `l = 0`. -/
+/-- At degree zero, the atom has mass {lean}`exp (-l / 2)` and the density describes the
+remaining continuous component, including the pure-atom case $`l = 0`. -/
 theorem noncentralChiSquaredMeasure_zero_degree_eq_atom_add_withDensity (l : ℝ≥0) :
     noncentralChiSquaredMeasure 0 l =
       ENNReal.ofReal (exp (-(l : ℝ) / 2)) • Measure.dirac 0 +
@@ -256,8 +258,8 @@ theorem noncentralChiSquaredMeasure_zero_degree_eq_atom_add_withDensity (l : ℝ
   simp only [Nat.cast_add, Nat.cast_one]
 
 /-- The real-power identity behind the Bessel form of the noncentral chi-squared density: for
-positive `x` and `l`, `(x / l) ^ (k / 4 - 1 / 2) * (√(l x) / 2) ^ (k / 2 - 1)` is
-`x ^ (k / 2 - 1) / 2 ^ (k / 2 - 1)`. -/
+positive {lean}`x` and {lean}`l`, $`(x / l)^{k / 4 - 1 / 2} \cdot (\sqrt{l x} / 2)^{k / 2 - 1}` is
+$`x^{k / 2 - 1} / 2^{k / 2 - 1}`. -/
 private theorem rpow_div_mul_rpow_sqrt_mul_div_two (k : ℝ) (hl : 0 < l) (hx : 0 < x) :
     (x / (l : ℝ)) ^ (k / 4 - 1 / 2) *
       (sqrt ((l : ℝ) * x) / 2) ^ (k / 2 - 1) = x ^ (k / 2 - 1) / 2 ^ (k / 2 - 1) := by
@@ -309,7 +311,7 @@ theorem lintegral_noncentralChiSquaredPDF_eq_one (hk : 0 < k) (l : ℝ≥0) :
   rwa [noncentralChiSquaredMeasure_eq_withDensity hk, withDensity_apply _ MeasurableSet.univ,
     Measure.restrict_univ] at h
 
-/-- At degree zero, the continuous part has mass `1 - exp (-l / 2)`. -/
+/-- At degree zero, the continuous part has mass {lean}`1 - exp (-l / 2)`. -/
 theorem lintegral_noncentralChiSquaredPDF_zero_degree (l : ℝ≥0) :
     ∫⁻ x, noncentralChiSquaredPDF 0 l x = 1 - ENNReal.ofReal (exp (-(l : ℝ) / 2)) := by
   let := isProbabilityMeasure_noncentralChiSquaredMeasure (k := 0) (by norm_num) l
@@ -349,7 +351,7 @@ theorem integral_noncentralChiSquaredPDFReal_eq_one (hk : 0 < k) (l : ℝ≥0) :
   simp_rw [← noncentralChiSquaredPDF_eq_ofReal]
   rw [lintegral_noncentralChiSquaredPDF_eq_one hk l, ENNReal.toReal_one]
 
-/-- At degree zero, the real continuous density integrates to `1 - exp (-l / 2)`. -/
+/-- At degree zero, the real continuous density integrates to {lean}`1 - exp (-l / 2)`. -/
 theorem integral_noncentralChiSquaredPDFReal_zero_degree (l : ℝ≥0) :
     ∫ x, noncentralChiSquaredPDFReal 0 l x = 1 - exp (-(l : ℝ) / 2) := by
   rw [integral_eq_lintegral_of_nonneg_ae

@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.LogarithmicSeries.Basic
 public import TauCeti.Probability.Cdf
 
+set_option doc.verso true
+
 /-!
 # Cumulative probabilities of logarithmic-series laws
 
@@ -18,7 +20,7 @@ These formulas supply the explicit cumulative crossings for logarithmic-series q
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 7.
 -/
 

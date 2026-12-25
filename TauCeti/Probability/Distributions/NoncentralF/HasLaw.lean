@@ -11,6 +11,8 @@ public import TauCeti.Probability.Distributions.NoncentralF.Moments
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Observables of random variables with noncentral F laws
 
@@ -18,13 +20,13 @@ This file transfers almost-sure positivity, the cdf, sharp natural-moment thresh
 second moments, variance, and the exact exponential-integrability domain of noncentral F measures
 to random variables carrying those laws.
 
-For positive numerator and denominator degrees `m` and `n`, the natural moment of order `q`
-exists exactly when `2 * q < n`. Noncentrality changes the moments but not their thresholds, and
-the exponential-integrability domain is the nonpositive half-line.
+For positive numerator and denominator degrees $`m` and $`n`, the natural moment of order $`q`
+exists exactly when $`2 \cdot q < n`. Noncentrality changes the moments but not their thresholds,
+and the exponential-integrability domain is the nonpositive half-line.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
 -/
 
@@ -120,8 +122,8 @@ theorem integrableExpSet_noncentralFMeasure
   rw [hX.integrableExpSet_eq,
     TauCeti.Probability.integrableExpSet_id_noncentralFMeasure hm hn]
 
-/-- The exponential `exp (t * X)` of a noncentral F random variable is integrable exactly when
-`t ≤ 0`. -/
+/-- The exponential $`\exp (t \cdot X)` of a noncentral F random variable is integrable exactly when
+$`t \le 0`. -/
 theorem integrable_exp_mul_noncentralFMeasure_iff
     (hX : HasLaw X (noncentralFMeasure m n l) P) (hm : 0 < m) (hn : 0 < n) (t : ℝ) :
     Integrable (fun omega ↦ exp (t * X omega)) P ↔ t ≤ 0 := by

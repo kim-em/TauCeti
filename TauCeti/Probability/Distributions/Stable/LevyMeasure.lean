@@ -11,16 +11,18 @@ public import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Probability.Distributions.Pareto.Basic
 
+set_option doc.verso true
+
 /-!
 # The Lévy measure of a scalar stable law
 
-For `0 < α < 2` and `|β| ≤ 1`, the stable Lévy measure has density proportional to
-`|x| ^ (-1 - α)`, with respective weights `1 + β` and `1 - β` on the positive and
+For $`0 < \alpha < 2` and $`|\beta| \le 1`, the stable Lévy measure has density proportional to
+$`|x|^{-1 - \alpha}`, with respective weights $`1 + \beta` and $`1 - \beta` on the positive and
 negative half-lines. It has no atom at zero. Parameters outside this non-Gaussian range
 give the zero measure.
 
 Restricting to either tail gives a multiple of a Pareto law or its reflection, and at full
-skewness `|β| = 1` the measure lives on a single half-line. In particular,
+skewness $`|\beta| = 1` the measure lives on a single half-line. In particular,
 removing a positive neighbourhood of zero leaves positive finite mass, and conditioning on
 that set gives a probability jump law for compound Poisson approximations. The absolute jump
 size under this conditioned law is Pareto, independently of skewness.
@@ -30,10 +32,11 @@ density, and integrals against it split into power-weighted integrals over the t
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 
-The tail normalization reuses Mathlib's `paretoMeasure` and its probability theorem.
+The tail normalization reuses Mathlib's {name}`ProbabilityTheory.paretoMeasure` and its probability
+theorem.
 -/
 
 public section
@@ -48,7 +51,7 @@ namespace TauCeti.Probability
 variable {α β ε : ℝ}
 
 /-- The real density of the stable Lévy measure, with value zero at zero and outside
-`0 < α < 2`, `|β| ≤ 1`. This is a Lévy density, rather than a probability density. -/
+$`0 < \alpha < 2`, $`|\beta| \le 1`. This is a Lévy density, rather than a probability density. -/
 def stableLevyDensity (α β x : ℝ) : ℝ :=
   if 0 < α ∧ α < 2 ∧ |β| ≤ 1 ∧ x ≠ 0 then
     Gamma (1 + α) * sin (π * α / 2) / π *
@@ -162,7 +165,7 @@ theorem map_neg_stableLevyMeasure (α β : ℝ) :
     Measure.neg_eq_self, stableLevyDensity_neg]
 
 /-- Above a positive cutoff, the stable Lévy measure is a finite multiple of a Pareto law.
-This includes zero positive-tail mass at skewness `-1`. -/
+This includes zero positive-tail mass at skewness $`-1`. -/
 theorem stableLevyMeasure_restrict_Ioi (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1)
     (hε : 0 < ε) :
     (stableLevyMeasure α β).restrict (Ioi ε) =
@@ -189,7 +192,7 @@ theorem stableLevyMeasure_restrict_Ioi (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1)
     simp only [indicator_of_notMem (mt mem_Ioi.mp hxe), Pi.smul_apply,
       paretoPDF_of_lt hlt, smul_zero]
 
-/-- The mass above a positive cutoff, including the vanishing tail at skewness `-1`. -/
+/-- The mass above a positive cutoff, including the vanishing tail at skewness $`-1`. -/
 theorem stableLevyMeasure_Ioi (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1) (hε : 0 < ε) :
     stableLevyMeasure α β (Ioi ε) =
       ENNReal.ofReal (Gamma (1 + α) * sin (π * α / 2) / π * (1 + β) /
@@ -199,7 +202,7 @@ theorem stableLevyMeasure_Ioi (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1) (hε : 0
     (stableLevyMeasure_restrict_Ioi hα hβ hε)
 
 /-- Below a negative cutoff, the stable Lévy measure is a finite multiple of a reflected Pareto law.
-This includes zero negative-tail mass at skewness `1`. -/
+This includes zero negative-tail mass at skewness $`1`. -/
 theorem stableLevyMeasure_restrict_Iio (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1)
     (hε : 0 < ε) :
     (stableLevyMeasure α β).restrict (Iio (-ε)) =
@@ -214,7 +217,7 @@ theorem stableLevyMeasure_restrict_Iio (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1)
     stableLevyMeasure_restrict_Ioi hα (by simpa only [abs_neg] using hβ) hε,
     Measure.map_smul _ measurable_neg.aemeasurable, sub_eq_add_neg]
 
-/-- The mass below a negative cutoff, including the vanishing tail at skewness `1`. -/
+/-- The mass below a negative cutoff, including the vanishing tail at skewness $`1`. -/
 theorem stableLevyMeasure_Iio (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1) (hε : 0 < ε) :
     stableLevyMeasure α β (Iio (-ε)) =
       ENNReal.ofReal (Gamma (1 + α) * sin (π * α / 2) / π * (1 - β) /
@@ -223,8 +226,8 @@ theorem stableLevyMeasure_Iio (hα : α ∈ Ioo 0 2) (hβ : |β| ≤ 1) (hε : 0
   simpa [Measure.map_apply measurable_neg] using congrArg (fun μ : Measure ℝ ↦ μ univ)
     (stableLevyMeasure_restrict_Iio hα hβ hε)
 
-/-- At full skewness the stable Lévy measure lives on one half-line: if `β * t ≤ 0`, then
-`t * x ≤ 0` for almost every jump `x`. -/
+/-- At full skewness the stable Lévy measure lives on one half-line: if $`\beta \cdot t \le 0`, then
+$`t \cdot x \le 0` for almost every jump $`x`. -/
 theorem ae_mul_nonpos_stableLevyMeasure {t : ℝ} (hβ : |β| = 1) (ht : β * t ≤ 0) :
     ∀ᵐ x ∂stableLevyMeasure α β, t * x ≤ 0 := by
   -- The density vanishes wherever `0 < t * x`, since there the skewness weight is zero.

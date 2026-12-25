@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Hyperexponential.Transforms
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import Mathlib.MeasureTheory.Measure.LevyConvergence
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of hyperexponential laws
 

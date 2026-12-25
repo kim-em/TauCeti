@@ -11,60 +11,67 @@ import Mathlib.Analysis.RCLike.Lemmas
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
 import TauCeti.Analysis.Normed.Module.RademacherSum.Contraction
 import TauCeti.Probability.Process.JohnNirenberg.RademacherSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of phase sums and Rademacher moments
 
-Let `rᵢ` be random scalars in an `RCLike` field `𝕜`, defined on a probability space, whose joint
-law is invariant under every coordinatewise change of sign, and let `xᵢ` be vectors of a
-seminormed space over `𝕜`. Independent phases (Steinhaus variables) are the main example, but
-independent symmetric variables of modulus one in `ℝ` or `ℂ` are covered as well. This file
-compares the moments of the random sum `S = ∑ i, rᵢ • xᵢ` with the Rademacher moments
-`K_p(x) = (𝔼_ε ‖∑ i, εᵢ • xᵢ‖ ^ p) ^ (1 / p)` of `TauCeti.rademacherMoment`.
+Let $`r_i` be random scalars in an {name}`RCLike` field $`\mathbb{k}`, defined on a probability
+space, whose joint law is invariant under every coordinatewise change of sign, and let $`x_i` be
+vectors of a seminormed space over $`\mathbb{k}`. Independent phases (Steinhaus variables) are the
+main example, but independent symmetric variables of modulus one in $`\mathbb{R}` or $`\mathbb{C}`
+are covered as well. This file compares the moments of the random sum $`S = \sum_i r_i \cdot x_i`
+with the Rademacher moments
+$`K_p(x) = (\mathbb{E}_\varepsilon \|\sum_i \varepsilon_i \cdot x_i\|^p)^{1 / p}` of
+{name}`TauCeti.rademacherMoment`.
 
-Since `(εᵢ rᵢ)ᵢ` has the law of `(rᵢ)ᵢ` for every sign vector `ε`, averaging over `ε` gives
-`𝔼 ‖S‖ ^ p = 𝔼 K_p((rᵢ • xᵢ)ᵢ) ^ p`: the `p`-th moment of `S` is the average of the Rademacher
-moments of the random family `(rᵢ • xᵢ)ᵢ`. (This identity holds for any measure.) When the
-underlying measure is a probability measure and every `rᵢ` has modulus one, the contraction
-principle for real signs with `RCLike` coefficients
-(`TauCeti.rademacherMoment_smul_le_two_mul`) compares `K_p((rᵢ • xᵢ)ᵢ)` with `K_p(x)` within a
-factor `2` in both directions for `1 ≤ p`. Hence the moments of `S` are comparable with the
-Rademacher moments of `x`, and every real-sign moment bound `K_p(x) ≤ κ * K_q(x)` transfers to
-`‖S‖_{Lᵖ} ≤ 4 * κ * ‖S‖_{L^q}`. With Kahane's inequality for real signs
-(`TauCeti.rademacherMoment_le_kahaneConst_mul`) all positive moments of `S` are equivalent, with
-constants independent of the space, the number of terms and the coefficients. With the
+Since $`(\varepsilon_i r_i)_i` has the law of $`(r_i)_i` for every sign vector $`\varepsilon`,
+averaging over $`\varepsilon` gives $`\mathbb{E} \|S\|^p = \mathbb{E} K_p((r_i \cdot x_i)_i)^p`: the
+$`p`-th moment of $`S` is the average of the Rademacher moments of the random family
+$`(r_i \cdot x_i)_i`. (This identity holds for any measure.) When the underlying measure is a
+probability measure and every $`r_i` has modulus one, the contraction principle for real signs with
+{name}`RCLike` coefficients ({name}`TauCeti.rademacherMoment_smul_le_two_mul`) compares
+$`K_p((r_i \cdot x_i)_i)` with $`K_p(x)` within a factor $`2` in both directions for $`1 \le p`.
+Hence the moments of $`S` are comparable with the Rademacher moments of $`x`, and every real-sign
+moment bound $`K_p(x) \le \kappa \cdot K_q(x)` transfers to
+$`\|S\|_{L^p} \le 4 \cdot \kappa \cdot \|S\|_{L^q}`. With Kahane's inequality for real signs
+({name}`TauCeti.rademacherMoment_le_kahaneConst_mul`) all positive moments of $`S` are equivalent,
+with constants independent of the space, the number of terms and the coefficients. With the
 Kahane–Khintchine inequality of linear growth for real signs
-(`TauCeti.rademacherMoment_le_mul_div_mul`), the constant for `1 ≤ q ≤ p` is at most
-`16e (p / q)`. In an inner product
-space the average squared norm of the signed sums is the sum of the squared norms, so
-`‖S‖_{L²}² = ∑ i, ‖xᵢ‖ ^ 2`.
+({name}`TauCeti.rademacherMoment_le_mul_div_mul`), the constant for $`1 \le q \le p` is at most
+$`16e (p / q)`. In an inner product space the average squared norm of the signed sums is the sum of
+the squared norms, so $`\|S\|_{L^2}^2 = \sum_i \|x_i\|^2`.
 
 ## Main declarations
 
-* `TauCeti.lintegral_enorm_sum_smul_rpow_eq_of_map_units_smul_eq`: `𝔼 ‖S‖ ^ p` is the average of
-  `K_p((rᵢ • xᵢ)ᵢ) ^ p`.
-* `TauCeti.eLpNorm_sum_smul_le_mul_rademacherMoment_of_map_units_smul_eq`,
-  `TauCeti.rademacherMoment_le_mul_eLpNorm_sum_smul_of_map_units_smul_eq`: two-sided comparison
-  of the moments of `S` with Rademacher moments, on a probability space.
-* `TauCeti.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul_of_map_units_smul_eq_of_rademacherMoment_le`:
-  a real-sign bound `K_p(x) ≤ κ * K_q(x)` with `1 ≤ p, q` gives `‖S‖_{Lᵖ} ≤ 4 * κ * ‖S‖_{L^q}`.
-* `TauCeti.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul_of_map_units_smul_eq`: Kahane's inequality
-  for `S`, for all exponents `0 < p` and `0 < q`.
-* `TauCeti.eLpNorm_sum_smul_le_mul_div_mul_eLpNorm_sum_smul_of_map_units_smul_eq`: Kahane's
-  inequality for `S` with the constant `16e (p / q)` for `1 ≤ q ≤ p`.
-* `TauCeti.eLpNorm_sum_smul_two_eq_of_map_units_smul_eq`: the `L²` norm of `S` in an inner product
-  space.
-* `TauCeti.IndependentPhases.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul_of_rademacherMoment_le`,
-  `TauCeti.IndependentPhases.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul`,
-  `TauCeti.IndependentPhases.eLpNorm_sum_smul_le_mul_div_mul_eLpNorm_sum_smul` and
-  `TauCeti.IndependentPhases.eLpNorm_sum_smul_two_eq`: the specializations to independent phases,
-  which satisfy the sign-invariance hypothesis by `TauCeti.IndependentPhases.map_units_smul_eq`.
+* {forward}`TauCeti.lintegral_enorm_sum_smul_rpow_eq_of_map_units_smul_eq`: $`\mathbb{E} \|S\|^p` is
+  the average of $`K_p((r_i \cdot x_i)_i)^p`.
+* {forward}`TauCeti.eLpNorm_sum_smul_le_mul_rademacherMoment_of_map_units_smul_eq`,
+  {forward}`TauCeti.rademacherMoment_le_mul_eLpNorm_sum_smul_of_map_units_smul_eq`: two-sided
+  comparison of the moments of $`S` with Rademacher moments, on a probability space.
+* {forward}`TauCeti.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul_of_map_units_smul_eq_of_rademacherMoment_le`:
+  a real-sign bound $`K_p(x) \le \kappa \cdot K_q(x)` with $`1 \le p, q` gives
+  $`\|S\|_{L^p} \le 4 \cdot \kappa \cdot \|S\|_{L^q}`.
+* {forward}`TauCeti.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul_of_map_units_smul_eq`: Kahane's
+  inequality for $`S`, for all exponents $`0 < p` and $`0 < q`.
+* {forward}`TauCeti.eLpNorm_sum_smul_le_mul_div_mul_eLpNorm_sum_smul_of_map_units_smul_eq`: Kahane's
+  inequality for $`S` with the constant $`16e (p / q)` for $`1 \le q \le p`.
+* {forward}`TauCeti.eLpNorm_sum_smul_two_eq_of_map_units_smul_eq`: the $`L^2` norm of $`S` in an
+  inner product space.
+* {forward}`TauCeti.IndependentPhases.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul_of_rademacherMoment_le`,
+  {forward}`TauCeti.IndependentPhases.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul`,
+  {forward}`TauCeti.IndependentPhases.eLpNorm_sum_smul_le_mul_div_mul_eLpNorm_sum_smul` and
+  {forward}`TauCeti.IndependentPhases.eLpNorm_sum_smul_two_eq`: the specializations to independent
+  phases, which satisfy the sign-invariance hypothesis by
+  {name}`TauCeti.IndependentPhases.map_units_smul_eq`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*, Springer,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_, Springer,
   2016, Section 3.2, pp. 181–186.
-* J.-P. Kahane, *Some Random Series of Functions*, 2nd ed., Cambridge Univ. Press, 1985, §2.6.
+* J.-P. Kahane, _Some Random Series of Functions_, 2nd ed., Cambridge Univ. Press, 1985, §2.6.
 -/
 
 public section
@@ -83,9 +90,10 @@ section NormedSpace
 
 variable [SeminormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- If the joint law of the random scalars `rᵢ` is invariant under coordinatewise sign changes,
-then for `0 ≤ p` the `p`-th moment of `∑ i, rᵢ • xᵢ` is the average of the `p`-th power of the
-Rademacher `p`-th moment of the random family `(rᵢ • xᵢ)ᵢ`. -/
+/-- If the joint law of the random scalars $`r_i` is invariant under coordinatewise sign changes,
+then for $`0 \le p` the {lean}`p`-th moment of $`\sum_i r_i \cdot x_i` is the average of the
+{lean}`p`-th power of the Rademacher {lean}`p`-th moment of the random family $`(r_i \cdot x_i)_i`.
+-/
 theorem lintegral_enorm_sum_smul_rpow_eq_of_map_units_smul_eq (hr : ∀ i, AEMeasurable (r i) μ)
     (hsign : ∀ ε : ι → ℤˣ, μ.map (fun ω i => ε i • r i ω) = μ.map (fun ω i => r i ω))
     (x : ι → X) {p : ℝ} (hp : 0 ≤ p) :
@@ -115,8 +123,8 @@ theorem lintegral_enorm_sum_smul_rpow_eq_of_map_units_smul_eq (hr : ∀ i, AEMea
       hG.comp_aemeasurable (hR ε)]
   simp_rw [hε, hcard, hG_def]
 
-/-- The random Rademacher moment `ω ↦ K_p((rᵢ ω • xᵢ)ᵢ)` is a.e. strongly measurable for `0 < p`:
-it is the positive root of a finite average of measurable functions. -/
+/-- The random Rademacher moment $`\omega \mapsto K_p((r_i \omega \cdot x_i)_i)` is a.e. strongly
+measurable for $`0 < p`: it is the positive root of a finite average of measurable functions. -/
 private theorem aestronglyMeasurable_ofReal_rademacherMoment (hr : ∀ i, AEMeasurable (r i) μ)
     (x : ι → X) {p : ℝ} (hp : 0 < p) :
     AEStronglyMeasurable (fun ω => ENNReal.ofReal (rademacherMoment p fun i => r i ω • x i)) μ := by
@@ -130,8 +138,8 @@ private theorem aestronglyMeasurable_ofReal_rademacherMoment (hr : ∀ i, AEMeas
   exact (Finset.aestronglyMeasurable_fun_sum _ fun i _ =>
     ((hr i).aestronglyMeasurable.smul_const (x i)).const_smul (ε i)).eNorm.pow_const p
 
-/-- The `Lᵖ` norm of `∑ i, rᵢ • xᵢ` for `0 < p` is the `Lᵖ` norm of the random Rademacher moment
-`ω ↦ K_p((rᵢ ω • xᵢ)ᵢ)`. -/
+/-- The $`L^p` norm of $`\sum_i r_i \cdot x_i` for $`0 < p` is the $`L^p` norm of the random
+Rademacher moment $`\omega \mapsto K_p((r_i \omega \cdot x_i)_i)`. -/
 private theorem eLpNorm_sum_smul_eq (hr : ∀ i, AEMeasurable (r i) μ)
     (hsign : ∀ ε : ι → ℤˣ, μ.map (fun ω i => ε i • r i ω) = μ.map (fun ω i => r i ω))
     (x : ι → X) {p : ℝ} (hp : 0 < p) :
@@ -152,12 +160,13 @@ variable [NormedSpace ℝ X] [IsScalarTower ℝ 𝕜 X]
 
 variable [IsProbabilityMeasure μ]
 
-/-- **Upper comparison with Rademacher moments.** Let `μ` be a probability measure. If the joint
-law of the random scalars `rᵢ` is invariant under coordinatewise sign changes and `‖rᵢ‖ ≤ 1`
-almost surely, then for `0 < p` and `1 ≤ s`,
-`‖∑ i, rᵢ • xᵢ‖_{Lᵖ} ≤ 2 * kahaneConst s p * K_s(x)`. For `s = p ≥ 1` the constant is `2`.
-The statement is made for every real `p`: for `p ≤ 0` the exponent `ENNReal.ofReal p` is `0`, so
-the left side is the `L⁰` seminorm `0` and the bound is trivial. -/
+/-- *Upper comparison with Rademacher moments.* Let {lean}`μ` be a probability measure. If the joint
+law of the random scalars $`r_i` is invariant under coordinatewise sign changes and $`\|r_i\| \le 1`
+almost surely, then for $`0 < p` and $`1 \le s`,
+$`\|\sum_i r_i \cdot x_i\|_{L^p} \le 2 \cdot \operatorname{kahaneConst}(s, p) \cdot K_s(x)`. For
+$`s = p \ge 1` the constant is $`2`. The statement is made for every real {lean}`p`: for $`p \le 0`
+the exponent {lean}`ENNReal.ofReal p` is $`0`, so the left side is the $`L^0` seminorm $`0` and the
+bound is trivial. -/
 theorem eLpNorm_sum_smul_le_mul_rademacherMoment_of_map_units_smul_eq
     (hr : ∀ i, AEMeasurable (r i) μ)
     (hsign : ∀ ε : ι → ℤˣ, μ.map (fun ω i => ε i • r i ω) = μ.map (fun ω i => r i ω))
@@ -184,10 +193,11 @@ theorem eLpNorm_sum_smul_le_mul_rademacherMoment_of_map_units_smul_eq
   simpa using eLpNorm_le_of_ae_eNorm_bound (p := ENNReal.ofReal p)
     (aestronglyMeasurable_ofReal_rademacherMoment hr x hp) hbound
 
-/-- **Lower comparison with Rademacher moments.** Let `μ` be a probability measure. If the joint
-law of the random scalars `rᵢ` is invariant under coordinatewise sign changes and `1 ≤ ‖rᵢ‖`
-almost surely, then for `0 < q` and `1 ≤ s`,
-`K_s(x) ≤ 2 * kahaneConst q s * ‖∑ i, rᵢ • xᵢ‖_{L^q}`. For `s = q ≥ 1` the constant is `2`. -/
+/-- *Lower comparison with Rademacher moments.* Let {lean}`μ` be a probability measure. If the joint
+law of the random scalars $`r_i` is invariant under coordinatewise sign changes and $`1 \le \|r_i\|`
+almost surely, then for $`0 < q` and $`1 \le s`,
+$`K_s(x) \le 2 \cdot \operatorname{kahaneConst}(q, s) \cdot \|\sum_i r_i \cdot x_i\|_{L^q}`. For
+$`s = q \ge 1` the constant is $`2`. -/
 theorem rademacherMoment_le_mul_eLpNorm_sum_smul_of_map_units_smul_eq
     (hr : ∀ i, AEMeasurable (r i) μ)
     (hsign : ∀ ε : ι → ℤˣ, μ.map (fun ω i => ε i • r i ω) = μ.map (fun ω i => r i ω))
@@ -219,10 +229,11 @@ theorem rademacherMoment_le_mul_eLpNorm_sum_smul_of_map_units_smul_eq
         simp [eLpNorm_const _ hq' (IsProbabilityMeasure.ne_zero μ)]
     _ ≤ _ := eLpNorm_mono_eNorm_ae aestronglyMeasurable_const hbound
 
-/-- **Transfer of real-sign moment bounds to sign-invariant unimodular sums.** Let `μ` be a
-probability measure. If the joint law of the random scalars `rᵢ` is invariant under coordinatewise
-sign changes and `‖rᵢ‖ = 1` almost surely, then for `1 ≤ p` and `1 ≤ q` every Rademacher moment
-bound `K_p(x) ≤ κ * K_q(x)` gives `‖∑ i, rᵢ • xᵢ‖_{Lᵖ} ≤ 4 * κ * ‖∑ i, rᵢ • xᵢ‖_{L^q}`. -/
+/-- *Transfer of real-sign moment bounds to sign-invariant unimodular sums.* Let {lean}`μ` be a
+probability measure. If the joint law of the random scalars $`r_i` is invariant under coordinatewise
+sign changes and $`\|r_i\| = 1` almost surely, then for $`1 \le p` and $`1 \le q` every Rademacher
+moment bound $`K_p(x) \le \kappa \cdot K_q(x)` gives
+$`\|\sum_i r_i \cdot x_i\|_{L^p} \le 4 \cdot \kappa \cdot \|\sum_i r_i \cdot x_i\|_{L^q}`. -/
 theorem eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul_of_map_units_smul_eq_of_rademacherMoment_le
     (hr : ∀ i, AEMeasurable (r i) μ)
     (hsign : ∀ ε : ι → ℤˣ, μ.map (fun ω i => ε i • r i ω) = μ.map (fun ω i => r i ω))
@@ -249,10 +260,10 @@ theorem eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul_of_map_units_smul_eq_of_rademac
         ring_nf
 
 omit [DecidableEq ι] in
-/-- **Kahane's inequality with linear growth for sign-invariant unimodular sums.** Let `μ` be a
-probability measure. If the joint law of the random scalars `rᵢ` is invariant under coordinatewise
-sign changes and `‖rᵢ‖ = 1` almost surely, then for `1 ≤ q ≤ p`,
-`‖∑ i, rᵢ • xᵢ‖_{Lᵖ} ≤ 16e (p / q) ‖∑ i, rᵢ • xᵢ‖_{L^q}`. -/
+/-- *Kahane's inequality with linear growth for sign-invariant unimodular sums.* Let {lean}`μ` be a
+probability measure. If the joint law of the random scalars $`r_i` is invariant under coordinatewise
+sign changes and $`\|r_i\| = 1` almost surely, then for $`1 \le q \le p`,
+$`\|\sum_i r_i \cdot x_i\|_{L^p} \le 16e (p / q) \|\sum_i r_i \cdot x_i\|_{L^q}`. -/
 theorem eLpNorm_sum_smul_le_mul_div_mul_eLpNorm_sum_smul_of_map_units_smul_eq
     (hr : ∀ i, AEMeasurable (r i) μ)
     (hsign : ∀ ε : ι → ℤˣ, μ.map (fun ω i => ε i • r i ω) = μ.map (fun ω i => r i ω))
@@ -267,12 +278,13 @@ theorem eLpNorm_sum_smul_le_mul_div_mul_eLpNorm_sum_smul_of_map_units_smul_eq
   exact h
 
 omit [DecidableEq ι] in
-/-- **Kahane's inequality for sign-invariant unimodular sums.** Let `μ` be a probability measure.
-If the joint law of the random scalars `rᵢ` is invariant under coordinatewise sign changes and
-`‖rᵢ‖ = 1` almost surely, then all positive moments of `∑ i, rᵢ • xᵢ` are equivalent: for
-`0 < p`, `0 < q` and any `1 ≤ s`,
-`‖∑ i, rᵢ • xᵢ‖_{Lᵖ} ≤ 4 * kahaneConst s p * kahaneConst q s * ‖∑ i, rᵢ • xᵢ‖_{L^q}`. The
-constant depends only on the exponents. (For `p ≤ 0` the left side is the `L⁰` seminorm `0`.) -/
+/-- *Kahane's inequality for sign-invariant unimodular sums.* Let {lean}`μ` be a probability
+measure. If the joint law of the random scalars $`r_i` is invariant under coordinatewise sign
+changes and $`\|r_i\| = 1` almost surely, then all positive moments of $`\sum_i r_i \cdot x_i` are
+equivalent: for $`0 < p`, $`0 < q` and any $`1 \le s`,
+$`\|\sum_i r_i \cdot x_i\|_{L^p} \le 4 \cdot \operatorname{kahaneConst}(s, p) \cdot \operatorname{kahaneConst}(q, s) \cdot \|\sum_i r_i \cdot x_i\|_{L^q}`.
+The constant depends only on the exponents. (For $`p \le 0` the left side is the $`L^0` seminorm
+$`0`.) -/
 theorem eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul_of_map_units_smul_eq
     (hr : ∀ i, AEMeasurable (r i) μ)
     (hsign : ∀ ε : ι → ℤˣ, μ.map (fun ω i => ε i • r i ω) = μ.map (fun ω i => r i ω))
@@ -304,10 +316,10 @@ section InnerProductSpace
 variable [SeminormedAddCommGroup X] [InnerProductSpace 𝕜 X] [IsProbabilityMeasure μ]
 
 omit [DecidableEq ι] in
-/-- **The `L²` norm of a sign-invariant unimodular sum in an inner product space.** Let `μ` be a
-probability measure. If the joint law of the random scalars `rᵢ` is invariant under coordinatewise
-sign changes and `‖rᵢ‖ = 1` almost surely, then
-`‖∑ i, rᵢ • xᵢ‖_{L²} = (∑ i, ‖xᵢ‖ ^ 2) ^ (1 / 2)`. -/
+/-- *The $`L^2` norm of a sign-invariant unimodular sum in an inner product space.* Let {lean}`μ` be
+a probability measure. If the joint law of the random scalars $`r_i` is invariant under
+coordinatewise sign changes and $`\|r_i\| = 1` almost surely, then
+$`\|\sum_i r_i \cdot x_i\|_{L^2} = (\sum_i \|x_i\|^2)^{1 / 2}`. -/
 theorem eLpNorm_sum_smul_two_eq_of_map_units_smul_eq (hr : ∀ i, AEMeasurable (r i) μ)
     (hsign : ∀ ε : ι → ℤˣ, μ.map (fun ω i => ε i • r i ω) = μ.map (fun ω i => r i ω))
     (hnorm : ∀ᵐ ω ∂μ, ∀ i, ‖r i ω‖ = 1) (x : ι → X) :
@@ -330,10 +342,10 @@ section IndependentPhases
 
 variable {r : ι → Ω → Circle} [SeminormedAddCommGroup X]
 
-/-- **Transfer of real-sign moment bounds to independent phases.** For independent phases `rᵢ`,
-vectors `xᵢ` of a complex seminormed space and exponents `1 ≤ p` and `1 ≤ q`, every Rademacher
-moment bound `K_p(x) ≤ κ * K_q(x)` gives
-`‖∑ i, rᵢ • xᵢ‖_{Lᵖ} ≤ 4 * κ * ‖∑ i, rᵢ • xᵢ‖_{L^q}`. -/
+/-- *Transfer of real-sign moment bounds to independent phases.* For independent phases $`r_i`,
+vectors $`x_i` of a complex seminormed space and exponents $`1 \le p` and $`1 \le q`, every
+Rademacher moment bound $`K_p(x) \le \kappa \cdot K_q(x)` gives
+$`\|\sum_i r_i \cdot x_i\|_{L^p} \le 4 \cdot \kappa \cdot \|\sum_i r_i \cdot x_i\|_{L^q}`. -/
 theorem IndependentPhases.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul_of_rademacherMoment_le
     [NormedSpace ℂ X] (hr : IndependentPhases μ r) {x : ι → X} {p q κ : ℝ} (hp : 1 ≤ p)
     (hq : 1 ≤ q) (hK : rademacherMoment p x ≤ κ * rademacherMoment q x) :
@@ -345,9 +357,9 @@ theorem IndependentPhases.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul_of_rademacher
     hr.map_units_smul_eq (ae_of_all _ fun ω i => Circle.norm_coe (r i ω)) hp hq hK
 
 omit [DecidableEq ι] in
-/-- **Kahane's inequality with linear growth for independent phases.** For independent phases `rᵢ`,
-vectors `xᵢ` of a complex seminormed space and exponents `1 ≤ q ≤ p`,
-`‖∑ i, rᵢ • xᵢ‖_{Lᵖ} ≤ 16e (p / q) ‖∑ i, rᵢ • xᵢ‖_{L^q}`. -/
+/-- *Kahane's inequality with linear growth for independent phases.* For independent phases $`r_i`,
+vectors $`x_i` of a complex seminormed space and exponents $`1 \le q \le p`,
+$`\|\sum_i r_i \cdot x_i\|_{L^p} \le 16e (p / q) \|\sum_i r_i \cdot x_i\|_{L^q}`. -/
 theorem IndependentPhases.eLpNorm_sum_smul_le_mul_div_mul_eLpNorm_sum_smul [NormedSpace ℂ X]
     (hr : IndependentPhases μ r) (x : ι → X) {p q : ℝ} (hq : 1 ≤ q) (hqp : q ≤ p) :
     eLpNorm (fun ω => ∑ i, (r i ω : ℂ) • x i) (ENNReal.ofReal p) μ ≤
@@ -359,10 +371,11 @@ theorem IndependentPhases.eLpNorm_sum_smul_le_mul_div_mul_eLpNorm_sum_smul [Norm
     hr.map_units_smul_eq (ae_of_all _ fun ω i => Circle.norm_coe (r i ω)) x hq hqp
 
 omit [DecidableEq ι] in
-/-- **Kahane's inequality for independent phases.** For independent phases `rᵢ` and vectors `xᵢ`
-of a complex seminormed space, all positive moments of `∑ i, rᵢ • xᵢ` are equivalent: for
-`0 < p`, `0 < q` and any `1 ≤ s`,
-`‖∑ i, rᵢ • xᵢ‖_{Lᵖ} ≤ 4 * kahaneConst s p * kahaneConst q s * ‖∑ i, rᵢ • xᵢ‖_{L^q}`. -/
+/-- *Kahane's inequality for independent phases.* For independent phases $`r_i` and vectors $`x_i`
+of a complex seminormed space, all positive moments of $`\sum_i r_i \cdot x_i` are equivalent: for
+$`0 < p`, $`0 < q` and any $`1 \le s`,
+$`\|\sum_i r_i \cdot x_i\|_{L^p} \le 4 \cdot \operatorname{kahaneConst}(s, p) \cdot \operatorname{kahaneConst}(q, s) \cdot \|\sum_i r_i \cdot x_i\|_{L^q}`.
+-/
 theorem IndependentPhases.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul [NormedSpace ℂ X]
     (hr : IndependentPhases μ r) (x : ι → X) {p q s : ℝ} (hq : 0 < q) (hs : 1 ≤ s) :
     eLpNorm (fun ω => ∑ i, (r i ω : ℂ) • x i) (ENNReal.ofReal p) μ ≤
@@ -374,8 +387,8 @@ theorem IndependentPhases.eLpNorm_sum_smul_le_mul_eLpNorm_sum_smul [NormedSpace 
     hr.map_units_smul_eq (ae_of_all _ fun ω i => Circle.norm_coe (r i ω)) x hq hs
 
 omit [DecidableEq ι] in
-/-- For independent phases `rᵢ` and vectors `xᵢ` of a complex inner product space,
-`‖∑ i, rᵢ • xᵢ‖_{L²} = (∑ i, ‖xᵢ‖ ^ 2) ^ (1 / 2)`. -/
+/-- For independent phases $`r_i` and vectors $`x_i` of a complex inner product space,
+$`\|\sum_i r_i \cdot x_i\|_{L^2} = (\sum_i \|x_i\|^2)^{1 / 2}`. -/
 theorem IndependentPhases.eLpNorm_sum_smul_two_eq [InnerProductSpace ℂ X]
     (hr : IndependentPhases μ r) (x : ι → X) :
     eLpNorm (fun ω => ∑ i, (r i ω : ℂ) • x i) 2 μ = ENNReal.ofReal √(∑ i, ‖x i‖ ^ 2) :=

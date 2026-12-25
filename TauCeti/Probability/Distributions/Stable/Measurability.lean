@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Function.Sign
 public import TauCeti.Probability.Distributions.Stable.PDF
 
+set_option doc.verso true
+
 /-!
 # Parameter measurability of scalar stable laws
 
@@ -17,14 +19,15 @@ The characteristic exponent, characteristic function, and density are jointly me
 well, including the sample or frequency coordinate.
 
 The density's definition as Fourier inversion of a jointly measurable characteristic function
-(`stablePDFReal_def`) supplies its joint measurability for the whole totalized family.
-Positive-scale laws inherit it through `withDensity`; at scale zero the valid laws are Dirac
-measures, while invalid shapes give the zero measure at every scale. These identities cover the
-full totalized family without asserting continuity across its invalid-parameter boundary.
+({name (full := TauCeti.Probability.stablePDFReal_def)}`stablePDFReal_def`) supplies its joint
+measurability for the whole totalized family. Positive-scale laws inherit it through
+{name (full := MeasureTheory.Measure.withDensity)}`withDensity`; at scale zero the valid laws are
+Dirac measures, while invalid shapes give the zero measure at every scale. These identities cover
+the full totalized family without asserting continuity across its invalid-parameter boundary.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1 and section 3.2.
 -/
 
@@ -35,7 +38,7 @@ open scoped NNReal Real
 
 namespace TauCeti.Probability
 
-/-- The `S₀` characteristic exponent is jointly measurable in shape, skewness, and frequency,
+/-- The $`S_0` characteristic exponent is jointly measurable in shape, skewness, and frequency,
 including its explicit branches at shape one and frequency zero. -/
 @[fun_prop]
 theorem measurable_stableCharacteristicExponent :

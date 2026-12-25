@@ -11,51 +11,56 @@ public import Mathlib.Probability.HasLaw
 import TauCeti.Probability.Distributions.Hypoexponential.Transforms
 import TauCeti.Probability.Distributions.Gamma.CharFun
 import TauCeti.Probability.Distributions.Gamma.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The density of a hypoexponential law
 
-For a nonempty family of positive rates, group the `r i` by their distinct values `ρ`, with
-multiplicities `m ρ`, and let `A ρ k` be the partial-fraction coefficients of
-`TauCeti.Probability.hypoexponentialCoeff`. The density of the sum of independent exponential
-variables with rates `r` is
+For a nonempty family of positive rates, group the $`r(i)` by their distinct values $`\rho`, with
+multiplicities $`m \rho`, and let $`A \rho k` be the partial-fraction coefficients of
+{name}`TauCeti.Probability.hypoexponentialCoeff`. The density of the sum of independent exponential
+variables with rates $`r` is
 
-`f x = ∑ ρ, ∑ k ∈ [1, m ρ], A ρ k * x ^ (k - 1) * exp (-(ρ * x)) / (k - 1)!`
+$`f(x) = \sum_{\rho} \sum_{k=1}^{m(\rho)} \frac{A(\rho, k) \, x^{k-1} \exp(-(\rho x))}{(k-1)!}`
 
-for `x > 0`, and zero for `x ≤ 0`. Equivalently, `f` is the combination of the Erlang densities
-of shape `k` and rate `ρ` with the weights `A ρ k / ρ ^ k`, which sum to one but may be negative.
-For an empty family the chosen formula below is zero, while its law is the point mass at zero.
+for $`x > 0`, and zero for $`x \le 0`. Equivalently, $`f` is the combination of the Erlang densities
+of shape $`k` and rate $`\rho` with the weights $`A \rho k / \rho^k`, which sum to one but may be
+negative. For an empty family the chosen formula below is zero, while its law is the point mass at
+zero.
 
-The identification of `f` with the law compares characteristic functions. Splitting the weights
+The identification of $`f` with the law compares characteristic functions. Splitting the weights
 into their positive and negative parts gives two finite Erlang mixtures, and the partial-fraction
-expansion of `∏ i, r i / (r i - I t)` shows that adding the negative mixture to the
-hypoexponential law gives the positive one. Cancelling the negative mixture in the
-Radon--Nikodym derivative identifies the law with `volume.withDensity f` and shows that `f` is
-almost everywhere nonnegative; continuity of the formula on `(0, ∞)` then makes `f` nonnegative
-everywhere.
+expansion of $`\prod_i \frac{r(i)}{r(i) - I t}` shows that adding the negative mixture to the
+hypoexponential law gives the positive one. Cancelling the negative mixture in the Radon--Nikodym
+derivative identifies the law with {name}`MeasureTheory.volume` with density $`f`
+({name}`MeasureTheory.Measure.withDensity`) and shows that $`f` is almost everywhere nonnegative;
+continuity of the formula on $`(0, \infty)` then makes $`f` nonnegative everywhere.
 
 With pairwise distinct rates the formula is the classical sum
-`∑ i, r i * exp (-(r i * x)) * ∏ j ≠ i, r j / (r j - r i)`, and with a single common rate it is
-the Erlang density.
+$`\sum_i r(i) \exp(-(r(i) x)) \prod_{j \ne i} \frac{r(j)}{r(j) - r(i)}`, and with a single common
+rate it is the Erlang density.
 
 ## Main definitions
 
-* `TauCeti.Probability.hypoexponentialPDFReal r`: the real density, zero for an empty family,
-  for invalid rates, and on `(-∞, 0]`.
-* `TauCeti.Probability.hypoexponentialPDF r`: its `ℝ≥0∞`-valued version.
+* {forward}`TauCeti.Probability.hypoexponentialPDFReal` $`r`: the real density, zero for an empty
+  family, for invalid rates, and on $`(-\infty, 0]`.
+* {forward}`TauCeti.Probability.hypoexponentialPDF` $`r`: its $`\mathbb{R}\ge0\infty`-valued
+  version.
 
 ## Main results
 
-* `TauCeti.Probability.hypoexponentialMeasure_eq_withDensity`: a nonempty hypoexponential law has
-  density `hypoexponentialPDF r`.
-* `TauCeti.Probability.hypoexponentialPDFReal_nonneg`: the density is nonnegative.
-* `TauCeti.Probability.integral_hypoexponentialPDFReal_eq_one`: normalization.
-* `TauCeti.Probability.hypoexponentialPDFReal_of_injective`: the distinct-rate formula.
-* `TauCeti.Probability.hypoexponentialPDFReal_const`: equal rates give the Erlang density.
+* {forward}`TauCeti.Probability.hypoexponentialMeasure_eq_withDensity`: a nonempty hypoexponential
+  law has density {forward}`TauCeti.Probability.hypoexponentialPDF` $`r`.
+* {forward}`TauCeti.Probability.hypoexponentialPDFReal_nonneg`: the density is nonnegative.
+* {forward}`TauCeti.Probability.integral_hypoexponentialPDFReal_eq_one`: normalization.
+* {forward}`TauCeti.Probability.hypoexponentialPDFReal_of_injective`: the distinct-rate formula.
+* {forward}`TauCeti.Probability.hypoexponentialPDFReal_const`: equal rates give the Erlang density.
 
 ## References
 
-* S. M. Ross, *Introduction to Probability Models*, 12th ed., Academic Press (2019), Chapter 5.
+* S. M. Ross, _Introduction to Probability Models_, 12th ed., Academic Press (2019), Chapter 5.
 -/
 
 public section
@@ -69,18 +74,18 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] {r : ι → ℝ} {x : ℝ}
 
-/-- The real density of the hypoexponential law with rates `r`: on `(0, ∞)` it is the sum over
-the distinct rates `ρ` and the orders `1 ≤ k ≤ m ρ` of
-`A ρ k * x ^ (k - 1) * exp (-(ρ * x)) / (k - 1)!`, where `m ρ` is the multiplicity of `ρ` and
-`A ρ k = hypoexponentialCoeff r ρ k`. It is zero on `(-∞, 0]`, for an empty family, and for
-invalid rates. -/
+/-- The real density of the hypoexponential law with rates {lean}`r`: on $`(0, \infty)` it is the
+sum over the distinct rates $`\rho` and the orders $`1 \le k \le m \rho` of
+$`\frac{A(\rho, k) \, x^{k-1} \exp(-(\rho x))}{(k-1)!}`, where $`m \rho` is the multiplicity of
+$`\rho` and $`A(\rho, k) = \operatorname{hypoexponentialCoeff}(r, \rho, k)`. It is zero on
+$`(-\infty, 0]`, for an empty family, and for invalid rates. -/
 def hypoexponentialPDFReal (r : ι → ℝ) (x : ℝ) : ℝ :=
   if (∀ i, 0 < r i) ∧ 0 < x then
     ∑ ρ ∈ univ.image r, ∑ k ∈ Icc 1 #{i | r i = ρ},
       hypoexponentialCoeff r ρ k * x ^ (k - 1) * exp (-(ρ * x)) / (k - 1)!
   else 0
 
-/-- The `ℝ≥0∞`-valued density of the hypoexponential law with rates `r`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density of the hypoexponential law with rates {lean}`r`. -/
 def hypoexponentialPDF (r : ι → ℝ) (x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (hypoexponentialPDFReal r x)
 
@@ -95,7 +100,7 @@ theorem hypoexponentialPDFReal_of_pos (hr : ∀ i, 0 < r i) (hx : 0 < x) :
       hypoexponentialCoeff r ρ k * x ^ (k - 1) * exp (-(ρ * x)) / (k - 1)! := by
   rw [hypoexponentialPDFReal, ite_eq_left ⟨hr, hx⟩]
 
-/-- The density vanishes on `(-∞, 0]`. -/
+/-- The density vanishes on $`(-\infty, 0]`. -/
 @[simp]
 theorem hypoexponentialPDFReal_of_nonpos (r : ι → ℝ) (hx : x ≤ 0) :
     hypoexponentialPDFReal r x = 0 := by
@@ -139,9 +144,9 @@ theorem continuousOn_hypoexponentialPDFReal (r : ι → ℝ) :
       exact hypoexponentialPDFReal_of_pos hr hx
   · exact continuousOn_const.congr fun x _ ↦ hypoexponentialPDFReal_of_not_pos hr x
 
-/-- For positive rates and `x > 0`, the density is the combination of Erlang densities with the
-weights `A ρ k / ρ ^ k`. For a nonempty family these weights sum to one by
-`sum_hypoexponentialCoeff_div_pow`. -/
+/-- For positive rates and $`x > 0`, the density is the combination of Erlang densities with the
+weights $`A \rho k / \rho^k`. For a nonempty family these weights sum to one by
+{name}`sum_hypoexponentialCoeff_div_pow`. -/
 theorem hypoexponentialPDFReal_eq_sum_gammaPDFReal (hr : ∀ i, 0 < r i) (hx : 0 < x) :
     hypoexponentialPDFReal r x = ∑ ρ ∈ univ.image r, ∑ k ∈ Icc 1 #{i | r i = ρ},
       hypoexponentialCoeff r ρ k / ρ ^ k * gammaPDFReal k ρ x := by
@@ -152,7 +157,7 @@ theorem hypoexponentialPDFReal_eq_sum_gammaPDFReal (hr : ∀ i, 0 < r i) (hx : 0
   ring
 
 /-- For positive rates, the density is almost everywhere the combination of Erlang densities with
-the weights `A ρ k / ρ ^ k`; the two sides differ only at `0`. -/
+the weights $`A \rho k / \rho^k`; the two sides differ only at $`0`. -/
 theorem hypoexponentialPDFReal_ae_eq_sum_gammaPDFReal (hr : ∀ i, 0 < r i) :
     hypoexponentialPDFReal r =ᵐ[volume] fun x ↦ ∑ ρ ∈ univ.image r, ∑ k ∈ Icc 1 #{i | r i = ρ},
       hypoexponentialCoeff r ρ k / ρ ^ k * gammaPDFReal k ρ x := by
@@ -165,11 +170,11 @@ theorem hypoexponentialPDFReal_ae_eq_sum_gammaPDFReal (hr : ∀ i, 0 < r i) :
 
 section Law
 
-/-- The pairs `(ρ, k)` indexing the partial-fraction expansion. -/
+/-- The pairs $`(\rho, k)` indexing the partial-fraction expansion. -/
 private abbrev poles (r : ι → ℝ) : Finset (Σ _ : ℝ, ℕ) :=
   (univ.image r).sigma fun ρ ↦ Icc 1 #{i | r i = ρ}
 
-/-- The Erlang weight `A ρ k / ρ ^ k` attached to a pole. -/
+/-- The Erlang weight $`A \rho k / \rho^k` attached to a pole. -/
 private abbrev weight (r : ι → ℝ) (p : Σ _ : ℝ, ℕ) : ℝ :=
   hypoexponentialCoeff r p.1 p.2 / p.1 ^ p.2
 
@@ -179,7 +184,7 @@ private theorem pos_of_mem_poles (hr : ∀ i, 0 < r i) {p : Σ _ : ℝ, ℕ} (hp
   obtain ⟨i, -, hi⟩ := mem_image.1 hρ
   exact ⟨hi ▸ hr i, (mem_Icc.1 hk).1⟩
 
-/-- The Erlang mixture with the weights `c p`, clipped at zero. -/
+/-- The Erlang mixture with the weights $`c(p)`, clipped at zero. -/
 private abbrev erlangMixturePDF (r : ι → ℝ) (c : (Σ _ : ℝ, ℕ) → ℝ) (x : ℝ) : ℝ≥0∞ :=
   ∑ p ∈ poles r, ENNReal.ofReal (c p) * gammaPDF p.2 p.1 x
 
@@ -225,7 +230,7 @@ private theorem charFun_withDensity_erlangMixturePDF (hr : ∀ i, 0 < r i)
     Complex.real_smul]
 
 /-- The characteristic function of the hypoexponential law is the combination of the Erlang
-characteristic functions with the weights `A ρ k / ρ ^ k`. -/
+characteristic functions with the weights $`A \rho k / \rho^k`. -/
 private theorem charFun_hypoexponentialMeasure_eq_sum [Nonempty ι] (hr : ∀ i, 0 < r i)
     (t : ℝ) : charFun (hypoexponentialMeasure r) t =
       ∑ p ∈ poles r, (weight r p : ℂ) * charFun (gammaMeasure p.2 p.1) t := by
@@ -269,7 +274,8 @@ private theorem hypoexponentialMeasure_add_eq [Nonempty ι] (hr : ∀ i, 0 < r i
   congr 2
   linarith
 
-/-- The real Erlang expansion `∑ (A ρ k / ρ ^ k) * gammaPDFReal k ρ`, which may a priori take
+/-- The real Erlang expansion
+$`\sum (A(\rho, k) / \rho^k) \cdot \operatorname{gammaPDFReal}(k, \rho)`, which may a priori take
 negative values. -/
 private abbrev erlangExpansion (r : ι → ℝ) (x : ℝ) : ℝ :=
   ∑ p ∈ poles r, weight r p * gammaPDFReal p.2 p.1 x
@@ -322,7 +328,7 @@ private theorem hypoexponentialPDFReal_ae_eq_erlangExpansion (hr : ∀ i, 0 < r 
   unfold erlangExpansion poles
   rw [hx, sum_sigma]
 
-/-- A nonempty hypoexponential law has density `hypoexponentialPDF r`. For invalid rates both
+/-- A nonempty hypoexponential law has density {lean}`hypoexponentialPDF r`. For invalid rates both
 sides vanish. -/
 theorem hypoexponentialMeasure_eq_withDensity [Nonempty ι] (r : ι → ℝ) :
     hypoexponentialMeasure r = volume.withDensity (hypoexponentialPDF r) := by
@@ -339,7 +345,7 @@ theorem hypoexponentialMeasure_eq_withDensity [Nonempty ι] (r : ι → ℝ) :
     hypoexponentialPDFReal_ae_eq_erlangExpansion hr] with x hx hpdf
   rw [hx.1, hypoexponentialPDF, hpdf]
 
-/-- The principal-part formula for the density, as a function on all of `ℝ`. -/
+/-- The principal-part formula for the density, as a function on all of $`\mathbb{R}`. -/
 private abbrev principalPartSum (r : ι → ℝ) (x : ℝ) : ℝ :=
   ∑ ρ ∈ univ.image r, ∑ k ∈ Icc 1 #{i | r i = ρ},
     hypoexponentialCoeff r ρ k * x ^ (k - 1) * exp (-(ρ * x)) / (k - 1)!
@@ -395,8 +401,8 @@ theorem hasPDF_of_hasLaw_hypoexponentialMeasure [Nonempty ι]
   HasLaw.hasPDF (by rwa [hypoexponentialMeasure_eq_withDensity] at hX)
     (measurable_hypoexponentialPDF r).aemeasurable
 
-/-- The Radon--Nikodym derivative of a hypoexponential law is `hypoexponentialPDF r`. For the empty
-family the law is a point mass, singular to Lebesgue measure, and the density vanishes. For
+/-- The Radon--Nikodym derivative of a hypoexponential law is {lean}`hypoexponentialPDF r`. For the
+empty family the law is a point mass, singular to Lebesgue measure, and the density vanishes. For
 invalid rates both sides vanish. -/
 theorem rnDeriv_hypoexponentialMeasure (r : ι → ℝ) :
     (hypoexponentialMeasure r).rnDeriv volume =ᵐ[volume] hypoexponentialPDF r := by
@@ -411,8 +417,8 @@ theorem rnDeriv_hypoexponentialMeasure (r : ι → ℝ) :
     exact Measure.rnDeriv_withDensity volume (measurable_hypoexponentialPDF r)
 
 /-- The canonical pdf of a variable with a hypoexponential law is the named density
-`hypoexponentialPDF r`. For the empty family the law is a Dirac point mass and both sides vanish;
-this does not assert absolute continuity of that law. -/
+{lean}`hypoexponentialPDF r`. For the empty family the law is a Dirac point mass and both sides
+vanish; this does not assert absolute continuity of that law. -/
 theorem pdf_eq_hypoexponentialPDF_of_hasLaw_hypoexponentialMeasure
     (hX : HasLaw X (hypoexponentialMeasure r) P) :
     pdf X P =ᵐ[volume] hypoexponentialPDF r := by
@@ -423,8 +429,8 @@ end Law
 
 /-! ### Distinct and equal rates -/
 
-/-- **Distinct rates.** For pairwise distinct positive rates, the density at `x > 0` is
-`∑ i, r i * exp (-(r i * x)) * ∏ j ≠ i, r j / (r j - r i)`. -/
+/-- *Distinct rates.* For pairwise distinct positive rates, the density at $`x > 0` is
+{lean}`∑ i, r i * exp (-(r i * x)) * ∏ j ≠ i, r j / (r j - r i)`. -/
 theorem hypoexponentialPDFReal_of_injective [DecidableEq ι] (hr : ∀ i, 0 < r i)
     (hinj : Function.Injective r) (hx : 0 < x) :
     hypoexponentialPDFReal r x =
@@ -436,8 +442,9 @@ theorem hypoexponentialPDFReal_of_injective [DecidableEq ι] (hr : ∀ i, 0 < r 
   simp [gammaPDFReal, hx.le]
   ring
 
-/-- **Equal rates.** With a common positive rate `ρ`, the density away from zero is the Erlang
-density of shape `Fintype.card ι` and rate `ρ`. For the empty family both sides vanish. -/
+/-- *Equal rates.* With a common positive rate {lean}`ρ`, the density away from zero is the Erlang
+density of shape {lean}`Fintype.card ι` and rate {lean}`ρ`. For the empty family both sides vanish.
+-/
 theorem hypoexponentialPDFReal_const {ρ : ℝ} (hρ : 0 < ρ) (hx : x ≠ 0) :
     hypoexponentialPDFReal (fun _ : ι ↦ ρ) x = gammaPDFReal (Fintype.card ι) ρ x := by
   rcases hx.lt_or_gt with hx | hx

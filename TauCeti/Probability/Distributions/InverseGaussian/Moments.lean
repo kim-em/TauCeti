@@ -9,18 +9,21 @@ public import TauCeti.Probability.Distributions.InverseGaussian.Transforms
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.Probability.Moments.MGFAnalytic
 
+set_option doc.verso true
+
 /-!
 # Moments of inverse Gaussian laws
 
-The inverse Gaussian law with positive mean parameter `μ` and shape `lam` has mean `μ`
-and variance `μ ^ 3 / lam`. The identity belongs to every finite `Lᵖ`, including for the
-zero measure at invalid parameters. These results also apply to random variables with
-the specified law.
+The inverse Gaussian law with positive mean parameter $`\mu` and shape $`\mathrm{lam}` has mean
+$`\mu` and variance $`\mu^3 / \mathrm{lam}`. The identity belongs to every finite $`L^p`, including
+for the zero measure at invalid parameters. These results also apply to random variables with the
+specified law.
 
 The moment calculations use the cumulant-generating function from
-`InverseGaussian.Transforms` and Mathlib's `deriv_cgf_zero` and
-`iteratedDeriv_two_cgf_eq_integral`, following the cumulant argument in
-`NoncentralChiSquared.Moments`.
+{module}`TauCeti.Probability.Distributions.InverseGaussian.Transforms` and Mathlib's
+{name (full := ProbabilityTheory.deriv_cgf_zero)}`deriv_cgf_zero` and
+{name (full := ProbabilityTheory.iteratedDeriv_two_cgf_eq_integral)}`iteratedDeriv_two_cgf_eq_integral`,
+following the cumulant argument in the noncentral chi-squared moments module.
 
 ## References
 
@@ -44,7 +47,7 @@ private theorem zero_mem_interior_integrableExpSet (hμ : 0 < μ) (hlam : 0 < la
   rw [integrableExpSet_id_inverseGaussianMeasure hμ hlam, interior_Iic]
   exact div_pos hlam (by positivity)
 
-/-- The identity belongs to every finite `Lᵖ` under every inverse Gaussian law, including
+/-- The identity belongs to every finite $`L^p` under every inverse Gaussian law, including
 the zero measure at invalid parameters. -/
 theorem memLp_id_inverseGaussianMeasure (μ lam : ℝ) (p : ℝ≥0) :
     MemLp id p (inverseGaussianMeasure μ lam) := by
@@ -84,7 +87,7 @@ theorem integral_id_inverseGaussianMeasure (hμ : 0 < μ) (hlam : 0 < lam) :
   simpa only [hderiv.deriv, mul_zero, zero_div, sub_zero, sqrt_one, div_one,
     id_eq, probReal_univ] using h.symm
 
-/-- The variance of an inverse Gaussian law is `μ ^ 3 / lam`. -/
+/-- The variance of an inverse Gaussian law is {lean}`μ ^ 3 / lam`. -/
 @[simp]
 theorem variance_id_inverseGaussianMeasure (hμ : 0 < μ) (hlam : 0 < lam) :
     variance id (inverseGaussianMeasure μ lam) = μ ^ 3 / lam := by
@@ -114,13 +117,13 @@ theorem variance_id_inverseGaussianMeasure (hμ : 0 < μ) (hlam : 0 < lam) :
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
-/-- A random variable with a valid inverse Gaussian law has mean `μ`. -/
+/-- A random variable with a valid inverse Gaussian law has mean {lean}`μ`. -/
 theorem integral_of_hasLaw_inverseGaussianMeasure (hμ : 0 < μ) (hlam : 0 < lam)
     (hX : HasLaw X (inverseGaussianMeasure μ lam) P) :
     ∫ ω, X ω ∂P = μ := by
   rw [hX.integral_eq, integral_id_inverseGaussianMeasure hμ hlam]
 
-/-- A random variable with a valid inverse Gaussian law has variance `μ ^ 3 / lam`. -/
+/-- A random variable with a valid inverse Gaussian law has variance {lean}`μ ^ 3 / lam`. -/
 theorem variance_of_hasLaw_inverseGaussianMeasure (hμ : 0 < μ) (hlam : 0 < lam)
     (hX : HasLaw X (inverseGaussianMeasure μ lam) P) :
     variance X P = μ ^ 3 / lam := by

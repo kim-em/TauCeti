@@ -11,24 +11,30 @@ public import Mathlib.Probability.Moments.Variance
 import TauCeti.Analysis.Matrix.PartialCorrelation.Powers
 import TauCeti.Probability.Distributions.Beta.Symmetric
 import Mathlib.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entry variances in the independent partial-correlation construction
 
-For `η > 0`, independent centered symmetric Beta partial correlations with the column shapes
-`lkjPartialCorrelationShape p η` give a correlation Gram matrix whose off-diagonal entries
-have second moment and variance `1 / (2 * η + p - 1)`.
+For $`\eta > 0`, independent centered symmetric Beta partial correlations with the column shapes
+{forward_lean (ns := TauCeti.Probability)}`lkjPartialCorrelationShape p η` give a correlation Gram
+matrix whose off-diagonal entries have second moment and variance $`1 / (2 \cdot \eta + p - 1)`.
 
 The calculation uses the triangular factor: its entries in any fixed column below the
-diagonal have second moment `1 / (2 * η + p - 1)`, while distinct column contributions to
+diagonal have second moment $`1 / (2 \cdot \eta + p - 1)`, while distinct column contributions to
 an off-diagonal Gram entry are orthogonal in the integral. The residual-factor moments
 telescope, and the final sum includes the diagonal triangular contribution.
 
 ## Main results
 
-* `integrable_sq_partialCorrelationGram` gives second-moment integrability for every entry.
-* `integral_sq_partialCorrelationGram` gives the off-diagonal entry second moments.
-* `variance_partialCorrelationGram` gives the corresponding variances.
+* {forward (full := TauCeti.Probability.integrable_sq_partialCorrelationGram)}`integrable_sq_partialCorrelationGram`
+  gives second-moment integrability for every entry.
+* {forward (full := TauCeti.Probability.integral_sq_partialCorrelationGram)}`integral_sq_partialCorrelationGram`
+  gives the off-diagonal entry second moments.
+* {forward (full := TauCeti.Probability.variance_partialCorrelationGram)}`variance_partialCorrelationGram`
+  gives the corresponding variances.
 
 ## References
 
@@ -443,7 +449,7 @@ private theorem integral_gram_entry_zero_of_lt (hη : 0 < η) {i j : Fin p} (hji
   exact integral_cholesky_mul_zero hη hji k (Finset.mem_Iic.mp hk)
 
 /-- Every off-diagonal entry in the independent centered-Beta partial-correlation
-construction has second moment `1 / (2 * η + p - 1)`. -/
+construction has second moment $`1 / (2 \cdot \eta + p - 1)`. -/
 theorem integral_sq_partialCorrelationGram (hη : 0 < η) {i j : Fin p} (hij : i ≠ j) :
     ∫ z : strictLowerTriangle p → ℝ, partialCorrelationGram z i j ^ 2
       ∂(Measure.pi fun ij : strictLowerTriangle p ↦
@@ -461,7 +467,7 @@ theorem integral_sq_partialCorrelationGram (hη : 0 < η) {i j : Fin p} (hij : i
   · exact integral_gram_entry_sq_of_lt hη h
 
 /-- Every off-diagonal entry in the independent centered-Beta partial-correlation
-construction has variance `1 / (2 * η + p - 1)`. -/
+construction has variance $`1 / (2 \cdot \eta + p - 1)`. -/
 theorem variance_partialCorrelationGram (hη : 0 < η) {i j : Fin p} (hij : i ≠ j) :
     variance (fun z : strictLowerTriangle p → ℝ ↦ partialCorrelationGram z i j)
       (Measure.pi fun ij : strictLowerTriangle p ↦

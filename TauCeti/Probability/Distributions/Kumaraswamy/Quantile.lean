@@ -7,20 +7,24 @@ module
 
 public import TauCeti.Probability.Distributions.Kumaraswamy.Basic
 public import TauCeti.Probability.Quantile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of the Kumaraswamy distribution
 
-The Kumaraswamy cdf `1 - (1 - x ^ a) ^ b` on the unit interval inverts in closed form, which is
-the main computational advantage of the law over the Beta law. This file proves that at an
-interior probability level `u` the lower quantile is `(1 - (1 - u) ^ b⁻¹) ^ a⁻¹`. Consequently
-its one-sided endpoint limits are the endpoints `0` and `1` of the support.
+The Kumaraswamy cdf $`1 - (1 - x^a)^b` on the unit interval inverts in closed form, which is the
+main computational advantage of the law over the Beta law. This file proves that at an interior
+probability level $`u` the lower quantile is $`(1 - (1 - u)^{b^{-1}})^{a^{-1}}`. Consequently its
+one-sided endpoint limits are the endpoints $`0` and $`1` of the support.
 
 ## Main results
 
-* `TauCeti.Probability.quantile_kumaraswamyMeasure` gives the explicit quantile formula;
-* `TauCeti.Probability.tendsto_quantile_kumaraswamyMeasure_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_kumaraswamyMeasure_nhdsLT_one` give its endpoint limits.
+* {forward}`TauCeti.Probability.quantile_kumaraswamyMeasure` gives the explicit quantile formula;
+* {forward}`TauCeti.Probability.tendsto_quantile_kumaraswamyMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_kumaraswamyMeasure_nhdsLT_one` give its endpoint
+  limits.
 -/
 
 public section
@@ -62,7 +66,7 @@ private theorem continuous_kumaraswamyQuantile (ha : 0 < a) (hb : 0 < b) :
   (continuous_const.sub ((continuous_const.sub continuous_id).rpow_const
     fun _ ↦ Or.inr (inv_nonneg.mpr hb.le))).rpow_const fun _ ↦ Or.inr (inv_nonneg.mpr ha.le)
 
-/-- Kumaraswamy quantiles tend to the lower support endpoint `0` as the probability level tends
+/-- Kumaraswamy quantiles tend to the lower support endpoint $`0` as the probability level tends
 to zero from above. -/
 theorem tendsto_quantile_kumaraswamyMeasure_nhdsGT_zero (ha : 0 < a) (hb : 0 < b) :
     Tendsto (kumaraswamyMeasure a b).quantile (𝓝[>] 0) (𝓝 0) := by
@@ -73,7 +77,7 @@ theorem tendsto_quantile_kumaraswamyMeasure_nhdsGT_zero (ha : 0 < a) (hb : 0 < b
   filter_upwards [Ioo_mem_nhdsGT one_pos] with u hu
   exact (quantile_kumaraswamyMeasure ha hb hu).symm
 
-/-- Kumaraswamy quantiles tend to the upper support endpoint `1` as the probability level tends
+/-- Kumaraswamy quantiles tend to the upper support endpoint $`1` as the probability level tends
 to one from below. -/
 theorem tendsto_quantile_kumaraswamyMeasure_nhdsLT_one (ha : 0 < a) (hb : 0 < b) :
     Tendsto (kumaraswamyMeasure a b).quantile (𝓝[<] 1) (𝓝 1) := by

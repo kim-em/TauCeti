@@ -9,13 +9,16 @@ public import TauCeti.Probability.Distributions.GeneralizedExtremeValue.Basic
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
 import Mathlib.Analysis.Calculus.DSlope
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak continuity of generalized extreme-value laws
 
-Generalized extreme-value laws depend jointly weakly continuously on location, positive scale,
-and real shape. In particular, the nonzero-shape laws converge to the Gumbel law as the shape
-tends to zero, from either side. The topology here is that of `ProbabilityMeasure ℝ`.
+Generalized extreme-value laws depend jointly weakly continuously on location, positive scale, and
+real shape. In particular, the nonzero-shape laws converge to the Gumbel law as the shape tends to
+zero, from either side. The topology here is that of {lean}`MeasureTheory.ProbabilityMeasure ℝ`.
 
 The apparent singularity of the defining exponential transformation at shape zero is removable:
 the divided difference of the exponential extends there by its derivative. A common rate-one
@@ -24,13 +27,14 @@ converge weakly. No moment hypotheses are needed, even when the shapes cross mom
 
 ## Main results
 
-* `TauCeti.Probability.continuous_generalizedExtremeValueMeasure` gives joint weak continuity.
-* `TauCeti.Probability.tendsto_generalizedExtremeValueMeasure_nhds_zero_gumbelMeasure`
+* {forward}`TauCeti.Probability.continuous_generalizedExtremeValueMeasure` gives joint weak
+  continuity.
+* {forward}`TauCeti.Probability.tendsto_generalizedExtremeValueMeasure_nhds_zero_gumbelMeasure`
   gives the Gumbel limit.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 3.
 -/
 

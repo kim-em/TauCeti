@@ -11,6 +11,8 @@ public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Disintegration
 import TauCeti.MeasureTheory.Measure.Dirac
 
+set_option doc.verso true
+
 /-!
 # Support of proper complex Gaussian laws
 
@@ -25,7 +27,7 @@ covariance parameters.
 
 ## References
 
-* D. Tse and P. Viswanath, *Fundamentals of Wireless Communication*, Cambridge University
+* D. Tse and P. Viswanath, _Fundamentals of Wireless Communication_, Cambridge University
   Press, 2005, appendix A.
 -/
 

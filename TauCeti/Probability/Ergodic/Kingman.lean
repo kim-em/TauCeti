@@ -22,46 +22,54 @@ import TauCeti.MeasureTheory.Integral.Scheffe
 import TauCeti.MeasureTheory.Measure.QuasiMeasurePreserving
 import TauCeti.Probability.Ergodic.PointwiseErgodic
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kingman's subadditive ergodic theorem
 
-This file proves Kingman's subadditive ergodic theorem in its almost-everywhere, `L¹`, and
-ergodic forms for subadditive processes (`TauCeti.IsSubadditiveProcess`). Extending Birkhoff's
+This file proves Kingman's subadditive ergodic theorem in its almost-everywhere, $`L^1`, and ergodic
+forms for subadditive processes ({name}`TauCeti.IsSubadditiveProcess`). Extending Birkhoff's
 pointwise ergodic theorem from additive Birkhoff sums to subadditive sequences, it underpins the
 Furstenberg–Kesten theorem, Lyapunov exponents of linear cocycles, and other subadditive limit
 theorems. Almost-everywhere convergence assumes only integrability of the positive part
-`max (f 1 ·) 0` (so the limit may take the value `⊥`); `L¹` convergence and the integral identity
-assume `Integrable (f n) μ` for all `n > 0` together with `⊥ < subadditiveRate μ f`; and the
-ergodic identification assumes `Integrable (f n) μ` for all `n > 0`, giving the normalized limit
-`subadditiveRate μ f / (μ.real Set.univ : EReal)` on a general finite measure space (or
-`subadditiveRate μ f` directly under `[IsZeroOrProbabilityMeasure μ]`).
+$`\max (f 1 \cdot) 0` (so the limit may take the value $`\bot`); $`L^1` convergence and the integral
+identity assume $`\mu`-integrability of $`f(n)` for all $`n > 0` together with
+$`\bot < \operatorname{subadditiveRate}(\mu, f)`; and the ergodic identification assumes
+$`\mu`-integrability of $`f(n)` for all $`n > 0`, giving the normalized limit
+$`\operatorname{subadditiveRate}(\mu, f) / \mu(\Omega)` (as an extended real) on a general finite
+measure space (or $`\operatorname{subadditiveRate}(\mu, f)` directly under
+{name (full := MeasureTheory.IsZeroOrProbabilityMeasure)}`IsZeroOrProbabilityMeasure` $`\mu`).
 
 ## Main results
 
-* `TauCeti.IsSubadditiveProcess.exists_ae_tendsto`: on a finite measure space
-  (`[IsFiniteMeasure μ]`), for a measure-preserving map `T` and a subadditive process with
-  `max (f 1 ·) 0` integrable, `f n / n` converges almost everywhere in `EReal` to an almost
-  everywhere `T`-invariant limit `g` satisfying `g ≠ ⊤` almost everywhere with integrable positive
-  part.
-* `TauCeti.IsSubadditiveProcess.exists_tendsto_integral_abs_sub_and_integral_eq_subadditiveRate`:
-  on a finite measure space (`[IsFiniteMeasure μ]`), for a measure-preserving map `T` and a
-  subadditive process with `f n` integrable for all `n > 0` and `⊥ < subadditiveRate μ f`,
-  `f n / n` converges almost everywhere and in `L¹` to a real-valued integrable almost everywhere
-  `T`-invariant limit `g` with `∫ g = subadditiveRate μ f`.
-* `TauCeti.IsSubadditiveProcess.ae_tendsto_subadditiveRate_div_measureReal_univ_of_ergodic`: on a
-  finite measure space (`[IsFiniteMeasure μ]`), for an ergodic map `T` and a subadditive process
-  with `f n` integrable for all `n > 0`, `f n / n → subadditiveRate μ f / (μ.real Set.univ : EReal)`
-  almost everywhere in `EReal`.
-* `TauCeti.IsSubadditiveProcess.ae_tendsto_subadditiveRate_of_ergodic`: on a zero or probability
-  measure space (`[IsZeroOrProbabilityMeasure μ]`), for an ergodic map `T` and a subadditive
-  process with `f n` integrable for all `n > 0`, `f n / n → subadditiveRate μ f` almost everywhere
-  in `EReal`.
+* {forward}`TauCeti.IsSubadditiveProcess.exists_ae_tendsto`: on a finite measure space
+  ({name (full := MeasureTheory.IsFiniteMeasure)}`IsFiniteMeasure` $`\mu`), for a measure-preserving
+  map $`T` and a subadditive process with $`\max (f 1 \cdot) 0` integrable, $`f(n) / n` converges
+  almost everywhere in {name}`EReal` to an almost everywhere $`T`-invariant limit $`g` satisfying
+  $`g \ne \top` almost everywhere with integrable positive part.
+* {forward}`TauCeti.IsSubadditiveProcess.exists_tendsto_integral_abs_sub_and_integral_eq_subadditiveRate`:
+  on a finite measure space ({name (full := MeasureTheory.IsFiniteMeasure)}`IsFiniteMeasure`
+  $`\mu`), for a measure-preserving map $`T` and a subadditive process with $`f(n)` integrable for
+  all $`n > 0` and $`\bot < \operatorname{subadditiveRate}(\mu, f)`, $`f(n) / n` converges almost
+  everywhere and in $`L^1` to a real-valued integrable almost everywhere $`T`-invariant limit $`g`
+  with $`\int g = \operatorname{subadditiveRate}(\mu, f)`.
+* {forward}`TauCeti.IsSubadditiveProcess.ae_tendsto_subadditiveRate_div_measureReal_univ_of_ergodic`:
+  on a finite measure space ({name (full := MeasureTheory.IsFiniteMeasure)}`IsFiniteMeasure`
+  $`\mu`), for an ergodic map $`T` and a subadditive process with $`f(n)` integrable for all
+  $`n > 0`, $`f(n) / n \to \operatorname{subadditiveRate}(\mu, f) / \mu(\Omega)` almost everywhere
+  in {name}`EReal`.
+* {forward}`TauCeti.IsSubadditiveProcess.ae_tendsto_subadditiveRate_of_ergodic`: on a zero or
+  probability measure space
+  ({name (full := MeasureTheory.IsZeroOrProbabilityMeasure)}`IsZeroOrProbabilityMeasure` $`\mu`),
+  for an ergodic map $`T` and a subadditive process with $`f(n)` integrable for all $`n > 0`,
+  $`f(n) / n \to \operatorname{subadditiveRate}(\mu, f)` almost everywhere in {name}`EReal`.
 
 ## References
 
 * J. M. Steele, Kingman's subadditive ergodic theorem, Ann. Inst. Henri Poincaré Probab. Statist.
-  **25**(1) (1989), 93–98 (followed for the almost-everywhere convergence proof).
+  *25*(1) (1989), 93–98 (followed for the almost-everywhere convergence proof).
 * M. Viana, Lectures on Lyapunov Exponents, Cambridge University Press, 2014, Ch. 3.
 * O. Kallenberg, Foundations of Modern Probability, 3rd ed., Springer, 2021, Thm. 25.20.
 -/
@@ -548,10 +556,11 @@ private lemma ae_fLiminf_eq_fLimsup [IsFiniteMeasure μ] (hT : MeasurePreserving
     (EReal.coe_lt_coe_iff.mpr (by linarith)).trans hq2
   have hxK := hx K; rw [max_eq_right hK'.le] at hxK; exact (max_lt hK' hlt).ne hxK
 
-/-- **Kingman's subadditive ergodic theorem**, almost everywhere form. On a finite measure space,
-for a measure-preserving map `T` and a subadditive process whose positive part `max (f 1 ·) 0` is
-integrable, `f n / n` converges almost everywhere in `EReal` to an almost everywhere `T`-invariant
-limit `g` that satisfies `g x ≠ ⊤` almost everywhere and has integrable positive part. -/
+/-- *Kingman's subadditive ergodic theorem*, almost everywhere form. On a finite measure space, for
+a measure-preserving map {lean}`T` and a subadditive process whose positive part
+{lean}`max (f 1 ·) 0` is integrable, $`f(n) / n` converges almost everywhere in {name}`EReal` to an
+almost everywhere {lean}`T`-invariant limit $`g` that satisfies $`g x \ne \top` almost everywhere
+and has integrable positive part. -/
 theorem IsSubadditiveProcess.exists_ae_tendsto [IsFiniteMeasure μ] (hT : MeasurePreserving T μ μ)
     {f : ℕ → Ω → ℝ} (hf : IsSubadditiveProcess μ T f)
     (hf1 : Integrable (fun x ↦ max (f 1 x) 0) μ) :
@@ -574,7 +583,7 @@ theorem IsSubadditiveProcess.exists_ae_tendsto [IsFiniteMeasure μ] (hT : Measur
   exact ⟨fLiminf f, aemeasurable_fLiminf hf.aestronglyMeasurable, hinv, htop, hpos_int,
     heq.mono fun _ hx ↦ tendsto_of_le_liminf_of_limsup_le le_rfl hx.ge⟩
 
-/-! ### `L¹` convergence and the ergodic case -/
+/-! ### $`L^1` convergence and the ergodic case -/
 
 private abbrev avgSubDiv (T : Ω → Ω) (f : ℕ → Ω → ℝ) (n : ℕ) (x : Ω) : ℝ :=
   birkhoffAverage ℝ T (posPartOne f) n x - f n x / n
@@ -752,10 +761,10 @@ private lemma integral_le_subadditiveRate_of_ae_tendsto [IsFiniteMeasure μ]
   exact integral_fLimsup_le_subadditiveRate hT hf hint (hg_int.congr hsup_eq.symm)
     (hg_lim.mono fun _ hx ↦ by rw [fLimsup, hx.limsup_eq]; exact EReal.coe_ne_bot _)
 
-/-- **Kingman's theorem, `L¹` form.** On a finite measure space, for a measure-preserving map `T`
-and an integrable subadditive process with `⊥ < subadditiveRate μ f`, the limit `g` is real-valued,
-integrable, and almost everywhere `T`-invariant, `f n / n` converges to `g` almost everywhere and
-in `L¹`, and `∫ g = subadditiveRate μ f`. -/
+/-- *Kingman's theorem, $`L^1` form.* On a finite measure space, for a measure-preserving map
+{lean}`T` and an integrable subadditive process with {lean}`⊥ < subadditiveRate μ f`, the limit $`g`
+is real-valued, integrable, and almost everywhere {lean}`T`-invariant, $`f(n) / n` converges to $`g`
+almost everywhere and in $`L^1`, and $`\int g = \operatorname{subadditiveRate}(\mu, f)`. -/
 theorem IsSubadditiveProcess.exists_tendsto_integral_abs_sub_and_integral_eq_subadditiveRate
     [IsFiniteMeasure μ] (hT : MeasurePreserving T μ μ)
     {f : ℕ → Ω → ℝ} (hf : IsSubadditiveProcess μ T f) (hint : ∀ n, 0 < n → Integrable (f n) μ)
@@ -775,10 +784,10 @@ theorem IsSubadditiveProcess.exists_tendsto_integral_abs_sub_and_integral_eq_sub
   exact ⟨g, hg_int, hg_inv.mono fun _ hx ↦ congrArg EReal.toReal hx, hg_lim_real,
     tendsto_L1_aux hT hf hint hg_int hg_lim_real hrate_eq, hrate_eq⟩
 
-/-- **Kingman's theorem, finite-measure ergodic case.** For an ergodic map `T` on a finite measure
-space and a subadditive process with `f n` integrable for all `n > 0`,
-`f n / n → subadditiveRate μ f / (μ.real Set.univ : EReal)` almost everywhere in `EReal`, including
-the case `subadditiveRate μ f = ⊥`. -/
+/-- *Kingman's theorem, finite-measure ergodic case.* For an ergodic map {lean}`T` on a finite
+measure space and a subadditive process with $`f(n)` integrable for all $`n > 0`,
+$`f(n) / n \to \operatorname{subadditiveRate}(\mu, f) / \mu(\Omega)` almost everywhere in
+{name}`EReal`, including the case {lean}`subadditiveRate μ f = ⊥`. -/
 theorem IsSubadditiveProcess.ae_tendsto_subadditiveRate_div_measureReal_univ_of_ergodic
     [IsFiniteMeasure μ] (hT : Ergodic T μ) {f : ℕ → Ω → ℝ} (hf : IsSubadditiveProcess μ T f)
     (hint : ∀ n, 0 < n → Integrable (f n) μ) :
@@ -822,10 +831,10 @@ theorem IsSubadditiveProcess.ae_tendsto_subadditiveRate_div_measureReal_univ_of_
     filter_upwards [hg_lim, hc_ae] with x hgx hcx
     rwa [hcx, const_apply, hc_bot, ← hdiv_bot] at hgx
 
-/-- **Kingman's theorem, ergodic case.** For an ergodic map `T` on a zero or probability measure
-space and a subadditive process with `f n` integrable for all `n > 0`,
-`f n / n → subadditiveRate μ f` almost everywhere in `EReal`, including the case
-`subadditiveRate μ f = ⊥`. -/
+/-- *Kingman's theorem, ergodic case.* For an ergodic map {lean}`T` on a zero or probability measure
+space and a subadditive process with $`f(n)` integrable for all $`n > 0`,
+$`f(n) / n \to \operatorname{subadditiveRate}(\mu, f)` almost everywhere in {name}`EReal`, including
+the case {lean}`subadditiveRate μ f = ⊥`. -/
 theorem IsSubadditiveProcess.ae_tendsto_subadditiveRate_of_ergodic [IsZeroOrProbabilityMeasure μ]
     (hT : Ergodic T μ) {f : ℕ → Ω → ℝ} (hf : IsSubadditiveProcess μ T f)
     (hint : ∀ n, 0 < n → Integrable (f n) μ) :

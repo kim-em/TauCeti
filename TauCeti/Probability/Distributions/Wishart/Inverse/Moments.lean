@@ -16,6 +16,9 @@ import TauCeti.Probability.Distributions.Wishart.Bartlett
 import TauCeti.Probability.HasLaw
 import Mathlib.LinearAlgebra.Matrix.Swap
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the inverse-Wishart family
@@ -26,31 +29,35 @@ Orthogonal congruence transports this law to every diagonal entry.
 It also makes the off-diagonal means vanish.
 Congruence by a square root carries the standard mean to a positive-definite scale.
 
-For a positive-definite scale `S` and degree above the threshold `p + 1`,
-the mean is `(n - p - 1)⁻¹ • S`.
+For a positive-definite scale $`S` and degree above the threshold $`p + 1`,
+the mean is $`(n - p - 1)^{-1} \cdot S`.
 This threshold is sharp within the valid family:
 for a positive-definite scale in positive dimension,
-the matrix is not integrable when `p - 1 < n ≤ p + 1`.
+the matrix is not integrable when $`p - 1 < n \le p + 1`.
 
 ## Main results
 
-* `TauCeti.Probability.map_coe_apply_inverseWishartMeasure_one` identifies each diagonal marginal.
-* `TauCeti.Probability.integrable_id_inverseWishartMeasure` gives integrability above the threshold.
-* `TauCeti.Probability.integral_id_inverseWishartMeasure` computes the mean above the threshold.
-* `TauCeti.Probability.not_integrable_id_inverseWishartMeasure` proves sharpness in positive
-  dimension.
-* `ProbabilityTheory.HasLaw.integrable_inverseWishartMeasure`,
-  `ProbabilityTheory.HasLaw.integral_inverseWishartMeasure` and
-  `ProbabilityTheory.HasLaw.not_integrable_inverseWishartMeasure` restate these for a random
-  matrix with an inverse-Wishart law.
-* `TauCeti.Probability.integrable_id_inverseWishartMeasure_zero` covers integrability in dimension
-  zero.
-* `TauCeti.Probability.integral_id_inverseWishartMeasure_zero` computes the mean in dimension zero.
+* {forward}`TauCeti.Probability.map_coe_apply_inverseWishartMeasure_one` identifies each diagonal
+  marginal.
+* {forward}`TauCeti.Probability.integrable_id_inverseWishartMeasure` gives integrability above the
+  threshold.
+* {forward}`TauCeti.Probability.integral_id_inverseWishartMeasure` computes the mean above the
+  threshold.
+* {forward}`TauCeti.Probability.not_integrable_id_inverseWishartMeasure` proves sharpness in
+  positive dimension.
+* {forward}`ProbabilityTheory.HasLaw.integrable_inverseWishartMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.integral_inverseWishartMeasure` and
+  {forward}`ProbabilityTheory.HasLaw.not_integrable_inverseWishartMeasure` restate these for a
+  random matrix with an inverse-Wishart law.
+* {forward}`TauCeti.Probability.integrable_id_inverseWishartMeasure_zero` covers integrability in
+  dimension zero.
+* {forward}`TauCeti.Probability.integral_id_inverseWishartMeasure_zero` computes the mean in
+  dimension zero.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapter 3.
-* M. L. Eaton, *Multivariate Statistics: A Vector Space Approach*, IMS Lecture Notes 53, chapter 8.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapter 3.
+* M. L. Eaton, _Multivariate Statistics: A Vector Space Approach_, IMS Lecture Notes 53, chapter 8.
 -/
 
 public section
@@ -67,9 +74,9 @@ variable {p : ℕ} {n : ℝ} {S : Matrix (Fin p) (Fin p) ℝ}
 
 /-! ### The law of a diagonal entry at the standard scale -/
 
-/-- The last diagonal entry of the inverse of the Gram matrix `L * Lᵀ` of a lower-triangular `L`
-with positive diagonal is the inverse square of the last diagonal entry of `L`: the inverse of a
-lower-triangular matrix is again lower triangular, so a single term of the Gram sum survives at
+/-- The last diagonal entry of the inverse of the Gram matrix $`L \cdot L^T` of a lower-triangular
+$`L` with positive diagonal is the inverse square of the last diagonal entry of $`L`: the inverse of
+a lower-triangular matrix is again lower triangular, so a single term of the Gram sum survives at
 the last index. -/
 private theorem inv_coe_lowerTriangleGram_apply_last {q : ℕ} {x : lowerTriangle (q + 1) → ℝ}
     (hx : x ∈ posDiagLowerRegion (q + 1)) :
@@ -104,9 +111,9 @@ private theorem inv_coe_lowerTriangleGram_apply_last {q : ℕ} {x : lowerTriangl
     rw [hinvtri (by simpa using hklt), mul_zero]
   · exact fun h ↦ absurd (Finset.mem_univ _) h
 
-/-- **The last diagonal entry of an inverse-Wishart matrix of standard scale is inverse gamma.**
+/-- *The last diagonal entry of an inverse-Wishart matrix of standard scale is inverse gamma.*
 In Cholesky coordinates this entry is the inverse square of the last diagonal coordinate, whose
-chi law with `n - p + 1` degrees of freedom passes to the inverse-gamma law on inverting its
+chi law with $`n - p + 1` degrees of freedom passes to the inverse-gamma law on inverting its
 square. -/
 private theorem map_coe_apply_last_inverseWishartMeasure_one {q : ℕ} (hn : (q : ℝ) < n) :
     (inverseWishartMeasure n (1 : Matrix (Fin (q + 1)) (Fin (q + 1)) ℝ)).map
@@ -178,9 +185,9 @@ private theorem coe_symmetricCongruence_swap_apply (i j a b : Fin p)
     PEquiv.toMatrix_toPEquiv_mul, PEquiv.mul_toMatrix_toPEquiv]
   simp
 
-/-- **Every diagonal entry of an inverse-Wishart matrix of standard scale is inverse gamma**, with
-shape `(n - p + 1) / 2` and scale `1 / 2`. Equivalently, the reciprocal of a diagonal entry is
-chi-squared with `n - p + 1` degrees of freedom. -/
+/-- *Every diagonal entry of an inverse-Wishart matrix of standard scale is inverse gamma*, with
+shape $`(n - p + 1) / 2` and scale $`1 / 2`. Equivalently, the reciprocal of a diagonal entry is
+chi-squared with $`n - p + 1` degrees of freedom. -/
 theorem map_coe_apply_inverseWishartMeasure_one (hn : (p : ℝ) - 1 < n) (i : Fin p) :
     (inverseWishartMeasure n (1 : Matrix (Fin p) (Fin p) ℝ)).map
         (fun B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -214,8 +221,8 @@ theorem map_coe_apply_inverseWishartMeasure_one (hn : (p : ℝ) - 1 < n) (i : Fi
   push_cast
   ring
 
-/-- Congruence by the diagonal sign matrix that flips the index `k` changes the sign of exactly
-the entries with one index equal to `k`. -/
+/-- Congruence by the diagonal sign matrix that flips the index $`k` changes the sign of exactly
+the entries with one index equal to $`k`. -/
 private theorem coe_symmetricCongruence_sign_apply {D : Matrix.GeneralLinearGroup (Fin p) ℝ}
     {d : Fin p → ℝ} (hD : (D : Matrix (Fin p) (Fin p) ℝ) = Matrix.diagonal d) (a b : Fin p)
     (B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
@@ -224,14 +231,14 @@ private theorem coe_symmetricCongruence_sign_apply {D : Matrix.GeneralLinearGrou
   rw [Matrix.GeneralLinearGroup.coe_symmetricCongruence_apply, hD, Matrix.diagonal_transpose,
     Matrix.mul_diagonal, Matrix.diagonal_mul]
 
-/-- The diagonal sign matrix flipping the index `k` is an involution. -/
+/-- The diagonal sign matrix flipping the index {lean}`k` is an involution. -/
 private theorem diagonal_sign_mul_self (k : Fin p) :
     (Matrix.diagonal fun j : Fin p ↦ if j = k then (-1 : ℝ) else 1) *
       (Matrix.diagonal fun j : Fin p ↦ if j = k then (-1 : ℝ) else 1) = 1 := by
   rw [Matrix.diagonal_mul_diagonal, ← Matrix.diagonal_one]
   exact congrArg Matrix.diagonal (by funext j; by_cases h : j = k <;> simp [h])
 
-/-- The diagonal sign matrix flipping the index `k`, as an invertible matrix. -/
+/-- The diagonal sign matrix flipping the index {lean}`k`, as an invertible matrix. -/
 private noncomputable def signCongruence (k : Fin p) : Matrix.GeneralLinearGroup (Fin p) ℝ :=
   ⟨Matrix.diagonal fun j ↦ if j = k then -1 else 1,
     Matrix.diagonal fun j ↦ if j = k then -1 else 1,
@@ -273,7 +280,7 @@ private theorem integral_coe_apply_inverseWishartMeasure_one_of_ne {i j : Fin p}
   linarith
 
 /-- Each diagonal entry of an inverse-Wishart matrix of standard scale is integrable above the
-degree threshold `p + 1`, its inverse-gamma law then having shape above one. -/
+degree threshold $`p + 1`, its inverse-gamma law then having shape above one. -/
 private theorem integrable_coe_apply_diag_inverseWishartMeasure_one (hn : (p : ℝ) + 1 < n)
     (i : Fin p) :
     Integrable (fun B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -286,7 +293,7 @@ private theorem integrable_coe_apply_diag_inverseWishartMeasure_one (hn : (p : �
     (selfAdjoint.measurable_coe_apply i i).aemeasurable).1 hint
 
 /-- Every entry of an inverse-Wishart matrix of standard scale is integrable above the degree
-threshold `p + 1`: positive semidefiniteness bounds an entry by the mean of the two diagonal
+threshold $`p + 1`: positive semidefiniteness bounds an entry by the mean of the two diagonal
 entries in its row and column. -/
 private theorem integrable_coe_apply_inverseWishartMeasure_one (hn : (p : ℝ) + 1 < n)
     (i j : Fin p) :
@@ -308,7 +315,7 @@ private theorem integrable_coe_apply_inverseWishartMeasure_one (hn : (p : ℝ) +
     sq_nonneg ((B : Matrix (Fin p) (Fin p) ℝ) i i - (B : Matrix (Fin p) (Fin p) ℝ) j j)]
 
 /-- The entrywise mean of an inverse-Wishart matrix of standard scale: the diagonal entries have
-the common value `(n - p - 1)⁻¹` and the off-diagonal entries vanish. -/
+the common value $`(n - p - 1)^{-1}` and the off-diagonal entries vanish. -/
 private theorem integral_coe_apply_inverseWishartMeasure_one (hn : (p : ℝ) + 1 < n) (i j : Fin p) :
     ∫ B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
         (B : Matrix (Fin p) (Fin p) ℝ) i j ∂inverseWishartMeasure n 1 =
@@ -328,7 +335,7 @@ private theorem integral_coe_apply_inverseWishartMeasure_one (hn : (p : ℝ) + 1
   · rw [Matrix.one_apply_ne hij, mul_zero]
     exact integral_coe_apply_inverseWishartMeasure_one_of_ne hij
 
-/-- The mean of an inverse-Wishart matrix of standard scale is `(n - p - 1)⁻¹` times the
+/-- The mean of an inverse-Wishart matrix of standard scale is $`(n - p - 1)^{-1}` times the
 identity. -/
 private theorem integral_id_inverseWishartMeasure_one (hn : (p : ℝ) + 1 < n) :
     ∫ B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ), B ∂inverseWishartMeasure n 1 =
@@ -357,7 +364,7 @@ private theorem inverseWishartMeasure_eq_map_symmetricCongruence
         (Matrix.GeneralLinearGroup.symmetricCongruence C) := by
   rw [map_symmetricCongruence_inverseWishartMeasure, Matrix.mul_one, hC]
 
-/-- **An inverse-Wishart matrix is integrable above the degree threshold `p + 1`.** No
+/-- *An inverse-Wishart matrix is integrable above the degree threshold $`p + 1`.* No
 hypothesis on the scale is needed: off the positive-definite scales the law is zero. -/
 theorem integrable_id_inverseWishartMeasure (hn : (p : ℝ) + 1 < n) :
     Integrable (fun B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦ B)
@@ -378,9 +385,9 @@ theorem integrable_id_inverseWishartMeasure (hn : (p : ℝ) + 1 < n) :
   rw [inverseWishartMeasure_of_not_posDef n hS]
   exact integrable_zero_measure
 
-/-- **The mean of an inverse-Wishart law** of degree `n` and positive-definite scale `S` is
-`(n - p - 1)⁻¹ • S`, for a degree above the threshold `p + 1`; in positive dimension, at a valid
-degree at or below the threshold the identity is no longer integrable. -/
+/-- *The mean of an inverse-Wishart law* of degree {lean}`n` and positive-definite scale {lean}`S`
+is $`(n - p - 1)^{-1} \cdot S`, for a degree above the threshold $`p + 1`; in positive dimension, at
+a valid degree at or below the threshold the identity is no longer integrable. -/
 theorem integral_id_inverseWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) + 1 < n) :
     ∫ B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ), B ∂inverseWishartMeasure n S =
       (n - (p : ℝ) - 1)⁻¹ •
@@ -401,7 +408,7 @@ theorem integral_id_inverseWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) + 1 < 
   rw [Matrix.GeneralLinearGroup.coe_symmetricCongruence_apply]
   simpa using hC
 
-/-- **Below the degree threshold `p + 1` an inverse-Wishart matrix is not integrable**, in every
+/-- *Below the degree threshold $`p + 1` an inverse-Wishart matrix is not integrable*, in every
 positive dimension, as long as the degree is that of a genuine member of the family: a diagonal
 entry then has an inverse-gamma law of shape at most one. Below the valid range the law is zero
 and the statement fails for want of any mass. -/
@@ -458,14 +465,14 @@ open TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {p : ℕ} {n : ℝ}
   {S : Matrix (Fin p) (Fin p) ℝ} {X : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
 
-/-- A random inverse-Wishart matrix is integrable above the degree threshold `p + 1`. No
+/-- A random inverse-Wishart matrix is integrable above the degree threshold $`p + 1`. No
 hypothesis on the scale is needed: off the positive-definite scales the law is zero. -/
 theorem integrable_inverseWishartMeasure (hX : HasLaw X (inverseWishartMeasure n S) P)
     (hn : (p : ℝ) + 1 < n) : Integrable X P :=
   hX.integrable (TauCeti.Probability.integrable_id_inverseWishartMeasure hn)
 
-/-- **The mean of a random inverse-Wishart matrix** of degree `n` above the threshold `p + 1` and
-positive-definite scale `S` is `(n - p - 1)⁻¹ • S`. -/
+/-- *The mean of a random inverse-Wishart matrix* of degree {lean}`n` above the threshold $`p + 1`
+and positive-definite scale {lean}`S` is $`(n - p - 1)^{-1} \cdot S`. -/
 theorem integral_inverseWishartMeasure (hX : HasLaw X (inverseWishartMeasure n S) P)
     (hS : S.PosDef) (hn : (p : ℝ) + 1 < n) :
     ∫ ω, X ω ∂P =
@@ -475,7 +482,7 @@ theorem integral_inverseWishartMeasure (hX : HasLaw X (inverseWishartMeasure n S
   rw [hX.integral_eq, TauCeti.Probability.integral_id_inverseWishartMeasure hS hn]
 
 /-- In positive dimension, a random inverse-Wishart matrix of valid degree at or below the
-threshold `p + 1` is not integrable. -/
+threshold $`p + 1` is not integrable. -/
 theorem not_integrable_inverseWishartMeasure (hX : HasLaw X (inverseWishartMeasure n S) P)
     (hp : 0 < p) (hS : S.PosDef) (hn : (p : ℝ) - 1 < n) (hn' : n ≤ (p : ℝ) + 1) :
     ¬ Integrable X P := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Binomial.Quantile
 public import TauCeti.Probability.Distributions.Multinomial.Marginal
 
+set_option doc.verso true
+
 /-!
 # Quantiles of multinomial coordinates
 
@@ -18,7 +20,7 @@ The interior quantile is also characterized as the least crossing of the binomia
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 35.
 -/
 

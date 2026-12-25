@@ -7,24 +7,26 @@ module
 
 public import TauCeti.Probability.Distributions.VonMisesFisher.Basic
 
+set_option doc.verso true
+
 /-!
 # Exponential tilting of von Mises–Fisher laws
 
-Tilting a von Mises–Fisher law by the linear weight `exp ⟪θ, x⟫` adds `θ` to its
-natural parameter. In direction/concentration coordinates the new concentration is the
-norm of the resulting vector and the new direction is given by `sphereDirection`. If the
+Tilting a von Mises–Fisher law by the linear weight $`\exp \langle \theta, x \rangle` adds $`\theta`
+to its natural parameter. In direction/concentration coordinates the new concentration is the norm
+of the resulting vector and the new direction is given by {name}`TauCeti.sphereDirection`. If the
 vectors cancel, this retains the original direction at zero concentration, giving the uniform law.
 
 The natural-parameter identity also includes the empty sphere in dimension zero. The
 direction/concentration identity assumes a nonnegative input concentration, as negative
 concentrations denote the zero measure.
 
-The composition of tilts uses Mathlib's `MeasureTheory.tilted_tilted` and the
+The composition of tilts uses Mathlib's {name}`MeasureTheory.tilted_tilted` and the
 exponential integrability of linear observables on the sphere.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), §9.3.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), §9.3.
 -/
 
 public section
@@ -52,9 +54,9 @@ theorem vonMisesFisherNaturalMeasure_tilted_inner (η θ : E) :
   ext x
   simp only [Pi.add_apply, inner_add_left]
 
-/-- Tilting a direction/concentration law adds the tilt vector to `κ • m`. A zero resultant
-retains `m` at zero concentration, giving uniform sphere probability; otherwise its norm and
-normalization are the new parameters.
+/-- Tilting a direction/concentration law adds the tilt vector to $`\kappa \cdot m`. A zero
+resultant retains {lean}`m` at zero concentration, giving uniform sphere probability; otherwise its
+norm and normalization are the new parameters.
 -/
 theorem vonMisesFisherMeasure_tilted_inner (m : sphere (0 : E) 1) {κ : ℝ}
     (hκ : 0 ≤ κ) (θ : E) :

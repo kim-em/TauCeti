@@ -9,22 +9,24 @@ public import TauCeti.Probability.Distributions.Gaussian.Complexification.Operat
 public import TauCeti.MeasureTheory.Function.Lp.Restriction
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Mean-zero domains in Gaussian complexification
 
 A Bochner-integrable function with values in a Gaussian complexification has integral zero
 exactly when the integrals of both real coordinates vanish. Consequently, on a set of finite
-measure, the Gaussian complexification of the kernel of the real `Lᵖ` set integral is the
-kernel of the complex `Lᵖ` set integral. Taking the set to be the whole space identifies the
+measure, the Gaussian complexification of the kernel of the real $`L^p` set integral is the
+kernel of the complex $`L^p` set integral. Taking the set to be the whole space identifies the
 closed mean-zero domain on a finite measure space.
 
-This allows `ContinuousLinearMap.gaussianComplexify` to act on mean-zero functions: its
+This allows {name}`ContinuousLinearMap.gaussianComplexify` to act on mean-zero functions: its
 domain is precisely the complex mean-zero subspace, and its operator norm is the norm of the
-original real operator by `ContinuousLinearMap.norm_gaussianComplexify`.
+original real operator by {name}`ContinuousLinearMap.norm_gaussianComplexify`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 2.1 (complexification of operators on Bochner spaces).
 -/
 
@@ -59,8 +61,8 @@ end MeasureTheory.Integrable
 namespace Set
 
 /-- On any set of finite measure, Gaussian complexification commutes with taking the kernel
-of the `Lᵖ` set integral. In particular this identifies the complex mean-zero subspace on a
-finite measure space, by taking `s = Set.univ`. Both kernels are closed. -/
+of the $`L^p` set integral. In particular this identifies the complex mean-zero subspace on a
+finite measure space, by taking {lean}`s = Set.univ`. Both kernels are closed. -/
 theorem gaussianLp_ker_setIntegralLp (s : Set S) (hs : μ s < ∞) :
     (Set.setIntegralLp (F := X) (p := p) (μ := μ) (𝕜 := ℝ) s hs).ker.gaussianLp =
       (Set.setIntegralLp (F := GaussianComplexification p X) (p := p) (μ := μ)

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Nakagami.Basic
 public import TauCeti.Probability.Distributions.Gamma.Quantile
 import TauCeti.Probability.Quantile.Map
 
+set_option doc.verso true
+
 /-!
 # Nakagami quantiles
 

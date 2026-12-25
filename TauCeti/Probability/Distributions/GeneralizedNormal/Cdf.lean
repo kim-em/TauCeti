@@ -10,22 +10,23 @@ public import TauCeti.Probability.Distributions.GeneralizedGamma.Cdf
 public import Mathlib.Basic.Real.Sign
 import TauCeti.Probability.Cdf.Density
 
+set_option doc.verso true
+
 /-!
 # Generalized normal cumulative distribution functions
 
 The generalized normal cdf is
-`(1 + sign (x - m) * regularizedGamma p⁻¹ (|(x - m) / s| ^ p)) / 2`
-at positive scale and shape. The cdf is continuous and strictly increasing on the
-whole real line, and the law has full topological support. These facts allow its
-quantile to be obtained by inverting the regularized Gamma function separately
-on either side of the median `m`.
+$`\frac{1 + \operatorname{sign}(x - m) \cdot \operatorname{regularizedGamma}(p^{-1}, |(x - m) / s|^{p})}{2}`
+at positive scale and shape. The cdf is continuous and strictly increasing on the whole real line,
+and the law has full topological support. These facts allow its quantile to be obtained by inverting
+the regularized Gamma function separately on either side of the median $`m`.
 
 The cdf computation uses the symmetrization of a generalized gamma magnitude in
-`generalizedNormalMeasure_eq_add_map_neg`.
+{name (full := TauCeti.Probability.generalizedNormalMeasure_eq_add_map_neg)}`generalizedNormalMeasure_eq_add_map_neg`.
 
 ## References
 
-* S. Nadarajah, *A generalized normal distribution*, Journal of Applied Statistics
+* S. Nadarajah, _A generalized normal distribution_, Journal of Applied Statistics
   32(7), 685–694 (2005).
 -/
 
@@ -62,7 +63,7 @@ private theorem cdf_generalizedNormalMeasure_centered (hs : 0 < s) (hp : 0 < p) 
   ring
 
 /-- The generalized normal cdf in terms of the regularized lower incomplete Gamma
-function. The sign factor gives both tails and the value `1 / 2` at the location. -/
+function. The sign factor gives both tails and the value $`1 / 2` at the location. -/
 @[simp]
 theorem cdf_generalizedNormalMeasure_eq (hs : 0 < s) (hp : 0 < p) (x : ℝ) :
     cdf (generalizedNormalMeasure m s p) x =

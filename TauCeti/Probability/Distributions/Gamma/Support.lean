@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Measure.WithDensity
 public import TauCeti.Probability.Distributions.Gamma.PDF
 
+set_option doc.verso true
+
 /-!
 # Topological support of the gamma distribution
 
@@ -24,7 +26,7 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti.Probability
 
-/-- A gamma law with positive shape and rate has topological support `[0, ∞)`. -/
+/-- A gamma law with positive shape and rate has topological support $`[0, \infty)`. -/
 @[simp]
 theorem support_gammaMeasure {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
     (gammaMeasure a r).support = Ici 0 := by

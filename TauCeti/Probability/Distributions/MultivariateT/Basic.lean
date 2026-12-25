@@ -9,40 +9,45 @@ public import TauCeti.Probability.Distributions.ChiSquared.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Affine
 public import TauCeti.Probability.Distributions.Gaussian.Density
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multivariate t laws
 
-The multivariate t law `multivariateTMeasure m S ν` on `EuclideanSpace ℝ ι` is the law of
-`m + √(ν / V) • Z`, where `Z` is a centred multivariate Gaussian vector with covariance `S` and
-`V` is an independent chi-squared variable with `ν` degrees of freedom. It is defined for a
-positive semidefinite scale matrix `S` and positive degrees of freedom `ν`; every other parameter
-gives the zero measure. The matrix `S` is a scale parameter, not the covariance of the law.
+The multivariate t law $`\operatorname{multivariateTMeasure}(m, S, \nu)` on
+{forward_lean}`EuclideanSpace ℝ ι` is the law of $`m + \sqrt{\nu / V} \cdot Z`, where $`Z` is a
+centred multivariate Gaussian vector with covariance $`S` and $`V` is an independent chi-squared
+variable with $`\nu` degrees of freedom. It is defined for a positive semidefinite scale matrix $`S`
+and positive degrees of freedom $`\nu`; every other parameter gives the zero measure. The matrix
+$`S` is a scale parameter, not the covariance of the law.
 
 Singular scale matrices are allowed. The law is then concentrated on the affine subspace
-`m + range S`, and at zero scale it is the point mass at `m` for every `ν > 0`. Affine maps,
-including rectangular and rank-deficient ones, transform the location and scale parameters by
-the same rule as for Gaussian laws and leave the degrees of freedom unchanged.
+$`m + \operatorname{range}(S)`, and at zero scale it is the point mass at $`m` for every $`\nu > 0`.
+Affine maps, including rectangular and rank-deficient ones, transform the location and scale
+parameters by the same rule as for Gaussian laws and leave the degrees of freedom unchanged.
 
 ## Main results
 
-* `TauCeti.Probability.multivariateTMeasure`: the multivariate t law.
-* `TauCeti.Probability.isProbabilityMeasure_multivariateTMeasure`: valid parameters give a
+* {forward}`TauCeti.Probability.multivariateTMeasure`: the multivariate t law.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_multivariateTMeasure`: valid parameters give a
   probability measure.
-* `TauCeti.Probability.multivariateTMeasure_zero_scale`: zero scale gives the point mass at the
-  location.
-* `TauCeti.Probability.hasLaw_multivariateT_of_gaussian_chiSquared`: the random-variable
+* {forward}`TauCeti.Probability.multivariateTMeasure_zero_scale`: zero scale gives the point mass at
+  the location.
+* {forward}`TauCeti.Probability.hasLaw_multivariateT_of_gaussian_chiSquared`: the random-variable
   construction from independent Gaussian and chi-squared variables.
-* `TauCeti.Probability.multivariateTMeasure_eq_bind`: the chi-squared mixture of Gaussian laws.
-* `TauCeti.Probability.multivariateTMeasure_smul_eq_bind_gammaMeasure`: the Gamma precision
+* {forward}`TauCeti.Probability.multivariateTMeasure_eq_bind`: the chi-squared mixture of Gaussian
+  laws.
+* {forward}`TauCeti.Probability.multivariateTMeasure_smul_eq_bind_gammaMeasure`: the Gamma precision
   mixture of Gaussian laws.
-* `TauCeti.Probability.map_affine_multivariateTMeasure`: closure under affine maps.
-* `TauCeti.Probability.ae_mem_affineRange_multivariateTMeasure`: concentration on
-  `m + range S`.
+* {forward}`TauCeti.Probability.map_affine_multivariateTMeasure`: closure under affine maps.
+* {forward}`TauCeti.Probability.ae_mem_affineRange_multivariateTMeasure`: concentration on
+  $`m + \operatorname{range}(S)`.
 
 ## References
 
-* S. Kotz and S. Nadarajah, *Multivariate t Distributions and Their Applications*, Cambridge
+* S. Kotz and S. Nadarajah, _Multivariate t Distributions and Their Applications_, Cambridge
   University Press, 2004, chapter 1.
 -/
 
@@ -58,10 +63,10 @@ namespace TauCeti.Probability
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
 open Classical in
-/-- The multivariate t law with location `m`, scale matrix `S` and `ν` degrees of freedom: the
-law of `m + √(ν / V) • Z` for independent `Z` with law `multivariateGaussian 0 S` and `V` with
-law `chiSquaredMeasure ν`. It is the zero measure unless `0 < ν` and `S` is positive
-semidefinite. -/
+/-- The multivariate t law with location {lean}`m`, scale matrix {lean}`S` and {lean}`ν` degrees of
+freedom: the law of $`m + \sqrt{\nu / V} \cdot Z` for independent $`Z` with law
+{lean}`multivariateGaussian 0 S` and $`V` with law {lean}`chiSquaredMeasure ν`. It is the zero
+measure unless $`0 < \nu` and {lean}`S` is positive semidefinite. -/
 def multivariateTMeasure (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) (ν : ℝ) :
     Measure (EuclideanSpace ℝ ι) :=
   if 0 < ν ∧ S.PosSemidef then
@@ -90,7 +95,7 @@ theorem multivariateTMeasure_of_not_posSemidef (m : EuclideanSpace ℝ ι) {S : 
     (ν : ℝ) (hS : ¬ S.PosSemidef) : multivariateTMeasure m S ν = 0 :=
   ite_eq_right fun h => hS h.2
 
-/-- The location-scale map `(z, v) ↦ m + √(ν / v) • z` is measurable. -/
+/-- The location-scale map $`(z, v) \mapsto m + \sqrt{\nu / v} \cdot z` is measurable. -/
 private theorem measurable_scaleMixture {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] (m : E) (ν : ℝ) :
     Measurable fun z : E × ℝ => m + √(ν / z.2) • z.1 := by
@@ -120,9 +125,10 @@ section HasLaw
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Z : Ω → EuclideanSpace ℝ ι}
   {V : Ω → ℝ}
 
-/-- If `Z` is a centred Gaussian vector with covariance `S` and `V` is an independent
-chi-squared variable with `ν > 0` degrees of freedom, then `m + √(ν / V) • Z` has the
-multivariate t law with location `m`, scale `S` and `ν` degrees of freedom. -/
+/-- If {lean}`Z` is a centred Gaussian vector with covariance {lean}`S` and {lean}`V` is an
+independent chi-squared variable with $`\nu > 0` degrees of freedom, then
+$`m + \sqrt{\nu / V} \cdot Z` has the multivariate t law with location {lean}`m`, scale {lean}`S`
+and {lean}`ν` degrees of freedom. -/
 theorem hasLaw_multivariateT_of_gaussian_chiSquared (m : EuclideanSpace ℝ ι)
     {S : Matrix ι ι ℝ} {ν : ℝ} (hν : 0 < ν) (hS : S.PosSemidef) (hZV : IndepFun Z V P)
     (hZ : HasLaw Z (multivariateGaussian 0 S) P) (hV : HasLaw V (chiSquaredMeasure ν) P) :
@@ -138,8 +144,8 @@ theorem hasLaw_multivariateT_of_gaussian_chiSquared (m : EuclideanSpace ℝ ι)
 end HasLaw
 
 /-- For valid parameters, the multivariate t law is a chi-squared mixture of Gaussian laws: given
-that the chi-squared factor takes the value `v`, the variable is Gaussian with mean `m` and
-covariance `(ν / v) • S`. -/
+that the chi-squared factor takes the value $`v`, the variable is Gaussian with mean {lean}`m` and
+covariance $`(\nu / v) \cdot S`. -/
 theorem multivariateTMeasure_eq_bind (m : EuclideanSpace ℝ ι) {S : Matrix ι ι ℝ} {ν : ℝ}
     (hν : 0 < ν) (hS : S.PosSemidef) :
     multivariateTMeasure m S ν =
@@ -164,10 +170,11 @@ theorem multivariateTMeasure_eq_bind (m : EuclideanSpace ℝ ι) {S : Matrix ι 
   rw [map_add_smul_multivariateGaussian 0 hS m, Real.sq_sqrt (div_pos hν hv).le, smul_zero,
     add_zero]
 
-/-- **Multivariate t laws as Gamma mixtures of Gaussian laws.** For `n, ρ > 0`, mixing the
-Gaussian laws `N(μ, τ⁻¹ • S)` over a Gamma precision `τ` of shape `n / 2` and rate `ρ / 2` gives
-the multivariate t law with location `μ`, scale `(ρ / n) • S` and `n` degrees of freedom. The
-case `ρ = n` is the usual precision representation of `multivariateTMeasure μ S n`. -/
+/-- *Multivariate t laws as Gamma mixtures of Gaussian laws.* For $`n, \rho > 0`, mixing the
+Gaussian laws $`N(\mu, \tau^{-1} \cdot S)` over a Gamma precision $`\tau` of shape $`n / 2` and rate
+$`\rho / 2` gives the multivariate t law with location {lean}`μ`, scale $`(\rho / n) \cdot S` and
+{lean}`n` degrees of freedom. The case $`\rho = n` is the usual precision representation of
+{lean}`multivariateTMeasure μ S n`. -/
 theorem multivariateTMeasure_smul_eq_bind_gammaMeasure (μ : EuclideanSpace ℝ ι)
     {S : Matrix ι ι ℝ} (hS : S.PosSemidef) {n ρ : ℝ} (hn : 0 < n) (hρ : 0 < ρ) :
     multivariateTMeasure μ ((ρ / n) • S) n =
@@ -186,9 +193,9 @@ theorem multivariateTMeasure_smul_eq_bind_gammaMeasure (μ : EuclideanSpace ℝ 
   congr 2
   field_simp
 
-/-- **Affine images of multivariate t laws.** The image under `x ↦ L x + c` is the multivariate
-t law with location `L m + c`, scale `L * S * Lᵀ` and the same degrees of freedom. The matrix
-`L` may be rectangular or rank deficient. -/
+/-- *Affine images of multivariate t laws.* The image under $`x \mapsto L x + c` is the multivariate
+t law with location $`L m + c`, scale $`L \cdot S \cdot L^T` and the same degrees of freedom. The
+matrix {lean}`L` may be rectangular or rank deficient. -/
 @[simp]
 theorem map_affine_multivariateTMeasure (m : EuclideanSpace ℝ ι) {S : Matrix ι ι ℝ}
     (hS : S.PosSemidef) (ν : ℝ) (L : Matrix κ ι ℝ) (c : EuclideanSpace ℝ κ) :

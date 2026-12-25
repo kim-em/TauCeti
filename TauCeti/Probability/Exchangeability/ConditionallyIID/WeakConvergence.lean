@@ -10,24 +10,30 @@ public import TauCeti.Probability.Exchangeability.ConditionallyIID.StrongLaw
 import Mathlib.MeasureTheory.Measure.Portmanteau
 import Mathlib.Probability.Independence.InfinitePi
 import TauCeti.Probability.Exchangeability.ConditionallyIID.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The empirical measures of a conditionally i.i.d. process converge weakly
 
-The conditional strong law gives, for each *fixed* measurable set, almost-sure convergence of the
-empirical frequencies of a conditionally i.i.d. process to the mass the directing measure gives
-that set. This file makes the limit a statement about the empirical measures themselves: almost
-surely, `empiricalMeasure (X · ω) n → ν ω` in the topology of convergence in distribution on
-`ProbabilityMeasure α`.
+The conditional strong law gives, for each _fixed_ measurable set, almost-sure convergence of the
+empirical frequencies of a conditionally i.i.d. process to the mass the directing measure gives that
+set. This file makes the limit a statement about the empirical measures themselves: almost surely,
+$`\operatorname{empiricalMeasure}(X \cdot \omega, n) \to \nu(\omega)` in the topology of
+convergence in distribution on {name (full := MeasureTheory.ProbabilityMeasure)}`ProbabilityMeasure`
+of $`\alpha`.
 
 Weak convergence tests against all bounded continuous functions at once, so the null set has to be
 chosen before the test function is seen, and the fixed-set statement cannot simply be quantified
 afterwards — outside a countable family of sets that interchange is false (see
-`ConditionallyIID/StrongLaw.lean`). What makes the upgrade go through is that a second-countable
-topology has a countable test class: the finite intersections of a countable basis, on which
-`ConditionallyIIDWith.tendsto_empiricalMeasure_apply_ae_forall` provides a single null set, and
-from which `IsPiSystem.tendsto_probabilityMeasure_of_tendsto_of_mem` recovers weak convergence —
-they form a π-system containing arbitrarily small neighbourhoods of every point.
+{module}`TauCeti.Probability.Exchangeability.ConditionallyIID.StrongLaw`). What makes the upgrade go
+through is that a second-countable topology has a countable test class: the finite intersections of
+a countable basis, on which
+{name (full := TauCeti.Probability.ConditionallyIIDWith.tendsto_empiricalMeasure_apply_ae_forall)}`ConditionallyIIDWith.tendsto_empiricalMeasure_apply_ae_forall`
+provides a single null set, and from which
+{name}`IsPiSystem.tendsto_probabilityMeasure_of_tendsto_of_mem` recovers weak convergence — they
+form a π-system containing arbitrarily small neighbourhoods of every point.
 
 The hypotheses on the state space are topological, not standard Borel: a second-countable
 topology whose open sets are measurable is all the argument uses. In particular a Polish space
@@ -35,20 +41,24 @@ with its Borel σ-algebra qualifies.
 
 ## Main results
 
-* `ConditionallyIIDWith.tendsto_empiricalMeasure_ae` — almost surely, the empirical measures
-  converge weakly to the directing measure.
-* `tendsto_pi_empiricalMeasureOfFintype_preimage_nhds` — the i.i.d. case in probability: under
-  the product law of `n + 1` copies of `μ`, the empirical measure lies in a given neighbourhood of
-  `μ` with probability tending to one.
+* {forward (full := TauCeti.Probability.ConditionallyIIDWith.tendsto_empiricalMeasure_ae)}`ConditionallyIIDWith.tendsto_empiricalMeasure_ae`
+  — almost surely, the empirical measures converge weakly to the directing measure.
+* {forward (full := TauCeti.Probability.tendsto_pi_empiricalMeasureOfFintype_preimage_nhds)}`tendsto_pi_empiricalMeasureOfFintype_preimage_nhds`
+  — the i.i.d. case in probability: under the product law of $`n + 1` copies of $`\mu`, the
+  empirical measure lies in a given neighbourhood of $`\mu` with probability tending to one.
 
-The de Finetti endpoint, where the directing measure of an *exchangeable* process has to be
-produced first, is `deFinetti_empiricalMeasure` in `DeFinetti/EmpiricalMeasure.lean`.
+The de Finetti endpoint, where the directing measure of an _exchangeable_ process has to be produced
+first, is
+{name (scope := "TauCeti.Probability.DeFinetti.EmpiricalMeasure")}`deFinetti_empiricalMeasure` in
+{module -checked}`TauCeti.Probability.DeFinetti.EmpiricalMeasure`.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles* (Springer, 2005), §1.1.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_ (Springer, 2005), §1.1.
 
-No material is adapted from `cameronfreer/exchangeability`, which does not treat empirical measures.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which does not
+treat empirical measures.
 -/
 
 public section
@@ -67,15 +77,15 @@ variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α] [TopologicalS
   [SecondCountableTopology α] [OpensMeasurableSpace α]
   {μ : Measure Ω} {X : ℕ → Ω → α} {ν : Ω → ProbabilityMeasure α}
 
-/-- **The empirical measures of a conditionally i.i.d. process converge weakly to its directing
-measure, almost surely.** The convergence is in the topology of convergence in distribution on
-`ProbabilityMeasure α`, and the null set is one and the same for every test function.
+/-- *The empirical measures of a conditionally i.i.d. process converge weakly to its directing
+measure, almost surely.* The convergence is in the topology of convergence in distribution on
+{lean}`ProbabilityMeasure α`, and the null set is one and the same for every test function.
 
-This is the measure-valued form of `ConditionallyIIDWith.tendsto_empiricalMeasure_apply_ae`, which
-gives the same limit one measurable set at a time. It does not follow by interchanging the
+This is the measure-valued form of {name}`ConditionallyIIDWith.tendsto_empiricalMeasure_apply_ae`,
+which gives the same limit one measurable set at a time. It does not follow by interchanging the
 quantifiers there, since no null set serves every measurable set at once; second countability is
 what makes countably many instances suffice, through
-`ConditionallyIIDWith.tendsto_empiricalMeasure_apply_ae_forall`. -/
+{name}`ConditionallyIIDWith.tendsto_empiricalMeasure_apply_ae_forall`. -/
 theorem ConditionallyIIDWith.tendsto_empiricalMeasure_ae [IsFiniteMeasure μ]
     (h : ConditionallyIIDWith μ X ν) :
     ∀ᵐ ω ∂μ, Tendsto (fun n : ℕ => empiricalMeasure (fun i => X i ω) n) atTop (𝓝 (ν ω)) := by
@@ -101,11 +111,11 @@ theorem ConditionallyIIDWith.tendsto_empiricalMeasure_ae [IsFiniteMeasure μ]
     exact NNReal.tendsto_coe.1 <| by
       simpa only [← ProbabilityMeasure.measureReal_eq_coe_coeFn, measureReal_def] using hω s
 
-/-- **Empirical measures of i.i.d. samples concentrate.** Under the product law of `n + 1`
-independent copies of a probability measure `μ`, the empirical measure of the sample lies in a
-given neighbourhood `U` of `μ` (for the topology of convergence in distribution) with probability
-tending to one. This is the in-probability form of Varadarajan's theorem, the i.i.d. case of
-`ConditionallyIIDWith.tendsto_empiricalMeasure_ae`. -/
+/-- *Empirical measures of i.i.d. samples concentrate.* Under the product law of $`n + 1`
+independent copies of a probability measure {lean}`μ`, the empirical measure of the sample lies in a
+given neighbourhood {lean}`U` of {lean}`μ` (for the topology of convergence in distribution) with
+probability tending to one. This is the in-probability form of Varadarajan's theorem, the i.i.d.
+case of {name}`ConditionallyIIDWith.tendsto_empiricalMeasure_ae`. -/
 theorem tendsto_pi_empiricalMeasureOfFintype_preimage_nhds (μ : ProbabilityMeasure α)
     {U : Set (ProbabilityMeasure α)} (hU : U ∈ 𝓝 μ) :
     Tendsto (fun n : ℕ => Measure.pi (fun _ : Fin (n + 1) => (μ : Measure α))

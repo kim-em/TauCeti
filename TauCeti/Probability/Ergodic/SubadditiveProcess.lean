@@ -13,70 +13,80 @@ import TauCeti.Analysis.Subadditive
 import TauCeti.Data.EReal.Operations
 import TauCeti.Dynamics.BirkhoffSum.Integrable
 import TauCeti.Topology.Instances.EReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subadditive processes
 
-This file defines subadditive processes over a transformation `T : Ω → Ω` and proves their basic
-closure properties, characterizing bounds for `subadditiveRate`, Birkhoff-sum upper bounds, and
-the expectation growth theorem via `TauCeti.tendsto_div_ereal_of_subadditive`. It supplies the
+This file defines subadditive processes over a transformation $`T : \Omega \to \Omega` and proves
+their basic closure properties, characterizing bounds for
+{forward (full := TauCeti.subadditiveRate)}`subadditiveRate`, Birkhoff-sum upper bounds, and the
+expectation growth theorem via {name}`TauCeti.tendsto_div_ereal_of_subadditive`. It supplies the
 shared interface feeding Kingman's subadditive ergodic theorem
-(`TauCeti.Probability.Ergodic.Kingman`) and subadditive cocycles such as logarithmic norms and
-logarithmic exterior-power norms of linear cocycles.
+({module -checked}`TauCeti.Probability.Ergodic.Kingman`) and subadditive cocycles such as
+logarithmic norms and logarithmic exterior-power norms of linear cocycles.
 
 ## Main definitions
 
-* `TauCeti.IsSubadditiveProcess`: a sequence `f : ℕ → Ω → ℝ` of almost everywhere strongly
-  measurable functions for `n ≥ 1` satisfying `f (m + n) ≤ f m + f n ∘ T^[m]` almost everywhere
-  for `m, n ≥ 1` (leaving `f 0` unconstrained).
-* `TauCeti.subadditiveRate`: the growth constant `⨅ n > 0, (∫ x, f n x ∂μ) / n` in `EReal`,
-  using the Bochner integral (defaulting to `0` on non-integrable terms) and intended for sequences
-  integrable for `n ≥ 1`.
+* {forward}`TauCeti.IsSubadditiveProcess`: a sequence $`f : \mathbb{N} \to \Omega \to \mathbb{R}` of
+  almost everywhere strongly measurable functions for $`n \ge 1` satisfying
+  $`f (m + n) \le f m + f n \circ T^m` almost everywhere for $`m, n \ge 1` (leaving $`f(0)`
+  unconstrained).
+* {forward}`TauCeti.subadditiveRate`: the growth constant
+  $`\inf_{n > 0} \left(\int f(n)(x)\, d\mu(x)\right) / n` in {name}`EReal`, using the Bochner
+  integral (defaulting to $`0` on non-integrable terms) and intended for sequences integrable for
+  $`n \ge 1`.
 
 ## Main results
 
-* `TauCeti.subadditiveRate_def`, `TauCeti.subadditiveRate_le_div`,
-  `TauCeti.le_subadditiveRate_iff`, `TauCeti.subadditiveRate_lt_iff`,
-  `TauCeti.subadditiveRate_lt_top`, `TauCeti.subadditiveRate_ne_top`,
-  `TauCeti.coe_toReal_subadditiveRate`, `TauCeti.subadditiveRate_nonneg`,
-  `TauCeti.coe_toReal_subadditiveRate_of_nonneg`,
-  `TauCeti.iInf_lintegral_div_eq_ofReal_toReal_subadditiveRate`,
-  `TauCeti.bot_lt_subadditiveRate_of_eventually_mul_le_integral`,
-  `TauCeti.bot_lt_subadditiveRate_of_eventually_ae_mul_le`,
-  `TauCeti.subadditiveRate_eq_of_forall_integral_div_eq`,
-  `TauCeti.subadditiveRate_neg_eq_neg_iSup`,
-  `TauCeti.subadditiveRate_zero`, `TauCeti.subadditiveRate_zero_measure`,
-  `TauCeti.subadditiveRate_const_mul_natCast`, `TauCeti.subadditiveRate_congr_ae`,
-  `TauCeti.subadditiveRate_mono_ae`, and
-  `MeasureTheory.MeasurePreserving.subadditiveRate_birkhoffSum`: unfolding, order, strict witness
-  extraction, finiteness, constant-ratio evaluation, normal forms, congruence, monotonicity, and
-  Birkhoff-sum evaluation of `subadditiveRate`.
-* `TauCeti.isSubadditiveProcess_zero_measure`, `TauCeti.isSubadditiveProcess_const_mul_natCast`,
-  `TauCeti.isSubadditiveProcess_zero`,
-  `MeasureTheory.QuasiMeasurePreserving.isSubadditiveProcess_birkhoffSum` (for a
-  quasi-measure-preserving map `T` and an almost everywhere strongly measurable function `φ`),
-  `TauCeti.IsSubadditiveProcess.congr` (for a quasi-measure-preserving map `T`), and
-  `TauCeti.IsSubadditiveProcess.iterate` (for a positive step `m`): basic constructors, congruence,
-  and iterate subsequences for subadditive processes.
-* `TauCeti.IsSubadditiveProcess.add`, `TauCeti.IsSubadditiveProcess.max`, and
-  `TauCeti.IsSubadditiveProcess.max_const_mul_natCast`: closure of subadditive processes under
-  addition, pointwise maximum, and lower truncation `max (f n) (c * n)`.
-* `TauCeti.IsSubadditiveProcess.ae_le_birkhoffSum`,
-  `TauCeti.IsSubadditiveProcess.ae_le_birkhoffSum_max_zero`,
-  `TauCeti.IsSubadditiveProcess.integrable_of_ae_le` (over a measure-preserving map `T`),
-  `TauCeti.IsSubadditiveProcess.ae_le_birkhoffSum_iterate`, and
-  `TauCeti.IsSubadditiveProcess.ae_le_birkhoffSum_iterate_add_birkhoffSum_mod`:
-  `f n ≤ birkhoffSum T (f 1) n` and `f n ≤ birkhoffSum T (max (f 1 ·) 0) n` almost everywhere for
-  all `n > 0`, integrability from an integrable lower bound when `max (f 1 ·) 0` is integrable,
-  `f (q * m) ≤ birkhoffSum T^[m] (f m) q` almost everywhere for `m, q > 0`, and block-remainder
-  upper bounds almost everywhere for `m > 0` and all `n > 0`.
-* `TauCeti.IsSubadditiveProcess.tendsto_integral_div`,
-  `TauCeti.IsSubadditiveProcess.tendsto_integral_div_of_coe_eq_subadditiveRate`,
-  `TauCeti.IsSubadditiveProcess.subadditiveRate_iterate`, and
-  `TauCeti.IsSubadditiveProcess.subadditiveRate_add`: for subadditive processes over a
-  measure-preserving map `T` integrable for all `n > 0`, `(∫ f n) / n → subadditiveRate μ f` in
-  `EReal` (and in `ℝ` when finite), positive-integer scaling under `iterate` (`m > 0`), and
-  additivity of `subadditiveRate`.
+* {forward}`TauCeti.subadditiveRate_def`, {forward}`TauCeti.subadditiveRate_le_div`,
+  {forward}`TauCeti.le_subadditiveRate_iff`, {forward}`TauCeti.subadditiveRate_lt_iff`,
+  {forward}`TauCeti.subadditiveRate_lt_top`, {forward}`TauCeti.subadditiveRate_ne_top`,
+  {forward}`TauCeti.coe_toReal_subadditiveRate`, {forward}`TauCeti.subadditiveRate_nonneg`,
+  {forward}`TauCeti.coe_toReal_subadditiveRate_of_nonneg`,
+  {forward}`TauCeti.iInf_lintegral_div_eq_ofReal_toReal_subadditiveRate`,
+  {forward}`TauCeti.bot_lt_subadditiveRate_of_eventually_mul_le_integral`,
+  {forward}`TauCeti.bot_lt_subadditiveRate_of_eventually_ae_mul_le`,
+  {forward}`TauCeti.subadditiveRate_eq_of_forall_integral_div_eq`,
+  {forward}`TauCeti.subadditiveRate_neg_eq_neg_iSup`, {forward}`TauCeti.subadditiveRate_zero`,
+  {forward}`TauCeti.subadditiveRate_zero_measure`,
+  {forward}`TauCeti.subadditiveRate_const_mul_natCast`, {forward}`TauCeti.subadditiveRate_congr_ae`,
+  {forward}`TauCeti.subadditiveRate_mono_ae`, and
+  {forward}`MeasureTheory.MeasurePreserving.subadditiveRate_birkhoffSum`: unfolding, order, strict
+  witness extraction, finiteness, constant-ratio evaluation, normal forms, congruence, monotonicity,
+  and Birkhoff-sum evaluation of {forward (full := TauCeti.subadditiveRate)}`subadditiveRate`.
+* {forward}`TauCeti.isSubadditiveProcess_zero_measure`,
+  {forward}`TauCeti.isSubadditiveProcess_const_mul_natCast`,
+  {forward}`TauCeti.isSubadditiveProcess_zero`,
+  {forward}`MeasureTheory.QuasiMeasurePreserving.isSubadditiveProcess_birkhoffSum` (for a
+  quasi-measure-preserving map $`T` and an almost everywhere strongly measurable function
+  $`\varphi`), {forward}`TauCeti.IsSubadditiveProcess.congr` (for a quasi-measure-preserving map
+  $`T`), and {forward}`TauCeti.IsSubadditiveProcess.iterate` (for a positive step $`m`): basic
+  constructors, congruence, and iterate subsequences for subadditive processes.
+* {forward}`TauCeti.IsSubadditiveProcess.add`, {forward}`TauCeti.IsSubadditiveProcess.max`, and
+  {forward}`TauCeti.IsSubadditiveProcess.max_const_mul_natCast`: closure of subadditive processes
+  under addition, pointwise maximum, and lower truncation $`\max(f(n), c \cdot n)`.
+* {forward}`TauCeti.IsSubadditiveProcess.ae_le_birkhoffSum`,
+  {forward}`TauCeti.IsSubadditiveProcess.ae_le_birkhoffSum_max_zero`,
+  {forward}`TauCeti.IsSubadditiveProcess.integrable_of_ae_le` (over a measure-preserving map $`T`),
+  {forward}`TauCeti.IsSubadditiveProcess.ae_le_birkhoffSum_iterate`, and
+  {forward}`TauCeti.IsSubadditiveProcess.ae_le_birkhoffSum_iterate_add_birkhoffSum_mod`:
+  $`f(n) \le \operatorname{birkhoffSum}(T, f(1), n)` and
+  $`f(n) \le \operatorname{birkhoffSum}(T, \max(f(1) \cdot, 0), n)` almost everywhere for all
+  $`n > 0`, integrability from an integrable lower bound when $`\max (f 1 \cdot) 0` is integrable,
+  $`f(q \cdot m) \le \operatorname{birkhoffSum}(T^{m}, f(m), q)` almost everywhere for $`m, q > 0`,
+  and block-remainder upper bounds almost everywhere for $`m > 0` and all $`n > 0`.
+* {forward}`TauCeti.IsSubadditiveProcess.tendsto_integral_div`,
+  {forward}`TauCeti.IsSubadditiveProcess.tendsto_integral_div_of_coe_eq_subadditiveRate`,
+  {forward}`TauCeti.IsSubadditiveProcess.subadditiveRate_iterate`, and
+  {forward}`TauCeti.IsSubadditiveProcess.subadditiveRate_add`: for subadditive processes over a
+  measure-preserving map $`T` integrable for all $`n > 0`,
+  $`\left(\int f(n)\right) / n \to \operatorname{subadditiveRate}(\mu, f)` in {name}`EReal` (and in
+  $`\mathbb{R}` when finite), positive-integer scaling under
+  {forward (full := TauCeti.IsSubadditiveProcess.iterate)}`iterate` ($`m > 0`), and additivity of
+  {forward (full := TauCeti.subadditiveRate)}`subadditiveRate`.
 
 ## References
 
@@ -100,63 +110,65 @@ section SubadditiveProcess
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {T : Ω → Ω}
 
-/-- A subadditive process over `T`: almost everywhere strongly measurable functions `f n`, `n ≥ 1`,
-satisfying `f (m + n) ≤ f m + f n ∘ T^[m]` almost everywhere for `m, n ≥ 1`. The term `f 0` is
-unconstrained. -/
+/-- A subadditive process over {lean}`T`: almost everywhere strongly measurable functions $`f(n)`,
+$`n \ge 1`, satisfying $`f (m + n) \le f m + f n \circ T^m` almost everywhere for $`m, n \ge 1`. The
+term {lean}`f 0` is unconstrained. -/
 structure IsSubadditiveProcess (μ : Measure Ω) (T : Ω → Ω) (f : ℕ → Ω → ℝ) : Prop where
-  /-- Each `f n` for `n > 0` is almost everywhere strongly measurable with respect to `μ`. -/
+  /-- Each {lean}`f n` for $`n > 0` is almost everywhere strongly measurable with respect to
+  {lean}`μ`. -/
   aestronglyMeasurable : ∀ n, 0 < n → AEStronglyMeasurable (f n) μ
-  /-- Almost-everywhere subadditivity `f (m + n) ≤ f m + f n ∘ T^[m]` for all `m, n > 0`. -/
+  /-- Almost-everywhere subadditivity {lean}`f (m + n) ≤ f m + f n ∘ T^[m]` for all $`m, n > 0`. -/
   ae_le : ∀ m n, 0 < m → 0 < n → ∀ᵐ x ∂μ, f (m + n) x ≤ f m x + f n (T^[m] x)
 
-/-- The growth constant `γ = inf_{n ≥ 1} (∫ f n) / n` of a subadditive process, in `EReal`.
-Defined via the Bochner integral (which defaults to `0` on non-integrable terms) and intended for
-sequences `f` with `Integrable (f n) μ` for all `n ≥ 1`. -/
+/-- The growth constant $`\gamma = \inf_{n \ge 1} \left(\int f(n)\right) / n` of a subadditive
+process, in {name}`EReal`. Defined via the Bochner integral (which defaults to $`0` on
+non-integrable terms) and intended for sequences {lean}`f` with
+$`\operatorname{Integrable}(f(n), \mu)` for all $`n \ge 1`. -/
 def subadditiveRate (μ : Measure Ω) (f : ℕ → Ω → ℝ) : EReal :=
   ⨅ (n : ℕ) (_ : 0 < n), (((∫ x, f n x ∂μ) / n : ℝ) : EReal)
 
-/-- Unfolding lemma for `subadditiveRate`. -/
+/-- Unfolding lemma for {name}`subadditiveRate`. -/
 theorem subadditiveRate_def (μ : Measure Ω) (f : ℕ → Ω → ℝ) :
     subadditiveRate μ f = ⨅ (n : ℕ) (_ : 0 < n), (((∫ x, f n x ∂μ) / n : ℝ) : EReal) := by
   rfl
 
-/-- For every `n > 0`, `subadditiveRate μ f` is at most `(∫ x, f n x ∂μ) / n`. -/
+/-- For every $`n > 0`, {lean}`subadditiveRate μ f` is at most {lean}`(∫ x, f n x ∂μ) / n`. -/
 theorem subadditiveRate_le_div {f : ℕ → Ω → ℝ} {n : ℕ} (hn : 0 < n) :
     subadditiveRate μ f ≤ (((∫ x, f n x ∂μ) / n : ℝ) : EReal) := by
   rw [subadditiveRate_def]
   exact iInf₂_le (f := fun k _ ↦ (((∫ x, f k x ∂μ) / k : ℝ) : EReal)) n hn
 
-/-- `a ≤ subadditiveRate μ f` holds iff `a` is bounded above by every normalized expectation
-`(∫ x, f n x ∂μ) / n` for `n > 0`. -/
+/-- {lean}`a ≤ subadditiveRate μ f` holds iff {lean}`a` is bounded above by every normalized
+expectation $`\left(\int f(n)(x)\, d\mu(x)\right) / n` for $`n > 0`. -/
 theorem le_subadditiveRate_iff {f : ℕ → Ω → ℝ} {a : EReal} :
     a ≤ subadditiveRate μ f ↔ ∀ n, 0 < n → a ≤ (((∫ x, f n x ∂μ) / n : ℝ) : EReal) := by
   rw [subadditiveRate_def]
   exact le_iInf₂_iff
 
-/-- `subadditiveRate μ f < a` holds iff some normalized expectation `(∫ x, f n x ∂μ) / n` with
-`n > 0` is strictly less than `a`. -/
+/-- {lean}`subadditiveRate μ f < a` holds iff some normalized expectation
+$`\left(\int f(n)(x)\, d\mu(x)\right) / n` with $`n > 0` is strictly less than {lean}`a`. -/
 theorem subadditiveRate_lt_iff {f : ℕ → Ω → ℝ} {a : EReal} :
     subadditiveRate μ f < a ↔ ∃ n, 0 < n ∧ (((∫ x, f n x ∂μ) / n : ℝ) : EReal) < a := by
   simp only [subadditiveRate_def, iInf_lt_iff, exists_prop]
 
-/-- `subadditiveRate μ f` is never `⊤`. -/
+/-- {lean}`subadditiveRate μ f` is never {lean}`(⊤ : EReal)`. -/
 @[simp]
 theorem subadditiveRate_lt_top (μ : Measure Ω) (f : ℕ → Ω → ℝ) : subadditiveRate μ f < ⊤ :=
   (subadditiveRate_le_div one_pos).trans_lt (EReal.coe_lt_top _)
 
-/-- `subadditiveRate μ f` is not equal to `⊤`. -/
+/-- {lean}`subadditiveRate μ f` is not equal to {lean}`(⊤ : EReal)`. -/
 @[simp]
 theorem subadditiveRate_ne_top (μ : Measure Ω) (f : ℕ → Ω → ℝ) : subadditiveRate μ f ≠ ⊤ :=
   (subadditiveRate_lt_top μ f).ne
 
-/-- When `⊥ < subadditiveRate μ f`, `subadditiveRate μ f` is the coercion of its `.toReal`
-value. -/
+/-- When {lean}`⊥ < subadditiveRate μ f`, {lean}`subadditiveRate μ f` is the coercion of its
+{name}`EReal.toReal` value. -/
 theorem coe_toReal_subadditiveRate {f : ℕ → Ω → ℝ} (hγ : ⊥ < subadditiveRate μ f) :
     ((subadditiveRate μ f).toReal : EReal) = subadditiveRate μ f :=
   EReal.coe_toReal (subadditiveRate_ne_top μ f) hγ.ne'
 
-/-- If the expectations eventually satisfy a linear lower bound `c * n ≤ ∫ x, f n x ∂μ`, then
-`⊥ < subadditiveRate μ f`. -/
+/-- If the expectations eventually satisfy a linear lower bound
+$`c \cdot n \le \int f(n)(x)\, d\mu(x)`, then {lean}`⊥ < subadditiveRate μ f`. -/
 theorem bot_lt_subadditiveRate_of_eventually_mul_le_integral {f : ℕ → Ω → ℝ} {c : ℝ}
     (hc : ∀ᶠ n in atTop, c * n ≤ ∫ x, f n x ∂μ) :
     ⊥ < subadditiveRate μ f := by
@@ -167,8 +179,8 @@ theorem bot_lt_subadditiveRate_of_eventually_mul_le_integral {f : ℕ → Ω →
   exact lt_of_lt_of_le (EReal.bot_lt_coe m)
     (le_subadditiveRate_iff.mpr fun n _ ↦ EReal.coe_le_coe_iff.mpr (hm (Set.mem_range_self n)))
 
-/-- If an integrable function `u` satisfies `u x * n ≤ f n x` almost everywhere for all
-sufficiently large `n`, then `⊥ < subadditiveRate μ f`. -/
+/-- If an integrable function {lean}`u` satisfies $`u(x) \cdot n \le f(n, x)` almost everywhere for
+all sufficiently large $`n`, then {lean}`⊥ < subadditiveRate μ f`. -/
 theorem bot_lt_subadditiveRate_of_eventually_ae_mul_le {f : ℕ → Ω → ℝ} {u : Ω → ℝ}
     (hu : Integrable u μ) (hc : ∀ᶠ n in atTop, ∀ᵐ x ∂μ, u x * n ≤ f n x) :
     ⊥ < subadditiveRate μ f := by
@@ -181,17 +193,17 @@ theorem bot_lt_subadditiveRate_of_eventually_ae_mul_le {f : ℕ → Ω → ℝ} 
   · rw [integral_undef hi]
     exact mul_nonpos_of_nonpos_of_nonneg (min_le_right _ _) (Nat.cast_nonneg n)
 
-/-- If every normalized expectation `(∫ x, f n x ∂μ) / n` for `n > 0` equals `c`, then
-`subadditiveRate μ f = (c : EReal)`. -/
+/-- If every normalized expectation $`\left(\int f(n)(x)\, d\mu(x)\right) / n` for $`n > 0` equals
+{lean}`c`, then {lean}`subadditiveRate μ f = (c : EReal)`. -/
 theorem subadditiveRate_eq_of_forall_integral_div_eq {f : ℕ → Ω → ℝ} {c : ℝ}
     (hc : ∀ n, 0 < n → (∫ x, f n x ∂μ) / n = c) :
     subadditiveRate μ f = (c : EReal) :=
   le_antisymm ((subadditiveRate_le_div one_pos).trans_eq (by rw [hc 1 one_pos]))
     (le_subadditiveRate_iff.mpr fun n hn ↦ by rw [hc n hn])
 
-/-- If the normalized expectations of `f` for positive indices are nonnegative and bounded
-above, the subadditive rate of `-f` is minus their real supremum. Nonnegativity makes the
-empty inner supremum at `n = 0`, whose value in `ℝ` is `0`, harmless. -/
+/-- If the normalized expectations of {lean}`f` for positive indices are nonnegative and bounded
+above, the subadditive rate of $`-f` is minus their real supremum. Nonnegativity makes the
+empty inner supremum at $`n = 0`, whose value in $`\mathbb{R}` is $`0`, harmless. -/
 theorem subadditiveRate_neg_eq_neg_iSup {f : ℕ → Ω → ℝ} {c : ℝ}
     (hf : ∀ n, 0 < n → 0 ≤ (∫ x, f n x ∂μ) / n ∧ (∫ x, f n x ∂μ) / n ≤ c) :
     subadditiveRate μ (fun n x ↦ -f n x) =
@@ -223,12 +235,13 @@ theorem subadditiveRate_neg_eq_neg_iSup {f : ℕ → Ω → ℝ} {c : ℝ}
     Real.iSup_le (fun n ↦ Real.iSup_le (fun hn ↦ by linarith [hr n hn]) h0) h0
   linarith
 
-/-- The subadditive rate with respect to the zero measure is `0`. -/
+/-- The subadditive rate with respect to the zero measure is $`0`. -/
 @[simp]
 theorem subadditiveRate_zero_measure (f : ℕ → Ω → ℝ) : subadditiveRate (0 : Measure Ω) f = 0 :=
   subadditiveRate_eq_of_forall_integral_div_eq fun _ _ ↦ by simp
 
-/-- The subadditive rate of the linear constant process `n ↦ c * n` is `c * μ.real Set.univ`. -/
+/-- The subadditive rate of the linear constant process $`n \mapsto c \cdot n` is
+{lean}`c * μ.real Set.univ`. -/
 @[simp]
 theorem subadditiveRate_const_mul_natCast (μ : Measure Ω) (c : ℝ) :
     subadditiveRate μ (fun n _ ↦ c * n) = ((c * μ.real Set.univ : ℝ) : EReal) :=
@@ -237,20 +250,20 @@ theorem subadditiveRate_const_mul_natCast (μ : Measure Ω) (c : ℝ) :
     rw [integral_const, smul_eq_mul]
     field_simp
 
-/-- The subadditive rate of the identically zero process is `0`. -/
+/-- The subadditive rate of the identically zero process is $`0`. -/
 @[simp]
 theorem subadditiveRate_zero (μ : Measure Ω) : subadditiveRate μ (fun _ _ ↦ 0) = 0 := by
   simpa using subadditiveRate_const_mul_natCast μ 0
 
-/-- Almost-everywhere equal sequences for `n > 0` have the same subadditive rate. -/
+/-- Almost-everywhere equal sequences for $`n > 0` have the same subadditive rate. -/
 theorem subadditiveRate_congr_ae {f g : ℕ → Ω → ℝ} (hfg : ∀ n, 0 < n → f n =ᵐ[μ] g n) :
     subadditiveRate μ f = subadditiveRate μ g := by
   simp only [subadditiveRate_def]
   refine iInf_congr fun n ↦ iInf_congr fun hn ↦ ?_
   rw [integral_congr_ae (hfg n hn)]
 
-/-- Monotonicity of `subadditiveRate`: if `f n ≤ g n` almost everywhere for all `n > 0` and both
-processes are integrable, then `subadditiveRate μ f ≤ subadditiveRate μ g`. -/
+/-- Monotonicity of {name}`subadditiveRate`: if $`f n \le g n` almost everywhere for all $`n > 0`
+and both processes are integrable, then {lean}`subadditiveRate μ f ≤ subadditiveRate μ g`. -/
 theorem subadditiveRate_mono_ae {f g : ℕ → Ω → ℝ} (hfg : ∀ n, 0 < n → f n ≤ᵐ[μ] g n)
     (hf : ∀ n, 0 < n → Integrable (f n) μ) (hg : ∀ n, 0 < n → Integrable (g n) μ) :
     subadditiveRate μ f ≤ subadditiveRate μ g := by
@@ -266,22 +279,22 @@ theorem isSubadditiveProcess_zero_measure (T : Ω → Ω) (f : ℕ → Ω → �
   aestronglyMeasurable _ _ := aestronglyMeasurable_zero_measure _
   ae_le _ _ _ _ := by simp
 
-/-- The deterministic linear sequence `(n, x) ↦ c * n` is a subadditive process over any map
-`T`. -/
+/-- The deterministic linear sequence $`(n, x) \mapsto c \cdot n` is a subadditive process over any
+map {lean}`T`. -/
 @[simp]
 theorem isSubadditiveProcess_const_mul_natCast (μ : Measure Ω) (T : Ω → Ω) (c : ℝ) :
     IsSubadditiveProcess μ T (fun n _ ↦ c * n) where
   aestronglyMeasurable _ _ := aestronglyMeasurable_const
   ae_le _ _ _ _ := ae_of_all _ fun _ ↦ le_of_eq (by push_cast; ring)
 
-/-- The identically zero sequence is a subadditive process over any map `T`. -/
+/-- The identically zero sequence is a subadditive process over any map {lean}`T`. -/
 @[simp]
 theorem isSubadditiveProcess_zero (μ : Measure Ω) (T : Ω → Ω) :
     IsSubadditiveProcess μ T (fun _ _ ↦ 0) := by
   simpa only [zero_mul] using isSubadditiveProcess_const_mul_natCast μ T 0
 
-/-- Over a quasi-measure-preserving map `T`, a sequence that agrees almost everywhere with a
-subadditive process for all `n > 0` is itself a subadditive process. -/
+/-- Over a quasi-measure-preserving map {lean}`T`, a sequence that agrees almost everywhere with a
+subadditive process for all $`n > 0` is itself a subadditive process. -/
 theorem IsSubadditiveProcess.congr (hT : QuasiMeasurePreserving T μ μ) {f g : ℕ → Ω → ℝ}
     (hf : IsSubadditiveProcess μ T f) (hfg : ∀ n, 0 < n → f n =ᵐ[μ] g n) :
     IsSubadditiveProcess μ T g where
@@ -291,8 +304,8 @@ theorem IsSubadditiveProcess.congr (hT : QuasiMeasurePreserving T μ μ) {f g : 
       (hT.iterate m).ae (hfg n hn)] with x hle hmn hmx hnx
     linarith
 
-/-- Passing to multiples of a positive step `m` yields a subadditive process over the iterate
-`T^[m]`. -/
+/-- Passing to multiples of a positive step {lean}`m` yields a subadditive process over the iterate
+$`T^m`. -/
 theorem IsSubadditiveProcess.iterate {f : ℕ → Ω → ℝ} (hf : IsSubadditiveProcess μ T f)
     {m : ℕ} (hm : 0 < m) : IsSubadditiveProcess μ T^[m] (fun k x ↦ f (k * m) x) where
   aestronglyMeasurable k hk := hf.aestronglyMeasurable (k * m) (Nat.mul_pos hk hm)
@@ -301,16 +314,18 @@ theorem IsSubadditiveProcess.iterate {f : ℕ → Ω → ℝ} (hf : IsSubadditiv
       rw [Nat.add_mul, ← iterate_mul, Nat.mul_comm m k]
       exact hx
 
-/-- For a quasi-measure-preserving map `T` and an almost everywhere strongly measurable function
-`φ`, the Birkhoff sums `n ↦ birkhoffSum T φ n` satisfy `IsSubadditiveProcess`. -/
+/-- For a quasi-measure-preserving map {lean}`T` and an almost everywhere strongly measurable
+function {lean}`φ`, the Birkhoff sums {lean}`fun n ↦ birkhoffSum T φ n` satisfy
+{name}`IsSubadditiveProcess`.
+-/
 theorem _root_.MeasureTheory.QuasiMeasurePreserving.isSubadditiveProcess_birkhoffSum
     (hT : QuasiMeasurePreserving T μ μ) {φ : Ω → ℝ} (hφ : AEStronglyMeasurable φ μ) :
     IsSubadditiveProcess μ T (fun n ↦ birkhoffSum T φ n) where
   aestronglyMeasurable _ _ := aestronglyMeasurable_birkhoffSum hT hφ
   ae_le m n _ _ := ae_of_all _ fun x ↦ (birkhoffSum_add_right_apply T φ m n x).le
 
-/-- For a measure-preserving map `T` and an integrable function `φ`, the subadditive rate of the
-Birkhoff sum sequence `n ↦ birkhoffSum T φ n` equals `∫ φ`. -/
+/-- For a measure-preserving map {lean}`T` and an integrable function {lean}`φ`, the subadditive
+rate of the Birkhoff sum sequence {lean}`fun n ↦ birkhoffSum T φ n` equals $`\int \varphi`. -/
 @[simp]
 theorem _root_.MeasureTheory.MeasurePreserving.subadditiveRate_birkhoffSum
     (hT : MeasurePreserving T μ μ) {φ : Ω → ℝ} (hφ : Integrable φ μ) :
@@ -337,14 +352,15 @@ protected theorem IsSubadditiveProcess.max {f g : ℕ → Ω → ℝ} (hf : IsSu
     exact max_le (hfx.trans (add_le_add (le_max_left _ _) (le_max_left _ _)))
       (hgx.trans (add_le_add (le_max_right _ _) (le_max_right _ _)))
 
-/-- Truncating a subadditive process from below by `n ↦ c * n` yields a subadditive process. -/
+/-- Truncating a subadditive process from below by $`n \mapsto c \cdot n` yields a subadditive
+process. -/
 theorem IsSubadditiveProcess.max_const_mul_natCast {f : ℕ → Ω → ℝ}
     (hf : IsSubadditiveProcess μ T f) (c : ℝ) :
     IsSubadditiveProcess μ T (fun n x ↦ max (f n x) (c * n)) :=
   hf.max (isSubadditiveProcess_const_mul_natCast μ T c)
 
-/-- Every term `f n` (`n ≥ 1`) of a subadditive process is almost everywhere bounded above by the
-`n`-th Birkhoff sum of `f 1`. -/
+/-- Every term {lean}`f n` ($`n \ge 1`) of a subadditive process is almost everywhere bounded above
+by the {lean}`n`-th Birkhoff sum of {lean}`f 1`. -/
 theorem IsSubadditiveProcess.ae_le_birkhoffSum {f : ℕ → Ω → ℝ}
     (hf : IsSubadditiveProcess μ T f) {n : ℕ} (hn : 0 < n) :
     ∀ᵐ x ∂μ, f n x ≤ birkhoffSum T (f 1) n x := by
@@ -358,8 +374,8 @@ theorem IsSubadditiveProcess.ae_le_birkhoffSum {f : ℕ → Ω → ℝ}
       rw [birkhoffSum_succ_apply]
       exact h1.trans (add_le_add h2 le_rfl)
 
-/-- Every term `f n` (`n ≥ 1`) of a subadditive process is almost everywhere bounded above by the
-`n`-th Birkhoff sum of `max (f 1 ·) 0`. -/
+/-- Every term {lean}`f n` ($`n \ge 1`) of a subadditive process is almost everywhere bounded above
+by the {lean}`n`-th Birkhoff sum of {lean}`max (f 1 ·) 0`. -/
 theorem IsSubadditiveProcess.ae_le_birkhoffSum_max_zero {f : ℕ → Ω → ℝ}
     (hf : IsSubadditiveProcess μ T f) {n : ℕ} (hn : 0 < n) :
     ∀ᵐ x ∂μ, f n x ≤ birkhoffSum T (fun y ↦ max (f 1 y) 0) n x :=
@@ -367,9 +383,9 @@ theorem IsSubadditiveProcess.ae_le_birkhoffSum_max_zero {f : ℕ → Ω → ℝ}
     simp_rw [birkhoffSum] at hx ⊢
     exact hx.trans (Finset.sum_le_sum fun _ _ ↦ le_max_left _ _)
 
-/-- A term `f n` (`n ≥ 1`) of a subadditive process over a measure-preserving map `T` with
-integrable `max (f 1 ·) 0` is integrable whenever it is bounded below almost everywhere by an
-integrable function `u`. -/
+/-- A term {lean}`f n` ($`n \ge 1`) of a subadditive process over a measure-preserving map {lean}`T`
+with integrable {lean}`max (f 1 ·) 0` is integrable whenever it is bounded below almost everywhere
+by an integrable function {lean}`u`. -/
 theorem IsSubadditiveProcess.integrable_of_ae_le (hT : MeasurePreserving T μ μ)
     {f : ℕ → Ω → ℝ} (hf : IsSubadditiveProcess μ T f)
     (hf1 : Integrable (fun x ↦ max (f 1 x) 0) μ)
@@ -378,16 +394,16 @@ theorem IsSubadditiveProcess.integrable_of_ae_le (hT : MeasurePreserving T μ μ
   integrable_of_le_of_le (hf.aestronglyMeasurable n hn) huf (hf.ae_le_birkhoffSum_max_zero hn)
     hu (integrable_birkhoffSum hT hf1)
 
-/-- Block subadditivity over `T^[m]`: `f (q * m)` (`q, m ≥ 1`) is almost everywhere bounded above by
-the `q`-th Birkhoff sum of `f m` under `T^[m]`. -/
+/-- Block subadditivity over $`T^m`: {lean}`f (q * m)` ($`q, m \ge 1`) is almost everywhere bounded
+above by the {lean}`q`-th Birkhoff sum of {lean}`f m` under $`T^m`. -/
 theorem IsSubadditiveProcess.ae_le_birkhoffSum_iterate {f : ℕ → Ω → ℝ}
     (hf : IsSubadditiveProcess μ T f) {m : ℕ} (hm : 0 < m) {q : ℕ} (hq : 0 < q) :
     ∀ᵐ x ∂μ, f (q * m) x ≤ birkhoffSum T^[m] (f m) q x := by
   simpa only [one_mul] using (hf.iterate hm).ae_le_birkhoffSum hq
 
-/-- Block-remainder upper bound for a subadditive process: for `m > 0` and all `n > 0`,
-`f n ≤ birkhoffSum T^[m] (f m) (n / m) + birkhoffSum T (f 1) (n % m) ∘ T^[m]^[n / m]` almost
-everywhere. -/
+/-- Block-remainder upper bound for a subadditive process: for $`m > 0` and all $`n > 0`,
+$`f(n) \le \operatorname{birkhoffSum}(T^{m}, f(m), n / m) + \operatorname{birkhoffSum}(T, f(1), n \bmod m) \circ (T^{m})^{n / m}`
+almost everywhere. -/
 theorem IsSubadditiveProcess.ae_le_birkhoffSum_iterate_add_birkhoffSum_mod {f : ℕ → Ω → ℝ}
     (hf : IsSubadditiveProcess μ T f) {m : ℕ} (hm : 0 < m) :
     ∀ᵐ x ∂μ, ∀ n : ℕ, 0 < n → f n x ≤ birkhoffSum T^[m] (f m) (n / m) x +
@@ -419,8 +435,8 @@ theorem IsSubadditiveProcess.ae_le_birkhoffSum_iterate_add_birkhoffSum_mod {f : 
       linarith [ih]
   simpa only [Nat.div_add_mod' n m] using hr (n % m)
 
-/-- Over a measure-preserving map `T`, the expectations of an integrable subadditive process grow at
-the rate `subadditiveRate μ f`. -/
+/-- Over a measure-preserving map {lean}`T`, the expectations of an integrable subadditive process
+grow at the rate {lean}`subadditiveRate μ f`. -/
 theorem IsSubadditiveProcess.tendsto_integral_div (hT : MeasurePreserving T μ μ)
     {f : ℕ → Ω → ℝ} (hf : IsSubadditiveProcess μ T f) (hint : ∀ n, 0 < n → Integrable (f n) μ) :
     Tendsto (fun n : ℕ ↦ (((∫ x, f n x ∂μ) / n : ℝ) : EReal)) atTop
@@ -432,9 +448,9 @@ theorem IsSubadditiveProcess.tendsto_integral_div (hT : MeasurePreserving T μ �
     simpa only [Pi.add_apply, integral_add (hint m hm) hcomp,
       (hT.iterate m).hasLaw.integral_comp (hint n hn).aestronglyMeasurable] using hle
 
-/-- For a subadditive process over a measure-preserving map `T` with `f n` integrable for all
-`n > 0`, if `subadditiveRate μ f` equals a real value `r`, then `(∫ x, f n x ∂μ) / n → r` in
-`ℝ`. -/
+/-- For a subadditive process over a measure-preserving map {lean}`T` with $`f(n)` integrable for
+all $`n > 0`, if {lean}`subadditiveRate μ f` equals a real value {lean}`r`, then
+$`\left(\int f(n)(x)\, d\mu(x)\right) / n \to r` in $`\mathbb{R}`. -/
 theorem IsSubadditiveProcess.tendsto_integral_div_of_coe_eq_subadditiveRate
     (hT : MeasurePreserving T μ μ) {f : ℕ → Ω → ℝ} (hf : IsSubadditiveProcess μ T f)
     (hint : ∀ n, 0 < n → Integrable (f n) μ) {r : ℝ} (hr : (r : EReal) = subadditiveRate μ f) :
@@ -443,8 +459,8 @@ theorem IsSubadditiveProcess.tendsto_integral_div_of_coe_eq_subadditiveRate
   rw [hr]
   exact hf.tendsto_integral_div hT hint
 
-/-- Over a measure-preserving map `T`, passing to multiples of a positive step `m` scales the
-subadditive rate of a subadditive process integrable for all `n > 0` by `m`. -/
+/-- Over a measure-preserving map {lean}`T`, passing to multiples of a positive step {lean}`m`
+scales the subadditive rate of a subadditive process integrable for all $`n > 0` by {lean}`m`. -/
 theorem IsSubadditiveProcess.subadditiveRate_iterate (hT : MeasurePreserving T μ μ)
     {f : ℕ → Ω → ℝ} (hf : IsSubadditiveProcess μ T f) (hint : ∀ n, 0 < n → Integrable (f n) μ)
     {m : ℕ} (hm : 0 < m) :
@@ -466,8 +482,8 @@ theorem IsSubadditiveProcess.subadditiveRate_iterate (hT : MeasurePreserving T �
     ((hf.iterate hm).tendsto_integral_div (hT.iterate m) fun k hk ↦ hint _ (Nat.mul_pos hk hm))
     hmul
 
-/-- Over a measure-preserving map `T`, `subadditiveRate` is additive on sums of integrable
-subadditive processes. -/
+/-- Over a measure-preserving map {lean}`T`, {name}`subadditiveRate` is additive on sums of
+integrable subadditive processes. -/
 theorem IsSubadditiveProcess.subadditiveRate_add (hT : MeasurePreserving T μ μ)
     {f g : ℕ → Ω → ℝ} (hf : IsSubadditiveProcess μ T f) (hg : IsSubadditiveProcess μ T g)
     (hf_int : ∀ n, 0 < n → Integrable (f n) μ)
@@ -488,14 +504,15 @@ theorem subadditiveRate_nonneg {f : ℕ → Ω → ℝ} (hf : ∀ n, 0 < n → 0
   le_subadditiveRate_iff.2 fun n hn ↦ EReal.coe_nonneg.2
     (div_nonneg (integral_nonneg_of_ae (hf n hn)) n.cast_nonneg)
 
-/-- If each positive-time term is a.e. nonnegative, `subadditiveRate μ f` is the coercion of its
-`.toReal`. -/
+/-- If each positive-time term is a.e. nonnegative, {lean}`subadditiveRate μ f` is the coercion of
+its {name}`EReal.toReal`. -/
 theorem coe_toReal_subadditiveRate_of_nonneg {f : ℕ → Ω → ℝ} (hf : ∀ n, 0 < n → 0 ≤ᵐ[μ] f n) :
     ((subadditiveRate μ f).toReal : EReal) = subadditiveRate μ f :=
   coe_toReal_subadditiveRate (EReal.bot_lt_zero.trans_le (subadditiveRate_nonneg hf))
 
-/-- For a sequence of `ℝ≥0`-valued functions whose positive-time terms are integrable, the infimum
-of `(∫⁻ f n) / n` over `n ≥ 1` is the subadditive rate, which is then finite and nonnegative. -/
+/-- For a sequence of $`\mathbb{R}\ge0`-valued functions whose positive-time terms are integrable,
+the infimum of $`\left(\int^{-} f(n)\right) / n` over $`n \ge 1` is the subadditive rate, which is
+then finite and nonnegative. -/
 theorem iInf_lintegral_div_eq_ofReal_toReal_subadditiveRate {f : ℕ → Ω → ℝ≥0}
     (hint : ∀ n, 0 < n → Integrable (fun x ↦ (f n x : ℝ)) μ) :
     ⨅ (n : ℕ) (_ : 0 < n), (∫⁻ x, (f n x : ℝ≥0∞) ∂μ) / n =

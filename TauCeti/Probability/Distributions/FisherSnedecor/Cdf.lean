@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Probability.Distributions.FisherSnedecor.Basic
 public import TauCeti.Probability.Distributions.Beta.Cdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cumulative distribution function of Fisher's F law
 
-For positive degrees of freedom `m` and `n`, the cumulative distribution function of
-`fisherSnedecorMeasure m n` is `0` on the nonpositive half-line and, at `x > 0`, the regularized
-incomplete beta function `I_{m / 2, n / 2}` at `m * x / (n + m * x)`, the inverse of the beta-to-F
-map. This is the beta distribution function read through that inverse, in the
-regularized-incomplete-beta convention of the beta API.
+For positive degrees of freedom $`m` and $`n`, the cumulative distribution function of
+{forward_lean (ns := TauCeti.Probability)}`fisherSnedecorMeasure m n` is $`0` on the nonpositive
+half-line and, at $`x > 0`, the regularized incomplete beta function $`I_{m / 2, n / 2}` at
+$`m \cdot x / (n + m \cdot x)`, the inverse of the beta-to-F map. This is the beta distribution
+function read through that inverse, in the regularized-incomplete-beta convention of the beta API.
 
 ## Main results
 
-* `cdf_fisherSnedecorMeasure_eq` — the closed-form cumulative distribution function.
-* `measureReal_le_of_hasLaw_fisherSnedecorMeasure` — the corresponding event probability for a
-  random variable with the Fisher--Snedecor law.
+* {forward (full := TauCeti.Probability.cdf_fisherSnedecorMeasure_eq)}`cdf_fisherSnedecorMeasure_eq`
+  — the closed-form cumulative distribution function.
+* {forward (full := TauCeti.Probability.measureReal_le_of_hasLaw_fisherSnedecorMeasure)}`measureReal_le_of_hasLaw_fisherSnedecorMeasure`
+  — the corresponding event probability for a random variable with the Fisher--Snedecor law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, and N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, and N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 27.
 -/
 
@@ -42,8 +46,8 @@ namespace Probability
 
 variable {m n : ℝ}
 
-/-- On the beta law, the preimage of `Iic x` under the beta-to-F map agrees a.e. with
-`Iic (fisherSnedecorMapInv m n x)` for positive `x`. -/
+/-- On the beta law, the preimage of {lean}`Iic x` under the beta-to-F map agrees a.e. with
+{lean}`Iic (fisherSnedecorMapInv m n x)` for positive {lean}`x`. -/
 private theorem fisherSnedecorMap_preimage_Iic_ae (hm : 0 < m) (hn : 0 < n) {x : ℝ} (hx : 0 < x) :
     fisherSnedecorMap m n ⁻¹' Iic x =ᵐ[betaMeasure (m / 2) (n / 2)]
       Iic (fisherSnedecorMapInv m n x) := by
@@ -57,8 +61,8 @@ private theorem fisherSnedecorMap_preimage_Iic_ae (hm : 0 < m) (hn : 0 < n) {x :
   rw [h_inv] at key
   exact key
 
-/-- For positive degrees of freedom, the cdf is `0` when `x ≤ 0` and is the regularized
-incomplete beta function at `m * x / (n + m * x)` when `0 < x`. -/
+/-- For positive degrees of freedom, the cdf is $`0` when $`x \le 0` and is the regularized
+incomplete beta function at $`m \cdot x / (n + m \cdot x)` when $`0 < x`. -/
 theorem cdf_fisherSnedecorMeasure_eq (hm : 0 < m) (hn : 0 < n) (x : ℝ) :
   cdf (fisherSnedecorMeasure m n) x =
       if x ≤ 0 then 0 else

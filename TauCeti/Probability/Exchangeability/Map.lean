@@ -7,16 +7,20 @@ module
 
 public import TauCeti.Probability.Exchangeability.Contractability
 
+set_option doc.verso true
+
 /-!
 # Coordinatewise maps of exchangeable processes
 
-This file records that the symmetry notions for sequence laws are preserved by
-applying a measurable map to every coordinate of the process. It derives this process-level
-closure API from the law-level lemmas `map_blockLaw`, `map_prefixLaw`, and `map_pathLaw` in
-`Basic.lean`.
+This file records that the symmetry notions for sequence laws are preserved by applying a measurable
+map to every coordinate of the process. It derives this process-level closure API from the law-level
+lemmas {name (full := TauCeti.Probability.map_blockLaw)}`map_blockLaw`,
+{name (full := TauCeti.Probability.map_prefixLaw)}`map_prefixLaw`, and
+{name (full := TauCeti.Probability.map_pathLaw)}`map_pathLaw` in
+{module}`TauCeti.Probability.Exchangeability.Basic`.
 
-The proofs use only Tau Ceti's existing finite-dimensional law API and Mathlib's `Measure.map`
-composition lemmas.
+The proofs use only Tau Ceti's existing finite-dimensional law API and Mathlib's
+{name (full := MeasureTheory.Measure.map)}`Measure.map` composition lemmas.
 -/
 
 public section

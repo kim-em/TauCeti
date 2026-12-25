@@ -8,17 +8,19 @@ module
 public import TauCeti.Probability.Distributions.GeneralizedNormal.Cdf
 public import TauCeti.Probability.Distributions.Gamma.Quantile
 
+set_option doc.verso true
+
 /-!
 # Generalized normal quantiles
 
 For positive scale and shape, the generalized normal quantile is a signed power
-of the inverse regularized Gamma function, centered at the location `m`. The
+of the inverse regularized Gamma function, centered at the location $`m`. The
 median is also available as its own simp lemma. Quantiles are continuous on
-`(0, 1)`, with limits minus infinity and plus infinity at its endpoints.
+$`(0, 1)`, with limits minus infinity and plus infinity at its endpoints.
 
 ## References
 
-* S. Nadarajah, *A generalized normal distribution*, Journal of Applied Statistics
+* S. Nadarajah, _A generalized normal distribution_, Journal of Applied Statistics
   32(7), 685–694 (2005).
 -/
 
@@ -77,7 +79,7 @@ private theorem cdf_generalizedNormalMeasure_signed_inverse (hs : 0 < s) (hp : 0
       rpow_inv_rpow hbpos.le hp.ne', hG, abs_of_pos ht]
 
 /-- The generalized normal quantile at an interior probability level is the location plus
-the scaled, signed `p⁻¹` power of an inverse regularized Gamma value. -/
+the scaled, signed $`p^{-1}` power of an inverse regularized Gamma value. -/
 @[simp]
 theorem quantile_generalizedNormalMeasure (hs : 0 < s) (hp : 0 < p) (hu : u ∈ Ioo 0 1) :
     (generalizedNormalMeasure m s p).quantile u =

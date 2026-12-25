@@ -10,6 +10,9 @@ public import TauCeti.Probability.Distributions.Multinomial.Basic
 public import Mathlib.Probability.Moments.Basic
 public import Mathlib.Probability.Moments.IntegrableExpMul
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transforms of multivariate hypergeometric laws
@@ -19,19 +22,21 @@ moment. Its directional moment-generating function and vector characteristic fun
 finite sums with the binomial-coefficient masses of sampling without replacement. The
 directional cumulant-generating function is the logarithm of the exponential sum.
 
-The formulas use `multinomialToEuclidean`, as do the mean and covariance of this family.
-They follow directly from `integral_multivariateHypergeometricMeasure`; no independence
-between the category counts is assumed. Native-count `HasLaw` corollaries give exponential
-integrability and the mgf for weighted counts on any probability space.
+The formulas use {forward_lean (ns := TauCeti.Probability)}`multinomialToEuclidean`, as do the mean
+and covariance of this family. They follow directly from
+{name (full := TauCeti.Probability.integral_multivariateHypergeometricMeasure)}`integral_multivariateHypergeometricMeasure`;
+no independence between the category counts is assumed. Native-count
+{name (full := ProbabilityTheory.HasLaw)}`HasLaw` corollaries give exponential integrability and the
+mgf for weighted counts on any probability space.
 
 All measure formulas include empty category types, empty or full samples, zero category
 sizes, and the zero measure when the sample size exceeds the population size. On the
 probability range the exponential sum is strictly positive; outside it both transforms
-vanish and the cgf retains the convention `Real.log 0 = 0`.
+vanish and the cgf retains the convention {lean}`Real.log 0 = 0`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 39.
 -/
 
@@ -47,7 +52,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι]
 
 /-- Every real observable of the Euclidean multivariate hypergeometric count vector has
-exponential-integrability domain all of `ℝ`, including invalid sample sizes. -/
+exponential-integrability domain all of $`\mathbb{R}`, including invalid sample sizes. -/
 @[simp]
 theorem integrableExpSet_map_multinomialToEuclidean_multivariateHypergeometricMeasure
     (K : ι → ℕ) (n : ℕ) (f : EuclideanSpace ℝ ι → ℝ) :
@@ -76,7 +81,7 @@ theorem mgf_inner_multivariateHypergeometricMeasure (K : ι → ℕ) (n : ℕ)
 
 open Classical in
 /-- The directional cgf is the logarithm of the finite exponential sum, on the full
-exponential-integrability domain `ℝ`. -/
+exponential-integrability domain $`\mathbb{R}`. -/
 theorem cgf_inner_multivariateHypergeometricMeasure (K : ι → ℕ) (n : ℕ)
     (θ : EuclideanSpace ℝ ι) (t : ℝ) :
     cgf (fun x ↦ ⟪θ, x⟫)
@@ -87,8 +92,8 @@ theorem cgf_inner_multivariateHypergeometricMeasure (K : ι → ℕ) (n : ℕ)
   rw [cgf, mgf_inner_multivariateHypergeometricMeasure]
 
 open Classical in
-/-- The vector characteristic function is the finite Fourier sum of the sampling masses,
-with characteristic kernel `exp (I * ⟪t, x⟫)`. -/
+/-- The vector characteristic function is the finite Fourier sum of the sampling masses, with
+characteristic kernel {lean}`fun x : EuclideanSpace ℝ ι => Complex.exp (Complex.I * ⟪t, x⟫)`. -/
 theorem charFun_map_multinomialToEuclidean_multivariateHypergeometricMeasure
     (K : ι → ℕ) (n : ℕ) (t : EuclideanSpace ℝ ι) :
     charFun ((multivariateHypergeometricMeasure K n).map multinomialToEuclidean) t =

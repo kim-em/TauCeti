@@ -12,24 +12,27 @@ import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Probability.Cdf
 import TauCeti.Probability.Distributions.Gaussian.Moments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Plackett's identity for the bivariate normal integral
 
-Write `φ` and `Φ` for the standard normal density and distribution function. For `|ρ| < 1`,
-the integral of `φ(x) Φ((k - ρx) / √(1 - ρ²))` over `x ≤ h` gives the bivariate normal
-distribution function at `(h, k)`. Plackett's identity says that its derivative in the
-correlation `ρ` equals the joint density at the corner `(h, k)`. In particular, the derivative
-is positive for every pair of finite thresholds.
+Write $`\varphi` and $`\Phi` for the standard normal density and distribution function. For
+$`|\rho| < 1`, the integral of $`\varphi(x) \Phi\left(\frac{k - \rho x}{\sqrt{1 - \rho^2}}\right)`
+over $`x \le h` gives the bivariate normal distribution function at $`(h, k)`. Plackett's identity
+says that its derivative in the correlation $`\rho` equals the joint density at the corner
+$`(h, k)`. In particular, the derivative is positive for every pair of finite thresholds.
 
 ## Main declaration
 
-* `TauCeti.Probability.hasDerivAt_integral_Iic_gaussianPDFReal_mul_cdf_gaussianReal`
+* {forward}`TauCeti.Probability.hasDerivAt_integral_Iic_gaussianPDFReal_mul_cdf_gaussianReal`
   gives Plackett's identity in integral form.
 
 ## References
 
-* C. Meyer, *The bivariate normal copula*, arXiv:0912.2816v1, eq. (2.5), attributed to Plackett.
+* C. Meyer, _The bivariate normal copula_, arXiv:0912.2816v1, eq. (2.5), attributed to Plackett.
 -/
 
 public section
@@ -64,7 +67,7 @@ private theorem hasDerivAt_plackett_integrand {ρ : ℝ} (hρ : |ρ| < 1) (x k :
   · field_simp
 
 /-- Away from the singular correlations, a Gaussian weight times an affine function of
-`|x|` dominates the derivative uniformly in the correlation. -/
+$`|x|` dominates the derivative uniformly in the correlation. -/
 private theorem norm_plackett_integrand_deriv_le {r b : ℝ} (hb : 0 < b) (hr : b ≤ 1 - r ^ 2)
     (x k : ℝ) :
     ‖bivariateNormalPDFReal r x k * ((r * k - x) / (1 - r ^ 2))‖ ≤
@@ -82,8 +85,8 @@ private theorem norm_plackett_integrand_deriv_le {r b : ℝ} (hb : 0 < b) (hr : 
   gcongr
   exact gaussianPDFReal_le_self _ _ _
 
-/-- **Plackett's identity in integral form.** For `|ρ| < 1`, differentiating the standard
-bivariate normal integral in the correlation yields the joint density at `(h, k)`. -/
+/-- *Plackett's identity in integral form.* For $`|\rho| < 1`, differentiating the standard
+bivariate normal integral in the correlation yields the joint density at $`(h, k)`. -/
 theorem hasDerivAt_integral_Iic_gaussianPDFReal_mul_cdf_gaussianReal {ρ : ℝ} (hρ : |ρ| < 1)
     (h k : ℝ) :
     HasDerivAt (fun r ↦ ∫ x in Iic h, gaussianPDFReal 0 1 x *

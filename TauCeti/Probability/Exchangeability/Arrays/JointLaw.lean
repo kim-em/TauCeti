@@ -12,74 +12,84 @@ public import TauCeti.Probability.Exchangeability.ConditionallyIID.PathDisintegr
 import TauCeti.Probability.Exchangeability.ConditionallyIID.Map
 -- Non-public: the Giry-measurability of a pushforward is used only inside the proofs below.
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The directing measure of a separately exchangeable array is equivariant
 
 Applying de Finetti to the rows of a separately exchangeable array produces a directing measure
-`ν` on row paths, and `Arrays.MixingLaw` records the symmetry it inherits from the remaining column
-freedom: the *law* of `ν` is invariant under pushing every row path forward by a permutation `τ` of
-the time coordinate. That statement forgets how `ν` is coupled to the array, and the coupling is
-exactly what the next step of the Aldous--Hoover argument has to work with: the column randomness
-of the array is carried by `ν`, not by the conditionally i.i.d. rows, so column symmetry has to be
-available *after* conditioning on `ν`.
+$`\nu` on row paths, and {module}`TauCeti.Probability.Exchangeability.Arrays.MixingLaw` records the
+symmetry it inherits from the remaining column freedom: the _law_ of $`\nu` is invariant under
+pushing every row path forward by a permutation $`\tau` of the time coordinate. That statement
+forgets how $`\nu` is coupled to the array, and the coupling is exactly what the next step of the
+Aldous--Hoover argument has to work with: the column randomness of the array is carried by $`\nu`,
+not by the conditionally i.i.d. rows, so column symmetry has to be available _after_ conditioning on
+$`\nu`.
 
-This file supplies the coupled statement. For all permutations `σ` of the rows and `τ` of the
-columns,
+This file supplies the coupled statement. For all permutations $`\sigma` of the rows and $`\tau` of
+the columns,
 
-```text
+```
 Law (ν.map (permReindex τ),  (i, j) ↦ X (σ i, τ j))  =  Law (ν,  (i, j) ↦ X (i, j)).
 ```
 
 Row permutations leave the directing measure alone and column permutations push it forward. Taking
 the first marginal recovers the conclusion of
-`SeparatelyExchangeable.mixingLaw_map_permReindex_arrayRow_eq` at a directing measure, and taking
-the second recovers separate exchangeability itself.
+{name (full := TauCeti.Probability.SeparatelyExchangeable.mixingLaw_map_permReindex_arrayRow_eq)}`SeparatelyExchangeable.mixingLaw_map_permReindex_arrayRow_eq`
+at a directing measure, and taking the second recovers separate exchangeability itself.
 
-Both refinements are genuine. The statement is *conditional-side*: it is false for an arbitrary
+Both refinements are genuine. The statement is _conditional-side_: it is false for an arbitrary
 mixing representative, since an independent copy of a directing measure is another mixing
 representative with a different coupling to the array, so it must be read off the joint law rather
-than the mixture identity. And it is *equivariant* rather than invariant: `ν` is almost surely not
-an exchangeable measure — if every row is one common i.i.d. path `Y`, then `ν = δ_Y` — so the
-column permutation cannot simply be dropped.
+than the mixture identity. And it is _equivariant_ rather than invariant: $`\nu` is almost surely
+not an exchangeable measure — if every row is one common i.i.d. path $`Y`, then $`\nu = \delta_Y` —
+so the column permutation cannot simply be dropped.
 
 ## Main results
 
-* `TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayRow_pairReindex_eq` — the displayed
-  identity;
-* `TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayRow_rowReindex_eq` and
-  `TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayRow_colReindex_eq` — its two axes
-  separately;
-* `TauCeti.Probability.SeparatelyExchangeable.exists_directing_arrayRow_jointLaw_equivariant` —
-  de Finetti supplies a directing measure with this symmetry;
-* `TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayCol_pairReindex_eq` — the transposed
-  statement for the column directing measure, again with its two axes separately as
-  `TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayCol_rowReindex_eq` and
-  `TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayCol_colReindex_eq`.
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayRow_pairReindex_eq` — the
+  displayed identity;
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayRow_rowReindex_eq` and
+  {forward}`TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayRow_colReindex_eq` — its two
+  axes separately;
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.exists_directing_arrayRow_jointLaw_equivariant`
+  — de Finetti supplies a directing measure with this symmetry;
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayCol_pairReindex_eq` — the
+  transposed statement for the column directing measure, again with its two axes separately as
+  {forward}`TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayCol_rowReindex_eq` and
+  {forward}`TauCeti.Probability.SeparatelyExchangeable.jointLaw_arrayCol_colReindex_eq`.
 
 ## Implementation
 
-Everything is deduced from one general fact, `ConditionallyIIDWith.jointPathLaw_eq_of_pathLaw_eq`:
+Everything is deduced from one general fact,
+{name (full := TauCeti.Probability.ConditionallyIIDWith.jointPathLaw_eq_of_pathLaw_eq)}`ConditionallyIIDWith.jointPathLaw_eq_of_pathLaw_eq`:
 a conditionally i.i.d. process determines the joint law of its directing measure and its path
 through the path law alone. The reindexed array has a directing measure for its rows by the two
-closure lemmas `ConditionallyIIDWith.comp_injective` (permute the rows) and
-`ConditionallyIIDWith.map_values` (permute the time coordinate of each row path), and separate
-exchangeability says its row process has the original path law. Transporting the resulting identity
-of joint path laws along the general reassembly identities in
-`TauCeti.Probability.Process.PathLaw.Array` gives the array-level statements.
+closure lemmas
+{name (full := TauCeti.Probability.ConditionallyIIDWith.comp_injective)}`ConditionallyIIDWith.comp_injective`
+(permute the rows) and
+{name (full := TauCeti.Probability.ConditionallyIIDWith.map_values)}`ConditionallyIIDWith.map_values`
+(permute the time coordinate of each row path), and separate exchangeability says its row process
+has the original path law. Transporting the resulting identity of joint path laws along the general
+reassembly identities in {module}`TauCeti.Probability.Process.PathLaw.Array` gives the array-level
+statements.
 
-`arrayRow` and `arrayCol` are ordinary definitions rather than reducible abbreviations, so the
-proofs move between a process of paths and the entries of the array through their `@[simp]`
-evaluation lemmas rather than by definitional unfolding.
+{forward_lean (ns := TauCeti.Probability.SeparatelyExchangeable)}`arrayRow` and
+{forward_lean (ns := TauCeti.Probability.SeparatelyExchangeable)}`arrayCol` are ordinary definitions
+rather than reducible abbreviations, so the proofs move between a process of paths and the entries
+of the array through their {attr}`@[simp]` evaluation lemmas rather than by definitional unfolding.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables", *Journal of
   Multivariate Analysis* 11 (1981), 581–598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats exchangeable sequences
-rather than exchangeable arrays.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+exchangeable sequences rather than exchangeable arrays.
 -/
 
 public section
@@ -98,15 +108,16 @@ variable {α Ω : Type*} [MeasurableSpace α] [MeasurableSpace Ω]
 /-! ### Transporting a joint path law to the array -/
 
 omit [MeasurableSpace α] [MeasurableSpace Ω] in
-/-- The row process of an array, with `arrayRow` eliminated in favour of the entries. `arrayRow` is
-an ordinary definition, so the proofs below normalise with this rather than unfold it. -/
+/-- The row process of an array, with {name}`arrayRow` eliminated in favour of the entries.
+{name}`arrayRow` is an ordinary definition, so the proofs below normalise with this rather than
+unfold it. -/
 private theorem arrayRow_eq_entries (X : ℕ × ℕ → Ω → α) :
     arrayRow X = fun i ω j ↦ X (i, j) ω := by
   funext i ω j
   simp
 
 omit [MeasurableSpace α] [MeasurableSpace Ω] in
-/-- The column process of an array, with `arrayCol` eliminated in favour of the entries. -/
+/-- The column process of an array, with {name}`arrayCol` eliminated in favour of the entries. -/
 private theorem arrayCol_eq_entries (X : ℕ × ℕ → Ω → α) :
     arrayCol X = fun j ω i ↦ X (i, j) ω := by
   funext j ω i
@@ -131,10 +142,10 @@ private theorem map_permReindex_one (P : ProbabilityMeasure (ℕ → α)) :
 
 /-! ### The row directing measure -/
 
-/-- **Equivariance of the row directing measure, at the level of the row process.** Reindexing the
-rows of a separately exchangeable array by `σ` and the columns by `τ`, and pushing the directing
-measure forward by `τ`, leaves the joint law of the directing measure and the row process
-unchanged. -/
+/-- *Equivariance of the row directing measure, at the level of the row process.* Reindexing the
+rows of a separately exchangeable array by {lean}`σ` and the columns by {lean}`τ`, and pushing the
+directing measure forward by {lean}`τ`, leaves the joint law of the directing measure and the row
+process unchanged. -/
 theorem SeparatelyExchangeable.jointPathLaw_arrayRow_pairReindex_eq [IsFiniteMeasure μ]
     (h : SeparatelyExchangeable μ X)
     (hν : ConditionallyIIDWith μ (arrayRow X) ν) (σ τ : Equiv.Perm ℕ) :
@@ -147,13 +158,14 @@ theorem SeparatelyExchangeable.jointPathLaw_arrayRow_pairReindex_eq [IsFiniteMea
     (measurable_reindex (α := α) τ)).jointPathLaw_eq_of_pathLaw_eq hν
     (h.map_comp hX σ τ measurable_rowsOf)
 
-/-- **Equivariance of the row directing measure.** For a separately exchangeable array with row
-directing measure `ν`, the joint law of `ν` and the array is unchanged when the rows are reindexed
-by `σ`, the columns by `τ`, and `ν` is pushed forward by `τ`.
+/-- *Equivariance of the row directing measure.* For a separately exchangeable array with row
+directing measure {lean}`ν`, the joint law of {lean}`ν` and the array is unchanged when the rows are
+reindexed by {lean}`σ`, the columns by {lean}`τ`, and {lean}`ν` is pushed forward by {lean}`τ`.
 
 Rows and columns enter differently, and both asymmetries are real: the rows are the coordinates of
-the conditionally i.i.d. process that `ν` directs, so permuting them does not disturb `ν`, while
-the columns are coordinates *inside* each row path, so permuting them acts on `ν`. -/
+the conditionally i.i.d. process that {lean}`ν` directs, so permuting them does not disturb
+{lean}`ν`, while the columns are coordinates _inside_ each row path, so permuting them acts on
+{lean}`ν`. -/
 theorem SeparatelyExchangeable.jointLaw_arrayRow_pairReindex_eq [IsFiniteMeasure μ]
     (h : SeparatelyExchangeable μ X)
     (hν : ConditionallyIIDWith μ (arrayRow X) ν) (σ τ : Equiv.Perm ℕ) :
@@ -169,11 +181,11 @@ theorem SeparatelyExchangeable.jointLaw_arrayRow_pairReindex_eq [IsFiniteMeasure
     ← map_uncurry_jointPathLaw_arrayRow hX hν.measurable_directing.aemeasurable,
     h.jointPathLaw_arrayRow_pairReindex_eq hν σ τ]
 
-/-- **Row permutations leave the row directing measure alone.** The rows are the coordinates of the
-process that `ν` directs, so a permutation of them is absorbed by conditional i.i.d.-ness.
+/-- *Row permutations leave the row directing measure alone.* The rows are the coordinates of the
+process that {lean}`ν` directs, so a permutation of them is absorbed by conditional i.i.d.-ness.
 
-This is `SeparatelyExchangeable.jointLaw_arrayRow_pairReindex_eq` at the identity column
-permutation, whose pushforward of `ν` is the identity. -/
+This is {name}`SeparatelyExchangeable.jointLaw_arrayRow_pairReindex_eq` at the identity column
+permutation, whose pushforward of {lean}`ν` is the identity. -/
 theorem SeparatelyExchangeable.jointLaw_arrayRow_rowReindex_eq [IsFiniteMeasure μ]
     (h : SeparatelyExchangeable μ X)
     (hν : ConditionallyIIDWith μ (arrayRow X) ν) (σ : Equiv.Perm ℕ) :
@@ -183,8 +195,9 @@ theorem SeparatelyExchangeable.jointLaw_arrayRow_rowReindex_eq [IsFiniteMeasure 
   simp only [map_permReindex_one] at key
   simpa only [Equiv.Perm.coe_one, id_eq] using key
 
-/-- **Column permutations push the row directing measure forward.** This is the half of
-`SeparatelyExchangeable.jointLaw_arrayRow_pairReindex_eq` that carries information about `ν`. -/
+/-- *Column permutations push the row directing measure forward.* This is the half of
+{name}`SeparatelyExchangeable.jointLaw_arrayRow_pairReindex_eq` that carries information about
+{lean}`ν`. -/
 theorem SeparatelyExchangeable.jointLaw_arrayRow_colReindex_eq [IsFiniteMeasure μ]
     (h : SeparatelyExchangeable μ X)
     (hν : ConditionallyIIDWith μ (arrayRow X) ν) (τ : Equiv.Perm ℕ) :
@@ -193,11 +206,11 @@ theorem SeparatelyExchangeable.jointLaw_arrayRow_colReindex_eq [IsFiniteMeasure 
       = μ.map fun ω ↦ (ν ω, fun p : ℕ × ℕ ↦ X p ω) :=
   h.jointLaw_arrayRow_pairReindex_eq hν 1 τ
 
-/-- **De Finetti for the rows, with the inherited joint symmetry.** Over a standard Borel
+/-- *De Finetti for the rows, with the inherited joint symmetry.* Over a standard Borel
 state space a separately exchangeable array has a row directing measure whose joint law with the
 array is equivariant for the two axis permutations.
 
-This refines `SeparatelyExchangeable.exists_directing_arrayRow_mixingLaw_invariant`, whose
+This refines {name}`SeparatelyExchangeable.exists_directing_arrayRow_mixingLaw_invariant`, whose
 conclusion is the first marginal of this one. -/
 theorem SeparatelyExchangeable.exists_directing_arrayRow_jointLaw_equivariant
     [StandardBorelSpace α] [IsFiniteMeasure μ]
@@ -212,9 +225,9 @@ theorem SeparatelyExchangeable.exists_directing_arrayRow_jointLaw_equivariant
 
 /-! ### The column directing measure -/
 
-/-- **Equivariance of the column directing measure, at the level of the column process.** The
-transpose of `SeparatelyExchangeable.jointPathLaw_arrayRow_pairReindex_eq`: now the row permutation
-acts on the directing measure and the column permutation is absorbed. -/
+/-- *Equivariance of the column directing measure, at the level of the column process.* The
+transpose of {name}`SeparatelyExchangeable.jointPathLaw_arrayRow_pairReindex_eq`: now the row
+permutation acts on the directing measure and the column permutation is absorbed. -/
 theorem SeparatelyExchangeable.jointPathLaw_arrayCol_pairReindex_eq [IsFiniteMeasure μ]
     (h : SeparatelyExchangeable μ X)
     (hν : ConditionallyIIDWith μ (arrayCol X) ν) (σ τ : Equiv.Perm ℕ) :
@@ -227,8 +240,8 @@ theorem SeparatelyExchangeable.jointPathLaw_arrayCol_pairReindex_eq [IsFiniteMea
     (measurable_reindex (α := α) σ)).jointPathLaw_eq_of_pathLaw_eq hν
     (h.map_comp hX σ τ measurable_colsOf)
 
-/-- **Equivariance of the column directing measure.** The transpose of
-`SeparatelyExchangeable.jointLaw_arrayRow_pairReindex_eq`. -/
+/-- *Equivariance of the column directing measure.* The transpose of
+{name}`SeparatelyExchangeable.jointLaw_arrayRow_pairReindex_eq`. -/
 theorem SeparatelyExchangeable.jointLaw_arrayCol_pairReindex_eq [IsFiniteMeasure μ]
     (h : SeparatelyExchangeable μ X)
     (hν : ConditionallyIIDWith μ (arrayCol X) ν) (σ τ : Equiv.Perm ℕ) :
@@ -244,8 +257,9 @@ theorem SeparatelyExchangeable.jointLaw_arrayCol_pairReindex_eq [IsFiniteMeasure
     ← map_uncurrySwap_jointPathLaw_arrayCol hX hν.measurable_directing.aemeasurable,
     h.jointPathLaw_arrayCol_pairReindex_eq hν σ τ]
 
-/-- **Row permutations push the column directing measure forward.** This is the half of
-`SeparatelyExchangeable.jointLaw_arrayCol_pairReindex_eq` that carries information about `ν`. -/
+/-- *Row permutations push the column directing measure forward.* This is the half of
+{name}`SeparatelyExchangeable.jointLaw_arrayCol_pairReindex_eq` that carries information about
+{lean}`ν`. -/
 theorem SeparatelyExchangeable.jointLaw_arrayCol_rowReindex_eq [IsFiniteMeasure μ]
     (h : SeparatelyExchangeable μ X)
     (hν : ConditionallyIIDWith μ (arrayCol X) ν) (σ : Equiv.Perm ℕ) :
@@ -254,8 +268,8 @@ theorem SeparatelyExchangeable.jointLaw_arrayCol_rowReindex_eq [IsFiniteMeasure 
       = μ.map fun ω ↦ (ν ω, fun p : ℕ × ℕ ↦ X p ω) :=
   h.jointLaw_arrayCol_pairReindex_eq hν σ 1
 
-/-- **Column permutations leave the column directing measure alone.** The columns are the
-coordinates of the process that `ν` directs, so a permutation of them is absorbed by conditional
+/-- *Column permutations leave the column directing measure alone.* The columns are the coordinates
+of the process that {lean}`ν` directs, so a permutation of them is absorbed by conditional
 i.i.d.-ness. -/
 theorem SeparatelyExchangeable.jointLaw_arrayCol_colReindex_eq [IsFiniteMeasure μ]
     (h : SeparatelyExchangeable μ X)
@@ -266,7 +280,7 @@ theorem SeparatelyExchangeable.jointLaw_arrayCol_colReindex_eq [IsFiniteMeasure 
   simp only [map_permReindex_one] at key
   simpa only [Equiv.Perm.coe_one, id_eq] using key
 
-/-- **De Finetti for the columns, with the inherited joint symmetry.** -/
+/-- *De Finetti for the columns, with the inherited joint symmetry.* -/
 theorem SeparatelyExchangeable.exists_directing_arrayCol_jointLaw_equivariant
     [StandardBorelSpace α] [IsFiniteMeasure μ]
     (h : SeparatelyExchangeable μ X) (hX : ∀ p, AEMeasurable (X p) μ) :

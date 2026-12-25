@@ -9,35 +9,38 @@ public import TauCeti.Probability.CentralLimitTheorem.Lindeberg
 public import TauCeti.Probability.Distributions.PoissonBinomial.Basic
 import TauCeti.MeasureTheory.Function.TendstoInDistribution
 import TauCeti.Probability.Distributions.Bernoulli.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The central limit theorem for Poisson-binomial laws
 
 A Poisson-binomial law is the law of a sum of independent Bernoulli variables whose success
-probabilities `p i` need not agree. Its mean is `∑ i, p i` and its variance is
-`∑ i, p i (1 - p i)`. This file proves that, along any sequence of Poisson-binomial laws whose
+probabilities $`p(i)` need not agree. Its mean is $`\sum_i p(i)` and its variance is
+$`\sum_i p(i) (1 - p(i))`. This file proves that, along any sequence of Poisson-binomial laws whose
 variance tends to infinity, the standardized counts converge in distribution to the standard
 Gaussian law. No assumption on the individual success probabilities is needed: some of them may
-be `0` or `1`, and their number may grow arbitrarily.
+be $`0` or $`1`, and their number may grow arbitrarily.
 
 The proof realizes each law as the sum of independent Bernoulli coordinates of a product space,
-where the centred summands are bounded by `1`, applies the central limit theorem for bounded
+where the centred summands are bounded by $`1`, applies the central limit theorem for bounded
 summands with diverging variance
-(`ProbabilityTheory.HasLaw.tendstoInDistribution_sum_sub_div_sqrt_of_abs_sub_le`, a consequence of
-the Lindeberg–Feller theorem), and transfers the convergence to an arbitrary
-random variable with the same law.
+({name}`ProbabilityTheory.HasLaw.tendstoInDistribution_sum_sub_div_sqrt_of_abs_sub_le`, a
+consequence of the Lindeberg–Feller theorem), and transfers the convergence to an arbitrary random
+variable with the same law.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.tendstoInDistribution_poissonBinomialMeasure`: counts `X n` with the
-  Poisson-binomial laws of `p n`, and `∑ i, p n i (1 - p n i) → ∞`, satisfy
-  `(X n - ∑ i, p n i) / √(∑ i, p n i (1 - p n i)) → N(0, 1)` in distribution.
+* {forward}`ProbabilityTheory.HasLaw.tendstoInDistribution_poissonBinomialMeasure`: counts $`X(n)`
+  with the Poisson-binomial laws of $`p(n)`, and $`\sum_i p(n, i) (1 - p(n, i)) \to \infty`, satisfy
+  $`\frac{X(n) - \sum_i p(n, i)}{\sqrt{\sum_i p(n, i) (1 - p(n, i))}} \to N(0, 1)` in distribution.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), Theorem 4.2.25 and its proof.
-* P. Billingsley, *Probability and Measure*, 3rd ed., Wiley, 1995, Section 27, Example 27.4.
+* P. Billingsley, _Probability and Measure_, 3rd ed., Wiley, 1995, Section 27, Example 27.4.
 -/
 
 public section
@@ -52,12 +55,12 @@ namespace ProbabilityTheory
 variable {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {P' : Measure Ω'} [IsProbabilityMeasure P']
   {Y : Ω' → ℝ}
 
-/-- **The central limit theorem for Poisson-binomial laws.** Let `X n` have the Poisson-binomial
-law with success probabilities `p n i`, `i : ι n`, that is, the law of a sum of independent
-Bernoulli variables of parameters `p n i`, the `n`th count living on its own probability space.
-If the variance `∑ i, p n i (1 - p n i)` tends to infinity, then the standardized counts
-`(X n - ∑ i, p n i) / √(∑ i, p n i (1 - p n i))` converge in distribution to any random variable
-`Y` with the standard Gaussian law. -/
+/-- *The central limit theorem for Poisson-binomial laws.* Let $`X(n)` have the Poisson-binomial law
+with success probabilities $`p(n, i)`, $`i : \iota n`, that is, the law of a sum of independent
+Bernoulli variables of parameters $`p(n, i)`, the $`n`th count living on its own probability space.
+If the variance $`\sum_i p(n, i) (1 - p(n, i))` tends to infinity, then the standardized counts
+$`\frac{X(n) - \sum_i p(n, i)}{\sqrt{\sum_i p(n, i) (1 - p(n, i))}}` converge in distribution to any
+random variable {lean}`Y` with the standard Gaussian law. -/
 theorem HasLaw.tendstoInDistribution_poissonBinomialMeasure
     (hY : HasLaw Y (gaussianReal 0 1) P') {ι : ℕ → Type*} [∀ n, Fintype (ι n)]
     {p : (n : ℕ) → ι n → I} {Ω : ℕ → Type*} {mΩ : ∀ n, MeasurableSpace (Ω n)}

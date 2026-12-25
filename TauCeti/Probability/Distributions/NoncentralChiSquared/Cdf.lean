@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
 
+set_option doc.verso true
+
 /-!
 # Cumulative probabilities of noncentral chi-squared laws
 
@@ -16,12 +18,12 @@ At positive degree these are regularized incomplete Gamma functions. At degree z
 zero-count component instead contributes the atom at the origin; it must not be replaced by
 a Gamma cdf with zero shape.
 
-Every valid law except the double-zero Dirac law has a strictly increasing cdf on `[0, ∞)`
+Every valid law except the double-zero Dirac law has a strictly increasing cdf on $`[0, \infty)`
 and positive mass above every finite cutoff. These facts characterize the positive quantiles.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 

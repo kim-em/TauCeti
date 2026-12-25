@@ -9,17 +9,20 @@ public import TauCeti.Probability.Exchangeability.ConditionallyIID.Basic
 public import Mathlib.Probability.Kernel.CondDistrib
 import TauCeti.MeasureTheory.Measure.ProductKernel
 
+set_option doc.verso true
+
 /-!
 # Conditional laws of blocks in a conditionally i.i.d. family
 
-Given a directing measure, the conditional law of any finite selection of distinct coordinates
-is its finite product. This reads the joint disintegration in `ConditionallyIIDWith` as a regular
-conditional distribution. It is the block form needed when conditional independence is applied to
-the visible entries of an exchangeable array.
+Given a directing measure, the conditional law of any finite selection of distinct coordinates is
+its finite product. This reads the joint disintegration in
+{name}`TauCeti.Probability.ConditionallyIIDWith` as a regular conditional distribution. It is the
+block form needed when conditional independence is applied to the visible entries of an exchangeable
+array.
 
 ## References
 
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 1.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 1.
 -/
 
 public section

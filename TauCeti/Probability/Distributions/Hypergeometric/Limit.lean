@@ -8,26 +8,29 @@ module
 public import TauCeti.Probability.Distributions.Hypergeometric.Basic
 public import Mathlib.Probability.Distributions.Binomial
 import TauCeti.Analysis.SpecialFunctions.Choose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The binomial limit of hypergeometric probabilities
 
-Fix a sample size `n`. Suppose a population of size `N` contains `K N` marked elements and the
-marked proportion `K N / N` converges to `p`. Then, for every fixed `k`, the probability that a
-sample without replacement contains `k` marked elements converges to the corresponding binomial
-probability for `n` independent trials with success probability `p`.
+Fix a sample size $`n`. Suppose a population of size $`N` contains $`K(N)` marked elements and the
+marked proportion $`K(N) / N` converges to $`p`. Then, for every fixed $`k`, the probability that a
+sample without replacement contains $`k` marked elements converges to the corresponding binomial
+probability for $`n` independent trials with success probability $`p`.
 
-The result includes the boundary proportions `p = 0` and `p = 1`. At these boundary values, no
+The result includes the boundary proportions $`p = 0` and $`p = 1`. At these boundary values, no
 divergence assumption is needed for either the marked or unmarked population.
 
 ## Main result
 
-* `TauCeti.Probability.tendsto_hypergeometricMeasure_real_singleton` — pointwise convergence of
-  hypergeometric masses to binomial masses.
+* {forward}`TauCeti.Probability.tendsto_hypergeometricMeasure_real_singleton` — pointwise
+  convergence of hypergeometric masses to binomial masses.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -41,7 +44,7 @@ namespace TauCeti
 
 namespace Probability
 
-/-- If the marked proportion in a growing finite population tends to `p`, then each fixed
+/-- If the marked proportion in a growing finite population tends to {lean}`p`, then each fixed
 hypergeometric mass tends to the corresponding binomial mass. -/
 theorem tendsto_hypergeometricMeasure_real_singleton (p : unitInterval) (K : ℕ → ℕ)
     (hK : ∀ᶠ N in atTop, K N ≤ N)

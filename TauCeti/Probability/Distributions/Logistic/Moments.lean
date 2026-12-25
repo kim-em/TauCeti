@@ -10,23 +10,25 @@ public import TauCeti.Probability.Distributions.Logistic.Basic
 import TauCeti.Probability.Distributions.Logistic.Transforms
 import Mathlib.Probability.Moments.MGFAnalytic
 
+set_option doc.verso true
+
 /-!
 # Moments of the logistic distribution
 
-Every natural moment of a logistic law is integrable. For positive scale `s`, its mean is
-the location `m`, its second raw moment is `m ^ 2 + π ^ 2 * s ^ 2 / 3`, and its variance is
-`π ^ 2 * s ^ 2 / 3`.
+Every natural moment of a logistic law is integrable. For positive scale $`s`, its mean is
+the location $`m`, its second raw moment is $`m^2 + \pi^2 \cdot s^2 / 3`, and its variance is
+$`\pi^2 \cdot s^2 / 3`.
 
 Moment integrability justifies integrating polynomials term by term. The mean and second raw
 moment formulas evaluate expectations of affine and quadratic functions, while the variance
 formula describes dispersion in terms of the scale.
 
-The corresponding results in `ProbabilityTheory.HasLaw` transfer this moment theory to every
+The corresponding results in {name}`ProbabilityTheory.HasLaw` transfer this moment theory to every
 random variable with a logistic law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), ch. 23.
 -/
 
@@ -119,7 +121,7 @@ theorem integral_id_logisticMeasure (hs : 0 < s) (m : ℝ) :
   exact h.resolve_right hs.ne'
 
 /-- The second raw moment of a positive-scale logistic law is its squared location
-plus `π²s²/3`. -/
+plus $`\pi^2s^2/3`. -/
 @[simp]
 theorem integral_sq_logisticMeasure (hs : 0 < s) (m : ℝ) :
     ∫ x, x ^ 2 ∂logisticMeasure m s = m ^ 2 + π ^ 2 * s ^ 2 / 3 := by
@@ -129,7 +131,7 @@ theorem integral_sq_logisticMeasure (hs : 0 < s) (m : ℝ) :
     iteratedDeriv_zero] at h
   nlinarith [pi_pos, mul_pos pi_pos hs]
 
-/-- The variance of a positive-scale logistic law is `π²s²/3`. -/
+/-- The variance of a positive-scale logistic law is $`\pi^2s^2/3`. -/
 @[simp]
 theorem variance_id_logisticMeasure (hs : 0 < s) (m : ℝ) :
     variance id (logisticMeasure m s) = π ^ 2 * s ^ 2 / 3 := by
@@ -168,14 +170,14 @@ theorem integral_logisticMeasure
   rw [hX.integral_eq, TauCeti.Probability.integral_id_logisticMeasure hs]
 
 /-- The second raw moment of a positive-scale logistic random variable is its squared location
-plus `π²s²/3`. -/
+plus $`\pi^2s^2/3`. -/
 theorem integral_sq_logisticMeasure
     (hX : HasLaw X (logisticMeasure m s) P) (hs : 0 < s) :
     ∫ ω, X ω ^ 2 ∂P = m ^ 2 + π ^ 2 * s ^ 2 / 3 := by
   rw [← Function.comp_def (f := fun x : ℝ ↦ x ^ 2), hX.integral_comp (by fun_prop),
     TauCeti.Probability.integral_sq_logisticMeasure hs]
 
-/-- The variance of a positive-scale logistic random variable is `π²s²/3`. -/
+/-- The variance of a positive-scale logistic random variable is $`\pi^2s^2/3`. -/
 theorem variance_logisticMeasure
     (hX : HasLaw X (logisticMeasure m s) P) (hs : 0 < s) :
     variance X P = π ^ 2 * s ^ 2 / 3 := by

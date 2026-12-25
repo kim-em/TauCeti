@@ -11,37 +11,40 @@ public import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.Topology.Instances.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multinomial distribution
 
-For a natural number `n` and a probability vector `p`, the multinomial distribution assigns to
-a count vector `k` of total size `n` the mass
+For a natural number $`n` and a probability vector $`p`, the multinomial distribution assigns to
+a count vector $`k` of total size $`n` the mass
 
-```text
+```
   multinomial(univ, k) * ∏ i, p.weights i ^ k i.
 ```
 
 This file defines the distribution as a finite weighted sum of Dirac measures and establishes its
 normalization, exact singleton masses and support, and finite-sum integration formula.  The
-parameter space is Mathlib's `Convexity.StdSimplex ℝ≥0 ι`; its weights are nonnegative real
-numbers summing to one.
+parameter space is Mathlib's {name}`Convexity.StdSimplex` over {name}`NNReal` on the index type
+$`\iota`; its weights are nonnegative real numbers summing to one.
 
 ## Main definitions and results
 
-* `TauCeti.Probability.multinomialWeightReal`: the real-valued multinomial weight.
-* `TauCeti.Probability.multinomialWeight`: the extended nonnegative multinomial weight.
-* `TauCeti.Probability.multinomialMeasure`: the multinomial measure on count vectors.
-* `TauCeti.Probability.isProbabilityMeasure_multinomialMeasure`: normalization.
-* `TauCeti.Probability.multinomialMeasure_singleton`: the exact singleton mass.
-* `TauCeti.Probability.multinomialMeasure_singleton_ne_zero_iff`: the exact support.
-* `TauCeti.Probability.integral_multinomialMeasure`: integration as a finite weighted sum.
-* `TauCeti.Probability.multinomialToEuclidean`: the cast of count vectors into Euclidean space,
-  the carrier of the law's mean, covariance and transforms.
+* {forward}`TauCeti.Probability.multinomialWeightReal`: the real-valued multinomial weight.
+* {forward}`TauCeti.Probability.multinomialWeight`: the extended nonnegative multinomial weight.
+* {forward}`TauCeti.Probability.multinomialMeasure`: the multinomial measure on count vectors.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_multinomialMeasure`: normalization.
+* {forward}`TauCeti.Probability.multinomialMeasure_singleton`: the exact singleton mass.
+* {forward}`TauCeti.Probability.multinomialMeasure_singleton_ne_zero_iff`: the exact support.
+* {forward}`TauCeti.Probability.integral_multinomialMeasure`: integration as a finite weighted sum.
+* {forward}`TauCeti.Probability.multinomialToEuclidean`: the cast of count vectors into Euclidean
+  space, the carrier of the law's mean, covariance and transforms.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 35.
 -/
 
@@ -65,8 +68,8 @@ variable [Fintype ι]
 
 /-- The real-valued multinomial weight associated to nonnegative cell weights.
 
-It is indexed by cell weights `w` and a count vector `k`.  The weights need not sum to one;
-the multinomial measure specializes them to the weights of a probability vector. -/
+It is indexed by cell weights {lean}`w` and a count vector {lean}`k`. The weights need not sum to
+one; the multinomial measure specializes them to the weights of a probability vector. -/
 def multinomialWeightReal (w : ι → NNReal) (k : ι → ℕ) : ℝ :=
   (Nat.multinomial Finset.univ k : ℝ) * ∏ i, (w i : ℝ) ^ k i
 
@@ -82,7 +85,7 @@ theorem multinomialWeightReal_nonneg (w : ι → NNReal) (k : ι → ℕ) :
     0 ≤ multinomialWeightReal w k :=
   mul_nonneg (Nat.cast_nonneg _) (Finset.prod_nonneg fun i _ ↦ pow_nonneg (w i).coe_nonneg _)
 
-/-- The `ℝ≥0∞`-valued multinomial weight used to scale Dirac measures. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued multinomial weight used to scale Dirac measures. -/
 def multinomialWeight (w : ι → NNReal) (k : ι → ℕ) : ℝ≥0∞ :=
   (Nat.multinomial Finset.univ k : ℝ≥0∞) * ∏ i, (w i : ℝ≥0∞) ^ k i
 
@@ -98,9 +101,10 @@ theorem multinomialWeight_toReal (w : ι → NNReal) (k : ι → ℕ) :
     (multinomialWeight w k).toReal = multinomialWeightReal w k := by
   simp [multinomialWeight, multinomialWeightReal, ENNReal.toReal_mul]
 
-/-- The multinomial distribution with sample size `n` and cell probabilities `p`.
+/-- The multinomial distribution with sample size {lean}`n` and cell probabilities {lean}`p`.
 
-The finite antidiagonal consists precisely of the count vectors whose coordinates sum to `n`. -/
+The finite antidiagonal consists precisely of the count vectors whose coordinates sum to {lean}`n`.
+-/
 def multinomialMeasure (n : ℕ) (p : StdSimplex NNReal ι) : Measure (ι → ℕ) :=
   ∑ k ∈ Finset.piAntidiag Finset.univ n, multinomialWeight p.weights k • Measure.dirac k
 
@@ -125,7 +129,7 @@ theorem sum_multinomialWeightReal_eq_one (n : ℕ) (p : StdSimplex NNReal ι) :
   norm_cast
   simp
 
-/-- The `ℝ≥0∞`-valued multinomial weights satisfy the multinomial theorem. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued multinomial weights satisfy the multinomial theorem. -/
 theorem sum_multinomialWeight (n : ℕ) (w : ι → NNReal) :
     ∑ k ∈ Finset.piAntidiag Finset.univ n, multinomialWeight w k =
       (∑ i, (w i : ℝ≥0∞)) ^ n := by
@@ -133,7 +137,7 @@ theorem sum_multinomialWeight (n : ℕ) (w : ι → NNReal) :
   simpa [multinomialWeight] using
     (Finset.sum_pow_eq_sum_piAntidiag Finset.univ (fun i ↦ (w i : ℝ≥0∞)) n)
 
-/-- The `ℝ≥0∞`-valued multinomial weights of a probability vector sum to one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued multinomial weights of a probability vector sum to one. -/
 theorem sum_multinomialWeight_eq_one (n : ℕ) (p : StdSimplex NNReal ι) :
     ∑ k ∈ Finset.piAntidiag Finset.univ n, multinomialWeight p.weights k = 1 := by
   rw [sum_multinomialWeight]
@@ -199,8 +203,8 @@ theorem multinomialWeight_ne_zero_iff (w : ι → NNReal) (k : ι → ℕ) :
     · apply pow_ne_zero
       exact_mod_cast h i hki
 
-/-- The singleton mass is nonzero precisely for count vectors of total size `n` which do not use
-a zero-weight cell. -/
+/-- The singleton mass is nonzero precisely for count vectors of total size {lean}`n` which do not
+use a zero-weight cell. -/
 theorem multinomialMeasure_singleton_ne_zero_iff (n : ℕ) (p : StdSimplex NNReal ι)
     (k : ι → ℕ) :
     multinomialMeasure n p {k} ≠ 0 ↔

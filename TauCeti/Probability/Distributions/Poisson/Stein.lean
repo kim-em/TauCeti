@@ -10,60 +10,64 @@ import TauCeti.MeasureTheory.Measure.Interval
 import TauCeti.Probability.Distributions.Poisson.Basic
 import TauCeti.Probability.Distributions.Poisson.SizeBias
 import TauCeti.Probability.Distributions.Poisson.Tail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The solution of the Stein equation for the Poisson law
 
-For a rate `r : ℝ≥0` and a set `A ⊆ ℕ`, the *Stein equation* of the Poisson law `Po(r)` is the
-first-order recurrence
+For a rate $`r : \mathbb{R}\ge0` and a set $`A \subseteq \mathbb{N}`, the _Stein equation_ of the
+Poisson law $`\operatorname{Po}(r)` is the first-order recurrence
 
-  `r f(k + 1) - k f(k) = 1_A(k) - Po(r)(A)`.
+  $`r f(k + 1) - k f(k) = 1_A(k) - \operatorname{Po}(r)(A)`.
 
-Its left side is the Stein operator of `Po(r)`, whose integral against `Po(r)` vanishes for
-bounded `f` (Chen's method). Evaluating the equation at a count `W` and taking expectations
-writes `P(W ∈ A) - Po(r)(A)` as the expectation of the Stein operator applied to the solution, and
-bounds on the increments of the solution then bound the total variation distance between the law
-of `W` and `Po(r)`.
+Its left side is the Stein operator of $`\operatorname{Po}(r)`, whose integral against
+$`\operatorname{Po}(r)` vanishes for bounded $`f` (Chen's method). Evaluating the equation at a
+count $`W` and taking expectations writes $`P(W \in A) - \operatorname{Po}(r)(A)` as the expectation
+of the Stein operator applied to the solution, and bounds on the increments of the solution then
+bound the total variation distance between the law of $`W` and $`\operatorname{Po}(r)`.
 
 This file defines the solution
 
-  `f_A(k) = (k - 1)! r^(-k) e^r (Po(r)(A ∩ {0, …, k - 1}) - Po(r)(A) Po(r)({0, …, k - 1}))`,
+  $`f_A(k) = (k - 1)! \, r^{-k} e^r \left(\operatorname{Po}(r)(A \cap \{0, \ldots, k - 1\}) - \operatorname{Po}(r)(A) \operatorname{Po}(r)(\{0, \ldots, k - 1\})\right)`,
 
-proves that for `r > 0` it is the unique solution of the Stein equation with `f_A(0) = 0`, and
-proves the bound `|f_A(k + 1) - f_A(k)| ≤ (1 - e^(-r)) / r` on its increments, for every `A` and
-every `k`. The constant is attained by `A = {0}` at `k = 0`, where the increment is
-`f_{0}(1) = (1 - e^(-r)) / r`.
+proves that for $`r > 0` it is the unique solution of the Stein equation with $`f_A(0) = 0`, and
+proves the bound $`|f_A(k + 1) - f_A(k)| \le (1 - e^{-r}) / r` on its increments, for every $`A` and
+every $`k`. The constant is attained by $`A = \{0\}` at $`k = 0`, where the increment is
+$`f_0(1) = (1 - e^{-r}) / r`.
 
-The increment bound follows Ross. Writing `f_A(k)` as `g_A(k) / (k Po(r){k})`, the increment at
-`k ≥ 1` is linear in the masses of `A` below `k`, at `k` and above `k`, with signs fixed by two
-consequences of the size-bias identity of the Poisson law,
-`TauCeti.Probability.coe_mul_poissonMeasure_real_Iio_le` and
-`TauCeti.Probability.natCast_mul_poissonMeasure_real_Ioi_le`. This replaces Ross's
-decomposition of `A` into singletons.
+The increment bound follows Ross. Writing $`f_A(k)` as $`g_A(k) / (k \operatorname{Po}(r)\{k\})`,
+the increment at $`k \ge 1` is linear in the masses of $`A` below $`k`, at $`k` and above $`k`, with
+signs fixed by two consequences of the size-bias identity of the Poisson law,
+{name}`TauCeti.Probability.coe_mul_poissonMeasure_real_Iio_le` and
+{name}`TauCeti.Probability.natCast_mul_poissonMeasure_real_Ioi_le`. This replaces Ross's
+decomposition of $`A` into singletons.
 
 ## Main definitions
 
-* `TauCeti.Probability.poissonSteinSolution r A`: the function `f_A`, which for `r > 0` solves
-  the Stein equation.
+* {forward_lean}`TauCeti.Probability.poissonSteinSolution r A`: the function $`f_A`, which for
+  $`r > 0` solves the Stein equation.
 
 ## Main statements
 
-* `TauCeti.Probability.poissonSteinSolution_stein`: for `r > 0`, `f_A` solves the Stein equation.
-* `TauCeti.Probability.eq_poissonSteinSolution_iff`: for `r > 0`, a function is `f_A` if and only
-  if it vanishes at `0` and solves the Stein equation.
-* `TauCeti.Probability.abs_poissonSteinSolution_succ_sub_le`: the increment bound
-  `|f_A(k + 1) - f_A(k)| ≤ (1 - e^(-r)) / r`.
-* `TauCeti.Probability.poissonSteinSolution_singleton_zero_one`: the bound is attained.
-* `TauCeti.Probability.abs_poissonSteinSolution_sub_le`: the Lipschitz bound
-  `|f_A(m) - f_A(n)| ≤ (1 - e^(-r)) / r * |m - n|`.
+* {forward}`TauCeti.Probability.poissonSteinSolution_stein`: for $`r > 0`, $`f_A` solves the Stein
+  equation.
+* {forward}`TauCeti.Probability.eq_poissonSteinSolution_iff`: for $`r > 0`, a function is $`f_A` if
+  and only if it vanishes at $`0` and solves the Stein equation.
+* {forward}`TauCeti.Probability.abs_poissonSteinSolution_succ_sub_le`: the increment bound
+  $`|f_A(k + 1) - f_A(k)| \le (1 - e^{-r}) / r`.
+* {forward}`TauCeti.Probability.poissonSteinSolution_singleton_zero_one`: the bound is attained.
+* {forward}`TauCeti.Probability.abs_poissonSteinSolution_sub_le`: the Lipschitz bound
+  $`|f_A(m) - f_A(n)| \le (1 - e^{-r}) / r \cdot |m - n|`.
 
 ## References
 
-* N. Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210–293,
+* N. Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210–293,
   Lemmas 4.2 and 4.4.
-* A. D. Barbour, L. Holst and S. Janson, *Poisson Approximation*, Oxford University Press, 1992,
+* A. D. Barbour, L. Holst and S. Janson, _Poisson Approximation_, Oxford University Press, 1992,
   Lemma 1.1.1.
-* L. H. Y. Chen, *Poisson approximation for dependent trials*, Annals of Probability 3 (1975),
+* L. H. Y. Chen, _Poisson approximation for dependent trials_, Annals of Probability 3 (1975),
   534–545.
 -/
 
@@ -75,10 +79,11 @@ open scoped NNReal ENNReal Nat
 namespace TauCeti.Probability
 
 /-- The Poisson Stein solution
-`f_A(k) = (k - 1)! r^(-k) e^r (Po(r)(A ∩ {0, …, k - 1}) - Po(r)(A) Po(r)({0, …, k - 1}))`.
-For `r > 0` it solves the Stein equation `r f(k + 1) - k f(k) = 1_A(k) - Po(r)(A)` of the
-Poisson law of rate `r`. Its value at `k = 0` is `0`. At `r = 0` it is `0` by convention and is
-not in general a solution: there the equation reads `-k f(k) = 1_A(k) - 1_A(0)`. -/
+$`f_A(k) = (k - 1)! \, r^{-k} e^r \left(\operatorname{Po}(r)(A \cap \{0, \ldots, k - 1\}) - \operatorname{Po}(r)(A) \operatorname{Po}(r)(\{0, \ldots, k - 1\})\right)`.
+For $`r > 0` it solves the Stein equation $`r f(k + 1) - k f(k) = 1_A(k) - \operatorname{Po}(r)(A)`
+of the Poisson law of rate {lean}`r`. Its value at $`k = 0` is $`0`. At $`r = 0` it is $`0` by
+convention and is not in general a solution: there the equation reads $`-k f(k) = 1_A(k) - 1_A(0)`.
+-/
 noncomputable def poissonSteinSolution (r : ℝ≥0) (A : Set ℕ) (k : ℕ) : ℝ :=
   ((k - 1)! : ℝ) / (r : ℝ) ^ k * Real.exp r *
     ((poissonMeasure r).real (A ∩ Iio k) -
@@ -92,12 +97,12 @@ theorem poissonSteinSolution_def (r : ℝ≥0) (A : Set ℕ) (k : ℕ) :
           (poissonMeasure r).real A * (poissonMeasure r).real (Iio k)) :=
   (rfl)
 
-/-- The Poisson Stein solution vanishes at `0`. -/
+/-- The Poisson Stein solution vanishes at $`0`. -/
 @[simp]
 theorem poissonSteinSolution_zero_right (r : ℝ≥0) (A : Set ℕ) : poissonSteinSolution r A 0 = 0 := by
   simp [poissonSteinSolution_def]
 
-/-- The Poisson Stein solution of rate `0` vanishes identically. -/
+/-- The Poisson Stein solution of rate $`0` vanishes identically. -/
 @[simp]
 theorem poissonSteinSolution_zero_left (A : Set ℕ) : poissonSteinSolution 0 A = 0 := by
   funext k
@@ -106,7 +111,8 @@ theorem poissonSteinSolution_zero_left (A : Set ℕ) : poissonSteinSolution 0 A 
   · simp [poissonSteinSolution_def]
 
 /-- The Poisson Stein solution divided out by the Poisson mass:
-`f_A(k) = (Po(r)(A ∩ {0, …, k - 1}) - Po(r)(A) Po(r)({0, …, k - 1})) / (k Po(r){k})`. -/
+$`f_A(k) = \left(\operatorname{Po}(r)(A \cap \{0, \ldots, k - 1\}) - \operatorname{Po}(r)(A) \operatorname{Po}(r)(\{0, \ldots, k - 1\})\right) / (k \operatorname{Po}(r)\{k\})`.
+-/
 theorem poissonSteinSolution_eq_div (r : ℝ≥0) (A : Set ℕ) (k : ℕ) :
     poissonSteinSolution r A k =
       ((poissonMeasure r).real (A ∩ Iio k) -
@@ -119,14 +125,15 @@ theorem poissonSteinSolution_eq_div (r : ℝ≥0) (A : Set ℕ) (k : ℕ) :
     simp only [Real.exp_neg, div_eq_mul_inv, mul_inv, inv_inv]
     ring
 
-/-- A finite measure on `ℕ` is additive over a disjoint decomposition given pointwise. -/
+/-- A finite measure on $`\mathbb{N}` is additive over a disjoint decomposition given pointwise. -/
 private theorem measureReal_eq_add {μ : Measure ℕ} [IsFiniteMeasure μ] {s t u : Set ℕ}
     (hs : ∀ n, n ∈ s ↔ n ∈ t ∨ n ∈ u) (hd : ∀ n ∈ t, n ∉ u) :
     μ.real s = μ.real t + μ.real u := by
   rw [show s = t ∪ u from Set.ext hs, measureReal_union (Set.disjoint_left.2 hd) .of_discrete]
 
-/-- For `r ≠ 0`,
-`r f_A(k + 1) = (Po(r)(A ∩ {0, …, k}) - Po(r)(A) Po(r)({0, …, k})) / Po(r){k}`. -/
+/-- For $`r \ne 0`,
+$`r f_A(k + 1) = \left(\operatorname{Po}(r)(A \cap \{0, \ldots, k\}) - \operatorname{Po}(r)(A) \operatorname{Po}(r)(\{0, \ldots, k\})\right) / \operatorname{Po}(r)\{k\}`.
+-/
 private theorem coe_mul_poissonSteinSolution_add_one {r : ℝ≥0} (hr : r ≠ 0) (A : Set ℕ)
     (k : ℕ) :
     (r : ℝ) * poissonSteinSolution r A (k + 1) =
@@ -138,7 +145,11 @@ private theorem coe_mul_poissonSteinSolution_add_one {r : ℝ≥0} (hr : r ≠ 0
     add_one_mul_poissonMeasure_real_singleton_add_one, ← mul_div_assoc,
     mul_div_mul_left _ _ hr']
 
-/-- `k f_A(k) = (Po(r)(A ∩ {0, …, k - 1}) - Po(r)(A) Po(r)({0, …, k - 1})) / Po(r){k}`. -/
+/--
+$$`k f_A(k) = \left(\operatorname{Po}(r)(A \cap \{0, \ldots, k - 1\})
+  - \operatorname{Po}(r)(A) \operatorname{Po}(r)(\{0, \ldots, k - 1\})\right)
+  / \operatorname{Po}(r)\{k\}.`
+-/
 private theorem natCast_mul_poissonSteinSolution (r : ℝ≥0) (A : Set ℕ) (k : ℕ) :
     (k : ℝ) * poissonSteinSolution r A k =
       ((poissonMeasure r).real (A ∩ Iio k) -
@@ -149,8 +160,8 @@ private theorem natCast_mul_poissonSteinSolution (r : ℝ≥0) (A : Set ℕ) (k 
   · rw [poissonSteinSolution_eq_div, ← mul_div_assoc,
       mul_div_mul_left _ _ (Nat.cast_ne_zero.2 hk)]
 
-/-- For `r > 0`, the Poisson Stein solution solves the Stein equation
-`r f_A(k + 1) - k f_A(k) = 1_A(k) - Po(r)(A)` at every `k`. -/
+/-- For $`r > 0`, the Poisson Stein solution solves the Stein equation
+$`r f_A(k + 1) - k f_A(k) = 1_A(k) - \operatorname{Po}(r)(A)` at every {lean}`k`. -/
 theorem poissonSteinSolution_stein {r : ℝ≥0} (hr : 0 < r) (A : Set ℕ) (k : ℕ) :
     (r : ℝ) * poissonSteinSolution r A (k + 1) - (k : ℝ) * poissonSteinSolution r A k =
       A.indicator 1 k - (poissonMeasure r).real A := by
@@ -159,8 +170,8 @@ theorem poissonSteinSolution_stein {r : ℝ≥0} (hr : 0 < r) (A : Set ℕ) (k :
     div_eq_iff hπ.ne', Measure.measureReal_inter_Iio_add_one, Measure.measureReal_Iio_add_one]
   by_cases hk : k ∈ A <;> simp [hk] <;> ring
 
-/-- For `r > 0`, the Poisson Stein solution is the unique solution of the Stein equation that
-vanishes at `0`. -/
+/-- For $`r > 0`, the Poisson Stein solution is the unique solution of the Stein equation that
+vanishes at $`0`. -/
 theorem eq_poissonSteinSolution_iff {r : ℝ≥0} (hr : 0 < r) {A : Set ℕ} {f : ℕ → ℝ} :
     f = poissonSteinSolution r A ↔
       f 0 = 0 ∧ ∀ k, (r : ℝ) * f (k + 1) - (k : ℝ) * f k =
@@ -178,8 +189,8 @@ theorem eq_poissonSteinSolution_iff {r : ℝ≥0} (hr : 0 < r) {A : Set ℕ} {f 
       rw [ih, ← poissonSteinSolution_stein hr A k] at h
       exact mul_left_cancel₀ hr' (by linarith)
 
-/-- The value of the Poisson Stein solution at `1`: `f_A(1) = (1_A(0) - Po(r)(A)) / r`. At `r = 0`
-both sides vanish. -/
+/-- The value of the Poisson Stein solution at $`1`:
+$`f_A(1) = (1_A(0) - \operatorname{Po}(r)(A)) / r`. At $`r = 0` both sides vanish. -/
 theorem poissonSteinSolution_one (r : ℝ≥0) (A : Set ℕ) :
     poissonSteinSolution r A 1 = (A.indicator 1 0 - (poissonMeasure r).real A) / r := by
   rcases eq_or_ne r 0 with rfl | hr
@@ -187,17 +198,18 @@ theorem poissonSteinSolution_one (r : ℝ≥0) (A : Set ℕ) :
   rw [eq_div_iff (by exact_mod_cast hr), mul_comm]
   simpa using poissonSteinSolution_stein (pos_iff_ne_zero.2 hr) A 0
 
-/-- For `A = {0}` the increment of the Poisson Stein solution at `0` is `(1 - e^(-r)) / r`, so
-the bound `abs_poissonSteinSolution_succ_sub_le` is attained. -/
+/-- For $`A = \{0\}` the increment of the Poisson Stein solution at $`0` is $`(1 - e^{-r}) / r`, so
+the bound {forward}`abs_poissonSteinSolution_succ_sub_le` is attained. -/
 theorem poissonSteinSolution_singleton_zero_one (r : ℝ≥0) :
     poissonSteinSolution r {0} 1 = (1 - Real.exp (-(r : ℝ))) / r := by
   simp [poissonSteinSolution_one, poissonMeasure_real_singleton_zero]
 
-/-- The algebra behind the increment bound. Here `a`, `b` and `c` are the masses of `A` below `k`,
-at `k` and above `k`, `l`, `π` and `u` those of the whole of `ℕ`, and `m` the mass of `{1, …, k}`;
-`h₁` and `h₀` express `F₁ = f_A(k + 1)` and `F₀ = f_A(k)` through them. The increment is linear in
-`(a, b, c)`, and the two size-bias inequalities `hlm` and `hku` fix the signs of its coefficients,
-so its extreme values are attained at `(0, π, 0)` and at `(l, 0, u)`. -/
+/-- The algebra behind the increment bound. Here {lean}`a`, {lean}`b` and {lean}`c` are the masses
+of $`A` below {lean}`k`, at {lean}`k` and above {lean}`k`, {lean}`l`, {lean}`π` and {lean}`u` those
+of the whole of $`\mathbb{N}`, and {lean}`m` the mass of $`\{1, \ldots, k\}`; {lean}`h₁` and
+{lean}`h₀` express $`F_1 = f_A(k + 1)` and $`F_0 = f_A(k)` through them. The increment is linear in
+$`(a, b, c)`, and the two size-bias inequalities {lean}`hlm` and {lean}`hku` fix the signs of its
+coefficients, so its extreme values are attained at $`(0, \pi, 0)` and at $`(l, 0, u)`. -/
 private theorem abs_sub_le_of_masses {k r π l u m a b c F₁ F₀ : ℝ} (hk : 0 ≤ k) (hr : 0 < r)
     (hπ : 0 < π) (ha : 0 ≤ a) (hal : a ≤ l) (hb : 0 ≤ b) (hbπ : b ≤ π) (hc : 0 ≤ c)
     (hcu : c ≤ u) (hm : 0 ≤ m) (htot : l + π + u = 1) (hml : m ≤ l + π)
@@ -241,8 +253,8 @@ private theorem abs_sub_le_of_masses {k r π l u m a b c F₁ F₀ : ℝ} (hk : 
       _ = (m + (1 - 0 - π)) / r * (r * π) := by field_simp
 
 /-- The increments of the Poisson Stein solution are bounded by the Stein factor:
-`|f_A(k + 1) - f_A(k)| ≤ (1 - e^(-r)) / r` for every rate `r`, every `A ⊆ ℕ` and every `k`. At
-`r = 0` both sides vanish. -/
+$`|f_A(k + 1) - f_A(k)| \le (1 - e^{-r}) / r` for every rate {lean}`r`, every
+$`A \subseteq \mathbb{N}` and every {lean}`k`. At $`r = 0` both sides vanish. -/
 theorem abs_poissonSteinSolution_succ_sub_le (r : ℝ≥0) (A : Set ℕ) (k : ℕ) :
     |poissonSteinSolution r A (k + 1) - poissonSteinSolution r A k| ≤
       (1 - Real.exp (-(r : ℝ))) / r := by
@@ -282,8 +294,8 @@ theorem abs_poissonSteinSolution_succ_sub_le (r : ℝ≥0) (A : Set ℕ) (k : �
     h₁ h₀ fun hk ↦ by simp [Nat.cast_eq_zero.1 hk]
 
 /-- The Poisson Stein solution is Lipschitz with the Stein factor as constant:
-`|f_A(m) - f_A(n)| ≤ (1 - e^(-r)) / r * |m - n|` for every rate `r`, every `A ⊆ ℕ` and all
-`m, n`. -/
+$`|f_A(m) - f_A(n)| \le (1 - e^{-r}) / r \cdot |m - n|` for every rate {lean}`r`, every
+$`A \subseteq \mathbb{N}` and all $`m, n`. -/
 theorem abs_poissonSteinSolution_sub_le (r : ℝ≥0) (A : Set ℕ) (m n : ℕ) :
     |poissonSteinSolution r A m - poissonSteinSolution r A n| ≤
       (1 - Real.exp (-(r : ℝ))) / r * |(m : ℝ) - n| := by

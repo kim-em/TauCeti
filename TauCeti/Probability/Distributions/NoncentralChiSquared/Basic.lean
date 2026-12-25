@@ -8,13 +8,15 @@ module
 public import TauCeti.Probability.Distributions.ChiSquared.Support
 public import TauCeti.Probability.Distributions.Poisson.Measurability
 
+set_option doc.verso true
+
 /-!
 # Noncentral chi-squared laws as Poisson mixtures
 
-The noncentral chi-squared law of degree `k ≥ 0` and noncentrality `l ≥ 0` mixes the central
-chi-squared laws of degrees `k + 2 * n` against Poisson weights of rate `l / 2`. Negative
+The noncentral chi-squared law of degree $`k \ge 0` and noncentrality $`l \ge 0` mixes the central
+chi-squared laws of degrees $`k + 2 \cdot n` against Poisson weights of rate $`l / 2`. Negative
 degrees give the zero measure. This construction includes the mixed degree-zero law: its
-atom at zero has mass `exp (-l / 2)`, and the remaining components have positive degrees.
+atom at zero has mass $`\exp (-l / 2)`, and the remaining components have positive degrees.
 
 This file proves normalization, joint parameter measurability, the central specialization,
 the atomic decomposition at degree zero, and exact topological support. The Poisson series
@@ -22,7 +24,7 @@ also supplies set-evaluation and nonnegative-integration formulas for subsequent
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -37,9 +39,9 @@ namespace TauCeti.Probability
 
 variable {k x : ℝ} {l : ℝ≥0}
 
-/-- The noncentral chi-squared measure with real degree `k` and nonnegative noncentrality `l`.
-For nonnegative degree it is a Poisson mixture of central chi-squared laws; negative degree
-gives the zero measure. -/
+/-- The noncentral chi-squared measure with real degree {lean}`k` and nonnegative noncentrality
+{lean}`l`. For nonnegative degree it is a Poisson mixture of central chi-squared laws; negative
+degree gives the zero measure. -/
 def noncentralChiSquaredMeasure (k : ℝ) (l : ℝ≥0) : Measure ℝ :=
   if 0 ≤ k then
     (poissonMeasure (l / 2)).bind (fun n ↦ chiSquaredMeasure (k + 2 * n))
@@ -166,7 +168,8 @@ theorem noncentralChiSquaredMeasure_zero_degree (l : ℝ≥0) :
   congr 1
   simp [poissonMeasure_singleton, NNReal.coe_div, neg_div]
 
-/-- The atom of the degree-zero law has mass `exp (-l / 2)`, including mass one at `l = 0`. -/
+/-- The atom of the degree-zero law has mass {lean}`exp (-l / 2)`, including mass one at $`l = 0`.
+-/
 @[simp]
 theorem noncentralChiSquaredMeasure_zero_degree_mass (l : ℝ≥0) :
     noncentralChiSquaredMeasure 0 l {0} = ENNReal.ofReal (exp (-(l : ℝ) / 2)) := by
@@ -211,7 +214,7 @@ theorem exists_smul_chiSquaredMeasure_le_noncentralChiSquaredMeasure (hk : 0 ≤
     positivity
 
 /-- The support is empty for negative degree, the singleton zero at zero degree and
-noncentrality, and `[0, ∞)` in every other valid case. -/
+noncentrality, and $`[0, \infty)` in every other valid case. -/
 @[simp]
 theorem support_noncentralChiSquaredMeasure (k : ℝ) (l : ℝ≥0) :
     (noncentralChiSquaredMeasure k l).support =

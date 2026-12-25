@@ -10,13 +10,15 @@ public import TauCeti.Probability.Distributions.Hypergeometric.Symmetry
 public import TauCeti.Probability.Cdf
 import TauCeti.Data.Nat.Choose.Sum
 
+set_option doc.verso true
+
 /-!
 # Negative hypergeometric cumulative probabilities
 
-The number of failures before the `r`th success is at most `k` exactly when the first
-`k + r` draws contain at least `r` successes. This file proves the corresponding equality
+The number of failures before the $`r`th success is at most $`k` exactly when the first
+$`k + r` draws contain at least $`r` successes. This file proves the corresponding equality
 between negative hypergeometric cumulative masses and hypergeometric tails, using the partial
-Vandermonde identity in `TauCeti.Data.Nat.Choose.Sum`. Capping the number of draws by the
+Vandermonde identity in {module}`TauCeti.Data.Nat.Choose.Sum`. Capping the number of draws by the
 population size gives an identity at every cutoff, including those beyond the support.
 
 The finite cumulative sum also gives the cdf of the real cast law, with the negative-cutoff
@@ -24,7 +26,7 @@ branch handled before taking the natural floor.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Section 6.2.2.
 -/
 
@@ -113,9 +115,9 @@ private theorem negativeHypergeometricMeasure_real_Iic_eq_hypergeometric_tail_of
   apply (eq_sub_iff_add_eq).2
   rw [← add_div, hsum, div_self hC]
 
-/-- The probability of at most `k` failures before success `r` is the probability of at least
-`r` successes in the first `min N (k + r)` draws. The cap handles cutoffs past the population,
-and the identity includes the boundary `r = 0`. -/
+/-- The probability of at most {lean}`k` failures before success {lean}`r` is the probability of at
+least {lean}`r` successes in the first {lean}`min N (k + r)` draws. The cap handles cutoffs past the
+population, and the identity includes the boundary $`r = 0`. -/
 theorem negativeHypergeometricMeasure_real_Iic_eq_hypergeometric_tail (k : ℕ) :
     (negativeHypergeometricMeasure N K r).real (Iic k) =
       (hypergeometricMeasure N K (min N (k + r))).real (Ici r) := by

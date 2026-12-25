@@ -11,6 +11,9 @@ public import TauCeti.Probability.Distributions.Affine
 public import TauCeti.Probability.Distributions.CompoundPoisson.Support
 public import TauCeti.Probability.Distributions.Stable.Approximation.Basic
 public import TauCeti.Topology.Instances.Real.AddSubmonoid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support of compensated compound-Poisson stable approximations
@@ -27,18 +30,22 @@ decomposition used to identify the support of the limiting stable law.
 
 ## Main results
 
-* `support_cond_stableLevyMeasure_one` and `support_cond_stableLevyMeasure_neg_one` identify the
-  one-sided cutoff jump-law supports.
-* `support_cond_stableLevyMeasure_of_abs_lt_one` identifies the two-sided cutoff jump-law support.
-* `support_stableCompensatedPoissonMeasure_one` and
-  `support_stableCompensatedPoissonMeasure_neg_one` identify the isolated no-jump atom and the
-  translated half-line in the fully skewed cases.
-* `support_stableCompensatedPoissonMeasure_of_abs_lt_one` proves full support at strict interior
-  skewness.
+* {forward (full := TauCeti.Probability.support_cond_stableLevyMeasure_one)}`support_cond_stableLevyMeasure_one`
+  and
+  {forward (full := TauCeti.Probability.support_cond_stableLevyMeasure_neg_one)}`support_cond_stableLevyMeasure_neg_one`
+  identify the one-sided cutoff jump-law supports.
+* {forward (full := TauCeti.Probability.support_cond_stableLevyMeasure_of_abs_lt_one)}`support_cond_stableLevyMeasure_of_abs_lt_one`
+  identifies the two-sided cutoff jump-law support.
+* {forward (full := TauCeti.Probability.support_stableCompensatedPoissonMeasure_one)}`support_stableCompensatedPoissonMeasure_one`
+  and
+  {forward (full := TauCeti.Probability.support_stableCompensatedPoissonMeasure_neg_one)}`support_stableCompensatedPoissonMeasure_neg_one`
+  identify the isolated no-jump atom and the translated half-line in the fully skewed cases.
+* {forward (full := TauCeti.Probability.support_stableCompensatedPoissonMeasure_of_abs_lt_one)}`support_stableCompensatedPoissonMeasure_of_abs_lt_one`
+  proves full support at strict interior skewness.
 
 ## References
 
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge University Press,
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge University Press,
   1999, §24.
 -/
 
@@ -52,7 +59,7 @@ open scoped ENNReal NNReal Pointwise
 namespace TauCeti.Probability
 
 /-- At full positive skewness, the normalized jumps above a positive cutoff have support
-`[ε, ∞)`. -/
+$`[\varepsilon, \infty)`. -/
 @[simp]
 theorem support_cond_stableLevyMeasure_one {α ε : ℝ} (hα : α ∈ Ioo 0 2) (hε : 0 < ε) :
     (cond (stableLevyMeasure α 1) {x : ℝ | ε < |x|}).support = Ici ε := by
@@ -95,7 +102,7 @@ theorem support_cond_stableLevyMeasure_one {α ε : ℝ} (hα : α ∈ Ioo 0 2) 
     _ = Ici ε := closure_Ioi ε
 
 /-- At full negative skewness, the normalized jumps above a positive absolute cutoff have support
-`(-∞, -ε]`. -/
+$`(-\infty, -\varepsilon]`. -/
 @[simp]
 theorem support_cond_stableLevyMeasure_neg_one {α ε : ℝ} (hα : α ∈ Ioo 0 2) (hε : 0 < ε) :
     (cond (stableLevyMeasure α (-1)) {x : ℝ | ε < |x|}).support = Iic (-ε) := by

@@ -16,63 +16,60 @@ import TauCeti.Analysis.Matrix.GramFactorization
 import TauCeti.Analysis.Matrix.Sqrt
 import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Determinant
 import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian-Gram Wishart family
 
-The Gaussian-Gram Wishart law `TauCeti.Probability.wishartGramMeasure ν S` is the law of the Gram
-sum
-`∑ r, X r * (X r)ᵀ` of `ν` independent centred multivariate Gaussian vectors with covariance
-matrix `S`, carried by the symmetric-matrix subspace of
-`TauCeti.MeasureTheory.Measure.SymmetricMatrix.Basic`.
-It is defined for every natural degree `ν` and every square matrix `S`, with no branch on `S`:
-Mathlib totalizes `multivariateGaussian 0 S` to
-`Measure.dirac 0` when `S` is not positive semidefinite, and the Gram law inherits that
-totalization.  That is what lets this family carry the legitimately singular Wishart laws, which
-a density definition cannot.
+The Gaussian-Gram Wishart law {forward_lean}`TauCeti.Probability.wishartGramMeasure ν S` is the law
+of the Gram sum $`\sum_r X(r) \, X(r)^T` of $`\nu` independent centred multivariate Gaussian vectors
+with covariance matrix $`S`, carried by the symmetric-matrix subspace of
+{module}`TauCeti.MeasureTheory.Measure.SymmetricMatrix.Basic`. It is defined for every natural
+degree $`\nu` and every square matrix $`S`, with no branch on $`S`: Mathlib totalizes
+$`\operatorname{multivariateGaussian}(0, S)` to {name}`MeasureTheory.Measure.dirac` at $`0` when
+$`S` is not positive semidefinite, and the Gram law inherits that totalization. That is what lets
+this family carry the legitimately singular Wishart laws, which a density definition cannot.
 
 ## Main definitions
 
-* `TauCeti.Probability.wishartGram` — the Gram sum of a finite family of Euclidean vectors, bundled
-  into the
-  symmetric-matrix subspace.
-* `TauCeti.Probability.wishartGramMeasure` — the Gaussian-Gram Wishart law.
+* {forward}`TauCeti.Probability.wishartGram` — the Gram sum of a finite family of Euclidean vectors,
+  bundled into the symmetric-matrix subspace.
+* {forward}`TauCeti.Probability.wishartGramMeasure` — the Gaussian-Gram Wishart law.
 
 ## Main results
 
-* `TauCeti.Probability.trace_mul_coe_wishartGram` — the trace statistic of a Gram sum is the sum of
-  the
-  quadratic forms of its vectors.
-* `TauCeti.Probability.isProbabilityMeasure_wishartGramMeasure` — it is a probability measure,
-  at every degree and every scale matrix.
-* `TauCeti.Probability.hasLaw_wishartGram_gaussian` — the Gram sum of an independent centred
-  Gaussian
-  family has this law.
-* `TauCeti.Probability.wishartGramMeasure_of_not_posSemidef` — outside the positive-semidefinite
-  cone the law
-  is the Dirac mass at zero.
-* `TauCeti.Probability.map_symmetricCongruenceLinearMap_wishartGramMeasure` — a rectangular
-  congruence carries
-  the law of scale `S` to the law of scale `M * S * Mᵀ`, and
-  `TauCeti.Probability.wishartGramMeasure_eq_map_sqrt` specializes it to the square root of the
-  scale.
-* `TauCeti.Probability.wishartGramMeasure_conv_wishartGramMeasure` — the degrees add under
+* {forward}`TauCeti.Probability.trace_mul_coe_wishartGram` — the trace statistic of a Gram sum is
+  the sum of the quadratic forms of its vectors.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_wishartGramMeasure` — it is a probability
+  measure, at every degree and every scale matrix.
+* {forward}`TauCeti.Probability.hasLaw_wishartGram_gaussian` — the Gram sum of an independent
+  centred Gaussian family has this law.
+* {forward}`TauCeti.Probability.wishartGramMeasure_of_not_posSemidef` — outside the
+  positive-semidefinite cone the law is the Dirac mass at zero.
+* {forward}`TauCeti.Probability.map_symmetricCongruenceLinearMap_wishartGramMeasure` — a rectangular
+  congruence carries the law of scale $`S` to the law of scale $`M \cdot S \cdot M^T`, and
+  {forward}`TauCeti.Probability.wishartGramMeasure_eq_map_sqrt` specializes it to the square root of
+  the scale.
+* {forward}`TauCeti.Probability.wishartGramMeasure_conv_wishartGramMeasure` — the degrees add under
   convolution.
-* `TauCeti.Probability.wishartGramMeasure_setOf_posSemidef` — the law is carried by the
+* {forward}`TauCeti.Probability.wishartGramMeasure_setOf_posSemidef` — the law is carried by the
   positive-semidefinite
   cone.
-* `TauCeti.Probability.ae_posSemidef_wishartGramMeasure` — the sampled matrix is positive
+* {forward}`TauCeti.Probability.ae_posSemidef_wishartGramMeasure` — the sampled matrix is positive
   semidefinite almost
   everywhere.
-* `TauCeti.Probability.wishartGramMeasure_setOf_rank_le` — the rank is at most `min ν S.rank`.
-* `TauCeti.Probability.ae_rank_le_wishartGramMeasure` — the same rank bound holds almost everywhere.
-* `TauCeti.Probability.mutuallySingular_wishartGramMeasure_symmetricLebesgue` — below that rank
-  threshold the
-  law has no density against `TauCeti.symmetricLebesgue`.
+* {forward}`TauCeti.Probability.wishartGramMeasure_setOf_rank_le` — the rank is at most
+  $`\min(\nu, \operatorname{rank}(S))`.
+* {forward}`TauCeti.Probability.ae_rank_le_wishartGramMeasure` — the same rank bound holds almost
+  everywhere.
+* {forward}`TauCeti.Probability.mutuallySingular_wishartGramMeasure_symmetricLebesgue` — below that
+  rank threshold the law has no density against {name}`TauCeti.symmetricLebesgue`.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapter 3.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapter 3.
 -/
 
 public section
@@ -89,10 +86,10 @@ variable {ι : Type*} [Fintype ι] {p ν : ℕ} {S : Matrix (Fin p) (Fin p) ℝ}
 
 /-! ### The Gram sum of a family of Euclidean vectors -/
 
-/-- The **Gram sum** `∑ r, X r * (X r)ᵀ` of a finite family of Euclidean vectors, as an element of
-the symmetric-matrix subspace.  It is the Gram matrix `Matrix.gram` of the `p` coordinate columns
-`i ↦ (r ↦ X r i)` of the family, and it is the statistic whose law is the Gaussian-Gram Wishart
-family. -/
+/-- The *Gram sum* $`\sum_r X(r) \, X(r)^T` of a finite family of Euclidean vectors, as an element
+of the symmetric-matrix subspace. It is the Gram matrix {name}`Matrix.gram` of the {lean}`p`
+coordinate columns $`i \mapsto (r \mapsto X r i)` of the family, and it is the statistic whose law
+is the Gaussian-Gram Wishart family. -/
 def wishartGram (X : ι → EuclideanSpace ℝ (Fin p)) :
     selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) :=
   ⟨Matrix.gram ℝ fun i ↦ WithLp.toLp 2 fun r ↦ X r i,
@@ -112,9 +109,9 @@ theorem coe_wishartGram (X : ι → EuclideanSpace ℝ (Fin p)) :
   simp [coe_wishartGram_eq_gram, Matrix.sum_apply, Matrix.vecMulVec_apply, PiLp.inner_apply,
     mul_comm]
 
-/-- The trace statistic of a Gram sum is the sum of the quadratic forms of `Θ` at the vectors.
+/-- The trace statistic of a Gram sum is the sum of the quadratic forms of {lean}`Θ` at the vectors.
 This is what turns a Wishart trace statistic into a sum of Gaussian quadratic forms, one per
-sampled vector. No symmetry of `Θ` is needed. -/
+sampled vector. No symmetry of {lean}`Θ` is needed. -/
 theorem trace_mul_coe_wishartGram (Θ : Matrix (Fin p) (Fin p) ℝ)
     (X : ι → EuclideanSpace ℝ (Fin p)) :
     (Θ * (wishartGram X : Matrix (Fin p) (Fin p) ℝ)).trace =
@@ -183,17 +180,17 @@ theorem measurable_wishartGram : Measurable (wishartGram (p := p) (ι := ι)) :=
 
 /-! ### The Gaussian-Gram Wishart law -/
 
-/-- The **Gaussian-Gram Wishart law** of degree `ν` and scale `S`: the law of the Gram sum of `ν`
-independent centred multivariate Gaussian vectors with covariance `S`.  When `S` is not positive
-semidefinite Mathlib's `multivariateGaussian 0 S` is `Measure.dirac 0`, and this law is then
-`Measure.dirac 0` too. -/
+/-- The *Gaussian-Gram Wishart law* of degree {lean}`ν` and scale {lean}`S`: the law of the Gram sum
+of {lean}`ν` independent centred multivariate Gaussian vectors with covariance {lean}`S`. When
+{lean}`S` is not positive semidefinite Mathlib's {lean}`multivariateGaussian 0 S` is
+{lean}`Measure.dirac 0`, and this law is then {lean}`Measure.dirac 0` too. -/
 def wishartGramMeasure (ν : ℕ) (S : Matrix (Fin p) (Fin p) ℝ) :
     Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :=
   (Measure.pi fun _ : Fin ν ↦ multivariateGaussian 0 S).map wishartGram
 
-/-- The Gaussian-Gram law is the image under the Gram sum of the product of its `ν` independent
-Gaussian factors.  Transporting a statistic of the law along this identity rewrites it as a
-statistic of that product measure, where the `ν` factors are handled one at a time. -/
+/-- The Gaussian-Gram law is the image under the Gram sum of the product of its {lean}`ν`
+independent Gaussian factors. Transporting a statistic of the law along this identity rewrites it as
+a statistic of that product measure, where the {lean}`ν` factors are handled one at a time. -/
 theorem wishartGramMeasure_eq_map_pi (ν : ℕ) (S : Matrix (Fin p) (Fin p) ℝ) :
     wishartGramMeasure ν S =
       (Measure.pi fun _ : Fin ν ↦ multivariateGaussian 0 S).map wishartGram :=
@@ -225,7 +222,7 @@ theorem wishartGramMeasure_of_not_posSemidef (ν : ℕ) (hS : ¬ S.PosSemidef) :
     Measure.map_dirac' measurable_wishartGram]
   exact congrArg _ (Subtype.ext (by simp))
 
-/-- **The Gram sum of an independent centred Gaussian family is Gaussian-Gram Wishart.** -/
+/-- *The Gram sum of an independent centred Gaussian family is Gaussian-Gram Wishart.* -/
 theorem hasLaw_wishartGram_gaussian {Ω : Type*} {_ : MeasurableSpace Ω} {P : Measure Ω}
     {X : Fin ν → Ω → EuclideanSpace ℝ (Fin p)}
     (hX : ∀ r, HasLaw (X r) (multivariateGaussian 0 S) P) (hindep : iIndepFun X P) :
@@ -234,8 +231,8 @@ theorem hasLaw_wishartGram_gaussian {Ω : Type*} {_ : MeasurableSpace Ω} {P : M
 
 /-! ### Congruence -/
 
-/-- **Congruence by a rectangular matrix carries the Gaussian-Gram law of scale `S` to the one of
-scale `M * S * Mᵀ`.**  No rank hypothesis on `M` is needed. -/
+/-- *Congruence by a rectangular matrix carries the Gaussian-Gram law of scale {lean}`S` to the one
+of scale $`M \cdot S \cdot M^T`.* No rank hypothesis on {lean}`M` is needed. -/
 theorem map_symmetricCongruenceLinearMap_wishartGramMeasure {q : ℕ} (ν : ℕ)
     (M : Matrix (Fin q) (Fin p) ℝ) (hS : S.PosSemidef) :
     (wishartGramMeasure ν S).map (Matrix.symmetricCongruenceLinearMap M) =
@@ -276,8 +273,8 @@ theorem _root_.ProbabilityTheory.HasLaw.symmetricCongruenceLinearMap_wishartGram
   have hlaw := (hasLaw_map hmap.aemeasurable).comp hW
   rwa [map_symmetricCongruenceLinearMap_wishartGramMeasure ν M hS] at hlaw
 
-/-- The Gaussian-Gram law of a positive-semidefinite scale `S` is the standard Gaussian-Gram law
-pushed forward by the congruence with `CFC.sqrt S`. -/
+/-- The Gaussian-Gram law of a positive-semidefinite scale {lean}`S` is the standard Gaussian-Gram
+law pushed forward by the congruence with {lean}`CFC.sqrt S`. -/
 theorem wishartGramMeasure_eq_map_sqrt (ν : ℕ) (hS : S.PosSemidef) :
     wishartGramMeasure ν S =
       (wishartGramMeasure ν 1).map (Matrix.symmetricCongruenceLinearMap (CFC.sqrt S)) := by
@@ -287,7 +284,7 @@ theorem wishartGramMeasure_eq_map_sqrt (ν : ℕ) (hS : S.PosSemidef) :
 
 /-! ### Support, rank and singularity -/
 
-/-- **The Gaussian-Gram law is carried by the positive-semidefinite cone.** -/
+/-- *The Gaussian-Gram law is carried by the positive-semidefinite cone.* -/
 theorem wishartGramMeasure_setOf_posSemidef (ν : ℕ) (S : Matrix (Fin p) (Fin p) ℝ) :
     wishartGramMeasure ν S
       {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
@@ -310,8 +307,9 @@ theorem ae_posSemidef_wishartGramMeasure (ν : ℕ) (S : Matrix (Fin p) (Fin p) 
   exact (_root_.isClosed_setOfPred_posSemidef (n := Fin p) (R := ℝ)).measurableSet.preimage
     continuous_subtypeVal.measurable
 
-/-- Every value of the congruated Gram sum has rank at most `min ν S.rank`: the Gram sum of `ν`
-vectors caps the rank at `ν`, and congruating by the square root of `S` caps it at `S.rank`. -/
+/-- Every value of the congruated Gram sum has rank at most {lean}`min ν S.rank`: the Gram sum of
+{lean}`ν` vectors caps the rank at {lean}`ν`, and congruating by the square root of {lean}`S` caps
+it at {lean}`S.rank`. -/
 private theorem rank_coe_symmetricCongruence_wishartGram_le (hS : S.PosSemidef)
     (X : Fin ν → EuclideanSpace ℝ (Fin p)) :
     ((Matrix.symmetricCongruenceLinearMap (CFC.sqrt S) (wishartGram X) :
@@ -325,8 +323,8 @@ private theorem rank_coe_symmetricCongruence_wishartGram_le (hS : S.PosSemidef)
   · simpa using rank_coe_wishartGram_le X
   · exact hS.rank_sqrt.le
 
-/-- **The Gaussian-Gram law of degree `ν` has rank at most `min ν S.rank`.**  With fewer Gaussian
-samples than dimensions, or a singular scale matrix, the law lives on singular matrices. -/
+/-- *The Gaussian-Gram law of degree {lean}`ν` has rank at most {lean}`min ν S.rank`.* With fewer
+Gaussian samples than dimensions, or a singular scale matrix, the law lives on singular matrices. -/
 theorem wishartGramMeasure_setOf_rank_le (ν : ℕ) (S : Matrix (Fin p) (Fin p) ℝ) :
     wishartGramMeasure ν S
       {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
@@ -350,15 +348,15 @@ theorem wishartGramMeasure_setOf_rank_le (ν : ℕ) (S : Matrix (Fin p) (Fin p) 
     refine Measure.dirac_apply_of_mem ?_
     simp
 
-/-- A Gaussian-Gram Wishart matrix has rank at most `min ν S.rank` almost everywhere. -/
+/-- A Gaussian-Gram Wishart matrix has rank at most {lean}`min ν S.rank` almost everywhere. -/
 theorem ae_rank_le_wishartGramMeasure (ν : ℕ) (S : Matrix (Fin p) (Fin p) ℝ) :
     ∀ᵐ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ∂wishartGramMeasure ν S,
       (A : Matrix (Fin p) (Fin p) ℝ).rank ≤ min ν S.rank := by
   refine (ae_iff_prob_eq_one ?_).2 (wishartGramMeasure_setOf_rank_le ν S)
   exact measurableSet_setOfPred.mp (measurableSet_setOfPred_rank_le (min ν S.rank))
 
-/-- **Below the rank threshold the Gaussian-Gram law has no density.**  It is then carried by the
-singular symmetric matrices, which are `TauCeti.symmetricLebesgue`-null. -/
+/-- *Below the rank threshold the Gaussian-Gram law has no density.*  It is then carried by the
+singular symmetric matrices, which are {name}`TauCeti.symmetricLebesgue`-null. -/
 theorem mutuallySingular_wishartGramMeasure_symmetricLebesgue (ν : ℕ)
     (S : Matrix (Fin p) (Fin p) ℝ) (hrank : min ν S.rank < p) :
     (wishartGramMeasure ν S).MutuallySingular (symmetricLebesgue p) := by
@@ -385,7 +383,7 @@ private theorem wishartGram_piCongrLeft {ν₁ ν₂ : ℕ}
   refine (Fintype.sum_equiv finSumFinEquiv _ _ fun i ↦ ?_).symm
   rw [Equiv.piCongrLeft_apply_apply]
 
-/-- **The degrees of the Gaussian-Gram family add under convolution.** -/
+/-- *The degrees of the Gaussian-Gram family add under convolution.* -/
 theorem wishartGramMeasure_conv_wishartGramMeasure (ν₁ ν₂ : ℕ)
     (S : Matrix (Fin p) (Fin p) ℝ) :
     wishartGramMeasure ν₁ S ∗ wishartGramMeasure ν₂ S = wishartGramMeasure (ν₁ + ν₂) S := by

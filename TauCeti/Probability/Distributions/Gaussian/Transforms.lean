@@ -17,20 +17,22 @@ import TauCeti.Probability.GeneratingFunction
 import TauCeti.Probability.Moments.Basic
 import TauCeti.Probability.Moments.Determinacy
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment- and cumulant-generating functions of Gaussian linear functionals
 
-This file proves that every almost everywhere measurable continuous linear functional of a
-Gaussian measure has finite exponential moments of every real order and computes its
-moment-generating function. It then specializes the general result to inner products against a
-multivariate Gaussian vector, expressing the variance as the covariance-matrix quadratic form,
-and computes the corresponding cumulant-generating function. It also computes the
-moment-generating function of a linear combination of independent real Gaussian variables, in
-particular of a linear form `y ⬝ᵥ g` of a vector `g` with independent Gaussian coordinates; this
-is the auxiliary Gaussian integral in the decoupling proof of the Hanson–Wright inequality.
-Since the moment-generating function determines the law, such a linear form is itself a real
-Gaussian variable.
+This file proves that every almost everywhere measurable continuous linear functional of a Gaussian
+measure has finite exponential moments of every real order and computes its moment-generating
+function. It then specializes the general result to inner products against a multivariate Gaussian
+vector, expressing the variance as the covariance-matrix quadratic form, and computes the
+corresponding cumulant-generating function. It also computes the moment-generating function of a
+linear combination of independent real Gaussian variables, in particular of a linear form
+$`y \cdot g` of a vector $`g` with independent Gaussian coordinates; this is the auxiliary Gaussian
+integral in the decoupling proof of the Hanson–Wright inequality. Since the moment-generating
+function determines the law, such a linear form is itself a real Gaussian variable.
 
 The general results require no norm on the source space. Almost everywhere measurability of
 the functional suffices; the default proof handles continuous functionals when open sets are
@@ -38,54 +40,58 @@ measurable, including sigma algebras larger than the Borel sigma algebra.
 
 ## Main results
 
-* `ProbabilityTheory.HasGaussianLaw.integrable_exp_mul_gaussianReal` states that every real
+* {forward}`ProbabilityTheory.HasGaussianLaw.integrable_exp_mul_gaussianReal` states that every real
   exponential moment of a real Gaussian random variable is integrable.
-* `ProbabilityTheory.HasGaussianLaw.integrableExpSet_gaussianReal` identifies its exact
-  exponential-integrability domain with all of `ℝ`.
-* `ProbabilityTheory.IsGaussian.integrableExpSet_dual` identifies the exponential-integrability
-  domain of an almost everywhere measurable continuous linear functional of a Gaussian measure
-  with all of `ℝ`.
-* `ProbabilityTheory.IsGaussian.mgf_dual` computes the moment-generating function of an almost
-  everywhere measurable continuous linear functional of a Gaussian measure from its mean and
+* {forward}`ProbabilityTheory.HasGaussianLaw.integrableExpSet_gaussianReal` identifies its exact
+  exponential-integrability domain with all of $`\mathbb{R}`.
+* {forward}`ProbabilityTheory.IsGaussian.integrableExpSet_dual` identifies the
+  exponential-integrability domain of an almost everywhere measurable continuous linear functional
+  of a Gaussian measure with all of $`\mathbb{R}`.
+* {forward}`ProbabilityTheory.IsGaussian.mgf_dual` computes the moment-generating function of an
+  almost everywhere measurable continuous linear functional of a Gaussian measure from its mean and
   variance.
-* `ProbabilityTheory.IsGaussian.lintegral_ofReal_exp_mul_dual` gives the same exponential
+* {forward}`ProbabilityTheory.IsGaussian.lintegral_ofReal_exp_mul_dual` gives the same exponential
   moment as a nonnegative integral.
-* `ProbabilityTheory.HasGaussianLaw.eLpNorm_exp_mul` computes the `Lᵖ` norm of the exponential
-  of a real Gaussian random variable, and `ProbabilityTheory.IsGaussian.eLpNorm_exp_mul_dual`
-  specializes it to a continuous linear functional of a Gaussian measure.
-* `TauCeti.Probability.integral_exp_mul_inner_stdGaussian` and
-  `TauCeti.Probability.eLpNorm_exp_mul_inner_stdGaussian` specialize these to a linear function
-  under the standard Gaussian.
-* `TauCeti.Probability.integrableExpSet_inner_multivariateGaussian` gives the exact domain for a
-  directional
-  functional of a multivariate Gaussian.
-* `TauCeti.Probability.map_inner_multivariateGaussian` identifies scalar linear projections.
-* `ProbabilityTheory.HasLaw.inner_multivariateGaussian_toEuclideanLin` gives the corresponding
-  `HasLaw` statement for an inner-product projection of a multivariate Gaussian random vector.
-* `TauCeti.Probability.mgf_inner_multivariateGaussian` gives the corresponding closed formula.
-* `TauCeti.Probability.cgf_inner_multivariateGaussian` gives its real logarithm, the quadratic
-  polynomial determined by the directional mean and variance.
-* `ProbabilityTheory.iIndepFun.mgf_sum_mul_gaussianReal` computes the moment-generating function
-  of `∑ i ∈ s, y i * X i` for independent real Gaussian variables `X i`, and
-  `TauCeti.Probability.mgf_dotProduct_pi_gaussianReal` specializes it to a linear form under a
-  finite product of real Gaussian laws.
-* `TauCeti.Probability.map_dotProduct_pi_gaussianReal` identifies the law of that linear form as
-  the real Gaussian law with the corresponding mean and variance. For standard coordinates,
-  `TauCeti.Probability.map_sum_mul_pi_gaussianReal` writes it as the standard real Gaussian law
-  scaled by the Euclidean norm of the coefficients.
-* `TauCeti.Probability.integrable_exp_mul_sum_mul_gaussianReal` says that such a linear
+* {forward}`ProbabilityTheory.HasGaussianLaw.eLpNorm_exp_mul` computes the $`L^p` norm of the
+  exponential of a real Gaussian random variable, and
+  {forward}`ProbabilityTheory.IsGaussian.eLpNorm_exp_mul_dual` specializes it to a continuous linear
+  functional of a Gaussian measure.
+* {forward}`TauCeti.Probability.integral_exp_mul_inner_stdGaussian` and
+  {forward}`TauCeti.Probability.eLpNorm_exp_mul_inner_stdGaussian` specialize these to a linear
+  function under the standard Gaussian.
+* {forward}`TauCeti.Probability.integrableExpSet_inner_multivariateGaussian` gives the exact domain
+  for a directional functional of a multivariate Gaussian.
+* {forward}`TauCeti.Probability.map_inner_multivariateGaussian` identifies scalar linear
+  projections.
+* {forward}`ProbabilityTheory.HasLaw.inner_multivariateGaussian_toEuclideanLin` gives the
+  corresponding {name}`ProbabilityTheory.HasLaw` statement for an inner-product projection of a
+  multivariate Gaussian random vector.
+* {forward}`TauCeti.Probability.mgf_inner_multivariateGaussian` gives the corresponding closed
+  formula.
+* {forward}`TauCeti.Probability.cgf_inner_multivariateGaussian` gives its real logarithm, the
+  quadratic polynomial determined by the directional mean and variance.
+* {forward}`ProbabilityTheory.iIndepFun.mgf_sum_mul_gaussianReal` computes the moment-generating
+  function of $`\sum_{i \in s} y(i) X(i)` for independent real Gaussian variables $`X(i)`, and
+  {forward}`TauCeti.Probability.mgf_dotProduct_pi_gaussianReal` specializes it to a linear form
+  under a finite product of real Gaussian laws.
+* {forward}`TauCeti.Probability.map_dotProduct_pi_gaussianReal` identifies the law of that linear
+  form as the real Gaussian law with the corresponding mean and variance. For standard coordinates,
+  {forward}`TauCeti.Probability.map_sum_mul_pi_gaussianReal` writes it as the standard real Gaussian
+  law scaled by the Euclidean norm of the coefficients.
+* {forward}`TauCeti.Probability.integrable_exp_mul_sum_mul_gaussianReal` says that such a linear
   combination has finite exponential moments of every order, even without independence.
-* `TauCeti.Probability.integral_exp_int_mul_sin_gaussianReal` shows that the sine at frequency
-  `2π` is orthogonal to every integer-exponent exponential under the standard Gaussian law.
-* `TauCeti.Probability.integral_cos_gaussianReal` computes the cosine transform of a real Gaussian
+* {forward}`TauCeti.Probability.integral_exp_int_mul_sin_gaussianReal` shows that the sine at
+  frequency $`2\pi` is orthogonal to every integer-exponent exponential under the standard Gaussian
   law.
-* `TauCeti.Probability.integral_mul_exp_mul_gaussianReal` and
-  `integrable_mul_exp_mul_gaussianReal` give the first exponentially tilted moment of a real
-  Gaussian law and its integrability.
+* {forward}`TauCeti.Probability.integral_cos_gaussianReal` computes the cosine transform of a real
+  Gaussian law.
+* {forward}`TauCeti.Probability.integral_mul_exp_mul_gaussianReal` and
+  {forward (full := TauCeti.Probability.integrable_mul_exp_mul_gaussianReal)}`integrable_mul_exp_mul_gaussianReal`
+  give the first exponentially tilted moment of a real Gaussian law and its integrability.
 
 ## References
 
-* M. L. Eaton, *Multivariate Statistics: A Vector Space Approach*, IMS Lecture Notes--Monograph
+* M. L. Eaton, _Multivariate Statistics: A Vector Space Approach_, IMS Lecture Notes--Monograph
   Series 53.
 -/
 
@@ -115,8 +121,8 @@ theorem integrable_exp_mul_gaussianReal (hX : HasGaussianLaw X P) (t : ℝ) :
     Integrable (fun ω ↦ Real.exp (t * X ω)) P := by
   exact integrable_of_mem_integrableExpSet (by simp [hX.integrableExpSet_gaussianReal])
 
-/-- The `Lᵖ` norm of the exponential of a real Gaussian random variable, for `0 < p < ∞`:
-`‖exp (c X)‖_p = exp (c P[X] + p c² / 2 · Var[X; P])`. -/
+/-- The $`L^p` norm of the exponential of a real Gaussian random variable, for $`0 < p < \infty`:
+$`\|\exp(c X)\|_p = \exp(c P[X] + p c^2 / 2 \cdot \operatorname{Var}[X; P])`. -/
 theorem eLpNorm_exp_mul (hX : HasGaussianLaw X P) (c : ℝ) {p : ℝ≥0∞} (hp0 : p ≠ 0)
     (hp : p ≠ ∞) :
     eLpNorm (fun ω ↦ Real.exp (c * X ω)) p P =
@@ -161,7 +167,7 @@ theorem mgf_dual (L : StrongDual ℝ E) (t : ℝ) (hL : AEMeasurable L μ := by 
 
 /-- The exponential moment of an almost everywhere measurable continuous linear functional of a
 Gaussian measure as a nonnegative integral:
-`∫⁻ exp (t L) dμ = exp (t μ[L] + t² / 2 · Var[L; μ])`. -/
+$`\int^{-} \exp(t L) \, d\mu = \exp(t \mu[L] + t^2 / 2 \cdot \operatorname{Var}[L; \mu])`. -/
 theorem lintegral_ofReal_exp_mul_dual (L : StrongDual ℝ E) (t : ℝ)
     (hL : AEMeasurable L μ := by fun_prop) :
     ∫⁻ y, .ofReal (Real.exp (t * L y)) ∂μ =
@@ -170,9 +176,9 @@ theorem lintegral_ofReal_exp_mul_dual (L : StrongDual ℝ E) (t : ℝ)
   rw [← ofReal_integral_eq_lintegral_ofReal hint (.of_forall fun _ ↦ (Real.exp_pos _).le),
     ← mgf_dual L t hL, mgf]
 
-/-- The `Lᵖ` norm of the exponential of an almost everywhere measurable continuous linear
-functional of a Gaussian measure, for `0 < p < ∞`:
-`‖exp (c L)‖_p = exp (c μ[L] + p c² / 2 · Var[L; μ])`. -/
+/-- The $`L^p` norm of the exponential of an almost everywhere measurable continuous linear
+functional of a Gaussian measure, for $`0 < p < \infty`:
+$`\|\exp(c L)\|_p = \exp(c \mu[L] + p c^2 / 2 \cdot \operatorname{Var}[L; \mu])`. -/
 theorem eLpNorm_exp_mul_dual (L : StrongDual ℝ E) (c : ℝ) {p : ℝ≥0∞} (hp0 : p ≠ 0)
     (hp : p ≠ ∞) (hL : AEMeasurable L μ := by fun_prop) :
     eLpNorm (fun y ↦ Real.exp (c * L y)) p μ =
@@ -186,10 +192,10 @@ namespace iIndepFun
 variable {Ω γ : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X : γ → Ω → ℝ}
   {μ : γ → ℝ} {v : γ → ℝ≥0}
 
-/-- The moment-generating function of a linear combination `∑ i ∈ s, y i * X i` of independent
-real Gaussian variables `X i ∼ N(μ i, v i)` is that of the Gaussian law with mean
-`∑ i ∈ s, y i * μ i` and variance `∑ i ∈ s, v i * y i ^ 2`. Only the variables indexed by `s`
-need be independent and Gaussian. -/
+/-- The moment-generating function of a linear combination $`\sum_{i \in s} y(i) X(i)` of
+independent real Gaussian variables $`X i \sim N(\mu i, v i)` is that of the Gaussian law with mean
+{lean}`∑ i ∈ s, y i * μ i` and variance {lean}`∑ i ∈ s, v i * y i ^ 2`. Only the variables indexed
+by {lean}`s` need be independent and Gaussian. -/
 theorem mgf_sum_mul_gaussianReal {s : Finset γ} (hInd : iIndepFun (s.restrict X) P)
     (hLaw : ∀ i ∈ s, HasLaw (X i) (gaussianReal (μ i) (v i)) P) (y : γ → ℝ) (r : ℝ) :
     mgf (fun ω ↦ ∑ i ∈ s, y i * X i ω) P r =
@@ -217,8 +223,8 @@ open scoped RealInnerProductSpace
 namespace TauCeti.Probability
 
 /-- The first exponentially tilted moment of a real Gaussian law:
-`∫ x exp (t x) ∂N(μ, v) = (μ + v t) exp (μ t + v t² / 2)`, the derivative of its
-moment-generating function. -/
+$`\int x \exp(t x) \, \partial N(\mu, v) = (\mu + v t) \exp(\mu t + v t^2 / 2)`, the derivative of
+its moment-generating function. -/
 theorem integral_mul_exp_mul_gaussianReal (μ : ℝ) (v : ℝ≥0) (t : ℝ) :
     ∫ x, x * Real.exp (t * x) ∂gaussianReal μ v =
       (μ + v * t) * Real.exp (μ * t + v * t ^ 2 / 2) := by
@@ -237,11 +243,12 @@ theorem integrable_mul_exp_mul_gaussianReal (μ : ℝ) (v : ℝ≥0) (t : ℝ) :
   simpa using integrable_pow_mul_exp_of_mem_interior_integrableExpSet
     (X := fun x : ℝ => x) (μ := gaussianReal μ v) (by simp) 1
 
-/-- A linear combination `∑ i ∈ s, y i * X i` of real Gaussian variables `X i` has finite
-exponential moments of every real order `r`: the function `ω ↦ exp (r * ∑ i ∈ s, y i * X i ω)` is
-integrable. The variables need not be independent, and only those indexed by `s` need be Gaussian.
-The measure need be finite only for the empty sum, whose integrand is the constant `1`; otherwise
-the law of any summand makes it a probability measure. -/
+/-- A linear combination $`\sum_{i \in s} y(i) X(i)` of real Gaussian variables $`X(i)` has finite
+exponential moments of every real order {lean}`r`: the function
+{lean}`fun ω ↦ Real.exp (r * ∑ i ∈ s, y i * X i ω)` is integrable. The variables need not be
+independent, and only those indexed by {lean}`s` need be Gaussian. The measure need be finite only
+for the empty sum, whose integrand is the constant $`1`; otherwise the law of any summand makes it a
+probability measure. -/
 theorem integrable_exp_mul_sum_mul_gaussianReal {Ω γ : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {X : γ → Ω → ℝ} {μ : γ → ℝ} {v : γ → ℝ≥0}
     (s : Finset γ) (hfinite : s = ∅ → IsFiniteMeasure P)
@@ -257,9 +264,9 @@ theorem integrable_exp_mul_sum_mul_gaussianReal {Ω γ : Type*} {mΩ : Measurabl
   simpa only [mul_assoc] using
     (hLaw i hi).hasGaussianLaw.integrable_exp_mul_gaussianReal (s.card * r * y i)
 
-/-- The moment-generating function of a linear form `g ↦ y ⬝ᵥ g` under a finite product of
-real Gaussian laws `gaussianReal (μ l) (v l)`, that is, for a vector of independent Gaussian
-coordinates. -/
+/-- The moment-generating function of a linear form {lean}`fun g ↦ y ⬝ᵥ g` under a finite product of
+real Gaussian laws $`\operatorname{gaussianReal}(\mu(l), v(l))`, that is, for a vector of
+independent Gaussian coordinates. -/
 theorem mgf_dotProduct_pi_gaussianReal {γ : Type*} [Fintype γ] (y μ : γ → ℝ) (v : γ → ℝ≥0)
     (r : ℝ) :
     mgf (fun g : γ → ℝ ↦ y ⬝ᵥ g) (Measure.pi fun l ↦ gaussianReal (μ l) (v l)) r =
@@ -270,9 +277,9 @@ theorem mgf_dotProduct_pi_gaussianReal {γ : Type*} [Fintype γ] (y μ : γ → 
   simpa only [dotProduct] using (hInd.restrict Finset.univ).mgf_sum_mul_gaussianReal
     (fun l _ ↦ (measurePreserving_eval (fun l ↦ gaussianReal (μ l) (v l)) l).hasLaw) y r
 
-/-- The law of a linear form `g ↦ y ⬝ᵥ g` under a finite product of real Gaussian laws
-`gaussianReal (μ l) (v l)`: a linear combination of independent Gaussian coordinates is Gaussian,
-with mean `y ⬝ᵥ μ` and variance `∑ l, v l * y l ^ 2`. -/
+/-- The law of a linear form {lean}`fun g ↦ y ⬝ᵥ g` under a finite product of real Gaussian laws
+$`\operatorname{gaussianReal}(\mu(l), v(l))`: a linear combination of independent Gaussian
+coordinates is Gaussian, with mean {lean}`y ⬝ᵥ μ` and variance {lean}`∑ l, v l * y l ^ 2`. -/
 theorem map_dotProduct_pi_gaussianReal {γ : Type*} [Fintype γ] (y μ : γ → ℝ) (v : γ → ℝ≥0) :
     (Measure.pi fun l ↦ gaussianReal (μ l) (v l)).map (fun g ↦ y ⬝ᵥ g) =
       gaussianReal (y ⬝ᵥ μ) (∑ l, v l * ‖y l‖₊ ^ 2) := by
@@ -284,7 +291,7 @@ theorem map_dotProduct_pi_gaussianReal {γ : Type*} [Fintype γ] (y μ : γ → 
   ring_nf
 
 /-- A real linear combination of independent standard real Gaussian coordinates is a standard real
-Gaussian scaled by the Euclidean norm `√(∑ i, ‖a i‖ ^ 2)` of the coefficients. -/
+Gaussian scaled by the Euclidean norm {lean}`√(∑ i, ‖a i‖ ^ 2)` of the coefficients. -/
 theorem map_sum_mul_pi_gaussianReal {γ : Type*} [Fintype γ] (a : γ → ℝ) :
     (Measure.pi fun _ : γ ↦ gaussianReal 0 1).map (fun z ↦ ∑ i, a i * z i) =
       (gaussianReal 0 1).map (fun z ↦ √(∑ i, ‖a i‖ ^ 2) * z) := by
@@ -297,7 +304,7 @@ theorem map_sum_mul_pi_gaussianReal {γ : Type*} [Fintype γ] (a : γ → ℝ) :
   · ext
     simp [Real.sq_sqrt hsum]
 
-/-- The sine at frequency `2π` is orthogonal under the standard Gaussian law to every
+/-- The sine at frequency $`2\pi` is orthogonal under the standard Gaussian law to every
 exponential with an integer exponent. -/
 theorem integral_exp_int_mul_sin_gaussianReal (n : ℤ) :
     ∫ y, Real.exp ((n : ℝ) * y) * Real.sin (2 * Real.pi * y) ∂gaussianReal 0 1 = 0 := by
@@ -320,8 +327,8 @@ theorem integral_exp_int_mul_sin_gaussianReal (n : ℤ) :
         ring
       rw [Complex.exp_im, him, Real.sin_periodic.int_mul_eq, Real.sin_zero, mul_zero]
 
-/-- The cosine transform of the Gaussian law `gaussianReal μ v` is `exp (-v t² / 2) cos (t μ)`,
-the real part of its characteristic function. -/
+/-- The cosine transform of the Gaussian law {lean}`gaussianReal μ v` is
+$`\exp(-v t^2 / 2) \cos(t \mu)`, the real part of its characteristic function. -/
 theorem integral_cos_gaussianReal (μ : ℝ) (v : ℝ≥0) (t : ℝ) :
     ∫ y, Real.cos (t * y) ∂gaussianReal μ v =
       Real.exp (-(v * t ^ 2) / 2) * Real.cos (t * μ) := by
@@ -334,7 +341,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   [MeasurableSpace E] [BorelSpace E]
 
 /-- The moment-generating function of a linear function under the standard Gaussian:
-`∫ exp (c ⟪v, y⟫) dγ(y) = exp (c² ‖v‖² / 2)`. -/
+$`\int \exp(c \langle v, y \rangle) \, d\gamma(y) = \exp(c^2 \|v\|^2 / 2)`. -/
 theorem integral_exp_mul_inner_stdGaussian (v : E) (c : ℝ) :
     ∫ y, Real.exp (c * ⟪v, y⟫) ∂stdGaussian E = Real.exp (c ^ 2 * ‖v‖ ^ 2 / 2) := by
   have h := IsGaussian.mgf_dual (μ := stdGaussian E) (innerSL ℝ v) c
@@ -343,8 +350,8 @@ theorem integral_exp_mul_inner_stdGaussian (v : E) (c : ℝ) :
   rw [h]
   ring_nf
 
-/-- The `Lᵖ` norm under the standard Gaussian of the exponential of a linear function, for
-`0 < p < ∞`: `‖exp (c ⟪v, ·⟫)‖_p = exp (p c² ‖v‖² / 2)`. -/
+/-- The $`L^p` norm under the standard Gaussian of the exponential of a linear function, for
+$`0 < p < \infty`: $`\|\exp(c \langle v, \cdot \rangle)\|_p = \exp(p c^2 \|v\|^2 / 2)`. -/
 theorem eLpNorm_exp_mul_inner_stdGaussian (v : E) (c : ℝ) {p : ℝ≥0∞} (hp0 : p ≠ 0)
     (hp : p ≠ ∞) :
     eLpNorm (fun y ↦ Real.exp (c * ⟪v, y⟫)) p (stdGaussian E) =
@@ -392,7 +399,7 @@ theorem map_inner_multivariateGaussian (m q : EuclideanSpace ℝ ι)
 /-- The moment-generating function of the inner product against a multivariate Gaussian vector.
 
 The exponent consists of the directional mean and one half of the covariance quadratic form,
-scaled respectively by `t` and `t²`. -/
+scaled respectively by {lean}`t` and $`t^2`. -/
 theorem mgf_inner_multivariateGaussian (m θ : EuclideanSpace ℝ ι)
     {S : Matrix ι ι ℝ} (hS : S.PosSemidef) (t : ℝ) :
     mgf (fun x ↦ ⟪θ, x⟫) (multivariateGaussian m S) t =

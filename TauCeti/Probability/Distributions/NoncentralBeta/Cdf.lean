@@ -11,43 +11,49 @@ import TauCeti.Probability.Cdf
 import TauCeti.Probability.Distributions.Beta.Cdf
 import TauCeti.Probability.Distributions.Dirac
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cumulative distribution functions of noncentral Beta laws
 
-The cdf of `noncentralBetaMeasure a b l` is the Poisson-weighted series, with weights of rate
-`l / 2`, of the regularized incomplete Beta functions `regularizedIncompleteBeta (a + j) b`. The
-same formula covers first shape zero: there the zero-count component is the point mass at zero,
-and `regularizedIncompleteBeta 0 b` is exactly its unit-step cdf. Splitting off that term exhibits
-the atom `exp (-l / 2)` at zero.
+The cdf of {forward_lean (ns := TauCeti.Probability)}`noncentralBetaMeasure a b l` is the
+Poisson-weighted series, with weights of rate $`l / 2`, of the regularized incomplete Beta functions
+{forward_lean (ns := TauCeti.Probability)}`regularizedIncompleteBeta (a + j) b`. The same formula
+covers first shape zero: there the zero-count component is the point mass at zero, and
+{forward_lean (ns := TauCeti.Probability)}`regularizedIncompleteBeta 0 b` is exactly its unit-step
+cdf. Splitting off that term exhibits the atom $`\exp (-l / 2)` at zero.
 
-Away from the Dirac law at `a = l = 0`, the cdf is strictly increasing on `[0, 1]`, and it is
+Away from the Dirac law at $`a = l = 0`, the cdf is strictly increasing on $`[0, 1]`, and it is
 continuous away from zero. These facts characterize the quantiles of the family.
 
 ## Main results
 
-* `TauCeti.Probability.hasSum_cdf_noncentralBetaMeasure` and
-  `TauCeti.Probability.cdf_noncentralBetaMeasure_eq` — the Poisson series of incomplete Beta
-  functions.
-* `TauCeti.Probability.cdf_noncentralBetaMeasure_zero_shape` — the atom plus the continuous part
-  at first shape zero.
-* `TauCeti.Probability.cdf_noncentralBetaMeasure_of_neg`,
-  `TauCeti.Probability.cdf_noncentralBetaMeasure_zero` and
-  `TauCeti.Probability.cdf_noncentralBetaMeasure_of_one_le` — the values below, at and above the
-  support.
-* `TauCeti.Probability.strictMonoOn_cdf_noncentralBetaMeasure` — strict increase on `[0, 1]`.
-* `TauCeti.Probability.continuousOn_cdf_noncentralBetaMeasure` and
-  `TauCeti.Probability.continuous_cdf_noncentralBetaMeasure` — continuity.
+* {forward}`TauCeti.Probability.hasSum_cdf_noncentralBetaMeasure` and
+  {forward}`TauCeti.Probability.cdf_noncentralBetaMeasure_eq` — the Poisson series of incomplete
+  Beta functions.
+* {forward}`TauCeti.Probability.cdf_noncentralBetaMeasure_zero_shape` — the atom plus the continuous
+  part at first shape zero.
+* {forward}`TauCeti.Probability.cdf_noncentralBetaMeasure_of_neg`,
+  {forward}`TauCeti.Probability.cdf_noncentralBetaMeasure_zero` and
+  {forward}`TauCeti.Probability.cdf_noncentralBetaMeasure_of_one_le` — the values below, at and
+  above the support.
+* {forward}`TauCeti.Probability.strictMonoOn_cdf_noncentralBetaMeasure` — strict increase on
+  $`[0, 1]`.
+* {forward}`TauCeti.Probability.continuousOn_cdf_noncentralBetaMeasure` and
+  {forward}`TauCeti.Probability.continuous_cdf_noncentralBetaMeasure` — continuity.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
 * The formal cdf architecture is adapted from
-  `TauCeti.Probability.Distributions.NoncentralChiSquared.Cdf`, notably
-  `hasSum_cdf_noncentralChiSquaredMeasure`,
-  `cdf_noncentralChiSquaredMeasure_zero_degree`, and
-  `continuousOn_cdf_noncentralChiSquaredMeasure`.
+  {module -checked}`TauCeti.Probability.Distributions.NoncentralChiSquared.Cdf`, notably
+  {name (scope := "TauCeti.Probability.Distributions.NoncentralChiSquared.Cdf")}`ProbabilityTheory.hasSum_cdf_noncentralChiSquaredMeasure`,
+  {name (scope := "TauCeti.Probability.Distributions.NoncentralChiSquared.Cdf")}`ProbabilityTheory.cdf_noncentralChiSquaredMeasure_zero_degree`,
+  and
+  {name (scope := "TauCeti.Probability.Distributions.NoncentralChiSquared.Cdf")}`ProbabilityTheory.continuousOn_cdf_noncentralChiSquaredMeasure`.
 -/
 
 public section
@@ -97,8 +103,8 @@ theorem cdf_noncentralBetaMeasure_eq (ha : 0 ≤ a) (hb : 0 < b) (l : ℝ≥0) (
         regularizedIncompleteBeta (a + j) b x :=
   (hasSum_cdf_noncentralBetaMeasure ha hb l x).tsum_eq.symm
 
-/-- At first shape zero and a nonnegative argument, the cdf is the atom `exp (-l / 2)` plus the
-Poisson-weighted Beta cdfs of positive first shape. This includes the Dirac law at `l = 0`. -/
+/-- At first shape zero and a nonnegative argument, the cdf is the atom {lean}`exp (-l / 2)` plus
+the Poisson-weighted Beta cdfs of positive first shape. This includes the Dirac law at $`l = 0`. -/
 theorem cdf_noncentralBetaMeasure_zero_shape (hb : 0 < b) (l : ℝ≥0) (hx : 0 ≤ x) :
     cdf (noncentralBetaMeasure 0 b l) x = exp (-(l : ℝ) / 2) + ∑' j : ℕ,
       (exp (-(l : ℝ) / 2) * ((l : ℝ) / 2) ^ (j + 1) / (j + 1).factorial) *
@@ -125,7 +131,7 @@ theorem cdf_noncentralBetaMeasure_of_one_le (ha : 0 ≤ a) (hb : 0 < b) (l : ℝ
   rw [cdf_eq_real, measureReal_def, (prob_compl_eq_zero_iff measurableSet_Iic).mp hnull,
     ENNReal.toReal_one]
 
-/-- The cdf at zero is the atom `exp (-l / 2)` at first shape zero, and zero at positive first
+/-- The cdf at zero is the atom {lean}`exp (-l / 2)` at first shape zero, and zero at positive first
 shape. -/
 @[simp]
 theorem cdf_noncentralBetaMeasure_zero (ha : 0 ≤ a) (hb : 0 < b) (l : ℝ≥0) :
@@ -139,7 +145,7 @@ theorem cdf_noncentralBetaMeasure_zero (ha : 0 ≤ a) (hb : 0 < b) (l : ℝ≥0)
     refine (tsum_congr fun j ↦ ?_).trans tsum_zero
     rw [regularizedIncompleteBeta_eq_zero_of_nonpos (by positivity) b le_rfl, mul_zero]
 
-/-- Away from the Dirac law at `a = l = 0`, the cdf is strictly increasing on the closed unit
+/-- Away from the Dirac law at $`a = l = 0`, the cdf is strictly increasing on the closed unit
 interval, including from its possible atom at zero. -/
 theorem strictMonoOn_cdf_noncentralBetaMeasure (ha : 0 ≤ a) (hb : 0 < b)
     (hne : a ≠ 0 ∨ l ≠ 0) : StrictMonoOn (cdf (noncentralBetaMeasure a b l)) (Icc 0 1) := by
@@ -147,7 +153,7 @@ theorem strictMonoOn_cdf_noncentralBetaMeasure (ha : 0 ≤ a) (hb : 0 < b)
   exact Measure.strictMonoOn_cdf_of_subset_support _ ordConnected_Icc
     (support_noncentralBetaMeasure ha hb hne).ge
 
-/-- Away from the Dirac law at `a = l = 0`, every cutoff below one leaves positive upper-tail
+/-- Away from the Dirac law at $`a = l = 0`, every cutoff below one leaves positive upper-tail
 probability. -/
 theorem cdf_noncentralBetaMeasure_lt_one (ha : 0 ≤ a) (hb : 0 < b) (hne : a ≠ 0 ∨ l ≠ 0)
     (hx : x < 1) : cdf (noncentralBetaMeasure a b l) x < 1 := by

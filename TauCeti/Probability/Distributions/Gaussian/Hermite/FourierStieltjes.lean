@@ -11,39 +11,48 @@ public import TauCeti.Analysis.Fourier.Stieltjes
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fourier–Stieltjes transforms of Hermite polynomials times the normal density
 
-Let `φ = gaussianPDFReal 0 1` be the standard normal density and `Heₖ = Polynomial.hermite k` the
-probabilists' Hermite polynomials. Since `Heₖ₊₁ = X Heₖ - Heₖ'` and `φ' = -X φ`, the signed
-densities `Heₖ φ` satisfy `(Heₖ φ)' = -Heₖ₊₁ φ`, that is `Heₖ φ = (-d/dx)ᵏ φ`. The transform of a
-derivative is `-(i t)` times the transform, so
+Let $`\varphi = \operatorname{gaussianPDFReal}(0, 1)` be the standard normal density and
+$`\operatorname{He}_k` given by {name}`Polynomial.hermite` applied to $`k` the probabilists' Hermite
+polynomials. Since $`\operatorname{He}_{k+1} = X \operatorname{He}_k - \operatorname{He}_k'` and
+$`\varphi' = -X \varphi`, the signed densities $`\operatorname{He}_k \varphi` satisfy
+$`(\operatorname{He}_k \varphi)' = -\operatorname{He}_{k+1} \varphi`, that is
+$`\operatorname{He}_k \varphi = (-d/dx)^k \varphi`. The transform of a derivative is $`-(i t)` times
+the transform, so
 
-`∫ exp (i t x) Heₖ(x) φ(x) dx = (i t)ᵏ exp (-t²/2)`.
+$`\int \exp(i t x) \operatorname{He}_k(x) \varphi(x) \, dx = (i t)^k \exp(-t^2/2)`.
 
-By linearity, a finite combination `∑ₖ cₖ Heₖ φ` has transform `q(i t) exp (-t²/2)` for the
-polynomial `q = ∑ₖ cₖ Xᵏ`, and its total mass is the constant coefficient of `q`. These are the
-signed densities whose transforms appear in Edgeworth expansions of distribution functions of
-standardized sums, where `q` is a polynomial in the cumulants.
+By linearity, a finite combination $`\sum_k c_k \operatorname{He}_k \varphi` has transform
+$`q(i t) \exp (-t^2/2)` for the polynomial $`q = \sum_k c_k X^k`, and its total mass is the constant
+coefficient of $`q`. These are the signed densities whose transforms appear in Edgeworth expansions
+of distribution functions of standardized sums, where $`q` is a polynomial in the cumulants.
 
 ## Main results
 
-* `TauCeti.fourierStieltjes_gaussianPDFReal`: the transform of a normal density is the
-  characteristic function `exp (i μ t - v t²/2)` of the normal law.
-* `TauCeti.hasDerivAt_hermite_mul_gaussianPDFReal`: `(Heₖ φ)' = -Heₖ₊₁ φ`.
-* `TauCeti.integrable_hermite_mul_gaussianPDFReal`: each `Heₖ φ` is integrable.
-* `TauCeti.fourierStieltjes_hermite_mul_gaussianPDFReal`: the transform of `Heₖ φ` is
-  `(i t)ᵏ exp (-t²/2)`.
-* `TauCeti.fourierStieltjes_sum_hermite_mul_gaussianPDFReal` and
-  `TauCeti.fourierStieltjes_hermiteSum_mul_gaussianPDFReal`: the transform of a finite combination
-  of the `Heₖ φ`.
-* `TauCeti.integral_hermiteSum_mul_gaussianPDFReal`: its total mass is the constant coefficient.
+* {forward}`TauCeti.fourierStieltjes_gaussianPDFReal`: the transform of a normal density is the
+  characteristic function $`\exp(i(\mu, t) - v(t^2)/2)` of the normal law.
+* {forward}`TauCeti.hasDerivAt_hermite_mul_gaussianPDFReal`:
+  $`(\operatorname{He}_k \varphi)' = -\operatorname{He}_{k+1} \varphi`.
+* {forward}`TauCeti.integrable_hermite_mul_gaussianPDFReal`: each $`\operatorname{He}_k \varphi` is
+  integrable.
+* {forward}`TauCeti.fourierStieltjes_hermite_mul_gaussianPDFReal`: the transform of
+  $`\operatorname{He}_k \varphi` is $`(i t)^k \exp (-t^2/2)`.
+* {forward}`TauCeti.fourierStieltjes_sum_hermite_mul_gaussianPDFReal` and
+  {forward}`TauCeti.fourierStieltjes_hermiteSum_mul_gaussianPDFReal`: the transform of a finite
+  combination of the $`\operatorname{He}_k \varphi`.
+* {forward}`TauCeti.integral_hermiteSum_mul_gaussianPDFReal`: its total mass is the constant
+  coefficient.
 
 ## References
 
-* P. Hall, *The Bootstrap and Edgeworth Expansion*, Springer, 1992, §2.2.
-* R. N. Bhattacharya and R. Ranga Rao, *Normal Approximation and Asymptotic Expansions*,
+* P. Hall, _The Bootstrap and Edgeworth Expansion_, Springer, 1992, §2.2.
+* R. N. Bhattacharya and R. Ranga Rao, _Normal Approximation and Asymptotic Expansions_,
   Wiley, 1976.
 -/
 
@@ -63,7 +72,8 @@ theorem fourierStieltjes_gaussianPDFReal (μ : ℝ) {v : ℝ≥0} (hv : v ≠ 0)
     (ae_of_all _ (gaussianPDFReal_nonneg μ v)) t).symm
 
 /-- The probabilists' Hermite polynomials times the standard normal density satisfy
-`(Heₖ φ)' = -Heₖ₊₁ φ`, so that `Heₖ φ = (-d/dx)ᵏ φ`. -/
+$`(\operatorname{He}_k \varphi)' = -\operatorname{He}_{k+1} \varphi`, so that
+$`\operatorname{He}_k \varphi = (-d/dx)^k \varphi`. -/
 theorem hasDerivAt_hermite_mul_gaussianPDFReal (k : ℕ) (x : ℝ) :
     HasDerivAt (fun x ↦ aeval x (hermite k) * gaussianPDFReal 0 1 x)
       (-(aeval x (hermite (k + 1)) * gaussianPDFReal 0 1 x)) x := by
@@ -72,14 +82,15 @@ theorem hasDerivAt_hermite_mul_gaussianPDFReal (k : ℕ) (x : ℝ) :
   simp only [hermite_succ, map_sub, map_mul, aeval_X, NNReal.coe_one, sub_zero, div_one]
   ring
 
-/-- The signed density `Heₖ φ`, for the standard normal density `φ`, is integrable. -/
+/-- The signed density $`\operatorname{He}_k \varphi`, for the standard normal density $`\varphi`,
+is integrable. -/
 theorem integrable_hermite_mul_gaussianPDFReal (k : ℕ) :
     Integrable fun x ↦ aeval x (hermite k) * gaussianPDFReal 0 1 x := by
   simpa only [aeval_def, eval₂_eq_eval_map] using
     integrable_eval_mul_gaussianPDFReal 0 1 ((hermite k).map (algebraMap ℤ ℝ))
 
-/-- **The Hermite rule.** The Fourier–Stieltjes transform of `Heₖ φ`, for the standard normal
-density `φ`, is `(i t)ᵏ exp (-t²/2)`. -/
+/-- *The Hermite rule.* The Fourier–Stieltjes transform of $`\operatorname{He}_k \varphi`, for the
+standard normal density $`\varphi`, is $`(i t)^k \exp (-t^2/2)`. -/
 theorem fourierStieltjes_hermite_mul_gaussianPDFReal (k : ℕ) (t : ℝ) :
     fourierStieltjes (fun x ↦ aeval x (hermite k) * gaussianPDFReal 0 1 x) t =
       (t * I) ^ k * cexp (-(t : ℂ) ^ 2 / 2) := by
@@ -101,8 +112,9 @@ theorem fourierStieltjes_hermite_mul_gaussianPDFReal (k : ℕ) (t : ℝ) :
     rw [hderiv, fourierStieltjes_neg, ih] at h
     linear_combination -h
 
-/-- The Fourier–Stieltjes transform of a finite combination `∑ₖ cₖ Heₖ φ` is `q(i t) exp (-t²/2)`
-for the polynomial `q = ∑ₖ cₖ Xᵏ`. -/
+/-- The Fourier–Stieltjes transform of a finite combination
+$`\sum_k c_k \operatorname{He}_k \varphi` is $`q(i t) \exp (-t^2/2)` for the polynomial
+$`q = \sum_k c_k X^k`. -/
 theorem fourierStieltjes_sum_hermite_mul_gaussianPDFReal (s : Finset ℕ) (c : ℕ → ℝ) (t : ℝ) :
     fourierStieltjes (fun x ↦ (∑ k ∈ s, c k * aeval x (hermite k)) * gaussianPDFReal 0 1 x) t =
       (∑ k ∈ s, c k * (t * I) ^ k) * cexp (-(t : ℂ) ^ 2 / 2) := by
@@ -114,8 +126,9 @@ theorem fourierStieltjes_sum_hermite_mul_gaussianPDFReal (s : Finset ℕ) (c : �
   simp only [fourierStieltjes_smul, fourierStieltjes_hermite_mul_gaussianPDFReal, Finset.sum_mul,
     mul_assoc]
 
-/-- The Fourier–Stieltjes transform of `(∑ₖ qₖ Heₖ) φ`, the signed density obtained from a
-polynomial `q = ∑ₖ qₖ Xᵏ` by replacing each `Xᵏ` with `Heₖ`, is `q(i t) exp (-t²/2)`. -/
+/-- The Fourier–Stieltjes transform of $`(\sum_k q_k \operatorname{He}_k) \varphi`, the signed
+density obtained from a polynomial $`q = \sum_k q_k X^k` by replacing each $`X^k` with
+$`\operatorname{He}_k`, is $`q(i t) \exp (-t^2/2)`. -/
 theorem fourierStieltjes_hermiteSum_mul_gaussianPDFReal (q : ℝ[X]) (t : ℝ) :
     fourierStieltjes (fun x ↦ (q.sum fun k a ↦ a * aeval x (hermite k)) * gaussianPDFReal 0 1 x)
       t = aeval (t * I) q * cexp (-(t : ℂ) ^ 2 / 2) := by
@@ -123,8 +136,8 @@ theorem fourierStieltjes_hermiteSum_mul_gaussianPDFReal (q : ℝ[X]) (t : ℝ) :
   rw [fourierStieltjes_sum_hermite_mul_gaussianPDFReal, aeval_def, eval₂_eq_sum, Polynomial.sum_def]
   simp only [Complex.coe_algebraMap]
 
-/-- The total mass of `(∑ₖ qₖ Heₖ) φ` is the constant coefficient `q₀`: only `He₀ φ = φ` has
-nonzero mass. -/
+/-- The total mass of $`(\sum_k q_k \operatorname{He}_k) \varphi` is the constant coefficient
+$`q_0`: only $`\operatorname{He}_0 \varphi = \varphi` has nonzero mass. -/
 theorem integral_hermiteSum_mul_gaussianPDFReal (q : ℝ[X]) :
     ∫ x, (q.sum fun k a ↦ a * aeval x (hermite k)) * gaussianPDFReal 0 1 x = q.coeff 0 := by
   have h := fourierStieltjes_hermiteSum_mul_gaussianPDFReal q 0

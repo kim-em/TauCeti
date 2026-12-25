@@ -9,6 +9,9 @@ public import TauCeti.Probability.Cdf
 public import TauCeti.Probability.Distributions.Geometric.Basic
 
 import TauCeti.Probability.Distributions.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric cumulative distribution function
@@ -16,7 +19,7 @@ import TauCeti.Probability.Distributions.Dirac
 This file computes the cumulative distribution function of the real-valued pushforward of
 Mathlib's geometric law.  At a nonnegative point it is the native cumulative mass through the
 natural floor; below the origin it vanishes by the generic
-`MeasureTheory.Measure.cdf_map_natCast_of_neg`.
+{name}`MeasureTheory.Measure.cdf_map_natCast_of_neg`.
 
 Mathlib totalizes success probability zero as a point mass at zero.  That boundary therefore has
 the step-function cdf of a Dirac measure, rather than the formula for a positive success
@@ -24,13 +27,14 @@ probability.
 
 ## Main results
 
-* `TauCeti.Probability.cdf_map_cast_geometricMeasure` computes the cdf for nonzero success
+* {forward}`TauCeti.Probability.cdf_map_cast_geometricMeasure` computes the cdf for nonzero success
   probability at a nonnegative point;
-* `TauCeti.Probability.cdf_map_cast_geometricMeasure_zero` gives the zero-parameter boundary.
+* {forward}`TauCeti.Probability.cdf_map_cast_geometricMeasure_zero` gives the zero-parameter
+  boundary.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed.,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed.,
   Wiley, 2005, Chapter 5.
 -/
 

@@ -11,6 +11,8 @@ public import TauCeti.Probability.Distributions.InverseGamma.Basic
 public import TauCeti.Probability.Distributions.Nakagami.Basic
 public import TauCeti.Probability.Distributions.Weibull.Basic
 
+set_option doc.verso true
+
 /-!
 # Specializations of generalized gamma laws
 
@@ -25,14 +27,15 @@ for the individual families be used interchangeably with the generalized gamma A
 Chi degree zero remains its separate Dirac boundary: its generalized gamma shape
 would be zero, which is outside that family's probability domain.
 
-The identifications reuse `gammaMeasure_map_const_mul`, the defining Gamma
-pushforwards, and the existing cumulative distribution functions.
+The identifications reuse
+{name (full := TauCeti.Probability.gammaMeasure_map_const_mul)}`gammaMeasure_map_const_mul`, the
+defining Gamma pushforwards, and the existing cumulative distribution functions.
 
 ## References
 
-* E. W. Stacy, *A Generalization of the Gamma Distribution*, Annals of Mathematical
+* E. W. Stacy, _A Generalization of the Gamma Distribution_, Annals of Mathematical
   Statistics 33 (1962), 1187–1192. We also allow negative power parameters.
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer
   (2001), Chapter 3, for the maximum-convention extreme-value parameterization.
 -/
 
@@ -63,7 +66,7 @@ theorem generalizedGammaMeasure_one_shape_eq_weibullMeasure (hc : 0 < c) :
   · rfl
   · rw [regularizedGamma_one (rpow_nonneg (div_nonneg (not_le.mp hx).le hs.le) _)]
 
-/-- Power parameter `-1` recovers the inverse-gamma law, with generalized gamma
+/-- Power parameter $`-1` recovers the inverse-gamma law, with generalized gamma
 scale equal to the rate of the Gamma variable before inversion, including invalid parameters. -/
 theorem generalizedGammaMeasure_neg_one_eq_inverseGammaMeasure (a s : ℝ) :
     generalizedGammaMeasure a (-1) s = inverseGammaMeasure a s := by
@@ -80,8 +83,8 @@ theorem generalizedGammaMeasure_neg_one_eq_inverseGammaMeasure (a s : ℝ) :
   funext x
   simp [Real.rpow_neg_one, mul_inv_rev, mul_comm]
 
-/-- A chi law of positive degree `k` and scale `s` is generalized gamma with
-shape `k / 2`, power parameter `2`, and scale `√2 * s`, including nonpositive scale. -/
+/-- A chi law of positive degree {lean}`k` and scale {lean}`s` is generalized gamma with
+shape $`k / 2`, power parameter $`2`, and scale $`\sqrt{2} \cdot s`, including nonpositive scale. -/
 theorem chiMeasure_eq_generalizedGammaMeasure (hk : 0 < k) :
     chiMeasure k s = generalizedGammaMeasure (k / 2) 2 (√2 * s) := by
   by_cases hs : 0 < s
@@ -102,8 +105,8 @@ theorem chiMeasure_eq_generalizedGammaMeasure (hk : 0 < k) :
   simp only [sqrt_eq_rpow, one_div]
   ring
 
-/-- A Nakagami law is generalized gamma with power parameter `2` and scale
-`√(Ω / m)`. This holds for every positive shape, including shapes below one half,
+/-- A Nakagami law is generalized gamma with power parameter $`2` and scale
+$`\sqrt{\Omega / m}`. This holds for every positive shape, including shapes below one half,
 and for the zero laws at invalid parameters. -/
 theorem nakagamiMeasure_eq_generalizedGammaMeasure (m Ω : ℝ) :
     nakagamiMeasure m Ω = generalizedGammaMeasure m 2 (√(Ω / m)) := by
@@ -125,7 +128,7 @@ theorem nakagamiMeasure_eq_generalizedGammaMeasure (m Ω : ℝ) :
     field_simp
 
 /-- At nonzero shape, a generalized extreme-value law is the affine image of a
-shape-one generalized gamma law with power parameter `(-ξ)⁻¹` and unit scale. -/
+shape-one generalized gamma law with power parameter $`(-\xi)^{-1}` and unit scale. -/
 theorem generalizedExtremeValueMeasure_eq_map_generalizedGammaMeasure
     (hs : 0 < s) (hξ : ξ ≠ 0) (m : ℝ) :
     generalizedExtremeValueMeasure m s ξ =
@@ -140,8 +143,8 @@ theorem generalizedExtremeValueMeasure_eq_map_generalizedGammaMeasure
   simp only [Function.comp_apply, inv_inv, one_mul]
   ring
 
-/-- The Fréchet law of shape `c` and scale `s` is both generalized gamma with
-parameters `(1, -c, s)` and GEV with location `s`, scale `s / c`, and shape `c⁻¹`.
+/-- The Fréchet law of shape {lean}`c` and scale {lean}`s` is both generalized gamma with
+parameters $`(1, -c, s)` and GEV with location {lean}`s`, scale $`s / c`, and shape $`c^{-1}`.
 The equality includes the zero laws at nonpositive scale. -/
 theorem generalizedGammaMeasure_one_shape_neg_eq_generalizedExtremeValueMeasure
     (hc : 0 < c) :
@@ -162,7 +165,7 @@ theorem generalizedGammaMeasure_one_shape_neg_eq_generalizedExtremeValueMeasure
   ring
 
 /-- The maximum-convention GEV specialization representing Fréchet has cdf
-`exp (-(x / s) ^ (-c))` on the positive half-line and zero below it. -/
+{lean}`exp (-(x / s) ^ (-c))` on the positive half-line and zero below it. -/
 theorem cdf_generalizedExtremeValueMeasure_frechet (hc : 0 < c) (hs : 0 < s) (x : ℝ) :
     cdf (generalizedExtremeValueMeasure s (s / c) c⁻¹) x =
       if x ≤ 0 then 0 else exp (-(x / s) ^ (-c)) := by
@@ -174,8 +177,8 @@ theorem cdf_generalizedExtremeValueMeasure_frechet (hc : 0 < c) (hs : 0 < s) (x 
   · rw [regularizedGamma_one (rpow_nonneg (div_nonneg (not_le.mp hx).le hs.le) _)]
     ring
 
-/-- Reflecting a Weibull law gives a reversed Weibull law: GEV location `-s`,
-scale `s / c`, and shape `-c⁻¹`, including the zero laws at nonpositive scale. -/
+/-- Reflecting a Weibull law gives a reversed Weibull law: GEV location $`-s`,
+scale $`s / c`, and shape $`-c^{-1}`, including the zero laws at nonpositive scale. -/
 @[simp]
 theorem weibullMeasure_map_neg (hc : 0 < c) :
     (weibullMeasure c s).map Neg.neg =

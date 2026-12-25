@@ -14,17 +14,22 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transforms of the logistic distribution
 
-For a logistic law with location `m` and positive scale `s`, this file identifies the exact
+For a logistic law with location $`m` and positive scale $`s`, this file identifies the exact
 exponential-integrability domain and computes the moment-, cumulant-, and characteristic
 functions. The formulas are
 
-`M(t) = exp (m * t) * Γ(1 - s * t) * Γ(1 + s * t)` for `-1 / s < t < 1 / s`, and
+$`M(t) = \exp (m \cdot t) \cdot \Gamma(1 - s \cdot t) \cdot \Gamma(1 + s \cdot t)` for
+$`-1 / s < t < 1 / s`, and
 
-`φ(t) = exp (i * m * t) * (π * s * t) / sinh (π * s * t)` for `t ≠ 0`.
+$`\varphi(t) = \exp(i \cdot m \cdot t) \cdot (\pi \cdot s \cdot t) / \operatorname{sinh}(\pi \cdot s \cdot t)`
+for $`t \ne 0`.
 
 The real transform follows by changing variables to the defining uniform law and evaluating a
 Beta integral. The characteristic function is obtained by analytic continuation to the imaginary
@@ -32,16 +37,21 @@ axis, followed by Euler's reflection formula for the Gamma function.
 
 ## Main results
 
-* `integrableExpSet_id_logisticMeasure` gives the exact MGF domain.
-* `mgf_id_logisticMeasure` and `cgf_id_logisticMeasure` compute the real transforms.
-* `charFun_logisticMeasure` computes the characteristic function away from zero, while
-  `charFun_logisticMeasure_zero` gives its value at zero.
-* the corresponding results in `ProbabilityTheory.HasLaw` transfer the exact domain and
+* {forward (full := TauCeti.Probability.integrableExpSet_id_logisticMeasure)}`integrableExpSet_id_logisticMeasure`
+  gives the exact MGF domain.
+* {forward (full := TauCeti.Probability.mgf_id_logisticMeasure)}`mgf_id_logisticMeasure` and
+  {forward (full := TauCeti.Probability.cgf_id_logisticMeasure)}`cgf_id_logisticMeasure` compute the
+  real transforms.
+* {forward (full := TauCeti.Probability.charFun_logisticMeasure)}`charFun_logisticMeasure` computes
+  the characteristic function away from zero, while
+  {forward (full := TauCeti.Probability.charFun_logisticMeasure_zero)}`charFun_logisticMeasure_zero`
+  gives its value at zero.
+* the corresponding results in {name}`ProbabilityTheory.HasLaw` transfer the exact domain and
   transforms to every random variable with a logistic law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 23.
 -/
 
@@ -79,7 +89,7 @@ private lemma ae_exp_mul_logit_eq :
   exact exp_mul_logit_eq u hu
 
 /-- The exponential integrand for a logistic law is integrable exactly when its parameter lies
-strictly between `-1 / s` and `1 / s`. -/
+strictly between $`-1 / s` and $`1 / s`. -/
 @[simp]
 theorem integrable_exp_mul_id_logisticMeasure_iff (hs : 0 < s) :
     Integrable (fun x : ℝ => Real.exp (t * x)) (logisticMeasure m s) ↔
@@ -112,8 +122,8 @@ theorem integrable_exp_mul_id_logisticMeasure_iff (hs : 0 < s) :
     have hhi' := (lt_div_iff₀ hs).1 hhi''
     constructor <;> nlinarith
 
-/-- The exact exponential-integrability domain of a logistic law with positive scale `s` is
-`(-1 / s, 1 / s)`. -/
+/-- The exact exponential-integrability domain of a logistic law with positive scale {lean}`s` is
+$`(-1 / s, 1 / s)`. -/
 @[simp]
 theorem integrableExpSet_id_logisticMeasure (hs : 0 < s) :
     integrableExpSet id (logisticMeasure m s) = Ioo (-1 / s) (1 / s) := by
@@ -123,7 +133,7 @@ theorem integrableExpSet_id_logisticMeasure (hs : 0 < s) :
     (integrable_exp_mul_id_logisticMeasure_iff (m := m) (t := t) hs)
 
 /-- The moment-generating function of a logistic law on its exact finiteness domain. The
-hypothesis `ht` forces the scale `s` to be positive. -/
+hypothesis {lean}`ht` forces the scale {lean}`s` to be positive. -/
 theorem mgf_id_logisticMeasure (ht : t ∈ Ioo (-1 / s) (1 / s)) :
     mgf id (logisticMeasure m s) t =
       Real.exp (m * t) * Real.Gamma (1 - s * t) * Real.Gamma (1 + s * t) := by
@@ -151,7 +161,7 @@ theorem mgf_id_logisticMeasure (ht : t ∈ Ioo (-1 / s) (1 / s)) :
   ring_nf
 
 /-- The cumulant-generating function of a logistic law on its exact finiteness domain. The
-hypothesis `ht` forces the scale `s` to be positive. -/
+hypothesis {lean}`ht` forces the scale {lean}`s` to be positive. -/
 theorem cgf_id_logisticMeasure (ht : t ∈ Ioo (-1 / s) (1 / s)) :
     cgf id (logisticMeasure m s) t =
       m * t + Real.log (Real.Gamma (1 - s * t)) +
@@ -304,8 +314,8 @@ open MeasureTheory Set TauCeti.Probability
 
 variable {m s t : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
-/-- A positive-scale logistic random variable has an exponential moment of rate `t` exactly when
-`t` lies strictly between the two reciprocal-scale endpoints. -/
+/-- A positive-scale logistic random variable has an exponential moment of rate {lean}`t` exactly
+when {lean}`t` lies strictly between the two reciprocal-scale endpoints. -/
 theorem integrable_exp_mul_logisticMeasure_iff
     (hX : HasLaw X (logisticMeasure m s) P) (hs : 0 < s) (t : ℝ) :
     Integrable (fun ω ↦ Real.exp (t * X ω)) P ↔ -1 / s < t ∧ t < 1 / s := by
@@ -314,7 +324,7 @@ theorem integrable_exp_mul_logisticMeasure_iff
       (TauCeti.Probability.integrable_exp_mul_id_logisticMeasure_iff (m := m) (s := s) hs)
 
 /-- The exact exponential-integrability domain of a positive-scale logistic random variable is
-`(-1 / s, 1 / s)`. -/
+$`(-1 / s, 1 / s)`. -/
 theorem integrableExpSet_logisticMeasure
     (hX : HasLaw X (logisticMeasure m s) P) (hs : 0 < s) :
     integrableExpSet X P = Ioo (-1 / s) (1 / s) := by

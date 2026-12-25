@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.HasLaw
 public import TauCeti.Probability.Distributions.DiscreteGaussian.Basic
 
+set_option doc.verso true
+
 /-!
 # Transport of discrete Gaussian random variables
 
@@ -17,7 +19,7 @@ discrete Gaussian law.
 
 ## References
 
-* C. L. Canonne, G. Kamath and T. Steinke, *The Discrete Gaussian for Differential Privacy*,
+* C. L. Canonne, G. Kamath and T. Steinke, _The Discrete Gaussian for Differential Privacy_,
   Advances in Neural Information Processing Systems 33 (2020), 15676--15688, Definition 1.
 -/
 

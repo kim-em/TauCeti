@@ -8,25 +8,29 @@ module
 public import TauCeti.Probability.Distributions.Stable.PDF
 import TauCeti.Analysis.Bochner.CharFun.Smooth
 import TauCeti.MeasureTheory.Integral.Gamma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth densities of scalar stable laws
 
-The modulus of a positive-scale stable characteristic function is `exp (-|s t| ^ α)`.
-Every natural polynomial weight remains integrable, so Fourier differentiation makes the
-existing inversion density `stablePDFReal` smooth. This holds at shape one and at full
-skewness, where formulas for the characteristic exponent require separate branches.
+The modulus of a positive-scale stable characteristic function is $`\exp (-|s t|^{\alpha})`. Every
+natural polynomial weight remains integrable, so Fourier differentiation makes the existing
+inversion density {forward_lean (ns := TauCeti.Probability)}`stablePDFReal` smooth. This holds at
+shape one and at full skewness, where formulas for the characteristic exponent require separate
+branches.
 
 The smoothness statement also covers invalid parameters and zero scale: the chosen density
 vanishes there. At valid shape and zero scale the law is Dirac, and this zero function is
 not a density of that law.
 
 The weighted integrability proof uses the two-sided Gamma integrability criterion, and the
-smoothness proof uses `MeasureTheory.Measure.contDiff_charFunDensity`.
+smoothness proof uses {name}`MeasureTheory.Measure.contDiff_charFunDensity`.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, section 3.2.
 -/
 

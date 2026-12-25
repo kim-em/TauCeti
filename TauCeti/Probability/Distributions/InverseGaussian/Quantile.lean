@@ -8,16 +8,18 @@ module
 public import TauCeti.Probability.Distributions.InverseGaussian.Cdf
 public import TauCeti.Probability.Quantile
 
+set_option doc.verso true
+
 /-!
 # Inverse Gaussian quantiles
 
 At an interior probability level, the inverse Gaussian quantile is the unique positive root
 of its two-term Gaussian cdf formula. Quantiles are continuous and strictly increasing on
-`(0, 1)`, with one-sided limits zero and positive infinity. All results include the Wald
+$`(0, 1)`, with one-sided limits zero and positive infinity. All results include the Wald
 specialization obtained by setting the mean parameter to one.
 
 The root and regularity arguments follow the hyperexponential quantile API in
-`TauCeti.Probability.Distributions.Hyperexponential.Quantile`.
+{module -checked}`TauCeti.Probability.Distributions.Hyperexponential.Quantile`.
 
 ## References
 

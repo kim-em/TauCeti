@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Probability.Distributions.Triangular.Basic
 public import TauCeti.Probability.Quantile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of the triangular distribution
 
-For endpoints `a < b` and mode `a ≤ c ≤ b`, the triangular cdf is the quadratic
-`(x - a) ^ 2 / ((b - a) * (c - a))` on `[a, c]` and `1 - (b - x) ^ 2 / ((b - a) * (b - c))` on
-`[c, b]`. It reaches the level `(c - a) / (b - a)` at the mode, and each quadratic inverts by a
-square root. So at an interior level `u` the lower quantile is
+For endpoints $`a < b` and mode $`a \le c \le b`, the triangular cdf is the quadratic
+$`(x - a)^2 / ((b - a) \cdot (c - a))` on $`[a, c]` and $`1 - (b - x)^2 / ((b - a) \cdot (b - c))`
+on $`[c, b]`. It reaches the level $`(c - a) / (b - a)` at the mode, and each quadratic inverts by a
+square root. So at an interior level $`u` the lower quantile is
 
-* `a + √(u * (b - a) * (c - a))` when `u ≤ (c - a) / (b - a)`;
-* `b - √((1 - u) * (b - a) * (b - c))` otherwise.
+* {forward_lean}`a + √(u * (b - a) * (c - a))` when $`u \le (c - a) / (b - a)`;
+* {forward_lean}`b - √((1 - u) * (b - a) * (b - c))` otherwise.
 
-When the mode is an endpoint only one branch occurs: for `c = a` every interior level uses the
-second formula, and for `c = b` the first. The quantiles tend to the endpoints `a` and `b` of the
-support as the level tends to `0` and `1`.
+When the mode is an endpoint only one branch occurs: for $`c = a` every interior level uses the
+second formula, and for $`c = b` the first. The quantiles tend to the endpoints $`a` and $`b` of the
+support as the level tends to $`0` and $`1`.
 
 ## Main results
 
-* `TauCeti.Probability.quantile_triangularMeasure` — the closed-form quantile;
-* `TauCeti.Probability.tendsto_quantile_triangularMeasure_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_triangularMeasure_nhdsLT_one` — the endpoint limits.
+* {forward}`TauCeti.Probability.quantile_triangularMeasure` — the closed-form quantile;
+* {forward}`TauCeti.Probability.tendsto_quantile_triangularMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_triangularMeasure_nhdsLT_one` — the endpoint
+  limits.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley, 1995, Chapter 26, Section 9.
 -/
 
@@ -45,7 +49,7 @@ namespace TauCeti.Probability
 
 variable {a b c u x : ℝ}
 
-/-- At a level `0 < u ≤ (c - a) / (b - a)`, the quantile lies on the rising branch. -/
+/-- At a level $`0 < u \le (c - a) / (b - a)`, the quantile lies on the rising branch. -/
 private theorem quantile_triangularMeasure_of_le (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b)
     (hu : u ∈ Ioo 0 1) (huc : u ≤ (c - a) / (b - a)) :
     (triangularMeasure a b c).quantile u = a + √(u * (b - a) * (c - a)) := by
@@ -72,7 +76,7 @@ private theorem quantile_triangularMeasure_of_le (hab : a < b) (hac : a ≤ c) (
       _ = cdf (triangularMeasure a b c) c := (cdf_triangularMeasure_mode hab hac hcb).symm
       _ ≤ cdf (triangularMeasure a b c) x := monotone_cdf _ hcx
 
-/-- At a level `(c - a) / (b - a) < u < 1`, the quantile lies on the falling branch. -/
+/-- At a level $`(c - a) / (b - a) < u < 1`, the quantile lies on the falling branch. -/
 private theorem quantile_triangularMeasure_of_lt (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b)
     (hu : u ∈ Ioo 0 1) (huc : (c - a) / (b - a) < u) :
     (triangularMeasure a b c).quantile u = b - √((1 - u) * (b - a) * (b - c)) := by
@@ -100,9 +104,9 @@ private theorem quantile_triangularMeasure_of_lt (hab : a < b) (hac : a ≤ c) (
   · rw [cdf_triangularMeasure_of_mem_Icc_right hab hac ⟨hcx, hxb.le⟩, le_sub_comm,
       div_le_iff₀ (mul_pos hba hbc), sub_le_comm, le_sqrt (sub_nonneg.2 hxb.le) hnn, mul_assoc]
 
-/-- **Quantile.** At an interior level `u`, the lower quantile of the triangular law with
-endpoints `a < b` and mode `a ≤ c ≤ b` is `a + √(u * (b - a) * (c - a))` up to the level
-`(c - a) / (b - a)` of the mode, and `b - √((1 - u) * (b - a) * (b - c))` above it. -/
+/-- *Quantile.* At an interior level {lean}`u`, the lower quantile of the triangular law with
+endpoints $`a < b` and mode $`a \le c \le b` is {lean}`a + √(u * (b - a) * (c - a))` up to the level
+$`(c - a) / (b - a)` of the mode, and {lean}`b - √((1 - u) * (b - a) * (b - c))` above it. -/
 theorem quantile_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b) (hu : u ∈ Ioo 0 1) :
     (triangularMeasure a b c).quantile u =
       if u ≤ (c - a) / (b - a) then a + √(u * (b - a) * (c - a))
@@ -111,7 +115,8 @@ theorem quantile_triangularMeasure (hab : a < b) (hac : a ≤ c) (hcb : c ≤ b)
   · exact quantile_triangularMeasure_of_le hab hac hcb hu huc
   · exact quantile_triangularMeasure_of_lt hab hac hcb hu (not_le.1 huc)
 
-/-- Triangular quantiles tend to the lower endpoint `a` as the level tends to zero from above. -/
+/-- Triangular quantiles tend to the lower endpoint {lean}`a` as the level tends to zero from above.
+-/
 theorem tendsto_quantile_triangularMeasure_nhdsGT_zero (hab : a < b) (hac : a ≤ c)
     (hcb : c ≤ b) : Tendsto (triangularMeasure a b c).quantile (𝓝[>] 0) (𝓝 a) := by
   have := isProbabilityMeasure_triangularMeasure hab hac hcb
@@ -120,7 +125,8 @@ theorem tendsto_quantile_triangularMeasure_nhdsGT_zero (hab : a < b) (hac : a �
     ((ae_mem_Icc_triangularMeasure a b c).mono fun _ hx ↦ hx.1)
     fun _ hx ↦ cdf_triangularMeasure_pos hab hac hcb hx
 
-/-- Triangular quantiles tend to the upper endpoint `b` as the level tends to one from below. -/
+/-- Triangular quantiles tend to the upper endpoint {lean}`b` as the level tends to one from below.
+-/
 theorem tendsto_quantile_triangularMeasure_nhdsLT_one (hab : a < b) (hac : a ≤ c)
     (hcb : c ≤ b) : Tendsto (triangularMeasure a b c).quantile (𝓝[<] 1) (𝓝 b) := by
   have := isProbabilityMeasure_triangularMeasure hab hac hcb

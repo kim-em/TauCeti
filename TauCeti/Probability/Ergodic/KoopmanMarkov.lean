@@ -10,25 +10,29 @@ public import TauCeti.MeasureTheory.Function.Lp.Linfty.Algebra
 public import TauCeti.Probability.Ergodic.FixedSpace
 import TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv
 
+set_option doc.verso true
+
 /-!
-# The Koopman Markov operator on measurable germs and `L∞`
+# The Koopman Markov operator on measurable germs and $`L^\infty`
 
-For a measure-preserving endomorphism `T`, composition `g ↦ g ∘ T` is bundled as a real-linear
-operator on almost-everywhere measurable real-valued functions. It preserves one and
+For a measure-preserving endomorphism $`T`, composition $`g \mapsto g \circ T` is bundled as a
+real-linear operator on almost-everywhere measurable real-valued functions. It preserves one and
 multiplication, is positive and monotone, and its powers are composition with the corresponding
-iterates of `T`.
+iterates of $`T`.
 
-On `L∞`, the class `1` is the constant-one element for an arbitrary measure, while Mathlib's
+On $`L^\infty`, the class $`1` is the constant-one element for an arbitrary measure, while Mathlib's
 heterogeneous Hölder action supplies pointwise multiplication. Mathlib's existing composition
 isometry preserves these operations. Its positivity, monotonicity, and fixed-point
-characterization hold on general `Lᵖ`. For ordered values, positivity and monotonicity are
-`MeasureTheory.Lp.compMeasurePreserving_nonneg` and
-`MeasureTheory.Lp.compMeasurePreserving_monotone` in
-`TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv`. The fixed-point
-characterization is supplied by `TauCeti.Probability.Ergodic.FixedSpace`.
+characterization hold on general $`L^p`. For ordered values, positivity and monotonicity are
+{name}`MeasureTheory.Lp.compMeasurePreserving_nonneg` and
+{name}`MeasureTheory.Lp.compMeasurePreserving_monotone` in
+{module}`TauCeti.MeasureTheory.Function.Lp.CompMeasurePreserving.Equiv`. The fixed-point
+characterization is supplied by {module}`TauCeti.Probability.Ergodic.FixedSpace`.
 
-Mathlib provides the underlying composition maps as `AEEqFun.compMeasurePreserving` and
-`Lp.compMeasurePreservingₗᵢ`. The only new construction here is their Markov-operator interface.
+Mathlib provides the underlying composition maps as
+{name (full := MeasureTheory.AEEqFun.compMeasurePreserving)}`AEEqFun.compMeasurePreserving` and
+{name (full := MeasureTheory.Lp.compMeasurePreservingₗᵢ)}`Lp.compMeasurePreservingₗᵢ`. The only new
+construction here is their Markov-operator interface.
 -/
 
 public section
@@ -58,12 +62,12 @@ def koopmanMarkov (T : Ω → Ω) (hT : MeasurePreserving T μ μ) : (Ω →ₘ[
     exact AEEqFun.induction_on g fun _ _ => by
       simp only [RingHom.id_apply, AEEqFun.compMeasurePreserving_mk, AEEqFun.smul_mk]; rfl
 
-/-- A representative of `koopmanMarkov T hT g` is almost everywhere `g ∘ T`. -/
+/-- A representative of {lean}`koopmanMarkov T hT g` is almost everywhere $`g \circ T`. -/
 theorem coeFn_koopmanMarkov (T : Ω → Ω) (hT : MeasurePreserving T μ μ) (g : Ω →ₘ[μ] ℝ) :
     koopmanMarkov T hT g =ᵐ[μ] g ∘ T :=
   AEEqFun.coeFn_compMeasurePreserving g hT
 
-/-- The Koopman Markov operator preserves the constant function `1`. -/
+/-- The Koopman Markov operator preserves the constant function $`1`. -/
 @[simp]
 theorem koopmanMarkov_one (T : Ω → Ω) (hT : MeasurePreserving T μ μ) :
     koopmanMarkov T hT 1 = 1 := by
@@ -113,7 +117,8 @@ theorem koopmanMarkov_comp {T S : Ω → Ω} (hT : MeasurePreserving T μ μ)
   intro g
   exact AEEqFun.compMeasurePreserving_comp g hT hS
 
-/-- The `n`th power of a Koopman Markov operator is composition with the `n`th iterate. -/
+/-- The {lean}`n`th power of a Koopman Markov operator is composition with the {lean}`n`th iterate.
+-/
 theorem koopmanMarkov_iterate (T : Ω → Ω) (hT : MeasurePreserving T μ μ) (n : ℕ) :
     (koopmanMarkov T hT : (Ω →ₘ[μ] ℝ) → (Ω →ₘ[μ] ℝ))^[n] =
       koopmanMarkov (T^[n]) (hT.iterate n) := by
@@ -131,9 +136,9 @@ theorem koopmanMarkov_eq_self_iff (T : Ω → Ω) (hT : MeasurePreserving T μ �
   · intro h
     exact AEEqFun.ext ((coeFn_koopmanMarkov T hT g).trans h)
 
-/-! ## The `L∞` Markov laws -/
+/-! ## The $`L^\infty` Markov laws -/
 
-/-- Composition by a measure-preserving map preserves the constant-one element of `L∞`. -/
+/-- Composition by a measure-preserving map preserves the constant-one element of $`L^\infty`. -/
 @[simp]
 theorem compMeasurePreservingLInfty_one (T : Ω → Ω) (hT : MeasurePreserving T μ μ) :
     Lp.compMeasurePreserving T hT (1 : Lp ℝ ∞ μ) = 1 := by
@@ -143,7 +148,7 @@ theorem compMeasurePreservingLInfty_one (T : Ω → Ω) (hT : MeasurePreserving 
     Lp.coeFn_one (E := ℝ) (μ := μ)] with ω hop honeT hone
   rw [hop, Function.comp_apply, honeT, hone, Pi.one_apply, Pi.one_apply]
 
-/-- Composition by a measure-preserving map preserves pointwise products in `L∞`. -/
+/-- Composition by a measure-preserving map preserves pointwise products in $`L^\infty`. -/
 theorem compMeasurePreservingLInfty_mul (T : Ω → Ω) (hT : MeasurePreserving T μ μ)
     (f g : Lp ℝ ∞ μ) :
     Lp.compMeasurePreservingₗᵢ ℝ T hT (f * g) =

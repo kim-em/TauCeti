@@ -13,43 +13,46 @@ import TauCeti.Analysis.Normed.Group.NullSequence
 import TauCeti.Dynamics.BirkhoffSum.Average
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.Order
 import TauCeti.Probability.Ergodic.InvariantSigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maker's ergodic theorem
 
-Let `T` be a measure-preserving endomorphism of a finite measure space `(Ω, μ)` and let `g n`
-be observables valued in a real Banach space, converging almost everywhere to `f` and dominated
-by one integrable function `G`. Then the averages
-`(n : ℝ)⁻¹ • ∑ k ∈ Finset.range n, g (n - 1 - k) (T^[k] x)`, in which the observable used at time
-`k` depends on the remaining time `n - 1 - k`, converge almost everywhere to the conditional
-expectation `μ[f | MeasurableSpace.invariants T]`
-(`MeasureTheory.MeasurePreserving.ae_tendsto_inv_smul_sum_comp_iterate_condExp`).
+Let $`T` be a measure-preserving endomorphism of a finite measure space $`(\Omega, \mu)` and let
+$`g(n)` be observables valued in a real Banach space, converging almost everywhere to $`f` and
+dominated by one integrable function $`G`. Then the averages
+$`n^{-1} \sum_{k \in \operatorname{range}(n)} g(n - 1 - k)(T^{[k]}(x))`, in which the observable
+used at time $`k` depends on the remaining time $`n - 1 - k`, converge almost everywhere to the
+conditional expectation $`\mu[f \mid \operatorname{invariants}(T)]`
+({forward}`MeasureTheory.MeasurePreserving.ae_tendsto_inv_smul_sum_comp_iterate_condExp`).
 
 For a constant sequence this is Birkhoff's pointwise ergodic theorem, which the proof uses. The
-error against the Birkhoff average of `f` is bounded by the Birkhoff averages of the tail
-suprema `D N = ⨆ j, ‖g (N + j) - f‖`, which converge to `μ[D N | invariants T]`, plus the last `N`
-terms, which are controlled by the Birkhoff averages of `G`. Finally `μ[D N | invariants T]`
-is small for some `N` almost everywhere, by Markov's inequality
-(`MeasureTheory.ae_exists_condExp_lt_of_tendsto_integral`) and dominated convergence of `∫ D N`
-to `0`.
+error against the Birkhoff average of $`f` is bounded by the Birkhoff averages of the tail suprema
+$`D(N) = \sup_j \|g(N + j) - f\|`, which converge to $`\mu[D(N) \mid \operatorname{invariants}(T)]`,
+plus the last $`N` terms, which are controlled by the Birkhoff averages of $`G`. Finally
+$`\mu[D(N) \mid \operatorname{invariants}(T)]` is small for some $`N` almost everywhere, by Markov's
+inequality ({name}`MeasureTheory.ae_exists_condExp_lt_of_tendsto_integral`) and dominated
+convergence of $`\int D(N)` to $`0`.
 
 This is the averaging step of the martingale proof of the Shannon–McMillan–Breiman theorem, where
-`g k` is the conditional information of a partition given its next `k` iterates.
+$`g(k)` is the conditional information of a partition given its next $`k` iterates.
 
 ## Main results
 
-* `MeasureTheory.MeasurePreserving.ae_tendsto_inv_smul_sum_comp_iterate_condExp`: Maker's
+* {forward}`MeasureTheory.MeasurePreserving.ae_tendsto_inv_smul_sum_comp_iterate_condExp`: Maker's
   ergodic theorem.
-* `MeasureTheory.MeasurePreserving.tendsto_eLpNorm_inv_smul_sum_comp_iterate_sub_condExp`:
-  Maker's ergodic theorem in `Lᵖ`, `1 ≤ p < ∞`, for `g n → f` in `Lᵖ`.
-* `Ergodic.ae_tendsto_inv_smul_sum_comp_iterate_average`: the ergodic form, with limit
-  `⨍ f ∂μ` on a finite measure space.
-* `Ergodic.ae_tendsto_inv_smul_sum_comp_iterate_integral`: the ergodic form, with limit
-  `∫ f ∂μ` on a probability space.
+* {forward}`MeasureTheory.MeasurePreserving.tendsto_eLpNorm_inv_smul_sum_comp_iterate_sub_condExp`:
+  Maker's ergodic theorem in $`L^p`, $`1 \le p < \infty`, for $`g n \to f` in $`L^p`.
+* {forward}`Ergodic.ae_tendsto_inv_smul_sum_comp_iterate_average`: the ergodic form, with limit
+  $`\frac{1}{\mu(\Omega)} \int f \, d\mu` on a finite measure space.
+* {forward}`Ergodic.ae_tendsto_inv_smul_sum_comp_iterate_integral`: the ergodic form, with limit
+  $`\int f \, d\mu` on a probability space.
 
 ## References
 
-* O. Sarig, *Lecture Notes on Ergodic Theory* (author notes dated 3 April 2023), proof of
+* O. Sarig, _Lecture Notes on Ergodic Theory_ (author notes dated 3 April 2023), proof of
   Theorem 4.3.
 -/
 
@@ -64,8 +67,8 @@ variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace
   [CompleteSpace E] {μ : Measure Ω} [IsFiniteMeasure μ] {T : Ω → Ω}
 
 omit [MeasurableSpace Ω] [CompleteSpace E] in
-/-- The error of the averages against the Birkhoff average of `f` at time `M + N`, given bounds
-along the orbit of `x` by a tail supremum `D` and by `2 * G`. -/
+/-- The error of the averages against the Birkhoff average of {lean}`f` at time $`M + N`, given
+bounds along the orbit of {lean}`x` by a tail supremum {lean}`D` and by $`2 \cdot G`. -/
 private theorem norm_inv_smul_sum_sub_birkhoffAverage_le {g : ℕ → Ω → E} {f : Ω → E}
     {D G : Ω → ℝ} {x : Ω} {N : ℕ}
     (hD : ∀ k j, ‖g (N + j) (T^[k] x) - f (T^[k] x)‖ ≤ D (T^[k] x))
@@ -86,8 +89,8 @@ private theorem norm_inv_smul_sum_sub_birkhoffAverage_le {g : ℕ → Ω → E} 
   exact hD j (M - 1 - j)
 
 omit [MeasurableSpace Ω] in
-/-- The bound of `norm_inv_smul_sum_sub_birkhoffAverage_le` tends to the limit of the Birkhoff
-averages of `D` when those of `D` and `G` converge. -/
+/-- The bound of {name}`norm_inv_smul_sum_sub_birkhoffAverage_le` tends to the limit of the Birkhoff
+averages of {lean}`D` when those of {lean}`D` and {lean}`G` converge. -/
 private theorem tendsto_inv_mul_birkhoffSum_add {D G : Ω → ℝ} {x : Ω} {cD cG : ℝ} (N : ℕ)
     (hBD : Tendsto (fun M ↦ birkhoffAverage ℝ T D M x) atTop (𝓝 cD))
     (hBG : Tendsto (fun M ↦ birkhoffAverage ℝ T G M x) atTop (𝓝 cG)) :
@@ -104,11 +107,12 @@ private theorem tendsto_inv_mul_birkhoffSum_add {D G : Ω → ℝ} {x : Ω} {cD 
   refine this.congr fun M ↦ ?_
   ring
 
-/-- **Maker's ergodic theorem.** Let `T` be a measure-preserving endomorphism of a finite measure
-space and let `g n` be almost everywhere strongly measurable observables, valued in a real Banach
-space, with `‖g n‖ ≤ G` almost everywhere for one integrable `G`, converging almost everywhere to
-`f`. Then `(n : ℝ)⁻¹ • ∑ k ∈ range n, g (n - 1 - k) (T^[k] x)` converges almost everywhere to
-`μ[f | MeasurableSpace.invariants T] x`. -/
+/-- *Maker's ergodic theorem.* Let {lean}`T` be a measure-preserving endomorphism of a finite
+measure space and let $`g(n)` be almost everywhere strongly measurable observables, valued in a real
+Banach space, with $`\|g n\| \le G` almost everywhere for one integrable {lean}`G`, converging
+almost everywhere to {lean}`f`. Then
+$`n^{-1} \sum_{k \in \operatorname{range}(n)} g(n - 1 - k)(T^{[k]}(x))` converges almost everywhere
+to $`\mu[f \mid \operatorname{invariants}(T)](x)`. -/
 theorem ae_tendsto_inv_smul_sum_comp_iterate_condExp (hT : MeasurePreserving T μ μ)
     {g : ℕ → Ω → E} {f : Ω → E} {G : Ω → ℝ} (hg : ∀ n, AEStronglyMeasurable (g n) μ)
     (hG : Integrable G μ) (hgG : ∀ n, ∀ᵐ x ∂μ, ‖g n x‖ ≤ G x)
@@ -167,8 +171,8 @@ theorem ae_tendsto_inv_smul_sum_comp_iterate_condExp (hT : MeasurePreserving T �
     _ = ε := add_halves ε
 
 omit [CompleteSpace E] [IsFiniteMeasure μ] in
-/-- The averages of Maker's theorem differ from the Birkhoff averages of `f` in `Lᵖ`, `1 ≤ p`, by
-at most the Cesàro mean of the `Lᵖ` distances `‖g j - f‖ₚ`, `j < n`. -/
+/-- The averages of Maker's theorem differ from the Birkhoff averages of {lean}`f` in $`L^p`,
+$`1 \le p`, by at most the Cesàro mean of the $`L^p` distances $`\|g(j) - f\|_p`, $`j < n`. -/
 private theorem eLpNorm_inv_smul_sum_comp_iterate_sub_birkhoffAverage_le
     (hT : MeasurePreserving T μ μ) {p : ℝ≥0∞} (hp1 : 1 ≤ p) {g : ℕ → Ω → E} {f : Ω → E}
     (hg : ∀ n, MemLp (g n) p μ) (hf : MemLp f p μ) (n : ℕ) :
@@ -188,11 +192,11 @@ private theorem eLpNorm_inv_smul_sum_comp_iterate_sub_birkhoffAverage_le
   rw [eLpNorm_comp_measurePreserving ((hg _).sub hf).aestronglyMeasurable (hT.iterate k),
     ENNReal.ofReal_toReal ((hg _).sub hf).eLpNorm_ne_top]
 
-/-- **Maker's ergodic theorem in `Lᵖ`.** Let `T` be a measure-preserving endomorphism of a finite
-measure space, let `1 ≤ p < ∞`, and let `g n` be observables in `Lᵖ`, valued in a real Banach
-space, converging in `Lᵖ` to some `f` in `Lᵖ`. Then
-`(n : ℝ)⁻¹ • ∑ k ∈ range n, g (n - 1 - k) ∘ T^[k]` converges in `Lᵖ` to
-`μ[f | MeasurableSpace.invariants T]`. -/
+/-- *Maker's ergodic theorem in $`L^p`.* Let {lean}`T` be a measure-preserving endomorphism of a
+finite measure space, let $`1 \le p < \infty`, and let $`g(n)` be observables in $`L^p`, valued in a
+real Banach space, converging in $`L^p` to some {lean}`f` in $`L^p`. Then
+$`n^{-1} \sum_{k \in \operatorname{range}(n)} g(n - 1 - k) \circ T^{[k]}` converges in $`L^p` to
+{lean}`μ[f | MeasurableSpace.invariants T]`. -/
 theorem tendsto_eLpNorm_inv_smul_sum_comp_iterate_sub_condExp (hT : MeasurePreserving T μ μ)
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {g : ℕ → Ω → E} {f : Ω → E}
     (hg : ∀ n, MemLp (g n) p μ) (hf : MemLp f p μ)
@@ -218,10 +222,10 @@ namespace Ergodic
 variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] {μ : Measure Ω} {T : Ω → Ω}
 
-/-- **Maker's ergodic theorem, ergodic case, finite measure.** For an ergodic measure-preserving
-endomorphism of a finite measure space and observables `g n → f` almost everywhere, dominated by
-one integrable function, `(n : ℝ)⁻¹ • ∑ k ∈ range n, g (n - 1 - k) (T^[k] x)` converges almost
-everywhere to `⨍ f ∂μ`. -/
+/-- *Maker's ergodic theorem, ergodic case, finite measure.* For an ergodic measure-preserving
+endomorphism of a finite measure space and observables $`g n \to f` almost everywhere, dominated by
+one integrable function, $`n^{-1} \sum_{k \in \operatorname{range}(n)} g(n - 1 - k)(T^{[k]}(x))`
+converges almost everywhere to $`\frac{1}{\mu(\Omega)} \int f \, d\mu`. -/
 theorem ae_tendsto_inv_smul_sum_comp_iterate_average [IsFiniteMeasure μ] (hT : Ergodic T μ)
     {g : ℕ → Ω → E} {f : Ω → E} {G : Ω → ℝ} (hg : ∀ n, AEStronglyMeasurable (g n) μ)
     (hG : Integrable G μ) (hgG : ∀ n, ∀ᵐ x ∂μ, ‖g n x‖ ≤ G x)
@@ -232,10 +236,10 @@ theorem ae_tendsto_inv_smul_sum_comp_iterate_average [IsFiniteMeasure μ] (hT : 
     hgf, hT.toPreErgodic.condExp_invariants_ae_eq_average f] with x hx hEx
   rwa [hEx] at hx
 
-/-- **Maker's ergodic theorem, ergodic case, probability space.** For an ergodic
-measure-preserving endomorphism of a probability space and observables `g n → f` almost
-everywhere, dominated by one integrable function,
-`(n : ℝ)⁻¹ • ∑ k ∈ range n, g (n - 1 - k) (T^[k] x)` converges almost everywhere to `∫ f ∂μ`. -/
+/-- *Maker's ergodic theorem, ergodic case, probability space.* For an ergodic measure-preserving
+endomorphism of a probability space and observables $`g n \to f` almost everywhere, dominated by one
+integrable function, $`n^{-1} \sum_{k \in \operatorname{range}(n)} g(n - 1 - k)(T^{[k]}(x))`
+converges almost everywhere to $`\int f \, d\mu`. -/
 theorem ae_tendsto_inv_smul_sum_comp_iterate_integral [IsProbabilityMeasure μ] (hT : Ergodic T μ)
     {g : ℕ → Ω → E} {f : Ω → E} {G : Ω → ℝ} (hg : ∀ n, AEStronglyMeasurable (g n) μ)
     (hG : Integrable G μ) (hgG : ∀ n, ∀ᵐ x ∂μ, ‖g n x‖ ≤ G x)

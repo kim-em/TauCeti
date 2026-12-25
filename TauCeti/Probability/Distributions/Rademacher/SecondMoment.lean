@@ -8,12 +8,15 @@ module
 public import TauCeti.Probability.Distributions.Rademacher.Basic
 public import TauCeti.MeasureTheory.Function.L2Space
 import Mathlib.Probability.Independence.Integration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second moment of Rademacher sums
 
-`TauCeti.Probability.integral_norm_sum_smul_sq_eq_sum_norm_sq` gives the exponent-two
-Khintchine identity for signs with law `TauCeti.Probability.rademacherMeasure`. It provides
+{forward}`TauCeti.Probability.integral_norm_sum_smul_sq_eq_sum_norm_sq` gives the exponent-two
+Khintchine identity for signs with law {name}`TauCeti.Probability.rademacherMeasure`. It provides
 the base case for higher-moment bounds for weighted Rademacher sums.
 -/
 
@@ -26,7 +29,7 @@ namespace TauCeti.Probability
 
 /-- The expected squared norm of a finite sum of pairwise independent Rademacher signs times fixed
 vectors is the sum of the squared norms of the vectors. Only pairwise independence on the
-summation set is required. The signs have law `rademacherMeasure`.
+summation set is required. The signs have law {name}`rademacherMeasure`.
 The real inner product formulation includes complex coefficients. -/
 theorem integral_norm_sum_smul_sq_eq_sum_norm_sq
     {Ω ι E : Type*} [MeasurableSpace Ω] {μ : Measure Ω}

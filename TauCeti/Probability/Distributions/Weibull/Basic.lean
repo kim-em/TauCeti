@@ -14,48 +14,64 @@ import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.MeasureTheory.Integral.Gamma
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weibull distribution
 
-The Weibull law with shape `k` and scale `lam` has density
-`(k / lam) * (x / lam) ^ (k - 1) * exp (-(x / lam) ^ k)` on the positive
-half-line. This file defines the law, proves that it is a probability measure exactly when both
-parameters are positive, computes its cdf and its real-power moments on their exact integrability
-domain, and deduces its natural moments, mean, and variance.
+The Weibull law with shape $`k` and scale $`\mathit{lam}` has density
+$`\frac{k}{\mathit{lam}} \left(\frac{x}{\mathit{lam}}\right)^{k - 1} \exp\left(-\left(\frac{x}{\mathit{lam}}\right)^{k}\right)`
+on the positive half-line. This file defines the law, proves that it is a probability measure
+exactly when both parameters are positive, computes its cdf and its real-power moments on their
+exact integrability domain, and deduces its natural moments, mean, and variance.
 
-Invalid parameters produce the zero measure. This convention makes `weibullMeasure` a total,
-jointly measurable family without pretending that a nonpositive shape or scale defines a
-probability law.
+Invalid parameters produce the zero measure. This convention makes
+{forward (full := TauCeti.Probability.weibullMeasure)}`weibullMeasure` a total, jointly measurable
+family without pretending that a nonpositive shape or scale defines a probability law.
 
-On the positive half-line the density times `x ^ q` is a constant multiple of
-`x ^ (k - 1 + q) * exp (-(lam ^ k)⁻¹ * x ^ k)`. Mathlib's scaled Gamma integral
-`integral_rpow_mul_exp_neg_mul_rpow` therefore computes the moment when `-k < q`; comparison with
-`x ^ (k - 1 + q)` near zero proves that this condition is sharp. The upper tail follows from the
-antiderivative `-exp (-(x / lam) ^ k)` of the density.
+On the positive half-line the density times $`x^q` is a constant multiple of
+$`x^{k - 1 + q} \exp\left(-(\mathit{lam}^{k})^{-1} x^{k}\right)`. Mathlib's scaled Gamma integral
+{name}`integral_rpow_mul_exp_neg_mul_rpow` therefore computes the moment when $`-k < q`; comparison
+with $`x^{k - 1 + q}` near zero proves that this condition is sharp. The upper tail follows from the
+antiderivative $`-\exp\left(-\left(\frac{x}{\mathit{lam}}\right)^{k}\right)` of the density.
 
 ## Main definitions and results
 
-* `weibullPDFReal`, `weibullPDF` and `weibullMeasure` define the density and law;
-* `weibullMeasure_def` exposes the defining `withDensity` equation, and
-  `integrable_weibullMeasure_iff` and `integral_weibullMeasure_eq` transfer integrability and
-  integrals against the law to the density;
-* `isProbabilityMeasure_weibullMeasure_iff` characterizes the valid parameter range;
-* `weibullMeasure_Iic_zero` and `ae_pos_weibullMeasure` record that every Weibull measure is
-  concentrated on the positive half-line;
-* `cdf_weibullMeasure_eq` gives the closed cdf;
-* `integrable_rpow_weibullMeasure_iff` and `integral_rpow_weibullMeasure` give the exact
-  real-power moment criterion and value;
-* `integral_pow_weibullMeasure` specializes the formula to natural moments;
-* `integral_id_weibullMeasure` and `variance_id_weibullMeasure` give the mean and variance;
-* the corresponding declarations in `ProbabilityTheory.HasLaw` transfer the carrier and moment
+* {forward (full := TauCeti.Probability.weibullPDFReal)}`weibullPDFReal`,
+  {forward (full := TauCeti.Probability.weibullPDF)}`weibullPDF` and
+  {forward (full := TauCeti.Probability.weibullMeasure)}`weibullMeasure` define the density and law;
+* {forward (full := TauCeti.Probability.weibullMeasure_def)}`weibullMeasure_def` exposes the
+  defining {name (full := MeasureTheory.Measure.withDensity)}`withDensity` equation, and
+  {forward (full := TauCeti.Probability.integrable_weibullMeasure_iff)}`integrable_weibullMeasure_iff`
+  and {forward (full := TauCeti.Probability.integral_weibullMeasure_eq)}`integral_weibullMeasure_eq`
+  transfer integrability and integrals against the law to the density;
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_weibullMeasure_iff)}`isProbabilityMeasure_weibullMeasure_iff`
+  characterizes the valid parameter range;
+* {forward (full := TauCeti.Probability.weibullMeasure_Iic_zero)}`weibullMeasure_Iic_zero` and
+  {forward_lean (ns := TauCeti.Probability)}`ae_pos_weibullMeasure` record that every Weibull
+  measure is concentrated on the positive half-line;
+* {forward (full := TauCeti.Probability.cdf_weibullMeasure_eq)}`cdf_weibullMeasure_eq` gives the
+  closed cdf;
+* {forward_lean (ns := TauCeti.Probability)}`integrable_rpow_weibullMeasure_iff` and
+  {forward_lean (ns := TauCeti.Probability)}`integral_rpow_weibullMeasure` give the exact real-power
+  moment criterion and value;
+* {forward_lean (ns := TauCeti.Probability)}`integral_pow_weibullMeasure` specializes the formula to
+  natural moments;
+* {forward (full := TauCeti.Probability.integral_id_weibullMeasure)}`integral_id_weibullMeasure` and
+  {forward (full := TauCeti.Probability.variance_id_weibullMeasure)}`variance_id_weibullMeasure`
+  give the mean and variance;
+* the corresponding declarations in {name}`ProbabilityTheory.HasLaw` transfer the carrier and moment
   results to random variables with a Weibull law;
-* `weibullMeasure_one_eq_expMeasure` identifies shape-one Weibull laws with exponential laws;
-* `measurable_weibullMeasure` makes the family available for kernel constructions.
+* {forward (full := TauCeti.Probability.weibullMeasure_one_eq_expMeasure)}`weibullMeasure_one_eq_expMeasure`
+  identifies shape-one Weibull laws with exponential laws;
+* {forward (full := TauCeti.Probability.measurable_weibullMeasure)}`measurable_weibullMeasure` makes
+  the family available for kernel constructions.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), chapter on Weibull distributions.
 -/
 
@@ -75,19 +91,19 @@ variable {k lam x : ℝ}
 
 /-! ### Density and measure -/
 
-/-- The real-valued Weibull density with shape `k` and scale `lam`.
+/-- The real-valued Weibull density with shape {lean}`k` and scale {lean}`lam`.
 
-It is defined to be zero unless `k`, `lam`, and the sample point are all positive. -/
+It is defined to be zero unless {lean}`k`, {lean}`lam`, and the sample point are all positive. -/
 def weibullPDFReal (k lam x : ℝ) : ℝ :=
   if 0 < k ∧ 0 < lam ∧ 0 < x then
     (k / lam) * (x / lam) ^ (k - 1) * Real.exp (-(x / lam) ^ k)
   else 0
 
-/-- The Weibull density, valued in `ℝ≥0∞`. -/
+/-- The Weibull density, valued in $`\mathbb{R}\ge0\infty`. -/
 def weibullPDF (k lam x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (weibullPDFReal k lam x)
 
-/-- The Weibull law with shape `k` and scale `lam`.
+/-- The Weibull law with shape {lean}`k` and scale {lean}`lam`.
 
 For invalid parameters this is the zero measure. -/
 def weibullMeasure (k lam : ℝ) : Measure ℝ :=
@@ -96,13 +112,13 @@ def weibullMeasure (k lam : ℝ) : Measure ℝ :=
 /-- A Weibull measure is Lebesgue measure weighted by its density.
 
 This exposes the defining equation of the opaque public definition, whose body cannot be unfolded
-outside this module; `integrable_weibullMeasure_iff` and `integral_weibullMeasure_eq` are the
-derived forms a consumer usually wants. -/
+outside this module; {forward}`integrable_weibullMeasure_iff` and
+{forward}`integral_weibullMeasure_eq` are the derived forms a consumer usually wants. -/
 theorem weibullMeasure_def (k lam : ℝ) :
     weibullMeasure k lam = volume.withDensity (weibullPDF k lam) := by
   rfl
 
-/-- The `ℝ≥0∞`-valued density is the nonnegative coercion of the real density. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density is the nonnegative coercion of the real density. -/
 theorem weibullPDF_eq_ofReal (k lam x : ℝ) :
     weibullPDF k lam x = ENNReal.ofReal (weibullPDFReal k lam x) := by
   rw [weibullPDF]
@@ -132,22 +148,23 @@ theorem weibullPDFReal_of_scale_nonpos (hlam : lam ≤ 0) (k x : ℝ) :
     weibullPDFReal k lam x = 0 := by
   simp [weibullPDFReal, not_lt.mpr hlam]
 
-/-- The `ℝ≥0∞`-valued density vanishes on the nonpositive half-line. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density vanishes on the nonpositive half-line. -/
 @[simp]
 theorem weibullPDF_of_nonpos (hx : x ≤ 0) (k lam : ℝ) : weibullPDF k lam x = 0 := by
   rw [weibullPDF_eq_ofReal, weibullPDFReal_of_nonpos hx, ENNReal.ofReal_zero]
 
-/-- The `ℝ≥0∞`-valued density vanishes when the shape is nonpositive. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density vanishes when the shape is nonpositive. -/
 @[simp]
 theorem weibullPDF_of_shape_nonpos (hk : k ≤ 0) (lam x : ℝ) : weibullPDF k lam x = 0 := by
   rw [weibullPDF_eq_ofReal, weibullPDFReal_of_shape_nonpos hk, ENNReal.ofReal_zero]
 
-/-- The `ℝ≥0∞`-valued density vanishes when the scale is nonpositive. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density vanishes when the scale is nonpositive. -/
 @[simp]
 theorem weibullPDF_of_scale_nonpos (hlam : lam ≤ 0) (k x : ℝ) : weibullPDF k lam x = 0 := by
   rw [weibullPDF_eq_ofReal, weibullPDFReal_of_scale_nonpos hlam, ENNReal.ofReal_zero]
 
-/-- At valid parameters and a positive point, the `ℝ≥0∞` density has the usual formula. -/
+/-- At valid parameters and a positive point, the $`\mathbb{R}\ge0\infty` density has the usual
+formula. -/
 @[simp]
 theorem weibullPDF_of_pos (hk : 0 < k) (hlam : 0 < lam) (hx : 0 < x) :
     weibullPDF k lam x = ENNReal.ofReal
@@ -173,7 +190,7 @@ theorem weibullPDFReal_pos_iff (hk : 0 < k) (hlam : 0 < lam) :
     rw [weibullPDFReal_of_pos hk hlam hx]
     positivity
 
-/-- The two density representations agree under `ENNReal.toReal`. -/
+/-- The two density representations agree under {name}`ENNReal.toReal`. -/
 @[simp]
 theorem toReal_weibullPDF (k lam x : ℝ) :
     (weibullPDF k lam x).toReal = weibullPDFReal k lam x :=
@@ -185,7 +202,7 @@ theorem measurable_weibullPDFReal (k lam : ℝ) : Measurable (weibullPDFReal k l
   unfold weibullPDFReal
   exact Measurable.ite (by measurability) (by fun_prop) measurable_const
 
-/-- The `ℝ≥0∞`-valued Weibull density is measurable in the sample point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Weibull density is measurable in the sample point. -/
 @[fun_prop]
 theorem measurable_weibullPDF (k lam : ℝ) : Measurable (weibullPDF k lam) :=
   (measurable_weibullPDFReal k lam).ennreal_ofReal
@@ -210,7 +227,7 @@ theorem weibullMeasure_Iic_zero (k lam : ℝ) : weibullMeasure k lam (Iic 0) = 0
   simpa only [Pi.zero_apply] using weibullPDF_of_nonpos hx k lam
 
 /-- A Weibull random variable is almost surely positive. This remains true vacuously at invalid
-parameters, where `weibullMeasure` is the zero measure. -/
+parameters, where {name}`weibullMeasure` is the zero measure. -/
 theorem ae_pos_weibullMeasure (k lam : ℝ) : ∀ᵐ x ∂weibullMeasure k lam, 0 < x := by
   rw [ae_iff]
   simpa only [not_lt, ← Iic_def] using weibullMeasure_Iic_zero k lam
@@ -219,9 +236,9 @@ section Transfer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Integrability transfer.** A function is integrable against a Weibull measure exactly when
+/-- *Integrability transfer.* A function is integrable against a Weibull measure exactly when
 its density-weighted version is Lebesgue integrable. This holds at every parameter, the zero
-measure included, and is the form in which downstream files should meet `weibullMeasure`. -/
+measure included, and is the form in which downstream files should meet {name}`weibullMeasure`. -/
 theorem integrable_weibullMeasure_iff (k lam : ℝ) {g : ℝ → E} :
     Integrable g (weibullMeasure k lam) ↔
       Integrable (fun x ↦ weibullPDFReal k lam x • g x) := by
@@ -230,7 +247,7 @@ theorem integrable_weibullMeasure_iff (k lam : ℝ) {g : ℝ → E} :
     (measurable_weibullPDFReal k lam).aemeasurable
     (ae_of_all _ (weibullPDFReal_nonneg k lam))
 
-/-- **Integral transfer.** An integral against a Weibull measure is the density-weighted Lebesgue
+/-- *Integral transfer.* An integral against a Weibull measure is the density-weighted Lebesgue
 integral. This holds at every parameter, the zero measure included. -/
 theorem integral_weibullMeasure_eq (k lam : ℝ) (g : ℝ → E) :
     ∫ x, g x ∂weibullMeasure k lam = ∫ x, weibullPDFReal k lam x • g x := by
@@ -242,8 +259,9 @@ end Transfer
 
 /-! ### Normalization, real-power integrals, and tails -/
 
-/-- On the positive half-line, the density times `x ^ q` is a constant multiple of the integrand
-of the scaled Gamma integral `integral_rpow_mul_exp_neg_mul_rpow`, with rate `(lam ^ k)⁻¹`. -/
+/-- On the positive half-line, the density times $`x^q` is a constant multiple of the integrand of
+the scaled Gamma integral {name}`integral_rpow_mul_exp_neg_mul_rpow`, with rate {lean}`(lam ^ k)⁻¹`.
+-/
 private lemma weibullPDFReal_mul_rpow_eq (hk : 0 < k) (hlam : 0 < lam) (hx : 0 < x) (q : ℝ) :
     weibullPDFReal k lam x * x ^ q =
       k / lam ^ k * (x ^ (k - 1 + q) * Real.exp (-(lam ^ k)⁻¹ * x ^ k)) := by
@@ -260,7 +278,7 @@ private lemma weibullPDFReal_mul_rpow_eq (hk : 0 < k) (hlam : 0 < lam) (hx : 0 <
     _ = k / lam ^ k * (x ^ (k - 1 + q) * Real.exp (-(lam ^ k)⁻¹ * x ^ k)) := by
       rw [← Real.rpow_add hx]
 
-/-- The density times `x ^ q` vanishes off the positive half-line. -/
+/-- The density times $`x^q` vanishes off the positive half-line. -/
 private lemma weibullPDFReal_mul_rpow_of_notMem (hx : x ∉ Ioi 0) (k lam q : ℝ) :
     weibullPDFReal k lam x * x ^ q = 0 := by
   rw [weibullPDFReal_of_nonpos (not_lt.mp hx), zero_mul]
@@ -321,7 +339,7 @@ private lemma integrable_weibullPDFReal_mul_rpow_iff (hk : 0 < k) (hlam : 0 < la
     by_contra hy'
     exact hy (weibullPDFReal_mul_rpow_of_notMem hy' k lam q)
 
-/-- The density weighted by `y ^ q` integrates to the `q`th Weibull moment. -/
+/-- The density weighted by $`y^q` integrates to the {lean}`q`th Weibull moment. -/
 private lemma integral_weibullPDFReal_mul_rpow (hk : 0 < k) (hlam : 0 < lam) (hq : -k < q) :
     ∫ y, weibullPDFReal k lam y * y ^ q = lam ^ q * Real.Gamma (1 + q / k) := by
   have hexp : (k - 1 + q + 1) / k = 1 + q / k := by
@@ -348,7 +366,7 @@ private lemma integrable_weibullPDFReal_mul_pow (hk : 0 < k) (hlam : 0 < lam) (n
     (integrable_weibullPDFReal_mul_rpow_iff hk hlam (n : ℝ)).mpr
       (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])
 
-/-- The density weighted by `y ^ n` integrates to the `n`th Weibull moment. -/
+/-- The density weighted by $`y^n` integrates to the {lean}`n`th Weibull moment. -/
 private lemma integral_weibullPDFReal_mul_pow (hk : 0 < k) (hlam : 0 < lam) (n : ℕ) :
     ∫ y, weibullPDFReal k lam y * y ^ n = lam ^ n * Real.Gamma (1 + (n : ℝ) / k) := by
   simpa only [Real.rpow_natCast] using integral_weibullPDFReal_mul_rpow hk hlam
@@ -370,7 +388,7 @@ theorem integral_weibullPDFReal (hk : 0 < k) (hlam : 0 < lam) :
     ∫ y, weibullPDFReal k lam y = 1 := by
   simpa using integral_weibullPDFReal_mul_pow hk hlam 0
 
-/-- The `ℝ≥0∞`-valued Weibull density has total mass one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Weibull density has total mass one. -/
 theorem lintegral_weibullPDF_eq_one (hk : 0 < k) (hlam : 0 < lam) :
     ∫⁻ y, weibullPDF k lam y = 1 := by
   simp_rw [weibullPDF_eq_ofReal]
@@ -438,7 +456,7 @@ theorem hasPDF_of_hasLaw_weibullMeasure (hX : HasLaw X (weibullMeasure k lam) P)
     HasPDF X P volume :=
   hX.hasPDF (measurable_weibullPDF k lam).aemeasurable
 
-/-- The density of a random variable with a Weibull law is `weibullPDF`. -/
+/-- The density of a random variable with a Weibull law is {name}`weibullPDF`. -/
 theorem pdf_eq_weibullPDF_of_hasLaw_weibullMeasure
     (hX : HasLaw X (weibullMeasure k lam) P) :
     pdf X P volume =ᵐ[volume] weibullPDF k lam :=
@@ -483,10 +501,10 @@ theorem cdf_weibullMeasure_lt_one (hk : 0 < k) (hs : 0 < s) (x : ℝ) :
   rw [cdf_weibullMeasure_eq hk hs]
   split_ifs <;> linarith [Real.exp_pos (-(x / s) ^ k)]
 
-/-- **A shape-one Weibull law is exponential.** Its scale `lam` is the reciprocal of the
-exponential rate. No positivity is needed: at a nonpositive scale both sides are the zero
-measure, since the exponential law is the shape-one Gamma law, whose density is `ENNReal.ofReal`
-of a nonpositive quantity at a nonpositive rate. -/
+/-- *A shape-one Weibull law is exponential.* Its scale {lean}`lam` is the reciprocal of the
+exponential rate. No positivity is needed: at a nonpositive scale both sides are the zero measure,
+since the exponential law is the shape-one Gamma law, whose density is {name}`ENNReal.ofReal` of a
+nonpositive quantity at a nonpositive rate. -/
 @[simp]
 theorem weibullMeasure_one_eq_expMeasure (lam : ℝ) :
     weibullMeasure 1 lam = expMeasure lam⁻¹ := by
@@ -520,7 +538,7 @@ theorem integrable_rpow_weibullMeasure_iff (hk : 0 < k) (hlam : 0 < lam) (q : �
   simp_rw [smul_eq_mul]
   exact integrable_weibullPDFReal_mul_rpow_iff hk hlam q
 
-/-- The `q`th real-power moment of a valid Weibull law, on its exact integrability domain. -/
+/-- The {lean}`q`th real-power moment of a valid Weibull law, on its exact integrability domain. -/
 theorem integral_rpow_weibullMeasure (hk : 0 < k) (hlam : 0 < lam) (hq : -k < q) :
     ∫ y : ℝ, y ^ q ∂weibullMeasure k lam = lam ^ q * Real.Gamma (1 + q / k) := by
   rw [integral_weibullMeasure_eq]
@@ -537,7 +555,7 @@ theorem integrable_pow_weibullMeasure (k lam : ℝ) (n : ℕ) :
         (by linarith [(Nat.cast_nonneg n : (0 : ℝ) ≤ n)])
   · simp [weibullMeasure_of_not_pos hvalid]
 
-/-- The `n`th raw moment of a valid Weibull law. -/
+/-- The {lean}`n`th raw moment of a valid Weibull law. -/
 @[simp]
 theorem integral_pow_weibullMeasure (hk : 0 < k) (hlam : 0 < lam) (n : ℕ) :
     ∫ y, y ^ n ∂weibullMeasure k lam =

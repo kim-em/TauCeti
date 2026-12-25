@@ -9,22 +9,24 @@ public import TauCeti.Probability.Distributions.GeneralizedGamma.PDF
 public import TauCeti.Probability.Distributions.GeneralizedNormal.Affine
 public import TauCeti.Probability.Distributions.Rademacher.Basic
 
+set_option doc.verso true
+
 /-!
 # The Rademacher–Gamma construction of a generalized normal law
 
-If `ε` is Rademacher and `G` is an independent unit-rate Gamma variable of shape `p⁻¹`,
-then `m + s * ε * G ^ p⁻¹` has the generalized normal law of location `m`, scale `s`, and
-shape `p`, for positive `s` and `p`. This identifies the density-defined law with a
-construction from independent variables, through both a product-measure pushforward and
-a `HasLaw` theorem.
+If $`\varepsilon` is Rademacher and $`G` is an independent unit-rate Gamma variable of shape
+$`p^{-1}`, then $`m + s \varepsilon G^{p^{-1}}` has the generalized normal law of location $`m`,
+scale $`s`, and shape $`p`, for positive $`s` and $`p`. This identifies the density-defined law with
+a construction from independent variables, through both a product-measure pushforward and a
+{name}`ProbabilityTheory.HasLaw` theorem.
 
-The positive magnitude has the generalized gamma law with parameters `(p⁻¹, p, s)`.
+The positive magnitude has the generalized gamma law with parameters $`(p^{-1}, p, s)`.
 Its equally weighted mixture with its reflection has the generalized normal density;
 translation supplies the location parameter.
 
 ## References
 
-* S. Nadarajah, *A generalized normal distribution*, Journal of Applied Statistics 32(7),
+* S. Nadarajah, _A generalized normal distribution_, Journal of Applied Statistics 32(7),
   685–694 (2005).
 -/
 
@@ -68,8 +70,8 @@ private theorem half_generalizedGammaPDF_eq (hs : 0 < s) (hp : 0 < p) {x : ℝ}
       sub_zero, abs_of_pos (div_pos hx hs)]
     ring
 
-/-- Symmetrizing a generalized gamma magnitude of shape `p⁻¹` and power `p` gives the centered
-generalized normal law. This includes the invalid-parameter zero laws. -/
+/-- Symmetrizing a generalized gamma magnitude of shape $`p^{-1}` and power {lean}`p` gives the
+centered generalized normal law. This includes the invalid-parameter zero laws. -/
 theorem generalizedNormalMeasure_eq_add_map_neg (s p : ℝ) :
     generalizedNormalMeasure 0 s p =
       (1 / 2 : ℝ≥0∞) • generalizedGammaMeasure p⁻¹ p s +
@@ -101,8 +103,8 @@ theorem generalizedNormalMeasure_eq_add_map_neg (s p : ℝ) :
   filter_upwards [(volume : Measure ℝ).ae_ne 0] with x hx
   exact (half_generalizedGammaPDF_eq hs hp hx).symm
 
-/-- An independent Rademacher sign and unit-rate Gamma variable of shape `p⁻¹` construct a
-generalized normal variable by `m + s * ε * G ^ p⁻¹`. -/
+/-- An independent Rademacher sign and unit-rate Gamma variable of shape $`p^{-1}` construct a
+generalized normal variable by $`m + s \varepsilon G^{p^{-1}}`. -/
 @[simp]
 theorem map_rademacher_prod_gammaMeasure_generalizedNormalMeasure (m : ℝ)
     (hs : 0 < s) (hp : 0 < p) :

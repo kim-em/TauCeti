@@ -10,6 +10,9 @@ public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 import Mathlib.Logic.Equiv.Fintype
 import TauCeti.Probability.Process.PathLaw.FiniteMarginals
 import TauCeti.Probability.Exchangeability.Contractability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full exchangeability and path-law bridges
@@ -17,24 +20,30 @@ import TauCeti.Probability.Exchangeability.Contractability
 The bridges between finite exchangeability, full exchangeability, and path-law
 endomorphisms:
 
-* `exchangeable_iff_fullyExchangeable` — finite exchangeability (invariance under permutations of
-  each `Fin n`) is equivalent to full exchangeability (invariance under all permutations of `ℕ`)
-  for a process with a.e. measurable coordinates under a finite measure.
-* `FullyExchangeable.measurePreserving_shift` — a fully exchangeable process has a shift-invariant
-  path law, the bridge from symmetry to the Koopman/ergodic approach.
-* `fullyExchangeable_iff_forall_map_permReindex_pathLaw` and
-  `fullyExchangeable_iff_forall_measurePreserving_permReindex` — full exchangeability is
-  equivalently invariance, or measure preservation, of the path law under every time-permutation
-  reindexing map.
+* {forward (full := TauCeti.Probability.exchangeable_iff_fullyExchangeable)}`exchangeable_iff_fullyExchangeable`
+  — finite exchangeability (invariance under permutations of each {forward_lean}`Fin n`) is
+  equivalent to full exchangeability (invariance under all permutations of $`\mathbb{N}`) for a
+  process with a.e. measurable coordinates under a finite measure.
+* {forward (full := TauCeti.Probability.FullyExchangeable.measurePreserving_shift)}`FullyExchangeable.measurePreserving_shift`
+  — a fully exchangeable process has a shift-invariant path law, the bridge from symmetry to the
+  Koopman/ergodic approach.
+* {forward (full := TauCeti.Probability.fullyExchangeable_iff_forall_map_permReindex_pathLaw)}`fullyExchangeable_iff_forall_map_permReindex_pathLaw`
+  and
+  {forward (full := TauCeti.Probability.fullyExchangeable_iff_forall_measurePreserving_permReindex)}`fullyExchangeable_iff_forall_measurePreserving_permReindex`
+  — full exchangeability is equivalently invariance, or measure preservation, of the path law under
+  every time-permutation reindexing map.
 
 These bridges live together because they all identify the process-level symmetry
-`FullyExchangeable μ X` with corresponding path-law invariance statements. They are thin: they
-reuse the basic exchangeability API and Mathlib — finite-marginal uniqueness (`FiniteMarginals`),
-the contractability bridge (`Contractability`), generic path-law reindexing, and Mathlib's finite
-permutation extension theorem — rather than new measure theory.
+$`\operatorname{FullyExchangeable}(\mu, X)` with corresponding path-law invariance statements. They
+are thin: they reuse the basic exchangeability API and Mathlib — finite-marginal uniqueness
+({module}`TauCeti.Probability.Process.PathLaw.FiniteMarginals`), the contractability bridge
+({module}`TauCeti.Probability.Exchangeability.Contractability`), generic path-law reindexing, and
+Mathlib's finite permutation extension theorem — rather than new measure theory.
 
-These declarations are adapted from the `cameronfreer/exchangeability` sources pinned at
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`, with Tau Ceti API names and hypotheses.
+These declarations are adapted from the
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) sources pinned at
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22),
+with Tau Ceti API names and hypotheses.
 -/
 
 public section
@@ -49,7 +58,7 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **Full exchangeability implies finite exchangeability at each dimension `n`.** -/
+/-- *Full exchangeability implies finite exchangeability at each dimension {lean}`n`.* -/
 theorem FullyExchangeable.exchangeableAt {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX : FullyExchangeable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) (n : ℕ) :
     ExchangeableAt μ X n := by
@@ -67,13 +76,13 @@ theorem FullyExchangeable.exchangeableAt {μ : Measure Ω} {X : ℕ → Ω → �
         rw [map_reindex_pathLaw μ hX_meas π, pathLaw_def μ fun k ω => X (π k) ω, hX π]
     _ = prefixLaw μ X n := map_prefixProj_pathLaw μ (AEMeasurable.of_eval hX_meas) n
 
-/-- **Full exchangeability implies finite exchangeability.** -/
+/-- *Full exchangeability implies finite exchangeability.* -/
 theorem FullyExchangeable.exchangeable {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX : FullyExchangeable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) : Exchangeable μ X :=
   fun n => hX.exchangeableAt hX_meas n
 
-/-- **Finite exchangeability implies full exchangeability** for a finite law with a.e. measurable
-coordinates: the path law is invariant under every permutation of `ℕ`. -/
+/-- *Finite exchangeability implies full exchangeability* for a finite law with a.e. measurable
+coordinates: the path law is invariant under every permutation of $`\mathbb{N}`. -/
 theorem Exchangeable.fullyExchangeable {μ : Measure Ω} {X : ℕ → Ω → α} [IsFiniteMeasure μ]
     (hX : Exchangeable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) : FullyExchangeable μ X := by
   intro π
@@ -85,13 +94,13 @@ theorem Exchangeable.fullyExchangeable {μ : Measure Ω} {X : ℕ → Ω → α}
   exact Exchangeable.blockLaw_eq_prefixLaw_of_injective hX hX_meas _
     (fun _ _ h => Fin.val_injective (π.injective h))
 
-/-- **Finite exchangeability ↔ full exchangeability** for a process with a.e. measurable
+/-- *Finite exchangeability ↔ full exchangeability* for a process with a.e. measurable
 coordinates under a finite measure. -/
 theorem exchangeable_iff_fullyExchangeable {μ : Measure Ω} {X : ℕ → Ω → α} [IsFiniteMeasure μ]
     (hX_meas : ∀ i, AEMeasurable (X i) μ) : Exchangeable μ X ↔ FullyExchangeable μ X :=
   ⟨fun h => h.fullyExchangeable hX_meas, fun h => h.exchangeable hX_meas⟩
 
-/-- **A fully exchangeable process has a shift-invariant path law** — the shift-preservation
+/-- *A fully exchangeable process has a shift-invariant path law* — the shift-preservation
 bridge. -/
 theorem FullyExchangeable.measurePreserving_shift {μ : Measure Ω} {X : ℕ → Ω → α}
     [IsFiniteMeasure μ] (hX : FullyExchangeable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) :

@@ -7,19 +7,23 @@ module
 
 public import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 import TauCeti.Probability.Moments.SubGaussian.FiniteHoeffding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hoeffding's inequality for counting in finite products
 
-The uniform measure on a finite product is the product of the factor uniform measures. It is
-a probability measure when every factor is nonempty. Hoeffding's inequality for products of
-probability measures, `TauCeti.Probability.measureReal_pi_sum_sub_integral_ge_le_exp`, applied to
-these uniform factors bounds the cardinality of the upper tail of a sum of bounded coordinate
+The uniform measure on a finite product is the product of the factor uniform measures. It is a
+probability measure when every factor is nonempty. Hoeffding's inequality for products of
+probability measures, {name}`TauCeti.Probability.measureReal_pi_sum_sub_integral_ge_le_exp`, applied
+to these uniform factors bounds the cardinality of the upper tail of a sum of bounded coordinate
 functions by an exponential fraction of the product cardinality.
 
-For sign vectors `x : ι → ℤˣ` this specialises to the sum `∑ j, a j * x j`:
-`TauCeti.Probability.card_filter_le_sum_mul_units_le` bounds its upper tail, and
-`TauCeti.Probability.card_filter_lt_abs_sum_mul_units_lt` bounds both tails strictly.
+For sign vectors $`x : \iota \to \mathbb{Z}^x` this specialises to the sum
+$`\sum_j a(j) \cdot x(j)`: {forward}`TauCeti.Probability.card_filter_le_sum_mul_units_le` bounds its
+upper tail, and {forward}`TauCeti.Probability.card_filter_lt_abs_sum_mul_units_lt` bounds both tails
+strictly.
 -/
 
 public section
@@ -30,10 +34,10 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] {Ω : ι → Type*}
 
-/-- For real functions `X i` on finite sets, with `X i` taking values in `[a i, b i]`,
+/-- For real functions $`X(i)` on finite sets, with $`X(i)` taking values in $`[a(i), b(i)]`,
 the number of tuples at which the sum of the functions exceeds the sum of their uniform means by
-at least `t ≥ 0` is at most the product cardinality times
-`exp (-2 t² / ∑ i, (b i - a i)²)`. -/
+at least $`t \ge 0` is at most the product cardinality times
+$`\exp(-2 t^2 / \sum_i (b(i) - a(i))^2)`. -/
 theorem ncard_setOf_sum_sub_mean_ge_le_card_mul_exp [∀ i, Fintype (Ω i)]
     (X : ∀ i, Ω i → ℝ) {a b : ι → ℝ} (hX : ∀ i x, X i x ∈ Set.Icc (a i) (b i))
     {t : ℝ} (ht : 0 ≤ t) :
@@ -68,9 +72,10 @@ section Signs
 
 variable [DecidableEq ι]
 
-/-- Hoeffding's inequality for the sign sum `∑ j, a j * x j` over the sign vectors `x : ι → ℤˣ`,
-as a count: at most `2 ^ |ι| * exp (-(t ^ 2 / (2 * ∑ j, a j ^ 2)))` sign vectors make it at least
-`t ≥ 0`. -/
+/-- Hoeffding's inequality for the sign sum $`\sum_j a(j) \cdot x(j)` over the sign vectors
+$`x : \iota \to \mathbb{Z}^x`, as a count: at most
+{lean}`2 ^ Fintype.card ι * Real.exp (-(t ^ 2 / (2 * ∑ j, a j ^ 2)))` sign vectors make it at least
+$`t \ge 0`. -/
 theorem card_filter_le_sum_mul_units_le (a : ι → ℝ) {t : ℝ} (ht : 0 ≤ t) :
     (#{x : ι → ℤˣ | t ≤ ∑ j, a j * ((x j : ℤ) : ℝ)} : ℝ) ≤
       2 ^ Fintype.card ι * Real.exp (-(t ^ 2 / (2 * ∑ j, a j ^ 2))) := by
@@ -90,9 +95,9 @@ theorem card_filter_le_sum_mul_units_le (a : ι → ℝ) {t : ℝ} (ht : 0 ≤ t
   · ring
 
 /-- Hoeffding's inequality for both tails of a sign sum, with strict inequality: if
-`∑ j, a j ^ 2 ≤ s` and `0 ≤ τ`, then fewer than
-`2 ^ (|ι| + 1) * exp (-(τ ^ 2 / (2 * s)))` sign vectors `x : ι → ℤˣ` have
-`τ < |∑ j, a j * x j|`. -/
+{lean}`∑ j, a j ^ 2 ≤ s` and $`0 \le \tau`, then fewer than
+$`2^{|\iota| + 1} \cdot \exp (-(\tau^2 / (2 \cdot s)))` sign vectors $`x : \iota \to \mathbb{Z}^x`
+have $`\tau < |\sum_j a(j) \cdot x(j)|`. -/
 theorem card_filter_lt_abs_sum_mul_units_lt (a : ι → ℝ) {s τ : ℝ} (hτ : 0 ≤ τ)
     (hs : ∑ j, a j ^ 2 ≤ s) :
     (#{x : ι → ℤˣ | τ < |∑ j, a j * ((x j : ℤ) : ℝ)|} : ℝ) <

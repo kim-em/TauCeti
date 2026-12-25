@@ -8,17 +8,19 @@ module
 public import TauCeti.Probability.Distributions.Affine
 public import TauCeti.Probability.Distributions.GeneralizedNormal.Basic
 
+set_option doc.verso true
+
 /-!
 # Affine transport of generalized normal laws
 
-An affine image `a + c * X` of a generalized normal variable with location `m`, scale `s` and
-shape `p` is generalized normal with location `a + c * m`, scale `|c| * s` and the same shape,
-provided `c ≠ 0`. The density and measure identities hold at every scale and shape: invalid
-parameters give zero on both sides. At slope zero the image of a probability law is
-`Measure.dirac a`, not a generalized normal law.
+An affine image $`a + c \cdot X` of a generalized normal variable with location $`m`, scale $`s` and
+shape $`p` is generalized normal with location $`a + c \cdot m`, scale $`|c| \cdot s` and the same
+shape, provided $`c \ne 0`. The density and measure identities hold at every scale and shape:
+invalid parameters give zero on both sides. At slope zero the image of a probability law is
+{name (full := MeasureTheory.Measure.dirac)}`Measure.dirac` at $`a`, not a generalized normal law.
 
-The reflection `x ↦ 2 * m - x` fixes the law with location `m`, so the law is symmetric about its
-location.
+The reflection $`x \mapsto 2 \cdot m - x` fixes the law with location $`m`, so the law is symmetric
+about its location.
 -/
 
 public section
@@ -50,7 +52,7 @@ theorem generalizedNormalPDFReal_affine (m s p a c x : ℝ) :
       h ⟨pos_of_mul_pos_right h''.1 hc'.le, h''.2⟩
     rw [generalizedNormalPDFReal_of_not_pos h', generalizedNormalPDFReal_of_not_pos h, mul_zero]
 
-/-- Applying `affineDensity` to a generalized normal density yields the generalized normal
+/-- Applying {name}`affineDensity` to a generalized normal density yields the generalized normal
 density at the transformed location and scale. This also holds at slope zero, where both sides
 vanish. -/
 -- Prefer the generalized normal form to the generic expansion by `affineDensity_apply`.
@@ -62,8 +64,9 @@ theorem affineDensity_generalizedNormalPDF (m s p a c x : ℝ) :
     generalizedNormalPDFReal_affine m s p a c,
     ENNReal.ofReal_mul (inv_nonneg.mpr (abs_nonneg c))]
 
-/-- **Affine transport.** A nonconstant affine image of a generalized normal law has location
-`a + c * m`, scale `|c| * s` and the same shape. This includes the invalid-parameter zero laws. -/
+/-- *Affine transport.* A nonconstant affine image of a generalized normal law has location
+$`a + c \cdot m`, scale $`|c| \cdot s` and the same shape. This includes the invalid-parameter zero
+laws. -/
 @[simp]
 theorem generalizedNormalMeasure_map_affine (m s p a : ℝ) {c : ℝ} (hc : c ≠ 0) :
     (generalizedNormalMeasure m s p).map (fun x ↦ a + c * x) =
@@ -81,7 +84,7 @@ theorem hasLaw_affine_generalizedNormalMeasure {Ω : Type*} [MeasurableSpace Ω]
     HasLaw (fun ω ↦ a + c * X ω) (generalizedNormalMeasure (a + c * m) (|c| * s) p) P :=
   (HasLaw.mk (by fun_prop) (generalizedNormalMeasure_map_affine m s p a hc)).fun_comp hX
 
-/-- **Symmetry.** Reflection through the location fixes a generalized normal law. -/
+/-- *Symmetry.* Reflection through the location fixes a generalized normal law. -/
 theorem generalizedNormalMeasure_map_two_mul_sub (m s p : ℝ) :
     (generalizedNormalMeasure m s p).map (fun x ↦ 2 * m - x) = generalizedNormalMeasure m s p := by
   have h := generalizedNormalMeasure_map_affine m s p (2 * m) (c := -1) (by norm_num)

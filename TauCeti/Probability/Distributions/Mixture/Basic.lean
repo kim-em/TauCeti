@@ -15,6 +15,9 @@ public import TauCeti.MeasureTheory.Integral.Bind
 public import TauCeti.MeasureTheory.Measure.Mixture.Basic
 public import TauCeti.Probability.Distributions.Categorical.Basic
 public import Mathlib.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Probability mixtures
@@ -22,7 +25,7 @@ public import Mathlib.Probability.HasLaw
 This file supplies distribution-level formulas for mixtures of measurable families of measures.
 Cumulative distribution functions, moment-generating functions, and characteristic functions are
 the corresponding integrals of the component quantities under their natural hypotheses.  It also
-connects a jointly a.e.-measurable family of component densities to `HasPDF`.
+connects a jointly a.e.-measurable family of component densities to {name}`MeasureTheory.HasPDF`.
 
 The density results allow the component presentation to hold only almost everywhere for the
 mixing measure.  This is useful for kernels whose values away from the valid parameter set are an
@@ -30,16 +33,17 @@ arbitrary measurable extension.
 
 ## Main results
 
-* `MeasureTheory.Measure.cdf_bind` computes the cdf of a real-valued probability mixture whose
-  components are probability measures almost everywhere.
-* `TauCeti.Probability.cdf_finiteMixtureMeasure` specializes it to a weighted sum for finite
-  mixtures.
-* `MeasureTheory.Measure.mem_integrableExpSet_bind_iff` characterizes the exact exponential
+* {forward}`MeasureTheory.Measure.cdf_bind` computes the cdf of a real-valued probability mixture
+  whose components are probability measures almost everywhere.
+* {forward}`TauCeti.Probability.cdf_finiteMixtureMeasure` specializes it to a weighted sum for
+  finite mixtures.
+* {forward}`MeasureTheory.Measure.mem_integrableExpSet_bind_iff` characterizes the exact exponential
   integrability domain by an iterated nonnegative integral.
-* `MeasureTheory.Measure.mgf_bind`, `MeasureTheory.Measure.cgf_bind`, and
-  `MeasureTheory.Measure.charFun_bind` express transforms of mixtures in terms of their components.
-* `TauCeti.Probability.hasPDF_of_hasLaw_bind_withDensity` gives the density interface for a random
-  variable whose law is a mixture of densities.
+* {forward}`MeasureTheory.Measure.mgf_bind`, {forward}`MeasureTheory.Measure.cgf_bind`, and
+  {forward}`MeasureTheory.Measure.charFun_bind` express transforms of mixtures in terms of their
+  components.
+* {forward}`TauCeti.Probability.hasPDF_of_hasLaw_bind_withDensity` gives the density interface for a
+  random variable whose law is a mixture of densities.
 -/
 
 public section
@@ -236,7 +240,7 @@ theorem integral_finiteMixtureMeasure (hf : Integrable f (finiteMixtureMeasure p
   simp only [integral_smul_measure, ENNReal.coe_toReal]
 
 omit [NormedSpace ℝ E] in
-/-- A finite mixture has an `Lᵖ` observable when every positive-weight component does. -/
+/-- A finite mixture has an $`L^p` observable when every positive-weight component does. -/
 theorem memLp_finiteMixtureMeasure {q : ℝ≥0∞}
     (hf : ∀ i, 0 < p.weights i → MemLp f q (K i)) :
     MemLp f q (finiteMixtureMeasure p K) := by

@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.InverseGamma.Basic
 public import TauCeti.Probability.Distributions.Gamma.Cdf
 
+set_option doc.verso true
+
 /-!
 # Cumulative distribution function of the inverse-gamma distribution
 
@@ -30,10 +32,10 @@ namespace Probability
 
 variable {a r : ℝ}
 
-/-! ### Cumulative distribution function -/
+/-! ## Cumulative distribution function -/
 
-/-- **The cdf of a valid inverse-gamma law** is the upper regularized Gamma value
-`1 - P(a, r / x)` on the positive half-line and zero elsewhere. -/
+/-- *The cdf of a valid inverse-gamma law* is the upper regularized Gamma value
+$`1 - P(a, r / x)` on the positive half-line and zero elsewhere. -/
 @[simp]
 theorem cdf_inverseGammaMeasure_eq (ha : 0 < a) (hr : 0 < r) (x : ℝ) :
     cdf (inverseGammaMeasure a r) x =
@@ -73,8 +75,8 @@ theorem cdf_inverseGammaMeasure_eq (ha : 0 < a) (hr : 0 < r) (x : ℝ) :
     rw [measure_congr hsets, ← measureReal_def, measureReal_Ioi_gammaMeasure ha hr x⁻¹,
       div_eq_mul_inv]
 
-/-- For positive shape and rate, an inverse-gamma random variable satisfies `P(X ≤ x) = 0` when
-`x ≤ 0`, and `P(X ≤ x) = 1 - regularizedGamma a (r / x)` when `x > 0`. -/
+/-- For positive shape and rate, an inverse-gamma random variable satisfies $`P(X \le x) = 0` when
+$`x \le 0`, and $`P(X \le x) = 1 - \operatorname{regularizedGamma}(a, r / x)` when $`x > 0`. -/
 theorem measureReal_le_of_hasLaw_inverseGammaMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {X : Ω → ℝ} (ha : 0 < a) (hr : 0 < r)
     (hX : HasLaw X (inverseGammaMeasure a r) P) (x : ℝ) :

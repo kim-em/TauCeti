@@ -12,44 +12,49 @@ import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.Coprime.Lemmas
 import TauCeti.Algebra.Polynomial.BigOperators
 import TauCeti.Analysis.Calculus.Deriv.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial fractions for the hypoexponential Laplace transform
 
-For positive rates `λ i`, indexed by a nonempty finite type, the Laplace transform of the
-hypoexponential law is the rational function `∏ i, λ i / (z + λ i)`. Group the rates by their
-distinct values `ρ`, with multiplicities `m ρ`. For arbitrary real rates, this rational function
-is the sum of its principal parts at the points `-ρ`:
+For positive rates $`\lambda(i)`, indexed by a nonempty finite type, the Laplace transform of the
+hypoexponential law is the rational function $`\prod_i \frac{\lambda(i)}{z + \lambda(i)}`. Group the
+rates by their distinct values $`\rho`, with multiplicities $`m \rho`. For arbitrary real rates,
+this rational function is the sum of its principal parts at the points $`-\rho`:
 
-`∏ i, λ i / (z + λ i) = ∑ ρ, ∑ k ∈ [1, m ρ], A ρ k / (z + ρ) ^ k`.
+$`\prod_i \frac{\lambda(i)}{z + \lambda(i)} = \sum_\rho \sum_{k = 1}^{m(\rho)} \frac{A(\rho, k)}{(z + \rho)^k}`.
 
-The coefficient `A ρ k` is the Taylor coefficient of order `m ρ - k` at `-ρ` of the function
-obtained by removing the factors with rate `ρ`. It may be negative.
+The coefficient $`A \rho k` is the Taylor coefficient of order $`m \rho - k` at $`-\rho` of the
+function obtained by removing the factors with rate $`\rho`. It may be negative.
 
-Evaluating at `z = 0` shows that, for nonzero rates, the numbers `A ρ k / ρ ^ k` sum to one.
-When all rates are positive, each term `A ρ k / (z + ρ) ^ k` is the Laplace transform of
-`A ρ k / ρ ^ k` times the Erlang law of shape `k` and rate `ρ`, so the expansion writes the
-hypoexponential density and cdf as combinations of Erlang densities and cdfs, with these numbers
+Evaluating at $`z = 0` shows that, for nonzero rates, the numbers $`A \rho k / \rho^k` sum to one.
+When all rates are positive, each term $`A \rho k / (z + \rho)^k` is the Laplace transform of
+$`A \rho k / \rho^k` times the Erlang law of shape $`k` and rate $`\rho`, so the expansion writes
+the hypoexponential density and cdf as combinations of Erlang densities and cdfs, with these numbers
 as the weights.
 
-The identity holds for `z` in any field over `ℝ`, so it applies both to the real Laplace
-transform and, at `z = -i t`, to the characteristic function.
+The identity holds for $`z` in any field over $`\mathbb{R}`, so it applies both to the real Laplace
+transform and, at $`z = -i t`, to the characteristic function.
 
 ## Main definitions
 
-* `TauCeti.Probability.hypoexponentialCoeff r ρ k`: the coefficient `A ρ k`.
+* {forward}`TauCeti.Probability.hypoexponentialCoeff` applied to r, ρ and k: the coefficient
+  $`A \rho k`.
 
 ## Main results
 
-* `TauCeti.Probability.prod_div_add_eq_sum_hypoexponentialCoeff`: the partial-fraction expansion.
-* `TauCeti.Probability.hypoexponentialCoeff_def`: the iterated-derivative characterization of the
-  coefficient.
-* `TauCeti.Probability.hypoexponentialCoeff_card`: the coefficient of highest order at a pole is
-  the value there of the remaining factors.
-* `TauCeti.Probability.sum_hypoexponentialCoeff_div_pow`: for nonzero rates, the numbers
-  `A ρ k / ρ ^ k` sum to one.
-* `TauCeti.Probability.sum_hypoexponentialCoeff_div_pow_mul_of_injective`: for distinct rates,
-  the terms at each simple pole collapse to its classical product coefficient.
+* {forward}`TauCeti.Probability.prod_div_add_eq_sum_hypoexponentialCoeff`: the partial-fraction
+  expansion.
+* {forward}`TauCeti.Probability.hypoexponentialCoeff_def`: the iterated-derivative characterization
+  of the coefficient.
+* {forward}`TauCeti.Probability.hypoexponentialCoeff_card`: the coefficient of highest order at a
+  pole is the value there of the remaining factors.
+* {forward}`TauCeti.Probability.sum_hypoexponentialCoeff_div_pow`: for nonzero rates, the numbers
+  $`A \rho k / \rho^k` sum to one.
+* {forward}`TauCeti.Probability.sum_hypoexponentialCoeff_div_pow_mul_of_injective`: for distinct
+  rates, the terms at each simple pole collapse to its classical product coefficient.
 -/
 
 public section
@@ -62,11 +67,12 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The partial-fraction coefficient of `∏ i, r i / (z + r i)` at the pole `-ρ` and order `k`.
-With `m = #{i | r i = ρ}`, it is the Taylor coefficient of order `m - k` at `-ρ` of
-`z ↦ (∏ i, r i) / ∏ i with r i ≠ ρ, (z + r i)`; grouping the factors by rate, this denominator is
-`∏ q, (z + q) ^ m q` over the distinct rates `q ≠ ρ`. Only the orders `1 ≤ k ≤ m` enter the
-expansion `prod_div_add_eq_sum_hypoexponentialCoeff`. -/
+/-- The partial-fraction coefficient of $`\prod_i \frac{r(i)}{z + r(i)}` at the pole $`-\rho` and
+order {lean}`k`. With $`m = \#\{i \mid r(i) = \rho\}`, it is the Taylor coefficient of order
+$`m - k` at $`-\rho` of {lean}`fun z : ℝ => (∏ i, r i) / ∏ i with r i ≠ ρ, (z + r i)`; grouping the
+factors by rate, this denominator is $`\prod_q (z + q)^{m(q)}` over the distinct rates
+$`q \ne \rho`. Only the orders $`1 \le k \le m` enter the expansion
+{forward}`prod_div_add_eq_sum_hypoexponentialCoeff`. -/
 def hypoexponentialCoeff (r : ι → ℝ) (ρ : ℝ) (k : ℕ) : ℝ :=
   iteratedDeriv (#{i | r i = ρ} - k)
       (fun z ↦ (∏ i, r i) / ∏ i with r i ≠ ρ, (z + r i)) (-ρ) / (#{i | r i = ρ} - k)!
@@ -79,19 +85,19 @@ theorem hypoexponentialCoeff_def (r : ι → ℝ) (ρ : ℝ) (k : ℕ) :
           (#{i | r i = ρ} - k)! := by
   rw [hypoexponentialCoeff]
 
-/-- The coefficient of the highest-order term `(z + ρ) ^ (-m)` at the pole `-ρ` of multiplicity
-`m` is the value at `-ρ` of the remaining factors. For a simple pole this is the whole principal
-part. -/
+/-- The coefficient of the highest-order term $`(z + \rho)^{-m}` at the pole $`-\rho` of
+multiplicity $`m` is the value at $`-\rho` of the remaining factors. For a simple pole this is the
+whole principal part. -/
 @[simp]
 theorem hypoexponentialCoeff_card (r : ι → ℝ) (ρ : ℝ) :
     hypoexponentialCoeff r ρ #{i | r i = ρ} = (∏ i, r i) / ∏ i with r i ≠ ρ, (r i - ρ) := by
   simp [hypoexponentialCoeff, neg_add_eq_sub]
 
-/-- The factors of `∏ i, (X + r i)` whose rate differs from `ρ`. -/
+/-- The factors of {lean}`∏ i, (X + C (r i))` whose rate differs from {lean}`ρ`. -/
 private abbrev otherFactors (r : ι → ℝ) (ρ : ℝ) : ℝ[X] := ∏ i with r i ≠ ρ, (X + C (r i))
 
-/-- The Taylor polynomial at `-ρ` of `(∏ i, r i) / otherFactors r ρ`, of order the multiplicity
-of `ρ`, written in powers of `X + ρ`. -/
+/-- The Taylor polynomial at $`-\rho` of $`\prod_i r(i)` divided by {lean}`otherFactors r ρ`, of
+order the multiplicity of {lean}`ρ`, written in powers of $`X + \rho`. -/
 private abbrev principalNumerator (r : ι → ℝ) (ρ : ℝ) : ℝ[X] :=
   ∑ j ∈ range #{i | r i = ρ}, C (hypoexponentialCoeff r ρ (#{i | r i = ρ} - j)) * (X + C ρ) ^ j
 
@@ -149,8 +155,8 @@ private theorem C_prod_eq_sum_principalNumerator_mul [Nonempty ι] (r : ι → �
     exact (natDegree_sum_le_of_forall_le _ _ fun ρ hρ ↦
       natDegree_principalNumerator_mul_le r hρ).trans_lt (by omega)
 
-/-- Reindexing the Taylor coefficients by pole order turns the Taylor polynomial at `-ρ`,
-divided by `(z + ρ) ^ m`, into the principal part at `-ρ`. -/
+/-- Reindexing the Taylor coefficients by pole order turns the Taylor polynomial at $`-\rho`,
+divided by $`(z + \rho)^m`, into the principal part at $`-\rho`. -/
 private theorem aeval_principalNumerator_div {K : Type*} [Field K] [Algebra ℝ K] (r : ι → ℝ)
     (ρ : ℝ) {z : K} (hz : z + algebraMap ℝ K ρ ≠ 0) :
     aeval z (principalNumerator r ρ) / (z + algebraMap ℝ K ρ) ^ #{i | r i = ρ} =
@@ -167,10 +173,11 @@ private theorem aeval_principalNumerator_div {K : Type*} [Field K] [Algebra ℝ 
   · rw [← pow_mul_pow_sub (z + algebraMap ℝ K ρ) hj.le]
     field_simp
 
-/-- **Partial fractions for the hypoexponential Laplace transform.** For real rates `r` indexed by
-a nonempty finite type and any `z` in a field over `ℝ` away from the poles,
-`∏ i, r i / (z + r i)` is the sum over the distinct rates `ρ` of the principal parts
-`∑ k ∈ [1, m ρ], A ρ k / (z + ρ) ^ k`, where `m ρ` is the multiplicity of `ρ`. -/
+/-- *Partial fractions for the hypoexponential Laplace transform.* For real rates {lean}`r` indexed
+by a nonempty finite type and any {lean}`z` in a field over $`\mathbb{R}` away from the poles,
+$`\prod_i \frac{r(i)}{z + r(i)}` is the sum over the distinct rates $`\rho` of the principal parts
+$`\sum_{k = 1}^{m(\rho)} \frac{A(\rho, k)}{(z + \rho)^k}`, where $`m \rho` is the multiplicity of
+$`\rho`. -/
 theorem prod_div_add_eq_sum_hypoexponentialCoeff [Nonempty ι] {K : Type*} [Field K] [Algebra ℝ K]
     (r : ι → ℝ) {z : K} (hz : ∀ i, z + algebraMap ℝ K (r i) ≠ 0) :
     ∏ i, algebraMap ℝ K (r i) / (z + algebraMap ℝ K (r i)) =
@@ -188,8 +195,8 @@ theorem prod_div_add_eq_sum_hypoexponentialCoeff [Nonempty ι] {K : Type*} [Fiel
   rw [hden, map_mul, mul_div_mul_right _ _ (right_ne_zero_of_mul (hden ▸ hden0)),
     aeval_principalNumerator_div r _ (hz i)]
 
-/-- For nonzero rates, the numbers `A ρ k / ρ ^ k` sum to one: this is the partial-fraction
-expansion at `z = 0`. When all rates are positive, they are the weights of the Erlang laws in the
+/-- For nonzero rates, the numbers $`A \rho k / \rho^k` sum to one: this is the partial-fraction
+expansion at $`z = 0`. When all rates are positive, they are the weights of the Erlang laws in the
 expansion of the hypoexponential law. -/
 theorem sum_hypoexponentialCoeff_div_pow [Nonempty ι] {r : ι → ℝ} (hr : ∀ i, r i ≠ 0) :
     ∑ ρ ∈ univ.image r, ∑ k ∈ Icc 1 #{i | r i = ρ}, hypoexponentialCoeff r ρ k / ρ ^ k = 1 := by
@@ -197,8 +204,8 @@ theorem sum_hypoexponentialCoeff_div_pow [Nonempty ι] {r : ι → ℝ} (hr : �
   simp only [Algebra.algebraMap_self, RingHom.id_apply, zero_add] at h
   rw [← h, prod_eq_one fun i _ ↦ div_self (hr i)]
 
-/-- With pairwise distinct rates, every pole `r i` is simple, so the terms attached to it collapse
-to the single term of order one, with coefficient `∏ j ≠ i, r j / (r j - r i)`. -/
+/-- With pairwise distinct rates, every pole {lean}`r i` is simple, so the terms attached to it
+collapse to the single term of order one, with coefficient {lean}`∏ j ≠ i, r j / (r j - r i)`. -/
 theorem sum_hypoexponentialCoeff_div_pow_mul_of_injective [DecidableEq ι]
     {r : ι → ℝ} (hinj : Function.Injective r) {i : ι} (hi : r i ≠ 0) (f : ℕ → ℝ) :
     ∑ k ∈ Icc 1 #{j | r j = r i}, hypoexponentialCoeff r (r i) k / r i ^ k * f k =

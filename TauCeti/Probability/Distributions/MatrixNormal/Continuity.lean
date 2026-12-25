@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Gaussian.Continuity
 public import TauCeti.Probability.Distributions.MatrixNormal.Basic
 public import TauCeti.Topology.Instances.Matrix
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of matrix normal laws
 
@@ -16,14 +18,16 @@ Matrix normal laws depend jointly weakly continuously on their mean and positive
 row and column covariances. Both covariances may be singular or zero, and either index type
 may be empty. In particular, covariance limits that lose rank remain within this family.
 
-The statements use `ProbabilityMeasure` and the inherited topology on each positive
-semidefinite cone. The vectorized mean and Kronecker covariance vary continuously, so the
-result follows from `TauCeti.Probability.continuous_multivariateGaussian` and Mathlib's
-`ProbabilityMeasure.continuous_map`, applied to inverse vectorization.
+The statements use {name (full := MeasureTheory.ProbabilityMeasure)}`ProbabilityMeasure` and the
+inherited topology on each positive semidefinite cone. The vectorized mean and Kronecker covariance
+vary continuously, so the result follows from
+{name}`TauCeti.Probability.continuous_multivariateGaussian` and Mathlib's
+{name (full := MeasureTheory.ProbabilityMeasure.continuous_map)}`ProbabilityMeasure.continuous_map`,
+applied to inverse vectorization.
 
 ## References
 
-* A. K. Gupta and D. K. Nagar, *Matrix Variate Distributions*, Chapman & Hall/CRC, 2000,
+* A. K. Gupta and D. K. Nagar, _Matrix Variate Distributions_, Chapman & Hall/CRC, 2000,
   chapter 2, for the Gaussian vectorization of the matrix normal law.
 -/
 

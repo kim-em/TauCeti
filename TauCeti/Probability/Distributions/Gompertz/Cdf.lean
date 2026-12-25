@@ -7,16 +7,18 @@ module
 
 public import TauCeti.Probability.Distributions.Gompertz.PDF
 
+set_option doc.verso true
+
 /-!
 # Gompertz cumulative distribution and hazard
 
 On the nonnegative half-line the Gompertz survival function is
-`exp (-η * (exp (b * x) - 1))`. In particular the cumulative hazard is
-`η * (exp (b * x) - 1)` and the hazard is `η * b * exp (b * x)`.
+$`\exp (-\eta \cdot (\exp (b \cdot x) - 1))`. In particular the cumulative hazard is
+$`\eta \cdot (\exp (b \cdot x) - 1)` and the hazard is $`\eta \cdot b \cdot \exp (b \cdot x)`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995).
 -/
 
@@ -56,7 +58,7 @@ theorem cdf_gompertzMeasure_eq (hη : 0 < η) (hb : 0 < b) (x : ℝ) :
     ring
 
 /-- On the nonnegative half-line the Gompertz survival function is
-`exp (-η * (exp (b * x) - 1))`. -/
+{lean}`exp (-η * (exp (b * x) - 1))`. -/
 theorem one_sub_cdf_gompertzMeasure (hη : 0 < η) (hb : 0 < b) (hx : 0 ≤ x) :
     1 - cdf (gompertzMeasure η b) x = exp (-η * (exp (b * x) - 1)) := by
   rw [cdf_gompertzMeasure_eq hη hb]

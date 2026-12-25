@@ -8,61 +8,83 @@ module
 public import TauCeti.Probability.Distributions.Logistic.Basic
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The log-logistic distribution
 
-The log-logistic law with scale `a > 0` and shape `b > 0` is the law of `exp Y` for a logistic
-variable `Y` with location `log a` and scale `b⁻¹`, and it is *defined* here as that pushforward
-of `logisticMeasure (Real.log a) b⁻¹`. Its cumulative distribution function on the positive
-half-line is `(1 + (x / a) ^ (-b))⁻¹`, and its density there is
-`(b / a) * (x / a) ^ (b - 1) / (1 + (x / a) ^ b) ^ 2`. It is the law of a positive quantity
-whose logarithm is logistic, in the same way as the log-normal law is the law of a positive
+The log-logistic law with scale $`a > 0` and shape $`b > 0` is the law of $`\exp Y` for a logistic
+variable $`Y` with location $`\log a` and scale $`b^{-1}`, and it is _defined_ here as that
+pushforward of {forward_lean (ns := TauCeti.Probability)}`logisticMeasure (Real.log a) b⁻¹`. Its
+cumulative distribution function on the positive half-line is $`(1 + (x / a)^{-b})^{-1}`, and its
+density there is $`(b / a) \cdot (x / a)^{b - 1} / (1 + (x / a)^b)^2`. It is the law of a positive
+quantity whose logarithm is logistic, in the same way as the log-normal law is the law of a positive
 quantity whose logarithm is Gaussian.
 
-**Boundary.** Unless both parameters are positive there is no log-logistic law:
-`logLogisticMeasure a b` and its density are *defined* to vanish there
-(`logLogisticMeasure_of_not_pos`, `logLogisticPDFReal_of_not_pos`). The density presentation
-`logLogisticMeasure_eq_withDensity` and the scaling identity `map_mul_logLogisticMeasure` hold at
-every parameter, which is what makes the family measurable in its parameters with no case split.
+*Boundary.* Unless both parameters are positive there is no log-logistic law:
+{forward_lean (ns := TauCeti.Probability)}`logLogisticMeasure a b` and its density are _defined_ to
+vanish there
+({forward (full := TauCeti.Probability.logLogisticMeasure_of_not_pos)}`logLogisticMeasure_of_not_pos`,
+{forward (full := TauCeti.Probability.logLogisticPDFReal_of_not_pos)}`logLogisticPDFReal_of_not_pos`).
+The density presentation
+{forward (full := TauCeti.Probability.logLogisticMeasure_eq_withDensity)}`logLogisticMeasure_eq_withDensity`
+and the scaling identity
+{forward (full := TauCeti.Probability.map_mul_logLogisticMeasure)}`map_mul_logLogisticMeasure` hold
+at every parameter, which is what makes the family measurable in its parameters with no case split.
 
 ## Main definitions
 
-* `TauCeti.Probability.logLogisticMeasure` — the law, as the image of a logistic law under
-  `Real.exp`;
-* `TauCeti.Probability.logLogisticPDFReal` and `TauCeti.Probability.logLogisticPDF` — its density
-  against Lebesgue measure, in real- and `ℝ≥0∞`-valued form.
+* {forward}`TauCeti.Probability.logLogisticMeasure` — the law, as the image of a logistic law under
+  {name}`Real.exp`;
+* {forward}`TauCeti.Probability.logLogisticPDFReal` and
+  {forward}`TauCeti.Probability.logLogisticPDF` — its density against Lebesgue measure, in real- and
+  $`\mathbb{R}\ge0\infty`-valued form.
 
 ## Main results
 
-* `isProbabilityMeasure_logLogisticMeasure` — it is a probability measure for positive
-  parameters;
-* `hasLaw_logLogisticMeasure_of_hasLaw_logisticMeasure`, `map_log_logLogisticMeasure` and
-  `hasLaw_log_logLogisticMeasure` — the exponential of a logistic variable is log-logistic, and
-  conversely its logarithm is logistic;
-* `logLogisticMeasure_eq_withDensity`, `hasPDF_of_hasLaw_logLogisticMeasure`,
-  `pdf_eq_logLogisticPDF_of_hasLaw_logLogisticMeasure` and `rnDeriv_logLogisticMeasure` — the
-  density;
-* `support_logLogisticMeasure` — the topological support is the closed half-line `Ici 0`;
-* `cdf_logLogisticMeasure_eq` — the cdf;
-* `one_sub_cdf_logLogisticMeasure`, `logLogisticPDFReal_div_one_sub_cdf` and
-  `neg_log_one_sub_cdf_logLogisticMeasure` — the survival function `(1 + (x / a) ^ b)⁻¹`, the
-  hazard rate and the cumulative hazard `log (1 + (x / a) ^ b)`;
-* `map_mul_logLogisticMeasure` — multiplying by `c > 0` multiplies the scale by `c`;
-* `measurable_logLogisticMeasure` — the family is measurable in its two parameters.
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_logLogisticMeasure)}`isProbabilityMeasure_logLogisticMeasure`
+  — it is a probability measure for positive parameters;
+* {forward (full := TauCeti.Probability.hasLaw_logLogisticMeasure_of_hasLaw_logisticMeasure)}`hasLaw_logLogisticMeasure_of_hasLaw_logisticMeasure`,
+  {forward (full := TauCeti.Probability.map_log_logLogisticMeasure)}`map_log_logLogisticMeasure` and
+  {forward (full := TauCeti.Probability.hasLaw_log_logLogisticMeasure)}`hasLaw_log_logLogisticMeasure`
+  — the exponential of a logistic variable is log-logistic, and conversely its logarithm is
+  logistic;
+* {forward (full := TauCeti.Probability.logLogisticMeasure_eq_withDensity)}`logLogisticMeasure_eq_withDensity`,
+  {forward (full := TauCeti.Probability.hasPDF_of_hasLaw_logLogisticMeasure)}`hasPDF_of_hasLaw_logLogisticMeasure`,
+  {forward (full := TauCeti.Probability.pdf_eq_logLogisticPDF_of_hasLaw_logLogisticMeasure)}`pdf_eq_logLogisticPDF_of_hasLaw_logLogisticMeasure`
+  and {forward (full := TauCeti.Probability.rnDeriv_logLogisticMeasure)}`rnDeriv_logLogisticMeasure`
+  — the density;
+* {forward (full := TauCeti.Probability.support_logLogisticMeasure)}`support_logLogisticMeasure` —
+  the topological support is the closed half-line {lean}`Set.Ici (0 : ℝ)`;
+* {forward (full := TauCeti.Probability.cdf_logLogisticMeasure_eq)}`cdf_logLogisticMeasure_eq` — the
+  cdf;
+* {forward (full := TauCeti.Probability.one_sub_cdf_logLogisticMeasure)}`one_sub_cdf_logLogisticMeasure`,
+  {forward (full := TauCeti.Probability.logLogisticPDFReal_div_one_sub_cdf)}`logLogisticPDFReal_div_one_sub_cdf`
+  and
+  {forward (full := TauCeti.Probability.neg_log_one_sub_cdf_logLogisticMeasure)}`neg_log_one_sub_cdf_logLogisticMeasure`
+  — the survival function $`(1 + (x / a)^b)^{-1}`, the hazard rate and the cumulative hazard
+  $`\log (1 + (x / a)^b)`;
+* {forward (full := TauCeti.Probability.map_mul_logLogisticMeasure)}`map_mul_logLogisticMeasure` —
+  multiplying by $`c > 0` multiplies the scale by $`c`;
+* {forward (full := TauCeti.Probability.measurable_logLogisticMeasure)}`measurable_logLogisticMeasure`
+  — the family is measurable in its two parameters.
 
 ## Implementation
 
-Everything except the density is read off the logistic law through the pushforward: the cdf is
-the logistic cdf at `log x`, since `exp ⁻¹' Iic x = Iic (log x)` for `0 < x`, and the scaling
-identity is the logistic translation by `log c`. The density is the one change of variables:
-`Real.exp` is injective with derivative `exp` and image `Ioi 0`, so
-`TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul` carries the logistic density to
-`logLogisticPDF` on `Ioi 0`.
+Everything except the density is read off the logistic law through the pushforward: the cdf is the
+logistic cdf at $`\log x`, since
+{forward_lean (ns := TauCeti.Probability)}`Real.exp ⁻¹' Set.Iic x = Set.Iic (Real.log x)` for
+$`0 < x`, and the scaling identity is the logistic translation by $`\log c`. The density is the one
+change of variables: {name}`Real.exp` is injective with derivative $`\exp` and image
+{lean}`Set.Ioi (0 : ℝ)`, so {name}`TauCeti.MeasureTheory.map_withDensity_abs_deriv_mul` carries the
+logistic density to {forward (full := TauCeti.Probability.logLogisticPDF)}`logLogisticPDF` on
+{lean}`Set.Ioi (0 : ℝ)`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 23.
 -/
 
@@ -80,11 +102,11 @@ variable {a b c x : ℝ}
 
 /-! ### The law -/
 
-/-- The log-logistic law with scale `a` and shape `b`: the law of `exp Y` when `Y` is logistic
-with location `log a` and scale `b⁻¹`.
+/-- The log-logistic law with scale {lean}`a` and shape {lean}`b`: the law of $`\exp Y` when $`Y` is
+logistic with location $`\log a` and scale $`b^{-1}`.
 
-Unless `0 < a` and `0 < b` this is the zero measure, not a probability measure; see
-`logLogisticMeasure_of_not_pos`. -/
+Unless $`0 < a` and $`0 < b` this is the zero measure, not a probability measure; see
+{forward}`logLogisticMeasure_of_not_pos`. -/
 def logLogisticMeasure (a b : ℝ) : Measure ℝ :=
   if 0 < a ∧ 0 < b then (logisticMeasure (Real.log a) b⁻¹).map Real.exp else 0
 
@@ -93,8 +115,8 @@ def logLogisticMeasure (a b : ℝ) : Measure ℝ :=
 theorem logLogisticMeasure_of_not_pos (h : ¬ (0 < a ∧ 0 < b)) : logLogisticMeasure a b = 0 := by
   rw [logLogisticMeasure, ite_eq_right h]
 
-/-- For a positive scale the log-logistic law is the image of a logistic law under `Real.exp`.
-For `b ≤ 0` both sides are zero. -/
+/-- For a positive scale the log-logistic law is the image of a logistic law under {name}`Real.exp`.
+For $`b \le 0` both sides are zero. -/
 theorem logLogisticMeasure_of_pos (ha : 0 < a) :
     logLogisticMeasure a b = (logisticMeasure (Real.log a) b⁻¹).map Real.exp := by
   by_cases hb : 0 < b
@@ -118,9 +140,9 @@ theorem isProbabilityMeasure_logLogisticMeasure_iff :
   rw [logLogisticMeasure_of_not_pos hab] at h
   exact not_isProbabilityMeasure_zero h
 
-/-- **The log-logistic law from a logistic variable.** If `Y` is logistic with location `log a`
-and scale `b⁻¹`, then `exp Y` has the log-logistic law with scale `a` and shape `b`. For `b ≤ 0`
-both laws are zero. -/
+/-- *The log-logistic law from a logistic variable.* If {lean}`Y` is logistic with location
+$`\log a` and scale $`b^{-1}`, then $`\exp Y` has the log-logistic law with scale {lean}`a` and
+shape {lean}`b`. For $`b \le 0` both laws are zero. -/
 theorem hasLaw_logLogisticMeasure_of_hasLaw_logisticMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {Y : Ω → ℝ} (ha : 0 < a)
     (hY : HasLaw Y (logisticMeasure (Real.log a) b⁻¹) P) :
@@ -128,15 +150,15 @@ theorem hasLaw_logLogisticMeasure_of_hasLaw_logisticMeasure {Ω : Type*} [Measur
   rw [logLogisticMeasure_of_pos ha]
   exact (hasLaw_map Real.measurable_exp.aemeasurable).comp hY
 
-/-- **The logarithm of a log-logistic variable is logistic**, with location `log a` and scale
-`b⁻¹`. For `b ≤ 0` both laws are zero. -/
+/-- *The logarithm of a log-logistic variable is logistic*, with location $`\log a` and scale
+$`b^{-1}`. For $`b \le 0` both laws are zero. -/
 theorem map_log_logLogisticMeasure (ha : 0 < a) :
     (logLogisticMeasure a b).map Real.log = logisticMeasure (Real.log a) b⁻¹ := by
   rw [logLogisticMeasure_of_pos ha, Measure.map_map Real.measurable_log Real.measurable_exp]
   simp only [Function.comp_def, Real.log_exp, Measure.map_id']
 
-/-- If `X` is log-logistic with scale `a > 0` and shape `b`, then `log X` is logistic with
-location `log a` and scale `b⁻¹`. For `b ≤ 0` both laws are zero. -/
+/-- If {lean}`X` is log-logistic with scale $`a > 0` and shape {lean}`b`, then $`\log X` is logistic
+with location $`\log a` and scale $`b^{-1}`. For $`b \le 0` both laws are zero. -/
 theorem hasLaw_log_logLogisticMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} (ha : 0 < a) (hX : HasLaw X (logLogisticMeasure a b) P) :
     HasLaw (fun ω => Real.log (X ω)) (logisticMeasure (Real.log a) b⁻¹) P := by
@@ -161,24 +183,25 @@ theorem logLogisticMeasure_Iic_zero (a b : ℝ) : logLogisticMeasure a b (Iic 0)
 
 /-! ### The density -/
 
-/-- The density of the log-logistic law with scale `a` and shape `b`, as a real-valued function:
-`(b / a) * (x / a) ^ (b - 1) / (1 + (x / a) ^ b) ^ 2` on the positive half-line, and `0`
+/-- The density of the log-logistic law with scale {lean}`a` and shape {lean}`b`, as a real-valued
+function: $`(b / a) \cdot (x / a)^{b - 1} / (1 + (x / a)^b)^2` on the positive half-line, and $`0`
 elsewhere.
 
-Unless `0 < a` and `0 < b` there is no such law and the density is `0`. -/
+Unless $`0 < a` and $`0 < b` there is no such law and the density is $`0`. -/
 def logLogisticPDFReal (a b x : ℝ) : ℝ :=
   if 0 < a ∧ 0 < b ∧ 0 < x then (b / a) * (x / a) ^ (b - 1) / (1 + (x / a) ^ b) ^ 2 else 0
 
-/-- The density of the log-logistic law, as a function valued in `ℝ≥0∞`. -/
+/-- The density of the log-logistic law, as a function valued in $`\mathbb{R}\ge0\infty`. -/
 def logLogisticPDF (a b x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (logLogisticPDFReal a b x)
 
-/-- The `ℝ≥0∞`-valued log-logistic density is the coercion of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued log-logistic density is the coercion of the real-valued one.
+-/
 theorem logLogisticPDF_eq_ofReal (a b x : ℝ) :
     logLogisticPDF a b x = ENNReal.ofReal (logLogisticPDFReal a b x) := (rfl)
 
 /-- For positive parameters and a positive point the log-logistic density is
-`(b / a) * (x / a) ^ (b - 1) / (1 + (x / a) ^ b) ^ 2`. -/
+$`(b / a) \cdot (x / a)^{b - 1} / (1 + (x / a)^b)^2`. -/
 @[simp]
 theorem logLogisticPDFReal_of_pos (ha : 0 < a) (hb : 0 < b) (hx : 0 < x) :
     logLogisticPDFReal a b x = (b / a) * (x / a) ^ (b - 1) / (1 + (x / a) ^ b) ^ 2 := by
@@ -208,7 +231,7 @@ theorem logLogisticPDFReal_nonneg (a b x : ℝ) : 0 ≤ logLogisticPDFReal a b x
   · exact (logLogisticPDFReal_pos h.1 h.2.1 h.2.2).le
   · rw [logLogisticPDFReal, ite_eq_right h]
 
-/-- The two log-logistic densities agree under `ENNReal.toReal`; the density is never
+/-- The two log-logistic densities agree under {name}`ENNReal.toReal`; the density is never
 infinite. -/
 @[simp]
 theorem toReal_logLogisticPDF (a b x : ℝ) :
@@ -225,8 +248,8 @@ theorem measurable_uncurry_logLogisticPDFReal :
     ((measurableSet_lt measurable_const measurable_fst.snd).inter
       (measurableSet_lt measurable_const measurable_snd))
 
-/-- The `ℝ≥0∞`-valued log-logistic density is measurable jointly in its parameters and the
-point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued log-logistic density is measurable jointly in its parameters
+and the point. -/
 @[fun_prop]
 theorem measurable_uncurry_logLogisticPDF :
     Measurable fun q : (ℝ × ℝ) × ℝ => logLogisticPDF q.1.1 q.1.2 q.2 :=
@@ -237,7 +260,7 @@ theorem measurable_uncurry_logLogisticPDF :
 theorem measurable_logLogisticPDFReal (a b : ℝ) : Measurable (logLogisticPDFReal a b) :=
   measurable_uncurry_logLogisticPDFReal.comp (measurable_prodMk_left (x := (a, b)))
 
-/-- The `ℝ≥0∞`-valued log-logistic density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued log-logistic density is measurable. -/
 @[fun_prop]
 theorem measurable_logLogisticPDF (a b : ℝ) : Measurable (logLogisticPDF a b) :=
   (measurable_logLogisticPDFReal a b).ennreal_ofReal
@@ -252,8 +275,8 @@ theorem support_logLogisticPDF (ha : 0 < a) (hb : 0 < b) :
   exact ⟨fun h => lt_of_not_ge fun hx => h.ne' (logLogisticPDFReal_of_nonpos hx a b),
     logLogisticPDFReal_pos ha hb⟩
 
-/-- The Jacobian identity behind the change of variables: the logistic density at `y` is the
-log-logistic density at `exp y` weighted by the derivative of `exp`. -/
+/-- The Jacobian identity behind the change of variables: the logistic density at {lean}`y` is the
+log-logistic density at $`\exp y` weighted by the derivative of $`\exp`. -/
 private lemma ofReal_abs_exp_mul_logLogisticPDF (ha : 0 < a) (hb : 0 < b) (y : ℝ) :
     ENNReal.ofReal |Real.exp y| * logLogisticPDF a b (Real.exp y) =
       logisticPDF (Real.log a) b⁻¹ y := by
@@ -278,9 +301,9 @@ private lemma ofReal_abs_exp_mul_logLogisticPDF (ha : 0 < a) (hb : 0 < b) (y : �
   field_simp
   ring
 
-/-- **The density of the log-logistic law.** The log-logistic law is
-`volume.withDensity logLogisticPDF`, at every parameter: outside the valid range both sides are
-zero. -/
+/-- *The density of the log-logistic law.* The log-logistic law is
+{lean}`volume.withDensity (logLogisticPDF a b)`, at every parameter: outside the valid range both
+sides are zero. -/
 theorem logLogisticMeasure_eq_withDensity (a b : ℝ) :
     logLogisticMeasure a b = volume.withDensity (logLogisticPDF a b) := by
   by_cases h : 0 < a ∧ 0 < b
@@ -307,7 +330,7 @@ theorem hasPDF_of_hasLaw_logLogisticMeasure (hX : HasLaw X (logLogisticMeasure a
   HasLaw.hasPDF (by rwa [logLogisticMeasure_eq_withDensity] at hX)
     (measurable_logLogisticPDF a b).aemeasurable
 
-/-- The density of a log-logistic law is `logLogisticPDF`. -/
+/-- The density of a log-logistic law is {name}`logLogisticPDF`. -/
 theorem pdf_eq_logLogisticPDF_of_hasLaw_logLogisticMeasure
     (hX : HasLaw X (logLogisticMeasure a b) P) :
     pdf X P volume =ᵐ[volume] logLogisticPDF a b :=
@@ -317,7 +340,7 @@ theorem pdf_eq_logLogisticPDF_of_hasLaw_logLogisticMeasure
 end DensityCorollaries
 
 /-- The Radon–Nikodym derivative of a log-logistic law against Lebesgue measure is
-`logLogisticPDF`. -/
+{name}`logLogisticPDF`. -/
 theorem rnDeriv_logLogisticMeasure (a b : ℝ) :
     (logLogisticMeasure a b).rnDeriv volume =ᵐ[volume] logLogisticPDF a b := by
   rw [logLogisticMeasure_eq_withDensity]
@@ -325,7 +348,7 @@ theorem rnDeriv_logLogisticMeasure (a b : ℝ) :
 
 /-! ### Topological support -/
 
-/-- **The topological support of a log-logistic law** is the closed nonnegative half-line.
+/-- *The topological support of a log-logistic law* is the closed nonnegative half-line.
 Although the law is almost surely strictly positive, every neighborhood of zero has positive
 mass. -/
 @[simp]
@@ -337,8 +360,8 @@ theorem support_logLogisticMeasure (ha : 0 < a) (hb : 0 < b) :
 
 /-! ### The cumulative distribution function -/
 
-/-- **The cdf of the log-logistic law** is `0` on the nonpositive half-line and
-`(1 + (x / a) ^ (-b))⁻¹` on the positive half-line. -/
+/-- *The cdf of the log-logistic law* is $`0` on the nonpositive half-line and
+$`(1 + (x / a)^{-b})^{-1}` on the positive half-line. -/
 theorem cdf_logLogisticMeasure_eq (ha : 0 < a) (hb : 0 < b) (x : ℝ) :
     cdf (logLogisticMeasure a b) x = if x ≤ 0 then 0 else (1 + (x / a) ^ (-b))⁻¹ := by
   have := isProbabilityMeasure_logisticMeasure (inv_pos.mpr hb) (Real.log a)
@@ -359,7 +382,7 @@ theorem cdf_logLogisticMeasure_eq (ha : 0 < a) (hb : 0 < b) (x : ℝ) :
 
 /-! ### Survival and hazard -/
 
-/-- **The survival function of the log-logistic law** is `(1 + (x / a) ^ b)⁻¹` on the
+/-- *The survival function of the log-logistic law* is $`(1 + (x / a)^b)^{-1}` on the
 nonnegative half-line. -/
 theorem one_sub_cdf_logLogisticMeasure (ha : 0 < a) (hb : 0 < b) (hx : 0 ≤ x) :
     1 - cdf (logLogisticMeasure a b) x = (1 + (x / a) ^ b)⁻¹ := by
@@ -371,15 +394,15 @@ theorem one_sub_cdf_logLogisticMeasure (ha : 0 < a) (hb : 0 < b) (hx : 0 ≤ x) 
     field_simp
     ring
 
-/-- **The hazard rate of the log-logistic law**: on the positive half-line the density divided by
-the survival function is `(b / a) * (x / a) ^ (b - 1) / (1 + (x / a) ^ b)`. -/
+/-- *The hazard rate of the log-logistic law*: on the positive half-line the density divided by
+the survival function is $`(b / a) \cdot (x / a)^{b - 1} / (1 + (x / a)^b)`. -/
 theorem logLogisticPDFReal_div_one_sub_cdf (ha : 0 < a) (hb : 0 < b) (hx : 0 < x) :
     logLogisticPDFReal a b x / (1 - cdf (logLogisticMeasure a b) x) =
       (b / a) * (x / a) ^ (b - 1) / (1 + (x / a) ^ b) := by
   rw [one_sub_cdf_logLogisticMeasure ha hb hx.le, logLogisticPDFReal_of_pos ha hb hx]
   field_simp
 
-/-- **The cumulative hazard of the log-logistic law** is `log (1 + (x / a) ^ b)` on the
+/-- *The cumulative hazard of the log-logistic law* is $`\log (1 + (x / a)^b)` on the
 nonnegative half-line. -/
 theorem neg_log_one_sub_cdf_logLogisticMeasure (ha : 0 < a) (hb : 0 < b) (hx : 0 ≤ x) :
     -Real.log (1 - cdf (logLogisticMeasure a b) x) = Real.log (1 + (x / a) ^ b) := by
@@ -387,8 +410,8 @@ theorem neg_log_one_sub_cdf_logLogisticMeasure (ha : 0 < a) (hb : 0 < b) (hx : 0
 
 /-! ### Scaling and parameter measurability -/
 
-/-- **Scaling of the log-logistic law.** Multiplication by `c > 0` multiplies the scale by `c` and
-leaves the shape fixed. The identity also holds on the zero branch of invalid parameters. -/
+/-- *Scaling of the log-logistic law.* Multiplication by $`c > 0` multiplies the scale by {lean}`c`
+and leaves the shape fixed. The identity also holds on the zero branch of invalid parameters. -/
 theorem map_mul_logLogisticMeasure (hc : 0 < c) (a b : ℝ) :
     (logLogisticMeasure a b).map (c * ·) = logLogisticMeasure (c * a) b := by
   by_cases h : 0 < a ∧ 0 < b
@@ -404,15 +427,16 @@ theorem map_mul_logLogisticMeasure (hc : 0 < c) (a b : ℝ) :
       h ⟨pos_of_mul_pos_right h'.1 hc.le, h'.2⟩
     rw [logLogisticMeasure_of_not_pos h, logLogisticMeasure_of_not_pos h', Measure.map_zero]
 
-/-- The random-variable form of scaling: if `X` is log-logistic with scale `a` and shape `b`, then
-`c * X` is log-logistic with scale `c * a` and shape `b` for `c > 0`. -/
+/-- The random-variable form of scaling: if {lean}`X` is log-logistic with scale {lean}`a` and shape
+{lean}`b`, then $`c \cdot X` is log-logistic with scale $`c \cdot a` and shape {lean}`b` for
+$`c > 0`. -/
 theorem hasLaw_mul_logLogisticMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → ℝ} (hc : 0 < c) (hX : HasLaw X (logLogisticMeasure a b) P) :
     HasLaw (fun ω => c * X ω) (logLogisticMeasure (c * a) b) P := by
   rw [← map_mul_logLogisticMeasure hc]
   exact (hasLaw_map (by fun_prop : Measurable (c * · : ℝ → ℝ)).aemeasurable).comp hX
 
-/-- **The log-logistic family is measurable in its parameters**, so it can be packaged as a
+/-- *The log-logistic family is measurable in its parameters*, so it can be packaged as a
 kernel. -/
 @[fun_prop]
 theorem measurable_logLogisticMeasure :

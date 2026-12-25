@@ -13,52 +13,57 @@ import TauCeti.MeasureTheory.Measure.CharacteristicFunction.AddCircle
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
 import TauCeti.Probability.Distributions.Cauchy.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wrapped Cauchy distribution
 
-The wrapped Cauchy law is the law on the circle `AddCircle (2 * π)` of a Cauchy angle read modulo
-`2 * π`. For a location `m` on the circle and a scale `γ ≥ 0` it is the pushforward of the centred
-Cauchy law of scale `γ` along `x ↦ m + x`, where the real number `x` is mapped to its class on the
-circle. Zero scale gives the Dirac mass at `m`.
+The wrapped Cauchy law is the law on the circle $`\operatorname{AddCircle}(2 \cdot \pi)` of a Cauchy
+angle read modulo $`2 \cdot \pi`. For a location $`m` on the circle and a scale $`\gamma \ge 0` it
+is the pushforward of the centred Cauchy law of scale $`\gamma` along $`x \mapsto m + x`, where the
+real number $`x` is mapped to its class on the circle. Zero scale gives the Dirac mass at $`m`.
 
-The Fourier moments of the law are the values of the Cauchy characteristic function at the
-integers, `E[e^{i n θ}] = e^{i n m} e^{-γ |n|}`. In particular the mean resultant length is
-`e^{-γ}`, so the circular variance is `1 - e^{-γ}`. Since the Cauchy family adds locations and
-scales under convolution and the quotient map `ℝ → AddCircle (2 * π)` is additive, the wrapped
-Cauchy family also adds locations and scales under convolution on the circle.
+The Fourier moments of the law are the values of the Cauchy characteristic function at the integers,
+$`E[e^{i n \theta}] = e^{i n m} e^{-\gamma |n|}`. In particular the mean resultant length is
+$`e^{-\gamma}`, so the circular variance is $`1 - e^{-\gamma}`. Since the Cauchy family adds
+locations and scales under convolution and the quotient map
+$`\mathbb{R} \to \operatorname{AddCircle}(2 \cdot \pi)` is additive, the wrapped Cauchy family also
+adds locations and scales under convolution on the circle.
 
-Writing every member of the family as the image of the standard Cauchy law under the continuous
-maps `x ↦ m + γ x` gives joint measurability and weak continuity in the location and the scale,
-and the weak limit to the Dirac law at the location as the scale tends to zero.
+Writing every member of the family as the image of the standard Cauchy law under the continuous maps
+$`x \mapsto m + \gamma x` gives joint measurability and weak continuity in the location and the
+scale, and the weak limit to the Dirac law at the location as the scale tends to zero.
 
 ## Main definitions
 
-* `TauCeti.Probability.wrappedCauchyMeasure m γ`: the wrapped Cauchy law with location `m` and
-  scale `γ`.
+* {forward_lean}`TauCeti.Probability.wrappedCauchyMeasure m γ`: the wrapped Cauchy law with location
+  $`m` and scale $`\gamma`.
 
 ## Main results
 
-* `TauCeti.Probability.wrappedCauchyMeasure_coe`: at a real representative `r` of the location,
-  the law is the image on the circle of the Cauchy law of location `r`.
-* `TauCeti.Probability.wrappedCauchyMeasure_zero_scale`: zero scale gives the Dirac law.
-* `TauCeti.Probability.map_add_right_wrappedCauchyMeasure`: rotating the circle rotates the
+* {forward}`TauCeti.Probability.wrappedCauchyMeasure_coe`: at a real representative $`r` of the
+  location, the law is the image on the circle of the Cauchy law of location $`r`.
+* {forward}`TauCeti.Probability.wrappedCauchyMeasure_zero_scale`: zero scale gives the Dirac law.
+* {forward}`TauCeti.Probability.map_add_right_wrappedCauchyMeasure`: rotating the circle rotates the
   location.
-* `TauCeti.Probability.measurable_wrappedCauchyMeasure` and
-  `TauCeti.Probability.continuous_wrappedCauchyMeasure`: measurability and weak continuity in the
-  parameters.
-* `TauCeti.Probability.integral_fourier_wrappedCauchyMeasure`: the integer Fourier moments.
-* `TauCeti.Probability.norm_integral_fourier_one_wrappedCauchyMeasure`: the mean resultant length.
-* `TauCeti.Probability.wrappedCauchyMeasure_conv_wrappedCauchyMeasure`: convolution adds locations
-  and scales.
-* `ProbabilityTheory.HasLaw.coe_wrappedCauchyMeasure` and
-  `ProbabilityTheory.IndepFun.hasLaw_add_wrappedCauchyMeasure`: the corresponding statements for
-  random angles.
+* {forward}`TauCeti.Probability.measurable_wrappedCauchyMeasure` and
+  {forward}`TauCeti.Probability.continuous_wrappedCauchyMeasure`: measurability and weak continuity
+  in the parameters.
+* {forward}`TauCeti.Probability.integral_fourier_wrappedCauchyMeasure`: the integer Fourier moments.
+* {forward}`TauCeti.Probability.norm_integral_fourier_one_wrappedCauchyMeasure`: the mean resultant
+  length.
+* {forward}`TauCeti.Probability.wrappedCauchyMeasure_conv_wrappedCauchyMeasure`: convolution adds
+  locations and scales.
+* {forward}`ProbabilityTheory.HasLaw.coe_wrappedCauchyMeasure` and
+  {forward}`ProbabilityTheory.IndepFun.hasLaw_add_wrappedCauchyMeasure`: the corresponding
+  statements for random angles.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), section 3.5.7.
-* N. I. Fisher, *Statistical Analysis of Circular Data*, Cambridge University Press (1993),
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), section 3.5.7.
+* N. I. Fisher, _Statistical Analysis of Circular Data_, Cambridge University Press (1993),
   section 3.3.4.
 -/
 
@@ -71,9 +76,9 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- The wrapped Cauchy law on `AddCircle (2 * π)` with location `m` and scale `γ`: the image of
-the centred Cauchy law of scale `γ` under `x ↦ m + x`, where the real number `x` is read on the
-circle. -/
+/-- The wrapped Cauchy law on {lean}`AddCircle (2 * π)` with location {lean}`m` and scale {lean}`γ`:
+the image of the centred Cauchy law of scale {lean}`γ` under $`x \mapsto m + x`, where the real
+number $`x` is read on the circle. -/
 def wrappedCauchyMeasure (m : AddCircle (2 * π)) (γ : ℝ≥0) : Measure (AddCircle (2 * π)) :=
   (cauchyMeasure 0 γ).map fun x : ℝ ↦ m + (x : AddCircle (2 * π))
 
@@ -87,8 +92,8 @@ instance isProbabilityMeasure_wrappedCauchyMeasure (m : AddCircle (2 * π)) (γ 
   rw [wrappedCauchyMeasure_def]
   infer_instance
 
-/-- At a real representative `r` of the location, the wrapped Cauchy law is the image on the
-circle of the Cauchy law with location `r` and the same scale. -/
+/-- At a real representative {lean}`r` of the location, the wrapped Cauchy law is the image on the
+circle of the Cauchy law with location {lean}`r` and the same scale. -/
 theorem wrappedCauchyMeasure_coe (r : ℝ) (γ : ℝ≥0) :
     wrappedCauchyMeasure r γ = (cauchyMeasure r γ).map ((↑) : ℝ → AddCircle (2 * π)) := by
   have h := cauchyMeasure_map_affine 0 γ r 1
@@ -96,8 +101,8 @@ theorem wrappedCauchyMeasure_coe (r : ℝ) (γ : ℝ≥0) :
   rw [← h, Measure.map_map (by fun_prop) (by fun_prop), wrappedCauchyMeasure_def]
   simp only [Function.comp_def, AddCircle.coe_add]
 
-/-- **The standard representation.** Every wrapped Cauchy law is the image of the standard Cauchy
-law under `x ↦ m + γ x`, read on the circle. -/
+/-- *The standard representation.* Every wrapped Cauchy law is the image of the standard Cauchy
+law under $`x \mapsto m + \gamma x`, read on the circle. -/
 theorem wrappedCauchyMeasure_eq_map_cauchyMeasure_zero_one (m : AddCircle (2 * π)) (γ : ℝ≥0) :
     wrappedCauchyMeasure m γ =
       (cauchyMeasure 0 1).map fun x : ℝ ↦ m + ((γ * x : ℝ) : AddCircle (2 * π)) := by
@@ -113,8 +118,8 @@ theorem wrappedCauchyMeasure_zero_scale (m : AddCircle (2 * π)) :
   rw [wrappedCauchyMeasure_def, cauchyMeasure_zero_scale, Measure.map_dirac' (by fun_prop)]
   simp
 
-/-- **Rotational equivariance.** Rotating a wrapped Cauchy law by `a` rotates its location by
-`a`. -/
+/-- *Rotational equivariance.* Rotating a wrapped Cauchy law by {lean}`a` rotates its location by
+{lean}`a`. -/
 @[simp]
 theorem map_add_right_wrappedCauchyMeasure (m : AddCircle (2 * π)) (γ : ℝ≥0)
     (a : AddCircle (2 * π)) :
@@ -158,8 +163,8 @@ theorem tendsto_wrappedCauchyMeasure_nhds_zero_dirac (m : AddCircle (2 * π)) :
 
 /-! ### Fourier moments -/
 
-/-- **The Fourier moments of the wrapped Cauchy law.** For every integer `n`,
-`E[e^{i n θ}] = e^{i n m} e^{-γ |n|}`. -/
+/-- *The Fourier moments of the wrapped Cauchy law.* For every integer {lean}`n`,
+$`E[e^{i n \theta}] = e^{i n m} e^{-\gamma |n|}`. -/
 theorem integral_fourier_wrappedCauchyMeasure (m : AddCircle (2 * π)) (γ : ℝ≥0) (n : ℤ) :
     ∫ θ, AddCircle.fourier n θ ∂wrappedCauchyMeasure m γ =
       AddCircle.fourier n m * (Real.exp (-((γ : ℝ) * |(n : ℝ)|)) : ℂ) := by
@@ -168,8 +173,9 @@ theorem integral_fourier_wrappedCauchyMeasure (m : AddCircle (2 * π)) (γ : ℝ
   push_cast
   ring_nf
 
-/-- **The mean resultant length of the wrapped Cauchy law.** The first trigonometric moment
-`E[e^{i θ}] = e^{i m} e^{-γ}` has modulus `e^{-γ}`, so the circular variance is `1 - e^{-γ}`. -/
+/-- *The mean resultant length of the wrapped Cauchy law.* The first trigonometric moment
+$`E[e^{i \theta}] = e^{i m} e^{-\gamma}` has modulus $`e^{-\gamma}`, so the circular variance is
+$`1 - e^{-\gamma}`. -/
 theorem norm_integral_fourier_one_wrappedCauchyMeasure (m : AddCircle (2 * π)) (γ : ℝ≥0) :
     ‖∫ θ, AddCircle.fourier 1 θ ∂wrappedCauchyMeasure m γ‖ = Real.exp (-(γ : ℝ)) := by
   rw [integral_fourier_wrappedCauchyMeasure, norm_mul, AddCircle.fourier_apply, Circle.norm_coe,
@@ -179,7 +185,7 @@ theorem norm_integral_fourier_one_wrappedCauchyMeasure (m : AddCircle (2 * π)) 
 
 /-! ### Convolution -/
 
-/-- **The wrapped Cauchy family is closed under convolution.** Convolving two wrapped Cauchy laws
+/-- *The wrapped Cauchy family is closed under convolution.* Convolving two wrapped Cauchy laws
 adds their locations and their scales. -/
 theorem wrappedCauchyMeasure_conv_wrappedCauchyMeasure (m₁ m₂ : AddCircle (2 * π))
     (γ₁ γ₂ : ℝ≥0) :
@@ -202,16 +208,16 @@ open TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X Y : Ω → AddCircle (2 * π)}
   {m m₁ m₂ : AddCircle (2 * π)} {γ γ₁ γ₂ : ℝ≥0}
 
-/-- Rotating a wrapped Cauchy random angle by `a` gives a wrapped Cauchy angle with location
-`m + a`. -/
+/-- Rotating a wrapped Cauchy random angle by {lean}`a` gives a wrapped Cauchy angle with location
+$`m + a`. -/
 theorem HasLaw.add_const_wrappedCauchyMeasure (hX : HasLaw X (wrappedCauchyMeasure m γ) P)
     (a : AddCircle (2 * π)) :
     HasLaw (fun ω ↦ X ω + a) (wrappedCauchyMeasure (m + a) γ) P := by
   rw [← map_add_right_wrappedCauchyMeasure]
   exact (hasLaw_map (measurable_add_const a).aemeasurable).comp hX
 
-/-- A real Cauchy variable read modulo `2 * π` is a wrapped Cauchy angle with the same location
-and scale. -/
+/-- A real Cauchy variable read modulo $`2 \cdot \pi` is a wrapped Cauchy angle with the same
+location and scale. -/
 theorem HasLaw.coe_wrappedCauchyMeasure {X : Ω → ℝ} {r : ℝ}
     (hX : HasLaw X (cauchyMeasure r γ) P) :
     HasLaw (fun ω ↦ (X ω : AddCircle (2 * π))) (wrappedCauchyMeasure r γ) P := by

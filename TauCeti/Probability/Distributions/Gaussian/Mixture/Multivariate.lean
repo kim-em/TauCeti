@@ -12,31 +12,35 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 import TauCeti.Probability.Distributions.Gaussian.Transforms
 import TauCeti.Probability.Distributions.Mixture.Basic
 import TauCeti.Probability.Moments.Mixture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite mixtures of multivariate Gaussian laws
 
-A multivariate Gaussian mixture with simplex weights `p`, means `m` and covariance parameters `S`
-is the finite weighted sum `∑ k, pₖ • N(mₖ, Sₖ)` on `EuclideanSpace ℝ ι`. Every parameter value
-gives a probability measure.
+A multivariate Gaussian mixture with simplex weights $`p`, means $`m` and covariance parameters $`S`
+is the finite weighted sum $`\sum_k p_k \cdot \mathcal{N}(m_k, S_k)` on
+{forward_lean}`EuclideanSpace ℝ ι`. Every parameter value gives a probability measure.
 
 The components with positive-definite covariance have Lebesgue densities, while every other
 component is singular with respect to Lebesgue measure. The mixture density
-`multivariateGaussianMixturePDFReal` is therefore the weighted sum of the densities of the
-positive-definite components only. It is the Radon–Nikodym derivative of the mixture at every
-parameter value, and when every positive-weight component is positive definite it is the
-weighted sum of all component densities and the mixture is absolutely continuous.
+{forward (full := TauCeti.Probability.multivariateGaussianMixturePDFReal)}`multivariateGaussianMixturePDFReal`
+is therefore the weighted sum of the densities of the positive-definite components only. It is the
+Radon–Nikodym derivative of the mixture at every parameter value, and when every positive-weight
+component is positive definite it is the weighted sum of all component densities and the mixture is
+absolutely continuous.
 
 The remaining results are the categorical-mixture presentation, parameter measurability,
 finite-mixture integration, the exponential-integrability domain, and the mean
-`∑ k, pₖ • mₖ` for every parameter value. When every positive-weight component has a
+$`\sum_k p_k \cdot m_k` for every parameter value. When every positive-weight component has a
 positive-semidefinite covariance parameter, they also include the moment-generating function of
 every linear observable, the characteristic function, and the law of total covariance
-`∑ k, pₖ • (Sₖ + (mₖ - μ)(mₖ - μ)ᵀ)` with `μ` the mean.
+$`\sum_k p_k \cdot (S_k + (m_k - \mu)(m_k - \mu)^\top)` with $`\mu` the mean.
 
 ## References
 
-* G. McLachlan and D. Peel, *Finite Mixture Models*, Wiley (2000), Chapter 3.
+* G. McLachlan and D. Peel, _Finite Mixture Models_, Wiley (2000), Chapter 3.
 -/
 
 public section
@@ -51,7 +55,7 @@ namespace TauCeti.Probability
 variable {κ ι : Type*} [Fintype κ] [Fintype ι] [DecidableEq ι]
 variable {p : StdSimplex ℝ≥0 κ} {m : κ → EuclideanSpace ℝ ι} {S : κ → Matrix ι ι ℝ}
 
-/-- The finite mixture of the multivariate Gaussian laws `N(m k, S k)` with weights `p`. -/
+/-- The finite mixture of the multivariate Gaussian laws $`N(m(k), S(k))` with weights {lean}`p`. -/
 def multivariateGaussianMixtureMeasure (p : StdSimplex ℝ≥0 κ) (m : κ → EuclideanSpace ℝ ι)
     (S : κ → Matrix ι ι ℝ) : Measure (EuclideanSpace ℝ ι) :=
   finiteMixtureMeasure p fun k ↦ multivariateGaussian (m k) (S k)
@@ -132,7 +136,8 @@ def multivariateGaussianMixturePDF (p : StdSimplex ℝ≥0 κ) (m : κ → Eucli
     (S : κ → Matrix ι ι ℝ) (x : EuclideanSpace ℝ ι) : ℝ≥0∞ :=
   ENNReal.ofReal (multivariateGaussianMixturePDFReal p m S x)
 
-/-- The `ℝ≥0∞`-valued mixture density is the `ENNReal.ofReal` lift of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued mixture density is the {name}`ENNReal.ofReal` lift of the
+real-valued one. -/
 theorem multivariateGaussianMixturePDF_eq_ofReal (p : StdSimplex ℝ≥0 κ)
     (m : κ → EuclideanSpace ℝ ι) (S : κ → Matrix ι ι ℝ) (x : EuclideanSpace ℝ ι) :
     multivariateGaussianMixturePDF p m S x =
@@ -189,8 +194,8 @@ theorem multivariateGaussianMixturePDFReal_nonneg (p : StdSimplex ℝ≥0 κ)
   Finset.sum_nonneg fun _ _ ↦
     mul_nonneg (NNReal.coe_nonneg _) (multivariateGaussianPDFReal_nonneg _ _ _)
 
-/-- The `ℝ≥0∞`-valued mixture density carries the real-valued one back through
-`ENNReal.toReal`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued mixture density carries the real-valued one back through
+{name}`ENNReal.toReal`. -/
 @[simp]
 theorem toReal_multivariateGaussianMixturePDF (p : StdSimplex ℝ≥0 κ)
     (m : κ → EuclideanSpace ℝ ι) (S : κ → Matrix ι ι ℝ) (x : EuclideanSpace ℝ ι) :
@@ -218,7 +223,7 @@ theorem measurable_multivariateGaussianMixturePDFReal (p : StdSimplex ℝ≥0 κ
   unfold multivariateGaussianMixturePDFReal
   fun_prop
 
-/-- The `ℝ≥0∞`-valued mixture density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued mixture density is measurable. -/
 @[fun_prop]
 theorem measurable_multivariateGaussianMixturePDF (p : StdSimplex ℝ≥0 κ)
     (m : κ → EuclideanSpace ℝ ι) (S : κ → Matrix ι ι ℝ) :
@@ -226,9 +231,9 @@ theorem measurable_multivariateGaussianMixturePDF (p : StdSimplex ℝ≥0 κ)
   (measurable_multivariateGaussianMixturePDFReal p m S).ennreal_ofReal
 
 open Classical in
-/-- **Lebesgue decomposition.** A multivariate Gaussian mixture is the sum of its weighted
-components whose covariance is not positive definite, each singular with respect to Lebesgue
-measure by `mutuallySingular_multivariateGaussian_volume`, and of Lebesgue measure weighted by the
+/-- *Lebesgue decomposition.* A multivariate Gaussian mixture is the sum of its weighted components
+whose covariance is not positive definite, each singular with respect to Lebesgue measure by
+{name}`mutuallySingular_multivariateGaussian_volume`, and of Lebesgue measure weighted by the
 mixture density. -/
 theorem multivariateGaussianMixtureMeasure_eq_add_withDensity (p : StdSimplex ℝ≥0 κ)
     (m : κ → EuclideanSpace ℝ ι) (S : κ → Matrix ι ι ℝ) :
@@ -416,7 +421,7 @@ theorem integral_id_multivariateGaussianMixtureMeasure (p : StdSimplex ℝ≥0 �
     (integrable_multivariateGaussianMixtureMeasure_iff.mpr fun k _ ↦ IsGaussian.integrable_id)]
   simp
 
-/-- **Law of total covariance** for a multivariate Gaussian mixture with positive-semidefinite
+/-- *Law of total covariance* for a multivariate Gaussian mixture with positive-semidefinite
 positive-weight components: the weighted component covariance plus the weighted spread of the
 component means about the overall mean. -/
 theorem covMatrix_multivariateGaussianMixtureMeasure

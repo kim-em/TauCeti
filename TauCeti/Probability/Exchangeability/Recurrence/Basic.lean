@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Probability.Exchangeability.Stationary
 public import TauCeti.Probability.Recurrent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeable and contractable processes are recurrent
 
 A contractable process has a shift-invariant path law, so on a countable state space the
-Poincaré recurrence theorem of `TauCeti.Probability.Recurrent` applies to it. Exchangeable
+Poincaré recurrence theorem of {name}`TauCeti.Probability.Recurrent` applies to it. Exchangeable
 processes are contractable, so they are recurrent too.
 
 ## Main results
 
-* `TauCeti.Probability.Contractable.recurrent` and
-  `TauCeti.Probability.Exchangeable.recurrent` — contractable and exchangeable processes on a
-  countable state space are recurrent.
+* {forward}`TauCeti.Probability.Contractable.recurrent` and
+  {forward}`TauCeti.Probability.Exchangeable.recurrent` — contractable and exchangeable processes on
+  a countable state space are recurrent.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 -/
 
@@ -40,12 +43,12 @@ namespace Probability
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α] [Countable α]
   [MeasurableSingletonClass α] {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α}
 
-/-- **A contractable process on a countable state space is recurrent.** -/
+/-- *A contractable process on a countable state space is recurrent.* -/
 theorem Contractable.recurrent (hX : Contractable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) :
     Recurrent μ X :=
   recurrent_of_measurePreserving_shift hX_meas (hX.measurePreserving_shift hX_meas)
 
-/-- **An exchangeable process on a countable state space is recurrent.** Together with
+/-- *An exchangeable process on a countable state space is recurrent.* Together with
 `Exchangeable.markovExchangeable` this says that the Diaconis–Freedman hypotheses hold for every
 exchangeable process on a countable state space. -/
 theorem Exchangeable.recurrent (hX : Exchangeable μ X) (hX_meas : ∀ i, AEMeasurable (X i) μ) :

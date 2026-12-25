@@ -10,33 +10,40 @@ public import TauCeti.Probability.Distributions.Gaussian.Cdf
 public import TauCeti.Probability.Distributions.Gaussian.Moments
 public import TauCeti.Probability.Distributions.NoncentralChi.Moments
 import TauCeti.Probability.Distributions.Tilted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments and generating functions of folded normal laws
 
-Every real exponential moment of `foldedNormalMeasure m s` is finite, so its exponential
-integrability set `integrableExpSet id` is all of `ℝ` and all `Lᵖ` and polynomial moments exist.
+Every real exponential moment of {forward_lean (ns := TauCeti.Probability)}`foldedNormalMeasure m s`
+is finite, so its exponential integrability set
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`integrableExpSet id` is all of $`\mathbb{R}` and all
+$`L^p` and polynomial moments exist.
 
-At positive scale `s`, decomposing `(gaussianReal m (s ^ 2)).map (|·|)` into the nonnegative and
-reflected negative half-lines and applying Gaussian exponential tilting gives the closed-form
-moment-generating function
-`mgf id (foldedNormalMeasure m s) t = exp (m * t + s ^ 2 * t ^ 2 / 2) * Φ (m / s + s * t) +`
-`exp (-m * t + s ^ 2 * t ^ 2 / 2) * Φ (-m / s + s * t)`, where `Φ = cdf (gaussianReal 0 1)`,
-together with the cumulant-generating function `cgf id`.
+At positive scale $`s`, decomposing
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`(gaussianReal m (s ^ 2)).map (|·|)` into the
+nonnegative and reflected negative half-lines and applying Gaussian exponential tilting gives the
+closed-form moment-generating function
+$`\operatorname{mgf}(\operatorname{id}, \operatorname{foldedNormalMeasure}(m, s), t) = \exp(m \cdot t + s^2 \cdot t^2 / 2) \cdot \Phi(m / s + s \cdot t) +`
+$`\exp(-m \cdot t + s^2 \cdot t^2 / 2) \cdot \Phi(-m / s + s \cdot t)`, where
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`Φ = cdf (gaussianReal 0 1)`, together with the
+cumulant-generating function {forward_lean (ns := ProbabilityTheory.HasLaw)}`cgf id`.
 
 Differentiating the moment-generating function at zero yields the elementary Gaussian mean in both
 standard-cdf and error-function forms:
-* `E[X] = s * √(2 / π) * exp (-m ^ 2 / (2 * s ^ 2)) + m * (2 * Φ (m / s) - 1)`,
-* `E[X] = s * √(2 / π) * exp (-m ^ 2 / (2 * s ^ 2)) + m * erf (m / (√2 * s))`.
+* $`E[X] = s \cdot \sqrt{2 / \pi} \cdot \exp(-m^2 / (2 \cdot s^2)) + m \cdot (2 \cdot \Phi(m / s) - 1)`,
+* $`E[X] = s \cdot \sqrt{2 / \pi} \cdot \exp(-m^2 / (2 \cdot s^2)) + m \cdot \operatorname{erf}(m / (\sqrt{2} \cdot s))`.
 
-Because `|x| ^ 2 = x ^ 2`, the second raw moment is `m ^ 2 + s ^ 2` and the variance is
-`m ^ 2 + s ^ 2 - E[X] ^ 2`.
+Because $`|x|^2 = x^2`, the second raw moment is $`m^2 + s^2` and the variance is
+$`m^2 + s^2 - E[X]^2`.
 
 ## References
 
-* F. C. Leone, L. S. Nelson, R. B. Nottingham, *The folded normal distribution*, Technometrics 3
+* F. C. Leone, L. S. Nelson, R. B. Nottingham, _The folded normal distribution_, Technometrics 3
   (1961), 543–550.
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1, second
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1, second
   edition, Wiley, 1994, chapter 13.
 -/
 
@@ -53,32 +60,33 @@ variable {m s t : ℝ}
 
 /-! ### Exponential integrability and generating functions -/
 
-/-- Every real exponential moment of `foldedNormalMeasure m s` is integrable across all parameter
-values, including on the nonpositive-scale zero branch. -/
+/-- Every real exponential moment of {lean}`foldedNormalMeasure m s` is integrable across all
+parameter values, including on the nonpositive-scale zero branch. -/
 theorem integrable_exp_mul_id_foldedNormalMeasure (m s t : ℝ) :
     Integrable (fun x : ℝ ↦ exp (t * x)) (foldedNormalMeasure m s) := by
   rw [foldedNormalMeasure_eq_noncentralChiMeasure]
   exact integrable_exp_mul_id_noncentralChiMeasure 1 ‖m / s‖₊ s t
 
-/-- The exponential-integrability domain of `foldedNormalMeasure m s` is all of `ℝ`. -/
+/-- The exponential-integrability domain of {lean}`foldedNormalMeasure m s` is all of $`\mathbb{R}`.
+-/
 @[simp]
 theorem integrableExpSet_id_foldedNormalMeasure (m s : ℝ) :
     integrableExpSet id (foldedNormalMeasure m s) = univ := by
   rw [foldedNormalMeasure_eq_noncentralChiMeasure, integrableExpSet_id_noncentralChiMeasure]
 
-/-- Every folded normal law belongs to `Lᵖ` for all `p : ℝ≥0`. -/
+/-- Every folded normal law belongs to $`L^p` for all $`p : \mathbb{R}\ge0`. -/
 theorem memLp_id_foldedNormalMeasure (m s : ℝ) (p : ℝ≥0) :
     MemLp id p (foldedNormalMeasure m s) :=
   memLp_of_mem_interior_integrableExpSet (by simp) p
 
-/-- Every natural power is integrable under `foldedNormalMeasure m s`. -/
+/-- Every natural power is integrable under {lean}`foldedNormalMeasure m s`. -/
 theorem integrable_pow_foldedNormalMeasure (m s : ℝ) (n : ℕ) :
     Integrable (fun x : ℝ ↦ x ^ n) (foldedNormalMeasure m s) := by
   rw [foldedNormalMeasure_eq_noncentralChiMeasure]
   exact integrable_pow_noncentralChiMeasure 1 ‖m / s‖₊ s n
 
-/-- The moment-generating function of `foldedNormalMeasure m s` at positive scale `s`, expressed in
-terms of the standard Gaussian cdf `Φ = cdf (gaussianReal 0 1)`. -/
+/-- The moment-generating function of {lean}`foldedNormalMeasure m s` at positive scale {lean}`s`,
+expressed in terms of the standard Gaussian cdf {forward_lean}`Φ = cdf (gaussianReal 0 1)`. -/
 theorem mgf_id_foldedNormalMeasure (m : ℝ) {s : ℝ} (hs : 0 < s) (t : ℝ) :
     mgf id (foldedNormalMeasure m s) t =
       exp (m * t + s ^ 2 * t ^ 2 / 2) * cdf (gaussianReal 0 1) (m / s + s * t) +
@@ -109,8 +117,8 @@ theorem mgf_id_foldedNormalMeasure (m : ℝ) {s : ℝ} (hs : 0 < s) (t : ℝ) :
     field_simp [hs.ne']
   rw [h1, h2, hv_coe, neg_mul]
 
-/-- The moment-generating function of `foldedNormalMeasure m s` is strictly positive at every real
-rate when `0 < s`. -/
+/-- The moment-generating function of {lean}`foldedNormalMeasure m s` is strictly positive at every
+real rate when $`0 < s`. -/
 theorem mgf_id_foldedNormalMeasure_pos (m : ℝ) {s : ℝ} (hs : 0 < s) (t : ℝ) :
     0 < mgf id (foldedNormalMeasure m s) t := by
   rw [mgf_id_foldedNormalMeasure m hs t]
@@ -120,7 +128,8 @@ theorem mgf_id_foldedNormalMeasure_pos (m : ℝ) {s : ℝ} (hs : 0 < s) (t : ℝ
     mul_pos (exp_pos _) (cdf_gaussianReal_pos 0 one_ne_zero _)
   linarith
 
-/-- The cumulant-generating function of `foldedNormalMeasure m s` at positive scale `s`. -/
+/-- The cumulant-generating function of {lean}`foldedNormalMeasure m s` at positive scale {lean}`s`.
+-/
 theorem cgf_id_foldedNormalMeasure (m : ℝ) {s : ℝ} (hs : 0 < s) (t : ℝ) :
     cgf id (foldedNormalMeasure m s) t =
       log (exp (m * t + s ^ 2 * t ^ 2 / 2) * cdf (gaussianReal 0 1) (m / s + s * t) +
@@ -129,7 +138,7 @@ theorem cgf_id_foldedNormalMeasure (m : ℝ) {s : ℝ} (hs : 0 < s) (t : ℝ) :
 
 /-! ### Mean, second moment, and variance -/
 
-/-- Derivative at `0` of one branch of the folded normal moment-generating function. -/
+/-- Derivative at $`0` of one branch of the folded normal moment-generating function. -/
 private theorem hasDerivAt_mgf_branch_zero (μ s : ℝ) :
     HasDerivAt
       (fun t : ℝ ↦ exp (μ * t + s ^ 2 * t ^ 2 / 2) * cdf (gaussianReal 0 1) (μ / s + s * t))
@@ -148,8 +157,8 @@ private theorem hasDerivAt_mgf_branch_zero (μ s : ℝ) :
   simp only [mul_zero, zero_pow two_ne_zero, zero_div, add_zero, exp_zero]
   ring
 
-/-- The mean of `foldedNormalMeasure m s` at positive scale `s`, in terms of the standard Gaussian
-cdf `Φ = cdf (gaussianReal 0 1)`. -/
+/-- The mean of {lean}`foldedNormalMeasure m s` at positive scale {lean}`s`, in terms of the
+standard Gaussian cdf {forward_lean}`Φ = cdf (gaussianReal 0 1)`. -/
 theorem integral_id_foldedNormalMeasure (m : ℝ) {s : ℝ} (hs : 0 < s) :
     ∫ x, x ∂foldedNormalMeasure m s =
       s * √(2 / π) * exp (-m ^ 2 / (2 * s ^ 2)) + m * (2 * cdf (gaussianReal 0 1) (m / s) - 1) := by
@@ -183,15 +192,16 @@ theorem integral_id_foldedNormalMeasure (m : ℝ) {s : ℝ} (hs : 0 < s) :
     _ = s * √(2 / π) * exp (-m ^ 2 / (2 * s ^ 2)) +
           m * (2 * cdf (gaussianReal 0 1) (m / s) - 1) := by rw [hpdf]
 
-/-- Error-function form of the mean of `foldedNormalMeasure m s` at positive scale `s`. -/
+/-- Error-function form of the mean of {lean}`foldedNormalMeasure m s` at positive scale {lean}`s`.
+-/
 theorem integral_id_foldedNormalMeasure_eq_erf (m : ℝ) {s : ℝ} (hs : 0 < s) :
     ∫ x, x ∂foldedNormalMeasure m s =
       s * √(2 / π) * exp (-m ^ 2 / (2 * s ^ 2)) + m * Real.erf (m / (√2 * s)) := by
   rw [integral_id_foldedNormalMeasure m hs, cdf_gaussianReal_zero_one, div_div, mul_comm s √2]
   ring
 
-/-- Even raw moments of `foldedNormalMeasure m s` at positive scale coincide with those of
-`gaussianReal m (s ^ 2)`. -/
+/-- Even raw moments of {lean}`foldedNormalMeasure m s` at positive scale coincide with those of
+{forward_lean}`gaussianReal m (s ^ 2)`. -/
 theorem integral_pow_two_mul_foldedNormalMeasure_eq_integral_pow_two_mul_gaussianReal
     (m : ℝ) {s : ℝ} (hs : 0 < s) (n : ℕ) :
     ∫ x, x ^ (2 * n) ∂foldedNormalMeasure m s =
@@ -201,15 +211,16 @@ theorem integral_pow_two_mul_foldedNormalMeasure_eq_integral_pow_two_mul_gaussia
   congr 1 with x
   rw [pow_mul, sq_abs, ← pow_mul]
 
-/-- The second raw moment of `foldedNormalMeasure m s` at positive scale `s` is `m ^ 2 + s ^ 2`. -/
+/-- The second raw moment of {lean}`foldedNormalMeasure m s` at positive scale {lean}`s` is
+$`m^2 + s^2`. -/
 @[simp]
 theorem integral_sq_foldedNormalMeasure (m : ℝ) {s : ℝ} (hs : 0 < s) :
     ∫ x, x ^ 2 ∂foldedNormalMeasure m s = m ^ 2 + s ^ 2 := by
   simpa only [mul_one, integral_sq_gaussianReal, coe_toNNReal _ (sq_nonneg s), add_comm] using
     integral_pow_two_mul_foldedNormalMeasure_eq_integral_pow_two_mul_gaussianReal m hs 1
 
-/-- The variance of `foldedNormalMeasure m s` at positive scale `s`, in terms of the standard
-Gaussian cdf `Φ = cdf (gaussianReal 0 1)`. -/
+/-- The variance of {lean}`foldedNormalMeasure m s` at positive scale {lean}`s`, in terms of the
+standard Gaussian cdf {forward_lean}`Φ = cdf (gaussianReal 0 1)`. -/
 theorem variance_id_foldedNormalMeasure (m : ℝ) {s : ℝ} (hs : 0 < s) :
     variance id (foldedNormalMeasure m s) =
       m ^ 2 + s ^ 2 -
@@ -220,7 +231,8 @@ theorem variance_id_foldedNormalMeasure (m : ℝ) {s : ℝ} (hs : 0 < s) :
   simp only [Pi.pow_apply, id_eq, integral_sq_foldedNormalMeasure m hs,
     integral_id_foldedNormalMeasure m hs]
 
-/-- Error-function form of the variance of `foldedNormalMeasure m s` at positive scale `s`. -/
+/-- Error-function form of the variance of {lean}`foldedNormalMeasure m s` at positive scale
+{lean}`s`. -/
 theorem variance_id_foldedNormalMeasure_eq_erf (m : ℝ) {s : ℝ} (hs : 0 < s) :
     variance id (foldedNormalMeasure m s) =
       m ^ 2 + s ^ 2 -
@@ -250,8 +262,8 @@ theorem integrable_exp_mul_foldedNormalMeasure
     Integrable (fun ω ↦ exp (t * X ω)) P :=
   hX.integrable_fun_comp (integrable_exp_mul_id_foldedNormalMeasure m s t)
 
-/-- Closed-form moment-generating function of a random variable with law `foldedNormalMeasure m s`
-at positive scale. -/
+/-- Closed-form moment-generating function of a random variable with law
+{lean}`foldedNormalMeasure m s` at positive scale. -/
 theorem mgf_foldedNormalMeasure
     (hX : HasLaw X (foldedNormalMeasure m s) P) (hs : 0 < s) (t : ℝ) :
     mgf X P t =
@@ -259,7 +271,7 @@ theorem mgf_foldedNormalMeasure
         exp (-(m * t) + s ^ 2 * t ^ 2 / 2) * cdf (gaussianReal 0 1) (-m / s + s * t) := by
   rw [← mgf_id_map hX.aemeasurable, hX.map_eq, mgf_id_foldedNormalMeasure m hs t]
 
-/-- Expectation of a random variable with law `foldedNormalMeasure m s` at positive scale, in
+/-- Expectation of a random variable with law {lean}`foldedNormalMeasure m s` at positive scale, in
 standard-cdf form. -/
 theorem integral_foldedNormalMeasure
     (hX : HasLaw X (foldedNormalMeasure m s) P) (hs : 0 < s) :
@@ -267,7 +279,7 @@ theorem integral_foldedNormalMeasure
       s * √(2 / π) * exp (-m ^ 2 / (2 * s ^ 2)) + m * (2 * cdf (gaussianReal 0 1) (m / s) - 1) := by
   rw [hX.integral_eq, integral_id_foldedNormalMeasure m hs]
 
-/-- Expectation of a random variable with law `foldedNormalMeasure m s` at positive scale, in
+/-- Expectation of a random variable with law {lean}`foldedNormalMeasure m s` at positive scale, in
 error-function form. -/
 theorem integral_foldedNormalMeasure_eq_erf
     (hX : HasLaw X (foldedNormalMeasure m s) P) (hs : 0 < s) :
@@ -275,14 +287,15 @@ theorem integral_foldedNormalMeasure_eq_erf
       s * √(2 / π) * exp (-m ^ 2 / (2 * s ^ 2)) + m * Real.erf (m / (√2 * s)) := by
   rw [hX.integral_eq, integral_id_foldedNormalMeasure_eq_erf m hs]
 
-/-- Second raw moment of a random variable with law `foldedNormalMeasure m s` at positive scale. -/
+/-- Second raw moment of a random variable with law {lean}`foldedNormalMeasure m s` at positive
+scale. -/
 theorem integral_sq_foldedNormalMeasure
     (hX : HasLaw X (foldedNormalMeasure m s) P) (hs : 0 < s) :
     ∫ ω, X ω ^ 2 ∂P = m ^ 2 + s ^ 2 := by
   rw [← Function.comp_def (f := fun x : ℝ ↦ x ^ 2), hX.integral_comp (by fun_prop),
     TauCeti.Probability.integral_sq_foldedNormalMeasure m hs]
 
-/-- Variance of a random variable with law `foldedNormalMeasure m s` at positive scale, in
+/-- Variance of a random variable with law {lean}`foldedNormalMeasure m s` at positive scale, in
 standard-cdf form. -/
 theorem variance_foldedNormalMeasure
     (hX : HasLaw X (foldedNormalMeasure m s) P) (hs : 0 < s) :
@@ -292,7 +305,7 @@ theorem variance_foldedNormalMeasure
           m * (2 * cdf (gaussianReal 0 1) (m / s) - 1)) ^ 2 := by
   rw [hX.variance_eq, variance_id_foldedNormalMeasure m hs]
 
-/-- Variance of a random variable with law `foldedNormalMeasure m s` at positive scale, in
+/-- Variance of a random variable with law {lean}`foldedNormalMeasure m s` at positive scale, in
 error-function form. -/
 theorem variance_foldedNormalMeasure_eq_erf
     (hX : HasLaw X (foldedNormalMeasure m s) P) (hs : 0 < s) :

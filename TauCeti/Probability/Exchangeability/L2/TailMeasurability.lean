@@ -10,38 +10,53 @@ public import TauCeti.Probability.Process.BlockAverage.Tail
 import TauCeti.MeasureTheory.Function.AEStronglyMeasurable
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cesàro limit of an observable of a contractable process is tail-measurable
 
-By `weighted_sums_converge_L1_of_memLp`, the block averages of a square-integrable observable of a
-contractable process converge in `L¹` to a common limit, along every eventually-injective
-selection — fixed-start windows and disjoint windows alike. That limit is produced as an abstract
-`L¹` limit, so nothing about *where it lives* comes for free.
+By
+{name (full := TauCeti.Probability.weighted_sums_converge_L1_of_memLp)}`weighted_sums_converge_L1_of_memLp`,
+the block averages of a square-integrable observable of a contractable process converge in $`L^1` to
+a common limit, along every eventually-injective selection — fixed-start windows and disjoint
+windows alike. That limit is produced as an abstract $`L^1` limit, so nothing about _where it lives_
+comes for free.
 
-`Contractable.exists_tailProcess_measurable_cesaro_limit_of_memLp` shows the limit has a
-`tailProcess X`-measurable representative, with `…_cesaro_limit` the bounded-observable corollary.
+{forward (full := TauCeti.Probability.Contractable.exists_tailProcess_measurable_cesaro_limit_of_memLp)}`Contractable.exists_tailProcess_measurable_cesaro_limit_of_memLp`
+shows the limit has a $`\operatorname{tailProcess}(X)`-measurable representative, with
+{forward (full := TauCeti.Probability.Contractable.exists_tailProcess_measurable_cesaro_limit)}`Contractable.exists_tailProcess_measurable_cesaro_limit`
+the bounded-observable corollary.
 
-This file's responsibility is **measurability of the limit**, deliberately separate from
-identifying *what* the limit is: `Exchangeability.L2.Cesaro.ToCondExp` identifies it with
-`μ[f ∘ X 0 | tailProcess X]`. Keeping the two apart is what lets the measurability argument avoid
-the reverse-martingale theorem entirely.
+This file's responsibility is *measurability of the limit*, deliberately separate from identifying
+_what_ the limit is: the Cesàro-to-conditional-expectation file identifies it with
+$`\mu[f \circ X(0) \mid \operatorname{tailProcess}(X)]`. Keeping the two apart is what lets the
+measurability argument avoid the reverse-martingale theorem entirely.
 
-The argument does not use the reverse-martingale convergence theorem `tendsto_ae_condExp_iInf`,
-which is what distinguishes this route from the martingale one. The window starting at `r`
-is `tailFamily X r`-measurable; `L¹` convergence gives an a.e.-convergent subsequence, so the limit
-is `AEStronglyMeasurable[tailFamily X r]` for **every** `r`, and `tailProcess X` is exactly the
-infimum of that antitone family.
+The argument does not use the reverse-martingale convergence theorem
+{name (scope := "TauCeti.Probability.Martingale.Convergence")}`TauCeti.MeasureTheory.tendsto_ae_condExp_iInf`,
+which is what distinguishes this route from the martingale one. The window starting at $`r` is
+$`\operatorname{tailFamily}(X, r)`-measurable; $`L^1` convergence gives an a.e.-convergent
+subsequence, so the limit is $`\operatorname{AEStronglyMeasurable}[\operatorname{tailFamily}(X, r)]`
+for *every* $`r`, and $`\operatorname{tailProcess}(X)` is exactly the infimum of that antitone
+family.
 
-The corresponding bridge in `cameronfreer/exchangeability` (pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`) is `Exchangeability/Bridge/CesaroToCondExp.lean`. This
-file is **not** adapted from it: the tail-measurability step is assembled from Tau Ceti's
-existing general helpers `aestronglyMeasurable_of_tendsto_ae'` and
-`aestronglyMeasurable_iInf_of_antitone` (themselves adapted from that repository's
-`Probability/SigmaAlgebraHelpers.lean`, and carrying attribution there), rather than by porting a
-bridge file. The divergence is deliberate: separating tail measurability from the
-conditional-expectation identification keeps this prerequisite independent of the directing
-measure.
+The corresponding bridge in
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) (pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22))
+is
+[Exchangeability/Bridge/CesaroToCondExp.lean](https://github.com/cameronfreer/exchangeability/blob/e0532e59ceff23edab44dda9ab0655debbc9cc22/Exchangeability/Bridge/CesaroToCondExp.lean).
+This file is *not* adapted from it: the tail-measurability step is assembled from Tau Ceti's
+existing general helpers
+{name (full := TauCeti.MeasureTheory.aestronglyMeasurable_of_tendsto_ae')}`aestronglyMeasurable_of_tendsto_ae'`
+and
+{name (full := TauCeti.MeasureTheory.aestronglyMeasurable_iInf_of_antitone)}`aestronglyMeasurable_iInf_of_antitone`
+(themselves adapted from that repository's
+[Probability/SigmaAlgebraHelpers.lean](https://github.com/cameronfreer/exchangeability/blob/e0532e59ceff23edab44dda9ab0655debbc9cc22/Exchangeability/Probability/SigmaAlgebraHelpers.lean),
+and carrying attribution there), rather than by porting a bridge file. The divergence is deliberate:
+separating tail measurability from the conditional-expectation identification keeps this
+prerequisite independent of the directing measure.
 -/
 
 public section
@@ -57,14 +72,14 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **The Cesàro limit lives on the tail.** For a measurable observable `f` whose composite with a
-single coordinate is square-integrable, the common `L¹` limit of the moving injective block
-averages supplied by `weighted_sums_converge_L1_of_memLp` has a **`tailProcess X`-measurable**
-representative.
+/-- *The Cesàro limit lives on the tail.* For a measurable observable {lean}`f` whose composite with
+a single coordinate is square-integrable, the common $`L^1` limit of the moving injective block
+averages supplied by {name}`weighted_sums_converge_L1_of_memLp` has a
+*{lean}`tailProcess X`-measurable* representative.
 
 The limit is the same function for every selection, so the conclusion carries the general form
-through; fixed starts are only used *inside* the proof, where placing the limit on `tailFamily X r`
-needs a window that begins at `r`. -/
+through; fixed starts are only used _inside_ the proof, where placing the limit on
+$`\operatorname{tailFamily}(X, r)` needs a window that begins at $`r`. -/
 theorem Contractable.exists_tailProcess_measurable_cesaro_limit_of_memLp {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : ℕ → Ω → α} (hX : Contractable μ X)
     (hX_ae : ∀ i, AEMeasurable (X i) μ) {f : α → ℝ} (hf : Measurable f)
@@ -114,9 +129,9 @@ theorem Contractable.exists_tailProcess_measurable_cesaro_limit_of_memLp {μ : M
     filter_upwards [hiInf.ae_eq_mk] with ω hω
     rw [hω]
 
-/-- **Bounded-observable form.** A uniform bound gives square-integrability of the composite on a
+/-- *Bounded-observable form.* A uniform bound gives square-integrability of the composite on a
 finite measure space, so this is the direct entry point for bounded observables — matching the
-shape in which `weighted_sums_converge_L1` states the underlying convergence. -/
+shape in which {name}`weighted_sums_converge_L1` states the underlying convergence. -/
 theorem Contractable.exists_tailProcess_measurable_cesaro_limit {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_ae : ∀ i, AEMeasurable (X i) μ)
     {f : α → ℝ} (hf : Measurable f) (hf_bdd : ∃ C, ∀ x, ‖f x‖ ≤ C) :

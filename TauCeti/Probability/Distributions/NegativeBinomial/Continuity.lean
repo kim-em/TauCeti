@@ -10,11 +10,13 @@ public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Discrete
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import Mathlib.Topology.Algebra.Polynomial
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of negative-binomial laws
 
 The native negative-binomial law depends jointly weakly continuously on its nonnegative
-real shape and success probability in `(0, 1]`. This includes both Dirac boundaries:
+real shape and success probability in $`(0, 1]`. This includes both Dirac boundaries:
 shape zero and success probability one. The probability-zero boundary is excluded.
 
 The multichoose expression for each mass extends to shape zero. Expressing this coefficient
@@ -23,11 +25,11 @@ and hence of the laws on the countable discrete carrier. No limiting density is 
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 5.
 
 The coefficient calculation uses Mathlib's
-`Ring.factorial_nsmul_multichoose_eq_ascPochhammer`.
+{name}`Ring.factorial_nsmul_multichoose_eq_ascPochhammer`.
 -/
 
 public section
@@ -38,7 +40,7 @@ open scoped NNReal
 namespace TauCeti.Probability
 
 /-- Negative-binomial laws depend jointly weakly continuously on their nonnegative shape
-and success probability in `(0, 1]`, including both Dirac boundaries. -/
+and success probability in $`(0, 1]`, including both Dirac boundaries. -/
 theorem continuous_negativeBinomialMeasure :
     Continuous (Y := ProbabilityMeasure ℕ) (fun q : ℝ≥0 × Ioc (0 : ℝ) 1 ↦
       (⟨negativeBinomialMeasure q.1 q.2,

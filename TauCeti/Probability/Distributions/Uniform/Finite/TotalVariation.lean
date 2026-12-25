@@ -10,20 +10,23 @@ public import Mathlib.Probability.UniformOn
 import TauCeti.MeasureTheory.Measure.TotalVariation.Countable
 import TauCeti.MeasureTheory.Measure.TotalVariation.Map
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total variation distance between finite uniform laws
 
-In a measurable space with measurable singletons, the uniform laws on two nonempty finite sets `s`
-and `t` overlap exactly on `s ∩ t`, where the smaller of their masses is `1 / max #s #t`. Hence
-half the total variation distance between them is `1 - #(s ∩ t) / max #s #t`. The space itself
-need not be countable: both laws live on the finite set `s ∪ t`, where the distance is a sum over
-points.
+In a measurable space with measurable singletons, the uniform laws on two nonempty finite sets $`s`
+and $`t` overlap exactly on $`s \cap t`, where the smaller of their masses is $`1 / \max(\#s, \#t)`.
+Hence half the total variation distance between them is $`1 - \#(s \cap t) / \max(\#s, \#t)`. The
+space itself need not be countable: both laws live on the finite set $`s \cup t`, where the distance
+is a sum over points.
 
 ## Main statements
 
-* `MeasureTheory.tvDist_uniformOn_coe_finset`: half the distance between the uniform laws on two
-  nonempty finite sets `s` and `t` is `1 - #(s ∩ t) / max #s #t`.
+* {forward}`MeasureTheory.tvDist_uniformOn_coe_finset`: half the distance between the uniform laws
+  on two nonempty finite sets $`s` and $`t` is $`1 - \#(s \cap t) / \max(\#s, \#t)`.
 -/
 
 public section
@@ -31,9 +34,10 @@ public section
 namespace MeasureTheory
 
 open ProbabilityTheory Finset in
-/-- **Total variation between uniform laws.** Half the total variation distance between the
-uniform laws on two nonempty finite sets `s` and `t` is `1 - #(s ∩ t) / max #s #t`: the two laws
-overlap exactly on `s ∩ t`, where the smaller of their masses is `1 / max #s #t`. -/
+/-- *Total variation between uniform laws.* Half the total variation distance between the uniform
+laws on two nonempty finite sets {lean}`s` and {lean}`t` is {lean}`1 - #(s ∩ t) / max #s #t`: the
+two laws overlap exactly on $`s \cap t`, where the smaller of their masses is {lean}`1 / max #s #t`.
+-/
 theorem tvDist_uniformOn_coe_finset {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
     [DecidableEq α] {s t : Finset α} (hs : s.Nonempty) (ht : t.Nonempty) :
     tvDist (uniformOn (s : Set α)) (uniformOn (t : Set α)) = 2 * (1 - #(s ∩ t) / max #s #t) := by

@@ -11,28 +11,36 @@ import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import TauCeti.Analysis.SpecialFunctions.Log.MulExpLtOne
 import TauCeti.Analysis.SpecialFunctions.Log.NegLogOneSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transforms and moments of the logarithmic-series distribution
 
 This file develops the analytic API of the real cast of the logarithmic-series law with parameter
-`0 < q < 1`. Its exponential moments exist exactly for `t < -log q`, where the moment-generating
-function is `log (1 - q eᵗ) / log (1 - q)`, obtained from the probability-generating function at
-`eᵗ`. Differentiating at zero gives the mean `-q / ((1 - q) log (1 - q))` and the variance
-`-q (q + log (1 - q)) / ((1 - q)² log (1 - q)²)`. The characteristic function
-`log (1 - q e^{it}) / log (1 - q)` uses the principal complex logarithm, whose Taylor series at `1`
-converges on the circle `|q e^{it}| = q < 1`.
+$`0 < q < 1`. Its exponential moments exist exactly for $`t < -\log q`, where the moment-generating
+function is $`\log(1 - q(e^t)) / \log(1 - q)`, obtained from the probability-generating function at
+$`e^t`. Differentiating at zero gives the mean $`-q / ((1 - q) \log (1 - q))` and the variance
+$`-q (q + \log (1 - q)) / ((1 - q)^2 \log (1 - q)^2)`. The characteristic function
+$`\log(1 - q(e)^{it}) / \log(1 - q)` uses the principal complex logarithm, whose Taylor series at
+$`1` converges on the circle $`|q e^{it}| = q < 1`.
 
 ## Main results
 
-* `integrableExpSet_id_map_cast_logarithmicSeriesMeasure` gives the exact exponential-integrability
-  domain.
-* `mgf_id_map_cast_logarithmicSeriesMeasure`, `cgf_id_map_cast_logarithmicSeriesMeasure`, and
-  `charFun_map_cast_logarithmicSeriesMeasure` compute the three standard transforms.
-* `integral_id_map_cast_logarithmicSeriesMeasure` and
-  `variance_id_map_cast_logarithmicSeriesMeasure` compute the first two moments.
+* {forward (full := TauCeti.Probability.integrableExpSet_id_map_cast_logarithmicSeriesMeasure)}`integrableExpSet_id_map_cast_logarithmicSeriesMeasure`
+  gives the exact exponential-integrability domain.
+* {forward (full := TauCeti.Probability.mgf_id_map_cast_logarithmicSeriesMeasure)}`mgf_id_map_cast_logarithmicSeriesMeasure`,
+  {forward (full := TauCeti.Probability.cgf_id_map_cast_logarithmicSeriesMeasure)}`cgf_id_map_cast_logarithmicSeriesMeasure`,
+  and
+  {forward (full := TauCeti.Probability.charFun_map_cast_logarithmicSeriesMeasure)}`charFun_map_cast_logarithmicSeriesMeasure`
+  compute the three standard transforms.
+* {forward (full := TauCeti.Probability.integral_id_map_cast_logarithmicSeriesMeasure)}`integral_id_map_cast_logarithmicSeriesMeasure`
+  and
+  {forward (full := TauCeti.Probability.variance_id_map_cast_logarithmicSeriesMeasure)}`variance_id_map_cast_logarithmicSeriesMeasure`
+  compute the first two moments.
 
-See N. L. Johnson, A. W. Kemp, and S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+See N. L. Johnson, A. W. Kemp, and S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
 2005, Chapter 7.
 -/
 
@@ -48,7 +56,7 @@ namespace TauCeti
 namespace Probability
 
 /-- The exponential integrand for the real cast of a logarithmic-series law is integrable exactly
-when `t < -log q`. -/
+when $`t < -\log q`. -/
 theorem integrable_exp_mul_id_map_cast_logarithmicSeriesMeasure_iff {q : ℝ} (hq0 : 0 < q)
     (hq1 : q < 1) (t : ℝ) :
     Integrable (fun x : ℝ ↦ exp (t * x))
@@ -61,7 +69,7 @@ theorem integrable_exp_mul_id_map_cast_logarithmicSeriesMeasure_iff {q : ℝ} (h
     abs_of_pos (mul_pos hq0 (exp_pos t)), mul_exp_lt_one_iff hq0]
 
 /-- The exact moment-generating domain of the real cast of a logarithmic-series law is
-`(-∞, -log q)`. -/
+$`(-\infty, -\log q)`. -/
 theorem integrableExpSet_id_map_cast_logarithmicSeriesMeasure {q : ℝ} (hq0 : 0 < q)
     (hq1 : q < 1) :
     integrableExpSet id ((logarithmicSeriesMeasure q).map (Nat.cast : ℕ → ℝ)) =
@@ -121,7 +129,7 @@ private theorem hasDerivAt_mgf_formula_deriv (q t : ℝ) (hden : 1 - q * exp t �
   field_simp
   ring
 
-/-- The mean of the real cast of a logarithmic-series law is `-q / ((1 - q) log (1 - q))`. -/
+/-- The mean of the real cast of a logarithmic-series law is $`-q / ((1 - q) \log (1 - q))`. -/
 theorem integral_id_map_cast_logarithmicSeriesMeasure {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
     ∫ x, x ∂((logarithmicSeriesMeasure q).map (Nat.cast : ℕ → ℝ)) =
       -q / ((1 - q) * log (1 - q)) := by
@@ -158,7 +166,7 @@ private theorem integral_sq_map_cast_logarithmicSeriesMeasure {q : ℝ} (hq0 : 0
         (hasDerivAt_mgf_formula_deriv q 0 hden).deriv, exp_zero, mul_one, div_div]
 
 /-- The variance of the real cast of a logarithmic-series law is
-`-q (q + log (1 - q)) / ((1 - q)² log (1 - q)²)`. -/
+$`-q (q + \log (1 - q)) / ((1 - q)^2 \log (1 - q)^2)`. -/
 theorem variance_id_map_cast_logarithmicSeriesMeasure {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) :
     variance id ((logarithmicSeriesMeasure q).map (Nat.cast : ℕ → ℝ)) =
       -q * (q + log (1 - q)) / ((1 - q) ^ 2 * log (1 - q) ^ 2) := by
@@ -205,7 +213,7 @@ theorem charFun_map_cast_logarithmicSeriesMeasure {q : ℝ} (hq0 : 0 < q) (hq1 :
   ring
 
 /-- A real random variable with a logarithmic-series law has mean
-`-q / ((1 - q) log (1 - q))`. -/
+$`-q / ((1 - q) \log (1 - q))`. -/
 theorem integral_of_hasLaw_map_cast_logarithmicSeriesMeasure
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ} {q : ℝ}
     (hX : HasLaw X ((logarithmicSeriesMeasure q).map (Nat.cast : ℕ → ℝ)) P)
@@ -214,7 +222,7 @@ theorem integral_of_hasLaw_map_cast_logarithmicSeriesMeasure
   rw [hX.integral_eq, integral_id_map_cast_logarithmicSeriesMeasure hq0 hq1]
 
 /-- A real random variable with a logarithmic-series law has variance
-`-q (q + log (1 - q)) / ((1 - q)² log (1 - q)²)`. -/
+$`-q (q + \log (1 - q)) / ((1 - q)^2 \log (1 - q)^2)`. -/
 theorem variance_of_hasLaw_map_cast_logarithmicSeriesMeasure
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ} {q : ℝ}
     (hX : HasLaw X ((logarithmicSeriesMeasure q).map (Nat.cast : ℕ → ℝ)) P)

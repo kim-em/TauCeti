@@ -9,32 +9,37 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 public import TauCeti.RingTheory.Polynomial.Hermite.Heat
 import TauCeti.Analysis.SpecialFunctions.Hermite.Orthogonality
 import TauCeti.Probability.Distributions.Gaussian.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite polynomials with a variance parameter against a centred Gaussian
 
-Under the centred Gaussian `N(0, v)`, the Hermite polynomials `Hₙ(x; v) = hermiteHeat n v` whose
-variance parameter is the variance of the law are orthogonal, with
-`∫ Hₘ(x; v) Hₙ(x; v) dN(0, v) = δₘₙ n! vⁿ`, and `Hₙ(·; v)` has mean zero for `n ≥ 1`. These are
-the moments of the Wick powers of a Gaussian random variable. The case `v = 0` is included:
-there `N(0, 0)` is the Dirac mass at `0` and `Hₙ(x; 0) = xⁿ`.
+Under the centred Gaussian $`N(0, v)`, the Hermite polynomials $`H_n(x; v)`, given by
+{name}`TauCeti.hermiteHeat` applied to $`n` and $`v` whose variance parameter is the variance of the
+law are orthogonal, with $`\int H_m(x; v) H_n(x; v) \, dN(0, v) = \delta_{mn} n! v^n`, and
+$`H_n(\cdot; v)` has mean zero for $`n \ge 1`. These are the moments of the Wick powers of a
+Gaussian random variable. The case $`v = 0` is included: there $`N(0, 0)` is the Dirac mass at $`0`
+and $`H_n(x; 0) = x^n`.
 
-The proof scales the standard Gaussian by `√v`
-(`TauCeti.Probability.gaussianReal_zero_one_map_const_mul`)
-and uses `Hₙ(√v z; v) = √vⁿ Heₙ(z)` (`TauCeti.eval_hermiteHeat_sq_mul`) to reduce to the
-orthogonality relation `TauCeti.integral_hermite_mul_hermite_gaussianReal` of the probabilists'
-Hermite polynomials.
+The proof scales the standard Gaussian by $`\sqrt{v}`
+({name}`TauCeti.Probability.gaussianReal_zero_one_map_const_mul`) and uses
+$`H_n(\sqrt{v} z; v) = \sqrt{v}^n \operatorname{He}_n(z)` ({name}`TauCeti.eval_hermiteHeat_sq_mul`)
+to reduce to the orthogonality relation {name}`TauCeti.integral_hermite_mul_hermite_gaussianReal` of
+the probabilists' Hermite polynomials.
 
 ## Main statements
 
-* `TauCeti.integral_eval_hermiteHeat_mul_eval_hermiteHeat_gaussianReal`: the orthogonality
-  relation at variance `v`.
-* `TauCeti.integral_eval_hermiteHeat_gaussianReal`: the mean of `Hₙ(·; v)` under `N(0, v)`.
+* {forward}`TauCeti.integral_eval_hermiteHeat_mul_eval_hermiteHeat_gaussianReal`: the orthogonality
+  relation at variance $`v`.
+* {forward}`TauCeti.integral_eval_hermiteHeat_gaussianReal`: the mean of $`H_n(\cdot; v)` under
+  $`N(0, v)`.
 
 ## References
 
-* D. Nualart, *The Malliavin Calculus and Related Topics*, 2nd ed., Springer, 2006, Lemma 1.1.1,
-  p. 5 (the case of a single Gaussian variable, rescaled to variance `v`).
+* D. Nualart, _The Malliavin Calculus and Related Topics_, 2nd ed., Springer, 2006, Lemma 1.1.1,
+  p. 5 (the case of a single Gaussian variable, rescaled to variance $`v`).
 -/
 
 public section
@@ -44,9 +49,9 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- **Orthogonality at variance `v`.** Under the centred Gaussian `N(0, v)`, the Hermite
-polynomials with variance parameter `v` are orthogonal:
-`∫ Hₘ(x; v) Hₙ(x; v) dN(0, v) = δₘₙ n! vⁿ`. -/
+/-- *Orthogonality at variance {lean}`v`.* Under the centred Gaussian $`N(0, v)`, the Hermite
+polynomials with variance parameter {lean}`v` are orthogonal:
+$`\int H_m(x; v) H_n(x; v) \, dN(0, v) = \delta_{mn} n! v^n`. -/
 theorem integral_eval_hermiteHeat_mul_eval_hermiteHeat_gaussianReal (m n : ℕ) (v : ℝ≥0) :
     ∫ x, (hermiteHeat m (v : ℝ)).eval x * (hermiteHeat n (v : ℝ)).eval x ∂gaussianReal 0 v =
       if m = n then (n.factorial : ℝ) * (v : ℝ) ^ n else 0 := by
@@ -68,8 +73,8 @@ theorem integral_eval_hermiteHeat_mul_eval_hermiteHeat_gaussianReal (m n : ℕ) 
     rw [← two_mul, pow_mul, Real.sq_sqrt v.coe_nonneg, mul_comm]
   · rw [mul_zero]
 
-/-- **Mean at variance `v`.** Under the centred Gaussian `N(0, v)`, the Hermite polynomial with
-variance parameter `v` has mean `1` in degree `0` and mean `0` in every positive degree. -/
+/-- *Mean at variance {lean}`v`.* Under the centred Gaussian $`N(0, v)`, the Hermite polynomial with
+variance parameter {lean}`v` has mean $`1` in degree $`0` and mean $`0` in every positive degree. -/
 theorem integral_eval_hermiteHeat_gaussianReal (n : ℕ) (v : ℝ≥0) :
     ∫ x, (hermiteHeat n (v : ℝ)).eval x ∂gaussianReal 0 v = if n = 0 then 1 else 0 := by
   rcases eq_or_ne n 0 with rfl | hn

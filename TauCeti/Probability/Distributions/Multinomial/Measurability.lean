@@ -8,21 +8,25 @@ module
 public import TauCeti.Probability.Distributions.Multinomial.Basic
 public import TauCeti.MeasureTheory.MeasurableSpace.StdSimplex
 import Mathlib.MeasureTheory.Measure.GiryMonad
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter measurability of the multinomial distribution
 
-The multinomial law is a measurable function of its parameters, the sample size `n : ℕ` and the
-probability vector `p : StdSimplex ℝ≥0 ι`, the simplex carrying the σ-algebra induced by its
-weight vector. This is what lets the multinomial law be used with random parameters: it is a
-measurable map into the Giry space, hence a kernel from the parameter space.
+The multinomial law is a measurable function of its parameters, the sample size $`n : \mathbb{N}`
+and the probability vector $`p : \operatorname{StdSimplex}(\mathbb{R}_{\ge 0}, \iota)`, the simplex
+carrying the σ-algebra induced by its weight vector. This is what lets the multinomial law be used
+with random parameters: it is a measurable map into the Giry space, hence a kernel from the
+parameter space.
 
 ## Main results
 
-* `TauCeti.Probability.measurable_multinomialWeight` — each multinomial weight is a measurable
-  function of the weight vector;
-* `TauCeti.Probability.measurable_multinomialMeasure` — the law is a measurable function of the
-  sample size and the probability vector jointly.
+* {forward}`TauCeti.Probability.measurable_multinomialWeight` — each multinomial weight is a
+  measurable function of the weight vector;
+* {forward}`TauCeti.Probability.measurable_multinomialMeasure` — the law is a measurable function of
+  the sample size and the probability vector jointly.
 -/
 
 public section
@@ -47,8 +51,8 @@ theorem measurable_multinomialWeight (k : ι → ℕ) :
 
 open Classical in
 /-- The multinomial weighted Dirac sum at an arbitrary weight vector is measurable in the weight
-vector. Its total mass is `(∑ i, w i) ^ n`, so it is proof machinery rather than a probability
-family; at the weights of a probability vector it is `multinomialMeasure`. -/
+vector. Its total mass is $`\left(\sum_i w(i)\right)^n`, so it is proof machinery rather than a
+probability family; at the weights of a probability vector it is {name}`multinomialMeasure`. -/
 private theorem measurable_sum_multinomialWeight_smul_dirac (n : ℕ) :
     Measurable fun w : ι → ℝ≥0 =>
       ∑ k ∈ Finset.piAntidiag Finset.univ n, multinomialWeight w k • Measure.dirac k := by
@@ -58,7 +62,7 @@ private theorem measurable_sum_multinomialWeight_smul_dirac (n : ℕ) :
   fun_prop
 
 open Classical in
-/-- **Parameter measurability of the multinomial law**: it is a measurable function of the sample
+/-- *Parameter measurability of the multinomial law*: it is a measurable function of the sample
 size and the probability vector jointly. -/
 @[fun_prop]
 theorem measurable_multinomialMeasure :

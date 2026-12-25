@@ -11,24 +11,29 @@ public import TauCeti.Probability.Exchangeability.ConditionallyIID.Map
 public import TauCeti.Probability.Exchangeability.ConditionallyIID.Unique
 -- Non-public: used to replace the mapped process by an a.e.-equal process.
 import TauCeti.Probability.Exchangeability.ConditionallyIID.Congr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatibility of directing measures with measurable maps
 
-A directing measure is functorial in the state space. If `X` is conditionally i.i.d. with
-directing measure `ν`, then applying a measurable map `g` to every coordinate gives the
-pushforward directing measure `ν.map g`. If the mapped process is also presented with another
-directing measure `ξ`, uniqueness forces `ν.map g = ξ` almost surely.
+A directing measure is functorial in the state space. If $`X` is conditionally i.i.d. with directing
+measure $`\nu`, then applying a measurable map $`g` to every coordinate gives the pushforward
+directing measure $`\operatorname{map}(g, \nu)`. If the mapped process is also presented with
+another directing measure $`\xi`, uniqueness forces $`\operatorname{map}(g, \nu) = \xi` almost
+surely.
 
 The same conclusion holds when the mapped coordinates are first selected along an injection and
 then changed almost surely. This form compares directing measures attached to two different
 presentations of one conditionally i.i.d. family. Countable families of such comparisons can be
-put on one common almost-sure set with `ae_all_iff`.
+put on one common almost-sure set with {name (full := MeasureTheory.ae_all_iff)}`ae_all_iff`.
 
 ## Main results
 
-* `ConditionallyIIDWith.ae_map_directing_eq_of_comp_injective` compares directing measures after
-  a measurable value map, an injective coordinate selection, and an a.e. change of the process.
+* {forward (full := TauCeti.Probability.ConditionallyIIDWith.ae_map_directing_eq_of_comp_injective)}`ConditionallyIIDWith.ae_map_directing_eq_of_comp_injective`
+  compares directing measures after a measurable value map, an injective coordinate selection, and
+  an a.e. change of the process.
 -/
 
 public section
@@ -44,12 +49,13 @@ namespace Probability
 variable {Ω α β ι : Type*} [MeasurableSpace Ω] [MeasurableSpace α] [MeasurableSpace β]
   {μ : Measure Ω} {ν : Ω → ProbabilityMeasure α} {ξ : Ω → ProbabilityMeasure β}
 
-/-- **Directing measures commute almost surely with a measurable value map and an injective
-coordinate selection.**
+/-- *Directing measures commute almost surely with a measurable value map and an injective
+coordinate selection.*
 
-Suppose `ν` directs `X`, while `ξ` directs `Y`. If, after selecting the coordinates of `X` along
-an injection `k`, applying `g` gives `Y` coordinatewise almost surely, then `ξ` is almost surely
-the pushforward of `ν` by `g`.
+Suppose {lean}`ν` directs {lean}`X`, while {lean}`ξ` directs {lean}`Y`. If, after selecting the
+coordinates of {lean}`X` along an injection {lean}`k`, applying {lean}`g` gives {lean}`Y`
+coordinatewise almost surely, then {lean}`ξ` is almost surely the pushforward of {lean}`ν` by
+{lean}`g`.
 
 The base measure may be any finite measure, including zero. The target measurable space must be
 countably generated. -/

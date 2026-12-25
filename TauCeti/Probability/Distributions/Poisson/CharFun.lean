@@ -8,14 +8,18 @@ module
 public import TauCeti.Probability.Distributions.Multinomial.Basic
 public import Mathlib.Probability.Distributions.Poisson.Basic
 
+set_option doc.verso true
+
 /-!
 # Characteristic functions of independent Poisson counts
 
 The Euclidean cast of a finite vector of independent Poisson counts has characteristic function
-`exp (∑ i, r i * (exp (I * t i) - 1))`. Zero rates and empty coordinate types are included.
-This supplies the component transform for Gamma mixtures of Poisson count vectors.
+$`\exp\left(\sum_i r_i \left(\exp(i t_i) - 1\right)\right)`. Zero rates and empty coordinate types
+are included. This supplies the component transform for Gamma mixtures of Poisson count vectors.
 
-The calculation uses Mathlib's `charFun_map_cast_poissonMeasure` and finite-product integration.
+The calculation uses Mathlib's
+{name (full := ProbabilityTheory.charFun_map_cast_poissonMeasure)}`charFun_map_cast_poissonMeasure`
+and finite-product integration.
 -/
 
 public section

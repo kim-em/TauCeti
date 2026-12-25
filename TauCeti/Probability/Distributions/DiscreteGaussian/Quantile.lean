@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.DiscreteGaussian.Cdf
 public import TauCeti.Probability.Quantile.Discrete
 
+set_option doc.verso true
+
 /-!
 # Quantiles of the discrete Gaussian
 
@@ -16,13 +18,13 @@ least integer whose convergent Gaussian cumulative series reaches that level. Eq
 the level is strictly above the preceding cumulative mass and at most the mass through the
 selected integer. In particular, equality at a jump selects that integer.
 
-The one-sided quantile limits at levels zero and one are minus and plus infinity in `EReal`.
+The one-sided quantile limits at levels zero and one are minus and plus infinity in {name}`EReal`.
 The statements concern interior levels, independently of the totalized endpoint values.
 They specialize the integer-cast quantile API and its general infinite-endpoint criteria.
 
 ## References
 
-* C. L. Canonne, G. Kamath and T. Steinke, *The Discrete Gaussian for Differential Privacy*,
+* C. L. Canonne, G. Kamath and T. Steinke, _The Discrete Gaussian for Differential Privacy_,
   2020, arXiv:2004.00010.
 -/
 
@@ -45,8 +47,8 @@ theorem quantile_map_intCast_discreteGaussianMeasure_eq_iff (c : ℝ) {s : ℝ} 
   rw [Measure.quantile_map_intCast_eq_iff _ hu]
   simp_rw [discreteGaussianMeasure_real_Iic c hs]
 
-/-- The lower quantile selects `k` precisely for levels strictly above the cumulative mass
-through `k - 1` and at most the cumulative mass through `k`. -/
+/-- The lower quantile selects {lean}`k` precisely for levels strictly above the cumulative mass
+through $`k - 1` and at most the cumulative mass through {lean}`k`. -/
 theorem quantile_map_intCast_discreteGaussianMeasure_eq_iff_lt_le (c : ℝ) {s : ℝ}
     (hs : 0 < s) {u : ℝ} (hu : u ∈ Ioo 0 1) (k : ℤ) :
     ((discreteGaussianMeasure c s).map (Int.cast : ℤ → ℝ)).quantile u = k ↔

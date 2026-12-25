@@ -9,24 +9,26 @@ public import TauCeti.Probability.Distributions.NoncentralChi.Basic
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.PDF
 import TauCeti.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Densities and support of noncentral chi laws
 
-Substituting `y = (x / s) ^ 2` in the continuous noncentral chi-squared density and multiplying
-by the Jacobian `2 * x / s ^ 2` gives the continuous noncentral chi density on the positive
+Substituting $`y = (x / s)^2` in the continuous noncentral chi-squared density and multiplying
+by the Jacobian $`2 \cdot x / s^2` gives the continuous noncentral chi density on the positive
 half-line. At positive degree this is the density of the noncentral chi law. At degree zero it
-describes only the continuous component, and the atom `exp (-δ ^ 2 / 2)` at zero is kept
+describes only the continuous component, and the atom $`\exp (-\delta^2 / 2)` at zero is kept
 separate.
 
-At positive noncentrality the modified Bessel representation of the noncentral chi-squared
-density gives the classical closed form
-`x / s ^ 2 * exp (-((x / s) ^ 2 + δ ^ 2) / 2) * (x / (s * δ)) ^ (k / 2 - 1) * I (δ * x / s)`,
-where `I` is the modified Bessel function of the first kind of order `k / 2 - 1`.
-At degree two this is the Rice density. The file also identifies the topological support.
+At positive noncentrality the modified Bessel representation of the noncentral chi-squared density
+gives the classical closed form
+$`\frac{x}{s^2} \exp\left(-\frac{(x/s)^2 + \delta^2}{2}\right) \left(\frac{x}{s \delta}\right)^{k/2 - 1} I\left(\frac{\delta x}{s}\right)`,
+where $`I` is the modified Bessel function of the first kind of order $`k / 2 - 1`. At degree two
+this is the Rice density. The file also identifies the topological support.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -217,8 +219,8 @@ theorem noncentralChiPDFReal_two_eq_besselI (δ : ℝ≥0) (hs : 0 < s) (hx : 0 
     simpa only [show (2 : ℝ) / 2 - 1 = 0 by norm_num, Real.rpow_zero, mul_one] using
       noncentralChiPDFReal_eq_besselI (k := 2) (δ := δ) (by norm_num) hδ hs hx
 
-/-- The Rice density in terms of the norm `ν` of the planar Gaussian mean and its positive
-coordinate scale `s`. -/
+/-- The Rice density in terms of the norm {lean}`ν` of the planar Gaussian mean and its positive
+coordinate scale {lean}`s`. -/
 theorem noncentralChiPDFReal_two_div_scale_eq_besselI (ν : ℝ≥0) (hs : 0 < s) (hx : 0 < x) :
     noncentralChiPDFReal 2 (ν / s.toNNReal) s x =
       x / s ^ 2 * exp (-(x ^ 2 + ν ^ 2) / (2 * s ^ 2)) *
@@ -228,7 +230,7 @@ theorem noncentralChiPDFReal_two_div_scale_eq_besselI (ν : ℝ≥0) (hs : 0 < s
   congr 2
   all_goals field_simp [hs.ne']
 
-/-- The real noncentral chi density is continuous on `(0, ∞)` for all parameter values. -/
+/-- The real noncentral chi density is continuous on $`(0, \infty)` for all parameter values. -/
 theorem continuousOn_noncentralChiPDFReal (k : ℝ) (δ : ℝ≥0) (s : ℝ) :
     ContinuousOn (noncentralChiPDFReal k δ s) (Ioi 0) := by
   rcases lt_or_ge k 0 with hk | hk
@@ -259,9 +261,9 @@ theorem continuousOn_noncentralChiPDFReal (k : ℝ) (δ : ℝ≥0) (s : ℝ) :
       (Real.continuousAt_besselI (Or.inl harg.ne'))
       (by fun_prop : Continuous fun z : ℝ ↦ (k / 2 - 1, (δ : ℝ) * z / s)).continuousAt
 
-/-- **Scaled square roots of the continuous noncentral chi-squared component.** The image of
-the continuous noncentral chi-squared component under `s * √·` is the continuous noncentral chi
-component; the substitution is `y = (x / s) ^ 2` on the positive half-line. -/
+/-- *Scaled square roots of the continuous noncentral chi-squared component.* The image of the
+continuous noncentral chi-squared component under $`s \cdot \sqrt{\cdot}` is the continuous
+noncentral chi component; the substitution is $`y = (x / s)^2` on the positive half-line. -/
 private theorem map_withDensity_noncentralChiSquaredPDF (hs : 0 < s) :
     (volume.withDensity (noncentralChiSquaredPDF k (δ ^ 2))).map (fun y ↦ s * √y) =
       volume.withDensity (noncentralChiPDF k δ s) := by
@@ -317,8 +319,8 @@ theorem noncentralChiMeasure_eq_withDensity (hk : 0 < k) (hs : 0 < s) :
   rw [noncentralChiMeasure_of_scale_pos hs, noncentralChiSquaredMeasure_eq_withDensity hk,
     map_withDensity_noncentralChiSquaredPDF hs]
 
-/-- At degree zero and positive scale, the atom at zero has mass `exp (-δ ^ 2 / 2)` and the
-density describes the remaining continuous component, including the pure-atom case `δ = 0`. -/
+/-- At degree zero and positive scale, the atom at zero has mass {lean}`exp (-δ ^ 2 / 2)` and the
+density describes the remaining continuous component, including the pure-atom case $`\delta = 0`. -/
 theorem noncentralChiMeasure_zero_degree_eq_atom_add_withDensity (δ : ℝ≥0) (hs : 0 < s) :
     noncentralChiMeasure 0 δ s =
       ENNReal.ofReal (exp (-(δ : ℝ) ^ 2 / 2)) • Measure.dirac 0 +
@@ -368,7 +370,7 @@ theorem hasPDF_of_hasLaw_noncentralChiMeasure (hk : 0 < k) (hs : 0 < s)
   exact hX.hasPDF (measurable_noncentralChiPDF k δ s).aemeasurable
 
 /-- The canonical density of a positive-degree noncentral chi variable agrees almost everywhere
-with `noncentralChiPDF`. -/
+with {name}`noncentralChiPDF`. -/
 theorem pdf_eq_noncentralChiPDF_of_hasLaw_noncentralChiMeasure (hk : 0 < k) (hs : 0 < s)
     (hX : HasLaw X (noncentralChiMeasure k δ s) P) :
     pdf X P =ᵐ[volume] noncentralChiPDF k δ s := by
@@ -376,7 +378,7 @@ theorem pdf_eq_noncentralChiPDF_of_hasLaw_noncentralChiMeasure (hk : 0 < k) (hs 
   exact hX.pdf_eq (measurable_noncentralChiPDF k δ s).aemeasurable
 
 /-- The support is empty for negative degree, the singleton zero at zero degree and
-noncentrality, and `[0, ∞)` in every other case of positive scale. -/
+noncentrality, and $`[0, \infty)` in every other case of positive scale. -/
 @[simp]
 theorem support_noncentralChiMeasure (k : ℝ) (δ : ℝ≥0) (hs : 0 < s) :
     (noncentralChiMeasure k δ s).support =

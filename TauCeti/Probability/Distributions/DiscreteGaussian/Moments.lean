@@ -10,6 +10,8 @@ public import Mathlib.Probability.Moments.MGFAnalytic
 public import Mathlib.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 
+set_option doc.verso true
+
 /-!
 # Moments of the discrete Gaussian
 
@@ -21,7 +23,7 @@ reflection about the center forces the mean to equal the center.
 
 ## References
 
-* C. L. Canonne, G. Kamath and T. Steinke, *The Discrete Gaussian for Differential Privacy*,
+* C. L. Canonne, G. Kamath and T. Steinke, _The Discrete Gaussian for Differential Privacy_,
   2020, arXiv:2004.00010.
 -/
 

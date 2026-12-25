@@ -12,28 +12,30 @@ public import TauCeti.MeasureTheory.Measure.Dirac
 public import TauCeti.Analysis.Matrix.CovariancePseudoInverse
 import TauCeti.Probability.Distributions.Gaussian.Density
 
+set_option doc.verso true
+
 /-!
 # Exact supports of Gaussian-Gram Wishart laws
 
-The standard Gaussian-Gram law of degree `ν` has support the positive-semidefinite matrices
-of rank at most `ν`, not merely the almost-sure maximal-rank stratum. For any positive-semidefinite
-scale `S`, its support is the congruence image of this cone by `CFC.sqrt S`. This image is closed,
-including at singular scales, so no additional closure is needed. Equivalently, the support
-consists of the positive-semidefinite matrices of rank at most `ν` fixed by congruence with the
-orthogonal range projector of `S`.
+The standard Gaussian-Gram law of degree $`\nu` has support the positive-semidefinite matrices of
+rank at most $`\nu`, not merely the almost-sure maximal-rank stratum. For any positive-semidefinite
+scale $`S`, its support is the congruence image of this cone by {name}`CFC.sqrt` of $`S`. This image
+is closed, including at singular scales, so no additional closure is needed. Equivalently, the
+support consists of the positive-semidefinite matrices of rank at most $`\nu` fixed by congruence
+with the orthogonal range projector of $`S`.
 
 The formulas include degree zero, zero scale, and dimension zero. Invalid scales retain the
-existing Dirac fallback of `TauCeti.Probability.wishartGramMeasure_of_not_posSemidef`;
+existing Dirac fallback of {name}`TauCeti.Probability.wishartGramMeasure_of_not_posSemidef`;
 their square root vanishes, so the congruence-image formula still applies.
 
-The algebraic inputs are `TauCeti.Probability.range_wishartGram`, the closed congruence-image
-results in `TauCeti.MeasureTheory.Measure.SymmetricMatrix.GramCone`, and
-`Matrix.mul_covariancePseudoInverse_mul`. The probabilistic inputs are full support of the
+The algebraic inputs are {name}`TauCeti.Probability.range_wishartGram`, the closed congruence-image
+results in {module}`TauCeti.MeasureTheory.Measure.SymmetricMatrix.GramCone`, and
+{name}`Matrix.mul_covariancePseudoInverse_mul`. The probabilistic inputs are full support of the
 standard Gaussian and support under continuous pushforward.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapter 3.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapter 3.
 -/
 
 public section
@@ -88,9 +90,9 @@ theorem support_wishartGramMeasure (ν : ℕ) (S : Matrix (Fin p) (Fin p) ℝ) :
     simp [Matrix.symmetricCongruenceLinearMap_zero, Set.Nonempty.image_const ⟨0, hmem⟩]
 
 /-- An algebraic characterization of Gaussian-Gram support: positive semidefiniteness,
-rank at most the degree, and invariance under congruence with `S * S.covariancePseudoInverse`.
-For positive-semidefinite `S`, this matrix is the orthogonal range projector; for invalid
-scales it is zero, forcing `A = 0`. -/
+rank at most the degree, and invariance under congruence with {lean}`S * S.covariancePseudoInverse`.
+For positive-semidefinite {lean}`S`, this matrix is the orthogonal range projector; for invalid
+scales it is zero, forcing $`A = 0`. -/
 theorem mem_support_wishartGramMeasure_iff (ν : ℕ) (S : Matrix (Fin p) (Fin p) ℝ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     A ∈ (wishartGramMeasure ν S).support ↔

@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.FisherSnedecor.ChiSquared
 public import TauCeti.Probability.Distributions.Gaussian.Isotropic
 
+set_option doc.verso true
+
 /-!
 # Fisher–Snedecor laws from Gaussian projections
 

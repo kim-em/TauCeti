@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Probability.Exchangeability.PathSpace.ContractableLaw
 
+set_option doc.verso true
+
 /-!
 # Exchangeable path laws are contractable
 
-This file records the path-space form of the bridge from exchangeability to
-contractability: an exchangeable finite measure on one-sided path space is invariant under
-every strictly increasing reindexing of time. The process-level theorem remains available in
-`TauCeti.Probability.Exchangeability.Contractability`; this file is the corresponding
-`ExchangeableLaw` to `ContractableLaw` adapter.
+This file records the path-space form of the bridge from exchangeability to contractability: an
+exchangeable finite measure on one-sided path space is invariant under every strictly increasing
+reindexing of time. The process-level theorem remains available in
+{module -checked}`TauCeti.Probability.Exchangeability.Contractability`; this file is the
+corresponding {name}`TauCeti.Probability.ExchangeableLaw` to
+{name}`TauCeti.Probability.ContractableLaw` adapter.
 -/
 
 public section

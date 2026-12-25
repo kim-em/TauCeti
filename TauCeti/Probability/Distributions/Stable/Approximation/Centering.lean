@@ -8,10 +8,12 @@ module
 public import TauCeti.Probability.Distributions.Stable.Approximation.Support
 import TauCeti.Analysis.SpecialFunctions.Integrals.PowerSin
 
+set_option doc.verso true
+
 /-!
 # Divergent centering of skewed stable approximations
 
-At shapes `1 ≤ α < 2`, the sine compensator of a stable Lévy measure tends to positive
+At shapes $`1 \le \alpha < 2`, the sine compensator of a stable Lévy measure tends to positive
 infinity for positive skewness and negative infinity for negative skewness as the jump
 cutoff tends to zero. At full positive, respectively negative, skewness, every fixed right,
 respectively left, half-line eventually lies in the support of the corresponding compensated
@@ -23,7 +25,7 @@ limiting law also requires control of the independent small-jump remainder.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 

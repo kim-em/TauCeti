@@ -11,25 +11,27 @@ public import TauCeti.Probability.Distributions.LKJ.Symmetry
 import TauCeti.MeasureTheory.Constructions.Pi
 import Mathlib.Logic.Equiv.Fintype
 
+set_option doc.verso true
+
 /-!
 # Principal blocks of LKJ correlation matrices
 
-The partial correlations used to construct a `p × p` LKJ correlation matrix of shape `η`
-are centered symmetric Beta variables of shape `η + (p - j - 2) / 2`, where `j` is the
-zero-based column. Selecting the leading `q × q` block retains exactly the corresponding
-partial correlations. Their shapes are those of the `q`-dimensional construction with shape
-`η + (p - q) / 2`.
+The partial correlations used to construct a $`p \times p` LKJ correlation matrix of shape $`\eta`
+are centered symmetric Beta variables of shape $`\eta + (p - j - 2) / 2`, where $`j` is the
+zero-based column. Selecting the leading $`q \times q` block retains exactly the corresponding
+partial correlations. Their shapes are those of the $`q`-dimensional construction with shape
+$`\eta + (p - q) / 2`.
 
 This file proves that marginal identity directly for the product-measure Gram pushforwards.
 It also proves the projection identity for arbitrary independent partial-correlation laws.
 Neither identity needs a density representation of the resulting matrix measure.
 Empty and singleton blocks are included.
 
-For the density-defined LKJ law, every principal block of size `q` in dimension `p` has
-LKJ shape `η + (p - q) / 2`. The leading-block identity for the independent-Beta construction
-gives this marginal, and permutation invariance permits any injective selection of coordinates.
-The block is bundled in the symmetric carrier using congruence by the selected rows of the
-identity matrix. The law identity and its `HasLaw` corollary include empty and singleton blocks.
+For the density-defined LKJ law, every principal block of size $`q` in dimension $`p` has LKJ shape
+$`\eta + (p - q) / 2`. The leading-block identity for the independent-Beta construction gives this
+marginal, and permutation invariance permits any injective selection of coordinates. The block is
+bundled in the symmetric carrier using congruence by the selected rows of the identity matrix. The
+law identity and its {name}`ProbabilityTheory.HasLaw` corollary include empty and singleton blocks.
 
 ## References
 
@@ -61,8 +63,8 @@ theorem map_submatrix_partialCorrelationGram_pi (h : q ≤ p)
   rw [← hm, Measure.map_map continuous_partialCorrelationGram.measurable (by fun_prop)]
   rfl
 
-/-- A leading `q × q` block of the independent-Beta correlation construction in dimension `p`
-has the same construction in dimension `q` with shape increased by `(p - q) / 2`.
+/-- A leading $`q \times q` block of the independent-Beta correlation construction in dimension
+{lean}`p` has the same construction in dimension {lean}`q` with shape increased by $`(p - q) / 2`.
 Dimensions are cast to the reals before subtraction and division. -/
 theorem map_submatrix_partialCorrelationGram_pi_betaMeasure (h : q ≤ p)
     {η : ℝ} (hη : 0 < η) :
@@ -128,8 +130,8 @@ private theorem map_leadingBlock_lkjMeasure (h : q ≤ p) {η : ℝ} (hη : 0 < 
   simp [Matrix.transpose_submatrix,
     Matrix.submatrix_one_mul_mul_submatrix_one]
 
-/-- Every principal `q × q` block of an LKJ matrix in dimension `p` has LKJ shape
-`η + (p - q) / 2`. The selection may have any order, and empty and singleton blocks are
+/-- Every principal $`q \times q` block of an LKJ matrix in dimension {lean}`p` has LKJ shape
+$`\eta + (p - q) / 2`. The selection may have any order, and empty and singleton blocks are
 included. Congruence by the selected rows of the identity reads the principal submatrix. -/
 theorem map_symmetricCongruenceLinearMap_submatrix_one_lkjMeasure
     (f : Fin q → Fin p) (hf : Function.Injective f) {η : ℝ} (hη : 0 < η) :

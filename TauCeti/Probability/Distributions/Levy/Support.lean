@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Levy.Basic
 public import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Support of the Lévy distribution
 
@@ -20,7 +22,7 @@ totalized zero-law convention.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer (2020),
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer (2020),
   chapter 1.
 -/
 

@@ -12,31 +12,35 @@ import TauCeti.Analysis.SpecialFunctions.Exp.FallingFactorial
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 public import TauCeti.Probability.GeneratingFunction
 public import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments and generating functions of the Poisson distribution
 
 This file develops the probability-generating function of the native Poisson law and the elementary
-analytic API of the real-valued Poisson law. For a rate
-`r : ℝ≥0`, the cast law `Po(ℝ, r)` has all exponential moments, moment-generating function
-`exp (r * (exp t - 1))`, which extends to the complex moment-generating function
-`z ↦ exp (r * (exp z - 1))` at every complex `z`, cumulant-generating function `r * (exp t - 1)`,
-and both mean and variance equal to `r`.
+analytic API of the real-valued Poisson law. For a rate $`r : \mathbb{R}\ge0`, the cast law
+$`\operatorname{Po}(\mathbb{R}, r)` has all exponential moments, moment-generating function
+$`\exp (r \cdot (\exp t - 1))`, which extends to the complex moment-generating function
+$`z \mapsto \exp (r \cdot (\exp z - 1))` at every complex $`z`, cumulant-generating function
+$`r \cdot (\exp t - 1)`, and both mean and variance equal to $`r`.
 
 The zero-rate law is recorded explicitly as the point mass at zero.
 
-The series calculations for the probability-generating function and the complex
-moment-generating function follow the calculation of
-`ProbabilityTheory.charFun_map_cast_poissonMeasure` in Mathlib; the moment-generating function is
-its value at `exp t`. The same series, together with the factorial-moment series
-`∑ k, exp (-r) r ^ k / k! * k.descFactorial n = r ^ n`, is also stated as a `HasSum`, the form in
-which Poisson mixtures consume it. The moment formulas are then obtained by differentiating the
-moment-generating function. The results in `ProbabilityTheory.HasLaw` transfer the native
-probability-generating function and the cast law's moment and transform theory to random variables.
+The series calculations for the probability-generating function and the complex moment-generating
+function follow the calculation of {name}`ProbabilityTheory.charFun_map_cast_poissonMeasure` in
+Mathlib; the moment-generating function is its value at $`\exp t`. The same series, together with
+the factorial-moment series
+$`\sum_k \exp(-r) r^k / k! \cdot \operatorname{descFactorial}(k, n) = r^n`, is also stated as a
+{name}`HasSum`, the form in which Poisson mixtures consume it. The moment formulas are then obtained
+by differentiating the moment-generating function. The results in {name}`ProbabilityTheory.HasLaw`
+transfer the native probability-generating function and the cast law's moment and transform theory
+to random variables.
 
-Mathlib's `ProbabilityTheory.IndepFun.hasLaw_add_poissonMeasure`, that sums of independent Poisson
-variables are Poisson, is extended to the increments of sums of independent natural-valued
-processes in `ProbabilityTheory.IndepFun.hasLaw_add_sub_add_poissonMeasure`.
+Mathlib's {name}`ProbabilityTheory.IndepFun.hasLaw_add_poissonMeasure`, that sums of independent
+Poisson variables are Poisson, is extended to the increments of sums of independent natural-valued
+processes in {forward}`ProbabilityTheory.IndepFun.hasLaw_add_sub_add_poissonMeasure`.
 -/
 
 public section
@@ -53,11 +57,12 @@ theorem poissonMeasure_zero : poissonMeasure 0 = Measure.dirac 0 := by
   intro n
   cases n <;> simp [poissonMeasure_singleton]
 
-/-- A Poisson law of rate `r` has mass `exp (-r)` at zero. -/
+/-- A Poisson law of rate {lean}`r` has mass {lean}`exp (-r)` at zero. -/
 theorem poissonMeasure_real_singleton_zero (r : ℝ≥0) : Po(r).real {0} = exp (-(r : ℝ)) := by
   simp [poissonMeasure_real_singleton]
 
-/-- A point mass of size `max (1 - r) 0` at zero is dominated by the Poisson law of rate `r`. -/
+/-- A point mass of size {lean}`max (1 - r) 0` at zero is dominated by the Poisson law of rate
+{lean}`r`. -/
 theorem smul_dirac_zero_le_poissonMeasure (r : ℝ≥0) :
     ENNReal.ofReal (1 - (r : ℝ)) • Measure.dirac 0 ≤ poissonMeasure r := by
   calc
@@ -88,7 +93,7 @@ theorem poissonMeasure_singleton_ne_zero_iff (r : ℝ≥0) (n : ℕ) :
       positivity
 
 /-- The probability-generating series of a Poisson law: weighted by the Poisson masses, the powers
-`z ^ k` sum to `exp ((z - 1) * r)`. -/
+$`z^k` sum to {lean}`exp ((z - 1) * r)`. -/
 theorem hasSum_pow_poissonMeasure (r : ℝ≥0) (z : ℝ) :
     HasSum (fun k : ℕ ↦ Real.exp (-r) * (r : ℝ) ^ k / k ! * z ^ k)
       (Real.exp ((z - 1) * r)) := by
@@ -103,8 +108,9 @@ end TauCeti.Probability
 
 namespace ENNReal
 
-/-- **The Poisson series.** For `r c : ℝ≥0`, `∑ₙ e^{-r} (c r)ⁿ / n! = e^{(c - 1) r}`; at `c = 1`
-the Poisson weights `e^{-r} rⁿ / n!` sum to `1`. -/
+/-- *The Poisson series.* For $`r c : \mathbb{R}\ge0`,
+$`\sum_n e^{-r} (c r)^n / n! = e^{(c - 1) r}`; at $`c = 1` the Poisson weights $`e^{-r} r^n / n!`
+sum to $`1`. -/
 theorem tsum_coe_expNeg_mul_pow_div_factorial (r c : ℝ≥0) :
     ∑' n : ℕ, (expNeg r : ℝ≥0∞) * ((c : ℝ≥0∞) * r) ^ n / n.factorial =
       ENNReal.ofReal (Real.exp ((c - 1) * r)) := by
@@ -132,7 +138,7 @@ end ENNReal
 namespace TauCeti.Probability
 
 /-- The factorial moments of a Poisson law as a weighted series: weighted by the Poisson masses,
-the falling factorials `k.descFactorial n` sum to `r ^ n`. -/
+the falling factorials {name}`Nat.descFactorial` $`k` $`n` sum to $`r^n`. -/
 theorem hasSum_descFactorial_poissonMeasure (r : ℝ≥0) (n : ℕ) :
     HasSum (fun k : ℕ ↦ Real.exp (-r) * (r : ℝ) ^ k / k ! * (k.descFactorial n : ℝ))
       ((r : ℝ) ^ n) := by
@@ -161,16 +167,16 @@ theorem pgf_poissonMeasure (r : ℝ≥0) (t : ℝ) :
   simp only [smul_eq_mul, id_eq]
   rw [(hasSum_pow_poissonMeasure r t).tsum_eq, mul_comm]
 
-/-- The moment-generating function of a real-valued Poisson law of rate `r` is
-`t ↦ exp (r * (exp t - 1))`. -/
+/-- The moment-generating function of a real-valued Poisson law of rate {lean}`r` is
+$`t \mapsto \exp (r \cdot (\exp t - 1))`. -/
 @[simp]
 theorem mgf_id_map_cast_poissonMeasure (r : ℝ≥0) :
     mgf (fun x : ℝ ↦ x) Po(ℝ, r) = fun t ↦ exp ((r : ℝ) * (exp t - 1)) := by
   ext t
   exact (mgf_id_map_natCast _ t).trans (pgf_poissonMeasure r _)
 
-/-- The complex moment-generating function of a real-valued Poisson law of rate `r` is
-`z ↦ exp (r * (exp z - 1))`. -/
+/-- The complex moment-generating function of a real-valued Poisson law of rate {lean}`r` is
+$`z \mapsto \exp (r \cdot (\exp z - 1))`. -/
 @[simp]
 theorem complexMGF_id_map_cast_poissonMeasure (r : ℝ≥0) :
     complexMGF (fun x : ℝ ↦ x) Po(ℝ, r) =
@@ -197,7 +203,7 @@ theorem integrable_exp_mul_id_map_cast_poissonMeasure (r : ℝ≥0) (t : ℝ) :
   rw [← mgf_pos_iff, mgf_id_map_cast_poissonMeasure]
   exact exp_pos _
 
-/-- The exponential-integrability domain of a real-valued Poisson law is all of `ℝ`. -/
+/-- The exponential-integrability domain of a real-valued Poisson law is all of $`\mathbb{R}`. -/
 @[simp]
 theorem integrableExpSet_id_map_cast_poissonMeasure (r : ℝ≥0) :
     integrableExpSet (fun x : ℝ ↦ x) Po(ℝ, r) = Set.univ := by
@@ -209,8 +215,8 @@ theorem memLp_id_map_cast_poissonMeasure (r p : ℝ≥0) : MemLp id p Po(ℝ, r)
   have h : integrableExpSet id Po(ℝ, r) = Set.univ := integrableExpSet_id_map_cast_poissonMeasure r
   exact memLp_of_mem_interior_integrableExpSet (by simp [h]) p
 
-/-- The cumulant-generating function of a real-valued Poisson law of rate `r` is
-`t ↦ r * (exp t - 1)`. -/
+/-- The cumulant-generating function of a real-valued Poisson law of rate {lean}`r` is
+$`t \mapsto r \cdot (\exp t - 1)`. -/
 @[simp]
 theorem cgf_id_map_cast_poissonMeasure (r : ℝ≥0) :
     cgf (fun x : ℝ ↦ x) Po(ℝ, r) = fun t ↦ (r : ℝ) * (exp t - 1) := by
@@ -227,7 +233,7 @@ theorem integral_id_map_cast_poissonMeasure (r : ℝ≥0) :
   rw [deriv_fun_mul (by fun_prop) (by fun_prop), deriv_fun_sub (by fun_prop) (by fun_prop)]
   simp
 
-/-- The second raw moment of a real-valued Poisson law is `r ^ 2 + r`. -/
+/-- The second raw moment of a real-valued Poisson law is $`r^2 + r`. -/
 @[simp]
 theorem integral_sq_map_cast_poissonMeasure (r : ℝ≥0) :
     ∫ x, x ^ 2 ∂Po(ℝ, r) = (r : ℝ) ^ 2 + r := by
@@ -270,7 +276,7 @@ theorem variance_id_map_cast_poissonMeasure (r : ℝ≥0) :
   ring
 
 /-- Every real power of the native Poisson count is integrable. For negative exponents this uses
-Lean's totalized `Real.rpow`, which assigns zero to a zero base. -/
+Lean's totalized {name}`Real.rpow`, which assigns zero to a zero base. -/
 @[simp]
 theorem integrable_natCast_rpow_poissonMeasure (r : ℝ≥0) (p : ℝ) :
     Integrable (fun n : ℕ ↦ (n : ℝ) ^ p) (poissonMeasure r) := by
@@ -282,7 +288,7 @@ theorem integrable_natCast_rpow_poissonMeasure (r : ℝ≥0) (p : ℝ) :
   · exact MeasureTheory.integrable_natCast_rpow_of_nonpos hp
 
 /-- Every real power of the identity is integrable under the real-valued Poisson law, using Lean's
-totalized `Real.rpow` at zero. -/
+totalized {name}`Real.rpow` at zero. -/
 @[simp]
 theorem integrable_rpow_id_map_cast_poissonMeasure (r : ℝ≥0) (p : ℝ) :
     Integrable (fun x : ℝ ↦ x ^ p) Po(ℝ, r) :=
@@ -334,8 +340,8 @@ theorem pgf_poissonMeasure {N : Ω → ℕ} (hN : HasLaw N (poissonMeasure r) P)
 
 grind_pattern pgf_poissonMeasure => HasLaw N (poissonMeasure r) P, pgf N P
 
-/-- The parity moment of a Poisson random variable: `E[(-1)^N] = e^(-2r)`, the value of the
-probability-generating function at `-1`. -/
+/-- The parity moment of a Poisson random variable: $`E[(-1)^N] = e^{-2r}`, the value of the
+probability-generating function at $`-1`. -/
 theorem integral_neg_one_pow_poissonMeasure {N : Ω → ℕ} (hN : HasLaw N (poissonMeasure r) P) :
     ∫ ω, (-1 : ℝ) ^ N ω ∂P = Real.exp (-(2 * r)) := by
   rw [← pgf_def, hN.pgf_poissonMeasure]
@@ -347,7 +353,8 @@ theorem integrable_exp_mul_map_cast_poissonMeasure
     Integrable (fun ω ↦ Real.exp (t * X ω)) P :=
   hX.integrable_fun_comp (integrable_exp_mul_id_map_cast_poissonMeasure r t)
 
-/-- The exact exponential-integrability domain of a Poisson random variable is all of `ℝ`. -/
+/-- The exact exponential-integrability domain of a Poisson random variable is all of $`\mathbb{R}`.
+-/
 theorem integrableExpSet_map_cast_poissonMeasure (hX : HasLaw X Po(ℝ, r) P) :
     integrableExpSet X P = Set.univ := by
   exact hX.integrableExpSet_eq.trans (integrableExpSet_id_map_cast_poissonMeasure r)
@@ -356,24 +363,25 @@ grind_pattern integrableExpSet_map_cast_poissonMeasure =>
   HasLaw X Po(ℝ, r) P, integrableExpSet X P
 
 /-- Every real power of the cast of a native Poisson random variable is integrable. For a negative
-exponent this uses Lean's totalized `Real.rpow`, so the integrand vanishes at zero. -/
+exponent this uses Lean's totalized {name}`Real.rpow`, so the integrand vanishes at zero. -/
 theorem integrable_natCast_rpow_poissonMeasure
     {N : Ω → ℕ} (hN : HasLaw N (poissonMeasure r) P) (p : ℝ) :
     Integrable (fun ω ↦ (N ω : ℝ) ^ p) P :=
   hN.integrable_fun_comp (TauCeti.Probability.integrable_natCast_rpow_poissonMeasure r p)
 
 /-- Every real power of a Poisson random variable is integrable. For a negative exponent this uses
-Lean's totalized `Real.rpow`, so the integrand is zero wherever the random variable is zero. -/
+Lean's totalized {name}`Real.rpow`, so the integrand is zero wherever the random variable is zero.
+-/
 theorem integrable_rpow_map_cast_poissonMeasure (hX : HasLaw X Po(ℝ, r) P) (p : ℝ) :
     Integrable (fun ω ↦ X ω ^ p) P :=
   hX.integrable_fun_comp (integrable_rpow_id_map_cast_poissonMeasure r p)
 
-/-- A Poisson random variable belongs to every finite `Lᵖ` space. -/
+/-- A Poisson random variable belongs to every finite $`L^p` space. -/
 theorem memLp_map_cast_poissonMeasure (hX : HasLaw X Po(ℝ, r) P) (p : ℝ≥0) :
     MemLp X p P :=
   hX.memLp (memLp_id_map_cast_poissonMeasure r p)
 
-/-- The second raw moment of a Poisson random variable is `r² + r`. -/
+/-- The second raw moment of a Poisson random variable is $`r^2 + r`. -/
 theorem integral_sq_map_cast_poissonMeasure (hX : HasLaw X Po(ℝ, r) P) :
     ∫ ω, X ω ^ 2 ∂P = (r : ℝ) ^ 2 + r := by
   rw [← Function.comp_def (f := fun x : ℝ ↦ x ^ 2), hX.integral_comp (by fun_prop),
@@ -391,8 +399,8 @@ theorem mgf_map_cast_poissonMeasure (hX : HasLaw X Po(ℝ, r) P) :
 
 grind_pattern mgf_map_cast_poissonMeasure => HasLaw X Po(ℝ, r) P, mgf X P
 
-/-- The complex moment-generating function of a Poisson random variable of rate `r` is
-`z ↦ exp (r * (exp z - 1))`. -/
+/-- The complex moment-generating function of a Poisson random variable of rate {lean}`r` is
+$`z \mapsto \exp (r \cdot (\exp z - 1))`. -/
 theorem complexMGF_map_cast_poissonMeasure (hX : HasLaw X Po(ℝ, r) P) :
     complexMGF X P = fun z ↦ Complex.exp ((r : ℝ) * (Complex.exp z - 1)) := by
   rw [← complexMGF_id_map hX.aemeasurable, hX.map_eq]
@@ -435,9 +443,10 @@ end ProbabilityTheory.HasLaw
 
 namespace ProbabilityTheory
 
-/-- If `M` and `N` are natural-valued processes with independent paths, almost surely ordered at
-the times `s` and `t`, whose increments from `s` to `t` are Poisson of parameters `a` and `b`, then
-the increment of `M + N` from `s` to `t` is Poisson of parameter `a + b`. -/
+/-- If {lean}`M` and {lean}`N` are natural-valued processes with independent paths, almost surely
+ordered at the times {lean}`s` and {lean}`t`, whose increments from {lean}`s` to {lean}`t` are
+Poisson of parameters {lean}`a` and {lean}`b`, then the increment of $`M + N` from {lean}`s` to
+{lean}`t` is Poisson of parameter $`a + b`. -/
 theorem IndepFun.hasLaw_add_sub_add_poissonMeasure {T Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {M N : T → Ω → ℕ} {a b : ℝ≥0} {s t : T}
     (hMN : IndepFun (fun ω t ↦ M t ω) (fun ω t ↦ N t ω) P)

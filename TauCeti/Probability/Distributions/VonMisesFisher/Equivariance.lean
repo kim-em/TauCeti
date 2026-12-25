@@ -8,20 +8,22 @@ module
 public import TauCeti.Probability.Distributions.VonMisesFisher.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Orthogonal equivariance of von Mises–Fisher laws
 
 A linear isometric equivalence transports a von Mises–Fisher law by transporting its natural
-parameter, or its unit direction while keeping the concentration fixed. Consequently its
-embedded mean transforms as a vector. The corresponding `HasLaw` statements transport
+parameter, or its unit direction while keeping the concentration fixed. Consequently its embedded
+mean transforms as a vector. The corresponding {name}`ProbabilityTheory.HasLaw` statements transport
 random points between the unit spheres of the two ambient spaces.
 
-The transport argument uses `LinearIsometryEquiv.map_uniformSphereMeasure` and
-`MeasureTheory.Measure.map_withDensity_eq_withDensity`.
+The transport argument uses {name}`LinearIsometryEquiv.map_uniformSphereMeasure` and
+{name}`MeasureTheory.Measure.map_withDensity_eq_withDensity`.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), §9.3.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), §9.3.
 -/
 
 public section

@@ -14,68 +14,64 @@ public import Mathlib.Probability.HasLaw
 import Mathlib.Algebra.Order.Star.Real
 import Mathlib.Analysis.Matrix.PosDef
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The nonsingular Wishart family
 
-The nonsingular Wishart law `TauCeti.Probability.nonsingularWishartMeasure n S` is the law on the
-symmetric-matrix subspace whose density against `TauCeti.symmetricLebesgue` is
-`(det A) ^ ((n - p - 1) / 2) * exp (-trace (S⁻¹ * A) / 2)`, normalized by
-`2 ^ (n p / 2) * (det S) ^ (n / 2) * Γ_p(n / 2)` and supported on the positive-definite cone.
-Its degree `n` is a real parameter, restricted to `p - 1 < n`, which in positive dimension is the
-range where the density is integrable; its scale `S` is positive definite, since a singular
+The nonsingular Wishart law {forward_lean}`TauCeti.Probability.nonsingularWishartMeasure n S` is the
+law on the symmetric-matrix subspace whose density against {name}`TauCeti.symmetricLebesgue` is
+$`(\det A)^{(n - p - 1) / 2} \cdot \exp(-\operatorname{trace}(S^{-1} A) / 2)`, normalized by
+$`2^{n p / 2} \cdot (\det S)^{n / 2} \cdot \Gamma_p(n / 2)` and supported on the positive-definite
+cone. Its degree $`n` is a real parameter, restricted to $`p - 1 < n`, which in positive dimension
+is the range where the density is integrable; its scale $`S` is positive definite, since a singular
 positive-semidefinite scale concentrates the law on a proper subspace, where it has no density at
 all. Outside those two parameter conditions the definition sets the measure to zero.
 
-The normalization is the one attached to `TauCeti.symmetricLebesgue`, whose coordinate unit cube
-has measure one; no other Haar normalization of the symmetric matrices produces the classical
+The normalization is the one attached to {name}`TauCeti.symmetricLebesgue`, whose coordinate unit
+cube has measure one; no other Haar normalization of the symmetric matrices produces the classical
 Wishart constants.
 
 Dimension zero needs no separate definition: the symmetric space is then a single point,
-`TauCeti.symmetricLebesgue 0` is a Dirac mass, and the empty determinants, trace and normalizing
-constant leave the density equal to `1`, so for `-1 < n` the law is that Dirac mass.
+{lean}`TauCeti.symmetricLebesgue 0` is a Dirac mass, and the empty determinants, trace and
+normalizing constant leave the density equal to $`1`, so for $`-1 < n` the law is that Dirac mass.
 
 ## Main definitions
 
-* `TauCeti.Probability.nonsingularWishartPDFReal` and `TauCeti.Probability.nonsingularWishartPDF` —
-  the Wishart density,
-  real- and `ℝ≥0∞`-valued.
-* `TauCeti.Probability.nonsingularWishartMeasure` — the nonsingular Wishart law.
+* {forward}`TauCeti.Probability.nonsingularWishartPDFReal` and
+  {forward}`TauCeti.Probability.nonsingularWishartPDF` — the Wishart density, real- and
+  $`\mathbb{R}\ge0\infty`-valued.
+* {forward}`TauCeti.Probability.nonsingularWishartMeasure` — the nonsingular Wishart law.
 
 ## Main results
 
-* `TauCeti.Probability.nonsingularWishartPDFReal_pos_iff` — at a valid degree and scale the density
-  is
-  positive exactly on the positive-definite cone.
-* `TauCeti.Probability.nonsingularWishartMeasure_of_posDef` — at a valid degree and scale the law is
-  the
-  density against `TauCeti.symmetricLebesgue`, while
-  `TauCeti.Probability.nonsingularWishartMeasure_of_not_posDef` and
-  `TauCeti.Probability.nonsingularWishartMeasure_of_le` describe the two invalid branches.
-* `TauCeti.Probability.ae_posDef_nonsingularWishartMeasure` — the sampled matrix is positive
-  definite almost
-  everywhere, so by `TauCeti.Probability.map_subtype_val_comap_nonsingularWishartMeasure` the law is
-  recovered
-  from its lift to the cone.
-* `TauCeti.Probability.hasPDF_of_hasLaw_nonsingularWishartMeasure` and
-  `TauCeti.Probability.rnDeriv_nonsingularWishartMeasure` — a Wishart random matrix has a density
-  against
-  `TauCeti.symmetricLebesgue`, and at a valid degree and scale the law's Radon–Nikodym
-  derivative is `TauCeti.Probability.nonsingularWishartPDF`.
-* `TauCeti.Probability.nonsingularWishartMeasure_zero` — in dimension zero the law is the Dirac mass
-  at
-  the unique symmetric matrix, hence a probability measure.
-* `TauCeti.Probability.measurable_nonsingularWishartMeasure` — the law is measurable jointly in its
-  real
-  degree and every coordinate of its scale matrix, and
-  `TauCeti.Probability.measurable_nonsingularWishartMeasure_selfAdjoint` is the form with the scale
-  ranging
-  over the symmetric-matrix carrier.
+* {forward}`TauCeti.Probability.nonsingularWishartPDFReal_pos_iff` — at a valid degree and scale the
+  density is positive exactly on the positive-definite cone.
+* {forward}`TauCeti.Probability.nonsingularWishartMeasure_of_posDef` — at a valid degree and scale
+  the law is the density against {name}`TauCeti.symmetricLebesgue`, while
+  {forward}`TauCeti.Probability.nonsingularWishartMeasure_of_not_posDef` and
+  {forward}`TauCeti.Probability.nonsingularWishartMeasure_of_le` describe the two invalid branches.
+* {forward}`TauCeti.Probability.ae_posDef_nonsingularWishartMeasure` — the sampled matrix is
+  positive definite almost everywhere, so by
+  {forward}`TauCeti.Probability.map_subtype_val_comap_nonsingularWishartMeasure` the law is
+  recovered from its lift to the cone.
+* {forward}`TauCeti.Probability.hasPDF_of_hasLaw_nonsingularWishartMeasure` and
+  {forward}`TauCeti.Probability.rnDeriv_nonsingularWishartMeasure` — a Wishart random matrix has a
+  density against {name}`TauCeti.symmetricLebesgue`, and at a valid degree and scale the law's
+  Radon–Nikodym derivative is {forward}`TauCeti.Probability.nonsingularWishartPDF`.
+* {forward}`TauCeti.Probability.nonsingularWishartMeasure_zero` — in dimension zero the law is the
+  Dirac mass at the unique symmetric matrix, hence a probability measure.
+* {forward}`TauCeti.Probability.measurable_nonsingularWishartMeasure` — the law is measurable
+  jointly in its real degree and every coordinate of its scale matrix, and
+  {forward}`TauCeti.Probability.measurable_nonsingularWishartMeasure_selfAdjoint` is the form with
+  the scale ranging over the symmetric-matrix carrier.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapter 3.
-* M. L. Eaton, *Multivariate Statistics: A Vector Space Approach*, IMS Lecture Notes 53,
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapter 3.
+* M. L. Eaton, _Multivariate Statistics: A Vector Space Approach_, IMS Lecture Notes 53,
   chapter 8.
 -/
 
@@ -94,10 +90,11 @@ variable {p : ℕ} {n : ℝ} {S : Matrix (Fin p) (Fin p) ℝ}
 /-! ### The density -/
 
 open Classical in
-/-- The **nonsingular Wishart density** of degree `n` and scale `S`, as a real-valued function of
-a symmetric matrix: on the positive-definite cone it is
-`(det A) ^ ((n - p - 1) / 2) * exp (-trace (S⁻¹ * A) / 2)` divided by the Wishart constant
-`2 ^ (n p / 2) * (det S) ^ (n / 2) * Γ_p(n / 2)`, and it vanishes off the cone. -/
+/-- The *nonsingular Wishart density* of degree {lean}`n` and scale {lean}`S`, as a real-valued
+function of a symmetric matrix: on the positive-definite cone it is
+$`(\det A)^{(n - p - 1) / 2} \cdot \exp(-\operatorname{trace}(S^{-1} A) / 2)` divided by the Wishart
+constant $`2^{n p / 2} \cdot (\det S)^{n / 2} \cdot \Gamma_p(n / 2)`, and it vanishes off the cone.
+-/
 def nonsingularWishartPDFReal (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) : ℝ :=
   if (A : Matrix (Fin p) (Fin p) ℝ).PosDef then
@@ -167,18 +164,20 @@ theorem nonsingularWishartPDFReal_pos_iff (hS : S.PosDef) (hn : (p : ℝ) - 1 < 
     exact div_pos (mul_pos (Real.rpow_pos_of_pos hA.det_pos _) (Real.exp_pos _))
       (nonsingularWishart_const_pos hS hn)
 
-/-- The `ℝ≥0∞`-valued Wishart density, the one that defines the measure. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Wishart density, the one that defines the measure. -/
 def nonsingularWishartPDF (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) : ℝ≥0∞ :=
   ENNReal.ofReal (nonsingularWishartPDFReal n S A)
 
-/-- The `ℝ≥0∞`-valued Wishart density is `ENNReal.ofReal` of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Wishart density is {name}`ENNReal.ofReal` of the real-valued
+one. -/
 theorem nonsingularWishartPDF_def (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     nonsingularWishartPDF n S A = ENNReal.ofReal (nonsingularWishartPDFReal n S A) :=
   (rfl)
 
-/-- On the positive-definite cone the `ℝ≥0∞`-valued Wishart density is its defining formula. -/
+/-- On the positive-definite cone the $`\mathbb{R}\ge0\infty`-valued Wishart density is its defining
+formula. -/
 @[simp]
 theorem nonsingularWishartPDF_of_posDef (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
@@ -189,7 +188,7 @@ theorem nonsingularWishartPDF_of_posDef (n : ℝ) (S : Matrix (Fin p) (Fin p) �
         ((2 : ℝ) ^ (n * (p : ℝ) / 2) * S.det ^ (n / 2) * multivariateGamma p (n / 2))) := by
   rw [nonsingularWishartPDF_def, nonsingularWishartPDFReal_of_posDef n S hA]
 
-/-- Off the positive-definite cone the `ℝ≥0∞`-valued Wishart density vanishes. -/
+/-- Off the positive-definite cone the $`\mathbb{R}\ge0\infty`-valued Wishart density vanishes. -/
 @[simp]
 theorem nonsingularWishartPDF_of_not_posDef (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
@@ -197,8 +196,8 @@ theorem nonsingularWishartPDF_of_not_posDef (n : ℝ) (S : Matrix (Fin p) (Fin p
     nonsingularWishartPDF n S A = 0 := by
   simp [nonsingularWishartPDF_def, hA]
 
-/-- At a valid degree and scale the `ℝ≥0∞`-valued Wishart density is positive exactly on the
-positive-definite cone. -/
+/-- At a valid degree and scale the $`\mathbb{R}\ge0\infty`-valued Wishart density is positive
+exactly on the positive-definite cone. -/
 theorem nonsingularWishartPDF_pos_iff (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
     {A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)} :
     0 < nonsingularWishartPDF n S A ↔ (A : Matrix (Fin p) (Fin p) ℝ).PosDef := by
@@ -212,7 +211,7 @@ theorem nonsingularWishartPDF_ne_top (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
     nonsingularWishartPDF n S A ≠ ⊤ :=
   ENNReal.ofReal_ne_top
 
-/-- At a valid degree and scale the `ℝ≥0∞`-valued density carries the real one. -/
+/-- At a valid degree and scale the $`\mathbb{R}\ge0\infty`-valued density carries the real one. -/
 theorem toReal_nonsingularWishartPDF (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     (nonsingularWishartPDF n S A).toReal = nonsingularWishartPDFReal n S A :=
@@ -294,11 +293,11 @@ theorem measurable_uncurry_nonsingularWishartPDF (p : ℕ) :
 /-! ### The measure -/
 
 open Classical in
-/-- The **nonsingular Wishart law** of real degree `n` and positive-definite scale `S`: the
-density `TauCeti.Probability.nonsingularWishartPDF` against `TauCeti.symmetricLebesgue`. Outside the
-classical parameter range — a scale that is not positive definite, or a degree at most `p - 1`,
-which in positive dimension is where the density stops being integrable — the definition sets the
-measure to zero. -/
+/-- The *nonsingular Wishart law* of real degree {lean}`n` and positive-definite scale {lean}`S`:
+the density {name}`TauCeti.Probability.nonsingularWishartPDF` against
+{name}`TauCeti.symmetricLebesgue`. Outside the classical parameter range — a scale that is not
+positive definite, or a degree at most $`p - 1`, which in positive dimension is where the density
+stops being integrable — the definition sets the measure to zero. -/
 def nonsingularWishartMeasure (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ) :
     Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :=
   if S.PosDef ∧ (p : ℝ) - 1 < n then
@@ -315,7 +314,7 @@ theorem nonsingularWishartMeasure_def (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ)
   (rfl)
 
 /-- In the classical parameter range the Wishart law is its density against
-`TauCeti.symmetricLebesgue`. -/
+{name}`TauCeti.symmetricLebesgue`. -/
 theorem nonsingularWishartMeasure_of_posDef (hS : S.PosDef) (hn : (p : ℝ) - 1 < n) :
     nonsingularWishartMeasure n S =
       (symmetricLebesgue p).withDensity (nonsingularWishartPDF n S) := by
@@ -330,7 +329,7 @@ theorem nonsingularWishartMeasure_of_not_posDef (n : ℝ) (hS : ¬ S.PosDef) :
   classical
   rw [nonsingularWishartMeasure, ite_eq_right (fun h => hS h.1)]
 
-/-- At a degree at most `p - 1` the Wishart law is zero by definition; in positive dimension this
+/-- At a degree at most $`p - 1` the Wishart law is zero by definition; in positive dimension this
 is the range where the density is not integrable. -/
 @[simp]
 theorem nonsingularWishartMeasure_of_le (S : Matrix (Fin p) (Fin p) ℝ)
@@ -362,10 +361,10 @@ theorem ae_posDef_nonsingularWishartMeasure (n : ℝ) (S : Matrix (Fin p) (Fin p
   rw [ae_iff]
   exact nonsingularWishartMeasure_compl_posDef n S
 
-/-- **The Wishart law read on the positive-definite cone.** Mapping the lift
-`(nonsingularWishartMeasure n S).comap Subtype.val` back along the inclusion of the cone returns
-the law itself, because the cone carries all of its mass. This is the form in which the Cholesky
-equivalence, which is defined on the cone, acts on a Wishart matrix. -/
+/-- *The Wishart law read on the positive-definite cone.* Mapping the lift
+{lean}`(nonsingularWishartMeasure n S).comap Subtype.val` back along the inclusion of the cone
+returns the law itself, because the cone carries all of its mass. This is the form in which the
+Cholesky equivalence, which is defined on the cone, acts on a Wishart matrix. -/
 @[simp]
 theorem map_subtype_val_comap_nonsingularWishartMeasure (n : ℝ) (S : Matrix (Fin p) (Fin p) ℝ) :
     ((nonsingularWishartMeasure n S).comap
@@ -384,8 +383,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {X : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
 
 /-- A random symmetric matrix with a nonsingular Wishart law has a density against
-`TauCeti.symmetricLebesgue`, at every degree and scale: outside the classical parameter range the
-law is zero, which trivially has one. -/
+{name}`TauCeti.symmetricLebesgue`, at every degree and scale: outside the classical parameter range
+the law is zero, which trivially has one. -/
 theorem hasPDF_of_hasLaw_nonsingularWishartMeasure
     (hX : HasLaw X (nonsingularWishartMeasure n S) P) : HasPDF X P (symmetricLebesgue p) := by
   by_cases hS : S.PosDef
@@ -398,16 +397,16 @@ theorem hasPDF_of_hasLaw_nonsingularWishartMeasure
   · refine HasLaw.hasPDF (f := 0) ?_ aemeasurable_const
     rwa [withDensity_zero, ← nonsingularWishartMeasure_of_not_posDef n hS]
 
-/-- The density against `TauCeti.symmetricLebesgue` of a random symmetric matrix with a
-nonsingular Wishart law is `TauCeti.Probability.nonsingularWishartPDF`. -/
+/-- The density against {name}`TauCeti.symmetricLebesgue` of a random symmetric matrix with a
+nonsingular Wishart law is {name}`TauCeti.Probability.nonsingularWishartPDF`. -/
 theorem pdf_eq_nonsingularWishartPDF_of_hasLaw_nonsingularWishartMeasure (hS : S.PosDef)
     (hn : (p : ℝ) - 1 < n) (hX : HasLaw X (nonsingularWishartMeasure n S) P) :
     pdf X P (symmetricLebesgue p) =ᵐ[symmetricLebesgue p] nonsingularWishartPDF n S :=
   HasLaw.pdf_eq (by rwa [← nonsingularWishartMeasure_of_posDef hS hn])
     (measurable_nonsingularWishartPDF n S).aemeasurable
 
-/-- **The Radon–Nikodym derivative of the nonsingular Wishart law** against
-`TauCeti.symmetricLebesgue` is the Wishart density. -/
+/-- *The Radon–Nikodym derivative of the nonsingular Wishart law* against
+{name}`TauCeti.symmetricLebesgue` is the Wishart density. -/
 theorem rnDeriv_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) - 1 < n) :
     (nonsingularWishartMeasure n S).rnDeriv (symmetricLebesgue p) =ᵐ[symmetricLebesgue p]
       nonsingularWishartPDF n S := by
@@ -419,7 +418,7 @@ end Density
 /-! ### Dimension zero -/
 
 /-- In dimension zero the symmetric space is a single point and the real-valued Wishart density
-is `1` there. -/
+is $`1` there. -/
 @[simp]
 theorem nonsingularWishartPDFReal_zero (n : ℝ) (S : Matrix (Fin 0) (Fin 0) ℝ)
     (A : selfAdjoint.submodule ℝ (Matrix (Fin 0) (Fin 0) ℝ)) :
@@ -429,7 +428,7 @@ theorem nonsingularWishartPDFReal_zero (n : ℝ) (S : Matrix (Fin 0) (Fin 0) ℝ
   rw [nonsingularWishartPDFReal_of_posDef n S hA]
   simp [Matrix.det_isEmpty, Matrix.trace]
 
-/-- In dimension zero the symmetric space is a single point and the Wishart density is `1`
+/-- In dimension zero the symmetric space is a single point and the Wishart density is $`1`
 there. -/
 @[simp]
 theorem nonsingularWishartPDF_zero (n : ℝ) (S : Matrix (Fin 0) (Fin 0) ℝ)
@@ -437,9 +436,9 @@ theorem nonsingularWishartPDF_zero (n : ℝ) (S : Matrix (Fin 0) (Fin 0) ℝ)
     nonsingularWishartPDF n S A = 1 := by
   rw [nonsingularWishartPDF_def, nonsingularWishartPDFReal_zero, ENNReal.ofReal_one]
 
-/-- In dimension zero every valid Wishart law is the Dirac mass at the unique symmetric matrix.
-The general definition already gives this: `TauCeti.symmetricLebesgue 0` is that Dirac mass and
-the density is identically `1`. -/
+/-- In dimension zero every valid Wishart law is the Dirac mass at the unique symmetric matrix. The
+general definition already gives this: {lean}`TauCeti.symmetricLebesgue 0` is that Dirac mass and
+the density is identically $`1`. -/
 theorem nonsingularWishartMeasure_zero {n : ℝ} (hn : -1 < n)
     (S : Matrix (Fin 0) (Fin 0) ℝ) :
     nonsingularWishartMeasure n S = Measure.dirac 0 := by
@@ -450,7 +449,7 @@ theorem nonsingularWishartMeasure_zero {n : ℝ} (hn : -1 < n)
 
 /-! ### Parameter measurability -/
 
-/-- **Parameter measurability of the nonsingular Wishart law.** The law is measurable jointly in
+/-- *Parameter measurability of the nonsingular Wishart law.* The law is measurable jointly in
 its real degree and every coordinate of its scale matrix, which is what a Wishart kernel with a
 random degree and scale needs. -/
 @[fun_prop]

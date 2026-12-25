@@ -6,33 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Exchangeability.L2.BlockAverages
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Long averages and following tail averages
 
-This file proves the `L²` bound comparing a long average with the following tail average
-(`Contractable.integral_sq_prefixAverage_sub_followingAverage`).  It specializes the general
-two-window estimate for a contractable real-valued process to the two canonical adjacent blocks
+This file proves the $`L^2` bound comparing a long average with the following tail average
+({forward (full := TauCeti.Probability.Contractable.integral_sq_prefixAverage_sub_followingAverage)}`Contractable.integral_sq_prefixAverage_sub_followingAverage`).
+It specializes the general two-window estimate for a contractable real-valued process to the two
+canonical adjacent blocks
 
-```text
+```
 {0, ..., n - 1}       and       {n, ..., 2 * n - 1}.
 ```
 
-The resulting exact identity says that the squared `L²` distance between the prefix average
-and the following tail average is `2 * (v - c) / n`, where `v` is the common coordinate
-variance and `c` is the common off-diagonal covariance.  In particular this distance tends to
+The resulting exact identity says that the squared $`L^2` distance between the prefix average
+and the following tail average is $`2 \cdot (v - c) / n`, where $`v` is the common coordinate
+variance and $`c` is the common off-diagonal covariance.  In particular this distance tends to
 zero as the block length tends to infinity.  This is the long-average versus tail-average input
 for the later weighted-sum convergence argument.
 
 The proof uses the preceding Tau Ceti two-window identity
-`Contractable.integral_sq_blockAverage_sub_of_disjoint`; the elementary limit is Mathlib's
-`tendsto_one_div_add_atTop_nhds_zero_nat`.  The mathematical formulation follows Kallenberg,
-*Probabilistic Symmetries and Invariance Principles* (Springer, 2005), Chapter 1, around
-Theorem 1.1.  No material from `cameronfreer/exchangeability` is reused.
+{name (full := TauCeti.Probability.Contractable.integral_sq_blockAverage_sub_of_disjoint)}`Contractable.integral_sq_blockAverage_sub_of_disjoint`;
+the elementary limit is Mathlib's {name}`tendsto_one_div_add_atTop_nhds_zero_nat`. The mathematical
+formulation follows Kallenberg, _Probabilistic Symmetries and Invariance Principles_ (Springer,
+2005), Chapter 1, around Theorem 1.1. No material from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) is reused.
 
-`prefixAverage` and `followingAverage` themselves involve no measure and are defined, with their
-pointwise formulas, in `TauCeti.Probability.Process.BlockAverage.Basic`; this file adds the
-contractability-specific `L²` bounds.
+{name (full := TauCeti.Probability.prefixAverage)}`prefixAverage` and
+{name (full := TauCeti.Probability.followingAverage)}`followingAverage` themselves involve no
+measure and are defined, with their pointwise formulas, in
+{module}`TauCeti.Probability.Process.BlockAverage.Basic`; this file adds the
+contractability-specific $`L^2` bounds.
 -/
 
 public section
@@ -64,9 +71,9 @@ private theorem prefix_ne_following (n : ℕ) (i j : Fin n) :
     (i : ℕ) ≠ n + (j : ℕ) := by
   exact ne_of_lt (lt_of_lt_of_le i.isLt (Nat.le_add_right n j))
 
-/-- **The exact long-average versus tail-average `L²` bound.** For a contractable process,
-the squared `L²` distance between the average of the first `n` coordinates and the average of
-the following `n` coordinates is `2 * (v - c) / n`. -/
+/-- *The exact long-average versus tail-average $`L^2` bound.* For a contractable process, the
+squared $`L^2` distance between the average of the first {lean}`n` coordinates and the average of
+the following {lean}`n` coordinates is $`2 \cdot (v - c) / n`. -/
 theorem Contractable.integral_sq_prefixAverage_sub_followingAverage [IsFiniteMeasure μ]
     (hX : Contractable μ X) (hX_L2 : ∀ i, MemLp (X i) 2 μ) {n : ℕ} (hn : 0 < n) :
     ∫ ω, (prefixAverage X n ω - followingAverage X n ω) ^ 2 ∂μ =
@@ -76,8 +83,8 @@ theorem Contractable.integral_sq_prefixAverage_sub_followingAverage [IsFiniteMea
       (prefixSelection_injective n) (followingSelection_injective n) (prefix_ne_following n)]
   ring
 
-/-- The long-average versus tail-average squared `L²` distance tends to zero.  The use of
-blocks of length `n + 1` avoids a separate convention for the empty average. -/
+/-- The long-average versus tail-average squared $`L^2` distance tends to zero.  The use of
+blocks of length $`n + 1` avoids a separate convention for the empty average. -/
 theorem Contractable.tendsto_integral_sq_prefixAverage_sub_followingAverage
     [IsFiniteMeasure μ] (hX : Contractable μ X) (hX_L2 : ∀ i, MemLp (X i) 2 μ) :
     Tendsto

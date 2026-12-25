@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Distributions.YuleSimon.Basic
 
+set_option doc.verso true
+
 /-!
 # Topological support of Yule–Simon laws
 
@@ -17,7 +19,7 @@ not the whole half-line. Nonpositive shapes give the zero measure and empty supp
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, and S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, and S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Section 6.10.3.
 -/
 

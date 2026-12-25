@@ -8,30 +8,42 @@ module
 public import TauCeti.Probability.Exchangeability.MixedIID.Basic
 -- Non-public: the Giry-measurability of a pushforward is used only inside the proof below.
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinatewise maps of mixed i.i.d. families
 
 This file proves that mixed i.i.d. families are closed under coordinatewise maps: applying a
-measurable map `f : α → β` to every coordinate of a mixed i.i.d. family gives another mixed
-i.i.d. family, whose mixing representative is the coordinatewise pushforward
-`ω ↦ (ν ω).map f` of the original mixing representative `ν`.
+measurable map $`f : \alpha \to \beta` to every coordinate of a mixed i.i.d. family gives another
+mixed i.i.d. family, whose mixing representative is the coordinatewise pushforward
+$`\omega \mapsto \operatorname{map}(f, \nu(\omega))` of the original mixing representative $`\nu`.
 
-`TauCeti.Probability.Exchangeability.Map` already records this closure for `ExchangeableAt`,
-`Exchangeable`, `FullyExchangeable`, and `Contractable`; this file adds it for `MixedIID`, under
-the same coordinatewise pushforward `X ↦ (f ∘ Xᵢ)`. The transformation of the mixing
-representative is the expected one: the mixture identity for the mapped family is the original
-identity with each product factor pushed forward by `f`.
+{module -checked}`TauCeti.Probability.Exchangeability.Map` already records this closure for
+{name (full := TauCeti.Probability.ExchangeableAt)}`ExchangeableAt`,
+{name (full := TauCeti.Probability.Exchangeable)}`Exchangeable`,
+{name (full := TauCeti.Probability.FullyExchangeable)}`FullyExchangeable`, and
+{name (full := TauCeti.Probability.Contractable)}`Contractable`; this file adds it for
+{name (full := TauCeti.Probability.MixedIID)}`MixedIID`, under the same coordinatewise pushforward
+$`X \mapsto (f \circ X_i)`. The transformation of the mixing representative is the expected one: the
+mixture identity for the mapped family is the original identity with each product factor pushed
+forward by $`f`.
 
-`map_values` holds at an arbitrary index type; `mixedIID_of_mixedIID_pathLaw` below is genuinely
-sequence-level, since it transfers along the `ℕ`-indexed path law.
+{forward (full := TauCeti.Probability.MixedIID.map_values)}`map_values` holds at an arbitrary index
+type;
+{forward (full := TauCeti.Probability.mixedIID_of_mixedIID_pathLaw)}`mixedIID_of_mixedIID_pathLaw`
+below is genuinely sequence-level, since it transfers along the $`\mathbb{N}`-indexed path law.
 
-The proof runs at the level of the finite-block mixture identity. It reuses `map_blockLaw`
-(the coordinatewise pushforward of a block law), the random-product measurability of
-`TauCeti.MeasureTheory.Measure.ProductKernel`, the naturality of `bind`
-(`Measure.map_bind`), and Mathlib's product pushforward `Measure.pi_map_pi`.
-It needs no material from `cameronfreer/exchangeability` beyond the existing `MixedIIDWith` API
-this repository already carries.
+The proof runs at the level of the finite-block mixture identity. It reuses
+{name (full := TauCeti.Probability.map_blockLaw)}`map_blockLaw` (the coordinatewise pushforward of a
+block law), the random-product measurability of
+{module}`TauCeti.MeasureTheory.Measure.ProductKernel`, the naturality of {name}`bind`
+({name (full := MeasureTheory.Measure.map_bind)}`Measure.map_bind`), and Mathlib's product
+pushforward {name (full := MeasureTheory.Measure.pi_map_pi)}`Measure.pi_map_pi`. It needs no
+material from [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) beyond
+the existing {name (full := TauCeti.Probability.MixedIIDWith)}`MixedIIDWith` API this repository
+already carries.
 -/
 
 public section
@@ -46,10 +58,10 @@ namespace Probability
 
 variable {Ω α β ι : Type*} [MeasurableSpace Ω] [MeasurableSpace α] [MeasurableSpace β]
 
-/-- Mixed i.i.d.-ness with a named mixing representative is preserved by a coordinatewise
-measurable map of the value space: if `X` is mixed i.i.d. with mixing representative `ν`, then
-`fun i ω => f (X i ω)` is mixed i.i.d. with mixing representative the coordinatewise
-pushforward `fun ω => (ν ω).map f`. -/
+/-- Mixed i.i.d.-ness with a named mixing representative is preserved by a coordinatewise measurable
+map of the value space: if {lean}`X` is mixed i.i.d. with mixing representative {lean}`ν`, then
+{lean}`fun i ω => f (X i ω)` is mixed i.i.d. with mixing representative the coordinatewise
+pushforward {lean}`fun ω => (ν ω).map f`. -/
 theorem MixedIIDWith.map_values {μ : Measure Ω} {X : ι → Ω → α}
     {ν : Ω → ProbabilityMeasure α} (h : MixedIIDWith μ X ν)
     {f : α → β} (hf : Measurable f) :
@@ -89,8 +101,8 @@ theorem MixedIID.map_values {μ : Measure Ω} {X : ι → Ω → α}
   obtain ⟨ν, hν⟩ := h.exists_mixingRepresentative
   exact MixedIID.of_mixingRepresentative (hν.map_values hf)
 
-/-- **Transfer of mixed i.i.d.-ness along the path law.** If the coordinate process on path
-space is mixed i.i.d. under `pathLaw μ X`, then `X` is mixed i.i.d. under `μ`. -/
+/-- *Transfer of mixed i.i.d.-ness along the path law.* If the coordinate process on path
+space is mixed i.i.d. under {lean}`pathLaw μ X`, then {lean}`X` is mixed i.i.d. under {lean}`μ`. -/
 theorem mixedIID_of_mixedIID_pathLaw {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX_meas : ∀ n, Measurable (X n))
     (h : MixedIID (pathLaw μ X) fun n p => p n) :

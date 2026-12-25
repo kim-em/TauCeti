@@ -13,25 +13,27 @@ import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Integrable
 import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Multivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian integration by parts along two linear maps
 
-For a centred Gaussian vector `w ~ N(0, B)`, matrices `L` and `D`, and a `C²` function `f` with
-bounded second derivative,
-`E[f'(L w) (D w)] = ∑ᵢ ∑ⱼ (L B Dᵀ) i j E[∂ᵢ∂ⱼ f (L w)]`,
-the right side being written as an integral against the law `N(0, L B Lᵀ)` of `L w`
-(`TauCeti.Probability.integral_fderiv_toEuclideanLin_multivariateGaussian`). The covariance `B`
-may be singular. This is the step of the Gaussian interpolation formula that turns the derivative
-of an interpolated expectation into second derivatives of `f`.
+For a centred Gaussian vector $`w \sim N(0, B)`, matrices $`L` and $`D`, and a $`C^2` function $`f`
+with bounded second derivative,
+$`E[f'(L w) (D w)] = \sum_i \sum_j (L B D^T)_{ij} E[\partial_i \partial_j f(L w)]`, the right side
+being written as an integral against the law $`N(0, L B L^T)` of $`L w`
+({forward}`TauCeti.Probability.integral_fderiv_toEuclideanLin_multivariateGaussian`). The covariance
+$`B` may be singular. This is the step of the Gaussian interpolation formula that turns the
+derivative of an interpolated expectation into second derivatives of $`f`.
 
 ## Implementation notes
 
-The vector `D w` is expanded in the coordinates of `w`, and each coordinate `w k` is integrated by
-parts against `w ↦ f'(L w) (D eₖ)` with
-`TauCeti.Probability.integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian`. The
-bounded second derivative makes `f'` grow at most linearly, which gives every integrability
-needed.
+The vector $`D w` is expanded in the coordinates of $`w`, and each coordinate $`w_k` is integrated
+by parts against $`w \mapsto f'(L w) (D e_k)` with
+{name}`TauCeti.Probability.integral_sub_smul_eq_sum_smul_integral_fderiv_multivariateGaussian`. The
+bounded second derivative makes $`f'` grow at most linearly, which gives every integrability needed.
 -/
 
 public section
@@ -43,8 +45,8 @@ namespace TauCeti.Probability
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
 omit [DecidableEq ι] in
-/-- Integration by parts in the coordinate `w k` of `w ~ N(0, B)`, against the test function
-`w ↦ f'(M w) v`. -/
+/-- Integration by parts in the coordinate $`w_k` of $`w \sim N(0, B)`, against the test function
+$`w \mapsto f'(M w) v`. -/
 private lemma integral_mul_fderiv_toEuclideanLin {B : Matrix κ κ ℝ} (hB : B.PosSemidef)
     (M : Matrix ι κ ℝ) (v : EuclideanSpace ℝ ι) {f : EuclideanSpace ℝ ι → ℝ}
     (hf : ContDiff ℝ 2 f) {C : ℝ} (hf₂ : ∀ x, ‖iteratedFDeriv ℝ 2 f x‖ ≤ C) (k : κ) :
@@ -92,8 +94,8 @@ private lemma integral_mul_fderiv_toEuclideanLin {B : Matrix κ κ ℝ} (hB : B.
   simp only [g, L, LinearMap.coe_toContinuousLinearMap'] at h hint₁
   exact ⟨hint₁, h⟩
 
-/-- A continuous bilinear form evaluated on a column of `L` and a column of `D`, expanded in
-coordinates. -/
+/-- A continuous bilinear form evaluated on a column of {lean}`L` and a column of {lean}`D`,
+expanded in coordinates. -/
 private lemma bilinear_toEuclideanLin_single (L D : Matrix ι κ ℝ)
     (Q : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι →L[ℝ] ℝ) (k l : κ) :
     Q (L.toEuclideanLin (EuclideanSpace.single l 1))
@@ -127,10 +129,10 @@ private lemma sum_sum_mul_sum_sum_mul_eq {B : Matrix κ κ ℝ} (hB : ∀ k l, B
   rw [hB]
   ring
 
-/-- **Gaussian integration by parts along two linear maps.** For `w ~ N(0, B)`, matrices `L` and
-`D`, and a `C²` function `f` with bounded second derivative,
-`E[f'(L w) (D w)] = ∑ᵢ ∑ⱼ (L B Dᵀ) i j E[∂ᵢ∂ⱼ f (L w)]`, where `L w ~ N(0, L B Lᵀ)`.
-The covariance `B` may be singular. -/
+/-- *Gaussian integration by parts along two linear maps.* For $`w \sim N(0, B)`, matrices {lean}`L`
+and {lean}`D`, and a $`C^2` function {lean}`f` with bounded second derivative,
+$`E[f'(L w) (D w)] = \sum_i \sum_j (L B D^T)_{ij} E[\partial_i \partial_j f(L w)]`, where
+$`L w \sim N(0, L B L^T)`. The covariance {lean}`B` may be singular. -/
 theorem integral_fderiv_toEuclideanLin_multivariateGaussian {B : Matrix κ κ ℝ}
     (hB : B.PosSemidef) (L D : Matrix ι κ ℝ) {f : EuclideanSpace ℝ ι → ℝ} (hf : ContDiff ℝ 2 f)
     {C : ℝ} (hf₂ : ∀ x, ‖iteratedFDeriv ℝ 2 f x‖ ≤ C) :

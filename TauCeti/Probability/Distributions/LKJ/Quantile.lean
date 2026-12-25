@@ -10,35 +10,39 @@ public import TauCeti.Probability.Distributions.Beta.Quantile
 
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.Dirac
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of LKJ entries and partial correlations
 
-For `η > 0` and `i ≠ j`, the off-diagonal entry `R i j` of a `p × p` LKJ matrix of shape `η` is
-`-1 + 2 * X` with `X ~ Beta(α, α)` and `α = η + (p - 2) / 2`
-(`TauCeti.Probability.map_coe_apply_lkjMeasure_of_ne`). Its quantile at an interior level `u` is
-therefore `-1 + 2 * inverseRegularizedIncompleteBeta α α u`, and these quantiles tend to the
-endpoints `-1` and `1` of the entry's support as `u` tends to `0` and `1`. Diagonal entries are
-almost surely one, so their interior quantiles are one.
+For $`\eta > 0` and $`i \ne j`, the off-diagonal entry $`R_{ij}` of a $`p \times p` LKJ matrix of
+shape $`\eta` is $`-1 + 2 \cdot X` with $`X \sim \operatorname{Beta}(\alpha, \alpha)` and
+$`\alpha = \eta + (p - 2) / 2` ({name}`TauCeti.Probability.map_coe_apply_lkjMeasure_of_ne`). Its
+quantile at an interior level $`u` is therefore
+{forward_lean (ns := TauCeti.Probability)}`-1 + 2 * inverseRegularizedIncompleteBeta α α u`, and
+these quantiles tend to the endpoints $`-1` and $`1` of the entry's support as $`u` tends to $`0`
+and $`1`. Diagonal entries are almost surely one, so their interior quantiles are one.
 
-For a partial-correlation coordinate of shape `a = lkjPartialCorrelationShape p η ij`,
-the interior quantile is
-`-1 + 2 * inverseRegularizedIncompleteBeta a a u`. Its one-sided endpoint limits are `-1`
-and `1`. The quantile formulas use the native-matrix laws in
-`TauCeti.Probability.Distributions.LKJ.PartialCorrelation`.
+For a partial-correlation coordinate of shape
+$`a = \operatorname{lkjPartialCorrelationShape}(p, \eta, ij)`, the interior quantile is
+{forward_lean (ns := TauCeti.Probability)}`-1 + 2 * inverseRegularizedIncompleteBeta a a u`. Its
+one-sided endpoint limits are $`-1` and $`1`. The quantile formulas use the native-matrix laws in
+{module}`TauCeti.Probability.Distributions.LKJ.PartialCorrelation`.
 
 ## Main results
 
-* `TauCeti.Probability.quantile_map_coe_apply_lkjMeasure_of_ne`: the off-diagonal quantile;
-* `TauCeti.Probability.tendsto_quantile_map_coe_apply_lkjMeasure_of_ne_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_map_coe_apply_lkjMeasure_of_ne_nhdsLT_one`: its
+* {forward}`TauCeti.Probability.quantile_map_coe_apply_lkjMeasure_of_ne`: the off-diagonal quantile;
+* {forward}`TauCeti.Probability.tendsto_quantile_map_coe_apply_lkjMeasure_of_ne_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_map_coe_apply_lkjMeasure_of_ne_nhdsLT_one`: its
   endpoint limits;
-* `TauCeti.Probability.quantile_map_coe_apply_self_lkjMeasure`: the diagonal quantile;
-* `TauCeti.Probability.quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure`:
+* {forward}`TauCeti.Probability.quantile_map_coe_apply_self_lkjMeasure`: the diagonal quantile;
+* {forward}`TauCeti.Probability.quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure`:
   the partial-correlation quantile;
-* `tendsto_quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure_nhdsGT_zero`
+* {forward (full := TauCeti.Probability.tendsto_quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure_nhdsGT_zero)}`tendsto_quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure_nhdsGT_zero`
   and
-  `tendsto_quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure_nhdsLT_one`:
+  {forward (full := TauCeti.Probability.tendsto_quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure_nhdsLT_one)}`tendsto_quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure_nhdsLT_one`:
   its endpoint limits.
 
 ## References
@@ -57,7 +61,7 @@ namespace TauCeti.Probability
 
 variable {p : ℕ} {η : ℝ}
 
-/-- The common shape `η + (p - 2) / 2` of the off-diagonal entries is positive. -/
+/-- The common shape $`\eta + (p - 2) / 2` of the off-diagonal entries is positive. -/
 private theorem entry_shape_pos (hη : 0 < η) {i j : Fin p} (hij : i ≠ j) :
     0 < η + ((p : ℝ) - 2) / 2 := by
   have hp : 2 ≤ p := by
@@ -68,9 +72,10 @@ private theorem entry_shape_pos (hη : 0 < η) {i j : Fin p} (hij : i ≠ j) :
   have hp' : (2 : ℝ) ≤ p := by exact_mod_cast hp
   linarith
 
-/-- **Quantiles of an off-diagonal LKJ entry.** For `η > 0`, `i ≠ j` and an interior level
-`u`, the quantile of the entry `R i j` of a `p × p` LKJ matrix of shape `η` is
-`-1 + 2 * inverseRegularizedIncompleteBeta α α u` with `α = η + (p - 2) / 2`. -/
+/-- *Quantiles of an off-diagonal LKJ entry.* For $`\eta > 0`, $`i \ne j` and an interior level
+{lean}`u`, the quantile of the entry $`R_{ij}` of a $`p \times p` LKJ matrix of shape {lean}`η` is
+{forward_lean}`-1 + 2 * inverseRegularizedIncompleteBeta α α u` with $`\alpha = \eta + (p - 2) / 2`.
+-/
 theorem quantile_map_coe_apply_lkjMeasure_of_ne (hη : 0 < η) {i j : Fin p} (hij : i ≠ j)
     {u : ℝ} (hu : u ∈ Ioo 0 1) :
     ((lkjMeasure p η).map (fun R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -82,7 +87,7 @@ theorem quantile_map_coe_apply_lkjMeasure_of_ne (hη : 0 < η) {i j : Fin p} (hi
   rw [map_coe_apply_lkjMeasure_of_ne hη hij, quantile_map_affine_pos two_pos hu.1 hu.2,
     quantile_betaMeasure ha ha hu]
 
-/-- Off-diagonal LKJ entry quantiles tend to the lower support endpoint `-1`. -/
+/-- Off-diagonal LKJ entry quantiles tend to the lower support endpoint $`-1`. -/
 theorem tendsto_quantile_map_coe_apply_lkjMeasure_of_ne_nhdsGT_zero (hη : 0 < η) {i j : Fin p}
     (hij : i ≠ j) :
     Tendsto ((lkjMeasure p η).map
@@ -95,7 +100,7 @@ theorem tendsto_quantile_map_coe_apply_lkjMeasure_of_ne_nhdsGT_zero (hη : 0 < �
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with u hu
   exact (quantile_map_coe_apply_lkjMeasure_of_ne hη hij hu).symm
 
-/-- Off-diagonal LKJ entry quantiles tend to the upper support endpoint `1`. -/
+/-- Off-diagonal LKJ entry quantiles tend to the upper support endpoint $`1`. -/
 theorem tendsto_quantile_map_coe_apply_lkjMeasure_of_ne_nhdsLT_one (hη : 0 < η) {i j : Fin p}
     (hij : i ≠ j) :
     Tendsto ((lkjMeasure p η).map
@@ -108,7 +113,7 @@ theorem tendsto_quantile_map_coe_apply_lkjMeasure_of_ne_nhdsLT_one (hη : 0 < η
   filter_upwards [Ioo_mem_nhdsLT zero_lt_one] with u hu
   exact (quantile_map_coe_apply_lkjMeasure_of_ne hη hij hu).symm
 
-/-- **Quantiles of a diagonal LKJ entry.** For `η > 0`, every interior quantile of a diagonal
+/-- *Quantiles of a diagonal LKJ entry.* For $`\eta > 0`, every interior quantile of a diagonal
 entry of an LKJ matrix is one. -/
 theorem quantile_map_coe_apply_self_lkjMeasure (hη : 0 < η) (i : Fin p) {u : ℝ}
     (hu : u ∈ Ioo 0 1) :
@@ -130,7 +135,7 @@ theorem quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure 
   rw [map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure hη ij,
     quantile_map_affine_pos (by norm_num) hu.1 hu.2, quantile_betaMeasure ha ha hu]
 
-/-- LKJ partial-correlation quantiles tend to the lower support endpoint `-1`. -/
+/-- LKJ partial-correlation quantiles tend to the lower support endpoint $`-1`. -/
 theorem tendsto_quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure_nhdsGT_zero
     (hη : 0 < η) (ij : strictLowerTriangle p) :
     Tendsto ((lkjMeasure p η).map
@@ -143,7 +148,7 @@ theorem tendsto_quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkj
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with u hu
   exact (quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure hη ij hu).symm
 
-/-- LKJ partial-correlation quantiles tend to the upper support endpoint `1`. -/
+/-- LKJ partial-correlation quantiles tend to the upper support endpoint $`1`. -/
 theorem tendsto_quantile_map_eval_partialCorrelationOfCorrelationCoordinates_lkjMeasure_nhdsLT_one
     (hη : 0 < η) (ij : strictLowerTriangle p) :
     Tendsto ((lkjMeasure p η).map

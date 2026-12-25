@@ -13,56 +13,62 @@ import TauCeti.Probability.Moments.IntegrableExpMul
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Distributions.Pareto.PDF
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary theory of the Pareto distribution
 
 This file completes the elementary API for Mathlib's Pareto measure.  For positive threshold
-`t` and shape `r`, it proves the exact real-power moment criterion and formula, then derives the
+$`t` and shape $`r`, it proves the exact real-power moment criterion and formula, then derives the
 mean, variance, and the matching non-integrability statements at the sharp thresholds.  It also
 computes the cdf and the exact domain of exponential integrability.
 
 The common calculation is
 
-`∫ x, x ^ q ∂paretoMeasure t r = r * t ^ q / (r - q)` for `q < r`.
+{forward_lean (ns := ProbabilityTheory.HasLaw)}`∫ x, x ^ q ∂paretoMeasure t r = r * t ^ q / (r - q)`
+for $`q < r`.
 
-Here `^` on a real exponent is `Real.rpow`.  The density is supported on `[t, ∞)`, where all
-bases are positive, so Mathlib's improper-integral criterion for real powers applies directly.
+Here {lean}`((· ^ ·) : ℝ → ℝ → ℝ)` on a real exponent is {name}`Real.rpow`. The density is supported
+on $`[t, \infty)`, where all bases are positive, so Mathlib's improper-integral criterion for real
+powers applies directly.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_paretoMeasure_iff` and
-  `TauCeti.Probability.integral_paretoMeasure_eq` transfer integrability and integration to the
-  real density.
-* `TauCeti.Probability.integrable_rpow_paretoMeasure_iff` and
-  `TauCeti.Probability.integral_rpow_paretoMeasure` give the sharp moment criterion and value.
-* `TauCeti.Probability.integrable_pow_paretoMeasure_iff` and
-  `TauCeti.Probability.integral_pow_paretoMeasure` specialize the criterion and value to natural
-  powers.
-* `TauCeti.Probability.integral_id_paretoMeasure` and
-  `TauCeti.Probability.variance_id_paretoMeasure` compute the mean and variance.
-* `TauCeti.Probability.integrable_sq_paretoMeasure_iff` gives the sharp second-moment
+* {forward}`TauCeti.Probability.integrable_paretoMeasure_iff` and
+  {forward}`TauCeti.Probability.integral_paretoMeasure_eq` transfer integrability and integration to
+  the real density.
+* {forward}`TauCeti.Probability.integrable_rpow_paretoMeasure_iff` and
+  {forward}`TauCeti.Probability.integral_rpow_paretoMeasure` give the sharp moment criterion and
+  value.
+* {forward}`TauCeti.Probability.integrable_pow_paretoMeasure_iff` and
+  {forward}`TauCeti.Probability.integral_pow_paretoMeasure` specialize the criterion and value to
+  natural powers.
+* {forward}`TauCeti.Probability.integral_id_paretoMeasure` and
+  {forward}`TauCeti.Probability.variance_id_paretoMeasure` compute the mean and variance.
+* {forward}`TauCeti.Probability.integrable_sq_paretoMeasure_iff` gives the sharp second-moment
   threshold.
-* `TauCeti.Probability.cdf_paretoMeasure_eq` computes the cdf.
-* `TauCeti.Probability.integrableExpSet_id_paretoMeasure` identifies the exponential-moment
-  domain as `Set.Iic 0`.
-* `ProbabilityTheory.HasLaw.integrable_rpow_paretoMeasure_iff`,
-  `ProbabilityTheory.HasLaw.integral_rpow_paretoMeasure`,
-  `ProbabilityTheory.HasLaw.integrable_pow_paretoMeasure_iff`,
-  `ProbabilityTheory.HasLaw.integral_pow_paretoMeasure`,
-  `ProbabilityTheory.HasLaw.integrable_sq_paretoMeasure_iff`,
-  `ProbabilityTheory.HasLaw.integrable_paretoMeasure_iff`,
-  `ProbabilityTheory.HasLaw.integral_paretoMeasure`,
-  `ProbabilityTheory.HasLaw.variance_paretoMeasure`,
-  `ProbabilityTheory.HasLaw.integrable_exp_mul_paretoMeasure_iff`, and
-  `ProbabilityTheory.HasLaw.integrableExpSet_paretoMeasure` transfer these results to Pareto
-  random variables.
+* {forward}`TauCeti.Probability.cdf_paretoMeasure_eq` computes the cdf.
+* {forward}`TauCeti.Probability.integrableExpSet_id_paretoMeasure` identifies the exponential-moment
+  domain as {lean}`Set.Iic 0`.
+* {forward}`ProbabilityTheory.HasLaw.integrable_rpow_paretoMeasure_iff`,
+  {forward}`ProbabilityTheory.HasLaw.integral_rpow_paretoMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.integrable_pow_paretoMeasure_iff`,
+  {forward}`ProbabilityTheory.HasLaw.integral_pow_paretoMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.integrable_sq_paretoMeasure_iff`,
+  {forward}`ProbabilityTheory.HasLaw.integrable_paretoMeasure_iff`,
+  {forward}`ProbabilityTheory.HasLaw.integral_paretoMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.variance_paretoMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.integrable_exp_mul_paretoMeasure_iff`, and
+  {forward}`ProbabilityTheory.HasLaw.integrableExpSet_paretoMeasure` transfer these results to
+  Pareto random variables.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   Chapter 20.
-* `Mathlib.Probability.Distributions.Pareto`, whose density normalization is reused here.
+* {module}`Mathlib.Probability.Distributions.Pareto`, whose density normalization is reused here.
 -/
 
 public section
@@ -85,7 +91,7 @@ section Transfer
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Integrability transfer.** A function is integrable against a Pareto law with nonnegative
+/-- *Integrability transfer.* A function is integrable against a Pareto law with nonnegative
 threshold and shape exactly when its density-weighted version is Lebesgue integrable. -/
 theorem integrable_paretoMeasure_iff (ht : 0 ≤ t) (hr : 0 ≤ r) {g : ℝ → E} :
     Integrable g (paretoMeasure t r) ↔ Integrable fun x => paretoPDFReal t r x • g x := by
@@ -93,7 +99,7 @@ theorem integrable_paretoMeasure_iff (ht : 0 ≤ t) (hr : 0 ≤ r) {g : ℝ → 
   exact TauCeti.MeasureTheory.integrable_withDensity_ofReal_iff
     (measurable_paretoPDFReal t r).aemeasurable (ae_of_all _ (paretoPDFReal_nonneg ht hr))
 
-/-- **Integral transfer.** An integral against a Pareto law with nonnegative threshold and shape
+/-- *Integral transfer.* An integral against a Pareto law with nonnegative threshold and shape
 is the density-weighted Lebesgue integral. -/
 theorem integral_paretoMeasure_eq (ht : 0 ≤ t) (hr : 0 ≤ r) (g : ℝ → E) :
     ∫ x, g x ∂paretoMeasure t r = ∫ x, paretoPDFReal t r x • g x := by
@@ -103,8 +109,8 @@ theorem integral_paretoMeasure_eq (ht : 0 ≤ t) (hr : 0 ≤ r) (g : ℝ → E) 
 
 end Transfer
 
-/-- The Pareto density times `x ^ q` is, on the support, the constant `r * t ^ r` times the
-single real power `x ^ (q - r - 1)`, and vanishes off the support. -/
+/-- The Pareto density times $`x^q` is, on the support, the constant $`r \cdot t^r` times the
+single real power $`x^{q - r - 1}`, and vanishes off the support. -/
 private theorem paretoPDFReal_mul_rpow (ht : 0 < t) (q x : ℝ) :
     paretoPDFReal t r x * x ^ q =
       Set.indicator (Set.Ici t) (fun y => r * t ^ r * y ^ (q - r - 1)) x := by
@@ -116,7 +122,7 @@ private theorem paretoPDFReal_mul_rpow (ht : 0 < t) (q x : ℝ) :
     rw [mul_assoc, ← Real.rpow_add hx0, hexponent]
   · simp [hx]
 
-/-- A Pareto law is carried by the half-line `[t, ∞)` above its threshold. -/
+/-- A Pareto law is carried by the half-line $`[t, \infty)` above its threshold. -/
 theorem ae_paretoMeasure_mem_Ici (t r : ℝ) :
     ∀ᵐ x : ℝ ∂paretoMeasure t r, t ≤ x := by
   rw [paretoMeasure, ae_withDensity_iff (TauCeti.Probability.measurable_paretoPDF t r)]
@@ -149,7 +155,7 @@ theorem integrable_rpow_paretoMeasure_iff (ht : 0 < t) (hr : 0 < r) (q : ℝ) :
   rw [hconst, integrableOn_Ioi_rpow_iff ht]
   constructor <;> intro h <;> linarith
 
-/-- The `q`-th real-power moment of a Pareto law is `r * t ^ q / (r - q)` below the
+/-- The {lean}`q`-th real-power moment of a Pareto law is $`r \cdot t^q / (r - q)` below the
 shape parameter. -/
 theorem integral_rpow_paretoMeasure (ht : 0 < t) (hr : 0 < r) (hq : q < r) :
     ∫ x : ℝ, x ^ q ∂paretoMeasure t r = r * t ^ q / (r - q) := by
@@ -180,19 +186,19 @@ theorem integrable_pow_paretoMeasure_iff (ht : 0 < t) (hr : 0 < r) (n : ℕ) :
   simpa only [Real.rpow_natCast] using
     integrable_rpow_paretoMeasure_iff ht hr (n : ℝ)
 
-/-- The `n`-th natural moment of a Pareto law below the shape parameter. -/
+/-- The {lean}`n`-th natural moment of a Pareto law below the shape parameter. -/
 theorem integral_pow_paretoMeasure (ht : 0 < t) {n : ℕ} (hn : (n : ℝ) < r) :
     ∫ x : ℝ, x ^ n ∂paretoMeasure t r = r * t ^ n / (r - n) := by
   have hr : 0 < r := (Nat.cast_nonneg n).trans_lt hn
   simpa only [Real.rpow_natCast] using
     integral_rpow_paretoMeasure (q := (n : ℝ)) ht hr hn
 
-/-- The mean of a Pareto law is `r * t / (r - 1)` when `1 < r`. -/
+/-- The mean of a Pareto law is $`r \cdot t / (r - 1)` when $`1 < r`. -/
 theorem integral_id_paretoMeasure (ht : 0 < t) (hr : 1 < r) :
     ∫ x : ℝ, x ∂paretoMeasure t r = r * t / (r - 1) := by
   simpa [Real.rpow_one] using integral_rpow_paretoMeasure ht (by linarith) hr
 
-/-- The identity is integrable under a Pareto law exactly when the shape exceeds `1`. -/
+/-- The identity is integrable under a Pareto law exactly when the shape exceeds $`1`. -/
 @[simp]
 theorem integrable_id_paretoMeasure_iff (ht : 0 < t) (hr : 0 < r) :
     Integrable id (paretoMeasure t r) ↔ 1 < r := by
@@ -201,24 +207,24 @@ theorem integrable_id_paretoMeasure_iff (ht : 0 < t) (hr : 0 < r) :
     simp only [id_eq, Real.rpow_one]
   rw [hid_rpow, integrable_rpow_paretoMeasure_iff ht hr]
 
-/-- At or below shape `1`, a nondegenerate Pareto law has no finite mean. -/
+/-- At or below shape $`1`, a nondegenerate Pareto law has no finite mean. -/
 theorem not_integrable_id_paretoMeasure (ht : 0 < t) (hr : 0 < r) (h : r ≤ 1) :
     ¬ Integrable id (paretoMeasure t r) := by
   rw [integrable_id_paretoMeasure_iff ht hr]
   exact not_lt.mpr h
 
-/-- The second raw moment of a Pareto law is finite exactly when the shape exceeds `2`. -/
+/-- The second raw moment of a Pareto law is finite exactly when the shape exceeds $`2`. -/
 theorem integrable_sq_paretoMeasure_iff (ht : 0 < t) (hr : 0 < r) :
     Integrable (fun x : ℝ => x ^ 2) (paretoMeasure t r) ↔ 2 < r := by
   simpa only [Nat.cast_ofNat] using integrable_pow_paretoMeasure_iff ht hr 2
 
-/-- At or below shape `2`, the second raw moment of a nondegenerate Pareto law diverges. -/
+/-- At or below shape $`2`, the second raw moment of a nondegenerate Pareto law diverges. -/
 theorem not_integrable_sq_paretoMeasure (ht : 0 < t) (hr : 0 < r) (h : r ≤ 2) :
     ¬ Integrable (fun x : ℝ => x ^ 2) (paretoMeasure t r) := by
   rw [integrable_sq_paretoMeasure_iff ht hr]
   exact not_lt.mpr h
 
-/-- The variance of a Pareto law is `r * t² / ((r - 1)² * (r - 2))` when `2 < r`. -/
+/-- The variance of a Pareto law is $`r \cdot t^2 / ((r - 1)^2 \cdot (r - 2))` when $`2 < r`. -/
 theorem variance_id_paretoMeasure (ht : 0 < t) (hr : 2 < r) :
     variance id (paretoMeasure t r) = r * t ^ 2 / ((r - 1) ^ 2 * (r - 2)) := by
   let _ : IsProbabilityMeasure (paretoMeasure t r) :=
@@ -236,7 +242,7 @@ theorem variance_id_paretoMeasure (ht : 0 < t) (hr : 2 < r) :
   ring
 
 /-- The cdf of a nondegenerate Pareto law: it vanishes below the threshold and equals
-`1 - (t / x) ^ r` on and above it. -/
+$`1 - (t / x)^r` on and above it. -/
 @[simp]
 theorem cdf_paretoMeasure_eq (ht : 0 < t) (hr : 0 < r) (x : ℝ) :
     cdf (paretoMeasure t r) x = if x < t then 0 else 1 - (t / x) ^ r := by
@@ -340,7 +346,7 @@ theorem integrable_pow_paretoMeasure_iff (hX : HasLaw X (paretoMeasure t r) P)
   simpa only [Real.rpow_natCast] using
     hX.integrable_rpow_paretoMeasure_iff ht hr (n : ℝ)
 
-/-- A Pareto random variable has a finite second raw moment exactly when the shape exceeds `2`. -/
+/-- A Pareto random variable has a finite second raw moment exactly when the shape exceeds $`2`. -/
 theorem integrable_sq_paretoMeasure_iff (hX : HasLaw X (paretoMeasure t r) P)
     (ht : 0 < t) (hr : 0 < r) :
     Integrable (fun ω ↦ X ω ^ 2) P ↔ 2 < r := by

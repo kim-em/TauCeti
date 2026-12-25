@@ -9,21 +9,23 @@ public import TauCeti.Probability.Distributions.Gumbel.Basic
 import TauCeti.Probability.Distributions.Relations
 import TauCeti.Probability.Independence.Lattice
 
+set_option doc.verso true
+
 /-!
 # Maxima of Gumbel variables
 
-The maximum of `n > 0` independent Gumbel variables with location `m` and scale `s` is Gumbel
-with location `m + s * log n` and the same scale. Thus subtracting `s * log n` from the maximum
-recovers the original law exactly. This is the maximum-stability property of the Gumbel family,
-in both product-measure and random-variable forms. The product-measure identity also respects
-the nonpositive-scale zero-measure branch.
+The maximum of $`n > 0` independent Gumbel variables with location $`m` and scale $`s` is Gumbel
+with location $`m + s \cdot \log n` and the same scale. Thus subtracting $`s \cdot \log n` from the
+maximum recovers the original law exactly. This is the maximum-stability property of the Gumbel
+family, in both product-measure and random-variable forms. The product-measure identity also
+respects the nonpositive-scale zero-measure branch.
 
-Maxima are taken over a nonempty finite type using `Finset.sup'`, so there is no arbitrary
+Maxima are taken over a nonempty finite type using {name}`Finset.sup'`, so there is no arbitrary
 empty-maximum convention.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), ch. 22.
 -/
 
@@ -38,7 +40,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {m s : ℝ}
 
 /-- The maximum of a nonempty finite iid Gumbel sample has the same scale and location
-increased by `s * log (Fintype.card ι)`. -/
+increased by {lean}`s * Real.log (Fintype.card ι)`. -/
 theorem map_max_pi_gumbelMeasure (m : ℝ) :
     (Measure.pi fun _ : ι => gumbelMeasure m s).map
         (fun x => Finset.univ.sup' Finset.univ_nonempty x) =

@@ -8,26 +8,31 @@ module
 public import TauCeti.Probability.Distributions.Hypoexponential.Operations
 public import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.Probability.Distributions.Exponential.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Support and atoms of hypoexponential laws
 
 A nonempty sum of independent exponential variables is absolutely continuous with respect to
 Lebesgue measure, hence atomless, and its topological support is the closed half-line
-`[0, ∞)`. Absolute continuity follows by splitting off one exponential summand as a
+$`[0, \infty)`. Absolute continuity follows by splitting off one exponential summand as a
 convolution factor. Every positive point is the sum of a constant vector of positive
 coordinates, and neighbourhoods of that vector have positive product measure.
 
 These facts give continuity and strict increase of the cdf without the partial-fraction
 formula for the density.
 
-The proof of `support_hypoexponentialMeasure` closely follows
-`TauCeti.Probability.support_irwinHallMeasure` from
-`TauCeti.Probability.Distributions.IrwinHall.Support`.
+The proof of
+{forward (full := TauCeti.Probability.support_hypoexponentialMeasure)}`support_hypoexponentialMeasure`
+closely follows
+{name (scope := "TauCeti.Probability.Distributions.IrwinHall.Support")}`TauCeti.Probability.support_irwinHallMeasure`
+from {module -checked}`TauCeti.Probability.Distributions.IrwinHall.Support`.
 
 ## References
 
-* S. M. Ross, *Introduction to Probability Models*, 12th ed., Academic Press (2019), Chapter 5.
+* S. M. Ross, _Introduction to Probability Models_, 12th ed., Academic Press (2019), Chapter 5.
 -/
 
 public section
@@ -65,7 +70,7 @@ instance nullSingletonClass_hypoexponentialMeasure [Nonempty ι] (r : ι → ℝ
     NullSingletonClass (hypoexponentialMeasure r) :=
   ⟨fun x ↦ hypoexponentialMeasure_absolutelyContinuous r (measure_singleton x)⟩
 
-/-- A nonempty hypoexponential law with positive rates has topological support `[0, ∞)`. -/
+/-- A nonempty hypoexponential law with positive rates has topological support $`[0, \infty)`. -/
 @[simp]
 theorem support_hypoexponentialMeasure [Nonempty ι] {r : ι → ℝ} (hr : ∀ i, 0 < r i) :
     (hypoexponentialMeasure r).support = Ici 0 := by

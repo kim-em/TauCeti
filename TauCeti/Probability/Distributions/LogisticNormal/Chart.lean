@@ -8,32 +8,36 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.WithLp
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import TauCeti.Probability.Distributions.LogisticNormal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logistic chart as a smooth equivalence onto the open simplex
 
-The logistic chart `logisticNormalChart r` sends log ratios `z` to the normalized exponentials
-`(e^{z'ᵢ} / ∑ⱼ e^{z'ⱼ})ᵢ`, where `z'` extends `z` by `z'ᵣ = 0`. Its inverse on the strictly
-positive simplex is the additive log-ratio map `x ↦ (log (xᵢ / xᵣ))_{i ≠ r}`.
+The logistic chart $`\operatorname{logisticNormalChart}(r)` sends log ratios $`z` to the normalized
+exponentials $`(e^{z'_i} / \sum_j e^{z'_j})_i`, where $`z'` extends $`z` by $`z'_r = 0`. Its inverse
+on the strictly positive simplex is the additive log-ratio map
+$`x \mapsto (\log (x_i / x_r))_{i \ne r}`.
 
-This file shows that the two maps are smooth inverse charts: the logistic chart is smooth of
-every order (including analytic) on the whole log-ratio space, the additive log-ratio map is
-smooth of every order on the open set of vectors with nonzero coordinates, which contains the open
-simplex, and together they form a homeomorphism from the log-ratio space onto the open simplex
-`{x | (∀ i, 0 < x i) ∧ ∑ i, x i = 1}`. Both smoothness statements are in the ambient Euclidean
-space, so they apply to the simplex as a subset of its affine hyperplane.
+This file shows that the two maps are smooth inverse charts: the logistic chart is smooth of every
+order (including analytic) on the whole log-ratio space, the additive log-ratio map is smooth of
+every order on the open set of vectors with nonzero coordinates, which contains the open simplex,
+and together they form a homeomorphism from the log-ratio space onto the open simplex
+$`\{x \mid (\forall i,\ 0 < x_i) \land \sum_i x_i = 1\}`. Both smoothness statements are in the
+ambient Euclidean space, so they apply to the simplex as a subset of its affine hyperplane.
 
 ## Main declarations
 
-* `TauCeti.Probability.contDiff_logisticNormalChart`: the logistic chart is smooth.
-* `TauCeti.Probability.contDiffOn_logisticNormalLogRatio`: the additive log-ratio map is smooth
-  on vectors with nonzero coordinates.
-* `TauCeti.Probability.logisticNormalChartHomeomorph`: the logistic chart as a homeomorphism onto
-  the open simplex, with the additive log-ratio map as inverse.
+* {forward}`TauCeti.Probability.contDiff_logisticNormalChart`: the logistic chart is smooth.
+* {forward}`TauCeti.Probability.contDiffOn_logisticNormalLogRatio`: the additive log-ratio map is
+  smooth on vectors with nonzero coordinates.
+* {forward}`TauCeti.Probability.logisticNormalChartHomeomorph`: the logistic chart as a
+  homeomorphism onto the open simplex, with the additive log-ratio map as inverse.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 -/
 
@@ -47,7 +51,7 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The logistic chart is smooth.** It is `C^n` for every `n`, including real-analytic. -/
+/-- *The logistic chart is smooth.* It is $`C^n` for every {lean}`n`, including real-analytic. -/
 @[fun_prop]
 theorem contDiff_logisticNormalChart (r : ι) {n : WithTop ℕ∞} :
     ContDiff ℝ n (logisticNormalChart r) := by
@@ -71,16 +75,16 @@ theorem contDiffAt_logisticNormalLogRatio (r : ι) {n : WithTop ℕ∞} {x : Euc
   simp only [logisticNormalLogRatio_apply]
   exact ((hcoord j).div (hcoord r) (hx r)).log (div_ne_zero (hx j) (hx r))
 
-/-- **The additive log-ratio map is smooth** of every order, including real-analytic, on the
+/-- *The additive log-ratio map is smooth* of every order, including real-analytic, on the
 vectors whose coordinates are all nonzero. This open set contains the open simplex. -/
 theorem contDiffOn_logisticNormalLogRatio (r : ι) {n : WithTop ℕ∞} :
     ContDiffOn ℝ n (logisticNormalLogRatio r) {x : EuclideanSpace ℝ ι | ∀ i, x i ≠ 0} :=
   fun _ hx ↦ (contDiffAt_logisticNormalLogRatio r hx).contDiffWithinAt
 
-/-- **The logistic chart as a homeomorphism onto the open simplex.** The forward map is
-`logisticNormalChart r` and the inverse is the additive log-ratio map `logisticNormalLogRatio r`;
-both are smooth in the ambient Euclidean space by `contDiff_logisticNormalChart` and
-`contDiffOn_logisticNormalLogRatio`. -/
+/-- *The logistic chart as a homeomorphism onto the open simplex.* The forward map is
+{lean}`logisticNormalChart r` and the inverse is the additive log-ratio map
+{lean}`logisticNormalLogRatio r`; both are smooth in the ambient Euclidean space by
+{name}`contDiff_logisticNormalChart` and {name}`contDiffOn_logisticNormalLogRatio`. -/
 def logisticNormalChartHomeomorph (r : ι) :
     EuclideanSpace ℝ {i // i ≠ r} ≃ₜ
       {x : EuclideanSpace ℝ ι // (∀ i, 0 < x i) ∧ ∑ i, x i = 1} where

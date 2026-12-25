@@ -11,6 +11,9 @@ public import TauCeti.MeasureTheory.Integral.OddSymmetric
 public import TauCeti.Analysis.Normed.Lp.PiLp.Sign
 public import Mathlib.Probability.Distributions.Gaussian.Real
 import TauCeti.MeasureTheory.Measure.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry of Gaussian measures
@@ -21,16 +24,16 @@ This applies in particular to odd products of centered linear observables, witho
 independence or a nonsingular covariance.
 The standard real Gaussian product law is also invariant under planar reflections, linear isometry
 equivalences intertwine scaled standard Gaussian measures on finite-dimensional real inner product
-spaces (`TauCeti.Probability.map_linearIsometryEquiv_map_smul_stdGaussian`), centered real
+spaces ({forward}`TauCeti.Probability.map_linearIsometryEquiv_map_smul_stdGaussian`), centered real
 Gaussian laws assign equal mass to opposite half-lines (giving positive-variance half-line mass
-`2⁻¹`), and centered real Gaussian laws and their independent products are invariant under
+$`2^{-1}`), and centered real Gaussian laws and their independent products are invariant under
 multiplication by deterministic scalars of unit modulus.
 In particular, the standard Gaussian measure of a set and integrals against it are invariant under
-linear isometry equivalences (`LinearIsometryEquiv.stdGaussian_image`,
-`LinearIsometryEquiv.integral_comp_stdGaussian`), such as the
-coordinate sign changes `PiLp.sign` of `EuclideanSpace ℝ ι`, so a standard
+linear isometry equivalences ({forward}`LinearIsometryEquiv.stdGaussian_image`,
+{forward}`LinearIsometryEquiv.integral_comp_stdGaussian`), such as the
+coordinate sign changes {name}`PiLp.sign` of {forward_lean}`EuclideanSpace ℝ ι`, so a standard
 Gaussian integral may be replaced by the integral of the average of the integrand over all sign
-changes (`TauCeti.Probability.integral_eq_integral_expect_sign`).
+changes ({forward}`TauCeti.Probability.integral_eq_integral_expect_sign`).
 -/
 
 public section
@@ -89,25 +92,25 @@ open scoped NNReal ENNReal
 instance isNegInvariant_gaussianReal_zero (v : ℝ≥0) : (gaussianReal 0 v).IsNegInvariant :=
   ⟨by simp [Measure.neg_def]⟩
 
-/-- A nondegenerate centered real Gaussian law assigns measure `2⁻¹` to `(0, ∞)`. -/
+/-- A nondegenerate centered real Gaussian law assigns measure $`2^{-1}` to $`(0, \infty)`. -/
 @[simp] theorem gaussianReal_zero_Ioi_zero {v : ℝ≥0} (hv : v ≠ 0) :
     gaussianReal 0 v (Ioi 0) = 2⁻¹ :=
   have := nullSingletonClass_gaussianReal (μ := 0) hv
   (gaussianReal 0 v).measure_Ioi_zero_eq_inv_two (measure_singleton 0)
 
-/-- A nondegenerate centered real Gaussian law assigns measure `2⁻¹` to `(-∞, 0)`. -/
+/-- A nondegenerate centered real Gaussian law assigns measure $`2^{-1}` to $`(-\infty, 0)`. -/
 @[simp] theorem gaussianReal_zero_Iio_zero {v : ℝ≥0} (hv : v ≠ 0) :
     gaussianReal 0 v (Iio 0) = 2⁻¹ :=
   have := nullSingletonClass_gaussianReal (μ := 0) hv
   (gaussianReal 0 v).measure_Iio_zero_eq_inv_two (measure_singleton 0)
 
-/-- A nondegenerate centered real Gaussian law assigns measure `2⁻¹` to `[0, ∞)`. -/
+/-- A nondegenerate centered real Gaussian law assigns measure $`2^{-1}` to $`[0, \infty)`. -/
 @[simp] theorem gaussianReal_zero_Ici_zero {v : ℝ≥0} (hv : v ≠ 0) :
     gaussianReal 0 v (Ici 0) = 2⁻¹ :=
   have := nullSingletonClass_gaussianReal (μ := 0) hv
   (gaussianReal 0 v).measure_Ici_zero_eq_inv_two (measure_singleton 0)
 
-/-- A nondegenerate centered real Gaussian law assigns measure `2⁻¹` to `(-∞, 0]`. -/
+/-- A nondegenerate centered real Gaussian law assigns measure $`2^{-1}` to $`(-\infty, 0]`. -/
 @[simp] theorem gaussianReal_zero_Iic_zero {v : ℝ≥0} (hv : v ≠ 0) :
     gaussianReal 0 v (Iic 0) = 2⁻¹ :=
   have := nullSingletonClass_gaussianReal (μ := 0) hv
@@ -168,9 +171,9 @@ theorem measurePreserving_stdGaussian (f : E ≃ₗᵢ[ℝ] F) :
     MeasurePreserving f (stdGaussian E) (stdGaussian F) :=
   ⟨f.continuous.measurable, stdGaussian_map f⟩
 
-/-- **Isometry invariance of the standard Gaussian measure.** For a linear isometry equivalence
-`f : E ≃ₗᵢ[ℝ] F`, `γ_F(f(U)) = γ_E(U)` for every set `U`. This is the image form of Mathlib's
-pushforward identity `ProbabilityTheory.stdGaussian_map`. -/
+/-- *Isometry invariance of the standard Gaussian measure.* For a linear isometry equivalence
+{lean}`f : E ≃ₗᵢ[ℝ] F`, $`\gamma_F(f(U)) = \gamma_E(U)` for every set $`U`. This is the image form
+of Mathlib's pushforward identity {name}`ProbabilityTheory.stdGaussian_map`. -/
 @[simp]
 theorem stdGaussian_image (f : E ≃ₗᵢ[ℝ] F) (s : Set E) :
     stdGaussian F (f '' s) = stdGaussian E s := by
@@ -228,8 +231,8 @@ theorem HasLaw.gaussianReal_const_mul_of_abs_eq_one {Ω : Type*} [MeasurableSpac
     NNReal.eq (by simp [← sq_abs, hc])
   simpa [hc2] using gaussianReal_const_mul hX c
 
-/-- Multiplying independent centered real Gaussian random variables by deterministic signs `η i`
-with `|η i| = 1` preserves their joint product law. -/
+/-- Multiplying independent centered real Gaussian random variables by deterministic signs $`\eta i`
+with $`|\eta i| = 1` preserves their joint product law. -/
 theorem iIndepFun.hasLaw_pi_mul_gaussianReal_of_abs_eq_one {Ω ι : Type*} [MeasurableSpace Ω]
     [Fintype ι] {P : Measure Ω} {g : ι → Ω → ℝ} {σ : ι → ℝ≥0}
     (hindep : iIndepFun g P) (hlaw : ∀ i, HasLaw (g i) (gaussianReal 0 (σ i)) P)

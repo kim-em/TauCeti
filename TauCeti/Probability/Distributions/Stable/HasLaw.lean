@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.Stable.Laplace
 import TauCeti.Probability.Distributions.Stable.Transforms
 import TauCeti.Probability.HasLaw
 
+set_option doc.verso true
+
 /-!
 # Exponential transforms of random variables with a stable law
 
@@ -17,14 +19,14 @@ This file transfers the exact exponential-integrability domain and the closed mo
 cumulant-generating functions of scalar stable measures to random variables with those laws.
 
 For a positive-scale non-Gaussian stable law, the exponential domain is reduced to zero unless
-the law is fully skewed. At skewness `1` only nonpositive parameters are allowed, while at
-skewness `-1` only nonnegative parameters are allowed. Zero-scale and Gaussian stable laws have
-all exponential moments. On the allowed half-line, the transforms are expressed using the `S₁`
-location `TauCeti.Probability.stableS1Location`.
+the law is fully skewed. At skewness $`1` only nonpositive parameters are allowed, while at
+skewness $`-1` only nonnegative parameters are allowed. Zero-scale and Gaussian stable laws have
+all exponential moments. On the allowed half-line, the transforms are expressed using the $`S_1`
+location {name}`TauCeti.Probability.stableS1Location`.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -53,9 +55,9 @@ theorem integrable_exp_mul_stableMeasure_iff
   simpa only [Function.comp_def] using (hX.integrable_comp_iff hmeas).trans
     (TauCeti.Probability.integrable_exp_mul_stableMeasure_iff halpha hbeta s m t)
 
-/-- The exact exponential-integrability domain of a random variable with a valid scalar stable
-law. It is all of `ℝ` at zero scale or Gaussian shape, the appropriate closed half-line at full
-skewness, and `{0}` otherwise. -/
+/-- The exact exponential-integrability domain of a random variable with a valid scalar stable law.
+It is all of $`\mathbb{R}` at zero scale or Gaussian shape, the appropriate closed half-line at full
+skewness, and {lean}`({0} : Set ℝ)` otherwise. -/
 theorem integrableExpSet_stableMeasure
     (hX : HasLaw X (stableMeasure alpha beta s m) P) (halpha : alpha ∈ Ioc 0 2)
     (hbeta : |beta| ≤ 1) :
@@ -84,21 +86,21 @@ theorem cgf_stableMeasure_zero_scale
     (TauCeti.Probability.cgf_id_stableMeasure_zero_scale halpha hbeta m t)
 
 /-- The moment-generating function of a shape-two stable random variable is the Gaussian
-transform with variance `2 * s ^ 2`. -/
+transform with variance $`2 \cdot s^2`. -/
 theorem mgf_stableMeasure_two
     (hX : HasLaw X (stableMeasure 2 beta s m) P) (hbeta : |beta| ≤ 1) (t : ℝ) :
     mgf X P t = Real.exp (m * t + (s : ℝ) ^ 2 * t ^ 2) :=
   (hX.mgf_eq t).trans (TauCeti.Probability.mgf_id_stableMeasure_two hbeta s m t)
 
 /-- The cumulant-generating function of a shape-two stable random variable is the Gaussian
-quadratic with variance `2 * s ^ 2`. -/
+quadratic with variance $`2 \cdot s^2`. -/
 theorem cgf_stableMeasure_two
     (hX : HasLaw X (stableMeasure 2 beta s m) P) (hbeta : |beta| ≤ 1) (t : ℝ) :
     cgf X P t = m * t + (s : ℝ) ^ 2 * t ^ 2 :=
   (hX.cgf_eq t).trans (TauCeti.Probability.cgf_id_stableMeasure_two hbeta s m t)
 
 /-- Away from shape one, the moment-generating function of a fully skewed stable random variable
-on its allowed half-line, expressed using its `S₁` location. This includes zero scale and the
+on its allowed half-line, expressed using its $`S_1` location. This includes zero scale and the
 Gaussian shape. -/
 theorem mgf_stableMeasure_of_ne_one
     (hX : HasLaw X (stableMeasure alpha beta s m) P) (halpha : alpha ∈ Ioc 0 2)
@@ -109,7 +111,7 @@ theorem mgf_stableMeasure_of_ne_one
     (TauCeti.Probability.mgf_id_stableMeasure_of_ne_one halpha halpha1 hbeta s m ht)
 
 /-- Away from shape one, the cumulant-generating function of a fully skewed stable random
-variable on its allowed half-line, expressed using its `S₁` location. -/
+variable on its allowed half-line, expressed using its $`S_1` location. -/
 theorem cgf_stableMeasure_of_ne_one
     (hX : HasLaw X (stableMeasure alpha beta s m) P) (halpha : alpha ∈ Ioc 0 2)
     (halpha1 : alpha ≠ 1) (hbeta : |beta| = 1) (ht : beta * t ≤ 0) :
@@ -119,7 +121,7 @@ theorem cgf_stableMeasure_of_ne_one
     (TauCeti.Probability.cgf_id_stableMeasure_of_ne_one halpha halpha1 hbeta s m ht)
 
 /-- At shape one, the moment-generating function of a fully skewed stable random variable on its
-allowed half-line, expressed using its `S₁` location. -/
+allowed half-line, expressed using its $`S_1` location. -/
 theorem mgf_stableMeasure_one
     (hX : HasLaw X (stableMeasure 1 beta s m) P) (hbeta : |beta| = 1)
     (ht : beta * t ≤ 0) :
@@ -128,7 +130,7 @@ theorem mgf_stableMeasure_one
   (hX.mgf_eq t).trans (TauCeti.Probability.mgf_id_stableMeasure_one hbeta s m ht)
 
 /-- At shape one, the cumulant-generating function of a fully skewed stable random variable on
-its allowed half-line, expressed using its `S₁` location. -/
+its allowed half-line, expressed using its $`S_1` location. -/
 theorem cgf_stableMeasure_one
     (hX : HasLaw X (stableMeasure 1 beta s m) P) (hbeta : |beta| = 1)
     (ht : beta * t ≤ 0) :

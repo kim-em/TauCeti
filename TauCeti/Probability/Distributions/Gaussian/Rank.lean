@@ -11,6 +11,8 @@ public import Mathlib.Probability.HasLaw
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Measure.PiWithDensity
 
+set_option doc.verso true
+
 /-!
 # Maximal rank of Gaussian matrices
 
@@ -25,7 +27,7 @@ assumed in that underlying theorem.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapter 3.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapter 3.
 -/
 
 public section

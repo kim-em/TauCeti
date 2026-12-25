@@ -9,17 +9,19 @@ public import TauCeti.Probability.Distributions.Gompertz.Cdf
 public import TauCeti.Probability.Distributions.Exponential.Quantile
 import TauCeti.Probability.Quantile.Map
 
+set_option doc.verso true
+
 /-!
 # Gompertz quantiles
 
-At an interior probability level `u`, the Gompertz quantile is
-`log (1 - log (1 - u) / η) / b`. It is continuous and strictly increasing, with one-sided
+At an interior probability level $`u`, the Gompertz quantile is
+$`\log (1 - \log (1 - u) / \eta) / b`. It is continuous and strictly increasing, with one-sided
 limits zero and positive infinity. The formula follows by applying the increasing logarithmic
 transformation to the exponential quantile on its positive full-mass interval.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995).
 -/
 

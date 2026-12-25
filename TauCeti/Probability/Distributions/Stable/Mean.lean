@@ -13,29 +13,35 @@ import TauCeti.Probability.Distributions.Affine
 import TauCeti.MeasureTheory.Group.Convolution.Integrable
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion
 import Mathlib.Analysis.Complex.RealDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Means of scalar stable laws
 
-A positive-scale stable law has a finite first moment exactly when its shape exceeds one.
-In that range its mean is `stableS1Location`, which includes the location correction required
-by Nolan's `S₀` convention. Zero-scale laws have mean equal to their location at every valid
-shape.
+A positive-scale stable law has a finite first moment exactly when its shape exceeds one. In that
+range its mean is {forward_lean (ns := TauCeti.Probability)}`stableS1Location`, which includes the
+location correction required by Nolan's $`S_0` convention. Zero-scale laws have mean equal to their
+location at every valid shape.
 
-The first-moment criterion follows from the independent large-jump/small-jump decomposition:
-the large-jump factor has the sharp Pareto moment threshold, and the small-jump factor has a
-finite second moment. The mean is identified by the derivative at zero of the characteristic
-function, using Mathlib's `iteratedDeriv_charFun_zero`.
+The first-moment criterion follows from the independent large-jump/small-jump decomposition: the
+large-jump factor has the sharp Pareto moment threshold, and the small-jump factor has a finite
+second moment. The mean is identified by the derivative at zero of the characteristic function,
+using Mathlib's
+{name (full := MeasureTheory.iteratedDeriv_charFun_zero)}`iteratedDeriv_charFun_zero`.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_id_stableMeasure_iff` gives the exact first-moment criterion.
-* `TauCeti.Probability.integral_id_stableMeasure` identifies the mean for shape greater than one.
-* `TauCeti.Probability.integral_of_hasLaw_stableMeasure` gives the random-variable form.
+* {forward}`TauCeti.Probability.integrable_id_stableMeasure_iff` gives the exact first-moment
+  criterion.
+* {forward}`TauCeti.Probability.integral_id_stableMeasure` identifies the mean for shape greater
+  than one.
+* {forward}`TauCeti.Probability.integral_of_hasLaw_stableMeasure` gives the random-variable form.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 
@@ -115,8 +121,8 @@ private theorem hasDerivWithinAt_charFun_stableMeasure_zero (hα : 1 < α)
   · simp [charFun_stableMeasure ⟨by linarith, hα2⟩ hβ,
       Real.zero_rpow (by linarith : α ≠ 0)]
 
-/-- For shape greater than one, the mean of a stable law is its `S₁` location. The correction
-from its `S₀` location is retained, including at zero scale and Gaussian shape. -/
+/-- For shape greater than one, the mean of a stable law is its $`S_1` location. The correction
+from its $`S_0` location is retained, including at zero scale and Gaussian shape. -/
 theorem integral_id_stableMeasure (hα : α ∈ Ioc 1 2) (hβ : |β| ≤ 1)
     (s : ℝ≥0) (m : ℝ) :
     ∫ x, x ∂stableMeasure α β s m = stableS1Location α β s m := by
@@ -136,7 +142,7 @@ theorem integral_id_stableMeasure (hα : α ∈ Ioc 1 2) (hβ : |β| ≤ 1)
   simpa using him.symm
 
 /-- A random variable with a stable law of shape greater than one has mean equal to the
-law's corrected `S₁` location. -/
+law's corrected $`S_1` location. -/
 theorem integral_of_hasLaw_stableMeasure (hα : α ∈ Ioc 1 2) (hβ : |β| ≤ 1)
     {Ω : Type*} {_ : MeasurableSpace Ω} {P : Measure Ω} {X : Ω → ℝ}
     {s : ℝ≥0} {m : ℝ} (hX : HasLaw X (stableMeasure α β s m) P) :

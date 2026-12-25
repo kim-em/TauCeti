@@ -10,28 +10,34 @@ public import TauCeti.Probability.Distributions.Gaussian.Cdf
 public import TauCeti.Probability.Distributions.NoncentralChi.Quantile
 import TauCeti.Probability.Cdf.Density
 import TauCeti.Probability.Distributions.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cumulative distribution function and quantiles of folded normal laws
 
-At positive scale `s`, the cumulative distribution function of `foldedNormalMeasure m s` vanishes on
-`(-∞, 0]` and equals the Gaussian mass of `[-x, x]` for `0 ≤ x`:
-`cdf (foldedNormalMeasure m s) x = Φ ((x - m) / s) + Φ ((x + m) / s) - 1`, or in error-function form
-`(erf ((x - m) / (√2 * s)) + erf ((x + m) / (√2 * s))) / 2`, where `Φ = cdf (gaussianReal 0 1)`.
-It is continuous on `ℝ`, strictly increasing on `[0, ∞)`, and differentiable away from the kink at
-zero with derivative `foldedNormalPDFReal m s x`.
+At positive scale $`s`, the cumulative distribution function of
+{forward_lean (ns := TauCeti.Probability)}`foldedNormalMeasure m s` vanishes on $`(-\infty, 0]` and
+equals the Gaussian mass of $`[-x, x]` for $`0 \le x`:
+$`\operatorname{cdf}(\operatorname{foldedNormalMeasure}(m, s), x) = \Phi((x - m) / s) + \Phi((x + m) / s) - 1`,
+or in error-function form
+$`(\operatorname{erf}((x - m) / (\sqrt{2} \cdot s)) + \operatorname{erf}((x + m) / (\sqrt{2} \cdot s))) / 2`,
+where $`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))`. It is continuous on
+$`\mathbb{R}`, strictly increasing on $`[0, \infty)`, and differentiable away from the kink at zero
+with derivative {forward_lean (ns := TauCeti.Probability)}`foldedNormalPDFReal m s x`.
 
-Because `foldedNormalMeasure m s` has no atom at zero, its interior quantiles on `Ioo 0 1` are
-strictly positive and are characterized as the unique positive roots of this elementary Gaussian
-cdf. They are strictly increasing and continuous on `Ioo 0 1`, scale linearly under positive
-rescaling, specialize at `m = 0` to `s * Φ⁻¹ ((1 + u) / 2)`, and tend to `0` at `0⁺` and `⊤` at
-`1⁻`.
+Because {forward_lean (ns := TauCeti.Probability)}`foldedNormalMeasure m s` has no atom at zero, its
+interior quantiles on {lean}`Set.Ioo (0 : ℝ) 1` are strictly positive and are characterized as the
+unique positive roots of this elementary Gaussian cdf. They are strictly increasing and continuous
+on {lean}`Set.Ioo (0 : ℝ) 1`, scale linearly under positive rescaling, specialize at $`m = 0` to
+$`s \cdot \Phi^{-1}((1 + u) / 2)`, and tend to $`0` at $`0^+` and {lean}`(⊤ : EReal)` at $`1^-`.
 
 ## References
 
-* F. C. Leone, L. S. Nelson, R. B. Nottingham, *The folded normal distribution*, Technometrics 3
+* F. C. Leone, L. S. Nelson, R. B. Nottingham, _The folded normal distribution_, Technometrics 3
   (1961), 543–550.
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1, second
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1, second
   edition, Wiley, 1994, chapter 13.
 -/
 
@@ -48,8 +54,8 @@ variable {m s b u x : ℝ}
 
 /-! ### Elementary Gaussian cumulative distribution function -/
 
-/-- On `[0, ∞)` at positive scale, the folded normal cdf is the difference of standard Gaussian cdf
-values at `(x - m) / s` and `(-x - m) / s`. -/
+/-- On $`[0, \infty)` at positive scale, the folded normal cdf is the difference of standard
+Gaussian cdf values at $`(x - m) / s` and $`(-x - m) / s`. -/
 theorem cdf_foldedNormalMeasure_eq_sub_of_nonneg (hs : 0 < s) (hx : 0 ≤ x) :
     cdf (foldedNormalMeasure m s) x =
       cdf (gaussianReal 0 1) ((x - m) / s) - cdf (gaussianReal 0 1) ((-x - m) / s) := by
@@ -60,8 +66,8 @@ theorem cdf_foldedNormalMeasure_eq_sub_of_nonneg (hs : 0 < s) (hx : 0 ≤ x) :
     cdf_gaussianReal_eq_cdf_zero_one m hv x, cdf_gaussianReal_eq_cdf_zero_one m hv (-x),
     coe_toNNReal _ (sq_nonneg s), sqrt_sq hs.le]
 
-/-- On `[0, ∞)` at positive scale, the folded normal cdf is
-`Φ ((x - m) / s) + Φ ((x + m) / s) - 1`, where `Φ = cdf (gaussianReal 0 1)`. -/
+/-- On $`[0, \infty)` at positive scale, the folded normal cdf is
+$`\Phi ((x - m) / s) + \Phi ((x + m) / s) - 1`, where {forward_lean}`Φ = cdf (gaussianReal 0 1)`. -/
 theorem cdf_foldedNormalMeasure_of_nonneg (hs : 0 < s) (hx : 0 ≤ x) :
     cdf (foldedNormalMeasure m s) x =
       cdf (gaussianReal 0 1) ((x - m) / s) + cdf (gaussianReal 0 1) ((x + m) / s) - 1 := by
@@ -69,7 +75,7 @@ theorem cdf_foldedNormalMeasure_of_nonneg (hs : 0 < s) (hx : 0 ≤ x) :
   rw [cdf_foldedNormalMeasure_eq_sub_of_nonneg hs hx, hneg, cdf_gaussianReal_zero_one_neg]
   ring
 
-/-- Error-function form of the folded normal cdf on `[0, ∞)` at positive scale. -/
+/-- Error-function form of the folded normal cdf on $`[0, \infty)` at positive scale. -/
 theorem cdf_foldedNormalMeasure_eq_erf_of_nonneg (hs : 0 < s) (hx : 0 ≤ x) :
     cdf (foldedNormalMeasure m s) x =
       (Real.erf ((x - m) / (√2 * s)) + Real.erf ((x + m) / (√2 * s))) / 2 := by
@@ -83,7 +89,8 @@ theorem cdf_foldedNormalMeasure_of_neg (hs : 0 < s) (hx : x < 0) :
     cdf (foldedNormalMeasure m s) x = 0 := by
   rw [foldedNormalMeasure_of_scale_pos hs, Measure.cdf_map_abs_of_neg _ hx]
 
-/-- Piecewise elementary Gaussian formula for `cdf (foldedNormalMeasure m s)` across all `ℝ`. -/
+/-- Piecewise elementary Gaussian formula for {lean}`cdf (foldedNormalMeasure m s)` across all
+$`\mathbb{R}`. -/
 theorem cdf_foldedNormalMeasure_eq (hs : 0 < s) (x : ℝ) :
     cdf (foldedNormalMeasure m s) x =
       if x < 0 then 0
@@ -99,19 +106,19 @@ theorem cdf_foldedNormalMeasure_zero (hs : 0 < s) :
   rw [foldedNormalMeasure_eq_noncentralChiMeasure, cdf_noncentralChiMeasure_zero zero_le_one hs,
     ite_eq_right one_ne_zero]
 
-/-- At positive scale, the folded normal cdf is continuous on all of `ℝ`. -/
+/-- At positive scale, the folded normal cdf is continuous on all of $`\mathbb{R}`. -/
 theorem continuous_cdf_foldedNormalMeasure (hs : 0 < s) :
     Continuous (cdf (foldedNormalMeasure m s)) := by
   let _ := isProbabilityMeasure_foldedNormalMeasure m hs
   exact Measure.continuous_cdf_of_noAtoms _
 
-/-- At positive scale, the folded normal cdf is strictly increasing on `[0, ∞)`. -/
+/-- At positive scale, the folded normal cdf is strictly increasing on $`[0, \infty)`. -/
 theorem strictMonoOn_cdf_foldedNormalMeasure (hs : 0 < s) :
     StrictMonoOn (cdf (foldedNormalMeasure m s)) (Ici 0) := by
   rw [foldedNormalMeasure_eq_noncentralChiMeasure]
   exact strictMonoOn_cdf_noncentralChiMeasure zero_le_one hs (Or.inl one_ne_zero)
 
-/-- At positive scale, the folded normal cdf is strictly positive if and only if `0 < x`. -/
+/-- At positive scale, the folded normal cdf is strictly positive if and only if $`0 < x`. -/
 theorem cdf_foldedNormalMeasure_pos_iff (hs : 0 < s) :
     0 < cdf (foldedNormalMeasure m s) x ↔ 0 < x := by
   let _ := isProbabilityMeasure_foldedNormalMeasure m hs
@@ -125,12 +132,14 @@ theorem cdf_foldedNormalMeasure_pos_iff (hs : 0 < s) :
     simpa [cdf_foldedNormalMeasure_zero (m := m) hs] using
       strictMonoOn_cdf_foldedNormalMeasure (m := m) hs (le_refl 0) hx.le hx
 
-/-- At positive scale, the folded normal cdf is strictly less than `1` everywhere on `ℝ`. -/
+/-- At positive scale, the folded normal cdf is strictly less than $`1` everywhere on $`\mathbb{R}`.
+-/
 theorem cdf_foldedNormalMeasure_lt_one (hs : 0 < s) (x : ℝ) :
     cdf (foldedNormalMeasure m s) x < 1 :=
   Measure.cdf_lt_one_of_strictMonoOn_Ici _ (strictMonoOn_cdf_foldedNormalMeasure hs) x
 
-/-- Away from the boundary point `0`, the folded normal cdf has derivative `foldedNormalPDFReal`. -/
+/-- Away from the boundary point $`0`, the folded normal cdf has derivative
+{name}`foldedNormalPDFReal`. -/
 theorem hasDerivAt_cdf_foldedNormalMeasure (hs : 0 < s) (hx : x ≠ 0) :
     HasDerivAt (cdf (foldedNormalMeasure m s)) (foldedNormalPDFReal m s x) x := by
   let _ := isProbabilityMeasure_foldedNormalMeasure m hs
@@ -148,7 +157,7 @@ theorem hasDerivAt_cdf_foldedNormalMeasure (hs : 0 < s) (hx : x ≠ 0) :
 
 /-! ### Quantiles -/
 
-/-- The folded normal quantile takes the junk value `0` at levels outside `(0, 1)`. -/
+/-- The folded normal quantile takes the junk value $`0` at levels outside $`(0, 1)`. -/
 @[simp]
 theorem quantile_foldedNormalMeasure_of_notMem_Ioo (hu : u ∉ Ioo 0 1) :
     (foldedNormalMeasure m s).quantile u = 0 := by
@@ -181,8 +190,8 @@ theorem quantile_foldedNormalMeasure_const_mul (hb : 0 ≤ b) (m s : ℝ) :
     simp [foldedNormalMeasure_of_scale_nonpos (not_lt.mp hs),
       foldedNormalMeasure_of_scale_nonpos hbs]
 
-/-- At zero location parameter and positive scale, the interior folded normal quantile is `s` times
-the standard Gaussian quantile at level `(1 + u) / 2`. -/
+/-- At zero location parameter and positive scale, the interior folded normal quantile is {lean}`s`
+times the standard Gaussian quantile at level $`(1 + u) / 2`. -/
 theorem quantile_foldedNormalMeasure_zero_loc (hs : 0 < s) (hu : u ∈ Ioo 0 1) :
     (foldedNormalMeasure 0 s).quantile u = s * (gaussianReal 0 1).quantile ((1 + u) / 2) := by
   have : (gaussianReal 0 1).IsNegInvariant :=
@@ -201,8 +210,8 @@ theorem quantile_foldedNormalMeasure_pos (hs : 0 < s) (hu : u ∈ Ioo 0 1) :
   rw [foldedNormalMeasure_eq_noncentralChiMeasure]
   exact ((quantile_noncentralChiMeasure_eq_iff zero_le_one hs hu hcut).mp rfl).1
 
-/-- For `u ∈ Ioo 0 1`, the folded normal quantile is the unique positive root of the folded normal
-cdf. -/
+/-- For {lean}`u ∈ Ioo 0 1`, the folded normal quantile is the unique positive root of the folded
+normal cdf. -/
 theorem quantile_foldedNormalMeasure_eq_iff (hs : 0 < s) (hu : u ∈ Ioo 0 1) :
     (foldedNormalMeasure m s).quantile u = x ↔
       0 < x ∧ cdf (foldedNormalMeasure m s) x = u := by
@@ -212,7 +221,7 @@ theorem quantile_foldedNormalMeasure_eq_iff (hs : 0 < s) (hu : u ∈ Ioo 0 1) :
   exact quantile_noncentralChiMeasure_eq_iff zero_le_one hs hu hcut
 
 /-- Explicit root characterization of the interior folded normal quantile in terms of the standard
-Gaussian cdf `Φ = cdf (gaussianReal 0 1)`. -/
+Gaussian cdf {forward_lean}`Φ = cdf (gaussianReal 0 1)`. -/
 theorem quantile_foldedNormalMeasure_eq_iff_cdf_zero_one (hs : 0 < s) (hu : u ∈ Ioo 0 1) :
     (foldedNormalMeasure m s).quantile u = x ↔
       0 < x ∧
@@ -221,13 +230,14 @@ theorem quantile_foldedNormalMeasure_eq_iff_cdf_zero_one (hs : 0 < s) (hu : u �
   refine and_congr_right fun hx ↦ ?_
   rw [cdf_foldedNormalMeasure_of_nonneg hs hx.le]
 
-/-- Evaluating the folded normal cdf at an interior quantile recovers the level `u`. -/
+/-- Evaluating the folded normal cdf at an interior quantile recovers the level {lean}`u`. -/
 @[simp]
 theorem cdf_quantile_foldedNormalMeasure (hs : 0 < s) (hu : u ∈ Ioo 0 1) :
     cdf (foldedNormalMeasure m s) ((foldedNormalMeasure m s).quantile u) = u :=
   ((quantile_foldedNormalMeasure_eq_iff hs hu).mp rfl).2
 
-/-- Evaluating the folded normal quantile at the cdf of a positive point `x` recovers `x`. -/
+/-- Evaluating the folded normal quantile at the cdf of a positive point {lean}`x` recovers
+{lean}`x`. -/
 @[simp]
 theorem quantile_cdf_foldedNormalMeasure (hs : 0 < s) (hx : 0 < x) :
     (foldedNormalMeasure m s).quantile (cdf (foldedNormalMeasure m s) x) = x := by
@@ -235,26 +245,26 @@ theorem quantile_cdf_foldedNormalMeasure (hs : 0 < s) (hx : 0 < x) :
     ⟨(cdf_foldedNormalMeasure_pos_iff hs).mpr hx, cdf_foldedNormalMeasure_lt_one hs x⟩
   exact (quantile_foldedNormalMeasure_eq_iff hs hu).mpr ⟨hx, rfl⟩
 
-/-- The folded normal quantile function is strictly increasing on `Ioo 0 1`. -/
+/-- The folded normal quantile function is strictly increasing on {lean}`Ioo 0 1`. -/
 theorem strictMonoOn_quantile_foldedNormalMeasure (hs : 0 < s) :
     StrictMonoOn (foldedNormalMeasure m s).quantile (Ioo 0 1) := by
   rw [foldedNormalMeasure_eq_noncentralChiMeasure]
   simpa [one_ne_zero] using
     strictMonoOn_quantile_noncentralChiMeasure (δ := ‖m / s‖₊) zero_le_one hs
 
-/-- The folded normal quantile function is continuous on `Ioo 0 1`. -/
+/-- The folded normal quantile function is continuous on {lean}`Ioo 0 1`. -/
 theorem continuousOn_quantile_foldedNormalMeasure (hs : 0 < s) :
     ContinuousOn (foldedNormalMeasure m s).quantile (Ioo 0 1) := by
   rw [foldedNormalMeasure_eq_noncentralChiMeasure]
   exact continuousOn_quantile_noncentralChiMeasure zero_le_one hs
 
-/-- As `u → 0⁺`, folded normal quantiles tend to `0`. -/
+/-- As $`u \to 0^+`, folded normal quantiles tend to $`0`. -/
 theorem tendsto_quantile_foldedNormalMeasure_nhdsGT_zero (hs : 0 < s) :
     Tendsto (fun u ↦ ((foldedNormalMeasure m s).quantile u : EReal)) (𝓝[>] 0) (𝓝 0) := by
   rw [foldedNormalMeasure_eq_noncentralChiMeasure]
   exact tendsto_quantile_noncentralChiMeasure_nhdsGT_zero zero_le_one hs
 
-/-- As `u → 1⁻`, folded normal quantiles tend to `⊤`. -/
+/-- As $`u \to 1^-`, folded normal quantiles tend to {lean}`(⊤ : EReal)`. -/
 theorem tendsto_quantile_foldedNormalMeasure_nhdsLT_one (hs : 0 < s) :
     Tendsto (fun u ↦ ((foldedNormalMeasure m s).quantile u : EReal)) (𝓝[<] 1) (𝓝 ⊤) := by
   rw [foldedNormalMeasure_eq_noncentralChiMeasure]

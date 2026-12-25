@@ -8,11 +8,14 @@ module
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Distributions.Gamma
 
+set_option doc.verso true
+
 /-!
 # Density API for the Gamma distribution
 
-This file connects the Gamma law to `HasPDF`, `pdf`, and the Radon--Nikodym derivative, allowing
-consumers to pass between distributional and density formulations.
+This file connects the Gamma law to {name}`MeasureTheory.HasPDF`, {name}`MeasureTheory.pdf`, and the
+Radon--Nikodym derivative, allowing consumers to pass between distributional and density
+formulations.
 -/
 
 public section
@@ -20,7 +23,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory
 namespace TauCeti.Probability
 
-/-- The `ℝ≥0∞`-valued Gamma density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Gamma density is measurable. -/
 theorem measurable_gammaPDF (a r : ℝ) : Measurable (gammaPDF a r) := by
   unfold gammaPDF
   exact (measurable_gammaPDFReal a r).ennreal_ofReal
@@ -46,15 +49,16 @@ theorem gammaPDFReal_nat_eq {k : ℕ} (hk : 1 ≤ k) {r x : ℝ} (hx : 0 ≤ x) 
   rw [gammaPDFReal, ite_eq_left hx, Real.rpow_natCast, hpow,
     Nat.cast_succ, Real.Gamma_nat_eq_factorial, Nat.add_sub_cancel]
 
-/-- Dividing the Erlang density of shape `k` and rate `r` by `r ^ k` leaves
-`x ^ (k - 1) * exp (-(r * x)) / (k - 1)!`. -/
+/-- Dividing the Erlang density of shape {lean}`k` and rate {lean}`r` by $`r^k` leaves
+$`x^{k - 1} \cdot \exp (-(r \cdot x)) / (k - 1)!`. -/
 theorem gammaPDFReal_nat_div_pow {k : ℕ} (hk : 1 ≤ k) {r x : ℝ} (hr : r ≠ 0) (hx : 0 ≤ x) :
     gammaPDFReal k r x / r ^ k = x ^ (k - 1) * Real.exp (-(r * x)) / (k - 1).factorial := by
   rw [gammaPDFReal_nat_eq hk hx]
   have := Nat.factorial_pos (k - 1)
   field_simp
 
-/-- The gamma density is integrable: it is a nonnegative function whose Lebesgue integral is `1`. -/
+/-- The gamma density is integrable: it is a nonnegative function whose Lebesgue integral is $`1`.
+-/
 theorem integrable_gammaPDFReal {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
     Integrable (gammaPDFReal a r) := by
   refine ⟨(measurable_gammaPDFReal a r).aestronglyMeasurable, ?_⟩
@@ -70,20 +74,20 @@ theorem hasPDF_of_hasLaw_gammaMeasure {a r : ℝ} (hX : HasLaw X (gammaMeasure a
   HasLaw.hasPDF (by simpa only [gammaMeasure] using hX)
     (measurable_gammaPDF a r).aemeasurable
 
-/-- The density of a Gamma law is `gammaPDF`. -/
+/-- The density of a Gamma law is {name}`gammaPDF`. -/
 theorem pdf_eq_gammaPDF_of_hasLaw_gammaMeasure {a r : ℝ} (hX : HasLaw X (gammaMeasure a r) P) :
     pdf X P =ᵐ[volume] gammaPDF a r :=
   HasLaw.pdf_eq (by simpa only [gammaMeasure] using hX)
     (measurable_gammaPDF a r).aemeasurable
 
-/-- The Radon--Nikodym derivative of a Gamma law is `gammaPDF`. -/
+/-- The Radon--Nikodym derivative of a Gamma law is {name}`gammaPDF`. -/
 theorem rnDeriv_gammaMeasure (a r : ℝ) :
     (gammaMeasure a r).rnDeriv volume =ᵐ[volume] gammaPDF a r := by
   unfold gammaMeasure
   exact Measure.rnDeriv_withDensity volume (measurable_gammaPDF a r)
 
-/-- The Gamma density of shape `n + 1` and rate one, with its tilt `exp (-s)` removed, is the
-density `s^n / n!` on `[0, ∞)`. -/
+/-- The Gamma density of shape $`n + 1` and rate one, with its tilt $`\exp (-s)` removed, is the
+density $`s^n / n!` on $`[0, \infty)`. -/
 theorem gammaPDF_mul_ofReal_exp (n : ℕ) (s : ℝ) :
     gammaPDF (n + 1) 1 s * ENNReal.ofReal (Real.exp s) =
       (Set.Ici (0 : ℝ)).indicator (fun s ↦ ENNReal.ofReal (s ^ n / n.factorial)) s := by

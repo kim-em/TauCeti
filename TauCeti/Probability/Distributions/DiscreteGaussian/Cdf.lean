@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.DiscreteGaussian.Basic
 public import TauCeti.Probability.Cdf
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
 
+set_option doc.verso true
+
 /-!
 # Cumulative probabilities of the discrete Gaussian
 
@@ -18,11 +20,13 @@ integer floor, including at negative arguments. Every finite cutoff has cumulati
 strictly between zero and one, since every integer has positive mass. These bounds provide
 the infinite endpoints for the law's quantiles.
 
-The series formula uses `Measure.tsum_indicator_apply_singleton` to sum the native masses.
+The series formula uses
+{name (full := MeasureTheory.Measure.tsum_indicator_apply_singleton)}`Measure.tsum_indicator_apply_singleton`
+to sum the native masses.
 
 ## References
 
-* C. L. Canonne, G. Kamath and T. Steinke, *The Discrete Gaussian for Differential Privacy*,
+* C. L. Canonne, G. Kamath and T. Steinke, _The Discrete Gaussian for Differential Privacy_,
   2020, arXiv:2004.00010.
 -/
 

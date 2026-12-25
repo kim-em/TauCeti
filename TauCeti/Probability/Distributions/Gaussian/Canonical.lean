@@ -9,26 +9,36 @@ public import TauCeti.Probability.Distributions.Gaussian.Coordinate
 
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 import TauCeti.LinearAlgebra.Matrix.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical parametrization of multivariate Gaussians
 
-The canonical parametrization used for Gaussian Markov random fields expresses the density
-as proportional to `exp (-(x ⬝ᵥ Q *ᵥ x) / 2 + b ⬝ᵥ x)`, where `Q` is the precision matrix.
+The canonical parametrization used for Gaussian Markov random fields expresses the density as
+proportional to $`\exp\left(-\frac{x \cdot Q x}{2} + b \cdot x\right)`, where $`Q` is the precision
+matrix.
 
-* `gaussianCanonical` defines the probability law on coordinate space.
-* `gaussianCanonical_map_toLp` identifies the same law on Euclidean space.
-* `gaussianCanonical_eq_withDensity` gives the normalized Lebesgue density for positive-definite
-  precision.
-* `gaussianCanonical_eq_gaussianLaw` identifies `gaussianCanonical b Q` with the coordinate
-  Gaussian law `gaussianLaw (Q⁻¹ *ᵥ b) Q⁻¹`, and `gaussianLaw_inv_eq_gaussianCanonical` goes
-  back; through it `gaussianCanonical b Q` is Gaussian, has coordinate means
-  `integral_eval_gaussianCanonical` and, for positive-definite `Q`, coordinate covariances
-  `covariance_eval_gaussianCanonical`.
+* {forward (full := TauCeti.Probability.gaussianCanonical)}`gaussianCanonical` defines the
+  probability law on coordinate space.
+* {forward (full := TauCeti.Probability.gaussianCanonical_map_toLp)}`gaussianCanonical_map_toLp`
+  identifies the same law on Euclidean space.
+* {forward (full := TauCeti.Probability.gaussianCanonical_eq_withDensity)}`gaussianCanonical_eq_withDensity`
+  gives the normalized Lebesgue density for positive-definite precision.
+* {forward (full := TauCeti.Probability.gaussianCanonical_eq_gaussianLaw)}`gaussianCanonical_eq_gaussianLaw`
+  identifies {forward}`TauCeti.Probability.gaussianCanonical` applied to $`b` and $`Q` with the
+  coordinate Gaussian law $`\operatorname{gaussianLaw}(Q^{-1} b, Q^{-1})`, and
+  {forward (full := TauCeti.Probability.gaussianLaw_inv_eq_gaussianCanonical)}`gaussianLaw_inv_eq_gaussianCanonical`
+  goes back; through it {forward}`TauCeti.Probability.gaussianCanonical` applied to $`b` and $`Q` is
+  Gaussian, has coordinate means
+  {forward (full := TauCeti.Probability.integral_eval_gaussianCanonical)}`integral_eval_gaussianCanonical`
+  and, for positive-definite $`Q`, coordinate covariances
+  {forward (full := TauCeti.Probability.covariance_eval_gaussianCanonical)}`covariance_eval_gaussianCanonical`.
 
 ## References
 
-* Håvard Rue and Leonhard Held, *Gaussian Markov Random Fields: Theory and Applications*,
+* Håvard Rue and Leonhard Held, _Gaussian Markov Random Fields: Theory and Applications_,
   Chapman & Hall/CRC (2005), Definition 2.2.
 -/
 
@@ -41,25 +51,27 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- For positive-definite precision `Q`, the canonical Gaussian law on coordinate space has
-mean `Q⁻¹ *ᵥ b` and covariance matrix `Q⁻¹`. For singular `Q`, it is `Measure.dirac 0`.
-If `Q⁻¹` is not positive semidefinite, it is `Measure.dirac (Q⁻¹ *ᵥ b)`. -/
+/-- For positive-definite precision {lean}`Q`, the canonical Gaussian law on coordinate space has
+mean {lean}`Q⁻¹ *ᵥ b` and covariance matrix $`Q^{-1}`. For singular {lean}`Q`, it is
+{lean}`Measure.dirac 0`. If $`Q^{-1}` is not positive semidefinite, it is
+{lean}`Measure.dirac (Q⁻¹ *ᵥ b)`. -/
 noncomputable def gaussianCanonical (b : ι → ℝ) (Q : Matrix ι ι ℝ) : Measure (ι → ℝ) :=
   gaussianLaw (Q⁻¹ *ᵥ b) Q⁻¹
 
-/-- The canonical Gaussian law `N_C(b, Q)` is the Gaussian law `N(Q⁻¹ b, Q⁻¹)`. -/
+/-- The canonical Gaussian law $`N_C(b, Q)` is the Gaussian law $`N(Q^{-1} b, Q^{-1})`. -/
 theorem gaussianCanonical_eq_gaussianLaw (b : ι → ℝ) (Q : Matrix ι ι ℝ) :
     gaussianCanonical b Q = gaussianLaw (Q⁻¹ *ᵥ b) Q⁻¹ :=
   (rfl)
 
-/-- The coordinate law `gaussianCanonical b Q` is a probability measure for every `b` and `Q`. -/
+/-- The coordinate law {lean}`gaussianCanonical b Q` is a probability measure for every {lean}`b`
+and {lean}`Q`. -/
 instance isProbabilityMeasure_gaussianCanonical (b : ι → ℝ) (Q : Matrix ι ι ℝ) :
     IsProbabilityMeasure (gaussianCanonical b Q) := by
   rw [gaussianCanonical_eq_gaussianLaw]
   infer_instance
 
 /-- Passing from coordinates to Euclidean space recovers the underlying
-`multivariateGaussian`. -/
+{name}`multivariateGaussian`. -/
 @[simp]
 theorem gaussianCanonical_map_toLp (b : ι → ℝ) (Q : Matrix ι ι ℝ) :
     (gaussianCanonical b Q).map (WithLp.toLp 2) =
@@ -78,7 +90,7 @@ private theorem neg_dotProduct_sub_inv_mulVec_div_two_eq {Q : Matrix ι ι ℝ}
   rw [hquad]
   ring
 
-/-- For positive-definite precision `Q`, `gaussianCanonical b Q` has the canonical
+/-- For positive-definite precision {lean}`Q`, {lean}`gaussianCanonical b Q` has the canonical
 Lebesgue density (Rue–Held, Definition 2.2, p. 27, with the normalizing constant explicit). -/
 theorem gaussianCanonical_eq_withDensity (b : ι → ℝ) {Q : Matrix ι ι ℝ} (hQ : Q.PosDef) :
     gaussianCanonical b Q = volume.withDensity fun x ↦ ENNReal.ofReal
@@ -99,19 +111,20 @@ instance (b : ι → ℝ) (Q : Matrix ι ι ℝ) : IsGaussian (gaussianCanonical
   rw [gaussianCanonical_eq_gaussianLaw]
   infer_instance
 
-/-- Each coordinate of `N_C(b, Q)` has as mean the matching coordinate of `Q⁻¹ b`. -/
+/-- Each coordinate of $`N_C(b, Q)` has as mean the matching coordinate of $`Q^{-1} b`. -/
 @[simp]
 theorem integral_eval_gaussianCanonical (b : ι → ℝ) (Q : Matrix ι ι ℝ) (i : ι) :
     ∫ x, x i ∂gaussianCanonical b Q = (Q⁻¹ *ᵥ b) i := by
   rw [gaussianCanonical_eq_gaussianLaw, integral_eval_gaussianLaw]
 
-/-- For positive-definite precision `Q`, the coordinates `x i` and `x j` of `N_C(b, Q)` have
-covariance `Q⁻¹ i j`. -/
+/-- For positive-definite precision {lean}`Q`, the coordinates $`x(i)` and $`x(j)` of $`N_C(b, Q)`
+have covariance {lean}`Q⁻¹ i j`. -/
 theorem covariance_eval_gaussianCanonical (b : ι → ℝ) {Q : Matrix ι ι ℝ} (hQ : Q.PosDef)
     (i j : ι) : cov[fun x ↦ x i, fun x ↦ x j; gaussianCanonical b Q] = Q⁻¹ i j := by
   rw [gaussianCanonical_eq_gaussianLaw, covariance_eval_gaussianLaw _ hQ.inv.posSemidef]
 
-/-- A Gaussian law with invertible precision `Q` is in canonical form with linear term `Q μ`. -/
+/-- A Gaussian law with invertible precision {lean}`Q` is in canonical form with linear term
+$`Q \mu`. -/
 theorem gaussianLaw_inv_eq_gaussianCanonical (μ : ι → ℝ) {Q : Matrix ι ι ℝ} (hQ : IsUnit Q.det) :
     gaussianLaw μ Q⁻¹ = gaussianCanonical (Q *ᵥ μ) Q := by
   rw [gaussianCanonical_eq_gaussianLaw, Matrix.nonsing_inv_mulVec_mulVec hQ]

@@ -11,6 +11,8 @@ public import Mathlib.Probability.Independence.InfinitePi
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 
+set_option doc.verso true
+
 /-!
 # Countable sums of independent Poisson counts
 
@@ -25,7 +27,7 @@ generating functions. Countable index types, empty families and zero rates are i
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 3, on countable superposition of Poisson counts.
 -/
 

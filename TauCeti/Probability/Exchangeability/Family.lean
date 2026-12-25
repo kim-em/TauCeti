@@ -11,29 +11,38 @@ public import TauCeti.Probability.Exchangeability.Congr
 import TauCeti.Probability.Exchangeability.Contractability
 -- Non-public: `map_eq_of_injective` uses finite-dimensional-law uniqueness only inside its proof.
 import Mathlib.Probability.Process.FiniteDimensionalLaws
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeable families
 
 This file extends the sequence-level symmetry predicates to families indexed by an arbitrary type.
-An `ExchangeableFamily` has the same law along any two finite injective selections of indices.
-The existing `MixedIIDWith` and `MixedIID` predicates are already index-generic; this file relates
-them to exchangeable families.
+An {forward (full := TauCeti.Probability.ExchangeableFamily)}`ExchangeableFamily` has the same law
+along any two finite injective selections of indices. The existing
+{name (full := TauCeti.Probability.MixedIIDWith)}`MixedIIDWith` and
+{name (full := TauCeti.Probability.MixedIID)}`MixedIID` predicates are already index-generic; this
+file relates them to exchangeable families.
 
 ## Main results
 
-* `exchangeableFamily_iff_exchangeable` identifies the family predicate over `ℕ` with the existing
-  sequence predicate.
-* `MixedIIDWith.exchangeableFamily` and `MixedIID.exchangeableFamily` give the easy implication
-  from the mixture identity to exchangeability: along any two injective selections the block law is
-  the same mixture of product measures.
-* `ExchangeableFamily.comp_injective` reindexes a family along an injection; the corresponding
-  conditional i.i.d. lemmas are in `ConditionallyIID.Basic`.
-* `ExchangeableFamily.congr` transports the predicate across a coordinatewise a.e. change of
-  family, matching the sequence-level congruences in `Exchangeability/Congr.lean`.
+* {forward (full := TauCeti.Probability.exchangeableFamily_iff_exchangeable)}`exchangeableFamily_iff_exchangeable`
+  identifies the family predicate over $`\mathbb{N}` with the existing sequence predicate.
+* {forward (full := TauCeti.Probability.MixedIIDWith.exchangeableFamily)}`MixedIIDWith.exchangeableFamily`
+  and
+  {forward (full := TauCeti.Probability.MixedIID.exchangeableFamily)}`MixedIID.exchangeableFamily`
+  give the easy implication from the mixture identity to exchangeability: along any two injective
+  selections the block law is the same mixture of product measures.
+* {forward (full := TauCeti.Probability.ExchangeableFamily.comp_injective)}`ExchangeableFamily.comp_injective`
+  reindexes a family along an injection; the corresponding conditional i.i.d. lemmas are in the
+  basic conditionally i.i.d. module.
+* {forward (full := TauCeti.Probability.ExchangeableFamily.congr)}`ExchangeableFamily.congr`
+  transports the predicate across a coordinatewise a.e. change of family, matching the
+  sequence-level congruences in {module}`TauCeti.Probability.Exchangeability.Congr`.
 
 The de Finetti theorem for countably infinite index types is in
-`TauCeti.Probability.DeFinetti.CountableIndex`.
+{module -checked}`TauCeti.Probability.DeFinetti.CountableIndex`.
 -/
 
 public section
@@ -78,21 +87,21 @@ theorem ExchangeableFamily.blockLaw_eq {μ : Measure Ω} {X : ι → Ω → α}
   h m k l hk hl
 
 /-- Exchangeability of a family transports along a coordinatewise a.e. change of family: the
-predicate constrains only block laws, and those are unchanged (`blockLaw_congr`). -/
+predicate constrains only block laws, and those are unchanged ({name}`blockLaw_congr`). -/
 theorem ExchangeableFamily.congr {μ : Measure Ω} {X Y : ι → Ω → α} (hX : ExchangeableFamily μ X)
     (h : ∀ i, X i =ᵐ[μ] Y i) : ExchangeableFamily μ Y := fun m k l hk hl => by
   rw [← blockLaw_congr h, ← blockLaw_congr h]
   exact hX m k l hk hl
 
-/-- **A mixed i.i.d. family is exchangeable.** Along any two injective selections the block law is
-the same `ν`-mixture of product measures, so the two block laws agree. -/
+/-- *A mixed i.i.d. family is exchangeable.* Along any two injective selections the block law is
+the same {lean}`ν`-mixture of product measures, so the two block laws agree. -/
 theorem MixedIIDWith.exchangeableFamily
     {μ : Measure Ω} {X : ι → Ω → α} {ν : Ω → ProbabilityMeasure α}
     (h : MixedIIDWith μ X ν) : ExchangeableFamily μ X :=
   ExchangeableFamily.intro fun _ k l hk hl =>
     (h.blockLaw_eq_mixture k hk).trans (h.blockLaw_eq_mixture l hl).symm
 
-/-- **A mixed i.i.d. family is exchangeable**, existential form. -/
+/-- *A mixed i.i.d. family is exchangeable*, existential form. -/
 theorem MixedIID.exchangeableFamily {μ : Measure Ω} {X : ι → Ω → α} (h : MixedIID μ X) :
     ExchangeableFamily μ X :=
   let ⟨_, hν⟩ := h.exists_mixingRepresentative
@@ -106,13 +115,14 @@ theorem ExchangeableFamily.comp_injective {μ : Measure Ω} {X : ι → Ω → �
   simpa only [blockLaw_def, Function.comp_apply] using
     h.blockLaw_eq (f ∘ k) (f ∘ l) (hf.comp hk) (hf.comp hl)
 
-/-- **An exchangeable family has one and the same law along any two injective reindexings.** The
-finite-block equalities that define `ExchangeableFamily` are exactly the finite-dimensional laws of
-the reindexed families, so finite-dimensional-law uniqueness
-(`ProbabilityTheory.map_eq_iff_forall_finset_map_restrict_eq`) upgrades them to equality of the
-whole laws on `κ → α`. This is the family-level counterpart of
-`Exchangeable.fullyExchangeable`, which is the case `κ = ι = ℕ` with `e` a permutation and
-`f = id`. -/
+/-- *An exchangeable family has one and the same law along any two injective reindexings.* The
+finite-block equalities that define {name}`ExchangeableFamily` are exactly the finite-dimensional
+laws of the reindexed families, so finite-dimensional-law uniqueness
+({name}`ProbabilityTheory.map_eq_iff_forall_finset_map_restrict_eq`) upgrades them to equality of
+the whole laws on $`\kappa \to \alpha`. This is the family-level counterpart of
+{name (scope := "TauCeti.Probability.Exchangeability.FullyExchangeable")}`TauCeti.Probability.Exchangeable.fullyExchangeable`,
+which is the case $`\kappa = \iota = \mathbb{N}` with {lean}`e` a permutation and
+$`f = \operatorname{id}`. -/
 theorem ExchangeableFamily.map_eq_of_injective {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ι → Ω → α} (h : ExchangeableFamily μ X) (hX : ∀ i, AEMeasurable (X i) μ)
     [Countable κ] {e f : κ → ι} (he : Function.Injective e) (hf : Function.Injective f) :
@@ -140,7 +150,7 @@ theorem ExchangeableFamily.map_eq_of_injective {μ : Measure Ω} [IsFiniteMeasur
 
 /-! ## Comparison with the sequence predicates -/
 
-/-- An exchangeable family indexed by `ℕ` is an exchangeable sequence. -/
+/-- An exchangeable family indexed by $`\mathbb{N}` is an exchangeable sequence. -/
 theorem ExchangeableFamily.exchangeable {μ : Measure Ω} {X : ℕ → Ω → α}
     (h : ExchangeableFamily μ X) : Exchangeable μ X := by
   intro n σ
@@ -149,7 +159,7 @@ theorem ExchangeableFamily.exchangeable {μ : Measure Ω} {X : ℕ → Ω → α
       (fun _ _ hij => σ.injective (Fin.ext hij)) Fin.val_injective
 
 /-- An exchangeable sequence with a.e. measurable coordinates is exchangeable as an
-`ℕ`-indexed family. -/
+$`\mathbb{N}`-indexed family. -/
 theorem Exchangeable.exchangeableFamily {μ : Measure Ω}
     {X : ℕ → Ω → α} (h : Exchangeable μ X) (hX : ∀ i, AEMeasurable (X i) μ) :
     ExchangeableFamily μ X := by
@@ -157,7 +167,7 @@ theorem Exchangeable.exchangeableFamily {μ : Measure Ω}
   exact (h.blockLaw_eq_prefixLaw_of_injective hX k hk).trans
     (h.blockLaw_eq_prefixLaw_of_injective hX l hl).symm
 
-/-- For a.e. measurable coordinates, exchangeability as an `ℕ`-indexed family
+/-- For a.e. measurable coordinates, exchangeability as an $`\mathbb{N}`-indexed family
 is equivalent to the existing sequence predicate. -/
 theorem exchangeableFamily_iff_exchangeable {μ : Measure Ω}
     {X : ℕ → Ω → α} (hX : ∀ i, AEMeasurable (X i) μ) :

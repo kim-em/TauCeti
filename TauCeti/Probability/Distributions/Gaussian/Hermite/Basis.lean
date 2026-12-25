@@ -12,35 +12,42 @@ public import TauCeti.MeasureTheory.Function.Lp.CastMeasure
 public import TauCeti.Probability.Distributions.Gaussian.Basic
 public import TauCeti.RingTheory.Polynomial.Hermite.Real
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hermite polynomials as a Hilbert basis of `L²(γ)`
+# The Hermite polynomials as a Hilbert basis of $`L^2(\gamma)`
 
 This is the measure-side one-dimensional Gaussian Hermite basis. Where
-`TauCeti.hermiteHilbertBasis` puts the Gaussian envelope inside the *function* (`ψₙ` in `L²(ℝ)`),
-this puts it in the *measure*: `Hₙ/√(n!)` is an orthonormal basis of `L²(γ)` for the standard
-Gaussian `γ = gaussianReal 0 1`.
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hermite.Function.HilbertBasis")}`TauCeti.hermiteHilbertBasis`
+puts the Gaussian envelope inside the _function_ ($`\psi_n` in $`L^2(\mathbb{R})`), this puts it in
+the _measure_: $`H_n/\sqrt{n!}` is an orthonormal basis of $`L^2(\gamma)` for the standard Gaussian
+$`\gamma = \operatorname{gaussianReal}(0, 1)`.
 
-That is the form multivariate Gaussian `L²` and chaos expansions consume, and it is the input
-`piHilbertBasis` needs for the multidimensional basis.
+That is the form multivariate Gaussian $`L^2` and chaos expansions consume, and it is the input
+the product Hilbert basis construction needs for the multidimensional basis.
 
 ## Main statements
 
-* `TauCeti.integral_hermite_mul_hermite_mul_gaussianPDFReal` — the orthogonality relation against
-  the standard Gaussian density, with normalization `cₙ = n!`.
-* `TauCeti.integrable_exp_mul_abs_gaussianPDFReal` — the standard Gaussian density has every
-  exponential moment finite, the hypothesis
-  `TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot` needs.
-* `TauCeti.gaussianHermiteHilbertBasis` — the basis itself.
-* `TauCeti.coeFn_gaussianHermiteHilbertBasis` — the anti-vacuity pin: the basis vectors really are
-  `Hₙ/√(n!)`, not merely *some* orthonormal basis.
-* `TauCeti.sqrt_gaussianPDFReal_mul_hermiteℝ_div_sqrt_factorial` — the `√w`-envelope of a basis
-  vector is `2^{-1/4}·ψₙ(x/√2)`, identifying this basis with the function-side
-  `TauCeti.hermiteHilbertBasis` through `TauCeti.weightL2Isometry`.
-* `TauCeti.sqrt_gaussianPDFReal_smul_gaussianHermiteHilbertBasis` — that envelope computed on the
-  public basis vector itself, a.e. against `volume`.
-* `TauCeti.coeFn_weightL2Isometry_gaussianHermiteHilbertBasis` — the same identification at the
-  `TauCeti.weightL2Isometry` level: the image of the `n`-th basis vector is `2^{-1/4} • ψₙ(·/√2)`.
+* {forward}`TauCeti.integral_hermite_mul_hermite_mul_gaussianPDFReal` — the orthogonality relation
+  against the standard Gaussian density, with normalization $`c_n = n!`.
+* {forward}`TauCeti.integrable_exp_mul_abs_gaussianPDFReal` — the standard Gaussian density has
+  every exponential moment finite, the hypothesis
+  {name}`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot` needs.
+* {forward}`TauCeti.gaussianHermiteHilbertBasis` — the basis itself.
+* {forward}`TauCeti.coeFn_gaussianHermiteHilbertBasis` — the anti-vacuity pin: the basis vectors
+  really are $`H_n/\sqrt{n!}`, not merely _some_ orthonormal basis.
+* {forward}`TauCeti.sqrt_gaussianPDFReal_mul_hermiteℝ_div_sqrt_factorial` — the $`\sqrt{w}`-envelope
+  of a basis vector is $`2^{-1/4}\cdot\psi_n(x/\sqrt{2})`, identifying this basis with the
+  function-side
+  {name (scope := "TauCeti.Analysis.SpecialFunctions.Hermite.Function.HilbertBasis")}`TauCeti.hermiteHilbertBasis`
+  through {name}`TauCeti.weightL2Isometry`.
+* {forward}`TauCeti.sqrt_gaussianPDFReal_smul_gaussianHermiteHilbertBasis` — that envelope computed
+  on the public basis vector itself, a.e. against {name}`MeasureTheory.MeasureSpace.volume`.
+* {forward}`TauCeti.coeFn_weightL2Isometry_gaussianHermiteHilbertBasis` — the same identification at
+  the {name}`TauCeti.weightL2Isometry` level: the image of the $`n`-th basis vector is
+  $`2^{-1/4} \cdot \psi_n(\cdot/\sqrt{2})`.
 -/
 
 public section
@@ -51,10 +58,11 @@ namespace TauCeti
 
 open Polynomial TauCeti.Probability Real ProbabilityTheory
 
-/-- **Orthogonality against the standard Gaussian density.**
-`∫ Hₘ Hₙ dγ = δₘₙ · n!`. This is the density-side reading of the Gaussian-measure orthogonality
-relation `TauCeti.integral_hermite_mul_hermite_gaussianReal`: `∫ · ∂γ` unfolds to `∫ pdf • ·`, so
-the two differ only by the order of the factors. -/
+/-- *Orthogonality against the standard Gaussian density.*
+$`\int H_m H_n \, d\gamma = \delta_{mn} \cdot n!`. This is the density-side reading of the
+Gaussian-measure orthogonality relation {name}`TauCeti.integral_hermite_mul_hermite_gaussianReal`:
+$`\int \cdot \, \partial\gamma` unfolds to $`\int \operatorname{pdf} \cdot (\cdot)`, so the two
+differ only by the order of the factors. -/
 theorem integral_hermite_mul_hermite_mul_gaussianPDFReal (m n : ℕ) :
     (∫ x : ℝ, aeval x (hermite m) * aeval x (hermite n) * gaussianPDFReal 0 1 x)
       = if m = n then (n.factorial : ℝ) else 0 := by
@@ -65,19 +73,20 @@ theorem integral_hermite_mul_hermite_mul_gaussianPDFReal (m n : ℕ) :
 
 /-! ## The weighted-measure input data
 
-`TauCeti.hermiteℝ` and its `eval`/`degree` lemmas live in
-`TauCeti/RingTheory/Polynomial/Hermite/Real.lean`: they mention no measure and no Gaussian, and
+{name}`TauCeti.hermiteℝ` and its {name}`eval`/{name}`degree` lemmas live in
+{module}`TauCeti.RingTheory.Polynomial.Hermite.Real`: they mention no measure and no Gaussian, and
 keeping them here would strand them below the function-side files that use the same cast. -/
 
-/-- **Finite exponential moments of the standard Gaussian.** For every rate `a`, `e^{a|x|}` is
-integrable against `γ`.
+/-- *Finite exponential moments of the standard Gaussian.* For every rate {lean}`a`, $`e^{a|x|}` is
+integrable against $`\gamma`.
 
 Both one-sided exponentials are already integrable against a Gaussian
-(`ProbabilityTheory.integrable_exp_mul_gaussianReal`, which is the mgf being everywhere finite), and
-`ProbabilityTheory.integrable_exp_mul_abs` folds the rates `a` and `-a` into the two-sided
-`e^{a|x|}`. Transporting along `ProbabilityTheory.gaussianReal_of_var_ne_zero` then puts it in the
-with-density form the completeness theorem takes; the `ENNReal.ofReal ∘ gaussianPDFReal` spelling
-of the density is definitionally the `gaussianPDF` that lemma produces. -/
+({name}`ProbabilityTheory.integrable_exp_mul_gaussianReal`, which is the mgf being everywhere
+finite), and {name}`ProbabilityTheory.integrable_exp_mul_abs` folds the rates {lean}`a` and $`-a`
+into the two-sided $`e^{a|x|}`. Transporting along
+{name}`ProbabilityTheory.gaussianReal_of_var_ne_zero` then puts it in the with-density form the
+completeness theorem takes; the {lean}`ENNReal.ofReal ∘ gaussianPDFReal 0 1` spelling of the density
+is definitionally the {name}`gaussianPDF` that lemma produces. -/
 theorem integrable_exp_mul_abs_gaussianPDFReal (a : ℝ) :
     Integrable (fun x : ℝ => Real.exp (a * |x|))
       (volume.withDensity fun x => ENNReal.ofReal (gaussianPDFReal 0 1 x)) := by
@@ -95,9 +104,9 @@ section Basis
 
 variable (𝕜 : Type*) [RCLike 𝕜]
 
-/-- The `MemLp` obligation for the Hermite family against the standard Gaussian density. This is
-the generic `TauCeti.memLp_two_bareNormalized` at `p = hermiteℝ`, `c n = n!`; the only content
-specific to this family is `exp_moment_gaussianPDFReal`. -/
+/-- The {name}`MemLp` obligation for the Hermite family against the standard Gaussian density. This
+is the generic {name}`TauCeti.memLp_two_bareNormalized` at {forward_lean}`p = hermiteℝ`,
+$`c_n = n!`; the only content specific to this family is {name}`exp_moment_gaussianPDFReal`. -/
 private theorem memLp_hermiteℝ_normalized (n : ℕ) :
     MemLp (fun x : ℝ => (algebraMap ℝ 𝕜)
         ((hermiteℝ n).eval x / Real.sqrt ((n.factorial : ℝ)))) 2
@@ -105,8 +114,9 @@ private theorem memLp_hermiteℝ_normalized (n : ℕ) :
   memLp_two_bareNormalized (𝕜 := 𝕜) exp_moment_gaussianPDFReal hermiteℝ
     (fun n => (n.factorial : ℝ)) n
 
-/-- The basis in the weighted-measure form the machinery produces; `gaussianHermiteHilbertBasis`
-is this transported along `ProbabilityTheory.gaussianReal_of_var_ne_zero`. -/
+/-- The basis in the weighted-measure form the machinery produces;
+{forward}`gaussianHermiteHilbertBasis` is this transported along
+{name}`ProbabilityTheory.gaussianReal_of_var_ne_zero`. -/
 private noncomputable def gaussianHermiteHilbertBasisAux :
     HilbertBasis ℕ 𝕜
       (Lp 𝕜 2 (volume.withDensity fun x => ENNReal.ofReal (gaussianPDFReal 0 1 x))) :=
@@ -122,8 +132,8 @@ private noncomputable def gaussianHermiteHilbertBasisAux :
       (fun n => (n.factorial : ℝ)) degree_hermiteℝ (fun n => Nat.cast_pos.mpr n.factorial_pos)
       exp_moment_gaussianPDFReal (memLp_hermiteℝ_normalized 𝕜))
 
-/-- Transporting a basis along an equality of measures does not change its vectors: the `cast` is
-along `Lp 𝕜 2 μ = Lp 𝕜 2 ν`, so it acts as the identity on representatives. -/
+/-- Transporting a basis along an equality of measures does not change its vectors: the {name}`cast`
+is along $`L^2(\mu) = L^2(\nu)`, so it acts as the identity on representatives. -/
 private theorem coe_cast_hilbertBasis {μ ν : Measure ℝ} (h : μ = ν)
     (hty : HilbertBasis ℕ 𝕜 (Lp 𝕜 2 μ) = HilbertBasis ℕ 𝕜 (Lp 𝕜 2 ν))
     (b : HilbertBasis ℕ 𝕜 (Lp 𝕜 2 μ)) (n : ℕ) {g : ℝ → 𝕜} (hb : ⇑(b n) =ᵐ[μ] g) :
@@ -132,20 +142,21 @@ private theorem coe_cast_hilbertBasis {μ ν : Measure ℝ} (h : μ = ν)
   rw [cast_eq]
   exact hb
 
-/-- **The Hermite polynomials are a Hilbert basis of `L²(γ)`.** Orthonormality comes
-from the orthogonality relation against the Gaussian density and completeness from moment
-determinacy (`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`), applied to the exact-degree
-family `Hₙ`.
-Where `TauCeti.hermiteHilbertBasis` carries the Gaussian in the function, this carries it in the
-measure — the form multivariate `L²(γ^ι)` and chaos expansions consume. -/
+/-- *The Hermite polynomials are a Hilbert basis of $`L^2(\gamma)`.* Orthonormality comes from the
+orthogonality relation against the Gaussian density and completeness from moment determinacy
+({name}`TauCeti.orthogonal_span_range_bareNormalizedLp_eq_bot`), applied to the exact-degree family
+$`H_n`. Where
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hermite.Function.HilbertBasis")}`TauCeti.hermiteHilbertBasis`
+carries the Gaussian in the function, this carries it in the measure — the form multivariate
+$`L^2(\gamma^{\iota})` and chaos expansions consume. -/
 noncomputable def gaussianHermiteHilbertBasis :
     HilbertBasis ℕ 𝕜 (Lp 𝕜 2 (gaussianReal 0 1)) :=
   cast (by rw [gaussianReal_of_var_ne_zero 0 one_ne_zero, gaussianPDF_def])
     (gaussianHermiteHilbertBasisAux 𝕜)
 
-/-- **The basis vectors are the normalized Hermite polynomials.** Without this the construction
-would only exhibit *some* Hilbert basis of `L²(γ)`; here each vector is pinned to `Hₙ/√(n!)`, which
-is what downstream chaos-coordinate computations need. -/
+/-- *The basis vectors are the normalized Hermite polynomials.* Without this the construction would
+only exhibit _some_ Hilbert basis of $`L^2(\gamma)`; here each vector is pinned to $`H_n/\sqrt{n!}`,
+which is what downstream chaos-coordinate computations need. -/
 theorem coeFn_gaussianHermiteHilbertBasis (n : ℕ) :
     ⇑(gaussianHermiteHilbertBasis 𝕜 n) =ᵐ[gaussianReal 0 1]
       fun x => (algebraMap ℝ 𝕜) (aeval x (hermite n) / Real.sqrt ((n.factorial : ℝ))) := by
@@ -168,15 +179,17 @@ theorem coeFn_gaussianHermiteHilbertBasis (n : ℕ) :
     rw [gaussianReal_of_var_ne_zero 0 one_ne_zero, gaussianPDF_def]
   exact coe_cast_hilbertBasis 𝕜 hγ _ _ n haux
 
-/-- **The Gaussian envelope carries `Hₙ/√(n!)` to a dilated Hermite function.**
-`√(γ-density x) · Hₙ(x)/√(n!) = 2^{-1/4} · ψₙ(x/√2)`, with `2^{-1/4}` written as `(√√2)⁻¹` to stay
-inside `Real.sqrt`.
+/-- *The Gaussian envelope carries $`H_n/\sqrt{n!}` to a dilated Hermite function.*
+$`\sqrt{\gamma-\operatorname{density}(x)} \cdot H_n(x)/\sqrt{n!} = 2^{-1/4} \cdot \psi_n(x/\sqrt{2})`,
+with $`2^{-1/4}` written as {lean}`(√√2)⁻¹` to stay inside {name}`Real.sqrt`.
 
-Multiplication by `√w` is exactly `TauCeti.weightL2Isometry`, so this is the pointwise
-characterization of that isometry's image on `TauCeti.gaussianHermiteHilbertBasis`: it pins the
-measure-side basis of `L²(γ)` to the function-side basis `TauCeti.hermiteHilbertBasis` of `L²(ℝ)`,
-up to the dilation `x ↦ x/√2` and that normalization. Without it a consumer moving between the two
-normalizations has to redo the dilation and normalization bookkeeping. -/
+Multiplication by $`\sqrt{w}` is exactly {name}`TauCeti.weightL2Isometry`, so this is the pointwise
+characterization of that isometry's image on {name}`TauCeti.gaussianHermiteHilbertBasis`: it pins
+the measure-side basis of $`L^2(\gamma)` to the function-side basis
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hermite.Function.HilbertBasis")}`TauCeti.hermiteHilbertBasis`
+of $`L^2(\mathbb{R})`, up to the dilation $`x \mapsto x/\sqrt{2}` and that normalization. Without it
+a consumer moving between the two normalizations has to redo the dilation and normalization
+bookkeeping. -/
 theorem sqrt_gaussianPDFReal_mul_hermiteℝ_div_sqrt_factorial (n : ℕ) (x : ℝ) :
     Real.sqrt (gaussianPDFReal 0 1 x) * ((hermiteℝ n).eval x / Real.sqrt (n.factorial : ℝ))
       = (Real.sqrt (Real.sqrt 2))⁻¹ * hermiteFunction n (x / Real.sqrt 2) := by
@@ -212,18 +225,19 @@ theorem sqrt_gaussianPDFReal_mul_hermiteℝ_div_sqrt_factorial (n : ℕ) (x : �
   rw [hdens, eval_hermiteℝ, hermiteFunction_def, harg, hsq, hsplit1, hsplit2]
   field_simp
 
-/-- **The Gaussian envelope of the basis is the dilated Hermite function family.** Scaling the
-`n`-th basis vector of `L²(γ)` by `√(γ-density)` gives `2^{-1/4} • ψₙ(·/√2)`.
+/-- *The Gaussian envelope of the basis is the dilated Hermite function family.* Scaling the
+{lean}`n`-th basis vector of $`L^2(\gamma)` by $`\sqrt{\gamma\text{-density}}` gives
+$`2^{-1/4} \cdot \psi_n(\cdot/\sqrt{2})`.
 
-Stated a.e. against `volume`, the measure that envelope lives on, and in terms of the public
-`gaussianHermiteHilbertBasis` rather than its weighted-measure preimage. The pointwise content is
-`TauCeti.sqrt_gaussianPDFReal_mul_hermiteℝ_div_sqrt_factorial`; the only work here is moving the
-basis representative from `γ`-a.e. to `volume`-a.e., which is legitimate because the Gaussian
-density never vanishes.
+Stated a.e. against {name}`volume`, the measure that envelope lives on, and in terms of the public
+{name}`gaussianHermiteHilbertBasis` rather than its weighted-measure preimage. The pointwise content
+is {name}`TauCeti.sqrt_gaussianPDFReal_mul_hermiteℝ_div_sqrt_factorial`; the only work here is
+moving the basis representative from $`\gamma`-a.e. to {name}`volume`-a.e., which is legitimate
+because the Gaussian density never vanishes.
 
-`√w`-scaling is the forward map of `TauCeti.weightL2Isometry`, so this is the pointwise content of
-`TauCeti.coeFn_weightL2Isometry_gaussianHermiteHilbertBasis` below, which states the same fact at
-the isometry level. -/
+$`\sqrt{w}`-scaling is the forward map of {name}`TauCeti.weightL2Isometry`, so this is the pointwise
+content of {forward}`TauCeti.coeFn_weightL2Isometry_gaussianHermiteHilbertBasis` below, which states
+the same fact at the isometry level. -/
 theorem sqrt_gaussianPDFReal_smul_gaussianHermiteHilbertBasis (n : ℕ) :
     (fun x : ℝ => Real.sqrt (gaussianPDFReal 0 1 x)
         • (gaussianHermiteHilbertBasis 𝕜 n : ℝ → 𝕜) x)
@@ -239,17 +253,18 @@ theorem sqrt_gaussianPDFReal_smul_gaussianHermiteHilbertBasis (n : ℕ) :
   rw [hx, ← eval_hermiteℝ, Algebra.smul_def, Algebra.smul_def, ← map_mul, ← map_mul,
     sqrt_gaussianPDFReal_mul_hermiteℝ_div_sqrt_factorial n x]
 
-/-- **The `weightL2Isometry`-image of the Gaussian Hermite basis is the dilated Hermite function
-family.** The `n`-th vector goes to `2^{-1/4} • ψₙ(·/√2)`, pinning the measure-side basis of `L²(γ)`
-to the function-side basis `TauCeti.hermiteHilbertBasis` of `L²(ℝ)` up to that dilation and
-normalization.
+/-- *The {name}`weightL2Isometry`-image of the Gaussian Hermite basis is the dilated Hermite
+function family.* The {lean}`n`-th vector goes to $`2^{-1/4} \cdot \psi_n(\cdot/\sqrt{2})`, pinning
+the measure-side basis of $`L^2(\gamma)` to the function-side basis
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hermite.Function.HilbertBasis")}`TauCeti.hermiteHilbertBasis`
+of $`L^2(\mathbb{R})` up to that dilation and normalization.
 
-`TauCeti.weightL2Isometry` has `L²(volume.withDensity …)` as its domain, whereas
-`TauCeti.gaussianHermiteHilbertBasis` lives in the propositionally equal `L²(γ)`, so the basis
-vector is transported along that equality of measures before the isometry is applied. The weight is
-the fixed function `gaussianPDFReal 0 1`, whose positivity and measurability are supplied here
-rather than left to the caller; by proof irrelevance this still applies to
-`TauCeti.weightL2Isometry` built from any other proofs of those two side conditions. -/
+{name}`TauCeti.weightL2Isometry` has $`L^2` of Lebesgue measure with density as its domain, whereas
+{name}`TauCeti.gaussianHermiteHilbertBasis` lives in the propositionally equal $`L^2(\gamma)`, so
+the basis vector is transported along that equality of measures before the isometry is applied. The
+weight is the fixed function {lean}`gaussianPDFReal 0 1`, whose positivity and measurability are
+supplied here rather than left to the caller; by proof irrelevance this still applies to
+{name}`TauCeti.weightL2Isometry` built from any other proofs of those two side conditions. -/
 theorem coeFn_weightL2Isometry_gaussianHermiteHilbertBasis (n : ℕ) :
     weightL2Isometry 𝕜 volume (fun x : ℝ => gaussianPDFReal 0 1 x)
         (Filter.Eventually.of_forall fun x => gaussianPDFReal_pos 0 1 x one_ne_zero) (by fun_prop)

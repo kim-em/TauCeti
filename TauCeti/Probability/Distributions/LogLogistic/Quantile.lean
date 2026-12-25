@@ -9,20 +9,22 @@ public import TauCeti.Probability.Distributions.LogLogistic.Basic
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Probability.Quantile.Map
 
+set_option doc.verso true
+
 /-!
 # Quantiles of log-logistic laws
 
-At every level `0 < u < 1`, the quantile of the log-logistic law with scale `a > 0` and shape
-`b > 0` is `a * (u / (1 - u)) ^ b⁻¹`, the exponential of the logistic quantile
-`log a + b⁻¹ * log (u / (1 - u))`.
+At every level $`0 < u < 1`, the quantile of the log-logistic law with scale $`a > 0` and shape
+$`b > 0` is $`a \cdot (u / (1 - u))^{b^{-1}}`, the exponential of the logistic quantile
+$`\log a + b^{-1} \cdot \log (u / (1 - u))`.
 
-The one-sided endpoint limits are stated in `EReal`: they are `0` at `u → 0⁺` and `⊤` at
-`u → 1⁻`, the two ends of the support `Set.Ici 0`. These are limits through interior levels and
-do not depend on the totalized quantile values at `0` and `1`.
+The one-sided endpoint limits are stated in {name}`EReal`: they are $`0` at $`u \to 0^+` and
+{lean}`(⊤ : EReal)` at $`u \to 1^-`, the two ends of the support {lean}`Set.Ici 0`. These are limits
+through interior levels and do not depend on the totalized quantile values at $`0` and $`1`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 23.
 -/
 
@@ -36,8 +38,8 @@ namespace TauCeti.Probability
 
 variable {a b : ℝ}
 
-/-- **The quantile function of the log-logistic law** is `u ↦ a * (u / (1 - u)) ^ b⁻¹` at every
-level `0 < u < 1`. -/
+/-- *The quantile function of the log-logistic law* is {lean}`fun u : ℝ ↦ a * (u / (1 - u)) ^ b⁻¹`
+at every level $`0 < u < 1`. -/
 theorem quantile_logLogisticMeasure (ha : 0 < a) (hb : 0 < b) {u : ℝ} (hu : u ∈ Ioo 0 1) :
     (logLogisticMeasure a b).quantile u = a * (u / (1 - u)) ^ b⁻¹ := by
   have := isProbabilityMeasure_logisticMeasure (inv_pos.mpr hb) (Real.log a)
@@ -45,7 +47,7 @@ theorem quantile_logLogisticMeasure (ha : 0 < a) (hb : 0 < b) {u : ℝ} (hu : u 
     quantile_logisticMeasure (inv_pos.mpr hb) _ hu, Real.exp_add, Real.exp_log ha,
     Real.rpow_def_of_pos (div_pos hu.1 (sub_pos.mpr hu.2)), mul_comm b⁻¹]
 
-/-- The lower endpoint limit of a log-logistic quantile is `0`, the left end of its support. -/
+/-- The lower endpoint limit of a log-logistic quantile is $`0`, the left end of its support. -/
 theorem tendsto_quantile_logLogisticMeasure_nhdsGT_zero (ha : 0 < a) (hb : 0 < b) :
     Tendsto (fun u ↦ ((logLogisticMeasure a b).quantile u : EReal)) (𝓝[>] 0) (𝓝 0) := by
   have hc : ContinuousAt (fun u : ℝ ↦ a * (u / (1 - u)) ^ b⁻¹) 0 := by
@@ -59,7 +61,8 @@ theorem tendsto_quantile_logLogisticMeasure_nhdsGT_zero (ha : 0 < a) (hb : 0 < b
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with u hu
   exact congrArg (fun x : ℝ ↦ (x : EReal)) (quantile_logLogisticMeasure ha hb hu).symm
 
-/-- The upper endpoint limit of a log-logistic quantile is `⊤`: the support is unbounded above. -/
+/-- The upper endpoint limit of a log-logistic quantile is {lean}`(⊤ : EReal)`: the support is
+unbounded above. -/
 theorem tendsto_quantile_logLogisticMeasure_nhdsLT_one (ha : 0 < a) (hb : 0 < b) :
     Tendsto (fun u ↦ ((logLogisticMeasure a b).quantile u : EReal)) (𝓝[<] 1) (𝓝 ⊤) := by
   -- The odds `u / (1 - u)` tend to `+∞` as `u → 1⁻`, because `1 - u → 0⁺`.

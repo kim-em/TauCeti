@@ -12,37 +12,47 @@ import Mathlib.Probability.Independence.CharacteristicFunction
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.Probability.Distributions.Stable.Operations
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear combinations of independent symmetric stable variables
 
-Let `0 < α ≤ 2` and let `X i` be independent random variables with centered symmetric stable
-laws `stableMeasure α 0 (σ i) 0`. Then a real linear combination `∑ i ∈ s, a i * X i` has the
-centered symmetric stable law of scale `(∑ i ∈ s, (|a i| * σ i) ^ α) ^ (1 / α)`
-(`ProbabilityTheory.iIndepFun.hasLaw_sum_mul_stableMeasure`): the characteristic function of
-the combination is `∏ i ∈ s, exp (-|a i σ i t| ^ α) = exp (-∑ i ∈ s, (|a i| σ i) ^ α |t| ^ α)`.
+Let $`0 < \alpha \le 2` and let $`X(i)` be independent random variables with centered symmetric
+stable laws $`\operatorname{stableMeasure}(\alpha, 0, \sigma(i), 0)`. Then a real linear combination
+$`\sum_{i \in s} a(i) \cdot X(i)` has the centered symmetric stable law of scale
+$`\left(\sum_{i \in s} (|a(i)| \cdot \sigma(i))^{\alpha}\right)^{1/\alpha}`
+({forward}`ProbabilityTheory.iIndepFun.hasLaw_sum_mul_stableMeasure`): the characteristic function
+of the combination is
+$`\prod_{i \in s} \exp(-|a(i) \sigma(i) t|^{\alpha}) = \exp\left(-\sum_{i \in s} (|a(i)| \sigma(i))^{\alpha} |t|^{\alpha}\right)`.
 
-Consequently, for every exponent `p`, the `Lᵖ` norm of the combination is that scale times the
-`Lᵖ` norm `c` of the standard law `stableMeasure α 0 1 0`. For `1 ≤ α ≤ 2` this is
-`c` times the `ℓ^α` norm of the coefficient family `i ↦ |a i| * σ i`. For `0 < p < α` the
-constant `c` is finite and positive, with the explicit value of
-`TauCeti.Probability.eLpNorm_id_stableMeasure`. With equal scales this is the identity behind
-the isometric embeddings of `ℓ^α` into `Lᵖ`, `1 ≤ p < α < 2`. With the scales
-`σ i = λ (A i) ^ (1 / α)` of disjoint sets `A i`, the factor `(∑ i, (|a i| * σ i) ^ α) ^ (1 / α)`
-is the `L^α(λ)` norm of the step function `∑ i, a i • 𝟙_{A i}`, which is the identity behind
-the isometric embeddings of `L^α` into `Lᵖ`. At `α = 2` the laws are centered Gaussians.
+Consequently, for every exponent $`p`, the $`L^p` norm of the combination is that scale times the
+$`L^p` norm $`c` of the standard law
+{forward_lean (ns := TauCeti.Probability)}`stableMeasure α 0 1 0`. For $`1 \le \alpha \le 2` this is
+$`c` times the $`\mathcal{l}^{\alpha}` norm of the coefficient family
+$`i \mapsto |a(i)| \cdot \sigma(i)`. For $`0 < p < \alpha` the constant $`c` is finite and positive,
+with the explicit value of
+{name (scope := "TauCeti.Probability.Distributions.Stable.Moments")}`TauCeti.Probability.eLpNorm_id_stableMeasure`.
+With equal scales this is the identity behind the isometric embeddings of $`\mathcal{l}^{\alpha}`
+into $`L^p`, $`1 \le p < \alpha < 2`. With the scales $`\sigma(i) = \lambda(A(i))^{1/\alpha}` of
+disjoint sets $`A(i)`, the factor
+$`\left(\sum_{i} (|a(i)| \cdot \sigma(i))^{\alpha}\right)^{1/\alpha}` is the $`L^{\alpha}(\lambda)`
+norm of the step function $`\sum_{i} a(i) \cdot \mathbb{1}_{A(i)}`, which is the identity behind the
+isometric embeddings of $`L^{\alpha}` into $`L^p`. At $`\alpha = 2` the laws are centered Gaussians.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.hasLaw_sum_mul_stableMeasure`: the law of a linear combination
-  of independent centered symmetric stable variables.
-* `ProbabilityTheory.iIndepFun.eLpNorm_sum_mul_stableMeasure`: its `Lᵖ` norm, for every `p`.
-* `TauCeti.Probability.norm_sum_smul_stableMeasure`: the same identity for finite combinations
-  of elements of `Lᵖ`.
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_sum_mul_stableMeasure`: the law of a linear
+  combination of independent centered symmetric stable variables.
+* {forward}`ProbabilityTheory.iIndepFun.eLpNorm_sum_mul_stableMeasure`: its $`L^p` norm, for every
+  $`p`.
+* {forward}`TauCeti.Probability.norm_sum_smul_stableMeasure`: the same identity for finite
+  combinations of elements of $`L^p`.
 
 ## References
 
-* G. Samorodnitsky, M. S. Taqqu, *Stable Non-Gaussian Random Processes*, Chapman & Hall, 1994,
+* G. Samorodnitsky, M. S. Taqqu, _Stable Non-Gaussian Random Processes_, Chapman & Hall, 1994,
   section 1.2 (Properties 1.2.1 and 1.2.3).
 -/
 
@@ -60,10 +70,10 @@ open TauCeti.Probability
 variable {ι Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {s : Finset ι} {α : ℝ}
   {X : ι → Ω → ℝ} {σ : ι → ℝ≥0}
 
-/-- **Linear combinations of independent symmetric stable variables.** If the variables indexed
-by `s` are independent with centered symmetric stable laws `stableMeasure α 0 (σ i) 0`, then
-`∑ i ∈ s, a i * X i` has the centered symmetric stable law of scale
-`(∑ i ∈ s, (|a i| * σ i) ^ α) ^ (1 / α)`. -/
+/-- *Linear combinations of independent symmetric stable variables.* If the variables indexed by
+{lean}`s` are independent with centered symmetric stable laws
+$`\operatorname{stableMeasure}(\alpha, 0, \sigma(i), 0)`, then $`\sum_{i \in s} a(i) \cdot X(i)` has
+the centered symmetric stable law of scale {lean}`(∑ i ∈ s, (|a i| * σ i) ^ α) ^ (1 / α)`. -/
 theorem hasLaw_sum_mul_stableMeasure (hα : α ∈ Ioc 0 2) (hInd : iIndepFun (s.restrict X) P)
     (hLaw : ∀ i ∈ s, HasLaw (X i) (stableMeasure α 0 (σ i) 0) P) (a : ι → ℝ) :
     HasLaw (fun ω ↦ ∑ i ∈ s, a i * X i ω)
@@ -91,9 +101,10 @@ theorem hasLaw_sum_mul_stableMeasure (hα : α ∈ Ioc 0 2) (hInd : iIndepFun (s
   rw [abs_of_nonneg (Real.rpow_nonneg hsum _), Real.mul_rpow (by positivity) (abs_nonneg t),
     Real.rpow_inv_rpow hsum hα.1.ne']
 
-/-- The `Lᵖ` norm, for every exponent, of a linear combination of independent centered symmetric
-stable variables with laws `stableMeasure α 0 (σ i) 0` is `(∑ i ∈ s, (|a i| * σ i) ^ α) ^ (1 / α)`
-times the `Lᵖ` norm of the standard law `stableMeasure α 0 1 0`. -/
+/-- The $`L^p` norm, for every exponent, of a linear combination of independent centered symmetric
+stable variables with laws $`\operatorname{stableMeasure}(\alpha, 0, \sigma(i), 0)` is
+{lean}`(∑ i ∈ s, (|a i| * σ i) ^ α) ^ (1 / α)` times the $`L^p` norm of the standard law
+{lean}`stableMeasure α 0 1 0`. -/
 theorem eLpNorm_sum_mul_stableMeasure (hα : α ∈ Ioc 0 2) (hInd : iIndepFun (s.restrict X) P)
     (hLaw : ∀ i ∈ s, HasLaw (X i) (stableMeasure α 0 (σ i) 0) P) (a : ι → ℝ) (p : ℝ≥0∞) :
     eLpNorm (fun ω ↦ ∑ i ∈ s, a i * X i ω) p P =
@@ -110,9 +121,10 @@ namespace TauCeti.Probability
 
 variable {ι Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {p : ℝ≥0∞} {α : ℝ}
 
-/-- In `Lᵖ`, a linear combination of independent centered symmetric stable variables with laws
-`stableMeasure α 0 (σ i) 0` has norm `c * (∑ i ∈ s, (|a i| * σ i) ^ α) ^ (1 / α)`, where `c` is
-the `Lᵖ` norm of the standard law `stableMeasure α 0 1 0`. -/
+/-- In $`L^p`, a linear combination of independent centered symmetric stable variables with laws
+$`\operatorname{stableMeasure}(\alpha, 0, \sigma(i), 0)` has norm $`c` times
+{lean}`(∑ i ∈ s, (|a i| * σ i) ^ α) ^ (1 / α)`, where $`c` is the $`L^p` norm of the standard law
+{lean}`stableMeasure α 0 1 0`. -/
 theorem norm_sum_smul_stableMeasure (hα : α ∈ Ioc 0 2) {σ : ι → ℝ≥0} (g : ι → Lp ℝ p P)
     (hInd : iIndepFun (fun i ↦ (g i : Ω → ℝ)) P)
     (hLaw : ∀ i, HasLaw (g i) (stableMeasure α 0 (σ i) 0) P) (s : Finset ι) (a : ι → ℝ) :

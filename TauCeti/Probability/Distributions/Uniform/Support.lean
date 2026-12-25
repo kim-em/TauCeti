@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Measure.WithDensity
 public import TauCeti.Probability.Distributions.Uniform.Basic
 
+set_option doc.verso true
+
 /-!
 # Topological support of the interval-uniform distribution
 

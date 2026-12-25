@@ -10,41 +10,47 @@ public import TauCeti.Probability.Distributions.Gaussian.Density
 public import TauCeti.Probability.Distributions.LogisticNormal.Basic
 
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The density of the simplex logistic-normal law in a simplex chart
 
 A logistic-normal law lives on the open standard simplex, which lies in the affine hyperplane
-`∑ i, x i = 1`, so it has no density against the ambient volume. As for the Dirichlet law, its
-reference measure is Lebesgue measure on the coordinates away from the reference category `r`,
-pushed to the hyperplane by `dirichletChart r`, which reconstructs the coordinate at `r` as the
-remaining mass.
+$`\sum_i x_i = 1`, so it has no density against the ambient volume. As for the Dirichlet law, its
+reference measure is Lebesgue measure on the coordinates away from the reference category $`r`,
+pushed to the hyperplane by $`\operatorname{dirichletChart}(r)`, which reconstructs the coordinate
+at $`r` as the remaining mass.
 
 In these coordinates the logistic chart is the softmax map
-`z ↦ (e^{z_j} / (1 + ∑ₖ e^{z_k}))_j`.
-Writing `p` for its value, its derivative is the matrix `diagonal p - vecMulVec p p`, whose
-determinant is the product of all simplex coordinates of the chart value, including the
-reference coordinate `1 - ∑ⱼ p_j`. For positive-definite log-ratio covariance `S`, the change of
-variables therefore gives the chart density `φ_{m,S}(log(x_j / x_r))_j / ∏ i, x i` on the open
-simplex, where `φ_{m,S}` is the multivariate Gaussian density, and zero elsewhere.
+$`z \mapsto \left(e^{z_j} / (1 + \sum_k e^{z_k})\right)_j`. Writing $`p` for its value, its
+derivative is the matrix $`\operatorname{diagonal}(p) - \operatorname{vecMulVec}(p, p)`, whose
+determinant is the product of all simplex coordinates of the chart value, including the reference
+coordinate $`1 - \sum_j p_j`. For positive-definite log-ratio covariance $`S`, the change of
+variables therefore gives the chart density
+$`\varphi_{m,S}\left(\log(x_j / x_r)\right)_j / \prod_i x_i` on the open simplex, where
+$`\varphi_{m,S}` is the multivariate Gaussian density, and zero elsewhere.
 
 ## Main declarations
 
-* `TauCeti.Probability.det_fderiv_logisticNormalChart_coords`: the Jacobian of the logistic chart
-  in simplex coordinates is the product of the simplex coordinates.
-* `TauCeti.Probability.logisticNormalChartPDFReal`, `TauCeti.Probability.logisticNormalChartPDF`:
-  the real and extended-real chart densities.
-* `TauCeti.Probability.map_coords_logisticNormalMeasure_eq_withDensity`: the non-reference
+* {forward}`TauCeti.Probability.det_fderiv_logisticNormalChart_coords`: the Jacobian of the logistic
+  chart in simplex coordinates is the product of the simplex coordinates.
+* {forward}`TauCeti.Probability.logisticNormalChartPDFReal`,
+  {forward}`TauCeti.Probability.logisticNormalChartPDF`: the real and extended-real chart densities.
+* {forward}`TauCeti.Probability.map_coords_logisticNormalMeasure_eq_withDensity`: the non-reference
   coordinates of a logistic-normal vector have the chart density against Lebesgue measure.
-* `TauCeti.Probability.logisticNormalMeasure_eq_map_withDensity_logisticNormalChartPDF`: the law
-  is the image under `dirichletChart r` of Lebesgue measure weighted by the chart density.
+* {forward}`TauCeti.Probability.logisticNormalMeasure_eq_map_withDensity_logisticNormalChartPDF`:
+  the law is the image under $`\operatorname{dirichletChart}(r)` of Lebesgue measure weighted by the
+  chart density.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
-* The change-of-variables proof follows `multivariateLogNormalMeasure_eq_withDensity` in
-  `TauCeti/Probability/Distributions/MultivariateLogNormal/PDF.lean`.
+* The change-of-variables proof follows
+  {name (scope := "TauCeti.Probability.Distributions.MultivariateLogNormal.PDF")}`ProbabilityTheory.multivariateLogNormalMeasure_eq_withDensity`
+  in {module -checked}`TauCeti.Probability.Distributions.MultivariateLogNormal.PDF`.
 -/
 
 public section
@@ -103,8 +109,9 @@ private theorem injective_logisticNormalChart_coords (r : ι) :
   simp only [logisticNormalChart_apply_coe, dirichletChart_logisticNormalChart] at h'
   exact WithLp.toLp_injective 2 (logisticNormalChart_injective r h')
 
-/-- In coordinates away from the reference category, the derivative of the logistic chart at a
-point with chart value `p` is the matrix `diagonal p - vecMulVec p p`. -/
+/-- In coordinates away from the reference category, the derivative of the logistic chart at a point
+with chart value $`p` is the matrix $`\operatorname{diagonal}(p) - \operatorname{vecMulVec}(p, p)`.
+-/
 theorem hasFDerivAt_logisticNormalChart_coords (r : ι) (y : {i // i ≠ r} → ℝ) :
     HasFDerivAt (fun y : {i // i ≠ r} → ℝ ↦
         fun j : {i // i ≠ r} ↦ logisticNormalChart r (WithLp.toLp 2 y) j)
@@ -133,7 +140,7 @@ theorem hasFDerivAt_logisticNormalChart_coords (r : ι) (y : {i // i ≠ r} → 
   field_simp
   ring
 
-/-- **The Jacobian of the logistic chart.** In coordinates away from the reference category, the
+/-- *The Jacobian of the logistic chart.* In coordinates away from the reference category, the
 Jacobian determinant of the logistic chart is the product of all coordinates of the chart value,
 including the reference coordinate. -/
 theorem det_fderiv_logisticNormalChart_coords (r : ι) (y : {i // i ≠ r} → ℝ) :
@@ -161,12 +168,12 @@ theorem det_fderiv_logisticNormalChart_coords (r : ι) (y : {i // i ≠ r} → �
 
 open Classical in
 /-- The real-valued density of the simplex logistic-normal law in the chart that drops the
-reference category `r`, with respect to Lebesgue measure on the remaining coordinates. On the
+reference category {lean}`r`, with respect to Lebesgue measure on the remaining coordinates. On the
 chart region it is the Gaussian density at the additive log ratios divided by the product of all
 simplex coordinates; it vanishes elsewhere.
 
 The formula is defined for every covariance, but it represents the law only for
-positive-definite `S`. -/
+positive-definite {lean}`S`. -/
 def logisticNormalChartPDFReal (r : ι) (m : EuclideanSpace ℝ {i // i ≠ r})
     (S : Matrix {i // i ≠ r} {i // i ≠ r} ℝ) (x : {i // i ≠ r} → ℝ) : ℝ :=
   if x ∈ dirichletChartRegion r then
@@ -188,7 +195,7 @@ def logisticNormalChartPDF (r : ι) (m : EuclideanSpace ℝ {i // i ≠ r})
     (S : Matrix {i // i ≠ r} {i // i ≠ r} ℝ) (x : {i // i ≠ r} → ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (logisticNormalChartPDFReal r m S x)
 
-/-- The extended-real chart density is obtained by applying `ENNReal.ofReal`. -/
+/-- The extended-real chart density is obtained by applying {name}`ENNReal.ofReal`. -/
 theorem logisticNormalChartPDF_def (r : ι) (m : EuclideanSpace ℝ {i // i ≠ r})
     (S : Matrix {i // i ≠ r} {i // i ≠ r} ℝ) (x : {i // i ≠ r} → ℝ) :
     logisticNormalChartPDF r m S x = ENNReal.ofReal (logisticNormalChartPDFReal r m S x) := (rfl)
@@ -296,9 +303,9 @@ private theorem jacobian_mul_logisticNormalChartPDF (y : {i // i ≠ r} → ℝ)
   rw [dirichletChart_logisticNormalChart, logisticNormalLogRatio_chart,
     mul_div_cancel₀ _ hprod.ne', multivariateGaussianPDF_def]
 
-/-- **The chart density of the logistic-normal law.** For positive-definite log-ratio
+/-- *The chart density of the logistic-normal law.* For positive-definite log-ratio
 covariance, the coordinates away from the reference category of a logistic-normal vector have
-density `logisticNormalChartPDF r m S` with respect to Lebesgue measure. -/
+density {lean}`logisticNormalChartPDF r m S` with respect to Lebesgue measure. -/
 theorem map_coords_logisticNormalMeasure_eq_withDensity
     {S : Matrix {i // i ≠ r} {i // i ≠ r} ℝ} (hS : S.PosDef) :
     (logisticNormalMeasure r m S).map (fun x (j : {i // i ≠ r}) ↦ x j) =
@@ -336,9 +343,9 @@ theorem map_coords_logisticNormalMeasure_eq_withDensity
   refine withDensity_congr_ae (ae_of_all _ fun x ↦ ?_)
   by_cases hx : x ∈ dirichletChartRegion r <;> simp [hx]
 
-/-- **The logistic-normal law in a simplex chart.** For positive-definite log-ratio covariance,
+/-- *The logistic-normal law in a simplex chart.* For positive-definite log-ratio covariance,
 the simplex logistic-normal law is the image under the deleted-coordinate chart of Lebesgue
-measure weighted by `logisticNormalChartPDF r m S`. -/
+measure weighted by {lean}`logisticNormalChartPDF r m S`. -/
 theorem logisticNormalMeasure_eq_map_withDensity_logisticNormalChartPDF
     {S : Matrix {i // i ≠ r} {i // i ≠ r} ℝ} (hS : S.PosDef) :
     logisticNormalMeasure r m S =

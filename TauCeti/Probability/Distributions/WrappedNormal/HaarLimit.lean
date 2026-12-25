@@ -8,16 +8,18 @@ module
 public import TauCeti.Probability.Distributions.WrappedNormal.Basic
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Fourier
 
+set_option doc.verso true
+
 /-!
 # The Haar limit of wrapped normal laws
 
 As the Gaussian variance tends to infinity, its wrapped law tends weakly to Haar probability
-on the circle. The nonconstant Fourier moments decay as `exp (-v * n² / 2)`.
+on the circle. The nonconstant Fourier moments decay as $`\exp (-v \cdot n^2 / 2)`.
 Together with the zero-variance Dirac limit, this describes both variance boundaries.
 
 ## References
 
-* K. V. Mardia and P. E. Jupp, *Directional Statistics*, Wiley, 2000, section 3.5.
+* K. V. Mardia and P. E. Jupp, _Directional Statistics_, Wiley, 2000, section 3.5.
 -/
 
 public section

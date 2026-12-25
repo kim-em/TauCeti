@@ -7,18 +7,20 @@ module
 
 public import TauCeti.Combinatorics.Enumerative.TransitionCount
 public import TauCeti.Probability.Exchangeability.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Markov exchangeability
 
-A process `X : ℕ → Ω → α` on a countable state space is **Markov exchangeable** — Diaconis and
-Freedman's *partial exchangeability* — when two finite paths that start at the same state and make
-the same number of transitions from each state to each state are equally likely:
+A process $`X : \mathbb{N} \to \Omega \to \alpha` on a countable state space is *Markov
+exchangeable* — Diaconis and Freedman's _partial exchangeability_ — when two finite paths that start
+at the same state and make the same number of transitions from each state to each state are equally
+likely:
 
-```text
-u 0 = v 0  →  transitionCount u = transitionCount v  →  prefixLaw μ X (n + 1) {u} =
-  prefixLaw μ X (n + 1) {v}
-```
+$$`u(0) = v(0) \to \operatorname{transitionCount}(u) = \operatorname{transitionCount}(v) \to
+  \operatorname{prefixLaw}(\mu, X, n + 1)(\{u\}) = \operatorname{prefixLaw}(\mu, X, n + 1)(\{v\})`
 
 This is the symmetry that a Markov chain has and an exchangeable process has, and it is the
 hypothesis of the Diaconis–Freedman representation theorem, which says that a recurrent Markov
@@ -26,41 +28,43 @@ exchangeable process is a mixture of Markov chains. This file sets up the notion
 sources.
 
 Markov exchangeability is a genuine weakening of exchangeability. Exchangeability asks for
-invariance under *all* rearrangements of a finite path, whereas Markov exchangeability asks for it
+invariance under _all_ rearrangements of a finite path, whereas Markov exchangeability asks for it
 only between paths sharing a start and a transition-count matrix; the latter class of paths is
 strictly smaller, because a rearrangement generally destroys the transition counts. That the
-implication `Exchangeable → MarkovExchangeable` nevertheless holds is a conservation law for words:
-the transition counts and the first letter already determine the occurrence counts, hence the
-rearrangement class (`TauCeti.exists_perm_comp_of_transitionCount_eq`). That the implication is
-strict is witnessed by the deterministic 3-cycle, in
-`TauCeti/Probability/Exchangeability/ThreeCycle.lean`.
+implication $`\operatorname{Exchangeable} \to \operatorname{MarkovExchangeable}` nevertheless holds
+is a conservation law for words: the transition counts and the first letter already determine the
+occurrence counts, hence the rearrangement class
+({name}`TauCeti.exists_perm_comp_of_transitionCount_eq`). That the implication is strict is
+witnessed by the deterministic 3-cycle, in
+{module -checked}`TauCeti.Probability.Exchangeability.ThreeCycle`.
 
 ## Main definitions
 
-* `TauCeti.Probability.MarkovExchangeable`: the symmetry above.
+* {forward}`TauCeti.Probability.MarkovExchangeable`: the symmetry above.
 
 ## Main results
 
-* `TauCeti.Probability.Exchangeable.markovExchangeable`: an exchangeable process is Markov
+* {forward}`TauCeti.Probability.Exchangeable.markovExchangeable`: an exchangeable process is Markov
   exchangeable.
-* `TauCeti.Probability.markovExchangeable_iff_prefixLaw_map_perm_eq`: Markov exchangeability is
-  invariance of each prefix law under every permutation preserving the initial state and transition
-  counts.
-* `TauCeti.Probability.MarkovExchangeable.prefixLaw_apply_eq_of_equiv`: more generally, two sets
-  of finite paths have the same mass when a transition-count-preserving equivalence pairs them.
-* `TauCeti.Probability.markovExchangeable_of_prefixLaw_singleton_eq`: a process whose finite path
-  probabilities factor as an initial weight times a product of transition weights — a Markov chain
-  — is Markov exchangeable.
-* `TauCeti.Probability.markovExchangeable_pathLaw_iff`: the process-level and path-law
+* {forward}`TauCeti.Probability.markovExchangeable_iff_prefixLaw_map_perm_eq`: Markov
+  exchangeability is invariance of each prefix law under every permutation preserving the initial
+  state and transition counts.
+* {forward}`TauCeti.Probability.MarkovExchangeable.prefixLaw_apply_eq_of_equiv`: more generally, two
+  sets of finite paths have the same mass when a transition-count-preserving equivalence pairs them.
+* {forward}`TauCeti.Probability.markovExchangeable_of_prefixLaw_singleton_eq`: a process whose
+  finite path probabilities factor as an initial weight times a product of transition weights — a
+  Markov chain — is Markov exchangeable.
+* {forward}`TauCeti.Probability.markovExchangeable_pathLaw_iff`: the process-level and path-law
   formulations agree.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats exchangeable rather than
-Markov exchangeable sequences.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+exchangeable rather than Markov exchangeable sequences.
 -/
 
 public section
@@ -76,7 +80,7 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **Markov exchangeability**, Diaconis and Freedman's partial exchangeability: a measurable
+/-- *Markov exchangeability*, Diaconis and Freedman's partial exchangeability: a measurable
 process has equally likely finite paths whenever they have the same starting state and the same
 transition counts. The countability and measurable-singleton conjuncts restrict this
 singleton-mass formulation to discrete state spaces, where it is non-vacuous and determines the
@@ -126,7 +130,7 @@ theorem MarkovExchangeable.prefixLaw_singleton_eq {μ : Measure Ω} {X : ℕ →
   rw [MarkovExchangeable] at h
   exact h.2.2.2 n u v h0 hcount
 
-/-- **A bijection pairing Markov-equivalent paths preserves prefix-law mass.** More precisely, an
+/-- *A bijection pairing Markov-equivalent paths preserves prefix-law mass.* More precisely, an
 equivalence between two sets of finite paths preserves their mass when it pairs paths with the same
 initial state and directed transition counts.
 
@@ -159,7 +163,7 @@ theorem MarkovExchangeable.prefixLaw_apply_eq_of_equiv {μ : Measure Ω} {X : �
       e.tsum_eq (fun w : t => θ ({w.val} : Set (Fin (n + 1) → α)))
     _ = prefixLaw μ X (n + 1) t := ht
 
-/-- **A transition-count-preserving permutation preserves a Markov-exchangeable prefix law.**
+/-- *A transition-count-preserving permutation preserves a Markov-exchangeable prefix law.*
 The permutation may rearrange finite paths in any way, provided it preserves their initial state
 and every directed transition count. This is the setwise form of Markov exchangeability used when
 a deterministic reconstruction permutes all paths in a finite Markov-exchangeability class. -/
@@ -179,7 +183,7 @@ theorem MarkovExchangeable.prefixLaw_map_perm_eq {μ : Measure Ω} {X : ℕ → 
   exact h.prefixLaw_apply_eq_of_equiv n e.subtypeEquivOfSubtype
     (fun w => h0 w.val) (fun w => hcount w.val)
 
-/-- Simp normal form for `MarkovExchangeable`. -/
+/-- Simp normal form for {name}`MarkovExchangeable`. -/
 @[simp]
 theorem markovExchangeable_iff [Countable α] [MeasurableSingletonClass α]
     {μ : Measure Ω} {X : ℕ → Ω → α} :
@@ -191,7 +195,7 @@ theorem markovExchangeable_iff [Countable α] [MeasurableSingletonClass α]
   ⟨fun h => ⟨h.aemeasurable, fun n u v => h.prefixLaw_singleton_eq n u v⟩,
     fun h => MarkovExchangeable.intro h.1 h.2⟩
 
-/-- **Permutation-invariance characterization of Markov exchangeability.** A measurable process
+/-- *Permutation-invariance characterization of Markov exchangeability.* A measurable process
 is Markov exchangeable exactly when each finite prefix law is invariant under every permutation of
 path words that preserves the initial state and every directed transition count.
 
@@ -234,7 +238,7 @@ theorem markovExchangeable_iff_prefixLaw_map_perm_eq [Countable α]
       rw [Equiv.swap_apply_eq_iff, Equiv.swap_apply_right]
     rwa [hpre] at hset
 
-/-- **An exchangeable process is Markov exchangeable.** Two paths with a common start and common
+/-- *An exchangeable process is Markov exchangeable.* Two paths with a common start and common
 transition counts are rearrangements of each other, so exchangeability already equates them. -/
 theorem Exchangeable.markovExchangeable [Countable α] [MeasurableSingletonClass α]
     {μ : Measure Ω} {X : ℕ → Ω → α} (h : Exchangeable μ X) (hX : ∀ i, AEMeasurable (X i) μ) :
@@ -245,10 +249,10 @@ theorem Exchangeable.markovExchangeable [Countable α] [MeasurableSingletonClass
   rw [← hσ]
   exact (h (n + 1)).prefixLaw_singleton_comp (fun i => hX i.val) v σ
 
-/-- **A Markov chain is Markov exchangeable.** The hypothesis is the defining product form of the
-finite-dimensional laws of a Markov chain: an initial weight `p₀` at the starting state times the
-transition weights `p` along the path. Only the product form matters, not that `p` is a
-probability kernel. -/
+/-- *A Markov chain is Markov exchangeable.* The hypothesis is the defining product form of the
+finite-dimensional laws of a Markov chain: an initial weight {lean}`p₀` at the starting state times
+the transition weights {lean}`p` along the path. Only the product form matters, not that {lean}`p`
+is a probability kernel. -/
 theorem markovExchangeable_of_prefixLaw_singleton_eq [Countable α] [MeasurableSingletonClass α]
     {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX : ∀ i, AEMeasurable (X i) μ)
@@ -260,7 +264,7 @@ theorem markovExchangeable_of_prefixLaw_singleton_eq [Countable α] [MeasurableS
   intro n u v h0 hcount
   rw [h n u, h n v, h0, prod_eq_of_transitionCount_eq hcount p]
 
-/-- **The process-level and path-law formulations of Markov exchangeability agree.** -/
+/-- *The process-level and path-law formulations of Markov exchangeability agree.* -/
 theorem markovExchangeable_pathLaw_iff
     {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX : ∀ i, AEMeasurable (X i) μ) :

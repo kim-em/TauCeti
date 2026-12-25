@@ -12,34 +12,39 @@ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
 import Mathlib.Analysis.Calculus.BumpFunction.Normed
 import Mathlib.Analysis.Calculus.Deriv.Support
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stein's characterization of the standard normal law
 
-A probability measure `μ` on `ℝ` is the standard normal law `γ = gaussianReal 0 1` if and only if
-the Stein operator `f ↦ f′(x) - x f(x)` integrates to `0` against `μ` for every continuously
-differentiable `f` with compact support.
+A probability measure $`\mu` on $`\mathbb{R}` is the standard normal law
+$`\gamma = \operatorname{gaussianReal}(0, 1)` if and only if the Stein operator
+$`f \mapsto f'(x) - x f(x)` integrates to $`0` against $`\mu` for every continuously differentiable
+$`f` with compact support.
 
-For `μ = γ` this is Gaussian integration by parts. Conversely, for a continuous compactly
-supported `ψ` with `∫ ψ dγ = 0` the Stein solution `f_ψ` is such a test function and satisfies
-`f_ψ′(x) - x f_ψ(x) = ψ(x)`, so `∫ ψ dμ = 0`. Hence `∫ ψ dμ` is a fixed multiple of `∫ ψ dγ` for
-every continuous compactly supported `ψ`, so `μ` is a multiple of `γ` by the uniqueness part of the
-Riesz–Markov–Kakutani theorem, and comparing total masses shows that the multiple is `1`.
+For $`\mu = \gamma` this is Gaussian integration by parts. Conversely, for a continuous compactly
+supported $`\psi` with $`\int \psi \, d\gamma = 0` the Stein solution $`f_{\psi}` is such a test
+function and satisfies $`f_{\psi}'(x) - x f_{\psi}(x) = \psi(x)`, so $`\int \psi \, d\mu = 0`. Hence
+$`\int \psi \, d\mu` is a fixed multiple of $`\int \psi \, d\gamma` for every continuous compactly
+supported $`\psi`, so $`\mu` is a multiple of $`\gamma` by the uniqueness part of the
+Riesz–Markov–Kakutani theorem, and comparing total masses shows that the multiple is $`1`.
 
 Stein's method uses the characterization in the quantitative form of bounds on
-`|∫ (f′(x) - x f(x)) dμ(x)|`; the class of test functions here is small, which makes the converse
-direction strong.
+$`\left|\int (f'(x) - x f(x)) \, d\mu(x)\right|`; the class of test functions here is small, which
+makes the converse direction strong.
 
 ## Main statements
 
-* `TauCeti.Probability.eq_gaussianReal_iff_integral_stein`: Stein's characterization.
+* {forward}`TauCeti.Probability.eq_gaussianReal_iff_integral_stein`: Stein's characterization.
 
 ## References
 
 * C. Stein, *A bound for the error in the normal approximation to the distribution of a sum of
   dependent random variables*, Proc. Sixth Berkeley Symp. Math. Statist. Probab. 2 (1972),
   583–602.
-* N. Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210–293, Lemma 2.1.
+* N. Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210–293, Lemma 2.1.
 -/
 
 public section
@@ -49,8 +54,9 @@ open scoped CompactlySupported NNReal
 
 namespace TauCeti.Probability
 
-/-- If the Stein operator integrates to `0` against `μ` for every compactly supported `C¹`
-function, then so does every continuous compactly supported `ψ` with `∫ ψ dγ = 0`. -/
+/-- If the Stein operator integrates to $`0` against {lean}`μ` for every compactly supported $`C^1`
+function, then so does every continuous compactly supported {lean}`ψ` with
+$`\int \psi \, d\gamma = 0`. -/
 private theorem integral_eq_zero_of_integral_stein {μ : Measure ℝ}
     (H : ∀ f : ℝ → ℝ, ContDiff ℝ 1 f → HasCompactSupport f → ∫ x, (deriv f x - x * f x) ∂μ = 0)
     {ψ : ℝ → ℝ} (hc : Continuous ψ) (hs : HasCompactSupport ψ)
@@ -63,9 +69,9 @@ private theorem integral_eq_zero_of_integral_stein {μ : Measure ℝ}
   rw [deriv_steinSolution hi hc.continuousAt, h0]
   ring
 
-/-- **Stein's characterization of the standard normal law.** A probability measure `μ` on `ℝ` is
-the standard normal law if and only if `∫ (f′(x) - x f(x)) dμ(x) = 0` for every continuously
-differentiable `f` with compact support. -/
+/-- *Stein's characterization of the standard normal law.* A probability measure {lean}`μ` on
+$`\mathbb{R}` is the standard normal law if and only if $`\int (f'(x) - x f(x)) \, d\mu(x) = 0` for
+every continuously differentiable $`f` with compact support. -/
 theorem eq_gaussianReal_iff_integral_stein (μ : Measure ℝ) [IsProbabilityMeasure μ] :
     μ = gaussianReal 0 1 ↔
       ∀ f : ℝ → ℝ, ContDiff ℝ 1 f → HasCompactSupport f → ∫ x, (deriv f x - x * f x) ∂μ = 0 := by

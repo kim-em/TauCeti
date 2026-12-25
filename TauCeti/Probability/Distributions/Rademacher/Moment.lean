@@ -11,6 +11,8 @@ public import TauCeti.MeasureTheory.Function.LpSeminorm.Rademacher
 import TauCeti.MeasureTheory.Function.LpSeminorm.Norm
 import TauCeti.Statistics.Learning.Risk.Basic
 
+set_option doc.verso true
+
 /-!
 # Rademacher moments as probability seminorms
 
@@ -77,8 +79,8 @@ theorem HasCotype.enorm_toLp_le_eLpNorm
   simpa only [ENNReal.ofReal_mul C.coe_nonneg, ENNReal.ofReal_coe_nnreal,
     ofReal_norm] using ENNReal.ofReal_le_ofReal (h.norm_toLp_le x)
 
-/-- The Boolean sign-cube seminorm is the Rademacher moment. The bit `true` chooses
-the vector and `false` its negative. -/
+/-- The Boolean sign-cube seminorm is the Rademacher moment. The bit {name}`true` chooses
+the vector and {name}`false` its negative. -/
 theorem eLpNorm_sum_ite_eq_ofReal_rademacherMoment
     {ι E : Type*} [Fintype ι] [DecidableEq ι] [SeminormedAddCommGroup E]
     {p : ℝ} (hp : 0 < p) (x : ι → E) :

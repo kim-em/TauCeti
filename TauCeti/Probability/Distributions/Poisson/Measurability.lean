@@ -9,6 +9,8 @@ public import Mathlib.Probability.Distributions.Poisson.Basic
 
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.MeasureTheory.Measure.ProductKernel
+
+set_option doc.verso true
 /-!
 # Parameter measurability for the Poisson distribution
 
@@ -20,7 +22,7 @@ noncomputable section
 open MeasureTheory ProbabilityTheory
 open scoped ENNReal NNReal
 namespace TauCeti.Probability
-/-- **The Poisson family is measurable in its rate.**
+/-- *The Poisson family is measurable in its rate.*
 
 This permits composition with measurable rate maps and packages the resulting measure-valued
 family as a kernel. -/
@@ -38,8 +40,8 @@ theorem measurable_pi_poissonMeasure {ι : Type*} [Fintype ι] :
     (measurable_poissonMeasure.comp (measurable_pi_apply i)).subtype_mk
   exact TauCeti.MeasureTheory.measurable_probabilityMeasure_pi_toMeasure ν hν
 
-/-- The finite product of Poisson laws with rates `p i * Real.toNNReal x` is a measurable
-mixing kernel on the real line. -/
+/-- The finite product of Poisson laws with rates $`p_i \cdot \operatorname{toNNReal}(x)` is a
+measurable mixing kernel on the real line. -/
 @[fun_prop]
 theorem measurable_pi_poissonMeasure_mul_toNNReal {ι : Type*} [Fintype ι] (p : ι → ℝ≥0) :
     Measurable fun x : ℝ => Measure.pi (fun i => poissonMeasure (p i * Real.toNNReal x)) :=

@@ -8,12 +8,14 @@ module
 public import TauCeti.Probability.Exchangeability.MarkovExchangeable
 public import Mathlib.Probability.ConditionalProbability
 
+set_option doc.verso true
+
 /-!
 # Conditioning Markov exchangeability on the initial state
 
 Conditioning on an initial-state event scales the mass of every finite path
 starting there and gives zero mass to paths starting elsewhere
-(`TauCeti.Probability.prefixLaw_singleton_cond_initial_mem`). Hence it preserves Markov
+({name}`TauCeti.Probability.prefixLaw_singleton_cond_initial_mem`). Hence it preserves Markov
 exchangeability. The conditional path-mass formula gives the same mass to paths with the same
 initial state and transition counts, establishing Markov exchangeability of the conditional law.
 No measurability is asked of the event, so conditioning on a single initial state needs no
@@ -21,7 +23,7 @@ hypothesis beyond the a.e. measurability that Markov exchangeability already bun
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115--130.
 -/
 

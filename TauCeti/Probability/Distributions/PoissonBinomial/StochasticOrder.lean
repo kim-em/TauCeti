@@ -10,6 +10,8 @@ import TauCeti.Probability.Distributions.Binomial.StochasticOrder
 import TauCeti.Probability.Distributions.Uniform.Basic
 import TauCeti.Probability.Distributions.PoissonBinomial.Count
 
+set_option doc.verso true
+
 /-!
 # Upper-tail comparison for Poisson-binomial laws
 
@@ -45,8 +47,8 @@ theorem poissonBinomialMeasure_real_Ici_mono {ι : Type*} [Fintype ι]
   exact measureReal_mono fun x hx ↦ le_trans hx <| Finset.card_le_card <|
     Finset.monotone_filter_right _ (fun i _ hi ↦ hi.trans_le (hpq i))
 
-/-- If the number of trials is at most `n` and every success probability is at most `δ`,
-the count's upper tail is bounded by that of `Bin(n, δ)`. -/
+/-- If the number of trials is at most {lean}`n` and every success probability is at most {lean}`δ`,
+the count's upper tail is bounded by that of {lean}`Bin(n, δ)`. -/
 theorem poissonBinomialMeasure_real_Ici_le_binomial {ι : Type*} [Fintype ι]
     {p : ι → unitInterval} {δ : unitInterval} {n : ℕ}
     (hn : Fintype.card ι ≤ n) (hp : ∀ i, p i ≤ δ) (k : ℕ) :

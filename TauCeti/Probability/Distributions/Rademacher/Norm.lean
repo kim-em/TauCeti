@@ -13,26 +13,30 @@ import Mathlib.Analysis.Normed.Group.SeparationQuotient
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.Normed.Module.Seminorm.Norm
 
+set_option doc.verso true
+
 /-!
 # The Rademacher convexity inequality
 
-For a finite family of vectors `v i` and pairwise independent Rademacher signs `ε i`,
-each `‖v j‖` is bounded by the expected norm of `∑ i, ε i ω • v i`, and more generally
-`p (v j) ≤ ∫ ω, p (∑ i, ε i ω • v i) ∂P` for any real seminorm `p` on a real vector space.
-Thus the same expectation bounds the maximum of the vector norms or seminorms. This estimate
-compares random signed sums with their largest summand, as needed in lower bounds for mean norms
-of finite-dimensional spaces. The norm of a finite Rademacher sum, and each of its powers, is
-integrable, since it is almost surely bounded by the sum of the norms of the vectors.
+For a finite family of vectors $`v(i)` and pairwise independent Rademacher signs $`\varepsilon i`,
+each $`\|v j\|` is bounded by the expected norm of $`\sum_i \varepsilon(i, \omega) \cdot v(i)`, and
+more generally
+$`p(v(j)) \le \int p\left(\sum_i \varepsilon(i, \omega) \cdot v(i)\right) \, dP(\omega)` for any
+real seminorm $`p` on a real vector space. Thus the same expectation bounds the maximum of the
+vector norms or seminorms. This estimate compares random signed sums with their largest summand, as
+needed in lower bounds for mean norms of finite-dimensional spaces. The norm of a finite Rademacher
+sum, and each of its powers, is integrable, since it is almost surely bounded by the sum of the
+norms of the vectors.
 
 Only pairwise independence is needed: passing to the separation quotient of the seminorm, testing
-the signed sum against a Hahn–Banach norming functional, and multiplying by `ε j` recovers `p (v j)`
-in expectation. No topology, completeness, separability, or finite-dimensionality assumption on the
-vector space is required for the seminorm form. Real scalar multiplication also covers complex
-spaces by restriction of scalars.
+the signed sum against a Hahn–Banach norming functional, and multiplying by $`\varepsilon j`
+recovers $`p(v(j))` in expectation. No topology, completeness, separability, or
+finite-dimensionality assumption on the vector space is required for the seminorm form. Real scalar
+multiplication also covers complex spaces by restriction of scalars.
 
 ## References
 
-* F. Albiac and N. J. Kalton, *Topics in Banach Space Theory*, §13.3.
+* F. Albiac and N. J. Kalton, _Topics in Banach Space Theory_, §13.3.
 -/
 
 public section
@@ -121,7 +125,7 @@ theorem integrable_seminorm_sum_smul_rademacher (p : Seminorm ℝ E) (s : Finset
     exact SeparationQuotient.norm_mk _
   simpa only [hq] using (s.integrable_sum_smul_rademacher (fun i ↦ q (v i)) hε).norm
 
-/-- **Rademacher convexity inequality for seminorms.** Every summand's seminorm is bounded by the
+/-- *Rademacher convexity inequality for seminorms.* Every summand's seminorm is bounded by the
 expected seminorm of the signed sum, under pairwise independence of the Rademacher signs. -/
 theorem seminorm_le_integral_seminorm_sum_smul_rademacher (p : Seminorm ℝ E) (s : Finset ι)
     (v : ι → E) (hε : ∀ i ∈ s, HasLaw (ε i) rademacherMeasure P)
@@ -160,7 +164,7 @@ theorem integrable_norm_sum_smul_rademacher (s : Finset ι) (v : ι → E)
   (normSeminorm ℝ E).integrable_seminorm_sum_smul_rademacher s v hε
 
 /-- Every power of the norm of a finite Rademacher sum of fixed vectors is integrable: the norm
-is almost surely bounded by `∑ i ∈ s, ‖v i‖`. -/
+is almost surely bounded by {lean}`∑ i ∈ s, ‖v i‖`. -/
 theorem integrable_norm_sum_smul_rademacher_pow [IsFiniteMeasure P] (s : Finset ι) (v : ι → E)
     (hε : ∀ i ∈ s, HasLaw (ε i) rademacherMeasure P) (n : ℕ) :
     Integrable (fun ω ↦ ‖∑ i ∈ s, ε i ω • v i‖ ^ n) P := by
@@ -173,7 +177,7 @@ theorem integrable_norm_sum_smul_rademacher_pow [IsFiniteMeasure P] (s : Finset 
   refine (norm_sum_le _ _).trans (le_of_eq (sum_congr rfl fun i hi ↦ ?_))
   rw [norm_smul, hω i hi, one_mul]
 
-/-- **Rademacher convexity inequality.** Every summand's norm is bounded by the expected
+/-- *Rademacher convexity inequality.* Every summand's norm is bounded by the expected
 norm of the signed sum. Pairwise independence of the Rademacher signs suffices. -/
 theorem norm_le_integral_norm_sum_smul_rademacher (s : Finset ι) (v : ι → E)
     (hε : ∀ i ∈ s, HasLaw (ε i) rademacherMeasure P)

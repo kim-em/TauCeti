@@ -8,16 +8,18 @@ module
 public import TauCeti.Probability.Distributions.Semicircle.Cdf
 public import TauCeti.Probability.Distributions.Beta.Quantile
 
+set_option doc.verso true
+
 /-!
 # Quantiles of the semicircle law
 
 Interior semicircle quantiles are affine images of inverse regularized incomplete Beta values
-with shapes `(3 / 2, 3 / 2)`. They lie in `(-1, 1)`, vary continuously and strictly increasingly
+with shapes $`(3 / 2, 3 / 2)`. They lie in $`(-1, 1)`, vary continuously and strictly increasingly
 with the level, and tend to the support endpoints as the level tends to zero or one.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, Chapter 25.
 -/
 

@@ -12,6 +12,9 @@ public import TauCeti.MeasureTheory.Measure.PiWithDensity
 public import TauCeti.Probability.Distributions.Gamma.Basic
 public import TauCeti.Probability.Distributions.Gamma.Sum
 import TauCeti.Probability.Distributions.Gamma.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite products of Gamma distributions
@@ -21,17 +24,18 @@ almost-sure positivity of its coordinates, and the laws of the partial sums of t
 coordinates.
 
 The coordinatewise positivity holds for arbitrary shape and rate vectors because
-`ae_pos_gammaMeasure` is parameter-independent, and every Gamma measure is sigma-finite.  For a
-nonempty index type, coordinatewise positivity makes the coordinate sum positive.
+{name (full := TauCeti.Probability.ae_pos_gammaMeasure)}`ae_pos_gammaMeasure` is
+parameter-independent, and every Gamma measure is sigma-finite. For a nonempty index type,
+coordinatewise positivity makes the coordinate sum positive.
 
 Each factor is Lebesgue measure weighted by its density, so the product is Lebesgue measure on
-`ι → ℝ` weighted by the product of the densities.  This is the form a change of variables on the
-product needs.  For unit shapes and rates, the exponential distributions, that density is
-`exp (-∑ i, x i)` on the closed positive orthant.
+$`\iota \to \mathbb{R}` weighted by the product of the densities. This is the form a change of
+variables on the product needs. For unit shapes and rates, the exponential distributions, that
+density is $`\exp(-\sum_i x_i)` on the closed positive orthant.
 
 At a common rate the Gamma family is closed under convolution, so the total of the coordinates
 of a Gamma product is again Gamma, with the total shape.  Summing instead over the fibres of a
-map `f` between finite index types leaves a Gamma product on the target type, whose shapes are
+map $`f` between finite index types leaves a Gamma product on the target type, whose shapes are
 the fibre sums of the original shapes; the fibres are independent, so no correlation survives
 the aggregation.  Both facts feed the normalized-Gamma construction of the Dirichlet
 distribution, whose denominator is the total and whose aggregation law is the fibre-sum
@@ -39,26 +43,25 @@ statement.
 
 ## Main results
 
-* `TauCeti.Probability.ae_pos_pi_gammaMeasure` gives coordinatewise positivity in a finite Gamma
-  product.
-* `TauCeti.Probability.ae_pos_sum_pi_gammaMeasure` gives positivity of the coordinate sum for a
-  nonempty
-  finite Gamma product.
-* `TauCeti.Probability.pi_gammaMeasure_eq_withDensity` presents a finite Gamma product as Lebesgue
-  measure
-  weighted by the product of the coordinate densities.
-* `TauCeti.Probability.pi_expMeasure_one_eq_withDensity` presents a finite product of exponential
-  distributions as Lebesgue measure on the positive orthant tilted by `exp (-∑ i, x i)`.
-* `TauCeti.Probability.map_sum_pi_gammaMeasure` identifies the law of the total of the coordinates.
-* `TauCeti.Probability.map_funOnFinite_map_pi_gammaMeasure` identifies the joint law of the fibre
-  sums of
-  the coordinates along a surjection of index types.
+* {forward}`TauCeti.Probability.ae_pos_pi_gammaMeasure` gives coordinatewise positivity in a finite
+  Gamma product.
+* {forward}`TauCeti.Probability.ae_pos_sum_pi_gammaMeasure` gives positivity of the coordinate sum
+  for a nonempty finite Gamma product.
+* {forward}`TauCeti.Probability.pi_gammaMeasure_eq_withDensity` presents a finite Gamma product as
+  Lebesgue measure weighted by the product of the coordinate densities.
+* {forward}`TauCeti.Probability.pi_expMeasure_one_eq_withDensity` presents a finite product of
+  exponential distributions as Lebesgue measure on the positive orthant tilted by
+  $`\exp(-\sum_i x_i)`.
+* {forward}`TauCeti.Probability.map_sum_pi_gammaMeasure` identifies the law of the total of the
+  coordinates.
+* {forward}`TauCeti.Probability.map_funOnFinite_map_pi_gammaMeasure` identifies the joint law of the
+  fibre sums of the coordinates along a surjection of index types.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley, 1994, ch. 17.
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 
@@ -86,7 +89,7 @@ theorem ae_pos_sum_pi_gammaMeasure [Nonempty ι] (a r : ι → ℝ) :
 
 /-! ### The product density -/
 
-/-- **A finite product of Gamma measures has the product of the Gamma densities.** Each factor is
+/-- *A finite product of Gamma measures has the product of the Gamma densities.* Each factor is
 Lebesgue measure weighted by its density, and coordinatewise weights multiply. -/
 theorem pi_gammaMeasure_eq_withDensity (a r : ι → ℝ) :
     (Measure.pi fun i ↦ gammaMeasure (a i) (r i))
@@ -98,7 +101,7 @@ theorem pi_gammaMeasure_eq_withDensity (a r : ι → ℝ) :
     fun i ↦ Probability.measurable_gammaPDF (a i) (r i)
 
 /-- A finite product of exponential distributions of rate one is Lebesgue measure on the closed
-positive orthant tilted by `exp (-∑ i, x i)`. -/
+positive orthant tilted by $`\exp(-\sum_i x_i)`. -/
 theorem pi_expMeasure_one_eq_withDensity :
     (Measure.pi fun _ : ι ↦ expMeasure 1) =
       (volume.restrict (Set.univ.pi fun _ : ι ↦ Set.Ici (0 : ℝ))).withDensity
@@ -141,8 +144,9 @@ theorem map_sum_pi_gammaMeasure [Nonempty ι] {a : ι → ℝ} {r : ℝ} (ha : �
 variable {κ : Type*} [Fintype κ] [DecidableEq κ]
 
 /-- Summing the coordinates of a finite product of Gamma measures over the fibres of a surjection
-`f` gives the product of Gamma measures on the target index type whose shapes are the fibre sums
-of the original shapes.  Here `FunOnFinite.map f` is the fibre-sum map `(ι → ℝ) → (κ → ℝ)`. -/
+{lean}`f` gives the product of Gamma measures on the target index type whose shapes are the fibre
+sums of the original shapes. Here {name}`FunOnFinite.map` applied to {lean}`f` is the fibre-sum map
+$`(\iota \to \mathbb{R}) \to (\kappa \to \mathbb{R})`. -/
 theorem map_funOnFinite_map_pi_gammaMeasure {f : ι → κ} (hf : Function.Surjective f)
     {a : ι → ℝ} {r : ℝ} (ha : ∀ i, 0 < a i) (hr : 0 < r) :
     (Measure.pi fun i ↦ gammaMeasure (a i) r).map (FunOnFinite.map f) =

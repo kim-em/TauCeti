@@ -20,58 +20,65 @@ import TauCeti.Probability.Cdf
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Gaussian.Stein.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Stein classes for the total variation and Kolmogorov distances to a normal law
 
-Let `γ_v = gaussianReal 0 v` be the centred normal law of variance `v > 0`. Its *Stein operator*
-sends `f : ℝ → ℝ` to `x ↦ v f′(x) - x f(x)`, and a probability measure `μ` on `ℝ` is close to
-`γ_v` when the integral of the Stein operator against `μ` is small, uniformly over a class of
-functions `f` with explicit bounds. This file defines the two classes that control the total
-variation and the Kolmogorov distance, and proves the two bounds
+Let $`\gamma_v = \operatorname{gaussianReal}(0, v)` be the centred normal law of variance $`v > 0`.
+Its _Stein operator_ sends $`f : \mathbb{R} \to \mathbb{R}` to $`x \mapsto v f'(x) - x f(x)`, and a
+probability measure $`\mu` on $`\mathbb{R}` is close to $`\gamma_v` when the integral of the Stein
+operator against $`\mu` is small, uniformly over a class of functions $`f` with explicit bounds.
+This file defines the two classes that control the total variation and the Kolmogorov distance, and
+proves the two bounds
 
-* `tvDist μ γ_v ≤ 2 sup |∫ (v f′(x) - x f(x)) dμ(x)|` over the *total variation Stein class*
-  of continuously differentiable `f` with `|f| ≤ √(π/2) / √v` and `|f′| ≤ 2 / v`;
-* `|cdf μ z - cdf γ_v z| ≤ sup |∫ (v f′(x) - x f(x)) dμ(x)|`, at every `z`, over the
-  *Kolmogorov Stein class* of continuously differentiable `f` with `|f| ≤ √(2π) / (4 √v)` and
-  `|f′| ≤ 1 / v`.
+* $`\operatorname{tvDist}(\mu, \gamma_v) \le 2 \sup \left|\int (v f'(x) - x f(x)) \, d\mu(x)\right|`
+  over the _total variation Stein class_ of continuously differentiable $`f` with
+  $`|f| \le \sqrt{\pi/2} / \sqrt{v}` and $`|f'| \le 2 / v`;
+* $`|\operatorname{cdf}(\mu)(z) - \operatorname{cdf}(\gamma_v)(z)| \le \sup \left|\int (v f'(x) - x f(x)) \, d\mu(x)\right|`,
+  at every $`z`, over the _Kolmogorov Stein class_ of continuously differentiable $`f` with
+  $`|f| \le \sqrt{2\pi} / (4 \sqrt{v})` and $`|f'| \le 1 / v`.
 
-The classes consist of continuously differentiable functions, so `f′` is defined everywhere and
-`μ` needs no density. Neither bound needs a moment of `μ`: the solutions `f` of the Stein
+The classes consist of continuously differentiable functions, so $`f'` is defined everywhere and
+$`\mu` needs no density. Neither bound needs a moment of $`\mu`: the solutions $`f` of the Stein
 equation that are used are bounded, and the Stein operator applied to them is a bounded function.
 
-For the total variation bound, the indicator of a Borel set `A` is approximated from inside and
-outside: a closed `F ⊆ A` nearly exhausts `μ A`, an open `U ⊇ A` nearly has the mass `γ_v A`, and
-a continuous `h` with values in `[0, 1]`, equal to `1` on `F` and to `0` off `U`, has
-`μ F ≤ ∫ h dμ` and `∫ h dγ_v ≤ γ_v U`. The Stein solution of `y ↦ h(√v y)`, rescaled, lies in the
-class. For the Kolmogorov bound the indicator of `(-∞, z]` is replaced by the upper tail
-`t ↦ ν [t, ∞)` of the uniform law `ν` on a short interval `(a, a + ε]`: this is the `ν`-average
-of the indicators of `(-∞, s]`, its Stein solution is the average of their Stein solutions, and
-so it inherits their bounds; then `ε → 0`.
+For the total variation bound, the indicator of a Borel set $`A` is approximated from inside and
+outside: a closed $`F \subseteq A` nearly exhausts $`\mu A`, an open $`U \supseteq A` nearly has the
+mass $`\gamma_v A`, and a continuous $`h` with values in $`[0, 1]`, equal to $`1` on $`F` and to
+$`0` off $`U`, has $`\mu F \le \int h \, d\mu` and $`\int h \, d\gamma_v \le \gamma_v U`. The Stein
+solution of $`y \mapsto h(\sqrt{v} y)`, rescaled, lies in the class. For the Kolmogorov bound the
+indicator of $`(-\infty, z]` is replaced by the upper tail $`t \mapsto \nu [t, \infty)` of the
+uniform law $`\nu` on a short interval $`(a, a + \varepsilon]`: this is the $`\nu`-average of the
+indicators of $`(-\infty, s]`, its Stein solution is the average of their Stein solutions, and so it
+inherits their bounds; then $`\varepsilon \to 0`.
 
 ## Main definitions
 
-* `TauCeti.Probability.tvSteinClass v`, `TauCeti.Probability.kolSteinClass v`: the two classes.
+* {forward_lean}`TauCeti.Probability.tvSteinClass v`,
+  {forward_lean}`TauCeti.Probability.kolSteinClass v`: the two classes.
 
 ## Main results
 
-* `TauCeti.Probability.exists_mem_tvSteinClass_stein`: for a continuous `h` with values in
-  `[0, 1]`, the equation `v f′(x) - x f(x) = h(x) - ∫ h dγ_v` has a solution in the total variation
-  class.
-* `TauCeti.Probability.exists_mem_kolSteinClass_stein`: the Stein equation of the upper tail of
-  an atomless probability measure has a solution in the Kolmogorov class.
-* `TauCeti.Probability.tvDist_le_iSup_tvSteinClass`: the total variation bound.
-* `TauCeti.Probability.abs_cdf_sub_le_iSup_kolSteinClass`,
-  `TauCeti.Probability.kolmogorovDist_le_iSup_kolSteinClass`: the Kolmogorov bound, at a point and
-  for the Kolmogorov distance `ProbabilityTheory.kolmogorovDist`.
+* {forward}`TauCeti.Probability.exists_mem_tvSteinClass_stein`: for a continuous $`h` with values in
+  $`[0, 1]`, the equation $`v f'(x) - x f(x) = h(x) - \int h \, d\gamma_v` has a solution in the
+  total variation class.
+* {forward}`TauCeti.Probability.exists_mem_kolSteinClass_stein`: the Stein equation of the upper
+  tail of an atomless probability measure has a solution in the Kolmogorov class.
+* {forward}`TauCeti.Probability.tvDist_le_iSup_tvSteinClass`: the total variation bound.
+* {forward}`TauCeti.Probability.abs_cdf_sub_le_iSup_kolSteinClass`,
+  {forward}`TauCeti.Probability.kolmogorovDist_le_iSup_kolSteinClass`: the Kolmogorov bound, at a
+  point and for the Kolmogorov distance {name}`ProbabilityTheory.kolmogorovDist`.
 
 ## References
 
-* D. Nualart and E. Nualart, *Introduction to Malliavin Calculus*, Cambridge University Press,
+* D. Nualart and E. Nualart, _Introduction to Malliavin Calculus_, Cambridge University Press,
   2018, (8.12)–(8.13), pp. 135–136.
-* I. Nourdin and G. Peccati, *Normal Approximations with Malliavin Calculus*, Cambridge
+* I. Nourdin and G. Peccati, _Normal Approximations with Malliavin Calculus_, Cambridge
   University Press, 2012, Theorem 3.3.1, p. 63, and Theorem 3.4.2, p. 65.
-* L. H. Y. Chen, L. Goldstein and Q.-M. Shao, *Normal Approximation by Stein's Method*, Springer,
+* L. H. Y. Chen, L. Goldstein and Q.-M. Shao, _Normal Approximation by Stein's Method_, Springer,
   2011, Lemma 2.5, p. 17.
 -/
 
@@ -84,8 +91,9 @@ namespace TauCeti.Probability
 
 /-! ### The Stein classes -/
 
-/-- The **total variation Stein class** of the centred normal law of variance `v`: the
-continuously differentiable `f : ℝ → ℝ` with `|f| ≤ √(π/2) / √v` and `|f′| ≤ 2 / v`. -/
+/-- The *total variation Stein class* of the centred normal law of variance {lean}`v`: the
+continuously differentiable $`f : \mathbb{R} \to \mathbb{R}` with $`|f| \le \sqrt{\pi/2} / \sqrt{v}`
+and $`|f'| \le 2 / v`. -/
 def tvSteinClass (v : ℝ≥0) : Set (ℝ → ℝ) :=
   {f | ContDiff ℝ 1 f ∧ (∀ x, |f x| ≤ √(π / 2) / √(v : ℝ)) ∧ ∀ x, |deriv f x| ≤ 2 / (v : ℝ)}
 
@@ -96,8 +104,9 @@ theorem mem_tvSteinClass {v : ℝ≥0} {f : ℝ → ℝ} :
       ∀ x, |deriv f x| ≤ 2 / (v : ℝ) :=
   Iff.rfl
 
-/-- The **Kolmogorov Stein class** of the centred normal law of variance `v`: the continuously
-differentiable `f : ℝ → ℝ` with `|f| ≤ √(2π) / (4 √v)` and `|f′| ≤ 1 / v`. -/
+/-- The *Kolmogorov Stein class* of the centred normal law of variance {lean}`v`: the continuously
+differentiable $`f : \mathbb{R} \to \mathbb{R}` with $`|f| \le \sqrt{2\pi} / (4 \sqrt{v})` and
+$`|f'| \le 1 / v`. -/
 def kolSteinClass (v : ℝ≥0) : Set (ℝ → ℝ) :=
   {f | ContDiff ℝ 1 f ∧ (∀ x, |f x| ≤ √(2 * π) / (4 * √(v : ℝ))) ∧
     ∀ x, |deriv f x| ≤ 1 / (v : ℝ)}
@@ -123,10 +132,11 @@ theorem kolSteinClass_subset_tvSteinClass (v : ℝ≥0) : kolSteinClass v ⊆ tv
 
 /-! ### Rescaling a solution of the standard Stein equation -/
 
-/-- If `g` solves the standard Stein equation `g′(y) - y g(y) = k(y) - c` for a continuous `k`,
-with `|g| ≤ a` and `g` `b`-Lipschitz, then `f(x) = g(x / √v) / √v` is continuously differentiable
-with `|f| ≤ a / √v` and `|f′| ≤ b / v`, and it solves the Stein equation of variance `v`,
-`v f′(x) - x f(x) = k(x / √v) - c`. -/
+/-- If {lean}`g` solves the standard Stein equation $`g'(y) - y g(y) = k(y) - c` for a continuous
+{lean}`k`, with $`|g| \le a` and {lean}`g` {lean}`b`-Lipschitz, then
+$`f(x) = g(x / \sqrt{v}) / \sqrt{v}` is continuously differentiable with $`|f| \le a / \sqrt{v}` and
+$`|f'| \le b / v`, and it solves the Stein equation of variance {lean}`v`,
+$`v f'(x) - x f(x) = k(x / \sqrt{v}) - c`. -/
 private theorem scaled_stein {v : ℝ≥0} (hv : v ≠ 0) {g k : ℝ → ℝ} {c a : ℝ} {b : ℝ≥0}
     (hk : Continuous k) (hg : ∀ y, HasDerivAt g (y * g y + k y - c) y)
     (ha : ∀ y, |g y| ≤ a) (hb : LipschitzWith b g) :
@@ -160,9 +170,10 @@ private theorem scaled_stein {v : ℝ≥0} (hv : v ≠ 0) {g k : ℝ → ℝ} {c
     field_simp
     ring
 
-/-- **A Stein solution in the total variation class.** For a continuous test function `h` with
-values in `[0, 1]` and a variance `v > 0`, the Stein equation
-`v f′(x) - x f(x) = h(x) - ∫ h dN(0, v)` has a solution in the total variation Stein class. -/
+/-- *A Stein solution in the total variation class.* For a continuous test function {lean}`h` with
+values in $`[0, 1]` and a variance $`v > 0`, the Stein equation
+$`v f'(x) - x f(x) = h(x) - \int h \, dN(0, v)` has a solution in the total variation Stein class.
+-/
 theorem exists_mem_tvSteinClass_stein {v : ℝ≥0} (hv : v ≠ 0) {h : ℝ → ℝ} (hc : Continuous h)
     (h01 : ∀ x, h x ∈ Icc (0 : ℝ) 1) :
     ∃ f ∈ tvSteinClass v,
@@ -183,10 +194,11 @@ theorem exists_mem_tvSteinClass_stein {v : ℝ≥0} (hv : v ≠ 0) {h : ℝ → 
 
 /-! ### Mixtures of half-line indicators -/
 
-/-- **A Stein solution in the Kolmogorov class.** For an atomless probability measure `ν` on `ℝ`
-and a variance `v > 0`, the Stein equation `v f′(x) - x f(x) = k(x / √v) - ∫ k dN(0, 1)` of the
-continuous test function `k = 1 - cdf ν`, a mixture of half-line indicators, has a solution in
-the Kolmogorov Stein class. -/
+/-- *A Stein solution in the Kolmogorov class.* For an atomless probability measure {lean}`ν` on
+$`\mathbb{R}` and a variance $`v > 0`, the Stein equation
+$`v f'(x) - x f(x) = k(x / \sqrt{v}) - \int k \, dN(0, 1)` of the continuous test function
+$`k = 1 - \operatorname{cdf}(\nu)`, a mixture of half-line indicators, has a solution in the
+Kolmogorov Stein class. -/
 theorem exists_mem_kolSteinClass_stein {v : ℝ≥0} (hv : v ≠ 0) (ν : Measure ℝ)
     [IsProbabilityMeasure ν] [NullSingletonClass ν] :
     ∃ f ∈ kolSteinClass v, ∀ x, v * deriv f x - x * f x =
@@ -217,8 +229,8 @@ theorem exists_mem_kolSteinClass_stein {v : ℝ≥0} (hv : v ≠ 0) (ν : Measur
 
 /-! ### The total variation bound -/
 
-/-- For a continuous test function `h` with values in `[0, 1]`, a bound `T` for the Stein operator
-on the total variation class bounds `∫ h dμ - ∫ h dN(0, v)`. -/
+/-- For a continuous test function {lean}`h` with values in $`[0, 1]`, a bound {lean}`T` for the
+Stein operator on the total variation class bounds $`\int h \, d\mu - \int h \, dN(0, v)`. -/
 private theorem integral_sub_integral_le_of_tvSteinClass (μ : Measure ℝ) [IsProbabilityMeasure μ]
     {v : ℝ≥0} (hv : v ≠ 0) {T : ℝ}
     (hT : ∀ f ∈ tvSteinClass v, |∫ x, ((v : ℝ) * deriv f x - x * f x) ∂μ| ≤ T) {h : ℝ → ℝ}
@@ -231,9 +243,10 @@ private theorem integral_sub_integral_le_of_tvSteinClass (μ : Measure ℝ) [IsP
   rw [integral_sub hi (integrable_const _), integral_const, probReal_univ, one_smul] at hD
   exact (le_abs_self _).trans hD
 
-/-- A bound `T` for the Stein operator on the total variation class bounds the excess of the
-mass `μ A` of a Borel set over its mass under `N(0, v)`, up to any `ε > 0`: approximate `A` by a
-closed set from inside for `μ` and by an open set from outside for the normal law. -/
+/-- A bound {lean}`T` for the Stein operator on the total variation class bounds the excess of the
+mass {lean}`μ A` of a Borel set over its mass under $`N(0, v)`, up to any $`\varepsilon > 0`:
+approximate {lean}`A` by a closed set from inside for {lean}`μ` and by an open set from outside for
+the normal law. -/
 private theorem measureReal_le_add_of_tvSteinClass (μ : Measure ℝ) [IsProbabilityMeasure μ]
     {v : ℝ≥0} (hv : v ≠ 0) {T : ℝ}
     (hT : ∀ f ∈ tvSteinClass v, |∫ x, ((v : ℝ) * deriv f x - x * f x) ∂μ| ≤ T) {A : Set ℝ}
@@ -265,11 +278,12 @@ private theorem measureReal_le_add_of_tvSteinClass (μ : Measure ℝ) [IsProbabi
   have : ((ε / 2 : ℝ≥0) : ℝ) = (ε : ℝ) / 2 := by simp
   linarith
 
-/-- **Stein's bound for the total variation distance to a centred normal law.** For every
-probability measure `μ` on `ℝ` and every variance `v > 0`, the total variation distance from `μ`
-to `N(0, v)` is at most twice the supremum over the total variation Stein class of
-`|∫ (v f′(x) - x f(x)) dμ(x)|`. The class consists of continuously differentiable functions, so
-no density of `μ` is needed, and no moment of `μ` is assumed. -/
+/-- *Stein's bound for the total variation distance to a centred normal law.* For every probability
+measure {lean}`μ` on $`\mathbb{R}` and every variance $`v > 0`, the total variation distance from
+{lean}`μ` to $`N(0, v)` is at most twice the supremum over the total variation Stein class of
+$`\left|\int (v f'(x) - x f(x)) \, d\mu(x)\right|`. The class consists of continuously
+differentiable functions, so no density of {lean}`μ` is needed, and no moment of {lean}`μ` is
+assumed. -/
 theorem tvDist_le_iSup_tvSteinClass (μ : Measure ℝ) [IsProbabilityMeasure μ] {v : ℝ≥0}
     (hv : v ≠ 0) :
     ENNReal.ofReal (tvDist μ (gaussianReal 0 v)) ≤
@@ -293,9 +307,9 @@ theorem tvDist_le_iSup_tvSteinClass (μ : Measure ℝ) [IsProbabilityMeasure μ]
 
 /-! ### The Kolmogorov bound -/
 
-/-- One smoothing step of the Kolmogorov bound: a bound `T` for the Stein operator on the
-Kolmogorov class compares the cumulative distribution functions of `μ` and of the standard
-normal law at points `ε` apart. -/
+/-- One smoothing step of the Kolmogorov bound: a bound {lean}`T` for the Stein operator on the
+Kolmogorov class compares the cumulative distribution functions of {lean}`μ` and of the standard
+normal law at points {lean}`ε` apart. -/
 private theorem cdf_sub_cdf_le_of_kolSteinClass (μ : Measure ℝ) [IsProbabilityMeasure μ]
     {v : ℝ≥0} (hv : v ≠ 0) {T : ℝ}
     (hT : ∀ f ∈ kolSteinClass v, |∫ x, ((v : ℝ) * deriv f x - x * f x) ∂μ| ≤ T) (a : ℝ) {ε : ℝ}
@@ -341,10 +355,11 @@ private theorem cdf_sub_cdf_le_of_kolSteinClass (μ : Measure ℝ) [IsProbabilit
     at hD
   constructor <;> linarith
 
-/-- **Stein's bound for the Kolmogorov distance to a centred normal law.** For every probability
-measure `μ` on `ℝ`, every variance `v > 0` and every point `z`, the distance between the
-cumulative distribution functions of `μ` and of `N(0, v)` at `z` is at most the supremum over the
-Kolmogorov Stein class of `|∫ (v f′(x) - x f(x)) dμ(x)|`. No moment of `μ` is assumed. -/
+/-- *Stein's bound for the Kolmogorov distance to a centred normal law.* For every probability
+measure {lean}`μ` on $`\mathbb{R}`, every variance $`v > 0` and every point {lean}`z`, the distance
+between the cumulative distribution functions of {lean}`μ` and of $`N(0, v)` at {lean}`z` is at most
+the supremum over the Kolmogorov Stein class of $`\left|\int (v f'(x) - x f(x)) \, d\mu(x)\right|`.
+No moment of {lean}`μ` is assumed. -/
 theorem abs_cdf_sub_le_iSup_kolSteinClass (μ : Measure ℝ) [IsProbabilityMeasure μ] {v : ℝ≥0}
     (hv : v ≠ 0) (z : ℝ) :
     ENNReal.ofReal |cdf μ z - cdf (gaussianReal 0 v) z| ≤
@@ -375,9 +390,9 @@ theorem abs_cdf_sub_le_iSup_kolSteinClass (μ : Measure ℝ) [IsProbabilityMeasu
         rwa [sub_add_cancel, mul_div_cancel₀ _ hs0.ne'] at h
     rwa [sub_zero] at h
 
-/-- **Stein's bound for the Kolmogorov distance, uniformly.** The Kolmogorov distance from a
-probability measure `μ` on `ℝ` to `N(0, v)`, `v > 0`, is at most the supremum over the Kolmogorov
-Stein class of `|∫ (v f′(x) - x f(x)) dμ(x)|`. -/
+/-- *Stein's bound for the Kolmogorov distance, uniformly.* The Kolmogorov distance from a
+probability measure {lean}`μ` on $`\mathbb{R}` to $`N(0, v)`, $`v > 0`, is at most the supremum over
+the Kolmogorov Stein class of $`\left|\int (v f'(x) - x f(x)) \, d\mu(x)\right|`. -/
 theorem kolmogorovDist_le_iSup_kolSteinClass (μ : Measure ℝ) [IsProbabilityMeasure μ] {v : ℝ≥0}
     (hv : v ≠ 0) :
     ENNReal.ofReal (kolmogorovDist μ (gaussianReal 0 v)) ≤

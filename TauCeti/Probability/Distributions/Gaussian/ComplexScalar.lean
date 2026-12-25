@@ -10,36 +10,45 @@ import Mathlib.Probability.Distributions.Gaussian.Fernique
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Modulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centred complex Gaussians with a prescribed pseudo-variance
 
-A centred complex random variable `w` with finite second moment has two second-order moments:
-its variance `E |w|²` and its pseudo-variance `E w²`. The Cauchy–Schwarz inequality gives
-`‖E w²‖ ≤ E |w|²`. This file constructs, for every `v ≥ 0` and `σ` with `‖σ‖ ≤ v`, a centred
-Gaussian law on `ℂ` whose variance is `v` and whose pseudo-variance is `σ`. Write
-`ω = exp (i arg σ / 2)`, so that `ω² ‖σ‖ = σ`. The law is that of `ω (x + y i)` for independent
-real Gaussians `x` and `y` of variances `(v + ‖σ‖) / 2` and `(v - ‖σ‖) / 2`.
+A centred complex random variable $`w` with finite second moment has two second-order moments: its
+variance $`E |w|^2` and its pseudo-variance $`E w^2`. The Cauchy–Schwarz inequality gives
+$`\|E w^2\| \le E |w|^2`. This file constructs, for every $`v \ge 0` and $`\sigma` with
+$`\|\sigma\| \le v`, a centred Gaussian law on $`\mathbb{C}` whose variance is $`v` and whose
+pseudo-variance is $`\sigma`. Write $`\omega = \exp(i \arg(\sigma) / 2)`, so that
+$`\omega^2 \|\sigma\| = \sigma`. The law is that of $`\omega (x + y i)` for independent real
+Gaussians $`x` and $`y` of variances $`(v + \|\sigma\|) / 2` and $`(v - \|\sigma\|) / 2`.
 
-At `v = 1` and `σ = 0` it is the standard proper complex Gaussian
-`TauCeti.Probability.properComplexGaussianScalar`. A general `σ` gives the Gaussian reference law
-for the Lindeberg replacement of random matrices with i.i.d. entries whose pseudo-variance does
-not vanish.
+At $`v = 1` and $`\sigma = 0` it is the standard proper complex Gaussian
+{name}`TauCeti.Probability.properComplexGaussianScalar`. A general $`\sigma` gives the Gaussian
+reference law for the Lindeberg replacement of random matrices with i.i.d. entries whose
+pseudo-variance does not vanish.
 
 ## Main results
 
-* `complexGaussianScalar v σ`: the law of `ω (x + y i)` above, with `complexGaussianScalar_def`.
-* `isGaussian_complexGaussianScalar`: it is a Gaussian measure on `ℂ`, regarded as a real
-  vector space.
-* `integral_id_complexGaussianScalar`: its mean is `0`.
-* `integral_sq_complexGaussianScalar`: for `‖σ‖ ≤ v`, its pseudo-variance `E w²` is `σ`.
-* `integral_norm_sq_complexGaussianScalar`: for `‖σ‖ ≤ v`, its variance `E |w|²` is `v`.
-* `complexGaussianScalar_one_zero`: the parameters `v = 1`, `σ = 0` give the standard proper
-  complex Gaussian.
+* {forward_lean (ns := TauCeti.Probability)}`complexGaussianScalar v σ`: the law of
+  $`\omega (x + y i)` above, with
+  {forward (full := TauCeti.Probability.complexGaussianScalar_def)}`complexGaussianScalar_def`.
+* {forward (full := TauCeti.Probability.isGaussian_complexGaussianScalar)}`isGaussian_complexGaussianScalar`:
+  it is a Gaussian measure on $`\mathbb{C}`, regarded as a real vector space.
+* {forward (full := TauCeti.Probability.integral_id_complexGaussianScalar)}`integral_id_complexGaussianScalar`:
+  its mean is $`0`.
+* {forward (full := TauCeti.Probability.integral_sq_complexGaussianScalar)}`integral_sq_complexGaussianScalar`:
+  for $`\|\sigma\| \le v`, its pseudo-variance $`E w^2` is $`\sigma`.
+* {forward (full := TauCeti.Probability.integral_norm_sq_complexGaussianScalar)}`integral_norm_sq_complexGaussianScalar`:
+  for $`\|\sigma\| \le v`, its variance $`E |w|^2` is $`v`.
+* {forward (full := TauCeti.Probability.complexGaussianScalar_one_zero)}`complexGaussianScalar_one_zero`:
+  the parameters $`v = 1`, $`\sigma = 0` give the standard proper complex Gaussian.
 
 ## References
 
-* B. Picinbono, *Second-order complex random vectors and normal distributions*, IEEE Trans.
+* B. Picinbono, _Second-order complex random vectors and normal distributions_, IEEE Trans.
   Signal Process. 44 (1996), 2637–2640.
 -/
 
@@ -52,10 +61,10 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- The centred Gaussian law on `ℂ` with variance `v` and pseudo-variance `σ`. It is the law of
-`exp (i arg σ / 2) (x + y i)` for independent real Gaussians `x` and `y` of variances
-`(v + ‖σ‖) / 2` and `(v - ‖σ‖) / 2`. The moments are `v` and `σ` only when `‖σ‖ ≤ v`; otherwise
-the second variance is truncated to `0`. -/
+/-- The centred Gaussian law on $`\mathbb{C}` with variance {lean}`v` and pseudo-variance {lean}`σ`.
+It is the law of $`\exp(i \arg(\sigma) / 2) (x + y i)` for independent real Gaussians $`x` and $`y`
+of variances $`(v + \|\sigma\|) / 2` and $`(v - \|\sigma\|) / 2`. The moments are {lean}`v` and
+{lean}`σ` only when $`\|\sigma\| \le v`; otherwise the second variance is truncated to $`0`. -/
 def complexGaussianScalar (v : ℝ≥0) (σ : ℂ) : Measure ℂ :=
   ((gaussianReal 0 ((v + ‖σ‖) / 2).toNNReal).prod
       (gaussianReal 0 ((v - ‖σ‖) / 2).toNNReal)).map
@@ -70,7 +79,7 @@ theorem complexGaussianScalar_def (v : ℝ≥0) (σ : ℂ) :
         fun p ↦ exp ((arg σ / 2 : ℝ) * I) * (p.1 + p.2 * I) :=
   (rfl)
 
-/-- The defining map is the real-linear map `p ↦ ω (p.1 + p.2 i)`. -/
+/-- The defining map is the real-linear map $`p \mapsto \omega (p_1 + p_2 i)`. -/
 private theorem complexGaussianScalar_eq_map_clm (v : ℝ≥0) (σ : ℂ) :
     complexGaussianScalar v σ =
       ((gaussianReal 0 ((v + ‖σ‖) / 2).toNNReal).prod
@@ -81,8 +90,8 @@ private theorem complexGaussianScalar_eq_map_clm (v : ℝ≥0) (σ : ℂ) :
   ext p
   simp [equivRealProdCLM_symm_apply]
 
-/-- A complex Gaussian with prescribed pseudo-variance is a Gaussian measure on `ℂ`, regarded as
-a real vector space. -/
+/-- A complex Gaussian with prescribed pseudo-variance is a Gaussian measure on $`\mathbb{C}`,
+regarded as a real vector space. -/
 instance isGaussian_complexGaussianScalar (v : ℝ≥0) (σ : ℂ) :
     IsGaussian (complexGaussianScalar v σ) := by
   rw [complexGaussianScalar_eq_map_clm]
@@ -120,7 +129,8 @@ private theorem integrable_prod_gaussianReal (a b : ℝ≥0) :
   exact ⟨(h1 a).comp_fst _, (h1 b).comp_snd _, (h2 a).comp_fst _, (h2 b).comp_snd _,
     (h1 a).mul_prod (h1 b)⟩
 
-/-- For `‖σ‖ ≤ v`, neither coordinate variance in `complexGaussianScalar v σ` is truncated. -/
+/-- For $`\|\sigma\| \le v`, neither coordinate variance in {lean}`complexGaussianScalar v σ` is
+truncated. -/
 private theorem coe_toNNReal_variances_of_norm_le {v : ℝ≥0} {σ : ℂ} (hσ : ‖σ‖ ≤ v) :
     (((v + ‖σ‖) / 2).toNNReal : ℝ) = (v + ‖σ‖) / 2 ∧
       (((v - ‖σ‖) / 2).toNNReal : ℝ) = (v - ‖σ‖) / 2 :=
@@ -138,7 +148,8 @@ theorem integral_id_complexGaussianScalar (v : ℝ≥0) (σ : ℂ) :
     integral_ofReal_add_ofReal_mul_I i₁ i₂]
   simp [h₁, h₂]
 
-/-- For `‖σ‖ ≤ v`, the pseudo-variance `E w²` of `complexGaussianScalar v σ` is `σ`. -/
+/-- For $`\|\sigma\| \le v`, the pseudo-variance $`E w^2` of {lean}`complexGaussianScalar v σ` is
+{lean}`σ`. -/
 theorem integral_sq_complexGaussianScalar {v : ℝ≥0} {σ : ℂ} (hσ : ‖σ‖ ≤ v) :
     ∫ w, w ^ 2 ∂complexGaussianScalar v σ = σ := by
   obtain ⟨ha, hb⟩ := coe_toNNReal_variances_of_norm_le hσ
@@ -166,7 +177,8 @@ theorem integral_sq_complexGaussianScalar {v : ℝ≥0} {σ : ℂ} (hσ : ‖σ�
     integral_sub i₁₁ i₂₂]
   simpa [integral_const_mul, h₁₁, h₂₂, h₁₂, hab] using hω
 
-/-- For `‖σ‖ ≤ v`, the variance `E |w|²` of `complexGaussianScalar v σ` is `v`. -/
+/-- For $`\|\sigma\| \le v`, the variance $`E |w|^2` of {lean}`complexGaussianScalar v σ` is
+{lean}`v`. -/
 theorem integral_norm_sq_complexGaussianScalar {v : ℝ≥0} {σ : ℂ} (hσ : ‖σ‖ ≤ v) :
     ∫ w, ‖w‖ ^ 2 ∂complexGaussianScalar v σ = v := by
   obtain ⟨ha, hb⟩ := coe_toNNReal_variances_of_norm_le hσ
@@ -182,7 +194,7 @@ theorem integral_norm_sq_complexGaussianScalar {v : ℝ≥0} {σ : ℂ} (hσ : �
   rw [integral_add i₁₁ i₂₂]
   linarith
 
-/-- The complex Gaussian with variance `1` and pseudo-variance `0` is the standard proper complex
+/-- The complex Gaussian with variance $`1` and pseudo-variance $`0` is the standard proper complex
 Gaussian. -/
 @[simp]
 theorem complexGaussianScalar_one_zero :

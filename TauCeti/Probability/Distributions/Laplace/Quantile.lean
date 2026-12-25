@@ -9,19 +9,22 @@ public import TauCeti.Probability.Distributions.Laplace.Basic
 public import TauCeti.Probability.Quantile
 public import Mathlib.Topology.Instances.EReal.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Quantiles of Laplace laws
 
-For positive scale `b`, the Laplace quantile at an interior level `u` is obtained by inverting
-the appropriate exponential branch of the cdf. It is `μ + b * log (2 * u)` below the median and
-`μ - b * log (2 * (1 - u))` above it.
+For positive scale $`b`, the Laplace quantile at an interior level $`u` is obtained by inverting the
+appropriate exponential branch of the cdf. It is $`\mu + b \cdot \log (2 \cdot u)` below the median
+and $`\mu - b \cdot \log (2 \cdot (1 - u))` above it.
 
-The one-sided limits in `EReal` are the support endpoints `⊥` and `⊤`. These limits concern
-interior levels, independently of the totalized quantile values at `0` and `1`.
+The one-sided limits in {name}`EReal` are the support endpoints {lean}`(⊥ : EReal)` and
+{lean}`(⊤ : EReal)`. These limits concern interior levels, independently of the totalized quantile
+values at $`0` and $`1`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 24.
 -/
 
@@ -84,7 +87,7 @@ theorem quantile_laplaceMeasure (hb : 0 < b) {u : ℝ} (hu : u ∈ Ioo 0 1) :
           rw [div_le_iff₀ hb]
           constructor <;> intro h <;> linarith
 
-/-- Laplace quantiles tend to minus infinity as the level tends to `0` from above. -/
+/-- Laplace quantiles tend to minus infinity as the level tends to $`0` from above. -/
 theorem tendsto_quantile_laplaceMeasure_nhdsGT_zero (hb : 0 < b) :
     Tendsto (fun u ↦ ((laplaceMeasure μ b).quantile u : EReal)) (𝓝[>] 0) (𝓝 ⊥) := by
   let := isProbabilityMeasure_laplaceMeasure hb μ
@@ -102,7 +105,7 @@ theorem tendsto_quantile_laplaceMeasure_nhdsGT_zero (hb : 0 < b) :
   exact (Measure.quantile_le_iff _ hu.1
     (hu.2.trans_le (cdf_le_one (laplaceMeasure μ b) x))).2 hu.2.le
 
-/-- Laplace quantiles tend to plus infinity as the level tends to `1` from below. -/
+/-- Laplace quantiles tend to plus infinity as the level tends to $`1` from below. -/
 theorem tendsto_quantile_laplaceMeasure_nhdsLT_one (hb : 0 < b) :
     Tendsto (fun u ↦ ((laplaceMeasure μ b).quantile u : EReal)) (𝓝[<] 1) (𝓝 ⊤) := by
   let := isProbabilityMeasure_laplaceMeasure hb μ

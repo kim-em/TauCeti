@@ -10,20 +10,22 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.Probability.Moments.WeakConvergence
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of noncentral Beta laws
 
 Noncentral Beta laws depend jointly weakly continuously on their nonnegative first shape,
 positive second shape and nonnegative noncentrality. This includes the atom at zero when
 the first shape vanishes, and the Dirac law when the first shape and noncentrality both
-vanish. The topology is the weak topology on `ProbabilityMeasure ℝ`.
+vanish. The topology is the weak topology on {lean}`MeasureTheory.ProbabilityMeasure ℝ`.
 
 Every natural moment is continuous in these parameters. The Poisson moment series from
-`hasSum_integral_pow_noncentralBetaMeasure` is locally uniformly convergent: its Beta
-product factors lie in `[0, 1]`, and a bound on the noncentrality gives a summable
-exponential-series majorant. The method of moments
-`ProbabilityMeasure.tendsto_of_tendsto_integral_pow` then applies because the laws are
-concentrated on the compact interval `[0, 1]`.
+{name (full := TauCeti.Probability.hasSum_integral_pow_noncentralBetaMeasure)}`hasSum_integral_pow_noncentralBetaMeasure`
+is locally uniformly convergent: its Beta product factors lie in $`[0, 1]`, and a bound on the
+noncentrality gives a summable exponential-series majorant. The method of moments
+{name (full := MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_integral_pow)}`ProbabilityMeasure.tendsto_of_tendsto_integral_pow`
+then applies because the laws are concentrated on the compact interval $`[0, 1]`.
 -/
 
 public section

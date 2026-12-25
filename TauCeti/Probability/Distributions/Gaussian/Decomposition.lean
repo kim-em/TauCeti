@@ -14,54 +14,60 @@ import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence
 import TauCeti.Probability.Independence.Integration
 import TauCeti.Probability.Moments.ComplexMGF
 import TauCeti.Probability.Moments.Determinacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cramér's decomposition theorem
 
-If `X` and `Y` are independent real random variables, then `X + Y` is normal if and only if `X`
-and `Y` are both normal (`ProbabilityTheory.IndepFun.hasGaussianLaw_add_iff`). There is no moment
-or nondegeneracy assumption, and a point mass counts as normal, as in Mathlib. The backward
-direction is Mathlib's `ProbabilityTheory.iIndepFun.hasGaussianLaw_add`; this file proves the
+If $`X` and $`Y` are independent real random variables, then $`X + Y` is normal if and only if $`X`
+and $`Y` are both normal ({forward}`ProbabilityTheory.IndepFun.hasGaussianLaw_add_iff`). There is no
+moment or nondegeneracy assumption, and a point mass counts as normal, as in Mathlib. The backward
+direction is Mathlib's {name}`ProbabilityTheory.iIndepFun.hasGaussianLaw_add`; this file proves the
 forward one (H. Cramér, 1936). Theorems characterizing the normal law by independence properties,
 such as Pólya's theorem and the Darmois–Skitovich theorem, reduce to it.
 
-Two statements about a single real random variable `X` used along the way are of independent use,
-for instance in Marcinkiewicz's theorem on characteristic functions of the form `exp ∘ Q`:
+Two statements about a single real random variable $`X` used along the way are of independent use,
+for instance in Marcinkiewicz's theorem on characteristic functions of the form $`\exp \circ Q`:
 
-* `TauCeti.exists_complexMGF_eq_cexp_eval_of_integrable_exp_mul_sq` (in
-  `TauCeti.Probability.Moments.ComplexMGF`): if `exp (a X²)` is integrable for some `a > 0` and
-  the complex moment-generating function of `X` has no zeros, then it is `exp ∘ p` for a complex
-  polynomial `p` of degree at most two.
-* `TauCeti.hasGaussianLaw_of_complexMGF_eq_cexp_eval`: under a probability measure `P`, if the
-  complex moment-generating function of `X` is `exp ∘ p` on `ℂ` with `p` of degree at most two,
-  then `X` is normal.
+* {name}`TauCeti.exists_complexMGF_eq_cexp_eval_of_integrable_exp_mul_sq` (in
+  {module}`TauCeti.Probability.Moments.ComplexMGF`): if $`\exp(a(X^2))` is integrable for some
+  $`a > 0` and the complex moment-generating function of $`X` has no zeros, then it is
+  $`\exp \circ p` for a complex polynomial $`p` of degree at most two.
+* {forward}`TauCeti.hasGaussianLaw_of_complexMGF_eq_cexp_eval`: under a probability measure $`P`, if
+  the complex moment-generating function of $`X` is $`\exp \circ p` on $`\mathbb{C}` with $`p` of
+  degree at most two, then $`X` is normal.
 
 ## Main results
 
-* `ProbabilityTheory.IndepFun.hasGaussianLaw_left_of_hasGaussianLaw_add` and
-  `ProbabilityTheory.IndepFun.hasGaussianLaw_right_of_hasGaussianLaw_add`: an independent
+* {forward}`ProbabilityTheory.IndepFun.hasGaussianLaw_left_of_hasGaussianLaw_add` and
+  {forward}`ProbabilityTheory.IndepFun.hasGaussianLaw_right_of_hasGaussianLaw_add`: an independent
   summand of a normal random variable is normal.
-* `ProbabilityTheory.IndepFun.hasGaussianLaw_add_iff`: **Cramér's decomposition theorem**.
+* {forward}`ProbabilityTheory.IndepFun.hasGaussianLaw_add_iff`: *Cramér's decomposition theorem*.
 
 ## Implementation notes
 
-Let `X + Y` be normal. By Fernique's theorem `exp (b (X + Y)²)` is integrable for some `b > 0`,
-so `exp (b X² / 2)` is integrable by independence
-(`ProbabilityTheory.IndepFun.integrable_exp_mul_sq_left_of_add`), and all exponential moments of
-`X` are finite. The complex moment-generating functions multiply
-(`ProbabilityTheory.IndepFun.complexMGF_add`), and that of `X + Y` is an exponential, so
-`complexMGF X P` is entire without zeros. Since `‖complexMGF X P z‖ ≤ mgf X P (Re z)` grows at
-most like `exp (C ‖z‖²)`, it has order at most two, so by the classification of zero-free entire
-functions of finite order (`TauCeti.OrderLE.exists_eq_cexp_polynomial_eval_of_forall_ne_zero`) it
-is `exp ∘ g` for a polynomial `g` of degree at most two. On the real line
-`mgf X P x = exp (Re g(x))`, the values at `± i` force the coefficient of `x²` to be
-nonnegative, and the law of `X` is identified from its moment-generating function.
+Let $`X + Y` be normal. By Fernique's theorem $`\exp (b (X + Y)^2)` is integrable for some $`b > 0`,
+so $`\exp(b(X^2) / 2)` is integrable by independence
+({name}`ProbabilityTheory.IndepFun.integrable_exp_mul_sq_left_of_add`), and all exponential moments
+of $`X` are finite. The complex moment-generating functions multiply
+({name}`ProbabilityTheory.IndepFun.complexMGF_add`), and that of $`X + Y` is an exponential, so
+{forward_lean (ns := ProbabilityTheory.IndepFun)}`complexMGF X P` is entire without zeros. Since
+$`\|\operatorname{complexMGF}(X, P, z)\| \le \operatorname{mgf}(X, P, \operatorname{Re} z)` grows at
+most like $`\exp(C \|z\|^2)`, it has order at most two, so by the classification of zero-free entire
+functions of finite order
+({name (scope := "TauCeti.Analysis.Complex.GrowthOrder.Exponential")}`TauCeti.OrderLE.exists_eq_cexp_polynomial_eval_of_forall_ne_zero`)
+it is $`\exp \circ g` for a polynomial $`g` of degree at most two. On the real line
+$`\operatorname{mgf}(X, P, x) = \exp(\operatorname{Re} g(x))`, the values at $`\pm i` force the
+coefficient of $`x^2` to be nonnegative, and the law of $`X` is identified from its
+moment-generating function.
 
 ## References
 
-* W. Bryc, *The Normal Distribution: Characterizations with Applications*, Lecture Notes in
+* W. Bryc, _The Normal Distribution: Characterizations with Applications_, Lecture Notes in
   Statistics 100, Springer, 1995 (revised 2008), Theorem 2.5.2.
-* H. Cramér, *Über eine Eigenschaft der normalen Verteilungsfunktion*, Math. Z. 41 (1936),
+* H. Cramér, _Über eine Eigenschaft der normalen Verteilungsfunktion_, Math. Z. 41 (1936),
   405–414.
 -/
 
@@ -74,9 +80,10 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X : Ω → ℝ}
 
-/-- **A complex moment-generating function that is the exponential of a quadratic polynomial is
-Gaussian.** If `P` is a probability measure and `complexMGF X P = exp ∘ p` on all of `ℂ` for a
-polynomial `p` of degree at most two, then `X` has a Gaussian law. -/
+/-- *A complex moment-generating function that is the exponential of a quadratic polynomial is
+Gaussian.* If {lean}`P` is a probability measure and {forward_lean}`complexMGF X P = exp ∘ p` on all
+of $`\mathbb{C}` for a polynomial {lean}`p` of degree at most two, then {lean}`X` has a Gaussian
+law. -/
 theorem hasGaussianLaw_of_complexMGF_eq_cexp_eval [IsProbabilityMeasure P] {p : Polynomial ℂ}
     (hp : p.natDegree ≤ 2) (h : ∀ z, complexMGF X P z = cexp (p.eval z)) :
     HasGaussianLaw X P := by
@@ -120,8 +127,9 @@ open TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X Y : Ω → ℝ}
 
-/-- **An independent summand of a normal random variable is normal.** If `X` and `Y` are
-independent, `X` is a.e.-measurable and `X + Y` has a Gaussian law, then `X` has a Gaussian law.
+/-- *An independent summand of a normal random variable is normal.* If {lean}`X` and {lean}`Y` are
+independent, {lean}`X` is a.e.-measurable and $`X + Y` has a Gaussian law, then {lean}`X` has a
+Gaussian law.
 -/
 theorem hasGaussianLaw_left_of_hasGaussianLaw_add (hXY : X ⟂ᵢ[P] Y) (hX : AEMeasurable X P)
     (h : HasGaussianLaw (X + Y) P) : HasGaussianLaw X P := by
@@ -144,17 +152,18 @@ theorem hasGaussianLaw_left_of_hasGaussianLaw_add (hXY : X ⟂ᵢ[P] Y) (hX : AE
     exists_complexMGF_eq_cexp_eval_of_integrable_exp_mul_sq (half_pos hb) hXint hne
   exact hasGaussianLaw_of_complexMGF_eq_cexp_eval hp hpX
 
-/-- **An independent summand of a normal random variable is normal.** If `X` and `Y` are
-independent, `Y` is a.e.-measurable and `X + Y` has a Gaussian law, then `Y` has a Gaussian law.
+/-- *An independent summand of a normal random variable is normal.* If {lean}`X` and {lean}`Y` are
+independent, {lean}`Y` is a.e.-measurable and $`X + Y` has a Gaussian law, then {lean}`Y` has a
+Gaussian law.
 -/
 theorem hasGaussianLaw_right_of_hasGaussianLaw_add (hXY : X ⟂ᵢ[P] Y) (hY : AEMeasurable Y P)
     (h : HasGaussianLaw (X + Y) P) : HasGaussianLaw Y P :=
   hXY.symm.hasGaussianLaw_left_of_hasGaussianLaw_add hY (add_comm X Y ▸ h)
 
-/-- **Cramér's decomposition theorem.** For independent real random variables `X` and `Y`, the
-sum `X + Y` has a Gaussian law if and only if both `X` and `Y` do. Point masses count as Gaussian
-laws. Only `X` is assumed a.e.-measurable; `Y = (X + Y) - X` is then a.e.-measurable as soon as
-`X + Y` is Gaussian. -/
+/-- *Cramér's decomposition theorem.* For independent real random variables {lean}`X` and {lean}`Y`,
+the sum $`X + Y` has a Gaussian law if and only if both {lean}`X` and {lean}`Y` do. Point masses
+count as Gaussian laws. Only {lean}`X` is assumed a.e.-measurable; $`Y = (X + Y) - X` is then
+a.e.-measurable as soon as $`X + Y` is Gaussian. -/
 theorem hasGaussianLaw_add_iff (hXY : X ⟂ᵢ[P] Y) (hX : AEMeasurable X P) :
     HasGaussianLaw (X + Y) P ↔ HasGaussianLaw X P ∧ HasGaussianLaw Y P :=
   ⟨fun h ↦ ⟨hXY.hasGaussianLaw_left_of_hasGaussianLaw_add hX h,

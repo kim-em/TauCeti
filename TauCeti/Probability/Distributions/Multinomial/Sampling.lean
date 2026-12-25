@@ -11,6 +11,8 @@ public import TauCeti.Probability.Distributions.Multinomial.Poisson
 public import TauCeti.Probability.Distributions.Multinomial.Transforms
 public import TauCeti.Probability.Independence.ConvolutionPower
 
+set_option doc.verso true
+
 /-!
 # Counts in independent categorical samples
 
@@ -25,9 +27,9 @@ sequence, not merely pairwise independence from its coordinates.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 3 (Poisson sampling).
-* N. L. Johnson, S. Kotz and N. Balakrishnan, *Discrete Multivariate Distributions*,
+* N. L. Johnson, S. Kotz and N. Balakrishnan, _Discrete Multivariate Distributions_,
   Wiley, 1997, Chapter 35 (multinomial sampling).
 -/
 
@@ -42,7 +44,7 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Summing `n` independent one-trial multinomial vectors gives the `n`-trial law. -/
+/-- Summing {lean}`n` independent one-trial multinomial vectors gives the {lean}`n`-trial law. -/
 @[simp]
 theorem convolutionPower_multinomialMeasure_one (n : ℕ) (p : StdSimplex ℝ≥0 ι) :
     (multinomialMeasure 1 p).convolutionPower n = multinomialMeasure n p := by

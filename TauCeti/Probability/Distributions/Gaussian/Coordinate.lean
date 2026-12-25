@@ -9,39 +9,45 @@ public import TauCeti.Probability.Distributions.Gaussian.Density
 public import Mathlib.Probability.HasLaw
 
 import TauCeti.Probability.Distributions.Gaussian.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian laws on coordinate space
 
-A Gaussian vector indexed by a finite type `ι` is a random point of `ι → ℝ`. This file reads
-Mathlib's `multivariateGaussian` on `EuclideanSpace ℝ ι` in coordinates, as the law
-`TauCeti.Probability.gaussianLaw μ S` with mean `μ` and covariance `S`.
+A Gaussian vector indexed by a finite type $`\iota` is a random point of $`\iota \to \mathbb{R}`.
+This file reads Mathlib's {name}`ProbabilityTheory.multivariateGaussian` on
+{forward_lean}`EuclideanSpace ℝ ι` in coordinates, as the law
+{forward}`TauCeti.Probability.gaussianLaw` with mean $`\mu` and covariance $`S`.
 
 ## Main definitions
 
-* `TauCeti.Probability.gaussianLaw μ S` — the Gaussian law `N(μ, S)` on `ι → ℝ`.
+* {forward}`TauCeti.Probability.gaussianLaw` — the Gaussian law $`N(\mu, S)` on
+  $`\iota \to \mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.Probability.map_toLp_gaussianLaw` — reading `N(μ, S)` in `EuclideanSpace ℝ ι` gives
-  `multivariateGaussian`;
-* `TauCeti.Probability.integral_eval_gaussianLaw` and
-  `TauCeti.Probability.covariance_eval_gaussianLaw` — the coordinate means and covariances
-  of `N(μ, S)`;
-* `TauCeti.Probability.gaussianLaw_zero_right` — `N(μ, 0)` is the point mass at `μ`;
-* `TauCeti.Probability.hasLaw_toLp_gaussianLaw` and
-  `TauCeti.Probability.hasLaw_toLp_sub_gaussianLaw` — the laws of the Euclidean coordinates
+* {forward}`TauCeti.Probability.map_toLp_gaussianLaw` — reading $`N(\mu, S)` in
+  {forward_lean}`EuclideanSpace ℝ ι` gives {name}`ProbabilityTheory.multivariateGaussian`;
+* {forward}`TauCeti.Probability.integral_eval_gaussianLaw` and
+  {forward}`TauCeti.Probability.covariance_eval_gaussianLaw` — the coordinate means and covariances
+  of $`N(\mu, S)`;
+* {forward}`TauCeti.Probability.gaussianLaw_zero_right` — $`N(\mu, 0)` is the point mass at $`\mu`;
+* {forward}`TauCeti.Probability.hasLaw_toLp_gaussianLaw` and
+  {forward}`TauCeti.Probability.hasLaw_toLp_sub_gaussianLaw` — the laws of the Euclidean coordinates
   and their centered version;
-* `TauCeti.Probability.gaussianLaw_of_not_posSemidef` and
-  `TauCeti.Probability.gaussianLaw_inv_of_not_posDef` — degenerate laws are point masses;
-* `TauCeti.Probability.gaussianLaw_eq_withDensity` — the density of `N(μ, S)` on `ι → ℝ` for
-  positive definite `S`;
-* `TauCeti.Probability.map_affine_gaussianLaw` and `ProbabilityTheory.HasLaw.affine_gaussianLaw` —
-  the image of `N(μ, S)` under `x ↦ A x + c` is `N(A μ + c, A S Aᵀ)`;
-* `TauCeti.Probability.map_mulVec_gaussianLaw` and `ProbabilityTheory.HasLaw.mulVec_gaussianLaw` —
-  the linear case `c = 0`;
-* `TauCeti.Probability.map_restrict_gaussianLaw` — the coordinates of `N(μ, S)` in a finite set
-  `A` have the law `N(μ_A, S_{AA})`.
+* {forward}`TauCeti.Probability.gaussianLaw_of_not_posSemidef` and
+  {forward}`TauCeti.Probability.gaussianLaw_inv_of_not_posDef` — degenerate laws are point masses;
+* {forward}`TauCeti.Probability.gaussianLaw_eq_withDensity` — the density of $`N(\mu, S)` on
+  $`\iota \to \mathbb{R}` for positive definite $`S`;
+* {forward}`TauCeti.Probability.map_affine_gaussianLaw` and
+  {forward}`ProbabilityTheory.HasLaw.affine_gaussianLaw` — the image of $`N(\mu, S)` under
+  $`x \mapsto A x + c` is $`N(A \mu + c, A S A^T)`;
+* {forward}`TauCeti.Probability.map_mulVec_gaussianLaw` and
+  {forward}`ProbabilityTheory.HasLaw.mulVec_gaussianLaw` — the linear case $`c = 0`;
+* {forward}`TauCeti.Probability.map_restrict_gaussianLaw` — the coordinates of $`N(\mu, S)` in a
+  finite set $`A` have the law $`N(\mu_A, S_{AA})`.
 -/
 
 public section
@@ -55,13 +61,14 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The **Gaussian law** `N(μ, S)` on `ι → ℝ`: Mathlib's `multivariateGaussian` on
-`EuclideanSpace ℝ ι`, read in coordinates. As for `multivariateGaussian`, it is the point mass at
-`μ` when `S` is not positive semidefinite. -/
+/-- The *Gaussian law* $`N(\mu, S)` on $`\iota \to \mathbb{R}`: Mathlib's
+{name}`multivariateGaussian` on {lean}`EuclideanSpace ℝ ι`, read in coordinates. As for
+{name}`multivariateGaussian`, it is the point mass at {lean}`μ` when {lean}`S` is not positive
+semidefinite. -/
 def gaussianLaw (μ : ι → ℝ) (S : Matrix ι ι ℝ) : Measure (ι → ℝ) :=
   (multivariateGaussian (WithLp.toLp 2 μ) S).map WithLp.ofLp
 
-/-- The defining formula of `TauCeti.Probability.gaussianLaw`. -/
+/-- The defining formula of {name}`TauCeti.Probability.gaussianLaw`. -/
 theorem gaussianLaw_def (μ : ι → ℝ) (S : Matrix ι ι ℝ) :
     gaussianLaw μ S = (multivariateGaussian (WithLp.toLp 2 μ) S).map WithLp.ofLp :=
   (rfl)
@@ -69,24 +76,24 @@ theorem gaussianLaw_def (μ : ι → ℝ) (S : Matrix ι ι ℝ) :
 instance (μ : ι → ℝ) (S : Matrix ι ι ℝ) : IsGaussian (gaussianLaw μ S) :=
   isGaussian_map_equiv (PiLp.continuousLinearEquiv 2 ℝ fun _ : ι ↦ ℝ)
 
-/-- Reading a vector of law `N(μ, S)` on `ι → ℝ` in `EuclideanSpace ℝ ι` gives
-`multivariateGaussian`. -/
+/-- Reading a vector of law $`N(\mu, S)` on $`\iota \to \mathbb{R}` in {lean}`EuclideanSpace ℝ ι`
+gives {name}`multivariateGaussian`. -/
 @[simp]
 theorem map_toLp_gaussianLaw (μ : ι → ℝ) (S : Matrix ι ι ℝ) :
     (gaussianLaw μ S).map (WithLp.toLp 2) = multivariateGaussian (WithLp.toLp 2 μ) S := by
   rw [gaussianLaw_def, ← MeasurableEquiv.coe_toLp_symm, ← MeasurableEquiv.coe_toLp,
     MeasurableEquiv.map_map_symm]
 
-/-- Each coordinate of `N(μ, S)` has as mean the matching coordinate of `μ`. No hypothesis on
-`S` is needed. -/
+/-- Each coordinate of $`N(\mu, S)` has as mean the matching coordinate of {lean}`μ`. No hypothesis
+on {lean}`S` is needed. -/
 @[simp]
 theorem integral_eval_gaussianLaw (μ : ι → ℝ) (S : Matrix ι ι ℝ) (i : ι) :
     ∫ x, x i ∂gaussianLaw μ S = μ i := by
   rw [gaussianLaw_def, integral_map (by fun_prop) (continuous_apply i).aestronglyMeasurable]
   exact integral_eval_multivariateGaussian _ S i
 
-/-- For positive semidefinite `S`, the coordinates `x i` and `x j` of `N(μ, S)` have covariance
-`S i j`. -/
+/-- For positive semidefinite {lean}`S`, the coordinates $`x_i` and $`x_j` of $`N(\mu, S)` have
+covariance {lean}`S i j`. -/
 theorem covariance_eval_gaussianLaw (μ : ι → ℝ) {S : Matrix ι ι ℝ} (hS : S.PosSemidef)
     (i j : ι) : cov[fun x ↦ x i, fun x ↦ x j; gaussianLaw μ S] = S i j := by
   rw [gaussianLaw_def, covariance_map (continuous_apply i).aestronglyMeasurable
@@ -98,9 +105,10 @@ theorem covariance_eval_gaussianLaw (μ : ι → ℝ) {S : Matrix ι ι ℝ} (hS
 theorem gaussianLaw_zero_right (μ : ι → ℝ) : gaussianLaw μ 0 = Measure.dirac μ := by
   rw [gaussianLaw_def, multivariateGaussian_zero_right, Measure.map_dirac' (by fun_prop)]
 
-/-- **The density of a nondegenerate Gaussian law on `ι → ℝ`.** For positive definite `S`,
-`N(μ, S)` is Lebesgue measure with density
-`(2π)^{-n/2} (det S)^{-1/2} exp(-(x - μ)ᵀ S⁻¹ (x - μ) / 2)`, where `n = card ι`. -/
+/-- *The density of a nondegenerate Gaussian law on $`\iota \to \mathbb{R}`.* For positive definite
+{lean}`S`, $`N(\mu, S)` is Lebesgue measure with density
+$`(2\pi)^{-n/2} (\det S)^{-1/2} \exp(-(x - \mu)^T S^{-1} (x - \mu) / 2)`, where
+$`n = \operatorname{card} \iota`. -/
 theorem gaussianLaw_eq_withDensity (μ : ι → ℝ) {S : Matrix ι ι ℝ} (hS : S.PosDef) :
     gaussianLaw μ S = volume.withDensity fun x ↦ ENNReal.ofReal
       ((2 * π) ^ (-(Fintype.card ι : ℝ) / 2) * S.det ^ (-(1 : ℝ) / 2) *
@@ -119,13 +127,13 @@ theorem gaussianLaw_eq_withDensity (μ : ι → ℝ) {S : Matrix ι ι ℝ} (hS 
   simp only [MeasurableEquiv.symm_symm, MeasurableEquiv.toLp_apply, multivariateGaussianPDF_def,
     multivariateGaussianPDFReal_def, hinner]
 
-/-- Under `gaussianLaw μ S`, passing to Euclidean space gives a random vector with law
-`multivariateGaussian (toLp μ) S`. -/
+/-- Under {lean}`gaussianLaw μ S`, passing to Euclidean space gives a random vector with law
+$`\operatorname{multivariateGaussian}(\operatorname{toLp}(\mu), S)`. -/
 theorem hasLaw_toLp_gaussianLaw (μ : ι → ℝ) (S : Matrix ι ι ℝ) :
     HasLaw (WithLp.toLp 2) (multivariateGaussian (WithLp.toLp 2 μ) S) (gaussianLaw μ S) :=
   ⟨by fun_prop, map_toLp_gaussianLaw μ S⟩
 
-/-- The centered coordinates of `N(μ, S)` have the law `N(0, S)` on Euclidean space. -/
+/-- The centered coordinates of $`N(\mu, S)` have the law $`N(0, S)` on Euclidean space. -/
 theorem hasLaw_toLp_sub_gaussianLaw (μ : ι → ℝ) (S : Matrix ι ι ℝ) :
     HasLaw (fun x : ι → ℝ ↦ WithLp.toLp 2 (x - μ)) (multivariateGaussian 0 S)
       (gaussianLaw μ S) := by
@@ -138,15 +146,16 @@ theorem hasLaw_toLp_sub_gaussianLaw (μ : ι → ℝ) (S : Matrix ι ι ℝ) :
   rw [← Measure.map_map (by fun_prop) (by fun_prop), map_toLp_gaussianLaw,
     map_const_add_multivariateGaussian, neg_add_cancel]
 
-/-- The coordinate law `gaussianLaw μ S` is the point mass at `μ` when `S` is not positive
-semidefinite. -/
+/-- The coordinate law {lean}`gaussianLaw μ S` is the point mass at {lean}`μ` when {lean}`S` is not
+positive semidefinite. -/
 theorem gaussianLaw_of_not_posSemidef (μ : ι → ℝ) {S : Matrix ι ι ℝ} (hS : ¬S.PosSemidef) :
     gaussianLaw μ S = Measure.dirac μ := by
   rw [gaussianLaw_def, multivariateGaussian_of_not_posSemidef _ hS,
     Measure.map_dirac' (WithLp.measurable_ofLp 2 _)]
 
-/-- If `Q` is not positive definite, then `Q⁻¹` is either `0` (for singular `Q`) or not positive
-semidefinite, so in both cases `gaussianLaw μ Q⁻¹` is the point mass at `μ`. -/
+/-- If {lean}`Q` is not positive definite, then $`Q^{-1}` is either $`0` (for singular {lean}`Q`) or
+not positive semidefinite, so in both cases {lean}`gaussianLaw μ Q⁻¹` is the point mass at
+{lean}`μ`. -/
 theorem gaussianLaw_inv_of_not_posDef (μ : ι → ℝ) {Q : Matrix ι ι ℝ} (hQ : ¬Q.PosDef) :
     gaussianLaw μ Q⁻¹ = Measure.dirac μ := by
   by_cases hdet : IsUnit Q.det
@@ -156,9 +165,9 @@ theorem gaussianLaw_inv_of_not_posDef (μ : ι → ℝ) {Q : Matrix ι ι ℝ} (
         (Matrix.isUnit_iff_isUnit_det _).2)).inv
   · rw [Matrix.nonsing_inv_apply_not_isUnit _ hdet, gaussianLaw_zero_right]
 
-/-- **Affine images of a Gaussian law on coordinate space.** The image of `N(μ, S)` under
-`x ↦ A x + c` is `N(A μ + c, A S Aᵀ)`. The matrix `A` may be rectangular, and no rank hypothesis is
-needed. -/
+/-- *Affine images of a Gaussian law on coordinate space.* The image of $`N(\mu, S)` under
+$`x \mapsto A x + c` is $`N(A \mu + c, A S A^T)`. The matrix {lean}`A` may be rectangular, and no
+rank hypothesis is needed. -/
 @[simp]
 theorem map_affine_gaussianLaw {κ : Type*} [Fintype κ] [DecidableEq κ] (μ : ι → ℝ)
     {S : Matrix ι ι ℝ} (hS : S.PosSemidef) (A : Matrix κ ι ℝ) (c : κ → ℝ) :
@@ -171,18 +180,18 @@ theorem map_affine_gaussianLaw {κ : Type*} [Fintype κ] [DecidableEq κ] (μ : 
     Measure.map_map (by fun_prop) (by fun_prop)]
   exact congrArg (Measure.map · _) (funext fun x ↦ by simp)
 
-/-- **Linear images of a Gaussian law on coordinate space.** The image of `N(μ, S)` under
-`x ↦ A x` is `N(A μ, A S Aᵀ)`. -/
+/-- *Linear images of a Gaussian law on coordinate space.* The image of $`N(\mu, S)` under
+$`x \mapsto A x` is $`N(A \mu, A S A^T)`. -/
 @[simp]
 theorem map_mulVec_gaussianLaw {κ : Type*} [Fintype κ] [DecidableEq κ] (μ : ι → ℝ)
     {S : Matrix ι ι ℝ} (hS : S.PosSemidef) (A : Matrix κ ι ℝ) :
     (gaussianLaw μ S).map (A *ᵥ ·) = gaussianLaw (A *ᵥ μ) (A * S * Aᵀ) := by
   simpa using map_affine_gaussianLaw μ hS A 0
 
-/-- **Marginals of a Gaussian law on coordinate space.** For positive semidefinite `S`, the
-coordinates of `N(μ, S)` in a finite set `A` have the law `N(μ_A, S_{AA})`. Without positive
-semidefiniteness `N(μ, S)` is the point mass at `μ`, while `S_{AA}` may still be positive
-semidefinite. -/
+/-- *Marginals of a Gaussian law on coordinate space.* For positive semidefinite {lean}`S`, the
+coordinates of $`N(\mu, S)` in a finite set {lean}`A` have the law $`N(\mu_A, S_{AA})`. Without
+positive semidefiniteness $`N(\mu, S)` is the point mass at {lean}`μ`, while $`S_{AA}` may still be
+positive semidefinite. -/
 @[simp]
 theorem map_restrict_gaussianLaw (μ : ι → ℝ) {S : Matrix ι ι ℝ} (hS : S.PosSemidef)
     (A : Finset ι) :
@@ -208,8 +217,8 @@ open TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- A random vector of law `N(μ, S)` on `ι → ℝ`, sent through `x ↦ A x + c`, has law
-`N(A μ + c, A S Aᵀ)`. -/
+/-- A random vector of law $`N(\mu, S)` on $`\iota \to \mathbb{R}`, sent through
+$`x \mapsto A x + c`, has law $`N(A \mu + c, A S A^T)`. -/
 theorem HasLaw.affine_gaussianLaw {κ Ω : Type*} [Fintype κ] [DecidableEq κ]
     [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ι → ℝ} {μ : ι → ℝ} {S : Matrix ι ι ℝ}
     (hX : HasLaw X (gaussianLaw μ S) P) (hS : S.PosSemidef) (A : Matrix κ ι ℝ) (c : κ → ℝ) :
@@ -217,8 +226,8 @@ theorem HasLaw.affine_gaussianLaw {κ Ω : Type*} [Fintype κ] [DecidableEq κ]
   (HasLaw.mk ((continuous_const.matrix_mulVec continuous_id).add continuous_const).aemeasurable
     (map_affine_gaussianLaw μ hS A c)).comp hX
 
-/-- A random vector of law `N(μ, S)` on `ι → ℝ`, sent through `x ↦ A x`, has law
-`N(A μ, A S Aᵀ)`. -/
+/-- A random vector of law $`N(\mu, S)` on $`\iota \to \mathbb{R}`, sent through $`x \mapsto A x`,
+has law $`N(A \mu, A S A^T)`. -/
 theorem HasLaw.mulVec_gaussianLaw {κ Ω : Type*} [Fintype κ] [DecidableEq κ]
     [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ι → ℝ} {μ : ι → ℝ} {S : Matrix ι ι ℝ}
     (hX : HasLaw X (gaussianLaw μ S) P) (hS : S.PosSemidef) (A : Matrix κ ι ℝ) :

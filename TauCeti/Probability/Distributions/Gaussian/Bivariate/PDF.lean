@@ -7,12 +7,15 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard bivariate normal density
 
-For `|ρ| < 1`, `TauCeti.Probability.bivariateNormalPDFReal` factors into the standard normal
-density of the first coordinate and the conditional density of the second. We compute its
+For $`|\rho| < 1`, {forward}`TauCeti.Probability.bivariateNormalPDFReal` factors into the standard
+normal density of the first coordinate and the conditional density of the second. We compute its
 derivative in the first coordinate and show that it tends to zero at both ends of the real line.
 -/
 
@@ -25,8 +28,8 @@ open scoped Real Topology
 
 namespace TauCeti.Probability
 
-/-- The density at `(h, k)` of the centred bivariate normal law with unit variances and
-correlation `ρ` for `|ρ| < 1`. The formula returns zero for `1 ≤ |ρ|`. -/
+/-- The density at $`(h, k)` of the centred bivariate normal law with unit variances and
+correlation {lean}`ρ` for $`|\rho| < 1`. The formula returns zero for $`1 \le |\rho|`. -/
 def bivariateNormalPDFReal (ρ h k : ℝ) : ℝ :=
   Real.exp (-(h ^ 2 - 2 * ρ * h * k + k ^ 2) / (2 * (1 - ρ ^ 2))) /
     (2 * π * √(1 - ρ ^ 2))

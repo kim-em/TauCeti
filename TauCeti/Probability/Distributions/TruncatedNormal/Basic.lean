@@ -10,63 +10,72 @@ public import TauCeti.MeasureTheory.Measure.Real
 public import Mathlib.Probability.HasLaw
 public import TauCeti.Probability.Distributions.Gaussian.Quantile
 public import TauCeti.Probability.Distributions.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The truncated normal distribution
 
-`truncatedNormalMeasure m v s` is the Gaussian law `N(m, v)` conditioned on a set `s`, that is
-`ProbabilityTheory.cond (gaussianReal m v) s`. The sets of interest are intervals with extended
-real bounds `l < r` and any choice of endpoint conventions. The set itself is the parameter, so
-those conventions are part of the law; they matter only at the Dirac boundary `v = 0`, where the
-truncation is `δ_m` or the zero measure according to whether `m ∈ s`.
+{forward_lean (ns := TauCeti.Probability)}`truncatedNormalMeasure m v s` is the Gaussian law
+$`N(m, v)` conditioned on a set $`s`, that is
+{forward_lean (ns := TauCeti.Probability)}`ProbabilityTheory.cond (ProbabilityTheory.gaussianReal m v) s`.
+The sets of interest are intervals with extended real bounds $`l < r` and any choice of endpoint
+conventions. The set itself is the parameter, so those conventions are part of the law; they matter
+only at the Dirac boundary $`v = 0`, where the truncation is $`\delta_m` or the zero measure
+according to whether $`m \in s`.
 
 At positive variance the Gaussian law has no atoms, so every set between the open and the closed
-interval with bounds `l, r : EReal` gives the same truncation. Write `L` and `R` for the
-Gaussian masses of `{x | x ≤ l}` and `{x | x ≤ r}`; these are `0` and `1` at the infinite bounds
-and `Φ ((l - m) / √v)`, `Φ ((r - m) / √v)` at finite ones, with `Φ` the standard Gaussian cdf.
-The truncation then has
+interval with bounds $`l, r` in {name}`EReal` gives the same truncation. Write $`L` and $`R` for the
+Gaussian masses of $`\{x \mid x \le l\}` and $`\{x \mid x \le r\}`; these are $`0` and $`1` at the
+infinite bounds and $`\Phi ((l - m) / \sqrt{v})`, $`\Phi ((r - m) / \sqrt{v})` at finite ones, with
+$`\Phi` the standard Gaussian cdf. The truncation then has
 
-* mass `R - L > 0` of the truncation set
-  (`MeasureTheory.Measure.measureReal_eq_sub_of_preimage_Ioo_subset`), and density
-  `gaussianPDFReal m v x / (R - L)` on it;
-* the clipped cdf `(min R (max L (cdf (gaussianReal m v) x)) - L) / (R - L)`;
-* the quantile `m + √v * z (L + u * (R - L))` at every level `0 < u < 1`, where `z` is the
-  standard Gaussian quantile.
+* mass $`R - L > 0` of the truncation set
+  ({name}`MeasureTheory.Measure.measureReal_eq_sub_of_preimage_Ioo_subset`), and density
+  $`\operatorname{gaussianPDFReal}(m, v, x) / (R - L)` on it;
+* the clipped cdf
+  $`(\min(R, \max(L, \operatorname{cdf}(\operatorname{gaussianReal}(m, v), x))) - L) / (R - L)`;
+* the quantile $`m + \sqrt{v} \cdot z(L + u \cdot (R - L))` at every level $`0 < u < 1`, where $`z`
+  is the standard Gaussian quantile.
 
 The cdf and quantile are the general interval truncation formulas of
-`TauCeti.Probability.Distributions.Truncation`, made explicit by the closed-form Gaussian cdf and
-quantile.
+{module}`TauCeti.Probability.Distributions.Truncation`, made explicit by the closed-form Gaussian
+cdf and quantile.
 
 ## Main definitions
 
-* `TauCeti.Probability.truncatedNormalMeasure` — the Gaussian law conditioned on a set;
-* `TauCeti.Probability.truncatedNormalPDFReal`, `TauCeti.Probability.truncatedNormalPDF` — its
-  real and extended Lebesgue densities at positive variance and for a measurable truncation set;
-  both vanish identically at `v = 0`, where the law is a Dirac mass or zero.
+* {forward}`TauCeti.Probability.truncatedNormalMeasure` — the Gaussian law conditioned on a set;
+* {forward}`TauCeti.Probability.truncatedNormalPDFReal`,
+  {forward}`TauCeti.Probability.truncatedNormalPDF` — its real and extended Lebesgue densities at
+  positive variance and for a measurable truncation set; both vanish identically at $`v = 0`, where
+  the law is a Dirac mass or zero.
 
 ## Main results
 
-* `TauCeti.Probability.isProbabilityMeasure_truncatedNormalMeasure_iff` — normalization exactly
-  when the truncation set has positive Gaussian mass, as it does for every nondegenerate interval
-  at positive variance (`TauCeti.Probability.isProbabilityMeasure_truncatedNormalMeasure_of_lt`);
-* `TauCeti.Probability.truncatedNormalMeasure_zero_var` — the Dirac boundary `v = 0`, where the
-  densities vanish (`TauCeti.Probability.truncatedNormalPDFReal_zero_var`,
-  `TauCeti.Probability.truncatedNormalPDF_zero_var`);
-* `TauCeti.Probability.nullSingletonClass_truncatedNormalMeasure` and
-  `TauCeti.Probability.nullSingletonClass_truncatedNormalMeasure_iff` — atomlessness at positive
-  variance and exact singleton criterion across all variances;
-* `TauCeti.Probability.truncatedNormalMeasure_eq_preimage_Ioc` — endpoint conventions agree at
-  positive variance;
-* `TauCeti.Probability.truncatedNormalMeasure_eq_withDensity` and the `HasPDF` and Radon–Nikodym
-  corollaries;
-* `TauCeti.Probability.cdf_truncatedNormalMeasure_eq`,
-  `TauCeti.Probability.quantile_truncatedNormalMeasure` — the clipped cdf and the quantile, with
-  the finite-bound forms `TauCeti.Probability.cdf_truncatedNormalMeasure_eq_cdf_zero_one` and
-  `TauCeti.Probability.quantile_truncatedNormalMeasure_eq_cdf_zero_one`.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_truncatedNormalMeasure_iff` — normalization
+  exactly when the truncation set has positive Gaussian mass, as it does for every nondegenerate
+  interval at positive variance
+  ({forward}`TauCeti.Probability.isProbabilityMeasure_truncatedNormalMeasure_of_lt`);
+* {forward}`TauCeti.Probability.truncatedNormalMeasure_zero_var` — the Dirac boundary $`v = 0`,
+  where the densities vanish ({forward}`TauCeti.Probability.truncatedNormalPDFReal_zero_var`,
+  {forward}`TauCeti.Probability.truncatedNormalPDF_zero_var`);
+* {forward}`TauCeti.Probability.nullSingletonClass_truncatedNormalMeasure` and
+  {forward}`TauCeti.Probability.nullSingletonClass_truncatedNormalMeasure_iff` — atomlessness at
+  positive variance and exact singleton criterion across all variances;
+* {forward}`TauCeti.Probability.truncatedNormalMeasure_eq_preimage_Ioc` — endpoint conventions agree
+  at positive variance;
+* {forward}`TauCeti.Probability.truncatedNormalMeasure_eq_withDensity` and the
+  {name (full := MeasureTheory.HasPDF)}`HasPDF` and Radon–Nikodym corollaries;
+* {forward}`TauCeti.Probability.cdf_truncatedNormalMeasure_eq`,
+  {forward}`TauCeti.Probability.quantile_truncatedNormalMeasure` — the clipped cdf and the quantile,
+  with the finite-bound forms
+  {forward}`TauCeti.Probability.cdf_truncatedNormalMeasure_eq_cdf_zero_one` and
+  {forward}`TauCeti.Probability.quantile_truncatedNormalMeasure_eq_cdf_zero_one`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), Chapter 13.
 -/
 
@@ -81,8 +90,8 @@ namespace TauCeti.Probability
 
 variable {m : ℝ} {v : ℝ≥0} {s : Set ℝ} {l r : EReal}
 
-/-- The truncated normal law: the Gaussian law `N(m, v)` conditioned on the set `s`. It is a
-probability measure when `s` has positive Gaussian mass, and the zero measure otherwise. -/
+/-- The truncated normal law: the Gaussian law $`N(m, v)` conditioned on the set {lean}`s`. It is a
+probability measure when {lean}`s` has positive Gaussian mass, and the zero measure otherwise. -/
 def truncatedNormalMeasure (m : ℝ) (v : ℝ≥0) (s : Set ℝ) : Measure ℝ :=
   cond (gaussianReal m v) s
 
@@ -118,8 +127,8 @@ theorem isProbabilityMeasure_truncatedNormalMeasure_iff :
   rw [truncatedNormalMeasure_eq_zero_iff.2 hs] at h
   exact IsProbabilityMeasure.ne_zero (0 : Measure ℝ) rfl
 
-/-- At the Dirac boundary `v = 0`, the truncated normal law is `δ_m` when the truncation set,
-with its endpoint conventions, contains `m`, and the zero measure otherwise. -/
+/-- At the Dirac boundary $`v = 0`, the truncated normal law is $`\delta_m` when the truncation set,
+with its endpoint conventions, contains {lean}`m`, and the zero measure otherwise. -/
 @[simp]
 theorem truncatedNormalMeasure_zero_var (m : ℝ) (s : Set ℝ) [Decidable (m ∈ s)] :
     truncatedNormalMeasure m 0 s = if m ∈ s then Measure.dirac m else 0 := by
@@ -136,8 +145,8 @@ theorem nullSingletonClass_truncatedNormalMeasure (m : ℝ) {v : ℝ≥0} (hv : 
   rw [truncatedNormalMeasure_def]
   infer_instance
 
-/-- The truncated normal law has null singletons unless `v = 0` and the conditioning set retains
-the Dirac location `m`. -/
+/-- The truncated normal law has null singletons unless $`v = 0` and the conditioning set retains
+the Dirac location {lean}`m`. -/
 @[simp]
 theorem nullSingletonClass_truncatedNormalMeasure_iff :
     NullSingletonClass (truncatedNormalMeasure m v s) ↔ v ≠ 0 ∨ m ∉ s := by
@@ -152,7 +161,7 @@ theorem nullSingletonClass_truncatedNormalMeasure_iff :
   · exact iff_of_true (nullSingletonClass_truncatedNormalMeasure m hv s) (Or.inl hv)
 
 /-- At positive variance, the truncated normal law to any set containing the open interval with
-extended bounds `l < r` is a probability measure. -/
+extended bounds $`l < r` is a probability measure. -/
 theorem isProbabilityMeasure_truncatedNormalMeasure_of_lt (hv : v ≠ 0) (hlr : l < r)
     (hs : Real.toEReal ⁻¹' Ioo l r ⊆ s) :
     IsProbabilityMeasure (truncatedNormalMeasure m v s) :=
@@ -160,8 +169,8 @@ theorem isProbabilityMeasure_truncatedNormalMeasure_of_lt (hv : v ≠ 0) (hlr : 
     ((gaussianReal_preimage_Ioo_pos m hv hlr).trans_le (measure_mono hs)).ne'
 
 /-- At positive variance the endpoint conventions do not matter: truncating to any set between
-the open and the closed interval with extended bounds `l, r` gives the truncation to the
-half-open interval `(l, r]`. -/
+the open and the closed interval with extended bounds $`l, r` gives the truncation to the
+half-open interval $`(l, r]`. -/
 theorem truncatedNormalMeasure_eq_preimage_Ioc (hv : v ≠ 0)
     (hs₁ : Real.toEReal ⁻¹' Ioo l r ⊆ s) (hs₂ : s ⊆ Real.toEReal ⁻¹' Icc l r) :
     truncatedNormalMeasure m v s = truncatedNormalMeasure m v (Real.toEReal ⁻¹' Ioc l r) := by
@@ -171,11 +180,11 @@ theorem truncatedNormalMeasure_eq_preimage_Ioc (hv : v ≠ 0)
 
 /-! ### Density -/
 
-/-- The real density function of the truncated normal law: the Gaussian density on the
-truncation set, renormalized by the Gaussian mass of that set, and zero off it. At positive
-variance and for a measurable truncation set it is a Lebesgue density of
-`truncatedNormalMeasure m v s` (`truncatedNormalMeasure_eq_withDensity`). At `v = 0` it is
-identically zero, so it does not represent a surviving Dirac mass `δ_m`. -/
+/-- The real density function of the truncated normal law: the Gaussian density on the truncation
+set, renormalized by the Gaussian mass of that set, and zero off it. At positive variance and for a
+measurable truncation set it is a Lebesgue density of {lean}`truncatedNormalMeasure m v s`
+({forward}`truncatedNormalMeasure_eq_withDensity`). At $`v = 0` it is identically zero, so it does
+not represent a surviving Dirac mass $`\delta_m`. -/
 def truncatedNormalPDFReal (m : ℝ) (v : ℝ≥0) (s : Set ℝ) (x : ℝ) : ℝ :=
   s.indicator (gaussianPDFReal m v) x / (gaussianReal m v).real s
 
@@ -186,9 +195,9 @@ theorem truncatedNormalPDFReal_def (m : ℝ) (v : ℝ≥0) (s : Set ℝ) (x : �
       s.indicator (gaussianPDFReal m v) x / (gaussianReal m v).real s := by
   rw [truncatedNormalPDFReal]
 
-/-- The extended nonnegative counterpart of `truncatedNormalPDFReal`: a Lebesgue density of the
-truncated normal law at positive variance and for a measurable truncation set, and identically
-zero at `v = 0`. -/
+/-- The extended nonnegative counterpart of {name}`truncatedNormalPDFReal`: a Lebesgue density of
+the truncated normal law at positive variance and for a measurable truncation set, and identically
+zero at $`v = 0`. -/
 def truncatedNormalPDF (m : ℝ) (v : ℝ≥0) (s : Set ℝ) (x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (truncatedNormalPDFReal m v s x)
 
@@ -197,14 +206,14 @@ theorem truncatedNormalPDF_eq_ofReal (m : ℝ) (v : ℝ≥0) (s : Set ℝ) (x : 
     truncatedNormalPDF m v s x = ENNReal.ofReal (truncatedNormalPDFReal m v s x) := by
   rw [truncatedNormalPDF]
 
-/-- At the Dirac boundary `v = 0`, the real truncated normal density vanishes identically. -/
+/-- At the Dirac boundary $`v = 0`, the real truncated normal density vanishes identically. -/
 @[simp]
 theorem truncatedNormalPDFReal_zero_var (m : ℝ) (s : Set ℝ) :
     truncatedNormalPDFReal m 0 s = 0 := by
   ext x
   simp [truncatedNormalPDFReal, gaussianPDFReal_zero_var]
 
-/-- At the Dirac boundary `v = 0`, the extended truncated normal density vanishes identically. -/
+/-- At the Dirac boundary $`v = 0`, the extended truncated normal density vanishes identically. -/
 @[simp]
 theorem truncatedNormalPDF_zero_var (m : ℝ) (s : Set ℝ) :
     truncatedNormalPDF m 0 s = 0 := by
@@ -285,7 +294,7 @@ theorem hasPDF_of_hasLaw_truncatedNormalMeasure {Ω : Type*} [MeasurableSpace Ω
   exact ⟨inferInstance, hac⟩
 
 /-- The Radon–Nikodym derivative of the truncated normal law to a measurable set is its named
-density. At the Dirac boundary `v = 0` both vanish almost everywhere, since a Dirac mass is
+density. At the Dirac boundary $`v = 0` both vanish almost everywhere, since a Dirac mass is
 singular with respect to Lebesgue measure. -/
 theorem rnDeriv_truncatedNormalMeasure (m : ℝ) (hs : MeasurableSet s) :
     (truncatedNormalMeasure m v s).rnDeriv volume =ᵐ[volume] truncatedNormalPDF m v s := by
@@ -320,8 +329,8 @@ private theorem truncatedNormalMeasure_eq_cond_sdiff (hv : v ≠ 0)
     ← preimage_sdiff, Iic_sdiff_Iic]
 
 /-- At positive variance, the cdf of a normal law truncated to an interval with extended bounds
-`l < r` clips the Gaussian cdf between the masses `L` and `R` up to the two bounds, and rescales
-it by `R - L`. -/
+$`l < r` clips the Gaussian cdf between the masses $`L` and $`R` up to the two bounds, and rescales
+it by $`R - L`. -/
 theorem cdf_truncatedNormalMeasure_eq (hv : v ≠ 0) (hlr : l < r)
     (hs₁ : Real.toEReal ⁻¹' Ioo l r ⊆ s) (hs₂ : s ⊆ Real.toEReal ⁻¹' Icc l r) (x : ℝ) :
     cdf (truncatedNormalMeasure m v s) x =
@@ -335,9 +344,9 @@ theorem cdf_truncatedNormalMeasure_eq (hv : v ≠ 0) (hlr : l < r)
     ((IsLowerSet.Iic r).preimage EReal.coe_strictMono.monotone)
     (measureReal_gaussianReal_preimage_Iic_lt hv hlr) x
 
-/-- At positive variance and every level `0 < u < 1`, the quantile of a normal law truncated to
-an interval with extended bounds `l < r` is `m + √v * z (L + u * (R - L))`, where `z` is the
-standard Gaussian quantile and `L`, `R` are the Gaussian masses up to the two bounds. -/
+/-- At positive variance and every level $`0 < u < 1`, the quantile of a normal law truncated to an
+interval with extended bounds $`l < r` is $`m + \sqrt{v} \cdot z(L + u \cdot (R - L))`, where $`z`
+is the standard Gaussian quantile and $`L`, $`R` are the Gaussian masses up to the two bounds. -/
 theorem quantile_truncatedNormalMeasure (hv : v ≠ 0) (hlr : l < r)
     (hs₁ : Real.toEReal ⁻¹' Ioo l r ⊆ s) (hs₂ : s ⊆ Real.toEReal ⁻¹' Icc l r) {u : ℝ}
     (hu : u ∈ Ioo 0 1) :
@@ -356,9 +365,11 @@ theorem quantile_truncatedNormalMeasure (hv : v ≠ 0) (hlr : l < r)
   · nlinarith [hu.1]
   · nlinarith [hu.2]
 
-/-- The clipped cdf of a normal law of positive variance truncated to an interval with finite
-bounds `l < r`, in terms of the standard Gaussian cdf `Φ`: with `α = (l - m) / √v` and
-`β = (r - m) / √v`, it is `(min (Φ β) (max (Φ α) (Φ ((x - m) / √v))) - Φ α) / (Φ β - Φ α)`. -/
+/-- The clipped cdf of a normal law of positive variance truncated to an interval with finite bounds
+$`l < r`, in terms of the standard Gaussian cdf $`\Phi`: with $`\alpha = (l - m) / \sqrt{v}` and
+$`\beta = (r - m) / \sqrt{v}`, it is
+$`(\min(\Phi(\beta), \max(\Phi(\alpha), \Phi((x - m) / \sqrt{v}))) - \Phi(\alpha)) / (\Phi(\beta) - \Phi(\alpha))`.
+-/
 theorem cdf_truncatedNormalMeasure_eq_cdf_zero_one {l r : ℝ} (hv : v ≠ 0) (hlr : l < r)
     (hs₁ : Ioo l r ⊆ s) (hs₂ : s ⊆ Icc l r) (x : ℝ) :
     cdf (truncatedNormalMeasure m v s) x =
@@ -373,8 +384,9 @@ theorem cdf_truncatedNormalMeasure_eq_cdf_zero_one {l r : ℝ} (hv : v ≠ 0) (h
   simp only [EReal.preimage_coe_Iic, ← cdf_eq_real, cdf_gaussianReal_eq_cdf_zero_one m hv]
 
 /-- The quantile of a normal law of positive variance truncated to an interval with finite bounds
-`l < r`: with `α = (l - m) / √v`, `β = (r - m) / √v` and `Z = Φ β - Φ α`, it is
-`m + √v * z (Φ α + u * Z)` at every level `0 < u < 1`. -/
+$`l < r`: with $`\alpha = (l - m) / \sqrt{v}`, $`\beta = (r - m) / \sqrt{v}` and
+$`Z = \Phi \beta - \Phi \alpha`, it is $`m + \sqrt{v} \cdot z(\Phi(\alpha) + u \cdot Z)` at every
+level $`0 < u < 1`. -/
 theorem quantile_truncatedNormalMeasure_eq_cdf_zero_one {l r : ℝ} (hv : v ≠ 0) (hlr : l < r)
     (hs₁ : Ioo l r ⊆ s) (hs₂ : s ⊆ Icc l r) {u : ℝ} (hu : u ∈ Ioo 0 1) :
     (truncatedNormalMeasure m v s).quantile u =

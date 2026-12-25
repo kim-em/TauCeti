@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Hypoexponential.Basic
 import TauCeti.Probability.Moments.Pi
 import Mathlib.Probability.Independence.CharacteristicFunction
 
+set_option doc.verso true
+
 /-!
 # Transforms and moments of hypoexponential laws
 
@@ -33,7 +35,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] {r : ι → ℝ}
 
 /-- The exact exponential-integrability domain of a hypoexponential law consists of the
-arguments strictly smaller than every rate. For an empty family it is all of `ℝ`. -/
+arguments strictly smaller than every rate. For an empty family it is all of $`\mathbb{R}`. -/
 @[simp]
 theorem integrableExpSet_id_hypoexponentialMeasure (hr : ∀ i, 0 < r i) :
     integrableExpSet id (hypoexponentialMeasure r) = {t | ∀ i, t < r i} := by
@@ -66,7 +68,7 @@ theorem mgf_id_hypoexponentialMeasure (hr : ∀ i, 0 < r i) {t : ℝ}
   rw [hprod]
   exact Finset.prod_congr rfl fun i _ ↦ mgf_id_expMeasure (hr i) (ht i)
 
-/-- The hypoexponential cgf is the negative sum of `log (1 - t / r i)` on its exact domain. -/
+/-- The hypoexponential cgf is the negative sum of $`\log(1 - t / r(i))` on its exact domain. -/
 @[simp]
 theorem cgf_id_hypoexponentialMeasure (hr : ∀ i, 0 < r i) {t : ℝ}
     (ht : ∀ i, t < r i) :

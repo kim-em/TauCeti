@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Mixture.Basic
 public import TauCeti.MeasureTheory.Measure.Support
 
+set_option doc.verso true
+
 /-!
 # Topological support of finite mixtures
 

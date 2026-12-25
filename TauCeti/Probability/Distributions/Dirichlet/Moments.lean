@@ -9,47 +9,51 @@ public import TauCeti.Algebra.Order.BigOperators.Sum.Filter
 public import TauCeti.Probability.Distributions.Dirichlet.Marginal
 public import TauCeti.Probability.Moments.Covariance.Basic
 public import TauCeti.Geometry.Convex.ConvexSpace.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean and covariance of the Dirichlet distribution
 
 A Dirichlet law with positive concentration parameters on a nonempty coordinate type is carried by
 the standard simplex, so it has moments of every order and its elementary moments can be read off
-its block marginals.  For invalid parameters or an empty coordinate type, `dirichletMeasure a = 0`,
-so the support, `MemLp`, integrability, and exponential-moment conclusions below are vacuous.
-Writing `a₀ = ∑ j, a j` for the total concentration, the total of a nonempty block of
-coordinates whose complement is also nonempty is a Beta variable with parameters the block
-concentration and its complement, whence the mean
-`a i / a₀` of a coordinate, the variance `a i * (a₀ - a i) / (a₀ ^ 2 * (a₀ + 1))`, and, by
-polarization on a two-element block, the covariance `-(a i * a j) / (a₀ ^ 2 * (a₀ + 1))` of two
-distinct coordinates.
+its block marginals. For invalid parameters or an empty coordinate type,
+$`\operatorname{dirichletMeasure}(a) = 0`, so the support,
+{name (full := MeasureTheory.MemLp)}`MemLp`, integrability, and exponential-moment conclusions below
+are vacuous. Writing $`a_0 = \sum_j a(j)` for the total concentration, the total of a nonempty block
+of coordinates whose complement is also nonempty is a Beta variable with parameters the block
+concentration and its complement, whence the mean $`a i / a_0` of a coordinate, the variance
+$`a(i) \cdot (a_0 - a(i)) / (a_0^2 \cdot (a_0 + 1))`, and, by polarization on a two-element block,
+the covariance $`-(a(i) \cdot a(j)) / (a_0^2 \cdot (a_0 + 1))` of two distinct coordinates.
 
 The two degenerate blocks are not Beta but constant, and the block variance is stated for an
-arbitrary block anyway: the total over the empty block is constantly `0` and the total over the
-whole index type is almost surely `1`, and in both cases the complementary concentration factor
+arbitrary block anyway: the total over the empty block is constantly $`0` and the total over the
+whole index type is almost surely $`1`, and in both cases the complementary concentration factor
 makes the stated value vanish.
 
 ## Main results
 
-* `TauCeti.Probability.memLp_id_dirichletMeasure` — the valid Dirichlet law has moments of every
-  order, while the other parameter cases reduce to the zero measure.
-* `TauCeti.Probability.integral_id_dirichletMeasure` — the Bochner mean is the normalized
+* {forward}`TauCeti.Probability.memLp_id_dirichletMeasure` — the valid Dirichlet law has moments of
+  every order, while the other parameter cases reduce to the zero measure.
+* {forward}`TauCeti.Probability.integral_id_dirichletMeasure` — the Bochner mean is the normalized
   concentration vector.
-* `TauCeti.Probability.variance_sum_dirichletMeasure` — the variance of the total of a block of
-  coordinates, with `TauCeti.Probability.variance_eval_dirichletMeasure` the one-coordinate case.
-* `TauCeti.Probability.covariance_eval_dirichletMeasure_of_ne` — the covariance of two distinct
-  coordinates.
-* `TauCeti.Probability.integrableExpSet_inner_dirichletMeasure` — every directional exponential
-  moment is finite.
-* `TauCeti.Probability.covMatrix_dirichletMeasure` and
-  `TauCeti.Probability.covarianceBilin_dirichletMeasure` — the matrix and bilinear-form packagings
-  of the same data.
-* `TauCeti.Probability.integral_norm_sq_dirichletMeasure_smul` — the expected squared norm of a
-  Dirichlet vector whose concentration vector is `c` times a probability vector.
+* {forward}`TauCeti.Probability.variance_sum_dirichletMeasure` — the variance of the total of a
+  block of coordinates, with {forward}`TauCeti.Probability.variance_eval_dirichletMeasure` the
+  one-coordinate case.
+* {forward}`TauCeti.Probability.covariance_eval_dirichletMeasure_of_ne` — the covariance of two
+  distinct coordinates.
+* {forward}`TauCeti.Probability.integrableExpSet_inner_dirichletMeasure` — every directional
+  exponential moment is finite.
+* {forward}`TauCeti.Probability.covMatrix_dirichletMeasure` and
+  {forward}`TauCeti.Probability.covarianceBilin_dirichletMeasure` — the matrix and bilinear-form
+  packagings of the same data.
+* {forward}`TauCeti.Probability.integral_norm_sq_dirichletMeasure_smul` — the expected squared norm
+  of a Dirichlet vector whose concentration vector is $`c` times a probability vector.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 
@@ -70,7 +74,7 @@ variable {ι : Type*} [Fintype ι] {a : ι → ℝ}
 /-! ### Moments of every order -/
 
 /-- A Dirichlet vector almost surely lies in the closed unit ball. For concentration vectors
-outside the valid range `dirichletMeasure a = 0`, so the conclusion is vacuous. -/
+outside the valid range {lean}`dirichletMeasure a = 0`, so the conclusion is vacuous. -/
 theorem ae_norm_le_one_dirichletMeasure :
     ∀ᵐ x ∂dirichletMeasure a, ‖x‖ ≤ 1 := by
   filter_upwards [ae_pos_dirichletMeasure (a := a), ae_sum_eq_one_dirichletMeasure (a := a)]
@@ -86,7 +90,8 @@ theorem ae_norm_le_one_dirichletMeasure :
   simpa using Real.sqrt_le_sqrt hsq
 
 /-- With positive parameters on a nonempty coordinate type, the simplex-supported Dirichlet law has
-moments of every order. Otherwise `dirichletMeasure a = 0`, so the `MemLp` conclusion is vacuous. -/
+moments of every order. Otherwise {lean}`dirichletMeasure a = 0`, so the {name}`MemLp` conclusion is
+vacuous. -/
 theorem memLp_id_dirichletMeasure (p : ℝ≥0∞) :
     MemLp id p (dirichletMeasure a) := by
   by_cases h : Nonempty ι ∧ ∀ i, 0 < a i
@@ -97,13 +102,13 @@ theorem memLp_id_dirichletMeasure (p : ℝ≥0∞) :
     simp
 
 /-- Every coordinate of the valid Dirichlet law has moments of every order. For invalid parameters,
-`dirichletMeasure a = 0`, so the `MemLp` conclusion is vacuous. -/
+{lean}`dirichletMeasure a = 0`, so the {name}`MemLp` conclusion is vacuous. -/
 theorem memLp_eval_dirichletMeasure (i : ι) (p : ℝ≥0∞) :
     MemLp (fun x : EuclideanSpace ℝ ι ↦ x i) p (dirichletMeasure a) :=
   (memLp_id_dirichletMeasure p).eval_piLp i
 
 /-- The identity is integrable for the simplex-supported Dirichlet law. For invalid parameters or
-an empty coordinate type, `dirichletMeasure a = 0`, so the conclusion is vacuous. -/
+an empty coordinate type, {lean}`dirichletMeasure a = 0`, so the conclusion is vacuous. -/
 theorem integrable_id_dirichletMeasure :
     Integrable id (dirichletMeasure a) :=
   memLp_one_iff_integrable.mp (memLp_id_dirichletMeasure 1)
@@ -156,8 +161,8 @@ theorem integral_mul_eval_dirichletMeasure (ha : ∀ i, 0 < a i) (i j : ι) :
 /-- The total of a block of Dirichlet coordinates has the variance of the Beta law of the block
 and complementary concentrations.
 
-Both degenerate blocks are included: the total over the empty block is constantly `0` and the
-total over the whole index type is almost surely `1`, and in either case the stated value
+Both degenerate blocks are included: the total over the empty block is constantly $`0` and the
+total over the whole index type is almost surely $`1`, and in either case the stated value
 vanishes. -/
 theorem variance_sum_dirichletMeasure [DecidableEq ι] (ha : ∀ i, 0 < a i) (s : Finset ι) :
     Var[fun x ↦ ∑ i ∈ s, x i; dirichletMeasure a] =
@@ -220,7 +225,7 @@ theorem covariance_eval_dirichletMeasure_of_ne (ha : ∀ i, 0 < a i) {i j : ι}
 
 open scoped Classical in
 /-- The covariance matrix of a Dirichlet law: the concentration-weighted diagonal minus the outer
-square of the concentration vector, normalized by `a₀ ^ 2 * (a₀ + 1)`. -/
+square of the concentration vector, normalized by $`a_0^2 \cdot (a_0 + 1)`. -/
 @[simp]
 theorem covMatrix_dirichletMeasure (ha : ∀ i, 0 < a i) :
     covMatrix (dirichletMeasure a) =
@@ -260,7 +265,7 @@ theorem covarianceBilin_dirichletMeasure (ha : ∀ i, 0 < a i)
 
 /-- With positive parameters on a nonempty coordinate type, every directional exponential moment
 of the Dirichlet law is finite because the law is carried by the bounded standard simplex.
-Otherwise `dirichletMeasure a = 0`, so the conclusion is vacuous. -/
+Otherwise {lean}`dirichletMeasure a = 0`, so the conclusion is vacuous. -/
 theorem integrableExpSet_inner_dirichletMeasure (θ : EuclideanSpace ℝ ι) :
     integrableExpSet (fun x ↦ ⟪θ, x⟫) (dirichletMeasure a) = Set.univ := by
   by_cases h : Nonempty ι ∧ ∀ i, 0 < a i
@@ -275,9 +280,9 @@ theorem integrableExpSet_inner_dirichletMeasure (θ : EuclideanSpace ℝ ι) :
   · rw [dirichletMeasure_eq_zero_of_invalid h]
     simp [integrableExpSet]
 
-/-- The expected squared norm of a Dirichlet vector with concentration vector `c p`, where `p` is
-a probability vector. As `c` tends to zero this tends to one, forcing the law towards the
-vertices of the simplex. -/
+/-- The expected squared norm of a Dirichlet vector with concentration vector $`c p`, where
+{lean}`p` is a probability vector. As {lean}`c` tends to zero this tends to one, forcing the law
+towards the vertices of the simplex. -/
 theorem integral_norm_sq_dirichletMeasure_smul (p : Convexity.StdSimplex ℝ≥0 ι)
     (hp : ∀ i, 0 < p.weights i) {c : ℝ} (hc : 0 < c) :
     ∫ x, ‖x‖ ^ 2 ∂dirichletMeasure (fun i ↦ c * (p.weights i : ℝ)) =
@@ -303,8 +308,8 @@ theorem integral_norm_sq_dirichletMeasure_smul (p : Convexity.StdSimplex ℝ≥0
   simp only [hcoord]
   rw [← Finset.sum_div, Finset.sum_add_distrib, p.sum_coe_weights, ← Finset.mul_sum, add_comm]
 
-/-- The expectation of `1 - ‖x‖ ^ 2` under a Dirichlet law with concentration vector `c p`, where
-`p` is a probability vector. It tends to zero with `c`. -/
+/-- The expectation of $`1 - \|x\|^2` under a Dirichlet law with concentration vector $`c p`, where
+{lean}`p` is a probability vector. It tends to zero with {lean}`c`. -/
 theorem integral_one_sub_norm_sq_dirichletMeasure_smul (p : Convexity.StdSimplex ℝ≥0 ι)
     (hp : ∀ i, 0 < p.weights i) {c : ℝ} (hc : 0 < c) :
     ∫ x, 1 - ‖x‖ ^ 2 ∂dirichletMeasure (fun i ↦ c * (p.weights i : ℝ)) =

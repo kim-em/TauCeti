@@ -27,62 +27,73 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Function.LpSeminorm.LpNorm
 import TauCeti.Probability.Ergodic.CondExpProjection
 import TauCeti.Probability.Ergodic.InvariantSigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Birkhoff's pointwise and `Lᵖ` ergodic theorems
+# Birkhoff's pointwise and $`L^p` ergodic theorems
 
-This file establishes Birkhoff's pointwise ergodic theorem and the accompanying `Lᵖ` (`1 ≤ p < ∞`)
-ergodic theorem for a measure-preserving endomorphism `T` of a finite measure space `(Ω, μ)` and
-an observable `f : Ω → E` taking values in a real Banach space `E`.
+This file establishes Birkhoff's pointwise ergodic theorem and the accompanying $`L^p`
+($`1 \le p < \infty`) ergodic theorem for a measure-preserving endomorphism $`T` of a finite measure
+space $`(\Omega, \mu)` and an observable $`f : \Omega \to E` taking values in a real Banach space
+$`E`.
 
 The proof for real-valued observables follows the standard maximal-ergodic route (as in Garsia's
-presentation of Hopf's maximal ergodic theorem, Billingsley's *Ergodic Theory and Information*, and
-Einsiedler–Ward, *Ergodic Theory*, Chapter 2): Mathlib's maximal ergodic theorem
-(`mul_measureReal_lt_birkhoffAverageSup_le_integral` and
-`mul_measureReal_lt_birkhoffAverageSup_le_norm`) shows that the upper and lower `EReal` limits of
-`birkhoffAverage ℝ T g n` are almost everywhere finite and equal. On measurable indicators, this
-almost-everywhere limit is identified with the conditional expectation
-`μ[f | MeasurableSpace.invariants T]` by comparing convergence in measure against the `L²` mean
-ergodic theorem (`TauCeti.Probability.tendsto_eLpNorm_birkhoffAverage_sub_condExp`). Extending from
-indicators to an arbitrary real Banach space `E` requires no separability hypothesis: pointwise
-convergence holds on simple functions by linearity and transfers to all `Integrable` functions via
-`L¹`-density of simple functions and the weak-type maximal inequality; `Lᵖ` convergence for
-`1 ≤ p < ∞` then follows directly from uniform integrability of the iterates `f ∘ T^[k]` and their
-averages (`ProbabilityTheory.MemLp.uniformIntegrable_of_identDistrib`, `uniformIntegrable_average`,
-`MemLp.condExp`, and `tendsto_Lp_finite_of_tendsto_ae`) combined with the pointwise theorem.
+presentation of Hopf's maximal ergodic theorem, Billingsley's _Ergodic Theory and Information_, and
+Einsiedler–Ward, _Ergodic Theory_, Chapter 2): Mathlib's maximal ergodic theorem
+({name}`mul_measureReal_lt_birkhoffAverageSup_le_integral` and
+{name}`mul_measureReal_lt_birkhoffAverageSup_le_norm`) shows that the upper and lower {name}`EReal`
+limits of $`\operatorname{birkhoffAverage}(\mathbb{R}, T, g, n)` are almost everywhere finite and
+equal. On measurable indicators, this almost-everywhere limit is identified with the conditional
+expectation $`\mu[f \mid \operatorname{invariants}(T)]` by comparing convergence in measure against
+the $`L^2` mean ergodic theorem
+({name}`TauCeti.Probability.tendsto_eLpNorm_birkhoffAverage_sub_condExp`). Extending from indicators
+to an arbitrary real Banach space $`E` requires no separability hypothesis: pointwise convergence
+holds on simple functions by linearity and transfers to all
+{name (full := MeasureTheory.Integrable)}`Integrable` functions via $`L^1`-density of simple
+functions and the weak-type maximal inequality; $`L^p` convergence for $`1 \le p < \infty` then
+follows directly from uniform integrability of the iterates $`f \circ T^k` and their averages
+({name}`ProbabilityTheory.MemLp.uniformIntegrable_of_identDistrib`,
+{name (full := MeasureTheory.uniformIntegrable_average)}`uniformIntegrable_average`,
+{name (full := MeasureTheory.MemLp.condExp)}`MemLp.condExp`, and
+{name (full := MeasureTheory.tendsto_Lp_finite_of_tendsto_ae)}`tendsto_Lp_finite_of_tendsto_ae`)
+combined with the pointwise theorem.
 
 Supporting general-purpose lemmas live in their canonical homes: function-level identities in
-`TauCeti.Dynamics.BirkhoffSum.Average`, pointwise norm bounds in
-`TauCeti.Dynamics.BirkhoffSum.NormedSpace`, integral invariance in
-`TauCeti.Dynamics.BirkhoffSum.Integrable`, orbit invariance of `limsup`/`liminf` in
-`TauCeti.Dynamics.BirkhoffSum.Limsup`, a.e. finiteness of the maximal ergodic function in
-`TauCeti.Dynamics.BirkhoffSum.Maximal`, `Lᵖ`/`L¹` contractivity of Birkhoff averages in
-`TauCeti.Probability.Ergodic.BirkhoffLp`, and the pre-ergodic conditional expectation collapse in
-`TauCeti.Probability.Ergodic.InvariantSigma`.
+{module}`TauCeti.Dynamics.BirkhoffSum.Average`, pointwise norm bounds in
+{module}`TauCeti.Dynamics.BirkhoffSum.NormedSpace`, integral invariance in
+{module -checked}`TauCeti.Dynamics.BirkhoffSum.Integrable`, orbit invariance of
+$`\limsup`/$`\liminf` in {module}`TauCeti.Dynamics.BirkhoffSum.Limsup`, a.e. finiteness of the
+maximal ergodic function in {module}`TauCeti.Dynamics.BirkhoffSum.Maximal`, $`L^p`/$`L^1`
+contractivity of Birkhoff averages in {module}`TauCeti.Probability.Ergodic.BirkhoffLp`, and the
+pre-ergodic conditional expectation collapse in
+{module}`TauCeti.Probability.Ergodic.InvariantSigma`.
 
-For ergodic transformations, the invariant σ-algebra is `μ`-trivial, so the conditional expectation
-collapses to the space average `⨍ y, f y ∂μ` (or `∫ y, f y ∂μ` on a probability space), yielding
-the ergodic pointwise, `Lᵖ`, `L¹`, and visiting-frequency theorems.
+For ergodic transformations, the invariant σ-algebra is $`\mu`-trivial, so the conditional
+expectation collapses to the space average $`\frac{1}{\mu(\Omega)}\int f(y)\,d\mu(y)` (or
+$`\int f(y)\,d\mu(y)` on a probability space), yielding the ergodic pointwise, $`L^p`, $`L^1`, and
+visiting-frequency theorems.
 
 ## Main results
 
-* `MeasureTheory.MeasurePreserving.ae_tendsto_birkhoffAverage_condExp` — **Birkhoff's pointwise
-  ergodic theorem** for Banach-valued integrable observables on a finite measure space.
-* `MeasureTheory.MeasurePreserving.tendsto_eLpNorm_birkhoffAverage_sub_condExp` — **`Lᵖ` ergodic
-  theorem** (`1 ≤ p < ∞`) for Banach-valued observables on a finite measure space.
-* `MeasureTheory.MeasurePreserving.tendsto_integral_norm_birkhoffAverage_sub_condExp` — **`L¹`
-  ergodic theorem** in integral-norm form.
-* `Ergodic.ae_tendsto_birkhoffAverage_average` and
-  `Ergodic.ae_tendsto_birkhoffAverage_integral` — pointwise ergodic theorems for ergodic maps
-  (finite measure and probability space).
-* `Ergodic.tendsto_eLpNorm_birkhoffAverage_sub_average`,
-  `Ergodic.tendsto_eLpNorm_birkhoffAverage_sub_integral`,
-  `Ergodic.tendsto_integral_norm_birkhoffAverage_sub_average`, and
-  `Ergodic.tendsto_integral_norm_birkhoffAverage_sub_integral` — `Lᵖ` and `L¹` ergodic
+* {forward}`MeasureTheory.MeasurePreserving.ae_tendsto_birkhoffAverage_condExp` — *Birkhoff's
+  pointwise ergodic theorem* for Banach-valued integrable observables on a finite measure space.
+* {forward}`MeasureTheory.MeasurePreserving.tendsto_eLpNorm_birkhoffAverage_sub_condExp` — *$`L^p`
+  ergodic theorem* ($`1 \le p < \infty`) for Banach-valued observables on a finite measure space.
+* {forward}`MeasureTheory.MeasurePreserving.tendsto_integral_norm_birkhoffAverage_sub_condExp` —
+  *$`L^1` ergodic theorem* in integral-norm form.
+* {forward}`Ergodic.ae_tendsto_birkhoffAverage_average` and
+  {forward}`Ergodic.ae_tendsto_birkhoffAverage_integral` — pointwise ergodic theorems for ergodic
+  maps (finite measure and probability space).
+* {forward}`Ergodic.tendsto_eLpNorm_birkhoffAverage_sub_average`,
+  {forward}`Ergodic.tendsto_eLpNorm_birkhoffAverage_sub_integral`,
+  {forward}`Ergodic.tendsto_integral_norm_birkhoffAverage_sub_average`, and
+  {forward}`Ergodic.tendsto_integral_norm_birkhoffAverage_sub_integral` — $`L^p` and $`L^1` ergodic
   convergence for ergodic maps.
-* `Ergodic.ae_tendsto_card_filter_iterate_mem_div` and
-  `Ergodic.ae_tendsto_card_filter_iterate_mem_div_of_isProbabilityMeasure` — almost-everywhere
-  convergence of orbit visiting frequencies.
+* {forward}`Ergodic.ae_tendsto_card_filter_iterate_mem_div` and
+  {forward}`Ergodic.ae_tendsto_card_filter_iterate_mem_div_of_isProbabilityMeasure` —
+  almost-everywhere convergence of orbit visiting frequencies.
 -/
 
 public section
@@ -400,10 +411,10 @@ namespace MeasureTheory.MeasurePreserving
 variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] {μ : Measure Ω} [IsFiniteMeasure μ] {T : Ω → Ω}
 
-/-- **Birkhoff's pointwise ergodic theorem.** For a measure-preserving endomorphism `T` of a finite
-measure space `(Ω, μ)` and an integrable observable `f` valued in a real Banach space, the Birkhoff
-time averages `birkhoffAverage ℝ T f n` converge almost everywhere to the conditional expectation
-`μ[f | MeasurableSpace.invariants T]`. -/
+/-- *Birkhoff's pointwise ergodic theorem.* For a measure-preserving endomorphism {lean}`T` of a
+finite measure space $`(\Omega, \mu)` and an integrable observable {lean}`f` valued in a real Banach
+space, the Birkhoff time averages $`\operatorname{birkhoffAverage}(\mathbb{R}, T, f, n)` converge
+almost everywhere to the conditional expectation {lean}`μ[f | MeasurableSpace.invariants T]`. -/
 theorem ae_tendsto_birkhoffAverage_condExp (hT : MeasurePreserving T μ μ)
     {f : Ω → E} (hf : Integrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun n ↦ birkhoffAverage ℝ T f n x) atTop
@@ -425,9 +436,10 @@ theorem ae_tendsto_birkhoffAverage_condExp (hT : MeasurePreserving T μ μ)
   rw [Real.dist_eq, sub_zero, abs_of_nonneg (norm_nonneg _)]
   exact EReal.coe_lt_coe_iff.mp (hN n hn)
 
-/-- **`Lᵖ` ergodic theorem (`1 ≤ p < ∞`).** For a measure-preserving endomorphism `T` of a finite
-measure space `(Ω, μ)` and an `Lᵖ` observable `f` valued in a real Banach space, the Birkhoff time
-averages `birkhoffAverage ℝ T f n` converge in `Lᵖ` to `μ[f | MeasurableSpace.invariants T]`. -/
+/-- *$`L^p` ergodic theorem ($`1 \le p < \infty`).* For a measure-preserving endomorphism {lean}`T`
+of a finite measure space $`(\Omega, \mu)` and an $`L^p` observable {lean}`f` valued in a real
+Banach space, the Birkhoff time averages $`\operatorname{birkhoffAverage}(\mathbb{R}, T, f, n)`
+converge in $`L^p` to {lean}`μ[f | MeasurableSpace.invariants T]`. -/
 theorem tendsto_eLpNorm_birkhoffAverage_sub_condExp (hT : MeasurePreserving T μ μ)
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {f : Ω → E} (hf : MemLp f p μ) :
     Tendsto
@@ -450,9 +462,10 @@ theorem tendsto_eLpNorm_birkhoffAverage_sub_condExp (hT : MeasurePreserving T μ
     (hf.condExp hp1) hui_avg.unifIntegrable
     (hT.ae_tendsto_birkhoffAverage_condExp (hf.integrable hp1))
 
-/-- **`L¹` ergodic theorem.** For a measure-preserving endomorphism `T` of a finite measure space
-`(Ω, μ)` and an integrable Banach-valued observable `f`, the mean norm deviation between
-`birkhoffAverage ℝ T f n` and `μ[f | MeasurableSpace.invariants T]` converges to `0`. -/
+/-- *$`L^1` ergodic theorem.* For a measure-preserving endomorphism {lean}`T` of a finite measure
+space $`(\Omega, \mu)` and an integrable Banach-valued observable {lean}`f`, the mean norm deviation
+between $`\operatorname{birkhoffAverage}(\mathbb{R}, T, f, n)` and
+{lean}`μ[f | MeasurableSpace.invariants T]` converges to $`0`. -/
 theorem tendsto_integral_norm_birkhoffAverage_sub_condExp (hT : MeasurePreserving T μ μ)
     {f : Ω → E} (hf : Integrable f μ) :
     Tendsto
@@ -473,9 +486,10 @@ namespace Ergodic
 variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]
   [CompleteSpace E] {μ : Measure Ω} {T : Ω → Ω}
 
-/-- **Birkhoff's pointwise ergodic theorem (ergodic case, finite measure).** For an ergodic map `T`
-on a finite measure space `(Ω, μ)` and an integrable Banach-valued observable `f`, the Birkhoff
-time averages converge almost everywhere to the space average `⨍ y, f y ∂μ`. -/
+/-- *Birkhoff's pointwise ergodic theorem (ergodic case, finite measure).* For an ergodic map
+{lean}`T` on a finite measure space $`(\Omega, \mu)` and an integrable Banach-valued observable
+{lean}`f`, the Birkhoff time averages converge almost everywhere to the space average
+{lean}`⨍ y, f y ∂μ`. -/
 theorem ae_tendsto_birkhoffAverage_average [IsFiniteMeasure μ] (hT : Ergodic T μ)
     {f : Ω → E} (hf : Integrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun n ↦ birkhoffAverage ℝ T f n x) atTop (𝓝 (⨍ y, f y ∂μ)) := by
@@ -483,17 +497,17 @@ theorem ae_tendsto_birkhoffAverage_average [IsFiniteMeasure μ] (hT : Ergodic T 
     hT.toPreErgodic.condExp_invariants_ae_eq_average f] with x hx hce
   rwa [hce] at hx
 
-/-- **Birkhoff's pointwise ergodic theorem (ergodic case, probability space).** For an ergodic map
-`T` on a probability space `(Ω, μ)` and an integrable Banach-valued observable `f`, the Birkhoff
-time averages converge almost everywhere to `∫ y, f y ∂μ`. -/
+/-- *Birkhoff's pointwise ergodic theorem (ergodic case, probability space).* For an ergodic map
+{lean}`T` on a probability space $`(\Omega, \mu)` and an integrable Banach-valued observable
+{lean}`f`, the Birkhoff time averages converge almost everywhere to {lean}`∫ y, f y ∂μ`. -/
 theorem ae_tendsto_birkhoffAverage_integral [IsProbabilityMeasure μ] (hT : Ergodic T μ)
     {f : Ω → E} (hf : Integrable f μ) :
     ∀ᵐ x ∂μ, Tendsto (fun n ↦ birkhoffAverage ℝ T f n x) atTop (𝓝 (∫ y, f y ∂μ)) := by
   simpa only [average_eq_integral] using hT.ae_tendsto_birkhoffAverage_average hf
 
-/-- **`Lᵖ` ergodic theorem (ergodic case, finite measure, `1 ≤ p < ∞`).** For an ergodic map `T`
-on a finite measure space `(Ω, μ)`, the Birkhoff time averages of an `Lᵖ` Banach-valued observable
-converge in `Lᵖ` to the constant space average `⨍ y, f y ∂μ`. -/
+/-- *$`L^p` ergodic theorem (ergodic case, finite measure, $`1 \le p < \infty`).* For an ergodic map
+{lean}`T` on a finite measure space $`(\Omega, \mu)`, the Birkhoff time averages of an $`L^p`
+Banach-valued observable converge in $`L^p` to the constant space average {lean}`⨍ y, f y ∂μ`. -/
 theorem tendsto_eLpNorm_birkhoffAverage_sub_average [IsFiniteMeasure μ] (hT : Ergodic T μ)
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {f : Ω → E} (hf : MemLp f p μ) :
     Tendsto (fun n ↦ eLpNorm (birkhoffAverage ℝ T f n - fun _ ↦ ⨍ y, f y ∂μ) p μ)
@@ -503,18 +517,19 @@ theorem tendsto_eLpNorm_birkhoffAverage_sub_average [IsFiniteMeasure μ] (hT : E
   filter_upwards [hT.toPreErgodic.condExp_invariants_ae_eq_average f] with x hx
   simp only [Pi.sub_apply, hx]
 
-/-- **`Lᵖ` ergodic theorem (ergodic case, probability space, `1 ≤ p < ∞`).** For an ergodic map
-`T` on a probability space `(Ω, μ)`, the Birkhoff time averages of an `Lᵖ` Banach-valued observable
-converge in `Lᵖ` to the constant integral `∫ y, f y ∂μ`. -/
+/-- *$`L^p` ergodic theorem (ergodic case, probability space, $`1 \le p < \infty`).* For an ergodic
+map {lean}`T` on a probability space $`(\Omega, \mu)`, the Birkhoff time averages of an $`L^p`
+Banach-valued observable converge in $`L^p` to the constant integral {lean}`∫ y, f y ∂μ`. -/
 theorem tendsto_eLpNorm_birkhoffAverage_sub_integral [IsProbabilityMeasure μ] (hT : Ergodic T μ)
     {p : ℝ≥0∞} (hp1 : 1 ≤ p) (hp : p ≠ ∞) {f : Ω → E} (hf : MemLp f p μ) :
     Tendsto (fun n ↦ eLpNorm (birkhoffAverage ℝ T f n - fun _ ↦ ∫ y, f y ∂μ) p μ)
       atTop (𝓝 0) := by
   simpa only [average_eq_integral] using hT.tendsto_eLpNorm_birkhoffAverage_sub_average hp1 hp hf
 
-/-- **`L¹` ergodic theorem (ergodic case, finite measure).** For an ergodic map `T` on a finite
-measure space `(Ω, μ)` and an integrable Banach-valued observable `f`, the mean norm deviation of
-`birkhoffAverage ℝ T f n` from the space average `⨍ y, f y ∂μ` converges to `0`. -/
+/-- *$`L^1` ergodic theorem (ergodic case, finite measure).* For an ergodic map {lean}`T` on a
+finite measure space $`(\Omega, \mu)` and an integrable Banach-valued observable {lean}`f`, the mean
+norm deviation of $`\operatorname{birkhoffAverage}(\mathbb{R}, T, f, n)` from the space average
+{lean}`⨍ y, f y ∂μ` converges to $`0`. -/
 theorem tendsto_integral_norm_birkhoffAverage_sub_average [IsFiniteMeasure μ] (hT : Ergodic T μ)
     {f : Ω → E} (hf : Integrable f μ) :
     Tendsto (fun n ↦ ∫ x, ‖birkhoffAverage ℝ T f n x - ⨍ y, f y ∂μ‖ ∂μ) atTop (𝓝 0) :=
@@ -522,17 +537,19 @@ theorem tendsto_integral_norm_birkhoffAverage_sub_average [IsFiniteMeasure μ] (
     (hT.tendsto_eLpNorm_birkhoffAverage_sub_average le_rfl ENNReal.one_ne_top
       (memLp_one_iff_integrable.mpr hf))
 
-/-- **`L¹` ergodic theorem (ergodic case, probability space).** For an ergodic map `T` on a
-probability space `(Ω, μ)` and an integrable Banach-valued observable `f`, the mean norm deviation
-of `birkhoffAverage ℝ T f n` from `∫ y, f y ∂μ` converges to `0`. -/
+/-- *$`L^1` ergodic theorem (ergodic case, probability space).* For an ergodic map {lean}`T` on a
+probability space $`(\Omega, \mu)` and an integrable Banach-valued observable {lean}`f`, the mean
+norm deviation of $`\operatorname{birkhoffAverage}(\mathbb{R}, T, f, n)` from {lean}`∫ y, f y ∂μ`
+converges to $`0`. -/
 theorem tendsto_integral_norm_birkhoffAverage_sub_integral [IsProbabilityMeasure μ]
     (hT : Ergodic T μ) {f : Ω → E} (hf : Integrable f μ) :
     Tendsto (fun n ↦ ∫ x, ‖birkhoffAverage ℝ T f n x - ∫ y, f y ∂μ‖ ∂μ) atTop (𝓝 0) := by
   simpa only [average_eq_integral] using hT.tendsto_integral_norm_birkhoffAverage_sub_average hf
 
-/-- **Ergodic visiting frequencies (finite measure).** For an ergodic map `T` on a finite measure
-space `(Ω, μ)` and a null-measurable set `s`, the fraction of the first `n` orbit points landing in
-`s` converges almost everywhere to `μ.real s / μ.real Set.univ`. -/
+/-- *Ergodic visiting frequencies (finite measure).* For an ergodic map {lean}`T` on a finite
+measure space $`(\Omega, \mu)` and a null-measurable set {lean}`s`, the fraction of the first $`n`
+orbit points landing in {lean}`s` converges almost everywhere to {lean}`μ.real s / μ.real Set.univ`.
+-/
 theorem ae_tendsto_card_filter_iterate_mem_div [IsFiniteMeasure μ] (hT : Ergodic T μ)
     {s : Set Ω} [DecidablePred (· ∈ s)] (hs : NullMeasurableSet s μ) :
     ∀ᵐ x ∂μ, Tendsto
@@ -549,9 +566,9 @@ theorem ae_tendsto_card_filter_iterate_mem_div [IsFiniteMeasure μ] (hT : Ergodi
   simp only [birkhoffAverage, birkhoffSum, smul_eq_mul, Set.indicator,
     Finset.sum_boole, div_eq_inv_mul]
 
-/-- **Ergodic visiting frequencies (probability space).** For an ergodic map `T` on a probability
-space `(Ω, μ)` and a null-measurable set `s`, the fraction of the first `n` orbit points landing in
-`s` converges almost everywhere to `μ.real s`. -/
+/-- *Ergodic visiting frequencies (probability space).* For an ergodic map {lean}`T` on a
+probability space $`(\Omega, \mu)` and a null-measurable set {lean}`s`, the fraction of the first
+$`n` orbit points landing in {lean}`s` converges almost everywhere to {lean}`μ.real s`. -/
 theorem ae_tendsto_card_filter_iterate_mem_div_of_isProbabilityMeasure [IsProbabilityMeasure μ]
     (hT : Ergodic T μ) {s : Set Ω} [DecidablePred (· ∈ s)] (hs : NullMeasurableSet s μ) :
     ∀ᵐ x ∂μ, Tendsto
@@ -559,9 +576,9 @@ theorem ae_tendsto_card_filter_iterate_mem_div_of_isProbabilityMeasure [IsProbab
       atTop (𝓝 (μ.real s)) := by
   simpa only [probReal_univ, div_one] using hT.ae_tendsto_card_filter_iterate_mem_div hs
 
-/-- **Eventual bound on visits.** For an ergodic map `T` on a probability space `(Ω, μ)` and a
-null-measurable set `s` with `μ.real s < α`, almost every orbit visits `s` at most `⌊α n⌋` times
-before time `n`, for all large `n`. -/
+/-- *Eventual bound on visits.* For an ergodic map {lean}`T` on a probability space $`(\Omega, \mu)`
+and a null-measurable set {lean}`s` with {lean}`μ.real s < α`, almost every orbit visits {lean}`s`
+at most $`\lfloor\alpha n\rfloor` times before time $`n`, for all large $`n`. -/
 theorem ae_eventually_card_filter_iterate_mem_le_floor [IsProbabilityMeasure μ] (hT : Ergodic T μ)
     {s : Set Ω} [DecidablePred (· ∈ s)] (hs : NullMeasurableSet s μ) {α : ℝ}
     (hα : μ.real s < α) :

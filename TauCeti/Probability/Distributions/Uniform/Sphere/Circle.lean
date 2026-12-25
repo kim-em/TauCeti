@@ -11,18 +11,21 @@ public import TauCeti.Probability.Distributions.Uniform.Sphere.Basic
 
 import Mathlib.Analysis.Complex.Isometry
 public import Mathlib.MeasureTheory.Group.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform angles and uniform planar directions
 
-The cosine-sine parametrization `circleSphereHomeomorph` identifies the additive circle
-with the unit sphere in the Euclidean plane. It carries normalized Haar measure to
-`uniformSphereMeasure`, so a uniform angle gives exactly a uniform planar direction.
-The intermediate complex-circle identity follows from uniqueness of Haar probability
-and the rotation invariance of the uniform sphere law.
+The cosine-sine parametrization {forward_lean (ns := TauCeti.Probability)}`circleSphereHomeomorph`
+identifies the additive circle with the unit sphere in the Euclidean plane. It carries normalized
+Haar measure to {forward_lean (ns := TauCeti.Probability)}`uniformSphereMeasure`, so a uniform angle
+gives exactly a uniform planar direction. The intermediate complex-circle identity follows from
+uniqueness of Haar probability and the rotation invariance of the uniform sphere law.
 
-The construction uses Mathlib's `AddCircle.homeomorphCircle'`, the real orthonormal basis
-`Complex.orthonormalBasisOneI`, and `LinearIsometryEquiv.map_uniformSphereMeasure`.
+The construction uses Mathlib's {name}`AddCircle.homeomorphCircle'`, the real orthonormal basis
+{name}`Complex.orthonormalBasisOneI`, and {name}`LinearIsometryEquiv.map_uniformSphereMeasure`.
 -/
 
 public section

@@ -10,6 +10,8 @@ public import Mathlib.Data.Set.PowersetCard
 import Mathlib.GroupTheory.GroupAction.SubMulAction.Combination
 import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 
+set_option doc.verso true
+
 /-!
 # Uniform subsets and injective tuples from random permutations
 
@@ -19,12 +21,12 @@ inverse image of a set gives the uniform law of the positions occupied by fixed 
 random ordering. This connects permutation-based sampling without replacement both to uniform
 sampling of subsets and to uniform injective selections.
 
-The subset argument uses Mathlib's `Set.powersetCard.isPretransitive`, while the ordered
-embedding argument uses `Equiv.Perm.exists_smul_eq_embedding`.
+The subset argument uses Mathlib's {name}`Set.powersetCard.isPretransitive`, while the ordered
+embedding argument uses {name}`Equiv.Perm.exists_smul_eq_embedding`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, third edition,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, third edition,
   Wiley, 2005, chapter 6.
 -/
 

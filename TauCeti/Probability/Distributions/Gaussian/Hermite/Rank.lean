@@ -11,38 +11,45 @@ import TauCeti.Analysis.SpecialFunctions.Hermite.Orthogonality
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite coefficients and Hermite rank
 
-For a real function `f`, the `q`-th Hermite coefficient is
-`a_q = (1 / q!) ∫ f He_q dγ` against the standard Gaussian measure `γ = N(0, 1)`, where `He_q` is
-the probabilists' Hermite polynomial (Mathlib's `Polynomial.hermite`). For `f ∈ L²(γ)` these are
-the coefficients of the expansion `f = ∑_q a_q He_q` (`TauCeti.hasSum_gaussianHermite_expansion`
-writes it in the normalized basis `He_q / √(q!)`). The Hermite rank of `f` is the least `q ≥ 1`
-with `a_q ≠ 0`, and `0` when every `a_q` with `q ≥ 1` vanishes. It is the rank that enters the
-Breuer–Major theorem.
+For a real function $`f`, the $`q`-th Hermite coefficient is
+$`a_q = \frac{1}{q!} \int f \, \mathrm{He}_q \, d\gamma` against the standard Gaussian measure
+$`\gamma = N(0, 1)`, where $`\mathrm{He}_q` is the probabilists' Hermite polynomial (Mathlib's
+{name}`Polynomial.hermite`). For $`f \in L^2(\gamma)` these are the coefficients of the expansion
+$`f = \sum_q a_q \mathrm{He}_q`
+({name (scope := "TauCeti.Probability.Distributions.Gaussian.Hermite.Parseval")}`TauCeti.hasSum_gaussianHermite_expansion`
+writes it in the normalized basis $`\mathrm{He}_q / \sqrt{q!}`). The Hermite rank of $`f` is the
+least $`q \ge 1` with $`a_q \ne 0`, and $`0` when every $`a_q` with $`q \ge 1` vanishes. It is the
+rank that enters the Breuer–Major theorem.
 
 ## Main definitions
 
-* `TauCeti.hermiteCoeff f q`: the Hermite coefficient `a_q = (1 / q!) ∫ f He_q dγ`.
-* `TauCeti.hermiteRank f`: the least `q ≥ 1` with `a_q ≠ 0`, and `0` if there is none.
+* {forward_lean}`TauCeti.hermiteCoeff f q`: the Hermite coefficient
+  $`a_q = \frac{1}{q!} \int f \, \mathrm{He}_q \, d\gamma`.
+* {forward_lean}`TauCeti.hermiteRank f`: the least $`q \ge 1` with $`a_q \ne 0`, and $`0` if there
+  is none.
 
 ## Main results
 
-* `TauCeti.hermiteCoeff_hermite`: the coefficients of `He_n` are `δ_{nq}`.
-* `TauCeti.hermiteRank_eq_iff`: `hermiteRank f = d ≥ 1` exactly when `a_d ≠ 0` and `a_q = 0`
-  for `1 ≤ q < d`; `TauCeti.hermiteRank_eq_zero_iff`: the rank is `0` exactly when `a_q = 0` for
-  every `q ≥ 1`.
-* `TauCeti.hermiteRank_hermite`: `He_q` has Hermite rank `q`.
-* `TauCeti.hermiteRank_abs_sub`: `|x| - √(2/π)` has Hermite rank `2`, with
-  `a₁ = 0` and `a₂ = √(2/π) / 2`.
+* {forward}`TauCeti.hermiteCoeff_hermite`: the coefficients of $`\mathrm{He}_n` are $`\delta_{nq}`.
+* {forward}`TauCeti.hermiteRank_eq_iff`: $`\operatorname{hermiteRank}(f) = d \ge 1` exactly when
+  $`a_d \ne 0` and $`a_q = 0` for $`1 \le q < d`; {forward}`TauCeti.hermiteRank_eq_zero_iff`: the
+  rank is $`0` exactly when $`a_q = 0` for every $`q \ge 1`.
+* {forward}`TauCeti.hermiteRank_hermite`: $`\mathrm{He}_q` has Hermite rank $`q`.
+* {forward}`TauCeti.hermiteRank_abs_sub`: $`|x| - \sqrt{2/\pi}` has Hermite rank $`2`, with
+  $`a_1 = 0` and $`a_2 = \sqrt{2/\pi} / 2`.
 
 ## References
 
-* I. Nourdin and G. Peccati, *Normal Approximations with Malliavin Calculus*, Cambridge University
+* I. Nourdin and G. Peccati, _Normal Approximations with Malliavin Calculus_, Cambridge University
   Press, 2012, (7.2.1), Definition 7.2.1 and Example 7.2.2, p. 129.
-* D. Nualart and E. Nualart, *Introduction to Malliavin Calculus*, Cambridge University Press,
+* D. Nualart and E. Nualart, _Introduction to Malliavin Calculus_, Cambridge University Press,
   2018, p. 143.
 -/
 
@@ -52,19 +59,20 @@ open MeasureTheory ProbabilityTheory Polynomial Real
 
 namespace TauCeti
 
-/-- The `q`-th Hermite coefficient `a_q = (1 / q!) ∫ f He_q dγ` of a real function `f` against
-the standard Gaussian measure. For `f ∈ L²(γ)` these are the coefficients of the expansion
-`f = ∑_q a_q He_q` (`TauCeti.hasSum_gaussianHermite_expansion` writes it in the normalized
-basis). It is `0` when `f He_q` is not integrable. -/
+/-- The {lean}`q`-th Hermite coefficient $`a_q = \frac{1}{q!} \int f \, \mathrm{He}_q \, d\gamma` of
+a real function {lean}`f` against the standard Gaussian measure. For $`f \in L^2(\gamma)` these are
+the coefficients of the expansion $`f = \sum_q a_q \mathrm{He}_q`
+({name (scope := "TauCeti.Probability.Distributions.Gaussian.Hermite.Parseval")}`TauCeti.hasSum_gaussianHermite_expansion`
+writes it in the normalized basis). It is $`0` when $`f \, \mathrm{He}_q` is not integrable. -/
 noncomputable def hermiteCoeff (f : ℝ → ℝ) (q : ℕ) : ℝ :=
   (∫ x, f x * aeval x (hermite q) ∂gaussianReal 0 1) / q.factorial
 
-/-- The defining formula of `hermiteCoeff`. -/
+/-- The defining formula of {name}`hermiteCoeff`. -/
 theorem hermiteCoeff_def (f : ℝ → ℝ) (q : ℕ) :
     hermiteCoeff f q = (∫ x, f x * aeval x (hermite q) ∂gaussianReal 0 1) / q.factorial :=
   (rfl)
 
-/-- The `0`-th Hermite coefficient is the Gaussian mean. -/
+/-- The $`0`-th Hermite coefficient is the Gaussian mean. -/
 theorem hermiteCoeff_zero_right (f : ℝ → ℝ) :
     hermiteCoeff f 0 = ∫ x, f x ∂gaussianReal 0 1 := by
   simp [hermiteCoeff_def]
@@ -79,24 +87,24 @@ theorem hermiteCoeff_const_mul (c : ℝ) (f : ℝ → ℝ) (q : ℕ) :
     hermiteCoeff (fun x ↦ c * f x) q = c * hermiteCoeff f q := by
   simp_rw [hermiteCoeff_def, mul_assoc, integral_const_mul, mul_div_assoc]
 
-/-- Hermite coefficients are additive on functions `f`, `g` for which `f He_q` and `g He_q` are
-integrable. -/
+/-- Hermite coefficients are additive on functions {lean}`f`, {lean}`g` for which
+$`f \, \mathrm{He}_q` and $`g \, \mathrm{He}_q` are integrable. -/
 theorem hermiteCoeff_add {f g : ℝ → ℝ} {q : ℕ}
     (hf : Integrable (fun x ↦ f x * aeval x (hermite q)) (gaussianReal 0 1))
     (hg : Integrable (fun x ↦ g x * aeval x (hermite q)) (gaussianReal 0 1)) :
     hermiteCoeff (fun x ↦ f x + g x) q = hermiteCoeff f q + hermiteCoeff g q := by
   simp_rw [hermiteCoeff_def, add_mul, integral_add hf hg, add_div]
 
-/-- Hermite coefficients are subtractive on functions `f`, `g` for which `f He_q` and `g He_q`
-are integrable. -/
+/-- Hermite coefficients are subtractive on functions {lean}`f`, {lean}`g` for which
+$`f \, \mathrm{He}_q` and $`g \, \mathrm{He}_q` are integrable. -/
 theorem hermiteCoeff_sub {f g : ℝ → ℝ} {q : ℕ}
     (hf : Integrable (fun x ↦ f x * aeval x (hermite q)) (gaussianReal 0 1))
     (hg : Integrable (fun x ↦ g x * aeval x (hermite q)) (gaussianReal 0 1)) :
     hermiteCoeff (fun x ↦ f x - g x) q = hermiteCoeff f q - hermiteCoeff g q := by
   simp_rw [hermiteCoeff_def, sub_mul, integral_sub hf hg, sub_div]
 
-/-- The Hermite coefficients of `He_n` are `1` at `q = n` and `0` elsewhere, by the orthogonality
-relation `∫ He_n He_q dγ = n! δ_{nq}`. -/
+/-- The Hermite coefficients of $`\mathrm{He}_n` are $`1` at $`q = n` and $`0` elsewhere, by the
+orthogonality relation $`\int \mathrm{He}_n \mathrm{He}_q \, d\gamma = n! \, \delta_{nq}`. -/
 @[simp]
 theorem hermiteCoeff_hermite (n q : ℕ) :
     hermiteCoeff (fun x ↦ aeval x (hermite n)) q = if n = q then 1 else 0 := by
@@ -106,7 +114,8 @@ theorem hermiteCoeff_hermite (n q : ℕ) :
     exact div_self (Nat.cast_ne_zero.2 n.factorial_ne_zero)
   · exact zero_div _
 
-/-- The Hermite coefficients of a constant `c` are `c` at `q = 0` and `0` elsewhere. -/
+/-- The Hermite coefficients of a constant {lean}`c` are {lean}`c` at $`q = 0` and $`0` elsewhere.
+-/
 @[simp]
 theorem hermiteCoeff_const (c : ℝ) (q : ℕ) :
     hermiteCoeff (fun _ ↦ c) q = if q = 0 then c else 0 := by
@@ -119,28 +128,28 @@ theorem hermiteCoeff_const (c : ℝ) (q : ℕ) :
   · simp
   · simp [hq, Ne.symm hq]
 
-/-- The Hermite rank of a real function `f`: the least `q ≥ 1` with a nonzero Hermite coefficient
-`hermiteCoeff f q`, and `0` when every such coefficient vanishes. -/
+/-- The Hermite rank of a real function {lean}`f`: the least $`q \ge 1` with a nonzero Hermite
+coefficient {forward_lean}`hermiteCoeff f q`, and $`0` when every such coefficient vanishes. -/
 noncomputable def hermiteRank (f : ℝ → ℝ) : ℕ :=
   sInf {q | 1 ≤ q ∧ hermiteCoeff f q ≠ 0}
 
-/-- The defining formula of `hermiteRank`. -/
+/-- The defining formula of {name}`hermiteRank`. -/
 theorem hermiteRank_def (f : ℝ → ℝ) :
     hermiteRank f = sInf {q | 1 ≤ q ∧ hermiteCoeff f q ≠ 0} :=
   (rfl)
 
-/-- The Hermite rank is at most every `q ≥ 1` with a nonzero coefficient. -/
+/-- The Hermite rank is at most every $`q \ge 1` with a nonzero coefficient. -/
 theorem hermiteRank_le {f : ℝ → ℝ} {q : ℕ} (hq : 1 ≤ q) (h : hermiteCoeff f q ≠ 0) :
     hermiteRank f ≤ q :=
   Nat.sInf_le ⟨hq, h⟩
 
-/-- The Hermite coefficients of order `1 ≤ q` below the rank vanish. -/
+/-- The Hermite coefficients of order $`1 \le q` below the rank vanish. -/
 theorem hermiteCoeff_eq_zero_of_lt_hermiteRank {f : ℝ → ℝ} {q : ℕ} (hq : 1 ≤ q)
     (h : q < hermiteRank f) : hermiteCoeff f q = 0 := by
   by_contra h'
   exact (hermiteRank_le hq h').not_gt h
 
-/-- The Hermite rank is `0` exactly when every Hermite coefficient of order `q ≥ 1` vanishes. -/
+/-- The Hermite rank is $`0` exactly when every Hermite coefficient of order $`q \ge 1` vanishes. -/
 theorem hermiteRank_eq_zero_iff {f : ℝ → ℝ} :
     hermiteRank f = 0 ↔ ∀ q, 1 ≤ q → hermiteCoeff f q = 0 := by
   rw [hermiteRank_def, Nat.sInf_eq_zero]
@@ -152,7 +161,7 @@ theorem hermiteRank_eq_zero_iff {f : ℝ → ℝ} :
   · intro h
     exact Or.inr (Set.eq_empty_iff_forall_notMem.2 fun q hq ↦ hq.2 (h q hq.1))
 
-/-- A nonzero Hermite rank is at least `1`. -/
+/-- A nonzero Hermite rank is at least $`1`. -/
 theorem one_le_hermiteRank {f : ℝ → ℝ} (h : hermiteRank f ≠ 0) : 1 ≤ hermiteRank f :=
   Nat.one_le_iff_ne_zero.2 h
 
@@ -164,8 +173,8 @@ theorem hermiteCoeff_hermiteRank_ne_zero {f : ℝ → ℝ} (h : hermiteRank f �
     exact h (by rw [hermiteRank_def, Set.not_nonempty_iff_eq_empty.1 hne, Nat.sInf_empty])
   exact (Nat.sInf_mem hne).2
 
-/-- **Characterization of the Hermite rank.** For `d ≥ 1`, `hermiteRank f = d` exactly when the
-coefficient of order `d` is nonzero and those of orders `1 ≤ q < d` vanish. -/
+/-- *Characterization of the Hermite rank.* For $`d \ge 1`, {lean}`hermiteRank f = d` exactly when
+the coefficient of order {lean}`d` is nonzero and those of orders $`1 \le q < d` vanish. -/
 theorem hermiteRank_eq_iff {f : ℝ → ℝ} {d : ℕ} (hd : 1 ≤ d) :
     hermiteRank f = d ↔ hermiteCoeff f d ≠ 0 ∧ ∀ q, 1 ≤ q → q < d → hermiteCoeff f q = 0 := by
   constructor
@@ -178,23 +187,25 @@ theorem hermiteRank_eq_iff {f : ℝ → ℝ} {d : ℕ} (hd : 1 ≤ d) :
     · exact hd' (hermiteRank_eq_zero_iff.1 h0 d hd)
     · exact hermiteCoeff_hermiteRank_ne_zero hpos.ne' (hlt _ hpos hr)
 
-/-- **The Hermite rank of `He_q`** is `q`; for `q = 0` this is the convention that a function
-with no nonzero coefficient of order `≥ 1` has rank `0`. -/
+/-- *The Hermite rank of $`\mathrm{He}_q`* is {lean}`q`; for $`q = 0` this is the convention that a
+function with no nonzero coefficient of order $`\ge 1` has rank $`0`. -/
 @[simp]
 theorem hermiteRank_hermite (q : ℕ) : hermiteRank (fun x ↦ aeval x (hermite q)) = q := by
   rcases Nat.eq_zero_or_pos q with rfl | hq
   · exact hermiteRank_eq_zero_iff.2 fun n hn ↦ by simp; omega
   · exact (hermiteRank_eq_iff hq).2 ⟨by simp, fun n _ hn ↦ by simp; omega⟩
 
-/-- The first Hermite coefficient of `|x| - √(2/π)` vanishes, since `(|x| - √(2/π)) x` is odd. -/
+/-- The first Hermite coefficient of $`|x| - \sqrt{2/\pi}` vanishes, since $`(|x| - \sqrt{2/\pi}) x`
+is odd. -/
 theorem hermiteCoeff_abs_sub_one : hermiteCoeff (fun x ↦ |x| - √(2 / π)) 1 = 0 := by
   have h := IsGaussian.integral_comp_sub_eq_zero_of_odd (gaussianReal 0 1)
     (f := fun x : ℝ ↦ (|x| - √(2 / π)) * x) fun x ↦ by simp only [abs_neg]; ring
   simp only [id_eq, integral_id_gaussianReal, sub_zero] at h
   simp only [hermiteCoeff_def, hermite_one, aeval_X, Nat.factorial_one, Nat.cast_one, div_one, h]
 
-/-- The second Hermite coefficient of `|x| - √(2/π)` is `√(2/π) / 2`: with `E|X| = √(2/π)`,
-`E|X|³ = 2 √(2/π)` and `E X² = 1` for `X ∼ N(0, 1)`, `E[(|X| - √(2/π)) (X² - 1)] = √(2/π)`. -/
+/-- The second Hermite coefficient of $`|x| - \sqrt{2/\pi}` is $`\sqrt{2/\pi} / 2`: with
+$`E|X| = \sqrt{2/\pi}`, $`E|X|^3 = 2 \sqrt{2/\pi}` and $`E X^2 = 1` for $`X \sim N(0, 1)`,
+$`E[(|X| - \sqrt{2/\pi}) (X^2 - 1)] = \sqrt{2/\pi}`. -/
 theorem hermiteCoeff_abs_sub_two : hermiteCoeff (fun x ↦ |x| - √(2 / π)) 2 = √(2 / π) / 2 := by
   set c := √(2 / π) with hc
   have hpt (x : ℝ) : (|x| - c) * aeval x (hermite 2) = |x| ^ 3 - |x| - c * x ^ 2 + c := by
@@ -219,8 +230,8 @@ theorem hermiteCoeff_abs_sub_two : hermiteCoeff (fun x ↦ |x| - √(2 / π)) 2 
   simp [integral_const_mul, h1, h2, h3, Nat.factorial]
   ring
 
-/-- **The Hermite rank of `|x| - √(2/π)`** is `2`: its first coefficient vanishes and its second
-is `√(2/π) / 2 ≠ 0`. -/
+/-- *The Hermite rank of $`|x| - \sqrt{2/\pi}`* is $`2`: its first coefficient vanishes and its
+second is $`\sqrt{2/\pi} / 2 \ne 0`. -/
 theorem hermiteRank_abs_sub : hermiteRank (fun x ↦ |x| - √(2 / π)) = 2 := by
   refine (hermiteRank_eq_iff one_le_two).2 ⟨?_, fun q hq hq2 ↦ ?_⟩
   · rw [hermiteCoeff_abs_sub_two]

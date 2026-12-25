@@ -9,36 +9,40 @@ public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import TauCeti.MeasureTheory.Integral.PrekopaLeindler.Basic
 import TauCeti.Probability.Distributions.Gaussian.Density
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian measures have the Prékopa–Leindler property
 
 The standard Gaussian measure on a finite-dimensional real inner product space has a log-concave
 density with respect to volume, so it inherits the Prékopa–Leindler property of volume at every
-weight `0 ≤ θ ≤ 1`. A multivariate Gaussian measure is the image of a standard Gaussian under an
-affine map, so it has the property as well; degenerate covariance matrices are allowed.
+weight $`0 \le \theta \le 1`. A multivariate Gaussian measure is the image of a standard Gaussian
+under an affine map, so it has the property as well; degenerate covariance matrices are allowed.
 
 For a centered multivariate Gaussian measure, which is negation-invariant, this gives
-**Anderson's inequality**: a measurable, convex set that is symmetric about the origin has at
+*Anderson's inequality*: a measurable, convex set that is symmetric about the origin has at
 least the Gaussian mass of each of its translates.
 
 ## Main results
 
-* `TauCeti.Probability.hasPrekopaLeindler_stdGaussian`: the standard Gaussian measure has the
-  Prékopa–Leindler property.
-* `TauCeti.Probability.hasPrekopaLeindler_multivariateGaussian`: every multivariate Gaussian
-  measure has the Prékopa–Leindler property.
-* `TauCeti.Probability.multivariateGaussian_preimage_add_le`: Anderson's inequality for a
+* {forward}`TauCeti.Probability.hasPrekopaLeindler_stdGaussian`: the standard Gaussian measure has
+  the Prékopa–Leindler property.
+* {forward}`TauCeti.Probability.hasPrekopaLeindler_multivariateGaussian`: every multivariate
+  Gaussian measure has the Prékopa–Leindler property.
+* {forward}`TauCeti.Probability.multivariateGaussian_preimage_add_le`: Anderson's inequality for a
   centered multivariate Gaussian measure.
 
 ## References
 
 * T. W. Anderson, *The integral of a symmetric unimodal function over a symmetric convex set and
-  some probability inequalities*, Proc. Amer. Math. Soc. **6** (1955), 170–176.
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Lemma 8.5.
+  some probability inequalities*, Proc. Amer. Math. Soc. *6* (1955), 170–176.
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Lemma 8.5.
 
-The proofs are adapted from the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>),
-file `CKSD/Asymptotics/LAN/GaussianAnderson.lean`.
+The proofs are adapted from the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`),
+file
+[CKSD/Asymptotics/LAN/GaussianAnderson.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Asymptotics/LAN/GaussianAnderson.lean).
 -/
 
 public section
@@ -51,7 +55,7 @@ open scoped MatrixOrder
 namespace TauCeti.Probability
 
 /-- The standard Gaussian measure on a finite-dimensional real inner product space has the
-Prékopa–Leindler property at every weight `0 ≤ θ ≤ 1`, including in dimension zero. -/
+Prékopa–Leindler property at every weight $`0 \le \theta \le 1`, including in dimension zero. -/
 theorem hasPrekopaLeindler_stdGaussian (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] {θ : ℝ} (hθ₀ : 0 ≤ θ)
     (hθ₁ : θ ≤ 1) : (stdGaussian E).HasPrekopaLeindler θ := by
@@ -66,7 +70,7 @@ theorem hasPrekopaLeindler_stdGaussian (E : Type*) [NormedAddCommGroup E] [Inner
   ring
 
 /-- A multivariate Gaussian measure has the Prékopa–Leindler property at every weight
-`0 ≤ θ ≤ 1`. The covariance matrix may be degenerate. -/
+$`0 \le \theta \le 1`. The covariance matrix may be degenerate. -/
 theorem hasPrekopaLeindler_multivariateGaussian {ι : Type*} [Fintype ι] [DecidableEq ι]
     (μ : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) {θ : ℝ} (hθ₀ : 0 ≤ θ) (hθ₁ : θ ≤ 1) :
     (multivariateGaussian μ S).HasPrekopaLeindler θ := by
@@ -78,7 +82,7 @@ theorem hasPrekopaLeindler_multivariateGaussian {ι : Type*} [Fintype ι] [Decid
   simp only [map_add, map_smul, smul_add]
   module
 
-/-- **Anderson's inequality** for a centered multivariate Gaussian measure: translating a
+/-- *Anderson's inequality* for a centered multivariate Gaussian measure: translating a
 measurable, convex set that is symmetric about the origin cannot increase its mass. The
 covariance matrix may be degenerate. -/
 theorem multivariateGaussian_preimage_add_le {ι : Type*} [Fintype ι] [DecidableEq ι]

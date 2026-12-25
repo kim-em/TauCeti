@@ -13,30 +13,34 @@ import TauCeti.Probability.Distributions.Gaussian.Periodization
 import TauCeti.MeasureTheory.Measure.AddCircle
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wrapped normal law in the fixed angle chart
 
-`wrappedNormalAngleMeasure` reads a wrapped normal circle point in `[-π, π)`. At positive
-variance its real density is the periodized Gaussian density. Its cdf is the integral
-of that density from `-π`, with zero and one extensions outside the chart. Interior quantiles
-are the unique roots of this integral, vary continuously and strictly increasingly with the
-probability level, and tend to the chart endpoints. Since the chart is bounded, every exponential
-moment of its real coordinate exists.
+{forward (full := TauCeti.Probability.wrappedNormalAngleMeasure)}`wrappedNormalAngleMeasure` reads a
+wrapped normal circle point in $`[-\pi, \pi)`. At positive variance its real density is the
+periodized Gaussian density. Its cdf is the integral of that density from $`-\pi`, with zero and one
+extensions outside the chart. Interior quantiles are the unique roots of this integral, vary
+continuously and strictly increasingly with the probability level, and tend to the chart endpoints.
+Since the chart is bounded, every exponential moment of its real coordinate exists.
 
 At variance zero the angle law is the Dirac mass at the chosen representative of the location.
 The location parameter remains a circle point, so the formulas are independent of its real
 representative. The cdf uses the fixed chart rather than a chart centered at the location.
 
 The fixed-chart interface follows
-`TauCeti.Probability.wrappedCauchyAngleMeasure_eq_withDensity` and its cdf/quantile theory in
-`TauCeti.Probability.Distributions.WrappedCauchy.Angle`. The proofs use the shared Haar chart
-transport and measure-level cdf/quantile APIs. The cdf also equals the absolutely convergent
-sum of Gaussian probabilities of the translated intervals.
+{name (scope := "TauCeti.Probability.Distributions.WrappedCauchy.Angle")}`TauCeti.Probability.wrappedCauchyAngleMeasure_eq_withDensity`
+and its cdf/quantile theory in
+{module -checked}`TauCeti.Probability.Distributions.WrappedCauchy.Angle`. The proofs use the shared
+Haar chart transport and measure-level cdf/quantile APIs. The cdf also equals the absolutely
+convergent sum of Gaussian probabilities of the translated intervals.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), section 3.5.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), section 3.5.
 -/
 
 public section
@@ -54,18 +58,18 @@ local instance wrappedNormalAnglePeriodPos : Fact (0 < 2 * π) := ⟨two_pi_pos�
 variable {m : AddCircle (2 * π)} {v : ℝ≥0} {x u : ℝ}
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- The real angle of a wrapped normal point, chosen in `[-π, π)`. Zero variance gives the
+/-- The real angle of a wrapped normal point, chosen in $`[-\pi, \pi)`. Zero variance gives the
 Dirac mass at the chosen representative of the location. -/
 def wrappedNormalAngleMeasure (m : AddCircle (2 * π)) (v : ℝ≥0) : Measure ℝ :=
   (wrappedNormalMeasure m v).map (fun θ ↦ (AddCircle.equivIco (2 * π) (-π) θ : ℝ))
 
-/-- The angle law is the pushforward under the representative in `[-π, π)`. -/
+/-- The angle law is the pushforward under the representative in $`[-\pi, \pi)`. -/
 theorem wrappedNormalAngleMeasure_def (m : AddCircle (2 * π)) (v : ℝ≥0) :
     wrappedNormalAngleMeasure m v =
       (wrappedNormalMeasure m v).map (fun θ ↦ (AddCircle.equivIco (2 * π) (-π) θ : ℝ)) := by
   rw [wrappedNormalAngleMeasure]
 
-/-- Zero variance gives the Dirac mass at the location's representative in `[-π, π)`. -/
+/-- Zero variance gives the Dirac mass at the location's representative in $`[-\pi, \pi)`. -/
 @[simp]
 theorem wrappedNormalAngleMeasure_zero_var (m : AddCircle (2 * π)) :
     wrappedNormalAngleMeasure m 0 =
@@ -78,7 +82,7 @@ instance isProbabilityMeasure_wrappedNormalAngleMeasure (m : AddCircle (2 * π))
   rw [wrappedNormalAngleMeasure_def]
   infer_instance
 
-/-- The angle density is the lifted Haar density divided by `2π`, restricted to the
+/-- The angle density is the lifted Haar density divided by $`2\pi`, restricted to the
 fixed chart. -/
 theorem wrappedNormalAngleMeasure_eq_withDensity (hv : v ≠ 0) :
     wrappedNormalAngleMeasure m v = (volume.restrict (Ico (-π) π)).withDensity
@@ -93,15 +97,16 @@ theorem wrappedNormalAngleMeasure_eq_withDensity (hv : v ≠ 0) :
   rw [ENNReal.ofReal_div_of_pos two_pi_pos, div_eq_mul_inv, mul_comm]
 
 /-- The Lebesgue density of the wrapped normal angle in the fixed chart. It vanishes outside
-`[-π, π)`; at zero variance it is the zero function because the law is a point mass. -/
+$`[-\pi, \pi)`; at zero variance it is the zero function because the law is a point mass. -/
 def wrappedNormalAnglePDFReal (m : AddCircle (2 * π)) (v : ℝ≥0) (t : ℝ) : ℝ :=
   (Ico (-π) π).indicator (fun s ↦ wrappedNormalPDFReal m v s / (2 * π)) t
 
-/-- The `ℝ≥0∞`-valued Lebesgue density of the wrapped normal angle in the fixed chart. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Lebesgue density of the wrapped normal angle in the fixed
+chart. -/
 def wrappedNormalAnglePDF (m : AddCircle (2 * π)) (v : ℝ≥0) (t : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (wrappedNormalAnglePDFReal m v t)
 
-/-- The extended-real angle density is obtained by applying `ENNReal.ofReal`. -/
+/-- The extended-real angle density is obtained by applying {name}`ENNReal.ofReal`. -/
 theorem wrappedNormalAnglePDF_def (m : AddCircle (2 * π)) (v : ℝ≥0) (t : ℝ) :
     wrappedNormalAnglePDF m v t = ENNReal.ofReal (wrappedNormalAnglePDFReal m v t) := by
   rw [wrappedNormalAnglePDF]
@@ -133,8 +138,8 @@ theorem wrappedNormalAnglePDFReal_nonneg (m : AddCircle (2 * π)) (v : ℝ≥0) 
     exact div_nonneg (wrappedNormalPDFReal_nonneg m v t) two_pi_pos.le
   · rw [wrappedNormalAnglePDFReal_of_notMem ht]
 
-/-- Converting the fixed-chart wrapped normal density to `ℝ≥0∞` and back recovers its real
-value. -/
+/-- Converting the fixed-chart wrapped normal density to $`\mathbb{R}\ge0\infty` and back recovers
+its real value. -/
 @[simp]
 theorem toReal_wrappedNormalAnglePDF (m : AddCircle (2 * π)) (v : ℝ≥0) (t : ℝ) :
     (wrappedNormalAnglePDF m v t).toReal = wrappedNormalAnglePDFReal m v t :=
@@ -146,7 +151,7 @@ theorem measurable_wrappedNormalAnglePDFReal (m : AddCircle (2 * π)) (v : ℝ�
   (((continuous_wrappedNormalPDFReal m v).comp (AddCircle.continuous_mk' _)).measurable.div_const _)
     |>.indicator measurableSet_Ico
 
-/-- The `ℝ≥0∞`-valued fixed-chart wrapped normal density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued fixed-chart wrapped normal density is measurable. -/
 theorem measurable_wrappedNormalAnglePDF (m : AddCircle (2 * π)) (v : ℝ≥0) :
     Measurable (wrappedNormalAnglePDF m v) :=
   ENNReal.measurable_ofReal.comp (measurable_wrappedNormalAnglePDFReal m v)
@@ -219,7 +224,7 @@ theorem continuous_cdf_wrappedNormalAngleMeasure (m : AddCircle (2 * π)) {v : �
   exact Measure.continuous_cdf_of_noAtoms _
 
 /-- The topological support of the angle law is the closed chart interval. Both
-endpoints belong to the support although the chosen representatives exclude `π`. -/
+endpoints belong to the support although the chosen representatives exclude $`\pi`. -/
 @[simp]
 theorem support_wrappedNormalAngleMeasure (hv : v ≠ 0) :
     (wrappedNormalAngleMeasure m v).support = Icc (-π) π := by
@@ -241,7 +246,7 @@ theorem support_wrappedNormalAngleMeasure (hv : v ≠ 0) :
     rw [hclosure]
     exact Ico_subset_Icc_self (Set.support_indicator_subset ht)
 
-/-- On the closed chart interval the cdf is the integral of the angle density from `-π`. -/
+/-- On the closed chart interval the cdf is the integral of the angle density from $`-\pi`. -/
 theorem cdf_wrappedNormalAngleMeasure_eq_integral (hv : v ≠ 0) (hx : x ∈ Icc (-π) π) :
     cdf (wrappedNormalAngleMeasure m v) x =
       (∫ t in (-π)..x, wrappedNormalPDFReal m v t) / (2 * π) := by
@@ -256,7 +261,7 @@ theorem cdf_wrappedNormalAngleMeasure_eq_integral (hv : v ≠ 0) (hx : x ∈ Icc
     ← intervalIntegral.integral_of_le hx.1, intervalIntegral.integral_div]
 
 /-- On the closed chart, the wrapped normal cdf is the convergent sum of the Gaussian
-probabilities of all period-translates of `(-π, x]`. The sum is over integers, so convergence
+probabilities of all period-translates of $`(-\pi, x]`. The sum is over integers, so convergence
 is unconditional (and hence absolute). -/
 theorem hasSum_gaussianReal_wrappedNormalAngleMeasure (a : ℝ) (hv : v ≠ 0)
     (hx : x ∈ Icc (-π) π) :
@@ -384,7 +389,7 @@ theorem continuousOn_quantile_wrappedNormalAngleMeasure (hv : v ≠ 0) :
     (strictMonoOn_cdf_wrappedNormalAngleMeasure hv)
     (fun _ hu ↦ Ioo_subset_Icc_self (quantile_wrappedNormalAngleMeasure_mem_Ioo hv hu))
 
-/-- Angle quantiles tend to `-π` as the probability level decreases to zero. -/
+/-- Angle quantiles tend to $`-\pi` as the probability level decreases to zero. -/
 theorem tendsto_quantile_wrappedNormalAngleMeasure_nhdsGT_zero (hv : v ≠ 0) :
     Tendsto (wrappedNormalAngleMeasure m v).quantile (𝓝[>] 0) (𝓝 (-π)) := by
   apply EReal.tendsto_coe.1
@@ -392,7 +397,7 @@ theorem tendsto_quantile_wrappedNormalAngleMeasure_nhdsGT_zero (hv : v ≠ 0) :
     ((ae_mem_Ico_wrappedNormalAngleMeasure m v).mono fun _ ht ↦ ht.1)
     (fun _ hx ↦ (cdf_wrappedNormalAngleMeasure_pos_iff hv).2 hx)
 
-/-- Angle quantiles tend to `π` as the probability level increases to one. -/
+/-- Angle quantiles tend to $`\pi` as the probability level increases to one. -/
 theorem tendsto_quantile_wrappedNormalAngleMeasure_nhdsLT_one (hv : v ≠ 0) :
     Tendsto (wrappedNormalAngleMeasure m v).quantile (𝓝[<] 1) (𝓝 π) := by
   apply EReal.tendsto_coe.1
@@ -416,7 +421,8 @@ open TauCeti.Probability
 
 attribute [local instance] wrappedNormalAnglePeriodPos
 
-/-- Reading a wrapped normal random circle point in `[-π, π)` gives the fixed-chart angle law. -/
+/-- Reading a wrapped normal random circle point in $`[-\pi, \pi)` gives the fixed-chart angle law.
+-/
 theorem HasLaw.angle_wrappedNormalMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → AddCircle (2 * π)} {m : AddCircle (2 * π)} {v : ℝ≥0}
     (hX : HasLaw X (wrappedNormalMeasure m v) P) :

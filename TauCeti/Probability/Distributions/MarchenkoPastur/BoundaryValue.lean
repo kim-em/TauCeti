@@ -11,55 +11,63 @@ import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.Polynomial.CauchyBound
 import TauCeti.Basic.Complex.OfRealSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary values of the Marchenko–Pastur transform on the bulk
 
-For an aspect ratio `y > 0`, write `m(z) = ∫ (t - z)⁻¹ d(marchenkoPastur y)(t)`. At a point `x > 0`
-of the closed bulk `[(1 - √y)², (1 + √y)²]` the discriminant `(x + y - 1)² - 4 y x` of the real
-quadratic `y x w² + (x + y - 1) w + 1 = 0` is nonpositive, so its roots are the conjugate pair
+For an aspect ratio $`y > 0`, write
+$`m(z) = \int (t - z)^{-1} \, d(\operatorname{marchenkoPastur}(y))(t)`. At a point $`x > 0` of the
+closed bulk $`[(1 - \sqrt{y})^2, (1 + \sqrt{y})^2]` the discriminant $`(x + y - 1)^2 - 4 y x` of the
+real quadratic $`y x w^2 + (x + y - 1) w + 1 = 0` is nonpositive, so its roots are the conjugate
+pair
 
-`r = (1 - y - x) / (2 y x) + i √(4 y x - (x + y - 1)²) / (2 y x)` and `conj r`,
+$`r = \frac{1 - y - x}{2 y x} + i \frac{\sqrt{4 y x - (x + y - 1)^2}}{2 y x}` and
+$`\operatorname{conj}(r)`,
 
-with `Im r ≥ 0`. We show that `m(z) → r` as `z → x` through the upper half-plane. The proof is
-quantitative and uses only the quadratic equation of `m` off the support: subtracting the real
-quadratic at `x` from the quadratic at `z` gives
+with $`\operatorname{Im} r \ge 0`. We show that $`m(z) \to r` as $`z \to x` through the upper
+half-plane. The proof is quantitative and uses only the quadratic equation of $`m` off the support:
+subtracting the real quadratic at $`x` from the quadratic at $`z` gives
 
-`y x (m - r) (m - conj r) = -(z - x) m (y m + 1)`,
+$`y(x, m - r, m - \operatorname{conj}(r)) = -(z - x)(m, y(m) + 1)`,
 
-Cauchy's root bound for that quadratic bounds `|m(z)|` near `x ≠ 0`, and `|m - r| ≤ |m - conj r|`
-because `m` and `r` lie in the closed upper half-plane. Hence `|m(z) - r|² = O(|z - x|)`; no root
-selection or continuity of a square-root branch is needed, and the edges of the bulk, where `r` is
-real, are included as long as `x > 0`.
+Cauchy's root bound for that quadratic bounds $`|m(z)|` near $`x \ne 0`, and
+$`|m - r| \le |m - \operatorname{conj}(r)|` because $`m` and $`r` lie in the closed upper
+half-plane. Hence $`|m(z) - r|^2 = O(|z - x|)`; no root selection or continuity of a square-root
+branch is needed, and the edges of the bulk, where $`r` is real, are included as long as $`x > 0`.
 
-Ledoit and Péché's nonlinear-shrinkage weight is `δ(x) = x / |1 - y - y x m(x + i0)|²`. For the
-identity population, `ν = δ₁`, the sample law is `MP_y`; there `w = 1 - y - y z m(z)` solves
-`w² - (1 - y + z) w + z = 0`
-(`TauCeti.Probability.one_sub_sub_mul_resolventTransform_marchenkoPastur_quadratic_eq_zero`). For
-`y > 0` and `x > 0` in the closed bulk, the boundary value of `w` at `x` has `|w|² = x` (the
-product of the two conjugate roots of `w² - (1 - y + x) w + x`), so the weight tends to `1` at
-every such `x`, matching `uᵢ* I uᵢ = 1` for the identity population.
+Ledoit and Péché's nonlinear-shrinkage weight is $`\delta(x) = x / |1 - y - y x m(x + i0)|^2`. For
+the identity population, $`\nu = \delta_1`, the sample law is $`\operatorname{MP}_y`; there
+$`w = 1 - y - y z m(z)` solves $`w^2 - (1 - y + z) w + z = 0`
+({name}`TauCeti.Probability.one_sub_sub_mul_resolventTransform_marchenkoPastur_quadratic_eq_zero`).
+For $`y > 0` and $`x > 0` in the closed bulk, the boundary value of $`w` at $`x` has $`|w|^2 = x`
+(the product of the two conjugate roots of $`w^2 - (1 - y + x) w + x`), so the weight tends to $`1`
+at every such $`x`, matching $`u_i^* I u_i = 1` for the identity population.
 
 ## Main results
 
-* `TauCeti.Probability.tendsto_resolventTransform_marchenkoPastur_of_mem_Icc`: for `y > 0` and
-  `x > 0` in the closed bulk, `m(z) → r` as `z → x` with `Im z > 0`.
-* `TauCeti.Probability.tendsto_resolventTransform_marchenkoPastur_add_mul_I_of_mem_Icc`: for
-  `y > 0` and `x > 0` in the closed bulk, the vertical form `m(x + i ε) → r` as `ε → 0⁺`.
-* `TauCeti.Probability.tendsto_pi_inv_mul_im_resolventTransform_marchenkoPastur_of_mem_Icc`: for
-  `y > 0` and `x > 0` in the closed bulk, Stieltjes inversion recovers the Marchenko–Pastur
+* {forward}`TauCeti.Probability.tendsto_resolventTransform_marchenkoPastur_of_mem_Icc`: for $`y > 0`
+  and $`x > 0` in the closed bulk, $`m(z) \to r` as $`z \to x` with $`\operatorname{Im} z > 0`.
+* {forward}`TauCeti.Probability.tendsto_resolventTransform_marchenkoPastur_add_mul_I_of_mem_Icc`:
+  for $`y > 0` and $`x > 0` in the closed bulk, the vertical form $`m(x + i \varepsilon) \to r` as
+  $`\varepsilon \to 0^+`.
+* {forward}`TauCeti.Probability.tendsto_pi_inv_mul_im_resolventTransform_marchenkoPastur_of_mem_Icc`:
+  for $`y > 0` and $`x > 0` in the closed bulk, Stieltjes inversion recovers the Marchenko–Pastur
   density from the boundary value.
-* `TauCeti.Probability.normSq_one_sub_sub_mul_add_mul_I_eq_of_mem_Icc`: an algebraic identity on
-  the closed bulk, `|1 - y - y x r|² = x` for the explicit expression `r`; for `y > 0` and `x > 0`,
-  `r` is the boundary value of `m` at `x`.
-* `TauCeti.Probability.tendsto_div_normSq_one_sub_sub_mul_resolventTransform_marchenkoPastur`: the
-  Ledoit–Péché weight of `MP_y` tends to `1` at every `x > 0` of the closed bulk.
+* {forward}`TauCeti.Probability.normSq_one_sub_sub_mul_add_mul_I_eq_of_mem_Icc`: an algebraic
+  identity on the closed bulk, $`|1 - y - y x r|^2 = x` for the explicit expression $`r`; for
+  $`y > 0` and $`x > 0`, $`r` is the boundary value of $`m` at $`x`.
+* {forward}`TauCeti.Probability.tendsto_div_normSq_one_sub_sub_mul_resolventTransform_marchenkoPastur`:
+  the Ledoit–Péché weight of $`\operatorname{MP}_y` tends to $`1` at every $`x > 0` of the closed
+  bulk.
 
 ## References
 
-* Z. D. Bai, J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. D. Bai, J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   2nd ed., Springer, 2010, §3.3.1.
-* O. Ledoit, S. Péché, *Eigenvectors of some large sample covariance matrix ensembles*,
+* O. Ledoit, S. Péché, _Eigenvectors of some large sample covariance matrix ensembles_,
   Probab. Theory Related Fields 151 (2011), 233–264, Theorem 1.4 and equation (13).
 -/
 
@@ -74,16 +82,18 @@ namespace TauCeti.Probability
 
 variable {y : ℝ≥0} {x : ℝ} {z : ℂ}
 
-/-- On the closed bulk of `MP_y`, the discriminant `(x + y - 1)² - 4 y x` is nonpositive. -/
+/-- On the closed bulk of $`\operatorname{MP}_y`, the discriminant $`(x + y - 1)^2 - 4 y x` is
+nonpositive. -/
 private lemma add_sub_one_sq_le_four_mul_mul
     (hx : x ∈ Icc ((1 - √(y : ℝ)) ^ 2) ((1 + √(y : ℝ)) ^ 2)) :
     (x + y - 1) ^ 2 ≤ 4 * y * x := by
   have h := add_sub_one_sq_sub_four_mul_mul_eq y x
   nlinarith [mul_nonneg (sub_nonneg.2 hx.2) (sub_nonneg.2 hx.1)]
 
-/-- In the upper half-plane, comparing the quadratic equation of `m = m_{MP_y}` at `z` with the
-real quadratic `y x w² + (x + y - 1) w + 1` at `x`, whose roots are `r` and `conj r` with
-`Im r ≥ 0`, gives `|m(z) - r|² y x ≤ |z - x| |m(z)| (y |m(z)| + 1)`. -/
+/-- In the upper half-plane, comparing the quadratic equation of $`m = m_{\operatorname{MP}_y}` at
+{lean}`z` with the real quadratic $`y x w^2 + (x + y - 1) w + 1` at {lean}`x`, whose roots are
+{lean}`r` and {lean}`conj r` with $`\operatorname{Im} r \ge 0`, gives
+$`|m(z) - r|^2 y x \le |z - x| |m(z)| (y |m(z)| + 1)`. -/
 private lemma sq_norm_resolventTransform_marchenkoPastur_sub_mul_le (hz : 0 < z.im) {r : ℂ}
     (hre : 2 * y * x * r.re = 1 - y - x) (hnormSq : y * x * normSq r = 1) (hr : 0 ≤ r.im) :
     ‖resolventTransform (marchenkoPastur y) z - r‖ ^ 2 * (y * x) ≤
@@ -118,8 +128,8 @@ private lemma sq_norm_resolventTransform_marchenkoPastur_sub_mul_le (hz : 0 < z.
     _ ≤ ‖z - x‖ * (‖m‖ * (y * ‖m‖ + 1)) := by gcongr
 
 open Polynomial in
-/-- Near a real point `x` with `y x ≠ 0`, Cauchy's root bound for the quadratic equation
-`y z m² + (z + y - 1) m + 1 = 0` bounds the Marchenko–Pastur transform `m(z)` in the upper
+/-- Near a real point {lean}`x` with $`y x \ne 0`, Cauchy's root bound for the quadratic equation
+$`y z m^2 + (z + y - 1) m + 1 = 0` bounds the Marchenko–Pastur transform $`m(z)` in the upper
 half-plane. -/
 private lemma exists_eventually_norm_resolventTransform_marchenkoPastur_le
     (hyx : (y : ℝ) * x ≠ 0) :
@@ -140,10 +150,11 @@ private lemma exists_eventually_norm_resolventTransform_marchenkoPastur_le
     linear_combination resolventTransform_marchenkoPastur_quadratic_eq_zero
       (notMem_image_ofReal_of_im_ne_zero (ne_of_gt hz))
 
-/-- For `y > 0`, on the closed bulk `[(1 - √y)², (1 + √y)²]` of `MP_y`, at `x > 0`, the resolvent
-transform `m(z)` tends, as `z → x` through the upper half-plane, to the root
-`(1 - y - x) / (2 y x) + i √(4 y x - (x + y - 1)²) / (2 y x)` of
-`y x w² + (x + y - 1) w + 1 = 0` in the closed upper half-plane. -/
+/-- For $`y > 0`, on the closed bulk $`[(1 - \sqrt{y})^2, (1 + \sqrt{y})^2]` of
+$`\operatorname{MP}_y`, at $`x > 0`, the resolvent transform $`m(z)` tends, as $`z \to x` through
+the upper half-plane, to the root
+$`\frac{1 - y - x}{2 y x} + i \frac{\sqrt{4 y x - (x + y - 1)^2}}{2 y x}` of
+$`y x w^2 + (x + y - 1) w + 1 = 0` in the closed upper half-plane. -/
 theorem tendsto_resolventTransform_marchenkoPastur_of_mem_Icc (hy : 0 < y) (hx0 : 0 < x)
     (hx : x ∈ Icc ((1 - √(y : ℝ)) ^ 2) ((1 + √(y : ℝ)) ^ 2)) :
     Tendsto (resolventTransform (marchenkoPastur y)) (𝓝[{w | 0 < w.im}] (x : ℂ))
@@ -183,9 +194,10 @@ theorem tendsto_resolventTransform_marchenkoPastur_of_mem_Icc (hy : 0 < y) (hx0 
   simp only [Function.comp_def, Real.sqrt_sq (norm_nonneg _), Real.sqrt_zero] at hroot
   exact tendsto_iff_norm_sub_tendsto_zero.2 hroot
 
-/-- The vertical form of `tendsto_resolventTransform_marchenkoPastur_of_mem_Icc`: for `y > 0`, on
-the closed bulk of `MP_y`, at `x > 0`, `m(x + i ε)` tends as `ε → 0⁺` to
-`(1 - y - x) / (2 y x) + i √(4 y x - (x + y - 1)²) / (2 y x)`. -/
+/-- The vertical form of {name}`tendsto_resolventTransform_marchenkoPastur_of_mem_Icc`: for
+$`y > 0`, on the closed bulk of $`\operatorname{MP}_y`, at $`x > 0`, $`m(x + i \varepsilon)` tends
+as $`\varepsilon \to 0^+` to
+$`\frac{1 - y - x}{2 y x} + i \frac{\sqrt{4 y x - (x + y - 1)^2}}{2 y x}`. -/
 theorem tendsto_resolventTransform_marchenkoPastur_add_mul_I_of_mem_Icc (hy : 0 < y)
     (hx0 : 0 < x) (hx : x ∈ Icc ((1 - √(y : ℝ)) ^ 2) ((1 + √(y : ℝ)) ^ 2)) :
     Tendsto (fun ε : ℝ ↦ resolventTransform (marchenkoPastur y) (x + ε * I)) (𝓝[>] 0)
@@ -198,9 +210,11 @@ theorem tendsto_resolventTransform_marchenkoPastur_add_mul_I_of_mem_Icc (hy : 0 
   · filter_upwards [self_mem_nhdsWithin] with ε hε
     simpa using hε
 
-/-- Stieltjes inversion at the boundary value: for `y > 0`, on the closed bulk of `MP_y`, at
-`x > 0`, `π⁻¹ Im m(x + i ε)` tends as `ε → 0⁺` to the Marchenko–Pastur density
-`√(((1 + √y)² - x) (x - (1 - √y)²)) / (2 π y x)` of `marchenkoPastur_eq_withDensity`. -/
+/-- Stieltjes inversion at the boundary value: for $`y > 0`, on the closed bulk of
+$`\operatorname{MP}_y`, at $`x > 0`, $`\pi^{-1} \operatorname{Im} m(x + i \varepsilon)` tends as
+$`\varepsilon \to 0^+` to the Marchenko–Pastur density
+$`\frac{\sqrt{((1 + \sqrt{y})^2 - x)(x - (1 - \sqrt{y})^2)}}{2 \pi y x}` of
+{name}`marchenkoPastur_eq_withDensity`. -/
 theorem tendsto_pi_inv_mul_im_resolventTransform_marchenkoPastur_of_mem_Icc (hy : 0 < y)
     (hx0 : 0 < x) (hx : x ∈ Icc ((1 - √(y : ℝ)) ^ 2) ((1 + √(y : ℝ)) ^ 2)) :
     Tendsto (fun ε : ℝ ↦ π⁻¹ * (resolventTransform (marchenkoPastur y) (x + ε * I)).im)
@@ -215,12 +229,12 @@ theorem tendsto_pi_inv_mul_im_resolventTransform_marchenkoPastur_of_mem_Icc (hy 
   convert h using 2
   field_simp
 
-/-- An algebraic identity on the closed bulk of `MP_y`: with
-`r = (1 - y - x) / (2 y x) + i √(4 y x - (x + y - 1)²) / (2 y x)`, `w = 1 - y - y x r` has
-`|w|² = x`. For `y > 0` and `x > 0`, `r` is the boundary value of `m` at `x`
-(`tendsto_resolventTransform_marchenkoPastur_of_mem_Icc`), so `w` is the boundary value of
-`1 - y - y z m(z)`. When `y x = 0` the closed bulk forces `x + y = 1`, and under `t / 0 = 0` both
-sides are `x² = x`; no boundary value is claimed there. -/
+/-- An algebraic identity on the closed bulk of $`\operatorname{MP}_y`: with
+$`r = \frac{1 - y - x}{2 y x} + i \frac{\sqrt{4 y x - (x + y - 1)^2}}{2 y x}`, $`w = 1 - y - y x r`
+has $`|w|^2 = x`. For $`y > 0` and $`x > 0`, $`r` is the boundary value of $`m` at {lean}`x`
+({name}`tendsto_resolventTransform_marchenkoPastur_of_mem_Icc`), so $`w` is the boundary value of
+$`1 - y - y z m(z)`. When {lean}`(y : ℝ) * x = 0` the closed bulk forces $`x + y = 1`, and under
+$`t / 0 = 0` both sides are $`x^2 = x`; no boundary value is claimed there. -/
 theorem normSq_one_sub_sub_mul_add_mul_I_eq_of_mem_Icc
     (hx : x ∈ Icc ((1 - √(y : ℝ)) ^ 2) ((1 + √(y : ℝ)) ^ 2)) :
     normSq (1 - y - y * x * ((((1 - y - x) / (2 * y * x) : ℝ) : ℂ) +
@@ -248,10 +262,11 @@ theorem normSq_one_sub_sub_mul_add_mul_I_eq_of_mem_Icc
   rw [hw, normSq_add_mul_I]
   linear_combination hs / 4
 
-/-- For the identity population `ν = δ₁`, whose sample law is `MP_y`, the Ledoit–Péché
-nonlinear-shrinkage weight `x / |1 - y - y x m(z)|²` tends to `1` as `z → x` through the upper
-half-plane, at every `x > 0` of the closed bulk: the oracle eigenvalues of the identity are all
-`1`. At `y = 0` the closed bulk is `{1}` and the weight is identically `1`. -/
+/-- For the identity population $`\nu = \delta_1`, whose sample law is $`\operatorname{MP}_y`, the
+Ledoit–Péché nonlinear-shrinkage weight $`x / |1 - y - y x m(z)|^2` tends to $`1` as $`z \to x`
+through the upper half-plane, at every $`x > 0` of the closed bulk: the oracle eigenvalues of the
+identity are all $`1`. At $`y = 0` the closed bulk is $`\{1\}` and the weight is identically $`1`.
+-/
 theorem tendsto_div_normSq_one_sub_sub_mul_resolventTransform_marchenkoPastur (hx0 : 0 < x)
     (hx : x ∈ Icc ((1 - √(y : ℝ)) ^ 2) ((1 + √(y : ℝ)) ^ 2)) :
     Tendsto (fun z ↦ x / normSq (1 - y - y * x * resolventTransform (marchenkoPastur y) z))

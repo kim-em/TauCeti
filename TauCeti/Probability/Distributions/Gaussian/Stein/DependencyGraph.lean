@@ -12,42 +12,49 @@ import TauCeti.Algebra.Order.BigOperators.Sum.Neighbourhood
 import TauCeti.Algebra.Order.Chebyshev
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.Probability.Moments.Covariance.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal approximation of sums with a dependency graph
 
-Let `X : ι → Ω → ℝ` be a finite family of centred random variables with finite fourth moments
-and a dependency graph `N` (`TauCeti.Probability.IsDependencyGraph`) whose neighbourhoods have at
-most `D` elements, and let `s² = Var(∑ᵢ Xᵢ) > 0`. Then the law of `s⁻¹ ∑ᵢ Xᵢ` is within
+Let $`X : \iota \to \Omega \to \mathbb{R}` be a finite family of centred random variables with
+finite fourth moments and a dependency graph $`N` ({name}`TauCeti.Probability.IsDependencyGraph`)
+whose neighbourhoods have at most $`D` elements, and let
+$`s^2 = \operatorname{Var}(\sum_i X_i) > 0`. Then the law of $`s^{-1} \sum_i X_i` is within
 
-  `D² s⁻³ ∑ᵢ E|Xᵢ|³ + 4 D^(3/2) (√π s²)⁻¹ (∑ᵢ E Xᵢ⁴)^(1/2)`
+  $`D^2 s^{-3} \sum_i E|X_i|^3 + 4 D^{3/2} (\sqrt{\pi} s^2)^{-1} (\sum_i E X_i^4)^{1/2}`
 
-of the standard normal law in the `1`-Wasserstein distance.
+of the standard normal law in the $`1`-Wasserstein distance.
 
-This follows from the bound `wassersteinEDist_map_sum_le_of_dependencyNeighbourhoods` in terms of
-`T = ∑ᵢ Xᵢ ∑_{j ∈ N i} Xⱼ`, whose hypothesis is the independence of each `Xᵢ` from the variables
-outside `N i`, once its two terms are bounded by the moments:
+This follows from the bound
+{name (full := TauCeti.Probability.wassersteinEDist_map_sum_le_of_dependencyNeighbourhoods)}`wassersteinEDist_map_sum_le_of_dependencyNeighbourhoods`
+in terms of $`T = \sum_i X_i \sum_{j \in N i} X_j`, whose hypothesis is the independence of each
+$`X_i` from the variables outside $`N i`, once its two terms are bounded by the moments:
 
-* `∑ᵢ E[|Xᵢ| (∑_{j ∈ N i} Xⱼ)²] ≤ D² ∑ᵢ E|Xᵢ|³`, which needs only that the neighbourhoods are
-  symmetric and have at most `D` elements;
-* `Var T ≤ 4 D³ ∑ᵢ E Xᵢ⁴`. Here the full dependency graph property is used: the products
-  `Xᵢ Xⱼ` and `Xₖ Xₗ` are independent unless `k` or `l` lies in `N i ∪ N j`, and this leaves at
-  most `4 D²` correlated pairs `(k, l)` for each pair `(i, j)`.
+* $`\sum_i E[|X_i| (\sum_{j \in N i} X_j)^2] \le D^2 \sum_i E|X_i|^3`, which needs only that the
+  neighbourhoods are symmetric and have at most $`D` elements;
+* $`\operatorname{Var} T \le 4 D^3 \sum_i E X_i^4`. Here the full dependency graph property is used:
+  the products $`X_i X_j` and $`X_k X_l` are independent unless $`k` or $`l` lies in
+  $`N i \cup N j`, and this leaves at most $`4 D^2` correlated pairs $`(k, l)` for each pair
+  $`(i, j)`.
 
-The independence of each `Xᵢ` from the variables outside its neighbourhood alone does not give
-the bound on `Var T`.
+The independence of each $`X_i` from the variables outside its neighbourhood alone does not give
+the bound on $`\operatorname{Var} T`.
 
 ## Main results
 
-* `TauCeti.Probability.sum_integral_abs_mul_sum_sq_le`: the bound on the first term;
-* `TauCeti.Probability.IsDependencyGraph.variance_sum_mul_sum_le`: the bound on `Var T`;
-* `TauCeti.Probability.wassersteinEDist_le_of_isDependencyGraph`: the normal approximation.
+* {forward}`TauCeti.Probability.sum_integral_abs_mul_sum_sq_le`: the bound on the first term;
+* {forward}`TauCeti.Probability.IsDependencyGraph.variance_sum_mul_sum_le`: the bound on
+  $`\operatorname{Var} T`;
+* {forward}`TauCeti.Probability.wassersteinEDist_le_of_isDependencyGraph`: the normal approximation.
 
 ## References
 
-* N. Ross, *Fundamentals of Stein's method*, Probability Surveys 8 (2011), 210–293, Theorem 3.5
+* N. Ross, _Fundamentals of Stein's method_, Probability Surveys 8 (2011), 210–293, Theorem 3.5
   and its proof, pp. 12–15.
-* S. Chatterjee, *A short survey of Stein's method*, arXiv:1404.1392v1: dependency graphs, p. 5.
+* S. Chatterjee, _A short survey of Stein's method_, arXiv:1404.1392v1: dependency graphs, p. 5.
 -/
 
 public section
@@ -59,9 +66,9 @@ namespace TauCeti.Probability
 variable {ι Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   {X : ι → Ω → ℝ} {N : ι → Finset ι}
 
-/-- **The first term of the dependency-graph bound.** If the neighbourhoods `N i` are symmetric
-and have at most `D` elements, and each `X i` has a finite third moment, then
-`∑ᵢ E[|Xᵢ| (∑_{j ∈ N i} Xⱼ)²] ≤ D² ∑ᵢ E|Xᵢ|³`. -/
+/-- *The first term of the dependency-graph bound.* If the neighbourhoods $`N i` are symmetric
+and have at most {lean}`D` elements, and each $`X_i` has a finite third moment, then
+$`\sum_i E[|X_i| (\sum_{j \in N i} X_j)^2] \le D^2 \sum_i E|X_i|^3`. -/
 theorem sum_integral_abs_mul_sum_sq_le [Fintype ι] [IsFiniteMeasure P] (hX : ∀ i, MemLp (X i) 3 P)
     (hN : ∀ i j, j ∈ N i ↔ i ∈ N j) {D : ℕ} (hD : ∀ i, (N i).card ≤ D) :
     ∑ i, ∫ ω, |X i ω| * (∑ j ∈ N i, X j ω) ^ 2 ∂P ≤ (D : ℝ) ^ 2 * ∑ i, ∫ ω, |X i ω| ^ 3 ∂P := by
@@ -98,15 +105,15 @@ section Pairs
 
 variable [DecidableEq ι]
 
-/-- The pairs `(k, l)` with `k` or `l` in `N i ∪ N j`, for `p = (i, j)`. Under a dependency graph,
-these contain every pair `(k, l)` with `l ∈ N k` whose product `Xₖ Xₗ` may be correlated with
-`Xᵢ Xⱼ`. -/
+/-- The pairs $`(k, l)` with $`k` or $`l` in $`N i \cup N j`, for $`p = (i, j)`. Under a dependency
+graph, these contain every pair $`(k, l)` with $`l \in N k` whose product $`X_k X_l` may be
+correlated with $`X_i X_j`. -/
 private def pairNeighbourhood (N : ι → Finset ι) (p : ι × ι) : Finset (ι × ι) :=
   ((N p.1 ∪ N p.2).biUnion fun k ↦ (N k).image (k, ·)) ∪
     ((N p.1 ∪ N p.2).biUnion fun l ↦ (N l).image (·, l))
 
-/-- With neighbourhoods of at most `D` elements, `pairNeighbourhood N p` has at most `4 D²`
-elements. -/
+/-- With neighbourhoods of at most {lean}`D` elements, {lean}`pairNeighbourhood N p` has at most
+$`4 D^2` elements. -/
 private theorem card_pairNeighbourhood_le {D : ℕ} (hD : ∀ i, (N i).card ≤ D) (p : ι × ι) :
     (pairNeighbourhood N p).card ≤ 4 * D ^ 2 := by
   have hM : (N p.1 ∪ N p.2).card ≤ 2 * D :=
@@ -118,8 +125,8 @@ private theorem card_pairNeighbourhood_le {D : ℕ} (hD : ∀ i, (N i).card ≤ 
   exact (Finset.card_union_le _ _).trans <|
     (Nat.add_le_add (hB fun k ↦ (k, ·)) (hB fun l ↦ (·, l))).trans (by nlinarith)
 
-/-- Under a dependency graph, `Xᵢ Xⱼ` and `Xₖ Xₗ` are uncorrelated when `l ∈ N k` and `(k, l)`
-lies outside `pairNeighbourhood N (i, j)`. -/
+/-- Under a dependency graph, $`X_i X_j` and $`X_k X_l` are uncorrelated when $`l \in N k` and
+$`(k, l)` lies outside {name}`pairNeighbourhood` of $`N` and $`(i, j)`. -/
 private theorem IsDependencyGraph.covariance_mul_eq_zero
     (hN : IsDependencyGraph P X N) (hX : ∀ i, MemLp (X i) 4 P) {p q : ι × ι}
     (hq : q.2 ∈ N q.1) (hqt : q ∉ pairNeighbourhood N p) :
@@ -144,9 +151,9 @@ end Pairs
 
 namespace IsDependencyGraph
 
-/-- **The variance term of the dependency-graph bound.** If `N` is a dependency graph of a family
-with finite fourth moments whose neighbourhoods have at most `D` elements, then
-`T = ∑ᵢ Xᵢ ∑_{j ∈ N i} Xⱼ` has `Var T ≤ 4 D³ ∑ᵢ E Xᵢ⁴`. -/
+/-- *The variance term of the dependency-graph bound.* If {lean}`N` is a dependency graph of a
+family with finite fourth moments whose neighbourhoods have at most {lean}`D` elements, then
+$`T = \sum_i X_i \sum_{j \in N i} X_j` has $`\operatorname{Var} T \le 4 D^3 \sum_i E X_i^4`. -/
 theorem variance_sum_mul_sum_le [Fintype ι] [IsProbabilityMeasure P] (hN : IsDependencyGraph P X N)
     (hX : ∀ i, MemLp (X i) 4 P) {D : ℕ} (hD : ∀ i, (N i).card ≤ D) :
     variance (fun ω ↦ ∑ i, X i ω * ∑ j ∈ N i, X j ω) P ≤
@@ -192,12 +199,13 @@ theorem variance_sum_mul_sum_le [Fintype ι] [IsProbabilityMeasure P] (hN : IsDe
 
 end IsDependencyGraph
 
-/-- **Normal approximation with a dependency graph.** Let `X : ι → Ω → ℝ` be a finite family of
-centred random variables with finite fourth moments and a dependency graph `N` whose
-neighbourhoods have at most `D` elements, and let `Var(∑ᵢ Xᵢ) = s²` with `s > 0`. Then the law of
-`s⁻¹ ∑ᵢ Xᵢ` is within `D² s⁻³ ∑ᵢ E|Xᵢ|³ + 4 D^(3/2) (√π s²)⁻¹ (∑ᵢ E Xᵢ⁴)^(1/2)` of the standard
-normal law in the `1`-Wasserstein distance. This is Ross's Theorem 3.5, with the constant `4` in
-place of `√26`, for dependency graphs. -/
+/-- *Normal approximation with a dependency graph.* Let $`X : \iota \to \Omega \to \mathbb{R}` be a
+finite family of centred random variables with finite fourth moments and a dependency graph
+{lean}`N` whose neighbourhoods have at most {lean}`D` elements, and let
+$`\operatorname{Var}(\sum_i X_i) = s^2` with $`s > 0`. Then the law of $`s^{-1} \sum_i X_i` is
+within $`D^2 s^{-3} \sum_i E|X_i|^3 + 4 D^{3/2} (\sqrt{\pi} s^2)^{-1} (\sum_i E X_i^4)^{1/2}` of the
+standard normal law in the $`1`-Wasserstein distance. This is Ross's Theorem 3.5, with the constant
+$`4` in place of $`\sqrt{26}`, for dependency graphs. -/
 theorem wassersteinEDist_le_of_isDependencyGraph [Fintype ι] [IsProbabilityMeasure P]
     (hN : IsDependencyGraph P X N) (hX : ∀ i, MemLp (X i) 4 P) (hc : ∀ i, P[X i] = 0)
     {s : ℝ} (hs : 0 < s) (hvar : variance (fun ω ↦ ∑ i, X i ω) P = s ^ 2)

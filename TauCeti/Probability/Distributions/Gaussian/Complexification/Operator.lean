@@ -9,18 +9,20 @@ public import TauCeti.Probability.Distributions.Gaussian.Complexification.Bochne
 import TauCeti.Analysis.Normed.Operator.LinearIsometry
 import TauCeti.MeasureTheory.Function.Lp.Basic
 
+set_option doc.verso true
+
 /-!
 # Norm-preserving complexification of real Bochner operators
 
-For a real subspace `M` of `Lᵖ(μ; X)`, its Gaussian complexification is the complex subspace
-of `Lᵖ(μ; GaussianComplexification p X)` whose two coordinates lie in `M`. A bounded real
-operator on `M` extends complex-linearly to this subspace, without changing its norm.
-The construction uses Gaussian averaging in the fibres and applies to arbitrary real
-normed fibres and s-finite measures. Neither completeness nor closedness of `M` is required.
+For a real subspace $`M` of $`L^p(\mu; X)`, its Gaussian complexification is the complex subspace of
+$`L^p(\mu; \operatorname{GaussianComplexification}(p, X))` whose two coordinates lie in $`M`. A
+bounded real operator on $`M` extends complex-linearly to this subspace, without changing its norm.
+The construction uses Gaussian averaging in the fibres and applies to arbitrary real normed fibres
+and s-finite measures. Neither completeness nor closedness of $`M` is required.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 2.1 (complexification of operators on Bochner spaces).
 -/
 

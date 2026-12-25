@@ -10,38 +10,45 @@ public import TauCeti.MeasureTheory.Measure.PiWithDensity
 public import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Products of Gaussian measures on `ℝ^ι`
+# Products of Gaussian measures on $`\mathbb{R}^{\iota}`
 
-A product of nondegenerate Gaussian laws on `ℝ` with arbitrary means and variances is Lebesgue
-measure on `ℝ^ι` weighted by the product of their densities. This is the likelihood of independent
-Gaussian observations, as used by the normal–normal conjugate update.
+A product of nondegenerate Gaussian laws on $`\mathbb{R}` with arbitrary means and variances is
+Lebesgue measure on $`\mathbb{R}^{\iota}` weighted by the product of their densities. This is the
+likelihood of independent Gaussian observations, as used by the normal–normal conjugate update.
 
-In particular the standard Gaussian `γ^ι = Measure.pi (fun _ : ι => gaussianReal 0 1)` is
-Lebesgue measure on `ℝ^ι` weighted by the joint density `x ↦ ∏ i, gaussianPDFReal 0 1 (x i)`. That
-identification is what lets a weight-in-the-measure statement about `γ^ι` be read as a
-weight-in-the-function statement about `volume^ι`, via `TauCeti.weightL2Isometry`.
+In particular the standard Gaussian $`\gamma^{\iota}`, the product
+{name}`MeasureTheory.Measure.pi` of copies of {name}`ProbabilityTheory.gaussianReal` with mean
+$`0` and variance $`1`, is Lebesgue measure on $`\mathbb{R}^{\iota}` weighted by the joint density
+$`x \mapsto \prod_i \operatorname{gaussianPDFReal}(0, 1, x(i))`. That identification is what lets a
+weight-in-the-measure statement about $`\gamma^{\iota}` be read as a weight-in-the-function
+statement about $`\operatorname{volume}^{\iota}`, via
+{name (scope := "TauCeti.MeasureTheory.Function.WeightL2Isometry")}`TauCeti.weightL2Isometry`.
 
-Like `TauCeti.Probability.gaussianPDFReal_zero_one`, these are statements about the Gaussian
+Like {name}`TauCeti.Probability.gaussianPDFReal_zero_one`, these are statements about the Gaussian
 distribution alone (no orthogonal family and no statistical model appears), so they live here
 rather than with the multi-index Hermite basis or the Bayesian updates that consume them.
 
 ## Main statements
 
-* `TauCeti.Probability.prod_gaussianPDFReal_zero_one`: the joint density in closed form,
-  `(2π)^(-d/2) · e^{-∑ᵢ xᵢ²/2}`, where `d` is the number of coordinates.
-* `TauCeti.Probability.pi_gaussianReal_eq_withDensity_prod_gaussianPDF`: a product of
-  nondegenerate Gaussian laws with arbitrary means and variances is `volume^ι` weighted by the
-  product of their densities.
-* `TauCeti.Probability.pi_gaussianReal_eq_withDensity`: `γ^ι = volume^ι` weighted by the joint
-  density.
-* `TauCeti.Probability.pi_volume_absolutelyContinuous_pi_gaussianReal`: the joint density never
-  vanishes, so
-  `volume^ι`-null sets are exactly `γ^ι`-null sets in the direction one needs to move an
-  almost-everywhere statement from `γ^ι` to `volume^ι`.
-* `ProbabilityTheory.isGaussian_pi`: a finite product of Gaussian measures is Gaussian. In
-  particular `γ^ι` is Gaussian, so the Gaussian moment and integrability API applies to it.
+* {forward}`TauCeti.Probability.prod_gaussianPDFReal_zero_one`: the joint density in closed form,
+  $`(2\pi)^{-d/2} \cdot e^{-\sum_i x_i^2/2}`, where $`d` is the number of coordinates.
+* {forward}`TauCeti.Probability.pi_gaussianReal_eq_withDensity_prod_gaussianPDF`: a product of
+  nondegenerate Gaussian laws with arbitrary means and variances is $`\operatorname{volume}^{\iota}`
+  weighted by the product of their densities.
+* {forward}`TauCeti.Probability.pi_gaussianReal_eq_withDensity`:
+  $`\gamma^{\iota} = \operatorname{volume}^{\iota}` weighted by the joint density.
+* {forward}`TauCeti.Probability.pi_volume_absolutelyContinuous_pi_gaussianReal`: the joint density
+  never vanishes, so $`\operatorname{volume}^{\iota}`-null sets are exactly $`\gamma^{\iota}`-null
+  sets in the direction one needs to move an almost-everywhere statement from $`\gamma^{\iota}` to
+  $`\operatorname{volume}^{\iota}`.
+* {forward}`ProbabilityTheory.isGaussian_pi`: a finite product of Gaussian measures is Gaussian. In
+  particular $`\gamma^{\iota}` is Gaussian, so the Gaussian moment and integrability API applies to
+  it.
 -/
 
 public section
@@ -81,10 +88,10 @@ end ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- **A finite product of nondegenerate Gaussian laws on `ℝ` is `volume^ι` weighted by the product
-of their densities.** Each factor is `volume` weighted by its density
-(`ProbabilityTheory.gaussianReal_of_var_ne_zero`), and coordinatewise densities multiply
-(`TauCeti.pi_withDensity`). -/
+/-- *A finite product of nondegenerate Gaussian laws on $`\mathbb{R}` is
+$`\operatorname{volume}^{\iota}` weighted by the product of their densities.* Each factor is
+{name}`volume` weighted by its density ({name}`ProbabilityTheory.gaussianReal_of_var_ne_zero`), and
+coordinatewise densities multiply ({name}`TauCeti.pi_withDensity`). -/
 theorem pi_gaussianReal_eq_withDensity_prod_gaussianPDF {ι : Type*} [Fintype ι] {μ : ι → ℝ}
     {v : ι → ℝ≥0} (hv : ∀ i, v i ≠ 0) :
     (Measure.pi fun i ↦ gaussianReal (μ i) (v i))
@@ -98,12 +105,12 @@ theorem pi_gaussianReal_eq_withDensity_prod_gaussianPDF {ι : Type*} [Fintype ι
 
 variable (ι : Type*) [Fintype ι]
 
-/-- The joint standard Gaussian density on `ℝ^ι` is everywhere positive. -/
+/-- The joint standard Gaussian density on $`\mathbb{R}^{\iota}` is everywhere positive. -/
 theorem prod_gaussianPDFReal_pos (x : ι → ℝ) : 0 < ∏ i, gaussianPDFReal 0 1 (x i) :=
   Finset.prod_pos fun i _ => gaussianPDFReal_pos 0 1 (x i) one_ne_zero
 
-/-- **The joint standard Gaussian density on `ℝ^ι` in closed form**: the normalisation
-`(2π)^(-d/2)` in the dimension `d`, times the exponential of minus half the sum of the squared
+/-- *The joint standard Gaussian density on $`\mathbb{R}^{\iota}` in closed form*: the normalisation
+$`(2\pi)^{-d/2}` in the dimension $`d`, times the exponential of minus half the sum of the squared
 coordinates. -/
 theorem prod_gaussianPDFReal_zero_one (x : ι → ℝ) :
     ∏ i, gaussianPDFReal 0 1 (x i)
@@ -117,14 +124,15 @@ theorem prod_gaussianPDFReal_zero_one (x : ι → ℝ) :
   rw [Finset.prod_congr rfl fun i (_ : i ∈ Finset.univ) => gaussianPDFReal_zero_one (x i),
     Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, ← Real.exp_sum, hconst, hexp]
 
-/-- The joint standard Gaussian density on `ℝ^ι` is measurable. -/
+/-- The joint standard Gaussian density on $`\mathbb{R}^{\iota}` is measurable. -/
 theorem measurable_prod_gaussianPDFReal :
     Measurable fun x : ι → ℝ => ∏ i, gaussianPDFReal 0 1 (x i) :=
   Finset.measurable_prod _ fun i _ =>
     (measurable_gaussianPDFReal 0 1).comp (measurable_pi_apply i)
 
-/-- **The standard Gaussian on `ℝ^ι` is `volume^ι` weighted by the joint density**, written as
-the real product `∏ i, gaussianPDFReal 0 1 (x i)`. -/
+/-- *The standard Gaussian on $`\mathbb{R}^{\iota}` is $`\operatorname{volume}^{\iota}` weighted by
+the joint density*, written as the real product
+$`\prod_i \operatorname{gaussianPDFReal}(0, 1, x(i))`. -/
 theorem pi_gaussianReal_eq_withDensity :
     (Measure.pi fun _ : ι => (gaussianReal 0 1 : Measure ℝ))
       = (Measure.pi fun _ : ι => (volume : Measure ℝ)).withDensity
@@ -133,10 +141,11 @@ theorem pi_gaussianReal_eq_withDensity :
   exact withDensity_congr_ae (Filter.Eventually.of_forall fun x =>
     (ENNReal.ofReal_prod_of_nonneg fun i _ => gaussianPDFReal_nonneg 0 1 (x i)).symm)
 
-/-- **`volume^ι` is absolutely continuous with respect to `γ^ι`.** The joint density is everywhere
-positive, so weighting by it kills no set of positive measure. This is what moves an
-almost-everywhere identification of a `L²(γ^ι)` representative to one holding `volume^ι`-almost
-everywhere, where the `√`-density envelope lives. -/
+/-- *$`\operatorname{volume}^{\iota}` is absolutely continuous with respect to $`\gamma^{\iota}`.*
+The joint density is everywhere positive, so weighting by it kills no set of positive measure. This
+is what moves an almost-everywhere identification of a $`L^2(\gamma^{\iota})` representative to one
+holding $`\operatorname{volume}^{\iota}`-almost everywhere, where the $`\sqrt{\cdot}`-density
+envelope lives. -/
 theorem pi_volume_absolutelyContinuous_pi_gaussianReal :
     (Measure.pi fun _ : ι => (volume : Measure ℝ))
       ≪ Measure.pi fun _ : ι => (gaussianReal 0 1 : Measure ℝ) := by

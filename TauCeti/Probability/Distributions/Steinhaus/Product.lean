@@ -8,11 +8,13 @@ module
 public import TauCeti.Probability.Distributions.Steinhaus.Basic
 public import TauCeti.MeasureTheory.Function.Lp.Iterated
 
+set_option doc.verso true
+
 /-!
 # Phase contraction on product spaces
 
 Rotation-invariant phase contraction also holds for functions with an additional spatial variable.
-Uniformly bounded complex coefficients cost only their common bound in the product `Lᵖ`
+Uniformly bounded complex coefficients cost only their common bound in the product $`L^p`
 seminorm. This allows different scalar weights in randomized integral estimates. Almost
 everywhere unimodular coefficients that are almost everywhere measurable in the additional variable
 preserve the norm exactly, since for almost every value they do not change the joint law of the
@@ -87,9 +89,9 @@ theorem IndependentPhases.eLpNorm_sum_mul_smul_prod_le
     hr.map_mul_eq hp f hf hc
 
 /-- Multiplying independent phases by almost everywhere unimodular, almost everywhere measurable
-coefficients depending on an additional variable does not change the `Lᵖ` norm on the product, also
-when the vectors depend on the additional variable: for almost every value the coefficients do not
-change the joint law of the phases. -/
+coefficients depending on an additional variable does not change the $`L^p` norm on the product,
+also when the vectors depend on the additional variable: for almost every value the coefficients do
+not change the joint law of the phases. -/
 theorem IndependentPhases.eLpNorm_sum_mul_smul_prod_eq
     (hr : IndependentPhases μ r) {a : ι → S → ℂ} (ha : ∀ i, AEMeasurable (a i) σ)
     (ha₁ : ∀ᵐ s ∂σ, ∀ i, ‖a i s‖ = 1)

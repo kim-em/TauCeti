@@ -9,37 +9,53 @@ public import TauCeti.Probability.Distributions.InverseGamma.Basic
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lévy distribution: measure and density
 
-The Lévy law with location `m` and scale `c > 0` is the inverse-gamma law of shape `1 / 2` and
-scale `c / 2`, translated by `m`. On `(m, ∞)` it has density
+The Lévy law with location $`m` and scale $`c > 0` is the inverse-gamma law of shape $`1 / 2` and
+scale $`c / 2`, translated by $`m`. On $`(m, \infty)` it has density
 
-`√(c / (2π)) * (x - m) ^ (-3 / 2) * exp (-c / (2 (x - m)))`.
+$`\sqrt{c / (2\pi)} \cdot (x - m)^{-3/2} \cdot \exp(-c / (2 (x - m)))`.
 
 For a nonpositive scale the inverse-gamma law is the zero measure, and so is the Lévy law.
 
 The density is inherited from the inverse-gamma density through translation, using
-`Real.Gamma_one_half_eq` to identify the normalizing constant. Positive affine maps act on the
-parameters by `(m, c) ↦ (a + b m, b c)`, through the scaling identity
-`inverseGammaMeasure_map_const_mul`; in particular every Lévy law is an affine image of the
-standard law `levyMeasure 0 1`.
+{name}`Real.Gamma_one_half_eq` to identify the normalizing constant. Positive affine maps act on the
+parameters by $`(m, c) \mapsto (a + b m, b c)`, through the scaling identity
+{name (full := TauCeti.Probability.inverseGammaMeasure_map_const_mul)}`inverseGammaMeasure_map_const_mul`;
+in particular every Lévy law is an affine image of the standard law
+{forward_lean (ns := TauCeti.Probability)}`levyMeasure 0 1`.
 
 ## Main declarations
 
-* `TauCeti.Probability.levyMeasure`, `levyPDFReal` and `levyPDF` define the law and its density;
-* `isProbabilityMeasure_levyMeasure` and `ae_lt_levyMeasure` give normalization and the
-  almost-sure carrier `(m, ∞)`;
-* `levyMeasure_eq_withDensity`, `hasPDF_of_hasLaw_levyMeasure` and `rnDeriv_levyMeasure` identify
-  the density, and `lintegral_levyPDF_eq_one` and `integral_levyPDFReal_eq_one` normalize it;
-* `map_affine_levyMeasure` and `hasLaw_affine_levyMeasure` give positive affine transport, and
-  `levyMeasure_eq_map_affine_levyMeasure_zero_one` writes every law as an image of the standard one;
-* `measurable_levyMeasure` proves joint measurability in the parameters.
+* {forward}`TauCeti.Probability.levyMeasure`,
+  {forward (full := TauCeti.Probability.levyPDFReal)}`levyPDFReal` and
+  {forward (full := TauCeti.Probability.levyPDF)}`levyPDF` define the law and its density;
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_levyMeasure)}`isProbabilityMeasure_levyMeasure`
+  and {forward (full := TauCeti.Probability.ae_lt_levyMeasure)}`ae_lt_levyMeasure` give
+  normalization and the almost-sure carrier $`(m, \infty)`;
+* {forward (full := TauCeti.Probability.levyMeasure_eq_withDensity)}`levyMeasure_eq_withDensity`,
+  {forward (full := TauCeti.Probability.hasPDF_of_hasLaw_levyMeasure)}`hasPDF_of_hasLaw_levyMeasure`
+  and {forward (full := TauCeti.Probability.rnDeriv_levyMeasure)}`rnDeriv_levyMeasure` identify the
+  density, and
+  {forward (full := TauCeti.Probability.lintegral_levyPDF_eq_one)}`lintegral_levyPDF_eq_one` and
+  {forward (full := TauCeti.Probability.integral_levyPDFReal_eq_one)}`integral_levyPDFReal_eq_one`
+  normalize it;
+* {forward (full := TauCeti.Probability.map_affine_levyMeasure)}`map_affine_levyMeasure` and
+  {forward (full := TauCeti.Probability.hasLaw_affine_levyMeasure)}`hasLaw_affine_levyMeasure` give
+  positive affine transport, and
+  {forward (full := TauCeti.Probability.levyMeasure_eq_map_affine_levyMeasure_zero_one)}`levyMeasure_eq_map_affine_levyMeasure_zero_one`
+  writes every law as an image of the standard one;
+* {forward (full := TauCeti.Probability.measurable_levyMeasure)}`measurable_levyMeasure` proves
+  joint measurability in the parameters.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer (2020),
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer (2020),
   chapter 1.
 -/
 
@@ -58,9 +74,10 @@ variable {m c x : ℝ}
 
 /-! ### Definition and boundary behavior -/
 
-/-- The Lévy law with location `m` and scale `c`: the inverse-gamma law of shape `1 / 2` and scale
-`c / 2`, translated by `m`. It is the zero measure if `c ≤ 0`. This is the Lévy distribution, not a
-Lévy measure in the sense of the Lévy–Khintchine formula (see `stableLevyMeasure`). -/
+/-- The Lévy law with location {lean}`m` and scale {lean}`c`: the inverse-gamma law of shape
+$`1 / 2` and scale $`c / 2`, translated by {lean}`m`. It is the zero measure if $`c \le 0`. This is
+the Lévy distribution, not a Lévy measure in the sense of the Lévy–Khintchine formula (see
+{forward}`TauCeti.Probability.stableLevyMeasure`). -/
 def levyMeasure (m c : ℝ) : Measure ℝ :=
   (inverseGammaMeasure (1 / 2) (c / 2)).map (m + ·)
 
@@ -68,7 +85,7 @@ def levyMeasure (m c : ℝ) : Measure ℝ :=
 theorem levyMeasure_def (m c : ℝ) :
     levyMeasure m c = (inverseGammaMeasure (1 / 2) (c / 2)).map (m + ·) := (rfl)
 
-/-- At location zero the Lévy law is the inverse-gamma law of shape `1 / 2` and scale `c / 2`. -/
+/-- At location zero the Lévy law is the inverse-gamma law of shape $`1 / 2` and scale $`c / 2`. -/
 theorem levyMeasure_zero_left (c : ℝ) :
     levyMeasure 0 c = inverseGammaMeasure (1 / 2) (c / 2) := by
   simp [levyMeasure_def]
@@ -86,7 +103,7 @@ theorem isProbabilityMeasure_levyMeasure (hc : 0 < c) (m : ℝ) :
   rw [levyMeasure_def]
   infer_instance
 
-/-- A Lévy law gives no mass to the half-line `(-∞, m]` at and below its location. -/
+/-- A Lévy law gives no mass to the half-line $`(-\infty, m]` at and below its location. -/
 @[simp]
 theorem levyMeasure_Iic_self (m c : ℝ) : levyMeasure m c (Iic m) = 0 := by
   have hpre : (m + ·) ⁻¹' Iic m = Iic (0 : ℝ) := by
@@ -109,11 +126,11 @@ def levyPDFReal (m c x : ℝ) : ℝ :=
     √(c / (2 * π)) * (x - m) ^ (-(3 / 2 : ℝ)) * exp (-c / (2 * (x - m)))
   else 0
 
-/-- The Lévy density, valued in `ℝ≥0∞`. -/
+/-- The Lévy density, valued in $`\mathbb{R}\ge0\infty`. -/
 def levyPDF (m c x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (levyPDFReal m c x)
 
-/-- The `ℝ≥0∞`-valued Lévy density is the coercion of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Lévy density is the coercion of the real-valued one. -/
 theorem levyPDF_eq_ofReal (m c x : ℝ) :
     levyPDF m c x = ENNReal.ofReal (levyPDFReal m c x) := (rfl)
 
@@ -139,8 +156,8 @@ theorem levyPDFReal_of_le (hx : x ≤ m) (c : ℝ) : levyPDFReal m c x = 0 := by
 theorem levyPDFReal_of_nonpos (hc : c ≤ 0) (m x : ℝ) : levyPDFReal m c x = 0 := by
   simp [levyPDFReal, not_lt.mpr hc]
 
-/-- The Lévy density is the inverse-gamma density of shape `1 / 2` and scale `c / 2` at the
-translated point `x - m`. -/
+/-- The Lévy density is the inverse-gamma density of shape $`1 / 2` and scale $`c / 2` at the
+translated point $`x - m`. -/
 theorem levyPDFReal_eq_inverseGammaPDFReal (m c x : ℝ) :
     levyPDFReal m c x = inverseGammaPDFReal (1 / 2) (c / 2) (x - m) := by
   by_cases hc : 0 < c
@@ -161,7 +178,7 @@ theorem levyPDFReal_nonneg (m c x : ℝ) : 0 ≤ levyPDFReal m c x := by
   rw [levyPDFReal_eq_inverseGammaPDFReal]
   exact inverseGammaPDFReal_nonneg _ _ _
 
-/-- Converting the Lévy density back to `ℝ` recovers its real-valued version. -/
+/-- Converting the Lévy density back to $`\mathbb{R}` recovers its real-valued version. -/
 @[simp]
 theorem toReal_levyPDF (m c x : ℝ) : (levyPDF m c x).toReal = levyPDFReal m c x := by
   rw [levyPDF_eq_ofReal, ENNReal.toReal_ofReal (levyPDFReal_nonneg m c x)]
@@ -174,12 +191,12 @@ theorem levyPDF_of_lt (hx : m < x) :
       ENNReal.ofReal (√(c / (2 * π)) * (x - m) ^ (-(3 / 2 : ℝ)) * exp (-c / (2 * (x - m)))) := by
   rw [levyPDF_eq_ofReal, levyPDFReal_of_lt hx]
 
-/-- The `ℝ≥0∞`-valued Lévy density vanishes at and below the location. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Lévy density vanishes at and below the location. -/
 @[simp]
 theorem levyPDF_of_le (hx : x ≤ m) (c : ℝ) : levyPDF m c x = 0 := by
   rw [levyPDF_eq_ofReal, levyPDFReal_of_le hx, ENNReal.ofReal_zero]
 
-/-- The `ℝ≥0∞`-valued Lévy density vanishes for a nonpositive scale. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Lévy density vanishes for a nonpositive scale. -/
 @[simp]
 theorem levyPDF_of_nonpos (hc : c ≤ 0) (m x : ℝ) : levyPDF m c x = 0 := by
   rw [levyPDF_eq_ofReal, levyPDFReal_of_nonpos hc, ENNReal.ofReal_zero]
@@ -190,12 +207,12 @@ theorem measurable_levyPDFReal (m c : ℝ) : Measurable (levyPDFReal m c) := by
   simp_rw [funext (levyPDFReal_eq_inverseGammaPDFReal m c)]
   exact (measurable_inverseGammaPDFReal _ _).comp (measurable_sub_const m)
 
-/-- The `ℝ≥0∞`-valued Lévy density is measurable in the sample point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Lévy density is measurable in the sample point. -/
 @[fun_prop]
 theorem measurable_levyPDF (m c : ℝ) : Measurable (levyPDF m c) :=
   (measurable_levyPDFReal m c).ennreal_ofReal
 
-/-- **The density of a Lévy law**, including the zero density at a nonpositive scale. -/
+/-- *The density of a Lévy law*, including the zero density at a nonpositive scale. -/
 theorem levyMeasure_eq_withDensity (m c : ℝ) :
     levyMeasure m c = volume.withDensity (levyPDF m c) := by
   have hadd : (m + ·) = (· + m) := funext fun x ↦ add_comm m x
@@ -204,14 +221,14 @@ theorem levyMeasure_eq_withDensity (m c : ℝ) :
   funext x
   rw [levyPDF_eq_ofReal, levyPDFReal_eq_inverseGammaPDFReal, inverseGammaPDF_eq_ofReal]
 
-/-- The `ℝ≥0∞`-valued Lévy density has total mass `1` at positive scale. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Lévy density has total mass $`1` at positive scale. -/
 theorem lintegral_levyPDF_eq_one (hc : 0 < c) (m : ℝ) : ∫⁻ x, levyPDF m c x = 1 := by
   have := isProbabilityMeasure_levyMeasure hc m
   have h : levyMeasure m c univ = 1 := measure_univ
   rwa [levyMeasure_eq_withDensity, withDensity_apply _ MeasurableSet.univ,
     Measure.restrict_univ] at h
 
-/-- The real-valued Lévy density has integral `1` at positive scale. -/
+/-- The real-valued Lévy density has integral $`1` at positive scale. -/
 theorem integral_levyPDFReal_eq_one (hc : 0 < c) (m : ℝ) : ∫ x, levyPDFReal m c x = 1 := by
   simp_rw [← toReal_levyPDF]
   rw [integral_toReal (measurable_levyPDF m c).aemeasurable
@@ -225,7 +242,7 @@ theorem hasPDF_of_hasLaw_levyMeasure (hX : HasLaw X (levyMeasure m c) P) : HasPD
   HasLaw.hasPDF (by rwa [levyMeasure_eq_withDensity m c] at hX)
     (measurable_levyPDF m c).aemeasurable
 
-/-- The density of a random variable with a Lévy law is `levyPDF`. -/
+/-- The density of a random variable with a Lévy law is {name}`levyPDF`. -/
 theorem pdf_eq_levyPDF_of_hasLaw_levyMeasure (hX : HasLaw X (levyMeasure m c) P) :
     pdf X P volume =ᵐ[volume] levyPDF m c :=
   HasLaw.pdf_eq (by rwa [levyMeasure_eq_withDensity m c] at hX)
@@ -239,9 +256,9 @@ theorem rnDeriv_levyMeasure (m c : ℝ) :
 
 /-! ### Affine transport and parameter measurability -/
 
-/-- **Positive affine transport.** For `b > 0`, the law of `a + b X` for a Lévy variable `X` with
-location `m` and scale `c` is the Lévy law with location `a + b * m` and scale `b * c`. The
-identity also respects the nonpositive-scale zero-measure branch. -/
+/-- *Positive affine transport.* For $`b > 0`, the law of $`a + b X` for a Lévy variable $`X` with
+location {lean}`m` and scale {lean}`c` is the Lévy law with location $`a + b \cdot m` and scale
+$`b \cdot c`. The identity also respects the nonpositive-scale zero-measure branch. -/
 theorem map_affine_levyMeasure {b : ℝ} (hb : 0 < b) (a m c : ℝ) :
     (levyMeasure m c).map (fun x ↦ a + b * x) = levyMeasure (a + b * m) (b * c) := by
   have hfun : (fun x : ℝ ↦ a + b * x) ∘ (m + ·) = (a + b * m + ·) ∘ (b * ·) := by

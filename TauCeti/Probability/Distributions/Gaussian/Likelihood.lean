@@ -9,38 +9,45 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 public import TauCeti.Analysis.Convex.FiniteMean
 import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The likelihood of real Gaussian observations with a common variance
 
-For observations `x i` with means `m i` and a common variance `v`, the Gaussian likelihood
-`∏ i, gaussianPDFReal (m i) v (x i)` depends on the means only through the residual sum of squares
-`∑ i, (x i - m i) ^ 2`. It decreases in the residual sum of squares, and for a given positive
-residual sum of squares `r` of `n` observations it has the unique maximum `v = r / n`. So a
-maximum likelihood estimator of the means and the variance minimizes the residual sum of squares
-first and then takes the mean of the squared residuals as the variance.
+For observations $`x(i)` with means $`m(i)` and a common variance $`v`, the Gaussian likelihood
+{forward_lean (ns := TauCeti.Probability)}`∏ i : Fin 2, ProbabilityTheory.gaussianPDFReal ((m : Fin 2 → ℝ) i) (v : NNReal) ((x : Fin 2 → ℝ) i)`
+depends on the means only through the residual sum of squares $`\sum_i (x(i) - m(i))^2`. It
+decreases in the residual sum of squares, and for a given positive residual sum of squares $`r` of
+$`n` observations it has the unique maximum $`v = r / n`. So a maximum likelihood estimator of the
+means and the variance minimizes the residual sum of squares first and then takes the mean of the
+squared residuals as the variance.
 
-For a nonempty sample of size `n` with common mean `u` and fixed variance `v`, the likelihood
-as a function of `u` is proportional to a Gaussian density centred at the sample mean with
-variance `v / n`.
+For a nonempty sample of size $`n` with common mean $`u` and fixed variance $`v`, the likelihood
+as a function of $`u` is proportional to a Gaussian density centred at the sample mean with
+variance $`v / n`.
 
 ## Main results
 
-* `TauCeti.Probability.gaussianPDFReal_lt_of_coe_eq_sq`,
-  `TauCeti.Probability.gaussianPDFReal_le_of_coe_eq_sq`,
-  `TauCeti.Probability.gaussianPDFReal_eq_iff_of_coe_eq_sq`: as a function of the variance, the
-  density of `N(μ, v)` at a point `x ≠ μ` has its maximum at `v = (x - μ) ^ 2`, and only there.
-* `TauCeti.Probability.prod_gaussianPDFReal`, `TauCeti.Probability.prod_gaussianPDFReal_eq_pow`:
-  the likelihood in terms of the residual sum of squares, and as the `n`-th power of one density.
-* `TauCeti.Probability.prod_gaussianPDFReal_eq_mul_gaussianPDFReal` gives the explicit
+* {forward}`TauCeti.Probability.gaussianPDFReal_lt_of_coe_eq_sq`,
+  {forward}`TauCeti.Probability.gaussianPDFReal_le_of_coe_eq_sq`,
+  {forward}`TauCeti.Probability.gaussianPDFReal_eq_iff_of_coe_eq_sq`: as a function of the variance,
+  the density of $`N(\mu, v)` at a point $`x \ne \mu` has its maximum at $`v = (x - \mu)^2`, and
+  only there.
+* {forward}`TauCeti.Probability.prod_gaussianPDFReal`,
+  {forward}`TauCeti.Probability.prod_gaussianPDFReal_eq_pow`: the likelihood in terms of the
+  residual sum of squares, and as the $`n`-th power of one density.
+* {forward}`TauCeti.Probability.prod_gaussianPDFReal_eq_mul_gaussianPDFReal` gives the explicit
   factorization of the location likelihood, and
-  `TauCeti.Probability.exists_pos_prod_gaussianPDFReal_eq_mul_gaussianPDFReal` shows that it
-  is a positive multiple of `gaussianPDFReal (finiteMean ℝ x) (v / n) u`.
-* `TauCeti.Probability.prod_gaussianPDFReal_le`,
-  `TauCeti.Probability.prod_gaussianPDFReal_eq_iff`: means `m₀` of least positive residual sum of
-  squares and the variance `v₀` equal to the mean of the squared residuals maximize the
-  likelihood, and the maximum is attained only at means of the same residual sum of squares and at
-  the variance `v₀`.
+  {forward}`TauCeti.Probability.exists_pos_prod_gaussianPDFReal_eq_mul_gaussianPDFReal` shows that
+  it is a positive multiple of
+  $`\operatorname{gaussianPDFReal}(\operatorname{finiteMean}(\mathbb{R}, x), v / n, u)`.
+* {forward}`TauCeti.Probability.prod_gaussianPDFReal_le`,
+  {forward}`TauCeti.Probability.prod_gaussianPDFReal_eq_iff`: means $`m_0` of least positive
+  residual sum of squares and the variance $`v_0` equal to the mean of the squared residuals
+  maximize the likelihood, and the maximum is attained only at means of the same residual sum of
+  squares and at the variance $`v_0`.
 -/
 
 public section
@@ -50,8 +57,9 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- The comparison behind the maximum likelihood estimator of the variance: at a point `x ≠ μ` the
-density of `N(μ, v)` is, for `v ≠ (x - μ) ^ 2`, smaller than that of `N(μ, (x - μ) ^ 2)`. -/
+/-- The comparison behind the maximum likelihood estimator of the variance: at a point $`x \ne \mu`
+the density of $`N(\mu, v)` is, for $`v \ne (x - \mu)^2`, smaller than that of
+$`N(\mu, (x - \mu)^2)`. -/
 theorem gaussianPDFReal_lt_of_coe_eq_sq {μ x : ℝ} {s v : ℝ≥0} (hs : (s : ℝ) = (x - μ) ^ 2)
     (hx : x ≠ μ) (hv : v ≠ s) : gaussianPDFReal μ v x < gaussianPDFReal μ s x := by
   have hs0 : 0 < (s : ℝ) := hs ▸ sq_pos_of_ne_zero (sub_ne_zero.2 hx)
@@ -72,8 +80,8 @@ theorem gaussianPDFReal_lt_of_coe_eq_sq {μ x : ℝ} {s v : ℝ≥0} (hs : (s : 
   rw [h1, h2]
   linarith
 
-/-- **The Gaussian density as a function of the variance.** At a point `x ≠ μ` the density of
-`N(μ, v)` is largest for the variance `(x - μ) ^ 2`. For `v = 0` the density is `0` by
+/-- *The Gaussian density as a function of the variance.* At a point $`x \ne \mu` the density of
+$`N(\mu, v)` is largest for the variance $`(x - \mu)^2`. For $`v = 0` the density is $`0` by
 convention. -/
 theorem gaussianPDFReal_le_of_coe_eq_sq {μ x : ℝ} {s : ℝ≥0} (hs : (s : ℝ) = (x - μ) ^ 2)
     (hx : x ≠ μ) (v : ℝ≥0) : gaussianPDFReal μ v x ≤ gaussianPDFReal μ s x := by
@@ -81,9 +89,9 @@ theorem gaussianPDFReal_le_of_coe_eq_sq {μ x : ℝ} {s : ℝ≥0} (hs : (s : �
   · exact le_rfl
   · exact (gaussianPDFReal_lt_of_coe_eq_sq hs hx hv).le
 
-/-- The density of `N(μ, v)` at `x` equals its value at the variance `(x - μ) ^ 2` only for
-`v = (x - μ) ^ 2`. For `x = μ` the latter is the variance `0`, at which the density is `0` by
-convention. -/
+/-- The density of $`N(\mu, v)` at {lean}`x` equals its value at the variance $`(x - \mu)^2` only
+for $`v = (x - \mu)^2`. For $`x = \mu` the latter is the variance $`0`, at which the density is $`0`
+by convention. -/
 theorem gaussianPDFReal_eq_iff_of_coe_eq_sq {μ x : ℝ} {s v : ℝ≥0} (hs : (s : ℝ) = (x - μ) ^ 2) :
     gaussianPDFReal μ v x = gaussianPDFReal μ s x ↔ v = s := by
   refine ⟨fun h ↦ by_contra fun hv ↦ ?_, fun h ↦ h ▸ rfl⟩
@@ -95,9 +103,9 @@ theorem gaussianPDFReal_eq_iff_of_coe_eq_sq {μ x : ℝ} {s v : ℝ≥0} (hs : (
 
 variable {ι : Type*}
 
-/-- **The Gaussian likelihood.** The product of the densities of `N(m i, v)` at `x i` is
-`(2 π v) ^ (-n / 2) exp (-r / (2 v))`, with `n` the number of observations and `r` the residual sum
-of squares. -/
+/-- *The Gaussian likelihood.* The product of the densities of $`N(m(i), v)` at $`x(i)` is
+$`(2 \pi v)^{-n / 2} \exp (-r / (2 v))`, with $`n` the number of observations and $`r` the residual
+sum of squares. -/
 theorem prod_gaussianPDFReal (s : Finset ι) (m x : ι → ℝ) (v : ℝ≥0) :
     ∏ i ∈ s, gaussianPDFReal (m i) v (x i) =
       (√(2 * π * v))⁻¹ ^ #s * rexp (-(∑ i ∈ s, (x i - m i) ^ 2) / (2 * v)) := by
@@ -129,7 +137,7 @@ theorem prod_gaussianPDFReal_eq_mul_gaussianPDFReal [Fintype ι] [Nonempty ι]
 
 /-- As a function of location, the likelihood of a Gaussian sample is a positive multiple
 of a Gaussian density centred at the sample mean. At zero variance both sides vanish
-by the convention for `gaussianPDFReal`. -/
+by the convention for {name}`gaussianPDFReal`. -/
 theorem exists_pos_prod_gaussianPDFReal_eq_mul_gaussianPDFReal
     [Fintype ι] [Nonempty ι]
     (v : ℝ≥0) (x : ι → ℝ) :
@@ -139,7 +147,7 @@ theorem exists_pos_prod_gaussianPDFReal_eq_mul_gaussianPDFReal
   · exact ⟨1, one_pos, fun u ↦ by simp [gaussianPDFReal_zero_var]⟩
   exact ⟨_, by positivity, prod_gaussianPDFReal_eq_mul_gaussianPDFReal v x⟩
 
-/-- The Gaussian likelihood of `n` observations is the `n`-th power of the density of `N(0, v)`
+/-- The Gaussian likelihood of $`n` observations is the $`n`-th power of the density of $`N(0, v)`
 at the root of the mean of the squared residuals. -/
 theorem prod_gaussianPDFReal_eq_pow (s : Finset ι) (m x : ι → ℝ) (v : ℝ≥0) :
     ∏ i ∈ s, gaussianPDFReal (m i) v (x i) =
@@ -154,7 +162,8 @@ theorem prod_gaussianPDFReal_eq_pow (s : Finset ι) (m x : ι → ℝ) (v : ℝ�
 
 variable {s : Finset ι} {m₀ m x : ι → ℝ} {v₀ v : ℝ≥0}
 
-/-- The comparison behind `prod_gaussianPDFReal_le` and `prod_gaussianPDFReal_eq_iff`. -/
+/-- The comparison behind {forward}`prod_gaussianPDFReal_le` and
+{forward}`prod_gaussianPDFReal_eq_iff`. -/
 private theorem prod_gaussianPDFReal_aux (h₀ : 0 < ∑ i ∈ s, (x i - m₀ i) ^ 2)
     (hv₀ : (v₀ : ℝ) = (∑ i ∈ s, (x i - m₀ i) ^ 2) / #s)
     (hm : ∑ i ∈ s, (x i - m₀ i) ^ 2 ≤ ∑ i ∈ s, (x i - m i) ^ 2) :
@@ -187,20 +196,22 @@ private theorem prod_gaussianPDFReal_aux (h₀ : 0 < ∑ i ∈ s, (x i - m₀ i)
   field_simp at hlog
   linarith
 
-/-- **Maximum likelihood for Gaussian observations with a common variance.** Let the means `m₀` have
-a positive residual sum of squares, not larger than that of the means `m`, and let `v₀` be the mean
-of the squared residuals of `m₀`. Then the likelihood at `(m, v)` is at most that at `(m₀, v₀)`, for
-every variance `v`. For `v = 0` the densities are `0` by convention. -/
+/-- *Maximum likelihood for Gaussian observations with a common variance.* Let the means {lean}`m₀`
+have a positive residual sum of squares, not larger than that of the means {lean}`m`, and let
+{lean}`v₀` be the mean of the squared residuals of {lean}`m₀`. Then the likelihood at $`(m, v)` is
+at most that at $`(m_0, v_0)`, for every variance {lean}`v`. For $`v = 0` the densities are $`0` by
+convention. -/
 theorem prod_gaussianPDFReal_le (h₀ : 0 < ∑ i ∈ s, (x i - m₀ i) ^ 2)
     (hv₀ : (v₀ : ℝ) = (∑ i ∈ s, (x i - m₀ i) ^ 2) / #s)
     (hm : ∑ i ∈ s, (x i - m₀ i) ^ 2 ≤ ∑ i ∈ s, (x i - m i) ^ 2) :
     ∏ i ∈ s, gaussianPDFReal (m i) v (x i) ≤ ∏ i ∈ s, gaussianPDFReal (m₀ i) v₀ (x i) :=
   (prod_gaussianPDFReal_aux h₀ hv₀ hm).1
 
-/-- **Uniqueness in the maximum likelihood for Gaussian observations with a common variance.** Let
-the means `m₀` have a positive residual sum of squares, not larger than that of the means `m`, and
-let `v₀` be the mean of the squared residuals of `m₀`. Then the likelihood at `(m, v)` equals that
-at `(m₀, v₀)` if and only if `m` has the same residual sum of squares as `m₀` and `v = v₀`. -/
+/-- *Uniqueness in the maximum likelihood for Gaussian observations with a common variance.* Let the
+means {lean}`m₀` have a positive residual sum of squares, not larger than that of the means
+{lean}`m`, and let {lean}`v₀` be the mean of the squared residuals of {lean}`m₀`. Then the
+likelihood at $`(m, v)` equals that at $`(m_0, v_0)` if and only if {lean}`m` has the same residual
+sum of squares as {lean}`m₀` and $`v = v_0`. -/
 theorem prod_gaussianPDFReal_eq_iff (h₀ : 0 < ∑ i ∈ s, (x i - m₀ i) ^ 2)
     (hv₀ : (v₀ : ℝ) = (∑ i ∈ s, (x i - m₀ i) ^ 2) / #s)
     (hm : ∑ i ∈ s, (x i - m₀ i) ^ 2 ≤ ∑ i ∈ s, (x i - m i) ^ 2) :

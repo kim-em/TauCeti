@@ -8,22 +8,26 @@ module
 public import TauCeti.Analysis.Matrix.PartialCorrelation.Basic
 public import TauCeti.Probability.Distributions.Beta.Symmetric
 
+set_option doc.verso true
+
 /-!
 # Determinant moments of independent Beta partial correlations
 
-Construct a correlation matrix from independent partial correlations `Zᵢⱼ`, each obtained by
-centering a symmetric `Beta(aᵢⱼ, aᵢⱼ)` variable on `(-1, 1)`. Its determinant is the product of
-the residual factors `1 - Zᵢⱼ²`. A real power `q` of this determinant is integrable exactly when
-every shifted shape `aᵢⱼ + q` is positive; its expectation is a product of beta quotients.
+Construct a correlation matrix from independent partial correlations $`Z_{ij}`, each obtained by
+centering a symmetric $`\operatorname{Beta}(a_{ij}, a_{ij})` variable on $`(-1, 1)`. Its determinant
+is the product of the residual factors $`1 - Z_{ij}^2`. A real power $`q` of this determinant is
+integrable exactly when every shifted shape $`a_{ij} + q` is positive; its expectation is a product
+of beta quotients.
 
-For the column-dependent shapes `aᵢⱼ = η + (p - j - 2) / 2`, using zero-based indices, this
-gives the sharp threshold `q > -η` in dimensions at least two. In dimensions zero and one
+For the column-dependent shapes $`a_{ij} = \eta + (p - j - 2) / 2`, using zero-based indices, this
+gives the sharp threshold $`q > -\eta` in dimensions at least two. In dimensions zero and one
 there are no partial correlations and every determinant power has expectation one.
 These results provide the determinant-moment calculation for the independent-Beta
 construction of random correlation matrices, including divergence at the endpoint.
 
-The calculation uses `det_partialCorrelationGram` and the weighted moments of centered
-symmetric Beta laws from `TauCeti.Probability.Distributions.Beta.Symmetric`.
+The calculation uses {name (full := TauCeti.det_partialCorrelationGram)}`det_partialCorrelationGram`
+and the weighted moments of centered symmetric Beta laws from
+{module}`TauCeti.Probability.Distributions.Beta.Symmetric`.
 
 ## References
 
@@ -129,7 +133,7 @@ theorem integral_rpow_det_partialCorrelationGram_pi_betaMeasure_of_le_one (hp : 
     (a := a) (q := q) (fun ij ↦ isEmptyElim ij) (fun ij ↦ isEmptyElim ij)
 
 /-- At the column-dependent shapes of the LKJ construction, determinant powers are
-integrable precisely above `-η`, except in dimensions zero and one where every power is
+integrable precisely above $`-\eta`, except in dimensions zero and one where every power is
 integrable. The least shape occurs at the final strictly lower coordinate. -/
 @[simp]
 theorem integrable_rpow_det_partialCorrelationGram_pi_betaMeasure_lkj_iff

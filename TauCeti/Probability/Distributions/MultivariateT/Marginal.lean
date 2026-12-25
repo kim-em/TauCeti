@@ -10,29 +10,32 @@ public import TauCeti.Probability.Distributions.MultivariateT.Basic
 public import TauCeti.Probability.Distributions.StudentT.ChiSquared
 import TauCeti.MeasureTheory.Constructions.PiLp
 import TauCeti.Probability.Distributions.Gaussian.Transforms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear marginals of multivariate t laws
 
-Every real linear functional `x ↦ ⟪θ, x⟫` of a multivariate t vector with location `m`, scale
-`S` and `ν` degrees of freedom has the location-scale Student t law with location `⟪θ, m⟫`,
-scale `√⟪θ, S θ⟫` and the same degrees of freedom. A zero directional scale gives the point mass
-at `⟪θ, m⟫`. In particular the coordinates are location-scale Student t variables, a
-one-dimensional multivariate t law is the location-scale Student t law transported to
-`EuclideanSpace ℝ ι`, and the lower quantiles of the projections are affine images of Student t
-quantiles.
+Every real linear functional $`x \mapsto \langle \theta, x \rangle` of a multivariate t vector with
+location $`m`, scale $`S` and $`\nu` degrees of freedom has the location-scale Student t law with
+location $`\langle \theta, m \rangle`, scale $`\sqrt{\langle \theta, S \theta \rangle}` and the same
+degrees of freedom. A zero directional scale gives the point mass at $`\langle \theta, m \rangle`.
+In particular the coordinates are location-scale Student t variables, a one-dimensional multivariate
+t law is the location-scale Student t law transported to {forward_lean}`EuclideanSpace ℝ ι`, and the
+lower quantiles of the projections are affine images of Student t quantiles.
 
 ## Main results
 
-* `TauCeti.Probability.map_inner_multivariateTMeasure`: real linear projections are
+* {forward}`TauCeti.Probability.map_inner_multivariateTMeasure`: real linear projections are
   location-scale Student t.
-* `TauCeti.Probability.map_eval_multivariateTMeasure`: coordinate marginals.
-* `TauCeti.Probability.multivariateTMeasure_eq_map_single`: the one-dimensional case.
-* `TauCeti.Probability.quantile_multivariateTMeasure_projection`: quantiles of projections.
+* {forward}`TauCeti.Probability.map_eval_multivariateTMeasure`: coordinate marginals.
+* {forward}`TauCeti.Probability.multivariateTMeasure_eq_map_single`: the one-dimensional case.
+* {forward}`TauCeti.Probability.quantile_multivariateTMeasure_projection`: quantiles of projections.
 
 ## References
 
-* S. Kotz and S. Nadarajah, *Multivariate t Distributions and Their Applications*, Cambridge
+* S. Kotz and S. Nadarajah, _Multivariate t Distributions and Their Applications_, Cambridge
   University Press, 2004, chapter 1.
 -/
 
@@ -47,9 +50,10 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Linear projections of multivariate t laws.** The projection `x ↦ ⟪θ, x⟫` of a
-multivariate t law has the location-scale Student t law with location `⟪θ, m⟫`, scale
-`√⟪θ, S θ⟫` and the same degrees of freedom. -/
+/-- *Linear projections of multivariate t laws.* The projection
+$`x \mapsto \langle \theta, x \rangle` of a multivariate t law has the location-scale Student t law
+with location {lean}`⟪θ, m⟫`, scale $`\sqrt{\langle \theta, S \theta \rangle}` and the same degrees
+of freedom. -/
 @[simp]
 theorem map_inner_multivariateTMeasure (m θ : EuclideanSpace ℝ ι) {S : Matrix ι ι ℝ}
     (hS : S.PosSemidef) (ν : ℝ) :
@@ -93,9 +97,9 @@ theorem map_inner_multivariateTMeasure (m θ : EuclideanSpace ℝ ι) {S : Matri
         rw [div_eq_mul_inv w.1, ← Real.sqrt_inv, inv_div]
         ring
 
-/-- **Coordinates of multivariate t laws.** The `i`-th coordinate of a multivariate t vector has
-the location-scale Student t law with location `m i`, scale `√(S i i)` and the same degrees of
-freedom. -/
+/-- *Coordinates of multivariate t laws.* The {lean}`i`-th coordinate of a multivariate t vector has
+the location-scale Student t law with location {lean}`m i`, scale {lean}`√(S i i)` and the same
+degrees of freedom. -/
 theorem map_eval_multivariateTMeasure (m : EuclideanSpace ℝ ι) {S : Matrix ι ι ℝ}
     (hS : S.PosSemidef) (ν : ℝ) (i : ι) :
     (multivariateTMeasure m S ν).map (fun x => x i) =
@@ -104,7 +108,8 @@ theorem map_eval_multivariateTMeasure (m : EuclideanSpace ℝ ι) {S : Matrix ι
     map_inner_multivariateTMeasure m (EuclideanSpace.single i 1) hS ν
 
 /-- A one-dimensional multivariate t law is the location-scale Student t law with location
-`m default` and scale `√(S default default)`, transported to `EuclideanSpace ℝ ι`. -/
+{lean}`m default` and scale {lean}`√(S default default)`, transported to {lean}`EuclideanSpace ℝ ι`.
+-/
 theorem multivariateTMeasure_eq_map_single [Unique ι] (m : EuclideanSpace ℝ ι)
     {S : Matrix ι ι ℝ} (hS : S.PosSemidef) (ν : ℝ) :
     multivariateTMeasure m S ν =
@@ -112,10 +117,11 @@ theorem multivariateTMeasure_eq_map_single [Unique ι] (m : EuclideanSpace ℝ �
         (EuclideanSpace.single default) := by
   rw [← map_eval_multivariateTMeasure m hS ν default, PiLp.map_single_map_eval]
 
-/-- **Quantiles of linear projections of multivariate t laws.** For `0 < u < 1`, the lower
-quantile of `x ↦ ⟪θ, x⟫` is `⟪θ, m⟫ + √⟪θ, S θ⟫ * q`, where `q` is the lower quantile of the
-standard Student t law with the same degrees of freedom. This includes a zero directional
-scale. -/
+/-- *Quantiles of linear projections of multivariate t laws.* For $`0 < u < 1`, the lower quantile
+of $`x \mapsto \langle \theta, x \rangle` is
+$`\langle \theta, m \rangle + \sqrt{\langle \theta, S \theta \rangle} \cdot q`, where $`q` is the
+lower quantile of the standard Student t law with the same degrees of freedom. This includes a zero
+directional scale. -/
 theorem quantile_multivariateTMeasure_projection (m θ : EuclideanSpace ℝ ι) {S : Matrix ι ι ℝ}
     (hS : S.PosSemidef) {ν u : ℝ} (hν : 0 < ν) (hu : u ∈ Set.Ioo 0 1) :
     ((multivariateTMeasure m S ν).map (fun x => ⟪θ, x⟫)).quantile u =

@@ -8,43 +8,49 @@ module
 public import TauCeti.Probability.Distributions.LKJ.CoordinateIntegral
 public import Mathlib.Probability.HasLaw
 import Mathlib.Algebra.Order.Star.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The LKJ correlation-matrix family
 
-The LKJ law of shape `η > 0` on `p × p` correlation matrices has density
-`det R ^ (η - 1) / lkjNormalizer p η` with respect to
-`TauCeti.correlationLebesgue p`.  The reference measure is Lebesgue measure on the affine space of
-unit-diagonal symmetric matrices, rather than ambient Lebesgue measure on all symmetric matrices.
-The density vanishes away from the positive-definite cone, and nonpositive shapes give the zero
-measure.
+The LKJ law of shape $`\eta > 0` on $`p \times p` correlation matrices has density
+$`\det R^{\eta - 1} / \operatorname{lkjNormalizer}(p, \eta)` with respect to
+{forward_lean}`TauCeti.correlationLebesgue p`. The reference measure is Lebesgue measure on the
+affine space of unit-diagonal symmetric matrices, rather than ambient Lebesgue measure on all
+symmetric matrices. The density vanishes away from the positive-definite cone, and nonpositive
+shapes give the zero measure.
 
 This file defines the density and measure, proves their measurable and Radon--Nikodym interfaces,
-and records that the law is concentrated on positive-definite unit-diagonal matrices.  At positive
+and records that the law is concentrated on positive-definite unit-diagonal matrices. At positive
 shape the law is a probability measure, because the integral of the determinant power, computed in
-partial-correlation coordinates, is `lkjNormalizer p η`.  At shape one the density is constant on
-the positive-definite region, so the law is normalized correlation volume on that region.  In
-dimensions zero and one the law is the Dirac mass at the identity.
+partial-correlation coordinates, is {forward_lean (ns := TauCeti.Probability)}`lkjNormalizer p η`.
+At shape one the density is constant on the positive-definite region, so the law is normalized
+correlation volume on that region. In dimensions zero and one the law is the Dirac mass at the
+identity.
 
 ## Main definitions
 
-* `TauCeti.Probability.lkjPDFReal` and `TauCeti.Probability.lkjPDF` are the real- and
-  `ℝ≥0∞`-valued densities with respect to `TauCeti.correlationLebesgue`.
-* `TauCeti.Probability.lkjMeasure` is the LKJ measure, totalized to zero at nonpositive shape.
+* {forward}`TauCeti.Probability.lkjPDFReal` and {forward}`TauCeti.Probability.lkjPDF` are the real-
+  and $`\mathbb{R}\ge0\infty`-valued densities with respect to {name}`TauCeti.correlationLebesgue`.
+* {forward}`TauCeti.Probability.lkjMeasure` is the LKJ measure, totalized to zero at nonpositive
+  shape.
 
 ## Main results
 
-* `TauCeti.Probability.lkjMeasure_of_pos` and
-  `TauCeti.Probability.lkjMeasure_of_nonpos` describe the valid and invalid branches.
-* `TauCeti.Probability.isProbabilityMeasure_lkjMeasure` proves normalization at positive shape.
-* `TauCeti.Probability.lkjMeasure_shape_one` identifies the shape-one law with conditioned
+* {forward}`TauCeti.Probability.lkjMeasure_of_pos` and
+  {forward}`TauCeti.Probability.lkjMeasure_of_nonpos` describe the valid and invalid branches.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_lkjMeasure` proves normalization at positive
+  shape.
+* {forward}`TauCeti.Probability.lkjMeasure_shape_one` identifies the shape-one law with conditioned
   correlation volume.
-* `TauCeti.Probability.ae_posDef_lkjMeasure` and
-  `TauCeti.Probability.ae_diag_eq_one_lkjMeasure` give the almost-sure carrier properties.
-* `TauCeti.Probability.hasPDF_of_hasLaw_lkjMeasure` and
-  `TauCeti.Probability.rnDeriv_lkjMeasure` give the density interfaces.
-* `TauCeti.Probability.measurable_lkjMeasure` proves parameter measurability.
-* `TauCeti.Probability.lkjMeasure_of_le_one` identifies the zero- and one-dimensional laws.
+* {forward}`TauCeti.Probability.ae_posDef_lkjMeasure` and
+  {forward}`TauCeti.Probability.ae_diag_eq_one_lkjMeasure` give the almost-sure carrier properties.
+* {forward}`TauCeti.Probability.hasPDF_of_hasLaw_lkjMeasure` and
+  {forward}`TauCeti.Probability.rnDeriv_lkjMeasure` give the density interfaces.
+* {forward}`TauCeti.Probability.measurable_lkjMeasure` proves parameter measurability.
+* {forward}`TauCeti.Probability.lkjMeasure_of_le_one` identifies the zero- and one-dimensional laws.
 
 ## References
 
@@ -66,11 +72,11 @@ variable {p : ℕ} {η : ℝ}
 /-! ### The density -/
 
 open Classical in
-/-- The real-valued LKJ density of shape `η` on `p × p` symmetric matrices, with respect to
-`TauCeti.correlationLebesgue p`.  On the positive-definite cone it is
-`det R ^ (η - 1) / lkjNormalizer p η`, and it vanishes off that cone.
+/-- The real-valued LKJ density of shape {lean}`η` on $`p \times p` symmetric matrices, with respect
+to {lean}`TauCeti.correlationLebesgue p`. On the positive-definite cone it is
+$`\det R^{\eta - 1} / \operatorname{lkjNormalizer}(p, \eta)`, and it vanishes off that cone.
 
-The formula is total in `η`, but it describes the LKJ law only when `0 < η`. -/
+The formula is total in {lean}`η`, but it describes the LKJ law only when $`0 < \eta`. -/
 def lkjPDFReal (p : ℕ) (η : ℝ)
     (R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) : ℝ :=
   if (R : Matrix (Fin p) (Fin p) ℝ).PosDef then
@@ -127,19 +133,20 @@ theorem lkjPDFReal_pos_iff (hη : 0 < η)
   · rw [lkjPDFReal_of_posDef p η hR]
     exact div_pos (Real.rpow_pos_of_pos hR.det_pos _) (lkjNormalizer_pos hη)
 
-/-- The `ℝ≥0∞`-valued LKJ density, used to define the measure. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued LKJ density, used to define the measure. -/
 def lkjPDF (p : ℕ) (η : ℝ)
     (R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) : ℝ≥0∞ :=
   ENNReal.ofReal (lkjPDFReal p η R)
 
-/-- The `ℝ≥0∞`-valued LKJ density is `ENNReal.ofReal` of the real-valued density. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued LKJ density is {name}`ENNReal.ofReal` of the real-valued
+density. -/
 theorem lkjPDF_def (p : ℕ) (η : ℝ)
     (R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     lkjPDF p η R = ENNReal.ofReal (lkjPDFReal p η R) :=
   (rfl)
 
-/-- On the positive-definite cone the `ℝ≥0∞`-valued LKJ density is its determinant-power
-formula. -/
+/-- On the positive-definite cone the $`\mathbb{R}\ge0\infty`-valued LKJ density is its
+determinant-power formula. -/
 @[simp]
 theorem lkjPDF_of_posDef (p : ℕ) (η : ℝ)
     {R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
@@ -148,7 +155,7 @@ theorem lkjPDF_of_posDef (p : ℕ) (η : ℝ)
       ((R : Matrix (Fin p) (Fin p) ℝ).det ^ (η - 1) / lkjNormalizer p η) := by
   rw [lkjPDF_def, lkjPDFReal_of_posDef p η hR]
 
-/-- Off the positive-definite cone the `ℝ≥0∞`-valued LKJ density vanishes. -/
+/-- Off the positive-definite cone the $`\mathbb{R}\ge0\infty`-valued LKJ density vanishes. -/
 @[simp]
 theorem lkjPDF_of_not_posDef (p : ℕ) (η : ℝ)
     {R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
@@ -170,7 +177,7 @@ theorem lkjPDF_ne_top (p : ℕ) (η : ℝ)
     lkjPDF p η R ≠ ⊤ :=
   ENNReal.ofReal_ne_top
 
-/-- At positive shape the `ℝ≥0∞`-valued density recovers the real-valued one. -/
+/-- At positive shape the $`\mathbb{R}\ge0\infty`-valued density recovers the real-valued one. -/
 @[simp]
 theorem toReal_lkjPDF (hη : 0 < η)
     (R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
@@ -194,8 +201,8 @@ private theorem measurable_lkjPDFReal_comp {γ : Type*} [MeasurableSpace γ]
   exact (hrpow.comp (hdet.prodMk (hf.sub measurable_const))).div
     ((measurable_lkjNormalizer p).comp hf)
 
-/-- The `ℝ≥0∞`-valued LKJ density is measurable along measurable families of shapes and symmetric
-matrices. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued LKJ density is measurable along measurable families of shapes
+and symmetric matrices. -/
 private theorem measurable_lkjPDF_comp {γ : Type*} [MeasurableSpace γ]
     {f : γ → ℝ} {g : γ → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
     (hf : Measurable f) (hg : Measurable g) :
@@ -214,12 +221,12 @@ theorem measurable_uncurry_lkjPDFReal (p : ℕ) :
       lkjPDFReal p q.1 q.2 :=
   measurable_lkjPDFReal_comp measurable_fst measurable_snd
 
-/-- The `ℝ≥0∞`-valued LKJ density is measurable in the matrix. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued LKJ density is measurable in the matrix. -/
 @[fun_prop]
 theorem measurable_lkjPDF (p : ℕ) (η : ℝ) : Measurable (lkjPDF p η) :=
   measurable_lkjPDF_comp measurable_const measurable_id
 
-/-- The `ℝ≥0∞`-valued LKJ density is jointly measurable in the shape and matrix. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued LKJ density is jointly measurable in the shape and matrix. -/
 @[fun_prop]
 theorem measurable_uncurry_lkjPDF (p : ℕ) :
     Measurable fun q : ℝ × selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -228,9 +235,9 @@ theorem measurable_uncurry_lkjPDF (p : ℕ) :
 
 /-! ### The measure -/
 
-/-- The LKJ measure of shape `η` on `p × p` correlation matrices.  At positive shape it has
-`TauCeti.Probability.lkjPDF p η` as its density against `TauCeti.correlationLebesgue p`;
-nonpositive shapes give the zero measure. -/
+/-- The LKJ measure of shape {lean}`η` on $`p \times p` correlation matrices. At positive shape it
+has {lean}`TauCeti.Probability.lkjPDF p η` as its density against
+{lean}`TauCeti.correlationLebesgue p`; nonpositive shapes give the zero measure. -/
 def lkjMeasure (p : ℕ) (η : ℝ) :
     Measure (selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :=
   if 0 < η then (correlationLebesgue p).withDensity (lkjPDF p η) else 0
@@ -315,7 +322,7 @@ theorem integral_lkjPDFReal_eq_one (hη : 0 < η) :
   rw [lkjPDFReal_eq_indicator, integral_indicator (measurableSet_posDefMatrix p), integral_div,
     setIntegral_rpow_det_correlationLebesgue p hη, div_self (lkjNormalizer_ne_zero hη)]
 
-/-- At positive shape the `ℝ≥0∞`-valued LKJ density integrates to one. -/
+/-- At positive shape the $`\mathbb{R}\ge0\infty`-valued LKJ density integrates to one. -/
 theorem lintegral_lkjPDF_eq_one (hη : 0 < η) :
     ∫⁻ R, lkjPDF p η R ∂correlationLebesgue p = 1 := by
   simp_rw [lkjPDF_def]
@@ -339,7 +346,7 @@ theorem isProbabilityMeasure_comap_lkjMeasure (hη : 0 < η) :
 
 variable (p) in
 /-- The positive-definite correlation matrices have correlation Lebesgue measure
-`lkjNormalizer p 1`, the LKJ normalizer at shape one. -/
+{lean}`lkjNormalizer p 1`, the LKJ normalizer at shape one. -/
 theorem correlationLebesgue_setOf_posDef_eq_lkjNormalizer :
     correlationLebesgue p {R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
         (R : Matrix (Fin p) (Fin p) ℝ).PosDef} =
@@ -379,7 +386,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {X : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
 
 /-- A random symmetric matrix with an LKJ law has a density against
-`TauCeti.correlationLebesgue`; at invalid shape the zero law trivially has one. -/
+{name}`TauCeti.correlationLebesgue`; at invalid shape the zero law trivially has one. -/
 theorem hasPDF_of_hasLaw_lkjMeasure (hX : HasLaw X (lkjMeasure p η) P) :
     HasPDF X P (correlationLebesgue p) := by
   by_cases hη : 0 < η
@@ -389,7 +396,7 @@ theorem hasPDF_of_hasLaw_lkjMeasure (hX : HasLaw X (lkjMeasure p η) P) :
     rwa [withDensity_zero, ← lkjMeasure_of_nonpos (not_lt.mp hη)]
 
 /-- At positive shape, the density of a random symmetric matrix with an LKJ law is
-`TauCeti.Probability.lkjPDF`. -/
+{name}`TauCeti.Probability.lkjPDF`. -/
 theorem pdf_eq_lkjPDF_of_hasLaw_lkjMeasure (hη : 0 < η)
     (hX : HasLaw X (lkjMeasure p η) P) :
     pdf X P (correlationLebesgue p) =ᵐ[correlationLebesgue p] lkjPDF p η :=

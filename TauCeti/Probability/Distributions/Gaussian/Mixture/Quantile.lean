@@ -9,25 +9,27 @@ public import TauCeti.Probability.Distributions.Gaussian.Mixture.Basic
 public import TauCeti.Probability.Distributions.Mixture.Quantile
 import TauCeti.Probability.Distributions.Gaussian.Cdf
 
+set_option doc.verso true
+
 /-!
 # Cdfs and quantiles of Gaussian mixtures
 
-The cdf of a scalar Gaussian mixture is the weighted sum `∑ i, pᵢ * F_{N(mᵢ, vᵢ)}` of the
-component cdfs, where a zero-variance component contributes a unit step at its mean. The
-quantile at a level `0 < u < 1` is characterized by the Galois adjunction `Q(u) ≤ x ↔ u ≤ F(x)`
-with this cdf.
+The cdf of a scalar Gaussian mixture is the weighted sum $`\sum_i p_i \cdot F_{N(m_i, v_i)}` of the
+component cdfs, where a zero-variance component contributes a unit step at its mean. The quantile at
+a level $`0 < u < 1` is characterized by the Galois adjunction
+$`Q(u) \le x \leftrightarrow u \le F(x)` with this cdf.
 
 As soon as one positive-weight component has nonzero variance, the cdf is strictly increasing on
 the whole line. The mixture then has full topological support, its quantile is continuous on
-`(0, 1)` even if other components are atoms, and the quantile tends to minus and plus infinity
+$`(0, 1)` even if other components are atoms, and the quantile tends to minus and plus infinity
 at the endpoints. If every positive-weight component has nonzero variance, the cdf is moreover
-continuous, so every interior quantile is the unique real root of `F(x) = u`.
+continuous, so every interior quantile is the unique real root of $`F(x) = u`.
 The exact support and endpoint limits for all parameters, including purely atomic mixtures,
-are in `TauCeti.Probability.Distributions.Gaussian.Mixture.Endpoints`.
+are in {module -checked}`TauCeti.Probability.Distributions.Gaussian.Mixture.Endpoints`.
 
 ## References
 
-* G. McLachlan and D. Peel, *Finite Mixture Models*, Wiley (2000), Chapter 1.
+* G. McLachlan and D. Peel, _Finite Mixture Models_, Wiley (2000), Chapter 1.
 -/
 
 public section
@@ -50,8 +52,8 @@ theorem cdf_gaussianMixtureMeasure (p : StdSimplex ℝ≥0 ι) (m : ι → ℝ) 
   rw [gaussianMixtureMeasure_def, ← finiteMixtureMeasure_def,
     cdf_finiteMixtureMeasure fun _ _ ↦ inferInstance]
 
-/-- **Quantile adjunction.** At an interior level, the Gaussian-mixture quantile lies below `x`
-exactly when the mixture cdf at `x` reaches the level. -/
+/-- *Quantile adjunction.* At an interior level, the Gaussian-mixture quantile lies below {lean}`x`
+exactly when the mixture cdf at {lean}`x` reaches the level. -/
 theorem quantile_gaussianMixtureMeasure_le_iff (hu : u ∈ Ioo 0 1) :
     (gaussianMixtureMeasure p m v).quantile u ≤ x ↔
       u ≤ ∑ i, (p.weights i : ℝ) * cdf (gaussianReal (m i) (v i)) x := by
@@ -94,12 +96,12 @@ theorem quantile_gaussianMixtureMeasure_eq_iff (hv : ∀ i, 0 < p.weights i → 
       (by rw [h]; exact hu)
 
 /-- If every positive-weight component has nonzero variance, the quantile is strictly increasing
-on `(0, 1)`. -/
+on $`(0, 1)`. -/
 theorem strictMonoOn_quantile_gaussianMixtureMeasure (hv : ∀ i, 0 < p.weights i → v i ≠ 0) :
     StrictMonoOn (gaussianMixtureMeasure p m v).quantile (Ioo 0 1) :=
   Measure.strictMonoOn_quantile _ (continuous_cdf_gaussianMixtureMeasure hv)
 
-/-- The quantile is continuous on `(0, 1)` as soon as one positive-weight component has nonzero
+/-- The quantile is continuous on $`(0, 1)` as soon as one positive-weight component has nonzero
 variance, even when other components are atoms. -/
 theorem continuousOn_quantile_gaussianMixtureMeasure (h : ∃ i, 0 < p.weights i ∧ v i ≠ 0) :
     ContinuousOn (gaussianMixtureMeasure p m v).quantile (Ioo 0 1) :=

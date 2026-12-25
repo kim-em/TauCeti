@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution of multivariate Gaussian laws
@@ -16,12 +19,14 @@ Independent Gaussian vectors add their means and covariance matrices. The convol
 allows singular covariances and empty coordinate types. In particular, exponentiating this sum
 identifies componentwise products of independent multivariate log-normal vectors.
 
-The proof uses Mathlib's `charFun_multivariateGaussian` and characteristic-function uniqueness,
-following the scalar `ProbabilityTheory.gaussianReal_conv_gaussianReal`.
+The proof uses Mathlib's
+{name (full := ProbabilityTheory.charFun_multivariateGaussian)}`charFun_multivariateGaussian` and
+characteristic-function uniqueness, following the scalar
+{name}`ProbabilityTheory.gaussianReal_conv_gaussianReal`.
 
 As a consequence, the expected maximum of the coordinates of a Gaussian vector is subadditive in
 the mean and the covariance matrix
-(`TauCeti.Probability.integral_sup'_multivariateGaussian_add_le`).
+({forward}`TauCeti.Probability.integral_sup'_multivariateGaussian_add_le`).
 -/
 
 public section
@@ -49,9 +54,9 @@ theorem multivariateGaussian_conv_multivariateGaussian (m₁ m₂ : EuclideanSpa
   ring
 
 /-- The expected coordinate maximum of a Gaussian vector is subadditive in the mean and the
-covariance: a vector with mean `m₁ + m₂` and covariance `S₁ + S₂` is the sum of independent vectors
-with means `m₁`, `m₂` and covariances `S₁`, `S₂`, and the maximum of a sum is at most the sum of the
-maxima. -/
+covariance: a vector with mean $`m_1 + m_2` and covariance $`S_1 + S_2` is the sum of independent
+vectors with means {lean}`m₁`, {lean}`m₂` and covariances {lean}`S₁`, {lean}`S₂`, and the maximum of
+a sum is at most the sum of the maxima. -/
 theorem integral_sup'_multivariateGaussian_add_le [Nonempty ι] (m₁ m₂ : EuclideanSpace ℝ ι)
     {S₁ S₂ : Matrix ι ι ℝ} (hS₁ : S₁.PosSemidef) (hS₂ : S₂.PosSemidef) :
     ∫ x, univ.sup' univ_nonempty (fun i ↦ x i) ∂multivariateGaussian (m₁ + m₂) (S₁ + S₂) ≤

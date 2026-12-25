@@ -8,41 +8,49 @@ module
 public import TauCeti.Analysis.SpecialFunctions.OwensT
 public import TauCeti.Probability.Distributions.Gaussian.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Cdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Owen's T function and the standard Gaussian law
 
-Write `φ = gaussianPDFReal 0 1` and `Φ = cdf (gaussianReal 0 1)` for the standard Gaussian density
+Write $`\varphi = \operatorname{gaussianPDFReal}(0, 1)` and
+$`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))` for the standard Gaussian density
 and cumulative distribution function. This file proves the identities that tie Owen's T function
-`Real.owensT` to them:
+{name}`Real.owensT` to them:
 
-* the derivative in the first argument, `∂T(h, a)/∂h = -φ(h) * (Φ(a * h) - 1 / 2)`;
-* the special value `T(h, 1) = Φ(h) (1 - Φ(h)) / 2`;
-* the derivative `2 * φ(x) * Φ(α * x)` of `x ↦ Φ(x) - 2 * T(x, α)`, with limits `0` and `1` at
-  `-∞` and `+∞`;
-* the Gaussian integral identity `∫ t in Iic x, 2 * φ(t) * Φ(α * t) = Φ(x) - 2 * T(x, α)` and the
-  normalization `∫ t, 2 * φ(t) * Φ(α * t) = 1`.
+* the derivative in the first argument,
+  $`\partial T(h, a)/\partial h = -\varphi(h) \cdot (\Phi(a \cdot h) - 1 / 2)`;
+* the special value $`T(h, 1) = \Phi(h) (1 - \Phi(h)) / 2`;
+* the derivative $`2 \cdot \varphi(x) \cdot \Phi(\alpha \cdot x)` of
+  $`x \mapsto \Phi(x) - 2 \cdot T(x, \alpha)`, with limits $`0` and $`1` at $`-\infty` and
+  $`+\infty`;
+* the Gaussian integral identity
+  $`\int_{-\infty}^{x} 2 \cdot \varphi(t) \cdot \Phi(\alpha \cdot t) \, dt = \Phi(x) - 2 \cdot T(x, \alpha)`
+  and the normalization $`\int 2 \cdot \varphi(t) \cdot \Phi(\alpha \cdot t) \, dt = 1`.
 
-The function `t ↦ 2 * φ(t) * Φ(α * t)` is the density of the standard skew-normal law with shape
-`α`, so these identities say that `Φ(x) - 2 * T(x, α)` is its cumulative distribution function.
+The function $`t \mapsto 2 \cdot \varphi(t) \cdot \Phi(\alpha \cdot t)` is the density of the
+standard skew-normal law with shape $`\alpha`, so these identities say that
+$`\Phi(x) - 2 \cdot T(x, \alpha)` is its cumulative distribution function.
 
 ## Main declarations
 
-* `Real.hasDerivAt_owensT_left` — the derivative of Owen's T function in `h`.
-* `Real.owensT_one_right` — Owen's T function at `a = 1`.
-* `TauCeti.Probability.hasDerivAt_cdf_gaussianReal_sub_two_mul_owensT` and
-  `TauCeti.Probability.tendsto_cdf_gaussianReal_sub_two_mul_owensT_atBot`,
-  `TauCeti.Probability.tendsto_cdf_gaussianReal_sub_two_mul_owensT_atTop` — derivative and limits
-  of `Φ(x) - 2 * T(x, α)`.
-* `TauCeti.Probability.integral_Iic_two_mul_gaussianPDFReal_mul_cdf_gaussianReal` and
-  `TauCeti.Probability.integral_two_mul_gaussianPDFReal_mul_cdf_gaussianReal` — the Gaussian
-  integral identity and the normalization.
+* {forward}`Real.hasDerivAt_owensT_left` — the derivative of Owen's T function in $`h`.
+* {forward}`Real.owensT_one_right` — Owen's T function at $`a = 1`.
+* {forward}`TauCeti.Probability.hasDerivAt_cdf_gaussianReal_sub_two_mul_owensT` and
+  {forward}`TauCeti.Probability.tendsto_cdf_gaussianReal_sub_two_mul_owensT_atBot`,
+  {forward}`TauCeti.Probability.tendsto_cdf_gaussianReal_sub_two_mul_owensT_atTop` — derivative and
+  limits of $`\Phi(x) - 2 \cdot T(x, \alpha)`.
+* {forward}`TauCeti.Probability.integral_Iic_two_mul_gaussianPDFReal_mul_cdf_gaussianReal` and
+  {forward}`TauCeti.Probability.integral_two_mul_gaussianPDFReal_mul_cdf_gaussianReal` — the
+  Gaussian integral identity and the normalization.
 
 ## References
 
-* D. B. Owen, *Tables for computing bivariate normal probabilities*, Annals of Mathematical
+* D. B. Owen, _Tables for computing bivariate normal probabilities_, Annals of Mathematical
   Statistics 27 (1956), 1075–1090.
-* A. Azzalini and A. Capitanio, *The Skew-Normal and Related Families*, Cambridge University
+* A. Azzalini and A. Capitanio, _The Skew-Normal and Related Families_, Cambridge University
   Press, 2014.
 -/
 
@@ -56,7 +64,8 @@ open scoped Topology NNReal
 namespace Real
 
 /-- The derivative of Owen's T function in its first argument is
-`-φ(h) * (Φ(a * h) - 1 / 2)`, where `φ` and `Φ` are the standard Gaussian density and cdf. -/
+$`-\varphi(h) \cdot (\Phi(a \cdot h) - 1 / 2)`, where $`\varphi` and $`\Phi` are the standard
+Gaussian density and cdf. -/
 theorem hasDerivAt_owensT_left (h a : ℝ) :
     HasDerivAt (fun h => owensT h a)
       (-(gaussianPDFReal 0 1 h * (cdf (gaussianReal 0 1) (a * h) - 1 / 2))) h := by
@@ -80,8 +89,8 @@ theorem hasDerivAt_owensT_left (h a : ℝ) :
   · simp only [hsplit, intervalIntegral.integral_const_mul, hmass]
     field_simp
 
-/-- At `a = 1`, Owen's T function is `Φ(h) (1 - Φ(h)) / 2`, where `Φ` is the standard Gaussian
-cdf. -/
+/-- At $`a = 1`, Owen's T function is $`\Phi(h) (1 - \Phi(h)) / 2`, where $`\Phi` is the standard
+Gaussian cdf. -/
 @[simp]
 theorem owensT_one_right (h : ℝ) :
     owensT h 1 = cdf (gaussianReal 0 1) h * (1 - cdf (gaussianReal 0 1) h) / 2 := by
@@ -104,8 +113,9 @@ end Real
 
 namespace TauCeti.Probability
 
-/-- The function `x ↦ Φ(x) - 2 * T(x, α)` has derivative `2 * φ(x) * Φ(α * x)`, the standard
-skew-normal density with shape `α`. -/
+/-- The function $`x \mapsto \Phi(x) - 2 \cdot T(x, \alpha)` has derivative
+$`2 \cdot \varphi(x) \cdot \Phi(\alpha \cdot x)`, the standard skew-normal density with shape
+{lean}`α`. -/
 theorem hasDerivAt_cdf_gaussianReal_sub_two_mul_owensT (α x : ℝ) :
     HasDerivAt (fun x => cdf (gaussianReal 0 1) x - 2 * Real.owensT x α)
       (2 * gaussianPDFReal 0 1 x * cdf (gaussianReal 0 1) (α * x)) x := by
@@ -113,17 +123,18 @@ theorem hasDerivAt_cdf_gaussianReal_sub_two_mul_owensT (α x : ℝ) :
     ((Real.hasDerivAt_owensT_left x α).const_mul 2) using 1
   ring
 
-/-- `Φ(x) - 2 * T(x, α)` tends to `0` as `x → -∞`. -/
+/-- $`\Phi(x) - 2 \cdot T(x, \alpha)` tends to $`0` as $`x \to -\infty`. -/
 theorem tendsto_cdf_gaussianReal_sub_two_mul_owensT_atBot (α : ℝ) :
     Tendsto (fun x => cdf (gaussianReal 0 1) x - 2 * Real.owensT x α) atBot (𝓝 0) := by
   simpa using (tendsto_cdf_atBot (gaussianReal 0 1)).sub ((Real.tendsto_owensT_atBot α).const_mul 2)
 
-/-- `Φ(x) - 2 * T(x, α)` tends to `1` as `x → ∞`. -/
+/-- $`\Phi(x) - 2 \cdot T(x, \alpha)` tends to $`1` as $`x \to \infty`. -/
 theorem tendsto_cdf_gaussianReal_sub_two_mul_owensT_atTop (α : ℝ) :
     Tendsto (fun x => cdf (gaussianReal 0 1) x - 2 * Real.owensT x α) atTop (𝓝 1) := by
   simpa using (tendsto_cdf_atTop (gaussianReal 0 1)).sub ((Real.tendsto_owensT_atTop α).const_mul 2)
 
-/-- The standard skew-normal density `t ↦ 2 * φ(t) * Φ(α * t)` is integrable. -/
+/-- The standard skew-normal density $`t \mapsto 2 \cdot \varphi(t) \cdot \Phi(\alpha \cdot t)` is
+integrable. -/
 theorem integrable_two_mul_gaussianPDFReal_mul_cdf_gaussianReal (α : ℝ) :
     Integrable fun t => 2 * gaussianPDFReal 0 1 t * cdf (gaussianReal 0 1) (α * t) := by
   refine ((integrable_gaussianPDFReal 0 1).const_mul 2).mono' ?_ (ae_of_all _ fun t => ?_)
@@ -136,8 +147,8 @@ theorem integrable_two_mul_gaussianPDFReal_mul_cdf_gaussianReal (α : ℝ) :
     have := gaussianPDFReal_nonneg 0 1 t
     exact mul_le_of_le_one_right (by positivity) (cdf_le_one _ _)
 
-/-- **The skew-normal cdf through Owen's T function.** The standard skew-normal density with shape
-`α` integrates over `(-∞, x]` to `Φ(x) - 2 * T(x, α)`. -/
+/-- *The skew-normal cdf through Owen's T function.* The standard skew-normal density with shape
+{lean}`α` integrates over $`(-\infty, x]` to $`\Phi(x) - 2 \cdot T(x, \alpha)`. -/
 theorem integral_Iic_two_mul_gaussianPDFReal_mul_cdf_gaussianReal (α x : ℝ) :
     ∫ t in Iic x, 2 * gaussianPDFReal 0 1 t * cdf (gaussianReal 0 1) (α * t) =
       cdf (gaussianReal 0 1) x - 2 * Real.owensT x α := by
@@ -146,7 +157,7 @@ theorem integral_Iic_two_mul_gaussianPDFReal_mul_cdf_gaussianReal (α x : ℝ) :
     (integrable_two_mul_gaussianPDFReal_mul_cdf_gaussianReal α).integrableOn
     (tendsto_cdf_gaussianReal_sub_two_mul_owensT_atBot α), sub_zero]
 
-/-- The standard skew-normal density with shape `α` has total integral `1`. -/
+/-- The standard skew-normal density with shape {lean}`α` has total integral $`1`. -/
 theorem integral_two_mul_gaussianPDFReal_mul_cdf_gaussianReal (α : ℝ) :
     ∫ t, 2 * gaussianPDFReal 0 1 t * cdf (gaussianReal 0 1) (α * t) = 1 := by
   rw [integral_of_hasDerivAt_of_tendsto (hasDerivAt_cdf_gaussianReal_sub_two_mul_owensT α)

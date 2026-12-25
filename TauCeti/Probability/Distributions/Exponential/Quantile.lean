@@ -9,22 +9,25 @@ public import TauCeti.Probability.Distributions.Exponential.Basic
 public import TauCeti.Probability.Quantile
 public import Mathlib.Topology.Instances.EReal.Lemmas
 import TauCeti.Probability.Distributions.Gamma.Quantile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of exponential laws
 
 This file computes the lower quantile of the exponential probability measure with positive rate
-`r`. At an interior probability level `u`, it is `-log (1 - u) / r`. Its one-sided endpoint
-limits are `0` and positive infinity in `EReal`.
+$`r`. At an interior probability level $`u`, it is $`-\log (1 - u) / r`. Its one-sided endpoint
+limits are $`0` and positive infinity in {name}`EReal`.
 
 The formula and limits are inherited from the Gamma law with shape one, reflecting Mathlib's
-definition of `expMeasure r` as `gammaMeasure 1 r`.
+definition of $`\operatorname{expMeasure}(r)` as $`\operatorname{gammaMeasure}(1, r)`.
 
 ## Main results
 
-* `TauCeti.Probability.quantile_expMeasure` gives the explicit quantile formula;
-* `TauCeti.Probability.tendsto_quantile_expMeasure_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_expMeasure_nhdsLT_one` give its endpoint limits.
+* {forward}`TauCeti.Probability.quantile_expMeasure` gives the explicit quantile formula;
+* {forward}`TauCeti.Probability.tendsto_quantile_expMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_expMeasure_nhdsLT_one` give its endpoint limits.
 -/
 
 public section
@@ -37,15 +40,15 @@ namespace TauCeti.Probability
 
 variable {r u : ℝ}
 
-/-- The lower quantile of an exponential law with positive rate `r` is
-`-log (1 - u) / r` at every interior probability level. -/
+/-- The lower quantile of an exponential law with positive rate {lean}`r` is
+$`-\log (1 - u) / r` at every interior probability level. -/
 @[simp]
 theorem quantile_expMeasure (hr : 0 < r) (hu : u ∈ Ioo 0 1) :
     (expMeasure r).quantile u = -Real.log (1 - u) / r := by
   rw [expMeasure, quantile_gammaMeasure one_pos hr, inverseRegularizedGamma_one hu]
 
-/-- Exponential quantiles tend to the lower support endpoint `0` as the probability level tends
-to zero from above. For a nonpositive rate the law is the zero measure, whose quantile is `0`. -/
+/-- Exponential quantiles tend to the lower support endpoint $`0` as the probability level tends
+to zero from above. For a nonpositive rate the law is the zero measure, whose quantile is $`0`. -/
 theorem tendsto_quantile_expMeasure_nhdsGT_zero :
     Tendsto (fun u ↦ ((expMeasure r).quantile u : EReal)) (nhdsWithin 0 (Ioi 0))
       (nhds 0) := by

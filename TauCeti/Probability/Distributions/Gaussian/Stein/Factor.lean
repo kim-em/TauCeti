@@ -15,52 +15,59 @@ import TauCeti.Analysis.SpecialFunctions.Integrals.Trigonometric.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Probability.Distributions.Gaussian.Integrable
 import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Multivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian Stein factor
 
-For a `C¹` function `g` on a finite-dimensional real inner product space `E` and `Y` a standard
-Gaussian vector, the *Stein factor* of `g` is
+For a $`C^1` function $`g` on a finite-dimensional real inner product space $`E` and $`Y` a standard
+Gaussian vector, the _Stein factor_ of $`g` is
 
-`T_g(x) = ∫₀^∞ e^{-t} E⟪∇g(x), ∇g(e^{-t} x + √(1 - e^{-2t}) Y)⟫ dt`.
+$`T_g(x) = \int_0^\infty e^{-t} E\langle \nabla g(x), \nabla g(e^{-t} x + \sqrt{1 - e^{-2t}} Y)\rangle \, dt`.
 
-It represents covariances: for `Z` standard Gaussian, `g` centred with polynomially growing
-gradient and `φ` of class `C¹` with bounded derivative,
-`E[g(Z) φ(g(Z))] = E[φ'(g(Z)) T_g(Z)]`. With `φ = id` this gives `Var g(Z) = E T_g(Z)`; the
-comparison of `T_g(Z)` with the variance is the source of the second-order Poincaré
-inequalities.
+It represents covariances: for $`Z` standard Gaussian, $`g` centred with polynomially growing
+gradient and $`\varphi` of class $`C^1` with bounded derivative,
+$`E[g(Z) \varphi(g(Z))] = E[\varphi'(g(Z)) T_g(Z)]`. With $`\varphi = id` this gives
+$`\operatorname{Var} g(Z) = E\, T_g(Z)`; the comparison of $`T_g(Z)` with the variance is the source
+of the second-order Poincaré inequalities.
 
 ## Main definitions
 
-* `TauCeti.Probability.gaussianSteinFactor g x`: the Stein factor `T_g(x)`.
+* {forward}`TauCeti.Probability.gaussianSteinFactor` $`g` $`x`: the Stein factor $`T_g(x)`.
 
 ## Main results
 
-* `TauCeti.Probability.gaussianSteinFactor_inner`: for a linear function `⟪a, ·⟫` the Stein
-  factor is the constant `‖a‖²`.
-* `TauCeti.Probability.integrable_gaussianSteinFactor`: the Stein factor is integrable under the
-  standard Gaussian law if the gradient of `g` grows at most polynomially.
-* `ContDiff.integral_mul_comp_stdGaussian`: the covariance representation
-  `E[g(Z) φ(g(Z))] = E[φ'(g(Z)) T_g(Z)]`.
+* {forward}`TauCeti.Probability.gaussianSteinFactor_inner`: for a linear function
+  $`\langle a, \cdot \rangle` the Stein factor is the constant $`\|a\|^2`.
+* {forward}`TauCeti.Probability.integrable_gaussianSteinFactor`: the Stein factor is integrable
+  under the standard Gaussian law if the gradient of $`g` grows at most polynomially.
+* {forward}`ContDiff.integral_mul_comp_stdGaussian`: the covariance representation
+  $`E[g(Z) \varphi(g(Z))] = E[\varphi'(g(Z)) T_g(Z)]`.
 
 ## Implementation notes
 
-The proof is the Gaussian interpolation argument, along the quarter circle rather than through
-the Malliavin calculus. For independent standard Gaussian vectors `Z` and `Y` and
-`θ ∈ [0, π/2]`, the rotation `(cos θ Z + sin θ Y, -sin θ Z + cos θ Y)` is again a pair of
-independent standard Gaussian vectors (`ProbabilityTheory.IsGaussian.map_rotation_eq_self`), and
-`g(Y) - g(Z) = ∫₀^{π/2} g'(cos θ Z + sin θ Y)(-sin θ Z + cos θ Y) dθ`
-(`ContDiff.sub_eq_integral_fderiv_rotation`). Multiplying by `φ(g(Y))` and using `E g = 0`,
-`E[g(Y) φ(g(Y))]` is the integral over `θ` of `E[φ(g(Y)) g'(W)(V)]`, where `W` and `V` are the
-rotated vectors and `Y = sin θ W + cos θ V`. Gaussian integration by parts in `V`, for fixed `W`,
-gives `cos θ E[φ'(g(Y)) ⟪∇g(Y), ∇g(W)⟫]`, and a second rotation brings this to
-`cos θ E[φ'(g(Z)) ⟪∇g(Z), ∇g(sin θ Z + cos θ Y)⟫]`. Only first derivatives of `g` occur. The
-substitutions `sin θ = r = e^{-t}` turn the integral over `θ` into the integral over `t` of the
-Stein factor, and Fubini's theorem moves the expectation in `Z` outside.
+The proof is the Gaussian interpolation argument, along the quarter circle rather than through the
+Malliavin calculus. For independent standard Gaussian vectors $`Z` and $`Y` and
+$`\theta \in [0, \pi/2]`, the rotation
+$`(\cos \theta Z + \sin \theta Y, -\sin \theta Z + \cos \theta Y)` is again a pair of independent
+standard Gaussian vectors ({name}`ProbabilityTheory.IsGaussian.map_rotation_eq_self`), and
+$`g(Y) - g(Z) = \int_0^{\pi/2} g'(\cos \theta Z + \sin \theta Y)(-\sin \theta Z + \cos \theta Y) \, d\theta`
+({name}`ContDiff.sub_eq_integral_fderiv_rotation`). Multiplying by $`\varphi(g(Y))` and using
+$`E g = 0`, $`E[g(Y) \varphi(g(Y))]` is the integral over $`\theta` of $`E[\varphi(g(Y)) g'(W)(V)]`,
+where $`W` and $`V` are the rotated vectors and $`Y = \sin \theta W + \cos \theta V`. Gaussian
+integration by parts in $`V`, for fixed $`W`, gives
+$`\cos \theta \, E[\varphi'(g(Y)) \langle \nabla g(Y), \nabla g(W)\rangle]`, and a second rotation
+brings this to
+$`\cos \theta \, E[\varphi'(g(Z)) \langle \nabla g(Z), \nabla g(\sin \theta Z + \cos \theta Y)\rangle]`.
+Only first derivatives of $`g` occur. The substitutions $`\sin \theta = r = e^{-t}` turn the
+integral over $`\theta` into the integral over $`t` of the Stein factor, and Fubini's theorem moves
+the expectation in $`Z` outside.
 
 ## References
 
-* S. Chatterjee, *Fluctuations of eigenvalues and second order Poincaré inequalities*, Probab.
+* S. Chatterjee, _Fluctuations of eigenvalues and second order Poincaré inequalities_, Probab.
   Theory Related Fields 143 (2009), 1–40, Lemma 5.3.
 * I. Nourdin, G. Peccati and G. Reinert, *Second order Poincaré inequalities and CLTs on Wiener
   space*, J. Funct. Anal. 257 (2009), 593–609.
@@ -78,8 +85,9 @@ namespace TauCeti.Probability
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The Stein factor `T_g(x) = ∫₀^∞ e^{-t} E⟪∇g(x), ∇g(e^{-t} x + √(1 - e^{-2t}) Y)⟫ dt` of `g`
-under the standard Gaussian law, `Y` standard Gaussian. -/
+/-- The Stein factor
+$`T_g(x) = \int_0^\infty e^{-t} E\langle \nabla g(x), \nabla g(e^{-t} x + \sqrt{1 - e^{-2t}} Y)\rangle \, dt`
+of {lean}`g` under the standard Gaussian law, $`Y` standard Gaussian. -/
 def gaussianSteinFactor (g : E → ℝ) (x : E) : ℝ :=
   ∫ t in Ioi (0 : ℝ), exp (-t) *
     ∫ y, ⟪gradient g x, gradient g (exp (-t) • x + √(1 - exp (-(2 * t))) • y)⟫
@@ -93,8 +101,8 @@ theorem gaussianSteinFactor_def (g : E → ℝ) (x : E) :
   (rfl)
 
 omit [BorelSpace E] in
-/-- For a linear function `⟪a, ·⟫` the Stein factor is the constant `‖a‖²`, its variance under
-the standard Gaussian law. -/
+/-- For a linear function $`\langle a, \cdot \rangle` the Stein factor is the constant $`\|a\|^2`,
+its variance under the standard Gaussian law. -/
 @[simp]
 theorem gaussianSteinFactor_inner (a x : E) :
     gaussianSteinFactor (fun y ↦ ⟪a, y⟫) x = ‖a‖ ^ 2 := by
@@ -103,7 +111,8 @@ theorem gaussianSteinFactor_inner (a x : E) :
   rw [integral_mul_const, integral_exp_neg_Ioi_zero, one_mul]
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The growth of `φ ∘ g` from the growth of the gradient of `g` and a bound on `φ'`. -/
+/-- The growth of $`\varphi \circ g` from the growth of the gradient of {lean}`g` and a bound on
+$`\varphi'`. -/
 private lemma norm_comp_le {g : E → ℝ} {φ : ℝ → ℝ} (hg : ContDiff ℝ 1 g) (hφ : ContDiff ℝ 1 φ)
     {C B : ℝ} {m : ℕ} (hC : ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m)
     (hB : ∀ y, |deriv φ y| ≤ B) (x : E) :
@@ -112,8 +121,8 @@ private lemma norm_comp_le {g : E → ℝ} {φ : ℝ → ℝ} (hg : ContDiff ℝ
     (hφ.differentiable one_ne_zero) hC (fun y ↦ norm_deriv_eq_norm_fderiv.symm.trans_le (hB y)) x
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- The growth bound for the integrand `c ⟪∇g(x), ∇g(a x + b y)⟫` of the Stein factor, with a
-bounded coefficient `c`. -/
+/-- The growth bound for the integrand $`c \langle \nabla g(x), \nabla g(a x + b y)\rangle` of the
+Stein factor, with a bounded coefficient {lean}`c`. -/
 private lemma abs_mul_inner_gradient_le {g : E → ℝ} {c C B : ℝ} {m : ℕ}
     (hC : ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m) (hc : |c| ≤ B) {a b : ℝ}
     (ha : |a| ≤ 1) (hb : |b| ≤ 1) (x y : E) :
@@ -135,8 +144,8 @@ private lemma abs_mul_inner_gradient_le {g : E → ℝ} {c C B : ℝ} {m : ℕ}
         mul_le_mul_of_nonneg_left
           (one_add_norm_pow_mul_one_add_norm_pow_le _ _ (by omega) (by omega)) (by positivity)
 
-/-- Integrability of `⟪∇g(x), y⟫ φ(g(a x + b y))` for two independent standard Gaussian vectors
-`x` and `y`, `|a|, |b| ≤ 1`. -/
+/-- Integrability of $`\langle \nabla g(x), y\rangle \varphi(g(a x + b y))` for two independent
+standard Gaussian vectors $`x` and $`y`, $`|a|, |b| \le 1`. -/
 private lemma integrable_inner_mul_comp {g : E → ℝ} {φ : ℝ → ℝ} (hg : ContDiff ℝ 1 g)
     (hφ : ContDiff ℝ 1 φ) {C B : ℝ} {m : ℕ} (hC : ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m)
     (hB : ∀ y, |deriv φ y| ≤ B) {a b : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ 1) :
@@ -169,8 +178,9 @@ private lemma integrable_inner_mul_comp {g : E → ℝ} {φ : ℝ → ℝ} (hg :
           (one_add_norm_pow_mul_one_add_norm_pow_le _ _ (by omega) (by omega)) (by positivity)
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The fiberwise integration by parts: for fixed `w`,
-`E[⟪∇g(w), Y⟫ φ(g(a w + b Y))] = b E[φ'(g(a w + b Y)) ⟪∇g(a w + b Y), ∇g(w)⟫]`. -/
+/-- The fiberwise integration by parts: for fixed {lean}`w`,
+$`E[\langle \nabla g(w), Y\rangle \varphi(g(a w + b Y))] = b E[\varphi'(g(a w + b Y)) \langle \nabla g(a w + b Y), \nabla g(w)\rangle]`.
+-/
 private lemma integral_inner_mul_comp_eq [FiniteDimensional ℝ E] [MeasurableSpace E]
     [BorelSpace E] {g : E → ℝ} {φ : ℝ → ℝ} (hg : ContDiff ℝ 1 g) (hφ : ContDiff ℝ 1 φ)
     (a b : ℝ) (w : E)
@@ -196,9 +206,10 @@ private lemma integral_inner_mul_comp_eq [FiniteDimensional ℝ E] [MeasurableSp
   exact integral_inner_smul_stdGaussian (gradient g w) (fun u ↦ (hF u).differentiableAt) h₁
     ((h₂.const_mul b).congr (.of_forall fun u ↦ (hFJ u).symm))
 
-/-- **Rotation and integration by parts.** For `θ`, with `s = sin θ` and `c = cos θ`,
-`E[φ(g(Y)) g'(cZ + sY)(-sZ + cY)] = c E[φ'(g(Z)) ⟪∇g(Z), ∇g(sZ + cY)⟫]` for independent
-standard Gaussian vectors `Z` and `Y`. -/
+/-- *Rotation and integration by parts.* For {lean}`θ`, with $`s = \sin \theta` and
+$`c = \cos \theta`,
+$`E[\varphi(g(Y)) g'(cZ + sY)(-sZ + cY)] = c E[\varphi'(g(Z)) \langle \nabla g(Z), \nabla g(sZ + cY)\rangle]`
+for independent standard Gaussian vectors $`Z` and $`Y`. -/
 private lemma integral_rotation_eq {g : E → ℝ} {φ : ℝ → ℝ} (hg : ContDiff ℝ 1 g)
     (hφ : ContDiff ℝ 1 φ) {C B : ℝ} {m : ℕ} (hC : ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m)
     (hB : ∀ y, |deriv φ y| ≤ B) (θ : ℝ) :
@@ -257,8 +268,9 @@ private lemma integral_rotation_eq {g : E → ℝ} {φ : ℝ → ℝ} (hg : Cont
       rw [hRs.map_eq] at this
       exact congrArg (cos θ * ·) this.symm
 
-/-- Integrability of `φ(g(y)) g'(cos θ x + sin θ y)(-sin θ x + cos θ y)` for `θ ∈ (0, π/2]` and
-two independent standard Gaussian vectors `x` and `y`. -/
+/-- Integrability of
+$`\varphi(g(y)) g'(\cos \theta x + \sin \theta y)(-\sin \theta x + \cos \theta y)` for
+$`\theta \in (0, \pi/2]` and two independent standard Gaussian vectors $`x` and $`y`. -/
 private lemma integrable_rotation_fderiv {g : E → ℝ} {φ : ℝ → ℝ} (hg : ContDiff ℝ 1 g)
     (hφ : ContDiff ℝ 1 φ) {C B : ℝ} {m : ℕ} (hC : ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m)
     (hB : ∀ y, |deriv φ y| ≤ B) :
@@ -299,8 +311,9 @@ private lemma integrable_rotation_fderiv {g : E → ℝ} {φ : ℝ → ℝ} (hg 
         mul_le_mul_of_nonneg_left
           (one_add_norm_pow_mul_one_add_norm_pow_le _ _ (by omega) (by omega)) (by positivity)
 
-/-- **The interpolation step.** For a centred `C¹` function `g`, `E[g(Y) φ(g(Y))]` is the integral
-over `θ ∈ (0, π/2]` of `E[φ(g(Y)) g'(cos θ Z + sin θ Y)(-sin θ Z + cos θ Y)]`, `Z` and `Y`
+/-- *The interpolation step.* For a centred $`C^1` function {lean}`g`, $`E[g(Y) \varphi(g(Y))]` is
+the integral over $`\theta \in (0, \pi/2]` of
+$`E[\varphi(g(Y)) g'(\cos \theta Z + \sin \theta Y)(-\sin \theta Z + \cos \theta Y)]`, $`Z` and $`Y`
 independent standard Gaussian vectors. -/
 private lemma integral_mul_comp_eq_integral_rotation {g : E → ℝ} {φ : ℝ → ℝ}
     (hg : ContDiff ℝ 1 g) (hφ : ContDiff ℝ 1 φ) {C B : ℝ} {m : ℕ}
@@ -339,8 +352,9 @@ private lemma integral_mul_comp_eq_integral_rotation {g : E → ℝ} {φ : ℝ �
           intervalIntegral.integral_of_le (by positivity), integral_const_mul]
     _ = _ := integral_integral_swap hH
 
-/-- Integrability of the integrand `e^{-t} ψ(x) ⟪∇g(x), ∇g(e^{-t} x + √(1 - e^{-2t}) y)⟫` on
-`(0, ∞) × E × E`, for a bounded measurable `ψ`. -/
+/-- Integrability of the integrand
+$`e^{-t} \psi(x) \langle \nabla g(x), \nabla g(e^{-t} x + \sqrt{1 - e^{-2t}} y)\rangle` on
+$`(0, \infty) \times E \times E`, for a bounded measurable {lean}`ψ`. -/
 private lemma integrable_exp_neg_mul_stein {g ψ : E → ℝ} (hψ : Measurable ψ) {C B : ℝ} {m : ℕ}
     (hC : ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m) (hB : ∀ x, |ψ x| ≤ B) :
     Integrable (fun p : (ℝ × E) × E ↦ exp (-p.1.1) * (ψ p.1.2 *
@@ -369,8 +383,9 @@ private lemma integrable_exp_neg_mul_stein {g ψ : E → ℝ} (hψ : Measurable 
     _ = B * C ^ 2 * (exp (-p.1.1) * (1 + ‖p.1.2‖) ^ (2 * m + 2) *
           (1 + ‖p.2‖) ^ (2 * m + 2)) := by ring
 
-/-- **The Fubini step.** The integral over `t > 0` of `e^{-t} E[φ'(g(Z)) ⟪∇g(Z), ∇g(Z_t)⟫]`,
-`Z_t = e^{-t} Z + √(1 - e^{-2t}) Y`, is `E[φ'(g(Z)) T_g(Z)]`. -/
+/-- *The Fubini step.* The integral over $`t > 0` of
+$`e^{-t} E[\varphi'(g(Z)) \langle \nabla g(Z), \nabla g(Z_t)\rangle]`,
+$`Z_t = e^{-t} Z + \sqrt{1 - e^{-2t}} Y`, is $`E[\varphi'(g(Z)) T_g(Z)]`. -/
 private lemma integral_exp_neg_mul_eq {g : E → ℝ} {φ : ℝ → ℝ} (hg : ContDiff ℝ 1 g)
     (hφ : ContDiff ℝ 1 φ) {C B : ℝ} {m : ℕ} (hC : ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m)
     (hB : ∀ y, |deriv φ y| ≤ B) :
@@ -410,8 +425,8 @@ private lemma integral_exp_neg_mul_eq {g : E → ℝ} {φ : ℝ → ℝ} (hg : C
         refine integral_congr_ae (.of_forall fun y ↦ ?_)
         ring
 
-/-- If the derivative of `g` grows at most polynomially, the Stein factor of `g` is integrable under
-the standard Gaussian law. -/
+/-- If the derivative of {lean}`g` grows at most polynomially, the Stein factor of {lean}`g` is
+integrable under the standard Gaussian law. -/
 theorem integrable_gaussianSteinFactor {g : E → ℝ}
     (hg' : ∃ (C : ℝ) (m : ℕ), ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m) :
     Integrable (gaussianSteinFactor g) (stdGaussian E) := by
@@ -421,9 +436,10 @@ theorem integrable_gaussianSteinFactor {g : E → ℝ}
   refine h.congr (.of_forall fun x ↦ ?_)
   simp only [gaussianSteinFactor_def, one_mul, integral_const_mul]
 
-/-- **The Gaussian covariance representation** `E[g(Z) φ(g(Z))] = E[φ'(g(Z)) T_g(Z)]` for a
-centred `C¹` function `g` with polynomially growing gradient and a `C¹` function `φ` with bounded
-derivative, `Z` standard Gaussian and `T_g` the Stein factor `gaussianSteinFactor g`. -/
+/-- *The Gaussian covariance representation* $`E[g(Z) \varphi(g(Z))] = E[\varphi'(g(Z)) T_g(Z)]` for
+a centred $`C^1` function {lean}`g` with polynomially growing gradient and a $`C^1` function
+{lean}`φ` with bounded derivative, $`Z` standard Gaussian and $`T_g` the Stein factor
+{lean}`gaussianSteinFactor g`. -/
 theorem _root_.ContDiff.integral_mul_comp_stdGaussian {g : E → ℝ} (hg : ContDiff ℝ 1 g)
     (hg' : ∃ (C : ℝ) (m : ℕ), ∀ x, ‖fderiv ℝ g x‖ ≤ C * (1 + ‖x‖) ^ m)
     (hg0 : ∫ x, g x ∂stdGaussian E = 0) {φ : ℝ → ℝ} (hφ : ContDiff ℝ 1 φ)

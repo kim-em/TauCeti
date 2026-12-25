@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Exchangeability.Arrays.Extreme.Basic
 public import TauCeti.Probability.Exchangeability.Arrays.AldousHoover.Decomposition
 
+set_option doc.verso true
+
 /-!
 # Extreme separately exchangeable array laws
 
@@ -26,8 +28,8 @@ exchangeable laws.
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+  _Journal of Multivariate Analysis_ 11 (1981), 581--598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section

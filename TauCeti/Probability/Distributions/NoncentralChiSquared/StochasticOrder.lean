@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Convolution
 public import TauCeti.Probability.StochasticOrder.Basic
 
+set_option doc.verso true
+
 /-!
 # Stochastic comparison of noncentral chi-squared laws
 
@@ -18,12 +20,12 @@ parameters, degree-zero mixed laws, and the double-zero Dirac boundary.
 
 The reversed cdf inequality gives ordered interior quantiles and an almost surely ordered
 common-uniform quantile coupling. The coupling's marginal laws are supplied by
-`MeasureTheory.Measure.isCoupling_quantileCoupling`.
+{name}`MeasureTheory.Measure.isCoupling_quantileCoupling`.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007, chapter 1.
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007, chapter 1.
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 

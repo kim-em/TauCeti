@@ -13,23 +13,25 @@ import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.Probability.Distributions.GeneralizedPareto.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Generalized extreme-value densities
 
-For positive scale `s` and nonzero shape `ξ`, the generalized extreme-value law has density
+For positive scale $`s` and nonzero shape $`\xi`, the generalized extreme-value law has density
 
-`t ^ (-ξ⁻¹ - 1) * exp (-(t ^ (-ξ⁻¹))) / s`,
+$`t^{-\xi^{-1} - 1} \cdot \exp (-(t^{-\xi^{-1}})) / s`,
 
-where `t = 1 + ξ * ((x - m) / s)` is positive. At shape zero this is the Gumbel density.
+where $`t = 1 + \xi \cdot ((x - m) / s)` is positive. At shape zero this is the Gumbel density.
 The density is zero outside the open support and at nonpositive scale.
 
-This file derives the measure identity from the standard Gumbel law through the generalized
-Pareto transformation. It supplies the density, `HasPDF`, Radon–Nikodym, and exact topological
-support interfaces for the generalized extreme-value family.
+This file derives the measure identity from the standard Gumbel law through the generalized Pareto
+transformation. It supplies the density, {name (full := MeasureTheory.HasPDF)}`HasPDF`,
+Radon–Nikodym, and exact topological support interfaces for the generalized extreme-value family.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 3.
 -/
 
@@ -59,7 +61,7 @@ def generalizedExtremeValuePDFReal (m s ξ x : ℝ) : ℝ :=
 def generalizedExtremeValuePDF (m s ξ x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (generalizedExtremeValuePDFReal m s ξ x)
 
-/-- The extended density is obtained from the real density by `ENNReal.ofReal`. -/
+/-- The extended density is obtained from the real density by {name}`ENNReal.ofReal`. -/
 theorem generalizedExtremeValuePDF_eq_ofReal (m s ξ x : ℝ) :
     generalizedExtremeValuePDF m s ξ x =
       ENNReal.ofReal (generalizedExtremeValuePDFReal m s ξ x) :=
@@ -156,7 +158,7 @@ theorem generalizedExtremeValuePDF_pos_iff (hs : 0 < s) :
   rw [generalizedExtremeValuePDF_eq_ofReal, ENNReal.ofReal_pos,
     generalizedExtremeValuePDFReal_pos_iff hs]
 
-/-- Converting the extended density back to `ℝ` recovers the real density. -/
+/-- Converting the extended density back to $`\mathbb{R}` recovers the real density. -/
 @[simp]
 theorem toReal_generalizedExtremeValuePDF (m s ξ x : ℝ) :
     (generalizedExtremeValuePDF m s ξ x).toReal =
@@ -442,7 +444,7 @@ theorem generalizedExtremeValuePDF_of_neg_of_le (hξ : ξ < 0) (hx : m - s / ξ 
     ENNReal.ofReal_zero]
 
 /-- At positive scale, the function support of the generalized extreme-value density is all of
-`ℝ` at shape zero and the natural open support at nonzero shape. -/
+$`\mathbb{R}` at shape zero and the natural open support at nonzero shape. -/
 @[simp]
 theorem support_generalizedExtremeValuePDF (hs : 0 < s) (m ξ : ℝ) :
     Function.support (generalizedExtremeValuePDF m s ξ) =
@@ -455,7 +457,7 @@ theorem support_generalizedExtremeValuePDF (hs : 0 < s) (m ξ : ℝ) :
   · simp [hξ]
 
 /-- A positive-scale generalized extreme-value law has full support at shape zero,
-`[m - s / ξ, ∞)` at positive shape, and `(-∞, m - s / ξ]` at negative shape. -/
+$`[m - s / \xi, \infty)` at positive shape, and $`(-\infty, m - s / \xi]` at negative shape. -/
 theorem support_generalizedExtremeValueMeasure (hs : 0 < s) (m ξ : ℝ) :
     (generalizedExtremeValueMeasure m s ξ).support =
       if ξ = 0 then univ else if 0 < ξ then Ici (m - s / ξ) else Iic (m - s / ξ) := by

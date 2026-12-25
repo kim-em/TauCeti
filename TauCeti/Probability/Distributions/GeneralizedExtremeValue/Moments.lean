@@ -10,20 +10,22 @@ public import TauCeti.Probability.Distributions.Gumbel.Moments
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.HasLaw
 
+set_option doc.verso true
+
 /-!
 # Moments of the generalized extreme-value distribution
 
-For positive scale, the absolute moment of order `p ≥ 0` is finite exactly when `p * ξ < 1`.
-In particular, all natural moments exist at nonpositive shape, whereas positive shape has a
-sharp polynomial-tail threshold. At nonzero shape, the raw moments are finite binomial sums
-of Gamma values, and the mean and variance have their usual Gamma-function formulas.
-The zero-shape case inherits the Gumbel moments, including every finite absolute moment.
-The corresponding `ProbabilityTheory.HasLaw` results transfer the sharp criteria and formulas
-to random variables with a generalized extreme-value law.
+For positive scale, the absolute moment of order $`p \ge 0` is finite exactly when
+$`p \cdot \xi < 1`. In particular, all natural moments exist at nonpositive shape, whereas positive
+shape has a sharp polynomial-tail threshold. At nonzero shape, the raw moments are finite binomial
+sums of Gamma values, and the mean and variance have their usual Gamma-function formulas. The
+zero-shape case inherits the Gumbel moments, including every finite absolute moment. The
+corresponding {name}`ProbabilityTheory.HasLaw` results transfer the sharp criteria and formulas to
+random variables with a generalized extreme-value law.
 
 ## References
 
-* S. Coles, *An Introduction to Statistical Modeling of Extreme Values*, Springer (2001),
+* S. Coles, _An Introduction to Statistical Modeling of Extreme Values_, Springer (2001),
   Chapter 3.
 -/
 
@@ -49,7 +51,7 @@ private lemma gev_eq_map_affine (hs : 0 < s) (hξ : ξ ≠ 0) (m : ℝ) :
   simp only [Function.comp_apply]
   ring
 
-/-- The exact finite `Lᵖ` criterion for a positive-scale generalized extreme-value law,
+/-- The exact finite $`L^p` criterion for a positive-scale generalized extreme-value law,
 including order zero and shape zero. -/
 @[simp]
 theorem memLp_id_generalizedExtremeValueMeasure_iff (hs : 0 < s) (m ξ : ℝ) (p : ℝ≥0) :
@@ -178,7 +180,7 @@ open MeasureTheory TauCeti.Probability
 
 variable {m s ξ : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
-/-- A generalized extreme-value random variable belongs to `Lᵖ` exactly below its sharp tail
+/-- A generalized extreme-value random variable belongs to $`L^p` exactly below its sharp tail
 threshold. This includes order zero and shape zero. -/
 theorem memLp_generalizedExtremeValueMeasure_iff
     (hX : HasLaw X (generalizedExtremeValueMeasure m s ξ) P) (hs : 0 < s) (p : ℝ≥0) :

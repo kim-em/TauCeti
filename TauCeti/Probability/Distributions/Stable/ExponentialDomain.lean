@@ -13,25 +13,28 @@ import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.CompoundPoisson.Transforms
 import TauCeti.Probability.Distributions.Pareto.Basic
 import TauCeti.Probability.Moments.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact exponential domains of scalar stable laws
 
-A positive-scale non-Gaussian stable law has no nonzero exponential moments unless it is
-fully skewed. At skewness `1` its domain is `(-∞, 0]`, and at skewness `-1` it is `[0, ∞)`.
+A positive-scale non-Gaussian stable law has no nonzero exponential moments unless it is fully
+skewed. At skewness $`1` its domain is $`(-\infty, 0]`, and at skewness $`-1` it is $`[0, \infty)`.
 Gaussian and zero-scale laws have all exponential moments.
 
-`TauCeti.Probability.integrable_exp_mul_stableMeasure_iff` gives an integrability criterion,
-and `TauCeti.Probability.integrableExpSet_id_stableMeasure` gives the domain as a set.
-The divergence argument uses the independent large-jump factor: its positive and negative
-jump tails are Pareto tails, which preclude exponential moments in the corresponding direction.
-Thus the result does not require asymptotic tail estimates for the limiting stable law.
+{forward}`TauCeti.Probability.integrable_exp_mul_stableMeasure_iff` gives an integrability
+criterion, and {forward}`TauCeti.Probability.integrableExpSet_id_stableMeasure` gives the domain as
+a set. The divergence argument uses the independent large-jump factor: its positive and negative
+jump tails are Pareto tails, which preclude exponential moments in the corresponding direction. Thus
+the result does not require asymptotic tail estimates for the limiting stable law.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge University Press,
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge University Press,
   1999, section 25 (exponential moments and the large-jump measure).
 -/
 
@@ -158,8 +161,9 @@ theorem integrable_exp_mul_stableMeasure_iff (hα : α ∈ Ioc 0 2) (hβ : |β| 
       mul_nonpos_of_nonneg_of_nonpos s.val_nonneg⟩
   simp only [mul_eq_zero, NNReal.coe_eq_zero, hs.ne', false_or, hsign, hα2.ne]
 
-/-- The exponential-integrability domain of a valid stable law: all of `ℝ` for Gaussian
-or zero-scale laws, the appropriate closed half-line at full skewness, and `{0}` otherwise. -/
+/-- The exponential-integrability domain of a valid stable law: all of $`\mathbb{R}` for Gaussian or
+zero-scale laws, the appropriate closed half-line at full skewness, and {lean}`({0} : Set ℝ)`
+otherwise. -/
 @[simp]
 theorem integrableExpSet_id_stableMeasure (hα : α ∈ Ioc 0 2) (hβ : |β| ≤ 1)
     (s : ℝ≥0) (m : ℝ) :

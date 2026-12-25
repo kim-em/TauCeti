@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.PoissonBinomial.Basic
 import TauCeti.Probability.Distributions.Bernoulli.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the Poisson-binomial distribution
@@ -18,14 +21,16 @@ sum of the Bernoulli variances.
 
 ## Main results
 
-* `integral_pow_id_map_cast_poissonBinomialMeasure` gives every natural raw moment as a finite
-  sum over success sets;
-* `integral_id_map_cast_poissonBinomialMeasure` computes the mean;
-* `variance_id_map_cast_poissonBinomialMeasure` computes the variance.
+* {forward (full := TauCeti.Probability.integral_pow_id_map_cast_poissonBinomialMeasure)}`integral_pow_id_map_cast_poissonBinomialMeasure`
+  gives every natural raw moment as a finite sum over success sets;
+* {forward (full := TauCeti.Probability.integral_id_map_cast_poissonBinomialMeasure)}`integral_id_map_cast_poissonBinomialMeasure`
+  computes the mean;
+* {forward (full := TauCeti.Probability.variance_id_map_cast_poissonBinomialMeasure)}`variance_id_map_cast_poissonBinomialMeasure`
+  computes the variance.
 
 ## References
 
-* Y. H. Wang, “On the number of successes in independent trials”, *Statistica Sinica* 3 (1993),
+* Y. H. Wang, “On the number of successes in independent trials”, _Statistica Sinica_ 3 (1993),
   295–312.
 -/
 
@@ -41,7 +46,8 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Every function on `ℝ` is integrable against the real cast of a Poisson-binomial law. -/
+/-- Every function on $`\mathbb{R}` is integrable against the real cast of a Poisson-binomial law.
+-/
 @[simp]
 theorem integrable_map_cast_poissonBinomialMeasure {E : Type*} [NormedAddGroup E]
     (f : ℝ → E) (p : ι → unitInterval) :

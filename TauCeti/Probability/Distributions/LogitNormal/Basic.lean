@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.Gaussian.Cdf
 public import Mathlib.Probability.Moments.Variance
 import Mathlib.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # The logit-normal distribution
 
@@ -23,7 +25,7 @@ exponential-integrability domain; no elementary closed form for the mean or vari
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 -/
 
@@ -38,7 +40,7 @@ namespace TauCeti.Probability
 
 variable {v : ℝ≥0} {x : ℝ}
 
-/-- The logit-normal law with Gaussian location `m` and Gaussian variance `v`. -/
+/-- The logit-normal law with Gaussian location {lean}`m` and Gaussian variance {lean}`v`. -/
 def logitNormalMeasure (m : ℝ) (v : ℝ≥0) : Measure ℝ :=
   (gaussianReal m v).map Real.sigmoid
 

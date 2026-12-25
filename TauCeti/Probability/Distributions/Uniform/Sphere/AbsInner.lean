@@ -12,38 +12,49 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import TauCeti.Probability.Distributions.Chi.Moments
 import TauCeti.Probability.Distributions.Gaussian.MixedMoments
 import TauCeti.Probability.Distributions.Uniform.Sphere.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean absolute value of a linear observable on the unit sphere
 
-Let `E` be a real inner product space of finite dimension `d` and let `σ` be the uniform law on
-its unit sphere. For every `v : E`,
+Let $`E` be a real inner product space of finite dimension $`d` and let $`\sigma` be the uniform law
+on its unit sphere. For every $`v : E`,
 
-`∫ |⟪v, u⟫| dσ(u) = m_d ‖v‖`, where `m_d = Γ(d / 2) / (√π Γ((d + 1) / 2))`
+$`\int |\langle v, u \rangle| \, d\sigma(u) = m_d \|v\|`, where
+$`m_d = \Gamma(d / 2) / (\sqrt{\pi} \Gamma((d + 1) / 2))`
 
-(`TauCeti.Probability.sphereAbsMean`). Thus `m_d` is the average of `|⟪e, u⟫|` over the sphere
-for a unit vector `e`. The values are `m_1 = 1`, `m_2 = 2 / π` and `m_3 = 1 / 2`
-(`TauCeti.Probability.sphereAbsMean_one`, `sphereAbsMean_two`, `sphereAbsMean_three`). In
-dimension zero the sphere is empty, `σ = 0`, and `m_0 = 0` since `Γ(0) = 0` in Mathlib
-(`TauCeti.Probability.sphereAbsMean_zero`).
+({forward}`TauCeti.Probability.sphereAbsMean`). Thus $`m_d` is the average of
+$`|\langle e, u \rangle|` over the sphere for a unit vector $`e`. The values are $`m_1 = 1`,
+$`m_2 = 2 / \pi` and $`m_3 = 1 / 2` ({forward}`TauCeti.Probability.sphereAbsMean_one`,
+{forward (full := TauCeti.Probability.sphereAbsMean_two)}`sphereAbsMean_two`,
+{forward (full := TauCeti.Probability.sphereAbsMean_three)}`sphereAbsMean_three`). In dimension zero
+the sphere is empty, $`\sigma = 0`, and $`m_0 = 0` since $`\Gamma(0) = 0` in Mathlib
+({forward}`TauCeti.Probability.sphereAbsMean_zero`).
 
 The proof uses the polar factorization of the standard Gaussian law
-(`TauCeti.Probability.integral_uniformSphereMeasure_of_posHomog`): the spherical average of the
-positively homogeneous function `|⟪v, ·⟫|` is its Gaussian mean `√(2 / π) ‖v‖` divided by the
-chi mean `√2 Γ((d + 1) / 2) / Γ(d / 2)`.
+({name}`TauCeti.Probability.integral_uniformSphereMeasure_of_posHomog`): the spherical average of
+the positively homogeneous function $`|\langle v, \cdot \rangle|` is its Gaussian mean
+$`\sqrt{2 / \pi} \|v\|` divided by the chi mean $`\sqrt{2} \Gamma((d + 1) / 2) / \Gamma(d / 2)`.
 
 ## Main definitions
 
-* `TauCeti.Probability.sphereAbsMean n`: the constant `Γ(n / 2) / (√π Γ((n + 1) / 2))`.
+* {forward_lean}`TauCeti.Probability.sphereAbsMean n`: the constant
+  $`\Gamma(n / 2) / (\sqrt{\pi} \Gamma((n + 1) / 2))`.
 
 ## Main statements
 
-* `TauCeti.Probability.integral_abs_inner_uniformSphereMeasure`:
-  `∫ |⟪v, u⟫| dσ(u) = sphereAbsMean d * ‖v‖`.
-* `TauCeti.Probability.sphereAbsMean_zero`, `sphereAbsMean_one`, `sphereAbsMean_two`,
-  `sphereAbsMean_three`: the values `m_0 = 0`, `m_1 = 1`, `m_2 = 2 / π` and `m_3 = 1 / 2`.
-* `TauCeti.Probability.sphereAbsMean_nonneg`, `sphereAbsMean_pos`: `0 ≤ m_n`, and `0 < m_n`
-  for `0 < n`.
+* {forward}`TauCeti.Probability.integral_abs_inner_uniformSphereMeasure`:
+  $`\int |\langle v, u \rangle| \, d\sigma(u) = \operatorname{sphereAbsMean}(d) \|v\|`.
+* {forward}`TauCeti.Probability.sphereAbsMean_zero`,
+  {forward (full := TauCeti.Probability.sphereAbsMean_one)}`sphereAbsMean_one`,
+  {forward (full := TauCeti.Probability.sphereAbsMean_two)}`sphereAbsMean_two`,
+  {forward (full := TauCeti.Probability.sphereAbsMean_three)}`sphereAbsMean_three`: the values
+  $`m_0 = 0`, $`m_1 = 1`, $`m_2 = 2 / \pi` and $`m_3 = 1 / 2`.
+* {forward}`TauCeti.Probability.sphereAbsMean_nonneg`,
+  {forward (full := TauCeti.Probability.sphereAbsMean_pos)}`sphereAbsMean_pos`: $`0 \le m_n`, and
+  $`0 < m_n` for $`0 < n`.
 
 -/
 
@@ -56,39 +67,40 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti.Probability
 
-/-- The constant `m_n = Γ(n / 2) / (√π Γ((n + 1) / 2))`. It is the average of `|⟪e, u⟫|` over the
-unit sphere of an `n`-dimensional real inner product space, for a unit vector `e`
-(`TauCeti.Probability.integral_abs_inner_uniformSphereMeasure`). Since `Γ(0) = 0` in Mathlib,
-`m_0 = 0` (`TauCeti.Probability.sphereAbsMean_zero`). -/
+/-- The constant $`m_n = \Gamma(n / 2) / (\sqrt{\pi} \Gamma((n + 1) / 2))`. It is the average of
+$`|\langle e, u \rangle|` over the unit sphere of an {lean}`n`-dimensional real inner product space,
+for a unit vector $`e` ({forward}`TauCeti.Probability.integral_abs_inner_uniformSphereMeasure`).
+Since $`\Gamma(0) = 0` in Mathlib, $`m_0 = 0` ({forward}`TauCeti.Probability.sphereAbsMean_zero`).
+-/
 def sphereAbsMean (n : ℕ) : ℝ :=
   Gamma (n / 2) / (√π * Gamma ((n + 1) / 2))
 
-/-- The defining formula for `sphereAbsMean`. -/
+/-- The defining formula for {name}`sphereAbsMean`. -/
 theorem sphereAbsMean_def (n : ℕ) :
     sphereAbsMean n = Gamma (n / 2) / (√π * Gamma ((n + 1) / 2)) := (rfl)
 
-/-- The constant `m_n` is nonnegative. -/
+/-- The constant $`m_n` is nonnegative. -/
 theorem sphereAbsMean_nonneg (n : ℕ) : 0 ≤ sphereAbsMean n := by
   rw [sphereAbsMean_def]
   positivity
 
-/-- The constant `m_n` is positive in positive dimension. -/
+/-- The constant $`m_n` is positive in positive dimension. -/
 theorem sphereAbsMean_pos {n : ℕ} (hn : 0 < n) : 0 < sphereAbsMean n := by
   rw [sphereAbsMean_def]
   exact div_pos (Gamma_pos_of_pos (half_pos (Nat.cast_pos.2 hn)))
     (mul_pos (sqrt_pos.2 pi_pos) (Gamma_pos_of_pos (by positivity)))
 
-/-- The value `m_0 = 0`, since `Γ(0) = 0` in Mathlib. -/
+/-- The value $`m_0 = 0`, since $`\Gamma(0) = 0` in Mathlib. -/
 @[simp] theorem sphereAbsMean_zero : sphereAbsMean 0 = 0 := by
   simp [sphereAbsMean_def, Gamma_zero]
 
-/-- The value `m_1 = 1`. -/
+/-- The value $`m_1 = 1`. -/
 @[simp] theorem sphereAbsMean_one : sphereAbsMean 1 = 1 := by
   have h : (((1 : ℕ) : ℝ) + 1) / 2 = 1 := by norm_num
   rw [sphereAbsMean_def, h, Gamma_one, mul_one, Nat.cast_one, Gamma_one_half_eq]
   exact div_self (sqrt_pos.2 pi_pos).ne'
 
-/-- The value `m_2 = 2 / π`. -/
+/-- The value $`m_2 = 2 / \pi`. -/
 @[simp] theorem sphereAbsMean_two : sphereAbsMean 2 = 2 / π := by
   have hπ : √π ≠ 0 := (sqrt_pos.2 pi_pos).ne'
   have h₁ : ((2 : ℕ) : ℝ) / 2 = 1 := by norm_num
@@ -97,7 +109,7 @@ theorem sphereAbsMean_pos {n : ℕ} (hn : 0 < n) : 0 < sphereAbsMean n := by
   field_simp
   rw [sq_sqrt pi_pos.le]
 
-/-- The value `m_3 = 1 / 2`. -/
+/-- The value $`m_3 = 1 / 2`. -/
 @[simp] theorem sphereAbsMean_three : sphereAbsMean 3 = 1 / 2 := by
   have hπ : √π ≠ 0 := (sqrt_pos.2 pi_pos).ne'
   have h₁ : ((3 : ℕ) : ℝ) / 2 = 3 / 2 := by norm_num
@@ -108,9 +120,9 @@ theorem sphereAbsMean_pos {n : ℕ} (hn : 0 < n) : 0 < sphereAbsMean n := by
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The average of `|⟪v, u⟫|` over the unit sphere for the uniform law is `m_d ‖v‖`, where
-`d = finrank ℝ E` and `m_d = sphereAbsMean d`. This includes dimension zero, where both sides
-vanish. -/
+/-- The average of $`|\langle v, u \rangle|` over the unit sphere for the uniform law is
+$`m_d \|v\|`, where $`d = \operatorname{finrank}(\mathbb{R}, E)` and
+$`m_d = \operatorname{sphereAbsMean}(d)`. This includes dimension zero, where both sides vanish. -/
 theorem integral_abs_inner_uniformSphereMeasure (v : E) :
     ∫ u : sphere (0 : E) 1, |⟪v, (u : E)⟫| ∂uniformSphereMeasure E =
       sphereAbsMean (finrank ℝ E) * ‖v‖ := by
@@ -134,9 +146,9 @@ theorem integral_abs_inner_uniformSphereMeasure (v : E) :
         rw [hchi, hgauss, sphereAbsMean_def]
         field_simp
 
-/-- The spherical weight `⟪v, u⟫ / sphereAbsMean d` has total variation `‖v‖`.
-In particular, unit vectors give weights of total variation one. This includes dimension zero,
-where both the weight and the norm of `v` vanish. -/
+/-- The spherical weight $`\langle v, u \rangle / \operatorname{sphereAbsMean}(d)` has total
+variation $`\|v\|`. In particular, unit vectors give weights of total variation one. This includes
+dimension zero, where both the weight and the norm of {lean}`v` vanish. -/
 theorem integral_abs_inner_div_sphereAbsMean (v : E) :
     (∫ u : sphere (0 : E) 1,
       |⟪v, (u : E)⟫ / sphereAbsMean (finrank ℝ E)| ∂uniformSphereMeasure E) = ‖v‖ := by

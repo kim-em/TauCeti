@@ -10,10 +10,12 @@ public import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.Probability.Distributions.Uniform.Support
 
+set_option doc.verso true
+
 /-!
 # Support of Irwin–Hall laws
 
-A sum of `n` independent unit uniforms has topological support `[0, n]`, including the empty
+A sum of $`n` independent unit uniforms has topological support $`[0, n]`, including the empty
 sum at order zero. At positive order, every interior point is the sum of a constant vector
 in the interior of the unit cube;
 neighborhoods of that vector have positive product measure. Exact support supplies strict
@@ -21,7 +23,7 @@ increase of the cdf and uniqueness of its inverse on interior probability levels
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 26.
 -/
 
@@ -31,7 +33,7 @@ open MeasureTheory ProbabilityTheory Set Topology
 
 namespace TauCeti.Probability
 
-/-- The support of an Irwin–Hall law is the whole closed interval `[0, n]`,
+/-- The support of an Irwin–Hall law is the whole closed interval $`[0, n]`,
 including at order zero. -/
 @[simp]
 theorem support_irwinHallMeasure (n : ℕ) :

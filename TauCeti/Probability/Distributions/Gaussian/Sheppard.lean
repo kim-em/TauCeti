@@ -11,47 +11,54 @@ public import TauCeti.Probability.Distributions.Uniform.Sphere.Circle
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Basic
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sheppard's formula: a random hyperplane separates two unit vectors with probability `θ / π`
+# Sheppard's formula: a random hyperplane separates two unit vectors with probability
+$`\theta / \pi`
 
-Let `u` and `v` be unit vectors of a finite-dimensional real inner product space `E` at angle
-`θ = arccos ⟪u, v⟫`, and let `g` be a standard Gaussian vector of `E`. The hyperplane `g^⊥`
-separates `u` and `v`, in the sense that `⟪g, u⟫` and `⟪g, v⟫` have different signs, with
-probability `θ / π`; and `⟪g, u⟫ < 0 ≤ ⟪g, v⟫` holds with probability `θ / (2π)`. Equivalently, two
-jointly Gaussian (bivariate normal) standard normal variables with correlation `ρ` have different
-signs with probability `arccos ρ / π` (Sheppard's formula). This is the probability with which the
-hyperplane rounding of Goemans and Williamson cuts the pair of vertices carrying the vectors `u`
-and `v`.
+Let $`u` and $`v` be unit vectors of a finite-dimensional real inner product space $`E` at angle
+$`\theta = \operatorname{arccos}(\langle u, v \rangle)`, and let $`g` be a standard Gaussian vector
+of $`E`. The hyperplane $`g^\perp` separates $`u` and $`v`, in the sense that
+$`\langle g, u \rangle` and $`\langle g, v \rangle` have different signs, with probability
+$`\theta / \pi`; and $`\langle g, u \rangle < 0 \le \langle g, v \rangle` holds with probability
+$`\theta / (2\pi)`. Equivalently, two jointly Gaussian (bivariate normal) standard normal variables
+with correlation $`\rho` have different signs with probability $`\operatorname{arccos}(\rho) / \pi`
+(Sheppard's formula). This is the probability with which the hyperplane rounding of Goemans and
+Williamson cuts the pair of vertices carrying the vectors $`u` and $`v`.
 
-The inner products only depend on the coordinates of `g` along the orthonormal pair `u`,
-`w = (v - ⟪u, v⟫ u) / sin θ`, which are independent standard Gaussians
-(`Orthonormal.map_inner_stdGaussian`). In the plane, the event is a cone, so its Gaussian measure
-is the uniform measure of an arc of the circle
-(`TauCeti.Probability.stdGaussian_eq_uniformSphereMeasure_of_smul_mem`), and a uniform angle lies
-in an arc of length `θ` with probability `θ / (2π)`
-(`TauCeti.Probability.map_circleSphereHomeomorph_haarAddCircle`). The cases `v = u` and `v = -u`,
-where the two vectors span a line, are treated directly. The unit-norm hypotheses are needed: for
-`u = 0` the signs differ almost surely while `arccos 0 / π = 1 / 2`.
+The inner products only depend on the coordinates of $`g` along the orthonormal pair $`u`,
+$`w = (v - \langle u, v \rangle u) / \sin \theta`, which are independent standard Gaussians
+({name}`Orthonormal.map_inner_stdGaussian`). In the plane, the event is a cone, so its Gaussian
+measure is the uniform measure of an arc of the circle
+({name}`TauCeti.Probability.stdGaussian_eq_uniformSphereMeasure_of_smul_mem`), and a uniform angle
+lies in an arc of length $`\theta` with probability $`\theta / (2\pi)`
+({name}`TauCeti.Probability.map_circleSphereHomeomorph_haarAddCircle`). The cases $`v = u` and
+$`v = -u`, where the two vectors span a line, are treated directly. The unit-norm hypotheses are
+needed: for $`u = 0` the signs differ almost surely while $`\operatorname{arccos}(0) / \pi = 1 / 2`.
 
 ## Main results
 
-* `TauCeti.Probability.stdGaussian_inner_neg_and_inner_nonneg`: the event
-  `⟪g, u⟫ < 0 ≤ ⟪g, v⟫` has probability `arccos ⟪u, v⟫ / (2π)`.
-* `TauCeti.Probability.stdGaussian_sign_inner_ne`: the signs of `⟪g, u⟫` and `⟪g, v⟫` differ with
-  probability `arccos ⟪u, v⟫ / π`.
-* `TauCeti.Probability.measureReal_stdGaussian_inner_neg_and_inner_nonneg`,
-  `TauCeti.Probability.measureReal_stdGaussian_sign_inner_ne`: the same statements for real-valued
-  measures.
+* {forward}`TauCeti.Probability.stdGaussian_inner_neg_and_inner_nonneg`: the event
+  $`\langle g, u \rangle < 0 \le \langle g, v \rangle` has probability
+  $`\operatorname{arccos}(\langle u, v \rangle) / (2\pi)`.
+* {forward}`TauCeti.Probability.stdGaussian_sign_inner_ne`: the signs of $`\langle g, u \rangle` and
+  $`\langle g, v \rangle` differ with probability
+  $`\operatorname{arccos}(\langle u, v \rangle) / \pi`.
+* {forward}`TauCeti.Probability.measureReal_stdGaussian_inner_neg_and_inner_nonneg`,
+  {forward}`TauCeti.Probability.measureReal_stdGaussian_sign_inner_ne`: the same statements for
+  real-valued measures.
 
 ## References
 
 * W. F. Sheppard, *On the application of the theory of error to cases of normal distribution and
-  normal correlation*, Phil. Trans. R. Soc. Lond. A **192** (1899), 101–167.
+  normal correlation*, Phil. Trans. R. Soc. Lond. A *192* (1899), 101–167.
 * M. X. Goemans and D. P. Williamson, *Improved approximation algorithms for maximum cut and
-  satisfiability problems using semidefinite programming*, J. ACM **42** (1995), 1115–1145,
+  satisfiability problems using semidefinite programming*, J. ACM *42* (1995), 1115–1145,
   Lemma 3.2.
-* D. P. Williamson and D. B. Shmoys, *The design of approximation algorithms*, Cambridge
+* D. P. Williamson and D. B. Shmoys, _The design of approximation algorithms_, Cambridge
   University Press, 2011, Fact 6.4, Corollary 6.6 and Lemma 6.7.
 -/
 
@@ -66,8 +73,8 @@ namespace TauCeti.Probability
 
 local instance factTwoPiPosSheppard : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- On `(-π/2, 3π/2]`, the arc where `cos t < 0 ≤ cos (t - θ)` lies between `(π/2, π/2 + θ)` and
-`[π/2, π/2 + θ]`. -/
+/-- On $`(-\pi/2, 3\pi/2]`, the arc where $`\cos t < 0 \le \cos (t - \theta)` lies between
+$`(\pi/2, \pi/2 + \theta)` and $`[\pi/2, \pi/2 + \theta]`. -/
 private theorem Ioo_subset_setOf_cos_neg_and_cos_sub_nonneg_subset_Icc {θ : ℝ} (h₀ : 0 ≤ θ)
     (hπ : θ ≤ π) :
     Ioo (π / 2) (π / 2 + θ) ⊆ {t | cos t < 0 ∧ 0 ≤ cos (t - θ)} ∩ Ioc (-(π / 2)) (-(π / 2) + 2 * π)
@@ -84,13 +91,14 @@ private theorem Ioo_subset_setOf_cos_neg_and_cos_sub_nonneg_subset_Icc {θ : ℝ
     · have ht : t = π / 2 + π := by linarith
       simp [ht, cos_add_pi] at hcos
 
-/-- The planar cone `x 0 < 0 ≤ a · x 0 + b · x 1` is measurable. -/
+/-- The planar cone $`x 0 < 0 \le a \cdot x 0 + b \cdot x 1` is measurable. -/
 private theorem measurableSet_euclideanSpace_fin_two_cone (a b : ℝ) :
     MeasurableSet {x : EuclideanSpace ℝ (Fin 2) | x 0 < 0 ∧ 0 ≤ a * x 0 + b * x 1} := by
   measurability
 
-/-- **The planar case.** The standard Gaussian measure of the planar cone
-`x 0 < 0 ≤ cos θ · x 0 + sin θ · x 1` is `θ / (2π)` for `0 ≤ θ ≤ π`. -/
+/-- *The planar case.* The standard Gaussian measure of the planar cone
+$`x 0 < 0 \le \cos \theta \cdot x 0 + \sin \theta \cdot x 1` is $`\theta / (2\pi)` for
+$`0 \le \theta \le \pi`. -/
 private theorem stdGaussian_euclideanSpace_fin_two_cone {θ : ℝ} (h₀ : 0 ≤ θ) (hπ : θ ≤ π) :
     stdGaussian (EuclideanSpace ℝ (Fin 2)) {x | x 0 < 0 ∧ 0 ≤ cos θ * x 0 + sin θ * x 1} =
       ENNReal.ofReal (θ / (2 * π)) := by
@@ -121,8 +129,9 @@ private theorem stdGaussian_euclideanSpace_fin_two_cone {θ : ℝ} (h₀ : 0 ≤
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- **One side of a random hyperplane.** For unit vectors `u` and `v`, a standard Gaussian vector
-`g` satisfies `⟪g, u⟫ < 0 ≤ ⟪g, v⟫` with probability `arccos ⟪u, v⟫ / (2π)`. -/
+/-- *One side of a random hyperplane.* For unit vectors {lean}`u` and {lean}`v`, a standard Gaussian
+vector $`g` satisfies $`\langle g, u \rangle < 0 \le \langle g, v \rangle` with probability
+$`\operatorname{arccos}(\langle u, v \rangle) / (2\pi)`. -/
 theorem stdGaussian_inner_neg_and_inner_nonneg {u v : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) :
     stdGaussian E {g | ⟪g, u⟫ < 0 ∧ 0 ≤ ⟪g, v⟫} = ENNReal.ofReal (arccos ⟪u, v⟫ / (2 * π)) := by
   set c := ⟪u, v⟫
@@ -161,9 +170,10 @@ theorem stdGaussian_inner_neg_and_inner_nonneg {u v : E} (hu : ‖u‖ = 1) (hv 
   rw [hset, ← Measure.map_apply (by fun_prop) hS, hon.map_inner_stdGaussian,
     stdGaussian_euclideanSpace_fin_two_cone (arccos_nonneg c) (arccos_le_pi c)]
 
-/-- **Sheppard's formula.** For unit vectors `u` and `v`, the signs of `⟪g, u⟫` and `⟪g, v⟫`
-differ with probability `arccos ⟪u, v⟫ / π` under the standard Gaussian: a random hyperplane
-separates `u` and `v` with probability proportional to their angle. -/
+/-- *Sheppard's formula.* For unit vectors {lean}`u` and {lean}`v`, the signs of
+$`\langle g, u \rangle` and $`\langle g, v \rangle` differ with probability
+{lean}`arccos ⟪u, v⟫ / π` under the standard Gaussian: a random hyperplane separates {lean}`u` and
+{lean}`v` with probability proportional to their angle. -/
 theorem stdGaussian_sign_inner_ne {u v : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) :
     stdGaussian E {g | SignType.sign ⟪g, u⟫ ≠ SignType.sign ⟪g, v⟫} =
       ENNReal.ofReal (arccos ⟪u, v⟫ / π) := by
@@ -199,14 +209,14 @@ theorem stdGaussian_sign_inner_ne {u v : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1
   field_simp
   ring
 
-/-- **One side of a random hyperplane**, for the real-valued measure. -/
+/-- *One side of a random hyperplane*, for the real-valued measure. -/
 theorem measureReal_stdGaussian_inner_neg_and_inner_nonneg {u v : E} (hu : ‖u‖ = 1)
     (hv : ‖v‖ = 1) :
     (stdGaussian E).real {g | ⟪g, u⟫ < 0 ∧ 0 ≤ ⟪g, v⟫} = arccos ⟪u, v⟫ / (2 * π) := by
   rw [measureReal_def, stdGaussian_inner_neg_and_inner_nonneg hu hv,
     ENNReal.toReal_ofReal (div_nonneg (arccos_nonneg _) two_pi_pos.le)]
 
-/-- **Sheppard's formula**, for the real-valued measure. -/
+/-- *Sheppard's formula*, for the real-valued measure. -/
 theorem measureReal_stdGaussian_sign_inner_ne {u v : E} (hu : ‖u‖ = 1) (hv : ‖v‖ = 1) :
     (stdGaussian E).real {g | SignType.sign ⟪g, u⟫ ≠ SignType.sign ⟪g, v⟫} =
       arccos ⟪u, v⟫ / π := by

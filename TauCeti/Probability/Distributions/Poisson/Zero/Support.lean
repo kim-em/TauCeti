@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Poisson.Support
 public import TauCeti.Probability.Distributions.Zero.Hurdle
 
+set_option doc.verso true
+
 /-!
 # Supports of zero-modified Poisson laws
 
@@ -16,12 +18,12 @@ whereas a hurdle law retains it exactly when its atom weight is positive. Positi
 in the support exactly when the rate is positive and the atom weight is less than one.
 
 At rate zero the truncated law vanishes. Its hurdle modification has empty support at weight
-zero and support `{0}` at every positive weight, even when its total mass is less than one.
+zero and support $`\{0\}` at every positive weight, even when its total mass is less than one.
 After casting to the reals these supports remain discrete sets of integers.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, sections 4.10.1 and 8.2.3.
 -/
 

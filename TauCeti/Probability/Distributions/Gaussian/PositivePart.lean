@@ -9,24 +9,31 @@ public import Mathlib.Probability.Distributions.Gaussian.Real
 import TauCeti.Probability.Distributions.Gaussian.Basic
 import TauCeti.Probability.Distributions.Gaussian.PDF
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian integrals against a positive part
 
-For a real Gaussian law the function `x (x - k)⁺` is integrable, and for the standard Gaussian law
-`∫ x (x - k)⁺ dΦ(x) = P(X > k)`, from `x (x - k) φ(x) = (-(x - k) φ(x))' + φ(x)` on `(k, ∞)`.
-The stop-loss transform of the standard Gaussian law is `∫ (x - k)⁺ dΦ(x) = φ(k) - k P(X > k)`,
-from `x φ(x) = (-φ(x))'`.
+For a real Gaussian law the function $`x (x - k)^+` is integrable, and for the standard Gaussian law
+$`\int x (x - k)^+ \, d\Phi(x) = P(X > k)`, from
+$`x (x - k) \varphi(x) = (-(x - k) \varphi(x))' + \varphi(x)` on $`(k, \infty)`. The stop-loss
+transform of the standard Gaussian law is $`\int (x - k)^+ \, d\Phi(x) = \varphi(k) - k P(X > k)`,
+from $`x \varphi(x) = (-\varphi(x))'`.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_mul_max_sub_gaussianReal`: `x (x - k)⁺` is integrable.
-* `TauCeti.Probability.integral_mul_max_sub_gaussianReal`: `∫ x (x - k)⁺ dΦ(x) = P(X > k)` for
-  the standard Gaussian law `Φ`.
-* `TauCeti.Probability.integral_max_sub_gaussianReal`: `∫ (x - k)⁺ dΦ(x) = φ(k) - k P(X > k)`.
+* {forward}`TauCeti.Probability.integrable_mul_max_sub_gaussianReal`: $`x (x - k)^+` is integrable.
+* {forward}`TauCeti.Probability.integral_mul_max_sub_gaussianReal`:
+  $`\int x (x - k)^+ \, d\Phi(x) = P(X > k)` for the standard Gaussian law $`\Phi`.
+* {forward}`TauCeti.Probability.integral_max_sub_gaussianReal`:
+  $`\int (x - k)^+ \, d\Phi(x) = \varphi(k) - k P(X > k)`.
 
-Adapted from the project `lean-CKSD` (`https://github.com/bjbraams/lean-CKSD`), file
-`CKSD/Asymptotics/Robustness.lean`.
+Adapted from the project lean-CKSD ([https://github.com/bjbraams/lean-CKSD][leanCKSD]), file
+CKSD/Asymptotics/Robustness.lean.
+
+[leanCKSD]: https://github.com/bjbraams/lean-CKSD
 -/
 
 public section
@@ -38,7 +45,7 @@ open scoped NNReal Topology
 
 namespace TauCeti.Probability
 
-/-- For a real Gaussian law, `x (x - k)⁺` is integrable. -/
+/-- For a real Gaussian law, $`x (x - k)^+` is integrable. -/
 theorem integrable_mul_max_sub_gaussianReal (μ : ℝ) (v : ℝ≥0) (k : ℝ) :
     Integrable (fun x ↦ x * max (x - k) 0) (gaussianReal μ v) := by
   have h2 := TauCeti.integrable_pow_gaussianReal μ v 2
@@ -55,7 +62,7 @@ theorem integrable_mul_max_sub_gaussianReal (μ : ℝ) (v : ℝ≥0) (k : ℝ) :
   calc |x| * |max (x - k) 0| ≤ |x| * (|x| + |k|) := by gcongr
     _ = x ^ 2 + |k| * |x| := by rw [mul_add, ← sq, sq_abs]; ring
 
-/-- For the standard Gaussian law, `∫ x (x - k)⁺ dΦ(x) = P(X > k)`. -/
+/-- For the standard Gaussian law, $`\int x (x - k)^+ \, d\Phi(x) = P(X > k)`. -/
 theorem integral_mul_max_sub_gaussianReal (k : ℝ) :
     ∫ x, x * max (x - k) 0 ∂gaussianReal 0 1 = (gaussianReal 0 1).real (Ioi k) := by
   set p := gaussianPDFReal 0 1
@@ -102,8 +109,8 @@ theorem integral_mul_max_sub_gaussianReal (k : ℝ) :
   · intro x hx
     rw [max_eq_right (sub_nonpos.2 (not_lt.1 hx)), mul_zero, smul_zero]
 
-/-- **The stop-loss transform of the standard Gaussian law.** For a standard normal `X` with
-density `φ`, `E (X - k)⁺ = φ(k) - k P(X > k)`. -/
+/-- *The stop-loss transform of the standard Gaussian law.* For a standard normal $`X` with
+density $`\varphi`, $`E (X - k)^+ = \varphi(k) - k P(X > k)`. -/
 theorem integral_max_sub_gaussianReal (k : ℝ) :
     ∫ x, max (x - k) 0 ∂gaussianReal 0 1 =
       gaussianPDFReal 0 1 k - k * (gaussianReal 0 1).real (Ioi k) := by

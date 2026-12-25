@@ -10,44 +10,48 @@ public import Mathlib.Probability.Independence.Conditional
 import TauCeti.Probability.Exchangeability.Arrays.Block.Independence
 import TauCeti.Data.Set.Infinite
 import TauCeti.Probability.Independence.Conditional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional independence of crossing array strips
 
-For a separately exchangeable array, the row strips along `T` and the column strips along `S` are
-conditionally independent given their intersection `S ×ˢ T` whenever either index set
+For a separately exchangeable array, the row strips along $`T` and the column strips along $`S` are
+conditionally independent given their intersection {forward_lean}`S ×ˢ T` whenever either index set
 is infinite. Thus the two
 families of strips used in the hidden/visible array decomposition are independent given
 the entire hidden block, not merely given a directing measure.
 
-When `S` and `T` are both infinite, a finite visible rectangle outside those hidden axes is
+When $`S` and $`T` are both infinite, a finite visible rectangle outside those hidden axes is
 conditionally independent of every entry outside it given the union of the row and column strips.
 This is the block form of the conditional cell-noise factorization: after the crossing strips have
 been revealed, the rest of the array carries no further information about that visible block.
 
-The same factorization holds for a jointly exchangeable array, with one infinite set `S` of hidden
-indices serving both axes: a finite visible square `I ×ˢ I`, diagonal included, is conditionally
-independent of every entry outside it given all entries in a hidden row or a hidden column.
+The same factorization holds for a jointly exchangeable array, with one infinite set $`S` of hidden
+indices serving both axes: a finite visible square {forward_lean}`I ×ˢ I`, diagonal included, is
+conditionally independent of every entry outside it given all entries in a hidden row or a hidden
+column.
 
 ## References
 
 * The finite-observation argument is adapted from
-  `TauCeti.Probability.SeparatelyExchangeable.condIndepFun_domRestrict_of_finite_reindexing` in
-  `TauCeti.Probability.Exchangeability.Arrays.Block.Independence`.
+  {name}`TauCeti.Probability.SeparatelyExchangeable.condIndepFun_domRestrict_of_finite_reindexing`
+  in {module}`TauCeti.Probability.Exchangeability.Arrays.Block.Independence`.
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581–598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005,
+  _Journal of Multivariate Analysis_ 11 (1981), 581–598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005,
   Lemma 1.3 and Chapter 7.
 
 ## Main results
 
-* `TauCeti.Probability.SeparatelyExchangeable.condIndepFun_rowStrip_colStrip` — the two crossing
-  strip families are conditionally independent given their intersection.
-* `TauCeti.Probability.SeparatelyExchangeable.condIndepFun_rowStrip_colStrip_of_enum` — the same
-  statement for `ℕ`-indexed strips given an enumerated hidden block.
-* `TauCeti.Probability.SeparatelyExchangeable.condIndepFun_visibleBlock_compl` — a finite visible
-  rectangle is conditionally independent of its complement given the full crossing strips.
-* `TauCeti.Probability.JointlyExchangeable.condIndepFun_visibleBlock_compl` — for a jointly
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.condIndepFun_rowStrip_colStrip` — the two
+  crossing strip families are conditionally independent given their intersection.
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.condIndepFun_rowStrip_colStrip_of_enum` — the
+  same statement for $`\mathbb{N}`-indexed strips given an enumerated hidden block.
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.condIndepFun_visibleBlock_compl` — a finite
+  visible rectangle is conditionally independent of its complement given the full crossing strips.
+* {forward}`TauCeti.Probability.JointlyExchangeable.condIndepFun_visibleBlock_compl` — for a jointly
   exchangeable array, a finite visible square is conditionally independent of its complement
   given the crossing strips of one infinite hidden index set.
 -/
@@ -63,8 +67,9 @@ namespace TauCeti.Probability
 variable {α : Type*} [MeasurableSpace α] [StandardBorelSpace α]
   {ρ : Measure (ℕ × ℕ → α)} [IsFiniteMeasure ρ]
 
-/-- The row strips along `T` and the column strips along `S` are conditionally independent given
-the entire intersection block whenever at least one of `S` and `T` is infinite. -/
+/-- The row strips along {lean}`T` and the column strips along {lean}`S` are conditionally
+independent given the entire intersection block whenever at least one of {lean}`S` and {lean}`T` is
+infinite. -/
 theorem SeparatelyExchangeable.condIndepFun_rowStrip_colStrip
     (hρ : SeparatelyExchangeable ρ fun p x ↦ x p) (S : Set ℕ)
     {T : Set ℕ} (hST : S.Infinite ∨ T.Infinite) :
@@ -89,12 +94,14 @@ theorem SeparatelyExchangeable.condIndepFun_rowStrip_colStrip
       fun p hp ↦ Prod.ext rfl (hbC p.2 ⟨p, hp, rfl⟩),
       fun p hp ↦ ⟨hp.1, hbT _⟩⟩
 
-/-- **Enumerated crossing strips are conditionally independent given the hidden block.** Let `e`
-and `f` enumerate hidden rows and hidden columns, at least one of them with infinite range. Then
-the row strips `(x (g i, f ·))ᵢ` and the column strips `(x (e ·, g' j))ⱼ` are conditionally
-independent given the `ℕ × ℕ`-indexed hidden block `(x (e a, f b))_{a,b}`, for arbitrary
-`g` and `g'`. This is `condIndepFun_rowStrip_colStrip` for `range e` and `range f`, restated with
-`ℕ`-indexed strips and block. -/
+/-- *Enumerated crossing strips are conditionally independent given the hidden block.* Let {lean}`e`
+and {lean}`f` enumerate hidden rows and hidden columns, at least one of them with infinite range.
+Then the row strips $`(x (g i, f \cdot))_i` and the column strips $`(x (e \cdot, g' j))_j` are
+conditionally independent given the $`\mathbb{N} \times \mathbb{N}`-indexed hidden block
+$`(x (e a, f b))_{a,b}`, for arbitrary {lean}`g` and {lean}`g'`. This is
+{name (full := TauCeti.Probability.SeparatelyExchangeable.condIndepFun_rowStrip_colStrip)}`condIndepFun_rowStrip_colStrip`
+for {lean}`Set.range e` and {lean}`Set.range f`, restated with $`\mathbb{N}`-indexed strips and
+block. -/
 theorem SeparatelyExchangeable.condIndepFun_rowStrip_colStrip_of_enum
     (hρ : SeparatelyExchangeable ρ fun p x ↦ x p) {e f : ℕ → ℕ}
     (hef : (Set.range e).Infinite ∨ (Set.range f).Infinite) (g g' : ℕ → ℕ) :
@@ -133,15 +140,15 @@ theorem SeparatelyExchangeable.condIndepFun_rowStrip_colStrip_of_enum
   -- `hcomap`; the strip maps agree with the composites by definition.
   convert h using 1 <;> rfl
 
-/-- **A finite visible rectangle is conditionally independent of its complement given the
-crossing hidden strips.** Let `S` and `T` be infinite sets of hidden row and column indices, and
-let the finite sets `I` and `J` be disjoint from them. Once all entries in hidden rows or hidden
-columns are known, the block `I ×ˢ J` is conditionally independent of every entry outside that
-block.
+/-- *A finite visible rectangle is conditionally independent of its complement given the crossing
+hidden strips.* Let {lean}`S` and {lean}`T` be infinite sets of hidden row and column indices, and
+let the finite sets {lean}`I` and {lean}`J` be disjoint from them. Once all entries in hidden rows
+or hidden columns are known, the block {lean}`I ×ˢ J` is conditionally independent of every entry
+outside that block.
 
-The conditioning set is the full cross `(univ ×ˢ T) ∪ (S ×ˢ univ)`, rather than only the finite
-part of the cross adjacent to `I ×ˢ J`. This form can therefore be iterated over disjoint visible
-blocks when constructing the cell-noise layer of an array representation. -/
+The conditioning set is the full cross {lean}`(Set.univ ×ˢ T) ∪ (S ×ˢ Set.univ)`, rather than only
+the finite part of the cross adjacent to {lean}`I ×ˢ J`. This form can therefore be iterated over
+disjoint visible blocks when constructing the cell-noise layer of an array representation. -/
 theorem SeparatelyExchangeable.condIndepFun_visibleBlock_compl
     (hρ : SeparatelyExchangeable ρ fun p x ↦ x p)
     {S T I J : Set ℕ} (hS : S.Infinite) (hT : T.Infinite) (hI : I.Finite) (hJ : J.Finite)
@@ -164,15 +171,17 @@ theorem SeparatelyExchangeable.condIndepFun_visibleBlock_compl
     · exact Set.disjoint_left.1 hJT hpC.2 hp.2
     · exact Set.disjoint_left.1 hIS hpC.1 hp.1
 
-/-- **A finite visible square of a jointly exchangeable array is conditionally independent of its
-complement given the crossing hidden strips.** Let `S` be an infinite set of hidden indices and let
-the finite set `I` be disjoint from it. Once all entries in a hidden row or a hidden column are
-known, the block `I ×ˢ I` is conditionally independent of every entry outside that block.
+/-- *A finite visible square of a jointly exchangeable array is conditionally independent of its
+complement given the crossing hidden strips.* Let {lean}`S` be an infinite set of hidden indices and
+let the finite set {lean}`I` be disjoint from it. Once all entries in a hidden row or a hidden
+column are known, the block {lean}`I ×ˢ I` is conditionally independent of every entry outside that
+block.
 
-This is the jointly exchangeable form of `SeparatelyExchangeable.condIndepFun_visibleBlock_compl`,
-with one set of hidden indices serving both axes. The block contains the diagonal entries `(i, i)`
-and both orientations `(i, j)` and `(j, i)` of each visible off-diagonal cell, which is the cell
-layer of the jointly exchangeable Aldous--Hoover representation. -/
+This is the jointly exchangeable form of
+{name}`SeparatelyExchangeable.condIndepFun_visibleBlock_compl`, with one set of hidden indices
+serving both axes. The block contains the diagonal entries $`(i, i)` and both orientations $`(i, j)`
+and $`(j, i)` of each visible off-diagonal cell, which is the cell layer of the jointly exchangeable
+Aldous--Hoover representation. -/
 theorem JointlyExchangeable.condIndepFun_visibleBlock_compl
     (hρ : JointlyExchangeable ρ fun p x ↦ x p)
     {S I : Set ℕ} (hS : S.Infinite) (hI : I.Finite) (hIS : Disjoint I S) :

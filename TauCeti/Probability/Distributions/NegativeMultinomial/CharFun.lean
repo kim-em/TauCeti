@@ -11,21 +11,25 @@ import TauCeti.Probability.Distributions.Gamma.CharFun
 import TauCeti.Probability.Distributions.Poisson.CharFun
 import TauCeti.MeasureTheory.Integral.Bind
 
+set_option doc.verso true
+
 /-!
 # Characteristic functions of negative-multinomial laws
 
 The Euclidean cast of a negative-multinomial count vector has characteristic function
-`(p₀ / (1 - ∑ i, p i * exp (I * t i))) ^ r`. The power is the principal complex power:
-the denominator has real part at least `p₀ > 0`. The formula includes nonintegral shapes,
+$`\left(\frac{p_0}{1 - \sum_i p_i \exp(I \cdot t_i)}\right)^r`. The power is the principal complex
+power: the denominator has real part at least $`p_0 > 0`. The formula includes nonintegral shapes,
 shape zero, zero category weights, and empty coordinate types.
 
-The defining Gamma–Poisson mixture reduces the calculation to the independent-Poisson
-characteristic function and `complexMGF_id_gammaMeasure` at a parameter with nonpositive real
-part. No extra exponential-integrability hypothesis on the count vector is needed.
+The defining Gamma–Poisson mixture reduces the calculation to the independent-Poisson characteristic
+function and
+{name (full := TauCeti.Probability.complexMGF_id_gammaMeasure)}`complexMGF_id_gammaMeasure` at a
+parameter with nonpositive real part. No extra exponential-integrability hypothesis on the count
+vector is needed.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley, 1997.
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley, 1997.
 -/
 
 public section

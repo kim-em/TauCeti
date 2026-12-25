@@ -11,28 +11,32 @@ public import TauCeti.Probability.Quantile
 public import TauCeti.Probability.Distributions.Dirac
 import TauCeti.MeasureTheory.Measure.AddCircle
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The wrapped Cauchy law in the fixed angle chart
 
-`wrappedCauchyAngleMeasure` reads a wrapped Cauchy circle point in `[-π, π)`. At positive
-scale its real density is the Haar Poisson kernel divided by `2π`. Its cdf is the integral
-of that density from `-π`, with zero and one extensions outside the chart. Interior quantiles
-are the unique roots of this integral, vary continuously and strictly increasingly with the
-probability level, and tend to the chart endpoints. Since the chart is bounded, every exponential
-moment of its real coordinate exists.
+{forward (full := TauCeti.Probability.wrappedCauchyAngleMeasure)}`wrappedCauchyAngleMeasure` reads a
+wrapped Cauchy circle point in $`[-\pi, \pi)`. At positive scale its real density is the Haar
+Poisson kernel divided by $`2\pi`. Its cdf is the integral of that density from $`-\pi`, with zero
+and one extensions outside the chart. Interior quantiles are the unique roots of this integral, vary
+continuously and strictly increasingly with the probability level, and tend to the chart endpoints.
+Since the chart is bounded, every exponential moment of its real coordinate exists.
 
 At scale zero the angle law is the Dirac mass at the chosen representative of the location.
 The location parameter remains a circle point, so the formulas are independent of its real
 representative. The cdf uses the fixed chart rather than a chart centered at the location.
 
-The chart transport follows `TauCeti.Probability.vonMisesAngleMeasure_eq_withDensity` in
-`TauCeti.Probability.Distributions.VonMises.Angle`, using the shared Haar chart transport and
-cdf/quantile APIs directly.
+The chart transport follows
+{name (scope := "TauCeti.Probability.Distributions.VonMises.Angle")}`TauCeti.Probability.vonMisesAngleMeasure_eq_withDensity`
+in {module -checked}`TauCeti.Probability.Distributions.VonMises.Angle`, using the shared Haar chart
+transport and cdf/quantile APIs directly.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), section 3.5.7.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), section 3.5.7.
 -/
 
 public section
@@ -50,18 +54,18 @@ local instance wrappedCauchyAnglePeriodPos : Fact (0 < 2 * π) := ⟨two_pi_pos�
 variable {m : AddCircle (2 * π)} {γ : ℝ≥0} {x u : ℝ}
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- The real angle of a wrapped Cauchy point, chosen in `[-π, π)`. Zero scale gives the Dirac mass
-at the chosen representative of the location. -/
+/-- The real angle of a wrapped Cauchy point, chosen in $`[-\pi, \pi)`. Zero scale gives the Dirac
+mass at the chosen representative of the location. -/
 def wrappedCauchyAngleMeasure (m : AddCircle (2 * π)) (γ : ℝ≥0) : Measure ℝ :=
   (wrappedCauchyMeasure m γ).map (fun θ ↦ (AddCircle.equivIco (2 * π) (-π) θ : ℝ))
 
-/-- The angle law is the pushforward under the representative in `[-π, π)`. -/
+/-- The angle law is the pushforward under the representative in $`[-\pi, \pi)`. -/
 theorem wrappedCauchyAngleMeasure_def (m : AddCircle (2 * π)) (γ : ℝ≥0) :
     wrappedCauchyAngleMeasure m γ =
       (wrappedCauchyMeasure m γ).map (fun θ ↦ (AddCircle.equivIco (2 * π) (-π) θ : ℝ)) := by
   rw [wrappedCauchyAngleMeasure]
 
-/-- Zero scale gives the Dirac mass at the location's representative in `[-π, π)`. -/
+/-- Zero scale gives the Dirac mass at the location's representative in $`[-\pi, \pi)`. -/
 @[simp]
 theorem wrappedCauchyAngleMeasure_zero_scale (m : AddCircle (2 * π)) :
     wrappedCauchyAngleMeasure m 0 =
@@ -74,7 +78,7 @@ instance isProbabilityMeasure_wrappedCauchyAngleMeasure (m : AddCircle (2 * π))
   rw [wrappedCauchyAngleMeasure_def]
   infer_instance
 
-/-- The angle density is the lifted Haar density divided by `2π`, restricted to the
+/-- The angle density is the lifted Haar density divided by $`2\pi`, restricted to the
 fixed chart. -/
 theorem wrappedCauchyAngleMeasure_eq_withDensity (hγ : 0 < γ) :
     wrappedCauchyAngleMeasure m γ = (volume.restrict (Ico (-π) π)).withDensity
@@ -89,15 +93,16 @@ theorem wrappedCauchyAngleMeasure_eq_withDensity (hγ : 0 < γ) :
   rw [ENNReal.ofReal_div_of_pos two_pi_pos, div_eq_mul_inv, mul_comm]
 
 /-- The Lebesgue density of the wrapped Cauchy angle in the fixed chart. It vanishes outside
-`[-π, π)`; at zero scale it is the zero function because the law is a point mass. -/
+$`[-\pi, \pi)`; at zero scale it is the zero function because the law is a point mass. -/
 def wrappedCauchyAnglePDFReal (m : AddCircle (2 * π)) (γ : ℝ≥0) (t : ℝ) : ℝ :=
   (Ico (-π) π).indicator (fun s ↦ wrappedCauchyPDFReal m γ s / (2 * π)) t
 
-/-- The `ℝ≥0∞`-valued Lebesgue density of the wrapped Cauchy angle in the fixed chart. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Lebesgue density of the wrapped Cauchy angle in the fixed
+chart. -/
 def wrappedCauchyAnglePDF (m : AddCircle (2 * π)) (γ : ℝ≥0) (t : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (wrappedCauchyAnglePDFReal m γ t)
 
-/-- The extended-real angle density is obtained by applying `ENNReal.ofReal`. -/
+/-- The extended-real angle density is obtained by applying {name}`ENNReal.ofReal`. -/
 theorem wrappedCauchyAnglePDF_def (m : AddCircle (2 * π)) (γ : ℝ≥0) (t : ℝ) :
     wrappedCauchyAnglePDF m γ t = ENNReal.ofReal (wrappedCauchyAnglePDFReal m γ t) := by
   rw [wrappedCauchyAnglePDF]
@@ -129,8 +134,8 @@ theorem wrappedCauchyAnglePDFReal_nonneg (m : AddCircle (2 * π)) (γ : ℝ≥0)
     exact div_nonneg (wrappedCauchyPDFReal_nonneg m γ t) two_pi_pos.le
   · rw [wrappedCauchyAnglePDFReal_of_notMem ht]
 
-/-- Converting the fixed-chart wrapped Cauchy density to `ℝ≥0∞` and back recovers its real
-value. -/
+/-- Converting the fixed-chart wrapped Cauchy density to $`\mathbb{R}\ge0\infty` and back recovers
+its real value. -/
 @[simp]
 theorem toReal_wrappedCauchyAnglePDF (m : AddCircle (2 * π)) (γ : ℝ≥0) (t : ℝ) :
     (wrappedCauchyAnglePDF m γ t).toReal = wrappedCauchyAnglePDFReal m γ t :=
@@ -142,7 +147,7 @@ theorem measurable_wrappedCauchyAnglePDFReal (m : AddCircle (2 * π)) (γ : ℝ�
   (((continuous_wrappedCauchyPDFReal m γ).comp (AddCircle.continuous_mk' _)).measurable.div_const _)
     |>.indicator measurableSet_Ico
 
-/-- The `ℝ≥0∞`-valued fixed-chart wrapped Cauchy density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued fixed-chart wrapped Cauchy density is measurable. -/
 theorem measurable_wrappedCauchyAnglePDF (m : AddCircle (2 * π)) (γ : ℝ≥0) :
     Measurable (wrappedCauchyAnglePDF m γ) :=
   ENNReal.measurable_ofReal.comp (measurable_wrappedCauchyAnglePDFReal m γ)
@@ -215,7 +220,7 @@ theorem continuous_cdf_wrappedCauchyAngleMeasure (m : AddCircle (2 * π)) {γ : 
   exact Measure.continuous_cdf_of_noAtoms _
 
 /-- The topological support of the angle law is the closed chart interval. Both
-endpoints belong to the support although the chosen representatives exclude `π`. -/
+endpoints belong to the support although the chosen representatives exclude $`\pi`. -/
 @[simp]
 theorem support_wrappedCauchyAngleMeasure (hγ : 0 < γ) :
     (wrappedCauchyAngleMeasure m γ).support = Icc (-π) π := by
@@ -237,7 +242,7 @@ theorem support_wrappedCauchyAngleMeasure (hγ : 0 < γ) :
     rw [hclosure]
     exact Ico_subset_Icc_self (Set.support_indicator_subset ht)
 
-/-- On the closed chart interval the cdf is the integral of the angle density from `-π`. -/
+/-- On the closed chart interval the cdf is the integral of the angle density from $`-\pi`. -/
 theorem cdf_wrappedCauchyAngleMeasure_eq_integral (hγ : 0 < γ) (hx : x ∈ Icc (-π) π) :
     cdf (wrappedCauchyAngleMeasure m γ) x =
       (∫ t in (-π)..x, wrappedCauchyPDFReal m γ t) / (2 * π) := by
@@ -340,7 +345,7 @@ theorem continuousOn_quantile_wrappedCauchyAngleMeasure (hγ : 0 < γ) :
     (strictMonoOn_cdf_wrappedCauchyAngleMeasure hγ)
     (fun _ hu ↦ Ioo_subset_Icc_self (quantile_wrappedCauchyAngleMeasure_mem_Ioo hγ hu))
 
-/-- Angle quantiles tend to `-π` as the probability level decreases to zero. -/
+/-- Angle quantiles tend to $`-\pi` as the probability level decreases to zero. -/
 theorem tendsto_quantile_wrappedCauchyAngleMeasure_nhdsGT_zero (hγ : 0 < γ) :
     Tendsto (wrappedCauchyAngleMeasure m γ).quantile (𝓝[>] 0) (𝓝 (-π)) := by
   apply EReal.tendsto_coe.1
@@ -348,7 +353,7 @@ theorem tendsto_quantile_wrappedCauchyAngleMeasure_nhdsGT_zero (hγ : 0 < γ) :
     ((ae_mem_Ico_wrappedCauchyAngleMeasure m γ).mono fun _ ht ↦ ht.1)
     (fun _ hx ↦ (cdf_wrappedCauchyAngleMeasure_pos_iff hγ).2 hx)
 
-/-- Angle quantiles tend to `π` as the probability level increases to one. -/
+/-- Angle quantiles tend to $`\pi` as the probability level increases to one. -/
 theorem tendsto_quantile_wrappedCauchyAngleMeasure_nhdsLT_one (hγ : 0 < γ) :
     Tendsto (wrappedCauchyAngleMeasure m γ).quantile (𝓝[<] 1) (𝓝 π) := by
   apply EReal.tendsto_coe.1
@@ -372,7 +377,8 @@ open TauCeti.Probability
 
 attribute [local instance] wrappedCauchyAnglePeriodPos
 
-/-- Reading a wrapped Cauchy random circle point in `[-π, π)` gives the fixed-chart angle law. -/
+/-- Reading a wrapped Cauchy random circle point in $`[-\pi, \pi)` gives the fixed-chart angle law.
+-/
 theorem HasLaw.angle_wrappedCauchyMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → AddCircle (2 * π)} {m : AddCircle (2 * π)} {γ : ℝ≥0}
     (hX : HasLaw X (wrappedCauchyMeasure m γ) P) :

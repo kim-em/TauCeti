@@ -10,22 +10,27 @@ public import TauCeti.Probability.Distributions.LogNormal.Quantile
 
 import Mathlib.Analysis.InnerProductSpace.Positive
 
+set_option doc.verso true
+
 /-!
 # Quantiles of multivariate log-normal observables
 
 Coordinates and products of real powers of coordinates of a multivariate log-normal vector
 have scalar log-normal laws. Their interior quantiles are therefore explicit in terms of
-`Real.erfInv`, the log-mean, and the log-covariance quadratic form. Negative exponents are
+{name}`Real.erfInv`, the log-mean, and the log-covariance quadratic form. Negative exponents are
 allowed because every coordinate is positive almost surely.
 
-The one-sided endpoint limits lie in `EReal`. Positive log-variance gives limits zero and
+The one-sided endpoint limits lie in {name}`EReal`. Positive log-variance gives limits zero and
 plus infinity; zero log-variance gives the same positive constant at both endpoints. In
 particular, the monomial formulas include singular covariances, the constant monomial, and
 empty coordinate types.
 
-The results specialize `map_eval_multivariateLogNormalMeasure` and
-`map_prod_rpow_multivariateLogNormalMeasure` using the scalar quantile and endpoint theorems
-in `TauCeti.Probability.Distributions.LogNormal.Quantile`.
+The results specialize
+{name (full := TauCeti.Probability.map_eval_multivariateLogNormalMeasure)}`map_eval_multivariateLogNormalMeasure`
+and
+{name (full := TauCeti.Probability.map_prod_rpow_multivariateLogNormalMeasure)}`map_prod_rpow_multivariateLogNormalMeasure`
+using the scalar quantile and endpoint theorems in
+{module}`TauCeti.Probability.Distributions.LogNormal.Quantile`.
 -/
 
 public section

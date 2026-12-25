@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Probability.Exchangeability.Basic
 import Mathlib.GroupTheory.Perm.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeability from adjacent transpositions
 
 This file adds the finite adjacent-transposition characterization of exchangeability. For a fixed
-block length, invariance under the adjacent swaps of `Fin n` implies invariance under every
-permutation of `Fin n`; applying this at every length gives the corresponding characterization of
-`Exchangeable`.
+block length, invariance under the adjacent swaps of {forward_lean}`Fin n` implies invariance under
+every permutation of {forward_lean}`Fin n`; applying this at every length gives the corresponding
+characterization of {name}`TauCeti.Probability.Exchangeable`.
 
-The proof uses Mathlib's `Equiv.Perm.mclosure_swap_castSucc_succ`, the theorem that adjacent
+The proof uses Mathlib's {name}`Equiv.Perm.mclosure_swap_castSucc_succ`, the theorem that adjacent
 swaps generate the finite symmetric group.
 -/
 
@@ -51,7 +54,7 @@ private theorem prefixLaw_map_perm {μ : Measure Ω} {X : ℕ → Ω → α} {n 
   simpa [Function.comp_def, prefixLaw_def] using
     map_blockLaw_reindex μ (fun i : Fin n => i.val) τ hX
 
-/-- The submonoid of finite permutations preserving the `n`-dimensional law of a process. -/
+/-- The submonoid of finite permutations preserving the {lean}`n`-dimensional law of a process. -/
 private def invariantSubmonoid (μ : Measure Ω) (X : ℕ → Ω → α) {n : ℕ}
     (hX : ∀ i : Fin n, AEMeasurable (X i.val) μ) : Submonoid (Equiv.Perm (Fin n)) where
   carrier := {σ | blockLaw μ X (fun i : Fin n => (σ i).val) = prefixLaw μ X n}
@@ -70,8 +73,8 @@ private def invariantSubmonoid (μ : Measure Ω) (X : ℕ → Ω → α) {n : �
         prefixLaw_map_perm hX τ
       _ = prefixLaw μ X n := hτ
 
-/-- Invariance under all adjacent swaps of `Fin (n + 1)` is equivalent to finite
-exchangeability at length `n + 1`. -/
+/-- Invariance under all adjacent swaps of {lean}`Fin (n + 1)` is equivalent to finite
+exchangeability at length $`n + 1`. -/
 theorem succ_iff_forall_adjacent_swap {μ : Measure Ω} {X : ℕ → Ω → α} {n : ℕ}
     (hX : ∀ i : Fin (n + 1), AEMeasurable (X i.val) μ) :
     ExchangeableAt μ X (n + 1) ↔
@@ -95,7 +98,7 @@ theorem succ_iff_forall_adjacent_swap {μ : Measure Ω} {X : ℕ → Ω → α} 
       trivial
     exact hgen hmem
 
-/-- A restatement of `ExchangeableAt.succ_iff_forall_adjacent_swap` with the adjacent-swap
+/-- A restatement of {name}`ExchangeableAt.succ_iff_forall_adjacent_swap` with the adjacent-swap
 condition first. -/
 theorem of_forall_adjacent_swap {μ : Measure Ω} {X : ℕ → Ω → α} {n : ℕ}
     (hX : ∀ i : Fin (n + 1), AEMeasurable (X i.val) μ)
@@ -132,7 +135,7 @@ theorem iff_forall_adjacent_swap {μ : Measure Ω} {X : ℕ → Ω → α}
     | succ n =>
         exact ExchangeableAt.of_forall_adjacent_swap (fun i => hX i.val) (h n)
 
-/-- The introduction form of `Exchangeable.iff_forall_adjacent_swap`. -/
+/-- The introduction form of {name}`Exchangeable.iff_forall_adjacent_swap`. -/
 theorem of_forall_adjacent_swap {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX : ∀ i, AEMeasurable (X i) μ)
     (h :

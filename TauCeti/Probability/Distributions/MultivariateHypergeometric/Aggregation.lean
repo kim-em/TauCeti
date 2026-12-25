@@ -8,31 +8,35 @@ module
 public import TauCeti.Probability.Distributions.MultivariateHypergeometric.Marginal
 public import Mathlib.Topology.Algebra.Monoid.FunOnFinite
 public import Mathlib.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aggregation of the multivariate hypergeometric distribution
 
-Merging categories of a population along a map `f : ι → κ` turns a multivariate hypergeometric
-sample into a multivariate hypergeometric sample from the merged population: the merged category
-`j` contains the `∑ i with f i = j, K i` objects of the categories in the fibre of `f` over `j`,
-and the merged count vector is Mathlib's `FunOnFinite.map f`.  At the level of masses this is the
-grouped Vandermonde identity `Finset.sum_filter_piAntidiag_prod_choose_fiberwise`.
+Merging categories of a population along a map $`f : \iota \to \kappa` turns a multivariate
+hypergeometric sample into a multivariate hypergeometric sample from the merged population: the
+merged category $`j` contains the $`\sum_{i,\, f(i) = j} K(i)` objects of the categories in the
+fibre of $`f` over $`j`, and the merged count vector is Mathlib's {name}`FunOnFinite.map` applied to
+$`f`. At the level of masses this is the grouped Vandermonde identity
+{name}`Finset.sum_filter_piAntidiag_prod_choose_fiberwise`.
 
-Merging a set `s` of categories against all the others shows that the total number of objects
-drawn from `s` is hypergeometric.  These group totals determine the covariances of the counts.
+Merging a set $`s` of categories against all the others shows that the total number of objects
+drawn from $`s` is hypergeometric.  These group totals determine the covariances of the counts.
 
 ## Main results
 
-* `TauCeti.Probability.map_funOnFinite_map_multivariateHypergeometricMeasure`: aggregation of
-  categories along a map.
-* `TauCeti.Probability.map_sum_multivariateHypergeometricMeasure`: the total count drawn from a
-  set of categories is hypergeometric.
-* `ProbabilityTheory.HasLaw.funOnFinite_map_multivariateHypergeometricMeasure`: aggregation of
-  the count vector of a random sample.
+* {forward}`TauCeti.Probability.map_funOnFinite_map_multivariateHypergeometricMeasure`: aggregation
+  of categories along a map.
+* {forward}`TauCeti.Probability.map_sum_multivariateHypergeometricMeasure`: the total count drawn
+  from a set of categories is hypergeometric.
+* {forward}`ProbabilityTheory.HasLaw.funOnFinite_map_multivariateHypergeometricMeasure`: aggregation
+  of the count vector of a random sample.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 39.
 -/
 
@@ -47,9 +51,9 @@ namespace TauCeti.Probability
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- **Aggregation law for the multivariate hypergeometric distribution.** Merging categories
-along `f` gives the multivariate hypergeometric law of the merged population, whose category
-sizes are the totals of the original sizes over the fibres of `f`. -/
+/-- *Aggregation law for the multivariate hypergeometric distribution.* Merging categories
+along {lean}`f` gives the multivariate hypergeometric law of the merged population, whose category
+sizes are the totals of the original sizes over the fibres of {lean}`f`. -/
 @[simp]
 theorem map_funOnFinite_map_multivariateHypergeometricMeasure (f : ι → κ) (K : ι → ℕ)
     (n : ℕ) :
@@ -89,9 +93,9 @@ theorem map_funOnFinite_map_multivariateHypergeometricMeasure (f : ι → κ) (K
     obtain ⟨hkn, rfl⟩ := Finset.mem_filter.mp hk
     rw [hsum, (Finset.mem_piAntidiag.mp hkn).1]
 
-/-- The total number of objects drawn from a set `s` of categories of a multivariate
+/-- The total number of objects drawn from a set {lean}`s` of categories of a multivariate
 hypergeometric sample is hypergeometric: the population size is the total of the category sizes,
-and the marked objects are those of the categories in `s`. -/
+and the marked objects are those of the categories in {lean}`s`. -/
 theorem map_sum_multivariateHypergeometricMeasure (K : ι → ℕ) (n : ℕ) (s : Finset ι) :
     (multivariateHypergeometricMeasure K n).map (fun k ↦ ∑ i ∈ s, k i) =
       hypergeometricMeasure (∑ i, K i) (∑ i ∈ s, K i) n := by

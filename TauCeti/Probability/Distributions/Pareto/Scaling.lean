@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Pareto.Basic
 import TauCeti.Probability.Distributions.Affine
 
+set_option doc.verso true
+
 /-!
 # Positive scaling of Pareto laws
 
@@ -17,7 +19,7 @@ recomputing the density or the cumulative distribution function.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   Chapter 20.
 -/
 

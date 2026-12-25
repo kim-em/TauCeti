@@ -10,30 +10,37 @@ public import TauCeti.Probability.Distributions.Uniform.Sphere.Moments
 import TauCeti.Analysis.InnerProductSpace.NormPow
 import Mathlib.Probability.Moments.MGFAnalytic
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments and covariance of the von Mises–Fisher law
 
-In dimension `d ≥ 2`, a von Mises–Fisher unit vector of concentration `κ ≥ 0` and
-mean direction `m` has expectation `A_d(κ) • m`, where `A_d(κ) = I_{d/2}(κ) / I_{d/2-1}(κ)` is
-the mean resultant length `vmfMeanResultantLength d κ`. At zero concentration `A_d` vanishes
-and so does the expectation, as for the uniform sphere law. In positive dimension `A_d(κ)` is
-positive for `κ > 0`, as a ratio of positive Bessel functions. The natural-parameter formulation
-uses `κ = ‖η‖` and direction `η / ‖η‖`.
+In dimension $`d \ge 2`, a von Mises–Fisher unit vector of concentration $`\kappa \ge 0` and mean
+direction $`m` has expectation $`A_d(\kappa) \cdot m`, where
+$`A_d(\kappa) = I_{d/2}(\kappa) / I_{d/2-1}(\kappa)` is the mean resultant length
+{forward_lean (ns := TauCeti.Probability)}`vmfMeanResultantLength d κ`. At zero concentration $`A_d`
+vanishes and so does the expectation, as for the uniform sphere law. In positive dimension
+$`A_d(\kappa)` is positive for $`\kappa > 0`, as a ratio of positive Bessel functions. The
+natural-parameter formulation uses $`\kappa = \|\eta\|` and direction $`\eta / \|\eta\|`.
 
 The mean is a Bochner integral of the sphere embedding, whose finite moments and essential
-boundedness are established by `memLp_coe_vonMisesFisherNaturalMeasure` in `Basic`. The scalar
-mean formula also applies to any real linear observable, which allows using the mean without
-first pushing the law into the ambient space.
+boundedness are established by
+{name (full := TauCeti.Probability.memLp_coe_vonMisesFisherNaturalMeasure)}`memLp_coe_vonMisesFisherNaturalMeasure`
+in {module}`TauCeti.Probability.Distributions.VonMisesFisher.Basic`. The scalar mean formula also
+applies to any real linear observable, which allows using the mean without first pushing the law
+into the ambient space.
 
 The argument differentiates the normalizer ratio in
-`mgf_inner_vonMisesFisherNaturalMeasure`, using the Bessel derivative identity and Mathlib's
-`deriv_mgf_zero`. It does not require a choice of coordinates or rotational symmetry of the
-tilted law.
+{name (full := TauCeti.Probability.mgf_inner_vonMisesFisherNaturalMeasure)}`mgf_inner_vonMisesFisherNaturalMeasure`,
+using the Bessel derivative identity and Mathlib's
+{name (full := ProbabilityTheory.deriv_mgf_zero)}`deriv_mgf_zero`. It does not require a choice of
+coordinates or rotational symmetry of the tilted law.
 
 The mixed second moment of two linear observables splits into an isotropic term and a
 rank-one term in the mean direction. Its coefficients are given by the mean resultant length
-`A_d`. At zero concentration the uniform-sphere formula applies. Products
+$`A_d`. At zero concentration the uniform-sphere formula applies. Products
 of linear observables are integrable for every natural parameter and every concentration.
 Subtracting the product of the means gives the covariance and variance formulas.
 
@@ -43,7 +50,7 @@ The Bessel recurrence then reduces the coefficients to a single adjacent-order r
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), §9.3.2.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), §9.3.2.
 -/
 
 public section
@@ -58,8 +65,8 @@ namespace TauCeti.Probability
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- The mean resultant length `A_d(κ) = I_{d/2}(κ) / I_{d/2 - 1}(κ)` of the von Mises--Fisher
-law on the sphere of a `d`-dimensional space. -/
+/-- The mean resultant length $`A_d(\kappa) = I_{d/2}(\kappa) / I_{d/2 - 1}(\kappa)` of the von
+Mises--Fisher law on the sphere of a {lean}`d`-dimensional space. -/
 def vmfMeanResultantLength (d : ℕ) (κ : ℝ) : ℝ :=
   besselI ((d : ℝ) / 2) κ / besselI ((d : ℝ) / 2 - 1) κ
 
@@ -76,8 +83,8 @@ theorem vmfMeanResultantLength_zero (d : ℕ) : vmfMeanResultantLength d 0 = 0 :
   · have hd2 : (d : ℝ) / 2 ≠ 0 := by positivity
     simp [vmfMeanResultantLength_def, besselI_zero, hd2]
 
-/-- In positive dimension the mean resultant length is positive at every concentration `κ > 0`,
-as a ratio of two positive modified Bessel functions. -/
+/-- In positive dimension the mean resultant length is positive at every concentration
+$`\kappa > 0`, as a ratio of two positive modified Bessel functions. -/
 theorem vmfMeanResultantLength_pos {d : ℕ} (hd : 0 < d) {κ : ℝ} (hκ : 0 < κ) :
     0 < vmfMeanResultantLength d κ := by
   have : (0 : ℝ) < d := Nat.cast_pos.2 hd
@@ -85,15 +92,15 @@ theorem vmfMeanResultantLength_pos {d : ℕ} (hd : 0 < d) {κ : ℝ} (hκ : 0 < 
   exact div_pos (besselI_pos (by linarith) hκ) (besselI_pos (by linarith) hκ)
 
 /-- In positive dimension the mean resultant length is nonnegative at every concentration
-`κ ≥ 0`. -/
+$`\kappa \ge 0`. -/
 theorem vmfMeanResultantLength_nonneg {d : ℕ} (hd : 0 < d) {κ : ℝ} (hκ : 0 ≤ κ) :
     0 ≤ vmfMeanResultantLength d κ := by
   rcases hκ.eq_or_lt with rfl | hκ
   · simp
   · exact (vmfMeanResultantLength_pos hd hκ).le
 
-/-- In dimension `d ≥ 2`, the mean of `⟪θ, x⟫` is the mean resultant length
-`vmfMeanResultantLength d ‖η‖` times the projection `⟪θ, η⟫ / ‖η‖`
+/-- In dimension $`d \ge 2`, the mean of $`\langle \theta, x \rangle` is the mean resultant length
+{name}`vmfMeanResultantLength` of $`d` and {lean}`‖η‖` times the projection {lean}`⟪θ, η⟫ / ‖η‖`
 onto the direction of the nonzero natural parameter. -/
 theorem integral_inner_vonMisesFisherNaturalMeasure (hd : 2 ≤ Module.finrank ℝ E)
     {η : E} (hη : η ≠ 0) (θ : E) :
@@ -141,7 +148,7 @@ theorem integral_inner_vonMisesFisherNaturalMeasure (hd : 2 ≤ Module.finrank �
   field_simp
 
 /-- The embedded mean of a nonzero natural-parameter law is its unit natural direction
-multiplied by the mean resultant length `vmfMeanResultantLength d ‖η‖`. -/
+multiplied by the mean resultant length {name}`vmfMeanResultantLength` of $`d` and {lean}`‖η‖`. -/
 theorem integral_coe_vonMisesFisherNaturalMeasure (hd : 2 ≤ Module.finrank ℝ E)
     {η : E} (hη : η ≠ 0) :
     ∫ x : sphere (0 : E) 1, (x : E) ∂vonMisesFisherNaturalMeasure η =
@@ -157,8 +164,8 @@ theorem integral_coe_vonMisesFisherMeasure_zero (m : sphere (0 : E) 1) :
     ∫ x : sphere (0 : E) 1, (x : E) ∂vonMisesFisherMeasure m 0 = 0 := by
   simp [integral_coe_uniformSphereMeasure]
 
-/-- For `κ ≥ 0` in dimension `d ≥ 2`, the mean of the von Mises--Fisher law of direction `m` and
-concentration `κ` is `A_d(κ) • m`. -/
+/-- For $`\kappa \ge 0` in dimension $`d \ge 2`, the mean of the von Mises--Fisher law of direction
+{lean}`m` and concentration {lean}`κ` is $`A_d(\kappa) \cdot m`. -/
 theorem integral_coe_vonMisesFisherMeasure (hd : 2 ≤ Module.finrank ℝ E)
     (m : sphere (0 : E) 1) {κ : ℝ} (hκ : 0 ≤ κ) :
     ∫ x : sphere (0 : E) 1, (x : E) ∂vonMisesFisherMeasure m κ =
@@ -317,9 +324,11 @@ theorem integral_inner_mul_inner_vonMisesFisherNaturalMeasure
   simp only [norm_add_sq_real, inner_add_right] at hsum
   linear_combination hsum / 2
 
-/-- In dimension `d ≥ 2`, linear observables under a nonzero natural parameter `η` have
-covariance `A / κ ⟪u, v⟫ + (1 - d A / κ - A ^ 2) ⟪m, u⟫ ⟪m, v⟫`, where `κ = ‖η‖`,
-`m = η / κ` and `A = vmfMeanResultantLength d κ`. -/
+/-- In dimension $`d \ge 2`, linear observables under a nonzero natural parameter {lean}`η` have
+covariance
+$`\frac{A}{\kappa} \langle u, v \rangle + \left(1 - \frac{d A}{\kappa} - A^2\right) \langle m, u \rangle \langle m, v \rangle`,
+where $`\kappa = \|\eta\|`, $`m = \eta / \kappa` and {forward_lean}`A = vmfMeanResultantLength d κ`.
+-/
 theorem covariance_inner_vonMisesFisherNaturalMeasure (hd : 2 ≤ Module.finrank ℝ E)
     {η : E} (hη : η ≠ 0) (u v : E) :
     cov[fun x : sphere (0 : E) 1 ↦ ⟪u, (x : E)⟫, fun x : sphere (0 : E) 1 ↦ ⟪v, (x : E)⟫;
@@ -339,8 +348,9 @@ theorem covariance_inner_vonMisesFisherNaturalMeasure (hd : 2 ≤ Module.finrank
   simp only [real_inner_comm u η, real_inner_comm v η]
   ring
 
-/-- At positive concentration, the von Mises–Fisher second-moment tensor evaluated on any
-two vectors is `(A/κ) I + (1-d A/κ) m mᵀ`, where `A = vmfMeanResultantLength d κ`. -/
+/-- At positive concentration, the von Mises–Fisher second-moment tensor evaluated on any two
+vectors is $`(A/\kappa) I + (1-d A/\kappa) m m^T`, where
+{forward_lean}`A = vmfMeanResultantLength d κ`. -/
 theorem integral_inner_mul_inner_vonMisesFisherMeasure (hd : 2 ≤ Module.finrank ℝ E)
     (m : sphere (0 : E) 1) {κ : ℝ} (hκ : 0 < κ) (u v : E) :
     ∫ x : sphere (0 : E) 1, ⟪u, (x : E)⟫ * ⟪v, (x : E)⟫
@@ -355,9 +365,10 @@ theorem integral_inner_mul_inner_vonMisesFisherMeasure (hd : 2 ≤ Module.finran
   simpa only [hnorm, real_inner_smul_left, mul_div_cancel_left₀ _ hκ.ne'] using
     integral_inner_mul_inner_vonMisesFisherNaturalMeasure hd hη u v
 
-/-- For a unit direction `m` and positive concentration `κ` in dimension `d ≥ 2`, linear
-observables have covariance `A / κ ⟪u, v⟫ + (1 - d A / κ - A ^ 2) ⟪m, u⟫ ⟪m, v⟫`, where
-`A = vmfMeanResultantLength d κ`. -/
+/-- For a unit direction {lean}`m` and positive concentration {lean}`κ` in dimension $`d \ge 2`,
+linear observables have covariance
+$`\frac{A}{\kappa} \langle u, v \rangle + \left(1 - \frac{d A}{\kappa} - A^2\right) \langle m, u \rangle \langle m, v \rangle`,
+where {forward_lean}`A = vmfMeanResultantLength d κ`. -/
 theorem covariance_inner_vonMisesFisherMeasure (hd : 2 ≤ Module.finrank ℝ E)
     (m : sphere (0 : E) 1) {κ : ℝ} (hκ : 0 < κ) (u v : E) :
     cov[fun x : sphere (0 : E) 1 ↦ ⟪u, (x : E)⟫, fun x : sphere (0 : E) 1 ↦ ⟪v, (x : E)⟫;
@@ -374,9 +385,10 @@ theorem covariance_inner_vonMisesFisherMeasure (hd : 2 ≤ Module.finrank ℝ E)
   simp only [norm_smul, norm_eq_abs, abs_of_pos hκ, hm, mul_one, real_inner_smul_left,
     mul_div_cancel_left₀ _ hκ.ne']
 
-/-- For a unit direction `m` and positive concentration `κ` in dimension `d ≥ 2`, the variance
-of `⟪u, X⟫` is `A / κ ‖u‖ ^ 2 + (1 - d A / κ - A ^ 2) ⟪m, u⟫ ^ 2`, where
-`A = vmfMeanResultantLength d κ` is the mean resultant length. -/
+/-- For a unit direction {lean}`m` and positive concentration {lean}`κ` in dimension $`d \ge 2`, the
+variance of $`\langle u, X \rangle` is
+$`\frac{A}{\kappa} \|u\|^2 + \left(1 - \frac{d A}{\kappa} - A^2\right) \langle m, u \rangle^2`,
+where {forward_lean}`A = vmfMeanResultantLength d κ` is the mean resultant length. -/
 theorem variance_inner_vonMisesFisherMeasure (hd : 2 ≤ Module.finrank ℝ E)
     (m : sphere (0 : E) 1) {κ : ℝ} (hκ : 0 < κ) (u : E) :
     Var[fun x : sphere (0 : E) 1 ↦ ⟪u, (x : E)⟫; vonMisesFisherMeasure m κ] =
@@ -387,7 +399,7 @@ theorem variance_inner_vonMisesFisherMeasure (hd : 2 ≤ Module.finrank ℝ E)
     covariance_inner_vonMisesFisherMeasure hd m hκ,
     real_inner_self_eq_norm_sq, mul_assoc, ← pow_two]
 
-/-- At zero concentration, the second-moment tensor is the uniform tensor `I/d`. -/
+/-- At zero concentration, the second-moment tensor is the uniform tensor $`I/d`. -/
 theorem integral_inner_mul_inner_vonMisesFisherMeasure_zero
     (m : sphere (0 : E) 1) (u v : E) :
     ∫ x : sphere (0 : E) 1, ⟪u, (x : E)⟫ * ⟪v, (x : E)⟫

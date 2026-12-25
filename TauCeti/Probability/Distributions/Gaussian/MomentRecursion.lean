@@ -10,6 +10,9 @@ public import TauCeti.Probability.Distributions.Gaussian.Pi
 import Mathlib.Probability.Distributions.Gaussian.Fernique
 import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Basic
 import TauCeti.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recursion for Gaussian mixed moments
@@ -20,34 +23,35 @@ For real observables the pairing is covariance; for complex real-linear observab
 unconjugated bilinear centered second moment. The remaining factors may carry arbitrary affine
 shifts and may repeat. Empty products and singular covariance matrices are allowed.
 
-Real or complex real-linear recurrences are provided for `gaussianReal`, products of standard
-real Gaussians, `multivariateGaussian`, and arbitrary `IsGaussian` measures. The `HasLaw`
-coordinate recurrences are real-valued. Iterating the centered recurrence yields the
-Wick–Isserlis pairing expansion, while affine shifts support noncentered and partially centered
-products.
+Real or complex real-linear recurrences are provided for
+{forward_lean (ns := ProbabilityTheory.IsGaussian)}`gaussianReal`, products of standard real
+Gaussians, {name}`ProbabilityTheory.multivariateGaussian`, and arbitrary
+{name}`ProbabilityTheory.IsGaussian` measures. The {name}`ProbabilityTheory.HasLaw` coordinate
+recurrences are real-valued. Iterating the centered recurrence yields the Wick–Isserlis pairing
+expansion, while affine shifts support noncentered and partially centered products.
 
 ## Main results
 
-* `TauCeti.Probability.integral_sub_mul_prod_affine_gaussianReal`: the scalar recurrence for
-  affine functions of a real Gaussian.
-* `TauCeti.Probability.integral_clm_mul_prod_pi_gaussianReal`: the recurrence for affine forms
-  of independent standard Gaussians.
-* `TauCeti.Probability.integral_clm_sub_mul_prod_add_multivariateGaussian`: the affine real-linear
-  observable recurrence, with centered specialization
-  `TauCeti.Probability.integral_clm_sub_mul_prod_sub_multivariateGaussian`.
-* `TauCeti.Probability.integral_sub_mul_prod_add_multivariateGaussian`: the real coordinate
+* {forward}`TauCeti.Probability.integral_sub_mul_prod_affine_gaussianReal`: the scalar recurrence
+  for affine functions of a real Gaussian.
+* {forward}`TauCeti.Probability.integral_clm_mul_prod_pi_gaussianReal`: the recurrence for affine
+  forms of independent standard Gaussians.
+* {forward}`TauCeti.Probability.integral_clm_sub_mul_prod_add_multivariateGaussian`: the affine
+  real-linear observable recurrence, with centered specialization
+  {forward}`TauCeti.Probability.integral_clm_sub_mul_prod_sub_multivariateGaussian`.
+* {forward}`TauCeti.Probability.integral_sub_mul_prod_add_multivariateGaussian`: the real coordinate
   recurrence for a multivariate Gaussian, with centered and zero-mean raw specializations.
-* `ProbabilityTheory.IsGaussian.integral_sub_clm_mul_prod_clm`: the recurrence for linear
+* {forward}`ProbabilityTheory.IsGaussian.integral_sub_clm_mul_prod_clm`: the recurrence for linear
   observables of a Gaussian measure, with the centered specialization
-  `ProbabilityTheory.IsGaussian.integral_sub_clm_mul_prod_sub_clm`.
-* `ProbabilityTheory.HasLaw.integral_sub_mul_prod_add_multivariateGaussian`: the coordinate
+  {forward}`ProbabilityTheory.IsGaussian.integral_sub_clm_mul_prod_sub_clm`.
+* {forward}`ProbabilityTheory.HasLaw.integral_sub_mul_prod_add_multivariateGaussian`: the coordinate
   recurrence for a random vector with a multivariate Gaussian law, with centered and zero-mean
   raw specializations.
 
 ## References
 
 * Scalar Gaussian integration by parts:
-  `TauCeti.Probability.integral_sub_mul_eq_mul_integral_deriv_gaussianReal`.
+  {name}`TauCeti.Probability.integral_sub_mul_eq_mul_integral_deriv_gaussianReal`.
 * L. Isserlis, *On a formula for the product-moment coefficient of any order of a normal
   frequency distribution in any number of variables*, Biometrika 12 (1918), 134–139.
 -/

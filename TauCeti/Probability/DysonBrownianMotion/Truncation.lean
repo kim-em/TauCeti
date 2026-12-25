@@ -12,49 +12,57 @@ import Mathlib.Analysis.ODE.Gronwall
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.ODE.Nonautonomous
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Globally Lipschitz chamber truncations of Dyson Brownian motion
 
-Shifting by a continuous additive forcing path `w : ℝ≥0 → Fin n → ℝ` reduces the `ε`-truncated
-Dyson integral equation to the globally Lipschitz nonautonomous ODE
-`Z' s = truncatedDysonDrift ε n (Z s + w s.toNNReal)`, solved globally on `ℝ` by
-`ODE.nonautonomousSolution`. Adding `w` back produces the global `ε`-truncated trajectory
-`truncatedDysonPath`.
+Shifting by a continuous additive forcing path
+$`w : \mathbb{R}_{\ge 0} \to \operatorname{Fin}(n) \to \mathbb{R}` reduces the
+$`\varepsilon`-truncated Dyson integral equation to the globally Lipschitz nonautonomous ODE
+$`Z'(s) = \operatorname{truncatedDysonDrift}(\varepsilon, n, Z(s) + w(\operatorname{toNNReal}(s)))`,
+solved globally on $`\mathbb{R}` by {name}`ODE.nonautonomousSolution`. Adding $`w` back produces the
+global $`\varepsilon`-truncated trajectory
+{forward (full := TauCeti.Probability.truncatedDysonPath)}`truncatedDysonPath`.
 
-This file constructs `truncatedDysonPath` and develops its finite-horizon integral-equation
-uniqueness, Grönwall stability in `(x, w)`, causal congruence in the driving path, global `ℓ²`
-energy identity and contraction, consistency across cutoffs before chamber exit, localization of
-`IsDysonPath`, and deterministic and almost-sure construction of global Dyson trajectories from
-non-colliding chamber truncations.
+This file constructs {forward (full := TauCeti.Probability.truncatedDysonPath)}`truncatedDysonPath`
+and develops its finite-horizon integral-equation uniqueness, Grönwall stability in $`(x, w)`,
+causal congruence in the driving path, global $`\mathcal{l}^2` energy identity and contraction,
+consistency across cutoffs before chamber exit, localization of
+{forward_lean (ns := TauCeti.Probability.IsDysonPath)}`IsDysonPath`, and deterministic and
+almost-sure construction of global Dyson trajectories from non-colliding chamber truncations.
 
 ## Main declarations
 
-* `TauCeti.Probability.truncatedDysonPath`: global `ε`-truncated trajectory driven by continuous
-  `w`.
-* `TauCeti.Probability.truncatedDysonPath_eq_integral` and
-  `TauCeti.Probability.eq_truncatedDysonPath_of_eq_integral`: integral equation and finite-horizon
-  uniqueness.
-* `TauCeti.Probability.dist_truncatedDysonPath_le` and
-  `TauCeti.Probability.truncatedDysonPath_eq_of_eqOn`: Grönwall stability and causal congruence.
-* `TauCeti.Probability.sum_truncatedDysonPath_sub_sq_eq` and
-  `TauCeti.Probability.sum_truncatedDysonPath_sub_sq_le`: global `ℓ²` energy identity and
-  contraction.
-* `TauCeti.Probability.truncatedDysonPath_eq_of_le_sub`,
-  `TauCeti.Probability.IsDysonPath.eq_truncatedDysonPath_of_le_sub`, and
-  `TauCeti.Probability.isDysonPath_of_forall_exists_truncatedDysonPath`: cutoff consistency and
-  localization between truncated and genuine Dyson trajectories.
-* `TauCeti.Probability.exists_isDysonPath_of_forall_exists_le_truncatedDysonPath_sub` and
-  `TauCeti.Probability.exists_isDysonSolution_of_ae_le_truncatedDysonPath_sub`: pasting
-  non-exiting truncations into a global Dyson trajectory and an `IsDysonSolution`.
+* {forward}`TauCeti.Probability.truncatedDysonPath`: global $`\varepsilon`-truncated trajectory
+  driven by continuous $`w`.
+* {forward}`TauCeti.Probability.truncatedDysonPath_eq_integral` and
+  {forward}`TauCeti.Probability.eq_truncatedDysonPath_of_eq_integral`: integral equation and
+  finite-horizon uniqueness.
+* {forward}`TauCeti.Probability.dist_truncatedDysonPath_le` and
+  {forward}`TauCeti.Probability.truncatedDysonPath_eq_of_eqOn`: Grönwall stability and causal
+  congruence.
+* {forward}`TauCeti.Probability.sum_truncatedDysonPath_sub_sq_eq` and
+  {forward}`TauCeti.Probability.sum_truncatedDysonPath_sub_sq_le`: global $`\mathcal{l}^2` energy
+  identity and contraction.
+* {forward}`TauCeti.Probability.truncatedDysonPath_eq_of_le_sub`,
+  {forward}`TauCeti.Probability.IsDysonPath.eq_truncatedDysonPath_of_le_sub`, and
+  {forward}`TauCeti.Probability.isDysonPath_of_forall_exists_truncatedDysonPath`: cutoff consistency
+  and localization between truncated and genuine Dyson trajectories.
+* {forward}`TauCeti.Probability.exists_isDysonPath_of_forall_exists_le_truncatedDysonPath_sub` and
+  {forward}`TauCeti.Probability.exists_isDysonSolution_of_ae_le_truncatedDysonPath_sub`: pasting
+  non-exiting truncations into a global Dyson trajectory and an
+  {name}`TauCeti.Probability.IsDysonSolution`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, §4.3.1.
-* L. C. G. Rogers, Z. Shi, *Interacting Brownian particles and the Wigner law*, Probab. Theory
+* L. C. G. Rogers, Z. Shi, _Interacting Brownian particles and the Wigner law_, Probab. Theory
   Related Fields 95 (1993), 555–570.
-* E. Cépa, D. Lépingle, *Diffusing particles with electrostatic repulsion*, Probab. Theory Related
+* E. Cépa, D. Lépingle, _Diffusing particles with electrostatic repulsion_, Probab. Theory Related
   Fields 107 (1997), 429–449.
 -/
 
@@ -107,17 +115,18 @@ section Basic
 
 variable {ε : ℝ} (hε : 0 < ε) (n : ℕ) (x : Fin n → ℝ) (w : ℝ≥0 → Fin n → ℝ) (hw : Continuous w)
 
-/-- **Global `ε`-truncated Dyson trajectory** started at `x` and driven by a continuous path `w`.
-Defined on `[0, ∞)` by solving `Z' s = truncatedDysonDrift ε n (Z s + w s.toNNReal)` globally via
-`ODE.nonautonomousSolution` and setting `X_ε t = Z t + w t`. -/
+/-- *Global {lean}`ε`-truncated Dyson trajectory* started at {lean}`x` and driven by a continuous
+path {lean}`w`. Defined on $`[0, \infty)` by solving
+$`Z'(s) = \operatorname{truncatedDysonDrift}(\varepsilon, n, Z(s) + w(\operatorname{toNNReal}(s)))`
+globally via {name}`ODE.nonautonomousSolution` and setting $`X_{\varepsilon} t = Z t + w t`. -/
 noncomputable def truncatedDysonPath (t : ℝ≥0) : Fin n → ℝ :=
   shiftedTruncatedCurve hε n x w hw t + w t
 
-/-- `truncatedDysonPath` is continuous on `[0, ∞)`. -/
+/-- {name}`truncatedDysonPath` is continuous on $`[0, \infty)`. -/
 theorem continuous_truncatedDysonPath : Continuous (truncatedDysonPath hε n x w hw) :=
   ((continuous_shiftedTruncatedCurve hε n x w hw).comp NNReal.continuous_coe).add hw
 
-/-- Value of `truncatedDysonPath` at time `0`. -/
+/-- Value of {name}`truncatedDysonPath` at time $`0`. -/
 @[simp]
 theorem truncatedDysonPath_eval_zero : truncatedDysonPath hε n x w hw 0 = x + w 0 := by
   simp [truncatedDysonPath]
@@ -139,8 +148,8 @@ theorem hasDerivWithinAt_truncatedDysonPath_sub (r : ℝ) (hr : 0 ≤ r) :
   rw [hfield] at hd
   exact hd.hasDerivWithinAt.congr (fun s hs ↦ heq s hs) (heq r hr)
 
-/-- **Integral equation of `truncatedDysonPath`.** Every coordinate satisfies the `ε`-truncated
-Dyson integral equation driven by `w`. -/
+/-- *Integral equation of {name}`truncatedDysonPath`.* Every coordinate satisfies the
+{lean}`ε`-truncated Dyson integral equation driven by {lean}`w`. -/
 theorem truncatedDysonPath_eq_integral (t : ℝ≥0) (i : Fin n) :
     truncatedDysonPath hε n x w hw t i =
       x i + w t i +
@@ -178,7 +187,7 @@ private theorem intervalIntegrable_truncatedDysonDrift_truncatedDysonPath (t : �
     ((continuous_truncatedDysonPath hε n x w hw).comp
       continuous_real_toNNReal))).intervalIntegrable 0 t
 
-/-- Center-of-mass conservation for `truncatedDysonPath`. -/
+/-- Center-of-mass conservation for {name}`truncatedDysonPath`. -/
 @[simp]
 theorem sum_truncatedDysonPath (t : ℝ≥0) :
     ∑ i : Fin n, truncatedDysonPath hε n x w hw t i = (∑ i : Fin n, x i) + ∑ i : Fin n, w t i := by
@@ -189,8 +198,8 @@ theorem sum_truncatedDysonPath (t : ℝ≥0) :
 
 end Basic
 
-/-- For at most one particle (`n ≤ 1`), the `ε`-truncated drift vanishes and `truncatedDysonPath`
-reduces to `t ↦ x + w t`. -/
+/-- For at most one particle ($`n \le 1`), the {lean}`ε`-truncated drift vanishes and
+{name}`truncatedDysonPath` reduces to $`t \mapsto x + w t`. -/
 theorem truncatedDysonPath_of_le_one {ε : ℝ} (hε : 0 < ε) {n : ℕ} (hn : n ≤ 1)
     (x : Fin n → ℝ) (w : ℝ≥0 → Fin n → ℝ) (hw : Continuous w) (t : ℝ≥0) :
     truncatedDysonPath hε n x w hw t = x + w t := by
@@ -198,16 +207,16 @@ theorem truncatedDysonPath_of_le_one {ε : ℝ} (hε : 0 < ε) {n : ℕ} (hn : n
   rw [truncatedDysonPath_eq_integral hε n x w hw t i]
   simp [truncatedDysonDrift_of_le_one ε hn]
 
-/-- For a single particle (`n = 1`), `truncatedDysonPath` equals `x + w t`. -/
+/-- For a single particle ($`n = 1`), {name}`truncatedDysonPath` equals {lean}`x + w t`. -/
 @[simp]
 theorem truncatedDysonPath_one {ε : ℝ} (hε : 0 < ε) (x : Fin 1 → ℝ)
     (w : ℝ≥0 → Fin 1 → ℝ) (hw : Continuous w) (t : ℝ≥0) :
     truncatedDysonPath hε 1 x w hw t = x + w t :=
   truncatedDysonPath_of_le_one hε le_rfl x w hw t
 
-/-- **Finite-horizon uniqueness of `truncatedDysonPath`.** Any trajectory `Y` that is continuous on
-`[0, T]` and satisfies the `ε`-truncated Dyson integral equation on `[0, T]` coincides with
-`truncatedDysonPath hε n x w hw` on `[0, T]`. -/
+/-- *Finite-horizon uniqueness of {name}`truncatedDysonPath`.* Any trajectory {lean}`Y` that is
+continuous on $`[0, T]` and satisfies the {lean}`ε`-truncated Dyson integral equation on $`[0, T]`
+coincides with {lean}`truncatedDysonPath hε n x w hw` on $`[0, T]`. -/
 theorem eq_truncatedDysonPath_of_eq_integral {ε : ℝ} (hε : 0 < ε) {n : ℕ}
     {x : Fin n → ℝ} {w Y : ℝ≥0 → Fin n → ℝ} (hw : Continuous w) {T : ℝ≥0}
     (hY : ContinuousOn Y (Iic T))
@@ -250,9 +259,10 @@ theorem eq_truncatedDysonPath_of_eq_integral {ε : ℝ} (hε : 0 < ε) {n : ℕ}
       ordConnected_Icc ⟨le_rfl, T.coe_nonneg⟩ hZ_ode
   rw [← hZY t ht, truncatedDysonPath, hEqOn ⟨t.coe_nonneg, NNReal.coe_le_coe.2 ht⟩]
 
-/-- **Grönwall stability of `truncatedDysonPath` in `(x, w)` on `[0, T]`.** Perturbing the initial
-state from `x₁` to `x₂` and the driving path on `[0, T]` by at most `δ` in supremum distance
-perturbs `truncatedDysonPath` at time `t ≤ T` by at most `(dist x₁ x₂ + δ) * exp (2 ε⁻² t)`. -/
+/-- *Grönwall stability of {name}`truncatedDysonPath` in $`(x, w)` on $`[0, T]`.* Perturbing the
+initial state from {lean}`x₁` to {lean}`x₂` and the driving path on $`[0, T]` by at most {lean}`δ`
+in supremum distance perturbs {name}`truncatedDysonPath` at time $`t \le T` by at most
+$`(\operatorname{dist}(x_1, x_2) + \delta) \exp(2 \varepsilon^{-2} t)`. -/
 theorem dist_truncatedDysonPath_le {ε : ℝ} (hε : 0 < ε) (n : ℕ) (x₁ x₂ : Fin n → ℝ)
     {w₁ w₂ : ℝ≥0 → Fin n → ℝ} (hw₁ : Continuous w₁) (hw₂ : Continuous w₂) {T : ℝ≥0} {δ : ℝ}
     (hw : ∀ s ≤ T, dist (w₁ s) (w₂ s) ≤ δ) {t : ℝ≥0} (ht : t ≤ T) :
@@ -291,8 +301,8 @@ theorem dist_truncatedDysonPath_le {ε : ℝ} (hε : 0 < ε) (n : ℕ) (x₁ x�
         rw [dist_eq_norm]; exact add_le_add hZt (hw t ht)
     _ = (dist x₁ x₂ + δ) * Real.exp (K * (t : ℝ)) := by ring
 
-/-- **Causal congruence of `truncatedDysonPath` in the driving path.** Two continuous driving paths
-that agree on `[0, T]` generate identical `ε`-truncated trajectories on `[0, T]`. -/
+/-- *Causal congruence of {name}`truncatedDysonPath` in the driving path.* Two continuous driving
+paths that agree on $`[0, T]` generate identical {lean}`ε`-truncated trajectories on $`[0, T]`. -/
 theorem truncatedDysonPath_eq_of_eqOn {ε : ℝ} (hε : 0 < ε) (n : ℕ) (x : Fin n → ℝ)
     {w₁ w₂ : ℝ≥0 → Fin n → ℝ} (hw₁ : Continuous w₁) (hw₂ : Continuous w₂) {T : ℝ≥0}
     (hw : EqOn w₁ w₂ (Iic T)) {t : ℝ≥0} (ht : t ≤ T) :
@@ -311,10 +321,10 @@ private theorem truncatedDysonPath_eq_integral_of_mem_uIcc {ε : ℝ} (hε : 0 <
   simpa only [Real.coe_toNNReal r ((le_min s.coe_nonneg t.coe_nonneg).trans hr.1)] using
     truncatedDysonPath_eq_integral hε n x w hw r.toNNReal i
 
-/-- **Global `ℓ²` energy identity for `truncatedDysonPath`.** For any initial configurations
-`x, y : Fin n → ℝ` and times `s, t : ℝ≥0`, the change in squared Euclidean distance between the
-`ε`-truncated trajectories from `x` and `y` equals twice the integrated truncated-drift difference
-pairing over `s..t`. -/
+/-- *Global $`\mathcal{l}^2` energy identity for {name}`truncatedDysonPath`.* For any initial
+configurations {lean}`x`, {lean}`y` of type {lean}`Fin n → ℝ` and times $`s, t : \mathbb{R}\ge0`,
+the change in squared Euclidean distance between the {lean}`ε`-truncated trajectories from {lean}`x`
+and {lean}`y` equals twice the integrated truncated-drift difference pairing over $`[s, t]`. -/
 theorem sum_truncatedDysonPath_sub_sq_eq {ε : ℝ} (hε : 0 < ε) (n : ℕ) (x y : Fin n → ℝ)
     (w : ℝ≥0 → Fin n → ℝ) (hw : Continuous w) (s t : ℝ≥0) :
     (∑ i : Fin n,
@@ -335,8 +345,9 @@ theorem sum_truncatedDysonPath_sub_sq_eq {ε : ℝ} (hε : 0 < ε) (n : ℕ) (x 
       (fun _ hr i _ ↦ truncatedDysonPath_eq_integral_of_mem_uIcc hε n x w hw hr i)
       (fun _ hr i _ ↦ truncatedDysonPath_eq_integral_of_mem_uIcc hε n y w hw hr i)
 
-/-- **Global `ℓ²` contraction for `truncatedDysonPath`.** Holds for arbitrary initial configurations
-`x, y : Fin n → ℝ` without any chamber restriction. -/
+/-- *Global $`\mathcal{l}^2` contraction for {name}`truncatedDysonPath`.* Holds for arbitrary
+initial configurations {lean}`x`, {lean}`y` of type {lean}`Fin n → ℝ` without any chamber
+restriction. -/
 theorem sum_truncatedDysonPath_sub_sq_le {ε : ℝ} (hε : 0 < ε) (n : ℕ) (x y : Fin n → ℝ)
     (w : ℝ≥0 → Fin n → ℝ) (hw : Continuous w) {s t : ℝ≥0} (hst : s ≤ t) :
     ∑ i : Fin n,
@@ -354,9 +365,10 @@ theorem sum_truncatedDysonPath_sub_sq_le {ε : ℝ} (hε : 0 < ε) (n : ℕ) (x 
       (fun _ hr i _ ↦ truncatedDysonPath_eq_integral_of_mem_uIcc hε n y w hw hr i)
       fun _ _ ↦ sum_truncatedDysonDrift_sub_mul_sub_nonpos hε n _ _
 
-/-- **Consistency of chamber truncations before exit.** If `truncatedDysonPath hε₁ n x w hw` stays
-inside `{z | ∀ i < j, max ε₁ ε₂ ≤ z i - z j}` on `(0, T)`, then the `ε₁`- and `ε₂`-truncated paths
-coincide on `[0, T]` (including at the hitting endpoint `t = T`). -/
+/-- *Consistency of chamber truncations before exit.* If {lean}`truncatedDysonPath hε₁ n x w hw`
+stays inside {lean}`{z : Fin n → ℝ | ∀ i j : Fin n, i < j → max ε₁ ε₂ ≤ z i - z j}` on $`(0, T)`,
+then the {lean}`ε₁`- and {lean}`ε₂`-truncated paths coincide on $`[0, T]` (including at the hitting
+endpoint $`t = T`). -/
 theorem truncatedDysonPath_eq_of_le_sub {ε₁ ε₂ : ℝ} (hε₁ : 0 < ε₁) (hε₂ : 0 < ε₂) {n : ℕ}
     {x : Fin n → ℝ} {w : ℝ≥0 → Fin n → ℝ} (hw : Continuous w) {T : ℝ≥0}
     (hgap : ∀ s, 0 < s → s < T → ∀ i j : Fin n, i < j →
@@ -375,9 +387,10 @@ theorem truncatedDysonPath_eq_of_le_sub {ε₁ ε₂ : ℝ} (hε₁ : 0 < ε₁)
     truncatedDysonDrift_eq_dysonDrift fun j k hjk ↦
       (le_max_right _ _).trans (hgap s.toNNReal hs_pos hs_lt j k hjk)]
 
-/-- **Localization of `IsDysonPath` to `truncatedDysonPath`.** Any Dyson trajectory `X` whose
-ordered gaps remain at least `ε > 0` on `(0, T)` coincides on `[0, T]` with
-`truncatedDysonPath hε n x w hX.continuous_driving` (including at the hitting endpoint `t = T`). -/
+/-- *Localization of {name}`IsDysonPath` to {name}`truncatedDysonPath`.* Any Dyson trajectory
+{lean}`X` whose ordered gaps remain at least $`\varepsilon > 0` on $`(0, T)` coincides on $`[0, T]`
+with {lean}`truncatedDysonPath hε n x w hX.continuous_driving` (including at the hitting endpoint
+$`t = T`). -/
 theorem IsDysonPath.eq_truncatedDysonPath_of_le_sub {ε : ℝ} (hε : 0 < ε) {n : ℕ}
     {x : Fin n → ℝ} {w X : ℝ≥0 → Fin n → ℝ} (hX : IsDysonPath n x w X)
     {T : ℝ≥0} (hgap : ∀ s, 0 < s → s < T → ∀ i j : Fin n, i < j → ε ≤ X s i - X s j)
@@ -392,10 +405,10 @@ theorem IsDysonPath.eq_truncatedDysonPath_of_le_sub {ε : ℝ} (hε : 0 < ε) {n
   exact (congrFun (truncatedDysonDrift_eq_dysonDrift
     (hgap s.toNNReal (Real.toNNReal_pos.2 hs.1) hs_lt)) i).symm
 
-/-- **Constructing a Dyson trajectory from non-colliding chamber truncations.** If for every
-horizon `T : ℝ≥0` there exists `ε > 0` such that `X` agrees on `[0, T]` with
-`truncatedDysonPath hε n x w hw` and keeps ordered gaps at least `ε` on `[0, T]`, then `X` is a
-global `IsDysonPath`. -/
+/-- *Constructing a Dyson trajectory from non-colliding chamber truncations.* If for every horizon
+$`T : \mathbb{R}\ge0` there exists $`\varepsilon > 0` such that {lean}`X` agrees on $`[0, T]` with
+{lean}`fun {ε : ℝ} (hε : 0 < ε) ↦ truncatedDysonPath hε n x w hw` and keeps ordered gaps at least
+$`\varepsilon` on $`[0, T]`, then {lean}`X` is a global {name}`IsDysonPath`. -/
 theorem isDysonPath_of_forall_exists_truncatedDysonPath {n : ℕ} {x : Fin n → ℝ}
     {w X : ℝ≥0 → Fin n → ℝ} (hw : Continuous w)
     (hloc : ∀ T : ℝ≥0, ∃ (ε : ℝ) (hε : 0 < ε),
@@ -432,10 +445,12 @@ theorem isDysonPath_of_forall_exists_truncatedDysonPath {n : ℕ} {x : Fin n →
     have hs_le : s.toNNReal ≤ t := Real.toNNReal_le_iff_le_coe.2 hs.2
     rw [← hEq s.toNNReal hs_le, truncatedDysonDrift_eq_dysonDrift (hgap s.toNNReal hs_le)]
 
-/-- **Pasting non-exiting truncations into a global Dyson trajectory.** If for every horizon
-`T : ℝ≥0` some `ε > 0` keeps `truncatedDysonPath hε n x w hw` inside the `ε`-chamber on `[0, T]`,
-then these truncations paste into a global `IsDysonPath n x w X`, which agrees on `[0, T]` with
-every truncation that stays inside its own chamber at positive times before `T`. -/
+/-- *Pasting non-exiting truncations into a global Dyson trajectory.* If for every horizon
+$`T : \mathbb{R}\ge0` some $`\varepsilon > 0` keeps
+{lean}`fun {ε : ℝ} (hε : 0 < ε) ↦ truncatedDysonPath hε n x w hw` inside the $`\varepsilon`-chamber
+on $`[0, T]`, then these truncations paste into a global {forward_lean}`IsDysonPath n x w X`, which
+agrees on $`[0, T]` with every truncation that stays inside its own chamber at positive times before
+$`T`. -/
 theorem exists_isDysonPath_of_forall_exists_le_truncatedDysonPath_sub {n : ℕ}
     {x : Fin n → ℝ} {w : ℝ≥0 → Fin n → ℝ} (hw : Continuous w)
     (hch : ∀ T : ℝ≥0, ∃ (ε : ℝ) (hε : 0 < ε), ∀ t ≤ T, ∀ i j : Fin n, i < j →
@@ -466,9 +481,10 @@ theorem exists_isDysonPath_of_forall_exists_le_truncatedDysonPath_sub {n : ℕ}
   rw [hcompat T (hεT T) (fun s _ hs ↦ hchT T s hs.le) t ht]
   exact hchT T t ht i j hij
 
-/-- **Almost-sure pasting into an `IsDysonSolution`.** If `B` has almost surely continuous paths
-and, almost surely, every horizon `[0, T]` admits a cutoff `ε > 0` whose truncated trajectory stays
-in the `ε`-chamber on `[0, T]`, then some process `X` is an `IsDysonSolution β n x P B X`. -/
+/-- *Almost-sure pasting into an {name}`IsDysonSolution`.* If {lean}`B` has almost surely continuous
+paths and, almost surely, every horizon $`[0, T]` admits a cutoff $`\varepsilon > 0` whose truncated
+trajectory stays in the $`\varepsilon`-chamber on $`[0, T]`, then some process $`X` is an
+{name}`IsDysonSolution`, i.e. {lean}`∃ X, IsDysonSolution β n x P B X`. -/
 theorem exists_isDysonSolution_of_ae_le_truncatedDysonPath_sub {Ω : Type*} [MeasurableSpace Ω]
     (β : ℝ) (n : ℕ) (x : Fin n → ℝ) (P : Measure Ω) (B : Fin n → ℝ≥0 → Ω → ℝ)
     (hB : ∀ i, ∀ᵐ ω ∂P, Continuous (B i · ω))

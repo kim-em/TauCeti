@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.Poisson.Basic
 import TauCeti.Probability.Moments.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Directional transforms of independent Poisson counts
@@ -16,8 +19,9 @@ at every real parameter. Its moment generating function factors into the scalar 
 transforms. This formula also evaluates the component exponential integrals in multivariate
 Gamma–Poisson mixtures.
 
-The scalar transform is `pgf_poissonMeasure`; finite-product integration supplies the joint
-formula. Empty coordinate types and zero rates are included.
+The scalar transform is {forward_lean (ns := TauCeti.Probability)}`pgf_poissonMeasure`;
+finite-product integration supplies the joint formula. Empty coordinate types and zero rates are
+included.
 -/
 
 public section

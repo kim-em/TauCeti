@@ -8,14 +8,16 @@ module
 public import TauCeti.Probability.Distributions.Wishart.Basic
 
 import TauCeti.MeasureTheory.Measure.ProductKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parameter measurability of the Gaussian-Gram Wishart family
 
-This file proves that `TauCeti.Probability.wishartGramMeasure` is measurable jointly in its natural
-degree and
-scale matrix.  The scale is first presented by all its coordinates, as required for a
-matrix-parameterized probability kernel.  A second theorem restricts the scale to the symmetric
+This file proves that {name}`TauCeti.Probability.wishartGramMeasure` is measurable jointly in its
+natural degree and scale matrix. The scale is first presented by all its coordinates, as required
+for a matrix-parameterized probability kernel. A second theorem restricts the scale to the symmetric
 matrix carrier used by the Wishart law.
 
 These results are what is needed to use the Gaussian-Gram Wishart law as a probability kernel
@@ -25,16 +27,14 @@ defined for every real square matrix.
 
 ## Main results
 
-* `TauCeti.Probability.measurable_wishartGramMeasure` — joint measurability in the natural degree
-  and all
-  coordinates of the scale matrix;
-* `TauCeti.Probability.measurable_wishartGramMeasure_selfAdjoint` — the corresponding result when
-  the scale
-  ranges over the symmetric-matrix carrier.
+* {forward}`TauCeti.Probability.measurable_wishartGramMeasure` — joint measurability in the natural
+  degree and all coordinates of the scale matrix;
+* {forward}`TauCeti.Probability.measurable_wishartGramMeasure_selfAdjoint` — the corresponding
+  result when the scale ranges over the symmetric-matrix carrier.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapter 3.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapter 3.
 -/
 
 public section
@@ -69,7 +69,7 @@ private theorem measurable_wishartGramMeasure_fixedDegree (nu : ℕ) :
   simp only [wishartGramMeasure_eq_map_pi]
   exact hmap.comp hpi
 
-/-- **Parameter measurability of the Gaussian-Gram Wishart law.** The law is measurable jointly
+/-- *Parameter measurability of the Gaussian-Gram Wishart law.* The law is measurable jointly
 in its natural degree and every coordinate of its scale matrix.  No positivity hypothesis is
 needed: outside the positive-semidefinite cone Mathlib's multivariate Gaussian, and hence this
 family, is the appropriate Dirac law. -/

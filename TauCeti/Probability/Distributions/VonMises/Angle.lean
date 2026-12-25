@@ -10,15 +10,19 @@ public import TauCeti.Probability.Moments.IntegrableExpMul
 public import TauCeti.Probability.Quantile
 import TauCeti.MeasureTheory.Measure.AddCircle
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The von Mises law in the fixed angle chart
 
-`vonMisesAngleMeasure` reads a von Mises circle point in `[-π, π)`. Its real density is
-the Haar density divided by `2π`. The cdf integrates that density from `-π`, is zero
-below the chart, and is one above it. The interior quantile is the unique root of this
-integral, is continuous and strictly increasing, and tends to the two chart endpoints. Since the
-chart is bounded, every exponential moment of its real coordinate exists.
+{forward (full := TauCeti.Probability.vonMisesAngleMeasure)}`vonMisesAngleMeasure` reads a von Mises
+circle point in $`[-\pi, \pi)`. Its real density is the Haar density divided by $`2\pi`. The cdf
+integrates that density from $`-\pi`, is zero below the chart, and is one above it. The interior
+quantile is the unique root of this integral, is continuous and strictly increasing, and tends to
+the two chart endpoints. Since the chart is bounded, every exponential moment of its real coordinate
+exists.
 
 The location remains a circle point, so every formula is independent of its real
 representative. The angle cdf and quantile use the fixed chart, rather than a chart
@@ -26,7 +30,7 @@ centered at the location.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), section 3.5.4.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), section 3.5.4.
 -/
 
 public section
@@ -43,12 +47,12 @@ local instance : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 variable {m : AddCircle (2 * π)} {κ x u : ℝ}
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- The real angle of a von Mises point, chosen in `[-π, π)`. Negative concentration
+/-- The real angle of a von Mises point, chosen in $`[-\pi, \pi)`. Negative concentration
 gives the zero measure, as for the circle-valued law. -/
 def vonMisesAngleMeasure (m : AddCircle (2 * π)) (κ : ℝ) : Measure ℝ :=
   (vonMisesMeasure m κ).map (fun θ ↦ (AddCircle.equivIco (2 * π) (-π) θ : ℝ))
 
-/-- The angle law is the pushforward under the representative in `[-π, π)`. -/
+/-- The angle law is the pushforward under the representative in $`[-\pi, \pi)`. -/
 theorem vonMisesAngleMeasure_def (m : AddCircle (2 * π)) (κ : ℝ) :
     vonMisesAngleMeasure m κ =
       (vonMisesMeasure m κ).map (fun θ ↦ (AddCircle.equivIco (2 * π) (-π) θ : ℝ)) := by
@@ -66,7 +70,7 @@ theorem isProbabilityMeasure_vonMisesAngleMeasure (m : AddCircle (2 * π)) (hκ 
   rw [vonMisesAngleMeasure_def]
   infer_instance
 
-/-- The angle density is the lifted Haar density divided by `2π`, restricted to the
+/-- The angle density is the lifted Haar density divided by $`2\pi`, restricted to the
 fixed chart. -/
 theorem vonMisesAngleMeasure_eq_withDensity (hκ : 0 ≤ κ) :
     vonMisesAngleMeasure m κ = (volume.restrict (Ico (-π) π)).withDensity
@@ -81,15 +85,16 @@ theorem vonMisesAngleMeasure_eq_withDensity (hκ : 0 ≤ κ) :
   rw [ENNReal.ofReal_div_of_pos two_pi_pos, div_eq_mul_inv, mul_comm]
 
 /-- The Lebesgue density of the von Mises angle in the fixed chart. It vanishes outside
-`[-π, π)` and at invalid negative concentrations. -/
+$`[-\pi, \pi)` and at invalid negative concentrations. -/
 def vonMisesAnglePDFReal (m : AddCircle (2 * π)) (κ t : ℝ) : ℝ :=
   if 0 ≤ κ then (Ico (-π) π).indicator (fun s ↦ vonMisesPDFReal m κ s / (2 * π)) t else 0
 
-/-- The `ℝ≥0∞`-valued Lebesgue density of the von Mises angle in the fixed chart. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Lebesgue density of the von Mises angle in the fixed chart.
+-/
 def vonMisesAnglePDF (m : AddCircle (2 * π)) (κ t : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (vonMisesAnglePDFReal m κ t)
 
-/-- The extended-real angle density is obtained by applying `ENNReal.ofReal`. -/
+/-- The extended-real angle density is obtained by applying {name}`ENNReal.ofReal`. -/
 theorem vonMisesAnglePDF_def (m : AddCircle (2 * π)) (κ t : ℝ) :
     vonMisesAnglePDF m κ t = ENNReal.ofReal (vonMisesAnglePDFReal m κ t) := by
   rw [vonMisesAnglePDF]
@@ -122,8 +127,8 @@ theorem vonMisesAnglePDFReal_nonneg (m : AddCircle (2 * π)) (κ t : ℝ) :
     · rw [vonMisesAnglePDFReal_of_notMem ht]
   · simp [vonMisesAnglePDFReal_of_neg (lt_of_not_ge hκ)]
 
-/-- Converting the fixed-chart von Mises density to `ℝ≥0∞` and back recovers its real
-value. -/
+/-- Converting the fixed-chart von Mises density to $`\mathbb{R}\ge0\infty` and back recovers its
+real value. -/
 @[simp]
 theorem toReal_vonMisesAnglePDF (m : AddCircle (2 * π)) (κ t : ℝ) :
     (vonMisesAnglePDF m κ t).toReal = vonMisesAnglePDFReal m κ t :=
@@ -143,7 +148,7 @@ theorem measurable_vonMisesAnglePDFReal (m : AddCircle (2 * π)) (κ : ℝ) :
   · rw [vonMisesAnglePDFReal_of_neg (lt_of_not_ge hκ)]
     exact measurable_const
 
-/-- The `ℝ≥0∞`-valued fixed-chart von Mises density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued fixed-chart von Mises density is measurable. -/
 theorem measurable_vonMisesAnglePDF (m : AddCircle (2 * π)) (κ : ℝ) :
     Measurable (vonMisesAnglePDF m κ) :=
   ENNReal.measurable_ofReal.comp (measurable_vonMisesAnglePDFReal m κ)
@@ -227,7 +232,7 @@ theorem continuous_cdf_vonMisesAngleMeasure (m : AddCircle (2 * π)) (hκ : 0 �
   exact Measure.continuous_cdf_of_noAtoms _
 
 /-- The topological support of the angle law is the closed chart interval. Both
-endpoints belong to the support although the chosen representatives exclude `π`. -/
+endpoints belong to the support although the chosen representatives exclude $`\pi`. -/
 @[simp]
 theorem support_vonMisesAngleMeasure (hκ : 0 ≤ κ) :
     (vonMisesAngleMeasure m κ).support = Icc (-π) π := by
@@ -249,7 +254,7 @@ theorem support_vonMisesAngleMeasure (hκ : 0 ≤ κ) :
     rw [hclosure]
     exact Ico_subset_Icc_self (Set.support_indicator_subset ht)
 
-/-- On the closed chart interval the cdf is the integral of the angle density from `-π`. -/
+/-- On the closed chart interval the cdf is the integral of the angle density from $`-\pi`. -/
 theorem cdf_vonMisesAngleMeasure_eq_integral (hκ : 0 ≤ κ) (hx : x ∈ Icc (-π) π) :
     cdf (vonMisesAngleMeasure m κ) x =
       (∫ t in (-π)..x, vonMisesPDFReal m κ t) / (2 * π) := by
@@ -361,7 +366,7 @@ theorem continuousOn_quantile_vonMisesAngleMeasure (hκ : 0 ≤ κ) :
     (strictMonoOn_cdf_vonMisesAngleMeasure hκ)
     (fun _ hu ↦ Ioo_subset_Icc_self (quantile_vonMisesAngleMeasure_mem_Ioo hκ hu))
 
-/-- Angle quantiles tend to `-π` as the probability level decreases to zero. -/
+/-- Angle quantiles tend to $`-\pi` as the probability level decreases to zero. -/
 theorem tendsto_quantile_vonMisesAngleMeasure_nhdsGT_zero (hκ : 0 ≤ κ) :
     Tendsto (vonMisesAngleMeasure m κ).quantile (𝓝[>] 0) (𝓝 (-π)) := by
   have := isProbabilityMeasure_vonMisesAngleMeasure m hκ
@@ -370,7 +375,7 @@ theorem tendsto_quantile_vonMisesAngleMeasure_nhdsGT_zero (hκ : 0 ≤ κ) :
     ((ae_mem_Ico_vonMisesAngleMeasure m κ).mono fun _ ht ↦ ht.1)
     (fun _ hx ↦ (cdf_vonMisesAngleMeasure_pos_iff hκ).2 hx)
 
-/-- Angle quantiles tend to `π` as the probability level increases to one. -/
+/-- Angle quantiles tend to $`\pi` as the probability level increases to one. -/
 theorem tendsto_quantile_vonMisesAngleMeasure_nhdsLT_one (hκ : 0 ≤ κ) :
     Tendsto (vonMisesAngleMeasure m κ).quantile (𝓝[<] 1) (𝓝 π) := by
   have := isProbabilityMeasure_vonMisesAngleMeasure m hκ
@@ -395,7 +400,7 @@ open TauCeti.Probability
 
 local instance : Fact (0 < 2 * π) := ⟨two_pi_pos⟩
 
-/-- Reading a von Mises random circle point in `[-π, π)` gives the fixed-chart angle law. -/
+/-- Reading a von Mises random circle point in $`[-\pi, \pi)` gives the fixed-chart angle law. -/
 theorem HasLaw.angle_vonMisesMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {X : Ω → AddCircle (2 * π)} {m : AddCircle (2 * π)} {κ : ℝ}
     (hX : HasLaw X (vonMisesMeasure m κ) P) :

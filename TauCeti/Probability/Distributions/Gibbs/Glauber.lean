@@ -9,26 +9,30 @@ public import TauCeti.Probability.Distributions.Gibbs.Basic
 public import TauCeti.Probability.Kernel.Glauber
 import TauCeti.Data.Set.Pi
 import TauCeti.Probability.ConditionalProbability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Glauber dynamics of a Gibbs law
 
-Let `U` be an energy on the configurations `V → A`, with `V` and `A` finite. Given that a
-configuration agrees with `x` off a site `v`, the Gibbs law `TauCeti.gibbs U β` gives the value
-`a` at `v` the probability `exp (-(β * U x[v ↦ a])) / ∑ b, exp (-(β * U x[v ↦ b]))`, where
-`x[v ↦ a]` is `Function.update x v a`: the partition function cancels. Since every
-configuration has positive mass, the conditioning event is never null, and each row of the
-Glauber dynamics is the average over the sites of these conditional laws.
+Let $`U` be an energy on the configurations $`V \to A`, with $`V` and $`A` finite. Given that a
+configuration agrees with $`x` off a site $`v`, the Gibbs law {name}`TauCeti.gibbs` of $`U` at
+inverse temperature $`β` gives the value $`a` at $`v` the probability
+$`\exp(-(\beta \cdot U(x[v \mapsto a]))) / \sum_b \exp(-(\beta \cdot U(x[v \mapsto b])))`, where
+$`x[v \mapsto a]` is {name}`Function.update` applied to $`x`, $`v` and $`a`: the partition function
+cancels. Since every configuration has positive mass, the conditioning event is never null, and each
+row of the Glauber dynamics is the average over the sites of these conditional laws.
 
 ## Main statements
 
-* `TauCeti.cond_gibbs_pi_compl_singleton`: the conditional law of the Gibbs law given agreement
-  with `x` off a site `v`.
-* `TauCeti.glauber_gibbs_apply`: the rows of the Glauber dynamics of a Gibbs law.
+* {forward}`TauCeti.cond_gibbs_pi_compl_singleton`: the conditional law of the Gibbs law given
+  agreement with $`x` off a site $`v`.
+* {forward}`TauCeti.glauber_gibbs_apply`: the rows of the Glauber dynamics of a Gibbs law.
 
 ## References
 
-* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, *Markov chains and mixing times*,
+* D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, _Markov chains and mixing times_,
   second edition, American Mathematical Society, 2017, Section 3.3.2.
 -/
 
@@ -42,9 +46,9 @@ namespace TauCeti
 variable {V A : Type*} [DecidableEq V] [Fintype A] [MeasurableSpace (V → A)]
   [MeasurableSingletonClass (V → A)]
 
-/-- **The conditional law of a Gibbs law at a site**: given agreement with `x` off `v`, the Gibbs
-law of `U` is the law of `Function.update x v a` with `a` drawn with the weights
-`exp (-(β * U (Function.update x v a)))`. -/
+/-- *The conditional law of a Gibbs law at a site*: given agreement with {lean}`x` off {lean}`v`,
+the Gibbs law of {lean}`U` is the law of {name}`Function.update` applied to $`x`, $`v` and $`a` with
+$`a` drawn with the weights {lean}`fun a ↦ exp (-(β * U (Function.update x v a)))`. -/
 theorem cond_gibbs_pi_compl_singleton [Finite V] (U : (V → A) → ℝ) (β : ℝ) (x : V → A) (v : V) :
     (gibbs U β)[|({v}ᶜ : Set V).pi fun w ↦ {x w}] =
       ∑ a, ENNReal.ofReal (exp (-(β * U (Function.update x v a))) /
@@ -83,8 +87,9 @@ theorem cond_gibbs_pi_compl_singleton [Finite V] (U : (V → A) → ℝ) (β : �
     have hb : u b ≠ y := fun h ↦ hy (mem_coe.2 (mem_image.2 ⟨b, mem_univ b, h⟩))
     simp [hb]
 
-/-- **The rows of the Glauber dynamics of a Gibbs law**: from `x`, a uniform site `v` gets the
-value `a` with probability proportional to `exp (-(β * U (Function.update x v a)))`. -/
+/-- *The rows of the Glauber dynamics of a Gibbs law*: from {lean}`x`, a uniform site $`v` gets the
+value $`a` with probability proportional to
+$`\exp(-\beta \, U(\operatorname{update}(x, v, a)))`. -/
 theorem glauber_gibbs_apply [Fintype V] (U : (V → A) → ℝ) (β : ℝ) (x : V → A) :
     (gibbs U β).glauber x = (Fintype.card V : ℝ≥0∞)⁻¹ • ∑ v, ∑ a,
       ENNReal.ofReal (exp (-(β * U (Function.update x v a))) /

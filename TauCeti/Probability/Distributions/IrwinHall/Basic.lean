@@ -8,10 +8,12 @@ module
 public import TauCeti.Probability.Distributions.Uniform.Basic
 public import TauCeti.Probability.Independence.ConvolutionPower
 
+set_option doc.verso true
+
 /-!
 # Irwin–Hall distributions
 
-The Irwin–Hall law of order `n` is the distribution of the sum of `n` independent unit-uniform
+The Irwin–Hall law of order $`n` is the distribution of the sum of $`n` independent unit-uniform
 variables. This file defines it using convolution powers, identifies the product-measure
 construction, and proves convolution by addition of orders, almost-sure bounds, and absolute
 continuity for positive orders. The family is measurable in its natural-number order, and order
@@ -22,7 +24,7 @@ summands when calculating densities and cumulative probabilities.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 26.
 -/
 
@@ -35,8 +37,8 @@ open scoped MeasureTheory
 
 namespace TauCeti.Probability
 
-/-- The law of a sum of `n` independent uniform variables on the unit interval.
-The empty sum has law `Measure.dirac 0`. -/
+/-- The law of a sum of {lean}`n` independent uniform variables on the unit interval.
+The empty sum has law {lean}`Measure.dirac 0`. -/
 def irwinHallMeasure (n : ℕ) : Measure ℝ :=
   (uniformMeasure 0 1).convolutionPower n
 
@@ -82,7 +84,7 @@ theorem map_sum_pi_uniformMeasure_zero_one {ι : Type*} [Fintype ι] :
   simpa only [irwinHallMeasure_def] using
     Measure.map_sum_pi_eq_convolutionPower (ι := ι) (uniformMeasure 0 1)
 
-/-- An Irwin–Hall variable of order `n` lies in `[0, n]` almost surely. -/
+/-- An Irwin–Hall variable of order {lean}`n` lies in $`[0, n]` almost surely. -/
 theorem ae_mem_Icc_irwinHallMeasure (n : ℕ) :
     ∀ᵐ x ∂irwinHallMeasure n, x ∈ Icc 0 (n : ℝ) := by
   rw [← Fintype.card_fin n, ← map_sum_pi_uniformMeasure_zero_one]

@@ -14,6 +14,9 @@ public import Mathlib.Probability.Independence.Basic
 import TauCeti.MeasureTheory.Group.Action
 import TauCeti.MeasureTheory.Measure.Prod
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar factorization of symmetric scalar laws
@@ -25,15 +28,15 @@ Over the reals the unit sphere consists of the two signs; over the complex numbe
 circle. Zero coefficients cause no exception: multiplying a zero radius by any unit still
 gives zero.
 
-The measure identity `MeasureTheory.Measure.eq_map_norm_mul_unitSphere` gives the factorization.
-Its random-variable version `AEMeasurable.polar_law` accepts almost everywhere
-measurable representatives on any s-finite measure space. The finite-family version keeps the
-entire vector of moduli on one factor of a product probability space and all the independent
+The measure identity {forward}`MeasureTheory.Measure.eq_map_norm_mul_unitSphere` gives the
+factorization. Its random-variable version {forward}`AEMeasurable.polar_law` accepts almost
+everywhere measurable representatives on any s-finite measure space. The finite-family version keeps
+the entire vector of moduli on one factor of a product probability space and all the independent
 Haar units on the other.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Section 6.1, pp. 2–8.
 -/
 

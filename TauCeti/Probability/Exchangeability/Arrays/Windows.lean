@@ -8,23 +8,27 @@ module
 public import TauCeti.Probability.Exchangeability.Arrays.Basic
 public import TauCeti.Probability.Process.Array.Block
 public import TauCeti.Algebra.GroupAction.FiniteSupportPerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block independence of a jointly exchangeable array law along consecutive windows
 
-For a law on `ℕ × ℕ → α`, independence of the `Finset` restrictions of the array to two finite
-blocks transports along any relabelling of the axes preserving the law
-(`TauCeti.Probability.indepFun_restrict_map_of_map_pairReindex_eq`, in
-`TauCeti.Probability.Process.Array.Block`). For a jointly exchangeable law the square blocks
-`I ×ˢ I`, `J ×ˢ J` may therefore be taken consecutive: independence of the windows `[0, |I|)²` and
-`[|I|, |I| + |J|)²` gives independence of the blocks over any two disjoint finite sets `I`, `J`,
-since a finitely supported permutation carries the two sets onto the two windows. This is the form
-in which independence of consecutive label windows, the shape of dissociation for a law on another
-carrier read into arrays, is compared with independence of all disjoint blocks.
+For a law on $`\mathbb{N} \times \mathbb{N} \to \alpha`, independence of the {name}`Finset`
+restrictions of the array to two finite blocks transports along any relabelling of the axes
+preserving the law ({name}`TauCeti.Probability.indepFun_restrict_map_of_map_pairReindex_eq`, in
+{module}`TauCeti.Probability.Process.Array.Block`). For a jointly exchangeable law the square blocks
+{forward_lean}`I ×ˢ I`, {forward_lean}`J ×ˢ J` may therefore be taken consecutive: independence of
+the windows $`[0, |I|)^2` and $`[|I|, |I| + |J|)^2` gives independence of the blocks over any two
+disjoint finite sets $`I`, $`J`, since a finitely supported permutation carries the two sets onto
+the two windows. This is the form in which independence of consecutive label windows, the shape of
+dissociation for a law on another carrier read into arrays, is compared with independence of all
+disjoint blocks.
 
 ## Main results
 
-* `TauCeti.Probability.indepFun_restrict_of_forall_Ico` — for a jointly exchangeable law,
+* {forward}`TauCeti.Probability.indepFun_restrict_of_forall_Ico` — for a jointly exchangeable law,
   consecutive windows suffice.
 -/
 
@@ -39,9 +43,9 @@ namespace Probability
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **Consecutive windows suffice.** For a jointly exchangeable law, block independence at the
-consecutive windows `[0, |I|)²`, `[|I|, |I| + |J|)²` gives block independence at the disjoint
-finite sets `I`, `J`. -/
+/-- *Consecutive windows suffice.* For a jointly exchangeable law, block independence at the
+consecutive windows $`[0, |I|)^2`, $`[|I|, |I| + |J|)^2` gives block independence at the disjoint
+finite sets {lean}`I`, {lean}`J`. -/
 theorem indepFun_restrict_of_forall_Ico {ρ : Measure (ℕ × ℕ → α)}
     (hρ : JointlyExchangeable ρ fun p x => x p)
     (I J : Finset ℕ) (hIJ : Disjoint I J)

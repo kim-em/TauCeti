@@ -13,33 +13,37 @@ import TauCeti.Combinatorics.NoncrossingPartition.Catalan
 import TauCeti.Probability.Distributions.MarchenkoPastur.Moments
 import TauCeti.Probability.Distributions.Semicircle.Moments
 import TauCeti.Probability.Moments.CompactDeterminacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the free Poisson law
 
-By the moment–cumulant formula, the moments of the free Poisson law `π_{r, c}` of rate `r` and
-jump size `c` are
+By the moment–cumulant formula, the moments of the free Poisson law $`\pi_{r, c}` of rate $`r` and
+jump size $`c` are
 
-`∫ x ^ n dπ_{r, c} = c ^ n * ∑_{π ∈ NC(n)} r ^ |π|`,
+$`\int x^n \, d\pi_{r, c} = c^n \sum_{\pi \in \operatorname{NC}(n)} r^{|\pi|}`,
 
-where `|π|` is the number of blocks of the noncrossing partition `π`. At `r = 1` these are
-`c ^ n * catalan n`, the even moments of a centred semicircle law of variance `c`, so the square of
-a centred semicircular variable of variance `v` has the law `π_{1, v}`.
+where $`|\pi|` is the number of blocks of the noncrossing partition $`\pi`. At $`r = 1` these are
+{forward_lean}`c ^ n * catalan n`, the even moments of a centred semicircle law of variance $`c`, so
+the square of a centred semicircular variable of variance $`v` has the law $`\pi_{1, v}`.
 
 ## Main results
 
-* `TauCeti.Probability.integral_pow_card_freePoisson_eq_sum_prod`: for a finite set `s` in a
-  linear order, `∫ x ^ #s dπ_{r, c} = ∑_{π ∈ NC(s)} ∏_{B ∈ π} r c ^ #B`.
-* `TauCeti.Probability.integral_pow_freePoisson`: the moments
-  `∫ x ^ n dπ_{r, c} = c ^ n * ∑_{π ∈ NC(n)} r ^ |π|`.
-* `TauCeti.Probability.integral_sq_freePoisson`: the second moment `r c ^ 2 + (r c) ^ 2`, so the
-  variance of `π_{r, c}` is `r c ^ 2`.
-* `TauCeti.Probability.map_sq_semicircleReal_zero`: the square of a centred semicircle law of
-  variance `v` is `π_{1, v}`.
+* {forward}`TauCeti.Probability.integral_pow_card_freePoisson_eq_sum_prod`: for a finite set $`s` in
+  a linear order,
+  $`\int x^{\#s} \, d\pi_{r, c} = \sum_{\pi \in \operatorname{NC}(s)} \prod_{B \in \pi} r c^{\#B}`.
+* {forward}`TauCeti.Probability.integral_pow_freePoisson`: the moments
+  $`\int x^n \, d\pi_{r, c} = c^n \sum_{\pi \in \operatorname{NC}(n)} r^{|\pi|}`.
+* {forward}`TauCeti.Probability.integral_sq_freePoisson`: the second moment $`r c^2 + (r c)^2`, so
+  the variance of $`\pi_{r, c}` is $`r c^2`.
+* {forward}`TauCeti.Probability.map_sq_semicircleReal_zero`: the square of a centred semicircle law
+  of variance $`v` is $`\pi_{1, v}`.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 12, for the
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 12, for the
   moments of free Poisson laws and the square of a semicircular element.
 -/
 
@@ -51,8 +55,9 @@ open Finset MeasureTheory NNReal
 
 namespace TauCeti.Probability
 
-/-- **Moment–cumulant formula for the free Poisson law.** For a finite set `s` in a linear order,
-`∫ x ^ #s dπ_{r, c} = ∑_{π ∈ NC(s)} ∏_{B ∈ π} r c ^ #B`. -/
+/-- *Moment–cumulant formula for the free Poisson law.* For a finite set {lean}`s` in a linear
+order,
+$`\int x^{\#s} \, d\pi_{r, c} = \sum_{\pi \in \operatorname{NC}(s)} \prod_{B \in \pi} r c^{\#B}`. -/
 theorem integral_pow_card_freePoisson_eq_sum_prod {α : Type*} [LinearOrder α] (r : ℝ≥0) (c : ℝ)
     (s : Finset α) :
     ∫ x, x ^ #s ∂freePoisson r c =
@@ -67,8 +72,9 @@ theorem integral_pow_card_freePoisson_eq_sum_prod {α : Type*} [LinearOrder α] 
   rw [NNReal.coe_inv, mul_pow, mul_right_comm,
     pow_mul_inv_pow_sub_one _ (P.val.nonempty_of_mem_parts hB).card_ne_zero]
 
-/-- **Moments of the free Poisson law.** `∫ x ^ n dπ_{r, c} = c ^ n * ∑_{π ∈ NC(n)} r ^ |π|`,
-where `|π|` is the number of blocks of `π`. -/
+/-- *Moments of the free Poisson law.*
+$`\int x^n \, d\pi_{r, c} = c^n \sum_{\pi \in \operatorname{NC}(n)} r^{|\pi|}`, where $`|\pi|` is
+the number of blocks of $`\pi`. -/
 theorem integral_pow_freePoisson (r : ℝ≥0) (c : ℝ) (n : ℕ) :
     ∫ x, x ^ n ∂freePoisson r c =
       c ^ n * ∑ π : NoncrossingPartition (univ : Finset (Fin n)), (r : ℝ) ^ #π.val.parts := by
@@ -79,8 +85,8 @@ theorem integral_pow_freePoisson (r : ℝ≥0) (c : ℝ) (n : ℕ) :
   rw [prod_mul_distrib, prod_const, prod_pow_eq_pow_sum, P.val.sum_card_parts, card_univ,
     Fintype.card_fin, mul_comm]
 
-/-- The free Poisson law `π_{r, c}` has second moment `r c ^ 2 + (r c) ^ 2`, so its variance is
-`r c ^ 2`. -/
+/-- The free Poisson law $`\pi_{r, c}` has second moment $`r c^2 + (r c)^2`, so its variance is
+$`r c^2`. -/
 @[simp]
 theorem integral_sq_freePoisson (r : ℝ≥0) (c : ℝ) :
     ∫ x, x ^ 2 ∂freePoisson r c = r * c ^ 2 + (r * c) ^ 2 := by
@@ -91,9 +97,9 @@ theorem integral_sq_freePoisson (r : ℝ≥0) (c : ℝ) :
   rw [Nat.add_one_sub_one, pow_one] at h
   linear_combination c ^ 2 * h
 
-/-- **The square of a semicircular variable is free Poisson.** The pushforward of the centred
-semicircle law of variance `v` under `x ↦ x ^ 2` is the free Poisson law of rate `1` and jump
-size `v`: both have the moments `v ^ n * catalan n`. -/
+/-- *The square of a semicircular variable is free Poisson.* The pushforward of the centred
+semicircle law of variance {lean}`v` under $`x \mapsto x^2` is the free Poisson law of rate $`1` and
+jump size {lean}`v`: both have the moments {forward_lean}`v ^ n * catalan n`. -/
 theorem map_sq_semicircleReal_zero (v : ℝ≥0) :
     (semicircleReal 0 v).map (· ^ 2) = freePoisson 1 v := by
   have hv : (2 * √(v : ℝ)) ^ 2 = v * (1 + √((1 : ℝ≥0) : ℝ)) ^ 2 := by

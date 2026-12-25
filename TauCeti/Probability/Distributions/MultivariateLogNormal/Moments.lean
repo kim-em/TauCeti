@@ -11,6 +11,8 @@ public import TauCeti.Probability.Distributions.Gaussian.Transforms
 import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 
+set_option doc.verso true
+
 /-!
 # Mixed real-power moments of multivariate log-normal laws
 
@@ -110,7 +112,7 @@ theorem integrable_prod_rpow_multivariateLogNormalMeasure (m q : EuclideanSpace 
   rw [← Real.exp_sum]
   simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]
 
-/-- The mixed real-power moment is `exp (⟪q,m⟫ + ⟪q,Sq⟫ / 2)`. -/
+/-- The mixed real-power moment is $`\exp(\langle q, m\rangle + \langle q, Sq\rangle / 2)`. -/
 theorem integral_prod_rpow_multivariateLogNormalMeasure (m q : EuclideanSpace ℝ ι)
     {S : Matrix ι ι ℝ} (hS : S.PosSemidef) :
     ∫ x, ∏ i, (x i) ^ (q i) ∂multivariateLogNormalMeasure m S =
@@ -140,7 +142,7 @@ theorem memLp_two_eval_multivariateLogNormalMeasure (m : EuclideanSpace ℝ ι)
   rw [memLp_two_iff_integrable_sq (by fun_prop)]
   simpa only [Real.rpow_two] using integrable_rpow_eval_multivariateLogNormalMeasure m S i 2
 
-/-- The mean of each coordinate is `exp (mᵢ + Sᵢᵢ / 2)`. -/
+/-- The mean of each coordinate is $`\exp (m_i + S_{ii} / 2)`. -/
 @[simp]
 theorem integral_eval_multivariateLogNormalMeasure (m : EuclideanSpace ℝ ι)
     {S : Matrix ι ι ℝ} (hS : S.PosSemidef) (i : ι) :
@@ -195,7 +197,7 @@ theorem integral_mul_eval_multivariateLogNormalMeasure (m : EuclideanSpace ℝ �
   congr 1
   ring
 
-/-- Coordinate covariance equals the product of the coordinate means times `exp (Sᵢⱼ) - 1`.
+/-- Coordinate covariance equals the product of the coordinate means times $`\exp (S_{ij}) - 1`.
 The formula also holds on the diagonal and at singular log-covariances. -/
 @[simp]
 theorem covariance_eval_multivariateLogNormalMeasure (m : EuclideanSpace ℝ ι)

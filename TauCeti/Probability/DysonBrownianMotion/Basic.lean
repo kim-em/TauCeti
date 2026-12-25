@@ -15,52 +15,59 @@ import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.Analysis.Calculus.Deriv.PositivePart
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pathwise solutions and uniqueness of Dyson Brownian motion
 
-Because the noise in Dyson Brownian motion is additive, the interacting `n`-particle system
-`dX_t(i) = √(2 / (β n)) dB_t(i) + n⁻¹ ∑_{j ≠ i} (X_t(i) - X_t(j))⁻¹ dt` can be formulated pathwise
-as the integral identity
-`X t i = x i + w t i + ∫ s in (0 : ℝ)..t, dysonDrift n (X s.toNNReal) i`,
-together with continuity of `X`, strict decreasing order `StrictAnti (X t)` at strictly positive
-times `t > 0`, and local integrability of the repulsion sum on `[0, t]`. An ordered boundary start
-`Antitone x` with coincident coordinates is allowed because the singular drift need only be
-integrable down to `0` while `StrictAnti (X t)` holds for `t > 0`.
+Because the noise in Dyson Brownian motion is additive, the interacting $`n`-particle system
+$`dX_t(i) = \sqrt{2 / (\beta n)}\, dB_t(i) + n^{-1} \sum_{j \ne i} (X_t(i) - X_t(j))^{-1}\, dt` can
+be formulated pathwise as the integral identity
+$`X_t(i) = x(i) + w_t(i) + \int_0^t \operatorname{dysonDrift}(n, X_s)(i)\, ds`, together with
+continuity of $`X`, strict decreasing order {name}`StrictAnti` of $`X t` at strictly positive times
+$`t > 0`, and local integrability of the repulsion sum on $`[0, t]`. An ordered boundary start
+{name}`Antitone` $`x` with coincident coordinates is allowed because the singular drift need only be
+integrable down to $`0` while {name}`StrictAnti` of $`X t` holds for $`t > 0`.
 
-This file introduces both the deterministic path predicate `IsDysonPath` and the almost-sure
-measure-level predicate `IsDysonSolution`, proves pairwise inverse-gap integrability and the
-Rogers–Shi entrance bound, establishes the pathwise `ℓ²` energy identity, contraction, and
-uniqueness, and constructs concrete witnesses for `n ≤ 1` and for zero-noise `n = 2` (including
-coincident initial states).
-Globally Lipschitz chamber truncations and localization live in
-`TauCeti.Probability.DysonBrownianMotion.Truncation`.
+This file introduces both the deterministic path predicate
+{forward (full := TauCeti.Probability.IsDysonPath)}`IsDysonPath` and the almost-sure measure-level
+predicate {forward (full := TauCeti.Probability.IsDysonSolution)}`IsDysonSolution`, proves pairwise
+inverse-gap integrability and the Rogers–Shi entrance bound, establishes the pathwise
+$`\mathcal{l}^2` energy identity, contraction, and uniqueness, and constructs concrete witnesses for
+$`n \le 1` and for zero-noise $`n = 2` (including coincident initial states). Globally Lipschitz
+chamber truncations and localization live in
+{module -checked}`TauCeti.Probability.DysonBrownianMotion.Truncation`.
 
 ## Main declarations
 
-* `TauCeti.Probability.IsDysonPath`: deterministic pathwise solution predicate for a driving path.
-* `TauCeti.Probability.IsDysonSolution`: almost-sure solution predicate driven by `B` at parameter
-  `β`.
-* `TauCeti.Probability.IsDysonPath.intervalIntegrable_sub_inv` and
-  `TauCeti.Probability.IsDysonPath.integral_sum_Ioi_sub_inv_le`: individual inverse-gap
+* {forward}`TauCeti.Probability.IsDysonPath`: deterministic pathwise solution predicate for a
+  driving path.
+* {forward}`TauCeti.Probability.IsDysonSolution`: almost-sure solution predicate driven by $`B` at
+  parameter $`\beta`.
+* {forward}`TauCeti.Probability.IsDysonPath.intervalIntegrable_sub_inv` and
+  {forward}`TauCeti.Probability.IsDysonPath.integral_sum_Ioi_sub_inv_le`: individual inverse-gap
   integrability and Rogers–Shi entrance bound.
-* `TauCeti.Probability.IsDysonPath.le_of_le` and `TauCeti.Probability.IsDysonSolution.ae_le_of_le`:
-  coordinatewise comparison principle (AGZ Lemma 4.3.6).
-* `TauCeti.Probability.IsDysonPath.sum_sub_sq_eq`,
-  `TauCeti.Probability.IsDysonPath.sum_sub_sq_le_of_le`, `TauCeti.Probability.IsDysonPath.eq`, and
-  `TauCeti.Probability.IsDysonSolution.ae_eq`: `ℓ²` energy identity, contraction, and pathwise /
-  almost-sure uniqueness.
-* `TauCeti.Probability.dysonSystem_exists_unique_of_le_one`,
-  `TauCeti.Probability.twoParticleDysonPath`, and
-  `TauCeti.Probability.isDysonPath_twoParticleDysonPath`: non-vacuous witnesses.
+* {forward}`TauCeti.Probability.IsDysonPath.le_of_le` and
+  {forward}`TauCeti.Probability.IsDysonSolution.ae_le_of_le`: coordinatewise comparison principle
+  (AGZ Lemma 4.3.6).
+* {forward}`TauCeti.Probability.IsDysonPath.sum_sub_sq_eq`,
+  {forward}`TauCeti.Probability.IsDysonPath.sum_sub_sq_le_of_le`,
+  {forward}`TauCeti.Probability.IsDysonPath.eq`, and
+  {forward}`TauCeti.Probability.IsDysonSolution.ae_eq`: $`\mathcal{l}^2` energy identity,
+  contraction, and pathwise / almost-sure uniqueness.
+* {forward}`TauCeti.Probability.dysonSystem_exists_unique_of_le_one`,
+  {forward}`TauCeti.Probability.twoParticleDysonPath`, and
+  {forward}`TauCeti.Probability.isDysonPath_twoParticleDysonPath`: non-vacuous witnesses.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, Lemma 4.3.3, Proposition 4.3.5 and Lemma 4.3.6.
-* L. C. G. Rogers, Z. Shi, *Interacting Brownian particles and the Wigner law*, Probab. Theory
+* L. C. G. Rogers, Z. Shi, _Interacting Brownian particles and the Wigner law_, Probab. Theory
   Related Fields 95 (1993), 555–570.
-* E. Cépa, D. Lépingle, *Diffusing particles with electrostatic repulsion*, Probab. Theory Related
+* E. Cépa, D. Lépingle, _Diffusing particles with electrostatic repulsion_, Probab. Theory Related
   Fields 107 (1997), 429–449.
 -/
 
@@ -73,21 +80,22 @@ namespace TauCeti.Probability
 
 /-! ### Deterministic Dyson trajectories -/
 
-/-- **A deterministic Dyson trajectory** of `n` particles started at `x` and driven by an additive
-forcing path `w : ℝ≥0 → Fin n → ℝ`: `X` is continuous on `[0, ∞)`, lies in the open decreasing Weyl
-chamber `{z | StrictAnti z}` at every strictly positive time `t > 0`, has locally integrable
-repulsion sums on `[0, t]`, and satisfies the Dyson integral equation coordinatewise. -/
+/-- *A deterministic Dyson trajectory* of {lean}`n` particles started at {lean}`x` and driven by an
+additive forcing path {lean}`w : ℝ≥0 → Fin n → ℝ`: {lean}`X` is continuous on $`[0, \infty)`, lies
+in the open decreasing Weyl chamber {lean}`{z : Fin n → ℝ | StrictAnti z}` at every strictly
+positive time $`t > 0`, has locally integrable repulsion sums on $`[0, t]`, and satisfies the Dyson
+integral equation coordinatewise. -/
 structure IsDysonPath (n : ℕ) (x : Fin n → ℝ) (w : ℝ≥0 → Fin n → ℝ)
     (X : ℝ≥0 → Fin n → ℝ) : Prop where
-  /-- The trajectory `X` is continuous on `[0, ∞)`. -/
+  /-- The trajectory {lean}`X` is continuous on $`[0, \infty)`. -/
   continuous : Continuous X
   /-- At every strictly positive time, the coordinates are strictly decreasing. -/
   strictAnti : ∀ t : ℝ≥0, 0 < t → StrictAnti (X t)
-  /-- Each coordinate's singular repulsion sum is interval-integrable on `[0, t]`. -/
+  /-- Each coordinate's singular repulsion sum is interval-integrable on $`[0, t]`. -/
   intervalIntegrable : ∀ (t : ℝ≥0) (i : Fin n),
     IntervalIntegrable
       (fun s : ℝ ↦ ∑ j ∈ Finset.univ.erase i, (X s.toNNReal i - X s.toNNReal j)⁻¹) volume 0 t
-  /-- Each coordinate satisfies the Dyson integral equation driven by `w`. -/
+  /-- Each coordinate satisfies the Dyson integral equation driven by {lean}`w`. -/
   eq_integral : ∀ (t : ℝ≥0) (i : Fin n),
     X t i = x i + w t i + ∫ s in (0 : ℝ)..t, dysonDrift n (X s.toNNReal) i
 
@@ -95,31 +103,31 @@ namespace IsDysonPath
 
 variable {n : ℕ} {x y : Fin n → ℝ} {w : ℝ≥0 → Fin n → ℝ} {X Y : ℝ≥0 → Fin n → ℝ}
 
-/-- Coordinatewise interval integrability of `dysonDrift` along a Dyson trajectory. -/
+/-- Coordinatewise interval integrability of {name}`dysonDrift` along a Dyson trajectory. -/
 theorem intervalIntegrable_dysonDrift (hX : IsDysonPath n x w X) (t : ℝ≥0) (i : Fin n) :
     IntervalIntegrable (fun s : ℝ ↦ dysonDrift n (X s.toNNReal) i) volume 0 t := by
   simp_rw [dysonDrift_apply]
   exact (hX.intervalIntegrable t i).const_mul (n : ℝ)⁻¹
 
-/-- Value of a Dyson trajectory at time `0`. -/
+/-- Value of a Dyson trajectory at time $`0`. -/
 theorem eval_zero_apply (hX : IsDysonPath n x w X) (i : Fin n) : X 0 i = x i + w 0 i := by
   simpa using hX.eq_integral 0 i
 
-/-- Vector form of the initial condition `X 0 = x + w 0`. -/
+/-- Vector form of the initial condition {lean}`X 0 = x + w 0`. -/
 theorem eval_zero (hX : IsDysonPath n x w X) : X 0 = x + w 0 :=
   funext hX.eval_zero_apply
 
-/-- When the driving path starts at `0`, `X 0 = x`. -/
+/-- When the driving path starts at $`0`, {lean}`X 0 = x`. -/
 theorem eval_zero_of_eq_zero (hX : IsDysonPath n x w X) (hw : w 0 = 0) : X 0 = x := by
   simp [hX.eval_zero, hw]
 
-/-- The initial configuration `X 0` of a Dyson trajectory is antitone. -/
+/-- The initial configuration {lean}`X 0` of a Dyson trajectory is antitone. -/
 theorem antitone_zero (hX : IsDysonPath n x w X) : Antitone (X 0) :=
   isClosed_antitone.mem_of_tendsto
     (hX.continuous.continuousAt.tendsto.mono_left (nhdsWithin_le_nhds (s := Ioi 0)))
     (eventually_nhdsWithin_of_forall fun t ht ↦ (hX.strictAnti t (mem_Ioi.1 ht)).antitone)
 
-/-- Every Dyson trajectory forces its driving path `w` to be continuous. -/
+/-- Every Dyson trajectory forces its driving path {lean}`w` to be continuous. -/
 theorem continuous_driving (hX : IsDysonPath n x w X) : Continuous w := by
   refine continuous_pi fun i ↦ continuous_iff_continuousAt.2 fun t ↦ ?_
   set T : ℝ≥0 := t + 1
@@ -139,18 +147,19 @@ theorem continuous_driving (hX : IsDysonPath n x w X) : Continuous w := by
   exact ((((continuous_apply i).comp hX.continuous).continuousAt).sub continuousAt_const).sub
     hprim_at
 
-/-- **Center-of-mass conservation.** Summing the coordinates of a Dyson trajectory cancels the
-repulsive drift at every time `t`. -/
+/-- *Center-of-mass conservation.* Summing the coordinates of a Dyson trajectory cancels the
+repulsive drift at every time {lean}`t`. -/
 theorem sum_eq (hX : IsDysonPath n x w X) (t : ℝ≥0) :
     ∑ i : Fin n, X t i = (∑ i : Fin n, x i) + ∑ i : Fin n, w t i := by
   simp_rw [hX.eq_integral t, Finset.sum_add_distrib]
   rw [← intervalIntegral.integral_finsetSum fun i _ ↦ hX.intervalIntegrable_dysonDrift t i]
   simp [sum_dysonDrift_eq_zero]
 
-/-- **Pairwise integrability of inverse gaps.** Even though `IsDysonPath` assumes integrability only
-for the signed sum `∑ j ∈ Finset.univ.erase i, (X s i - X s j)⁻¹`, every individual inverse gap
-`(X s.toNNReal i - X s.toNNReal j)⁻¹` is interval-integrable on `[0, t]` (for `i = j` the integrand
-vanishes since `(0 : ℝ)⁻¹ = 0`). -/
+/-- *Pairwise integrability of inverse gaps.* Even though {name}`IsDysonPath` assumes integrability
+only for the signed sum {lean}`fun s ↦ ∑ j ∈ Finset.univ.erase i, (X s i - X s j)⁻¹`, every
+individual inverse gap {lean}`fun s : ℝ ↦ (X s.toNNReal i - X s.toNNReal j)⁻¹` is
+interval-integrable on $`[0, t]` (for $`i = j` the integrand vanishes since
+$`(0 : \mathbb{R})^{-1} = 0`). -/
 theorem intervalIntegrable_sub_inv (hX : IsDysonPath n x w X) (t : ℝ≥0) (i j : Fin n) :
     IntervalIntegrable (fun s : ℝ ↦ (X s.toNNReal i - X s.toNNReal j)⁻¹) volume 0 t := by
   have hmeas (u v : Fin n) : Measurable fun s : ℝ ↦ (X s.toNNReal u - X s.toNNReal v)⁻¹ :=
@@ -191,9 +200,9 @@ theorem intervalIntegrable_sub_inv (hX : IsDysonPath n x w X) (t : ℝ≥0) (i j
   · rw [intervalIntegrable_iff_integrableOn_Ioc_of_le t.coe_nonneg, hswap i j]
     exact (hordered j i hgt).neg
 
-/-- **Quantitative Rogers–Shi entrance-law bound.** Along any Dyson trajectory `X`, the `L¹` norm of
-all ordered inverse gaps on `[0, t]` is bounded solely by `X t`, `x`, and `w t`, uniformly even
-when coordinates of `x` coincide at time `0`. -/
+/-- *Quantitative Rogers–Shi entrance-law bound.* Along any Dyson trajectory {lean}`X`, the $`L^1`
+norm of all ordered inverse gaps on $`[0, t]` is bounded solely by {lean}`X t`, {lean}`x`, and
+{lean}`w t`, uniformly even when coordinates of {lean}`x` coincide at time $`0`. -/
 theorem integral_sum_Ioi_sub_inv_le (hX : IsDysonPath n x w X) (t : ℝ≥0) :
     ∫ s in (0 : ℝ)..t, ∑ i : Fin n, ∑ j ∈ Finset.Ioi i,
         (X s.toNNReal i - X s.toNNReal j)⁻¹ ≤
@@ -236,9 +245,10 @@ private theorem eq_integral_of_mem_uIcc (hX : IsDysonPath n x w X) {s t : ℝ≥
   simpa only [Real.coe_toNNReal r ((le_min s.coe_nonneg t.coe_nonneg).trans hr.1)] using
     hX.eq_integral r.toNNReal i
 
-/-- **Pathwise `ℓ²` energy identity.** For any two Dyson trajectories `X` and `Y` driven by the
-same path `w` and any times `s, t : ℝ≥0`, the change in squared Euclidean distance from `s` to `t`
-equals twice the integrated drift-difference pairing over `s..t`. -/
+/-- *Pathwise $`\mathcal{l}^2` energy identity.* For any two Dyson trajectories {lean}`X` and
+{lean}`Y` driven by the same path {lean}`w` and any times $`s, t : \mathbb{R}\ge0`, the change in
+squared Euclidean distance from {lean}`s` to {lean}`t` equals twice the integrated drift-difference
+pairing over $`[s, t]`. -/
 theorem sum_sub_sq_eq (hX : IsDysonPath n x w X) (hY : IsDysonPath n y w Y) (s t : ℝ≥0) :
     (∑ i : Fin n, (X t i - Y t i) ^ 2) - ∑ i : Fin n, (X s i - Y s i) ^ 2 =
       2 * ∫ r in (s : ℝ)..t, ∑ i : Fin n,
@@ -253,8 +263,9 @@ theorem sum_sub_sq_eq (hX : IsDysonPath n x w X) (hY : IsDysonPath n y w Y) (s t
       (fun _ hr i _ ↦ hX.eq_integral_of_mem_uIcc hr i)
       (fun _ hr i _ ↦ hY.eq_integral_of_mem_uIcc hr i)
 
-/-- **Pathwise `ℓ²` contraction.** Any two Dyson trajectories `X` and `Y` driven by the same path
-`w` have nonincreasing squared Euclidean distance on `[0, ∞)`. -/
+/-- *Pathwise $`\mathcal{l}^2` contraction.* Any two Dyson trajectories {lean}`X` and {lean}`Y`
+driven by the same path {lean}`w` have nonincreasing squared Euclidean distance on $`[0, \infty)`.
+-/
 theorem sum_sub_sq_le_of_le (hX : IsDysonPath n x w X) (hY : IsDysonPath n y w Y)
     {s t : ℝ≥0} (hst : s ≤ t) :
     ∑ i : Fin n, (X t i - Y t i) ^ 2 ≤ ∑ i : Fin n, (X s i - Y s i) ^ 2 := by
@@ -271,15 +282,16 @@ theorem sum_sub_sq_le_of_le (hX : IsDysonPath n x w X) (hY : IsDysonPath n y w Y
         (hX.strictAnti r.toNNReal (Real.toNNReal_pos.2 (s.coe_nonneg.trans_lt hr.1)))
         (hY.strictAnti r.toNNReal (Real.toNNReal_pos.2 (s.coe_nonneg.trans_lt hr.1)))
 
-/-- **Continuous dependence on the initial configuration.** The squared `ℓ²` distance at any time
-`t` is bounded by the initial squared `ℓ²` distance `∑ i, (x i - y i) ^ 2`. -/
+/-- *Continuous dependence on the initial configuration.* The squared $`\mathcal{l}^2` distance at
+any time {lean}`t` is bounded by the initial squared $`\mathcal{l}^2` distance
+{lean}`∑ i, (x i - y i) ^ 2`. -/
 theorem sum_sub_sq_le (hX : IsDysonPath n x w X) (hY : IsDysonPath n y w Y) (t : ℝ≥0) :
     ∑ i : Fin n, (X t i - Y t i) ^ 2 ≤ ∑ i : Fin n, (x i - y i) ^ 2 :=
   (hX.sum_sub_sq_le_of_le hY _root_.zero_le).trans_eq <|
     Finset.sum_congr rfl fun i _ ↦ by rw [hX.eval_zero_apply, hY.eval_zero_apply]; ring
 
-/-- **Pathwise uniqueness.** Two Dyson trajectories started at the same configuration `x` and driven
-by the same forcing path `w` are identical. -/
+/-- *Pathwise uniqueness.* Two Dyson trajectories started at the same configuration {lean}`x` and
+driven by the same forcing path {lean}`w` are identical. -/
 theorem eq (hX : IsDysonPath n x w X) (hY : IsDysonPath n x w Y) : X = Y := by
   ext t i
   have hle : ∑ j : Fin n, (X t j - Y t j) ^ 2 ≤ 0 := by
@@ -293,13 +305,13 @@ protected theorem antitone (hX : IsDysonPath n x w X) (t : ℝ≥0) : Antitone (
   · exact hX.antitone_zero
   · exact (hX.strictAnti t (pos_iff_ne_zero.2 ht)).antitone
 
-/-- If the driving path vanishes at `0`, the initial configuration lies in the closed decreasing
+/-- If the driving path vanishes at $`0`, the initial configuration lies in the closed decreasing
 chamber. -/
 theorem antitone_init (hX : IsDysonPath n x w X) (hw : w 0 = 0) : Antitone x := by
   simpa only [hX.eval_zero_of_eq_zero hw] using hX.antitone_zero
 
-/-- Subtracting the driving path leaves a function differentiable at every positive time `u`, with
-derivative `dysonDrift n (X u.toNNReal) i`. -/
+/-- Subtracting the driving path leaves a function differentiable at every positive time {lean}`u`,
+with derivative {lean}`dysonDrift n (X u.toNNReal) i`. -/
 theorem hasDerivAt_sub_driving (hX : IsDysonPath n x w X) (i : Fin n) {u : ℝ} (hu : 0 < u) :
     HasDerivAt (fun s : ℝ ↦ X s.toNNReal i - w s.toNNReal i)
       (dysonDrift n (X u.toNNReal) i) u := by
@@ -323,7 +335,8 @@ theorem hasDerivAt_sub_driving (hX : IsDysonPath n x w X) (i : Fin n) {u : ℝ} 
   linarith
 
 /-- For two Dyson trajectories driven by the same path, the difference cancels the forcing and has
-derivative `dysonDrift n (X u.toNNReal) i - dysonDrift n (Y u.toNNReal) i` at every `u > 0`. -/
+derivative {lean}`dysonDrift n (X u.toNNReal) i - dysonDrift n (Y u.toNNReal) i` at every $`u > 0`.
+-/
 theorem hasDerivAt_sub (hX : IsDysonPath n x w X) (hY : IsDysonPath n y w Y) (i : Fin n)
     {u : ℝ} (hu : 0 < u) :
     HasDerivAt (fun s : ℝ ↦ X s.toNNReal i - Y s.toNNReal i)
@@ -331,8 +344,8 @@ theorem hasDerivAt_sub (hX : IsDysonPath n x w X) (hY : IsDysonPath n y w Y) (i 
   ((hX.hasDerivAt_sub_driving i hu).sub (hY.hasDerivAt_sub_driving i hu)).congr_of_eventuallyEq
     (Eventually.of_forall fun _ ↦ by simp)
 
-/-- **One-sided `ℓ²` dissipativity.** For two Dyson trajectories driven by the same path,
-`t ↦ ∑ i, max (X t i - Y t i) 0 ^ 2` is antitone. -/
+/-- *One-sided $`\mathcal{l}^2` dissipativity.* For two Dyson trajectories driven by the same path,
+{lean}`fun t ↦ ∑ i, max (X t i - Y t i) 0 ^ 2` is antitone. -/
 theorem antitone_sum_max_sub_zero_sq (hX : IsDysonPath n x w X) (hY : IsDysonPath n y w Y) :
     Antitone fun t : ℝ≥0 ↦ ∑ i : Fin n, max (X t i - Y t i) 0 ^ 2 := by
   set φ : ℝ → ℝ := fun u ↦ ∑ i : Fin n, max (X u.toNNReal i - Y u.toNNReal i) 0 ^ 2
@@ -367,15 +380,15 @@ theorem antitone_sum_max_sub_zero_sq (hX : IsDysonPath n x w X) (hY : IsDysonPat
   intro s t hst
   simpa [φ] using hanti (NNReal.coe_nonneg s) (NNReal.coe_nonneg t) (NNReal.coe_le_coe.2 hst)
 
-/-- One-sided `ℓ²` bound in terms of the initial configurations. -/
+/-- One-sided $`\mathcal{l}^2` bound in terms of the initial configurations. -/
 theorem sum_max_sub_zero_sq_le (hX : IsDysonPath n x w X) (hY : IsDysonPath n y w Y)
     (t : ℝ≥0) :
     ∑ i : Fin n, max (X t i - Y t i) 0 ^ 2 ≤ ∑ i : Fin n, max (x i - y i) 0 ^ 2 := by
   have hle := hX.antitone_sum_max_sub_zero_sq hY (_root_.zero_le : 0 ≤ t)
   simpa only [hX.eval_zero, hY.eval_zero, Pi.add_apply, add_sub_add_right_eq_sub] using hle
 
-/-- **Coordinatewise comparison principle** (AGZ Lemma 4.3.6). If `x ≤ y`, two Dyson trajectories
-from `x` and `y` driven by the same path satisfy `X t ≤ Y t` at every time. -/
+/-- *Coordinatewise comparison principle* (AGZ Lemma 4.3.6). If $`x \le y`, two Dyson trajectories
+from {lean}`x` and {lean}`y` driven by the same path satisfy {lean}`X t ≤ Y t` at every time. -/
 theorem le_of_le (hX : IsDysonPath n x w X) (hY : IsDysonPath n y w Y) (hxy : x ≤ y)
     (t : ℝ≥0) : X t ≤ Y t := by
   intro i
@@ -399,16 +412,17 @@ section MeasureLevel
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- **A pathwise solution of the `n`-particle Dyson system** with parameter `β` started at `x` and
-driven by `B` under `P`: almost surely, `t ↦ X t ω` is continuous, lies in the open decreasing Weyl
-chamber at positive times, has locally integrable repulsion drift, and satisfies
-`X t ω i = x i + √(2 / (β n)) B i t ω + ∫_0^t dysonDrift n (X s ω) i ds`. Adaptedness to a
-filtration is not part of this predicate. -/
+/-- *A pathwise solution of the {lean}`n`-particle Dyson system* with parameter {lean}`β` started at
+{lean}`x` and driven by {lean}`B` under {lean}`P`: almost surely, $`t \mapsto X t \omega` is
+continuous, lies in the open decreasing Weyl chamber at positive times, has locally integrable
+repulsion drift, and satisfies
+$`X(t, \omega, i) = x(i) + \sqrt{2 / (\beta n)}\, B(i, t, \omega) + \int_0^t \operatorname{dysonDrift}(n, X(s, \omega))(i)\, ds`.
+Adaptedness to a filtration is not part of this predicate. -/
 def IsDysonSolution (β : ℝ) (n : ℕ) (x : Fin n → ℝ) (P : Measure Ω)
     (B : Fin n → ℝ≥0 → Ω → ℝ) (X : ℝ≥0 → Ω → Fin n → ℝ) : Prop :=
   ∀ᵐ ω ∂P, IsDysonPath n x (fun t i ↦ Real.sqrt (2 / (β * n)) * B i t ω) (fun t ↦ X t ω)
 
-/-- Definitional unfolding of `IsDysonSolution` in terms of `IsDysonPath`. -/
+/-- Definitional unfolding of {name}`IsDysonSolution` in terms of {name}`IsDysonPath`. -/
 theorem isDysonSolution_def {β : ℝ} {n : ℕ} {x : Fin n → ℝ} {P : Measure Ω}
     {B : Fin n → ℝ≥0 → Ω → ℝ} {X : ℝ≥0 → Ω → Fin n → ℝ} :
     IsDysonSolution β n x P B X ↔
@@ -416,9 +430,9 @@ theorem isDysonSolution_def {β : ℝ} {n : ℕ} {x : Fin n → ℝ} {P : Measur
         (fun t i ↦ Real.sqrt (2 / (β * n)) * B i t ω) (fun t ↦ X t ω) :=
   Iff.rfl
 
-/-- Explicit expanded form of `IsDysonSolution` in terms of sample-path continuity, strictly
-decreasing coordinates (`StrictAnti`) at positive times, drift integrability, and the coordinatewise
-integral equation. -/
+/-- Explicit expanded form of {name}`IsDysonSolution` in terms of sample-path continuity, strictly
+decreasing coordinates ({name}`StrictAnti`) at positive times, drift integrability, and the
+coordinatewise integral equation. -/
 theorem isDysonSolution_iff {β : ℝ} {n : ℕ} {x : Fin n → ℝ} {P : Measure Ω}
     {B : Fin n → ℝ≥0 → Ω → ℝ} {X : ℝ≥0 → Ω → Fin n → ℝ} :
     IsDysonSolution β n x P B X ↔
@@ -440,13 +454,14 @@ namespace IsDysonSolution
 variable {β : ℝ} {n : ℕ} {x y : Fin n → ℝ} {P : Measure Ω}
   {B : Fin n → ℝ≥0 → Ω → ℝ} {X Y : ℝ≥0 → Ω → Fin n → ℝ}
 
-/-- Almost every sample path of an `IsDysonSolution` is a deterministic `IsDysonPath`. -/
+/-- Almost every sample path of an {name}`IsDysonSolution` is a deterministic {name}`IsDysonPath`.
+-/
 theorem ae_isDysonPath (hX : IsDysonSolution β n x P B X) :
     ∀ᵐ ω ∂P, IsDysonPath n x (fun t i ↦ Real.sqrt (2 / (β * n)) * B i t ω) (fun t ↦ X t ω) :=
   hX
 
-/-- Congruence of `IsDysonSolution` under indistinguishable modifications of the driving process
-`B` and the solution process `X`. -/
+/-- Congruence of {name}`IsDysonSolution` under indistinguishable modifications of the driving
+process {lean}`B` and the solution process {lean}`X`. -/
 theorem congr {B' : Fin n → ℝ≥0 → Ω → ℝ} (hX : IsDysonSolution β n x P B X)
     (hB : ∀ i, ∀ᵐ ω ∂P, ∀ t, B i t ω = B' i t ω)
     (hXY : ∀ᵐ ω ∂P, ∀ t, X t ω = Y t ω) :
@@ -457,22 +472,23 @@ theorem congr {B' : Fin n → ℝ≥0 → Ω → ℝ} (hX : IsDysonSolution β n
     ext t i; rw [hωB i t]
   rwa [← hB_eq, ← funext hωX]
 
-/-- **Almost-sure pathwise uniqueness for `IsDysonSolution`.** Any two solutions started at `x` and
-driven by the same process `B` agree at all times almost surely, for every `β : ℝ` and `n : ℕ`
-without distributional or independence assumptions on `B`. -/
+/-- *Almost-sure pathwise uniqueness for {name}`IsDysonSolution`.* Any two solutions started at
+{lean}`x` and driven by the same process {lean}`B` agree at all times almost surely, for every
+$`\beta : \mathbb{R}` and $`n : \mathbb{N}` without distributional or independence assumptions on
+{lean}`B`. -/
 theorem ae_eq (hX : IsDysonSolution β n x P B X) (hY : IsDysonSolution β n x P B Y) :
     ∀ᵐ ω ∂P, ∀ t, X t ω = Y t ω := by
   filter_upwards [hX, hY] with _ hωX hωY
   exact congrFun (hωX.eq hωY)
 
-/-- Almost-sure `ℓ²` stability in the initial configuration `x, y` for solutions driven by the same
-process `B`. -/
+/-- Almost-sure $`\mathcal{l}^2` stability in the initial configuration $`x, y` for solutions driven
+by the same process {lean}`B`. -/
 theorem ae_sum_sub_sq_le (hX : IsDysonSolution β n x P B X) (hY : IsDysonSolution β n y P B Y) :
     ∀ᵐ ω ∂P, ∀ t : ℝ≥0, ∑ i : Fin n, (X t ω i - Y t ω i) ^ 2 ≤ ∑ i : Fin n, (x i - y i) ^ 2 := by
   filter_upwards [hX, hY] with _ hωX hωY t
   exact hωX.sum_sub_sq_le hωY t
 
-/-- Almost-sure center-of-mass identity for `IsDysonSolution`. -/
+/-- Almost-sure center-of-mass identity for {name}`IsDysonSolution`. -/
 theorem ae_sum_eq (hX : IsDysonSolution β n x P B X) :
     ∀ᵐ ω ∂P, ∀ t : ℝ≥0,
       ∑ i : Fin n, X t ω i =
@@ -480,21 +496,21 @@ theorem ae_sum_eq (hX : IsDysonSolution β n x P B X) :
   filter_upwards [hX] with ω hω t
   rw [hω.sum_eq t, Finset.mul_sum]
 
-/-- When each driving coordinate starts at `0` almost surely, `X 0 = x` almost surely. -/
+/-- When each driving coordinate starts at $`0` almost surely, $`X_0 = x` almost surely. -/
 theorem ae_eval_zero (hX : IsDysonSolution β n x P B X) (hB0 : ∀ i, ∀ᵐ ω ∂P, B i 0 ω = 0) :
     ∀ᵐ ω ∂P, X 0 ω = x := by
   filter_upwards [hX, ae_all_iff.2 hB0] with _ hω hω0
   exact hω.eval_zero_of_eq_zero (funext fun i ↦ by simp [hω0 i])
 
-/-- When each coordinate of `B` is pre-Brownian, `B i 0 = 0` almost surely and hence `X 0 = x`
-almost surely. -/
+/-- When each coordinate of {lean}`B` is pre-Brownian, $`B_i(0) = 0` almost surely and hence
+$`X_0 = x` almost surely. -/
 theorem ae_eval_zero_of_isPreBrownianReal (hX : IsDysonSolution β n x P B X)
     (hB : ∀ i, IsPreBrownianReal (B i) P) : ∀ᵐ ω ∂P, X 0 ω = x :=
   hX.ae_eval_zero fun i ↦ (hB i).eval_zero_ae_eq_zero
 
-/-- **Necessity of an ordered initial state.** Under a nonzero measure `P`, if a Dyson solution
-exists for driving coordinates starting almost surely at `0`, then the initial configuration `x`
-must be antitone. -/
+/-- *Necessity of an ordered initial state.* Under a nonzero measure {lean}`P`, if a Dyson solution
+exists for driving coordinates starting almost surely at $`0`, then the initial configuration
+{lean}`x` must be antitone. -/
 theorem antitone [NeZero P] (hX : IsDysonSolution β n x P B X)
     (hB0 : ∀ i, ∀ᵐ ω ∂P, B i 0 ω = 0) : Antitone x := by
   have hae : ∀ᵐ _ ∂P, Antitone x := by
@@ -502,9 +518,9 @@ theorem antitone [NeZero P] (hX : IsDysonSolution β n x P B X)
     exact hω0 ▸ hω.antitone_zero
   exact hae.exists.choose_spec
 
-/-- If a Dyson solution exists for pre-Brownian driving coordinates `B`, then the initial
-configuration `x` is antitone (for `n = 0` vacuously, and for `0 < n` because `B 0` forces `P` to
-be a probability measure). -/
+/-- If a Dyson solution exists for pre-Brownian driving coordinates {lean}`B`, then the initial
+configuration {lean}`x` is antitone (for $`n = 0` vacuously, and for $`0 < n` because $`B_0` forces
+{lean}`P` to be a probability measure). -/
 theorem antitone_of_isPreBrownianReal (hX : IsDysonSolution β n x P B X)
     (hB : ∀ i, IsPreBrownianReal (B i) P) : Antitone x := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -512,8 +528,9 @@ theorem antitone_of_isPreBrownianReal (hX : IsDysonSolution β n x P B X)
   · have : IsProbabilityMeasure P := (hB ⟨0, hn⟩).isGaussianProcess.isProbabilityMeasure
     exact hX.antitone fun i ↦ (hB i).eval_zero_ae_eq_zero
 
-/-- **Almost-sure comparison principle.** If `x ≤ y`, two Dyson solutions from `x` and `y` driven by
-the same `B` satisfy `X t ω ≤ Y t ω` for all `t`, almost surely. -/
+/-- *Almost-sure comparison principle.* If $`x \le y`, two Dyson solutions from {lean}`x` and
+{lean}`y` driven by the same {lean}`B` satisfy $`X t \omega \le Y t \omega` for all $`t`, almost
+surely. -/
 theorem ae_le_of_le (hX : IsDysonSolution β n x P B X) (hY : IsDysonSolution β n y P B Y)
     (hxy : x ≤ y) : ∀ᵐ ω ∂P, ∀ t, X t ω ≤ Y t ω := by
   filter_upwards [hX.ae_isDysonPath, hY.ae_isDysonPath] with ω hωX hωY
@@ -527,8 +544,8 @@ end MeasureLevel
 
 section Witnesses
 
-/-- For at most one particle (`n ≤ 1`), there is no pairwise repulsion, so `t ↦ x + w t` is a
-Dyson trajectory for every continuous forcing path `w`. -/
+/-- For at most one particle ($`n \le 1`), there is no pairwise repulsion, so $`t \mapsto x + w t`
+is a Dyson trajectory for every continuous forcing path {lean}`w`. -/
 theorem isDysonPath_of_le_one {n : ℕ} (hn : n ≤ 1) (x : Fin n → ℝ)
     {w : ℝ≥0 → Fin n → ℝ} (hw : Continuous w) :
     IsDysonPath n x w (fun t ↦ x + w t) where
@@ -542,7 +559,7 @@ theorem isDysonPath_of_le_one {n : ℕ} (hn : n ≤ 1) (x : Fin n → ℝ)
     simp [hempty]
   eq_integral _ _ := by simp [dysonDrift_of_le_one hn]
 
-/-- At `n = 0`, the unique empty path is a Dyson trajectory for every forcing path `w`. -/
+/-- At $`n = 0`, the unique empty path is a Dyson trajectory for every forcing path {lean}`w`. -/
 theorem isDysonPath_zero (x : Fin 0 → ℝ) (w : ℝ≥0 → Fin 0 → ℝ) :
     IsDysonPath 0 x w (fun _ ↦ Fin.elim0) := by
   have heq : (fun _ : ℝ≥0 ↦ (Fin.elim0 : Fin 0 → ℝ)) = fun t ↦ x + w t := by
@@ -550,16 +567,17 @@ theorem isDysonPath_zero (x : Fin 0 → ℝ) (w : ℝ≥0 → Fin 0 → ℝ) :
   rw [heq]
   exact isDysonPath_of_le_one (Nat.zero_le 1) x (continuous_pi fun i ↦ Fin.elim0 i)
 
-/-- At `n = 1`, there is no pairwise repulsion, so `t ↦ x + w t` is a Dyson trajectory for every
-continuous forcing path `w`. -/
+/-- At $`n = 1`, there is no pairwise repulsion, so $`t \mapsto x + w t` is a Dyson trajectory for
+every continuous forcing path {lean}`w`. -/
 theorem isDysonPath_one (x : Fin 1 → ℝ) {w : ℝ≥0 → Fin 1 → ℝ} (hw : Continuous w) :
     IsDysonPath 1 x w (fun t ↦ x + w t) :=
   isDysonPath_of_le_one le_rfl x hw
 
-/-- **Complete existence and uniqueness of `IsDysonSolution` for `n ≤ 1`.** For `n = 0` or `n = 1`,
-every coordinate family `B` with almost-surely continuous sample paths (in particular any Brownian
-coordinate family via `IsBrownianReal.cont`) drives an almost-surely unique Dyson solution for any
-parameter `β : ℝ` and initial configuration `x : Fin n → ℝ`. -/
+/-- *Complete existence and uniqueness of {name}`IsDysonSolution` for $`n \le 1`.* For $`n = 0` or
+$`n = 1`, every coordinate family {lean}`B` with almost-surely continuous sample paths (in
+particular any Brownian coordinate family via {name}`IsBrownianReal.cont`) drives an almost-surely
+unique Dyson solution for any parameter $`\beta : \mathbb{R}` and initial configuration
+{lean}`x : Fin n → ℝ`. -/
 theorem dysonSystem_exists_unique_of_le_one {Ω : Type*} [MeasurableSpace Ω] (β : ℝ) {n : ℕ}
     (hn : n ≤ 1) (x : Fin n → ℝ) (P : Measure Ω) (B : Fin n → ℝ≥0 → Ω → ℝ)
     (hB : ∀ i, ∀ᵐ ω ∂P, Continuous fun t ↦ B i t ω) :
@@ -571,43 +589,46 @@ theorem dysonSystem_exists_unique_of_le_one {Ω : Type*} [MeasurableSpace Ω] (�
   filter_upwards [ae_all_iff.2 hB] with ω hω
   exact isDysonPath_of_le_one hn x (continuous_pi fun i ↦ continuous_const.mul (hω i))
 
-/-- **Explicit two-particle zero-noise Dyson trajectory** from an ordered initial configuration
-`x : Fin 2 → ℝ`:
-`X t = ![(x 0 + x 1 + √((x 0 - x 1)^2 + 2 t)) / 2, (x 0 + x 1 - √((x 0 - x 1)^2 + 2 t)) / 2]`.
-When `x 0 = x 1`, the two particles separate instantaneously as `x 0 ± √(t / 2)` with inverse gap
-`(2 * t)⁻¹/²` and coordinate drift `±(2 * √(2 * t))⁻¹` at `t = 0`. -/
+/-- *Explicit two-particle zero-noise Dyson trajectory* from an ordered initial configuration
+{lean}`x : Fin 2 → ℝ`:
+$`X_t = \left(\frac{x(0) + x(1) + \sqrt{(x(0) - x(1))^2 + 2t}}{2}, \frac{x(0) + x(1) - \sqrt{(x(0) - x(1))^2 + 2t}}{2}\right)`.
+When {lean}`x 0 = x 1`, the two particles separate instantaneously as $`x 0 \pm \sqrt{t / 2}` with
+inverse gap $`(2 \cdot t)^{-1/2}` and coordinate drift $`\pm(2 \cdot \sqrt{2 \cdot t})^{-1}` at
+$`t = 0`. -/
 noncomputable def twoParticleDysonPath (x : Fin 2 → ℝ) (t : ℝ≥0) (i : Fin 2) : ℝ :=
   if i = 0 then (x 0 + x 1 + Real.sqrt ((x 0 - x 1) ^ 2 + 2 * (t : ℝ))) / 2
   else (x 0 + x 1 - Real.sqrt ((x 0 - x 1) ^ 2 + 2 * (t : ℝ))) / 2
 
-/-- First coordinate of `twoParticleDysonPath`. -/
+/-- First coordinate of {name}`twoParticleDysonPath`. -/
 @[simp]
 theorem twoParticleDysonPath_apply_zero (x : Fin 2 → ℝ) (t : ℝ≥0) :
     twoParticleDysonPath x t 0 =
       (x 0 + x 1 + Real.sqrt ((x 0 - x 1) ^ 2 + 2 * (t : ℝ))) / 2 := by
   simp [twoParticleDysonPath]
 
-/-- Second coordinate of `twoParticleDysonPath`. -/
+/-- Second coordinate of {name}`twoParticleDysonPath`. -/
 @[simp]
 theorem twoParticleDysonPath_apply_one (x : Fin 2 → ℝ) (t : ℝ≥0) :
     twoParticleDysonPath x t 1 =
       (x 0 + x 1 - Real.sqrt ((x 0 - x 1) ^ 2 + 2 * (t : ℝ))) / 2 := by
   simp [twoParticleDysonPath]
 
-/-- Gap between the two coordinates of `twoParticleDysonPath`. -/
+/-- Gap between the two coordinates of {name}`twoParticleDysonPath`. -/
 theorem twoParticleDysonPath_apply_zero_sub_apply_one (x : Fin 2 → ℝ) (t : ℝ≥0) :
     twoParticleDysonPath x t 0 - twoParticleDysonPath x t 1 =
       Real.sqrt ((x 0 - x 1) ^ 2 + 2 * (t : ℝ)) := by
   rw [twoParticleDysonPath_apply_zero, twoParticleDysonPath_apply_one]; ring
 
-/-- `twoParticleDysonPath x` is continuous on `[0, ∞)` for every initial configuration `x`. -/
+/-- {lean}`twoParticleDysonPath x` is continuous on $`[0, \infty)` for every initial configuration
+{lean}`x`. -/
 theorem continuous_twoParticleDysonPath (x : Fin 2 → ℝ) :
     Continuous (twoParticleDysonPath x) := by
   refine continuous_pi fun i ↦ ?_
   fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, twoParticleDysonPath_apply_zero,
     twoParticleDysonPath_apply_one] <;> fun_prop
 
-/-- `twoParticleDysonPath x t` is strictly decreasing at every strictly positive time `t > 0`. -/
+/-- {lean}`twoParticleDysonPath x t` is strictly decreasing at every strictly positive time
+$`t > 0`. -/
 theorem strictAnti_twoParticleDysonPath (x : Fin 2 → ℝ) {t : ℝ≥0} (ht : 0 < t) :
     StrictAnti (twoParticleDysonPath x t) := by
   intro i j hij
@@ -643,9 +664,9 @@ private theorem intervalIntegrable_and_integral_twoParticleGap {x : Fin 2 → �
     hF_cont.continuousOn (fun s hs ↦ hF_deriv s hs.1) (fun _ _ ↦ by positivity)]
   dsimp only [F, u]; simp only [mul_zero, add_zero, Real.sqrt_sq hx01]; ring
 
-/-- **Non-vacuous singular-drift witness for `IsDysonPath`.** For every antitone initial state
-`x : Fin 2 → ℝ` (including coincident `x 0 = x 1`), `twoParticleDysonPath x` is a zero-noise Dyson
-trajectory started at `x` (unique by `IsDysonPath.eq`). -/
+/-- *Non-vacuous singular-drift witness for {name}`IsDysonPath`.* For every antitone initial state
+{lean}`x : Fin 2 → ℝ` (including coincident {lean}`x 0 = x 1`), {lean}`twoParticleDysonPath x` is a
+zero-noise Dyson trajectory started at {lean}`x` (unique by {name}`IsDysonPath.eq`). -/
 theorem isDysonPath_twoParticleDysonPath {x : Fin 2 → ℝ} (hx : Antitone x) :
     IsDysonPath 2 x 0 (twoParticleDysonPath x) := by
   have herase0 : (Finset.univ.erase (0 : Fin 2)) = {1} := by decide
@@ -687,8 +708,8 @@ theorem isDysonPath_twoParticleDysonPath {x : Fin 2 → ℝ} (hx : Antitone x) :
         intervalIntegral.integral_neg, hval, twoParticleDysonPath_apply_one]
       ring
 
-/-- Non-vacuous measure-level witness for `IsDysonSolution` at `n = 2` from any `Antitone x`
-(including coincident `x 0 = x 1`) with zero noise. -/
+/-- Non-vacuous measure-level witness for {name}`IsDysonSolution` at $`n = 2` from any
+{lean}`Antitone x` (including coincident {lean}`x 0 = x 1`) with zero noise. -/
 theorem isDysonSolution_twoParticleDysonPath {Ω : Type*} [MeasurableSpace Ω] (β : ℝ)
     {x : Fin 2 → ℝ} (hx : Antitone x) (P : Measure Ω) :
     IsDysonSolution β 2 x P 0 (fun t _ ↦ twoParticleDysonPath x t) :=

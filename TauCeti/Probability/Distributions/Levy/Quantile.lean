@@ -8,28 +8,34 @@ module
 public import TauCeti.Probability.Distributions.Levy.Cdf
 public import TauCeti.Probability.Distributions.Gaussian.Quantile
 public import Mathlib.Topology.Instances.EReal.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of Lévy laws
 
-For location `m` and positive scale `c`, the Lévy quantile at a level `0 < u < 1` is
+For location $`m` and positive scale $`c`, the Lévy quantile at a level $`0 < u < 1` is
 
-`m + c / (2 * erfInv (1 - u) ^ 2)`,
+$`m + c / (2 \cdot \operatorname{erfInv}(1 - u)^2)`,
 
-which inverts the cdf `erfc (√(c / (2 (x - m))))`. Since the standard Gaussian quantile is
-`z(p) = √2 * erfInv (2 * p - 1)`, the same value is `m + c / z(1 - u / 2) ^ 2`.
+which inverts the cdf $`\operatorname{erfc}\left(\sqrt{c / (2 (x - m))}\right)`. Since the standard
+Gaussian quantile is $`z(p) = \sqrt{2} \cdot \operatorname{erfInv}(2 \cdot p - 1)`, the same value
+is $`m + c / z(1 - u / 2)^2`.
 
-The quantile tends to the location `m` as the level tends to `0` and to `+∞` as the level tends
-to `1`; these one-sided limits are stated in `EReal`.
+The quantile tends to the location $`m` as the level tends to $`0` and to $`+\infty` as the level
+tends to $`1`; these one-sided limits are stated in {name}`EReal`.
 
 ## Main declarations
 
-* `TauCeti.Probability.quantile_levyMeasure` — the quantile through the inverse error function;
-* `TauCeti.Probability.quantile_levyMeasure_eq_quantile_gaussianReal` — the same quantile through
-  the standard Gaussian quantile;
-* `TauCeti.Probability.continuousOn_quantile_levyMeasure` — continuity in the level;
-* `TauCeti.Probability.tendsto_quantile_levyMeasure_nhdsGT_zero` and
-  `TauCeti.Probability.tendsto_quantile_levyMeasure_nhdsLT_one` — the one-sided endpoint limits.
+* {forward}`TauCeti.Probability.quantile_levyMeasure` — the quantile through the inverse error
+  function;
+* {forward}`TauCeti.Probability.quantile_levyMeasure_eq_quantile_gaussianReal` — the same quantile
+  through the standard Gaussian quantile;
+* {forward}`TauCeti.Probability.continuousOn_quantile_levyMeasure` — continuity in the level;
+* {forward}`TauCeti.Probability.tendsto_quantile_levyMeasure_nhdsGT_zero` and
+  {forward}`TauCeti.Probability.tendsto_quantile_levyMeasure_nhdsLT_one` — the one-sided endpoint
+  limits.
 -/
 
 public section
@@ -42,8 +48,8 @@ namespace TauCeti.Probability
 
 variable {c u : ℝ}
 
-/-- The quantile of a Lévy law with location `m` and positive scale `c` at an interior level `u`
-is `m + c / (2 * erfInv (1 - u) ^ 2)`. -/
+/-- The quantile of a Lévy law with location {lean}`m` and positive scale {lean}`c` at an interior
+level {lean}`u` is $`m + c / (2 \cdot \operatorname{erfInv}(1 - u)^2)`. -/
 theorem quantile_levyMeasure (hc : 0 < c) (m : ℝ) (hu : u ∈ Ioo 0 1) :
     (levyMeasure m c).quantile u = m + c / (2 * Real.erfInv (1 - u) ^ 2) := by
   let _ := isProbabilityMeasure_levyMeasure hc m
@@ -68,8 +74,8 @@ theorem quantile_levyMeasure (hc : 0 < c) (m : ℝ) (hu : u ∈ Ioo 0 1) :
         rw [lt_div_iff₀ (by positivity), ← sub_lt_iff_lt_add', lt_div_iff₀ (by positivity)]
         constructor <;> intro h <;> linarith
 
-/-- The Lévy quantile in terms of the standard Gaussian quantile `z`: at an interior level `u` it
-is `m + c / z(1 - u / 2) ^ 2`. -/
+/-- The Lévy quantile in terms of the standard Gaussian quantile $`z`: at an interior level
+{lean}`u` it is $`m + c / z(1 - u / 2)^2`. -/
 theorem quantile_levyMeasure_eq_quantile_gaussianReal (hc : 0 < c) (m : ℝ) (hu : u ∈ Ioo 0 1) :
     (levyMeasure m c).quantile u = m + c / (gaussianReal 0 1).quantile (1 - u / 2) ^ 2 := by
   have hp : 1 - u / 2 ∈ Ioo (0 : ℝ) 1 := ⟨by linarith [hu.2], by linarith [hu.1]⟩
@@ -91,7 +97,7 @@ theorem continuousOn_quantile_levyMeasure (hc : 0 < c) (m : ℝ) :
       (mul_ne_zero two_ne_zero (pow_ne_zero 2 he)))
   exact hcont.congr fun v hv ↦ quantile_levyMeasure hc m hv
 
-/-- The Lévy quantile tends to the location `m` as the level tends to `0` from above. -/
+/-- The Lévy quantile tends to the location {lean}`m` as the level tends to $`0` from above. -/
 theorem tendsto_quantile_levyMeasure_nhdsGT_zero (hc : 0 < c) (m : ℝ) :
     Tendsto (fun u ↦ ((levyMeasure m c).quantile u : EReal)) (𝓝[>] 0) (𝓝 (m : EReal)) := by
   have hcomp : Tendsto (fun u : ℝ ↦ 1 - u) (𝓝[>] 0) (𝓝[<] 1) := by
@@ -108,7 +114,7 @@ theorem tendsto_quantile_levyMeasure_nhdsGT_zero (hc : 0 < c) (m : ℝ) :
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with u hu
   exact congrArg (fun x : ℝ ↦ (x : EReal)) (quantile_levyMeasure hc m hu).symm
 
-/-- The Lévy quantile tends to `+∞` as the level tends to `1` from below. -/
+/-- The Lévy quantile tends to $`+\infty` as the level tends to $`1` from below. -/
 theorem tendsto_quantile_levyMeasure_nhdsLT_one (hc : 0 < c) (m : ℝ) :
     Tendsto (fun u ↦ ((levyMeasure m c).quantile u : EReal)) (𝓝[<] 1) (𝓝 ⊤) := by
   have h0 : (0 : ℝ) ∈ Ioo (-1) 1 := ⟨by norm_num, by norm_num⟩

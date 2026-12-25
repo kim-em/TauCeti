@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.Binomial.Basic
 import TauCeti.Algebra.BigOperators.Finset.Powerset
 import TauCeti.Probability.Distributions.Bernoulli.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poisson-binomial distribution
@@ -23,24 +26,36 @@ distributed real random variables.
 
 ## Main results
 
-* `poissonBinomialMeasure` is the native law on `ℕ`;
-* `poissonBinomialMeasure_singleton` gives its singleton masses as a sum over subsets,
-  `poissonBinomialMeasure_real_singleton_one` gives the probability `∑ i, p i * ∏ j ≠ i, (1 - p j)`
-  of exactly one success, and
-  `poissonBinomialMeasure_real_Ioi_zero` and `poissonBinomialMeasure_real_Ioi_card_sub_one` give
-  the endpoint upper tails `1 - ∏ i, (1 - p i)` and `∏ i, p i`;
-* `integral_poissonBinomialMeasure` writes integration as a finite sum over success sets;
-* `poissonBinomialMeasure_singleton_ne_zero_iff` identifies the exact interval of possible counts;
-* `pgf_poissonBinomialMeasure` gives its probability-generating function;
-* `iIndepFun.hasLaw_sum_poissonBinomialMeasure` identifies independent Bernoulli sums;
-* `map_sum_pi_bernoulliMeasure` gives the corresponding product-measure pushforward;
-* `map_sum_natCast_pi_bernoulliMeasure` gives its real-cast form;
-* `poissonBinomialMeasure_eq_conv_bernoulliMeasure` gives the adjoining-one-trial recursion;
-* `poissonBinomialMeasure_const` recovers the binomial distribution.
+* {forward (full := TauCeti.Probability.poissonBinomialMeasure)}`poissonBinomialMeasure` is the
+  native law on $`\mathbb{N}`;
+* {forward (full := TauCeti.Probability.poissonBinomialMeasure_singleton)}`poissonBinomialMeasure_singleton`
+  gives its singleton masses as a sum over subsets,
+  {forward (full := TauCeti.Probability.poissonBinomialMeasure_real_singleton_one)}`poissonBinomialMeasure_real_singleton_one`
+  gives the probability $`\sum_i p_i \prod_{j \ne i} (1 - p_j)` of exactly one success, and
+  {forward (full := TauCeti.Probability.poissonBinomialMeasure_real_Ioi_zero)}`poissonBinomialMeasure_real_Ioi_zero`
+  and
+  {forward (full := TauCeti.Probability.poissonBinomialMeasure_real_Ioi_card_sub_one)}`poissonBinomialMeasure_real_Ioi_card_sub_one`
+  give the endpoint upper tails $`1 - \prod_i (1 - p_i)` and $`\prod_i p_i`;
+* {forward (full := TauCeti.Probability.integral_poissonBinomialMeasure)}`integral_poissonBinomialMeasure`
+  writes integration as a finite sum over success sets;
+* {forward (full := TauCeti.Probability.poissonBinomialMeasure_singleton_ne_zero_iff)}`poissonBinomialMeasure_singleton_ne_zero_iff`
+  identifies the exact interval of possible counts;
+* {forward (full := TauCeti.Probability.pgf_poissonBinomialMeasure)}`pgf_poissonBinomialMeasure`
+  gives its probability-generating function;
+* {forward (full := ProbabilityTheory.iIndepFun.hasLaw_sum_poissonBinomialMeasure)}`iIndepFun.hasLaw_sum_poissonBinomialMeasure`
+  identifies independent Bernoulli sums;
+* {forward (full := TauCeti.Probability.map_sum_pi_bernoulliMeasure)}`map_sum_pi_bernoulliMeasure`
+  gives the corresponding product-measure pushforward;
+* {forward (full := TauCeti.Probability.map_sum_natCast_pi_bernoulliMeasure)}`map_sum_natCast_pi_bernoulliMeasure`
+  gives its real-cast form;
+* {forward (full := TauCeti.Probability.poissonBinomialMeasure_eq_conv_bernoulliMeasure)}`poissonBinomialMeasure_eq_conv_bernoulliMeasure`
+  gives the adjoining-one-trial recursion;
+* {forward (full := TauCeti.Probability.poissonBinomialMeasure_const)}`poissonBinomialMeasure_const`
+  recovers the binomial distribution.
 
 ## References
 
-* Y. H. Wang, “On the number of successes in independent trials”, *Statistica Sinica* 3 (1993),
+* Y. H. Wang, “On the number of successes in independent trials”, _Statistica Sinica_ 3 (1993),
   295–312.
 -/
 
@@ -59,8 +74,8 @@ namespace Probability
 variable {ι Ω : Type*} [Fintype ι]
 
 open Classical in
-/-- The probability of the success set `s` for independent Bernoulli trials with success
-probabilities `p`. -/
+/-- The probability of the success set {lean}`s` for independent Bernoulli trials with success
+probabilities {lean}`p`. -/
 def poissonBinomialWeight (p : ι → unitInterval) (s : Finset ι) : ℝ≥0 :=
   (∏ i ∈ s, unitInterval.toNNReal (p i)) *
     ∏ i ∈ sᶜ, unitInterval.toNNReal (σ (p i))
@@ -91,8 +106,8 @@ theorem poissonBinomialWeight_ne_zero_iff (p : ι → unitInterval) (s : Finset 
   simp [poissonBinomialWeight_def, Finset.prod_ne_zero_iff, hzero,
     unitInterval.symm_eq_zero]
 
-/-- The Poisson-binomial law with success probabilities `p` is the weighted sum of point masses
-at the cardinalities of all possible success sets. -/
+/-- The Poisson-binomial law with success probabilities {lean}`p` is the weighted sum of point
+masses at the cardinalities of all possible success sets. -/
 def poissonBinomialMeasure (p : ι → unitInterval) : Measure ℕ :=
   ∑ s : Finset ι, poissonBinomialWeight p s • Measure.dirac s.card
 
@@ -151,7 +166,8 @@ theorem integral_poissonBinomialMeasure {E : Type*} [NormedAddCommGroup E] [Norm
   · simp [NNReal.smul_def]
   · exact fun s _ ↦ (integrable_dirac (by simp)).smul_measure_nnreal
 
-/-- The mass at `k` is the sum of the success-set weights over subsets of cardinality `k`. -/
+/-- The mass at {lean}`k` is the sum of the success-set weights over subsets of cardinality
+{lean}`k`. -/
 @[simp]
 theorem poissonBinomialMeasure_singleton (p : ι → unitInterval) (k : ℕ) :
     poissonBinomialMeasure p {k} =
@@ -248,14 +264,14 @@ theorem poissonBinomialMeasure_singleton_zero (p : ι → unitInterval) :
   rw [poissonBinomialMeasure_singleton]
   simp
 
-/-- The real singleton mass of a Poisson-binomial law at zero is `∏ i, (1 - p i)`. -/
+/-- The real singleton mass of a Poisson-binomial law at zero is {lean}`∏ i, (1 - (p i : ℝ))`. -/
 theorem poissonBinomialMeasure_real_singleton_zero (p : ι → unitInterval) :
     (poissonBinomialMeasure p).real {0} = ∏ i, (1 - (p i : ℝ)) := by
   rw [poissonBinomialMeasure_real_singleton]
   simp [NNReal.coe_prod]
 
 /-- The real singleton mass of a Poisson-binomial law at one, the probability of exactly one
-success, is `∑ i, p i * ∏ j ≠ i, (1 - p j)`. -/
+success, is $`\sum_i p_i \prod_{j \ne i} (1 - p_j)`. -/
 theorem poissonBinomialMeasure_real_singleton_one [DecidableEq ι] (p : ι → unitInterval) :
     (poissonBinomialMeasure p).real {1} =
       ∑ i, (p i : ℝ) * ∏ j ∈ Finset.univ.erase i, (1 - (p j : ℝ)) := by
@@ -263,14 +279,15 @@ theorem poissonBinomialMeasure_real_singleton_one [DecidableEq ι] (p : ι → u
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   simp [poissonBinomialWeight_def, NNReal.coe_prod, Finset.compl_singleton]
 
-/-- The mass of a Poisson-binomial law at `Fintype.card ι` is the product of the success
+/-- The mass of a Poisson-binomial law at {lean}`Fintype.card ι` is the product of the success
 probabilities. -/
 theorem poissonBinomialMeasure_singleton_card (p : ι → unitInterval) :
     poissonBinomialMeasure p {Fintype.card ι} = ∏ i, (unitInterval.toNNReal (p i) : ℝ≥0∞) := by
   rw [poissonBinomialMeasure_singleton, ← Finset.card_univ, Finset.powersetCard_self]
   simp
 
-/-- The real singleton mass of a Poisson-binomial law at `Fintype.card ι` is `∏ i, p i`. -/
+/-- The real singleton mass of a Poisson-binomial law at {lean}`Fintype.card ι` is {lean}`∏ i, p i`.
+-/
 theorem poissonBinomialMeasure_real_singleton_card (p : ι → unitInterval) :
     (poissonBinomialMeasure p).real {Fintype.card ι} = ∏ i, (p i : ℝ) := by
   rw [poissonBinomialMeasure_real_singleton, ← Finset.card_univ, Finset.powersetCard_self]
@@ -287,9 +304,9 @@ theorem poissonBinomialMeasure_real_Ioi_zero (p : ι → unitInterval) :
   rw [hcompl, measureReal_compl (measurableSet_singleton 0), probReal_univ,
     poissonBinomialMeasure_real_singleton_zero]
 
-/-- For a nonempty index type, the probability that strictly more than `Fintype.card ι - 1` trials
-succeed is the product of all success probabilities. Nonemptiness is required because for an empty
-index type `Fintype.card ι - 1 = 0` in `ℕ` while `∏ i, p i = 1`. -/
+/-- For a nonempty index type, the probability that strictly more than {lean}`Fintype.card ι - 1`
+trials succeed is the product of all success probabilities. Nonemptiness is required because for an
+empty index type {lean}`Fintype.card ι - 1 = 0` in $`\mathbb{N}` while {lean}`∏ i, p i = 1`. -/
 theorem poissonBinomialMeasure_real_Ioi_card_sub_one [Nonempty ι] (p : ι → unitInterval) :
     (poissonBinomialMeasure p).real (Set.Ioi (Fintype.card ι - 1)) = ∏ i, (p i : ℝ) := by
   rw [← poissonBinomialMeasure_real_singleton_card p]

@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Distributions.Poisson.Basic
 public import TauCeti.Probability.StochasticOrder.Basic
 public import TauCeti.Probability.StochasticOrder.LikelihoodRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stochastic comparison of Poisson laws
@@ -18,20 +21,24 @@ This construction includes equal rates and the rate-zero boundary.
 
 The resulting reversed cdf inequality gives ordered interior quantiles and an almost surely
 ordered common-uniform quantile coupling. Its marginals are the two real-cast Poisson laws by
-`MeasureTheory.Measure.isCoupling_quantileCoupling`.
+{name}`MeasureTheory.Measure.isCoupling_quantileCoupling`.
 
 ## Main results
 
-* `cdf_map_cast_poissonMeasure_le`: cdfs decrease as the rate increases.
-* `quantile_map_cast_poissonMeasure_le`: interior quantiles increase with the rate.
-* `ae_fst_le_snd_quantileCoupling_map_cast_poissonMeasure`: the common-uniform ordered coupling.
-* `TauCeti.likelihoodRatioLE_map_cast_poissonMeasure`: in the likelihood ratio order, Poisson
-  laws increase with the rate, including the rate `0`; this comes from the point-mass criterion.
+* {forward (full := TauCeti.Probability.cdf_map_cast_poissonMeasure_le)}`cdf_map_cast_poissonMeasure_le`:
+  cdfs decrease as the rate increases.
+* {forward (full := TauCeti.Probability.quantile_map_cast_poissonMeasure_le)}`quantile_map_cast_poissonMeasure_le`:
+  interior quantiles increase with the rate.
+* {forward (full := TauCeti.Probability.ae_fst_le_snd_quantileCoupling_map_cast_poissonMeasure)}`ae_fst_le_snd_quantileCoupling_map_cast_poissonMeasure`:
+  the common-uniform ordered coupling.
+* {forward}`TauCeti.likelihoodRatioLE_map_cast_poissonMeasure`: in the likelihood ratio order,
+  Poisson laws increase with the rate, including the rate $`0`; this comes from the point-mass
+  criterion.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007, Chapter 1.
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007, Chapter 1.
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 4.
 -/
 
@@ -66,7 +73,7 @@ theorem quantile_map_cast_poissonMeasure_le (hrs : r ≤ s) (hu : u ∈ Set.Ioo 
   (Measure.cdf_le_iff_quantile_le _ _).1 (cdf_map_cast_poissonMeasure_le hrs) u hu.1 hu.2
 
 /-- The common-uniform quantile coupling of real-cast Poisson laws is almost surely ordered when
-the rate increases. Its marginals are given by `Measure.isCoupling_quantileCoupling`. -/
+the rate increases. Its marginals are given by {name}`Measure.isCoupling_quantileCoupling`. -/
 theorem ae_fst_le_snd_quantileCoupling_map_cast_poissonMeasure (hrs : r ≤ s) :
     ∀ᵐ z ∂Po(ℝ, r).quantileCoupling Po(ℝ, s), z.1 ≤ z.2 :=
   Measure.ae_fst_le_snd_quantileCoupling _ _ (cdf_map_cast_poissonMeasure_le hrs)
@@ -77,8 +84,8 @@ namespace TauCeti
 
 open Real
 
-/-- **Poisson laws increase in the likelihood ratio order with the rate**, including the rate `0`:
-the ratio of the point masses at `k` of rates `s` and `r` is `(s / r) ^ k e ^ (r - s)`. -/
+/-- *Poisson laws increase in the likelihood ratio order with the rate*, including the rate $`0`:
+the ratio of the point masses at $`k` of rates {lean}`s` and {lean}`r` is $`(s / r)^k e^{r - s}`. -/
 theorem likelihoodRatioLE_map_cast_poissonMeasure {r s : ℝ≥0} (hrs : r ≤ s) :
     LikelihoodRatioLE ((poissonMeasure r).map (Nat.cast : ℕ → ℝ))
       ((poissonMeasure s).map (Nat.cast : ℕ → ℝ)) := by

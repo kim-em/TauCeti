@@ -8,20 +8,26 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.LinearIsometry
 public import TauCeti.Probability.Distributions.Gaussian.Complexification.Space
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of Gaussian-valued Bochner spaces
 
-The real and imaginary coordinate maps identify `Lᵖ(μ; GaussianComplexification p X)`
-algebraically with the complexification of `Lᵖ(μ; X)`, through the complex-linear equivalence
-`MeasureTheory.Lp.gaussianComplexificationEquiv`. In these coordinates the Bochner norm is the
-`Lᵖ` norm of the pointwise Gaussian norm of the two real coordinates
-(`MeasureTheory.Lp.eNorm_eq_eLpNorm_gaussianPairNorm`). The norm-preserving complexification of
-real operators in `Complexification/Operator.lean` is built on these two facts.
+The real and imaginary coordinate maps identify
+$`L^p(\mu; \operatorname{GaussianComplexification}(p, X))` algebraically with the complexification
+of $`L^p(\mu; X)`, through the complex-linear equivalence
+{forward}`MeasureTheory.Lp.gaussianComplexificationEquiv`. In these coordinates the Bochner norm is
+the $`L^p` norm of the pointwise Gaussian norm of the two real coordinates
+({forward}`MeasureTheory.Lp.eNorm_eq_eLpNorm_gaussianPairNorm`). The norm-preserving
+complexification of real operators in
+{module -checked}`TauCeti.Probability.Distributions.Gaussian.Complexification.Operator` is built on
+these two facts.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 2.1 (complexification of operators on Bochner spaces).
 -/
 
@@ -42,7 +48,7 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (p ≠ ∞)]
   {S : Type*} [MeasurableSpace S] {μ : Measure S}
 
 /-! The fibre identities between the coordinate maps and the real inclusion, from which the
-`Lᵖ` identities below follow by `ContinuousLinearMap.compLp_compLp`. -/
+$`L^p` identities below follow by {name}`ContinuousLinearMap.compLp_compLp`. -/
 
 private theorem gaussianRe_comp_gaussianReal :
     gaussianRe ∘L (gaussianReal (p := p) (X := X)).toContinuousLinearMap = .id ℝ X := by
@@ -80,13 +86,13 @@ private theorem gaussianIm_comp_smul (c : ℂ) :
   ContinuousLinearMap.ext fun z ↦
     (GaussianComplexification.imCLM_complex_smul z c).trans (by simp)
 
-/-- The bundled real inclusion of `Lᵖ` is postcomposition with the fibre inclusion. -/
+/-- The bundled real inclusion of $`L^p` is postcomposition with the fibre inclusion. -/
 private theorem gaussianReal_compLpₗᵢ_eq (f : Lp X p μ) :
     (gaussianReal (p := p)).compLpₗᵢ p μ f =
       (gaussianReal (p := p)).toContinuousLinearMap.compLp f :=
   congr($(LinearIsometry.toContinuousLinearMap_compLpₗᵢ p μ (gaussianReal (p := p) (X := X))) f)
 
-/-- Assembling two real classes `a + I • b` as a single postcomposition. -/
+/-- Assembling two real classes $`a + I \cdot b` as a single postcomposition. -/
 private theorem assemble_eq_compLp (a b : Lp X p μ) :
     (gaussianReal (p := p)).compLpₗᵢ p μ a + Complex.I • (gaussianReal (p := p)).compLpₗᵢ p μ b =
       (gaussianReal (p := p)).toContinuousLinearMap.compLp a +
@@ -121,8 +127,8 @@ private theorem complex_smul_eq_compLp (c : ℂ) (f : Lp (GaussianComplexificati
     c • f = (c • ContinuousLinearMap.id ℝ (GaussianComplexification p X)).compLp f := by
   rw [ContinuousLinearMap.smul_compLp, ContinuousLinearMap.id_compLp]
 
-/-- The coordinate identification of Gaussian-valued `Lᵖ` with the algebraic complexification
-of `Lᵖ` with the real fibre `X`. The source has the Bochner norm with Gaussian fibre norm;
+/-- The coordinate identification of Gaussian-valued $`L^p` with the algebraic complexification
+of $`L^p` with the real fibre {lean}`X`. The source has the Bochner norm with Gaussian fibre norm;
 the target is used only as an algebraic complex vector space. -/
 def gaussianComplexificationEquiv :
     Lp (GaussianComplexification p X) p μ ≃ₗ[ℂ] Complexification (Lp X p μ) where
@@ -150,13 +156,13 @@ def gaussianComplexificationEquiv :
 @[simp] theorem gaussianComplexificationEquiv_im (f : Lp (GaussianComplexification p X) p μ) :
     (gaussianComplexificationEquiv f).im = gaussianIm.compLp f := (rfl)
 
-/-- The inverse coordinate identification assembles the real and imaginary `Lᵖ` classes. -/
+/-- The inverse coordinate identification assembles the real and imaginary $`L^p` classes. -/
 theorem gaussianComplexificationEquiv_symm_apply (z : Complexification (Lp X p μ)) :
     gaussianComplexificationEquiv.symm z =
       (gaussianReal (p := p) (X := X)).compLpₗᵢ p μ z.re +
       Complex.I • (gaussianReal (p := p) (X := X)).compLpₗᵢ p μ z.im := (rfl)
 
-/-- The real inclusion of `Lᵖ` corresponds to the real algebraic inclusion. -/
+/-- The real inclusion of $`L^p` corresponds to the real algebraic inclusion. -/
 @[simp] theorem gaussianComplexificationEquiv_ofRealLI_compLpₗᵢ (f : Lp X p μ) :
     gaussianComplexificationEquiv ((gaussianReal (p := p)).compLpₗᵢ p μ f) =
       Complexification.ofReal f := by
@@ -167,7 +173,7 @@ theorem gaussianComplexificationEquiv_symm_apply (z : Complexification (Lp X p �
   · rw [gaussianRe_comp_gaussianReal, ContinuousLinearMap.id_compLp]
   · rw [gaussianIm_comp_gaussianReal, ContinuousLinearMap.zero_compLp]
 
-/-- The Bochner norm is the `Lᵖ` norm of the Gaussian norm of the two real coordinates. -/
+/-- The Bochner norm is the $`L^p` norm of the Gaussian norm of the two real coordinates. -/
 theorem eNorm_eq_eLpNorm_gaussianPairNorm (f : Lp (GaussianComplexification p X) p μ) :
     ‖f‖ₑ = eLpNorm (fun s ↦ Complexification.gaussianPairNorm p
       (⟨(gaussianComplexificationEquiv f).re s, (gaussianComplexificationEquiv f).im s⟩ :

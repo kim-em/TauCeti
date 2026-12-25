@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.Affine
 public import TauCeti.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of standard Gaussian vectors
@@ -16,7 +19,7 @@ standard Gaussian vectors.
 
 ## Main results
 
-* `TauCeti.Probability.map_pi_gaussianReal_to_vectors`: the grouped product law.
+* {forward}`TauCeti.Probability.map_pi_gaussianReal_to_vectors`: the grouped product law.
 -/
 
 public section

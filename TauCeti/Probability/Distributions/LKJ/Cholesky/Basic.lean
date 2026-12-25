@@ -8,20 +8,24 @@ module
 public import TauCeti.Probability.Distributions.LKJ.PartialCorrelation
 public import TauCeti.LinearAlgebra.Matrix.Cholesky.Topology
 import TauCeti.Probability.Distributions.Beta.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cholesky-factor law of an LKJ matrix
 
-The Cholesky factor of an LKJ correlation matrix is constructed from independent
-centered symmetric Beta partial correlations. In zero-based column `j`, the Beta shape
-is `η + (p - j - 2) / 2`. The map `partialCorrelationCholesky` turns these partial
+The Cholesky factor of an LKJ correlation matrix is constructed from independent centered symmetric
+Beta partial correlations. In zero-based column $`j`, the Beta shape is $`\eta + (p - j - 2) / 2`.
+The map {forward_lean (ns := TauCeti.Probability)}`partialCorrelationCholesky` turns these partial
 correlations into the entire triangular factor, including its dependent diagonal entries.
 
 Cholesky factorization is defined on the positive-definite cone. We therefore lift
-`lkjMeasure` to that cone by `Measure.comap Subtype.val`, and prove that inclusion maps
-the lift back to the original law. The factor-law identity describes a measure on raw
-matrices, so it can be used directly for all the factor's entries. It also covers
-dimensions zero and one, where the factor is the identity and the Beta family is empty.
+{forward_lean (ns := TauCeti.Probability)}`lkjMeasure` to that cone by
+{name (full := MeasureTheory.Measure.comap)}`Measure.comap` along {name}`Subtype.val`, and prove
+that inclusion maps the lift back to the original law. The factor-law identity describes a measure
+on raw matrices, so it can be used directly for all the factor's entries. It also covers dimensions
+zero and one, where the factor is the identity and the Beta family is empty.
 
 ## References
 
@@ -41,7 +45,7 @@ variable {p : ℕ} {η : ℝ}
 
 /-- The Cholesky factor of an LKJ matrix is the triangular construction from independent
 centered symmetric Beta partial correlations. The diagonal entries are the residual products
-in `partialCorrelationCholesky`, rather than additional independent variables. -/
+in {name}`partialCorrelationCholesky`, rather than additional independent variables. -/
 theorem map_cholesky_comap_lkjMeasure (hη : 0 < η) :
     ((lkjMeasure p η).comap
         (Subtype.val : PosDefMatrix p → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ))).map

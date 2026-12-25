@@ -17,57 +17,72 @@ import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import TauCeti.Algebra.BigOperators.Field
 import TauCeti.Algebra.BigOperators.Finset.Pairs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Repulsive Coulomb drift of Dyson Brownian motion and its chamber truncations
 
-For `n` particles `x : Fin n → ℝ`, the normalized Dyson drift at coordinate `i` is
-`dysonDrift n x i = n⁻¹ * ∑ j ∈ Finset.univ.erase i, (x i - x j)⁻¹`. It is the gradient of the
-normalized logarithmic Vandermonde potential `n⁻¹ * ∑_{i < j} log |x i - x j|`, singular along the
-collision hyperplanes `x i = x j` and smooth on the open decreasing Weyl chamber
-`{x : Fin n → ℝ | StrictAnti x}`.
+For $`n` particles $`x : \operatorname{Fin}(n) \to \mathbb{R}`, the normalized Dyson drift at
+coordinate $`i` is
+{forward_lean (ns := TauCeti.Probability)}`dysonDrift n x i = (n : ℝ)⁻¹ * ∑ j ∈ Finset.univ.erase i, (x i - x j)⁻¹`.
+It is the gradient of the normalized logarithmic Vandermonde potential
+$`n^{-1} \sum_{i < j} \log |x(i) - x(j)|`, singular along the collision hyperplanes $`x(i) = x(j)`
+and smooth on the open decreasing Weyl chamber {forward_lean}`{x : Fin n → ℝ | StrictAnti x}`.
 
-Because `(x j - x i)⁻¹ = -(x i - x j)⁻¹`, pairing `dysonDrift n x` against any weight `w` folds
-over ordered pairs `i < j`. This single antisymmetric pairing formula yields conservation of the
-center of mass (`sum_dysonDrift_eq_zero`), the virial identity (`sum_self_mul_dysonDrift`), the
-Rogers–Shi entrance-weight inequality (`mul_sum_Ioi_sub_inv_le_sum_sub_two_mul_mul_dysonDrift`), and
-monotone dissipativity (`sum_dysonDrift_sub_mul_sub_nonpos`) on the open chamber. Squaring the drift
-and applying the three-term partial-fraction identity `(a - b)⁻¹ (a - c)⁻¹ + cyclic = 0` yields the
-Calogero–Moser identity `sum_dysonDrift_sq`, which governs the drift of the logarithmic
-Vandermonde potential in the noncollision proof for `β ≥ 1`.
+Because $`(x j - x i)^{-1} = -(x i - x j)^{-1}`, pairing
+{forward_lean (ns := TauCeti.Probability)}`dysonDrift n x` against any weight $`w` folds over
+ordered pairs $`i < j`. This single antisymmetric pairing formula yields conservation of the center
+of mass ({forward (full := TauCeti.Probability.sum_dysonDrift_eq_zero)}`sum_dysonDrift_eq_zero`),
+the virial identity
+({forward (full := TauCeti.Probability.sum_self_mul_dysonDrift)}`sum_self_mul_dysonDrift`), the
+Rogers–Shi entrance-weight inequality
+({forward (full := TauCeti.Probability.mul_sum_Ioi_sub_inv_le_sum_sub_two_mul_mul_dysonDrift)}`mul_sum_Ioi_sub_inv_le_sum_sub_two_mul_mul_dysonDrift`),
+and monotone dissipativity
+({forward (full := TauCeti.Probability.sum_dysonDrift_sub_mul_sub_nonpos)}`sum_dysonDrift_sub_mul_sub_nonpos`)
+on the open chamber. Squaring the drift and applying the three-term partial-fraction identity
+$`(a - b)^{-1} (a - c)^{-1} + \text{cyclic} = 0` yields the Calogero–Moser identity
+{forward (full := TauCeti.Probability.sum_dysonDrift_sq)}`sum_dysonDrift_sq`, which governs the
+drift of the logarithmic Vandermonde potential in the noncollision proof for $`\beta \ge 1`.
 
 To construct Dyson trajectories up to chamber exit via standard globally Lipschitz ODE theory, we
-also define the `ε`-truncated drift `truncatedDysonDrift ε n`, obtained by clamping each ordered
-gap `x i - x j` (`i < j`) below at `ε > 0`. It agrees with `dysonDrift n` on the `ε`-interior of
-the chamber while remaining globally bounded, `2 ε⁻²`-Lipschitz in the supremum norm (uniformly in
-`n`), centered, and monotonically dissipative on all of `Fin n → ℝ`.
+also define the $`\varepsilon`-truncated drift
+{forward_lean (ns := TauCeti.Probability)}`truncatedDysonDrift ε n`, obtained by clamping each
+ordered gap $`x(i) - x(j)` ($`i < j`) below at $`\varepsilon > 0`. It agrees with
+{forward_lean (ns := TauCeti.Probability)}`dysonDrift n` on the $`\varepsilon`-interior of the
+chamber while remaining globally bounded, $`2 \varepsilon^{-2}`-Lipschitz in the supremum norm
+(uniformly in $`n`), centered, and monotonically dissipative on all of {forward_lean}`Fin n → ℝ`.
 
 ## Main declarations
 
-* `TauCeti.Probability.dysonDrift`: the singular Coulomb repulsion drift on `Fin n → ℝ`.
-* `TauCeti.Probability.sum_mul_dysonDrift_eq_sum_Ioi`: antisymmetric pairing over `i < j`.
-* `TauCeti.Probability.sum_dysonDrift_eq_zero` and `TauCeti.Probability.sum_self_mul_dysonDrift`:
-  first- and second-moment identities.
-* `TauCeti.Probability.sum_dysonDrift_sub_mul_sub_nonpos`: monotone dissipativity on the chamber.
-* `TauCeti.Probability.sum_dysonDrift_sub_mul_comp_sub_nonpos` and
-  `TauCeti.Probability.sum_dysonDrift_sub_mul_max_sub_zero_nonpos`: dissipativity against monotone
-  test functions of `x - y`, including the positive part.
-* `TauCeti.Probability.sum_dysonDrift_sub_mul_comp_sub_nonpos_of_pairwise` and
-  `TauCeti.Probability.sum_dysonDrift_sub_mul_sub_nonpos_of_pairwise`: the same dissipativity on
-  any common open Weyl chamber.
-* `TauCeti.Probability.mul_sum_Ioi_sub_inv_le_sum_sub_two_mul_mul_dysonDrift`: entrance-weight lower
-  bound.
-* `TauCeti.Probability.sum_dysonDrift_sq`: Calogero–Moser partial-fraction identity.
-* `TauCeti.Probability.truncatedDysonDrift` and
-  `TauCeti.Probability.lipschitzWith_truncatedDysonDrift`: globally Lipschitz `ε`-truncation.
+* {forward}`TauCeti.Probability.dysonDrift`: the singular Coulomb repulsion drift on
+  {forward_lean}`Fin n → ℝ`.
+* {forward}`TauCeti.Probability.sum_mul_dysonDrift_eq_sum_Ioi`: antisymmetric pairing over $`i < j`.
+* {forward}`TauCeti.Probability.sum_dysonDrift_eq_zero` and
+  {forward}`TauCeti.Probability.sum_self_mul_dysonDrift`: first- and second-moment identities.
+* {forward}`TauCeti.Probability.sum_dysonDrift_sub_mul_sub_nonpos`: monotone dissipativity on the
+  chamber.
+* {forward}`TauCeti.Probability.sum_dysonDrift_sub_mul_comp_sub_nonpos` and
+  {forward}`TauCeti.Probability.sum_dysonDrift_sub_mul_max_sub_zero_nonpos`: dissipativity against
+  monotone test functions of $`x - y`, including the positive part.
+* {forward}`TauCeti.Probability.sum_dysonDrift_sub_mul_comp_sub_nonpos_of_pairwise` and
+  {forward}`TauCeti.Probability.sum_dysonDrift_sub_mul_sub_nonpos_of_pairwise`: the same
+  dissipativity on any common open Weyl chamber.
+* {forward}`TauCeti.Probability.mul_sum_Ioi_sub_inv_le_sum_sub_two_mul_mul_dysonDrift`:
+  entrance-weight lower bound.
+* {forward}`TauCeti.Probability.sum_dysonDrift_sq`: Calogero–Moser partial-fraction identity.
+* {forward}`TauCeti.Probability.truncatedDysonDrift` and
+  {forward}`TauCeti.Probability.lipschitzWith_truncatedDysonDrift`: globally Lipschitz
+  $`\varepsilon`-truncation.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, §4.3.1.
-* L. C. G. Rogers, Z. Shi, *Interacting Brownian particles and the Wigner law*, Probab. Theory
+* L. C. G. Rogers, Z. Shi, _Interacting Brownian particles and the Wigner law_, Probab. Theory
   Related Fields 95 (1993), 555–570.
-* E. Cépa, D. Lépingle, *Diffusing particles with electrostatic repulsion*, Probab. Theory Related
+* E. Cépa, D. Lépingle, _Diffusing particles with electrostatic repulsion_, Probab. Theory Related
   Fields 107 (1997), 429–449.
 -/
 
@@ -102,25 +117,26 @@ private theorem sum_sub_mul_sub_of_sum_mul_eq_sum_Ioi {n : ℕ} {D : (Fin n → 
 
 /-! ### The singular Dyson drift -/
 
-/-- **Normalized repulsive Coulomb drift of the `n`-particle Dyson system.** At configuration
-`x : Fin n → ℝ` and coordinate `i : Fin n`, this is
-`n⁻¹ * ∑ j ∈ Finset.univ.erase i, (x i - x j)⁻¹`. -/
+/-- *Normalized repulsive Coulomb drift of the {lean}`n`-particle Dyson system.* At configuration
+{lean}`x : Fin n → ℝ` and coordinate {lean}`i : Fin n`, this is
+{lean}`(n : ℝ)⁻¹ * ∑ j ∈ Finset.univ.erase i, (x i - x j)⁻¹`. -/
 noncomputable def dysonDrift (n : ℕ) (x : Fin n → ℝ) (i : Fin n) : ℝ :=
   (n : ℝ)⁻¹ * ∑ j ∈ Finset.univ.erase i, (x i - x j)⁻¹
 
-/-- Coordinate evaluation of `dysonDrift`. -/
+/-- Coordinate evaluation of {name}`dysonDrift`. -/
 theorem dysonDrift_apply (n : ℕ) (x : Fin n → ℝ) (i : Fin n) :
     dysonDrift n x i = (n : ℝ)⁻¹ * ∑ j ∈ Finset.univ.erase i, (x i - x j)⁻¹ :=
   (rfl)
 
-/-- Since `(0 : ℝ)⁻¹ = 0`, the diagonal `j = i` term vanishes automatically and `dysonDrift` may be
-written as an unrestricted sum over `Fin n`. -/
+/-- Since $`(0 : \mathbb{R})^{-1} = 0`, the diagonal $`j = i` term vanishes automatically and
+{name}`dysonDrift` may be written as an unrestricted sum over {lean}`Fin n`. -/
 theorem dysonDrift_eq_inv_mul_sum (n : ℕ) (x : Fin n → ℝ) (i : Fin n) :
     dysonDrift n x i = (n : ℝ)⁻¹ * ∑ j : Fin n, (x i - x j)⁻¹ := by
   rw [dysonDrift_apply, ← Finset.add_sum_erase Finset.univ (fun j ↦ (x i - x j)⁻¹)
     (Finset.mem_univ i), sub_self, inv_zero, zero_add]
 
-/-- For at most one particle (`n ≤ 1`), there is no pairwise repulsion and `dysonDrift n = 0`. -/
+/-- For at most one particle ($`n \le 1`), there is no pairwise repulsion and
+{lean}`dysonDrift n = 0`. -/
 theorem dysonDrift_of_le_one {n : ℕ} (hn : n ≤ 1) : dysonDrift n = 0 := by
   have : Subsingleton (Fin n) := Fin.subsingleton_iff_le_one.2 hn
   ext x i
@@ -135,25 +151,26 @@ theorem dysonDrift_zero : dysonDrift 0 = 0 := dysonDrift_of_le_one (Nat.zero_le 
 @[simp]
 theorem dysonDrift_one : dysonDrift 1 = 0 := dysonDrift_of_le_one le_rfl
 
-/-- Shifting every coordinate by the same constant leaves `dysonDrift` unchanged. -/
+/-- Shifting every coordinate by the same constant leaves {name}`dysonDrift` unchanged. -/
 @[simp]
 theorem dysonDrift_add_const (n : ℕ) (x : Fin n → ℝ) (c : ℝ) :
     dysonDrift n (fun i ↦ x i + c) = dysonDrift n x := by
   ext i; simp [dysonDrift]
 
-/-- Rescaling a configuration by `c : ℝ` rescales `dysonDrift` by `c⁻¹` (including at `c = 0`). -/
+/-- Rescaling a configuration by $`c : \mathbb{R}` rescales {name}`dysonDrift` by $`c^{-1}`
+(including at $`c = 0`). -/
 theorem dysonDrift_smul (n : ℕ) (c : ℝ) (x : Fin n → ℝ) :
     dysonDrift n (c • x) = c⁻¹ • dysonDrift n x := by
   ext i
   simp only [dysonDrift, Pi.smul_apply, smul_eq_mul, ← mul_sub, mul_inv, ← Finset.mul_sum]
   ring
 
-/-- At any constant configuration `fun _ ↦ c`, `dysonDrift` vanishes identically. -/
+/-- At any constant configuration {lean}`fun _ ↦ c`, {name}`dysonDrift` vanishes identically. -/
 @[simp]
 theorem dysonDrift_fun_const (n : ℕ) (c : ℝ) : dysonDrift n (fun _ ↦ c) = 0 := by
   ext i; simp [dysonDrift]
 
-/-- Reflecting all coordinates negates `dysonDrift`. -/
+/-- Reflecting all coordinates negates {name}`dysonDrift`. -/
 @[simp]
 theorem dysonDrift_neg (n : ℕ) (x : Fin n → ℝ) :
     dysonDrift n (-x) = -dysonDrift n x := by
@@ -176,7 +193,7 @@ theorem dysonDrift_two_one (x : Fin 2 → ℝ) :
   rw [dysonDrift, herase, Finset.sum_singleton, ← neg_sub (x 0) (x 1), inv_neg, mul_neg, mul_inv]
   norm_num
 
-/-- `dysonDrift n` is continuous at every configuration with pairwise distinct coordinates. -/
+/-- {lean}`dysonDrift n` is continuous at every configuration with pairwise distinct coordinates. -/
 theorem continuousAt_dysonDrift {n : ℕ} {x : Fin n → ℝ} (hx : Function.Injective x) :
     ContinuousAt (dysonDrift n) x :=
   continuousAt_pi.2 fun i ↦ ContinuousAt.mul continuousAt_const <|
@@ -185,23 +202,23 @@ theorem continuousAt_dysonDrift {n : ℕ} {x : Fin n → ℝ} (hx : Function.Inj
 
 /-! ### Antisymmetric pairing and algebraic identities -/
 
-/-- **Antisymmetric pairing formula for `dysonDrift`.** Pairing `dysonDrift n x` against any weight
-`w : Fin n → ℝ` folds over ordered index pairs `i < j`. -/
+/-- *Antisymmetric pairing formula for {name}`dysonDrift`.* Pairing {lean}`dysonDrift n x` against
+any weight {lean}`w : Fin n → ℝ` folds over ordered index pairs $`i < j`. -/
 theorem sum_mul_dysonDrift_eq_sum_Ioi (n : ℕ) (w x : Fin n → ℝ) :
     ∑ i : Fin n, w i * dysonDrift n x i =
       (n : ℝ)⁻¹ * ∑ i : Fin n, ∑ j ∈ Finset.Ioi i, (w i - w j) * (x i - x j)⁻¹ := by
   simp_rw [dysonDrift_apply, sum_erase_sub_inv_eq_sub, ← mul_left_comm (n : ℝ)⁻¹,
     ← Finset.mul_sum, Finset.sum_mul_sum_Ioi_sub_sum_Iio]
 
-/-- **Center-of-mass conservation.** The coordinates of `dysonDrift n x` sum to `0` for every
-configuration `x`. -/
+/-- *Center-of-mass conservation.* The coordinates of {lean}`dysonDrift n x` sum to $`0` for every
+configuration {lean}`x`. -/
 @[simp]
 theorem sum_dysonDrift_eq_zero (n : ℕ) (x : Fin n → ℝ) :
     ∑ i : Fin n, dysonDrift n x i = 0 := by
   simpa using sum_mul_dysonDrift_eq_sum_Ioi n (fun _ ↦ 1) x
 
-/-- **Virial identity.** At any configuration with distinct coordinates (`n ≥ 1`), pairing `x`
-with `dysonDrift n x` gives `(n - 1) / 2`. -/
+/-- *Virial identity.* At any configuration with distinct coordinates ($`n \ge 1`), pairing
+{lean}`x` with {lean}`dysonDrift n x` gives $`(n - 1) / 2`. -/
 theorem sum_self_mul_dysonDrift {n : ℕ} (hn : 0 < n) {x : Fin n → ℝ}
     (hx : Function.Injective x) :
     ∑ i : Fin n, x i * dysonDrift n x i = ((n : ℝ) - 1) / 2 := by
@@ -221,7 +238,8 @@ theorem sum_self_mul_dysonDrift {n : ℕ} (hn : 0 < n) {x : Fin n → ℝ}
   have hn₀ : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hn.ne'
   field_simp [hn₀]; linarith
 
-/-- Difference pairing identity for `dysonDrift` at arbitrary configurations `x` and `y`. -/
+/-- Difference pairing identity for {name}`dysonDrift` at arbitrary configurations {lean}`x` and
+{lean}`y`. -/
 theorem sum_dysonDrift_sub_mul_sub_eq_sum_Ioi (n : ℕ) (x y : Fin n → ℝ) :
     ∑ i : Fin n, (dysonDrift n x i - dysonDrift n y i) * (x i - y i) =
       (n : ℝ)⁻¹ * ∑ i : Fin n, ∑ j ∈ Finset.Ioi i,
@@ -243,8 +261,9 @@ theorem sum_dysonDrift_sub_mul_sub {n : ℕ} {x y : Fin n → ℝ}
   have hdy : y i - y j ≠ 0 := sub_ne_zero.2 (hy.ne (Finset.mem_Ioi.1 hj).ne)
   field_simp [hdx, hdy]; ring
 
-/-- **Monotone dissipativity on the open Weyl chamber.** For any two strictly decreasing
-configurations `x` and `y`, `⟨dysonDrift n x - dysonDrift n y, x - y⟩ ≤ 0`. -/
+/-- *Monotone dissipativity on the open Weyl chamber.* For any two strictly decreasing
+configurations {lean}`x` and {lean}`y`,
+$`\langle\operatorname{dysonDrift}(n, x) - \operatorname{dysonDrift}(n, y), x - y\rangle \le 0`. -/
 theorem sum_dysonDrift_sub_mul_sub_nonpos {n : ℕ} {x y : Fin n → ℝ}
     (hx : StrictAnti x) (hy : StrictAnti y) :
     ∑ i : Fin n, (dysonDrift n x i - dysonDrift n y i) * (x i - y i) ≤ 0 := by
@@ -254,8 +273,9 @@ theorem sum_dysonDrift_sub_mul_sub_nonpos {n : ℕ} {x y : Fin n → ℝ}
   have hdy : 0 < y i - y j := sub_pos.2 (hy (Finset.mem_Ioi.1 hj))
   positivity
 
-/-- **Difference pairing identity against an arbitrary test vector.** Pairing
-`dysonDrift n x - dysonDrift n y` against any `u : Fin n → ℝ` folds onto ordered pairs `i < j`. -/
+/-- *Difference pairing identity against an arbitrary test vector.* Pairing
+{lean}`dysonDrift n x - dysonDrift n y` against any {lean}`u : Fin n → ℝ` folds onto ordered pairs
+$`i < j`. -/
 theorem sum_dysonDrift_sub_mul_eq_sum_Ioi (n : ℕ) (x y u : Fin n → ℝ) :
     ∑ i : Fin n, (dysonDrift n x i - dysonDrift n y i) * u i =
       (n : ℝ)⁻¹ * ∑ i : Fin n, ∑ j ∈ Finset.Ioi i,
@@ -268,10 +288,10 @@ theorem sum_dysonDrift_sub_mul_eq_sum_Ioi (n : ℕ) (x y u : Fin n → ℝ) :
   refine congrArg _ (Finset.sum_congr rfl fun i _ ↦ ?_)
   rw [← Finset.sum_sub_distrib]; exact Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- **Monotone-test dissipativity on a common open Weyl chamber.** If `x` and `y` order their
-particles in the same way, that is `(x i - x j) * (y i - y j) > 0` whenever `i ≠ j`, then for any
-monotone `φ : ℝ → ℝ`, testing `dysonDrift n x - dysonDrift n y` against `i ↦ φ (x i - y i)` is
-nonpositive. -/
+/-- *Monotone-test dissipativity on a common open Weyl chamber.* If {lean}`x` and {lean}`y` order
+their particles in the same way, that is $`(x(i) - x(j)) \cdot (y(i) - y(j)) > 0` whenever
+$`i \ne j`, then for any monotone $`\varphi : \mathbb{R} \to \mathbb{R}`, testing
+{lean}`dysonDrift n x - dysonDrift n y` against {lean}`fun i ↦ φ (x i - y i)` is nonpositive. -/
 theorem sum_dysonDrift_sub_mul_comp_sub_nonpos_of_pairwise {n : ℕ} {x y : Fin n → ℝ}
     {φ : ℝ → ℝ} (hφ : Monotone φ) (h : Pairwise fun i j ↦ 0 < (x i - x j) * (y i - y j)) :
     ∑ i : Fin n, (dysonDrift n x i - dysonDrift n y i) * φ (x i - y i) ≤ 0 := by
@@ -292,18 +312,20 @@ theorem sum_dysonDrift_sub_mul_comp_sub_nonpos_of_pairwise {n : ℕ} {x y : Fin 
   · exact mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 (hφ hle)) (sub_nonneg.2 hle)
   · exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 (hφ hge)) (sub_nonpos.2 hge)
 
-/-- **Dissipativity of the Dyson drift on a common open Weyl chamber.** If `x` and `y` order their
-particles in the same way, that is `(x i - x j) * (y i - y j) > 0` whenever `i ≠ j`, then
-`⟨dysonDrift n x - dysonDrift n y, x - y⟩ ≤ 0`. -/
+/-- *Dissipativity of the Dyson drift on a common open Weyl chamber.* If {lean}`x` and {lean}`y`
+order their particles in the same way, that is $`(x(i) - x(j)) \cdot (y(i) - y(j)) > 0` whenever
+$`i \ne j`, then
+$`\langle\operatorname{dysonDrift}(n, x) - \operatorname{dysonDrift}(n, y), x - y\rangle \le 0`. -/
 theorem sum_dysonDrift_sub_mul_sub_nonpos_of_pairwise {n : ℕ} {x y : Fin n → ℝ}
     (h : Pairwise fun i j ↦ 0 < (x i - x j) * (y i - y j)) :
     ∑ i : Fin n, (dysonDrift n x i - dysonDrift n y i) * (x i - y i) ≤ 0 :=
   sum_dysonDrift_sub_mul_comp_sub_nonpos_of_pairwise monotone_id h
 
-/-- **Monotone-test dissipativity on the open Weyl chamber.** For strictly decreasing `x` and `y`
-and any monotone `φ : ℝ → ℝ`, testing `dysonDrift n x - dysonDrift n y` against
-`i ↦ φ (x i - y i)` is nonpositive. The case `φ = id` is `sum_dysonDrift_sub_mul_sub_nonpos`; the
-positive-part case is `sum_dysonDrift_sub_mul_max_sub_zero_nonpos`. -/
+/-- *Monotone-test dissipativity on the open Weyl chamber.* For strictly decreasing {lean}`x` and
+{lean}`y` and any monotone $`\varphi : \mathbb{R} \to \mathbb{R}`, testing
+{lean}`dysonDrift n x - dysonDrift n y` against {lean}`fun i ↦ φ (x i - y i)` is nonpositive. The
+case $`\varphi = id` is {name}`sum_dysonDrift_sub_mul_sub_nonpos`; the positive-part case is
+{forward}`sum_dysonDrift_sub_mul_max_sub_zero_nonpos`. -/
 theorem sum_dysonDrift_sub_mul_comp_sub_nonpos {n : ℕ} {x y : Fin n → ℝ} {φ : ℝ → ℝ}
     (hφ : Monotone φ) (hx : StrictAnti x) (hy : StrictAnti y) :
     ∑ i : Fin n, (dysonDrift n x i - dysonDrift n y i) * φ (x i - y i) ≤ 0 := by
@@ -312,18 +334,18 @@ theorem sum_dysonDrift_sub_mul_comp_sub_nonpos {n : ℕ} {x y : Fin n → ℝ} {
   · exact mul_pos (sub_pos.2 (hx h)) (sub_pos.2 (hy h))
   · exact mul_pos_of_neg_of_neg (sub_neg.2 (hx h)) (sub_neg.2 (hy h))
 
-/-- **One-sided positive-part dissipativity on the open Weyl chamber** (for AGZ Lemma 4.3.6). For
-strictly decreasing `x` and `y`, testing `dysonDrift n x - dysonDrift n y` against
-`i ↦ max (x i - y i) 0` is nonpositive. -/
+/-- *One-sided positive-part dissipativity on the open Weyl chamber* (for AGZ Lemma 4.3.6). For
+strictly decreasing {lean}`x` and {lean}`y`, testing {lean}`dysonDrift n x - dysonDrift n y` against
+{lean}`fun i ↦ max (x i - y i) 0` is nonpositive. -/
 theorem sum_dysonDrift_sub_mul_max_sub_zero_nonpos {n : ℕ} {x y : Fin n → ℝ}
     (hx : StrictAnti x) (hy : StrictAnti y) :
     ∑ i : Fin n, (dysonDrift n x i - dysonDrift n y i) * max (x i - y i) 0 ≤ 0 :=
   sum_dysonDrift_sub_mul_comp_sub_nonpos (φ := fun t ↦ max t 0)
     (fun _ _ h ↦ max_le_max_right 0 h) hx hy
 
-/-- **Rogers–Shi entrance-weight identity.** Pairing `dysonDrift n x` against the linear staircase
-weight `i ↦ n - 1 - 2 i` yields a positive combination of all ordered inverse gaps `(x i - x j)⁻¹`
-with coefficients `2 (j - i) / n`. -/
+/-- *Rogers–Shi entrance-weight identity.* Pairing {lean}`dysonDrift n x` against the linear
+staircase weight $`i \mapsto n - 1 - 2 i` yields a positive combination of all ordered inverse gaps
+$`(x i - x j)^{-1}` with coefficients $`2 (j - i) / n`. -/
 theorem sum_sub_two_mul_mul_dysonDrift (n : ℕ) (x : Fin n → ℝ) :
     ∑ i : Fin n, ((n : ℝ) - 1 - 2 * (i : ℝ)) * dysonDrift n x i =
       2 * (n : ℝ)⁻¹ * ∑ i : Fin n, ∑ j ∈ Finset.Ioi i, ((j : ℝ) - (i : ℝ)) * (x i - x j)⁻¹ := by
@@ -333,9 +355,9 @@ theorem sum_sub_two_mul_mul_dysonDrift (n : ℕ) (x : Fin n → ℝ) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- **Entrance-weight lower bound on the closed Weyl chamber.** When `x` is antitone, every ordered
-gap has `j - i ≥ 1` and `x i - x j ≥ 0` (so `(x i - x j)⁻¹ ≥ 0`, with `0⁻¹ = 0`), bounding the
-ordered inverse-gap sum by the entrance-weight pairing. -/
+/-- *Entrance-weight lower bound on the closed Weyl chamber.* When {lean}`x` is antitone, every
+ordered gap has $`j - i \ge 1` and $`x i - x j \ge 0` (so $`(x i - x j)^{-1} \ge 0`, with
+$`0^{-1} = 0`), bounding the ordered inverse-gap sum by the entrance-weight pairing. -/
 theorem mul_sum_Ioi_sub_inv_le_sum_sub_two_mul_mul_dysonDrift {n : ℕ} {x : Fin n → ℝ}
     (hx : Antitone x) :
     2 * (n : ℝ)⁻¹ * (∑ i : Fin n, ∑ j ∈ Finset.Ioi i, (x i - x j)⁻¹) ≤
@@ -348,10 +370,10 @@ theorem mul_sum_Ioi_sub_inv_le_sum_sub_two_mul_mul_dysonDrift {n : ℕ} {x : Fin
     exact_mod_cast Nat.succ_le_of_lt (Fin.lt_def.1 hij)
   exact le_mul_of_one_le_left (inv_nonneg.2 (sub_nonneg.2 (hx hij.le))) (by linarith)
 
-/-- **Calogero–Moser partial-fraction identity for `dysonDrift`.** For any configuration `x` with
-pairwise distinct coordinates, all off-diagonal products `(x i - x j)⁻¹ (x i - x k)⁻¹` (`j ≠ k`)
-cancel in cyclic triples, leaving
-`∑ i, (dysonDrift n x i)^2 = 2 n⁻² * ∑_{i < j} (x i - x j)⁻²`. -/
+/-- *Calogero–Moser partial-fraction identity for {name}`dysonDrift`.* For any configuration
+{lean}`x` with pairwise distinct coordinates, all off-diagonal products
+$`(x i - x j)^{-1} (x i - x k)^{-1}` ($`j \ne k`) cancel in cyclic triples, leaving
+$`\sum_i \operatorname{dysonDrift}(n, x, i)^2 = 2 n^{-2} \sum_{i < j} (x(i) - x(j))^{-2}`. -/
 theorem sum_dysonDrift_sq {n : ℕ} {x : Fin n → ℝ} (hx : Function.Injective x) :
     ∑ i : Fin n, (dysonDrift n x i) ^ 2 =
       2 * ((n : ℝ)⁻¹) ^ 2 * ∑ i : Fin n, ∑ j ∈ Finset.Ioi i, (x i - x j)⁻¹ ^ 2 := by
@@ -372,16 +394,16 @@ theorem sum_dysonDrift_sq {n : ℕ} {x : Fin n → ℝ} (hx : Function.Injective
 
 /-! ### Globally Lipschitz chamber truncations -/
 
-/-- **Chamber-truncated Dyson drift with cutoff `ε`.** Every ordered gap `x i - x j` (`i < j`) is
-clamped below at `ε`, producing a vector field on all of `Fin n → ℝ` that coincides with
-`dysonDrift n` on `{x | ∀ i j, i < j → ε ≤ x i - x j}` and is globally bounded and Lipschitz for
-every `ε > 0`. -/
+/-- *Chamber-truncated Dyson drift with cutoff {lean}`ε`.* Every ordered gap $`x(i) - x(j)`
+($`i < j`) is clamped below at {lean}`ε`, producing a vector field on all of {lean}`Fin n → ℝ` that
+coincides with {lean}`dysonDrift n` on {lean}`{x : Fin n → ℝ | ∀ i j, i < j → ε ≤ x i - x j}` and is
+globally bounded and Lipschitz for every $`\varepsilon > 0`. -/
 noncomputable def truncatedDysonDrift (ε : ℝ) (n : ℕ) (x : Fin n → ℝ) (i : Fin n) : ℝ :=
   (n : ℝ)⁻¹ *
     ((∑ j ∈ Finset.Ioi i, (max (x i - x j) ε)⁻¹) -
       ∑ j ∈ Finset.Iio i, (max (x j - x i) ε)⁻¹)
 
-/-- Coordinate evaluation of `truncatedDysonDrift`. -/
+/-- Coordinate evaluation of {name}`truncatedDysonDrift`. -/
 theorem truncatedDysonDrift_apply (ε : ℝ) (n : ℕ) (x : Fin n → ℝ) (i : Fin n) :
     truncatedDysonDrift ε n x i =
       (n : ℝ)⁻¹ *
@@ -389,7 +411,7 @@ theorem truncatedDysonDrift_apply (ε : ℝ) (n : ℕ) (x : Fin n → ℝ) (i : 
           ∑ j ∈ Finset.Iio i, (max (x j - x i) ε)⁻¹) :=
   (rfl)
 
-/-- For at most one particle (`n ≤ 1`), `truncatedDysonDrift ε n = 0`. -/
+/-- For at most one particle ($`n \le 1`), {lean}`truncatedDysonDrift ε n = 0`. -/
 theorem truncatedDysonDrift_of_le_one (ε : ℝ) {n : ℕ} (hn : n ≤ 1) :
     truncatedDysonDrift ε n = 0 := by
   have : Subsingleton (Fin n) := Fin.subsingleton_iff_le_one.2 hn
@@ -398,24 +420,25 @@ theorem truncatedDysonDrift_of_le_one (ε : ℝ) {n : ℕ} (hn : n ≤ 1) :
   have hIio : Finset.Iio i = ∅ := by ext j; simp [Subsingleton.elim j i]
   simp [truncatedDysonDrift_apply, hIoi, hIio]
 
-/-- The `ε`-truncated Dyson drift of an empty particle system vanishes. -/
+/-- The {lean}`ε`-truncated Dyson drift of an empty particle system vanishes. -/
 @[simp]
 theorem truncatedDysonDrift_zero (ε : ℝ) : truncatedDysonDrift ε 0 = 0 :=
   truncatedDysonDrift_of_le_one ε (Nat.zero_le 1)
 
-/-- The `ε`-truncated Dyson drift of a single particle vanishes. -/
+/-- The {lean}`ε`-truncated Dyson drift of a single particle vanishes. -/
 @[simp]
 theorem truncatedDysonDrift_one (ε : ℝ) : truncatedDysonDrift ε 1 = 0 :=
   truncatedDysonDrift_of_le_one ε le_rfl
 
-/-- Shifting every coordinate by the same constant leaves `truncatedDysonDrift` unchanged. -/
+/-- Shifting every coordinate by the same constant leaves {name}`truncatedDysonDrift` unchanged. -/
 @[simp]
 theorem truncatedDysonDrift_add_const (ε : ℝ) (n : ℕ) (x : Fin n → ℝ) (c : ℝ) :
     truncatedDysonDrift ε n (fun i ↦ x i + c) = truncatedDysonDrift ε n x := by
   ext i; simp [truncatedDysonDrift_apply]
 
-/-- On the `ε`-interior of the open Weyl chamber (`∀ i < j, ε ≤ x i - x j`), the `ε`-truncated
-drift agrees with `dysonDrift n`. -/
+/-- On the {lean}`ε`-interior of the open Weyl chamber
+({lean}`∀ i j : Fin n, i < j → ε ≤ x i - x j`), the {lean}`ε`-truncated drift agrees with
+{lean}`dysonDrift n`. -/
 theorem truncatedDysonDrift_eq_dysonDrift {ε : ℝ} {n : ℕ} {x : Fin n → ℝ}
     (hx : ∀ i j : Fin n, i < j → ε ≤ x i - x j) :
     truncatedDysonDrift ε n x = dysonDrift n x := by
@@ -425,21 +448,22 @@ theorem truncatedDysonDrift_eq_dysonDrift {ε : ℝ} {n : ℕ} {x : Fin n → �
     (Finset.sum_congr rfl fun j hj ↦ by rw [max_eq_left (hx i j (Finset.mem_Ioi.1 hj))])
     (Finset.sum_congr rfl fun j hj ↦ by rw [max_eq_left (hx j i (Finset.mem_Iio.1 hj))]))
 
-/-- Antisymmetric pairing formula for `truncatedDysonDrift`. -/
+/-- Antisymmetric pairing formula for {name}`truncatedDysonDrift`. -/
 theorem sum_mul_truncatedDysonDrift_eq_sum_Ioi (ε : ℝ) (n : ℕ) (w x : Fin n → ℝ) :
     ∑ i : Fin n, w i * truncatedDysonDrift ε n x i =
       (n : ℝ)⁻¹ * ∑ i : Fin n, ∑ j ∈ Finset.Ioi i, (w i - w j) * (max (x i - x j) ε)⁻¹ := by
   simp_rw [truncatedDysonDrift_apply, ← mul_left_comm (n : ℝ)⁻¹, ← Finset.mul_sum,
     Finset.sum_mul_sum_Ioi_sub_sum_Iio]
 
-/-- The `ε`-truncated Dyson drift has zero coordinate sum at every configuration. -/
+/-- The {lean}`ε`-truncated Dyson drift has zero coordinate sum at every configuration. -/
 @[simp]
 theorem sum_truncatedDysonDrift_eq_zero (ε : ℝ) (n : ℕ) (x : Fin n → ℝ) :
     ∑ i : Fin n, truncatedDysonDrift ε n x i = 0 := by
   simpa using sum_mul_truncatedDysonDrift_eq_sum_Ioi ε n (fun _ ↦ 1) x
 
-/-- **Global monotone dissipativity of `truncatedDysonDrift`.** For `ε > 0`, `truncatedDysonDrift`
-is dissipative on the entire space `Fin n → ℝ`, without restricting to ordered configurations. -/
+/-- *Global monotone dissipativity of {name}`truncatedDysonDrift`.* For $`\varepsilon > 0`,
+{name}`truncatedDysonDrift` is dissipative on the entire space {lean}`Fin n → ℝ`, without
+restricting to ordered configurations. -/
 theorem sum_truncatedDysonDrift_sub_mul_sub_nonpos {ε : ℝ} (hε : 0 < ε) (n : ℕ)
     (x y : Fin n → ℝ) :
     ∑ i : Fin n,
@@ -454,8 +478,9 @@ theorem sum_truncatedDysonDrift_sub_mul_sub_nonpos {ε : ℝ} (hε : 0 < ε) (n 
   · exact mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.2 h) (sub_nonneg.2 (hanti h))
   · exact mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 h) (sub_nonpos.2 (hanti h))
 
-/-- **Uniform supremum-norm bound on `truncatedDysonDrift`.** For `ε > 0`, every coordinate of
-`truncatedDysonDrift ε n x` has absolute value at most `ε⁻¹`, uniformly in `n` and `x`. -/
+/-- *Uniform supremum-norm bound on {name}`truncatedDysonDrift`.* For $`\varepsilon > 0`, every
+coordinate of {lean}`truncatedDysonDrift ε n x` has absolute value at most $`\varepsilon^{-1}`,
+uniformly in {lean}`n` and {lean}`x`. -/
 theorem norm_truncatedDysonDrift_le {ε : ℝ} (hε : 0 < ε) (n : ℕ) (x : Fin n → ℝ) :
     ‖truncatedDysonDrift ε n x‖ ≤ ε⁻¹ := by
   refine (pi_norm_le_iff_of_nonneg (inv_nonneg.2 hε.le)).2 fun i ↦ ?_
@@ -499,8 +524,9 @@ private theorem abs_truncatedGap_sub_le {ε : ℝ} (hε : 0 < ε) {n : ℕ}
     _ ≤ (2 * dist x y) / (ε * ε) := div_le_div_of_nonneg_right hgap (mul_pos hε hε).le
     _ = 2 * ε⁻¹ ^ 2 * dist x y := by rw [div_eq_inv_mul, mul_inv, sq]; ring
 
-/-- **Global Lipschitz continuity of `truncatedDysonDrift`.** For `ε > 0`, `truncatedDysonDrift ε n`
-is globally `(2 ε⁻²)`-Lipschitz on `Fin n → ℝ` in the supremum metric, uniformly in `n`. -/
+/-- *Global Lipschitz continuity of {name}`truncatedDysonDrift`.* For $`\varepsilon > 0`,
+{lean}`truncatedDysonDrift ε n` is globally $`(2 \varepsilon^{-2})`-Lipschitz on {lean}`Fin n → ℝ`
+in the supremum metric, uniformly in {lean}`n`. -/
 theorem lipschitzWith_truncatedDysonDrift {ε : ℝ} (hε : 0 < ε) (n : ℕ) :
     LipschitzWith (2 * ε⁻¹ ^ 2).toNNReal (truncatedDysonDrift ε n) := by
   refine LipschitzWith.of_dist_le_mul fun x y ↦ ?_
@@ -536,7 +562,8 @@ theorem lipschitzWith_truncatedDysonDrift {ε : ℝ} (hε : 0 < ε) (n : ℕ) :
       ≤ (n : ℝ)⁻¹ * ((n : ℝ) * L) := mul_le_mul_of_nonneg_left hsum (by positivity)
     _ = L := inv_mul_cancel_left₀ (Nat.cast_ne_zero.2 hn.ne') _
 
-/-- `truncatedDysonDrift ε n` is globally continuous on `Fin n → ℝ` for every `ε > 0`. -/
+/-- {lean}`truncatedDysonDrift ε n` is globally continuous on {lean}`Fin n → ℝ` for every
+$`\varepsilon > 0`. -/
 theorem continuous_truncatedDysonDrift {ε : ℝ} (hε : 0 < ε) (n : ℕ) :
     Continuous (truncatedDysonDrift ε n) :=
   (lipschitzWith_truncatedDysonDrift hε n).continuous

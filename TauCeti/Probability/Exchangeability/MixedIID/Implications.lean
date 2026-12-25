@@ -6,23 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Exchangeability.MixedIID.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic implications from mixed i.i.d.-ness
 
-This file records the first implication out of the mixed-i.i.d. API:
-mixed i.i.d. processes are exchangeable.  The definition
-`MixedIIDWith μ X ν` already states that every injective finite coordinate selection
-has the same product-mixture law, so the exchangeability proof is just the specialization to
-the permuted and identity selections of `Fin n`.
+This file records the first implication out of the mixed-i.i.d. API: mixed i.i.d. processes are
+exchangeable. The definition {name (full := TauCeti.Probability.MixedIIDWith)}`MixedIIDWith` applied
+to μ, X and ν already states that every injective finite coordinate selection has the same
+product-mixture law, so the exchangeability proof is just the specialization to the permuted and
+identity selections of {forward_lean}`Fin n`.
 
 The contractability corollaries use the same injective-block identity, since strictly increasing
 finite selections are injective.
 
-These declarations follow the `cameronfreer/exchangeability` implication lattice
-pinned at `e0532e59ceff23edab44dda9ab0655debbc9cc22`, but use Tau Ceti's current
-`MixedIIDWith` API, where the finite-block mixture identity is already stated for
-arbitrary injective selections.
+These declarations follow the
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) implication lattice
+pinned at
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22),
+but use Tau Ceti's current {name (full := TauCeti.Probability.MixedIIDWith)}`MixedIIDWith` API,
+where the finite-block mixture identity is already stated for arbitrary injective selections.
 -/
 
 public section

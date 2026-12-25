@@ -12,24 +12,27 @@ import TauCeti.Algebra.BigOperators.Finset.WeightedVariance
 import TauCeti.Probability.Distributions.Mixture.Basic
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite mixtures of real Gaussian laws
 
-A scalar Gaussian mixture with simplex weights `p`, means `m` and variances `v` is the finite
-weighted sum `∑ i, pᵢ • N(mᵢ, vᵢ)`. Every parameter value gives a probability measure; a
+A scalar Gaussian mixture with simplex weights $`p`, means $`m` and variances $`v` is the finite
+weighted sum $`\sum_i p_i \cdot N(m_i, v_i)`. Every parameter value gives a probability measure; a
 component of variance zero is the Dirac mass at its mean.
 
-This file provides the construction and its categorical-mixture presentation, the decomposition
-into the atoms of the zero-variance components and the weighted Gaussian density of the others,
-the density and Radon--Nikodym interfaces, parameter measurability, finite-mixture integration,
-the transforms, and the mean and variance. The exponential-integrability domain is all of `ℝ`,
-the mgf is `∑ i, pᵢ * exp (mᵢ t + vᵢ t² / 2)`, and the variance is the law of total variance
-`∑ i, pᵢ * (vᵢ + (mᵢ - mMean)²)` with `mMean = ∑ i, pᵢ * mᵢ`.
+This file provides the construction and its categorical-mixture presentation, the decomposition into
+the atoms of the zero-variance components and the weighted Gaussian density of the others, the
+density and Radon--Nikodym interfaces, parameter measurability, finite-mixture integration, the
+transforms, and the mean and variance. The exponential-integrability domain is all of $`\mathbb{R}`,
+the mgf is $`\sum_i p_i \exp(m_i t + v_i t^2 / 2)`, and the variance is the law of total variance
+$`\sum_i p_i (v_i + (m_i - \operatorname{mMean})^2)` with $`\operatorname{mMean} = \sum_i p_i m_i`.
 
 ## References
 
-* G. McLachlan and D. Peel, *Finite Mixture Models*, Wiley (2000), Chapter 1.
+* G. McLachlan and D. Peel, _Finite Mixture Models_, Wiley (2000), Chapter 1.
 -/
 
 public section
@@ -44,7 +47,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι]
 variable {p : StdSimplex ℝ≥0 ι} {m : ι → ℝ} {v : ι → ℝ≥0}
 
-/-- The finite mixture of the real Gaussian laws `N(m i, v i)` with weights `p`. -/
+/-- The finite mixture of the real Gaussian laws $`N(m(i), v(i))` with weights {lean}`p`. -/
 def gaussianMixtureMeasure (p : StdSimplex ℝ≥0 ι) (m : ι → ℝ) (v : ι → ℝ≥0) : Measure ℝ :=
   finiteMixtureMeasure p fun i ↦ gaussianReal (m i) (v i)
 
@@ -110,8 +113,8 @@ theorem measurable_gaussianMixtureMeasure :
 
 /-! ### Densities -/
 
-/-- The real density of the continuous part of a Gaussian mixture: the weighted sum of the
-Gaussian densities. Zero-variance components contribute nothing, since `gaussianPDFReal m 0`
+/-- The real density of the continuous part of a Gaussian mixture: the weighted sum of the Gaussian
+densities. Zero-variance components contribute nothing, since {forward_lean}`gaussianPDFReal m 0`
 vanishes. -/
 def gaussianMixturePDFReal (p : StdSimplex ℝ≥0 ι) (m : ι → ℝ) (v : ι → ℝ≥0) (x : ℝ) : ℝ :=
   ∑ i, (p.weights i : ℝ) * gaussianPDFReal (m i) (v i) x
@@ -172,7 +175,7 @@ theorem measurable_gaussianMixturePDF (p : StdSimplex ℝ≥0 ι) (m : ι → �
     Measurable (gaussianMixturePDF p m v) :=
   (measurable_gaussianMixturePDFReal p m v).ennreal_ofReal
 
-/-- **Atomic and continuous decomposition.** A Gaussian mixture is the sum of the weighted
+/-- *Atomic and continuous decomposition.* A Gaussian mixture is the sum of the weighted
 Dirac masses of its zero-variance components and of Lebesgue measure weighted by the mixture
 density. -/
 theorem gaussianMixtureMeasure_eq_sum_dirac_add_withDensity [DecidablePred fun i : ι ↦ v i = 0]
@@ -342,7 +345,7 @@ theorem integral_sq_gaussianMixtureMeasure (p : StdSimplex ℝ≥0 ι) (m : ι �
   rw [integral_gaussianMixtureMeasure (integrable_pow_gaussianMixtureMeasure p m v 2)]
   simp [integral_sq_gaussianReal]
 
-/-- **Law of total variance** for a Gaussian mixture: the weighted component variance plus the
+/-- *Law of total variance* for a Gaussian mixture: the weighted component variance plus the
 weighted spread of the component means about the overall mean. -/
 theorem variance_id_gaussianMixtureMeasure (p : StdSimplex ℝ≥0 ι) (m : ι → ℝ) (v : ι → ℝ≥0) :
     Var[id; gaussianMixtureMeasure p m v] =

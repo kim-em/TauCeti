@@ -13,6 +13,9 @@ public import TauCeti.Probability.Process.Array.RowCoding
 import TauCeti.Probability.DeFinetti.Coding
 -- Non-public: measurability of pushforward on probability measures is used in the symmetry proof.
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coupled row coding for separately exchangeable arrays
@@ -22,44 +25,46 @@ sample from one random path law, using independent uniform noise for the rows.  
 level of the Aldous--Hoover argument, it is essential to retain that random path law as a
 coordinate: column permutations act on it by pushforward, rather than leaving it fixed.
 
-The general construction in `Probability.Process.Array.RowCoding` provides the canonical joint
-law. If `π` is a law on probability measures on path space, `arrayRowCodingLaw π` is the law of
+The general construction in {module}`TauCeti.Probability.Process.Array.RowCoding` provides the
+canonical joint law. If $`\pi` is a law on probability measures on path space,
+$`\operatorname{arrayRowCodingLaw}(\pi)` is the law of
 
-```text
+```
 (P, (i, j) ↦ unitIntervalCoding (ℕ → α) P (Uᵢ) j),
 ```
 
-where `P` has law `π` and the `Uᵢ` are independent uniform variables.  A directing measure for
+where $`P` has law $`\pi` and the $`U_i` are independent uniform variables.  A directing measure for
 the row process of an array identifies its joint law with this canonical law.  For a separately
 exchangeable array, the canonical law retains the full two-axis symmetry: row permutations act
 on the coded array alone, while column permutations act simultaneously on the array and by
-pushforward on `P`.
+pushforward on $`P`.
 
 This file stops short of the final Aldous--Hoover representation, which further resolves the
 random path law into column and cell noise.
 
 ## Main definitions and results
 
-* `TauCeti.Probability.ConditionallyIIDWith.jointLaw_arrayRow_eq_arrayRowCodingLaw` -- a row
-  directing measure identifies the original coupled law with the canonical coding law;
-* `TauCeti.Probability.SeparatelyExchangeable.map_pairReindex_arrayRowCodingLaw_eq` -- the coupled
-  coding law inherits the two-axis equivariance of the directing measure and the array.
+* {forward}`TauCeti.Probability.ConditionallyIIDWith.jointLaw_arrayRow_eq_arrayRowCodingLaw` -- a
+  row directing measure identifies the original coupled law with the canonical coding law;
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.map_pairReindex_arrayRowCodingLaw_eq` -- the
+  coupled coding law inherits the two-axis equivariance of the directing measure and the array.
 
 Conversely, the canonical coupled law has the same equivariance whenever its mixing law is
 invariant under column permutations, whether or not it comes from an exchangeable array
-(`TauCeti.Probability.map_pairReindex_arrayRowCodingLaw_eq_of_col_invariant`, in
-`Probability.Process.Array.RowCoding`).
+({name}`TauCeti.Probability.map_pairReindex_arrayRowCodingLaw_eq_of_col_invariant`, in
+{module}`TauCeti.Probability.Process.Array.RowCoding`).
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables", *Journal of
   Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Lemma 4.22, for randomization by a
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Lemma 4.22, for randomization by a
   uniform variable.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats sequences rather than
-arrays.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+sequences rather than arrays.
 -/
 
 public section

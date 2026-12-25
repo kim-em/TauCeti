@@ -12,27 +12,28 @@ import TauCeti.MeasureTheory.Measure.CharacteristicFunction.AddCircle
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Map
 
+set_option doc.verso true
+
 /-!
 # Wrapped normal laws
 
-The wrapped normal law on `AddCircle (2 * π)` is a Gaussian angle read modulo `2 * π`.
-Its parameters are a circle location and a nonnegative variance; zero variance gives a
-Dirac mass. Rotation changes the location, and convolution adds locations and variances.
+The wrapped normal law on $`\operatorname{AddCircle}(2 \cdot \pi)` is a Gaussian angle read modulo
+$`2 \cdot \pi`. Its parameters are a circle location and a nonnegative variance; zero variance gives
+a Dirac mass. Rotation changes the location, and convolution adds locations and variances.
 
-The integer Fourier moments are `fourier n m * exp (-v * n² / 2)`. In particular, the
-first trigonometric moment has modulus `exp (-v / 2)`, giving circular variance
-`1 - exp (-v / 2)`. These formulas use the characteristic kernel `exp (i t x)`.
-The location is a circle element, so the law and its Fourier moments do not depend on a
-chosen real representative.
+The integer Fourier moments are $`\operatorname{fourier}(n, m) \cdot \exp(-v \cdot n^2 / 2)`. In
+particular, the first trigonometric moment has modulus $`\exp (-v / 2)`, giving circular variance
+$`1 - \exp (-v / 2)`. These formulas use the characteristic kernel $`\exp(i(t, x))`. The location is
+a circle element, so the law and its Fourier moments do not depend on a chosen real representative.
 
-The family is jointly measurable and weakly continuous, including its Dirac boundary.
-The construction reuses Mathlib's Gaussian pushforward, characteristic-function and
-convolution theorems, and follows the circle-law API of
-`TauCeti.Probability.wrappedCauchyMeasure`.
+The family is jointly measurable and weakly continuous, including its Dirac boundary. The
+construction reuses Mathlib's Gaussian pushforward, characteristic-function and convolution
+theorems, and follows the circle-law API of
+{name (scope := "TauCeti.Probability.Distributions.WrappedCauchy.Basic")}`TauCeti.Probability.wrappedCauchyMeasure`.
 
 ## References
 
-* K. V. Mardia and P. E. Jupp, *Directional Statistics*, Wiley, 2000, section 3.5.
+* K. V. Mardia and P. E. Jupp, _Directional Statistics_, Wiley, 2000, section 3.5.
 -/
 
 public section
@@ -44,8 +45,8 @@ open scoped NNReal
 
 namespace TauCeti.Probability
 
-/-- A centred Gaussian of variance `v`, read modulo `2 * π` and translated by the circle
-location `m`. -/
+/-- A centred Gaussian of variance {lean}`v`, read modulo $`2 \cdot \pi` and translated by the
+circle location {lean}`m`. -/
 def wrappedNormalMeasure (m : AddCircle (2 * π)) (v : ℝ≥0) : Measure (AddCircle (2 * π)) :=
   (gaussianReal 0 v).map fun x : ℝ ↦ m + (x : AddCircle (2 * π))
 
@@ -60,7 +61,7 @@ instance isProbabilityMeasure_wrappedNormalMeasure (m : AddCircle (2 * π)) (v :
   rw [wrappedNormalMeasure_def]
   infer_instance
 
-/-- A Gaussian with real mean `r` becomes wrapped normal with circle location `r` after
+/-- A Gaussian with real mean {lean}`r` becomes wrapped normal with circle location {lean}`r` after
 passing to the quotient. -/
 theorem wrappedNormalMeasure_coe (r : ℝ) (v : ℝ≥0) :
     wrappedNormalMeasure r v = (gaussianReal r v).map ((↑) : ℝ → AddCircle (2 * π)) := by
@@ -70,7 +71,7 @@ theorem wrappedNormalMeasure_coe (r : ℝ) (v : ℝ≥0) :
   simp only [Function.comp_def, AddCircle.coe_add]
 
 /-- Every wrapped normal law is the image of a standard Gaussian under the circle-valued
-map `x ↦ m + √v * x`. -/
+map $`x \mapsto m + \sqrt{v} \cdot x`. -/
 theorem wrappedNormalMeasure_eq_map_gaussianReal_zero_one (m : AddCircle (2 * π)) (v : ℝ≥0) :
     wrappedNormalMeasure m v =
       (gaussianReal 0 1).map fun x : ℝ ↦ m + ((√(v : ℝ) * x : ℝ) : AddCircle (2 * π)) := by
@@ -141,8 +142,8 @@ theorem integral_fourier_wrappedNormalMeasure (m : AddCircle (2 * π)) (v : ℝ�
   push_cast
   ring_nf
 
-/-- The first trigonometric moment has modulus `exp (-v / 2)`; hence the circular variance is
-`1 - exp (-v / 2)`, including at zero variance. -/
+/-- The first trigonometric moment has modulus {lean}`exp (-v / 2)`; hence the circular variance is
+{lean}`1 - exp (-v / 2)`, including at zero variance. -/
 theorem norm_integral_fourier_one_wrappedNormalMeasure (m : AddCircle (2 * π)) (v : ℝ≥0) :
     ‖∫ θ, AddCircle.fourier 1 θ ∂wrappedNormalMeasure m v‖ = Real.exp (-(v : ℝ) / 2) := by
   rw [integral_fourier_wrappedNormalMeasure, norm_mul, AddCircle.fourier_apply, Circle.norm_coe,
@@ -180,7 +181,7 @@ theorem HasLaw.add_const_wrappedNormalMeasure (hX : HasLaw X (wrappedNormalMeasu
   rw [← map_add_right_wrappedNormalMeasure]
   exact (hasLaw_map (measurable_add_const a).aemeasurable).comp hX
 
-/-- Reading a real Gaussian variable modulo `2 * π` gives the wrapped normal law. -/
+/-- Reading a real Gaussian variable modulo $`2 \cdot \pi` gives the wrapped normal law. -/
 theorem HasLaw.coe_wrappedNormalMeasure {X : Ω → ℝ} {r : ℝ}
     (hX : HasLaw X (gaussianReal r v) P) :
     HasLaw (fun ω ↦ (X ω : AddCircle (2 * π))) (wrappedNormalMeasure r v) P := by

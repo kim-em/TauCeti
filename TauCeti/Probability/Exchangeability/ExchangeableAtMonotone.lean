@@ -7,22 +7,28 @@ module
 
 public import TauCeti.Probability.Exchangeability.Basic
 import Mathlib.Logic.Equiv.Fintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity of finite exchangeability
 
-This file records the implication-lattice API for `ExchangeableAt`: if the first `n`
-coordinates have permutation-invariant law, then so do the first `m` coordinates for every
-`m ≤ n`. The proof is the finite-dimensional marginal argument: extend a permutation of
-`Fin m` to one of `Fin n`, use exchangeability at `n`, and project the `n`-prefix law back to
-the first `m` coordinates.
+This file records the implication-lattice API for {name}`TauCeti.Probability.ExchangeableAt`: if the
+first $`n` coordinates have permutation-invariant law, then so do the first $`m` coordinates for
+every $`m \le n`. The proof is the finite-dimensional marginal argument: extend a permutation of
+{forward_lean}`Fin m` to one of {forward_lean}`Fin n`, use exchangeability at $`n`, and project the
+$`n`-prefix law back to the first $`m` coordinates.
 
-The permutation-extension step reuses Mathlib's `Equiv.Perm.exists_extending_pair`; the
-measure-level projection step reuses Tau Ceti's `map_blockLaw_reindex` and `map_prefixLaw_castLE`.
+The permutation-extension step reuses Mathlib's {name}`Equiv.Perm.exists_extending_pair`; the
+measure-level projection step reuses Tau Ceti's
+{name (full := TauCeti.Probability.map_blockLaw_reindex)}`map_blockLaw_reindex` and
+{name (full := TauCeti.Probability.map_prefixLaw_castLE)}`map_prefixLaw_castLE`.
 
 This projection argument is adapted from Tau Ceti's credited
-`Exchangeable.blockLaw_eq_prefixLaw_of_injective` proof in `Contractability.lean`, following the
-`cameronfreer/exchangeability` sources.
+{name (scope := "TauCeti.Probability.Exchangeability.Contractability")}`TauCeti.Probability.Exchangeable.blockLaw_eq_prefixLaw_of_injective`
+proof in {module -checked}`TauCeti.Probability.Exchangeability.Contractability`, following the
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) sources.
 -/
 
 public section
@@ -39,8 +45,8 @@ variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
 namespace ExchangeableAt
 
-/-- An exchangeable `n`-prefix has the prefix law on every injective `m`-subselection inside
-that prefix. -/
+/-- An exchangeable {lean}`n`-prefix has the prefix law on every injective {lean}`m`-subselection
+inside that prefix. -/
 theorem blockLaw_eq_prefixLaw_of_injective {μ : Measure Ω} {X : ℕ → Ω → α} {m n : ℕ}
     (h : ExchangeableAt μ X n) (k : Fin m → Fin n) (hk : Function.Injective k)
     (hX : ∀ i : Fin n, AEMeasurable (X i.val) μ) :
@@ -68,7 +74,8 @@ theorem blockLaw_eq_prefixLaw_of_injective {μ : Measure Ω} {X : ℕ → Ω →
     (Measure.map (fun x : Fin n → α => fun i : Fin m => x (Fin.castLE hmn i))) hperm
   rwa [hLHS, hRHS] at key
 
-/-- Finite exchangeability at length `n` descends to every shorter prefix length `m ≤ n`. -/
+/-- Finite exchangeability at length {lean}`n` descends to every shorter prefix length $`m \le n`.
+-/
 theorem of_le {μ : Measure Ω} {X : ℕ → Ω → α} {m n : ℕ}
     (h : ExchangeableAt μ X n) (hmn : m ≤ n)
     (hX : ∀ i : Fin n, AEMeasurable (X i.val) μ) :
@@ -80,7 +87,7 @@ theorem of_le {μ : Measure Ω} {X : ℕ → Ω → α} {m n : ℕ}
       exact τ.injective (Fin.castLE_injective hmn hij))
     hX
 
-/-- Exchangeability at `n + 1` descends to exchangeability at `n`. -/
+/-- Exchangeability at $`n + 1` descends to exchangeability at {lean}`n`. -/
 theorem pred {μ : Measure Ω} {X : ℕ → Ω → α} {n : ℕ}
     (h : ExchangeableAt μ X (n + 1))
     (hX : ∀ i : Fin (n + 1), AEMeasurable (X i.val) μ) :

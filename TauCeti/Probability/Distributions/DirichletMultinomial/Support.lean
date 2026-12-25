@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.DirichletMultinomial.Basic
 public import TauCeti.MeasureTheory.Measure.Support
 
+set_option doc.verso true
+
 /-!
 # Topological support of Dirichlet-multinomial laws
 
@@ -20,7 +22,7 @@ invalid concentrations give empty support.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 40.
 -/
 
@@ -47,10 +49,10 @@ theorem support_dirichletMultinomialMeasure (n : ℕ) (a : ι → ℝ) :
     exact dirichletMultinomialMeasure_singleton_ne_zero_iff ha n k
   · simp [ha]
 
-/-- Arbitrary labels of a Dirichlet-multinomial count vector have support equal to the labels
-of the count antidiagonal for valid concentrations, and empty support otherwise. Labels need
-not be injective. Taking `f := multinomialToEuclidean` gives the exact support of the Euclidean
-cast law, with no additional limit points. -/
+/-- Arbitrary labels of a Dirichlet-multinomial count vector have support equal to the labels of the
+count antidiagonal for valid concentrations, and empty support otherwise. Labels need not be
+injective. Taking {lean}`f` to be {name}`multinomialToEuclidean` gives the exact support of the
+Euclidean cast law, with no additional limit points. -/
 @[simp]
 theorem support_map_dirichletMultinomialMeasure {E : Type*} [TopologicalSpace E]
     [T1Space E] [MeasurableSpace E] [BorelSpace E]

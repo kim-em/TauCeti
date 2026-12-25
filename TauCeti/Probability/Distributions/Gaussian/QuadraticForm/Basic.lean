@@ -11,50 +11,50 @@ public import TauCeti.Probability.Distributions.Gaussian.ChiSquared
 public import TauCeti.Probability.Distributions.Gaussian.Multivariate
 import TauCeti.Analysis.Matrix.Eigenvalues.OperatorNorm
 import TauCeti.Analysis.SpecialFunctions.Exp.QuadraticBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment-generating functions of Gaussian quadratic forms
 
-Let `S` be the matrix parameter of a centred multivariate Gaussian and `Θ` a real symmetric
-matrix. This file determines exactly when the quadratic statistic `x ↦ ⟪x, Θ x⟫` of that Gaussian
-vector has finite exponential moments of order `t`, and computes its moment-generating function
-there:
+Let $`S` be the matrix parameter of a centred multivariate Gaussian and $`\Theta` a real symmetric
+matrix. This file determines exactly when the quadratic statistic
+$`x \mapsto \langle x, \Theta x \rangle` of that Gaussian vector has finite exponential moments of
+order $`t`, and computes its moment-generating function there:
 
-* the integrand is integrable exactly when the pencil `1 - (2 * t) • (√S * Θ * √S)` is positive
-  definite, where `√S = CFC.sqrt S`, with no hypothesis on `S`; and
+* the integrand is integrable exactly when the pencil
+  $`1 - (2 \cdot t) \cdot (\sqrt{S} \cdot \Theta \cdot \sqrt{S})` is positive definite, where
+  $`\sqrt{S}` is {name}`CFC.sqrt` applied to $`S`, with no hypothesis on $`S`; and
 * on that domain the moment-generating function is
-  `det (1 - (2 * t) • (√S * Θ * √S)) ^ (-1 / 2)`, which for positive-semidefinite `S` is
-  `det (1 - (2 * t) • (Θ * S)) ^ (-1 / 2)`.
+  $`\det (1 - (2 \cdot t) \cdot (\sqrt{S} \cdot \Theta \cdot \sqrt{S}))^{-1 / 2}`, which for
+  positive-semidefinite $`S` is $`\det (1 - (2 \cdot t) \cdot (\Theta \cdot S))^{-1 / 2}`.
 
 The same results are stated for the standard Gaussian vector, in terms of the eigenvalues of the
 symmetric matrix. The one-dimensional building blocks, the exponential moments of a weighted sum
 of squares of independent standard Gaussian coordinates, live in
-`TauCeti.Probability.Distributions.Gaussian.ChiSquared`.
+{module}`TauCeti.Probability.Distributions.Gaussian.ChiSquared`.
 
 ## Main results
 
-* `TauCeti.Probability.mem_integrableExpSet_inner_toEuclideanLin_multivariateGaussian_iff` — the
-  exact
-  exponential-integrability domain of a Gaussian quadratic form;
-* `TauCeti.Probability.mgf_inner_toEuclideanLin_multivariateGaussian_sqrt` and
-  `TauCeti.Probability.mgf_inner_toEuclideanLin_multivariateGaussian` — its moment-generating
-  function on
-  that domain, in terms of the sandwich `√S * Θ * √S` and, for positive-semidefinite `S`, of
-  `Θ * S`;
-* `TauCeti.Probability.cgf_inner_toEuclideanLin_multivariateGaussian_sqrt` and
-  `TauCeti.Probability.cgf_inner_toEuclideanLin_multivariateGaussian` — the cumulant-generating
-  function,
-  `-1 / 2` times the real logarithm of the same determinants;
-* `TauCeti.Probability.mem_integrableExpSet_inner_toEuclideanLin_stdGaussian_iff` and
-  `TauCeti.Probability.mgf_inner_toEuclideanLin_stdGaussian` — the same results for the standard
-  Gaussian,
-  in terms of the eigenvalues of the symmetric matrix;
-* `Matrix.integral_exp_mul_sum_mulVec_sq_pi_gaussianReal_le` — exponential-moment upper bound for
-  `∑ i, ((M *ᵥ g) i) ^ 2` under a standard Gaussian product measure.
+* {forward}`TauCeti.Probability.mem_integrableExpSet_inner_toEuclideanLin_multivariateGaussian_iff`
+  — the exact exponential-integrability domain of a Gaussian quadratic form;
+* {forward}`TauCeti.Probability.mgf_inner_toEuclideanLin_multivariateGaussian_sqrt` and
+  {forward}`TauCeti.Probability.mgf_inner_toEuclideanLin_multivariateGaussian` — its
+  moment-generating function on that domain, in terms of the sandwich
+  $`\sqrt{S} \cdot \Theta \cdot \sqrt{S}` and, for positive-semidefinite $`S`, of $`\Theta \cdot S`;
+* {forward}`TauCeti.Probability.cgf_inner_toEuclideanLin_multivariateGaussian_sqrt` and
+  {forward}`TauCeti.Probability.cgf_inner_toEuclideanLin_multivariateGaussian` — the
+  cumulant-generating function, $`-1 / 2` times the real logarithm of the same determinants;
+* {forward}`TauCeti.Probability.mem_integrableExpSet_inner_toEuclideanLin_stdGaussian_iff` and
+  {forward}`TauCeti.Probability.mgf_inner_toEuclideanLin_stdGaussian` — the same results for the
+  standard Gaussian, in terms of the eigenvalues of the symmetric matrix;
+* {forward}`Matrix.integral_exp_mul_sum_mulVec_sq_pi_gaussianReal_le` — exponential-moment upper
+  bound for $`\sum_i ((M g)_i)^2` under a standard Gaussian product measure.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley (1982), Theorem 1.2.6
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley (1982), Theorem 1.2.6
   (the multivariate Gaussian) and Theorem 3.2.3 (the Wishart moment-generating function, which
   is the product of these).
 -/
@@ -76,9 +76,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {B : Matrix ι ι ℝ} (hB :
   {t : ℝ}
 include hB
 
-/-- The exponential moment of order `t` of the quadratic form of a real symmetric matrix `B`
-under the standard Gaussian vector is finite exactly when `2 * t * λ < 1` for every eigenvalue
-`λ` of `B`. -/
+/-- The exponential moment of order {lean}`t` of the quadratic form of a real symmetric matrix
+{lean}`B` under the standard Gaussian vector is finite exactly when $`2 \cdot t \cdot \lambda < 1`
+for every eigenvalue $`\lambda` of {lean}`B`. -/
 theorem mem_integrableExpSet_inner_toEuclideanLin_stdGaussian_iff (t : ℝ) :
     t ∈ integrableExpSet (fun x ↦ ⟪x, B.toEuclideanLin x⟫)
         (stdGaussian (EuclideanSpace ℝ ι)) ↔
@@ -91,9 +91,9 @@ theorem mem_integrableExpSet_inner_toEuclideanLin_stdGaussian_iff (t : ℝ) :
   simp only [hB.inner_toEuclideanLin_sum_smul_eigenvectorBasis, RCLike.ofReal_real_eq_id, id_eq,
     Real.norm_eq_abs, sq_abs]
 
-/-- The moment-generating function of the quadratic form of a real symmetric matrix `B` under
-the standard Gaussian vector is `∏ j, (1 - 2 * t * λ j) ^ (-1 / 2)` over the eigenvalues `λ j`
-of `B`, on its domain. -/
+/-- The moment-generating function of the quadratic form of a real symmetric matrix {lean}`B` under
+the standard Gaussian vector is $`\prod_j (1 - 2 \cdot t \cdot \lambda_j)^{-1 / 2}` over the
+eigenvalues $`\lambda_j` of {lean}`B`, on its domain. -/
 theorem mgf_inner_toEuclideanLin_stdGaussian (ht : ∀ j, 2 * t * hB.eigenvalues j < 1) :
     mgf (fun x ↦ ⟪x, B.toEuclideanLin x⟫) (stdGaussian (EuclideanSpace ℝ ι)) t =
       ∏ j, (1 - 2 * t * hB.eigenvalues j) ^ (-1 / 2 : ℝ) := by
@@ -111,13 +111,14 @@ section multivariateGaussian
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {S Θ : Matrix ι ι ℝ} {t : ℝ}
 
-/-- The exponential moment of order `t` of the quadratic form `x ↦ ⟪x, Θ x⟫` of a real
-symmetric matrix `Θ` under the centred multivariate Gaussian with matrix parameter `S` is finite
-exactly when the pencil `1 - (2 * t) • (√S * Θ * √S)` is positive definite.
+/-- The exponential moment of order {lean}`t` of the quadratic form
+$`x \mapsto \langle x, \Theta x \rangle` of a real symmetric matrix {lean}`Θ` under the centred
+multivariate Gaussian with matrix parameter {lean}`S` is finite exactly when the pencil
+$`1 - (2 \cdot t) \cdot (\sqrt{S} \cdot \Theta \cdot \sqrt{S})` is positive definite.
 
-No hypothesis on `S` is needed. For a parameter that is not positive semidefinite it is not the
-law's covariance: Mathlib's `CFC.sqrt S` is then zero, the pencil is the identity, and the law is
-the Dirac measure at the origin. -/
+No hypothesis on {lean}`S` is needed. For a parameter that is not positive semidefinite it is not
+the law's covariance: Mathlib's {lean}`CFC.sqrt S` is then zero, the pencil is the identity, and the
+law is the Dirac measure at the origin. -/
 theorem mem_integrableExpSet_inner_toEuclideanLin_multivariateGaussian_iff (S : Matrix ι ι ℝ)
     (hΘ : Θ.IsHermitian) (t : ℝ) :
     t ∈ integrableExpSet (fun x ↦ ⟪x, Θ.toEuclideanLin x⟫)
@@ -132,9 +133,11 @@ theorem mem_integrableExpSet_inner_toEuclideanLin_multivariateGaussian_iff (S : 
     Function.comp_def]
   simp only [Matrix.inner_toEuclideanCLM_sqrt_toEuclideanLin]
 
-/-- On its exponential-integrability domain, the moment-generating function of the quadratic
-form `x ↦ ⟪x, Θ x⟫` of a real symmetric matrix `Θ` under the centred multivariate Gaussian
-with matrix parameter `S` is `det (1 - (2 * t) • (√S * Θ * √S)) ^ (-1 / 2)`, for every `S`. -/
+/-- On its exponential-integrability domain, the moment-generating function of the quadratic form
+$`x \mapsto \langle x, \Theta x \rangle` of a real symmetric matrix {lean}`Θ` under the centred
+multivariate Gaussian with matrix parameter {lean}`S` is
+$`\det (1 - (2 \cdot t) \cdot (\sqrt{S} \cdot \Theta \cdot \sqrt{S}))^{-1 / 2}`, for every
+{lean}`S`. -/
 theorem mgf_inner_toEuclideanLin_multivariateGaussian_sqrt (S : Matrix ι ι ℝ)
     (hΘ : Θ.IsHermitian) (ht : (1 - (2 * t) • (CFC.sqrt S * Θ * CFC.sqrt S)).PosDef) :
     mgf (fun x ↦ ⟪x, Θ.toEuclideanLin x⟫) (multivariateGaussian 0 S) t =
@@ -149,18 +152,21 @@ theorem mgf_inner_toEuclideanLin_multivariateGaussian_sqrt (S : Matrix ι ι ℝ
   rw [mgf_inner_toEuclideanLin_stdGaussian hB ht',
     Real.finsetProd_rpow _ _ (fun j _ ↦ by linarith [ht' j]) _, ← hdet]
 
-/-- On its exponential-integrability domain, the cumulant-generating function of the quadratic
-form `x ↦ ⟪x, Θ x⟫` of a real symmetric matrix `Θ` under the centred multivariate Gaussian
-with matrix parameter `S` is `-1 / 2 * log (det (1 - (2 * t) • (√S * Θ * √S)))`, for every `S`. -/
+/-- On its exponential-integrability domain, the cumulant-generating function of the quadratic form
+$`x \mapsto \langle x, \Theta x \rangle` of a real symmetric matrix {lean}`Θ` under the centred
+multivariate Gaussian with matrix parameter {lean}`S` is
+$`-1 / 2 \cdot \log (\det (1 - (2 \cdot t) \cdot (\sqrt{S} \cdot \Theta \cdot \sqrt{S})))`, for
+every {lean}`S`. -/
 theorem cgf_inner_toEuclideanLin_multivariateGaussian_sqrt (S : Matrix ι ι ℝ)
     (hΘ : Θ.IsHermitian) (ht : (1 - (2 * t) • (CFC.sqrt S * Θ * CFC.sqrt S)).PosDef) :
     cgf (fun x ↦ ⟪x, Θ.toEuclideanLin x⟫) (multivariateGaussian 0 S) t =
       -1 / 2 * Real.log (1 - (2 * t) • (CFC.sqrt S * Θ * CFC.sqrt S)).det := by
   rw [cgf, mgf_inner_toEuclideanLin_multivariateGaussian_sqrt S hΘ ht, Real.log_rpow ht.det_pos]
 
-/-- On its exponential-integrability domain, the moment-generating function of the quadratic
-form `x ↦ ⟪x, Θ x⟫` of a real symmetric matrix `Θ` under the centred multivariate Gaussian
-with positive-semidefinite covariance `S` is `det (1 - (2 * t) • (Θ * S)) ^ (-1 / 2)`. -/
+/-- On its exponential-integrability domain, the moment-generating function of the quadratic form
+$`x \mapsto \langle x, \Theta x \rangle` of a real symmetric matrix {lean}`Θ` under the centred
+multivariate Gaussian with positive-semidefinite covariance {lean}`S` is
+$`\det (1 - (2 \cdot t) \cdot (\Theta \cdot S))^{-1 / 2}`. -/
 theorem mgf_inner_toEuclideanLin_multivariateGaussian (hS : S.PosSemidef) (hΘ : Θ.IsHermitian)
     (ht : (1 - (2 * t) • (CFC.sqrt S * Θ * CFC.sqrt S)).PosDef) :
     mgf (fun x ↦ ⟪x, Θ.toEuclideanLin x⟫) (multivariateGaussian 0 S) t =
@@ -168,9 +174,10 @@ theorem mgf_inner_toEuclideanLin_multivariateGaussian (hS : S.PosSemidef) (hΘ :
   rw [mgf_inner_toEuclideanLin_multivariateGaussian_sqrt S hΘ ht,
     hS.det_one_sub_smul_sqrt_mul_mul_sqrt_eq_det_one_sub_smul_mul Θ (2 * t)]
 
-/-- On its exponential-integrability domain, the cumulant-generating function of the quadratic
-form `x ↦ ⟪x, Θ x⟫` of a real symmetric matrix `Θ` under the centred multivariate Gaussian
-with positive-semidefinite covariance `S` is `-1 / 2 * log (det (1 - (2 * t) • (Θ * S)))`. -/
+/-- On its exponential-integrability domain, the cumulant-generating function of the quadratic form
+$`x \mapsto \langle x, \Theta x \rangle` of a real symmetric matrix {lean}`Θ` under the centred
+multivariate Gaussian with positive-semidefinite covariance {lean}`S` is
+$`-1 / 2 \cdot \log (\det (1 - (2 \cdot t) \cdot (\Theta \cdot S)))`. -/
 theorem cgf_inner_toEuclideanLin_multivariateGaussian (hS : S.PosSemidef)
     (hΘ : Θ.IsHermitian) (ht : (1 - (2 * t) • (CFC.sqrt S * Θ * CFC.sqrt S)).PosDef) :
     cgf (fun x ↦ ⟪x, Θ.toEuclideanLin x⟫) (multivariateGaussian 0 S) t =
@@ -184,7 +191,7 @@ end TauCeti.Probability
 
 namespace Matrix
 
-/-- Exponential-moment upper bound for `∑ i, ((M *ᵥ g) i) ^ 2` under a standard Gaussian product
+/-- Exponential-moment upper bound for $`\sum_i ((M g)_i)^2` under a standard Gaussian product
 measure. -/
 theorem integral_exp_mul_sum_mulVec_sq_pi_gaussianReal_le {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq κ] (M : Matrix ι κ ℝ) {s : ℝ} (hs_nonneg : 0 ≤ s)

@@ -11,30 +11,33 @@ import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.Probability.Cdf.Density
 import TauCeti.Probability.Distributions.Gaussian.Cdf
 import TauCeti.Probability.Distributions.Mixture.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cdfs and quantiles of noncentral t laws
 
-For positive degrees `ν`, the cdf of the noncentral t law at `x` is the integral of
-`Φ(x √(v / ν) - δ)` against the chi-squared law with `ν` degrees of freedom, where `Φ` is the
-standard Gaussian cdf. Since the density is positive everywhere, the cdf is continuous and
-strictly increasing on the whole line. Every interior quantile is therefore the unique real root
-of this mixture cdf, and the quantile is continuous and strictly increasing on `(0, 1)`, with
-limits minus and plus infinity at the endpoints.
+For positive degrees $`\nu`, the cdf of the noncentral t law at $`x` is the integral of
+$`\Phi(x \sqrt{v / \nu} - \delta)` against the chi-squared law with $`\nu` degrees of freedom, where
+$`\Phi` is the standard Gaussian cdf. Since the density is positive everywhere, the cdf is
+continuous and strictly increasing on the whole line. Every interior quantile is therefore the
+unique real root of this mixture cdf, and the quantile is continuous and strictly increasing on
+$`(0, 1)`, with limits minus and plus infinity at the endpoints.
 
 ## Main results
 
-* `TauCeti.Probability.cdf_noncentralTMeasure_eq` — the cdf as a chi-squared mixture of standard
-  Gaussian cdfs.
-* `TauCeti.Probability.strictMono_cdf_noncentralTMeasure` and
-  `TauCeti.Probability.continuous_cdf_noncentralTMeasure` — the cdf is a continuous strictly
-  increasing function.
-* `TauCeti.Probability.quantile_noncentralTMeasure_eq_iff` — the quantile is the unique root of
-  the mixture cdf.
+* {forward}`TauCeti.Probability.cdf_noncentralTMeasure_eq` — the cdf as a chi-squared mixture of
+  standard Gaussian cdfs.
+* {forward}`TauCeti.Probability.strictMono_cdf_noncentralTMeasure` and
+  {forward}`TauCeti.Probability.continuous_cdf_noncentralTMeasure` — the cdf is a continuous
+  strictly increasing function.
+* {forward}`TauCeti.Probability.quantile_noncentralTMeasure_eq_iff` — the quantile is the unique
+  root of the mixture cdf.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 31.
 -/
 
@@ -48,9 +51,9 @@ namespace TauCeti.Probability
 
 variable {ν δ u x : ℝ}
 
-/-- For positive degrees, the cdf of the noncentral t law at `x` is the integral of
-`Φ(x √(v / ν) - δ)` against the chi-squared law with `ν` degrees of freedom, where `Φ` is the
-standard Gaussian cdf. -/
+/-- For positive degrees, the cdf of the noncentral t law at {lean}`x` is the integral of
+$`\Phi(x \sqrt{v / \nu} - \delta)` against the chi-squared law with {lean}`ν` degrees of freedom,
+where $`\Phi` is the standard Gaussian cdf. -/
 theorem cdf_noncentralTMeasure_eq (hν : 0 < ν) (δ x : ℝ) :
     cdf (noncentralTMeasure ν δ) x =
       ∫ v, cdf (gaussianReal 0 1) (x * √(v / ν) - δ) ∂chiSquaredMeasure ν := by
@@ -103,12 +106,12 @@ theorem quantile_noncentralTMeasure_eq_iff (hν : 0 < ν) (δ : ℝ) (hu : u ∈
     exact Measure.quantile_cdf _ ((strictMono_cdf_noncentralTMeasure hν δ).strictMonoOn _)
       (by rw [h]; exact hu)
 
-/-- For positive degrees, the noncentral t quantile is strictly increasing on `(0, 1)`. -/
+/-- For positive degrees, the noncentral t quantile is strictly increasing on $`(0, 1)`. -/
 theorem strictMonoOn_quantile_noncentralTMeasure (hν : 0 < ν) (δ : ℝ) :
     StrictMonoOn (noncentralTMeasure ν δ).quantile (Ioo 0 1) :=
   Measure.strictMonoOn_quantile _ (continuous_cdf_noncentralTMeasure hν δ)
 
-/-- For positive degrees, the noncentral t quantile is continuous on `(0, 1)`. -/
+/-- For positive degrees, the noncentral t quantile is continuous on $`(0, 1)`. -/
 theorem continuousOn_quantile_noncentralTMeasure (hν : 0 < ν) (δ : ℝ) :
     ContinuousOn (noncentralTMeasure ν δ).quantile (Ioo 0 1) :=
   Measure.continuousOn_quantile _

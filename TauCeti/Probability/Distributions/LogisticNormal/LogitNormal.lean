@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.LogisticNormal.Basic
 public import TauCeti.Probability.Distributions.LogitNormal.Basic
 
+set_option doc.verso true
+
 /-!
 # Two-category logistic-normal laws
 
@@ -18,11 +20,12 @@ completing a scalar logit-normal variable by its complement recovers the entire 
 These measure identities transfer the scalar density, CDF, moments, and quantile theory to the
 two-category simplex law, including its zero-covariance boundary.
 
-The scalar Gaussian marginal uses Mathlib's `measurePreserving_eval_multivariateGaussian`.
+The scalar Gaussian marginal uses Mathlib's
+{name (full := ProbabilityTheory.measurePreserving_eval_multivariateGaussian)}`measurePreserving_eval_multivariateGaussian`.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 -/
 
@@ -37,7 +40,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- For two categories, the logistic chart consists of a sigmoid and its complement.
-The subtype index `j` selects the non-reference category. -/
+The subtype index {lean}`j` selects the non-reference category. -/
 theorem logisticNormalChart_eq_of_card_eq_two (hι : Fintype.card ι = 2) (r : ι)
     (j : {i // i ≠ r}) (z : EuclideanSpace ℝ {i // i ≠ r}) :
     logisticNormalChart r z =

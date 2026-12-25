@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Skellam.Basic
 public import TauCeti.Probability.Distributions.Poisson.Basic
 
+set_option doc.verso true
+
 /-!
 # Skellam transforms and convolution
 
@@ -85,7 +87,7 @@ theorem mgf_intCast_skellamMeasure (r₁ r₂ : ℝ≥0) (t : ℝ) :
     (fun x : ℝ => exp ((-t) * x))]
   rw [← mgf, ← mgf, mgf_id_map_cast_poissonMeasure, mgf_id_map_cast_poissonMeasure, ← exp_add]
 
-/-- The Skellam cumulant-generating function, valid on all of `ℝ`. -/
+/-- The Skellam cumulant-generating function, valid on all of $`\mathbb{R}`. -/
 @[simp]
 theorem cgf_intCast_skellamMeasure (r₁ r₂ : ℝ≥0) (t : ℝ) :
     cgf (Int.cast : ℤ → ℝ) (skellamMeasure r₁ r₂) t =

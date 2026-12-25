@@ -9,12 +9,14 @@ public import TauCeti.Probability.Distributions.IrwinHall.Cdf
 public import TauCeti.Probability.Quantile
 import TauCeti.Probability.Distributions.Dirac
 
+set_option doc.verso true
+
 /-!
 # Quantiles of Irwin–Hall laws
 
-For `n > 0` and `0 < u < 1`, the Irwin–Hall quantile is the unique root in `(0, n)`
+For $`n > 0` and $`0 < u < 1`, the Irwin–Hall quantile is the unique root in $`(0, n)`
 of its alternating truncated-power cdf. The quantile is continuous and strictly increasing
-in `u`, with one-sided limits `0` and `n`. Order zero has constant interior quantile zero.
+in $`u`, with one-sided limits $`0` and $`n`. Order zero has constant interior quantile zero.
 No choice of a polynomial branch or radical expression is needed at integer knots.
 
 The inverse characterizations and regularity use the shared measure-level quantile API,
@@ -22,7 +24,7 @@ together with the exact support and cdf of the Irwin–Hall law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), chapter 26.
 -/
 
@@ -34,7 +36,7 @@ namespace TauCeti.Probability
 
 variable {n : ℕ} {u x : ℝ}
 
-/-- Interior quantiles of positive-order Irwin–Hall laws lie strictly between `0` and `n`. -/
+/-- Interior quantiles of positive-order Irwin–Hall laws lie strictly between $`0` and {lean}`n`. -/
 theorem quantile_irwinHallMeasure_mem_Ioo (hn : 0 < n) (hu : u ∈ Ioo 0 1) :
     (irwinHallMeasure n).quantile u ∈ Ioo 0 (n : ℝ) := by
   have hroot := Measure.cdf_quantile _ (continuous_cdf_irwinHallMeasure hn) hu.1 hu.2
@@ -42,7 +44,7 @@ theorem quantile_irwinHallMeasure_mem_Ioo (hn : 0 < n) (hu : u ∈ Ioo 0 1) :
     (cdf_irwinHallMeasure_lt_one_iff n).1 (hroot.symm ▸ hu.2)⟩
 
 /-- An interior Irwin–Hall quantile is the unique root of the alternating truncated-power
-cdf. Every root lies in `(0, n)`, and the formula applies at integer knots as well. -/
+cdf. Every root lies in $`(0, n)`, and the formula applies at integer knots as well. -/
 theorem quantile_irwinHallMeasure_eq_iff (hn : 0 < n) (hu : u ∈ Ioo 0 1) :
     (irwinHallMeasure n).quantile u = x ↔
       (∑ k ∈ Finset.range (n + 1), (-1 : ℝ) ^ k * (n.choose k : ℝ) *
@@ -96,7 +98,7 @@ theorem tendsto_quantile_irwinHallMeasure_nhdsGT_zero (n : ℕ) :
     ((ae_mem_Icc_irwinHallMeasure n).mono fun _ hx ↦ hx.1)
     (fun _ hx ↦ (cdf_irwinHallMeasure_pos_iff (Nat.pos_of_ne_zero hn)).2 hx)
 
-/-- Irwin–Hall quantiles tend to `n` as the level tends to one from below,
+/-- Irwin–Hall quantiles tend to {lean}`n` as the level tends to one from below,
 including at order zero. -/
 theorem tendsto_quantile_irwinHallMeasure_nhdsLT_one (n : ℕ) :
     Tendsto (irwinHallMeasure n).quantile (𝓝[<] 1) (𝓝 (n : ℝ)) := by

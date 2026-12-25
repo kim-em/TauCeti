@@ -9,24 +9,27 @@ public import TauCeti.Probability.Distributions.Hypergeometric.Basic
 public import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 public import Mathlib.Probability.HasLaw
 import TauCeti.Data.Finset.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hypergeometric counts in uniform subsets
 
-Choosing uniformly among the `n`-element subsets of a finite population and counting the
+Choosing uniformly among the $`n`-element subsets of a finite population and counting the
 marked elements gives the hypergeometric law. The population and marked objects are labelled
 by an arbitrary type; only their cardinalities affect the count law. Marks outside the
 population have no effect. An oversized sample gives zero on both sides, because there are
 no subsets of that size.
 
-`Finset.map_card_inter_uniformOn_powersetCard` is the measure identity, and
-`ProbabilityTheory.HasLaw.card_inter_hypergeometricMeasure` is its random-subset form.
+{forward}`Finset.map_card_inter_uniformOn_powersetCard` is the measure identity, and
+{forward}`ProbabilityTheory.HasLaw.card_inter_hypergeometricMeasure` is its random-subset form.
 The counting step splits a subset into its marked and unmarked parts via
-`Finset.card_filter_powersetCard_card_inter`.
+{name}`Finset.card_filter_powersetCard_card_inter`.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -41,9 +44,9 @@ namespace Finset
 variable {α : Type*} [DecidableEq α]
   [MeasurableSpace (Finset α)] [MeasurableSingletonClass (Finset α)]
 
-/-- Counting marked elements in a uniformly chosen `n`-element subset gives the
-hypergeometric law. This includes empty populations and oversized samples. The marks `t`
-need not lie in the population `s`. -/
+/-- Counting marked elements in a uniformly chosen {lean}`n`-element subset gives the
+hypergeometric law. This includes empty populations and oversized samples. The marks {lean}`t`
+need not lie in the population {lean}`s`. -/
 theorem map_card_inter_uniformOn_powersetCard (s t : Finset α) (n : ℕ) :
     (uniformOn (s.powersetCard n : Set (Finset α))).map (fun u ↦ #(u ∩ t)) =
       TauCeti.Probability.hypergeometricMeasure #s #(s ∩ t) n := by

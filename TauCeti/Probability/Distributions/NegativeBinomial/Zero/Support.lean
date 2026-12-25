@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.NegativeBinomial.Support
 public import TauCeti.Probability.Distributions.Zero.Hurdle
 
+set_option doc.verso true
+
 /-!
 # Supports of zero-modified negative-binomial laws
 
@@ -21,7 +23,7 @@ laws obtained from this vanishing base. Real casting produces discrete integer s
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, sections 5.11 and 8.2.3.
 -/
 

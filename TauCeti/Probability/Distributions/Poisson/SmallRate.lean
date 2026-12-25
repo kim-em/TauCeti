@@ -9,22 +9,24 @@ public import TauCeti.Probability.Distributions.Poisson.Mixed.Basic
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.SpecificLimits.Basic
 
+set_option doc.verso true
+
 /-!
 # Small-rate estimates for Poisson counts
 
-Factorial moments bound the probability of at least `k` occurrences by `r ^ k / k!`.
-In particular, two or more occurrences have probability at most `r² / 2`, whereas the
-one-occurrence probability differs from `r` by at most `r²`. Both errors are therefore
+Factorial moments bound the probability of at least $`k` occurrences by $`r^k / k!`.
+In particular, two or more occurrences have probability at most $`r^2 / 2`, whereas the
+one-occurrence probability differs from $`r` by at most $`r^2`. Both errors are therefore
 of smaller order than the rate at zero, including the zero-rate boundary.
 
 For a finite collection of counts the multiple-occurrence bound needs no independence.
-Applied to `n` counts of rate `a / n`, it shows that the probability of any cell containing
+Applied to $`n` counts of rate $`a / n`, it shows that the probability of any cell containing
 multiple occurrences tends to zero. This is the subdivision estimate used in microscopic
 characterizations of Poisson processes; no process construction is assumed here.
 
 ## References
 
-* Vincent Tassion, *Applied Stochastic Processes*, ETH Zürich, Spring 2025, Chapter 6.
+* Vincent Tassion, _Applied Stochastic Processes_, ETH Zürich, Spring 2025, Chapter 6.
 -/
 
 public section
@@ -34,7 +36,7 @@ open scoped Topology NNReal Nat
 
 namespace TauCeti.Probability
 
-/-- The factorial-moment bound for the upper tail of a Poisson count. It also holds at `k = 0`
+/-- The factorial-moment bound for the upper tail of a Poisson count. It also holds at $`k = 0`
 and at rate zero. -/
 theorem poissonMeasure_real_Ici_le (r : ℝ≥0) (k : ℕ) :
     (poissonMeasure r).real (Set.Ici k) ≤ (r : ℝ) ^ k / k ! := by
@@ -74,7 +76,7 @@ theorem abs_poissonMeasure_real_singleton_one_sub_le (r : ℝ≥0) :
   rw [abs_of_nonpos (by nlinarith [r.coe_nonneg])]
   nlinarith [mul_le_mul_of_nonneg_left hl r.coe_nonneg]
 
-/-- The one-occurrence probability is `r + o(r)` as the nonnegative rate tends to zero. -/
+/-- The one-occurrence probability is $`r + o(r)` as the nonnegative rate tends to zero. -/
 theorem isLittleO_poissonMeasure_real_singleton_one_sub :
     (fun r : ℝ≥0 => (poissonMeasure r).real {1} - r) =o[𝓝 0] fun r => (r : ℝ) := by
   refine (isBigO_of_le (𝓝 0) (g := fun r : ℝ≥0 => (r : ℝ) ^ 2) fun r => ?_).trans_isLittleO
@@ -83,7 +85,7 @@ theorem isLittleO_poissonMeasure_real_singleton_one_sub :
   simpa only [Real.norm_eq_abs, abs_of_nonneg (sq_nonneg (r : ℝ))] using
     abs_poissonMeasure_real_singleton_one_sub_le r
 
-/-- The multiple-occurrence probability is `o(r)` as the nonnegative rate tends to zero. -/
+/-- The multiple-occurrence probability is $`o(r)` as the nonnegative rate tends to zero. -/
 theorem isLittleO_poissonMeasure_real_Ici_two :
     (fun r : ℝ≥0 => (poissonMeasure r).real (Set.Ici 2)) =o[𝓝 0] fun r => (r : ℝ) := by
   refine (isBigO_of_le' (𝓝 0) (c := (1 / 2 : ℝ))
@@ -106,7 +108,7 @@ theorem measureReal_exists_two_le_of_hasLaw_poissonMeasure {ι Ω : Type*} [Fint
   rw [(hX i).measureReal_eq (p := fun n => 2 ≤ n) .of_discrete]
   exact poissonMeasure_real_Ici_two_le (r i)
 
-/-- With rate `a / n` in each of `n` cells, the probability of any multiple occurrence
+/-- With rate $`a / n` in each of $`n` cells, the probability of any multiple occurrence
 vanishes as the subdivision is refined. The counts need not be independent. -/
 theorem tendsto_measureReal_exists_two_le_of_hasLaw_poissonMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} (a : ℝ≥0) {X : (n : ℕ) → Fin n → Ω → ℕ}

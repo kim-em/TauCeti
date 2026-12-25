@@ -8,52 +8,66 @@ module
 public import TauCeti.MeasureTheory.Group.CountableAction
 public import TauCeti.Probability.Exchangeability.PathSpace.HewittSavage
 public import TauCeti.Probability.Process.PathLaw.FinitaryAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exchangeable laws and ergodicity of the finitely supported permutation action
 
-An exchangeable path law is invariant under the group of finitely supported permutations of the
-time index, acting on path space as in `TauCeti.Probability.Process.PathLaw.FinitaryAction`.  This
+An exchangeable path law is invariant under the group of finitely supported permutations of the time
+index, acting on path space as in {module}`TauCeti.Probability.Process.PathLaw.FinitaryAction`. This
 file identifies ergodicity of that action with triviality of the exchangeable σ-algebra:
 
-```text
+```
 (∀ s, MeasurableSet[exchangeableSigma α] s → ρ s = 0 ∨ ρ s = 1)
   ↔  ErgodicSMul FinitaryPerm (ℕ → α) ρ
 ```
 
-(`exchangeableSigma_trivial_iff_ergodicSMul`).
+({forward (full := TauCeti.Probability.exchangeableSigma_trivial_iff_ergodicSMul)}`exchangeableSigma_trivial_iff_ergodicSMul`).
 
-The two sides are not the same statement.  `exchangeableSigma` collects the events that are
-**exactly** fixed by every finitely supported reindexing, while Mathlib's `ErgodicSMul` quantifies
-over the **almost** invariant events.  The bridge is the countability of the acting group: an
-almost invariant event agrees almost everywhere with an exchangeable one
-(`exists_measurableSet_exchangeableSigma_ae_eq`), by the saturation argument of
-`TauCeti.MeasureTheory.exists_smul_invariant_ae_eq`.
+The two sides are not the same statement.
+{forward_lean (ns := TauCeti.Probability.ExchangeableLaw)}`exchangeableSigma` collects the events
+that are *exactly* fixed by every finitely supported reindexing, while Mathlib's {name}`ErgodicSMul`
+quantifies over the *almost* invariant events. The bridge is the countability of the acting group:
+an almost invariant event agrees almost everywhere with an exchangeable one
+({forward (full := TauCeti.Probability.exists_measurableSet_exchangeableSigma_ae_eq)}`exists_measurableSet_exchangeableSigma_ae_eq`),
+by the saturation argument of {name}`TauCeti.MeasureTheory.exists_smul_invariant_ae_eq`.
 
-⚠ The permutation action here is the one on the *time index*, and ergodicity for it is a different
+⚠ The permutation action here is the one on the _time index_, and ergodicity for it is a different
 statement from ergodicity of the one-sided shift, which concerns the smaller σ-algebra of
-shift-invariant events.  For an i.i.d. product law both hold:
-`MeasureTheory.Measure.ergodic_shift_infinitePi_const` is the shift form and
-`ergodicSMul_infinitePi_const` below is the permutation form.
+shift-invariant events. For an i.i.d. product law both hold:
+{name (scope := "TauCeti.Probability.Ergodic.Bernoulli.Shift")}`MeasureTheory.Measure.ergodic_shift_infinitePi_const`
+is the shift form and
+{forward (full := TauCeti.Probability.ergodicSMul_infinitePi_const)}`ergodicSMul_infinitePi_const`
+below is the permutation form.
 
 ## Main declarations
 
-* `ExchangeableLaw.smulInvariantMeasure` — an exchangeable path law is invariant under the action
-  `instMulActionFinitaryPermPath` of the finitary symmetric group `TauCeti.FinitaryPerm` on
-  `ℕ → α`, `(g • x) n = x (g⁻¹ n)`.
+* {forward (full := TauCeti.Probability.ExchangeableLaw.smulInvariantMeasure)}`ExchangeableLaw.smulInvariantMeasure`
+  — an exchangeable path law is invariant under the action
+  {forward_lean (ns := TauCeti.Probability.ExchangeableLaw)}`instMulActionFinitaryPermPath` of the
+  finitary symmetric group {name}`TauCeti.FinitaryPerm` on $`\mathbb{N} \to \alpha`,
+  $`(g \cdot x)(n) = x(g^{-1}(n))`.
 
 ## Main results
 
-* `exchangeableLaw_iff_smulInvariantMeasure` — a finite law is exchangeable exactly when it is
-  invariant under the finitely supported permutation action.
-* `exists_measurableSet_exchangeableSigma_ae_eq` — an almost invariant event agrees almost
-  everywhere with an `exchangeableSigma`-measurable one.
-* `exchangeableSigma_trivial_iff_ergodicSMul` — the zero-one law for `exchangeableSigma` is
-  ergodicity of the finitely supported permutation action.
-* `ergodicSMul_infinitePi_const` — Hewitt–Savage in ergodic form: the finitely supported
-  permutations act ergodically on an i.i.d. product law.
+* {forward (full := TauCeti.Probability.exchangeableLaw_iff_smulInvariantMeasure)}`exchangeableLaw_iff_smulInvariantMeasure`
+  — a finite law is exchangeable exactly when it is invariant under the finitely supported
+  permutation action.
+* {forward (full := TauCeti.Probability.exists_measurableSet_exchangeableSigma_ae_eq)}`exists_measurableSet_exchangeableSigma_ae_eq`
+  — an almost invariant event agrees almost everywhere with an
+  {forward_lean (ns := TauCeti.Probability.ExchangeableLaw)}`exchangeableSigma`-measurable one.
+* {forward (full := TauCeti.Probability.exchangeableSigma_trivial_iff_ergodicSMul)}`exchangeableSigma_trivial_iff_ergodicSMul`
+  — the zero-one law for
+  {forward_lean (ns := TauCeti.Probability.ExchangeableLaw)}`exchangeableSigma` is ergodicity of the
+  finitely supported permutation action.
+* {forward (full := TauCeti.Probability.ergodicSMul_infinitePi_const)}`ergodicSMul_infinitePi_const`
+  — Hewitt–Savage in ergodic form: the finitely supported permutations act ergodically on an i.i.d.
+  product law.
 
-No material is adapted from `cameronfreer/exchangeability`.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability).
 -/
 
 public section
@@ -75,12 +89,13 @@ theorem ExchangeableLaw.smulInvariantMeasure {ρ : Measure (ℕ → α)} (hρ : 
     (hρ.measurePreserving_permReindex (FinitaryPerm.toPerm g)⁻¹).measure_preimage
       hs.nullMeasurableSet⟩
 
-/-- **Finitely supported permutations already test exchangeability.** A finite law on `ℕ → α`
-invariant under the finitary permutation action is exchangeable: invariant under the relabelling
-by every permutation of `ℕ`.
+/-- *Finitely supported permutations already test exchangeability.* A finite law on
+$`\mathbb{N} \to \alpha` invariant under the finitary permutation action is exchangeable: invariant
+under the relabelling by every permutation of $`\mathbb{N}`.
 
-The converse of `ExchangeableLaw.smulInvariantMeasure`; the sequence form of the reduction
-`jointlyExchangeable_of_smulInvariantMeasure` for arrays in `Arrays/Extreme/Basic.lean`. -/
+The converse of {name}`ExchangeableLaw.smulInvariantMeasure`; the sequence form of the reduction
+{name (scope := "TauCeti.Probability.Exchangeability.Arrays.Ergodic")}`TauCeti.Probability.jointlyExchangeable_of_smulInvariantMeasure`
+for arrays in {module -checked}`TauCeti.Probability.Exchangeability.Arrays.Extreme.Basic`. -/
 theorem exchangeableLaw_of_smulInvariantMeasure {ρ : Measure (ℕ → α)} [IsFiniteMeasure ρ]
     [SMulInvariantMeasure FinitaryPerm (ℕ → α) ρ] : ExchangeableLaw ρ := by
   have hmeas : ∀ i : ℕ, AEMeasurable (fun x : ℕ → α => x i) ρ :=
@@ -105,18 +120,18 @@ theorem exchangeableLaw_of_smulInvariantMeasure {ρ : Measure (ℕ → α)} [IsF
       Function.Embedding.trans_apply, Equiv.coe_toEmbedding] using (congrArg x (hπ i)).symm
   simpa only [pathLaw_coord] using (exchangeable_iff_exchangeableLaw_pathLaw hmeas).1 hexch
 
-/-- A finite law on `ℕ → α` is exchangeable if and only if it is invariant under the finitary
-permutation action. -/
+/-- A finite law on $`\mathbb{N} \to \alpha` is exchangeable if and only if it is invariant under
+the finitary permutation action. -/
 theorem exchangeableLaw_iff_smulInvariantMeasure {ρ : Measure (ℕ → α)} [IsFiniteMeasure ρ] :
     ExchangeableLaw ρ ↔ SMulInvariantMeasure FinitaryPerm (ℕ → α) ρ :=
   ⟨ExchangeableLaw.smulInvariantMeasure, fun _ => exchangeableLaw_of_smulInvariantMeasure⟩
 
-/-- **An almost invariant path event agrees almost everywhere with an exchangeable event.**
+/-- *An almost invariant path event agrees almost everywhere with an exchangeable event.*
 
-The exchangeable σ-algebra is defined by *exact* invariance under finitely supported reindexings,
+The exchangeable σ-algebra is defined by _exact_ invariance under finitely supported reindexings,
 while a.e. invariance is what Mathlib's ergodicity predicate supplies.  Because the group of
-finitely supported permutations of `ℕ` is countable, the two agree modulo null sets: the
-saturation of `s` under the whole group is an exchangeable event almost equal to `s`. -/
+finitely supported permutations of $`\mathbb{N}` is countable, the two agree modulo null sets: the
+saturation of {lean}`s` under the whole group is an exchangeable event almost equal to {lean}`s`. -/
 theorem exists_measurableSet_exchangeableSigma_ae_eq {ρ : Measure (ℕ → α)} {s : Set (ℕ → α)}
     (hs : MeasurableSet s)
     (hinv : ∀ π : Equiv.Perm ℕ, (MulAction.fixedBy ℕ π)ᶜ.Finite →
@@ -130,10 +145,10 @@ theorem exists_measurableSet_exchangeableSigma_ae_eq {ρ : Measure (ℕ → α)}
   have hg := ht_inv (FinitaryPerm.ofPerm π⁻¹ (by simpa only [MulAction.fixedBy_inv ℕ] using hπ))
   rwa [preimage_finitaryPerm_smul_path, FinitaryPerm.toPerm_ofPerm, inv_inv] at hg
 
-/-- **Ergodicity of the permutation action makes every exchangeable event trivial.**
+/-- *Ergodicity of the permutation action makes every exchangeable event trivial.*
 
-This is the easy direction: an `exchangeableSigma`-measurable event is exactly invariant, hence
-almost invariant. -/
+This is the easy direction: an {name}`exchangeableSigma`-measurable event is exactly invariant,
+hence almost invariant. -/
 theorem measure_eq_zero_or_one_of_ergodicSMul {ρ : Measure (ℕ → α)} [IsProbabilityMeasure ρ]
     [ErgodicSMul FinitaryPerm (ℕ → α) ρ] {s : Set (ℕ → α)}
     (hs : MeasurableSet[exchangeableSigma α] s) :
@@ -150,10 +165,10 @@ theorem measure_eq_zero_or_one_of_ergodicSMul {ρ : Measure (ℕ → α)} [IsPro
   · exact Or.inl (by simpa using measure_congr h)
   · exact Or.inr (by simpa using measure_congr h)
 
-/-- **Triviality of the exchangeable σ-algebra makes the permutation action ergodic.**
+/-- *Triviality of the exchangeable σ-algebra makes the permutation action ergodic.*
 
-This is the substantive direction: the a.e.-invariant events Mathlib's predicate quantifies over
-are handled through `exists_measurableSet_exchangeableSigma_ae_eq`, which is where countability of
+This is the substantive direction: the a.e.-invariant events Mathlib's predicate quantifies over are
+handled through {name}`exists_measurableSet_exchangeableSigma_ae_eq`, which is where countability of
 the acting group is used. -/
 theorem ergodicSMul_of_exchangeableSigma_trivial {ρ : Measure (ℕ → α)} [IsProbabilityMeasure ρ]
     (hρ : ExchangeableLaw ρ)
@@ -170,14 +185,14 @@ theorem ergodicSMul_of_exchangeableSigma_trivial {ρ : Measure (ℕ → α)} [Is
   · exact Or.inl (ae_eq_empty.mpr h)
   · exact Or.inr (ae_eq_univ.mpr ((prob_compl_eq_zero_iff ht).mpr h))
 
-/-- **The zero-one law for `exchangeableSigma` is ergodicity of the finitely supported permutation
-action.**
+/-- *The zero-one law for {name}`exchangeableSigma` is ergodicity of the finitely supported
+permutation action.*
 
 Both sides say that an exchangeable path law admits no nontrivial permutation-invariant event; the
-content of the equivalence is that it does not matter whether "invariant" is read exactly, as in
-the σ-algebra `exchangeableSigma α`, or almost everywhere, as in Mathlib's `ErgodicSMul`.
+content of the equivalence is that it does not matter whether "invariant" is read exactly, as in the
+σ-algebra {lean}`exchangeableSigma α`, or almost everywhere, as in Mathlib's {name}`ErgodicSMul`.
 
-⚠ The action is by finitely supported permutations of the time index.  This is *not* one-sided
+⚠ The action is by finitely supported permutations of the time index.  This is _not_ one-sided
 shift ergodicity: the shift-invariant events form a smaller σ-algebra, so the two statements are
 not interchangeable. -/
 theorem exchangeableSigma_trivial_iff_ergodicSMul {ρ : Measure (ℕ → α)} [IsProbabilityMeasure ρ]
@@ -187,13 +202,14 @@ theorem exchangeableSigma_trivial_iff_ergodicSMul {ρ : Measure (ℕ → α)} [I
   ⟨ergodicSMul_of_exchangeableSigma_trivial hρ,
     fun _ _ hs => measure_eq_zero_or_one_of_ergodicSMul hs⟩
 
-/-- **Hewitt–Savage in ergodic form.**  The finitely supported permutations of the time index act
-ergodically on an i.i.d. product law `P^{⊗ℕ}`.
+/-- *Hewitt–Savage in ergodic form.*  The finitely supported permutations of the time index act
+ergodically on an i.i.d. product law $`P^{\otimes\mathbb{N}}`.
 
-This is the zero-one law `exchangeableSigma_trivial_of_infinitePi` read through
-`exchangeableSigma_trivial_iff_ergodicSMul`.  It is the permutation-action counterpart of the
+This is the zero-one law {name}`exchangeableSigma_trivial_of_infinitePi` read through
+{name}`exchangeableSigma_trivial_iff_ergodicSMul`. It is the permutation-action counterpart of the
 shift ergodicity recorded by
-`MeasureTheory.Measure.ergodic_shift_infinitePi_const`. -/
+{name (scope := "TauCeti.Probability.Ergodic.Bernoulli.Shift")}`MeasureTheory.Measure.ergodic_shift_infinitePi_const`.
+-/
 theorem ergodicSMul_infinitePi_const (P : ProbabilityMeasure α) :
     ErgodicSMul FinitaryPerm (ℕ → α) (Measure.infinitePi fun _ : ℕ => (P : Measure α)) :=
   (exchangeableSigma_trivial_iff_ergodicSMul (exchangeableLaw_infinitePi_const P)).mp

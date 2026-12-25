@@ -15,24 +15,27 @@ import TauCeti.MeasureTheory.Measure.AtomlessStandardBorel.Transport
 import TauCeti.Probability.Distributions.Gaussian.HilbertEmbedding
 import TauCeti.Probability.HasLaw
 
+set_option doc.verso true
+
 /-!
 # Complex Lebesgue spaces embedded isometrically into lower exponents
 
-For `1 ≤ p < q < 2`, a separable measure `ν` admits a complex linear isometric embedding
-`L^q(ν) → Lᵖ(P)` for every atomless standard Borel probability space `(Ω, P)`. An isotropic
-complex `q`-stable random measure sends each finite combination of indicators to a random
-variable whose `Lᵖ` norm is its `L^q(ν)` norm times a positive constant. Normalizing gives an
-isometry on the dense span, and Mathlib's `LinearMap.extendOfIsometry` extends it to `L^q(ν)`.
+For $`1 \le p < q < 2`, a separable measure $`\nu` admits a complex linear isometric embedding
+$`L^q(\nu) \to L^p(P)` for every atomless standard Borel probability space $`(\Omega, P)`. An
+isotropic complex $`q`-stable random measure sends each finite combination of indicators to a random
+variable whose $`L^p` norm is its $`L^q(\nu)` norm times a positive constant. Normalizing gives an
+isometry on the dense span, and Mathlib's {name}`LinearMap.extendOfIsometry` extends it to
+$`L^q(\nu)`.
 
 For standard Borel probability source spaces, the equal-exponent case follows by transport.
-The Gaussian embedding of `L²` covers `q = 2` at every finite `p`, giving in particular the
-complex linear isometric embedding of `L^q(0,1)` into `Lᵖ(0,1)` for `1 ≤ p ≤ q ≤ 2`.
+The Gaussian embedding of $`L^2` covers $`q = 2` at every finite $`p`, giving in particular the
+complex linear isometric embedding of $`L^q(0,1)` into $`L^p(0,1)` for $`1 \le p \le q \le 2`.
 
 ## References
 
-* T. H. McNicholl, *Continuous logic and embeddings of Lebesgue spaces*, Theorems 1.2 and 2.3,
+* T. H. McNicholl, _Continuous logic and embeddings of Lebesgue spaces_, Theorems 1.2 and 2.3,
   arXiv:1805.11561.
-* G. Samorodnitsky and M. S. Taqqu, *Stable Non-Gaussian Random Processes*, Chapman & Hall,
+* G. Samorodnitsky and M. S. Taqqu, _Stable Non-Gaussian Random Processes_, Chapman & Hall,
   1994, §3.5 (integration against stable random measures).
 * The dense-span extension argument adapts the real construction by the Tau Ceti contributors
   in https://github.com/TauCetiProject/TauCeti/pull/55070, using the isotropic complex law.
@@ -51,8 +54,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω] (P : Measure 
   [IsProbabilityMeasure P] [NullSingletonClass P] {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
 omit [StandardBorelSpace Ω] [IsProbabilityMeasure P] [NullSingletonClass P] [Fact (1 ≤ p)] in
-/-- A finite combination of the increments of an isotropic complex stable random measure has `Lᵖ`
-norm equal to the `Lᵖ` norm of the standard isotropic complex stable law times the `L^q` norm of
+/-- A finite combination of the increments of an isotropic complex stable random measure has $`L^p`
+norm equal to the $`L^p` norm of the standard isotropic complex stable law times the $`L^q` norm of
 the corresponding combination of indicators. -/
 private theorem norm_sum_smul_toLp_eq {S : Type*} [MeasurableSpace S] {ν : Measure S}
     {ι : Type*} {B : ι → Set S} (hB : ∀ i, MeasurableSet (B i))
@@ -82,10 +85,10 @@ private theorem norm_sum_smul_toLp_eq {S : Type*} [MeasurableSpace S] {ν : Meas
     h.eLpNorm_eq_enorm_mul_of_map_mul, ENNReal.ofReal_toReal hq, hv]
   simp [ENNReal.toReal_mul, mul_comm]
 
-/-- **`L^q` inside `Lᵖ` through a stable random measure.** Let `1 ≤ p < q < 2`. If the indicators
-of countably many sets of finite `ν`-measure span a dense subspace of the complex space `L^q(ν)`,
-then `L^q(ν)` embeds linearly and isometrically into `Lᵖ(P)` for every atomless standard Borel
-probability space `(Ω, P)`. -/
+/-- *$`L^q` inside $`L^p` through a stable random measure.* Let $`1 \le p < q < 2`. If the
+indicators of countably many sets of finite {lean}`ν`-measure span a dense subspace of the complex
+space $`L^q(\nu)`, then $`L^q(\nu)` embeds linearly and isometrically into $`L^p(P)` for every
+atomless standard Borel probability space $`(\Omega, P)`. -/
 theorem exists_linearIsometry_Lp_Lp_complex_of_dense_span {S : Type*} [MeasurableSpace S]
     (ν : Measure S) {ι : Type*} [Countable ι] {B : ι → Set S} (hB : ∀ i, MeasurableSet (B i))
     (hfin : ∀ i, ν (B i) ≠ ∞)
@@ -127,11 +130,11 @@ theorem exists_linearIsometry_Lp_Lp_complex_of_dense_span {S : Type*} [Measurabl
     field_simp
   exact ⟨f.extendOfIsometry he hf⟩
 
-/-- **`L^q` of a separable measure inside `Lᵖ`.** Let `1 ≤ p < q < 2`. For every separable measure
-`ν`, the complex space `L^q(ν)` embeds linearly and isometrically into `Lᵖ(P)` for every atomless
-standard Borel probability space `(Ω, P)`: the indicators of the sets of finite measure in a
-countable measure-dense family span a dense subspace of `L^q(ν)`
-(`MeasureTheory.Measure.MeasureDense.topologicalClosure_span_indicatorConstLp_eq_top`). -/
+/-- *$`L^q` of a separable measure inside $`L^p`.* Let $`1 \le p < q < 2`. For every separable
+measure {lean}`ν`, the complex space $`L^q(\nu)` embeds linearly and isometrically into $`L^p(P)`
+for every atomless standard Borel probability space $`(\Omega, P)`: the indicators of the sets of
+finite measure in a countable measure-dense family span a dense subspace of $`L^q(\nu)`
+({name}`MeasureTheory.Measure.MeasureDense.topologicalClosure_span_indicatorConstLp_eq_top`). -/
 theorem exists_linearIsometry_Lp_Lp_complex_of_isSeparable {S : Type*} [MeasurableSpace S]
     (ν : Measure S) [IsSeparable ν] (hpq : p < q) (hq : q < 2) :
     Nonempty (Lp ℂ q ν →ₗᵢ[ℂ] Lp ℂ p P) := by
@@ -150,10 +153,10 @@ theorem exists_linearIsometry_Lp_Lp_complex_of_isSeparable {S : Type*} [Measurab
   rintro - ⟨s, hs, -, hμs, c, rfl, rfl⟩
   exact Submodule.subset_span ⟨⟨s, hs, hμs⟩, rfl⟩
 
-/-- **Lebesgue spaces inside Lebesgue spaces.** Let `(Ω', P')` be a standard Borel probability
-space and `(Ω, P)` an atomless one. If `1 ≤ p ≤ q ≤ 2`, or `q = 2` and `p` is finite, then the
-complex space `L^q(P')` embeds linearly and isometrically into `Lᵖ(P)`. This applies in particular
-to `L^q(0, 1)` inside `Lᵖ(0, 1)`. -/
+/-- *Lebesgue spaces inside Lebesgue spaces.* Let $`(\Omega', P')` be a standard Borel probability
+space and $`(\Omega, P)` an atomless one. If $`1 \le p \le q \le 2`, or $`q = 2` and {lean}`p` is
+finite, then the complex space $`L^q(P')` embeds linearly and isometrically into $`L^p(P)`. This
+applies in particular to $`L^q(0, 1)` inside $`L^p(0, 1)`. -/
 theorem exists_linearIsometry_Lp_Lp_complex_of_nullSingleton {Ω' : Type*} [MeasurableSpace Ω']
     [StandardBorelSpace Ω'] (P' : Measure Ω') [IsProbabilityMeasure P']
     (h : (p ≤ q ∧ q ≤ 2) ∨ (q = 2 ∧ p ≠ ∞)) : Nonempty (Lp ℂ q P' →ₗᵢ[ℂ] Lp ℂ p P) := by

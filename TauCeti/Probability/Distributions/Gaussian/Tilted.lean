@@ -12,18 +12,21 @@ public import Mathlib.Probability.Moments.Covariance
 import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import TauCeti.Probability.Distributions.Gaussian.MeanVariance
 import TauCeti.Probability.Moments.Determinacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential tilting of Gaussian variables
 
-If `(X, Y)` is jointly Gaussian, then weighting the probability measure by `exp Y / E[exp Y]`
-shifts the mean of `X` by the covariance of `X` and `Y` and leaves its variance unchanged
-(`ProbabilityTheory.HasGaussianLaw.hasLaw_tilted`). No nondegeneracy is assumed. This is the
-one-dimensional case of the Cameron–Martin formula.
+If $`(X, Y)` is jointly Gaussian, then weighting the probability measure by $`\exp Y / E[\exp Y]`
+shifts the mean of $`X` by the covariance of $`X` and $`Y` and leaves its variance unchanged
+({forward}`ProbabilityTheory.HasGaussianLaw.hasLaw_tilted`). No nondegeneracy is assumed. This is
+the one-dimensional case of the Cameron–Martin formula.
 
 ## References
 
-* S. Janson, *Gaussian Hilbert Spaces*, Cambridge Tracts in Mathematics 129, Cambridge University
+* S. Janson, _Gaussian Hilbert Spaces_, Cambridge Tracts in Mathematics 129, Cambridge University
   Press, 1997, Chapter XIV (the Cameron–Martin shift).
 -/
 
@@ -35,15 +38,16 @@ namespace ProbabilityTheory.HasGaussianLaw
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {X Y : Ω → ℝ}
 
-/-- The exponential moment of a real Gaussian variable: `E[exp X] = exp (E X + Var X / 2)`. -/
+/-- The exponential moment of a real Gaussian variable:
+$`E[\exp(X)] = \exp(E[X] + \operatorname{Var}(X) / 2)`. -/
 theorem integral_exp (hX : HasGaussianLaw X P) :
     ∫ ω, exp (X ω) ∂P = exp (P[X] + Var[X; P] / 2) := by
   have h := mgf_gaussianReal hX.hasLaw_gaussianReal 1
   simpa [mgf, coe_toNNReal _ (variance_nonneg X P)] using h
 
-/-- **Exponential tilting shifts Gaussian means.** If `(X, Y)` is jointly Gaussian under `P`, then
-under the probability measure with density `exp Y / E[exp Y]` the variable `X` is Gaussian with
-mean `E X + cov(X, Y)` and the same variance. -/
+/-- *Exponential tilting shifts Gaussian means.* If $`(X, Y)` is jointly Gaussian under {lean}`P`,
+then under the probability measure with density $`\exp Y / E[\exp Y]` the variable {lean}`X` is
+Gaussian with mean $`E(X) + \operatorname{cov}(X, Y)` and the same variance. -/
 theorem hasLaw_tilted (hXY : HasGaussianLaw (fun ω ↦ (X ω, Y ω)) P) :
     HasLaw X (gaussianReal (P[X] + cov[X, Y; P]) Var[X; P].toNNReal) (P.tilted Y) := by
   have := hXY.isProbabilityMeasure

@@ -15,52 +15,60 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Multivariate
 import TauCeti.Probability.Distributions.Gaussian.Sum.Multivariate
 import TauCeti.Probability.Kernel.Randomization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotropic Gaussian Bayes update
 
-Write `N(a, u)` for the isotropic Gaussian law `multivariateGaussian a (u • 1)` on
-`EuclideanSpace ℝ ι`. Let `X ~ N(m, u)`, and observe `Y` with conditional law `N(c • X, v)`
-given `X`. Then `Y ~ N(c • m, w)` with `w = c ^ 2 * u + v`, and given `Y = y` the law of `X` is
+Write $`N(a, u)` for the isotropic Gaussian law $`\operatorname{multivariateGaussian}(a, u \cdot 1)`
+on {forward_lean}`EuclideanSpace ℝ ι`. Let $`X \sim N(m, u)`, and observe $`Y` with conditional law
+$`N(c \cdot X, v)` given $`X`. Then $`Y \sim N(c \cdot m, w)` with $`w = c^2 \cdot u + v`, and given
+$`Y = y` the law of $`X` is
 
-`N(m + (c * u / w) • (y - c • m), u * v / w)`.
+$`N(m + (c \cdot u / w) \cdot (y - c \cdot m), u \cdot v / w)`.
 
-This file states this conjugate-prior computation as an equality of joint laws of `(X, Y)`:
-drawing `X` and then `Y`, or drawing `Y` from its marginal and then `X` from the posterior. It is
-the step that identifies the posterior of a Gaussian noising kernel, as in the reverse
-conditionals of denoising diffusion models. It is the isotropic case of the conditioning of
-jointly Gaussian vectors in `TauCeti.Probability.Distributions.Gaussian.Conditional.Basic`; here
-the two joint laws are compared directly through their characteristic functions.
+This file states this conjugate-prior computation as an equality of joint laws of $`(X, Y)`: drawing
+$`X` and then $`Y`, or drawing $`Y` from its marginal and then $`X` from the posterior. It is the
+step that identifies the posterior of a Gaussian noising kernel, as in the reverse conditionals of
+denoising diffusion models. It is the isotropic case of the conditioning of jointly Gaussian vectors
+in {module -checked}`TauCeti.Probability.Distributions.Gaussian.Conditional.Basic`; here the two
+joint laws are compared directly through their characteristic functions.
 
-The file also proves the composition law of these kernels: observing `N(c • x, v)` and then
-`N(c' • y, v')` is observing `N((c' * c) • x, c' ^ 2 * v + v')`. This is the law of the
-transitions between two noise levels of a Gaussian noising path.
+The file also proves the composition law of these kernels: observing $`N(c \cdot x, v)` and then
+$`N(c' \cdot y, v')` is observing $`N((c' \cdot c) \cdot x, c'^2 \cdot v + v')`. This is the law of
+the transitions between two noise levels of a Gaussian noising path.
 
-It also computes the second moments of the displacement `Y - X`: the mean squared distance
-from `x` to its observation, and the quadratic transport cost of the coupling
-`μ₀ ⊗ₘ gaussianKernel c v` of a law and its Gaussian noising.
+It also computes the second moments of the displacement $`Y - X`: the mean squared distance
+from $`x` to its observation, and the quadratic transport cost of the coupling
+$`\mu_0 \otimes_m \operatorname{gaussianKernel}(c, v)` of a law and its Gaussian noising.
 
 ## Main definitions
 
-* `TauCeti.Probability.gaussianKernel c v` — the Markov kernel `x ↦ N(c • x, v)`.
+* {forward}`TauCeti.Probability.gaussianKernel` with parameters $`c` and $`v` — the Markov kernel
+  $`x \mapsto N(c \cdot x, v)`.
 
 ## Main results
 
-* `TauCeti.Probability.gaussianKernel_apply` — `gaussianKernel c v x = N(c • x, v)`.
-* `TauCeti.Probability.gaussianKernel_comp` — the composition law
-  `gaussianKernel c' v' ∘ₖ gaussianKernel c v = gaussianKernel (c' * c) (c' ^ 2 * v + v')`.
-* `TauCeti.Probability.compProd_gaussianKernel_eq_swap` — the Bayes update, as an equality of
-  joint laws.
-* `TauCeti.Probability.integral_norm_sub_sq_gaussianKernel` — the mean squared displacement of
-  the Gaussian observation kernel, `∫ ‖x - y‖² ∂N(c • x, v) = (1 - c)² ‖x‖² + v d`.
-* `TauCeti.Probability.eLpNorm_edist_compProd_gaussianKernel_sq` — the quadratic transport cost
-  of the coupling `μ₀ ⊗ₘ gaussianKernel c v`, as an extended integral, with no moment assumption.
+* {forward}`TauCeti.Probability.gaussianKernel_apply` —
+  $`\operatorname{gaussianKernel}(c, v, x) = N(c \cdot x, v)`.
+* {forward}`TauCeti.Probability.gaussianKernel_comp` — the composition law
+  $`\operatorname{gaussianKernel}(c', v') \circ_k \operatorname{gaussianKernel}(c, v) = \operatorname{gaussianKernel}(c' \cdot c, c'^2 \cdot v + v')`.
+* {forward}`TauCeti.Probability.compProd_gaussianKernel_eq_swap` — the Bayes update, as an equality
+  of joint laws.
+* {forward}`TauCeti.Probability.integral_norm_sub_sq_gaussianKernel` — the mean squared displacement
+  of the Gaussian observation kernel,
+  $`\int \|x - y\|^2 \, \partial N(c \cdot x, v) = (1 - c)^2 \|x\|^2 + v d`.
+* {forward}`TauCeti.Probability.eLpNorm_edist_compProd_gaussianKernel_sq` — the quadratic transport
+  cost of the coupling $`\mu_0 \otimes_m \operatorname{gaussianKernel}(c, v)`, as an extended
+  integral, with no moment assumption.
 
 ## References
 
-* C. M. Bishop, *Pattern Recognition and Machine Learning*, Springer, 2006, §2.3.3,
+* C. M. Bishop, _Pattern Recognition and Machine Learning_, Springer, 2006, §2.3.3,
   equations (2.113)–(2.117).
-* J. Ho, A. Jain and P. Abbeel, *Denoising diffusion probabilistic models*, NeurIPS 2020,
+* J. Ho, A. Jain and P. Abbeel, _Denoising diffusion probabilistic models_, NeurIPS 2020,
   equations (6) and (7).
 -/
 
@@ -75,17 +83,18 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The Gaussian observation kernel `x ↦ N(c • x, v)`: it rescales its input by `c` and adds
-independent noise with law `N(0, v)`. -/
+/-- The Gaussian observation kernel $`x \mapsto N(c \cdot x, v)`: it rescales its input by {lean}`c`
+and adds independent noise with law $`N(0, v)`. -/
 def gaussianKernel (c v : ℝ) : Kernel (EuclideanSpace ℝ ι) (EuclideanSpace ℝ ι) :=
   (Kernel.id ×ₖ Kernel.const _ (multivariateGaussian 0 (v • 1))).map (fun p ↦ c • p.1 + p.2)
 
-/-- The Gaussian observation kernel is the law of `c • x` plus independent noise `N(0, v)`. -/
+/-- The Gaussian observation kernel is the law of $`c \cdot x` plus independent noise $`N(0, v)`. -/
 theorem gaussianKernel_apply_eq_map (c v : ℝ) (x : EuclideanSpace ℝ ι) :
     gaussianKernel c v x = (multivariateGaussian 0 (v • 1)).map (fun e ↦ c • x + e) := by
   rw [gaussianKernel, Kernel.map_id_prod_const_apply _ _ (by fun_prop)]
 
-/-- The Gaussian observation kernel at `x` is the isotropic Gaussian law `N(c • x, v)`. -/
+/-- The Gaussian observation kernel at {lean}`x` is the isotropic Gaussian law $`N(c \cdot x, v)`.
+-/
 @[simp]
 theorem gaussianKernel_apply (c v : ℝ) (x : EuclideanSpace ℝ ι) :
     gaussianKernel c v x = multivariateGaussian (c • x) (v • 1) := by
@@ -96,16 +105,16 @@ theorem gaussianKernel_apply (c v : ℝ) (x : EuclideanSpace ℝ ι) :
 instance (c v : ℝ) : IsMarkovKernel (gaussianKernel (ι := ι) c v) :=
   ⟨fun x ↦ by rw [gaussianKernel_apply]; infer_instance⟩
 
-/-- Every Gaussian observation law `gaussianKernel c v x` is Gaussian; for `v ≤ 0` it is a point
-mass. -/
+/-- Every Gaussian observation law {lean}`gaussianKernel c v x` is Gaussian; for $`v \le 0` it is a
+point mass. -/
 instance (c v : ℝ) (x : EuclideanSpace ℝ ι) : IsGaussian (gaussianKernel c v x) := by
   rw [gaussianKernel_apply]
   infer_instance
 
-/-- **Composition of Gaussian observation kernels.** Observing `N(c • x, v)` and then
-`N(c' • y, v')` is observing `N((c' * c) • x, c' ^ 2 * v + v')`: the first noise is rescaled by
-`c'` and the two independent noises add. Neither variance may be negative, since a negative
-variance parameter gives a point mass. -/
+/-- *Composition of Gaussian observation kernels.* Observing $`N(c \cdot x, v)` and then
+$`N(c' \cdot y, v')` is observing $`N((c' \cdot c) \cdot x, c'^2 \cdot v + v')`: the first noise is
+rescaled by {lean}`c'` and the two independent noises add. Neither variance may be negative, since a
+negative variance parameter gives a point mass. -/
 theorem gaussianKernel_comp {c v c' v' : ℝ} (hv : 0 ≤ v) (hv' : 0 ≤ v') :
     gaussianKernel (ι := ι) c' v' ∘ₖ gaussianKernel c v =
       gaussianKernel (c' * c) (c' ^ 2 * v + v') := by
@@ -128,9 +137,9 @@ theorem gaussianKernel_comp {c v c' v' : ℝ} (hv : 0 ≤ v) (hv' : 0 ≤ v') :
     smul_smul, smul_smul, ← add_smul]
 
 /-- The two joint laws of the Bayes update, as affine images of products of isotropic Gaussians:
-`(x, e) ↦ (x, c • x + e)` with `x ~ N(m, u)`, `e ~ N(0, v)`, and
-`(y, f) ↦ (m + (c * u / w) • (y - c • m) + f, y)` with `y ~ N(c • m, w)`, `f ~ N(0, u * v / w)`.
-They agree because their characteristic functions do. -/
+$`(x, e) \mapsto (x, c \cdot x + e)` with $`x \sim N(m, u)`, $`e \sim N(0, v)`, and
+$`(y, f) \mapsto (m + (c \cdot u / w) \cdot (y - c \cdot m) + f, y)` with $`y \sim N(c \cdot m, w)`,
+$`f \sim N(0, u \cdot v / w)`. They agree because their characteristic functions do. -/
 private theorem map_prod_multivariateGaussian_eq (m : EuclideanSpace ℝ ι) {u v c w : ℝ}
     (hu : 0 ≤ u) (hv : 0 ≤ v) (hw : c ^ 2 * u + v = w) (hw₀ : 0 < w) :
     ((multivariateGaussian m (u • 1)).prod (multivariateGaussian 0 (v • 1))).map
@@ -190,10 +199,10 @@ private theorem map_prod_multivariateGaussian_eq (m : EuclideanSpace ℝ ι) {u 
   field_simp
   ring
 
-/-- **The isotropic Gaussian Bayes update.** Let `X ~ N(m, u)`, let `Y` given `X` have law
-`N(c • X, v)`, and let `w = c ^ 2 * u + v > 0`. Then the joint law of `(X, Y)` is also obtained by
-drawing `Y ~ N(c • m, w)` and then `X` from the posterior law
-`N(m + (c * u / w) • (Y - c • m), u * v / w)`. -/
+/-- *The isotropic Gaussian Bayes update.* Let $`X \sim N(m, u)`, let $`Y` given $`X` have law
+$`N(c \cdot X, v)`, and let $`w = c^2 \cdot u + v > 0`. Then the joint law of $`(X, Y)` is also
+obtained by drawing $`Y \sim N(c \cdot m, w)` and then $`X` from the posterior law
+$`N(m + (c \cdot u / w) \cdot (Y - c \cdot m), u \cdot v / w)`. -/
 theorem compProd_gaussianKernel_eq_swap (m : EuclideanSpace ℝ ι) {u v c w : ℝ} (hu : 0 ≤ u)
     (hv : 0 ≤ v) (hw : c ^ 2 * u + v = w) (hw₀ : 0 < w) :
     multivariateGaussian m (u • 1) ⊗ₘ gaussianKernel c v =
@@ -209,9 +218,9 @@ theorem compProd_gaussianKernel_eq_swap (m : EuclideanSpace ℝ ι) {u v c w : �
   · -- The posterior kernel at `y` is its noise law translated by the posterior mean.
     rw [Kernel.map_id_prod_const_apply _ _ (by fun_prop)]
 
-/-- The mean squared displacement of the Gaussian observation kernel: a point `x` and its noisy
-observation `y ~ N(c • x, v)` are at mean squared distance `(1 - c)² ‖x‖² + v d`, where `d` is the
-dimension. -/
+/-- The mean squared displacement of the Gaussian observation kernel: a point {lean}`x` and its
+noisy observation $`y \sim N(c \cdot x, v)` are at mean squared distance $`(1 - c)^2 \|x\|^2 + v d`,
+where $`d` is the dimension. -/
 theorem integral_norm_sub_sq_gaussianKernel (c : ℝ) {v : ℝ} (hv : 0 ≤ v)
     (x : EuclideanSpace ℝ ι) :
     ∫ y, ‖x - y‖ ^ 2 ∂(gaussianKernel c v x) = (1 - c) ^ 2 * ‖x‖ ^ 2 + v * Fintype.card ι := by
@@ -224,10 +233,11 @@ theorem integral_norm_sub_sq_gaussianKernel (c : ℝ) {v : ℝ} (hv : 0 ≤ v)
     Real.norm_eq_abs, sq_abs]
   ring
 
-/-- **The quadratic cost of the noising coupling.** For a probability measure `μ₀`, the joint law
-`μ₀ ⊗ₘ gaussianKernel c v` of a point and its Gaussian observation has squared `L²` transport cost
-`(1 - c)² ∫ ‖x‖² ∂μ₀ + v d`, where `d` is the dimension. The second moment is an extended integral,
-so no integrability is assumed and both sides may be infinite. -/
+/-- *The quadratic cost of the noising coupling.* For a probability measure {lean}`μ₀`, the joint
+law {lean}`μ₀ ⊗ₘ gaussianKernel c v` of a point and its Gaussian observation has squared $`L^2`
+transport cost $`(1 - c)^2 \int \|x\|^2 \, \partial \mu_0 + v d`, where $`d` is the dimension. The
+second moment is an extended integral, so no integrability is assumed and both sides may be
+infinite. -/
 theorem eLpNorm_edist_compProd_gaussianKernel_sq (μ₀ : Measure (EuclideanSpace ℝ ι))
     [IsProbabilityMeasure μ₀] (c : ℝ) {v : ℝ} (hv : 0 ≤ v) :
     eLpNorm (fun z ↦ edist z.1 z.2) 2 (μ₀ ⊗ₘ gaussianKernel c v) ^ 2 =

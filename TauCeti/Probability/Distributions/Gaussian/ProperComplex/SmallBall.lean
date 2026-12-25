@@ -16,6 +16,8 @@ import TauCeti.Probability.Distributions.Gaussian.PrekopaLeindler
 import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Modulus
 import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Product
 
+set_option doc.verso true
+
 /-!
 # Small-ball bounds for proper complex Gaussians
 
@@ -41,9 +43,9 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- Translating a proper complex Gaussian does not increase the mass of a Euclidean ball
-centered at the origin. If `C` is not positive semidefinite, both laws are point masses and the
-bound is immediate. -/
+/-- Translating a proper complex Gaussian does not increase the mass of a Euclidean ball centered at
+the origin. If {lean}`C` is not positive semidefinite, both laws are point masses and the bound is
+immediate. -/
 theorem measureReal_properComplexGaussianMeasure_norm_toLp_le_le_centered [DecidableEq ι]
     (C : Matrix ι ι ℂ) (a : ι → ℂ) (t : ℝ) :
     (properComplexGaussianMeasure a C).real {x | ‖(toLp 2 x : EuclideanSpace ℂ ι)‖ ≤ t} ≤
@@ -93,7 +95,7 @@ theorem measureReal_pi_properComplexGaussianScalar_norm_toLp_le_le
     simpa [Set.Iic, div_eq_mul_inv, Real.rpow_neg (by positivity : 0 ≤ 1 + s)] using h
 
 /-- For independent standard proper complex Gaussian coordinates, the probability that a
-deterministic translate is within distance `t` of a fixed complex subspace has the gamma
+deterministic translate is within distance {lean}`t` of a fixed complex subspace has the gamma
 Chernoff bound, with shape given by the complex codimension. -/
 theorem measureReal_pi_properComplexGaussianScalar_infDist_toLp_add_le_le
     (U : Submodule ℂ (EuclideanSpace ℂ ι)) (a : ι → ℂ) (t : ℝ) {s : ℝ} (hs : 0 ≤ s) :

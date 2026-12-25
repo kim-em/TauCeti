@@ -18,51 +18,60 @@ import TauCeti.Probability.Distributions.Stable.LinearCombination
 import TauCeti.Probability.Distributions.Stable.Moments
 import TauCeti.Probability.Distributions.Stable.Support
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isotropic complex symmetric stable laws
 
-For `0 < α < 2`, the isotropic complex symmetric `α`-stable law of unit scale is the law on `ℂ`
-of `√A * G`, where `A` is a totally skewed `α / 2`-stable variable supported on `[0, ∞)` and `G`
-is an independent standard proper complex Gaussian. It is characterized by its real projections:
-for every `w : ℂ`, the variable `Re (w * Z)` has the real symmetric stable law
-`stableMeasure α 0 ‖w‖₊ 0` (`TauCeti.Probability.map_re_mul_isotropicComplexStableMeasure` and
-`TauCeti.Probability.eq_isotropicComplexStableMeasure_iff`). In particular it is invariant under
-rotations.
+For $`0 < \alpha < 2`, the isotropic complex symmetric $`\alpha`-stable law of unit scale is the law
+on $`\mathbb{C}` of $`\sqrt{A} \cdot G`, where $`A` is a totally skewed $`\alpha / 2`-stable
+variable supported on $`[0, \infty)` and $`G` is an independent standard proper complex Gaussian. It
+is characterized by its real projections: for every $`w : \mathbb{C}`, the variable
+$`\operatorname{Re} (w \cdot Z)` has the real symmetric stable law
+{forward_lean (ns := TauCeti.Probability)}`stableMeasure α 0 ‖(w : ℂ)‖₊ 0`
+({forward}`TauCeti.Probability.map_re_mul_isotropicComplexStableMeasure` and
+{forward}`TauCeti.Probability.eq_isotropicComplexStableMeasure_iff`). In particular it is invariant
+under rotations.
 
-The projection law is a subordination computation. Conditionally on `A = a`, the projection
-`Re (w * √a * G)` is a centered Gaussian of variance `a ‖w‖ ^ 2 / 2`, so its characteristic
-function at `t` is `exp (-(‖w‖ ^ 2 t ^ 2 / 4) a)`. Averaging over `A` gives the Laplace transform
-`exp (-(s λ) ^ (α / 2) / cos (π α / 4))` of the subordinator at `λ = ‖w‖ ^ 2 t ^ 2 / 4`, which is
-`exp (-|‖w‖ t| ^ α)` for the scale `s = 4 cos (π α / 4) ^ (2 / α)` chosen in the definition.
+The projection law is a subordination computation. Conditionally on $`A = a`, the projection
+$`\operatorname{Re} (w \cdot \sqrt{a} \cdot G)` is a centered Gaussian of variance $`a \|w\|^2 / 2`,
+so its characteristic function at $`t` is $`\exp (-(\|w\|^2 t^2 / 4) a)`. Averaging over $`A` gives
+the Laplace transform $`\exp(-(s \lambda)^{\alpha / 2} / \cos(\pi \alpha / 4))` of the subordinator
+at $`\lambda = \|w\|^2 t^2 / 4`, which is $`\exp (-|\|w\| t|^{\alpha})` for the scale
+$`s = 4 \cos (\pi \alpha / 4)^{2 / \alpha}` chosen in the definition.
 
 Since real projections of independent sums are independent sums of real projections, a complex
-linear combination `∑ i ∈ s, a i * Z i` of independent variables `Z i` with the law of `Z`
-scaled by `σ i` has the law of `Z` scaled by `(∑ i ∈ s, (‖a i‖ * σ i) ^ α) ^ (1 / α)`
-(`ProbabilityTheory.iIndepFun.hasLaw_sum_mul_isotropicComplexStableMeasure`). For `0 < p < α`
-the law has finite nonzero `Lᵖ` norm `c`, so the `Lᵖ` norm of the combination is `c` times the
-`ℓ^α` norm of `(‖a i‖ * σ i)`. This is the complex counterpart of
-`ProbabilityTheory.iIndepFun.eLpNorm_sum_mul_stableMeasure`, behind the isometric embeddings of
-complex `ℓ^α` into `Lᵖ` for `1 ≤ p < α < 2`.
+linear combination $`\sum_{i \in s} a(i) \cdot Z(i)` of independent variables $`Z(i)` with the law
+of $`Z` scaled by $`\sigma i` has the law of $`Z` scaled by
+$`\left(\sum_{i \in s} (\|a(i)\| \cdot \sigma(i))^{\alpha}\right)^{1 / \alpha}`
+({forward}`ProbabilityTheory.iIndepFun.hasLaw_sum_mul_isotropicComplexStableMeasure`). For
+$`0 < p < \alpha` the law has finite nonzero $`L^p` norm $`c`, so the $`L^p` norm of the combination
+is $`c` times the $`\mathcal{l}^{\alpha}` norm of $`(\|a(i)\| \cdot \sigma(i))`. This is the complex
+counterpart of {name}`ProbabilityTheory.iIndepFun.eLpNorm_sum_mul_stableMeasure`, behind the
+isometric embeddings of complex $`\mathcal{l}^{\alpha}` into $`L^p` for $`1 \le p < \alpha < 2`.
 
 ## Main results
 
-* `TauCeti.Probability.isotropicComplexStableMeasure`: the isotropic complex symmetric stable law.
-* `TauCeti.Probability.map_re_mul_isotropicComplexStableMeasure`: its real projections are real
-  symmetric stable laws, and `TauCeti.Probability.eq_isotropicComplexStableMeasure_iff`: this
-  characterizes it among finite measures.
-* `TauCeti.Probability.map_mul_isotropicComplexStableMeasure`: rotation invariance.
-* `TauCeti.Probability.memLp_id_isotropicComplexStableMeasure`,
-  `TauCeti.Probability.toReal_eLpNorm_id_isotropicComplexStableMeasure_pos`: moments of order
-  `p < α`.
-* `ProbabilityTheory.iIndepFun.hasLaw_sum_mul_isotropicComplexStableMeasure`,
-  `ProbabilityTheory.iIndepFun.eLpNorm_sum_mul_isotropicComplexStableMeasure` and
-  `TauCeti.Probability.norm_sum_smul_isotropicComplexStableMeasure`: linear combinations of
+* {forward}`TauCeti.Probability.isotropicComplexStableMeasure`: the isotropic complex symmetric
+  stable law.
+* {forward}`TauCeti.Probability.map_re_mul_isotropicComplexStableMeasure`: its real projections are
+  real symmetric stable laws, and
+  {forward}`TauCeti.Probability.eq_isotropicComplexStableMeasure_iff`: this characterizes it among
+  finite measures.
+* {forward}`TauCeti.Probability.map_mul_isotropicComplexStableMeasure`: rotation invariance.
+* {forward}`TauCeti.Probability.memLp_id_isotropicComplexStableMeasure`,
+  {forward}`TauCeti.Probability.toReal_eLpNorm_id_isotropicComplexStableMeasure_pos`: moments of
+  order $`p < \alpha`.
+* {forward}`ProbabilityTheory.iIndepFun.hasLaw_sum_mul_isotropicComplexStableMeasure`,
+  {forward}`ProbabilityTheory.iIndepFun.eLpNorm_sum_mul_isotropicComplexStableMeasure` and
+  {forward}`TauCeti.Probability.norm_sum_smul_isotropicComplexStableMeasure`: linear combinations of
   independent copies.
 
 ## References
 
-* G. Samorodnitsky, M. S. Taqqu, *Stable Non-Gaussian Random Processes*, Chapman & Hall, 1994,
+* G. Samorodnitsky, M. S. Taqqu, _Stable Non-Gaussian Random Processes_, Chapman & Hall, 1994,
   Proposition 1.3.1 (subordination of a Gaussian by a totally skewed stable law) and section 2.5
   (sub-Gaussian stable vectors).
 -/
@@ -76,21 +85,23 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Probability
 
-/-- The scale `4 cos (π α / 4) ^ (2 / α)` of the subordinator, chosen so that the real
-projections `Re (w * Z)` have scale exactly `‖w‖`. -/
+/-- The scale $`4 \cos (\pi \alpha / 4)^{2 / \alpha}` of the subordinator, chosen so that the real
+projections $`\operatorname{Re} (w \cdot Z)` have scale exactly $`\|w\|`. -/
 private def subordinatorScale (α : ℝ) : ℝ≥0 :=
   (4 * Real.cos (Real.pi * α / 4) ^ (2 / α)).toNNReal
 
-/-- The totally skewed `α / 2`-stable subordinator, with `S₁` location zero. -/
+/-- The totally skewed $`\alpha / 2`-stable subordinator, with $`S_1` location zero. -/
 private def subordinator (α : ℝ) : Measure ℝ :=
   stableMeasure (α / 2) 1 (subordinatorScale α)
     (subordinatorScale α * Real.tan (Real.pi * α / 4))
 
-/-- **The isotropic complex symmetric `α`-stable law** of unit scale: the law of `√A * G` for a
-totally skewed `α / 2`-stable variable `A ≥ 0` and an independent standard proper complex Gaussian
-`G`. For `0 < α < 2`, each real projection `Re (w * Z)` has law `stableMeasure α 0 ‖w‖₊ 0`
-(`TauCeti.Probability.map_re_mul_isotropicComplexStableMeasure`), and this property characterizes
-the law (`TauCeti.Probability.eq_isotropicComplexStableMeasure_iff`). -/
+/-- *The isotropic complex symmetric {lean}`α`-stable law* of unit scale: the law of
+$`\sqrt{A} \cdot G` for a totally skewed $`\alpha / 2`-stable variable $`A \ge 0` and an independent
+standard proper complex Gaussian $`G`. For $`0 < \alpha < 2`, each real projection
+$`\operatorname{Re} (w \cdot Z)` has law
+{forward_lean (ns := TauCeti.Probability)}`stableMeasure α 0 ‖(w : ℂ)‖₊ 0`
+({forward}`TauCeti.Probability.map_re_mul_isotropicComplexStableMeasure`), and this property
+characterizes the law ({forward}`TauCeti.Probability.eq_isotropicComplexStableMeasure_iff`). -/
 def isotropicComplexStableMeasure (α : ℝ) : Measure ℂ :=
   ((subordinator α).prod properComplexGaussianScalar).map fun x ↦ (Real.sqrt x.1 : ℂ) * x.2
 
@@ -108,14 +119,14 @@ private theorem isProbabilityMeasure_subordinator (hα : α ∈ Ioo 0 2) :
     IsProbabilityMeasure (subordinator α) :=
   isProbabilityMeasure_stableMeasure ⟨by linarith [hα.1], by linarith [hα.2]⟩ (by simp) _ _
 
-/-- The location of the subordinator was chosen so that its `S₁` location is zero. -/
+/-- The location of the subordinator was chosen so that its $`S_1` location is zero. -/
 private theorem stableS1Location_subordinator (hα : α ∈ Ioo 0 2) :
     stableS1Location (α / 2) 1 (subordinatorScale α)
       (subordinatorScale α * Real.tan (Real.pi * α / 4)) = 0 := by
   rw [stableS1Location_of_ne_one (by linarith [hα.2])]
   ring_nf
 
-/-- The subordinator is supported on `[0, ∞)`. -/
+/-- The subordinator is supported on $`[0, \infty)`. -/
 private theorem ae_nonneg_subordinator (hα : α ∈ Ioo 0 2) : ∀ᵐ a ∂subordinator α, 0 ≤ a := by
   have hsupp : (subordinator α).support = Ici 0 := by
     rw [subordinator, support_stableMeasure_one_of_lt_one ⟨by linarith [hα.1], by linarith [hα.2]⟩
@@ -125,7 +136,8 @@ private theorem ae_nonneg_subordinator (hα : α ∈ Ioo 0 2) : ∀ᵐ a ∂subo
   exact ha
 
 /-- The Laplace transform of the subordinator:
-`E exp (-λ A) = exp (-(s λ) ^ (α / 2) / cos (π α / 4))` for `λ ≥ 0`, with `s` its scale. -/
+$`E \exp(-\lambda A) = \exp(-(s \lambda)^{\alpha / 2} / \cos(\pi \alpha / 4))` for $`\lambda \ge 0`,
+with $`s` its scale. -/
 private theorem mgf_subordinator (hα : α ∈ Ioo 0 2) {u : ℝ} (hu : u ≤ 0) :
     mgf id (subordinator α) u =
       Real.exp (-(subordinatorScale α * |u|) ^ (α / 2) / Real.cos (Real.pi * α / 4)) := by
@@ -135,8 +147,8 @@ private theorem mgf_subordinator (hα : α ∈ Ioo 0 2) {u : ℝ} (hu : u ≤ 0)
   congr 1
   ring_nf
 
-/-- The exponent identity behind the choice of scale: for `λ = (‖w‖ t) ^ 2 / 4`,
-`(s λ) ^ (α / 2) / cos (π α / 4) = |‖w‖ t| ^ α`. -/
+/-- The exponent identity behind the choice of scale: for $`\lambda = (\|w\| t)^2 / 4`,
+$`(s \lambda)^{\alpha / 2} / \cos(\pi \alpha / 4) = |\|w\| t|^{\alpha}`. -/
 private theorem subordinatorScale_rpow (hα : α ∈ Ioo 0 2) (r : ℝ) :
     ((subordinatorScale α : ℝ) * |-(r ^ 2 / 4)|) ^ (α / 2) / Real.cos (Real.pi * α / 4) =
       |r| ^ α := by
@@ -152,16 +164,17 @@ private theorem subordinatorScale_rpow (hα : α ∈ Ioo 0 2) (r : ℝ) :
   field_simp
   simp [mul_comm]
 
-/-- The isotropic complex stable law is a probability measure for `0 < α < 2`. -/
+/-- The isotropic complex stable law is a probability measure for $`0 < \alpha < 2`. -/
 theorem isProbabilityMeasure_isotropicComplexStableMeasure (hα : α ∈ Ioo 0 2) :
     IsProbabilityMeasure (isotropicComplexStableMeasure α) := by
   have := isProbabilityMeasure_subordinator hα
   rw [isotropicComplexStableMeasure]
   infer_instance
 
-/-- **Real projections of the isotropic complex stable law.** For `0 < α < 2` and `w : ℂ`, the
-real projection `z ↦ Re (w * z)` maps the isotropic complex symmetric `α`-stable law to the real
-symmetric stable law `stableMeasure α 0 ‖w‖₊ 0`. -/
+/-- *Real projections of the isotropic complex stable law.* For $`0 < \alpha < 2` and
+$`w : \mathbb{C}`, the real projection $`z \mapsto \operatorname{Re} (w \cdot z)` maps the isotropic
+complex symmetric {lean}`α`-stable law to the real symmetric stable law
+{lean}`stableMeasure α 0 ‖w‖₊ 0`. -/
 theorem map_re_mul_isotropicComplexStableMeasure (hα : α ∈ Ioo 0 2) (w : ℂ) :
     (isotropicComplexStableMeasure α).map (fun z ↦ (w * z).re) = stableMeasure α 0 ‖w‖₊ 0 := by
   have := isProbabilityMeasure_subordinator hα
@@ -216,9 +229,10 @@ theorem _root_.ProbabilityTheory.HasLaw.re_mul_isotropicComplexStableMeasure {Ω
   rw [← map_re_mul_isotropicComplexStableMeasure hα w]
   exact (hasLaw_map (X := fun z : ℂ ↦ (w * z).re) (by fun_prop)).comp hZ
 
-/-- **Characterization by real projections.** For `0 < α < 2`, a finite measure on `ℂ` is the
-isotropic complex symmetric `α`-stable law exactly when, for every `w : ℂ`, the real projection
-`z ↦ Re (w * z)` maps it to `stableMeasure α 0 ‖w‖₊ 0`. -/
+/-- *Characterization by real projections.* For $`0 < \alpha < 2`, a finite measure on $`\mathbb{C}`
+is the isotropic complex symmetric {lean}`α`-stable law exactly when, for every $`w : \mathbb{C}`,
+the real projection $`z \mapsto \operatorname{Re} (w \cdot z)` maps it to
+{forward_lean (ns := TauCeti.Probability)}`stableMeasure α 0 ‖(w : ℂ)‖₊ 0`. -/
 theorem eq_isotropicComplexStableMeasure_iff (hα : α ∈ Ioo 0 2) {μ : Measure ℂ} :
     μ = isotropicComplexStableMeasure α ↔
       ∀ w : ℂ, μ.map (fun z ↦ (w * z).re) = stableMeasure α 0 ‖w‖₊ 0 := by
@@ -233,8 +247,8 @@ theorem eq_isotropicComplexStableMeasure_iff (hα : α ∈ Ioo 0 2) {μ : Measur
       MeasurableSet.univ, h0, measure_univ]
   exact Measure.ext_of_map_re_mul fun w ↦ by rw [h, map_re_mul_isotropicComplexStableMeasure hα]
 
-/-- **Rotation invariance.** Multiplication by a complex number of modulus one preserves the
-isotropic complex symmetric `α`-stable law, `0 < α < 2`. -/
+/-- *Rotation invariance.* Multiplication by a complex number of modulus one preserves the
+isotropic complex symmetric {lean}`α`-stable law, $`0 < \alpha < 2`. -/
 theorem map_mul_isotropicComplexStableMeasure (hα : α ∈ Ioo 0 2) {u : ℂ} (hu : ‖u‖ = 1) :
     (isotropicComplexStableMeasure α).map (u * ·) = isotropicComplexStableMeasure α := by
   have := isProbabilityMeasure_isotropicComplexStableMeasure hα
@@ -244,8 +258,8 @@ theorem map_mul_isotropicComplexStableMeasure (hα : α ∈ Ioo 0 2) {u : ℂ} (
   rw [map_re_mul_isotropicComplexStableMeasure hα (w * u), nnNorm_mul,
     (NNReal.coe_eq_one (r := ‖u‖₊)).1 hu, mul_one]
 
-/-- For `0 < α < 2` and `p < α`, `p ≠ ∞`, the isotropic complex stable law lies in `Lᵖ`: its
-real and imaginary parts are real symmetric stable variables. -/
+/-- For $`0 < \alpha < 2` and $`p < \alpha`, $`p \ne \infty`, the isotropic complex stable law lies
+in $`L^p`: its real and imaginary parts are real symmetric stable variables. -/
 theorem memLp_id_isotropicComplexStableMeasure (hα : α ∈ Ioo 0 2) {p : ℝ≥0∞} (hp : p ≠ ∞)
     (hpα : p.toReal < α) : MemLp id p (isotropicComplexStableMeasure α) := by
   have hre (w : ℂ) : MemLp (fun z ↦ (w * z).re) p (isotropicComplexStableMeasure α) := by
@@ -258,7 +272,8 @@ theorem memLp_id_isotropicComplexStableMeasure (hα : α ∈ Ioo 0 2) {p : ℝ�
   funext z
   simp [Complex.re_add_im]
 
-/-- For `0 < α < 2`, the isotropic complex stable law has nonzero `Lᵖ` norm for every `p ≠ 0`. -/
+/-- For $`0 < \alpha < 2`, the isotropic complex stable law has nonzero $`L^p` norm for every
+$`p \ne 0`. -/
 theorem eLpNorm_id_isotropicComplexStableMeasure_ne_zero (hα : α ∈ Ioo 0 2) {p : ℝ≥0∞}
     (hp₀ : p ≠ 0) : eLpNorm id p (isotropicComplexStableMeasure α) ≠ 0 := by
   -- The real part already has nonzero `Lᵖ` norm, and `|Re z| ≤ ‖z‖`.
@@ -271,8 +286,8 @@ theorem eLpNorm_id_isotropicComplexStableMeasure_ne_zero (hα : α ∈ Ioo 0 2) 
   rw [← h]
   exact eLpNorm_mono (by fun_prop) fun z ↦ by simpa using Complex.abs_re_le_norm z
 
-/-- For `0 < α < 2` and `0 < p < α`, `p ≠ ∞`, the isotropic complex stable law has positive finite
-`Lᵖ` norm. -/
+/-- For $`0 < \alpha < 2` and $`0 < p < \alpha`, $`p \ne \infty`, the isotropic complex stable law
+has positive finite $`L^p` norm. -/
 theorem toReal_eLpNorm_id_isotropicComplexStableMeasure_pos (hα : α ∈ Ioo 0 2) {p : ℝ≥0∞}
     (hp₀ : p ≠ 0) (hp : p ≠ ∞) (hpα : p.toReal < α) :
     0 < (eLpNorm id p (isotropicComplexStableMeasure α)).toReal :=
@@ -288,10 +303,10 @@ open TauCeti.Probability
 variable {ι Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {s : Finset ι} {α : ℝ}
   {X : ι → Ω → ℂ} {σ : ι → ℝ≥0}
 
-/-- **Linear combinations of independent isotropic complex stable variables.** For `0 < α < 2`,
-if the variables indexed by `s` are independent and `X i` has the isotropic complex symmetric
-`α`-stable law scaled by `σ i`, then `∑ i ∈ s, a i * X i` has the law of such a variable scaled
-by `(∑ i ∈ s, (‖a i‖ * σ i) ^ α) ^ (1 / α)`. -/
+/-- *Linear combinations of independent isotropic complex stable variables.* For $`0 < \alpha < 2`,
+if the variables indexed by {lean}`s` are independent and $`X(i)` has the isotropic complex
+symmetric {lean}`α`-stable law scaled by $`\sigma i`, then $`\sum_{i \in s} a(i) \cdot X(i)` has the
+law of such a variable scaled by {lean}`(∑ i ∈ s, (‖a i‖ * σ i) ^ α) ^ (1 / α)`. -/
 theorem hasLaw_sum_mul_isotropicComplexStableMeasure (hα : α ∈ Ioo 0 2)
     (hInd : iIndepFun (s.restrict X) P)
     (hLaw : ∀ i ∈ s, HasLaw (X i)
@@ -332,9 +347,9 @@ theorem hasLaw_sum_mul_isotropicComplexStableMeasure (hα : α ∈ Ioo 0 2)
   rw [← Finset.mul_sum, NNReal.mul_rpow, NNReal.rpow_rpow_inv hα.1.ne', Complex.nnNorm_real,
     NNReal.nnNorm_eq]
 
-/-- The `Lᵖ` norm, for every exponent, of a complex linear combination of independent isotropic
-complex symmetric `α`-stable variables of scales `σ i`, `0 < α < 2`, is
-`(∑ i ∈ s, (‖a i‖ * σ i) ^ α) ^ (1 / α)` times the `Lᵖ` norm of a unit-scale one. -/
+/-- The $`L^p` norm, for every exponent, of a complex linear combination of independent isotropic
+complex symmetric {lean}`α`-stable variables of scales $`\sigma i`, $`0 < \alpha < 2`, is
+{lean}`(∑ i ∈ s, (‖a i‖ * σ i) ^ α) ^ (1 / α)` times the $`L^p` norm of a unit-scale one. -/
 theorem eLpNorm_sum_mul_isotropicComplexStableMeasure (hα : α ∈ Ioo 0 2)
     (hInd : iIndepFun (s.restrict X) P)
     (hLaw : ∀ i ∈ s, HasLaw (X i)
@@ -352,9 +367,10 @@ namespace TauCeti.Probability
 
 variable {ι Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {p : ℝ≥0∞} {α : ℝ}
 
-/-- In complex `Lᵖ`, a linear combination of independent isotropic complex symmetric `α`-stable
-variables of scales `σ i`, `0 < α < 2`, has norm `c * (∑ i ∈ s, (‖a i‖ * σ i) ^ α) ^ (1 / α)`,
-where `c` is the `Lᵖ` norm of a unit-scale one. -/
+/-- In complex $`L^p`, a linear combination of independent isotropic complex symmetric
+{lean}`α`-stable variables of scales $`\sigma i`, $`0 < \alpha < 2`, has norm
+$`c \cdot \left(\sum_{i \in s} (\|a(i)\| \cdot \sigma(i))^{\alpha}\right)^{1 / \alpha}`, where $`c`
+is the $`L^p` norm of a unit-scale one. -/
 theorem norm_sum_smul_isotropicComplexStableMeasure (hα : α ∈ Ioo 0 2) {σ : ι → ℝ≥0}
     (g : ι → Lp ℂ p P) (s : Finset ι) (hInd : iIndepFun (s.restrict fun i ↦ (g i : Ω → ℂ)) P)
     (hLaw : ∀ i ∈ s, HasLaw (g i)

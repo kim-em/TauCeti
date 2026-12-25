@@ -11,23 +11,25 @@ import TauCeti.Probability.Distributions.Gamma.Basic
 import TauCeti.Probability.Distributions.Logistic.Gumbel
 import TauCeti.Probability.Distributions.Logistic.Moments
 
+set_option doc.verso true
+
 /-!
 # Moments of the Gumbel distribution
 
-For a positive-scale Gumbel law, the identity belongs to every finite `Lᵖ`, its mean is the
-location plus the scale times the Euler--Mascheroni constant, and its variance is `π²s² / 6`.
+For a positive-scale Gumbel law, the identity belongs to every finite $`L^p`, its mean is the
+location plus the scale times the Euler--Mascheroni constant, and its variance is $`\pi^2s^2 / 6`.
 
 Integrability follows directly from the exponential pushforward construction.  The mean
 uses the classical logarithmic integral for the Euler--Mascheroni constant.  For the variance,
 the difference of two independent identically distributed Gumbel variables is logistic, so its
 variance is twice the Gumbel variance.
 
-The corresponding results in `ProbabilityTheory.HasLaw` transfer this moment theory to every
+The corresponding results in {name}`ProbabilityTheory.HasLaw` transfer this moment theory to every
 random variable with a Gumbel law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1, 2nd ed.,
   Wiley (1994), ch. 21.
 -/
 
@@ -47,7 +49,7 @@ private lemma memLp_gumbel_source (p : ℝ≥0) :
   let _ : IsProbabilityMeasure (expMeasure 1) := isProbabilityMeasure_expMeasure one_pos
   exact (memLp_const m).sub ((memLp_log_expMeasure one_pos p).const_mul s)
 
-/-- The identity belongs to every finite `Lᵖ` under every Gumbel law, including the zero measure
+/-- The identity belongs to every finite $`L^p` under every Gumbel law, including the zero measure
 at a nonpositive scale. -/
 theorem memLp_id_gumbelMeasure (m s : ℝ) (p : ℝ≥0) : MemLp id p (gumbelMeasure m s) := by
   by_cases hs : 0 < s
@@ -58,7 +60,7 @@ theorem memLp_id_gumbelMeasure (m s : ℝ) (p : ℝ≥0) : MemLp id p (gumbelMea
     simp only [Function.comp_apply, id_eq]
   · simp [gumbelMeasure_of_nonpos (le_of_not_gt hs)]
 
-/-- The mean of a positive-scale Gumbel law is `m + s * γ`, where `γ` is the
+/-- The mean of a positive-scale Gumbel law is $`m + s \cdot \gamma`, where $`\gamma` is the
 Euler--Mascheroni constant. -/
 @[simp]
 theorem integral_id_gumbelMeasure (hs : 0 < s) (m : ℝ) :
@@ -69,7 +71,7 @@ theorem integral_id_gumbelMeasure (hs : 0 < s) (m : ℝ) :
     integral_const, integral_const_mul, integral_log_expMeasure one_pos]
   simp
 
-/-- The variance of a positive-scale Gumbel law is `π²s² / 6`. -/
+/-- The variance of a positive-scale Gumbel law is $`\pi^2s^2 / 6`. -/
 @[simp]
 theorem variance_id_gumbelMeasure (hs : 0 < s) (m : ℝ) :
     variance id (gumbelMeasure m s) = π ^ 2 * s ^ 2 / 6 := by
@@ -111,7 +113,7 @@ open MeasureTheory TauCeti.Probability
 
 variable {m s : ℝ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
-/-- A random variable with a Gumbel law belongs to every finite `Lᵖ` space, including when the
+/-- A random variable with a Gumbel law belongs to every finite $`L^p` space, including when the
 totalized law is zero. -/
 theorem memLp_gumbelMeasure (hX : HasLaw X (gumbelMeasure m s) P) (p : ℝ≥0) :
     MemLp X p P :=
@@ -123,7 +125,7 @@ theorem integral_gumbelMeasure (hX : HasLaw X (gumbelMeasure m s) P) (hs : 0 < s
     ∫ ω, X ω ∂P = m + s * Real.eulerMascheroniConstant := by
   rw [hX.integral_eq, TauCeti.Probability.integral_id_gumbelMeasure hs]
 
-/-- The variance of a positive-scale Gumbel random variable is `π²s² / 6`. -/
+/-- The variance of a positive-scale Gumbel random variable is $`\pi^2s^2 / 6`. -/
 theorem variance_gumbelMeasure (hX : HasLaw X (gumbelMeasure m s) P) (hs : 0 < s) :
     variance X P = π ^ 2 * s ^ 2 / 6 := by
   rw [hX.variance_eq, TauCeti.Probability.variance_id_gumbelMeasure hs]

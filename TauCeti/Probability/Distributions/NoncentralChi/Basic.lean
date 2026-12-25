@@ -8,17 +8,20 @@ module
 public import TauCeti.Probability.Distributions.Chi.Basic
 public import TauCeti.Probability.Distributions.NoncentralChiSquared.Cdf
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noncentral chi distributions
 
-The noncentral chi law `noncentralChiMeasure k δ s` is the law of `s * √X` for a noncentral
-chi-squared variable `X` with `k` degrees of freedom and noncentrality `δ ^ 2`. It describes
-the Euclidean norm of a Gaussian vector in positive natural dimension `k` with covariance
-`s ^ 2 • 1` whose mean has norm `s * δ`.
-The parameters are a real degree, a nonnegative noncentrality `δ`, and a real scale. Nonnegative
-degree and positive scale give probability measures; negative degree or nonpositive scale give
-the zero measure. At zero noncentrality the law is the central chi law.
+The noncentral chi law {forward_lean (ns := TauCeti.Probability)}`noncentralChiMeasure k δ s` is the
+law of $`s \cdot \sqrt{X}` for a noncentral chi-squared variable $`X` with $`k` degrees of freedom
+and noncentrality $`\delta^2`. It describes the Euclidean norm of a Gaussian vector in positive
+natural dimension $`k` with covariance $`s^2 \cdot 1` whose mean has norm $`s \cdot \delta`. The
+parameters are a real degree, a nonnegative noncentrality $`\delta`, and a real scale. Nonnegative
+degree and positive scale give probability measures; negative degree or nonpositive scale give the
+zero measure. At zero noncentrality the law is the central chi law.
 
 This file supplies the measure, its parameter measurability, the scaling and squaring identities
 and their random-variable forms, almost-sure positivity, the atom at zero, and the cumulative
@@ -27,7 +30,7 @@ scaled square root.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 29.
 -/
 
@@ -42,9 +45,9 @@ namespace TauCeti.Probability
 
 variable {k s c x : ℝ} {δ : ℝ≥0}
 
-/-- The noncentral chi law of degree `k`, noncentrality `δ`, and scale `s`: the image of the
-noncentral chi-squared law of noncentrality `δ ^ 2` by `s * √·` when `s > 0`, and zero
-otherwise. -/
+/-- The noncentral chi law of degree {lean}`k`, noncentrality {lean}`δ`, and scale {lean}`s`: the
+image of the noncentral chi-squared law of noncentrality $`\delta^2` by $`s \cdot \sqrt{\cdot}` when
+$`s > 0`, and zero otherwise. -/
 def noncentralChiMeasure (k : ℝ) (δ : ℝ≥0) (s : ℝ) : Measure ℝ :=
   if 0 < s then (noncentralChiSquaredMeasure k (δ ^ 2)).map (fun x ↦ s * √x) else 0
 
@@ -80,7 +83,7 @@ theorem noncentralChiMeasure_zero_noncentrality (k s : ℝ) :
   · simp [noncentralChiMeasure_of_scale_nonpos (not_lt.mp hs),
       chiMeasure_of_scale_nonpos (not_lt.mp hs)]
 
-/-- A noncentral chi law is a Poisson mixture of central chi laws with degrees `k + 2 * j`.
+/-- A noncentral chi law is a Poisson mixture of central chi laws with degrees $`k + 2 \cdot j`.
 The degree-zero component is the point mass at zero. -/
 theorem noncentralChiMeasure_eq_sum (hk : 0 ≤ k) :
     noncentralChiMeasure k δ s = Measure.sum fun j : ℕ ↦
@@ -157,7 +160,7 @@ theorem hasLaw_noncentralChiMeasure_of_hasLaw_noncentralChiSquaredMeasure (hs : 
   exact (hasLaw_map (X := fun x : ℝ ↦ s * √x) (by fun_prop)).fun_comp hX
 
 /-- Squaring a noncentral chi variable gives the squared scale times a noncentral chi-squared
-variable of noncentrality `δ ^ 2`. -/
+variable of noncentrality $`\delta^2`. -/
 theorem noncentralChiMeasure_map_sq (hs : 0 < s) :
     (noncentralChiMeasure k δ s).map (fun x ↦ x ^ 2) =
       (noncentralChiSquaredMeasure k (δ ^ 2)).map (fun x ↦ s ^ 2 * x) := by
@@ -225,7 +228,7 @@ private theorem noncentralChiMeasure_singleton_zero (hs : 0 < s) :
   simp only [mem_Iic, mem_singleton_iff]
   exact ⟨fun h ↦ le_antisymm h hy, fun h ↦ h.le⟩
 
-/-- The atom of the degree-zero law at positive scale has mass `exp (-δ ^ 2 / 2)`, including
+/-- The atom of the degree-zero law at positive scale has mass {lean}`exp (-δ ^ 2 / 2)`, including
 mass one at zero noncentrality. -/
 @[simp]
 theorem noncentralChiMeasure_zero_degree_mass (δ : ℝ≥0) (hs : 0 < s) :
@@ -267,7 +270,7 @@ theorem cdf_noncentralChiMeasure_eq_tsum (hk : 0 < k) (hs : 0 < s) (hx : 0 ≤ x
   rw [cdf_noncentralChiMeasure_eq hs, ite_eq_right (not_lt.mpr hx),
     cdf_noncentralChiSquaredMeasure_eq hk, NNReal.coe_pow]
 
-/-- The cdf at zero is zero at positive degree and is the atom `exp (-δ ^ 2 / 2)` at degree
+/-- The cdf at zero is zero at positive degree and is the atom {lean}`exp (-δ ^ 2 / 2)` at degree
 zero. -/
 @[simp]
 theorem cdf_noncentralChiMeasure_zero (hk : 0 ≤ k) (hs : 0 < s) :

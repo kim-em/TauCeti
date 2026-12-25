@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Poisson.Basic
 public import Mathlib.Topology.Algebra.Monoid.FunOnFinite
 import TauCeti.MeasureTheory.Constructions.Pi
 
+set_option doc.verso true
+
 /-!
 # Finite sums of independent Poisson variables
 
@@ -57,7 +59,7 @@ theorem pi_poissonMeasure_conv_pi_poissonMeasure [Fintype ι] (r s : ι → ℝ�
   exact congrArg Measure.pi (funext fun i => poissonMeasure_conv_poissonMeasure (r i) (s i))
 
 /-- The sum of a finite independent family of Poisson variables is Poisson with rate equal
-to the sum of the rates. Only the variables indexed by `s` need carry a Poisson law.
+to the sum of the rates. Only the variables indexed by {lean}`s` need carry a Poisson law.
 Empty families and zero rates are included. -/
 theorem _root_.ProbabilityTheory.iIndepFun.hasLaw_sum_poissonMeasure
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : ι → Ω → ℕ} {r : ι → ℝ≥0}

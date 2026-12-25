@@ -6,6 +6,9 @@ Authors: Codex
 module
 
 public import TauCeti.Probability.Distributions.Dirichlet.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed power moments of the Dirichlet distribution
@@ -15,23 +18,24 @@ each exponent to its concentration parameter leaves it positive. This includes n
 exponents, and in particular gives every natural mixed moment. These integrals also evaluate
 the masses obtained by mixing multinomial laws against a Dirichlet law.
 
-More precisely, weighting the Dirichlet law with concentrations `a` by such a mixed power, without
+More precisely, weighting the Dirichlet law with concentrations $`a` by such a mixed power, without
 normalizing, is the Dirichlet law with the shifted concentrations times the mixed moment
-(`TauCeti.Probability.withDensity_prod_rpow_dirichletMeasure`). With natural exponents
-(`TauCeti.Probability.withDensity_prod_pow_dirichletMeasure`) this is the Dirichlet prior times a
-multinomial likelihood, up to the multinomial coefficient: the Dirichlet law is conjugate to the
-multinomial law.
+({forward}`TauCeti.Probability.withDensity_prod_rpow_dirichletMeasure`). With natural exponents
+({forward}`TauCeti.Probability.withDensity_prod_pow_dirichletMeasure`) this is the Dirichlet prior
+times a multinomial likelihood, up to the multinomial coefficient: the Dirichlet law is conjugate to
+the multinomial law.
 
-The computation uses `dirichletMeasure_eq_map_withDensity_dirichletChartPDF`: multiplication
-by a monomial shifts the exponents in the chart density, and the shifted density has mass one, so
-the weighted law is a multiple of the shifted law and the integral is its total mass.
-No assertion of divergence outside the positive shifted-shape range is made here. On a
-one-element coordinate type every mixed power is identically one almost surely, without any
-restriction on its exponent.
+The computation uses
+{name (full := TauCeti.Probability.dirichletMeasure_eq_map_withDensity_dirichletChartPDF)}`dirichletMeasure_eq_map_withDensity_dirichletChartPDF`:
+multiplication by a monomial shifts the exponents in the chart density, and the shifted density has
+mass one, so the weighted law is a multiple of the shifted law and the integral is its total mass.
+No assertion of divergence outside the positive shifted-shape range is made here. On a one-element
+coordinate type every mixed power is identically one almost surely, without any restriction on its
+exponent.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Multivariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Multivariate Distributions_, vol. 1,
   2nd ed., Wiley, 2000, Chapter 49.
 -/
 
@@ -103,10 +107,11 @@ private theorem dirichletMomentConst_nonneg {a q : ι → ℝ}
       (Real.Gamma_pos_of_pos (hq i)).le (Real.Gamma_pos_of_pos (ha i)).le)
 
 omit [Nonempty ι] in
-/-- **Tilting a Dirichlet law by a mixed power.** Weighting the Dirichlet law with concentrations
-`a` by the mixed real power `∏ i, x i ^ q i`, without normalizing, gives the Dirichlet law with
-concentrations `a i + q i`, scaled by the mixed moment of the same power, whenever every shifted
-concentration is positive. For an empty coordinate type both sides are zero. -/
+/-- *Tilting a Dirichlet law by a mixed power.* Weighting the Dirichlet law with concentrations
+{lean}`a` by the mixed real power {lean}`fun x : ι → ℝ ↦ ∏ i, x i ^ q i`, without normalizing, gives
+the Dirichlet law with concentrations {lean}`fun i ↦ a i + q i`, scaled by the mixed moment of the
+same power, whenever every shifted concentration is positive. For an empty coordinate type both
+sides are zero. -/
 theorem withDensity_prod_rpow_dirichletMeasure {a q : ι → ℝ}
     (ha : ∀ i, 0 < a i) (hq : ∀ i, 0 < a i + q i) :
     (dirichletMeasure a).withDensity (fun x ↦ ENNReal.ofReal (∏ i, x i ^ q i)) =
@@ -211,8 +216,9 @@ theorem integral_prod_pow_dirichletMeasure {a : ι → ℝ} (ha : ∀ i, 0 < a i
     (q := fun i ↦ (k i : ℝ)) (fun i ↦ add_pos_of_pos_of_nonneg (ha i) (Nat.cast_nonneg _))
 
 omit [Nonempty ι] in
-/-- Weighting a Dirichlet law by a natural mixed power `∏ i, x i ^ k i`, without normalizing,
-gives the Dirichlet law with concentrations `a i + k i`, scaled by the natural mixed moment. -/
+/-- Weighting a Dirichlet law by a natural mixed power {lean}`fun x : ι → ℝ ↦ ∏ i, x i ^ k i`,
+without normalizing, gives the Dirichlet law with concentrations {lean}`fun i ↦ a i + k i`, scaled
+by the natural mixed moment. -/
 theorem withDensity_prod_pow_dirichletMeasure {a : ι → ℝ} (ha : ∀ i, 0 < a i) (k : ι → ℕ) :
     (dirichletMeasure a).withDensity (fun x ↦ ENNReal.ofReal (∏ i, x i ^ k i)) =
       ENNReal.ofReal (Real.Gamma (∑ i, a i) / Real.Gamma ((∑ i, a i) + ∑ i, (k i : ℝ)) *

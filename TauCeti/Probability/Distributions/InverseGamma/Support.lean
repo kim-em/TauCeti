@@ -10,16 +10,19 @@ public import Mathlib.MeasureTheory.Measure.Support
 
 import TauCeti.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Support of inverse-gamma laws
 
 For positive shape and scale, the inverse-gamma density is nonzero exactly on the positive
-half-line, whereas the measure has topological support `[0, ∞)`. In particular, zero belongs to
-the topological support even though the law is almost surely strictly positive. Invalid
+half-line, whereas the measure has topological support $`[0, \infty)`. In particular, zero belongs
+to the topological support even though the law is almost surely strictly positive. Invalid
 parameters give the zero density and measure, both with empty support.
 
 These characterizations distinguish density positivity, almost-sure positivity, and topological
-support for the inverse-gamma law defined in `InverseGamma.Basic`.
+support for the inverse-gamma law defined in
+{module}`TauCeti.Probability.Distributions.InverseGamma.Basic`.
 -/
 
 public section
@@ -49,7 +52,7 @@ theorem support_inverseGammaPDF (a r : ℝ) :
   · ext x
     simp [h, Function.mem_support]
 
-/-- A valid inverse-gamma law has topological support `[0, ∞)`. At invalid parameters its
+/-- A valid inverse-gamma law has topological support $`[0, \infty)`. At invalid parameters its
 topological support is empty. -/
 @[simp]
 theorem support_inverseGammaMeasure (a r : ℝ) :

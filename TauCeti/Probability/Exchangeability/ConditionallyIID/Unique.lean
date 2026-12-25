@@ -9,56 +9,67 @@ public import TauCeti.Probability.Exchangeability.ConditionallyIID.Moments
 -- Non-public: fixed-set evaluations in the `.toReal` form and a.e. extensionality of random
 -- probability measures.
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost sure uniqueness of the directing measure
 
-A **directing measure** — a witness of `ConditionallyIIDWith μ X ν` — is pinned down almost
-everywhere: any two of them agree `μ`-a.e. This is the sharp uniqueness statement that the
-mixture predicate `MixedIIDWith` fails to have, where only the *mixing law* `μ.map ν` is unique
-(`mixedIID_mixingLaw_unique`); an independent copy of a directing measure is another mixing
-representative but not another directing measure.
+A *directing measure* — a random measure $`\nu` witnessing
+{name}`TauCeti.Probability.ConditionallyIIDWith` for $`\mu` and $`X` — is pinned down almost
+everywhere: any two of them agree $`\mu`-a.e. This is the sharp uniqueness statement that the
+mixture predicate {name}`TauCeti.Probability.MixedIIDWith` fails to have, where only the _mixing
+law_ $`\nu_* \mu` (the {name}`MeasureTheory.Measure.map` of $`\mu` under $`\nu`) is unique
+({name (scope := "TauCeti.Probability.Exchangeability.MixedIID.Mixture")}`TauCeti.Probability.mixedIID_mixingLaw_unique`);
+an independent copy of a directing measure is another mixing representative but not another
+directing measure.
 
 ## Main results
 
-* `conditionallyIID_ae_unique` — two directing measures of the same process are a.e. equal.
-* `ConditionallyIIDWith.ae_measure_apply_eq` — the setwise form it is promoted from: on each fixed
-  measurable set the two directing masses agree a.e.
+* {forward (full := TauCeti.Probability.conditionallyIID_ae_unique)}`conditionallyIID_ae_unique` —
+  two directing measures of the same process are a.e. equal.
+* {forward (full := TauCeti.Probability.ConditionallyIIDWith.ae_measure_apply_eq)}`ConditionallyIIDWith.ae_measure_apply_eq`
+  — the setwise form it is promoted from: on each fixed measurable set the two directing masses
+  agree a.e.
 
-The `L²` estimates driving both come from `ConditionallyIID/Moments.lean`; this file consumes them
-and does no moment computation of its own.
+The $`L^2` estimates driving both come from
+{module}`TauCeti.Probability.Exchangeability.ConditionallyIID.Moments`; this file consumes them and
+does no moment computation of its own.
 
 ## Implementation
 
 The directing measure is recovered from the process by a law of large numbers, and the joint-law
-form of `ConditionallyIIDWith` gives the second-moment version of that law directly, with no
-conditional expectations. Writing `q ω = (ν ω) B` and `eᵢ` for the indicator of `Xᵢ ∈ B`, the
-weighted block identity supplies the three moments
+form of {name}`TauCeti.Probability.ConditionallyIIDWith` gives the second-moment version of that law
+directly, with no conditional expectations. Writing $`q \omega = (\nu \omega) B` and $`e_i` for the
+indicator of $`X_i \in B`, the weighted block identity supplies the three moments
 
-```text
+```
 ∫ eᵢ = ∫ q,      ∫ eᵢ eⱼ = ∫ q²  (i ≠ j),      ∫ q eᵢ = ∫ q²,
 ```
 
-the last of which is the genuinely *conditional* input: it is the joint law of `(ν, Xᵢ)`, not the
-marginal law of `Xᵢ`, that the mixture predicate would leave free. The centred variables `eᵢ - q`
-are therefore uncorrelated with common variance `∫ q - ∫ q²`, so the averages of `eᵢ` converge to
-`q` with mean square error `O(1/n)`, hence in `L²` at rate `O(1/√n)`. Both directing measures are
-approximated by the *same* averages, so the triangle inequality forces `∫ (q - q')² = 0` for every
-measurable `B`. The general extensionality theorem
-`ProbabilityMeasure.ae_eq_of_forall_apply_ae_eq` promotes this to a.e. equality of the random
-measures themselves.
+the last of which is the genuinely _conditional_ input: it is the joint law of $`(\nu, X_i)`, not
+the marginal law of $`X_i`, that the mixture predicate would leave free. The centred variables
+$`e_i - q` are therefore uncorrelated with common variance $`\int q - \int q^2`, so the averages of
+$`e_i` converge to $`q` with mean square error $`O(1/n)`, hence in $`L^2` at rate $`O(1/\sqrt{n})`.
+Both directing measures are approximated by the _same_ averages, so the triangle inequality forces
+$`\int (q - q')^2 = 0` for every measurable $`B`. The general extensionality theorem
+{name (full := MeasureTheory.ProbabilityMeasure.ae_eq_of_forall_apply_ae_eq)}`ProbabilityMeasure.ae_eq_of_forall_apply_ae_eq`
+promotes this to a.e. equality of the random measures themselves.
 
-The hypothesis `[MeasurableSpace.CountablyGenerated α]` is what the final promotion needs, and is
-all it needs: no measure on `α` is constructed here, so no standard-Borel or non-empty structure
-is required.
+The hypothesis that $`\alpha` is {name}`MeasurableSpace.CountablyGenerated` is what the final
+promotion needs, and is all it needs: no measure on $`\alpha` is constructed here, so no
+standard-Borel or non-empty structure is required.
 
 The base measure need only be finite, and may be zero: the integrated empirical errors converge
 to zero without normalizing the measure.
 
-Coordinatewise a.e. measurability is not assumed: it comes from the `ConditionallyIIDWith` witness
-through `ConditionallyIIDWith.aemeasurable`.  A.e. measurability is all that is ever needed, as
-elsewhere in the measure-theoretic exchangeability API, since every statement here sees `X` through
-integrals and hence only modulo `μ`-a.e. equality.
+Coordinatewise a.e. measurability is not assumed: it comes from the
+{name}`TauCeti.Probability.ConditionallyIIDWith` witness through
+{name (full := TauCeti.Probability.ConditionallyIIDWith.aemeasurable)}`ConditionallyIIDWith.aemeasurable`.
+A.e. measurability is all that is ever needed, as elsewhere in the measure-theoretic exchangeability
+API, since every statement here sees $`X` through integrals and hence only modulo $`\mu`-a.e.
+equality.
 -/
 
 public section
@@ -79,8 +90,8 @@ variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 /-! ### Uniqueness -/
 
 omit [MeasurableSpace Ω] [MeasurableSpace α] in
-/-- **An average of indicators lies in `[0, 1]`.** Stated with the absolute value because that is
-the form the `L²` estimates below consume. -/
+/-- *An average of indicators lies in $`[0, 1]`.* Stated with the absolute value because that is
+the form the $`L^2` estimates below consume. -/
 private theorem abs_average_indicator_le_one (A : ℕ → Set Ω) (n : ℕ) (ω : Ω) :
     |(n : ℝ)⁻¹ * ∑ i ∈ Finset.range n, (A i).indicator (1 : Ω → ℝ) ω| ≤ 1 := by
   rcases Nat.eq_zero_or_pos n with rfl | hpos
@@ -94,7 +105,7 @@ private theorem abs_average_indicator_le_one (A : ℕ → Set Ω) (n : ℕ) (ω 
   refine le_trans (Finset.abs_expect_le _ _) (Finset.expect_le hne fun i _ => ?_)
   by_cases hmem : ω ∈ A i <;> simp [hmem]
 
-/-- **A squared difference of bounded functions is integrable**, being bounded by `4` on a finite
+/-- *A squared difference of bounded functions is integrable*, being bounded by $`4` on a finite
 measure space. -/
 private theorem integrable_sub_sq_of_abs_le_one [IsFiniteMeasure μ] {u v : Ω → ℝ}
     (hu : AEMeasurable u μ) (hv : AEMeasurable v μ)
@@ -106,10 +117,11 @@ private theorem integrable_sub_sq_of_abs_le_one [IsFiniteMeasure μ] {u v : Ω �
   nlinarith [abs_le.mp hu1, abs_le.mp hv1]
 
 
-/-- **An `L²` triangle bound.** If `q` and `q'` are within `c₁` and `c₂` of a common `Y` in mean
-square, then they are within `2c₁ + 2c₂` of each other. The three squared differences are assumed
-integrable; `hd` is not implied by `hi1` and `hi2`, which constrain only the squares `(Y - q)²` and
-`(Y - q')²` and so do not make `q - q'` measurable. -/
+/-- *An $`L^2` triangle bound.* If {lean}`q` and {lean}`q'` are within {lean}`c₁` and {lean}`c₂` of
+a common {lean}`Y` in mean square, then they are within $`2c_1 + 2c_2` of each other. The three
+squared differences are assumed integrable; {lean}`hd` is not implied by {lean}`hi1` and
+{lean}`hi2`, which constrain only the squares $`(Y - q)^2` and $`(Y - q')^2` and so do not make
+$`q - q'` measurable. -/
 private theorem integral_sub_sq_le_two_mul_add_two_mul_of_integral_sub_sq_le_of_integral_sub_sq_le
     {q q' Y : Ω → ℝ}
     (hd : Integrable (fun ω => (q ω - q' ω) ^ 2) μ)
@@ -127,9 +139,10 @@ private theorem integral_sub_sq_le_two_mul_add_two_mul_of_integral_sub_sq_le_of_
           integral_const_mul]
     _ ≤ 2 * c₁ + 2 * c₂ := by linarith
 
-/-- **The squared difference of two directing masses is integrable.** Each evaluation
-`ω ↦ ((ρ ω) B).toReal` is measurable and takes values in `[0, 1]`, so the square of the difference
-is bounded, hence integrable on a finite measure space. -/
+/-- *The squared difference of two directing masses is integrable.* Each evaluation
+{lean}`fun ω ↦ ((ρ ω : MeasureTheory.Measure α) B).toReal` is measurable and takes values in
+$`[0, 1]`, so the square of the difference is bounded, hence integrable on a finite measure space.
+-/
 private theorem integrable_toReal_directing_sub_sq [IsFiniteMeasure μ]
     {ρ ρ' : Ω → ProbabilityMeasure α} (hρ : Measurable ρ) (hρ' : Measurable ρ')
     (hB : MeasurableSet B) :
@@ -188,8 +201,8 @@ private theorem ConditionallyIIDWith.integral_directing_sub_sq_le
 /-- Two directing measures of the same process assign the same mass to each fixed measurable set,
 almost everywhere.
 
-Both are approximated in `L²` by the *same* empirical frequencies. The triangle inequality forces
-their difference to vanish in `L²`, for any finite base measure, including the zero measure. -/
+Both are approximated in $`L^2` by the _same_ empirical frequencies. The triangle inequality forces
+their difference to vanish in $`L^2`, for any finite base measure, including the zero measure. -/
 theorem ConditionallyIIDWith.ae_measure_apply_eq [IsFiniteMeasure μ]
     (h : ConditionallyIIDWith μ X ν)
     (h' : ConditionallyIIDWith μ X ν') (hB : MeasurableSet B) :
@@ -214,18 +227,19 @@ theorem ConditionallyIIDWith.ae_measure_apply_eq [IsFiniteMeasure μ]
   simp only [hd_def] at hd0
   linarith
 
-/-- **The directing measure is almost surely unique.** Two witnesses of `ConditionallyIIDWith` for
-the same process agree almost everywhere.
+/-- *The directing measure is almost surely unique.* Two witnesses of {name}`ConditionallyIIDWith`
+for the same process agree almost everywhere.
 
-This is the uniqueness statement that belongs to the *conditional* predicate. Its mixture analogue
+This is the uniqueness statement that belongs to the _conditional_ predicate. Its mixture analogue
 is false at the level of witnesses: for a nondegenerate mixing law an independent copy of a
-directing measure is another mixing representative, and only the mixing law `μ.map ν` is determined
-(`mixedIID_mixingLaw_unique`).
+directing measure is another mixing representative, and only the mixing law {lean}`μ.map ν` is
+determined
+({name (scope := "TauCeti.Probability.Exchangeability.MixedIID.Mixture")}`TauCeti.Probability.mixedIID_mixingLaw_unique`).
 
-`[MeasurableSpace.CountablyGenerated α]` is the whole requirement on `α`: the proof compares two
-directing measures on a countable generating algebra and never constructs a measure, so neither
-standard-Borel structure nor non-emptiness is needed. The base measure may be any finite measure,
-including zero. -/
+{lean}`[MeasurableSpace.CountablyGenerated α]` is the whole requirement on {lean}`α`: the proof
+compares two directing measures on a countable generating algebra and never constructs a measure, so
+neither standard-Borel structure nor non-emptiness is needed. The base measure may be any finite
+measure, including zero. -/
 theorem conditionallyIID_ae_unique [IsFiniteMeasure μ] [CountablyGenerated α]
     (h : ConditionallyIIDWith μ X ν)
     (h' : ConditionallyIIDWith μ X ν') : ν =ᵐ[μ] ν' :=

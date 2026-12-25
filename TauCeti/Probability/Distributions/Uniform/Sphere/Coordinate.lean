@@ -12,24 +12,28 @@ import TauCeti.Probability.Distributions.Beta.Square
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.Coordinates
 
+set_option doc.verso true
+
 /-!
 # Signed coordinates of a uniform sphere point
 
-In dimension `d ≥ 2`, each coordinate `Xᵢ` of a uniform unit vector satisfies
-`(Xᵢ + 1) / 2 ∼ Beta ((d - 1) / 2) ((d - 1) / 2)`. The measure identity gives its
+In dimension $`d \ge 2`, each coordinate $`X_i` of a uniform unit vector satisfies
+$`(X_i + 1) / 2 \sim \operatorname{Beta}((d - 1) / 2, (d - 1) / 2)`. The measure identity gives its
 cdf and quantile through the incomplete Beta function and its inverse.
 The law of any real linear observable is obtained by scaling this centered Beta law by the
 norm of its representing vector; this includes the constant-zero observable. Its square is a
-Beta `(1 / 2, (d - 1) / 2)` variable scaled by the squared norm.
+Beta $`(1 / 2, (d - 1) / 2)` variable scaled by the squared norm.
 
-The squared-coordinate law `map_sq_eval_uniformSphereMeasure` determines the signed law
-because the uniform sphere law is invariant under the antipodal map. The identification
-uses `betaMeasure_map_centered_sq` and
-`MeasureTheory.Measure.eq_of_map_sq_eq_of_map_neg_eq_self`.
+The squared-coordinate law
+{name (full := TauCeti.Probability.map_sq_eval_uniformSphereMeasure)}`map_sq_eval_uniformSphereMeasure`
+determines the signed law because the uniform sphere law is invariant under the antipodal map. The
+identification uses
+{name (full := TauCeti.Probability.betaMeasure_map_centered_sq)}`betaMeasure_map_centered_sq` and
+{name}`MeasureTheory.Measure.eq_of_map_sq_eq_of_map_neg_eq_self`.
 
 ## References
 
-* K.-T. Fang, S. Kotz, K. W. Ng, *Symmetric Multivariate and Related Distributions*,
+* K.-T. Fang, S. Kotz, K. W. Ng, _Symmetric Multivariate and Related Distributions_,
   Chapman and Hall, 1990, Chapter 2.
 -/
 
@@ -45,7 +49,7 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] [Nontrivial ι]
 
 /-- A coordinate of a uniform sphere point in dimension at least two is a symmetric Beta
-variable affinely transported from `(0, 1)` to `(-1, 1)`. -/
+variable affinely transported from $`(0, 1)` to $`(-1, 1)`. -/
 theorem map_eval_uniformSphereMeasure (i : ι) :
     (uniformSphereMeasure (EuclideanSpace ℝ ι)).map (fun u ↦ u.val i) =
       (betaMeasure (((Fintype.card ι : ℝ) - 1) / 2)
@@ -69,7 +73,7 @@ theorem map_eval_uniformSphereMeasure (i : ι) :
         rfl
       _ = _ := by rw [hneg]
 
-/-- Rescaling a sphere coordinate from `(-1, 1)` to `(0, 1)` gives the symmetric Beta law
+/-- Rescaling a sphere coordinate from $`(-1, 1)` to $`(0, 1)` gives the symmetric Beta law
 with shape half the dimension minus one half. -/
 @[simp]
 theorem map_add_one_div_two_eval_uniformSphereMeasure (i : ι) :
@@ -83,7 +87,7 @@ theorem map_add_one_div_two_eval_uniformSphereMeasure (i : ι) :
   simpa only [Function.comp_def, hinv, Measure.map_id] using h
 
 /-- The cdf of a sphere coordinate is the symmetric incomplete Beta cdf evaluated at
-`(x + 1) / 2`, including its zero and one extensions outside `[-1, 1]`. -/
+$`(x + 1) / 2`, including its zero and one extensions outside $`[-1, 1]`. -/
 theorem cdf_map_eval_uniformSphereMeasure (i : ι) (x : ℝ) :
     cdf ((uniformSphereMeasure (EuclideanSpace ℝ ι)).map (fun u ↦ u.val i)) x =
       regularizedIncompleteBeta (((Fintype.card ι : ℝ) - 1) / 2)
@@ -106,7 +110,7 @@ theorem quantile_map_eval_uniformSphereMeasure (i : ι) {u : ℝ} (hu : u ∈ Io
   rw [map_eval_uniformSphereMeasure, quantile_map_affine_pos (by norm_num) hu.1 hu.2,
     quantile_betaMeasure ha ha hu]
 
-/-- Sphere-coordinate quantiles tend to the lower support endpoint `-1`. -/
+/-- Sphere-coordinate quantiles tend to the lower support endpoint $`-1`. -/
 theorem tendsto_quantile_map_eval_uniformSphereMeasure_nhdsGT_zero (i : ι) :
     Tendsto ((uniformSphereMeasure (EuclideanSpace ℝ ι)).map (fun x ↦ x.val i)).quantile
       (𝓝[>] 0) (𝓝 (-1)) := by
@@ -117,7 +121,7 @@ theorem tendsto_quantile_map_eval_uniformSphereMeasure_nhdsGT_zero (i : ι) :
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with u hu
   exact (quantile_map_eval_uniformSphereMeasure i hu).symm
 
-/-- Sphere-coordinate quantiles tend to the upper support endpoint `1`. -/
+/-- Sphere-coordinate quantiles tend to the upper support endpoint $`1`. -/
 theorem tendsto_quantile_map_eval_uniformSphereMeasure_nhdsLT_one (i : ι) :
     Tendsto ((uniformSphereMeasure (EuclideanSpace ℝ ι)).map (fun x ↦ x.val i)).quantile
       (𝓝[<] 1) (𝓝 1) := by
@@ -163,7 +167,7 @@ theorem map_inner_uniformSphereMeasure (hd : 2 ≤ Module.finrank ℝ E) (v : E)
       simp only [Fintype.card_fin, Function.comp_def, d]
 
 /-- The square of a real linear observable of a uniform sphere point in dimension at least two
-is a Beta `(1 / 2, (d - 1) / 2)` variable scaled by the squared norm of its representing vector.
+is a Beta $`(1 / 2, (d - 1) / 2)` variable scaled by the squared norm of its representing vector.
 The formula includes the zero observable. -/
 theorem map_sq_inner_uniformSphereMeasure (hd : 2 ≤ Module.finrank ℝ E) (v : E) :
     (uniformSphereMeasure E).map (fun u : sphere (0 : E) 1 ↦ ⟪v, (u : E)⟫ ^ 2) =
@@ -252,7 +256,7 @@ theorem HasLaw.inner_uniformSphereMeasure (hV : HasLaw V (uniformSphereMeasure E
   (HasLaw.mk (by fun_prop) (map_inner_uniformSphereMeasure hd v)).fun_comp hV
 
 /-- The square of a real linear observable of a uniform random unit vector is a scaled
-Beta `(1 / 2, (d - 1) / 2)` variable. -/
+Beta $`(1 / 2, (d - 1) / 2)` variable. -/
 theorem HasLaw.sq_inner_uniformSphereMeasure (hV : HasLaw V (uniformSphereMeasure E) P)
     (hd : 2 ≤ Module.finrank ℝ E) (v : E) :
     HasLaw (fun ω ↦ ⟪v, (V ω : E)⟫ ^ 2)

@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.Measure.WithDensity
 public import TauCeti.Probability.Distributions.Pareto.PDF
 
+set_option doc.verso true
+
 /-!
 # Topological support of the Pareto distribution
 
@@ -23,7 +25,7 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti.Probability
 
-/-- A Pareto law with positive threshold and shape has support `[t, ∞)`. -/
+/-- A Pareto law with positive threshold and shape has support $`[t, \infty)`. -/
 @[simp]
 theorem support_paretoMeasure {t r : ℝ} (ht : 0 < t) (hr : 0 < r) :
     (paretoMeasure t r).support = Ici t := by

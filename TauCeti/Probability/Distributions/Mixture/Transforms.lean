@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Distributions.Mixture.Basic
 
+set_option doc.verso true
+
 /-!
 # Exponential moments of finite mixtures
 

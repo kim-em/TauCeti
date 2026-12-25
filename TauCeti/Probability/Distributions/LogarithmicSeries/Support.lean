@@ -8,17 +8,19 @@ module
 public import TauCeti.MeasureTheory.Measure.Support
 public import TauCeti.Probability.Distributions.LogarithmicSeries.Basic
 
+set_option doc.verso true
+
 /-!
 # Topological support of logarithmic-series laws
 
-For `0 < q < 1`, the logarithmic-series law has topological support exactly the positive
+For $`0 < q < 1`, the logarithmic-series law has topological support exactly the positive
 natural numbers. After casting to the reals, its support is the closed discrete set of positive
 integers. In particular, neither zero nor any noninteger is a support point. Invalid parameters
 give the zero measure and empty support on both carriers.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, and S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, and S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 7.
 -/
 
@@ -31,7 +33,7 @@ open MeasureTheory Set
 namespace TauCeti.Probability
 
 /-- The native topological support of a logarithmic-series law is the positive natural numbers
-for `0 < q < 1`, and empty otherwise. -/
+for $`0 < q < 1`, and empty otherwise. -/
 @[simp]
 theorem support_logarithmicSeriesMeasure (q : ℝ) :
     (logarithmicSeriesMeasure q).support = if 0 < q ∧ q < 1 then Ioi 0 else ∅ := by
@@ -43,7 +45,7 @@ theorem support_logarithmicSeriesMeasure (q : ℝ) :
   · simp [hq]
 
 /-- The real-cast topological support of a logarithmic-series law is the positive integer
-lattice for `0 < q < 1`, and empty otherwise. -/
+lattice for $`0 < q < 1`, and empty otherwise. -/
 @[simp]
 theorem support_map_cast_logarithmicSeriesMeasure (q : ℝ) :
     ((logarithmicSeriesMeasure q).map (Nat.cast : ℕ → ℝ)).support =

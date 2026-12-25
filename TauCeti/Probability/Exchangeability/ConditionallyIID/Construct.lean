@@ -15,26 +15,30 @@ import TauCeti.Probability.Exchangeability.MixedIID.Mixture
 import TauCeti.Probability.Exchangeability.Contractability
 import TauCeti.Probability.Exchangeability.IID
 
+set_option doc.verso true
+
 /-!
 # The canonical conditionally i.i.d. process
 
-The parameter-retaining mixture `iidMixtureLaw π P`, constructed in
-`TauCeti.Probability.Process.IIDMixture.Basic`, realizes every measurable family of probability
-measures as a directing measure. Its coordinate process `X n ω = ω.2 n` is conditionally
-i.i.d. with directing measure `ω ↦ P ω.1`. The joint law of this directing measure and each
-finite selection of distinct coordinates is the required conditional-product disintegration.
+The parameter-retaining mixture $`\operatorname{iidMixtureLaw}(\pi, P)`, constructed in
+{module}`TauCeti.Probability.Process.IIDMixture.Basic`, realizes every measurable family of
+probability measures as a directing measure. Its coordinate process $`X_n(\omega) = \omega_2(n)` is
+conditionally i.i.d. with directing measure $`\omega \mapsto P(\omega_1)`. The joint law of this
+directing measure and each finite selection of distinct coordinates is the required
+conditional-product disintegration.
 
 The process is consequently mixed i.i.d., exchangeable and contractable. Conversely,
-independence of its coordinates forces the mixing law `π.map P` to be a point mass, so a
+independence of its coordinates forces the mixing law $`P_*\pi` to be a point mass, so a
 nondegenerate mixing law gives an exchangeable process with dependent coordinates.
 
 ## References
 
-* Olav Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005,
+* Olav Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005,
   Chapter 1, Theorem 1.1.
 
-No material is adapted from `cameronfreer/exchangeability`, whose `ConditionallyIID` names the
-weaker mixture identity.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), whose predicate
+ConditionallyIID names the weaker mixture identity.
 -/
 
 public section
@@ -51,14 +55,15 @@ variable {T α : Type*} [MeasurableSpace T] [MeasurableSpace α]
 
 variable {π : Measure T} {P : T → ProbabilityMeasure α}
 
-/-- **The canonical process is conditionally i.i.d.** For a measurable family `P`, the coordinate
-process of `iidMixtureLaw π P` is conditionally i.i.d. with directing measure `ω ↦ P ω.1`: along
-every finite selection of distinct coordinates, the joint law of the directing measure and the
-selected block is the disintegration `∫ δ_{P ω.1} ⊗ (P ω.1)^{⊗ Fin m}`.
+/-- *The canonical process is conditionally i.i.d.* For a measurable family {lean}`P`, the
+coordinate process of {lean}`iidMixtureLaw π P` is conditionally i.i.d. with directing measure
+{lean}`fun ω : T × (ℕ → α) => P ω.1`: along every finite selection of distinct coordinates, the
+joint law of the directing measure and the selected block is the disintegration
+$`\int \delta_{P(\omega_1)} \otimes P(\omega_1)^{\otimes \operatorname{Fin} m}`.
 
 This is the sharp conditional conclusion — the directing measure is pinned to the process, not
-merely to the block laws — which is what makes `iidMixtureLaw` a realization of `P` as a directing
-measure rather than only as a mixing representative. -/
+merely to the block laws — which is what makes {name}`iidMixtureLaw` a realization of {lean}`P` as a
+directing measure rather than only as a mixing representative. -/
 theorem conditionallyIIDWith_iidMixtureLaw (hP : Measurable P) :
     ConditionallyIIDWith (iidMixtureLaw π P) (fun n ω => ω.2 n) (fun ω => P ω.1) := by
   -- Both sides of the disintegration collapse to the same `π`-mixture of
@@ -124,10 +129,10 @@ theorem contractable_iidMixtureLaw (hP : Measurable P) :
     Contractable (iidMixtureLaw π P) fun n ω => ω.2 n :=
   (mixedIIDWith_iidMixtureLaw hP).contractable
 
-/-- **The construction is genuinely richer than i.i.d.** If the canonical process happens to have
-independent coordinates, then its mixing law `π.map P` is a point mass — so a nondegenerate `π.map
-P` produces an exchangeable sequence that is *not* independent, and the directing measure the
-construction supplies is genuinely random rather than an a.e. constant. -/
+/-- *The construction is genuinely richer than i.i.d.* If the canonical process happens to have
+independent coordinates, then its mixing law {lean}`π.map P` is a point mass — so a nondegenerate
+{lean}`π.map P` produces an exchangeable sequence that is _not_ independent, and the directing
+measure the construction supplies is genuinely random rather than an a.e. constant. -/
 theorem exists_map_eq_dirac_of_iIndepFun_iidMixtureLaw [IsProbabilityMeasure π]
     (hP : Measurable P) (h : iIndepFun (fun n (ω : T × (ℕ → α)) => ω.2 n) (iidMixtureLaw π P)) :
     ∃ Q : ProbabilityMeasure α, π.map P = Measure.dirac Q := by

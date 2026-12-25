@@ -8,60 +8,66 @@ module
 public import TauCeti.Probability.Distributions.TruncatedNormal.Basic
 public import Mathlib.Probability.Moments.Variance
 import TauCeti.Probability.Distributions.Tilted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments and transforms of the truncated normal distribution
 
-This file computes the moment-generating function, the cumulant-generating function, the mean
-and the variance of `truncatedNormalMeasure m v s`, the Gaussian law `N(m, v)` conditioned on a
-set `s`.
+This file computes the moment-generating function, the cumulant-generating function, the mean and
+the variance of {forward_lean (ns := TauCeti.Probability)}`truncatedNormalMeasure m v s`, the
+Gaussian law $`N(m, v)` conditioned on a set $`s`.
 
-**Moment-generating function.** For every set `s` and every variance, exponential tilting of the
+*Moment-generating function.* For every set $`s` and every variance, exponential tilting of the
 Gaussian law shifts its mean, so
 
-`E[exp (t X)] = exp (m t + v t² / 2) * N(m + v t, v)(s) / N(m, v)(s)`
+$`E[\exp(t(X))] = \exp(m(t) + v(t^2) / 2) \cdot N(m + v(t), v)(s) / N(m, v)(s)`
 
-(`mgf_id_truncatedNormalMeasure`). In particular the exponential moments are finite for every
-`t`, so `integrableExpSet id` is the whole line and every polynomial moment is finite. For an
-interval with finite bounds `l ≤ r` at positive variance, write `s₀ = √v`, `α = (l - m) / s₀`,
-`β = (r - m) / s₀`, `Φ` for the standard Gaussian cdf and `Z = Φ β - Φ α`; then the mgf is
-`exp (m t + v t² / 2) * (Φ (β - s₀ t) - Φ (α - s₀ t)) / Z`.
+({forward (full := TauCeti.Probability.mgf_id_truncatedNormalMeasure)}`mgf_id_truncatedNormalMeasure`).
+In particular the exponential moments are finite for every $`t`, so
+{lean}`ProbabilityTheory.integrableExpSet id` is the whole line and every polynomial moment is
+finite. For an interval with finite bounds $`l \le r` at positive variance, write $`s_0 = \sqrt{v}`,
+$`\alpha = (l - m) / s_0`, $`\beta = (r - m) / s_0`, $`\Phi` for the standard Gaussian cdf and
+$`Z = \Phi \beta - \Phi \alpha`; then the mgf is
+$`\exp(m(t) + v(t^2) / 2) \cdot (\Phi(\beta - s_0(t)) - \Phi(\alpha - s_0(t))) / Z`.
 
-**Mean and variance.** At positive variance and for an interval with extended bounds `l < r`,
-the moments involve the Gaussian density at the two bounds. At an infinite bound this density is
-replaced by its limit `0`, which is the role of `gaussianPDFRealEReal` from
-`TauCeti.Probability.Distributions.Gaussian.Basic`. Writing `g` for it,
-`Z = N(m, v)(s)` for the mass of the interval, and `x.toReal` for the real value of a finite
-bound,
+*Mean and variance.* At positive variance and for an interval with extended bounds $`l < r`, the
+moments involve the Gaussian density at the two bounds. At an infinite bound this density is
+replaced by its limit $`0`, which is the role of
+{forward_lean (ns := TauCeti.Probability)}`gaussianPDFRealEReal` from
+{module}`TauCeti.Probability.Distributions.Gaussian.Basic`. Writing $`g` for it, $`Z = N(m, v)(s)`
+for the mass of the interval, and {name}`EReal.toReal` of $`x` for the real value of a finite bound,
 
-* `E[X] = m + v (g l - g r) / Z`;
-* `Var X = v (1 + ((l - m) g l - (r - m) g r) / Z - v ((g l - g r) / Z)²)`,
+* $`E[X] = m + v (g(l) - g(r)) / Z`;
+* $`\operatorname{Var} X = v (1 + ((l - m) g(l) - (r - m) g(r)) / Z - v ((g(l) - g(r)) / Z)^2)`,
 
-where the product `(l - m) g l` is read as `0` at an infinite bound. With the standard Gaussian
-density `φ` and finite bounds these become the classical
-`E[X] = m + s₀ (φ α - φ β) / Z` and
-`Var X = v (1 + (α φ α - β φ β) / Z - ((φ α - φ β) / Z)²)`.
+where the product $`(l - m) g(l)` is read as $`0` at an infinite bound. With the standard Gaussian
+density $`\varphi` and finite bounds these become the classical
+$`E[X] = m + s_0 (\varphi(\alpha) - \varphi(\beta)) / Z` and
+$`\operatorname{Var} X = v (1 + (\alpha \varphi(\alpha) - \beta \varphi(\beta)) / Z - ((\varphi(\alpha) - \varphi(\beta)) / Z)^2)`.
 
-The mean `M'(0)` and the second moment `M''(0)` are the first two derivatives at `0` of the
-closed-form mgf `M`, and the variance is `M''(0) - M'(0)²`. As a function of the mean `μ`, the
+The mean $`M'(0)` and the second moment $`M''(0)` are the first two derivatives at $`0` of the
+closed-form mgf $`M`, and the variance is $`M''(0) - M'(0)^2`. As a function of the mean $`\mu`, the
 Gaussian mass of the interval is a difference of cdf values at the bounds, whose derivative is a
-difference of Gaussian densities (`hasDerivAt_measureReal_gaussianReal`).
+difference of Gaussian densities
+({name (full := TauCeti.Probability.hasDerivAt_measureReal_gaussianReal)}`hasDerivAt_measureReal_gaussianReal`).
 
 ## Main results
 
-* `TauCeti.Probability.mgf_id_truncatedNormalMeasure` and
-  `TauCeti.Probability.mgf_id_truncatedNormalMeasure_eq_cdf_zero_one` — the mgf;
-* `TauCeti.Probability.integrableExpSet_id_truncatedNormalMeasure` — exponential moments of
+* {forward}`TauCeti.Probability.mgf_id_truncatedNormalMeasure` and
+  {forward}`TauCeti.Probability.mgf_id_truncatedNormalMeasure_eq_cdf_zero_one` — the mgf;
+* {forward}`TauCeti.Probability.integrableExpSet_id_truncatedNormalMeasure` — exponential moments of
   every order;
-* `TauCeti.Probability.cgf_id_truncatedNormalMeasure` — the cgf;
-* `TauCeti.Probability.integral_id_truncatedNormalMeasure` and
-  `TauCeti.Probability.integral_id_truncatedNormalMeasure_eq_cdf_zero_one` — the mean;
-* `TauCeti.Probability.variance_id_truncatedNormalMeasure` and
-  `TauCeti.Probability.variance_id_truncatedNormalMeasure_eq_cdf_zero_one` — the variance.
+* {forward}`TauCeti.Probability.cgf_id_truncatedNormalMeasure` — the cgf;
+* {forward}`TauCeti.Probability.integral_id_truncatedNormalMeasure` and
+  {forward}`TauCeti.Probability.integral_id_truncatedNormalMeasure_eq_cdf_zero_one` — the mean;
+* {forward}`TauCeti.Probability.variance_id_truncatedNormalMeasure` and
+  {forward}`TauCeti.Probability.variance_id_truncatedNormalMeasure_eq_cdf_zero_one` — the variance.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 1,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 1,
   2nd ed., Wiley (1994), Chapter 13, Section 10.1.
 -/
 
@@ -78,9 +84,9 @@ variable {m : ℝ} {v : ℝ≥0} {s : Set ℝ} {l r : EReal}
 
 /-! ### Moment- and cumulant-generating functions -/
 
-/-- The moment-generating function of the Gaussian law `N(m, v)` conditioned on any set `s`:
-`exp (m t + v t² / 2)` times the ratio of the masses of `s` under `N(m + v t, v)` and `N(m, v)`.
-Both sides vanish when `s` is Gaussian-null. -/
+/-- The moment-generating function of the Gaussian law $`N(m, v)` conditioned on any set {lean}`s`:
+$`\exp(m(t) + v(t^2) / 2)` times the ratio of the masses of {lean}`s` under $`N(m + v t, v)` and
+$`N(m, v)`. Both sides vanish when {lean}`s` is Gaussian-null. -/
 theorem mgf_id_truncatedNormalMeasure (m : ℝ) (v : ℝ≥0) (s : Set ℝ) (t : ℝ) :
     mgf id (truncatedNormalMeasure m v s) t =
       exp (m * t + v * t ^ 2 / 2) * (gaussianReal (m + v * t) v).real s /
@@ -111,8 +117,8 @@ theorem memLp_id_truncatedNormalMeasure (m : ℝ) (v : ℝ≥0) (s : Set ℝ) (p
     MemLp id p (truncatedNormalMeasure m v s) :=
   memLp_of_mem_interior_integrableExpSet (by simp) p
 
-/-- The cumulant-generating function of the Gaussian law `N(m, v)` conditioned on a set `s` of
-nonzero Gaussian mass. -/
+/-- The cumulant-generating function of the Gaussian law $`N(m, v)` conditioned on a set {lean}`s`
+of nonzero Gaussian mass. -/
 theorem cgf_id_truncatedNormalMeasure (hs : gaussianReal m v s ≠ 0) (t : ℝ) :
     cgf id (truncatedNormalMeasure m v s) t =
       m * t + v * t ^ 2 / 2 + log ((gaussianReal (m + v * t) v).real s) -
@@ -152,8 +158,8 @@ private theorem hasDerivAt_mgf_id_truncatedNormalMeasure (hv : v ≠ 0) (hlr : l
   ring
 
 /-- The mean of a normal law of positive variance truncated to an interval with extended bounds
-`l < r`: `m + v (g l - g r) / Z`, where `g` is the Gaussian density at the bounds (zero at an
-infinite bound) and `Z` is the Gaussian mass of the interval. -/
+$`l < r`: $`m + v (g(l) - g(r)) / Z`, where $`g` is the Gaussian density at the bounds (zero at an
+infinite bound) and $`Z` is the Gaussian mass of the interval. -/
 theorem integral_id_truncatedNormalMeasure (hv : v ≠ 0) (hlr : l < r)
     (hs₁ : Real.toEReal ⁻¹' Ioo l r ⊆ s) (hs₂ : s ⊆ Real.toEReal ⁻¹' Icc l r) :
     ∫ x, x ∂truncatedNormalMeasure m v s =
@@ -168,9 +174,9 @@ theorem integral_id_truncatedNormalMeasure (hv : v ≠ 0) (hlr : l < r)
   field_simp
 
 /-- The variance of a normal law of positive variance truncated to an interval with extended
-bounds `l < r`: `v (1 + ((l - m) g l - (r - m) g r) / Z - v ((g l - g r) / Z)²)`, where `g` is
+bounds $`l < r`: $`v (1 + ((l - m) g l - (r - m) g r) / Z - v ((g l - g r) / Z)^2)`, where $`g` is
 the Gaussian density at the bounds (zero at an infinite bound, so that the corresponding product
-vanishes) and `Z` is the Gaussian mass of the interval. -/
+vanishes) and $`Z` is the Gaussian mass of the interval. -/
 theorem variance_id_truncatedNormalMeasure (hv : v ≠ 0) (hlr : l < r)
     (hs₁ : Real.toEReal ⁻¹' Ioo l r ⊆ s) (hs₂ : s ⊆ Real.toEReal ⁻¹' Icc l r) :
     variance id (truncatedNormalMeasure m v s) =
@@ -216,10 +222,11 @@ theorem variance_id_truncatedNormalMeasure (hv : v ≠ 0) (hlr : l < r)
 
 /-! ### Finite bounds in standardized form -/
 
-/-- The moment-generating function of a normal law of positive variance truncated to an
-interval with finite bounds `l ≤ r`: with `s₀ = √v`, `α = (l - m) / s₀`, `β = (r - m) / s₀` and
-`Φ` the standard Gaussian cdf, it is
-`exp (m t + v t² / 2) * (Φ (β - s₀ t) - Φ (α - s₀ t)) / (Φ β - Φ α)`. -/
+/-- The moment-generating function of a normal law of positive variance truncated to an interval
+with finite bounds $`l \le r`: with $`s_0 = \sqrt{v}`, $`\alpha = (l - m) / s_0`,
+$`\beta = (r - m) / s_0` and $`\Phi` the standard Gaussian cdf, it is
+$`\exp(m(t) + v(t^2) / 2) \cdot (\Phi(\beta - s_0(t)) - \Phi(\alpha - s_0(t))) / (\Phi(\beta) - \Phi(\alpha))`.
+-/
 theorem mgf_id_truncatedNormalMeasure_eq_cdf_zero_one {l r : ℝ} (hv : v ≠ 0) (hlr : l ≤ r)
     (hs₁ : Ioo l r ⊆ s) (hs₂ : s ⊆ Icc l r) (t : ℝ) :
     mgf id (truncatedNormalMeasure m v s) t =
@@ -239,8 +246,9 @@ theorem mgf_id_truncatedNormalMeasure_eq_cdf_zero_one {l r : ℝ} (hv : v ≠ 0)
     measureReal_gaussianReal_eq_cdf_zero_one _ hv hlr hs₁ hs₂, hshift, hshift]
 
 /-- The mean of a normal law of positive variance truncated to an interval with finite bounds
-`l < r`: with `s₀ = √v`, `α = (l - m) / s₀`, `β = (r - m) / s₀`, `φ` and `Φ` the standard Gaussian
-density and cdf, it is `m + s₀ (φ α - φ β) / (Φ β - Φ α)`. -/
+$`l < r`: with $`s_0 = \sqrt{v}`, $`\alpha = (l - m) / s_0`, $`\beta = (r - m) / s_0`, $`\varphi`
+and $`\Phi` the standard Gaussian density and cdf, it is
+$`m + s_0 (\varphi(\alpha) - \varphi(\beta)) / (\Phi(\beta) - \Phi(\alpha))`. -/
 theorem integral_id_truncatedNormalMeasure_eq_cdf_zero_one {l r : ℝ} (hv : v ≠ 0) (hlr : l < r)
     (hs₁ : Ioo l r ⊆ s) (hs₂ : s ⊆ Icc l r) :
     ∫ x, x ∂truncatedNormalMeasure m v s =
@@ -258,10 +266,11 @@ theorem integral_id_truncatedNormalMeasure_eq_cdf_zero_one {l r : ℝ} (hv : v �
   rw [hvσ]
   field_simp
 
-/-- The variance of a normal law of positive variance truncated to an interval with finite
-bounds `l < r`: with `s₀ = √v`, `α = (l - m) / s₀`, `β = (r - m) / s₀`, `φ` and `Φ` the standard
-Gaussian density and cdf, and `Z = Φ β - Φ α`, it is
-`v (1 + (α φ α - β φ β) / Z - ((φ α - φ β) / Z)²)`. -/
+/-- The variance of a normal law of positive variance truncated to an interval with finite bounds
+$`l < r`: with $`s_0 = \sqrt{v}`, $`\alpha = (l - m) / s_0`, $`\beta = (r - m) / s_0`, $`\varphi`
+and $`\Phi` the standard Gaussian density and cdf, and $`Z = \Phi \beta - \Phi \alpha`, it is
+$`v (1 + (\alpha \varphi \alpha - \beta \varphi \beta) / Z - ((\varphi \alpha - \varphi \beta) / Z)^2)`.
+-/
 theorem variance_id_truncatedNormalMeasure_eq_cdf_zero_one {l r : ℝ} (hv : v ≠ 0) (hlr : l < r)
     (hs₁ : Ioo l r ⊆ s) (hs₂ : s ⊆ Icc l r) :
     variance id (truncatedNormalMeasure m v s) =

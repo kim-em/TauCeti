@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Uniform.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
+set_option doc.verso true
+
 /-!
 # Affine images of interval-uniform laws
 
@@ -16,13 +18,15 @@ A negative slope reverses their order and exchanges the two half-open endpoint c
 the endpoint atoms vanish, so the resulting law is again the named interval-uniform law.
 These identities also cover invalid source intervals, whose laws are zero.
 
-For a nondegenerate source interval, the full affine formula sorts the transformed endpoints
-at nonzero slope and gives a Dirac measure at zero slope. Its `HasLaw` corollaries transport
-uniform random variables without requiring a separate density calculation.
+For a nondegenerate source interval, the full affine formula sorts the transformed endpoints at
+nonzero slope and gives a Dirac measure at zero slope. Its {name}`ProbabilityTheory.HasLaw`
+corollaries transport uniform random variables without requiring a separate density calculation.
 
-The positive-slope proof uses `map_uniformMeasure_affine`, the construction of an interval
-uniform from a unit uniform. Reflection uses Lebesgue measure's invariance under negation
-and `MeasureTheory.Measure.restrict_congr_set` to retain the endpoint convention.
+The positive-slope proof uses
+{name (full := TauCeti.Probability.map_uniformMeasure_affine)}`map_uniformMeasure_affine`, the
+construction of an interval uniform from a unit uniform. Reflection uses Lebesgue measure's
+invariance under negation and {name}`MeasureTheory.Measure.restrict_congr_set` to retain the
+endpoint convention.
 -/
 
 public section

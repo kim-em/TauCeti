@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Stable.Levy
 import TauCeti.Probability.Distributions.Levy.Reflection
 
+set_option doc.verso true
+
 /-!
 # Exponential transforms of the reflected Lévy stable law
 
@@ -15,15 +17,15 @@ This file computes the exponential-integrability domain and transforms of the fu
 stable law of shape one half. This stable law is the reflection of a Lévy law, so its domain is
 the nonnegative half-line.
 
-The location shift `m + s` in the cumulant is the correction required by Nolan's `S₀`
+The location shift $`m + s` in the cumulant is the correction required by Nolan's $`S_0`
 parameterization. The corresponding right-skewed formulas follow directly from
-`stableMeasure_one_half_one` and the existing Lévy transform API; for the reflection they follow
-from the transforms of the reflected Lévy law
-(`TauCeti/Probability/Distributions/Levy/Reflection.lean`), which reverse the domain.
+{name (full := TauCeti.Probability.stableMeasure_one_half_one)}`stableMeasure_one_half_one` and the
+existing Lévy transform API; for the reflection they follow from the transforms of the reflected
+Lévy law ({module}`TauCeti.Probability.Distributions.Levy.Reflection`), which reverse the domain.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 

@@ -14,18 +14,20 @@ import TauCeti.Probability.Distributions.NegativeBinomial.Transforms
 import TauCeti.Probability.Moments.Determinacy
 import TauCeti.Analysis.SpecialFunctions.Log.MulExpLtOne
 
+set_option doc.verso true
+
 /-!
 # Negative-binomial laws as compound Poisson sums
 
-For `r ≥ 0` and `0 < q < 1`, a Poisson number of logarithmic-series jumps with parameter `q`
-and intensity `-r * log (1 - q)` has negative-binomial law with shape `r` and success
-probability `1 - q`. The measure identity is accompanied by a random-variable version.
+For $`r \ge 0` and $`0 < q < 1`, a Poisson number of logarithmic-series jumps with parameter $`q`
+and intensity $`-r \cdot \log (1 - q)` has negative-binomial law with shape $`r` and success
+probability $`1 - q`. The measure identity is accompanied by a random-variable version.
 Shape zero includes the empty sum and gives Dirac mass at zero.
 
 The identification uses the existing compound Poisson and logarithmic-series mgfs and
 moment-generating-function uniqueness near zero.
 
-See N. L. Johnson, A. W. Kemp, and S. Kotz, *Univariate Discrete Distributions*, 3rd ed.,
+See N. L. Johnson, A. W. Kemp, and S. Kotz, _Univariate Discrete Distributions_, 3rd ed.,
 Wiley, 2005, Chapter 7, for the logarithmic-series compounding identity.
 -/
 
@@ -68,8 +70,8 @@ private theorem mgf_logarithmicSeries_compoundPoisson {r q : ℝ} (hr : 0 ≤ r)
   field_simp [ne_of_lt hlog]
   ring
 
-/-- Logarithmic-series jumps compounded at intensity `-r * log (1 - q)` give a
-negative-binomial law of shape `r` and success probability `1 - q`, including `r = 0`. -/
+/-- Logarithmic-series jumps compounded at intensity {lean}`-r * log (1 - q)` give a
+negative-binomial law of shape {lean}`r` and success probability $`1 - q`, including $`r = 0`. -/
 @[simp]
 theorem compoundPoissonMeasure_logarithmicSeriesMeasure {r q : ℝ} (hr : 0 ≤ r)
     (hq0 : 0 < q) (hq1 : q < 1) :

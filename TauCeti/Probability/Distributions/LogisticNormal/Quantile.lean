@@ -8,11 +8,13 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Quantile
 public import TauCeti.Probability.Distributions.LogisticNormal.Reference
 
+set_option doc.verso true
+
 /-!
 # Quantiles of simplex logistic-normal log ratios
 
 Every additive log ratio of a simplex logistic-normal vector has a scalar Gaussian law.
-Consequently its interior quantile is explicit in terms of `Real.erfInv`. The formulas include
+Consequently its interior quantile is explicit in terms of {name}`Real.erfInv`. The formulas include
 singular covariance matrices and log ratios with zero variance.
 
 The first group of results uses the reference category appearing in the law's parameters. The
@@ -22,10 +24,10 @@ nonconstant Gaussian one.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 
-The scalar formulas use `TauCeti.Probability.quantile_gaussianReal` and its endpoint limits.
+The scalar formulas use {name}`TauCeti.Probability.quantile_gaussianReal` and its endpoint limits.
 -/
 
 public section

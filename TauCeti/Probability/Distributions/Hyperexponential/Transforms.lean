@@ -7,20 +7,22 @@ module
 
 public import TauCeti.Probability.Distributions.Hyperexponential.Basic
 
+set_option doc.verso true
+
 /-!
 # Transforms of hyperexponential distributions
 
 The exponential-integrability domain of a valid hyperexponential law is the intersection
-of the half-lines `t < rᵢ` over its positive-weight components. On this exact domain the mgf
-is the weighted sum `∑ i, pᵢ rᵢ / (rᵢ - t)` and the cgf is its logarithm.
-The characteristic function is the corresponding weighted sum with `t` replaced by `I * t`.
+of the half-lines $`t < r_i` over its positive-weight components. On this exact domain the mgf
+is the weighted sum $`\sum_i p_i r_i / (r_i - t)` and the cgf is its logarithm.
+The characteristic function is the corresponding weighted sum with $`t` replaced by $`I \cdot t`.
 
 Zero-weight components impose no rate or integrability restriction, even at a pole of the
 displayed rational expressions. Repeated rates are allowed.
 
 ## References
 
-* S. Asmussen, *Applied Probability and Queues*, 2nd ed., Springer (2003), Chapter III, §4.
+* S. Asmussen, _Applied Probability and Queues_, 2nd ed., Springer (2003), Chapter III, §4.
 -/
 
 public section

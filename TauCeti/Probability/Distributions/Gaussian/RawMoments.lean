@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.OddMoments
 public import TauCeti.Probability.Distributions.Gaussian.MixedMoments
 
+set_option doc.verso true
+
 /-!
 # Noncentered Gaussian mixed moments
 
@@ -19,8 +21,8 @@ For coordinate monomials, the expansion instead sums over bounded multi-indices,
 binomial coefficients and powers of the mean made explicit. It reduces noncentered moments
 to centered moments without requiring a nonsingular covariance matrix.
 
-Integrability is supplied by `ProbabilityTheory.IsGaussian.integrable_prod_clm` and
-`TauCeti.Probability.integrable_prod_pow_sub_multivariateGaussian`, re-exported here.
+Integrability is supplied by {name}`ProbabilityTheory.IsGaussian.integrable_prod_clm` and
+{name}`TauCeti.Probability.integrable_prod_pow_sub_multivariateGaussian`, re-exported here.
 
 ## References
 
@@ -71,7 +73,7 @@ theorem integral_prod_add_dual_eq_sum_even_of_isGaussian (μ : Measure E) [IsGau
         (Nat.not_even_iff_odd.mp hodd), mul_zero])
 
 /-- The integral of a monomial in affine Gaussian observables is a sum of even centered
-moments weighted by binomial coefficients and powers of the shifted means `μ[L i] + c i`. -/
+moments weighted by binomial coefficients and powers of the shifted means $`\mu[L i] + c i`. -/
 theorem integral_prod_pow_add_dual_eq_sum_even_of_isGaussian (μ : Measure E) [IsGaussian μ]
     {ι : Type*} [Fintype ι] [DecidableEq ι]
     (L : ι → StrongDual ℝ E) (c : ι → ℝ) (n : ι → ℕ) :
@@ -131,8 +133,8 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- The integral of a finite product of shifted Gaussian coordinates is a sum of even centered
-moments weighted by products of `m (j k) - c (j k)`. The index map allows repeated coordinates.
-The formula includes singular and invalid covariance parameters. -/
+moments weighted by products of {lean}`fun k => m (j k) - c (j k)`. The index map allows repeated
+coordinates. The formula includes singular and invalid covariance parameters. -/
 theorem integral_prod_sub_multivariateGaussian_eq_sum_even
     (m c : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ)
     {κ : Type*} [DecidableEq κ] (s : Finset κ) (j : κ → ι) :
@@ -147,7 +149,7 @@ theorem integral_prod_sub_multivariateGaussian_eq_sum_even
 
 /-- The multivariate binomial expansion of the integral of a shifted Gaussian monomial about
 its mean. Only bounded multi-indices of even total degree contribute. This includes every natural
-raw moment at `c = 0`, all centered moments at `c = m`, and every covariance parameter. -/
+raw moment at $`c = 0`, all centered moments at $`c = m`, and every covariance parameter. -/
 theorem integral_prod_pow_sub_multivariateGaussian_eq_sum_even
     (m c : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) (n : ι → ℕ) :
     (∫ x, ∏ i, (x i - c i) ^ n i ∂multivariateGaussian m S) =
@@ -167,8 +169,8 @@ variable {ι Ω : Type*} [Fintype ι] [DecidableEq ι] [MeasurableSpace Ω]
   {P : Measure Ω} {X : Ω → EuclideanSpace ℝ ι}
   {m : EuclideanSpace ℝ ι} {S : Matrix ι ι ℝ}
 
-/-- The expectation of a shifted mixed product of a Gaussian random vector is a sum of even
-centered moments weighted by products of `m (j k) - c (j k)` over the remaining positions.
+/-- The expectation of a shifted mixed product of a Gaussian random vector is a sum of even centered
+moments weighted by products of {lean}`fun k => m (j k) - c (j k)` over the remaining positions.
 Positions may select the same coordinate. -/
 theorem integral_prod_sub_multivariateGaussian_eq_sum_even
     (hX : HasLaw X (multivariateGaussian m S) P) (c : EuclideanSpace ℝ ι)
@@ -184,8 +186,9 @@ theorem integral_prod_sub_multivariateGaussian_eq_sum_even
   simp_rw [hcomp]
   exact TauCeti.Probability.integral_prod_sub_multivariateGaussian_eq_sum_even m c S s j
 
-/-- The expectation of a shifted coordinate monomial of a Gaussian random vector is a sum of
-even centered moments weighted by multivariate binomial coefficients and powers of `m i - c i`. -/
+/-- The expectation of a shifted coordinate monomial of a Gaussian random vector is a sum of even
+centered moments weighted by multivariate binomial coefficients and powers of
+{lean}`fun i => m i - c i`. -/
 theorem integral_prod_pow_sub_multivariateGaussian_eq_sum_even
     (hX : HasLaw X (multivariateGaussian m S) P) (c : EuclideanSpace ℝ ι) (n : ι → ℕ) :
     (∫ ω, ∏ i, (X ω i - c i) ^ n i ∂P) =

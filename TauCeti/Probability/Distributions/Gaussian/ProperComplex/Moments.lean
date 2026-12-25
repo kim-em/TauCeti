@@ -7,27 +7,35 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Basic
 import Mathlib.Probability.Distributions.Gaussian.Fernique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariance and pseudocovariance of proper complex Gaussians
 
-For Hermitian positive semidefinite `C`, the complex covariance of
-`properComplexGaussianMeasure m C` is `C`, and its complex pseudocovariance is zero.
-Both statements use centered coordinate products and include
-their integrability. Thus the factor one half and the signs of the off-diagonal blocks
-in the real covariance agree with the proper complex convention, including singular laws.
-The squared modulus of each centered coordinate is integrable and has mean its complex variance.
-In particular, `integrable_norm_sq_properComplexGaussianScalar` and
-`integral_norm_sq_properComplexGaussianScalar` give integrability and unit second moment for
-the standard scalar law, `memLp_id_properComplexGaussianScalar` gives all its finite moments,
-while `integral_id_properComplexGaussianScalar` and `integral_sq_properComplexGaussianScalar` say
-that its mean and its pseudovariance `E w²` vanish.
+For Hermitian positive semidefinite $`C`, the complex covariance of
+$`\operatorname{properComplexGaussianMeasure}(m, C)` is $`C`, and its complex pseudocovariance is
+zero. Both statements use centered coordinate products and include their integrability. Thus the
+factor one half and the signs of the off-diagonal blocks in the real covariance agree with the
+proper complex convention, including singular laws. The squared modulus of each centered coordinate
+is integrable and has mean its complex variance. In particular,
+{forward (full := TauCeti.Probability.integrable_norm_sq_properComplexGaussianScalar)}`integrable_norm_sq_properComplexGaussianScalar`
+and
+{forward (full := TauCeti.Probability.integral_norm_sq_properComplexGaussianScalar)}`integral_norm_sq_properComplexGaussianScalar`
+give integrability and unit second moment for the standard scalar law,
+{forward (full := TauCeti.Probability.memLp_id_properComplexGaussianScalar)}`memLp_id_properComplexGaussianScalar`
+gives all its finite moments, while
+{forward (full := TauCeti.Probability.integral_id_properComplexGaussianScalar)}`integral_id_properComplexGaussianScalar`
+and
+{forward (full := TauCeti.Probability.integral_sq_properComplexGaussianScalar)}`integral_sq_properComplexGaussianScalar`
+say that its mean and its pseudovariance $`E w^2` vanish.
 
 The proofs use Mathlib's real Gaussian coordinate covariance and Fernique integrability.
 
 ## References
 
-* D. Tse and P. Viswanath, *Fundamentals of Wireless Communication*, Cambridge University
+* D. Tse and P. Viswanath, _Fundamentals of Wireless Communication_, Cambridge University
   Press, 2005, appendix A.
 -/
 
@@ -208,7 +216,7 @@ theorem memLp_id_properComplexGaussianScalar (p : ℝ≥0∞) (hp : p ≠ ∞) :
     (by fun_prop : Measurable fun z : Unit → ℂ ↦ z ()).aemeasurable]
   exact memLp_apply_properComplexGaussianMeasure _ _ () p hp
 
-/-- The expected squared modulus of a standard scalar proper complex Gaussian is `1`. -/
+/-- The expected squared modulus of a standard scalar proper complex Gaussian is $`1`. -/
 theorem integral_norm_sq_properComplexGaussianScalar :
     ∫ z : ℂ, ‖z‖ ^ 2 ∂properComplexGaussianScalar = 1 := by
   rw [properComplexGaussianScalar_def,
@@ -226,7 +234,7 @@ theorem integral_id_properComplexGaussianScalar :
       (memLp_apply_properComplexGaussianMeasure _ 1 i 1 (by simp)).integrable le_rfl,
     integral_id_properComplexGaussianMeasure]
 
-/-- The pseudovariance `E w²` of a standard scalar proper complex Gaussian vanishes. -/
+/-- The pseudovariance $`E w^2` of a standard scalar proper complex Gaussian vanishes. -/
 @[simp]
 theorem integral_sq_properComplexGaussianScalar :
     ∫ z : ℂ, z ^ 2 ∂properComplexGaussianScalar = 0 := by

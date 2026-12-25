@@ -7,21 +7,23 @@ module
 
 public import TauCeti.Probability.Distributions.LogNormal.Basic
 
+set_option doc.verso true
+
 /-!
 # Positive scaling of log-normal laws
 
-Multiplying a log-normal variable by a positive constant `b` adds `log b` to its
+Multiplying a log-normal variable by a positive constant $`b` adds $`\log b` to its
 log-mean and preserves its log-variance. Thus all log-means can be obtained by
 scaling the law with log-mean zero. The measure identity and its random-variable
 form include the zero-variance Dirac boundary.
 
-In logarithmic coordinates, positive scaling by `b` corresponds to translation
-by `log b`.
+In logarithmic coordinates, positive scaling by $`b` corresponds to translation
+by $`\log b`.
 
 ## References
 
-* Mathlib, `ProbabilityTheory.gaussianReal_map_add_const` (Gaussian translation).
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*,
+* Mathlib, {name}`ProbabilityTheory.gaussianReal_map_add_const` (Gaussian translation).
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_,
   vol. 1, 2nd ed., Wiley (1994), ch. 14.
 -/
 

@@ -10,19 +10,21 @@ public import TauCeti.Probability.Distributions.FisherSnedecor.Cdf
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
 
+set_option doc.verso true
+
 /-!
 # Cumulative probabilities of noncentral F laws
 
 For positive numerator and denominator degrees, the noncentral F cdf is an absolutely
 convergent Poisson series of regularized incomplete Beta functions. The argument
-`m * x / (n + m * x)` is shared by every component, while the first Beta shape increases
+$`m \cdot x / (n + m \cdot x)` is shared by every component, while the first Beta shape increases
 with the Poisson count. The cdf is zero at nonpositive cutoffs, continuous everywhere,
 and strictly increasing on the nonnegative half-line. These properties characterize
 interior quantiles as unique positive roots of the series.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
 -/
 

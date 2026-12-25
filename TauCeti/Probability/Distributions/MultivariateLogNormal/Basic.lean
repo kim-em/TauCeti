@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Gaussian.Affine
 public import TauCeti.Probability.Distributions.LogNormal.Basic
 public import TauCeti.Analysis.InnerProductSpace.PiL2
 
+set_option doc.verso true
+
 /-!
 # Multivariate log-normal laws
 
@@ -33,8 +35,9 @@ namespace TauCeti.Probability
 
 variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 
-/-- The coordinatewise exponential of the Gaussian with log-mean `m` and log-covariance `S`.
-An invalid covariance gives the point mass at the coordinatewise exponential of `m`. -/
+/-- The coordinatewise exponential of the Gaussian with log-mean {lean}`m` and log-covariance
+{lean}`S`. An invalid covariance gives the point mass at the coordinatewise exponential of
+{lean}`m`. -/
 def multivariateLogNormalMeasure (m : EuclideanSpace ℝ ι) (S : Matrix ι ι ℝ) :
     Measure (EuclideanSpace ℝ ι) :=
   (multivariateGaussian m S).map (fun x ↦ WithLp.toLp 2 (fun i ↦ Real.exp (x i)))
@@ -65,7 +68,7 @@ theorem multivariateLogNormalMeasure_of_not_posSemidef (m : EuclideanSpace ℝ �
   rw [multivariateLogNormalMeasure_def, multivariateGaussian_of_not_posSemidef m hS,
     Measure.map_dirac' (by fun_prop)]
 
-/-- Zero log-covariance gives the point mass at `exp m`. -/
+/-- Zero log-covariance gives the point mass at $`\exp m`. -/
 @[simp]
 theorem multivariateLogNormalMeasure_zero (m : EuclideanSpace ℝ ι) :
     multivariateLogNormalMeasure m 0 =
@@ -125,8 +128,8 @@ theorem hasLaw_exp_multivariateGaussian {Ω : Type*} [MeasurableSpace Ω] {P : M
   simpa only [multivariateLogNormalMeasure_def, Function.comp_def] using
     HasLaw.comp ⟨by fun_prop, multivariateLogNormalMeasure_def m S |>.symm⟩ hX
 
-/-- Log-affine transport: `exp (L log X + c)` has the affinely transformed Gaussian parameters.
-The matrix `L` may be rectangular or rank deficient. -/
+/-- Log-affine transport: $`\exp(L \log X + c)` has the affinely transformed Gaussian parameters.
+The matrix {lean}`L` may be rectangular or rank deficient. -/
 theorem map_logAffine_multivariateLogNormalMeasure (m : EuclideanSpace ℝ ι)
     {S : Matrix ι ι ℝ} (hS : S.PosSemidef) (L : Matrix κ ι ℝ) (c : EuclideanSpace ℝ κ) :
     (multivariateLogNormalMeasure m S).map

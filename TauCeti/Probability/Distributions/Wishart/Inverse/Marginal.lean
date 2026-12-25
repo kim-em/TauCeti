@@ -10,43 +10,47 @@ public import TauCeti.Probability.Distributions.InverseGamma.Quantile
 public import TauCeti.Probability.Distributions.Wishart.Inverse.Moments
 
 import TauCeti.LinearAlgebra.Matrix.Cholesky.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal marginals of the inverse-Wishart law
 
-For a positive-definite scale `S`, every diagonal entry of an inverse-Wishart matrix of degree `n`
-has the inverse-gamma law of shape `(n - p + 1) / 2` and scale `S i i / 2`. Equivalently, if `W`
-is Wishart of degree `n > p - 1` and scale `S⁻¹`, the reciprocal of the diagonal entry
-`(W⁻¹) i i` — the Schur complement of the complementary principal block of `W` — is `(S i i)⁻¹`
-times a chi-squared variable with `n - p + 1` degrees of freedom. These scalar laws are what the
-inverse-Wishart family offers to one-dimensional observables. In particular, for degree
-`n > p - 1` the diagonal quantile at an interior level `u` is
-`(S i i / 2) / inverseRegularizedGamma ((n - p + 1) / 2) (1 - u)`, with endpoint limits zero and
-infinity.
-The identification of `((W⁻¹) i i)⁻¹` with the scalar Schur complement is
-`Matrix.PosDef.inv_inv_apply_self_eq_sub`.
+For a positive-definite scale $`S`, every diagonal entry of an inverse-Wishart matrix of degree $`n`
+has the inverse-gamma law of shape $`(n - p + 1) / 2` and scale $`S(i, i) / 2`. Equivalently, if
+$`W` is Wishart of degree $`n > p - 1` and scale $`S^{-1}`, the reciprocal of the diagonal entry
+$`(W^{-1}) i i` — the Schur complement of the complementary principal block of $`W` — is
+$`(S i i)^{-1}` times a chi-squared variable with $`n - p + 1` degrees of freedom. These scalar laws
+are what the inverse-Wishart family offers to one-dimensional observables. In particular, for degree
+$`n > p - 1` the diagonal quantile at an interior level $`u` is
+$`(S(i, i) / 2) / \operatorname{inverseRegularizedGamma}((n - p + 1) / 2, 1 - u)`, with endpoint
+limits zero and infinity. The identification of $`((W^{-1}) i i)^{-1}` with the scalar Schur
+complement is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic")}`Matrix.PosDef.inv_inv_apply_self_eq_sub`.
 The general-scale laws extend the standard-scale case
-`TauCeti.Probability.map_coe_apply_inverseWishartMeasure_one`.
+{name}`TauCeti.Probability.map_coe_apply_inverseWishartMeasure_one`.
 
-When the degree is at most `p - 1` the inverse-Wishart law is zero, and so is the inverse-gamma
+When the degree is at most $`p - 1` the inverse-Wishart law is zero, and so is the inverse-gamma
 law of nonpositive shape, so the inverse-gamma statement needs no hypothesis on the degree.
 
 ## Main results
 
-* `TauCeti.Probability.map_coe_apply_inverseWishartMeasure`: the diagonal entries of an
+* {forward}`TauCeti.Probability.map_coe_apply_inverseWishartMeasure`: the diagonal entries of an
   inverse-Wishart matrix are inverse gamma.
-* `TauCeti.Probability.map_inv_inv_apply_nonsingularWishartMeasure`: the reciprocal diagonal
-  entries of the inverse of a Wishart matrix are scaled chi-squared.
-* `TauCeti.Probability.quantile_map_coe_apply_inverseWishartMeasure`: the diagonal quantiles.
-* `TauCeti.Probability.hasLaw_coe_apply_inverseWishartMeasure` and
-  `TauCeti.Probability.hasLaw_inv_inv_apply_nonsingularWishartMeasure`: the corresponding
+* {forward}`TauCeti.Probability.map_inv_inv_apply_nonsingularWishartMeasure`: the reciprocal
+  diagonal entries of the inverse of a Wishart matrix are scaled chi-squared.
+* {forward}`TauCeti.Probability.quantile_map_coe_apply_inverseWishartMeasure`: the diagonal
+  quantiles.
+* {forward}`TauCeti.Probability.hasLaw_coe_apply_inverseWishartMeasure` and
+  {forward}`TauCeti.Probability.hasLaw_inv_inv_apply_nonsingularWishartMeasure`: the corresponding
   statements for random matrices.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, Theorem 3.2.10 and
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, Theorem 3.2.10 and
   Section 3.2.2.
-* M. L. Eaton, *Multivariate Statistics: A Vector Space Approach*, IMS Lecture Notes 53,
+* M. L. Eaton, _Multivariate Statistics: A Vector Space Approach_, IMS Lecture Notes 53,
   chapter 8.
 -/
 
@@ -62,10 +66,10 @@ namespace TauCeti.Probability
 
 variable {p : ℕ} {n : ℝ} {S : Matrix (Fin p) (Fin p) ℝ}
 
-/-- **The diagonal entries of an inverse-Wishart matrix are inverse gamma.** For a
-positive-definite scale `S`, the entry `(i, i)` of an inverse-Wishart matrix of degree `n` has the
-inverse-gamma law of shape `(n - p + 1) / 2` and scale `S i i / 2`. For degrees at most `p - 1`
-both sides are the zero measure. -/
+/-- *The diagonal entries of an inverse-Wishart matrix are inverse gamma.* For a positive-definite
+scale {lean}`S`, the entry $`(i, i)` of an inverse-Wishart matrix of degree {lean}`n` has the
+inverse-gamma law of shape $`(n - p + 1) / 2` and scale {lean}`S i i / 2`. For degrees at most
+$`p - 1` both sides are the zero measure. -/
 theorem map_coe_apply_inverseWishartMeasure (hS : S.PosDef) (i : Fin p) :
     (inverseWishartMeasure n S).map
         (fun B : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -109,11 +113,13 @@ theorem map_coe_apply_inverseWishartMeasure (hS : S.PosDef) (i : Fin p) :
       _ = inverseGammaMeasure ((n - p + 1) / 2) (S i i / 2) := by
         rw [inverseGammaMeasure_map_const_mul (hSii ▸ hS.diag_pos), ← hSii, mul_one_div]
 
-/-- **The reciprocal diagonal entries of an inverted Wishart matrix are scaled chi-squared.** If
-`W` is Wishart of degree `n > p - 1` and positive-definite scale `S⁻¹`, the reciprocal of the
-diagonal entry `(W⁻¹) i i`, which is the Schur complement in `W` of the principal block away from
-`i` (`Matrix.PosDef.inv_inv_apply_self_eq_sub`), has the law of `(S i i)⁻¹` times a chi-squared
-variable with `n - p + 1` degrees of freedom. -/
+/-- *The reciprocal diagonal entries of an inverted Wishart matrix are scaled chi-squared.* If $`W`
+is Wishart of degree $`n > p - 1` and positive-definite scale $`S^{-1}`, the reciprocal of the
+diagonal entry $`(W^{-1}) i i`, which is the Schur complement in $`W` of the principal block away
+from {lean}`i`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.SchurComplement.Basic")}`Matrix.PosDef.inv_inv_apply_self_eq_sub`),
+has the law of {lean}`(S i i)⁻¹` times a chi-squared variable with $`n - p + 1` degrees of freedom.
+-/
 theorem map_inv_inv_apply_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
     (i : Fin p) :
     (nonsingularWishartMeasure n S⁻¹).map
@@ -152,8 +158,8 @@ theorem map_inv_inv_apply_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p : �
 
 /-! ### Diagonal quantiles -/
 
-/-- The quantile of a diagonal entry of an inverse-Wishart matrix of positive-definite scale `S`
-is the inverse-gamma quantile of shape `(n - p + 1) / 2` and scale `S i i / 2`. -/
+/-- The quantile of a diagonal entry of an inverse-Wishart matrix of positive-definite scale
+{lean}`S` is the inverse-gamma quantile of shape $`(n - p + 1) / 2` and scale {lean}`S i i / 2`. -/
 @[simp]
 theorem quantile_map_coe_apply_inverseWishartMeasure (hS : S.PosDef) (i : Fin p) {u : ℝ} :
     ((inverseWishartMeasure n S).map
@@ -187,8 +193,8 @@ theorem tendsto_quantile_map_coe_apply_inverseWishartMeasure_nhdsLT_one (hS : S.
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- A diagonal entry of a random inverse-Wishart matrix of positive-definite scale `S` has the
-inverse-gamma law of shape `(n - p + 1) / 2` and scale `S i i / 2`. -/
+/-- A diagonal entry of a random inverse-Wishart matrix of positive-definite scale {lean}`S` has the
+inverse-gamma law of shape $`(n - p + 1) / 2` and scale {lean}`S i i / 2`. -/
 theorem hasLaw_coe_apply_inverseWishartMeasure
     {X : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
     (hX : HasLaw X (inverseWishartMeasure n S) P) (hS : S.PosDef) (i : Fin p) :
@@ -198,9 +204,9 @@ theorem hasLaw_coe_apply_inverseWishartMeasure
       map_coe_apply_inverseWishartMeasure hS i⟩ :
     HasLaw _ _ (inverseWishartMeasure n S)).fun_comp hX
 
-/-- For a random Wishart matrix `W` of degree `n > p - 1` and positive-definite scale `S⁻¹`, the
-reciprocal of the diagonal entry `(W⁻¹) i i` has the law of `(S i i)⁻¹` times a chi-squared
-variable with `n - p + 1` degrees of freedom. -/
+/-- For a random Wishart matrix {lean}`W` of degree $`n > p - 1` and positive-definite scale
+$`S^{-1}`, the reciprocal of the diagonal entry $`(W^{-1}) i i` has the law of {lean}`(S i i)⁻¹`
+times a chi-squared variable with $`n - p + 1` degrees of freedom. -/
 theorem hasLaw_inv_inv_apply_nonsingularWishartMeasure
     {W : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
     (hW : HasLaw W (nonsingularWishartMeasure n S⁻¹) P) (hS : S.PosDef)

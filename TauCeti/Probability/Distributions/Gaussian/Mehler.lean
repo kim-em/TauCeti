@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.Gaussian.Affine
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # Gaussian Mehler averaging
 
@@ -27,7 +29,7 @@ open scoped Topology
 
 namespace TauCeti.Probability
 
-/-- Mehler averaging with the standard Gaussian law. The intended time domain is `t ≥ 0`. -/
+/-- Mehler averaging with the standard Gaussian law. The intended time domain is $`t \ge 0`. -/
 def mehler (t : ℝ) (f : ℝ → ℝ) (x : ℝ) : ℝ :=
   ∫ y, f (Real.exp (-t) * x + Real.sqrt (1 - Real.exp (-2 * t)) * y)
     ∂(gaussianReal 0 1)

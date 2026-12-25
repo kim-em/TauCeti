@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Stable.CompensatedIntegral
 import TauCeti.Analysis.SpecialFunctions.Integrals.RationalMellin
 import TauCeti.MeasureTheory.Integral.RpowLaplace
 
+set_option doc.verso true
+
 /-!
 # Evaluation of the stable compensated Laplace integral
 
@@ -18,13 +20,13 @@ one, and a logarithmic expression at shape one. These evaluations give the close
 the stable Laplace exponent, including the sine-compensation location correction.
 
 The Gamma-mixture calculation follows the characteristic-exponent proof in
-`TauCeti/Probability/Distributions/Stable/LevyKhintchine.lean`.
+{module -checked}`TauCeti.Probability.Distributions.Stable.LevyKhintchine`.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge University Press,
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge University Press,
   1999, section 14.
 -/
 

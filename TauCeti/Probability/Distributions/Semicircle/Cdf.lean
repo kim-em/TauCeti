@@ -10,16 +10,19 @@ import TauCeti.Probability.Cdf.Density
 import TauCeti.Probability.Distributions.Beta.Cdf
 import TauCeti.Analysis.SpecialFunctions.Integrals.Sqrt.Semicircle
 
+set_option doc.verso true
+
 /-!
 # Cumulative distribution function of the semicircle law
 
-On `[-1, 1]` the semicircle cdf is `1 / 2 + (x * √(1 - x²) + arcsin x) / π`.
-Below and above this interval it is respectively zero and one. Its continuous density is
-its derivative everywhere, even at the support endpoints.
+On $`[-1, 1]` the semicircle cdf is
+$`1 / 2 + (x \cdot \sqrt{1 - x^2} + \operatorname{arcsin}(x)) / \pi`. Below and above this interval
+it is respectively zero and one. Its continuous density is its derivative everywhere, even at the
+support endpoints.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, Chapter 25.
 -/
 

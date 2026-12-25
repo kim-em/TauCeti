@@ -15,47 +15,57 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Normed.Algebra.GelfandFormula
 import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.Basic.Complex.OfRealSub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dyson generator on linear statistics of the empirical measure
 
-For a configuration `x : Fin n → ℝ` with empirical measure `L_x = n⁻¹ ∑ᵢ δ_{xᵢ}` and a test
-function `f`, the drift that Itô's formula attaches to the linear statistic
-`⟨f, L_x⟩ = n⁻¹ ∑ᵢ f (xᵢ)` along the Dyson system is `dysonGenerator β n ⟨f, L_·⟩`. This file
+For a configuration $`x : \operatorname{Fin}(n) \to \mathbb{R}` with empirical measure
+$`L_x = n^{-1} \sum_i \delta_{x_i}` and a test function $`f`, the drift that Itô's formula attaches
+to the linear statistic $`\langle f, L_x \rangle = n^{-1} \sum_i f(x_i)` along the Dyson system is
+{name}`TauCeti.Probability.dysonGenerator` β n applied to $`\langle f, L_\cdot \rangle`. This file
 computes it. In divided-difference form it is
-`(β n²)⁻¹ ∑ᵢ f'' (xᵢ) + n⁻² ∑_{i < j} (f' (xᵢ) - f' (xⱼ)) / (xᵢ - xⱼ)`
-(`dysonGenerator_integral_empiricalMeasureOfFintype`), for every configuration, coincident
-coordinates included. The double sum is half the integral of the divided difference of `f'` over
-the off-diagonal part of `L_x ⊗ L_x`, the form in which it enters the limiting weak equation.
+$`(\beta n^2)^{-1} \sum_i f''(x_i) + n^{-2} \sum_{i < j} (f'(x_i) - f'(x_j)) / (x_i - x_j)`
+({forward (full := TauCeti.Probability.dysonGenerator_integral_empiricalMeasureOfFintype)}`dysonGenerator_integral_empiricalMeasureOfFintype`),
+for every configuration, coincident coordinates included. The double sum is half the integral of the
+divided difference of $`f'` over the off-diagonal part of $`L_x \otimes L_x`, the form in which it
+enters the limiting weak equation.
 
-For the resolvent kernel `f (t) = (t - z)⁻¹` with `z` off the real axis, the statistic is the
-resolvent transform `m_x (z) = ∫ (t - z)⁻¹ dL_x (t)`, and at a configuration with distinct
+For the resolvent kernel $`f (t) = (t - z)^{-1}` with $`z` off the real axis, the statistic is the
+resolvent transform $`m_x(z) = \int (t - z)^{-1} \, dL_x(t)`, and at a configuration with distinct
 coordinates the partial-fraction identity
-`((xⱼ - z)⁻² - (xᵢ - z)⁻²) / (xᵢ - xⱼ) = ((xᵢ - z)⁻¹ + (xⱼ - z)⁻¹) (xᵢ - z)⁻¹ (xⱼ - z)⁻¹`
+$`((x_j - z)^{-2} - (x_i - z)^{-2}) / (x_i - x_j) = ((x_i - z)^{-1} + (x_j - z)^{-1}) (x_i - z)^{-1} (x_j - z)^{-1}`
 turns the drift into
-`m_x (z) ∂_z m_x (z) + (2 / β - 1) n⁻¹ ∫ (t - z)⁻³ dL_x (t)`
-(`dysonGenerator_resolventTransform_empiricalMeasureOfFintype`). The first term is the drift of the
-complex Burgers equation `∂_t m = m ∂_z m` of `TauCeti.Probability.IsBurgersFlow`. The second
-vanishes for `β = 2` and its norm is at most `|2 / β - 1| n⁻¹ |Im z|⁻³`
-(`abs_dysonGenerator_resolventTransform_empiricalMeasureOfFintype_sub_le`), so the drift of the
-empirical resolvent transform is the Burgers drift up to an error of order `n⁻¹`, uniformly in the
-configuration. Since the generator takes real values, these statements are made after applying an
-arbitrary real-linear functional `ℓ : ℂ →L[ℝ] ℝ`, such as the real or imaginary part.
+$`m_x(z) \, \partial_z m_x(z) + (2 / \beta - 1) \, n^{-1} \int (t - z)^{-3} \, dL_x(t)`
+({forward (full := TauCeti.Probability.dysonGenerator_resolventTransform_empiricalMeasureOfFintype)}`dysonGenerator_resolventTransform_empiricalMeasureOfFintype`).
+The first term is the drift of the complex Burgers equation $`\partial_t m = m \, \partial_z m` of
+{name (scope := "TauCeti.Probability.DysonBrownianMotion.Burgers")}`TauCeti.Probability.IsBurgersFlow`.
+The second vanishes for $`\beta = 2` and its norm is at most
+$`|2 / \beta - 1| \, n^{-1} \, |\operatorname{Im} z|^{-3}`
+({forward (full := TauCeti.Probability.abs_dysonGenerator_resolventTransform_empiricalMeasureOfFintype_sub_le)}`abs_dysonGenerator_resolventTransform_empiricalMeasureOfFintype_sub_le`),
+so the drift of the empirical resolvent transform is the Burgers drift up to an error of order
+$`n^{-1}`, uniformly in the configuration. Since the generator takes real values, these statements
+are made after applying an arbitrary real-linear functional $`\ell`, a continuous
+$`\mathbb{R}`-linear map from $`\mathbb{C}` to $`\mathbb{R}`, such as the real or imaginary part.
 
 ## Main results
 
-* `TauCeti.Probability.dysonGenerator_integral_empiricalMeasureOfFintype`: the generator of a
-  linear statistic, in divided-difference form.
-* `TauCeti.Probability.dysonGenerator_resolventTransform_empiricalMeasureOfFintype`: the generator
-  of the empirical resolvent transform is the Burgers drift plus a correction of order `n⁻¹`.
-* `TauCeti.Probability.abs_dysonGenerator_resolventTransform_empiricalMeasureOfFintype_sub_le`:
-  the bound `‖ℓ‖ |2 / β - 1| n⁻¹ |Im z|⁻³` on that correction after applying `ℓ`.
+* {forward}`TauCeti.Probability.dysonGenerator_integral_empiricalMeasureOfFintype`: the generator of
+  a linear statistic, in divided-difference form.
+* {forward}`TauCeti.Probability.dysonGenerator_resolventTransform_empiricalMeasureOfFintype`: the
+  generator of the empirical resolvent transform is the Burgers drift plus a correction of order
+  $`n^{-1}`.
+* {forward}`TauCeti.Probability.abs_dysonGenerator_resolventTransform_empiricalMeasureOfFintype_sub_le`:
+  the bound $`\|\ell\| \, |2 / \beta - 1| \, n^{-1} \, |\operatorname{Im} z|^{-3}` on that
+  correction after applying $`\mathcal{l}`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press, 2010, §4.3.2.
-* L. C. G. Rogers, Z. Shi, *Interacting Brownian particles and the Wigner law*, Probab. Theory
+* L. C. G. Rogers, Z. Shi, _Interacting Brownian particles and the Wigner law_, Probab. Theory
   Related Fields 95 (1993), 555–570.
 -/
 
@@ -69,9 +79,9 @@ namespace TauCeti.Probability
 variable {β : ℝ} {n : ℕ}
 
 /-- The partial-fraction identity behind the Burgers drift: for distinct coordinates, summing
-`((xⱼ - z)⁻² - (xᵢ - z)⁻²) / (xᵢ - xⱼ)` over the pairs `i < j` gives
-`(∑ᵢ (xᵢ - z)⁻¹) (∑ᵢ (xᵢ - z)⁻²) - ∑ᵢ (xᵢ - z)⁻³`, written with the resolvent kernel
-`resolvent z t = (t - z)⁻¹`. -/
+$`((x_j - z)^{-2} - (x_i - z)^{-2}) / (x_i - x_j)` over the pairs $`i < j` gives
+$`\left(\sum_i (x_i - z)^{-1}\right) \left(\sum_i (x_i - z)^{-2}\right) - \sum_i (x_i - z)^{-3}`,
+written with the resolvent kernel {lean}`∀ t : ℝ, resolvent z t = ((t : ℂ) - z)⁻¹`. -/
 private theorem sum_sum_Ioi_smul_resolvent_sq_sub_resolvent_sq {z : ℂ} (hz : z.im ≠ 0)
     {x : Fin n → ℝ} (hx : Function.Injective x) :
     ∑ i, ∑ j ∈ Finset.Ioi i,
@@ -97,11 +107,12 @@ private theorem sum_sum_Ioi_smul_resolvent_sq_sub_resolvent_sq {z : ℂ} (hz : z
 
 variable [NeZero n]
 
-/-- **The Dyson generator on a linear statistic of the empirical measure.** If `f` has derivative
-`f'` near each coordinate of `x` and `f'` has derivative `f'' (xᵢ)` at `xᵢ`, then the generator of
-`y ↦ ∫ f dL_y = n⁻¹ ∑ᵢ f (yᵢ)` at `x` is
-`(β n²)⁻¹ ∑ᵢ f'' (xᵢ) + n⁻² ∑_{i < j} (f' (xᵢ) - f' (xⱼ)) / (xᵢ - xⱼ)`. Coincident coordinates are
-allowed: their pairs contribute `0`, as they do to `dysonDrift`. -/
+/-- *The Dyson generator on a linear statistic of the empirical measure.* If {lean}`f` has
+derivative {lean}`f'` near each coordinate of {lean}`x` and {lean}`f'` has derivative $`f'' (x_i)`
+at $`x_i`, then the generator of $`y \mapsto \int f \, dL_y = n^{-1} \sum_i f(y_i)` at {lean}`x` is
+$`(\beta n^2)^{-1} \sum_i f''(x_i) + n^{-2} \sum_{i < j} (f'(x_i) - f'(x_j)) / (x_i - x_j)`.
+Coincident coordinates are allowed: their pairs contribute $`0`, as they do to {name}`dysonDrift`.
+-/
 theorem dysonGenerator_integral_empiricalMeasureOfFintype {f f' f'' : ℝ → ℝ} {x : Fin n → ℝ}
     (hf : ∀ i, ∀ᶠ y in 𝓝 (x i), HasDerivAt f (f' y) y)
     (hf' : ∀ i, HasDerivAt f' (f'' (x i)) (x i)) :
@@ -132,11 +143,12 @@ theorem dysonGenerator_integral_empiricalMeasureOfFintype {f f' f'' : ℝ → �
   · exact (HasDerivAt.comp_hasFDerivAt x (hf' i)
       (hasFDerivAt_apply (𝕜 := ℝ) i x)).const_mul (n : ℝ)⁻¹ |>.congr_fderiv (by rw [smul_smul])
 
-/-- **The Dyson generator on the empirical resolvent transform.** For `z` off the real axis, a
-configuration `x` with distinct coordinates and any real-linear functional `ℓ` on `ℂ`, the
-generator of `y ↦ ℓ (m_y (z))`, where `m_y` is the resolvent transform of the empirical measure
-`L_y`, is `ℓ` of the Burgers drift `m_x (z) ∂_z m_x (z)` plus the correction
-`(2 / β - 1) n⁻¹ ∫ (t - z)⁻³ dL_x (t)`, which vanishes for `β = 2`. -/
+/-- *The Dyson generator on the empirical resolvent transform.* For {lean}`z` off the real axis, a
+configuration {lean}`x` with distinct coordinates and any real-linear functional {lean}`ℓ` on
+$`\mathbb{C}`, the generator of $`y \mapsto \mathcal{l} (m_y (z))`, where $`m_y` is the resolvent
+transform of the empirical measure $`L_y`, is {lean}`ℓ` of the Burgers drift
+$`m_x(z) \, \partial_z m_x(z)` plus the correction
+$`(2 / \beta - 1) \, n^{-1} \int (t - z)^{-3} \, dL_x(t)`, which vanishes for $`\beta = 2`. -/
 theorem dysonGenerator_resolventTransform_empiricalMeasureOfFintype (ℓ : ℂ →L[ℝ] ℝ) {z : ℂ}
     (hz : z.im ≠ 0) {x : Fin n → ℝ} (hx : Function.Injective x) :
     dysonGenerator β n
@@ -187,10 +199,11 @@ theorem dysonGenerator_resolventTransform_empiricalMeasureOfFintype (ℓ : ℂ �
     ring
   rw [e₁, e₂, ← map_add, hC]
 
-/-- **The drift of the empirical resolvent transform is the Burgers drift up to `O(n⁻¹)`.** For
-`z` off the real axis and a configuration with distinct coordinates, the generator of
-`y ↦ ℓ (m_y (z))` differs from `ℓ (m_x (z) ∂_z m_x (z))` by at most
-`‖ℓ‖ |2 / β - 1| n⁻¹ |Im z|⁻³`, uniformly in the configuration. -/
+/-- *The drift of the empirical resolvent transform is the Burgers drift up to $`O(n^{-1})`.* For
+{lean}`z` off the real axis and a configuration with distinct coordinates, the generator of
+$`y \mapsto \mathcal{l} (m_y (z))` differs from $`\ell(m_x(z) \, \partial_z m_x(z))` by at most
+$`\|\ell\| \, |2 / \beta - 1| \, n^{-1} \, |\operatorname{Im} z|^{-3}`, uniformly in the
+configuration. -/
 theorem abs_dysonGenerator_resolventTransform_empiricalMeasureOfFintype_sub_le (ℓ : ℂ →L[ℝ] ℝ)
     {z : ℂ} (hz : z.im ≠ 0) {x : Fin n → ℝ} (hx : Function.Injective x) :
     |dysonGenerator β n

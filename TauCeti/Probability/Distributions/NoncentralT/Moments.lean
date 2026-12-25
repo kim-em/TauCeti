@@ -10,11 +10,13 @@ public import Mathlib.Probability.Moments.Variance
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
 import TauCeti.Probability.Distributions.NoncentralF.Moments
 
+set_option doc.verso true
+
 /-!
 # Moments of noncentral t laws
 
-The natural moment of order `n` of a noncentral t law with positive degree `ν` exists exactly
-when `n < ν`, independently of its noncentrality. This file computes the mean, second raw
+The natural moment of order $`n` of a noncentral t law with positive degree $`\nu` exists exactly
+when $`n < \nu`, independently of its noncentrality. This file computes the mean, second raw
 moment, and variance on their respective integrability domains. In particular, the second
 moment differs from the variance when the noncentrality is nonzero.
 
@@ -24,7 +26,7 @@ sharp divergence. The square-law identification with noncentral F supplies the s
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 31.
 -/
 
@@ -113,7 +115,7 @@ theorem integral_id_noncentralTMeasure (hν : 1 < ν) (δ : ℝ) :
   rw [← sqrt_eq_rpow, ← sqrt_eq_rpow, sqrt_div hν0.le, sqrt_div zero_le_one, sqrt_one]
   ring
 
-/-- The second raw moment of a noncentral t law is `ν * (1 + δ ^ 2) / (ν - 2)`. -/
+/-- The second raw moment of a noncentral t law is $`\nu \cdot (1 + \delta^2) / (\nu - 2)`. -/
 @[simp]
 theorem integral_sq_noncentralTMeasure (hν : 2 < ν) (δ : ℝ) :
     ∫ x, x ^ 2 ∂noncentralTMeasure ν δ = ν * (1 + δ ^ 2) / (ν - 2) := by

@@ -8,37 +8,40 @@ module
 public import Mathlib.Probability.ConditionalProbability
 public import TauCeti.Probability.Quantile
 public import TauCeti.MeasureTheory.Measure.LowerSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval truncation of real probability laws
 
-Conditioning a real probability law `μ` on an interval retains its mass between the endpoints
+Conditioning a real probability law $`\mu` on an interval retains its mass between the endpoints
 and renormalizes it. This file computes the resulting cumulative distribution function and
 quantile for all four finite endpoint conventions, retaining endpoint atoms. This distinction
 also matters for conditioning degenerate laws, such as a Gaussian with zero variance.
 
-Write `L` for the mass excluded at the lower end and `R` for the mass up to the upper end,
+Write $`L` for the mass excluded at the lower end and $`R` for the mass up to the upper end,
 including the upper atom precisely when that endpoint is retained. The conditional cdf is
 
-```text
-(min R (max L (cdf μ x)) - L) / (R - L).
-```
+$$`\frac{\min(R, \max(L, \operatorname{cdf}_\mu(x))) - L}{R - L}.`
 
-Consequently, at an interior level `u`, its quantile is the quantile of `μ` at the rescaled level
-`L + u * (R - L)`. The strict hypothesis `L < R` says exactly that the conditioning interval has
-positive mass. No atomlessness or nondegeneracy assumption on the conditional law is needed.
-The underlying statements for differences of lower sets also allow unbounded cuts.
+Consequently, at an interior level $`u`, its quantile is the quantile of $`\mu` at the rescaled
+level $`L + u \cdot (R - L)`. The strict hypothesis $`L < R` says exactly that the conditioning
+interval has positive mass. No atomlessness or nondegeneracy assumption on the conditional law is
+needed. The underlying statements for differences of lower sets also allow unbounded cuts.
 
 ## Main results
 
-* `MeasureTheory.Measure.cdf_cond` — the cdf of a law conditioned on an event;
-* `MeasureTheory.Measure.cdf_cond_sdiff`, `MeasureTheory.Measure.quantile_cond_sdiff` —
-  truncation between lower cuts;
-* `MeasureTheory.Measure.cdf_cond_Ioc`, `MeasureTheory.Measure.cdf_cond_Icc`,
-  `MeasureTheory.Measure.cdf_cond_Ioo`, `MeasureTheory.Measure.cdf_cond_Ico` — finite intervals;
-* `MeasureTheory.Measure.quantile_cond_Ioc`, `MeasureTheory.Measure.quantile_cond_Icc`,
-  `MeasureTheory.Measure.quantile_cond_Ioo`, `MeasureTheory.Measure.quantile_cond_Ico` —
-  the corresponding interior quantile formulas.
+* {forward}`MeasureTheory.Measure.cdf_cond` — the cdf of a law conditioned on an event;
+* {forward}`MeasureTheory.Measure.cdf_cond_sdiff`,
+  {forward}`MeasureTheory.Measure.quantile_cond_sdiff` — truncation between lower cuts;
+* {forward}`MeasureTheory.Measure.cdf_cond_Ioc`, {forward}`MeasureTheory.Measure.cdf_cond_Icc`,
+  {forward}`MeasureTheory.Measure.cdf_cond_Ioo`, {forward}`MeasureTheory.Measure.cdf_cond_Ico` —
+  finite intervals;
+* {forward}`MeasureTheory.Measure.quantile_cond_Ioc`,
+  {forward}`MeasureTheory.Measure.quantile_cond_Icc`,
+  {forward}`MeasureTheory.Measure.quantile_cond_Ioo`,
+  {forward}`MeasureTheory.Measure.quantile_cond_Ico` — the corresponding interior quantile formulas.
 -/
 
 public section
@@ -49,8 +52,8 @@ namespace MeasureTheory.Measure
 
 variable (μ : Measure ℝ)
 
-/-- The cdf of `μ` conditioned on an event of nonzero mass is the proportion of that event lying
-below the cdf argument. -/
+/-- The cdf of {lean}`μ` conditioned on an event of nonzero mass is the proportion of that event
+lying below the cdf argument. -/
 theorem cdf_cond [IsFiniteMeasure μ] {A : Set ℝ} (hμA : μ A ≠ 0) (x : ℝ) :
     cdf (ProbabilityTheory.cond μ A) x = μ.real (A ∩ Iic x) / μ.real A := by
   have := ProbabilityTheory.cond_isProbabilityMeasure hμA
@@ -116,7 +119,7 @@ theorem quantile_cond_sdiff {A B : Set ℝ} (hA : IsLowerSet A) (hB : IsLowerSet
         constructor <;> intro h <;> linarith
   exact quantile_eq_of_le_cdf_iff _ _ hlevel
 
-/-- The cdf conditioned on `(l, r]` excludes the lower atom and retains the upper atom. -/
+/-- The cdf conditioned on $`(l, r]` excludes the lower atom and retains the upper atom. -/
 theorem cdf_cond_Ioc {l r : ℝ} (hLR : cdf μ l < cdf μ r) (x : ℝ) :
     cdf (ProbabilityTheory.cond μ (Ioc l r)) x =
       (min (cdf μ r) (max (cdf μ l) (cdf μ x)) - cdf μ l) /
@@ -125,8 +128,8 @@ theorem cdf_cond_Ioc {l r : ℝ} (hLR : cdf μ l < cdf μ r) (x : ℝ) :
     cdf_cond_sdiff μ (IsLowerSet.Iic l) (IsLowerSet.Iic r)
       (by simpa only [← cdf_eq_real] using hLR) x
 
-/-- For `0 < u < 1`, the `u`-quantile conditioned on `(l, r]` is the source quantile at the
-rescaled level `cdf μ l + u * (cdf μ r - cdf μ l)`. -/
+/-- For $`0 < u < 1`, the {lean}`u`-quantile conditioned on $`(l, r]` is the source quantile at the
+rescaled level {lean}`cdf μ l + u * (cdf μ r - cdf μ l)`. -/
 theorem quantile_cond_Ioc {l r u : ℝ} (hLR : cdf μ l < cdf μ r)
     (hu : u ∈ Ioo (0 : ℝ) 1) :
     (ProbabilityTheory.cond μ (Ioc l r)).quantile u =
@@ -135,8 +138,8 @@ theorem quantile_cond_Ioc {l r u : ℝ} (hLR : cdf μ l < cdf μ r)
     quantile_cond_sdiff μ (IsLowerSet.Iic l) (IsLowerSet.Iic r)
       (by simpa only [← cdf_eq_real] using hLR) hu
 
-/-- The cdf conditioned on `[l, r]` includes both endpoint atoms. The lower cut is the mass
-strictly below `l`, allowing even `l = r` when the endpoint has positive mass. -/
+/-- The cdf conditioned on $`[l, r]` includes both endpoint atoms. The lower cut is the mass
+strictly below {lean}`l`, allowing even $`l = r` when the endpoint has positive mass. -/
 theorem cdf_cond_Icc {l r : ℝ} (hLR : μ.real (Iio l) < cdf μ r) (x : ℝ) :
     cdf (ProbabilityTheory.cond μ (Icc l r)) x =
       (min (cdf μ r) (max (μ.real (Iio l)) (cdf μ x)) - μ.real (Iio l)) /
@@ -145,7 +148,7 @@ theorem cdf_cond_Icc {l r : ℝ} (hLR : μ.real (Iio l) < cdf μ r) (x : ℝ) :
     cdf_cond_sdiff μ (IsLowerSet.Iio l) (IsLowerSet.Iic r)
       (by simpa only [← cdf_eq_real] using hLR) x
 
-/-- The interior quantile conditioned on `[l, r]`, retaining both endpoint atoms. -/
+/-- The interior quantile conditioned on $`[l, r]`, retaining both endpoint atoms. -/
 theorem quantile_cond_Icc {l r u : ℝ} (hLR : μ.real (Iio l) < cdf μ r)
     (hu : u ∈ Ioo (0 : ℝ) 1) :
     (ProbabilityTheory.cond μ (Icc l r)).quantile u =
@@ -154,8 +157,8 @@ theorem quantile_cond_Icc {l r u : ℝ} (hLR : μ.real (Iio l) < cdf μ r)
     quantile_cond_sdiff μ (IsLowerSet.Iio l) (IsLowerSet.Iic r)
       (by simpa only [← cdf_eq_real] using hLR) hu
 
-/-- The cdf conditioned on `(l, r)` excludes both endpoint atoms. The upper cut is the mass
-strictly below `r`. -/
+/-- The cdf conditioned on $`(l, r)` excludes both endpoint atoms. The upper cut is the mass
+strictly below {lean}`r`. -/
 theorem cdf_cond_Ioo {l r : ℝ} (hLR : cdf μ l < μ.real (Iio r)) (x : ℝ) :
     cdf (ProbabilityTheory.cond μ (Ioo l r)) x =
       (min (μ.real (Iio r)) (max (cdf μ l) (cdf μ x)) - cdf μ l) /
@@ -164,7 +167,7 @@ theorem cdf_cond_Ioo {l r : ℝ} (hLR : cdf μ l < μ.real (Iio r)) (x : ℝ) :
     cdf_cond_sdiff μ (IsLowerSet.Iic l) (IsLowerSet.Iio r)
       (by simpa only [← cdf_eq_real] using hLR) x
 
-/-- The interior quantile conditioned on `(l, r)`, excluding both endpoint atoms. -/
+/-- The interior quantile conditioned on $`(l, r)`, excluding both endpoint atoms. -/
 theorem quantile_cond_Ioo {l r u : ℝ} (hLR : cdf μ l < μ.real (Iio r))
     (hu : u ∈ Ioo (0 : ℝ) 1) :
     (ProbabilityTheory.cond μ (Ioo l r)).quantile u =
@@ -173,7 +176,7 @@ theorem quantile_cond_Ioo {l r u : ℝ} (hLR : cdf μ l < μ.real (Iio r))
     quantile_cond_sdiff μ (IsLowerSet.Iic l) (IsLowerSet.Iio r)
       (by simpa only [← cdf_eq_real] using hLR) hu
 
-/-- The cdf conditioned on `[l, r)` retains the lower atom and excludes the upper atom. -/
+/-- The cdf conditioned on $`[l, r)` retains the lower atom and excludes the upper atom. -/
 theorem cdf_cond_Ico {l r : ℝ} (hLR : μ.real (Iio l) < μ.real (Iio r)) (x : ℝ) :
     cdf (ProbabilityTheory.cond μ (Ico l r)) x =
       (min (μ.real (Iio r)) (max (μ.real (Iio l)) (cdf μ x)) - μ.real (Iio l)) /
@@ -181,7 +184,7 @@ theorem cdf_cond_Ico {l r : ℝ} (hLR : μ.real (Iio l) < μ.real (Iio r)) (x : 
   simpa only [Iio_sdiff_Iio] using
     cdf_cond_sdiff μ (IsLowerSet.Iio l) (IsLowerSet.Iio r) hLR x
 
-/-- The interior quantile conditioned on `[l, r)`, retaining the lower atom and excluding the
+/-- The interior quantile conditioned on $`[l, r)`, retaining the lower atom and excluding the
 upper atom. -/
 theorem quantile_cond_Ico {l r u : ℝ} (hLR : μ.real (Iio l) < μ.real (Iio r))
     (hu : u ∈ Ioo (0 : ℝ) 1) :

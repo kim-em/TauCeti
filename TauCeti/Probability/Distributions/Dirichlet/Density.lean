@@ -33,8 +33,8 @@ shape $`\sum_i a_i` in $`s`. Integrating $`s` out leaves the chart density.
 Projecting the Dirichlet law onto the remaining coordinates {forward_lean}`{i // i ≠ i₀} → ℝ`
 identifies its Radon–Nikodym derivative and the canonical pdf of those coordinates. These density
 interfaces include the single-category simplex, whose remaining coordinate space has dimension zero.
-The chart-density formula requires positive shapes, but {name}`MeasureTheory.HasPDF` also holds at invalid parameters,
-where the law is zero.
+The chart-density formula requires positive shapes, but {name}`MeasureTheory.HasPDF` also holds at
+invalid parameters, where the law is zero.
 
 ## Main definitions
 

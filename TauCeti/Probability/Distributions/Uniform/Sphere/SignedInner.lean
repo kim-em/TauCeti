@@ -10,18 +10,20 @@ public import TauCeti.MeasureTheory.Function.Sign
 public import TauCeti.Basic.Real.Sign
 import Mathlib.Analysis.InnerProductSpace.Projection.Reflection
 
+set_option doc.verso true
+
 /-!
 # Signed first moments on the sphere
 
-For a uniformly distributed unit vector `u`, the average of
-`⟪v, u⟫ sign ⟪ξ, u⟫` is `sphereAbsMean d * ⟪ξ, v⟫ / ‖ξ‖`.
-The sign has value zero at the origin.
-This identity expresses a linear observable as an average of half-space signs;
-it gives the symbol identity in the method of rotations for Riesz transforms.
+For a uniformly distributed unit vector $`u`, the average of
+$`\langle v, u\rangle \operatorname{sign}(\langle \xi, u\rangle)` is
+$`\operatorname{sphereAbsMean}(d) \cdot \langle \xi, v\rangle / \|\xi\|`. The sign has value zero at
+the origin. This identity expresses a linear observable as an average of half-space signs; it gives
+the symbol identity in the method of rotations for Riesz transforms.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, §5.5 (the method of rotations).
 -/
 
@@ -48,8 +50,8 @@ theorem integrable_inner_mul_sign_inner_uniformSphereMeasure (v ξ : E) :
   filter_upwards with u
   rcases Real.sign_apply_eq ⟪ξ, (u : E)⟫ with h | h | h <;> simp [h]
 
-/-- The signed first spherical moment in direction `ξ`, tested against `v`.
-The formula includes `ξ = 0` and dimension zero. -/
+/-- The signed first spherical moment in direction {lean}`ξ`, tested against {lean}`v`.
+The formula includes $`\xi = 0` and dimension zero. -/
 theorem integral_inner_mul_sign_inner_uniformSphereMeasure (v ξ : E) :
     (∫ u : sphere (0 : E) 1,
       ⟪v, (u : E)⟫ * Real.sign ⟪ξ, (u : E)⟫ ∂uniformSphereMeasure E) =

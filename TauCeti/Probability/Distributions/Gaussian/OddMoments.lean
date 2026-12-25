@@ -9,6 +9,8 @@ public import Mathlib.Probability.Distributions.Gaussian.Multivariate
 public import Mathlib.Probability.HasLaw
 public import TauCeti.Probability.Distributions.Gaussian.Symmetry
 
+set_option doc.verso true
+
 /-!
 # Odd Gaussian mixed moments
 
@@ -18,7 +20,7 @@ continuous linear observables on a real normed space, then for coordinate produc
 and multi-index monomials of multivariate Gaussian laws and random vectors with those laws.
 
 Integrability is supplied separately in
-`TauCeti.Probability.Distributions.Gaussian.MixedMoments`.
+{module -checked}`TauCeti.Probability.Distributions.Gaussian.MixedMoments`.
 
 ## References
 

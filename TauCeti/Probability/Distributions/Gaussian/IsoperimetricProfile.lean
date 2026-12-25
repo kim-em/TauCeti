@@ -8,54 +8,60 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Quantile
 public import Mathlib.Analysis.Convex.Continuous
 public import Mathlib.Analysis.Convex.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian isoperimetric function
 
-Write `φ = gaussianPDFReal 0 1` for the standard Gaussian density, `Φ = cdf (gaussianReal 0 1)`
-for its distribution function and `Φ⁻¹ = (gaussianReal 0 1).quantile` for its quantile. This file
-defines the **Gaussian isoperimetric function** `I(u) = φ(Φ⁻¹(u))` for `0 < u < 1`, with
-`I(u) = 0` otherwise, and proves its basic properties: `I(Φ(x)) = φ(x)`, the symmetry
-`I(1 - u) = I(u)`, continuity, positivity on `(0, 1)`, the unique maximum `φ(0)` at `1 / 2`,
-smoothness on `(0, 1)` with `I' = -Φ⁻¹` and `I'' = -1 / I`, strict concavity on `[0, 1]`, and
-the resulting (countable) subadditivity.
+Write $`\varphi = \operatorname{gaussianPDFReal}(0, 1)` for the standard Gaussian density,
+$`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))` for its distribution function and
+$`\Phi^{-1}` = {lean}`(ProbabilityTheory.gaussianReal 0 1).quantile` for its quantile. This file
+defines the *Gaussian isoperimetric function* $`I(u) = \varphi(\Phi^{-1}(u))` for $`0 < u < 1`, with
+$`I(u) = 0` otherwise, and proves its basic properties: $`I(\Phi(x)) = \varphi(x)`, the symmetry
+$`I(1 - u) = I(u)`, continuity, positivity on $`(0, 1)`, the unique maximum $`\varphi(0)` at
+$`1 / 2`, smoothness on $`(0, 1)` with $`I' = -\Phi^{-1}` and $`I'' = -1 / I`, strict concavity on
+$`[0, 1]`, and the resulting (countable) subadditivity.
 
-`I(u)` is the Gaussian perimeter of a half-space of Gaussian measure `u`, and the right-hand side
-of the Gaussian isoperimetric inequality. The endpoints are set apart because the quantile takes
-the junk value `0` at the levels `0` and `1`, where `φ` would give `φ(0)` instead of `0`.
+$`I(u)` is the Gaussian perimeter of a half-space of Gaussian measure $`u`, and the right-hand side
+of the Gaussian isoperimetric inequality. The endpoints are set apart because the quantile takes the
+junk value $`0` at the levels $`0` and $`1`, where $`\varphi` would give $`\varphi(0)` instead of
+$`0`.
 
 ## Main declarations
 
-* `TauCeti.Probability.gaussianIsoperimetricProfile` — the function `I`;
-* `TauCeti.Probability.gaussianIsoperimetricProfile_cdf` — `I(Φ(x)) = φ(x)`;
-* `TauCeti.Probability.gaussianIsoperimetricProfile_one_sub` — `I(1 - u) = I(u)`;
-* `TauCeti.Probability.gaussianIsoperimetricProfile_measureReal_Iio`,
-  `TauCeti.Probability.gaussianIsoperimetricProfile_measureReal_Ioi` — `I(γ(-∞, c)) = φ(c)` and
-  `I(γ(c, ∞)) = φ(c)` for the half-lines;
-* `TauCeti.Probability.continuous_gaussianIsoperimetricProfile` — `I` is continuous on `ℝ`;
-* `TauCeti.Probability.gaussianIsoperimetricProfile_pos_iff`,
-  `TauCeti.Probability.gaussianIsoperimetricProfile_le`,
-  `TauCeti.Probability.gaussianIsoperimetricProfile_lt_of_ne` — positivity exactly on `(0, 1)`
-  and the unique maximum `φ(0)` at `1 / 2`;
-* `TauCeti.Probability.hasDerivAt_gaussianIsoperimetricProfile`,
-  `TauCeti.Probability.hasDerivAt_deriv_gaussianIsoperimetricProfile`,
-  `TauCeti.Probability.contDiffOn_gaussianIsoperimetricProfile` — `I' = -Φ⁻¹`, `I'' = -1 / I`, and
-  smoothness on `(0, 1)`;
-* `TauCeti.Probability.strictConcaveOn_gaussianIsoperimetricProfile`,
-  `TauCeti.Probability.locallyLipschitzOn_gaussianIsoperimetricProfile` — strict concavity on
-  `[0, 1]` and local Lipschitz continuity on `(0, 1)`;
-* `TauCeti.Probability.gaussianIsoperimetricProfile_add_le`,
-  `TauCeti.Probability.gaussianIsoperimetricProfile_add_lt`,
-  `TauCeti.Probability.ofReal_gaussianIsoperimetricProfile_tsum_le`,
-  `TauCeti.Probability.ofReal_gaussianIsoperimetricProfile_tsum_lt` — subadditivity
-  `I(u + v) ≤ I(u) + I(v)`, strict for `0 < u, v < 1`, and its countable form for masses in
-  `[0, ∞]`, strict when two masses are positive and the total is at most `1`.
+* {forward}`TauCeti.Probability.gaussianIsoperimetricProfile` — the function $`I`;
+* {forward}`TauCeti.Probability.gaussianIsoperimetricProfile_cdf` — $`I(\Phi(x)) = \varphi(x)`;
+* {forward}`TauCeti.Probability.gaussianIsoperimetricProfile_one_sub` — $`I(1 - u) = I(u)`;
+* {forward}`TauCeti.Probability.gaussianIsoperimetricProfile_measureReal_Iio`,
+  {forward}`TauCeti.Probability.gaussianIsoperimetricProfile_measureReal_Ioi` —
+  $`I(\gamma(-\infty, c)) = \varphi(c)` and $`I(\gamma(c, \infty)) = \varphi(c)` for the half-lines;
+* {forward}`TauCeti.Probability.continuous_gaussianIsoperimetricProfile` — $`I` is continuous on
+  $`\mathbb{R}`;
+* {forward}`TauCeti.Probability.gaussianIsoperimetricProfile_pos_iff`,
+  {forward}`TauCeti.Probability.gaussianIsoperimetricProfile_le`,
+  {forward}`TauCeti.Probability.gaussianIsoperimetricProfile_lt_of_ne` — positivity exactly on
+  $`(0, 1)` and the unique maximum $`\varphi(0)` at $`1 / 2`;
+* {forward}`TauCeti.Probability.hasDerivAt_gaussianIsoperimetricProfile`,
+  {forward}`TauCeti.Probability.hasDerivAt_deriv_gaussianIsoperimetricProfile`,
+  {forward}`TauCeti.Probability.contDiffOn_gaussianIsoperimetricProfile` — $`I' = -\Phi^{-1}`,
+  $`I'' = -1 / I`, and smoothness on $`(0, 1)`;
+* {forward}`TauCeti.Probability.strictConcaveOn_gaussianIsoperimetricProfile`,
+  {forward}`TauCeti.Probability.locallyLipschitzOn_gaussianIsoperimetricProfile` — strict concavity
+  on $`[0, 1]` and local Lipschitz continuity on $`(0, 1)`;
+* {forward}`TauCeti.Probability.gaussianIsoperimetricProfile_add_le`,
+  {forward}`TauCeti.Probability.gaussianIsoperimetricProfile_add_lt`,
+  {forward}`TauCeti.Probability.ofReal_gaussianIsoperimetricProfile_tsum_le`,
+  {forward}`TauCeti.Probability.ofReal_gaussianIsoperimetricProfile_tsum_lt` — subadditivity
+  $`I(u + v) \le I(u) + I(v)`, strict for $`0 < u, v < 1`, and its countable form for masses in
+  $`[0, \infty]`, strict when two masses are positive and the total is at most $`1`.
 
 ## References
 
-* E. Milman, J. Neeman, *The Gaussian double-bubble and multi-bubble conjectures*, Ann. of Math.
+* E. Milman, J. Neeman, _The Gaussian double-bubble and multi-bubble conjectures_, Ann. of Math.
   (2022), Section 1.2 and equation (1.1).
-* M. Ledoux, *Concentration of measure and logarithmic Sobolev inequalities*, Séminaire de
+* M. Ledoux, _Concentration of measure and logarithmic Sobolev inequalities_, Séminaire de
   Probabilités XXXIII (1999), (1.4).
 -/
 
@@ -72,41 +78,41 @@ variable {u : ℝ}
 
 /-! ### The Gaussian isoperimetric function -/
 
-/-- The **Gaussian isoperimetric function** `I(u) = φ(Φ⁻¹(u))` for `0 < u < 1`, where `φ` is
-the standard Gaussian density and `Φ⁻¹(u)` the quantile of the standard Gaussian law at level
-`u`, and `I(u) = 0` otherwise. It is the Gaussian perimeter of a half-space of Gaussian measure
-`u`. The endpoints are set apart because the quantile takes the junk value `0` at the levels `0`
-and `1`. -/
+/-- The *Gaussian isoperimetric function* $`I(u) = \varphi(\Phi^{-1}(u))` for $`0 < u < 1`, where
+$`\varphi` is the standard Gaussian density and $`\Phi^{-1}(u)` the quantile of the standard
+Gaussian law at level {lean}`u`, and $`I(u) = 0` otherwise. It is the Gaussian perimeter of a
+half-space of Gaussian measure {lean}`u`. The endpoints are set apart because the quantile takes the
+junk value $`0` at the levels $`0` and $`1`. -/
 def gaussianIsoperimetricProfile (u : ℝ) : ℝ :=
   if 0 < u ∧ u < 1 then gaussianPDFReal 0 1 ((gaussianReal 0 1).quantile u) else 0
 
-/-- Unfolding lemma for `gaussianIsoperimetricProfile`. -/
+/-- Unfolding lemma for {name}`gaussianIsoperimetricProfile`. -/
 theorem gaussianIsoperimetricProfile_def (u : ℝ) :
     gaussianIsoperimetricProfile u =
       if 0 < u ∧ u < 1 then gaussianPDFReal 0 1 ((gaussianReal 0 1).quantile u) else 0 :=
   (rfl)
 
-/-- On `(0, 1)` the Gaussian isoperimetric function is `φ ∘ Φ⁻¹`. -/
+/-- On $`(0, 1)` the Gaussian isoperimetric function is $`\varphi \circ \Phi^{-1}`. -/
 theorem gaussianIsoperimetricProfile_of_mem_Ioo (hu : u ∈ Ioo 0 1) :
     gaussianIsoperimetricProfile u = gaussianPDFReal 0 1 ((gaussianReal 0 1).quantile u) :=
   ite_eq_left_iff.2 fun h => absurd hu h
 
-/-- Outside `(0, 1)` the Gaussian isoperimetric function vanishes. -/
+/-- Outside $`(0, 1)` the Gaussian isoperimetric function vanishes. -/
 theorem gaussianIsoperimetricProfile_of_notMem_Ioo (hu : u ∉ Ioo 0 1) :
     gaussianIsoperimetricProfile u = 0 :=
   ite_eq_right_iff.2 fun h => absurd h hu
 
-/-- The Gaussian isoperimetric function vanishes at `0`. -/
+/-- The Gaussian isoperimetric function vanishes at $`0`. -/
 @[simp]
 theorem gaussianIsoperimetricProfile_zero : gaussianIsoperimetricProfile 0 = 0 :=
   gaussianIsoperimetricProfile_of_notMem_Ioo (lt_irrefl 0 ·.1)
 
-/-- The Gaussian isoperimetric function vanishes at `1`. -/
+/-- The Gaussian isoperimetric function vanishes at $`1`. -/
 @[simp]
 theorem gaussianIsoperimetricProfile_one : gaussianIsoperimetricProfile 1 = 0 :=
   gaussianIsoperimetricProfile_of_notMem_Ioo (lt_irrefl 1 ·.2)
 
-/-- The Gaussian isoperimetric function at `Φ(x)` is `φ(x)`. -/
+/-- The Gaussian isoperimetric function at $`\Phi(x)` is $`\varphi(x)`. -/
 @[simp]
 theorem gaussianIsoperimetricProfile_cdf (x : ℝ) :
     gaussianIsoperimetricProfile (cdf (gaussianReal 0 1) x) = gaussianPDFReal 0 1 x := by
@@ -114,11 +120,11 @@ theorem gaussianIsoperimetricProfile_cdf (x : ℝ) :
       ⟨cdf_gaussianReal_pos 0 one_ne_zero x, cdf_gaussianReal_lt_one 0 one_ne_zero x⟩,
     quantile_cdf_gaussianReal 0 one_ne_zero]
 
-/-- Every level `0 < u < 1` is the value of `Φ` at the quantile. -/
+/-- Every level $`0 < u < 1` is the value of $`\Phi` at the quantile. -/
 private theorem exists_cdf_eq (hu : u ∈ Ioo 0 1) : ∃ x, cdf (gaussianReal 0 1) x = u :=
   ⟨_, cdf_quantile_gaussianReal 0 one_ne_zero hu⟩
 
-/-- The Gaussian isoperimetric function is symmetric about `1 / 2`. -/
+/-- The Gaussian isoperimetric function is symmetric about $`1 / 2`. -/
 @[simp]
 theorem gaussianIsoperimetricProfile_one_sub (u : ℝ) :
     gaussianIsoperimetricProfile (1 - u) = gaussianIsoperimetricProfile u := by
@@ -129,16 +135,16 @@ theorem gaussianIsoperimetricProfile_one_sub (u : ℝ) :
   · rw [gaussianIsoperimetricProfile_of_notMem_Ioo hu,
       gaussianIsoperimetricProfile_of_notMem_Ioo fun h => hu ⟨by linarith [h.2], by linarith [h.1]⟩]
 
-/-- The half-line `(-∞, c)` has `I(γ(-∞, c)) = φ(c)`: its Gaussian perimeter is the value of `I`
-at its Gaussian measure. -/
+/-- The half-line $`(-\infty, c)` has $`I(\gamma(-\infty, c)) = \varphi(c)`: its Gaussian perimeter
+is the value of $`I` at its Gaussian measure. -/
 @[simp]
 theorem gaussianIsoperimetricProfile_measureReal_Iio (c : ℝ) :
     gaussianIsoperimetricProfile ((gaussianReal 0 1).real (Iio c)) = gaussianPDFReal 0 1 c := by
   have := nullSingletonClass_gaussianReal (μ := 0) (v := 1) one_ne_zero
   rw [measureReal_congr Iio_ae_eq_Iic, ← cdf_eq_real, gaussianIsoperimetricProfile_cdf]
 
-/-- The half-line `(c, ∞)` has `I(γ(c, ∞)) = φ(c)`: its Gaussian perimeter is the value of `I` at
-its Gaussian measure. -/
+/-- The half-line $`(c, \infty)` has $`I(\gamma(c, \infty)) = \varphi(c)`: its Gaussian perimeter is
+the value of $`I` at its Gaussian measure. -/
 @[simp]
 theorem gaussianIsoperimetricProfile_measureReal_Ioi (c : ℝ) :
     gaussianIsoperimetricProfile ((gaussianReal 0 1).real (Ioi c)) = gaussianPDFReal 0 1 c := by
@@ -151,7 +157,7 @@ theorem gaussianIsoperimetricProfile_nonneg (u : ℝ) : 0 ≤ gaussianIsoperimet
   split_ifs
   exacts [gaussianPDFReal_nonneg _ _ _, le_rfl]
 
-/-- The Gaussian isoperimetric function is positive exactly on `(0, 1)`. -/
+/-- The Gaussian isoperimetric function is positive exactly on $`(0, 1)`. -/
 @[simp]
 theorem gaussianIsoperimetricProfile_pos_iff :
     0 < gaussianIsoperimetricProfile u ↔ u ∈ Ioo 0 1 := by
@@ -160,13 +166,14 @@ theorem gaussianIsoperimetricProfile_pos_iff :
       gaussianPDFReal_pos _ _ _ one_ne_zero
   · simp [gaussianIsoperimetricProfile_of_notMem_Ioo hu, hu]
 
-/-- The value of the Gaussian isoperimetric function at `1 / 2` is `φ(0) = (2π)^{-1/2}`. -/
+/-- The value of the Gaussian isoperimetric function at $`1 / 2` is $`\varphi(0) = (2\pi)^{-1/2}`.
+-/
 @[simp]
 theorem gaussianIsoperimetricProfile_half :
     gaussianIsoperimetricProfile 2⁻¹ = gaussianPDFReal 0 1 0 := by
   rw [← one_div, ← cdf_gaussianReal_self 0 one_ne_zero, gaussianIsoperimetricProfile_cdf]
 
-/-- The Gaussian isoperimetric function is at most `φ(0) = (2π)^{-1/2}`. -/
+/-- The Gaussian isoperimetric function is at most $`\varphi(0) = (2\pi)^{-1/2}`. -/
 theorem gaussianIsoperimetricProfile_le (u : ℝ) :
     gaussianIsoperimetricProfile u ≤ gaussianPDFReal 0 1 0 := by
   by_cases hu : u ∈ Ioo 0 1
@@ -175,7 +182,7 @@ theorem gaussianIsoperimetricProfile_le (u : ℝ) :
   · rw [gaussianIsoperimetricProfile_of_notMem_Ioo hu]
     exact gaussianPDFReal_nonneg _ _ _
 
-/-- The Gaussian isoperimetric function attains its maximum `φ(0)` only at `1 / 2`. -/
+/-- The Gaussian isoperimetric function attains its maximum $`\varphi(0)` only at $`1 / 2`. -/
 theorem gaussianIsoperimetricProfile_lt_of_ne (hu : u ≠ 1 / 2) :
     gaussianIsoperimetricProfile u < gaussianPDFReal 0 1 0 := by
   by_cases hu' : u ∈ Ioo 0 1
@@ -192,21 +199,22 @@ theorem gaussianIsoperimetricProfile_lt_of_ne (hu : u ≠ 1 / 2) :
 
 /-! ### Derivatives -/
 
-/-- The Gaussian isoperimetric function agrees with `φ ∘ Φ⁻¹` near every level in `(0, 1)`. -/
+/-- The Gaussian isoperimetric function agrees with $`\varphi \circ \Phi^{-1}` near every level in
+$`(0, 1)`. -/
 private theorem gaussianIsoperimetricProfile_eventuallyEq (hu : u ∈ Ioo 0 1) :
     gaussianIsoperimetricProfile =ᶠ[𝓝 u]
       fun w => gaussianPDFReal 0 1 ((gaussianReal 0 1).quantile w) := by
   filter_upwards [Ioo_mem_nhds hu.1 hu.2] with w hw using
     gaussianIsoperimetricProfile_of_mem_Ioo hw
 
-/-- The Gaussian isoperimetric function is smooth on `(0, 1)`. -/
+/-- The Gaussian isoperimetric function is smooth on $`(0, 1)`. -/
 theorem contDiffOn_gaussianIsoperimetricProfile {n : ℕ∞} :
     ContDiffOn ℝ n gaussianIsoperimetricProfile (Ioo 0 1) :=
   ((contDiff_gaussianPDFReal 0 1).comp_contDiffOn
     (contDiffOn_quantile_gaussianReal 0 1)).congr fun _ hw =>
       gaussianIsoperimetricProfile_of_mem_Ioo hw
 
-/-- The derivative of the Gaussian isoperimetric function at `0 < u < 1` is `-Φ⁻¹(u)`. -/
+/-- The derivative of the Gaussian isoperimetric function at $`0 < u < 1` is $`-\Phi^{-1}(u)`. -/
 theorem hasDerivAt_gaussianIsoperimetricProfile (hu : u ∈ Ioo 0 1) :
     HasDerivAt gaussianIsoperimetricProfile (-(gaussianReal 0 1).quantile u) u := by
   have h := (hasDerivAt_gaussianPDFReal 0 1 _).comp u
@@ -216,7 +224,7 @@ theorem hasDerivAt_gaussianIsoperimetricProfile (hu : u ∈ Ioo 0 1) :
   field_simp
   simp
 
-/-- The second derivative of the Gaussian isoperimetric function at `0 < u < 1` is `-1 / I(u)`. -/
+/-- The second derivative of the Gaussian isoperimetric function at $`0 < u < 1` is $`-1 / I(u)`. -/
 theorem hasDerivAt_deriv_gaussianIsoperimetricProfile (hu : u ∈ Ioo 0 1) :
     HasDerivAt (deriv gaussianIsoperimetricProfile) (-(gaussianIsoperimetricProfile u)⁻¹) u := by
   rw [gaussianIsoperimetricProfile_of_mem_Ioo hu]
@@ -226,7 +234,7 @@ theorem hasDerivAt_deriv_gaussianIsoperimetricProfile (hu : u ∈ Ioo 0 1) :
 
 /-! ### Continuity and concavity -/
 
-/-- The Gaussian isoperimetric function tends to `0` at `0` from the right. -/
+/-- The Gaussian isoperimetric function tends to $`0` at $`0` from the right. -/
 private theorem tendsto_gaussianIsoperimetricProfile_nhdsGT_zero :
     Tendsto gaussianIsoperimetricProfile (𝓝[>] 0) (𝓝 0) := by
   have hq : Tendsto (gaussianReal 0 1).quantile (𝓝[>] 0) (cocompact ℝ) := by
@@ -237,7 +245,7 @@ private theorem tendsto_gaussianIsoperimetricProfile_nhdsGT_zero :
   filter_upwards [Ioo_mem_nhdsGT zero_lt_one] with w hw using
     (gaussianIsoperimetricProfile_of_mem_Ioo hw).symm
 
-/-- The Gaussian isoperimetric function is continuous at `0`. -/
+/-- The Gaussian isoperimetric function is continuous at $`0`. -/
 private theorem continuousAt_gaussianIsoperimetricProfile_zero :
     ContinuousAt gaussianIsoperimetricProfile 0 := by
   refine continuousAt_iff_continuous_left_right.2 ⟨?_, ?_⟩
@@ -248,7 +256,8 @@ private theorem continuousAt_gaussianIsoperimetricProfile_zero :
   · rw [← continuousWithinAt_Ioi_iff_Ici, ContinuousWithinAt, gaussianIsoperimetricProfile_zero]
     exact tendsto_gaussianIsoperimetricProfile_nhdsGT_zero
 
-/-- The Gaussian isoperimetric function is continuous on `ℝ`; in particular on `[0, 1]`. -/
+/-- The Gaussian isoperimetric function is continuous on $`\mathbb{R}`; in particular on $`[0, 1]`.
+-/
 theorem continuous_gaussianIsoperimetricProfile : Continuous gaussianIsoperimetricProfile := by
   have h0 := continuousAt_gaussianIsoperimetricProfile_zero
   have h1 : ContinuousAt gaussianIsoperimetricProfile 1 := by
@@ -270,7 +279,7 @@ theorem continuous_gaussianIsoperimetricProfile : Continuous gaussianIsoperimetr
     filter_upwards [Ioi_mem_nhds hu'] with w hw using
       (gaussianIsoperimetricProfile_of_notMem_Ioo fun h => (h.2.trans hw).false).symm
 
-/-- The Gaussian isoperimetric function is strictly concave on `[0, 1]`. -/
+/-- The Gaussian isoperimetric function is strictly concave on $`[0, 1]`. -/
 theorem strictConcaveOn_gaussianIsoperimetricProfile :
     StrictConcaveOn ℝ (Icc 0 1) gaussianIsoperimetricProfile := by
   refine StrictAntiOn.strictConcaveOn_of_deriv (convex_Icc 0 1)
@@ -282,7 +291,7 @@ theorem strictConcaveOn_gaussianIsoperimetricProfile :
     (hasDerivAt_gaussianIsoperimetricProfile hb).deriv, neg_lt_neg_iff]
   exact Measure.strictMonoOn_quantile_of_noAtoms _ ha hb hab
 
-/-- The Gaussian isoperimetric function is locally Lipschitz on `(0, 1)`. -/
+/-- The Gaussian isoperimetric function is locally Lipschitz on $`(0, 1)`. -/
 theorem locallyLipschitzOn_gaussianIsoperimetricProfile :
     LocallyLipschitzOn (Ioo 0 1) gaussianIsoperimetricProfile :=
   (strictConcaveOn_gaussianIsoperimetricProfile.concaveOn.subset Ioo_subset_Icc_self
@@ -290,9 +299,9 @@ theorem locallyLipschitzOn_gaussianIsoperimetricProfile :
 
 /-! ### Subadditivity -/
 
-/-- **Strict subadditivity of the Gaussian isoperimetric function.** For `0 < u, v < 1`,
-`I(u + v) < I(u) + I(v)`. For `u + v < 1` this is strict concavity on `[0, u + v]` together with
-`I(0) = 0`; for `u + v ≥ 1` the left side vanishes. -/
+/-- *Strict subadditivity of the Gaussian isoperimetric function.* For $`0 < u, v < 1`,
+$`I(u + v) < I(u) + I(v)`. For $`u + v < 1` this is strict concavity on $`[0, u + v]` together with
+$`I(0) = 0`; for $`u + v \ge 1` the left side vanishes. -/
 theorem gaussianIsoperimetricProfile_add_lt {v : ℝ} (hu : u ∈ Ioo 0 1) (hv : v ∈ Ioo 0 1) :
     gaussianIsoperimetricProfile (u + v) <
       gaussianIsoperimetricProfile u + gaussianIsoperimetricProfile v := by
@@ -318,8 +327,8 @@ theorem gaussianIsoperimetricProfile_add_lt {v : ℝ} (hu : u ∈ Ioo 0 1) (hv :
   · rw [gaussianIsoperimetricProfile_of_notMem_Ioo fun h => huv h.2]
     exact add_pos hIu hIv
 
-/-- **Subadditivity of the Gaussian isoperimetric function.** For `u, v ≥ 0`,
-`I(u + v) ≤ I(u) + I(v)`. -/
+/-- *Subadditivity of the Gaussian isoperimetric function.* For $`u, v \ge 0`,
+$`I(u + v) \le I(u) + I(v)`. -/
 theorem gaussianIsoperimetricProfile_add_le {v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤ v) :
     gaussianIsoperimetricProfile (u + v) ≤
       gaussianIsoperimetricProfile u + gaussianIsoperimetricProfile v := by
@@ -333,7 +342,7 @@ theorem gaussianIsoperimetricProfile_add_le {v : ℝ} (hu : 0 ≤ u) (hv : 0 ≤
       h1 ⟨by linarith [h.2], by linarith [h.2]⟩]
     exact add_nonneg (gaussianIsoperimetricProfile_nonneg u) (gaussianIsoperimetricProfile_nonneg v)
 
-/-- Subadditivity of `x ↦ I(x)` read on `[0, ∞]`, where `I(∞) = I(0) = 0`. -/
+/-- Subadditivity of $`x \mapsto I(x)` read on $`[0, \infty]`, where $`I(\infty) = I(0) = 0`. -/
 private theorem ofReal_gaussianIsoperimetricProfile_toReal_add_le (x y : ℝ≥0∞) :
     ENNReal.ofReal (gaussianIsoperimetricProfile (x + y).toReal) ≤
       ENNReal.ofReal (gaussianIsoperimetricProfile x.toReal) +
@@ -347,8 +356,8 @@ private theorem ofReal_gaussianIsoperimetricProfile_toReal_add_le (x y : ℝ≥0
   exact ENNReal.ofReal_le_ofReal
     (gaussianIsoperimetricProfile_add_le ENNReal.toReal_nonneg ENNReal.toReal_nonneg)
 
-/-- **Countable subadditivity of the Gaussian isoperimetric function.** For masses
-`v i ∈ [0, ∞]`, `I(∑ v i) ≤ ∑ I(v i)`, read with `I(∞) = 0`. -/
+/-- *Countable subadditivity of the Gaussian isoperimetric function.* For masses
+$`v i \in [0, \infty]`, $`I(\sum_i v(i)) \le \sum_i I(v(i))`, read with $`I(\infty) = 0`. -/
 theorem ofReal_gaussianIsoperimetricProfile_tsum_le {ι : Type*} (v : ι → ℝ≥0∞) :
     ENNReal.ofReal (gaussianIsoperimetricProfile (∑' i, v i).toReal) ≤
       ∑' i, ENNReal.ofReal (gaussianIsoperimetricProfile (v i).toReal) := by
@@ -362,8 +371,9 @@ theorem ofReal_gaussianIsoperimetricProfile_tsum_le {ι : Type*} (v : ι → ℝ
       ENNReal.ofReal (gaussianIsoperimetricProfile x.toReal)) (by simp)
       ofReal_gaussianIsoperimetricProfile_toReal_add_le t v).trans (sum_le_tsum t)
 
-/-- **Strict countable subadditivity of the Gaussian isoperimetric function.** For masses
-`v i ∈ [0, ∞]` with `∑ v i ≤ 1`, two of them positive, `I(∑ v i) < ∑ I(v i)`. -/
+/-- *Strict countable subadditivity of the Gaussian isoperimetric function.* For masses
+$`v i \in [0, \infty]` with {lean}`∑' i, v i ≤ 1`, two of them positive,
+$`I(\sum_i v(i)) < \sum_i I(v(i))`. -/
 theorem ofReal_gaussianIsoperimetricProfile_tsum_lt {ι : Type*} {v : ι → ℝ≥0∞}
     (hv : ∑' i, v i ≤ 1) {i j : ι} (hij : i ≠ j) (hi : v i ≠ 0) (hj : v j ≠ 0) :
     ENNReal.ofReal (gaussianIsoperimetricProfile (∑' i, v i).toReal) <

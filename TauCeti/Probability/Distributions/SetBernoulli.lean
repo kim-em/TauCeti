@@ -10,52 +10,58 @@ public import TauCeti.Probability.Distributions.Bernoulli.Uniform
 public import TauCeti.Probability.StochasticOrder.UpperSets
 import Mathlib.Probability.Independence.InfinitePi
 import TauCeti.Probability.Process.Tail.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernoulli random sets
 
-Under Mathlib's `setBer(u, p)`, each element of `u` belongs to the random set with probability
-`p`, independently of the others. Pulling back along an embedding preserves this law on the
-pulled-back eligible set. For a finite set `F ⊆ u` this file computes the probability that every
-element of `F` belongs to the random set, `p ^ #F`, and the probability that none of them does,
-`(1 - p) ^ #F`. More generally, for disjoint finite `A, B ⊆ u`, all of `A` and none of `B`
-belong to it with probability `p ^ #A * (1 - p) ^ #B`. These are the cylinder events read off
-finitely many coordinates of the product measure behind `setBer(u, p)`.
+Under Mathlib's $`\operatorname{setBer}(u, p)`, each element of $`u` belongs to the random set with
+probability $`p`, independently of the others. Pulling back along an embedding preserves this law on
+the pulled-back eligible set. For a finite set $`F \subseteq u` this file computes the probability
+that every element of $`F` belongs to the random set, $`p^{\#F}`, and the probability that none of
+them does, $`(1 - p)^{\#F}`. More generally, for disjoint finite $`A, B \subseteq u`, all of $`A`
+and none of $`B` belong to it with probability $`p^{\#A} (1 - p)^{\#B}`. These are the cylinder
+events read off finitely many coordinates of the product measure behind
+$`\operatorname{setBer}(u, p)`.
 
-The random sets `setBer(u, p)` for all parameters `p` are coupled monotonically: if `U` is a family
-of independent uniform random variables on `[0, 1]` indexed by `ι`, then `{i ∈ u | U i < p}` has law
-`setBer(u, p)`, and these sets grow with `p`. Consequently `setBer(u, p)` is nondecreasing in `p`
-for the stochastic order `TauCeti.StochasticLE`: the probability of every measurable increasing
-event, an upper set of `Set ι`, is nondecreasing in `p`.
+The random sets $`\operatorname{setBer}(u, p)` for all parameters $`p` are coupled monotonically: if
+$`U` is a family of independent uniform random variables on $`[0, 1]` indexed by $`\iota`, then
+$`\{i \in u \mid U(i) < p\}` has law $`\operatorname{setBer}(u, p)`, and these sets grow with $`p`.
+Consequently $`\operatorname{setBer}(u, p)` is nondecreasing in $`p` for the stochastic order
+{name}`TauCeti.StochasticLE`: the probability of every measurable increasing event, an upper set of
+{forward_lean}`Set ι`, is nondecreasing in $`p`.
 
 The membership events of distinct elements are independent, so Kolmogorov's zero–one law applies:
 a measurable event that does not change when the random set is modified at finitely many elements
-has probability `0` or `1`.
+has probability $`0` or $`1`.
 
 ## Main results
 
-* `ProbabilityTheory.map_preimage_setBernoulli` — preimages under embeddings preserve the
+* {forward}`ProbabilityTheory.map_preimage_setBernoulli` — preimages under embeddings preserve the
   Bernoulli law on the pulled-back eligible set;
-* `ProbabilityTheory.setBernoulli_setOf_subset` — every element of `F` belongs to the random set
-  with probability `p ^ #F`;
-* `ProbabilityTheory.setBernoulli_setOf_disjoint` — no element of `F` belongs to the random set
-  with probability `(1 - p) ^ #F`;
-* `ProbabilityTheory.setBernoulli_setOf_subset_and_disjoint` — for disjoint `A, B ⊆ u`, every
-  element of `A` and no element of `B` belongs to the random set with probability
-  `p ^ #A * (1 - p) ^ #B`;
-* `ProbabilityTheory.map_infinitePi_volume_eq_setBernoulli` — the monotone coupling: the image of
-  the product of uniform laws on `[0, 1]` under `U ↦ {i | i ∈ u ∧ U i < p}` is `setBer(u, p)`;
-* `ProbabilityTheory.setBernoulli_eq_zero_or_one` — Kolmogorov's zero–one law: an event
-  insensitive to finitely many elements has probability `0` or `1`;
-* `ProbabilityTheory.stochasticLE_setBernoulli` — for `p ≤ q`, `setBer(u, p)` is stochastically
-  dominated by `setBer(u, q)`: a measurable upper set of `Set ι` has probability nondecreasing in
-  `p`.
+* {forward}`ProbabilityTheory.setBernoulli_setOf_subset` — every element of $`F` belongs to the
+  random set with probability $`p^{\#F}`;
+* {forward}`ProbabilityTheory.setBernoulli_setOf_disjoint` — no element of $`F` belongs to the
+  random set with probability $`(1 - p)^{\#F}`;
+* {forward}`ProbabilityTheory.setBernoulli_setOf_subset_and_disjoint` — for disjoint
+  $`A, B \subseteq u`, every element of $`A` and no element of $`B` belongs to the random set with
+  probability $`p^{\#A} (1 - p)^{\#B}`;
+* {forward}`ProbabilityTheory.map_infinitePi_volume_eq_setBernoulli` — the monotone coupling: the
+  image of the product of uniform laws on $`[0, 1]` under
+  $`U \mapsto \{i \mid i \in u \land U(i) < p\}` is $`\operatorname{setBer}(u, p)`;
+* {forward}`ProbabilityTheory.setBernoulli_eq_zero_or_one` — Kolmogorov's zero–one law: an event
+  insensitive to finitely many elements has probability $`0` or $`1`;
+* {forward}`ProbabilityTheory.stochasticLE_setBernoulli` — for $`p \le q`,
+  $`\operatorname{setBer}(u, p)` is stochastically dominated by $`\operatorname{setBer}(u, q)`: a
+  measurable upper set of {forward_lean}`Set ι` has probability nondecreasing in $`p`.
 
 ## References
 
-* G. Grimmett, *Probability on Graphs*, 2nd ed., Cambridge University Press, 2018, Section 3.4,
+* G. Grimmett, _Probability on Graphs_, 2nd ed., Cambridge University Press, 2018, Section 3.4,
   Theorem 3.27.
-* H. Duminil-Copin, *Introduction to Bernoulli percolation*, lecture notes, IHÉS, 2018,
+* H. Duminil-Copin, _Introduction to Bernoulli percolation_, lecture notes, IHÉS, 2018,
   Proposition 2.1 and Corollary 2.2.
 -/
 
@@ -69,7 +75,7 @@ namespace ProbabilityTheory
 variable {ι : Type*} {u : Set ι} {F : Finset ι}
 
 /-- Pulling a Bernoulli random set back along an embedding pulls back its set of eligible
-coordinates, without changing the parameter `p`. -/
+coordinates, without changing the parameter {lean}`p`. -/
 theorem map_preimage_setBernoulli {κ : Type*} (e : κ ↪ ι) (p : I) :
     setBer(u, p).map (fun s => e ⁻¹' s) = setBer(e ⁻¹' u, p) := by
   have hprod :
@@ -93,9 +99,10 @@ theorem map_preimage_setBernoulli {κ : Type*} (e : κ ↪ ι) (p : I) :
     ← map_map (g := fun f : κ → Prop => {i | f i}) MeasurableEquiv.setOfPred.measurable
       hcoordMeas, hprod]
 
-/-- The elements `i` of a finite set `F ⊆ u` have the prescribed memberships `b i` in the random
-set of `setBer(u, p)` with probability `∏ i ∈ F, Ber(True, False, p) {b i}`: the event is the
-cylinder over `F` of the product measure, and each of its factors is a Bernoulli mass. -/
+/-- The elements $`i` of a finite set $`F \subseteq u` have the prescribed memberships $`b(i)` in
+the random set of {lean}`setBer(u, p)` with probability {lean}`∏ i ∈ F, Ber(True, False, p) {b i}`:
+the event is the cylinder over {lean}`F` of the product measure, and each of its factors is a
+Bernoulli mass. -/
 private theorem setBernoulli_setOf_forall_mem_iff (p : I) (hF : (F : Set ι) ⊆ u) (b : ι → Prop) :
     setBer(u, p) {s | ∀ i ∈ F, (i ∈ s ↔ b i)} = ∏ i ∈ F, Ber(True, False, p) {b i} := by
   have : (fun P : ι → Prop ↦ {i | P i}) ⁻¹' {s | ∀ i ∈ F, (i ∈ s ↔ b i)} =
@@ -107,32 +114,33 @@ private theorem setBernoulli_setOf_forall_mem_iff (p : I) (hF : (F : Set ι) ⊆
     Finset.prod_congr rfl fun i hi ↦ ?_
   rw [eq_true (hF hi)]
 
-/-- Every element of a finite set `F ⊆ u` belongs to the random set of `setBer(u, p)` with
-probability `p ^ #F`. -/
+/-- Every element of a finite set $`F \subseteq u` belongs to the random set of {lean}`setBer(u, p)`
+with probability {lean}`p ^ #F`. -/
 theorem setBernoulli_setOf_subset (p : I) (hF : (F : Set ι) ⊆ u) :
     setBer(u, p) {s | (F : Set ι) ⊆ s} = (toNNReal p : ℝ≥0∞) ^ #F := by
   simpa [Set.subset_def] using setBernoulli_setOf_forall_mem_iff p hF fun _ ↦ True
 
-/-- Every element of a finite set `F ⊆ u` belongs to the random set of `setBer(u, p)` with
-probability `p ^ #F`. -/
+/-- Every element of a finite set $`F \subseteq u` belongs to the random set of {lean}`setBer(u, p)`
+with probability {lean}`p ^ #F`. -/
 theorem setBernoulli_real_setOf_subset (p : I) (hF : (F : Set ι) ⊆ u) :
     setBer(u, p).real {s | (F : Set ι) ⊆ s} = (p : ℝ) ^ #F := by
   simp [measureReal_def, setBernoulli_setOf_subset p hF]
 
-/-- No element of a finite set `F ⊆ u` belongs to the random set of `setBer(u, p)` with
-probability `(1 - p) ^ #F`. -/
+/-- No element of a finite set $`F \subseteq u` belongs to the random set of {lean}`setBer(u, p)`
+with probability {forward_lean}`(1 - p) ^ #F`. -/
 theorem setBernoulli_setOf_disjoint (p : I) (hF : (F : Set ι) ⊆ u) :
     setBer(u, p) {s | Disjoint (F : Set ι) s} = (toNNReal (σ p) : ℝ≥0∞) ^ #F := by
   simpa [Set.disjoint_left] using setBernoulli_setOf_forall_mem_iff p hF fun _ ↦ False
 
-/-- No element of a finite set `F ⊆ u` belongs to the random set of `setBer(u, p)` with
-probability `(1 - p) ^ #F`. -/
+/-- No element of a finite set $`F \subseteq u` belongs to the random set of {lean}`setBer(u, p)`
+with probability {forward_lean}`(1 - p) ^ #F`. -/
 theorem setBernoulli_real_setOf_disjoint (p : I) (hF : (F : Set ι) ⊆ u) :
     setBer(u, p).real {s | Disjoint (F : Set ι) s} = (1 - p : ℝ) ^ #F := by
   simp [measureReal_def, setBernoulli_setOf_disjoint p hF]
 
-/-- For disjoint finite sets `A, B ⊆ u`, every element of `A` and no element of `B` belongs to
-the random set of `setBer(u, p)` with probability `p ^ #A * (1 - p) ^ #B`. -/
+/-- For disjoint finite sets $`A, B \subseteq u`, every element of {lean}`A` and no element of
+{lean}`B` belongs to the random set of {lean}`setBer(u, p)` with probability
+{forward_lean}`p ^ #A * (1 - p) ^ #B`. -/
 theorem setBernoulli_setOf_subset_and_disjoint (p : I) {A B : Finset ι} (hA : (A : Set ι) ⊆ u)
     (hB : (B : Set ι) ⊆ u) (hAB : Disjoint A B) :
     setBer(u, p) {s | (A : Set ι) ⊆ s ∧ Disjoint (B : Set ι) s} =
@@ -163,8 +171,9 @@ theorem setBernoulli_setOf_subset_and_disjoint (p : I) {A B : Finset ι} (hA : (
   rw [hev, setBernoulli_setOf_forall_mem_iff p (by simpa using And.intro hA hB),
     Finset.prod_union hAB, hA', hB']
 
-/-- For disjoint finite sets `A, B ⊆ u`, every element of `A` and no element of `B` belongs to
-the random set of `setBer(u, p)` with probability `p ^ #A * (1 - p) ^ #B`. -/
+/-- For disjoint finite sets $`A, B \subseteq u`, every element of {lean}`A` and no element of
+{lean}`B` belongs to the random set of {lean}`setBer(u, p)` with probability
+{forward_lean}`p ^ #A * (1 - p) ^ #B`. -/
 theorem setBernoulli_real_setOf_subset_and_disjoint (p : I) {A B : Finset ι}
     (hA : (A : Set ι) ⊆ u) (hB : (B : Set ι) ⊆ u) (hAB : Disjoint A B) :
     setBer(u, p).real {s | (A : Set ι) ⊆ s ∧ Disjoint (B : Set ι) s} =
@@ -173,28 +182,29 @@ theorem setBernoulli_real_setOf_subset_and_disjoint (p : I) {A B : Finset ι}
 
 /-! ### The monotone coupling -/
 
-/-- Whether an index `i` lies in `u` with coordinate `x` below `p` depends measurably on `x`. -/
+/-- Whether an index {lean}`i` lies in {lean}`u` with coordinate $`x` below {lean}`p` depends
+measurably on $`x`. -/
 private theorem measurable_mem_and_lt (u : Set ι) (p : I) (i : ι) :
     Measurable fun x : I => i ∈ u ∧ x < p :=
   measurable_const.and (measurableSet_setOfPred.1 measurableSet_Iio)
 
-/-- The family of indicators of `i ∈ u ∧ U i < p` depends measurably on the family of
-coordinates `U`. -/
+/-- The family of indicators of $`i \in u \land U i < p` depends measurably on the family of
+coordinates $`U`. -/
 private theorem measurable_pi_mem_and_lt (u : Set ι) (p : I) :
     Measurable fun (U : ι → I) (i : ι) => i ∈ u ∧ U i < p :=
   .of_eval fun i => (measurable_mem_and_lt u p i).comp (measurable_pi_apply i)
 
-/-- The set of indices `i ∈ u` whose coordinate lies below `p` depends measurably on the family of
-coordinates. -/
+/-- The set of indices $`i \in u` whose coordinate lies below {lean}`p` depends measurably on the
+family of coordinates. -/
 private theorem measurable_setOf_mem_and_lt (u : Set ι) (p : I) :
     Measurable fun U : ι → I => {i | i ∈ u ∧ U i < p} :=
   MeasurableEquiv.setOfPred.measurable.comp (measurable_pi_mem_and_lt u p)
 
 variable (u) in
-/-- **The monotone coupling.** If `U` is a family of independent uniform random variables on
-`[0, 1]`, then the random set `{i | i ∈ u ∧ U i < p}` has law `setBer(u, p)`. As these sets grow
-with `p`, this realises all the measures `setBer(u, p)` on one probability space, monotonically
-in `p`. -/
+/-- *The monotone coupling.* If $`U` is a family of independent uniform random variables on
+$`[0, 1]`, then the random set $`\{i \mid i \in u \land U(i) < p\}` has law {lean}`setBer(u, p)`. As
+these sets grow with {lean}`p`, this realises all the measures {lean}`setBer(u, p)` on one
+probability space, monotonically in {lean}`p`. -/
 theorem map_infinitePi_volume_eq_setBernoulli (p : I) :
     (infinitePi fun _ : ι => (volume : Measure I)).map (fun U => {i | i ∈ u ∧ U i < p}) =
       setBer(u, p) := by
@@ -210,9 +220,9 @@ theorem map_infinitePi_volume_eq_setBernoulli (p : I) :
   · simp [hi, map_volume_lt_eq_bernoulliMeasure]
   · simp [hi]
 
-/-- **Increasing events are monotone in the parameter.** For `p ≤ q`, the Bernoulli random set
-with parameter `p` is stochastically dominated by the one with parameter `q`: every measurable
-upper set `S` of `Set ι` has `setBer(u, p) S ≤ setBer(u, q) S`. -/
+/-- *Increasing events are monotone in the parameter.* For $`p \le q`, the Bernoulli random set with
+parameter {lean}`p` is stochastically dominated by the one with parameter {lean}`q`: every
+measurable upper set $`S` of {lean}`Set ι` has {forward_lean}`setBer(u, p) S ≤ setBer(u, q) S`. -/
 theorem stochasticLE_setBernoulli {p q : I} (hpq : p ≤ q) :
     TauCeti.StochasticLE setBer(u, p) setBer(u, q) := by
   rw [← map_infinitePi_volume_eq_setBernoulli u p, ← map_infinitePi_volume_eq_setBernoulli u q]
@@ -220,9 +230,9 @@ theorem stochasticLE_setBernoulli {p q : I} (hpq : p ≤ q) :
     (measurable_setOf_mem_and_lt u q).aemeasurable
     (.of_forall fun _ _ hi => ⟨hi.1, hi.2.trans_le hpq⟩)
 
-/-- **Kolmogorov's zero–one law for Bernoulli random sets.** A measurable event `S` that is
-insensitive to finitely many elements, so that `t ∈ S` whenever `s ∈ S` and `s` and `t` differ
-only at finitely many elements, has probability `0` or `1` under `setBer(u, p)`. -/
+/-- *Kolmogorov's zero–one law for Bernoulli random sets.* A measurable event {lean}`S` that is
+insensitive to finitely many elements, so that $`t \in S` whenever $`s \in S` and $`s` and $`t`
+differ only at finitely many elements, has probability $`0` or $`1` under {lean}`setBer(u, p)`. -/
 theorem setBernoulli_eq_zero_or_one {S : Set (Set ι)} (hS : MeasurableSet S)
     (hfin : ∀ s t, (symmDiff s t).Finite → s ∈ S → t ∈ S) (p : I) :
     setBer(u, p) S = 0 ∨ setBer(u, p) S = 1 := by

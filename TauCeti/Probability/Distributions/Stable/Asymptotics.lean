@@ -10,24 +10,27 @@ public import TauCeti.Probability.Distributions.Stable.Operations
 import TauCeti.Probability.Distributions.Stable.SmallJump.Limit
 import TauCeti.Probability.Moments.Tail.Basic
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-law tails of scalar stable laws
 
-For a non-Gaussian stable shape `0 < α < 2`, the right and left tail constants are
-`stableTailConstant α * s ^ α * (1 + β)` and
-`stableTailConstant α * s ^ α * (1 - β)`, respectively. These limits hold at shape one,
-at both fully skewed boundaries, and at zero scale. A zero constant is a limit statement,
-not an asymptotic equivalence to zero.
+For a non-Gaussian stable shape $`0 < \alpha < 2`, the right and left tail constants are
+{forward_lean (ns := TauCeti.Probability)}`stableTailConstant α * s ^ α * (1 + β)` and
+{forward_lean (ns := TauCeti.Probability)}`stableTailConstant α * s ^ α * (1 - β)`, respectively.
+These limits hold at shape one, at both fully skewed boundaries, and at zero scale. A zero constant
+is a limit statement, not an asymptotic equivalence to zero.
 
 The large-jump component supplies the constants. Its independent small-jump factor has a
-finite second moment, so its absolute moment of order `α < 2` is finite and it does not
+finite second moment, so its absolute moment of order $`\alpha < 2` is finite and it does not
 change either constant. Positive scaling and translation then give all scales and locations.
 The final two theorems transport the limits to random variables with the specified law.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
 -/
 

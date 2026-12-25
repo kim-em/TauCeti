@@ -9,34 +9,38 @@ public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 import Mathlib.Analysis.SpecificLimits.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrete Laplace distribution
 
-For an integer center `m` and a parameter `0 ≤ q < 1`, the discrete Laplace law is the
-probability measure on `ℤ` with mass `(1 - q) q ^ |k - m| / (1 + q)` at every integer `k`. The
-parameter `q = 0` gives the point mass at `m`; every parameter outside `[0, 1)` gives the zero
-measure.
+For an integer center $`m` and a parameter $`0 \le q < 1`, the discrete Laplace law is the
+probability measure on $`\mathbb{Z}` with mass $`(1 - q) q^{|k - m|} / (1 + q)` at every integer
+$`k`. The parameter $`q = 0` gives the point mass at $`m`; every parameter outside $`[0, 1)` gives
+the zero measure.
 
 The law is the integer counterpart of the Laplace law: the difference of two independent geometric
-counts with common success probability `p ≠ 0` is discrete Laplace with center zero and parameter
-`1 - p` (see `TauCeti.Probability.map_sub_prod_geometricMeasure`), just as the difference of two
-independent exponential variables is Laplace.
+counts with common success probability $`p \ne 0` is discrete Laplace with center zero and parameter
+$`1 - p` (see
+{name (scope := "TauCeti.Probability.Distributions.Sums")}`TauCeti.Probability.map_sub_prod_geometricMeasure`),
+just as the difference of two independent exponential variables is Laplace.
 
 ## Main results
 
-* `TauCeti.Probability.isProbabilityMeasure_discreteLaplaceMeasure` proves normalization, and
-  `TauCeti.Probability.discreteLaplaceMeasure_singleton` computes the native masses;
-* `TauCeti.Probability.discreteLaplaceMeasure_zero_right` identifies the `q = 0` boundary as a
-  point mass;
-* `TauCeti.Probability.map_add_const_discreteLaplaceMeasure` and
-  `TauCeti.Probability.map_neg_discreteLaplaceMeasure` give translation and reflection;
-* `TauCeti.Probability.measurable_discreteLaplaceMeasure` proves joint parameter measurability of
-  the totalized family.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_discreteLaplaceMeasure` proves normalization,
+  and {forward}`TauCeti.Probability.discreteLaplaceMeasure_singleton` computes the native masses;
+* {forward}`TauCeti.Probability.discreteLaplaceMeasure_zero_right` identifies the $`q = 0` boundary
+  as a point mass;
+* {forward}`TauCeti.Probability.map_add_const_discreteLaplaceMeasure` and
+  {forward}`TauCeti.Probability.map_neg_discreteLaplaceMeasure` give translation and reflection;
+* {forward}`TauCeti.Probability.measurable_discreteLaplaceMeasure` proves joint parameter
+  measurability of the totalized family.
 
 ## References
 
-* S. Inusah and T. J. Kozubowski, *A discrete analogue of the Laplace distribution*, Journal of
+* S. Inusah and T. J. Kozubowski, _A discrete analogue of the Laplace distribution_, Journal of
   Statistical Planning and Inference 136 (2006), 1090–1102.
 -/
 
@@ -51,7 +55,7 @@ namespace TauCeti.Probability
 
 /-! ### Definition and masses -/
 
-/-- The real discrete Laplace mass `(1 - q) q ^ |k - m| / (1 + q)` at the integer `k`. -/
+/-- The real discrete Laplace mass $`(1 - q) q^{|k - m|} / (1 + q)` at the integer {lean}`k`. -/
 def discreteLaplaceWeightReal (m : ℤ) (q : ℝ) (k : ℤ) : ℝ :=
   (1 - q) * q ^ (k - m).natAbs / (1 + q)
 
@@ -59,18 +63,18 @@ def discreteLaplaceWeightReal (m : ℤ) (q : ℝ) (k : ℤ) : ℝ :=
 theorem discreteLaplaceWeightReal_def (m : ℤ) (q : ℝ) (k : ℤ) :
     discreteLaplaceWeightReal m q k = (1 - q) * q ^ (k - m).natAbs / (1 + q) := (rfl)
 
-/-- The discrete Laplace law on `ℤ` with center `m` and parameter `q`.
+/-- The discrete Laplace law on $`\mathbb{Z}` with center {lean}`m` and parameter {lean}`q`.
 
-For `0 ≤ q < 1` this is the weighted Dirac sum with masses `(1 - q) q ^ |k - m| / (1 + q)`; the
-parameter `q = 0` gives the point mass at `m`. Every other parameter value gives the zero
+For $`0 \le q < 1` this is the weighted Dirac sum with masses $`(1 - q) q^{|k - m|} / (1 + q)`; the
+parameter $`q = 0` gives the point mass at {lean}`m`. Every other parameter value gives the zero
 measure. -/
 def discreteLaplaceMeasure (m : ℤ) (q : ℝ) : Measure ℤ :=
   if 0 ≤ q ∧ q < 1 then
     Measure.sum fun k => ENNReal.ofReal (discreteLaplaceWeightReal m q k) • Measure.dirac k
   else 0
 
-/-- For `0 ≤ q`, the discrete Laplace law is its weighted Dirac sum. For `q ≥ 1` both sides are
-zero. -/
+/-- For $`0 \le q`, the discrete Laplace law is its weighted Dirac sum. For $`q \ge 1` both sides
+are zero. -/
 theorem discreteLaplaceMeasure_eq_sum_dirac (m : ℤ) {q : ℝ} (hq0 : 0 ≤ q) :
     discreteLaplaceMeasure m q =
       Measure.sum fun k => ENNReal.ofReal (discreteLaplaceWeightReal m q k) • Measure.dirac k := by
@@ -84,27 +88,27 @@ theorem discreteLaplaceMeasure_eq_sum_dirac (m : ℤ) {q : ℝ} (hq0 : 0 ≤ q) 
       exact div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg h1 h2) h3.le
     simp [discreteLaplaceMeasure, hq1, ENNReal.ofReal_of_nonpos (hnonpos _)]
 
-/-- Outside the parameter range `0 ≤ q < 1`, the discrete Laplace law is totalized to zero. -/
+/-- Outside the parameter range $`0 \le q < 1`, the discrete Laplace law is totalized to zero. -/
 @[simp]
 theorem discreteLaplaceMeasure_eq_zero_of_invalid (m : ℤ) {q : ℝ} (h : ¬(0 ≤ q ∧ q < 1)) :
     discreteLaplaceMeasure m q = 0 := by
   simp [discreteLaplaceMeasure, h]
 
-/-- The real discrete Laplace masses are nonnegative for `0 ≤ q ≤ 1`. -/
+/-- The real discrete Laplace masses are nonnegative for $`0 \le q \le 1`. -/
 theorem discreteLaplaceWeightReal_nonneg (m : ℤ) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1) (k : ℤ) :
     0 ≤ discreteLaplaceWeightReal m q k := by
   have : 0 ≤ 1 - q := by linarith
   rw [discreteLaplaceWeightReal_def]
   positivity
 
-/-- The real discrete Laplace masses are positive for `0 < q < 1`. -/
+/-- The real discrete Laplace masses are positive for $`0 < q < 1`. -/
 theorem discreteLaplaceWeightReal_pos (m : ℤ) {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (k : ℤ) :
     0 < discreteLaplaceWeightReal m q k := by
   have : 0 < 1 - q := by linarith
   rw [discreteLaplaceWeightReal_def]
   positivity
 
-/-- The real discrete Laplace masses sum to one whenever `|q| < 1`; only `0 ≤ q < 1` gives
+/-- The real discrete Laplace masses sum to one whenever $`|q| < 1`; only $`0 \le q < 1` gives
 nonnegative masses. -/
 theorem hasSum_discreteLaplaceWeightReal (m : ℤ) {q : ℝ} (hq : |q| < 1) :
     HasSum (discreteLaplaceWeightReal m q) 1 := by
@@ -123,7 +127,7 @@ theorem hasSum_discreteLaplaceWeightReal (m : ℤ) {q : ℝ} (hq : |q| < 1) :
   rw [hone] at h
   exact h.congr_fun fun k => by simp [discreteLaplaceWeightReal_def]
 
-/-- The discrete Laplace law is a probability measure for `0 ≤ q < 1`. -/
+/-- The discrete Laplace law is a probability measure for $`0 \le q < 1`. -/
 theorem isProbabilityMeasure_discreteLaplaceMeasure (m : ℤ) {q : ℝ} (hq0 : 0 ≤ q)
     (hq1 : q < 1) : IsProbabilityMeasure (discreteLaplaceMeasure m q) := by
   rw [discreteLaplaceMeasure_eq_sum_dirac m hq0]
@@ -131,14 +135,14 @@ theorem isProbabilityMeasure_discreteLaplaceMeasure (m : ℤ) {q : ℝ} (hq0 : 0
   exact (hasSum_discreteLaplaceWeightReal m hq).isProbabilityMeasure_sum_dirac
     (discreteLaplaceWeightReal_nonneg m hq0 hq1.le)
 
-/-- The singleton mass of the discrete Laplace law for `0 ≤ q`. -/
+/-- The singleton mass of the discrete Laplace law for $`0 \le q`. -/
 @[simp]
 theorem discreteLaplaceMeasure_singleton (m : ℤ) {q : ℝ} (hq0 : 0 ≤ q) (k : ℤ) :
     discreteLaplaceMeasure m q {k} = ENNReal.ofReal (discreteLaplaceWeightReal m q k) := by
   rw [discreteLaplaceMeasure_eq_sum_dirac m hq0]
   exact Measure.sum_smul_dirac_singleton
 
-/-- The real singleton mass of the discrete Laplace law for `0 ≤ q ≤ 1`. -/
+/-- The real singleton mass of the discrete Laplace law for $`0 \le q \le 1`. -/
 theorem discreteLaplaceMeasure_real_singleton (m : ℤ) {q : ℝ} (hq0 : 0 ≤ q) (hq1 : q ≤ 1)
     (k : ℤ) : (discreteLaplaceMeasure m q).real {k} = discreteLaplaceWeightReal m q k := by
   rw [measureReal_def, discreteLaplaceMeasure_singleton m hq0,
@@ -146,7 +150,7 @@ theorem discreteLaplaceMeasure_real_singleton (m : ℤ) {q : ℝ} (hq0 : 0 ≤ q
 
 /-! ### Boundary and positivity -/
 
-/-- The parameter `q = 0` gives the point mass at the center. -/
+/-- The parameter $`q = 0` gives the point mass at the center. -/
 @[simp]
 theorem discreteLaplaceMeasure_zero_right (m : ℤ) :
     discreteLaplaceMeasure m 0 = Measure.dirac m := by
@@ -158,7 +162,7 @@ theorem discreteLaplaceMeasure_zero_right (m : ℤ) :
   · have hk' : (k - m).natAbs ≠ 0 := by omega
     simp [hk', Ne.symm hk]
 
-/-- For `0 < q < 1`, every integer has positive discrete Laplace mass. -/
+/-- For $`0 < q < 1`, every integer has positive discrete Laplace mass. -/
 theorem discreteLaplaceMeasure_singleton_pos (m : ℤ) {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1)
     (k : ℤ) : 0 < discreteLaplaceMeasure m q {k} := by
   rw [discreteLaplaceMeasure_singleton m hq0.le, ENNReal.ofReal_pos]
@@ -195,7 +199,7 @@ theorem map_neg_discreteLaplaceMeasure (m : ℤ) (q : ℝ) :
 /-! ### Parameter measurability -/
 
 /-- The discrete Laplace family is jointly measurable in its center and parameter, including the
-totalized zero measure outside `0 ≤ q < 1`. -/
+totalized zero measure outside $`0 \le q < 1`. -/
 @[fun_prop]
 theorem measurable_discreteLaplaceMeasure :
     Measurable fun p : ℤ × ℝ => discreteLaplaceMeasure p.1 p.2 := by

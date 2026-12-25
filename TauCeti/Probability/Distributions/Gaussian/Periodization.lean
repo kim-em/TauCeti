@@ -8,18 +8,20 @@ module
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import TauCeti.Analysis.SpecialFunctions.Gaussian.LatticeSum
 
+set_option doc.verso true
+
 /-!
 # Periodizing the real Gaussian density
 
-Summing the Gaussian density with mean `m` and variance `v ≠ 0` over the translates `x + k • T`
-of a point by a nonzero period `T` gives a rescaled Gaussian lattice sum:
+Summing the Gaussian density with mean $`m` and variance $`v \ne 0` over the translates
+$`x + k \cdot T` of a point by a nonzero period $`T` gives a rescaled Gaussian lattice sum:
 
-`∑ k : ℤ, gaussianPDFReal m v (x + k • T) = (√(2 * π * v))⁻¹ * Z((m - x) / T, √v / T)`,
+$`\sum_{k \in \mathbb{Z}} \operatorname{gaussianPDFReal}(m, v, x + k \cdot T) = \left(\sqrt{2 \pi v}\right)^{-1} \cdot Z\left(\frac{m - x}{T}, \frac{\sqrt{v}}{T}\right)`,
 
-where `Z` is `Real.gaussianLatticeSum`. At variance zero every term vanishes and both sides are
-zero, so the periodized density is summable at every variance. The direct density series converges
-locally uniformly in `x`, so it can be integrated term by term on compact intervals when computing
-wrapped Gaussian probabilities.
+where $`Z` is {name}`Real.gaussianLatticeSum`. At variance zero every term vanishes and both sides
+are zero, so the periodized density is summable at every variance. The direct density series
+converges locally uniformly in $`x`, so it can be integrated term by term on compact intervals when
+computing wrapped Gaussian probabilities.
 -/
 
 public section

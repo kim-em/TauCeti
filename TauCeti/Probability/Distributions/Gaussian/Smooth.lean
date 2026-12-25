@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Gaussian.Cdf
 public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 
+set_option doc.verso true
+
 /-!
 # Smoothness of the Gaussian density and distribution function
 

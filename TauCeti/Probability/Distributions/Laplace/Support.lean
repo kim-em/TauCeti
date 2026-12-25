@@ -7,23 +7,26 @@ module
 
 public import TauCeti.Probability.Distributions.Laplace.Basic
 public import Mathlib.MeasureTheory.Measure.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Topological support of the Laplace distribution
 
 This file identifies the exact topological support of a Laplace law. At positive scale its density
-is strictly positive on the whole real line, so the law and Lebesgue measure have the same null
-sets and the support is all of `ℝ`. At nonpositive scale the totalized law is zero and has empty
-support.
+is strictly positive on the whole real line, so the law and Lebesgue measure have the same null sets
+and the support is all of $`\mathbb{R}`. At nonpositive scale the totalized law is zero and has
+empty support.
 
 ## Main result
 
-* `TauCeti.Probability.support_laplaceMeasure` — the support is `Set.univ` exactly at positive
-  scale, and is empty otherwise.
+* {forward}`TauCeti.Probability.support_laplaceMeasure` — the support is {name}`Set.univ` exactly at
+  positive scale, and is empty otherwise.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 24.
 -/
 

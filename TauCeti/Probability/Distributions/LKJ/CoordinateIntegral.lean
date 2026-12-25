@@ -9,48 +9,53 @@ public import TauCeti.Analysis.Matrix.PartialCorrelation.Basic
 public import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Correlation
 public import TauCeti.Probability.Distributions.LKJ.Normalizer
 import Mathlib.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The LKJ integral in partial-correlation coordinates
 
 The partial-correlation parametrization turns the LKJ determinant density, together with its
-Jacobian, into a product of one-dimensional symmetric beta kernels.  This file evaluates that
-product over the open partial-correlation cube and identifies its value with `lkjNormalizer`.
+Jacobian, into a product of one-dimensional symmetric beta kernels. This file evaluates that product
+over the open partial-correlation cube and identifies its value with
+{forward_lean (ns := TauCeti.Probability)}`lkjNormalizer`.
 
-For a coordinate in zero-based column `j`, put `k = p - 1 - j`.  There are exactly `k`
+For a coordinate in zero-based column $`j`, put $`k = p - 1 - j`.  There are exactly $`k`
 coordinates in that column, and their common symmetric-beta shape is
-`eta + (k - 1) / 2`. Fubini's theorem therefore gives one beta factor for each coordinate;
+$`\eta + (k - 1) / 2`. Fubini's theorem therefore gives one beta factor for each coordinate;
 grouping by columns recovers the defining product for the LKJ normalizer.
 
 Changing variables to partial correlations, where the determinant and the Jacobian both factor
-into powers of the residual variances `1 - z ^ 2`, turns the integral of `det R ^ (η - 1)` over
-the positive-definite correlation matrices into this product integral. So for `0 < η`
+into powers of the residual variances $`1 - z^2`, turns the integral of $`\det R^{\eta - 1}` over
+the positive-definite correlation matrices into this product integral. So for $`0 < \eta`
 
-`∫ x in posDefCorrelationRegion p, det (correlationMatrix p x) ^ (η - 1) = lkjNormalizer p η`,
+$`\int_{x \in \operatorname{posDefCorrelationRegion}(p)} \det(\operatorname{correlationMatrix}(p, x))^{\eta - 1} = \operatorname{lkjNormalizer}(p, \eta)`,
 
 both in strictly lower correlation coordinates and against the reference measure
-`TauCeti.correlationLebesgue p`.
+{forward_lean}`TauCeti.correlationLebesgue p`.
 
 ## Main declarations
 
-* `TauCeti.Probability.lkjPartialCorrelationShape` — the beta shape attached to a strict lower
-  coordinate;
-* `TauCeti.Probability.lkjPartialCorrelationKernel` — the product kernel in partial-correlation
-  coordinates;
-* `TauCeti.Probability.integrableOn_lkjPartialCorrelationKernel` and
-  `TauCeti.Probability.lkjPartialCorrelationKernel_nonneg` — its integrability and nonnegativity
-  on the open cube;
-* `TauCeti.Probability.prod_beta_lkjPartialCorrelationShape` — the LKJ normalizer as a product of
-  one beta factor per coordinate;
-* `TauCeti.Probability.integral_lkjPartialCorrelationKernel` — its integral over the open cube.
-* `TauCeti.Probability.prod_sqrt_pow_smul_rpow_det_eq_lkjPartialCorrelationKernel` — on the open
-  cube, the Jacobian times the determinant power is the product kernel.
-* `TauCeti.Probability.setIntegral_rpow_det_posDefCorrelationRegion`,
-  `TauCeti.Probability.integrableOn_rpow_det_posDefCorrelationRegion` — the normalizing integral
-  in correlation coordinates.
-* `TauCeti.Probability.setIntegral_rpow_det_correlationLebesgue`,
-  `TauCeti.Probability.integrableOn_rpow_det_correlationLebesgue` — the same integral against
-  `TauCeti.correlationLebesgue p`.
+* {forward}`TauCeti.Probability.lkjPartialCorrelationShape` — the beta shape attached to a strict
+  lower coordinate;
+* {forward}`TauCeti.Probability.lkjPartialCorrelationKernel` — the product kernel in
+  partial-correlation coordinates;
+* {forward}`TauCeti.Probability.integrableOn_lkjPartialCorrelationKernel` and
+  {forward}`TauCeti.Probability.lkjPartialCorrelationKernel_nonneg` — its integrability and
+  nonnegativity on the open cube;
+* {forward}`TauCeti.Probability.prod_beta_lkjPartialCorrelationShape` — the LKJ normalizer as a
+  product of one beta factor per coordinate;
+* {forward}`TauCeti.Probability.integral_lkjPartialCorrelationKernel` — its integral over the open
+  cube.
+* {forward}`TauCeti.Probability.prod_sqrt_pow_smul_rpow_det_eq_lkjPartialCorrelationKernel` — on the
+  open cube, the Jacobian times the determinant power is the product kernel.
+* {forward}`TauCeti.Probability.setIntegral_rpow_det_posDefCorrelationRegion`,
+  {forward}`TauCeti.Probability.integrableOn_rpow_det_posDefCorrelationRegion` — the normalizing
+  integral in correlation coordinates.
+* {forward}`TauCeti.Probability.setIntegral_rpow_det_correlationLebesgue`,
+  {forward}`TauCeti.Probability.integrableOn_rpow_det_correlationLebesgue` — the same integral
+  against {forward_lean}`TauCeti.correlationLebesgue p`.
 
 ## References
 
@@ -70,8 +75,8 @@ namespace TauCeti.Probability
 
 /-- The symmetric-beta shape belonging to a strict lower partial-correlation coordinate.
 
-In zero-based column `j`, the number `k = p - 1 - j` is both the number of coordinates in that
-column and the index of the corresponding factor in `lkjNormalizer`. -/
+In zero-based column $`j`, the number $`k = p - 1 - j` is both the number of coordinates in that
+column and the index of the corresponding factor in {name}`lkjNormalizer`. -/
 def lkjPartialCorrelationShape (p : ℕ) (η : ℝ) (ij : strictLowerTriangle p) : ℝ :=
   η + (((p - 1 - ij.val.2.val : ℕ) : ℝ) - 1) / 2
 
@@ -81,8 +86,8 @@ theorem lkjPartialCorrelationShape_def (p : ℕ) (η : ℝ) (ij : strictLowerTri
       η + (((p - 1 - ij.val.2.val : ℕ) : ℝ) - 1) / 2 := by
   rfl
 
-/-- The shape of a partial-correlation coordinate in zero-based column `j` is
-`η + (p - j - 2) / 2`, with the dimension and column cast to the reals before subtraction. -/
+/-- The shape of a partial-correlation coordinate in zero-based column $`j` is
+$`\eta + (p - j - 2) / 2`, with the dimension and column cast to the reals before subtraction. -/
 theorem lkjPartialCorrelationShape_eq (p : ℕ) (η : ℝ) (ij : strictLowerTriangle p) :
     lkjPartialCorrelationShape p η ij = η + ((p : ℝ) - ij.val.2.val - 2) / 2 := by
   have hcol : ij.val.2.val + 1 < p := by omega
@@ -92,7 +97,7 @@ theorem lkjPartialCorrelationShape_eq (p : ℕ) (η : ℝ) (ij : strictLowerTria
 
 /-- The product of the unnormalized symmetric-beta kernels in partial-correlation coordinates.
 
-The intended domain is the open cube on which every coordinate lies in `(-1, 1)`.  The formula is
+The intended domain is the open cube on which every coordinate lies in $`(-1, 1)`.  The formula is
 left total outside that cube. -/
 def lkjPartialCorrelationKernel (p : ℕ) (η : ℝ)
     (z : strictLowerTriangle p → ℝ) : ℝ :=
@@ -125,7 +130,7 @@ theorem lkjPartialCorrelationKernel_nonneg {p : ℕ} {η : ℝ}
     nlinarith [mul_pos (show 0 < z ij + 1 by linarith)
       (show 0 < 1 - z ij by linarith)]) _
 
-/-- For positive `η`, the LKJ partial-correlation kernel is integrable on the open coordinate
+/-- For positive {lean}`η`, the LKJ partial-correlation kernel is integrable on the open coordinate
 cube. -/
 theorem integrableOn_lkjPartialCorrelationKernel {p : ℕ} {η : ℝ} (hη : 0 < η) :
     IntegrableOn (lkjPartialCorrelationKernel p η)
@@ -135,8 +140,8 @@ theorem integrableOn_lkjPartialCorrelationKernel {p : ℕ} {η : ℝ} (hη : 0 <
   exact Integrable.fintype_prod fun ij ↦
     integrableOn_Ioo_one_sub_sq_rpow (lkjPartialCorrelationShape_pos hη ij)
 
-/-- The LKJ normalizer has one factor `B(1 / 2, a)` for each partial-correlation coordinate,
-where `a` is its column-dependent shape. -/
+/-- The LKJ normalizer has one factor $`B(1 / 2, a)` for each partial-correlation coordinate,
+where $`a` is its column-dependent shape. -/
 theorem prod_beta_lkjPartialCorrelationShape (p : ℕ) (η : ℝ) :
     (∏ ij : strictLowerTriangle p, beta (1 / 2) (lkjPartialCorrelationShape p η ij)) =
       lkjNormalizer p η := by
@@ -165,7 +170,7 @@ theorem prod_beta_lkjPartialCorrelationShape (p : ℕ) (η : ℝ) :
         rw [h]
 
 /-- The partial-correlation product kernel integrates over the open cube to the LKJ normalizing
-constant.  Each coordinate contributes `B(1/2, a)`, where `a` is its column-dependent shape. -/
+constant.  Each coordinate contributes $`B(1/2, a)`, where $`a` is its column-dependent shape. -/
 theorem integral_lkjPartialCorrelationKernel {p : ℕ} {η : ℝ} (hη : 0 < η) :
     ∫ z in Set.univ.pi (fun _ : strictLowerTriangle p ↦ Ioo (-1 : ℝ) 1),
         lkjPartialCorrelationKernel p η z = lkjNormalizer p η := by
@@ -183,7 +188,7 @@ variable {p : ℕ} {η : ℝ}
 
 /-- On the open cube the Jacobian-weighted power of the determinant is the LKJ
 partial-correlation kernel: both factor into one-dimensional powers of the residual variances
-`1 - z ij ^ 2`. -/
+$`1 - z ij^2`. -/
 theorem prod_sqrt_pow_smul_rpow_det_eq_lkjPartialCorrelationKernel
     {z : strictLowerTriangle p → ℝ} (hz : ∀ ij, |z ij| < 1) :
     (∏ ij : strictLowerTriangle p, Real.sqrt (1 - z ij ^ 2) ^ (p - ij.val.2.val - 2)) •
@@ -217,7 +222,7 @@ private theorem measurableSet_partialCorrelationCube :
   exact .univ_pi fun _ ↦ measurableSet_Ioo
 
 variable (p) in
-/-- For positive shape `η`, the power `det R ^ (η - 1)` of the determinant of a correlation
+/-- For positive shape {lean}`η`, the power $`\det R^{\eta - 1}` of the determinant of a correlation
 matrix is integrable over the positive-definite correlation region. -/
 theorem integrableOn_rpow_det_posDefCorrelationRegion (hη : 0 < η) :
     IntegrableOn (fun x ↦ (correlationMatrix p x : Matrix (Fin p) (Fin p) ℝ).det ^ (η - 1))
@@ -229,9 +234,9 @@ theorem integrableOn_rpow_det_posDefCorrelationRegion (hη : 0 < η) :
   exact integrableOn_lkjPartialCorrelationKernel hη
 
 variable (p) in
-/-- **The LKJ normalizing constant as an integral.** For positive shape `η`, the integral of
-`det R ^ (η - 1)` over the coordinates of the positive-definite correlation matrices is
-`lkjNormalizer p η`. -/
+/-- *The LKJ normalizing constant as an integral.* For positive shape {lean}`η`, the integral of
+$`\det R^{\eta - 1}` over the coordinates of the positive-definite correlation matrices is
+{lean}`lkjNormalizer p η`. -/
 theorem setIntegral_rpow_det_posDefCorrelationRegion (hη : 0 < η) :
     ∫ x in posDefCorrelationRegion p,
         (correlationMatrix p x : Matrix (Fin p) (Fin p) ℝ).det ^ (η - 1) =
@@ -243,8 +248,9 @@ theorem setIntegral_rpow_det_posDefCorrelationRegion (hη : 0 < η) :
   exact integral_lkjPartialCorrelationKernel hη
 
 variable (p) in
-/-- For positive shape `η`, the power `det R ^ (η - 1)` is integrable over the positive-definite
-correlation matrices with respect to the reference measure `TauCeti.correlationLebesgue p`. -/
+/-- For positive shape {lean}`η`, the power $`\det R^{\eta - 1}` is integrable over the
+positive-definite correlation matrices with respect to the reference measure
+{lean}`TauCeti.correlationLebesgue p`. -/
 theorem integrableOn_rpow_det_correlationLebesgue (hη : 0 < η) :
     IntegrableOn (fun R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
         (R : Matrix (Fin p) (Fin p) ℝ).det ^ (η - 1))
@@ -255,8 +261,9 @@ theorem integrableOn_rpow_det_correlationLebesgue (hη : 0 < η) :
       exact integrableOn_rpow_det_posDefCorrelationRegion p hη
 
 variable (p) in
-/-- For positive shape `η`, the integral of `det R ^ (η - 1)` over the positive-definite
-correlation matrices with respect to `TauCeti.correlationLebesgue p` is `lkjNormalizer p η`. -/
+/-- For positive shape {lean}`η`, the integral of $`\det R^{\eta - 1}` over the positive-definite
+correlation matrices with respect to {lean}`TauCeti.correlationLebesgue p` is
+{lean}`lkjNormalizer p η`. -/
 theorem setIntegral_rpow_det_correlationLebesgue (hη : 0 < η) :
     ∫ R in {R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) |
         (R : Matrix (Fin p) (Fin p) ℝ).PosDef},

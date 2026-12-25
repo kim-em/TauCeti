@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.PoissonBinomial.Basic
 public import TauCeti.Probability.Cdf
 
+set_option doc.verso true
+
 /-!
 # Cumulative probabilities of Poisson-binomial laws
 
@@ -31,7 +33,8 @@ namespace TauCeti.Probability
 variable {ι : Type*} [Fintype ι]
 
 open Classical in
-/-- The native cumulative mass sums the weights of all success sets of cardinality at most `k`. -/
+/-- The native cumulative mass sums the weights of all success sets of cardinality at most
+{lean}`k`. -/
 theorem poissonBinomialMeasure_real_Iic (p : ι → unitInterval) (k : ℕ) :
     (poissonBinomialMeasure p).real (Iic k) =
       ∑ s : Finset ι with s.card ≤ k, (poissonBinomialWeight p s : ℝ) := by

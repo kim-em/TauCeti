@@ -9,40 +9,54 @@ public import TauCeti.Probability.Exchangeability.CondExp
 public import TauCeti.Probability.Exchangeability.L2.TailMeasurability
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import TauCeti.MeasureTheory.Integral.Bochner.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cesàro limit of an observable is its conditional expectation given the process tail
 
-The `L²` route to de Finetti's theorem produces the Cesàro limit of an observable of a contractable
-process twice over: `weighted_sums_converge_L1_of_memLp` gives it as an abstract `L¹` limit, and
-`Contractable.exists_tailProcess_measurable_cesaro_limit_of_memLp` places it on the process tail
-`tailProcess X`. Neither says *what* the limit is.
+The $`L^2` route to de Finetti's theorem produces the Cesàro limit of an observable of a
+contractable process twice over:
+{name (full := TauCeti.Probability.weighted_sums_converge_L1_of_memLp)}`weighted_sums_converge_L1_of_memLp`
+gives it as an abstract $`L^1` limit, and
+{name (full := TauCeti.Probability.Contractable.exists_tailProcess_measurable_cesaro_limit_of_memLp)}`Contractable.exists_tailProcess_measurable_cesaro_limit_of_memLp`
+places it on the process tail $`\operatorname{tailProcess}(X)`. Neither says _what_ the limit is.
 
 This file identifies it:
 
-* `Contractable.condExp_blockAverage_tailProcess_ae_eq` — every block average of `f ∘ X` has the
-  same conditional expectation given `tailProcess X` as the single coordinate `f ∘ X 0`;
-* `Contractable.tendsto_integral_abs_blockAverage_sub_condExp_of_memLp` — the block averages
-  converge in `L¹` to `μ[f ∘ X 0 | tailProcess X]` along *every* eventually injective moving
-  selection, fixed starts (`fixedStart`) and disjoint windows (`disjointWindow`) alike, with
-  `Contractable.tendsto_integral_abs_blockAverage_sub_condExp` the bounded-observable form;
-* `Contractable.ae_eq_condExp_tailProcess_of_tendsto_integral_abs` — consequently *any* `L¹` limit
-  of those block averages, along any eventually injective selection, is a.e. that conditional
-  expectation.
+* {forward (full := TauCeti.Probability.Contractable.condExp_blockAverage_tailProcess_ae_eq)}`Contractable.condExp_blockAverage_tailProcess_ae_eq`
+  — every block average of $`f \circ X` has the same conditional expectation given
+  $`\operatorname{tailProcess}(X)` as the single coordinate $`f \circ X 0`;
+* {forward (full := TauCeti.Probability.Contractable.tendsto_integral_abs_blockAverage_sub_condExp_of_memLp)}`Contractable.tendsto_integral_abs_blockAverage_sub_condExp_of_memLp`
+  — the block averages converge in $`L^1` to $`\mu[f \circ X(0) \mid \operatorname{tailProcess}(X)]`
+  along _every_ eventually injective moving selection, fixed starts
+  ({forward_lean (ns := TauCeti.Probability.Contractable)}`fixedStart`) and disjoint windows
+  ({forward}`TauCeti.Probability.Contractable.disjointWindow`) alike, with
+  {forward (full := TauCeti.Probability.Contractable.tendsto_integral_abs_blockAverage_sub_condExp)}`Contractable.tendsto_integral_abs_blockAverage_sub_condExp`
+  the bounded-observable form;
+* {forward (full := TauCeti.Probability.Contractable.ae_eq_condExp_tailProcess_of_tendsto_integral_abs)}`Contractable.ae_eq_condExp_tailProcess_of_tendsto_integral_abs`
+  — consequently _any_ $`L^1` limit of those block averages, along any eventually injective
+  selection, is a.e. that conditional expectation.
 
 Both ingredients are already in place, and the argument is short. Contractability makes all
-coordinates share a conditional law given the tail (`Contractable.condExp_comp_tailProcess_ae_eq`),
-so the conditional expectation of every window is `μ[f ∘ X 0 | tailProcess X]`; the limit is
-tail-measurable, hence its own conditional expectation; and conditional expectation is
-`L¹`-continuous (`TauCeti.MeasureTheory.condExp_ae_eq_of_forall_condExp_ae_eq_of_tendsto_eLpNorm`).
-No reverse-martingale convergence theorem is used, which is what keeps this on the `L²` route
-rather than the martingale one.
+coordinates share a conditional law given the tail
+({name (full := TauCeti.Probability.Contractable.condExp_comp_tailProcess_ae_eq)}`Contractable.condExp_comp_tailProcess_ae_eq`),
+so the conditional expectation of every window is
+$`\mu[f \circ X(0) \mid \operatorname{tailProcess}(X)]`; the limit is tail-measurable, hence its own
+conditional expectation; and conditional expectation is $`L^1`-continuous
+({name}`TauCeti.MeasureTheory.condExp_ae_eq_of_forall_condExp_ae_eq_of_tendsto_eLpNorm`). No
+reverse-martingale convergence theorem is used, which is what keeps this on the $`L^2` route rather
+than the martingale one.
 
-The corresponding bridge in `cameronfreer/exchangeability` (pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`) is `Exchangeability/Bridge/CesaroToCondExp.lean`. No
-material is ported from it: the identification here is assembled from Tau Ceti's own
-tail-measurability result and its `L¹`-continuity lemma, and it conditions on the *process* tail
-`tailProcess X` throughout.
+The corresponding bridge in
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) (pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22))
+is
+[Exchangeability/Bridge/CesaroToCondExp.lean](https://github.com/cameronfreer/exchangeability/blob/e0532e59ceff23edab44dda9ab0655debbc9cc22/Exchangeability/Bridge/CesaroToCondExp.lean).
+No material is ported from it: the identification here is assembled from Tau Ceti's own
+tail-measurability result and its $`L^1`-continuity lemma, and it conditions on the _process_ tail
+$`\operatorname{tailProcess}(X)` throughout.
 -/
 
 public section
@@ -58,10 +72,10 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **Block averages do not move the conditional expectation given the tail.** For a contractable
-process all coordinates share a conditional law given `tailProcess X`, so the conditional
-expectation of the average of any nonempty finite block of `f ∘ X` is the conditional expectation of
-a single coordinate. -/
+/-- *Block averages do not move the conditional expectation given the tail.* For a contractable
+process all coordinates share a conditional law given {lean}`tailProcess X`, so the conditional
+expectation of the average of any nonempty finite block of $`f \circ X` is the conditional
+expectation of a single coordinate. -/
 theorem Contractable.condExp_blockAverage_tailProcess_ae_eq {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ i, Measurable (X i)) {f : α → ℝ}
     (hf : Measurable f) (hf_int : Integrable (fun ω => f (X 0 ω)) μ) {n : ℕ} (k : Fin (n + 1) → ℕ) :
@@ -79,13 +93,14 @@ theorem Contractable.condExp_blockAverage_tailProcess_ae_eq {μ : Measure Ω} [I
   filter_upwards [hterm] with ω hω
   exact blockAverage_apply_of_forall_eq n.succ_pos hω
 
-/-- **The block averages converge to a conditional expectation.** For a measurable observable `f`
-whose composite with a single coordinate is square-integrable, the block averages of `f ∘ X` along
-a contractable process converge in `L¹` to `μ[f ∘ X 0 | tailProcess X]`, for every selection `k`
-that is injective for all sufficiently large lengths — the selection may move with the length.
+/-- *The block averages converge to a conditional expectation.* For a measurable observable
+{lean}`f` whose composite with a single coordinate is square-integrable, the block averages of
+$`f \circ X` along a contractable process converge in $`L^1` to {lean}`μ[f ∘ X 0 | tailProcess X]`,
+for every selection {lean}`k` that is injective for all sufficiently large lengths — the selection
+may move with the length.
 
-This is the identification the `L²` route needs: the limit supplied by
-`weighted_sums_converge_L1_of_memLp` is not merely tail-measurable, it is the conditional
+This is the identification the $`L^2` route needs: the limit supplied by
+{name}`weighted_sums_converge_L1_of_memLp` is not merely tail-measurable, it is the conditional
 expectation of a single coordinate given the tail. -/
 theorem Contractable.tendsto_integral_abs_blockAverage_sub_condExp_of_memLp {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ i, Measurable (X i))
@@ -132,8 +147,8 @@ theorem Contractable.tendsto_integral_abs_blockAverage_sub_condExp_of_memLp {μ 
   filter_upwards [ha_eq] with ω hω
   rw [hω]
 
-/-- **Bounded-observable form.** A uniform bound gives square-integrability of the composite on a
-finite measure space, matching the entry point of `weighted_sums_converge_L1`. -/
+/-- *Bounded-observable form.* A uniform bound gives square-integrability of the composite on a
+finite measure space, matching the entry point of {name}`weighted_sums_converge_L1`. -/
 theorem Contractable.tendsto_integral_abs_blockAverage_sub_condExp {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ i, Measurable (X i))
     {f : α → ℝ} (hf : Measurable f) (hf_bdd : ∃ C, ∀ x, ‖f x‖ ≤ C)
@@ -147,8 +162,8 @@ theorem Contractable.tendsto_integral_abs_blockAverage_sub_condExp {μ : Measure
     (MemLp.of_bound (hf.comp (hX_meas 0)).aestronglyMeasurable C
       (Eventually.of_forall fun ω => hC (X 0 ω))) k hk
 
-/-- **Any `L¹` limit of the block averages is the conditional expectation.** The identification
-form: along any eventually injective selection, an `L¹` limit is a.e. unique, so it must be the
+/-- *Any $`L^1` limit of the block averages is the conditional expectation.* The identification
+form: along any eventually injective selection, an $`L^1` limit is a.e. unique, so it must be the
 conditional expectation the windows already converge to. -/
 theorem Contractable.ae_eq_condExp_tailProcess_of_tendsto_integral_abs {μ : Measure Ω}
     [IsFiniteMeasure μ] {X : ℕ → Ω → α} (hX : Contractable μ X) (hX_meas : ∀ i, Measurable (X i))

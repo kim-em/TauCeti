@@ -10,6 +10,9 @@ public import Mathlib.Probability.Moments.Basic
 public import Mathlib.Probability.Moments.IntegrableExpMul
 public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transforms of the discrete Gaussian
@@ -19,12 +22,13 @@ function is a Gaussian exponential multiplied by a ratio of Gaussian lattice sum
 lattice correction distinguishes this law from the continuous Gaussian. The characteristic
 function is given by its absolutely convergent mass series.
 
-The formulas use the real center and width of `discreteGaussianMeasure`, which need not be
-the mean and standard deviation.
+The formulas use the real center and width of
+{forward_lean (ns := TauCeti.Probability)}`discreteGaussianMeasure`, which need not be the mean and
+standard deviation.
 
 ## References
 
-* C. L. Canonne, G. Kamath and T. Steinke, *The Discrete Gaussian for Differential Privacy*,
+* C. L. Canonne, G. Kamath and T. Steinke, _The Discrete Gaussian for Differential Privacy_,
   2020, arXiv:2004.00010.
 -/
 
@@ -60,7 +64,7 @@ theorem integrable_exp_mul_intCast_discreteGaussianMeasure (c s t : ℝ) :
     exact (hasSum_gaussianLatticeSum (c + s ^ 2 * t) hs.ne').summable.mul_left _
   · simp [discreteGaussianMeasure_of_nonpos c (not_lt.mp hs)]
 
-/-- The exponential-integrability domain of the real cast is all of `ℝ`. -/
+/-- The exponential-integrability domain of the real cast is all of $`\mathbb{R}`. -/
 @[simp]
 theorem integrableExpSet_intCast_discreteGaussianMeasure (c s : ℝ) :
     integrableExpSet (Int.cast : ℤ → ℝ) (discreteGaussianMeasure c s) = univ := by

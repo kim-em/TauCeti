@@ -16,35 +16,41 @@ import TauCeti.Analysis.Matrix.PosSemidef.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
 import TauCeti.MeasureTheory.Measure.SymmetricMatrix.Integrable
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetries and moments of correlation-matrix laws
 
-Relabelling the indices of a correlation matrix, `R ↦ P R Pᵀ` for a permutation matrix `P`, and
-flipping the signs of some coordinate axes, `R ↦ D R D` for a diagonal matrix `D` with entries
-`±1`, preserve both the reference measure `TauCeti.correlationLebesgue p` and the LKJ density
-`det R ^ (η - 1) / lkjNormalizer p η`: such a congruence keeps the determinant and positive
-definiteness. Hence every LKJ law is invariant under these two symmetry groups.
+Relabelling the indices of a correlation matrix, $`R \mapsto P R P^T` for a permutation matrix $`P`,
+and flipping the signs of some coordinate axes, $`R \mapsto D R D` for a diagonal matrix $`D` with
+entries $`\pm1`, preserve both the reference measure {forward_lean}`TauCeti.correlationLebesgue p`
+and the LKJ density $`\det R^{\eta - 1} / \operatorname{lkjNormalizer}(p, \eta)`: such a congruence
+keeps the determinant and positive definiteness. Hence every LKJ law is invariant under these two
+symmetry groups.
 
-Sign symmetry determines the mean. Flipping the sign of axis `i` negates every off-diagonal entry
-in row `i`, so these entries have mean zero, while the diagonal entries are almost surely one.
-Every entry is bounded by one in absolute value, so the LKJ matrix is integrable, and for `η > 0`
-its mean is the identity matrix.
+Sign symmetry determines the mean. Flipping the sign of axis $`i` negates every off-diagonal entry
+in row $`i`, so these entries have mean zero, while the diagonal entries are almost surely one.
+Every entry is bounded by one in absolute value, so the LKJ matrix is integrable, and for
+$`\eta > 0` its mean is the identity matrix.
 
 ## Main results
 
-* `TauCeti.Probability.lkjPDF_symmetricCongruenceLinearMap`: congruence by a matrix of
-  determinant `±1` preserves the LKJ density.
-* `TauCeti.Probability.map_symmetricCongruenceLinearMap_permMatrix_lkjMeasure`: permutation
+* {forward}`TauCeti.Probability.lkjPDF_symmetricCongruenceLinearMap`: congruence by a matrix of
+  determinant $`\pm1` preserves the LKJ density.
+* {forward}`TauCeti.Probability.map_symmetricCongruenceLinearMap_permMatrix_lkjMeasure`: permutation
   invariance.
-* `TauCeti.Probability.map_symmetricCongruenceLinearMap_diagonal_lkjMeasure`: sign invariance.
-* `TauCeti.Probability.memLp_coe_apply_lkjMeasure`,
-  `TauCeti.Probability.integrable_coe_apply_lkjMeasure`, and
-  `TauCeti.Probability.integral_coe_apply_lkjMeasure` (with `HasLaw` companions): every entry
-  belongs to every `Lᵖ`, is integrable, and has mean `(1 : Matrix (Fin p) (Fin p) ℝ) i j` for
-  `0 < η`.
-* `TauCeti.Probability.integrable_id_lkjMeasure` and `TauCeti.Probability.integral_id_lkjMeasure`:
-  the LKJ matrix is integrable with mean the identity.
+* {forward}`TauCeti.Probability.map_symmetricCongruenceLinearMap_diagonal_lkjMeasure`: sign
+  invariance.
+* {forward}`TauCeti.Probability.memLp_coe_apply_lkjMeasure`,
+  {forward}`TauCeti.Probability.integrable_coe_apply_lkjMeasure`, and
+  {forward}`TauCeti.Probability.integral_coe_apply_lkjMeasure` (with
+  {name}`ProbabilityTheory.HasLaw` companions): every entry belongs to every $`L^p`, is integrable,
+  and has mean {forward_lean}`(1 : Matrix (Fin p) (Fin p) ℝ) i j` for $`0 < \eta`.
+* {forward}`TauCeti.Probability.integrable_id_lkjMeasure` and
+  {forward}`TauCeti.Probability.integral_id_lkjMeasure`: the LKJ matrix is integrable with mean the
+  identity.
 
 Independent symmetric partial correlations give a Gram law invariant under conjugation by
 any diagonal sign matrix. Off-diagonal integrals and covariances of distinct strictly lower
@@ -52,9 +58,11 @@ entries vanish for arbitrary sigma-finite symmetric marginals, using totalized i
 For centered symmetric Beta marginals, entries have all finite moments and the mean is the
 identity. Zero covariance does not assert independence of correlation entries.
 
-The proofs use `partialCorrelationGram_signChange`, the coordinatewise product pushforward,
-and reflection symmetry of Beta laws. These results apply to the independent-Beta construction
-of random correlation matrices without requiring a density change of variables.
+The proofs use
+{name (full := TauCeti.partialCorrelationGram_signChange)}`partialCorrelationGram_signChange`, the
+coordinatewise product pushforward, and reflection symmetry of Beta laws. These results apply to the
+independent-Beta construction of random correlation matrices without requiring a density change of
+variables.
 
 ## References
 
@@ -77,7 +85,7 @@ variable {p : ℕ} {η : ℝ}
 
 /-! ### Invariance of the density and of the law -/
 
-/-- Congruence by a square matrix of determinant `±1` preserves the real-valued LKJ density: it
+/-- Congruence by a square matrix of determinant $`\pm1` preserves the real-valued LKJ density: it
 preserves both the determinant and positive definiteness. -/
 theorem lkjPDFReal_symmetricCongruenceLinearMap {M : Matrix (Fin p) (Fin p) ℝ}
     (hM : M.det ^ 2 = 1) (R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
@@ -94,13 +102,13 @@ theorem lkjPDFReal_symmetricCongruenceLinearMap {M : Matrix (Fin p) (Fin p) ℝ}
       Matrix.det_coe_symmetricCongruenceLinearMap_apply, hM, one_mul]
   · rw [lkjPDFReal_of_not_posDef p η (hpos.not.2 hR), lkjPDFReal_of_not_posDef p η hR]
 
-/-- Congruence by a square matrix of determinant `±1` preserves the LKJ density. -/
+/-- Congruence by a square matrix of determinant $`\pm1` preserves the LKJ density. -/
 theorem lkjPDF_symmetricCongruenceLinearMap {M : Matrix (Fin p) (Fin p) ℝ}
     (hM : M.det ^ 2 = 1) (R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     lkjPDF p η (Matrix.symmetricCongruenceLinearMap M R) = lkjPDF p η R := by
   rw [lkjPDF_def, lkjPDFReal_symmetricCongruenceLinearMap hM, lkjPDF_def]
 
-/-- Congruence by a square matrix of determinant `±1` that preserves the reference measure also
+/-- Congruence by a square matrix of determinant $`\pm1` that preserves the reference measure also
 preserves every LKJ law. -/
 private theorem map_symmetricCongruenceLinearMap_lkjMeasure {M : Matrix (Fin p) (Fin p) ℝ}
     (hM : M.det ^ 2 = 1)
@@ -116,8 +124,8 @@ private theorem map_symmetricCongruenceLinearMap_lkjMeasure {M : Matrix (Fin p) 
   · simp [lkjMeasure_of_nonpos (not_lt.mp hη)]
 
 variable (p η) in
-/-- **Permutation invariance of the LKJ law.** Relabelling the indices, `R ↦ P R Pᵀ` for a
-permutation matrix `P`, preserves the LKJ law. -/
+/-- *Permutation invariance of the LKJ law.* Relabelling the indices, $`R \mapsto P R P^T` for a
+permutation matrix $`P`, preserves the LKJ law. -/
 theorem map_symmetricCongruenceLinearMap_permMatrix_lkjMeasure (σ : Equiv.Perm (Fin p)) :
     (lkjMeasure p η).map (Matrix.symmetricCongruenceLinearMap (σ.permMatrix ℝ)) =
       lkjMeasure p η := by
@@ -126,8 +134,8 @@ theorem map_symmetricCongruenceLinearMap_permMatrix_lkjMeasure (σ : Equiv.Perm 
   rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> simp [Matrix.det_permutation, h]
 
 variable (p η) in
-/-- **Sign invariance of the LKJ law.** Flipping the signs of coordinate axes, `R ↦ D R D` for a
-diagonal matrix `D` with entries `±1`, preserves the LKJ law. -/
+/-- *Sign invariance of the LKJ law.* Flipping the signs of coordinate axes, $`R \mapsto D R D` for
+a diagonal matrix $`D` with entries $`\pm1`, preserves the LKJ law. -/
 theorem map_symmetricCongruenceLinearMap_diagonal_lkjMeasure {s : Fin p → ℝ}
     (hs : ∀ i, |s i| = 1) :
     (lkjMeasure p η).map (Matrix.symmetricCongruenceLinearMap (Matrix.diagonal s)) =
@@ -148,8 +156,8 @@ private theorem hasLaw_symmetricCongruenceLinearMap_diagonal_lkjMeasure {s : Fin
 /-! ### The mean -/
 
 variable (η) in
-/-- Every entry of an LKJ matrix belongs to every `Lᵖ`, including `L∞`: it lies in `[-1, 1]`
-almost surely. -/
+/-- Every entry of an LKJ matrix belongs to every $`L^p`, including $`L^\infty`: it lies in
+$`[-1, 1]` almost surely. -/
 theorem memLp_coe_apply_lkjMeasure (i j : Fin p) (q : ℝ≥0∞) :
     MemLp (fun R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
       (R : Matrix (Fin p) (Fin p) ℝ) i j) q (lkjMeasure p η) := by
@@ -161,7 +169,7 @@ theorem memLp_coe_apply_lkjMeasure (i j : Fin p) (q : ℝ≥0∞) :
   · simp [lkjMeasure_of_nonpos (not_lt.mp hη)]
 
 variable (η) in
-/-- Every entry of an LKJ matrix is integrable: it lies in `[-1, 1]` almost surely. -/
+/-- Every entry of an LKJ matrix is integrable: it lies in $`[-1, 1]` almost surely. -/
 theorem integrable_coe_apply_lkjMeasure (i j : Fin p) :
     Integrable (fun R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
       (R : Matrix (Fin p) (Fin p) ℝ) i j) (lkjMeasure p η) :=
@@ -177,8 +185,8 @@ theorem integral_coe_apply_self_lkjMeasure (hη : 0 < η) (i : Fin p) :
     integral_const, probReal_univ, one_smul]
 
 variable (η) in
-/-- An off-diagonal entry of an LKJ matrix has mean zero: flipping the sign of axis `i` preserves
-the law and negates the entry. -/
+/-- An off-diagonal entry of an LKJ matrix has mean zero: flipping the sign of axis {lean}`i`
+preserves the law and negates the entry. -/
 @[simp]
 theorem integral_coe_apply_lkjMeasure_of_ne {i j : Fin p} (hij : i ≠ j) :
     ∫ R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
@@ -210,7 +218,7 @@ theorem integrable_id_lkjMeasure :
       (lkjMeasure p η) :=
   integrable_iff_integrable_coe_apply.2 (integrable_coe_apply_lkjMeasure η)
 
-/-- **The mean of an LKJ law** of positive shape is the identity matrix. -/
+/-- *The mean of an LKJ law* of positive shape is the identity matrix. -/
 theorem integral_id_lkjMeasure (hη : 0 < η) :
     ∫ R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ), R ∂lkjMeasure p η =
       (⟨1, IsSelfAdjoint.one _⟩ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) := by
@@ -316,8 +324,8 @@ theorem covariance_apply_map_partialCorrelationGram_pi
     integral_apply_map_partialCorrelationGram_pi_of_ne μ hkl.ne', sub_zero]
   linarith
 
-/-- Every entry of the independent-Beta Gram construction belongs to every `Lᵠ`, including
-`L∞`. This supplies absolute integrability for its moment and covariance formulas. -/
+/-- Every entry of the independent-Beta Gram construction belongs to every $`L^q`, including
+$`L^\infty`. This supplies absolute integrability for its moment and covariance formulas. -/
 theorem memLp_apply_map_partialCorrelationGram_pi_betaMeasure
     {a : strictLowerTriangle p → ℝ} (ha : ∀ ij, 0 < a ij) (i j : Fin p) (q : ℝ≥0∞) :
     MemLp (fun R : Matrix (Fin p) (Fin p) ℝ ↦ R i j) q
@@ -366,7 +374,7 @@ open TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {p : ℕ} {η : ℝ}
   {X : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
 
-/-- Every entry of a random matrix with LKJ law belongs to every `Lᵖ`, including `L∞`. -/
+/-- Every entry of a random matrix with LKJ law belongs to every $`L^p`, including $`L^\infty`. -/
 theorem memLp_coe_apply_lkjMeasure (hX : HasLaw X (lkjMeasure p η) P)
     (i j : Fin p) (q : ℝ≥0∞) :
     MemLp (fun ω ↦ (X ω : Matrix (Fin p) (Fin p) ℝ) i j) q P :=

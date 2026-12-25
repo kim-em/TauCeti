@@ -17,66 +17,72 @@ import TauCeti.Probability.Independence.InfinitePi
 import TauCeti.Probability.Process.PathLaw.Shift
 import TauCeti.Probability.Process.Tail.ProperAction
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixing of Bernoulli shifts and Bernoulli actions
 
-Let `ν` be a probability measure on a measurable space `S` and let `ν^{⊗ι}` be the product measure
-`Measure.infinitePi fun _ : ι => ν` on `ι → S`. An action of `M` on `ι → S` that acts by
-reindexing, `m • x = x ∘ σ m` for injective maps `σ m : ι → ι`, preserves `ν^{⊗ι}`. If moreover,
-along a filter `l` on `M`, the maps `σ m` eventually move every finite set of indices off every
-other finite set, then the action is mixing along `l`
-(`TauCeti.Probability.mixingAlong_infinitePi_const_of_reindex`): for cylinders `A` and `B` over
-finite index sets `I` and `J`, the event `(m • ·)⁻¹' B` is determined by the coordinates
-`σ m '' J`, eventually disjoint from `I`, so under the product measure it is independent of `A`
-and the correlation `ν^{⊗ι}(A ∩ (m • ·)⁻¹' B)` is eventually equal to `ν^{⊗ι}(A) ν^{⊗ι}(B)`.
-Cylinders form a π-system generating the product σ-algebra, so the π-system test for mixing
-applies. If every finite set of indices can be moved off every finite set by some `σ m`, the sets
-of such `m` form a filter base, so the action is weakly mixing, hence ergodic
-(`TauCeti.WeakMixingSMul.ergodicSMul`).
+Let $`\nu` be a probability measure on a measurable space $`S` and let $`\nu^{\otimes\iota}` be the
+product measure {forward_lean (ns := MeasureTheory.Measure)}`Measure.infinitePi fun _ : ι => ν` on
+$`\iota \to S`. An action of $`M` on $`\iota \to S` that acts by reindexing,
+$`m \cdot x = x \circ \sigma m` for injective maps $`\sigma m : \iota \to \iota`, preserves
+$`\nu^{\otimes\iota}`. If moreover, along a filter $`l` on $`M`, the maps $`\sigma m` eventually
+move every finite set of indices off every other finite set, then the action is mixing along $`l`
+({forward}`TauCeti.Probability.mixingAlong_infinitePi_const_of_reindex`): for cylinders $`A` and
+$`B` over finite index sets $`I` and $`J`, the event $`(m \cdot {\cdot})^{-1}(B)` is determined by
+the coordinates $`\sigma m '' J`, eventually disjoint from $`I`, so under the product measure it is
+independent of $`A` and the correlation $`\nu^{\otimes\iota}(A \cap (m \cdot {\cdot})^{-1}(B))` is
+eventually equal to $`\nu^{\otimes\iota}(A) \nu^{\otimes\iota}(B)`. Cylinders form a π-system
+generating the product σ-algebra, so the π-system test for mixing applies. If every finite set of
+indices can be moved off every finite set by some $`\sigma m`, the sets of such $`m` form a filter
+base, so the action is weakly mixing, hence ergodic ({name}`TauCeti.WeakMixingSMul.ergodicSMul`).
 
 This covers:
 
-* the Bernoulli action `(g • x) i = x (g⁻¹ • i)` (Mathlib's `arrowAction`) of a group `Γ` acting
-  properly on `ι`, which is mixing along `cofinite`
-  (`TauCeti.Probability.mixingAlong_arrowAction_infinitePi_const_of_proper`); in particular the
-  Bernoulli action of any group on `Γ → S`
-  (`TauCeti.Probability.mixingAlong_arrowAction_self_infinitePi_const`) and that of an additive
-  group `Λ`, through `Multiplicative Λ`, on `Λ → S`
-  (`TauCeti.Probability.mixingAlong_arrowAction_multiplicative_infinitePi_const`); these are
-  weakly mixing when the group is infinite;
-* the one-sided Bernoulli shift `shift α` on `ℕ → α`, which is strongly mixing
-  (`MeasureTheory.Measure.tendsto_measureReal_inter_preimage_iterate_shift_infinitePi_const`);
-* the two-sided Bernoulli shift `SymbolicDynamics.FullShift.shift 1` on `ℤ → A`, which is strongly
-  mixing
-  (`MeasureTheory.Measure.tendsto_measureReal_inter_preimage_iterate_shift_one_infinitePi_const`).
+* the Bernoulli action $`(g \cdot x) i = x (g^{-1} \cdot i)` (Mathlib's {name}`arrowAction`) of a
+  group $`\Gamma` acting properly on $`\iota`, which is mixing along
+  {forward_lean (ns := MeasureTheory.Measure)}`cofinite`
+  ({forward}`TauCeti.Probability.mixingAlong_arrowAction_infinitePi_const_of_proper`); in particular
+  the Bernoulli action of any group on $`\Gamma \to S`
+  ({forward}`TauCeti.Probability.mixingAlong_arrowAction_self_infinitePi_const`) and that of an
+  additive group $`\Lambda`, through {forward_lean}`Multiplicative Λ`, on $`\Lambda \to S`
+  ({forward}`TauCeti.Probability.mixingAlong_arrowAction_multiplicative_infinitePi_const`); these
+  are weakly mixing when the group is infinite;
+* the one-sided Bernoulli shift {forward_lean (ns := TauCeti.Probability)}`shift α` on
+  $`\mathbb{N} \to \alpha`, which is strongly mixing
+  ({forward}`MeasureTheory.Measure.tendsto_measureReal_inter_preimage_iterate_shift_infinitePi_const`);
+* the two-sided Bernoulli shift {lean}`SymbolicDynamics.FullShift.shift 1` on $`\mathbb{Z} \to A`,
+  which is strongly mixing
+  ({forward}`MeasureTheory.Measure.tendsto_measureReal_inter_preimage_iterate_shift_one_infinitePi_const`).
 
 No countability or other hypothesis on the index set or the alphabet is needed.
 
 ## Main results
 
-* `TauCeti.Probability.measurePreserving_smul_infinitePi_const_of_reindex`,
-  `TauCeti.Probability.smulInvariantMeasure_infinitePi_const_of_reindex`: actions by injective
-  reindexing preserve the product measure.
-* `TauCeti.Probability.mixingAlong_infinitePi_const_of_reindex`,
-  `TauCeti.Probability.weakMixingSMul_infinitePi_const_of_reindex`: reindexing actions moving
-  finite sets off finite sets are mixing and weakly mixing.
-* `TauCeti.Probability.mixingAlong_arrowAction_infinitePi_const`: the Bernoulli action of a group
-  is mixing along every filter along which it moves finite sets off finite sets.
-* `TauCeti.Probability.weakMixingSMul_arrowAction_self_infinitePi_const`: the Bernoulli action of
-  an infinite group is weakly mixing.
-* `MeasureTheory.Measure.mixingAlong_iterateMulAct_shift_infinitePi_const`,
-  `MeasureTheory.Measure.weakMixingSMul_iterateMulAct_shift_infinitePi_const`: the one-sided
-  Bernoulli shift is mixing and weakly mixing.
-* `MeasureTheory.Measure.mixingAlong_iterateMulAct_shift_one_infinitePi_const`,
-  `MeasureTheory.Measure.weakMixingSMul_iterateMulAct_shift_one_infinitePi_const`: the two-sided
-  Bernoulli shift is mixing and weakly mixing.
+* {forward}`TauCeti.Probability.measurePreserving_smul_infinitePi_const_of_reindex`,
+  {forward}`TauCeti.Probability.smulInvariantMeasure_infinitePi_const_of_reindex`: actions by
+  injective reindexing preserve the product measure.
+* {forward}`TauCeti.Probability.mixingAlong_infinitePi_const_of_reindex`,
+  {forward}`TauCeti.Probability.weakMixingSMul_infinitePi_const_of_reindex`: reindexing actions
+  moving finite sets off finite sets are mixing and weakly mixing.
+* {forward}`TauCeti.Probability.mixingAlong_arrowAction_infinitePi_const`: the Bernoulli action of a
+  group is mixing along every filter along which it moves finite sets off finite sets.
+* {forward}`TauCeti.Probability.weakMixingSMul_arrowAction_self_infinitePi_const`: the Bernoulli
+  action of an infinite group is weakly mixing.
+* {forward}`MeasureTheory.Measure.mixingAlong_iterateMulAct_shift_infinitePi_const`,
+  {forward}`MeasureTheory.Measure.weakMixingSMul_iterateMulAct_shift_infinitePi_const`: the
+  one-sided Bernoulli shift is mixing and weakly mixing.
+* {forward}`MeasureTheory.Measure.mixingAlong_iterateMulAct_shift_one_infinitePi_const`,
+  {forward}`MeasureTheory.Measure.weakMixingSMul_iterateMulAct_shift_one_infinitePi_const`: the
+  two-sided Bernoulli shift is mixing and weakly mixing.
 
 ## References
 
-* Peter Walters, *An Introduction to Ergodic Theory*, Graduate Texts in Mathematics 79, Springer,
+* Peter Walters, _An Introduction to Ergodic Theory_, Graduate Texts in Mathematics 79, Springer,
   1982, Chapter 1 (strong mixing of Bernoulli shifts, by approximation with cylinders).
-* M. Einsiedler and T. Ward, *Ergodic Theory with a view towards Number Theory*, Springer, 2011,
+* M. Einsiedler and T. Ward, _Ergodic Theory with a view towards Number Theory_, Springer, 2011,
   §2.7 (mixing of Bernoulli shifts).
 -/
 
@@ -94,8 +100,8 @@ section Reindex
 
 variable {M : Type*} [SMul M (ι → S)] {σ : M → ι → ι}
 
-/-- Each map of an action by injective reindexing, `m • x = x ∘ σ m`, preserves the product
-measure `ν^{⊗ι}`. -/
+/-- Each map of an action by injective reindexing, $`m \cdot x = x \circ \sigma m`, preserves the
+product measure $`\nu^{\otimes\iota}`. -/
 theorem measurePreserving_smul_infinitePi_const_of_reindex
     (hσ : ∀ m, Function.Injective (σ m)) (hsmul : ∀ (m : M) (x : ι → S), m • x = x ∘ σ m)
     (m : M) :
@@ -104,18 +110,19 @@ theorem measurePreserving_smul_infinitePi_const_of_reindex
   rw [show (m • · : (ι → S) → ι → S) = fun x i => x (σ m i) from funext (hsmul m)]
   exact measurePreserving_infinitePi_comp_of_injective (fun _ => ν) (hσ m)
 
-/-- An action by injective reindexing, `m • x = x ∘ σ m`, leaves the product measure `ν^{⊗ι}`
-invariant. -/
+/-- An action by injective reindexing, $`m \cdot x = x \circ \sigma m`, leaves the product measure
+$`\nu^{\otimes\iota}` invariant. -/
 theorem smulInvariantMeasure_infinitePi_const_of_reindex (hσ : ∀ m, Function.Injective (σ m))
     (hsmul : ∀ (m : M) (x : ι → S), m • x = x ∘ σ m) :
     SMulInvariantMeasure M (ι → S) (Measure.infinitePi fun _ => ν) :=
   ⟨fun m _ hs => (measurePreserving_smul_infinitePi_const_of_reindex hσ hsmul m).measure_preimage
     hs.nullMeasurableSet⟩
 
-/-- **Reindexing actions on a product measure are mixing.** Let `M` act on `ι → S` by reindexing,
-`m • x = x ∘ σ m` with each `σ m` injective, and let `l` be a filter on `M` along which, for all
-finite sets of indices `I` and `J`, eventually no `σ m j` with `j ∈ J` lies in `I`. Then the action
-is mixing along `l` for the product `ν^{⊗ι}` of a probability measure `ν`. -/
+/-- *Reindexing actions on a product measure are mixing.* Let {lean}`M` act on $`\iota \to S` by
+reindexing, $`m \cdot x = x \circ \sigma m` with each $`\sigma m` injective, and let {lean}`l` be a
+filter on {lean}`M` along which, for all finite sets of indices $`I` and $`J`, eventually no
+$`\sigma m j` with $`j \in J` lies in $`I`. Then the action is mixing along {lean}`l` for the
+product $`\nu^{\otimes\iota}` of a probability measure {lean}`ν`. -/
 theorem mixingAlong_infinitePi_const_of_reindex (hσ : ∀ m, Function.Injective (σ m))
     (hsmul : ∀ (m : M) (x : ι → S), m • x = x ∘ σ m) {l : Filter M}
     (hl : ∀ I J : Finset ι, ∀ᶠ m in l, ∀ j ∈ J, σ m j ∉ I) :
@@ -148,10 +155,10 @@ theorem mixingAlong_infinitePi_const_of_reindex (hσ : ∀ m, Function.Injective
     exact hind.measure_inter_preimage_eq_mul s t hs ht
   simp only [measureReal_def, h, ENNReal.toReal_mul]
 
-/-- **Reindexing actions on a product measure are weakly mixing.** An action by injective
-reindexing, `m • x = x ∘ σ m`, such that for all finite sets of indices `I` and `J` some `σ m`
-sends no `j ∈ J` into `I`, is weakly mixing for the product `ν^{⊗ι}` of a probability measure
-`ν`. -/
+/-- *Reindexing actions on a product measure are weakly mixing.* An action by injective reindexing,
+$`m \cdot x = x \circ \sigma m`, such that for all finite sets of indices $`I` and $`J` some
+$`\sigma m` sends no $`j \in J` into $`I`, is weakly mixing for the product $`\nu^{\otimes\iota}` of
+a probability measure {lean}`ν`. -/
 theorem weakMixingSMul_infinitePi_const_of_reindex (hσ : ∀ m, Function.Injective (σ m))
     (hsmul : ∀ (m : M) (x : ι → S), m • x = x ∘ σ m)
     (hmove : ∀ I J : Finset ι, ∃ m, ∀ j ∈ J, σ m j ∉ I) :
@@ -178,15 +185,15 @@ section Group
 
 variable {Γ : Type*} [Group Γ] [MulAction Γ ι]
 
-/-- If `g` moves `I` off `J`, then `g⁻¹` moves `J` off `I`. -/
+/-- If {lean}`g` moves {lean}`I` off {lean}`J`, then $`g^{-1}` moves {lean}`J` off {lean}`I`. -/
 private theorem forall_inv_smul_notMem {g : Γ} {I J : Finset ι} (hg : ∀ i ∈ I, g • i ∉ J) :
     ∀ j ∈ J, g⁻¹ • j ∉ I :=
   fun j hj hjI => hg _ hjI (by simpa using hj)
 
-/-- **Bernoulli actions are mixing.** Let a group `Γ` act on `ι` and on configurations by
-`(g • x) i = x (g⁻¹ • i)` (Mathlib's `arrowAction`). If, along a filter `l` on `Γ`, every finite
-set of indices is eventually moved off every finite set, then this action is mixing along `l` for
-the Bernoulli measure `ν^{⊗ι}`. -/
+/-- *Bernoulli actions are mixing.* Let a group {lean}`Γ` act on {lean}`ι` and on configurations by
+$`(g \cdot x) i = x (g^{-1} \cdot i)` (Mathlib's {name}`arrowAction`). If, along a filter {lean}`l`
+on {lean}`Γ`, every finite set of indices is eventually moved off every finite set, then this action
+is mixing along {lean}`l` for the Bernoulli measure $`\nu^{\otimes\iota}`. -/
 theorem mixingAlong_arrowAction_infinitePi_const {l : Filter Γ}
     (hl : ∀ F Λ : Finset ι, ∀ᶠ g in l, ∀ i ∈ F, g • i ∉ Λ) :
     letI := arrowAction (G := Γ) (A := ι) (B := S)
@@ -196,9 +203,9 @@ theorem mixingAlong_arrowAction_infinitePi_const {l : Filter Γ}
     (fun g => MulAction.injective g⁻¹) arrowAction_smul_eq_comp
     fun I J => (hl I J).mono fun _ => forall_inv_smul_notMem
 
-/-- **Bernoulli actions are weakly mixing.** If every finite set of indices can be moved off every
-finite set by some element of `Γ`, then the Bernoulli action `(g • x) i = x (g⁻¹ • i)` is weakly
-mixing for `ν^{⊗ι}`. -/
+/-- *Bernoulli actions are weakly mixing.* If every finite set of indices can be moved off every
+finite set by some element of {lean}`Γ`, then the Bernoulli action
+$`(g \cdot x) i = x (g^{-1} \cdot i)` is weakly mixing for $`\nu^{\otimes\iota}`. -/
 theorem weakMixingSMul_arrowAction_infinitePi_const
     (hmove : ∀ F Λ : Finset ι, ∃ g : Γ, ∀ i ∈ F, g • i ∉ Λ) :
     letI := arrowAction (G := Γ) (A := ι) (B := S)
@@ -208,9 +215,10 @@ theorem weakMixingSMul_arrowAction_infinitePi_const
     (fun g => MulAction.injective g⁻¹) arrowAction_smul_eq_comp
     fun I J => (hmove I J).imp fun _ => forall_inv_smul_notMem
 
-/-- **Bernoulli actions of proper actions are mixing along `cofinite`.** If `Γ` acts properly on
-`ι` (for finite `F, F' ⊆ ι`, only finitely many `g` move a point of `F` into `F'`), then the
-Bernoulli action `arrowAction` is mixing along `cofinite` for `ν^{⊗ι}`. -/
+/-- *Bernoulli actions of proper actions are mixing along {name}`cofinite`.* If {lean}`Γ` acts
+properly on {lean}`ι` (for finite $`F, F' \subseteq \iota`, only finitely many $`g` move a point of
+$`F` into $`F'`), then the Bernoulli action {name}`arrowAction` is mixing along {name}`cofinite` for
+$`\nu^{\otimes\iota}`. -/
 theorem mixingAlong_arrowAction_infinitePi_const_of_proper
     (hproper : ∀ F F' : Finset ι, {g : Γ | ∃ i ∈ F, g • i ∈ F'}.Finite) :
     letI := arrowAction (G := Γ) (A := ι) (B := S)
@@ -218,27 +226,28 @@ theorem mixingAlong_arrowAction_infinitePi_const_of_proper
   mixingAlong_arrowAction_infinitePi_const
     (eventually_cofinite_forall_smul_notMem_of_proper hproper)
 
-/-- **Bernoulli actions of proper actions of infinite groups are weakly mixing.** If an infinite
-group `Γ` acts properly on `ι`, then the Bernoulli action `arrowAction` is weakly mixing for
-`ν^{⊗ι}`. -/
+/-- *Bernoulli actions of proper actions of infinite groups are weakly mixing.* If an infinite group
+{lean}`Γ` acts properly on {lean}`ι`, then the Bernoulli action {name}`arrowAction` is weakly mixing
+for $`\nu^{\otimes\iota}`. -/
 theorem weakMixingSMul_arrowAction_infinitePi_const_of_proper [Infinite Γ]
     (hproper : ∀ F F' : Finset ι, {g : Γ | ∃ i ∈ F, g • i ∈ F'}.Finite) :
     letI := arrowAction (G := Γ) (A := ι) (B := S)
     WeakMixingSMul Γ (ι → S) (Measure.infinitePi fun _ => ν) :=
   weakMixingSMul_arrowAction_infinitePi_const (exists_forall_smul_notMem_of_proper hproper)
 
-/-- **The Bernoulli action of a group is mixing along `cofinite`.** For a probability measure `ν`
-on `S`, the action `(g • x) h = x (g⁻¹ * h)` of a group `Γ` on `Γ → S` is mixing along `cofinite`
-for the Bernoulli measure `ν^{⊗Γ}`. -/
+/-- *The Bernoulli action of a group is mixing along {name}`cofinite`.* For a probability measure
+{lean}`ν` on {lean}`S`, the action $`(g \cdot x)(h) = x(g^{-1} \cdot h)` of a group {lean}`Γ` on
+$`\Gamma \to S` is mixing along {name}`cofinite` for the Bernoulli measure $`\nu^{\otimes\Gamma}`.
+-/
 theorem mixingAlong_arrowAction_self_infinitePi_const :
     letI := arrowAction (G := Γ) (A := Γ) (B := S)
     MixingAlong Γ (Γ → S) (Measure.infinitePi fun _ => ν) cofinite :=
   mixingAlong_arrowAction_infinitePi_const_of_proper
     (finite_setOf_exists_smul_mem_of_injective fun i => mul_left_injective i)
 
-/-- **The Bernoulli action of an infinite group is weakly mixing.** For a probability measure `ν`
-on `S`, the action `(g • x) h = x (g⁻¹ * h)` of an infinite group `Γ` on `Γ → S` is weakly mixing
-for the Bernoulli measure `ν^{⊗Γ}`. -/
+/-- *The Bernoulli action of an infinite group is weakly mixing.* For a probability measure
+{lean}`ν` on {lean}`S`, the action $`(g \cdot x)(h) = x(g^{-1} \cdot h)` of an infinite group
+{lean}`Γ` on $`\Gamma \to S` is weakly mixing for the Bernoulli measure $`\nu^{\otimes\Gamma}`. -/
 theorem weakMixingSMul_arrowAction_self_infinitePi_const [Infinite Γ] :
     letI := arrowAction (G := Γ) (A := Γ) (B := S)
     WeakMixingSMul Γ (Γ → S) (Measure.infinitePi fun _ => ν) :=
@@ -251,19 +260,19 @@ section Multiplicative
 
 variable {Λ : Type*} [AddGroup Λ]
 
-/-- **The Bernoulli action of an additive group is mixing along `cofinite`.** For an additive
-group `Λ` acting on itself by translation, and a probability measure `ν` on `S`, the action
-`(g • x) n = x (-toAdd g + n)` of `Multiplicative Λ` on `Λ → S` is mixing along `cofinite` for
-`ν^{⊗Λ}`. -/
+/-- *The Bernoulli action of an additive group is mixing along {name}`cofinite`.* For an additive
+group {lean}`Λ` acting on itself by translation, and a probability measure {lean}`ν` on {lean}`S`,
+the action $`(g \cdot x)(n) = x(-\operatorname{toAdd}(g) + n)` of {lean}`Multiplicative Λ` on
+$`\Lambda \to S` is mixing along {name}`cofinite` for $`\nu^{\otimes\Lambda}`. -/
 theorem mixingAlong_arrowAction_multiplicative_infinitePi_const :
     letI := arrowAction (G := Multiplicative Λ) (A := Λ) (B := S)
     MixingAlong (Multiplicative Λ) (Λ → S) (Measure.infinitePi fun _ => ν) cofinite :=
   mixingAlong_arrowAction_infinitePi_const_of_proper finite_setOf_exists_multiplicative_smul_mem
 
-/-- **The Bernoulli action of an infinite additive group is weakly mixing.** For an infinite
-additive group `Λ` acting on itself by translation, and a probability measure `ν` on `S`, the
-action `(g • x) n = x (-toAdd g + n)` of `Multiplicative Λ` on `Λ → S` is weakly mixing for
-`ν^{⊗Λ}`. -/
+/-- *The Bernoulli action of an infinite additive group is weakly mixing.* For an infinite additive
+group {lean}`Λ` acting on itself by translation, and a probability measure {lean}`ν` on {lean}`S`,
+the action $`(g \cdot x)(n) = x(-\operatorname{toAdd}(g) + n)` of {lean}`Multiplicative Λ` on
+$`\Lambda \to S` is weakly mixing for $`\nu^{\otimes\Lambda}`. -/
 theorem weakMixingSMul_arrowAction_multiplicative_infinitePi_const [Infinite Λ] :
     letI := arrowAction (G := Multiplicative Λ) (A := Λ) (B := S)
     WeakMixingSMul (Multiplicative Λ) (Λ → S) (Measure.infinitePi fun _ => ν) :=
@@ -283,9 +292,9 @@ open TauCeti.Probability
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- **The one-sided Bernoulli shift is mixing.** For a probability measure `μ` on `α`, the action
-of the iterates of the shift on `ℕ → α` is mixing along `atTop` for the Bernoulli measure
-`μ^{⊗ℕ}`. -/
+/-- *The one-sided Bernoulli shift is mixing.* For a probability measure {lean}`μ` on {lean}`α`, the
+action of the iterates of the shift on $`\mathbb{N} \to \alpha` is mixing along {name}`atTop` for
+the Bernoulli measure $`\mu^{\otimes\mathbb{N}}`. -/
 theorem mixingAlong_iterateMulAct_shift_infinitePi_const (μ : Measure α) [IsProbabilityMeasure μ] :
     MixingAlong (IterateMulAct (shift α)) (ℕ → α) (Measure.infinitePi fun _ : ℕ => μ)
       (Filter.map IterateMulAct.mk atTop) :=
@@ -293,9 +302,10 @@ theorem mixingAlong_iterateMulAct_shift_infinitePi_const (μ : Measure α) [IsPr
     (fun _ => add_left_injective _) iterateMulAct_shift_smul_eq_comp
     fun I J => eventually_map.2 (TauCeti.eventually_forall_add_notMem_nat I J)
 
-/-- **The one-sided Bernoulli shift is strongly mixing.** For a probability measure `μ` on `α` and
-measurable sets `A`, `B` of one-sided sequences, `μ^{⊗ℕ}(A ∩ shift^[n]⁻¹' B)` tends to
-`μ^{⊗ℕ}(A) μ^{⊗ℕ}(B)` as `n → ∞`. -/
+/-- *The one-sided Bernoulli shift is strongly mixing.* For a probability measure {lean}`μ` on
+{lean}`α` and measurable sets {lean}`A`, {lean}`B` of one-sided sequences,
+$`\mu^{\otimes\mathbb{N}}(A \cap (\operatorname{shift}^{[n]})^{-1}(B))` tends to
+$`\mu^{\otimes\mathbb{N}}(A) \mu^{\otimes\mathbb{N}}(B)` as $`n \to \infty`. -/
 theorem tendsto_measureReal_inter_preimage_iterate_shift_infinitePi_const (μ : Measure α)
     [IsProbabilityMeasure μ] {A B : Set (ℕ → α)} (hA : MeasurableSet A) (hB : MeasurableSet B) :
     Tendsto (fun n : ℕ => (Measure.infinitePi fun _ : ℕ => μ).real (A ∩ (shift α)^[n] ⁻¹' B))
@@ -303,8 +313,9 @@ theorem tendsto_measureReal_inter_preimage_iterate_shift_infinitePi_const (μ : 
         (Measure.infinitePi fun _ : ℕ => μ).real B)) :=
   mixingAlong_iterateMulAct_iff.1 (mixingAlong_iterateMulAct_shift_infinitePi_const μ) hA hB
 
-/-- **The one-sided Bernoulli shift is weakly mixing.** For a probability measure `μ` on `α`, the
-action of the iterates of the shift on `ℕ → α` is weakly mixing for `μ^{⊗ℕ}`. -/
+/-- *The one-sided Bernoulli shift is weakly mixing.* For a probability measure {lean}`μ` on
+{lean}`α`, the action of the iterates of the shift on $`\mathbb{N} \to \alpha` is weakly mixing for
+$`\mu^{\otimes\mathbb{N}}`. -/
 theorem weakMixingSMul_iterateMulAct_shift_infinitePi_const (μ : Measure α)
     [IsProbabilityMeasure μ] :
     WeakMixingSMul (IterateMulAct (shift α)) (ℕ → α) (Measure.infinitePi fun _ : ℕ => μ) :=
@@ -320,9 +331,9 @@ open SymbolicDynamics.FullShift TauCeti.Probability
 
 variable {A : Type*} [MeasurableSpace A]
 
-/-- **The two-sided Bernoulli shift is mixing.** For a probability measure `p` on `A`, the action
-of the iterates of the shift `x ↦ (n ↦ x (1 + n))` on `ℤ → A` is mixing along `atTop` for the
-Bernoulli measure `p^{⊗ℤ}`. -/
+/-- *The two-sided Bernoulli shift is mixing.* For a probability measure {lean}`p` on {lean}`A`, the
+action of the iterates of the shift $`x \mapsto (n \mapsto x (1 + n))` on $`\mathbb{Z} \to A` is
+mixing along {name}`atTop` for the Bernoulli measure $`p^{\otimes\mathbb{Z}}`. -/
 theorem mixingAlong_iterateMulAct_shift_one_infinitePi_const (p : Measure A)
     [IsProbabilityMeasure p] :
     MixingAlong (IterateMulAct (shift (A := A) (1 : ℤ))) (ℤ → A)
@@ -332,9 +343,10 @@ theorem mixingAlong_iterateMulAct_shift_one_infinitePi_const (p : Measure A)
     fun I J => eventually_map.2 <| by
       simpa only [nsmul_one] using TauCeti.eventually_forall_add_notMem_int I J
 
-/-- **The two-sided Bernoulli shift is strongly mixing.** For a probability measure `p` on `A` and
-measurable sets `B`, `C` of two-sided sequences, `p^{⊗ℤ}(B ∩ (shift 1)^[n]⁻¹' C)` tends to
-`p^{⊗ℤ}(B) p^{⊗ℤ}(C)` as `n → ∞`. -/
+/-- *The two-sided Bernoulli shift is strongly mixing.* For a probability measure {lean}`p` on
+{lean}`A` and measurable sets {lean}`B`, {lean}`C` of two-sided sequences,
+$`p^{\otimes\mathbb{Z}}(B \cap (\operatorname{shift}(1)^{[n]})^{-1}(C))` tends to
+$`p^{\otimes\mathbb{Z}}(B) p^{\otimes\mathbb{Z}}(C)` as $`n \to \infty`. -/
 theorem tendsto_measureReal_inter_preimage_iterate_shift_one_infinitePi_const (p : Measure A)
     [IsProbabilityMeasure p] {B C : Set (ℤ → A)} (hB : MeasurableSet B) (hC : MeasurableSet C) :
     Tendsto (fun n : ℕ =>
@@ -343,9 +355,9 @@ theorem tendsto_measureReal_inter_preimage_iterate_shift_one_infinitePi_const (p
         (Measure.infinitePi fun _ : ℤ => p).real C)) :=
   mixingAlong_iterateMulAct_iff.1 (mixingAlong_iterateMulAct_shift_one_infinitePi_const p) hB hC
 
-/-- **The two-sided Bernoulli shift is weakly mixing.** For a probability measure `p` on `A`, the
-action of the iterates of the shift `x ↦ (n ↦ x (1 + n))` on `ℤ → A` is weakly mixing for
-`p^{⊗ℤ}`. -/
+/-- *The two-sided Bernoulli shift is weakly mixing.* For a probability measure {lean}`p` on
+{lean}`A`, the action of the iterates of the shift $`x \mapsto (n \mapsto x (1 + n))` on
+$`\mathbb{Z} \to A` is weakly mixing for $`p^{\otimes\mathbb{Z}}`. -/
 theorem weakMixingSMul_iterateMulAct_shift_one_infinitePi_const (p : Measure A)
     [IsProbabilityMeasure p] :
     WeakMixingSMul (IterateMulAct (shift (A := A) (1 : ℤ))) (ℤ → A)

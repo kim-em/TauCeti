@@ -17,8 +17,8 @@ set_option doc.verso true
 # Sharp integrability of Dirichlet mixed powers
 
 For a Dirichlet vector with at least two coordinates and positive shapes $`a`, the product
-$`\prod_i x(i)^{q(i)}` is integrable exactly when every shifted shape $`a(i) + q(i)` is positive. Together
-with
+$`\prod_i x(i)^{q(i)}` is integrable exactly when every shifted shape $`a(i) + q(i)` is positive.
+Together with
 {name (full := TauCeti.Probability.integral_prod_rpow_dirichletMeasure)}`integral_prod_rpow_dirichletMeasure`,
 this gives the exact domain of the Gamma-ratio moment formula. The one-coordinate exception is
 covered by

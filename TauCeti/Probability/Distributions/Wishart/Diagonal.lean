@@ -8,36 +8,42 @@ module
 public import TauCeti.Probability.Distributions.ChiSquared.Quantile
 public import TauCeti.Probability.Distributions.Wishart.LowDimension
 public import TauCeti.Probability.Distributions.Wishart.Marginal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal entries of Wishart matrices
 
-A diagonal entry `W i i` of a Wishart matrix of degree `n` and scale `S` has the law of `S i i`
-times a chi-squared variable with `n` degrees of freedom. This holds for the Gaussian-Gram law at
-every natural degree and positive-semidefinite scale, and for the nonsingular density law at every
-real degree `n > p - 1` and positive-definite scale. For the Gram law it includes the Dirac mass
-at zero, which occurs at degree zero and when the diagonal scale entry vanishes.
+A diagonal entry
+{forward_lean (ns := TauCeti)}`fun (W : Matrix (Fin p) (Fin p) ℝ) (i : Fin p) => W i i` of a Wishart
+matrix of degree $`n` and scale $`S` has the law of $`S_{i i}` times a chi-squared variable with
+$`n` degrees of freedom. This holds for the Gaussian-Gram law at every natural degree and
+positive-semidefinite scale, and for the nonsingular density law at every real degree $`n > p - 1`
+and positive-definite scale. For the Gram law it includes the Dirac mass at zero, which occurs at
+degree zero and when the diagonal scale entry vanishes.
 
-Congruence by the `i`-th row of the identity matrix takes a symmetric matrix to its `1 × 1`
-principal submatrix at `i`. Both laws are thereby reduced to their one-dimensional cases
-`TauCeti.Probability.map_symmetricFinOneEquiv_wishartGramMeasure` and
-`TauCeti.Probability.map_symmetricFinOneEquiv_nonsingularWishartMeasure`.
+Congruence by the $`i`-th row of the identity matrix takes a symmetric matrix to its $`1 \times 1`
+principal submatrix at $`i`. Both laws are thereby reduced to their one-dimensional cases
+{name}`TauCeti.Probability.map_symmetricFinOneEquiv_wishartGramMeasure` and
+{name}`TauCeti.Probability.map_symmetricFinOneEquiv_nonsingularWishartMeasure`.
 
-At an interior level `u`, the diagonal quantile is
-`S i i * (2 * inverseRegularizedGamma (n / 2) u)`.
+At an interior level $`u`, the diagonal quantile is
+$`S(i, i) \cdot (2 \cdot \operatorname{inverseRegularizedGamma}(n / 2, u))`.
 Its lower endpoint limit is zero. Its upper endpoint limit is infinite, except for the Dirac
 Gram laws, whose quantiles stay at zero.
 
 ## Main results
 
-* `TauCeti.Probability.map_coe_apply_wishartGramMeasure` and
-  `TauCeti.Probability.map_coe_apply_nonsingularWishartMeasure`: the diagonal laws.
-* `TauCeti.Probability.quantile_map_coe_apply_wishartGramMeasure` and
-  `TauCeti.Probability.quantile_map_coe_apply_nonsingularWishartMeasure`: the diagonal quantiles.
+* {forward}`TauCeti.Probability.map_coe_apply_wishartGramMeasure` and
+  {forward}`TauCeti.Probability.map_coe_apply_nonsingularWishartMeasure`: the diagonal laws.
+* {forward}`TauCeti.Probability.quantile_map_coe_apply_wishartGramMeasure` and
+  {forward}`TauCeti.Probability.quantile_map_coe_apply_nonsingularWishartMeasure`: the diagonal
+  quantiles.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, Section 3.2.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, Section 3.2.
 -/
 
 public section
@@ -52,10 +58,11 @@ variable {p : ℕ} {n : ℝ} {S : Matrix (Fin p) (Fin p) ℝ}
 
 /-! ### Diagonal laws -/
 
-/-- **The diagonal entries of a Gaussian-Gram Wishart matrix are scaled chi-squared.** For a
-positive-semidefinite scale `S`, the entry `(i, i)` of a Gram matrix of `ν` independent centred
-Gaussian vectors of covariance `S` has the law of `S i i` times a chi-squared variable with `ν`
-degrees of freedom. It is the Dirac mass at zero when `ν = 0` or `S i i = 0`. -/
+/-- *The diagonal entries of a Gaussian-Gram Wishart matrix are scaled chi-squared.* For a
+positive-semidefinite scale {lean}`S`, the entry $`(i, i)` of a Gram matrix of {lean}`ν` independent
+centred Gaussian vectors of covariance {lean}`S` has the law of {lean}`S i i` times a chi-squared
+variable with {lean}`ν` degrees of freedom. It is the Dirac mass at zero when $`\nu = 0` or
+{lean}`S i i = 0`. -/
 theorem map_coe_apply_wishartGramMeasure (ν : ℕ) (hS : S.PosSemidef) (i : Fin p) :
     (wishartGramMeasure ν S).map
         (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -66,9 +73,10 @@ theorem map_coe_apply_wishartGramMeasure (ν : ℕ) (hS : S.PosSemidef) (i : Fin
     Matrix.transpose_one, Matrix.submatrix_one_mul_mul_submatrix_one,
     map_symmetricFinOneEquiv_wishartGramMeasure ν hS.diag_nonneg, Matrix.submatrix_apply]
 
-/-- **The diagonal entries of a nonsingular Wishart matrix are scaled chi-squared.** For a
-positive-definite scale `S` and a real degree `n > p - 1`, the entry `(i, i)` of a Wishart matrix
-has the law of `S i i` times a chi-squared variable with `n` degrees of freedom. -/
+/-- *The diagonal entries of a nonsingular Wishart matrix are scaled chi-squared.* For a
+positive-definite scale {lean}`S` and a real degree $`n > p - 1`, the entry $`(i, i)` of a Wishart
+matrix has the law of {lean}`S i i` times a chi-squared variable with {lean}`n` degrees of freedom.
+-/
 theorem map_coe_apply_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
     (i : Fin p) :
     (nonsingularWishartMeasure n S).map
@@ -84,8 +92,9 @@ theorem map_coe_apply_nonsingularWishartMeasure (hS : S.PosDef) (hn : (p : ℝ) 
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- A diagonal entry of a random Gaussian-Gram Wishart matrix of positive-semidefinite scale `S`
-has the law of `S i i` times a chi-squared variable with `ν` degrees of freedom. -/
+/-- A diagonal entry of a random Gaussian-Gram Wishart matrix of positive-semidefinite scale
+{lean}`S` has the law of {lean}`S i i` times a chi-squared variable with {lean}`ν` degrees of
+freedom. -/
 theorem hasLaw_coe_apply_wishartGramMeasure
     {W : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)} {ν : ℕ}
     (hW : HasLaw W (wishartGramMeasure ν S) P) (hS : S.PosSemidef) (i : Fin p) :
@@ -95,9 +104,9 @@ theorem hasLaw_coe_apply_wishartGramMeasure
       map_coe_apply_wishartGramMeasure ν hS i⟩ :
     HasLaw _ _ (wishartGramMeasure ν S)).fun_comp hW
 
-/-- A diagonal entry of a random nonsingular Wishart matrix of degree `n > p - 1` and
-positive-definite scale `S` has the law of `S i i` times a chi-squared variable with `n` degrees
-of freedom. -/
+/-- A diagonal entry of a random nonsingular Wishart matrix of degree $`n > p - 1` and
+positive-definite scale {lean}`S` has the law of {lean}`S i i` times a chi-squared variable with
+{lean}`n` degrees of freedom. -/
 theorem hasLaw_coe_apply_nonsingularWishartMeasure
     {W : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
     (hW : HasLaw W (nonsingularWishartMeasure n S) P) (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)

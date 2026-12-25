@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.Binomial.Basic
 public import TauCeti.Probability.Distributions.Multinomial.Aggregation
 public import TauCeti.Probability.Distributions.Multinomial.Marginal
 public import TauCeti.Probability.Moments.Covariance.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of the multinomial distribution
@@ -23,18 +26,18 @@ covariance bilinear form.
 
 ## Main results
 
-* `TauCeti.Probability.integral_id_map_multinomialToEuclidean_multinomialMeasure` computes the
-  Euclidean mean.
-* `TauCeti.Probability.covariance_eval_map_multinomialToEuclidean_multinomialMeasure` computes
-  every coordinate covariance.
-* `TauCeti.Probability.covMatrix_map_multinomialToEuclidean_multinomialMeasure` gives the
+* {forward}`TauCeti.Probability.integral_id_map_multinomialToEuclidean_multinomialMeasure` computes
+  the Euclidean mean.
+* {forward}`TauCeti.Probability.covariance_eval_map_multinomialToEuclidean_multinomialMeasure`
+  computes every coordinate covariance.
+* {forward}`TauCeti.Probability.covMatrix_map_multinomialToEuclidean_multinomialMeasure` gives the
   covariance matrix as a diagonal matrix minus a rank-one matrix.
-* `TauCeti.Probability.covarianceBilin_map_multinomialToEuclidean_multinomialMeasure` gives the
-  corresponding covariance bilinear form.
+* {forward}`TauCeti.Probability.covarianceBilin_map_multinomialToEuclidean_multinomialMeasure` gives
+  the corresponding covariance bilinear form.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 35.
 -/
 
@@ -50,8 +53,8 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι]
 
-/-- A coordinate of a multinomial count vector, cast to `ℝ`, has the corresponding real-valued
-binomial law. -/
+/-- A coordinate of a multinomial count vector, cast to $`\mathbb{R}`, has the corresponding
+real-valued binomial law. -/
 private theorem hasLaw_multinomial_apply (n : ℕ) (p : StdSimplex NNReal ι) (i : ι) :
     HasLaw (fun k : ι → ℕ ↦ (k i : ℝ)) Bin(ℝ, n, p.multinomialCellProbability i)
       (multinomialMeasure n p) := by
@@ -76,7 +79,7 @@ private theorem hasLaw_apply_map_multinomialToEuclidean (n : ℕ)
   simpa only [Function.comp_apply] using multinomialToEuclidean_apply k i
 
 open Classical in
-/-- Map two selected cells to `true` and all remaining cells to `false`. -/
+/-- Map two selected cells to {name}`true` and all remaining cells to {name}`false`. -/
 private def pairCellMap (i j : ι) (k : ι) : Bool :=
   decide (k = i ∨ k = j)
 
@@ -165,7 +168,7 @@ theorem integral_id_map_multinomialToEuclidean_multinomialMeasure (n : ℕ)
   simp
   ring
 
-/-- The mean of a multinomial cell count, cast to `ℝ`, is `n pᵢ`. -/
+/-- The mean of a multinomial cell count, cast to $`\mathbb{R}`, is $`n p_i`. -/
 @[simp]
 theorem integral_cast_apply_multinomialMeasure (n : ℕ) (p : StdSimplex NNReal ι) (i : ι) :
     ∫ k : ι → ℕ, (k i : ℝ) ∂multinomialMeasure n p = (n : ℝ) * p.weights i := by
@@ -173,7 +176,7 @@ theorem integral_cast_apply_multinomialMeasure (n : ℕ) (p : StdSimplex NNReal 
   simp
   ring
 
-/-- The variance of a coordinate of the Euclidean multinomial law is `n pᵢ (1 - pᵢ)`. -/
+/-- The variance of a coordinate of the Euclidean multinomial law is $`n p_i (1 - p_i)`. -/
 @[simp]
 theorem variance_eval_map_multinomialToEuclidean_multinomialMeasure (n : ℕ)
     (p : StdSimplex NNReal ι) (i : ι) :
@@ -184,7 +187,7 @@ theorem variance_eval_map_multinomialToEuclidean_multinomialMeasure (n : ℕ)
   simp
   ring
 
-/-- Distinct coordinates of the Euclidean multinomial law have covariance `-n pᵢ pⱼ`. -/
+/-- Distinct coordinates of the Euclidean multinomial law have covariance $`-n p_i p_j`. -/
 @[simp]
 theorem covariance_eval_map_multinomialToEuclidean_multinomialMeasure_of_ne (n : ℕ)
     (p : StdSimplex NNReal ι) {i j : ι} (hij : i ≠ j) :
@@ -210,7 +213,7 @@ theorem covariance_eval_map_multinomialToEuclidean_multinomialMeasure_of_ne (n :
   nlinarith
 
 open scoped Classical in
-/-- Every entry of the Euclidean multinomial covariance is `n (pᵢ δᵢⱼ - pᵢ pⱼ)`. -/
+/-- Every entry of the Euclidean multinomial covariance is $`n (p_i \delta_{ij} - p_i p_j)`. -/
 @[simp]
 theorem covariance_eval_map_multinomialToEuclidean_multinomialMeasure
     (n : ℕ) (p : StdSimplex NNReal ι) (i j : ι) :
@@ -229,7 +232,8 @@ theorem covariance_eval_map_multinomialToEuclidean_multinomialMeasure
     ring
 
 open scoped Classical in
-/-- The covariance of multinomial cell counts, cast to `ℝ`, is `n (pᵢ δᵢⱼ - pᵢ pⱼ)`. -/
+/-- The covariance of multinomial cell counts, cast to $`\mathbb{R}`, is
+$`n (p_i \delta_{ij} - p_i p_j)`. -/
 @[simp]
 theorem covariance_cast_apply_multinomialMeasure (n : ℕ) (p : StdSimplex NNReal ι) (i j : ι) :
     cov[fun k : ι → ℕ ↦ (k i : ℝ), fun k ↦ (k j : ℝ); multinomialMeasure n p] =
@@ -241,7 +245,7 @@ theorem covariance_cast_apply_multinomialMeasure (n : ℕ) (p : StdSimplex NNRea
 
 open scoped Classical in
 /-- The covariance matrix of the Euclidean multinomial law is
-`n (diag(p) - p pᵀ)`. -/
+$`n(\operatorname{diag}(p) - p(p^T))`. -/
 @[simp]
 theorem covMatrix_map_multinomialToEuclidean_multinomialMeasure
     (n : ℕ) (p : StdSimplex NNReal ι) :
@@ -254,7 +258,7 @@ theorem covMatrix_map_multinomialToEuclidean_multinomialMeasure
 
 open scoped Classical in
 /-- The covariance bilinear form of the Euclidean multinomial law is represented by
-`n (diag(p) - p pᵀ)`. -/
+$`n(\operatorname{diag}(p) - p(p^T))`. -/
 @[simp]
 theorem covarianceBilin_map_multinomialToEuclidean_multinomialMeasure
     (n : ℕ) (p : StdSimplex NNReal ι) (x y : EuclideanSpace ℝ ι) :

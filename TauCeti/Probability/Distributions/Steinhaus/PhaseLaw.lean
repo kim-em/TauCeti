@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.Measure.Haar.UnitAddTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform complex phases
 
-`TauCeti.Probability.phaseLaw` is the uniform probability law on the complex unit circle,
-viewed as a measure on `ℂ`. It is concentrated on scalars of norm one and is invariant under
-multiplication by each such scalar (`TauCeti.Probability.phaseLaw_map_const_mul`). This is the
-coefficient law of Steinhaus random sums. The invariance comes from
-`TauCeti.UnitAddCircle.map_mul_toCircle_haarAddCircle`: the circle-valued variable
-`z ↦ z.toCircle` of Haar probability on `AddCircle 1` has a rotation-invariant law.
+{forward}`TauCeti.Probability.phaseLaw` is the uniform probability law on the complex unit circle,
+viewed as a measure on $`\mathbb{C}`. It is concentrated on scalars of norm one and is invariant
+under multiplication by each such scalar ({forward}`TauCeti.Probability.phaseLaw_map_const_mul`).
+This is the coefficient law of Steinhaus random sums. The invariance comes from
+{name}`TauCeti.UnitAddCircle.map_mul_toCircle_haarAddCircle`: the circle-valued variable
+{lean}`fun z : AddCircle (1 : ℝ) => z.toCircle` of Haar probability on {lean}`AddCircle (1 : ℝ)` has
+a rotation-invariant law.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, pp. 2–14.
 -/
 
@@ -32,11 +36,12 @@ open MeasureTheory
 namespace TauCeti.Probability
 
 /-- The uniform law on the complex unit circle: the image of Haar probability on the circle
-`AddCircle 1` of period one under the first Fourier character `t ↦ exp (2 π i t)`. -/
+{lean}`AddCircle (1 : ℝ)` of period one under the first Fourier character
+$`t \mapsto \exp(2 \pi i t)`. -/
 def phaseLaw : Measure ℂ :=
   (AddCircle.haarAddCircle : Measure (AddCircle (1 : ℝ))).map (AddCircle.fourier 1)
 
-/-- The defining formula of `TauCeti.Probability.phaseLaw`. -/
+/-- The defining formula of {name}`TauCeti.Probability.phaseLaw`. -/
 theorem phaseLaw_def :
     phaseLaw =
       (AddCircle.haarAddCircle : Measure (AddCircle (1 : ℝ))).map (AddCircle.fourier 1) :=

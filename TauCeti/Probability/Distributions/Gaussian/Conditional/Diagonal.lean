@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Probability.Distributions.Gaussian.Conditional.Basic
 
+set_option doc.verso true
+
 /-!
 # Gaussian conditioning on diagonal observed covariances
 
-For a nonnegative diagonal observed covariance, the conditional mean and covariance are finite
-sums with reciprocal diagonal entries. Zero-variance observations contribute nothing (`0⁻¹ = 0`),
+For a nonnegative diagonal observed covariance, the conditional mean and covariance are finite sums
+with reciprocal diagonal entries. Zero-variance observations contribute nothing ($`0^{-1} = 0`),
 while positive-variance observations retain their reciprocal weights. In contrast, the totalized
 matrix inverse of a singular diagonal matrix is the zero matrix, losing even those weights.
 
 ## References
 
-* T. W. Anderson, *An Introduction to Multivariate Statistical Analysis*, 3rd ed., Wiley, 2003,
+* T. W. Anderson, _An Introduction to Multivariate Statistical Analysis_, 3rd ed., Wiley, 2003,
   Chapter 2.
 -/
 

@@ -12,16 +12,19 @@ public import TauCeti.Probability.Process.Array.FinitaryAction
 import TauCeti.MeasureTheory.Constructions.Cylinder.Approximation
 import TauCeti.MeasureTheory.Measure.ZeroOne
 import Mathlib.Probability.Process.FiniteDimensionalLaws
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitary actions and ergodicity for exchangeable arrays
 
-The finitely supported permutations of `ℕ` act diagonally on array path space, one permutation
-relabelling both array coordinates, and separately, by independent row and column relabelings
-(`TauCeti.Probability.Process.Array.FinitaryAction`).  For a jointly exchangeable array law, the
-diagonal action is ergodic exactly when the coordinate array is jointly dissociated.  By the
-corner-tail theorem in `Arrays.ZeroOne`, these are also equivalent to triviality of the corner-tail
-σ-algebra.
+The finitely supported permutations of $`\mathbb{N}` act diagonally on array path space, one
+permutation relabelling both array coordinates, and separately, by independent row and column
+relabelings ({module}`TauCeti.Probability.Process.Array.FinitaryAction`). For a jointly exchangeable
+array law, the diagonal action is ergodic exactly when the coordinate array is jointly dissociated.
+By the corner-tail theorem in {module}`TauCeti.Probability.Exchangeability.Arrays.ZeroOne`, these
+are also equivalent to triviality of the corner-tail σ-algebra.
 
 Together with the corner-tail theorem this closes a representation-free triangle for jointly
 exchangeable arrays: joint dissociation, triviality of the corner tail, and ergodicity of the
@@ -36,27 +39,29 @@ because finite-dimensional marginals determine the array law.
 
 ## Main declarations
 
-* `TauCeti.Probability.JointlyExchangeable.smulInvariantMeasure` — a jointly exchangeable array
-  law is invariant under the diagonal action;
-* `TauCeti.Probability.SeparatelyExchangeable.smulInvariantMeasure_pair` and its converse — separate
-  exchangeability is invariance of the law under the separate action;
-* `TauCeti.Probability.jointlyExchangeable_of_smulInvariantMeasure` — invariance under the
+* {forward}`TauCeti.Probability.JointlyExchangeable.smulInvariantMeasure` — a jointly exchangeable
+  array law is invariant under the diagonal action;
+* {forward}`TauCeti.Probability.SeparatelyExchangeable.smulInvariantMeasure_pair` and its converse —
+  separate exchangeability is invariance of the law under the separate action;
+* {forward}`TauCeti.Probability.jointlyExchangeable_of_smulInvariantMeasure` — invariance under the
   diagonal finitary action gives joint exchangeability;
-* `TauCeti.Probability.separatelyExchangeable_iff_map_pairReindex_finitary` — finite-support
-  reindexings suffice to test separate exchangeability;
-* `TauCeti.Probability.jointlyDissociated_iff_ergodicSMul` — joint dissociation is ergodicity of
-  that action for a jointly exchangeable array law;
-* `TauCeti.Probability.jointlyDissociated_iff_ergodicSMul_pair` — joint dissociation is
+* {forward}`TauCeti.Probability.separatelyExchangeable_iff_map_pairReindex_finitary` —
+  finite-support reindexings suffice to test separate exchangeability;
+* {forward}`TauCeti.Probability.jointlyDissociated_iff_ergodicSMul` — joint dissociation is
+  ergodicity of that action for a jointly exchangeable array law;
+* {forward}`TauCeti.Probability.jointlyDissociated_iff_ergodicSMul_pair` — joint dissociation is
   ergodicity of the independent row-and-column action for a separately exchangeable array law.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables", *Journal of
   Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 
-The block-swap argument adapts `Graphon/RelErgodicLinks.lean` in `cameronfreer/graphon`
-(Apache 2.0) at commit `175911f9d2e053f2a33d966658dfce0e4ae2811d`.
+The block-swap argument adapts
+[Graphon/RelErgodicLinks.lean](https://github.com/cameronfreer/graphon/blob/175911f9d2e053f2a33d966658dfce0e4ae2811d/Graphon/RelErgodicLinks.lean)
+in [cameronfreer/graphon](https://github.com/cameronfreer/graphon) (Apache 2.0) at commit
+175911f9d2e053f2a33d966658dfce0e4ae2811d.
 -/
 
 public section
@@ -98,8 +103,9 @@ private theorem measurableSet_cylinder_blockSigma {F : Finset (ℕ × ℕ)} {I :
   simpa using (measurable_blockSigma_of_mem
     (Z := fun p (x : ℕ × ℕ → α) => x p) hp)
 
-/-- Reading a cylinder on the square `I × I` through the relabelling `pairReindex π π` gives a set
-measurable for the block σ-algebra on `J × J`, when `π` maps `I` into `J`. -/
+/-- Reading a cylinder on the square $`I \times I` through the relabelling {lean}`pairReindex π π`
+gives a set measurable for the block σ-algebra on $`J \times J`, when {lean}`π` maps {lean}`I` into
+{lean}`J`. -/
 private theorem measurableSet_pairReindex_preimage_cylinder_blockSigma {F : Finset (ℕ × ℕ)}
     {I J : Finset ℕ} (π : Equiv.Perm ℕ) (hπ : ∀ i ∈ I, π i ∈ J)
     (hFI : ∀ p ∈ F, p.1 ∈ I ∧ p.2 ∈ I) {S : Set (∀ _p : F, α)} (hS : MeasurableSet S) :
@@ -121,7 +127,7 @@ private theorem measurableSet_pairReindex_preimage_cylinder_blockSigma {F : Fins
   exact hread hS
 
 /-- A law invariant under the finitary diagonal action is invariant under the diagonal
-relabelling `pairReindex π π` by a finitely supported permutation `π`. -/
+relabelling {lean}`pairReindex π π` by a finitely supported permutation {lean}`π`. -/
 private theorem map_pairReindex_eq_self_of_finite {ρ : Measure (ℕ × ℕ → α)}
     [SMulInvariantMeasure FinitaryPerm (ℕ × ℕ → α) ρ] {π : Equiv.Perm ℕ}
     (hπ : (MulAction.fixedBy ℕ π)ᶜ.Finite) : ρ.map (pairReindex π π) = ρ := by
@@ -130,8 +136,8 @@ private theorem map_pairReindex_eq_self_of_finite {ρ : Measure (ℕ × ℕ → 
   simpa only [finitaryPerm_smul_array_def, FinitaryPerm.toPerm_ofPerm, inv_inv] using
     MeasureTheory.map_smul (FinitaryPerm.ofPerm π⁻¹ hπ') ρ
 
-/-- A finitary-invariant law gives the symmetric difference of a measurable set `t` with an
-invariant set `s` the same measure after relabelling `t` by a finitary permutation. -/
+/-- A finitary-invariant law gives the symmetric difference of a measurable set {lean}`t` with an
+invariant set {lean}`s` the same measure after relabelling {lean}`t` by a finitary permutation. -/
 private theorem measure_symmDiff_pairReindex_preimage_eq {ρ : Measure (ℕ × ℕ → α)}
     [SMulInvariantMeasure FinitaryPerm (ℕ × ℕ → α) ρ] {π : Equiv.Perm ℕ}
     (hπ : (MulAction.fixedBy ℕ π)ᶜ.Finite) {s t : Set (ℕ × ℕ → α)} (hs : MeasurableSet s)
@@ -210,9 +216,9 @@ private theorem measure_eq_zero_or_one_of_jointlyDissociated
     rw [measureReal_def, measureReal_def, measureReal_def, hfactor, ENNReal.toReal_mul]
   exact ⟨t, t', h1, h2, hfactor_real⟩
 
-/-- **Joint dissociation makes the diagonal finitary-permutation action ergodic**, for a law
+/-- *Joint dissociation makes the diagonal finitary-permutation action ergodic*, for a law
 invariant under that action; joint exchangeability supplies the invariance
-(`JointlyExchangeable.smulInvariantMeasure`). -/
+({name}`JointlyExchangeable.smulInvariantMeasure`). -/
 theorem ergodicSMul_of_jointlyDissociated {ρ : Measure (ℕ × ℕ → α)} [IsZeroOrProbabilityMeasure ρ]
     [SMulInvariantMeasure FinitaryPerm (ℕ × ℕ → α) ρ]
     (hdiss : JointlyDissociated ρ fun p x => x p) :
@@ -246,7 +252,7 @@ theorem jointlyDissociated_of_ergodicSMul {ρ : Measure (ℕ × ℕ → α)} [Is
   · exact Or.inl (by simpa using measure_congr h)
   · exact Or.inr (by simpa using measure_congr h)
 
-/-- **Joint dissociation is ergodicity** for a jointly exchangeable array law.  The acting group
+/-- *Joint dissociation is ergodicity* for a jointly exchangeable array law.  The acting group
 simultaneously applies one finitely supported permutation to both coordinates. -/
 theorem jointlyDissociated_iff_ergodicSMul {ρ : Measure (ℕ × ℕ → α)} [IsZeroOrProbabilityMeasure ρ]
     (hexch : JointlyExchangeable ρ fun p x => x p) :
@@ -284,8 +290,9 @@ private theorem map_pairReindex_eq_self_of_forall_finset
     simp only [Finset.restrict_def, (hagree q hq).1, (hagree q hq).2]
   rwa [heq] at hres
 
-/-- A finite law on `ℕ × ℕ → α` invariant under the finitary diagonal action is jointly
-exchangeable: invariant under the diagonal relabelling by every permutation of `ℕ`. -/
+/-- A finite law on $`\mathbb{N} \times \mathbb{N} \to \alpha` invariant under the finitary diagonal
+action is jointly exchangeable: invariant under the diagonal relabelling by every permutation of
+$`\mathbb{N}`. -/
 theorem jointlyExchangeable_of_smulInvariantMeasure {ρ : Measure (ℕ × ℕ → α)}
     [IsFiniteMeasure ρ] [SMulInvariantMeasure FinitaryPerm (ℕ × ℕ → α) ρ] :
     JointlyExchangeable ρ fun p x => x p := by
@@ -301,13 +308,13 @@ theorem jointlyExchangeable_of_smulInvariantMeasure {ρ : Measure (ℕ × ℕ �
     exact ⟨hπ _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hp)),
       hπ _ (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hp))⟩
 
-/-- **Finitely supported permutations already test separate exchangeability.** A finite law on
+/-- *Finitely supported permutations already test separate exchangeability.* A finite law on
 array path space invariant under every pair of finitely supported axis relabellings is invariant
 under every pair of axis relabellings: the law is determined by its finite-dimensional marginals,
 and on finitely many indices any permutation agrees with a finitely supported one.
 
-This is the separate counterpart of `jointlyExchangeable_of_smulInvariantMeasure`; it is stated
-through the two permutations rather than through a group action because the two axes are
+This is the separate counterpart of {name}`jointlyExchangeable_of_smulInvariantMeasure`; it is
+stated through the two permutations rather than through a group action because the two axes are
 relabelled independently. -/
 theorem separatelyExchangeable_of_map_pairReindex_finitary
     {ρ : Measure (ℕ × ℕ → α)} [IsFiniteMeasure ρ]

@@ -13,19 +13,21 @@ import TauCeti.MeasureTheory.Measure.CharacteristicFunction.Modulus
 import TauCeti.Probability.CentralLimitTheorem.CharFun
 import TauCeti.Probability.Moments.Variance
 
+set_option doc.verso true
+
 /-!
 # Pólya's characterization of the normal law
 
-Let `X` and `Y` be independent real random variables with the same law. If `(X + Y) / √2` also has
-this law, then it is centered Gaussian. A rotation through `π / 4` in a coordinate plane gives
-this identity in law for a rotation-invariant random vector with independent coordinates.
+Let $`X` and $`Y` be independent real random variables with the same law. If $`(X + Y) / \sqrt{2}`
+also has this law, then it is centered Gaussian. A rotation through $`\pi / 4` in a coordinate plane
+gives this identity in law for a rotation-invariant random vector with independent coordinates.
 
-No moments are assumed. Writing `φ` for the common characteristic function, we have
-`φ(t / √n) ^ n = φ(t)` for every power of two `n`. At one nonzero frequency where `φ(t) ≠ 0`,
-this bounds `(1 - ‖φ(u)‖²) / u²` along `u = t / √n`. By
-`TauCeti.tendsto_one_sub_norm_charFun_sq_div_sq_atTop` the second moment must be finite.
-The mean is then zero by the scaling identity, and the dyadic subsequence in the central
-limit theorem `TauCeti.Probability.tendsto_charFun_mul_div_sqrt_pow` identifies the law.
+No moments are assumed. Writing $`\varphi` for the common characteristic function, we have
+$`\varphi(t / \sqrt{n})^n = \varphi(t)` for every power of two $`n`. At one nonzero frequency where
+$`\varphi(t) \ne 0`, this bounds $`(1 - \|\varphi(u)\|^2) / u^2` along $`u = t / \sqrt{n}`. By
+{name}`TauCeti.tendsto_one_sub_norm_charFun_sq_div_sq_atTop` the second moment must be finite. The
+mean is then zero by the scaling identity, and the dyadic subsequence in the central limit theorem
+{name}`TauCeti.Probability.tendsto_charFun_mul_div_sqrt_pow` identifies the law.
 
 ## References
 
@@ -82,7 +84,7 @@ private theorem memLp_two_of_charFun_div_sqrt_two_pow {μ : Measure ℝ} [IsProb
   linarith only [mul_le_mul_of_nonneg_left (Real.log_le_sub_one_of_pos hu)
     (Nat.cast_nonneg (α := ℝ) n)]
 
-/-- **Pólya's theorem.** If the normalized sum of two independent identically distributed
+/-- *Pólya's theorem.* If the normalized sum of two independent identically distributed
 real random variables has their common law, that law is centered Gaussian. This includes
 the point mass at zero and requires no moment assumption. -/
 public theorem ProbabilityTheory.IndepFun.hasLaw_gaussianReal_of_identDistrib_add_div_sqrt_two

@@ -8,23 +8,25 @@ module
 public import TauCeti.Probability.Distributions.VonMisesFisher.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Densities of sphere-valued von Mises–Fisher laws
 
 The natural-parameter and direction/concentration densities are taken relative to
-`uniformSphereMeasure E`, not ambient Lebesgue measure. Their normalized exponential form works
-in every positive dimension, including the two-point sphere in dimension one. Negative
-concentration gives density zero; at zero concentration the density is one. In dimension at
-least two, the positive-concentration normalizer can also be expressed using the modified
-Bessel function.
+$`\operatorname{uniformSphereMeasure}(E)`, not ambient Lebesgue measure. Their normalized
+exponential form works in every positive dimension, including the two-point sphere in dimension one.
+Negative concentration gives density zero; at zero concentration the density is one. In dimension at
+least two, the positive-concentration normalizer can also be expressed using the modified Bessel
+function.
 
-This module supplies positivity, normalization, and joint measurability of the densities
-introduced in `VonMisesFisher.Basic`. That module also supplies their Radon–Nikodym derivatives
-and the density interfaces for sphere-valued random variables.
+This module supplies positivity, normalization, and joint measurability of the densities introduced
+in {module}`TauCeti.Probability.Distributions.VonMisesFisher.Basic`. That module also supplies their
+Radon–Nikodym derivatives and the density interfaces for sphere-valued random variables.
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), §9.3.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), §9.3.
 -/
 
 public section

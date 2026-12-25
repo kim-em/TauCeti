@@ -11,15 +11,17 @@ public import TauCeti.Probability.Distributions.MultivariateLogNormal.Basic
 import TauCeti.MeasureTheory.Measure.Dirac
 import Mathlib.MeasureTheory.Function.Jacobian
 
+set_option doc.verso true
+
 /-!
 # Support and singularity of multivariate log-normal laws
 
-For positive semidefinite log-covariance `S`, the multivariate log-normal law is concentrated
-on the coordinatewise exponential of the affine space `m + range S`. Its topological support
-is the ambient closure of this image. The closure matters: exponentiation can approach the
+For positive semidefinite log-covariance $`S`, the multivariate log-normal law is concentrated on
+the coordinatewise exponential of the affine space $`m + \operatorname{range}(S)`. Its topological
+support is the ambient closure of this image. The closure matters: exponentiation can approach the
 boundary of the positive orthant along unbounded sequences in the Gaussian affine space.
 
-When `S` is not positive definite, the law is singular relative to ambient Euclidean volume.
+When $`S` is not positive definite, the law is singular relative to ambient Euclidean volume.
 This includes the Dirac fallback at invalid covariances. The proof transports a Gaussian
 null carrier through the differentiable exponential map, which preserves volume-null sets.
 No nonemptiness assumption on the finite coordinate type is needed.

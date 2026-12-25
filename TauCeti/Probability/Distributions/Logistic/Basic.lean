@@ -13,61 +13,81 @@ import TauCeti.Analysis.SpecialFunctions.Sigmoid
 import TauCeti.MeasureTheory.Integral.Exp.Decay
 import TauCeti.Probability.Distributions.Affine
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logistic distribution
 
-The logistic law with location `m` and scale `s > 0` is the law of `m + s * log (U / (1 - U))`
-for `U` uniform on the unit interval, and it is *defined* here as that pushforward of
-`uniformMeasure 0 1`. Writing `y = (x - m) / s`, its cumulative distribution function is the
-sigmoid `Real.sigmoid y = (1 + exp (-y))⁻¹`, its density is
-`exp (-y) / (s * (1 + exp (-y)) ^ 2)`, and its quantile function is
-`u ↦ m + s * log (u / (1 - u))`, the map the law was defined by.
+The logistic law with location $`m` and scale $`s > 0` is the law of
+$`m + s \cdot \log (U / (1 - U))` for $`U` uniform on the unit interval, and it is _defined_ here as
+that pushforward of {forward_lean (ns := TauCeti.Probability)}`uniformMeasure 0 1`. Writing
+$`y = (x - m) / s`, its cumulative distribution function is the sigmoid
+{forward_lean (ns := TauCeti.Probability)}`Real.sigmoid y = (1 + Real.exp (-y))⁻¹`, its density is
+$`\exp (-y) / (s \cdot (1 + \exp (-y))^2)`, and its quantile function is
+$`u \mapsto m + s \cdot \log (u / (1 - u))`, the map the law was defined by.
 
-**Boundary.** For `s ≤ 0` there is no logistic law: `logisticMeasure m s` and its density are
-*defined* to vanish there (`logisticMeasure_of_nonpos`, `logisticPDFReal_of_nonpos`). The
-density presentation `logisticMeasure_eq_withDensity` and the affine transport
-`map_affine_logisticMeasure` hold at every parameter, which is what makes the family measurable
-in its parameters with no case split.
+*Boundary.* For $`s \le 0` there is no logistic law:
+{forward_lean (ns := TauCeti.Probability)}`logisticMeasure m s` and its density are _defined_ to
+vanish there
+({forward (full := TauCeti.Probability.logisticMeasure_of_nonpos)}`logisticMeasure_of_nonpos`,
+{forward (full := TauCeti.Probability.logisticPDFReal_of_nonpos)}`logisticPDFReal_of_nonpos`). The
+density presentation
+{forward (full := TauCeti.Probability.logisticMeasure_eq_withDensity)}`logisticMeasure_eq_withDensity`
+and the affine transport
+{forward (full := TauCeti.Probability.map_affine_logisticMeasure)}`map_affine_logisticMeasure` hold
+at every parameter, which is what makes the family measurable in its parameters with no case split.
 
 ## Main definitions
 
-* `TauCeti.Probability.logisticPDFReal` — the real-valued density;
-* `TauCeti.Probability.logisticPDF` — its `ℝ≥0∞`-valued companion;
-* `TauCeti.Probability.logisticMeasure` — the law, as the image of the standard uniform law under
-  `u ↦ m + s * log (u / (1 - u))`.
+* {forward}`TauCeti.Probability.logisticPDFReal` — the real-valued density;
+* {forward}`TauCeti.Probability.logisticPDF` — its $`\mathbb{R}\ge0\infty`-valued companion;
+* {forward}`TauCeti.Probability.logisticMeasure` — the law, as the image of the standard uniform law
+  under $`u \mapsto m + s \cdot \log (u / (1 - u))`.
 
 ## Main results
 
-* `isProbabilityMeasure_logisticMeasure` — it is a probability measure when `0 < s`;
-* `hasLaw_logisticMeasure_of_hasLaw_uniformMeasure` — the logit of a standard uniform variable,
-  scaled and shifted, has the logistic law;
-* `cdf_logisticMeasure_eq` — the cdf is `Real.sigmoid ((x - m) / s)`;
-* `support_logisticMeasure` — every valid logistic law has full topological support;
-* `logisticMeasure_eq_withDensity`, `hasPDF_of_hasLaw_logisticMeasure`,
-  `pdf_eq_logisticPDF_of_hasLaw_logisticMeasure` and `rnDeriv_logisticMeasure` — the density;
-* `quantile_logisticMeasure` — the quantile is `m + s * log (u / (1 - u))`;
-* `map_affine_logisticMeasure` and `hasLaw_affine_logisticMeasure` — the affine image `a + b X`
-  of a logistic variable `X` with `b ≠ 0` is logistic with location `a + b * m` and scale
-  `|b| * s`;
-* `measurable_logisticMeasure` — the family is measurable in its two parameters.
-* the results in `ProbabilityTheory.HasLaw` transfer the cdf formula to every random variable
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_logisticMeasure)}`isProbabilityMeasure_logisticMeasure`
+  — it is a probability measure when $`0 < s`;
+* {forward (full := TauCeti.Probability.hasLaw_logisticMeasure_of_hasLaw_uniformMeasure)}`hasLaw_logisticMeasure_of_hasLaw_uniformMeasure`
+  — the logit of a standard uniform variable, scaled and shifted, has the logistic law;
+* {forward (full := TauCeti.Probability.cdf_logisticMeasure_eq)}`cdf_logisticMeasure_eq` — the cdf
+  is {forward_lean}`Real.sigmoid ((x - m) / s)`;
+* {forward (full := TauCeti.Probability.support_logisticMeasure)}`support_logisticMeasure` — every
+  valid logistic law has full topological support;
+* {forward (full := TauCeti.Probability.logisticMeasure_eq_withDensity)}`logisticMeasure_eq_withDensity`,
+  {forward (full := TauCeti.Probability.hasPDF_of_hasLaw_logisticMeasure)}`hasPDF_of_hasLaw_logisticMeasure`,
+  {forward (full := TauCeti.Probability.pdf_eq_logisticPDF_of_hasLaw_logisticMeasure)}`pdf_eq_logisticPDF_of_hasLaw_logisticMeasure`
+  and {forward (full := TauCeti.Probability.rnDeriv_logisticMeasure)}`rnDeriv_logisticMeasure` — the
+  density;
+* {forward (full := TauCeti.Probability.quantile_logisticMeasure)}`quantile_logisticMeasure` — the
+  quantile is $`m + s \cdot \log (u / (1 - u))`;
+* {forward (full := TauCeti.Probability.map_affine_logisticMeasure)}`map_affine_logisticMeasure` and
+  {forward (full := TauCeti.Probability.hasLaw_affine_logisticMeasure)}`hasLaw_affine_logisticMeasure`
+  — the affine image $`a + b X` of a logistic variable $`X` with $`b \ne 0` is logistic with
+  location $`a + b \cdot m` and scale $`|b| \cdot s`;
+* {forward (full := TauCeti.Probability.measurable_logisticMeasure)}`measurable_logisticMeasure` —
+  the family is measurable in its two parameters.
+* the results in {name}`ProbabilityTheory.HasLaw` transfer the cdf formula to every random variable
   with a logistic law.
 
 ## Implementation
 
-The cdf is computed from the definition: on the open unit interval the logit is strictly
-increasing with inverse `Real.sigmoid` (`Real.log_div_one_sub_le_iff`), so the event
-`{m + s * log (U / (1 - U)) ≤ x}` is `{U ≤ sigmoid ((x - m) / s)}` up to the null endpoint `1`.
-The density is the derivative of that cdf, so the fundamental theorem of calculus on `Set.Iic x`
-shows that `volume.withDensity logisticPDF` has the same cdf, and two finite measures on `ℝ` with
-the same cdf agree (`MeasureTheory.Measure.ext_of_Iic`). Affine transport goes through the density
-and `TauCeti.Probability.map_affine_withDensity_volume`; at a negative slope it uses that the
-standardized density `sigmoid y * (1 - sigmoid y)` is even.
+The cdf is computed from the definition: on the open unit interval the logit is strictly increasing
+with inverse {name}`Real.sigmoid` ({name}`Real.log_div_one_sub_le_iff`), so the event
+$`\{m + s \cdot \log (U / (1 - U)) \le x\}` is $`\{U \le \operatorname{sigmoid}((x - m) / s)\}` up
+to the null endpoint $`1`. The density is the derivative of that cdf, so the fundamental theorem of
+calculus on $`(-\infty, x]` shows that
+{forward_lean (ns := TauCeti.Probability)}`MeasureTheory.volume.withDensity (logisticPDF m s)` has
+the same cdf, and two finite measures on $`\mathbb{R}` with the same cdf agree
+({name}`MeasureTheory.Measure.ext_of_Iic`). Affine transport goes through the density and
+{name}`TauCeti.Probability.map_affine_withDensity_volume`; at a negative slope it uses that the
+standardized density $`\operatorname{sigmoid}(y) \cdot (1 - \operatorname{sigmoid}(y))` is even.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 23.
 -/
 
@@ -87,18 +107,18 @@ variable {m s x : ℝ}
 
 /-! ### The density -/
 
-/-- The density of the logistic law with location `m` and scale `s`, as a real-valued function:
-`exp (-y) / (s * (1 + exp (-y)) ^ 2)` with `y = (x - m) / s`.
+/-- The density of the logistic law with location {lean}`m` and scale {lean}`s`, as a real-valued
+function: $`\exp (-y) / (s \cdot (1 + \exp (-y))^2)` with $`y = (x - m) / s`.
 
-For `s ≤ 0` there is no such law and the density is `0`. -/
+For $`s \le 0` there is no such law and the density is $`0`. -/
 def logisticPDFReal (m s x : ℝ) : ℝ :=
   if 0 < s then Real.exp (-((x - m) / s)) / (s * (1 + Real.exp (-((x - m) / s))) ^ 2) else 0
 
-/-- The density of the logistic law, as a function valued in `ℝ≥0∞`. -/
+/-- The density of the logistic law, as a function valued in $`\mathbb{R}\ge0\infty`. -/
 def logisticPDF (m s x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (logisticPDFReal m s x)
 
-/-- The `ℝ≥0∞`-valued logistic density is the coercion of the real-valued one. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued logistic density is the coercion of the real-valued one. -/
 theorem logisticPDF_eq_ofReal (m s x : ℝ) :
     logisticPDF m s x = ENNReal.ofReal (logisticPDFReal m s x) := by
   rw [logisticPDF]
@@ -108,28 +128,28 @@ theorem logisticPDF_eq_ofReal (m s x : ℝ) :
 theorem logisticPDFReal_of_nonpos (hs : s ≤ 0) (m x : ℝ) : logisticPDFReal m s x = 0 := by
   rw [logisticPDFReal, ite_eq_right (not_lt.mpr hs)]
 
-/-- For a positive scale the density is `exp (-y) / (s * (1 + exp (-y)) ^ 2)` with
-`y = (x - m) / s`. -/
+/-- For a positive scale the density is $`\exp (-y) / (s \cdot (1 + \exp (-y))^2)` with
+$`y = (x - m) / s`. -/
 @[simp]
 theorem logisticPDFReal_of_pos (hs : 0 < s) (m x : ℝ) :
     logisticPDFReal m s x =
       Real.exp (-((x - m) / s)) / (s * (1 + Real.exp (-((x - m) / s))) ^ 2) := by
   rw [logisticPDFReal, ite_eq_left hs]
 
-/-- For a positive scale the density is `σ (1 - σ) / s` for the sigmoid `σ` at `(x - m) / s`,
-that is, the derivative of the cdf `x ↦ Real.sigmoid ((x - m) / s)`. -/
+/-- For a positive scale the density is $`\sigma (1 - \sigma) / s` for the sigmoid $`\sigma` at
+$`(x - m) / s`, that is, the derivative of the cdf {lean}`fun x ↦ Real.sigmoid ((x - m) / s)`. -/
 theorem logisticPDFReal_eq_sigmoid (hs : 0 < s) (m x : ℝ) :
     logisticPDFReal m s x =
       Real.sigmoid ((x - m) / s) * (1 - Real.sigmoid ((x - m) / s)) / s := by
   rw [logisticPDFReal_of_pos hs, Real.sigmoid_mul_one_sub_sigmoid, div_div, mul_comm s]
 
-/-- Outside the valid parameter range the `ℝ≥0∞`-valued density vanishes. -/
+/-- Outside the valid parameter range the $`\mathbb{R}\ge0\infty`-valued density vanishes. -/
 @[simp]
 theorem logisticPDF_of_nonpos (hs : s ≤ 0) (m x : ℝ) : logisticPDF m s x = 0 := by
   rw [logisticPDF_eq_ofReal, logisticPDFReal_of_nonpos hs, ENNReal.ofReal_zero]
 
-/-- For a positive scale the `ℝ≥0∞`-valued density is the coercion of
-`exp (-y) / (s * (1 + exp (-y)) ^ 2)` with `y = (x - m) / s`. -/
+/-- For a positive scale the $`\mathbb{R}\ge0\infty`-valued density is the coercion of
+$`\exp (-y) / (s \cdot (1 + \exp (-y))^2)` with $`y = (x - m) / s`. -/
 @[simp]
 theorem logisticPDF_of_pos (hs : 0 < s) (m x : ℝ) :
     logisticPDF m s x = ENNReal.ofReal
@@ -148,7 +168,7 @@ theorem logisticPDFReal_pos (hs : 0 < s) (m x : ℝ) : 0 < logisticPDFReal m s x
   rw [logisticPDFReal_of_pos hs]
   positivity
 
-/-- The two logistic densities agree under `ENNReal.toReal`; the density is never infinite. -/
+/-- The two logistic densities agree under {name}`ENNReal.toReal`; the density is never infinite. -/
 @[simp]
 theorem toReal_logisticPDF (m s x : ℝ) : (logisticPDF m s x).toReal = logisticPDFReal m s x :=
   ENNReal.toReal_ofReal (logisticPDFReal_nonneg m s x)
@@ -161,7 +181,8 @@ theorem measurable_uncurry_logisticPDFReal :
   exact Measurable.ite (measurableSet_lt measurable_const measurable_fst.snd) (by fun_prop)
     measurable_const
 
-/-- The `ℝ≥0∞`-valued logistic density is measurable jointly in its parameters and the point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued logistic density is measurable jointly in its parameters and
+the point. -/
 @[fun_prop]
 theorem measurable_uncurry_logisticPDF :
     Measurable fun q : (ℝ × ℝ) × ℝ => logisticPDF q.1.1 q.1.2 q.2 :=
@@ -172,13 +193,13 @@ theorem measurable_uncurry_logisticPDF :
 theorem measurable_logisticPDFReal (m s : ℝ) : Measurable (logisticPDFReal m s) :=
   measurable_uncurry_logisticPDFReal.comp (measurable_prodMk_left (x := (m, s)))
 
-/-- The `ℝ≥0∞`-valued logistic density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued logistic density is measurable. -/
 @[fun_prop]
 theorem measurable_logisticPDF (m s : ℝ) : Measurable (logisticPDF m s) :=
   (measurable_logisticPDFReal m s).ennreal_ofReal
 
 /-- The logistic density has exponentially decaying tails: it is at most
-`s⁻¹ * exp (-(s⁻¹ * |x - m|))`. -/
+$`s^{-1} \cdot \exp (-(s^{-1} \cdot |x - m|))`. -/
 private lemma logisticPDFReal_le (hs : 0 < s) (m x : ℝ) :
     logisticPDFReal m s x ≤ s⁻¹ * Real.exp (-(s⁻¹ * |x - m|)) := by
   have key : ∀ y : ℝ, Real.sigmoid y * (1 - Real.sigmoid y) ≤ Real.exp (-y) := fun y => by
@@ -208,7 +229,7 @@ theorem integrable_logisticPDFReal (m s : ℝ) : Integrable (logisticPDFReal m s
     rw [Real.norm_of_nonneg (logisticPDFReal_nonneg m s x)]
     exact logisticPDFReal_le hs m x
 
-/-- The derivative of the logistic cdf `x ↦ Real.sigmoid ((x - m) / s)` is the logistic
+/-- The derivative of the logistic cdf {lean}`fun x ↦ Real.sigmoid ((x - m) / s)` is the logistic
 density. -/
 theorem hasDerivAt_sigmoid_logisticPDFReal (hs : 0 < s) (m x : ℝ) :
     HasDerivAt (fun y => Real.sigmoid ((y - m) / s)) (logisticPDFReal m s x) x := by
@@ -230,16 +251,16 @@ theorem integral_logisticPDFReal_Iic (hs : 0 < s) (m x : ℝ) :
 
 /-! ### The measure -/
 
-/-- The logistic probability measure with location `m` and scale `s`: the law of
-`m + s * log (U / (1 - U))` for `U` uniform on the unit interval.
+/-- The logistic probability measure with location {lean}`m` and scale {lean}`s`: the law of
+$`m + s \cdot \log (U / (1 - U))` for $`U` uniform on the unit interval.
 
-For `s ≤ 0` this is the zero measure, not a probability measure; see
-`logisticMeasure_of_nonpos`. -/
+For $`s \le 0` this is the zero measure, not a probability measure; see
+{forward}`logisticMeasure_of_nonpos`. -/
 def logisticMeasure (m s : ℝ) : Measure ℝ :=
   if 0 < s then (uniformMeasure 0 1).map fun u => m + s * Real.log (u / (1 - u)) else 0
 
 /-- For a positive scale the logistic law is the image of the standard uniform law under
-`u ↦ m + s * log (u / (1 - u))`. -/
+$`u \mapsto m + s \cdot \log (u / (1 - u))`. -/
 theorem logisticMeasure_of_pos (hs : 0 < s) (m : ℝ) :
     logisticMeasure m s = (uniformMeasure 0 1).map fun u => m + s * Real.log (u / (1 - u)) := by
   rw [logisticMeasure, ite_eq_left hs]
@@ -255,16 +276,17 @@ theorem isProbabilityMeasure_logisticMeasure (hs : 0 < s) (m : ℝ) :
   rw [logisticMeasure_of_pos hs]
   infer_instance
 
-/-- **The logistic law from a uniform variable.** If `U` is uniform on the unit interval, then
-`m + s * log (U / (1 - U))` has the logistic law with location `m` and scale `s > 0`. -/
+/-- *The logistic law from a uniform variable.* If {lean}`U` is uniform on the unit interval, then
+$`m + s \cdot \log (U / (1 - U))` has the logistic law with location {lean}`m` and scale $`s > 0`.
+-/
 theorem hasLaw_logisticMeasure_of_hasLaw_uniformMeasure {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {U : Ω → ℝ} (hs : 0 < s) (m : ℝ) (hU : HasLaw U (uniformMeasure 0 1) P) :
     HasLaw (fun ω => m + s * Real.log (U ω / (1 - U ω))) (logisticMeasure m s) P := by
   rw [logisticMeasure_of_pos hs]
   exact (hasLaw_map (Real.measurable_logit_affine m s).aemeasurable).comp hU
 
-/-- The logistic law of a lower half-line: the event `{X ≤ x}` has mass
-`Real.sigmoid ((x - m) / s)`. -/
+/-- The logistic law of a lower half-line: the event $`\{X \le x\}` has mass
+{lean}`Real.sigmoid ((x - m) / s)`. -/
 theorem logisticMeasure_Iic (hs : 0 < s) (m x : ℝ) :
     logisticMeasure m s (Iic x) = ENNReal.ofReal (Real.sigmoid ((x - m) / s)) := by
   have hunif : uniformMeasure 0 1 = volume.restrict (Ioo (0 : ℝ) 1) := by
@@ -290,8 +312,8 @@ theorem logisticMeasure_Iic (hs : 0 < s) (m x : ℝ) :
     Measure.restrict_apply (Real.measurable_logit_affine m s measurableSet_Iic), hpre,
     Real.volume_Ioc, sub_zero]
 
-/-- **The cdf of the logistic law** is the sigmoid of the standardized point:
-`Real.sigmoid ((x - m) / s) = (1 + exp (-(x - m) / s))⁻¹`. -/
+/-- *The cdf of the logistic law* is the sigmoid of the standardized point:
+{lean}`Real.sigmoid ((x - m) / s) = (1 + Real.exp (-(x - m) / s))⁻¹`. -/
 theorem cdf_logisticMeasure_eq (hs : 0 < s) (m x : ℝ) :
     cdf (logisticMeasure m s) x = Real.sigmoid ((x - m) / s) := by
   have := isProbabilityMeasure_logisticMeasure hs m
@@ -325,8 +347,9 @@ theorem support_logisticMeasure (m s : ℝ) :
 
 /-! ### The density of the measure -/
 
-/-- **The density of the logistic law.** The logistic law is `volume.withDensity logisticPDF`, at
-every parameter: for `s ≤ 0` both sides are zero. -/
+/-- *The density of the logistic law.* The logistic law is
+{forward_lean (ns := TauCeti.Probability)}`MeasureTheory.volume.withDensity (logisticPDF m s)`, at
+every parameter: for $`s \le 0` both sides are zero. -/
 theorem logisticMeasure_eq_withDensity (m s : ℝ) :
     logisticMeasure m s = volume.withDensity (logisticPDF m s) := by
   rcases le_or_gt s 0 with hs | hs
@@ -349,13 +372,14 @@ theorem hasPDF_of_hasLaw_logisticMeasure (hX : HasLaw X (logisticMeasure m s) P)
   HasLaw.hasPDF (by rwa [logisticMeasure_eq_withDensity] at hX)
     (measurable_logisticPDF m s).aemeasurable
 
-/-- The density of a logistic law is `logisticPDF`. -/
+/-- The density of a logistic law is {name}`logisticPDF`. -/
 theorem pdf_eq_logisticPDF_of_hasLaw_logisticMeasure (hX : HasLaw X (logisticMeasure m s) P) :
     pdf X P volume =ᵐ[volume] logisticPDF m s :=
   HasLaw.pdf_eq (by rwa [logisticMeasure_eq_withDensity] at hX)
     (measurable_logisticPDF m s).aemeasurable
 
-/-- The Radon–Nikodym derivative of a logistic law against Lebesgue measure is `logisticPDF`. -/
+/-- The Radon–Nikodym derivative of a logistic law against Lebesgue measure is {name}`logisticPDF`.
+-/
 theorem rnDeriv_logisticMeasure (m s : ℝ) :
     (logisticMeasure m s).rnDeriv volume =ᵐ[volume] logisticPDF m s := by
   rw [logisticMeasure_eq_withDensity]
@@ -363,8 +387,8 @@ theorem rnDeriv_logisticMeasure (m s : ℝ) :
 
 /-! ### The quantile function -/
 
-/-- **The quantile function of the logistic law** is the map the law is defined by:
-`u ↦ m + s * log (u / (1 - u))` at every level `0 < u < 1`. -/
+/-- *The quantile function of the logistic law* is the map the law is defined by:
+$`u \mapsto m + s \cdot \log (u / (1 - u))` at every level $`0 < u < 1`. -/
 theorem quantile_logisticMeasure (hs : 0 < s) (m : ℝ) {u : ℝ} (hu : u ∈ Ioo 0 1) :
     (logisticMeasure m s).quantile u = m + s * Real.log (u / (1 - u)) := by
   have hcdf : cdf (logisticMeasure m s) (m + s * Real.log (u / (1 - u))) = u := by
@@ -377,10 +401,10 @@ theorem quantile_logisticMeasure (hs : 0 < s) (m : ℝ) {u : ℝ} (hu : u ∈ Io
 
 /-! ### Affine transport and parameter measurability -/
 
-/-- **Affine transport of the logistic law.** For `b ≠ 0`, the image of the logistic law with
-location `m` and scale `s` under `x ↦ a + b * x` is the logistic law with location `a + b * m` and
-scale `|b| * s`. A negative slope is absorbed by the symmetry of the logistic law about its
-location. -/
+/-- *Affine transport of the logistic law.* For $`b \ne 0`, the image of the logistic law with
+location {lean}`m` and scale {lean}`s` under $`x \mapsto a + b \cdot x` is the logistic law with
+location $`a + b \cdot m` and scale $`|b| \cdot s`. A negative slope is absorbed by the symmetry of
+the logistic law about its location. -/
 theorem map_affine_logisticMeasure (m s : ℝ) {a b : ℝ} (hb : b ≠ 0) :
     (logisticMeasure m s).map (fun x => a + b * x) = logisticMeasure (a + b * m) (|b| * s) := by
   rw [logisticMeasure_eq_withDensity, map_affine_withDensity_volume _ hb,
@@ -410,13 +434,13 @@ theorem map_affine_logisticMeasure (m s : ℝ) {a b : ℝ} (hb : b ≠ 0) :
     field_simp
 
 /-- Affine transport of a logistic random variable. For a nonzero slope, the location transforms
-to `a + b * m` and the scale to `|b| * s`. -/
+to $`a + b \cdot m` and the scale to $`|b| \cdot s`. -/
 theorem hasLaw_affine_logisticMeasure {a b : ℝ} (hb : b ≠ 0)
     (hX : HasLaw X (logisticMeasure m s) P) :
     HasLaw (fun ω ↦ a + b * X ω) (logisticMeasure (a + b * m) (|b| * s)) P :=
   (HasLaw.mk (by fun_prop) (map_affine_logisticMeasure m s hb)).fun_comp hX
 
-/-- **The logistic family is measurable in its parameters**, so it can be packaged as a
+/-- *The logistic family is measurable in its parameters*, so it can be packaged as a
 kernel. -/
 @[fun_prop]
 theorem measurable_logisticMeasure : Measurable fun p : ℝ × ℝ => logisticMeasure p.1 p.2 := by

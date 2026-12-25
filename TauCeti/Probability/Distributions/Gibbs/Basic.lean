@@ -17,37 +17,43 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import TauCeti.MeasureTheory.Measure.Tilted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gibbs law of an energy on a finite set
 
-For an energy `U : S → ℝ` on a finite set `S` and an inverse temperature `β : ℝ`, the Gibbs law
-`TauCeti.gibbs U β`, written `π_β`, gives each point `x` the mass
-`exp (-β U x) / ∑ y, exp (-β U y)`, and each set the sum of the masses of its points
-(`TauCeti.gibbs_apply`). It is the finite Boltzmann measure
-(`TauCeti.finiteBoltzmannMeasure`) of the weight `exp (-β U)` on the whole of `S`, and it is
-Mathlib's exponential tilt of the counting measure by `-β U` (`TauCeti.gibbs_eq_tilted`). It is a
-probability measure as soon as `S` is nonempty, and every point has positive mass
-(`TauCeti.gibbs_real_singleton_pos`); for every σ-algebra, each set that contains a point has
-positive mass (`TauCeti.gibbs_pos_of_mem`). At `β = 0` it is the uniform law
-(`TauCeti.gibbs_zero_right`), and it does not change when a constant is added to the energy
-(`TauCeti.gibbs_add_const`).
+For an energy $`U : S \to \mathbb{R}` on a finite set $`S` and an inverse temperature
+$`\beta : \mathbb{R}`, the Gibbs law {forward}`TauCeti.gibbs` of $`U` at $`\beta`, written
+$`\pi_{\beta}`, gives each point $`x` the mass
+$`\exp(-\beta U(x)) / \sum_{y} \exp(-\beta U(y))`, and each set the sum of the masses of its points
+({forward}`TauCeti.gibbs_apply`). It is the finite Boltzmann measure
+({name}`TauCeti.finiteBoltzmannMeasure`) of the weight $`\exp(-\beta(U))` on the whole of $`S`, and
+it is Mathlib's exponential tilt of the counting measure by $`-\beta U`
+({forward}`TauCeti.gibbs_eq_tilted`). It is a probability measure as soon as $`S` is nonempty, and
+every point has positive mass ({forward}`TauCeti.gibbs_real_singleton_pos`); for every σ-algebra,
+each set that contains a point has positive mass ({forward}`TauCeti.gibbs_pos_of_mem`). At
+$`\beta = 0` it is the uniform law ({forward}`TauCeti.gibbs_zero_right`), and it does not change
+when a constant is added to the energy ({forward}`TauCeti.gibbs_add_const`).
 
-As a function of `β`, the mass of a point `x` is differentiable, with derivative
-`π_β{x} (∑ y, π_β{y} U y - U x)`: the mass grows with `β` exactly when `U x` lies below the mean
-energy (`TauCeti.hasDerivAt_gibbs_real_singleton`). When `U` takes values in `[a, b]`, the
-derivative is at most `b - a` in absolute value (`TauCeti.abs_deriv_gibbs_real_singleton_le`), so
-the mass is `(b - a)`-Lipschitz in `β` (`TauCeti.lipschitzWith_gibbs_real_singleton`).
+As a function of $`\beta`, the mass of a point $`x` is differentiable, with derivative
+$`\pi_{\beta}\{x\} \left(\sum_{y} \pi_{\beta}\{y\} U(y) - U(x)\right)`: the mass grows with $`\beta`
+exactly when $`U(x)` lies below the mean energy
+({forward}`TauCeti.hasDerivAt_gibbs_real_singleton`). When $`U` takes values in $`[a, b]`, the
+derivative is at most $`b - a` in absolute value
+({forward}`TauCeti.abs_deriv_gibbs_real_singleton_le`), so the mass is $`(b - a)`-Lipschitz in
+$`\beta` ({forward}`TauCeti.lipschitzWith_gibbs_real_singleton`).
 
 Gibbs laws are the stationary laws of the Metropolis and Glauber dynamics, and the target laws of
-simulated annealing: as `β → ∞` the law `π_β` concentrates on the minimisers of `U`. The
-Curie–Weiss model is the Gibbs law of a mean-field Ising energy.
+simulated annealing: as $`\beta \to \infty` the law $`\pi_{\beta}` concentrates on the minimisers of
+$`U`. The Curie–Weiss model is the Gibbs law of a mean-field Ising energy.
 
 ## References
 
 * D. Mitra, F. Romeo and A. Sangiovanni-Vincentelli, *Convergence and finite-time behavior of
   simulated annealing*, Advances in Applied Probability 18 (1986), 747–771, Section 3, where the
-  derivative is equation (3.8), written in the temperature `T = 1 / β`.
+  derivative is equation (3.8), written in the temperature $`T = 1 / \beta`.
 -/
 
 public section
@@ -66,12 +72,12 @@ section Finite
 
 variable [Finite S]
 
-/-- The Gibbs law `π_β` of an energy `U` on a finite set `S` at inverse temperature `β`: the
-measure giving each point `x` the mass `exp (-β U x) / ∑ y, exp (-β U y)`
-(`TauCeti.gibbs_singleton`). It is the finite Boltzmann measure of the weight `exp (-β U)` on
-`Set.univ`, and the exponential tilt of the counting measure by `-β U`
-(`TauCeti.gibbs_eq_tilted`). It is a probability measure when `S` is nonempty, and the zero
-measure when `S` is empty. -/
+/-- The Gibbs law $`\pi_{\beta}` of an energy {lean}`U` on a finite set {lean}`S` at inverse
+temperature {lean}`β`: the measure giving each point $`x` the mass
+$`\exp(-\beta U(x)) / \sum_{y} \exp(-\beta U(y))` ({forward}`TauCeti.gibbs_singleton`). It is the
+finite Boltzmann measure of the weight $`\exp(-\beta(U))` on {name}`Set.univ`, and the exponential
+tilt of the counting measure by $`-\beta U` ({forward}`TauCeti.gibbs_eq_tilted`). It is a
+probability measure when {lean}`S` is nonempty, and the zero measure when {lean}`S` is empty. -/
 noncomputable def gibbs (U : S → ℝ) (β : ℝ) : Measure S :=
   finiteBoltzmannMeasure Set.finite_univ fun x ↦ exp (-(β * U x))
 
@@ -84,8 +90,8 @@ instance isProbabilityMeasure_gibbs [Nonempty S] (U : S → ℝ) (β : ℝ) :
   isProbabilityMeasure_finiteBoltzmannMeasure _ (fun _ _ ↦ (exp_pos _).le)
     (Finset.sum_pos (fun _ _ ↦ exp_pos _) ⟨Classical.arbitrary S, by simp⟩)
 
-/-- **The Gibbs law does not change when a constant is added to the energy**: the factor
-`exp (-β c)` cancels between the weights and their sum. -/
+/-- *The Gibbs law does not change when a constant is added to the energy*: the factor
+$`\exp(-\beta(c))` cancels between the weights and their sum. -/
 theorem gibbs_add_const (U : S → ℝ) (c β : ℝ) : gibbs (fun x ↦ U x + c) β = gibbs U β := by
   have h (x : S) : exp (-(β * (U x + c))) = exp (-(β * c)) * exp (-(β * U x)) := by
     rw [← exp_add]
@@ -100,7 +106,7 @@ section Fintype
 variable [Fintype S]
 
 /-- The Gibbs law is the weighted sum of the point masses, with weights
-`exp (-β U x) / ∑ y, exp (-β U y)`. -/
+$`\exp(-\beta U(x)) / \sum_{y} \exp(-\beta U(y))`. -/
 theorem gibbs_eq_sum_smul_dirac (U : S → ℝ) (β : ℝ) :
     gibbs U β =
       ∑ x, ENNReal.ofReal (exp (-(β * U x)) / ∑ y, exp (-(β * U y))) • Measure.dirac x := by
@@ -132,8 +138,9 @@ theorem gibbs_real_singleton (U : S → ℝ) (β : ℝ) (x : S) :
 
 /-! ### Dependence on the inverse temperature -/
 
-/-- **The derivative of a point mass in the inverse temperature**: the mass of `x` has derivative
-`π_β{x} (∑ y, π_β{y} U y - U x)`, the mass times the excess of the mean energy over `U x`. -/
+/-- *The derivative of a point mass in the inverse temperature*: the mass of {lean}`x` has
+derivative $`\pi_{\beta}\{x\} \left(\sum_{y} \pi_{\beta}\{y\} U(y) - U(x)\right)`, the mass times
+the excess of the mean energy over {lean}`U x`. -/
 theorem hasDerivAt_gibbs_real_singleton (U : S → ℝ) (β : ℝ) (x : S) :
     HasDerivAt (fun β ↦ (gibbs U β).real {x})
       ((gibbs U β).real {x} * (∑ y, (gibbs U β).real {y} * U y - U x)) β := by
@@ -182,14 +189,14 @@ theorem gibbs_real_singleton_pos (U : S → ℝ) (β : ℝ) (x : S) : 0 < (gibbs
   rw [gibbs_real_singleton]
   exact div_pos (exp_pos _) (sum_exp_neg_mul_pos U β x)
 
-/-- **The Gibbs law is an exponential tilt of the counting measure**, by the potential `-β U`. -/
+/-- *The Gibbs law is an exponential tilt of the counting measure*, by the potential $`-\beta U`. -/
 theorem gibbs_eq_tilted (U : S → ℝ) (β : ℝ) :
     gibbs U β = Measure.count.tilted fun x ↦ -(β * U x) := by
   cases nonempty_fintype S
   refine Measure.ext_iff_singleton.2 fun x ↦ ?_
   rw [gibbs_singleton, tilted_singleton, integral_count, Measure.count_singleton, mul_one]
 
-/-- **At infinite temperature the Gibbs law is uniform.** -/
+/-- *At infinite temperature the Gibbs law is uniform.* -/
 @[simp]
 theorem gibbs_zero_right (U : S → ℝ) : gibbs U 0 = uniformOn Set.univ := by
   simp only [gibbs_def, zero_mul, neg_zero, exp_zero]
@@ -197,9 +204,9 @@ theorem gibbs_zero_right (U : S → ℝ) : gibbs U 0 = uniformOn Set.univ := by
 
 /-! ### Lipschitz dependence on the inverse temperature -/
 
-/-- **The point masses of the Gibbs law vary slowly with the inverse temperature.** If the
-energy takes values in `[a, b]`, then the derivative in `β` of each point mass is at most
-`b - a` in absolute value. -/
+/-- *The point masses of the Gibbs law vary slowly with the inverse temperature.* If the
+energy takes values in $`[a, b]`, then the derivative in {lean}`β` of each point mass is at most
+$`b - a` in absolute value. -/
 theorem abs_deriv_gibbs_real_singleton_le {U : S → ℝ} {a b : ℝ} (ha : ∀ y, a ≤ U y)
     (hb : ∀ y, U y ≤ b) (β : ℝ) (x : S) :
     |deriv (fun β ↦ (gibbs U β).real {x}) β| ≤ b - a := by
@@ -218,8 +225,8 @@ theorem abs_deriv_gibbs_real_singleton_le {U : S → ℝ} {a b : ℝ} (ha : ∀ 
         mul_le_mul measureReal_le_one hdiff (abs_nonneg _) zero_le_one
     _ = b - a := one_mul _
 
-/-- **The point masses of the Gibbs law are Lipschitz in the inverse temperature.** If the energy
-takes values in `[a, b]`, then `β ↦ π_β{x}` is `(b - a)`-Lipschitz. -/
+/-- *The point masses of the Gibbs law are Lipschitz in the inverse temperature.* If the energy
+takes values in $`[a, b]`, then $`\beta \mapsto \pi_{\beta}\{x\}` is $`(b - a)`-Lipschitz. -/
 theorem lipschitzWith_gibbs_real_singleton {U : S → ℝ} {a b : ℝ} (ha : ∀ y, a ≤ U y)
     (hb : ∀ y, U y ≤ b) (x : S) :
     LipschitzWith (b - a).toNNReal fun β ↦ (gibbs U β).real {x} := by

@@ -6,22 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Exchangeability.IID
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant mixing measures
 
-This file characterizes `MixedIIDWith` for a constant mixing representative. It is equivalent to
-plain independence with common marginal law.
+This file characterizes {name (full := TauCeti.Probability.MixedIIDWith)}`MixedIIDWith` for a
+constant mixing representative. It is equivalent to plain independence with common marginal law.
 
 ## Main results
 
-* `MixedIIDWith.blockLaw_eq_pi_of_const`,
-  `MixedIIDWith.map_eq_of_const` — what a constant mixing representative says: every injective
-  block law is the `m`-fold product of `p`, and every coordinate has law `p`.  Coordinate a.e.
-  measurability is not special to a constant representative; `MixedIIDWith` carries it by
-  definition.
-* `mixedIIDWith_const_iff_iIndepFun_and_map_eq` — a constant `p` is a mixing representative exactly
-  when the coordinates are a.e. measurable and independent with common law `p`.
+* {forward (full := TauCeti.Probability.MixedIIDWith.blockLaw_eq_pi_of_const)}`MixedIIDWith.blockLaw_eq_pi_of_const`,
+  {forward (full := TauCeti.Probability.MixedIIDWith.map_eq_of_const)}`MixedIIDWith.map_eq_of_const`
+  — what a constant mixing representative says: every injective block law is the $`m`-fold product
+  of $`p`, and every coordinate has law $`p`. Coordinate a.e. measurability is not special to a
+  constant representative; {name (full := TauCeti.Probability.MixedIIDWith)}`MixedIIDWith` carries
+  it by definition.
+* {forward (full := TauCeti.Probability.mixedIIDWith_const_iff_iIndepFun_and_map_eq)}`mixedIIDWith_const_iff_iIndepFun_and_map_eq`
+  — a constant $`p` is a mixing representative exactly when the coordinates are a.e. measurable and
+  independent with common law $`p`.
 -/
 
 public section
@@ -37,7 +42,7 @@ namespace Probability
 variable {Ω α ι : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
 /-- A constant mixing representative says exactly that every injective block law is the
-corresponding product of `p`. -/
+corresponding product of {lean}`p`. -/
 theorem MixedIIDWith.blockLaw_eq_pi_of_const {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : ι → Ω → α} {p : ProbabilityMeasure α} (h : MixedIIDWith μ X fun _ => p)
     {m : ℕ} (k : Fin m → ι) (hk : Function.Injective k) :
@@ -45,7 +50,8 @@ theorem MixedIIDWith.blockLaw_eq_pi_of_const {μ : Measure Ω} [IsProbabilityMea
   rw [h.blockLaw_eq_mixture k hk, Measure.bind_const, measure_univ, one_smul,
     ProbabilityMeasure.toMeasure_pi]
 
-/-- Every coordinate of a family with a constant mixing representative `p` has law `p`. -/
+/-- Every coordinate of a family with a constant mixing representative {lean}`p` has law {lean}`p`.
+-/
 theorem MixedIIDWith.map_eq_of_const {μ : Measure Ω} [IsProbabilityMeasure μ] {X : ι → Ω → α}
     {p : ProbabilityMeasure α} (h : MixedIIDWith μ X fun _ => p) (i : ι) :
     μ.map (X i) = (p : Measure α) := by
@@ -62,8 +68,8 @@ theorem MixedIIDWith.map_eq_of_const {μ : Measure Ω} [IsProbabilityMeasure μ]
     _ = (p : Measure α) := (measurePreserving_eval (fun _ : Fin 1 => (p : Measure α)) 0).map_eq
 
 /-- The coordinates of a process with a constant mixing representative are independent. Along an
-injective selection the block law is a product measure, and `Measure.pi` on a finite index set is
-exactly what independence of that finite subfamily means. -/
+injective selection the block law is a product measure, and {name}`Measure.pi` on a finite index set
+is exactly what independence of that finite subfamily means. -/
 theorem MixedIIDWith.iIndepFun_of_const {μ : Measure Ω} [IsProbabilityMeasure μ] {X : ι → Ω → α}
     {p : ProbabilityMeasure α} (h : MixedIIDWith μ X fun _ => p) : iIndepFun X μ := by
   have hX : ∀ i, AEMeasurable (X i) μ := h.aemeasurable
@@ -104,8 +110,8 @@ theorem MixedIIDWith.iIndepFun_of_const {μ : Measure Ω} [IsProbabilityMeasure 
     _ = Measure.pi fun j : s => μ.map (X (j : ι)) :=
         congrArg Measure.pi (funext fun j => (h.map_eq_of_const j).symm)
 
-/-- **A constant mixing representative means plain i.i.d.**: `fun _ => p` witnesses `MixedIIDWith`
-exactly when the coordinates are independent and each has law `p`. -/
+/-- *A constant mixing representative means plain i.i.d.*: {lean}`fun _ => p` witnesses
+{name}`MixedIIDWith` exactly when the coordinates are independent and each has law {lean}`p`. -/
 theorem mixedIIDWith_const_iff_iIndepFun_and_map_eq {μ : Measure Ω} [IsProbabilityMeasure μ]
     {X : ι → Ω → α} {p : ProbabilityMeasure α} :
     (MixedIIDWith μ X fun _ => p) ↔

@@ -11,6 +11,8 @@ public import TauCeti.Probability.Distributions.Dirichlet.Density
 public import TauCeti.MeasureTheory.Measure.Dirac
 import Mathlib.Analysis.Calculus.FDeriv.WithLp
 
+set_option doc.verso true
+
 /-!
 # Support and singularity of simplex logistic-normal laws
 
@@ -20,18 +22,19 @@ semidefinite covariance, its topological support is the ambient closure of that 
 sequences in the affine space can approach the boundary of the simplex after normalized
 exponentiation.
 
-A covariance that is not positive definite gives a law singular relative to the reference
-measure obtained by pushing deleted-coordinate Lebesgue measure through `dirichletChart`.
-This includes invalid-covariance Dirac fallbacks. The reference measure is on the simplex's
-affine hyperplane, rather than the full ambient Euclidean space.
+A covariance that is not positive definite gives a law singular relative to the reference measure
+obtained by pushing deleted-coordinate Lebesgue measure through
+{name}`TauCeti.Probability.dirichletChart`. This includes invalid-covariance Dirac fallbacks. The
+reference measure is on the simplex's affine hyperplane, rather than the full ambient Euclidean
+space.
 
 The support and null-set transport follow the pattern of
-`TauCeti.Probability.support_multivariateLogNormalMeasure`: Gaussian support and singularity
-are transported through an injective smooth coordinate map.
+{name (scope := "TauCeti.Probability.Distributions.MultivariateLogNormal.Support")}`TauCeti.Probability.support_multivariateLogNormalMeasure`:
+Gaussian support and singularity are transported through an injective smooth coordinate map.
 
 ## References
 
-* J. Aitchison and S. M. Shen, *Logistic-normal distributions: Some properties and uses*,
+* J. Aitchison and S. M. Shen, _Logistic-normal distributions: Some properties and uses_,
   Biometrika 67(2), 261–272, 1980.
 -/
 

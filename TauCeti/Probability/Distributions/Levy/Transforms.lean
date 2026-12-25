@@ -11,24 +11,29 @@ import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.InverseGaussian.Transforms
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 
+set_option doc.verso true
+
 /-!
 # Moment-generating function of the Lévy distribution
 
-The Lévy law with location `m` and positive scale `c` has exponential moments exactly at `t ≤ 0`
-(`integrableExpSet_id_levyMeasure`). On that half-line its moment-generating function is
+The Lévy law with location $`m` and positive scale $`c` has exponential moments exactly at
+$`t \le 0`
+({name (scope := "TauCeti.Probability.Distributions.Levy.Moments")}`TauCeti.Probability.integrableExpSet_id_levyMeasure`).
+On that half-line its moment-generating function is
 
-`M(t) = exp (m t - √(-2 c t))`,
+$`M(t) = \exp (m t - \sqrt{-2 c t})`,
 
-and its cumulant-generating function is `m t - √(-2 c t)`.
+and its cumulant-generating function is $`m t - \sqrt{-2 c t}`.
 
-For `t < 0`, the standard Lévy density reweighted by `exp (t x)` is `exp (-√(-2 t))` times the
-inverse Gaussian density with mean `1 / √(-2 t)` and shape `1`
-(`inverseGaussianPDFReal_mul_exp_eq_levyPDFReal_mul_exp`), so the normalization of that density
-gives the standard value. Positive affine transport gives the general one.
+For $`t < 0`, the standard Lévy density reweighted by $`\exp(t(x))` is $`\exp (-\sqrt{-2 t})` times
+the inverse Gaussian density with mean $`1 / \sqrt{-2 t}` and shape $`1`
+({name (full := TauCeti.Probability.inverseGaussianPDFReal_mul_exp_eq_levyPDFReal_mul_exp)}`inverseGaussianPDFReal_mul_exp_eq_levyPDFReal_mul_exp`),
+so the normalization of that density gives the standard value. Positive affine transport gives the
+general one.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer (2020),
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer (2020),
   chapter 1.
 -/
 
@@ -64,16 +69,16 @@ private theorem mgf_id_levyMeasure_zero_one (ht : t ≤ 0) :
   · let _ := isProbabilityMeasure_levyMeasure one_pos 0
     simp
 
-/-- **The moment-generating function of a Lévy law** with location `m` and positive scale `c` is
-`exp (m t - √(-2 c t))` on its exponential-integrability domain `t ≤ 0`. -/
+/-- *The moment-generating function of a Lévy law* with location {lean}`m` and positive scale
+{lean}`c` is $`\exp (m t - \sqrt{-2 c t})` on its exponential-integrability domain $`t \le 0`. -/
 theorem mgf_id_levyMeasure (hc : 0 < c) (m : ℝ) (ht : t ≤ 0) :
     mgf id (levyMeasure m c) t = exp (m * t - √(-2 * c * t)) := by
   rw [levyMeasure_eq_map_affine_levyMeasure_zero_one hc, mgf_id_map_affine,
     mgf_id_levyMeasure_zero_one (mul_nonpos_of_nonneg_of_nonpos hc.le ht), ← exp_add, mul_assoc,
     sub_eq_add_neg]
 
-/-- **The cumulant-generating function of a Lévy law** with location `m` and positive scale `c`
-is `m t - √(-2 c t)` on its exponential-integrability domain `t ≤ 0`. -/
+/-- *The cumulant-generating function of a Lévy law* with location {lean}`m` and positive scale
+{lean}`c` is $`m t - \sqrt{-2 c t}` on its exponential-integrability domain $`t \le 0`. -/
 theorem cgf_id_levyMeasure (hc : 0 < c) (m : ℝ) (ht : t ≤ 0) :
     cgf id (levyMeasure m c) t = m * t - √(-2 * c * t) := by
   rw [cgf, mgf_id_levyMeasure hc m ht, log_exp]

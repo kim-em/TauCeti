@@ -10,40 +10,44 @@ public import TauCeti.Probability.Cdf
 public import TauCeti.Analysis.SpecialFunctions.IncompleteGamma.Basic
 import TauCeti.Probability.Distributions.Gamma.Cdf
 import TauCeti.Probability.Distributions.Gamma.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cdf of hypoexponential laws
 
 For a nonempty family of positive rates, the hypoexponential cdf is continuous, vanishes on
-`(-∞, 0]`, increases strictly on `[0, ∞)`, and stays below one at every finite point. These
-properties follow from absolute continuity and the exact support `[0, ∞)`, so they hold for
-arbitrary repeated rates. They make the quantile the unique positive root of the cdf.
+$`(-\infty, 0]`, increases strictly on $`[0, \infty)`, and stays below one at every finite point.
+These properties follow from absolute continuity and the exact support $`[0, \infty)`, so they hold
+for arbitrary repeated rates. They make the quantile the unique positive root of the cdf.
 
 The cdf also has a closed form. Integrating the density of
-`TauCeti.Probability.hypoexponentialPDFReal_eq_sum_gammaPDFReal` term by term writes it as the
-combination `∑ ρ, ∑ k, A ρ k / ρ ^ k * P(k, ρ * x)` of Erlang cdfs, where `ρ` runs over the
-distinct rates, `1 ≤ k` is at most the multiplicity of `ρ`, and `A ρ k` are the partial-fraction
-coefficients `TauCeti.Probability.hypoexponentialCoeff r ρ k`. For integer shape `k`,
-`P(k, y) = 1 - exp (-y) * ∑ j < k, y ^ j / j!`, and the weights `A ρ k / ρ ^ k` sum to one, so
-for `x ≥ 0`
+{name}`TauCeti.Probability.hypoexponentialPDFReal_eq_sum_gammaPDFReal` term by term writes it as the
+combination $`\sum_{\rho} \sum_{k} \frac{A \rho k}{\rho^k} P(k, \rho x)` of Erlang cdfs, where
+$`\rho` runs over the distinct rates, $`1 \le k` is at most the multiplicity of $`\rho`, and
+$`A \rho k` are the partial-fraction coefficients
+{name}`TauCeti.Probability.hypoexponentialCoeff` of the rates $`r`, $`\rho` and $`k`.
+For integer shape $`k`, $`P(k, y) = 1 - \exp(-y) \sum_{j < k} \frac{y^j}{j!}`, and the weights
+$`A \rho k / \rho^k` sum to one, so for $`x \ge 0`
 
-`F x = 1 - ∑ ρ, ∑ k, A ρ k / ρ ^ k * exp (-(ρ * x)) * ∑ j < k, (ρ * x) ^ j / j!`.
+$`F(x) = 1 - \sum_{\rho} \sum_{k} \frac{A \rho k}{\rho^k} \exp(-(\rho x)) \sum_{j < k} \frac{(\rho x)^j}{j!}`.
 
 ## Main results
 
-* `TauCeti.Probability.strictMonoOn_cdf_hypoexponentialMeasure`: the cdf increases strictly on
-  `[0, ∞)`.
-* `TauCeti.Probability.cdf_hypoexponentialMeasure_eq_integral`: the cdf as the integral of the
-  density.
-* `TauCeti.Probability.cdf_hypoexponentialMeasure_eq_sum_regularizedGamma`: the cdf as a
+* {forward}`TauCeti.Probability.strictMonoOn_cdf_hypoexponentialMeasure`: the cdf increases strictly
+  on $`[0, \infty)`.
+* {forward}`TauCeti.Probability.cdf_hypoexponentialMeasure_eq_integral`: the cdf as the integral of
+  the density.
+* {forward}`TauCeti.Probability.cdf_hypoexponentialMeasure_eq_sum_regularizedGamma`: the cdf as a
   combination of Erlang cdfs.
-* `TauCeti.Probability.cdf_hypoexponentialMeasure_eq`: the closed-form cdf.
-* `TauCeti.Probability.cdf_hypoexponentialMeasure_of_injective`: the closed form for pairwise
-  distinct rates, `1 - ∑ i, exp (-(r i * x)) * ∏ j ≠ i, r j / (r j - r i)`.
+* {forward}`TauCeti.Probability.cdf_hypoexponentialMeasure_eq`: the closed-form cdf.
+* {forward}`TauCeti.Probability.cdf_hypoexponentialMeasure_of_injective`: the closed form for
+  pairwise distinct rates, $`1 - \sum_{i} \exp(-(r(i) x)) \prod_{j \ne i} \frac{r(j)}{r(j) - r(i)}`.
 
 ## References
 
-* S. M. Ross, *Introduction to Probability Models*, 12th ed., Academic Press (2019), Chapter 5.
+* S. M. Ross, _Introduction to Probability Models_, 12th ed., Academic Press (2019), Chapter 5.
 -/
 
 public section
@@ -60,7 +64,7 @@ theorem continuous_cdf_hypoexponentialMeasure (hr : ∀ i, 0 < r i) :
   let _ := isProbabilityMeasure_hypoexponentialMeasure hr
   exact Measure.continuous_cdf_of_noAtoms _
 
-/-- A nonempty hypoexponential cdf with positive rates increases strictly on `[0, ∞)`. -/
+/-- A nonempty hypoexponential cdf with positive rates increases strictly on $`[0, \infty)`. -/
 theorem strictMonoOn_cdf_hypoexponentialMeasure (hr : ∀ i, 0 < r i) :
     StrictMonoOn (cdf (hypoexponentialMeasure r)) (Ici 0) := by
   let _ := isProbabilityMeasure_hypoexponentialMeasure hr
@@ -96,8 +100,8 @@ section ClosedForm
 
 open scoped Finset Nat
 
-/-- For positive rates, the hypoexponential cdf at `x` is the integral of the density over
-`(-∞, x]`. -/
+/-- For positive rates, the hypoexponential cdf at {lean}`x` is the integral of the density over
+$`(-\infty, x]`. -/
 theorem cdf_hypoexponentialMeasure_eq_integral (hr : ∀ i, 0 < r i) (x : ℝ) :
     cdf (hypoexponentialMeasure r) x = ∫ t in Iic x, hypoexponentialPDFReal r t := by
   let _ := isProbabilityMeasure_hypoexponentialMeasure hr
@@ -107,11 +111,11 @@ theorem cdf_hypoexponentialMeasure_eq_integral (hr : ∀ i, 0 < r i) (x : ℝ) :
   rw [← integral_eq_lintegral_of_nonneg_ae (ae_of_all _ (hypoexponentialPDFReal_nonneg r))
     (by fun_prop)]
 
-/-- **The hypoexponential cdf as a signed Erlang combination.** For positive rates, the
-hypoexponential cdf is the signed linear combination of the Erlang cdfs `P(k, ρ * x)` with the
-partial-fraction weights
-`A ρ k / ρ ^ k` of `TauCeti.Probability.hypoexponentialPDFReal_eq_sum_gammaPDFReal`. No sign
-hypothesis on `x` is needed, since both sides vanish on `(-∞, 0]`. -/
+/-- *The hypoexponential cdf as a signed Erlang combination.* For positive rates, the
+hypoexponential cdf is the signed linear combination of the Erlang cdfs $`P(k, \rho \cdot x)` with
+the partial-fraction weights $`A \rho k / \rho^k` of
+{name}`TauCeti.Probability.hypoexponentialPDFReal_eq_sum_gammaPDFReal`. No sign hypothesis on
+{lean}`x` is needed, since both sides vanish on $`(-\infty, 0]`. -/
 theorem cdf_hypoexponentialMeasure_eq_sum_regularizedGamma (hr : ∀ i, 0 < r i) (x : ℝ) :
     cdf (hypoexponentialMeasure r) x = ∑ ρ ∈ Finset.univ.image r, ∑ k ∈ Finset.Icc 1 #{i | r i = ρ},
       hypoexponentialCoeff r ρ k / ρ ^ k * regularizedGamma k (ρ * x) := by
@@ -132,14 +136,14 @@ theorem cdf_hypoexponentialMeasure_eq_sum_regularizedGamma (hr : ∀ i, 0 < r i)
   rw [integral_const_mul, ← cdf_gammaMeasure_eq_integral (hk ρ k hk') (hρ ρ hρ'),
     cdf_gammaMeasure_eq (hk ρ k hk') (hρ ρ hρ')]
 
-/-- **The closed-form hypoexponential cdf.** For a nonempty family of positive rates and
-`x ≥ 0`,
+/-- *The closed-form hypoexponential cdf.* For a nonempty family of positive rates and
+$`x \ge 0`,
 
-`F x = 1 - ∑ ρ, ∑ k ∈ [1, m ρ], A ρ k / ρ ^ k * exp (-(ρ * x)) * ∑ j < k, (ρ * x) ^ j / j!`,
+$`F(x) = 1 - \sum_{\rho} \sum_{k \in [1, m(\rho)]} \frac{A \rho k}{\rho^k} \exp(-(\rho x)) \sum_{j < k} \frac{(\rho x)^j}{j!}`,
 
-where `ρ` runs over the distinct rates, `m ρ` is the multiplicity of `ρ` and
-`A ρ k = hypoexponentialCoeff r ρ k`. Below zero the cdf vanishes by
-`TauCeti.Probability.cdf_hypoexponentialMeasure_of_nonpos`. -/
+where $`\rho` runs over the distinct rates, $`m \rho` is the multiplicity of $`\rho` and
+$`A(\rho, k) = \operatorname{hypoexponentialCoeff}(r, \rho, k)`. Below zero the cdf vanishes by
+{name}`TauCeti.Probability.cdf_hypoexponentialMeasure_of_nonpos`. -/
 theorem cdf_hypoexponentialMeasure_eq (hr : ∀ i, 0 < r i) (hx : 0 ≤ x) :
     cdf (hypoexponentialMeasure r) x =
       1 - ∑ ρ ∈ Finset.univ.image r, ∑ k ∈ Finset.Icc 1 #{i | r i = ρ},
@@ -155,8 +159,8 @@ theorem cdf_hypoexponentialMeasure_eq (hr : ∀ i, 0 < r i) (hx : 0 ≤ x) :
     (mul_nonneg (hr i).le hx)]
   ring
 
-/-- **Distinct rates.** For pairwise distinct positive rates and `x ≥ 0`, the cdf is
-`1 - ∑ i, exp (-(r i * x)) * ∏ j ≠ i, r j / (r j - r i)`. -/
+/-- *Distinct rates.* For pairwise distinct positive rates and $`x \ge 0`, the cdf is
+{lean}`1 - ∑ i, exp (-(r i * x)) * ∏ j ≠ i, r j / (r j - r i)`. -/
 theorem cdf_hypoexponentialMeasure_of_injective [DecidableEq ι]
     (hr : ∀ i, 0 < r i) (hinj : Function.Injective r) (hx : 0 ≤ x) :
     cdf (hypoexponentialMeasure r) x =

@@ -10,46 +10,54 @@ public import TauCeti.Probability.Distributions.MultivariateT.PDF
 import TauCeti.Probability.Distributions.Gamma.Measurability
 import TauCeti.Probability.Distributions.Gaussian.Conditional.Measurability
 import TauCeti.Probability.Distributions.MultivariateT.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional multivariate t laws
 
-Partition a multivariate t vector with location `m`, positive-semidefinite scale `S` and `ν > 0`
-degrees of freedom into a retained block indexed by `ι` and an observed block indexed by `κ`. If
-the observed scale block `S₂₂` is positive definite, the conditional law of the retained block
-given the observed value `x₂` is again multivariate t. It has `ν + card κ` degrees of freedom, the
-Gaussian regression mean `m₁ + S₁₂ S₂₂⁻¹ (x₂ - m₂)`, and scale
+Partition a multivariate t vector with location $`m`, positive-semidefinite scale $`S` and
+$`\nu > 0` degrees of freedom into a retained block indexed by $`\iota` and an observed block
+indexed by $`\kappa`. If the observed scale block $`S_{22}` is positive definite, the conditional
+law of the retained block given the observed value $`x_2` is again multivariate t. It has
+$`\nu + \operatorname{card} \kappa` degrees of freedom, the Gaussian regression mean
+$`m_1 + S_{12} S_{22}^{-1} (x_2 - m_2)`, and scale
 
-`((ν + q) / (ν + card κ)) • (S₁₁ - S₁₂ S₂₂⁻¹ S₂₁)`, where `q = ⟪x₂ - m₂, S₂₂⁻¹ (x₂ - m₂)⟫`.
+$`((\nu + q) / (\nu + \operatorname{card} \kappa)) \cdot (S_{11} - S_{12} S_{22}^{-1} S_{21})`,
+where $`q = \langle x_2 - m_2, S_{22}^{-1} (x_2 - m_2) \rangle`.
 
-Unlike the Gaussian case, the conditional scale depends on the observed value through `q`, and
+Unlike the Gaussian case, the conditional scale depends on the observed value through $`q`, and
 the degrees of freedom grow with the number of observed coordinates. The retained scale block,
 and hence the conditional scale, may be singular.
 
 ## Implementation notes
 
 The proof uses the Gamma precision representation
-`TauCeti.Probability.multivariateTMeasure_smul_eq_bind_gammaMeasure`: given a precision `τ`, the
-vector is Gaussian with covariance `τ⁻¹ • S`, so the retained block given `x₂` is Gaussian with
-the regression mean and covariance `τ⁻¹ • (S₁₁ - S₁₂ S₂₂⁻¹ S₂₁)`. Given `x₂` alone, the precision
-has a Gamma law of shape `(ν + card κ) / 2` and rate `(ν + q) / 2`
-(`TauCeti.Probability.lintegral_gammaMeasure_lintegral_multivariateGaussian`); mixing the
+{name}`TauCeti.Probability.multivariateTMeasure_smul_eq_bind_gammaMeasure`: given a precision
+$`\tau`, the vector is Gaussian with covariance $`\tau^{-1} \cdot S`, so the retained block given
+$`x_2` is Gaussian with the regression mean and covariance
+$`\tau^{-1} \cdot (S_{11} - S_{12} S_{22}^{-1} S_{21})`. Given $`x_2` alone, the precision has a
+Gamma law of shape $`(\nu + \operatorname{card} \kappa) / 2` and rate $`(\nu + q) / 2`
+({name}`TauCeti.Probability.lintegral_gammaMeasure_lintegral_multivariateGaussian`); mixing the
 Gaussian conditional laws over it gives the multivariate t law above.
 
 ## Main definitions
 
-* `EuclideanSpace.multivariateTCondKernel`: the conditional multivariate t Markov kernel.
+* {forward}`EuclideanSpace.multivariateTCondKernel`: the conditional multivariate t Markov kernel.
 
 ## Main results
 
-* `EuclideanSpace.map_snd_fst_multivariateTMeasure`: the joint law factors into the observed
-  multivariate t marginal and the conditional kernel.
-* `TauCeti.Probability.condDistrib_multivariateTMeasure`: the conditional-distribution formula.
-* `EuclideanSpace.isMarkovKernel_multivariateTCondKernel`: valid parameters give a Markov kernel.
+* {forward}`EuclideanSpace.map_snd_fst_multivariateTMeasure`: the joint law factors into the
+  observed multivariate t marginal and the conditional kernel.
+* {forward}`TauCeti.Probability.condDistrib_multivariateTMeasure`: the conditional-distribution
+  formula.
+* {forward}`EuclideanSpace.isMarkovKernel_multivariateTCondKernel`: valid parameters give a Markov
+  kernel.
 
 ## References
 
-* S. Kotz and S. Nadarajah, *Multivariate t Distributions and Their Applications*, Cambridge
+* S. Kotz and S. Nadarajah, _Multivariate t Distributions and Their Applications_, Cambridge
   University Press, 2004, chapter 1.
 -/
 
@@ -66,13 +74,13 @@ open TauCeti.Probability
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-/-- The conditional multivariate t kernel for the `ι`-block given the `κ`-block. At an observed
-value `x₂` it is the multivariate t law with `ν + card κ` degrees of freedom, the Gaussian
-regression mean `m.gaussianCondMean S x₂`, and scale
-`((ν + q) / (ν + card κ)) • S.gaussianCondCov`, where
-`q = ⟪x₂ - m₂, S₂₂⁻¹ (x₂ - m₂)⟫` is the Mahalanobis form of the observed deviation.
-`TauCeti.Probability.condDistrib_multivariateTMeasure` identifies it with the conditional
-distribution when the observed scale block `S₂₂` is positive definite. -/
+/-- The conditional multivariate t kernel for the {lean}`ι`-block given the {lean}`κ`-block. At an
+observed value $`x_2` it is the multivariate t law with $`\nu + \operatorname{card} \kappa` degrees
+of freedom, the Gaussian regression mean {lean}`fun x₂ => m.gaussianCondMean S x₂`, and scale
+{lean}`fun q : ℝ => ((ν + q) / (ν + Fintype.card κ)) • S.gaussianCondCov`, where
+$`q = \langle x_2 - m_2, S_{22}^{-1} (x_2 - m_2) \rangle` is the Mahalanobis form of the observed
+deviation. {forward}`TauCeti.Probability.condDistrib_multivariateTMeasure` identifies it with the
+conditional distribution when the observed scale block $`S_{22}` is positive definite. -/
 noncomputable def multivariateTCondKernel (m : EuclideanSpace ℝ (ι ⊕ κ))
     (S : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ) (ν : ℝ) :
     Kernel (EuclideanSpace ℝ κ) (EuclideanSpace ℝ ι) where
@@ -125,11 +133,11 @@ namespace TauCeti.Probability
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [DecidableEq ι] [DecidableEq κ]
 
-/-- **The joint law of a multivariate t vector factors through the conditional t kernel.** If
-the observed scale block `S₂₂` is positive definite, the joint law of the observed and retained
-blocks is the multivariate t law of the observed block, with scale `S₂₂` and `ν` degrees of
-freedom, composed with `m.multivariateTCondKernel S ν`. The joint coordinates are ordered as
-observed, then retained. -/
+/-- *The joint law of a multivariate t vector factors through the conditional t kernel.* If the
+observed scale block $`S_{22}` is positive definite, the joint law of the observed and retained
+blocks is the multivariate t law of the observed block, with scale $`S_{22}` and {lean}`ν` degrees
+of freedom, composed with {lean}`m.multivariateTCondKernel S ν`. The joint coordinates are ordered
+as observed, then retained. -/
 theorem _root_.EuclideanSpace.map_snd_fst_multivariateTMeasure (m : EuclideanSpace ℝ (ι ⊕ κ))
     {S : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ} {ν : ℝ} (hν : 0 < ν) (hS : S.PosSemidef)
     (hS₂₂ : (S.submatrix Sum.inr Sum.inr).PosDef) :
@@ -196,12 +204,14 @@ theorem _root_.EuclideanSpace.map_snd_fst_multivariateTMeasure (m : EuclideanSpa
           Measure.bind_apply (measurable_prodMk_left hA)
             (measurable_multivariateGaussian_inv_smul _ _).aemeasurable]
 
-/-- **Conditional multivariate t laws.** For a multivariate t vector with location `m`,
-positive-semidefinite scale `S` and `ν > 0` degrees of freedom whose observed scale block `S₂₂`
-is positive definite, the regular conditional law of the retained block given the observed
-block `x₂` is multivariate t with `ν + card κ` degrees of freedom, location
-`m₁ + S₁₂ S₂₂⁻¹ (x₂ - m₂)` and scale `((ν + q) / (ν + card κ)) • (S₁₁ - S₁₂ S₂₂⁻¹ S₂₁)`, where
-`q = ⟪x₂ - m₂, S₂₂⁻¹ (x₂ - m₂)⟫`. The retained scale block may be singular. -/
+/-- *Conditional multivariate t laws.* For a multivariate t vector with location {lean}`m`,
+positive-semidefinite scale {lean}`S` and $`\nu > 0` degrees of freedom whose observed scale block
+$`S_{22}` is positive definite, the regular conditional law of the retained block given the observed
+block $`x_2` is multivariate t with $`\nu + \operatorname{card} \kappa` degrees of freedom, location
+$`m_1 + S_{12} S_{22}^{-1} (x_2 - m_2)` and scale
+$`((\nu + q) / (\nu + \operatorname{card} \kappa)) \cdot (S_{11} - S_{12} S_{22}^{-1} S_{21})`,
+where $`q = \langle x_2 - m_2, S_{22}^{-1} (x_2 - m_2) \rangle`. The retained scale block may be
+singular. -/
 theorem condDistrib_multivariateTMeasure {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [IsFiniteMeasure P] (X : Ω → EuclideanSpace ℝ (ι ⊕ κ)) (m : EuclideanSpace ℝ (ι ⊕ κ))
     {S : Matrix (ι ⊕ κ) (ι ⊕ κ) ℝ} {ν : ℝ} (hX : HasLaw X (multivariateTMeasure m S ν) P)

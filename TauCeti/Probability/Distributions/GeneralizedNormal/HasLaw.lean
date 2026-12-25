@@ -12,15 +12,17 @@ public import TauCeti.Probability.Distributions.GeneralizedNormal.Transforms
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Moments.IntegrableExpMul
 
+set_option doc.verso true
+
 /-!
 # Observable formulas for generalized normal random variables
 
 This file transfers the cdf, moment, and exponential-integrability theory of the generalized
-normal law to real random variables carrying that law. For positive scale `s` and shape `p`, it
+normal law to real random variables carrying that law. For positive scale $`s` and shape $`p`, it
 gives the threshold probability, the sharp absolute central-moment criterion and formula, all
 natural central moments, the mean and variance, and the exact exponential-integrability domain.
 
-The formulas follow S. Nadarajah, *A generalized normal distribution*, Journal of Applied
+The formulas follow S. Nadarajah, _A generalized normal distribution_, Journal of Applied
 Statistics 32(7), 685–694 (2005).
 -/
 
@@ -35,7 +37,7 @@ namespace ProbabilityTheory.HasLaw
 variable {m s p q : ℝ}
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
-/-! ### Threshold probabilities -/
+/-! ## Threshold probabilities -/
 
 /-- The threshold probability of a generalized normal random variable, expressed through the
 regularized lower incomplete Gamma function. -/
@@ -65,7 +67,7 @@ theorem integral_pow_generalizedNormalMeasure
     TauCeti.Probability.integral_pow_generalizedNormalMeasure hs hp]
 
 /-- A real absolute central moment of a generalized normal random variable is integrable exactly
-when its exponent is greater than `-1`. -/
+when its exponent is greater than $`-1`. -/
 theorem integrable_rpow_abs_sub_generalizedNormalMeasure_iff
     (hX : HasLaw X (generalizedNormalMeasure m s p) P) (hs : 0 < s) (hp : 0 < p) (q : ℝ) :
     Integrable (fun ω ↦ |X ω - m| ^ q) P ↔ -1 < q := by
@@ -135,9 +137,9 @@ theorem variance_generalizedNormalMeasure
 
 /-! ### Exponential integrability -/
 
-/-- The exact exponential-integrability domain of a generalized normal random variable. It is all
-of `ℝ` above shape one, the open interval `(-s⁻¹, s⁻¹)` at shape one, and `{0}` below shape
-one. -/
+/-- The exact exponential-integrability domain of a generalized normal random variable. It is all of
+$`\mathbb{R}` above shape one, the open interval $`(-s^{-1}, s^{-1})` at shape one, and $`\{0\}`
+below shape one. -/
 theorem integrableExpSet_generalizedNormalMeasure
     (hX : HasLaw X (generalizedNormalMeasure m s p) P) (hs : 0 < s) (hp : 0 < p) :
     integrableExpSet X P =
@@ -146,7 +148,7 @@ theorem integrableExpSet_generalizedNormalMeasure
     TauCeti.Probability.integrableExpSet_id_generalizedNormalMeasure hs hp]
 
 /-- An exponential moment of a generalized normal random variable is finite at every rate above
-shape one, exactly for `|t| < s⁻¹` at shape one, and only at zero below shape one. -/
+shape one, exactly for $`|t| < s^{-1}` at shape one, and only at zero below shape one. -/
 theorem integrable_exp_mul_generalizedNormalMeasure_iff
     (hX : HasLaw X (generalizedNormalMeasure m s p) P) (hs : 0 < s) (hp : 0 < p) (t : ℝ) :
     Integrable (fun ω ↦ Real.exp (t * X ω)) P ↔

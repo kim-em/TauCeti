@@ -10,39 +10,45 @@ public import Mathlib.Probability.Moments.IntegrableExpMul
 import TauCeti.MeasureTheory.Measure.LowerSemicontinuousLintegral
 import TauCeti.Probability.Distributions.Affine
 import TauCeti.Probability.Distributions.Stable.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One-sided exponential integrability of totally skewed stable laws
 
-At full skewness `|β| = 1` the stable Lévy measure `stableLevyMeasure α β` charges only one
-half-line: the positive one for `β = 1` and the negative one for `β = -1`. For `t` on the
-opposite half-line, that is `β * t ≤ 0`, the exponential `exp (t * x)` is therefore at most one
-on almost every jump, and the real compensated kernel `exp (t * x) - 1 - t * sin x` is
-integrable against the Lévy measure: it vanishes quadratically at zero and is bounded on the
+At full skewness $`|\beta| = 1` the stable Lévy measure
+{forward_lean (ns := TauCeti.Probability)}`stableLevyMeasure α β` charges only one half-line: the
+positive one for $`\beta = 1` and the negative one for $`\beta = -1`. For $`t` on the opposite
+half-line, that is $`\beta \cdot t \le 0`, the exponential $`\exp (t \cdot x)` is therefore at most
+one on almost every jump, and the real compensated kernel $`\exp (t \cdot x) - 1 - t \cdot \sin x`
+is integrable against the Lévy measure: it vanishes quadratically at zero and is bounded on the
 jumps that occur.
 
-For such `t` the moment generating functions of the compensated compound-Poisson
-approximations `stableCompensatedPoissonMeasure α β ε` are bounded independently of the cutoff
-by `exp (∫ x, |exp (t * x) - 1 - t * sin x| ∂ν)`, at every such `t`, in particular at parameters
-of larger absolute value on the same half-line; this is
-`TauCeti.Probability.mgf_stableCompensatedPoissonMeasure_le`. Lower semicontinuity of integrals
-under weak convergence transfers the bound to the limiting stable law. Hence every totally
-skewed stable law `stableMeasure α β s m` with `|β| = 1` has finite exponential moments on the
-half-line `β * t ≤ 0`, at every shape `0 < α ≤ 2`, scale, and location; the half-line condition
-on the Lévy measure is `TauCeti.Probability.ae_mul_nonpos_stableLevyMeasure`, and scale and
-location are handled by `TauCeti.Probability.stableMeasure_map_affine`.
+For such $`t` the moment generating functions of the compensated compound-Poisson approximations
+{forward_lean (ns := TauCeti.Probability)}`stableCompensatedPoissonMeasure α β ε` are bounded
+independently of the cutoff by
+$`\exp\left(\int \left|\exp(t x) - 1 - t \sin(x)\right| \, d\nu(x)\right)`, at every such $`t`, in
+particular at parameters of larger absolute value on the same half-line; this is
+{name}`TauCeti.Probability.mgf_stableCompensatedPoissonMeasure_le`. Lower semicontinuity of
+integrals under weak convergence transfers the bound to the limiting stable law. Hence every totally
+skewed stable law {forward_lean (ns := TauCeti.Probability)}`stableMeasure α β s m` with
+$`|\beta| = 1` has finite exponential moments on the half-line $`\beta \cdot t \le 0`, at every
+shape $`0 < \alpha \le 2`, scale, and location; the half-line condition on the Lévy measure is
+{name}`TauCeti.Probability.ae_mul_nonpos_stableLevyMeasure`, and scale and location are handled by
+{name}`TauCeti.Probability.stableMeasure_map_affine`.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_exp_mul_stableMeasure` and
-  `TauCeti.Probability.mem_integrableExpSet_id_stableMeasure`: one-sided exponential
+* {forward}`TauCeti.Probability.integrable_exp_mul_stableMeasure` and
+  {forward}`TauCeti.Probability.mem_integrableExpSet_id_stableMeasure`: one-sided exponential
   integrability of the stable law.
 
 ## References
 
-* J. P. Nolan, *Univariate Stable Distributions: Models for Heavy Tailed Data*, Springer,
+* J. P. Nolan, _Univariate Stable Distributions: Models for Heavy Tailed Data_, Springer,
   2020, chapter 1.
-* K. Sato, *Lévy Processes and Infinitely Divisible Distributions*, Cambridge University Press,
+* K. Sato, _Lévy Processes and Infinitely Divisible Distributions_, Cambridge University Press,
   1999, section 25.
 -/
 
@@ -57,15 +63,15 @@ namespace TauCeti.Probability
 
 variable {α β ε t : ℝ}
 
-/-- Exponential integrability at `t` is equivalent to exponential integrability at `s * t` for the
-scale-one, location-zero stable law. -/
+/-- Exponential integrability at {lean}`t` is equivalent to exponential integrability at
+$`s \cdot t` for the scale-one, location-zero stable law. -/
 theorem mem_integrableExpSet_id_stableMeasure_iff_one_zero {s : ℝ≥0} {m : ℝ} :
     t ∈ integrableExpSet id (stableMeasure α β s m) ↔
       (s : ℝ) * t ∈ integrableExpSet id (stableMeasure α β 1 0) := by
   rw [← stableMeasure_one_zero_map_affine, integrableExpSet_id_map_affine, mem_preimage]
 
 /-- The standardized totally skewed stable law has finite exponential moments on the
-half-line `β * t ≤ 0`, by lower semicontinuity along its compensated approximations. -/
+half-line $`\beta \cdot t \le 0`, by lower semicontinuity along its compensated approximations. -/
 private theorem integrable_exp_mul_stableMeasure_one_zero (hα : α ∈ Ioo 0 2) (hβ : |β| = 1)
     (ht : β * t ≤ 0) : Integrable (fun x ↦ exp (t * x)) (stableMeasure α β 1 0) := by
   have hae := ae_mul_nonpos_stableLevyMeasure (α := α) hβ ht
@@ -88,8 +94,9 @@ private theorem integrable_exp_mul_stableMeasure_one_zero (hα : α ∈ Ioo 0 2)
   exact hle.trans_lt ((liminf_le_of_frequently_le' (Frequently.of_forall hbound)).trans_lt
     ENNReal.ofReal_lt_top)
 
-/-- A totally skewed stable law, `|β| = 1`, has finite exponential moments on the half-line
-`β * t ≤ 0`, at every shape, scale, and location. Invalid shapes give the zero measure. -/
+/-- A totally skewed stable law, $`|\beta| = 1`, has finite exponential moments on the half-line
+$`\beta \cdot t \le 0`, at every shape, scale, and location. Invalid shapes give the zero measure.
+-/
 theorem integrable_exp_mul_stableMeasure (hβ : |β| = 1) (s : ℝ≥0) (m : ℝ) (ht : β * t ≤ 0) :
     Integrable (fun x ↦ exp (t * x)) (stableMeasure α β s m) := by
   by_cases hα : α ∈ Ioc 0 2
@@ -110,8 +117,8 @@ theorem integrable_exp_mul_stableMeasure (hβ : |β| = 1) (s : ℝ≥0) (m : ℝ
   simpa only [integrableExpSet, mem_ofPred_eq, id_eq] using
     integrable_exp_mul_stableMeasure_one_zero ⟨hα.1, hα2⟩ hβ hts
 
-/-- The half-line `β * t ≤ 0` lies in the exponential-integrability set of a totally skewed
-stable law. -/
+/-- The half-line $`\beta \cdot t \le 0` lies in the exponential-integrability set of a totally
+skewed stable law. -/
 theorem mem_integrableExpSet_id_stableMeasure (hβ : |β| = 1) (s : ℝ≥0) (m : ℝ)
     (ht : β * t ≤ 0) : t ∈ integrableExpSet id (stableMeasure α β s m) := by
   simpa only [integrableExpSet, mem_ofPred_eq, id_eq] using

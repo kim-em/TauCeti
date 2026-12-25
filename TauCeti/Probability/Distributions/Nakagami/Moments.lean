@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Nakagami.Basic
 public import TauCeti.Probability.Distributions.Chi.Moments
 
+set_option doc.verso true
+
 /-!
 # Nakagami moments
 

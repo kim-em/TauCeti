@@ -16,41 +16,50 @@ import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import TauCeti.Probability.Moments.IntegrableExpMul
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of Student's t law
 
 This file proves the mean, variance, polynomial moment thresholds and exponential moment domain of
-the Student t distribution defined in `TauCeti/Probability/Distributions/StudentT/Basic.lean`. The
-cumulative distribution function is computed in
-`TauCeti/Probability/Distributions/StudentT/Cdf.lean`. The density is even, and on the positive
-half-line the substitution `w = x ^ 2 / ν` turns every weighted integral into Euler's second beta
-integral
-`∫ w ^ (a - 1) * (1 + w) ^ (-(a + b)) = Β(a, b)`, so the weighted density is integrable there
-exactly for `-1 < q < ν`. For positive degrees of freedom, the moment thresholds and
-exponential-moment domain below are sharp; the totalized Bochner integral of the identity is zero
-for every parameter.
+the Student t distribution defined in {module}`TauCeti.Probability.Distributions.StudentT.Basic`.
+The cumulative distribution function is computed in
+{module -checked}`TauCeti.Probability.Distributions.StudentT.Cdf`. The density is even, and on the
+positive half-line the substitution $`w = x^2 / \nu` turns every weighted integral into Euler's
+second beta integral $`\int_0^\infty w^{a - 1} (1 + w)^{-(a + b)} \, dw = \mathrm{B}(a, b)`, so the
+weighted density is integrable there exactly for $`-1 < q < \nu`. For positive degrees of freedom,
+the moment thresholds and exponential-moment domain below are sharp; the totalized Bochner integral
+of the identity is zero for every parameter.
 
 ## Main results
 
-* `integrable_abs_rpow_studentTMeasure_iff` and `integrable_pow_studentTMeasure_iff` — within the
-  nondegenerate family, absolute real powers above degree `-1`, and hence natural powers, are
+* {forward_lean (ns := TauCeti.Probability)}`integrable_abs_rpow_studentTMeasure_iff` and
+  {forward_lean (ns := TauCeti.Probability)}`integrable_pow_studentTMeasure_iff` — within the
+  nondegenerate family, absolute real powers above degree $`-1`, and hence natural powers, are
   integrable exactly when their degree is less than the degrees of freedom;
-* `integrable_id_studentTMeasure_iff` and `integral_id_studentTMeasure` — within the nondegenerate
-  family the mean exists exactly when `1 < ν`, while its Bochner integral is zero for every
-  parameter;
-* `integrable_sq_studentTMeasure_iff`, `integral_sq_studentTMeasure` and
-  `variance_id_studentTMeasure` — the second moment exists exactly when `2 < ν`, and then both it
-  and the variance equal `ν / (ν - 2)`;
-* `integrable_exp_mul_id_studentTMeasure_iff` — `exp (t · x)` is integrable exactly at `t = 0`;
-* `integrableExpSet_id_studentTMeasure` — the exponential-moment domain is the singleton `{0}`,
-  together with the matching non-integrability statement for every nonzero rate.
-* the corresponding results in `ProbabilityTheory.HasLaw` transfer these moment and
+* {forward (full := TauCeti.Probability.integrable_id_studentTMeasure_iff)}`integrable_id_studentTMeasure_iff`
+  and
+  {forward (full := TauCeti.Probability.integral_id_studentTMeasure)}`integral_id_studentTMeasure` —
+  within the nondegenerate family the mean exists exactly when $`1 < \nu`, while its Bochner
+  integral is zero for every parameter;
+* {forward_lean (ns := TauCeti.Probability)}`integrable_sq_studentTMeasure_iff`,
+  {forward_lean (ns := TauCeti.Probability)}`integral_sq_studentTMeasure` and
+  {forward (full := TauCeti.Probability.variance_id_studentTMeasure)}`variance_id_studentTMeasure` —
+  the second moment exists exactly when $`2 < \nu`, and then both it and the variance equal
+  $`\nu / (\nu - 2)`;
+* {forward (full := TauCeti.Probability.integrable_exp_mul_id_studentTMeasure_iff)}`integrable_exp_mul_id_studentTMeasure_iff`
+  — $`\exp (t \cdot x)` is integrable exactly at $`t = 0`;
+* {forward (full := TauCeti.Probability.integrableExpSet_id_studentTMeasure)}`integrableExpSet_id_studentTMeasure`
+  — the exponential-moment domain is the singleton {lean}`({0} : Set ℝ)`, together with the matching
+  non-integrability statement for every nonzero rate.
+* the corresponding results in {name}`ProbabilityTheory.HasLaw` transfer these moment and
   exponential-integrability statements to every random variable with a Student t law.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 28.
 -/
 
@@ -70,8 +79,8 @@ variable {ν q x t : ℝ}
 
 /-! ### Polynomial moments -/
 
-/-- The beta kernel is integrable on the positive half-line precisely for `-1 < q < ν`: the
-exponent at `0` is `(q - 1) / 2` and the tail exponent is `(q - ν - 2) / 2`. -/
+/-- The beta kernel is integrable on the positive half-line precisely for $`-1 < q < \nu`: the
+exponent at $`0` is $`(q - 1) / 2` and the tail exponent is $`(q - \nu - 2) / 2`. -/
 private lemma integrableOn_studentTBetaKernel_Ioi_iff (hq : -1 < q) :
     IntegrableOn (studentTBetaKernel ν q) (Ioi (0 : ℝ)) ↔ q < ν := by
   have h := integrableOn_rpow_mul_one_add_rpow_iff
@@ -82,8 +91,8 @@ private lemma integrableOn_studentTBetaKernel_Ioi_iff (hq : -1 < q) :
     constructor <;> intro hh <;> linarith
   simpa only [studentTBetaKernel, hleft, hsum, htail] using h
 
-/-- The weighted Student t density `studentTPDFReal ν x * x ^ q` is integrable on the positive
-half-line exactly for `-1 < q < ν`. -/
+/-- The weighted Student t density {forward_lean}`studentTPDFReal ν x * x ^ q` is integrable on the
+positive half-line exactly for $`-1 < q < \nu`. -/
 private theorem integrableOn_pow_mul_studentTPDFReal_Ioi_iff (hν : 0 < ν) (hq : -1 < q) :
     IntegrableOn (fun x : ℝ => studentTPDFReal ν x * x ^ q) (Ioi (0 : ℝ)) ↔ q < ν := by
   set C := Real.Gamma ((ν + 1) / 2) / (Real.sqrt (ν * Real.pi) * Real.Gamma (ν / 2))
@@ -128,7 +137,7 @@ private lemma studentTPDFReal_abs (ν x : ℝ) : studentTPDFReal ν |x| = studen
   · rw [abs_of_nonneg hx]
   · rw [abs_of_nonpos hx, studentTPDFReal_neg]
 
-/-- An absolute real power above degree `-1` is integrable under a positive-degree Student t law
+/-- An absolute real power above degree $`-1` is integrable under a positive-degree Student t law
 exactly when its degree is less than the degrees of freedom. -/
 @[simp]
 theorem integrable_abs_rpow_studentTMeasure_iff (hν : 0 < ν) (hq : -1 < q) :
@@ -157,7 +166,7 @@ theorem integrable_pow_studentTMeasure_iff (hν : 0 < ν) (q : ℕ) :
   simpa only [Real.norm_eq_abs, abs_pow, Real.rpow_natCast] using
     integrable_abs_rpow_studentTMeasure_iff hν hq
 
-/-- A Student t variable belongs to `Lⁿ` exactly when its natural exponent is below the
+/-- A Student t variable belongs to $`L^n` exactly when its natural exponent is below the
 number of degrees of freedom. This includes the measurable exponent-zero case. -/
 @[simp]
 theorem memLp_id_natCast_studentTMeasure_iff (hν : 0 < ν) (n : ℕ) :
@@ -273,7 +282,7 @@ private lemma integral_sq_mul_studentTKernel (hν : 2 < ν) :
       rw [hminus, hplus, ← mul_sub, beta_sub_beta_add_one hν]
       ring
 
-/-- The second raw moment of a Student t law is `ν / (ν - 2)` when `2 < ν`. -/
+/-- The second raw moment of a Student t law is $`\nu / (\nu - 2)` when $`2 < \nu`. -/
 @[simp]
 theorem integral_sq_studentTMeasure (hν : 2 < ν) :
     ∫ x, x ^ 2 ∂studentTMeasure ν = ν / (ν - 2) := by
@@ -326,7 +335,7 @@ theorem not_integrable_sq_studentTMeasure (hν : 0 < ν) (hν2 : ν ≤ 2) :
   rw [integrable_sq_studentTMeasure_iff hν]
   exact not_lt.mpr hν2
 
-/-- The variance of a Student t law is `ν / (ν - 2)` when `2 < ν`. -/
+/-- The variance of a Student t law is $`\nu / (\nu - 2)` when $`2 < \nu`. -/
 @[simp]
 theorem variance_id_studentTMeasure (hν : 2 < ν) :
     variance id (studentTMeasure ν) = ν / (ν - 2) := by
@@ -343,9 +352,9 @@ theorem variance_id_studentTMeasure (hν : 2 < ν) :
 
 /-! ### Exponential moments -/
 
-/-- The exponential of a nonzero multiple of the identity is not integrable under a Student t
-law: if `exp (t * x)` and `exp (-t * x)` were both integrable, then every moment would be
-finite, contradicting the sharp moment threshold `q < ν`. -/
+/-- The exponential of a nonzero multiple of the identity is not integrable under a Student t law:
+if $`\exp (t \cdot x)` and $`\exp (-t \cdot x)` were both integrable, then every moment would be
+finite, contradicting the sharp moment threshold $`q < \nu`. -/
 theorem not_integrable_exp_mul_id_studentTMeasure (hν : 0 < ν) {t : ℝ} (ht : t ≠ 0) :
     ¬ Integrable (fun x : ℝ => Real.exp (t * x)) (studentTMeasure ν) := by
   intro hint
@@ -377,7 +386,7 @@ theorem integrable_exp_mul_id_studentTMeasure_iff (hν : 0 < ν) (t : ℝ) :
   exact integrable_const (1 : ℝ)
 
 /-- The exponential-integrability domain of the identity under a Student t law is the singleton
-`{0}`: every nonzero exponential moment diverges in the polynomial tails. -/
+{lean}`({0} : Set ℝ)`: every nonzero exponential moment diverges in the polynomial tails. -/
 @[simp]
 theorem integrableExpSet_id_studentTMeasure (hν : 0 < ν) :
     integrableExpSet id (studentTMeasure ν) = {0} := by
@@ -396,7 +405,7 @@ open MeasureTheory TauCeti.Probability
 variable {ν : ℝ} {Ω : Type*} [MeasurableSpace Ω]
   {P : Measure Ω} {X : Ω → ℝ}
 
-/-- For positive degrees of freedom, an absolute real power above degree `-1` of a Student t random
+/-- For positive degrees of freedom, an absolute real power above degree $`-1` of a Student t random
 variable is integrable exactly when its degree is below the number of degrees of freedom. -/
 theorem integrable_abs_rpow_studentTMeasure_iff
     (hX : HasLaw X (studentTMeasure ν) P) (hν : 0 < ν) (hq : -1 < q) :
@@ -417,7 +426,7 @@ theorem integrable_pow_studentTMeasure_iff (hX : HasLaw X (studentTMeasure ν) P
   simpa only [Real.norm_eq_abs, abs_pow, Real.rpow_natCast] using
     hX.integrable_abs_rpow_studentTMeasure_iff hν hn
 
-/-- For positive degrees of freedom, a Student t random variable belongs to `Lⁿ` exactly when
+/-- For positive degrees of freedom, a Student t random variable belongs to $`L^n` exactly when
 its natural exponent is below the number of degrees of freedom. -/
 theorem memLp_natCast_studentTMeasure_iff (hX : HasLaw X (studentTMeasure ν) P)
     (hν : 0 < ν) (n : ℕ) :

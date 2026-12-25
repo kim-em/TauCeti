@@ -11,6 +11,9 @@ public import TauCeti.Probability.Distributions.Dirichlet.Measurability
 import TauCeti.MeasureTheory.Integral.Bind
 import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet-multinomial distribution
@@ -21,19 +24,19 @@ parameter is read through a measurable extension of the inverse simplex-weight e
 the resulting law is independent of the extension away from the simplex.
 
 This file gives the construction, normalization, Gamma-ratio singleton masses and their form in
-rising factorials, exact support,
-zero-trial boundary, finite weighted Dirac sum, integration, and parameter measurability. It also
-shows that the Dirichlet law weighted by the multinomial likelihood of a count vector `k` is the
-Dirichlet law with concentrations `a i + k i`, scaled by the Dirichlet-multinomial mass of `{k}`
-(`TauCeti.Probability.withDensity_multinomialMeasure_singleton_dirichletMeasure`). This is the
-conjugacy of the Dirichlet prior to multinomial counts, in the unnormalized form of Bayes'
-formula.
-The construction and iterated integration follow the existing `betaBinomialMeasure` API.
-The mass computation uses `integral_prod_pow_dirichletMeasure`.
+rising factorials, exact support, zero-trial boundary, finite weighted Dirac sum, integration, and
+parameter measurability. It also shows that the Dirichlet law weighted by the multinomial likelihood
+of a count vector $`k` is the Dirichlet law with concentrations $`a(i) + k(i)`, scaled by the
+Dirichlet-multinomial mass of $`\{k\}`
+({forward}`TauCeti.Probability.withDensity_multinomialMeasure_singleton_dirichletMeasure`). This is
+the conjugacy of the Dirichlet prior to multinomial counts, in the unnormalized form of Bayes'
+formula. The construction and iterated integration follow the existing beta-binomial measure API.
+The mass computation uses
+{name (full := TauCeti.Probability.integral_prod_pow_dirichletMeasure)}`integral_prod_pow_dirichletMeasure`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 40.
 * A. Gelman, J. B. Carlin, H. S. Stern, D. B. Dunson, A. Vehtari and D. B. Rubin, *Bayesian Data
   Analysis*, 3rd ed., CRC Press, 2013, §3.4, p. 69.
@@ -50,8 +53,8 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [Nonempty ι]
 
-/-- The Dirichlet mixture of multinomial count laws with `n` trials and concentration vector `a`.
-Nonpositive concentration parameters give zero measure. -/
+/-- The Dirichlet mixture of multinomial count laws with {lean}`n` trials and concentration vector
+{lean}`a`. Nonpositive concentration parameters give zero measure. -/
 def dirichletMultinomialMeasure (n : ℕ) (a : ι → ℝ) : Measure (ι → ℕ) :=
   (dirichletMeasure a).bind fun x ↦ multinomialMeasure n
     ((StdSimplex.single (Classical.arbitrary ι) : StdSimplex ℝ≥0 ι).extendWeights
@@ -161,8 +164,8 @@ theorem dirichletMultinomialMeasure_singleton {a : ι → ℝ}
   split_ifs <;> simp
 
 /-- The Dirichlet-multinomial mass in rising factorials: on the count antidiagonal it is the
-multinomial coefficient times `∏ i, (a i)⁽ᵏⁱ⁾ / (∑ i, a i)⁽ⁿ⁾`, with
-`x⁽ᵐ⁾ = x (x + 1) ⋯ (x + m - 1)` (`ascPochhammer`), and it is `0` off it. -/
+multinomial coefficient times $`\prod_i a(i)^{(k(i))} / \left(\sum_i a(i)\right)^{(n)}`, with
+$`x^{(m)} = x (x + 1) \cdots (x + m - 1)` ({name}`ascPochhammer`), and it is $`0` off it. -/
 theorem dirichletMultinomialMeasure_real_singleton_eq_ascPochhammer {a : ι → ℝ}
     (ha : ∀ i, 0 < a i) (n : ℕ) (k : ι → ℕ) :
     (dirichletMultinomialMeasure n a).real {k} =
@@ -202,11 +205,12 @@ theorem dirichletMultinomialMeasure_singleton_ne_zero_iff {a : ι → ℝ}
     exact hpos
   · simp [hk]
 
-/-- **Dirichlet prior times multinomial likelihood.** Weighting the Dirichlet law with
-concentrations `a` by the multinomial likelihood `x ↦ multinomialMeasure n (p x) {k}` of a count
-vector `k`, where the cell weights of `p x` agree almost surely with the coordinates of `x`, gives
-the Dirichlet law with concentrations `a i + k i`, scaled by the Dirichlet-multinomial mass of
-`{k}`. Off the count antidiagonal, and for nonpositive concentrations, both sides are zero. -/
+/-- *Dirichlet prior times multinomial likelihood.* Weighting the Dirichlet law with concentrations
+{lean}`a` by the multinomial likelihood
+{lean}`fun x : EuclideanSpace ℝ ι ↦ multinomialMeasure n (p x) {k}` of a count vector {lean}`k`,
+where the cell weights of $`p(x)` agree almost surely with the coordinates of $`x`, gives the
+Dirichlet law with concentrations $`a(i) + k(i)`, scaled by the Dirichlet-multinomial mass of
+$`\{k\}`. Off the count antidiagonal, and for nonpositive concentrations, both sides are zero. -/
 theorem withDensity_multinomialMeasure_singleton_dirichletMeasure {a : ι → ℝ} (n : ℕ)
     (p : EuclideanSpace ℝ ι → StdSimplex ℝ≥0 ι)
     (hp : ∀ᵐ x ∂dirichletMeasure a, ∀ i, ((p x).weights i : ℝ) = x i) (k : ι → ℕ) :

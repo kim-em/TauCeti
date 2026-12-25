@@ -9,31 +9,35 @@ public import TauCeti.Probability.Distributions.Mixture.Basic
 public import TauCeti.Probability.HasLaw
 
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent categorical selection
 
 An independent categorical selector and a source of random noise realize a finite mixture:
-conditional on selecting `i`, apply the `i`th almost-everywhere measurable transformation to the
+conditional on selecting $`i`, apply the $`i`th almost-everywhere measurable transformation to the
 common noise.
 The component law is the pushforward of the noise law by that transformation.
 
-This gives the random-variable construction corresponding to `finiteMixtureMeasure_eq_bind`.
-It allows the transformations to share one noise variable; no independence between the potential
+This gives the random-variable construction corresponding to
+{name (full := TauCeti.Probability.finiteMixtureMeasure_eq_bind)}`finiteMixtureMeasure_eq_bind`. It
+allows the transformations to share one noise variable; no independence between the potential
 component values is needed.
 
 ## Main results
 
-* `MeasureTheory.Measure.map_uncurry_prod_eq_bind_map` identifies the pushforward of a product
+* {name}`MeasureTheory.Measure.map_uncurry_prod_eq_bind_map` identifies the pushforward of a product
   measure by an almost-everywhere measurable indexed family with a measure bind.
-* `ProbabilityTheory.IndepFun.hasLaw_apply_bind` gives the corresponding law for an independent
-  selector and noise variable.
-* `TauCeti.Probability.map_uncurry_prod_eq_finiteMixtureMeasure` identifies the pushforward of a
-  categorical product law by an indexed family with the corresponding finite mixture.
-* `ProbabilityTheory.IndepFun.hasLaw_apply_finiteMixtureMeasure` gives the resulting law for an
-  independent categorical selector and noise variable.
-* `ProbabilityTheory.HasLaw.eval_finiteMixtureMeasure` selects directly from a finite family of
-  potential random variables.
+* {name}`ProbabilityTheory.IndepFun.hasLaw_apply_bind` gives the corresponding law for an
+  independent selector and noise variable.
+* {forward}`TauCeti.Probability.map_uncurry_prod_eq_finiteMixtureMeasure` identifies the pushforward
+  of a categorical product law by an indexed family with the corresponding finite mixture.
+* {forward}`ProbabilityTheory.IndepFun.hasLaw_apply_finiteMixtureMeasure` gives the resulting law
+  for an independent categorical selector and noise variable.
+* {forward}`ProbabilityTheory.HasLaw.eval_finiteMixtureMeasure` selects directly from a finite
+  family of potential random variables.
 -/
 
 public section
@@ -105,7 +109,7 @@ variable {Ω I A B : Type*} [MeasurableSpace Ω] [Fintype I] [MeasurableSpace I]
 
 /-- Applying an indexed family to an independent categorical selector and noise variable gives the
 finite mixture of the component pushforwards. No independence between the potential values
-`f i (U ω)` is required. -/
+{lean}`fun i ω ↦ f i (U ω)` is required. -/
 theorem IndepFun.hasLaw_apply_finiteMixtureMeasure_map (hZU : IndepFun Z U P)
     (hZ : HasLaw Z (TauCeti.Probability.categoricalMeasure p) P) (hU : HasLaw U ρ P)
     (hf : ∀ i, 0 < p.weights i → AEMeasurable (f i) ρ) :

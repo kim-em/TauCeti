@@ -12,23 +12,28 @@ import TauCeti.LinearAlgebra.Matrix.PosDef.Basic
 import TauCeti.Probability.Distributions.Gaussian.ChiSquared
 import TauCeti.Probability.Distributions.Gamma.Basic
 import TauCeti.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wishart laws in dimension one
 
 In dimension one a Wishart law is a scaled chi-squared law. Read through the single-entry
-identification `TauCeti.symmetricFinOneEquiv` of `1 × 1` symmetric matrices with the reals, both the
-Gaussian-Gram Wishart law and the nonsingular Wishart density law of degree `n` and scale `S` are
-the chi-squared law with `n` degrees of freedom, scaled by the variance `S 0 0`.
+identification {name}`TauCeti.symmetricFinOneEquiv` of $`1 \times 1` symmetric matrices with the
+reals, both the Gaussian-Gram Wishart law and the nonsingular Wishart density law of degree $`n` and
+scale $`S` are the chi-squared law with $`n` degrees of freedom, scaled by the variance $`S_{00}`.
 
 ## Main results
 
-* `TauCeti.Probability.map_symmetricFinOneEquiv_wishartGramMeasure` — the Gaussian-Gram law.
-* `TauCeti.Probability.map_symmetricFinOneEquiv_nonsingularWishartMeasure` — the nonsingular law.
+* {forward}`TauCeti.Probability.map_symmetricFinOneEquiv_wishartGramMeasure` — the Gaussian-Gram
+  law.
+* {forward}`TauCeti.Probability.map_symmetricFinOneEquiv_nonsingularWishartMeasure` — the
+  nonsingular law.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley, 1982, chapter 3.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley, 1982, chapter 3.
 -/
 
 public section
@@ -41,13 +46,14 @@ open scoped ENNReal RealInnerProductSpace Matrix MatrixOrder
 
 namespace TauCeti.Probability
 
-/-- **In dimension one the Gaussian-Gram Wishart law is a scaled chi-squared law.** Read through
-the single-entry identification `TauCeti.symmetricFinOneEquiv` of `1 × 1` symmetric matrices with
-the reals, the Gram law of degree `ν` and scale `S` is the chi-squared law with `ν` degrees of
-freedom, scaled by the variance `S 0 0`. At `ν = 0` both sides are the point mass at zero.
+/-- *In dimension one the Gaussian-Gram Wishart law is a scaled chi-squared law.* Read through the
+single-entry identification {name}`TauCeti.symmetricFinOneEquiv` of $`1 \times 1` symmetric matrices
+with the reals, the Gram law of degree {lean}`ν` and scale {lean}`S` is the chi-squared law with
+{lean}`ν` degrees of freedom, scaled by the variance {lean}`S 0 0`. At $`\nu = 0` both sides are the
+point mass at zero.
 
-In dimension one the hypothesis `0 ≤ S 0 0` is exactly positive semidefiniteness of the scale, so
-nothing is assumed beyond the range on which the Gram law is the classical Wishart law. -/
+In dimension one the hypothesis {lean}`0 ≤ S 0 0` is exactly positive semidefiniteness of the scale,
+so nothing is assumed beyond the range on which the Gram law is the classical Wishart law. -/
 theorem map_symmetricFinOneEquiv_wishartGramMeasure (ν : ℕ) {S : Matrix (Fin 1) (Fin 1) ℝ}
     (hS : 0 ≤ S 0 0) :
     (wishartGramMeasure ν S).map symmetricFinOneEquiv =
@@ -85,14 +91,14 @@ theorem map_symmetricFinOneEquiv_wishartGramMeasure (ν : ℕ) {S : Matrix (Fin 
   rw [htransport, hpi, Probability.map_sum_sq_pi_gaussianReal]
   simp [Real.coe_toNNReal _ hS]
 
-/-- **In dimension one the nonsingular Wishart law is a scaled chi-squared law.** Read through
-the single-entry identification `TauCeti.symmetricFinOneEquiv` of `1 × 1` symmetric matrices with
-the reals, the Wishart law of degree `n` and scale `S` is the chi-squared law with `n` degrees of
-freedom, scaled by the variance `S 0 0`.
+/-- *In dimension one the nonsingular Wishart law is a scaled chi-squared law.* Read through the
+single-entry identification {name}`TauCeti.symmetricFinOneEquiv` of $`1 \times 1` symmetric matrices
+with the reals, the Wishart law of degree {lean}`n` and scale {lean}`S` is the chi-squared law with
+{lean}`n` degrees of freedom, scaled by the variance {lean}`S 0 0`.
 
-In dimension one the hypotheses `0 < n` and `0 < S 0 0` are exactly the parameter range of the
-density family, and neither can be dropped: at `n = 0`, or at a nonpositive variance with
-`0 < n`, the Wishart law is zero while the right-hand side is a probability measure. -/
+In dimension one the hypotheses $`0 < n` and {lean}`0 < S 0 0` are exactly the parameter range of
+the density family, and neither can be dropped: at $`n = 0`, or at a nonpositive variance with
+$`0 < n`, the Wishart law is zero while the right-hand side is a probability measure. -/
 theorem map_symmetricFinOneEquiv_nonsingularWishartMeasure {n : ℝ} (hn : 0 < n)
     {S : Matrix (Fin 1) (Fin 1) ℝ} (hS : 0 < S 0 0) :
     (nonsingularWishartMeasure n S).map symmetricFinOneEquiv =

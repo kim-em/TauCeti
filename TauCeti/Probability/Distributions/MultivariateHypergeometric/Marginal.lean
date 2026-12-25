@@ -7,25 +7,27 @@ module
 
 public import TauCeti.Probability.Distributions.Hypergeometric.Basic
 public import TauCeti.Probability.Distributions.MultivariateHypergeometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate marginals of the multivariate hypergeometric distribution
 
-In a sample drawn without replacement from a population with `K j` objects in category `j`,
-the number of objects drawn from one category `i` only distinguishes category `i` from the rest
-of the population.  It therefore has the scalar hypergeometric law with population size
-`∑ j, K j` and `K i` marked objects.  This file proves that statement at the level of measures,
-for all category sizes and sample sizes: when the sample is larger than the population, both
-laws are zero.
+In a sample drawn without replacement from a population with $`K(j)` objects in category $`j`, the
+number of objects drawn from one category $`i` only distinguishes category $`i` from the rest of the
+population. It therefore has the scalar hypergeometric law with population size $`\sum_j K(j)` and
+$`K(i)` marked objects. This file proves that statement at the level of measures, for all category
+sizes and sample sizes: when the sample is larger than the population, both laws are zero.
 
 ## Main results
 
-* `TauCeti.Probability.map_eval_multivariateHypergeometricMeasure`: a coordinate marginal of the
-  multivariate hypergeometric law is hypergeometric.
+* {forward}`TauCeti.Probability.map_eval_multivariateHypergeometricMeasure`: a coordinate marginal
+  of the multivariate hypergeometric law is hypergeometric.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 39.
 -/
 

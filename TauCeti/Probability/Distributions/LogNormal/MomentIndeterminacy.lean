@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.LogNormal.Basic
 public import TauCeti.Probability.Moments.Determinacy
 import TauCeti.Probability.Distributions.Gaussian.Transforms
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment-indeterminate perturbations of the log-normal distribution
@@ -16,29 +19,34 @@ import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 This file constructs the classical Stieltjes family obtained by multiplying the standard
 log-normal density by
 
-`1 + ε * sin (2 * π * log x)`.
+$`1 + \varepsilon \cdot \sin(2 \cdot \pi \cdot \log x)`.
 
-For `|ε| ≤ 1` this is a probability density.  All members of the family have the same natural
-moments as the standard log-normal law, while distinct parameters give distinct measures.  Thus
-the natural moments do not determine the log-normal distribution.
+For $`|\varepsilon| \le 1` this is a probability density. All members of the family have the same
+natural moments as the standard log-normal law, while distinct parameters give distinct measures.
+Thus the natural moments do not determine the log-normal distribution.
 
 The vanishing oscillatory moments are proved from the complex moment-generating function of the
-standard Gaussian: at the frequency `2 * π`, the imaginary part vanishes after every integral
+standard Gaussian: at the frequency $`2 \cdot \pi`, the imaginary part vanishes after every integral
 shift of the real exponent.
 
 ## Main definitions and results
 
-* `logNormalMomentPerturbationPDFReal` and `logNormalMomentPerturbationPDF` are the real- and
-  `ℝ≥0∞`-valued perturbed densities.
-* `logNormalMomentPerturbation` is the resulting measure.
-* `integral_pow_logNormalMomentPerturbation` proves that its `n`th moment is `exp (n² / 2)`.
-* `injOn_logNormalMomentPerturbation` proves that different parameters give different laws.
-* `not_isMomentDeterminate_logNormalMeasure` concludes that the standard log-normal law is not
-  moment-determinate.
+* {forward (full := TauCeti.Probability.logNormalMomentPerturbationPDFReal)}`logNormalMomentPerturbationPDFReal`
+  and
+  {forward (full := TauCeti.Probability.logNormalMomentPerturbationPDF)}`logNormalMomentPerturbationPDF`
+  are the real- and $`\mathbb{R}\ge0\infty`-valued perturbed densities.
+* {forward (full := TauCeti.Probability.logNormalMomentPerturbation)}`logNormalMomentPerturbation`
+  is the resulting measure.
+* {forward (full := TauCeti.Probability.integral_pow_logNormalMomentPerturbation)}`integral_pow_logNormalMomentPerturbation`
+  proves that its $`n`th moment is $`\exp (n^2 / 2)`.
+* {forward (full := TauCeti.Probability.injOn_logNormalMomentPerturbation)}`injOn_logNormalMomentPerturbation`
+  proves that different parameters give different laws.
+* {forward (full := TauCeti.Probability.not_isMomentDeterminate_logNormalMeasure)}`not_isMomentDeterminate_logNormalMeasure`
+  concludes that the standard log-normal law is not moment-determinate.
 
 ## Reference
 
-C. C. Heyde, *On a Property of the Lognormal Distribution*, Journal of the Royal Statistical
+C. C. Heyde, _On a Property of the Lognormal Distribution_, Journal of the Royal Statistical
 Society, Series B 25(2), 392--393, 1963.
 -/
 
@@ -76,7 +84,7 @@ theorem logNormalMomentPerturbationPDFReal_apply (ε x : ℝ) :
       logNormalPDFReal 0 1 x * (1 + ε * Real.sin (2 * Real.pi * Real.log x)) := by
   rw [logNormalMomentPerturbationPDFReal, logNormalMomentOscillation]
 
-/-- The `ℝ≥0∞`-valued density in the log-normal Stieltjes family. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density in the log-normal Stieltjes family. -/
 def logNormalMomentPerturbationPDF (ε x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (logNormalMomentPerturbationPDFReal ε x)
 
@@ -89,8 +97,8 @@ theorem logNormalMomentPerturbationPDF_apply (ε x : ℝ) :
     logNormalMomentOscillation]
 
 /-- The log-normal Stieltjes family, obtained by weighting the standard log-normal law by
-`1 + ε sin (2π log x)`.  The `ENNReal.ofReal` totalization makes this a measure for every real
-`ε`; it is a probability measure when `|ε| ≤ 1`. -/
+$`1 + \varepsilon \sin(2\pi \log x)`. The {name}`ENNReal.ofReal` totalization makes this a measure
+for every real {lean}`ε`; it is a probability measure when $`|\varepsilon| \le 1`. -/
 def logNormalMomentPerturbation (ε : ℝ) : Measure ℝ :=
   (logNormalMeasure 0 1).withDensity fun x =>
     ENNReal.ofReal (1 + ε * logNormalMomentOscillation x)
@@ -110,7 +118,7 @@ private theorem logNormalMomentPerturbation_mul_abs_le_one {ε : ℝ} (hε : |ε
       mul_le_mul_of_nonneg_left (logNormalMomentOscillation_abs_le_one x) (abs_nonneg ε)
     _ ≤ 1 := by simpa using hε
 
-/-- The perturbing weight is nonnegative when `|ε| ≤ 1`. -/
+/-- The perturbing weight is nonnegative when $`|\varepsilon| \le 1`. -/
 private theorem logNormalMomentPerturbation_weight_nonneg {ε : ℝ} (hε : |ε| ≤ 1) (x : ℝ) :
     0 ≤ 1 + ε * logNormalMomentOscillation x := by
   linarith [neg_abs_le (ε * logNormalMomentOscillation x),
@@ -284,8 +292,8 @@ theorem injOn_logNormalMomentPerturbation :
     integral_oscillation_logNormalMomentPerturbation hδabs] at hint
   nlinarith [integral_sq_oscillation_logNormalMeasure_pos]
 
-/-- **The standard log-normal law is not determined by its moments.** The member `ε = 1` of the
-Stieltjes family is a different probability measure with the same finite moments. -/
+/-- *The standard log-normal law is not determined by its moments.* The member $`\varepsilon = 1` of
+the Stieltjes family is a different probability measure with the same finite moments. -/
 @[simp]
 theorem not_isMomentDeterminate_logNormalMeasure :
     ¬(logNormalMeasure 0 1).IsMomentDeterminate := by

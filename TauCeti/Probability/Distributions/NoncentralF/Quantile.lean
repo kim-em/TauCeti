@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.NoncentralF.Cdf
 public import TauCeti.Probability.Quantile
 
+set_option doc.verso true
+
 /-!
 # Quantiles of noncentral F laws
 
@@ -18,7 +20,7 @@ an inverse characterization without introducing another inverse special function
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
 -/
 

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.Multinomial.Basic
 public import TauCeti.MeasureTheory.Constructions.BorelSpace.StdSimplex
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 
+set_option doc.verso true
+
 /-!
 # Weak continuity of multinomial laws
 
@@ -18,11 +20,11 @@ topology. Zero-weight cells and zero trials are included. Thus taking limits of 
 does not require that every category have positive probability.
 
 The proof uses the finite weighted-sum integral formula for the multinomial law and Mathlib's
-`ProbabilityMeasure.continuous_iff_forall_continuous_integral`.
+{name (full := MeasureTheory.ProbabilityMeasure.continuous_iff_forall_continuous_integral)}`ProbabilityMeasure.continuous_iff_forall_continuous_integral`.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 35.
 -/
 

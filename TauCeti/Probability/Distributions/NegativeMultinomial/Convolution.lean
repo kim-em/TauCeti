@@ -9,6 +9,8 @@ public import TauCeti.Probability.Distributions.NegativeMultinomial.Basic
 public import TauCeti.Probability.Distributions.Poisson.Sum
 import Mathlib.Probability.Kernel.Composition.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Convolution of negative-multinomial laws
 
@@ -17,14 +19,15 @@ The identity includes shape zero, zero category weights, and empty coordinate ty
 weights give zero on both sides. The corresponding independent-sum theorem retains the native
 natural-valued count vectors.
 
-The argument uses the Gamma–Poisson construction of `negativeMultinomialMeasure`: independent
-Gamma intensities add their shapes, and convolution of the conditional Poisson product laws
-adds their coordinate rates. Mathlib's kernel composition and product identities perform the
-mixing without summing the negative-multinomial masses.
+The argument uses the Gamma–Poisson construction of
+{name}`TauCeti.Probability.negativeMultinomialMeasure`: independent Gamma intensities add their
+shapes, and convolution of the conditional Poisson product laws adds their coordinate rates.
+Mathlib's kernel composition and product identities perform the mixing without summing the
+negative-multinomial masses.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley, 1997.
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley, 1997.
 -/
 
 public section

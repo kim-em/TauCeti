@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Poisson.Mixed.Basic
 import Mathlib.MeasureTheory.Integral.Pi
 
+set_option doc.verso true
+
 /-!
 # Mixed factorial moments of independent Poisson counts
 

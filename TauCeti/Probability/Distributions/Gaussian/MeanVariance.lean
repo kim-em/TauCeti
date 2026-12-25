@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean and variance of real Gaussian random variables
 
-This file transports the mean and variance formulas for `gaussianReal m v` to random variables
-with that law.
+This file transports the mean and variance formulas for
+{forward_lean (ns := ProbabilityTheory.HasGaussianLaw)}`gaussianReal m v` to random variables with
+that law.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.integral_gaussianReal` identifies the expectation with `m`.
-* `ProbabilityTheory.HasLaw.variance_gaussianReal` identifies the variance with `v`.
-* `ProbabilityTheory.HasGaussianLaw.hasLaw_gaussianReal` identifies the canonical parameterized
-  Gaussian law of a real Gaussian random variable.
+* {forward}`ProbabilityTheory.HasLaw.integral_gaussianReal` identifies the expectation with $`m`.
+* {forward}`ProbabilityTheory.HasLaw.variance_gaussianReal` identifies the variance with $`v`.
+* {forward}`ProbabilityTheory.HasGaussianLaw.hasLaw_gaussianReal` identifies the canonical
+  parameterized Gaussian law of a real Gaussian random variable.
 -/
 
 public section

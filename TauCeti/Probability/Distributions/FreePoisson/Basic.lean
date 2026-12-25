@@ -9,43 +9,55 @@ public import TauCeti.Probability.Distributions.MarchenkoPastur.Basic
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.MeasureTheory.Function.Jacobian
 import TauCeti.MeasureTheory.Measure.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free Poisson law
 
-For a rate `r ≥ 0` and a jump size `c ∈ ℝ`, the *free Poisson law* `π_{r, c}` is the compactly
-supported probability measure on `ℝ` whose free cumulants are `κ_n = r * c ^ n` for every
-`n ≥ 1` (`MeasureTheory.Measure.freeCumulant_freePoisson`).
+For a rate $`r \ge 0` and a jump size $`c \in \mathbb{R}`, the _free Poisson law_ $`\pi_{r, c}` is
+the compactly supported probability measure on $`\mathbb{R}` whose free cumulants are
+$`\kappa_n = r \cdot c^n` for every $`n \ge 1`
+({name (scope := "TauCeti.Probability.FreeProbability.FreePoisson.Law")}`MeasureTheory.Measure.freeCumulant_freePoisson`).
 
-The Marchenko–Pastur law `MP_y` has the free cumulants `κ_n = y ^ (n - 1)`, so the free Poisson
-law of rate `r > 0` and jump `1` is the dilation of `MP_{1/r}` by `r`, and the general jump `c` is
-a further dilation by `c`. We define `freePoisson r c` as the pushforward of `MP_{1/r}` under
-`x ↦ r c x`; at `r = 0` this is `δ₀`, since `MP_0 = δ₁`. For `r > 0` and `c = 1`, with
-`a = (1 - √r)²` and `b = (1 + √r)²`,
+The Marchenko–Pastur law $`\operatorname{MP}_y` has the free cumulants $`\kappa_n = y^{n - 1}`, so
+the free Poisson law of rate $`r > 0` and jump $`1` is the dilation of $`\operatorname{MP}_{1/r}` by
+$`r`, and the general jump $`c` is a further dilation by $`c`. We define
+{forward_lean (ns := TauCeti.Probability)}`freePoisson r c` as the pushforward of
+$`\operatorname{MP}_{1/r}` under $`x \mapsto r c x`; at $`r = 0` this is $`\delta_0`, since
+$`\operatorname{MP}_0 = \delta_1`. For $`r > 0` and $`c = 1`, with $`a = (1 - \sqrt{r})^2` and
+$`b = (1 + \sqrt{r})^2`,
 
-`π_{r, 1} = (1 - r)₊ δ₀ + √((b - t)(t - a)) / (2π t) 𝟙_{[a, b]}(t) dt`,
+$`\pi_{r, 1} = (1 - r)_+ \delta_0 + \frac{\sqrt{(b - t)(t - a)}}{2\pi t} \mathbb{1}_{[a, b]}(t)\, dt`,
 
-with an integrable singularity at `t = 0` when `r = 1`.
+with an integrable singularity at $`t = 0` when $`r = 1`.
 
 ## Main definitions
 
-* `TauCeti.Probability.freePoisson r c`: the free Poisson law of rate `r` and jump size `c`.
+* {forward_lean}`TauCeti.Probability.freePoisson r c`: the free Poisson law of rate $`r` and jump
+  size $`c`.
 
 ## Main results
 
-* `TauCeti.Probability.freePoisson_map_const_mul`: dilating `π_{r, c}` by `d` gives `π_{r, d c}`.
-* `TauCeti.Probability.marchenkoPastur_eq_freePoisson`: `MP_y = π_{1/y, y}` for `y ≠ 0`.
-* `TauCeti.Probability.integral_id_freePoisson`: the mean of `π_{r, c}` is `r c`.
-* `TauCeti.Probability.freePoisson_one_eq_withDensity`: the atom and the density of `π_{r, 1}`.
-* `TauCeti.Probability.support_freePoisson`: the support of `π_{r, c}` is the image of the support
-  of `MP_{1/r}` under `x ↦ r c x`.
-* `TauCeti.Probability.support_freePoisson_one`, `TauCeti.Probability.support_freePoisson_of_pos`:
-  the support of `π_{r, 1}` and of `π_{r, c}` for `r > 0`.
-* `TauCeti.Probability.isCompact_support_freePoisson`: free Poisson laws are compactly supported.
+* {forward}`TauCeti.Probability.freePoisson_map_const_mul`: dilating $`\pi_{r, c}` by $`d` gives
+  $`\pi_{r, d c}`.
+* {forward}`TauCeti.Probability.marchenkoPastur_eq_freePoisson`:
+  $`\operatorname{MP}_y = \pi_{1/y, y}` for $`y \ne 0`.
+* {forward}`TauCeti.Probability.integral_id_freePoisson`: the mean of $`\pi_{r, c}` is $`r c`.
+* {forward}`TauCeti.Probability.freePoisson_one_eq_withDensity`: the atom and the density of
+  $`\pi_{r, 1}`.
+* {forward}`TauCeti.Probability.support_freePoisson`: the support of $`\pi_{r, c}` is the image of
+  the support of $`\operatorname{MP}_{1/r}` under $`x \mapsto r c x`.
+* {forward}`TauCeti.Probability.support_freePoisson_one`,
+  {forward}`TauCeti.Probability.support_freePoisson_of_pos`: the support of $`\pi_{r, 1}` and of
+  $`\pi_{r, c}` for $`r > 0`.
+* {forward}`TauCeti.Probability.isCompact_support_freePoisson`: free Poisson laws are compactly
+  supported.
 
 ## References
 
-* A. Nica, R. Speicher, *Lectures on the Combinatorics of Free Probability*, Lecture 12, for free
+* A. Nica, R. Speicher, _Lectures on the Combinatorics of Free Probability_, Lecture 12, for free
   Poisson laws.
 -/
 
@@ -57,10 +69,11 @@ open MeasureTheory NNReal
 
 namespace TauCeti.Probability
 
-/-- The **free Poisson law** of rate `r` and jump size `c`: the pushforward of the
-Marchenko–Pastur law `MP_{1/r}` under `x ↦ r c x`. It is the compactly supported probability
-measure whose free cumulants are `κ_n = r * c ^ n` for `n ≥ 1`
-(`MeasureTheory.Measure.freeCumulant_freePoisson`). At `r = 0` it is `δ₀`, since `MP_0 = δ₁`. -/
+/-- The *free Poisson law* of rate {lean}`r` and jump size {lean}`c`: the pushforward of the
+Marchenko–Pastur law $`\operatorname{MP}_{1/r}` under $`x \mapsto r c x`. It is the compactly
+supported probability measure whose free cumulants are $`\kappa_n = r \cdot c^n` for $`n \ge 1`
+({name (scope := "TauCeti.Probability.FreeProbability.FreePoisson.Law")}`MeasureTheory.Measure.freeCumulant_freePoisson`).
+At $`r = 0` it is $`\delta_0`, since $`\operatorname{MP}_0 = \delta_1`. -/
 def freePoisson (r : ℝ≥0) (c : ℝ) : Measure ℝ :=
   (marchenkoPastur r⁻¹).map fun x ↦ r * c * x
 
@@ -75,18 +88,18 @@ instance isProbabilityMeasure_freePoisson (r : ℝ≥0) (c : ℝ) :
   rw [freePoisson_def]
   infer_instance
 
-/-- The free Poisson law of rate `0` is the point mass at `0`. -/
+/-- The free Poisson law of rate $`0` is the point mass at $`0`. -/
 @[simp]
 theorem freePoisson_zero_left (c : ℝ) : freePoisson 0 c = Measure.dirac 0 := by
   simp [freePoisson_def]
 
-/-- The free Poisson law of jump size `0` is the point mass at `0`. -/
+/-- The free Poisson law of jump size $`0` is the point mass at $`0`. -/
 @[simp]
 theorem freePoisson_zero_right (r : ℝ≥0) : freePoisson r 0 = Measure.dirac 0 := by
   simp [freePoisson_def, Measure.map_const]
 
-/-- Dilating the free Poisson law of rate `r` and jump size `c` by `d` gives the free Poisson law
-of rate `r` and jump size `d * c`. -/
+/-- Dilating the free Poisson law of rate {lean}`r` and jump size {lean}`c` by {lean}`d` gives the
+free Poisson law of rate {lean}`r` and jump size $`d \cdot c`. -/
 @[simp]
 theorem freePoisson_map_const_mul (r : ℝ≥0) (c d : ℝ) :
     (freePoisson r c).map (d * ·) = freePoisson r (d * c) := by
@@ -96,21 +109,21 @@ theorem freePoisson_map_const_mul (r : ℝ≥0) (c d : ℝ) :
   simp only [Function.comp_apply]
   ring
 
-/-- For `y ≠ 0`, the Marchenko–Pastur law `MP_y` is the free Poisson law of rate `1 / y` and jump
-size `y`. -/
+/-- For $`y \ne 0`, the Marchenko–Pastur law $`\operatorname{MP}_y` is the free Poisson law of rate
+$`1 / y` and jump size {lean}`y`. -/
 theorem marchenkoPastur_eq_freePoisson {y : ℝ≥0} (hy : y ≠ 0) :
     marchenkoPastur y = freePoisson y⁻¹ y := by
   have hy' : (y : ℝ) ≠ 0 := mod_cast hy
   rw [freePoisson_def, inv_inv, NNReal.coe_inv, inv_mul_cancel₀ hy']
   simp
 
-/-- The mean of the free Poisson law of rate `r` and jump size `c` is `r * c`. -/
+/-- The mean of the free Poisson law of rate {lean}`r` and jump size {lean}`c` is $`r \cdot c`. -/
 theorem integral_id_freePoisson (r : ℝ≥0) (c : ℝ) : ∫ x, x ∂freePoisson r c = r * c := by
   rw [freePoisson_def, integral_map (by fun_prop) (by fun_prop), integral_const_mul,
     integral_id_marchenkoPastur, mul_one]
 
-/-- The free Poisson law of rate `r` and jump size `c` is concentrated on the interval between
-`0` and `c (1 + √r) ^ 2`. -/
+/-- The free Poisson law of rate {lean}`r` and jump size {lean}`c` is concentrated on the interval
+between $`0` and $`c (1 + \sqrt{r})^2`. -/
 theorem ae_mem_uIcc_freePoisson (r : ℝ≥0) (c : ℝ) :
     ∀ᵐ x ∂freePoisson r c, x ∈ Set.uIcc 0 (c * (1 + √r) ^ 2) := by
   rw [freePoisson_def]
@@ -133,14 +146,14 @@ theorem ae_mem_uIcc_freePoisson (r : ℝ≥0) (c : ℝ) :
   · exact Set.mem_uIcc.2
       (Or.inr ⟨mul_le_mul_of_nonpos_left ht.2 hc, mul_nonpos_of_nonpos_of_nonneg hc ht.1⟩)
 
-/-- The free Poisson law of rate `r` and jump size `c` vanishes off the interval between `0` and
-`c (1 + √r) ^ 2`. -/
+/-- The free Poisson law of rate {lean}`r` and jump size {lean}`c` vanishes off the interval between
+$`0` and $`c (1 + \sqrt{r})^2`. -/
 theorem freePoisson_compl_uIcc (r : ℝ≥0) (c : ℝ) :
     freePoisson r c (Set.uIcc 0 (c * (1 + √r) ^ 2))ᶜ = 0 := by
   simpa only [Set.ofPred_mem_eq] using mem_ae_iff.1 (ae_mem_uIcc_freePoisson r c)
 
-/-- The support of the free Poisson law of rate `r` and jump size `c` lies between `0` and
-`c (1 + √r) ^ 2`. -/
+/-- The support of the free Poisson law of rate {lean}`r` and jump size {lean}`c` lies between $`0`
+and $`c (1 + \sqrt{r})^2`. -/
 theorem support_freePoisson_subset_uIcc (r : ℝ≥0) (c : ℝ) :
     (freePoisson r c).support ⊆ Set.uIcc 0 (c * (1 + √r) ^ 2) :=
   Measure.support_subset_of_isClosed isClosed_uIcc (ae_mem_uIcc_freePoisson r c)
@@ -150,10 +163,10 @@ theorem isCompact_support_freePoisson (r : ℝ≥0) (c : ℝ) : IsCompact (freeP
   isCompact_uIcc.of_isClosed_subset Measure.isClosed_support
     (support_freePoisson_subset_uIcc r c)
 
-/-- **Density of the free Poisson law.** With `a = (1 - √r)²` and `b = (1 + √r)²`, the free
-Poisson law of rate `r` and jump size `1` has an atom of mass `(1 - r)₊` at `0` and the density
-`√((b - t)(t - a)) / (2π t)` on `(a, b)`. The real square root makes the density zero outside
-`(a, b)`, so for `r = 0` the density vanishes and the law is `δ₀`. -/
+/-- *Density of the free Poisson law.* With $`a = (1 - \sqrt{r})^2` and $`b = (1 + \sqrt{r})^2`, the
+free Poisson law of rate {lean}`r` and jump size $`1` has an atom of mass $`(1 - r)_+` at $`0` and
+the density $`\sqrt{(b - t)(t - a)} / (2\pi t)` on $`(a, b)`. The real square root makes the density
+zero outside $`(a, b)`, so for $`r = 0` the density vanishes and the law is $`\delta_0`. -/
 theorem freePoisson_one_eq_withDensity (r : ℝ≥0) :
     freePoisson r 1 = ENNReal.ofReal (1 - r) • Measure.dirac 0 +
       volume.withDensity fun t ↦ ENNReal.ofReal
@@ -193,9 +206,10 @@ theorem freePoisson_one_eq_withDensity (r : ℝ≥0) :
   · simp
   field_simp
 
-/-- **Support of the free Poisson law.** For `r > 0`, the support of the free Poisson law of rate
-`r` and jump size `1` is `[(1 - √r)², (1 + √r)²]` for `1 ≤ r`, and `{0} ∪ [(1 - √r)², (1 + √r)²]`
-for `r < 1`, when the law has an atom at `0`. -/
+/-- *Support of the free Poisson law.* For $`r > 0`, the support of the free Poisson law of rate
+{lean}`r` and jump size $`1` is $`[(1 - \sqrt{r})^2, (1 + \sqrt{r})^2]` for $`1 \le r`, and
+$`\{0\} \cup [(1 - \sqrt{r})^2, (1 + \sqrt{r})^2]` for $`r < 1`, when the law has an atom at $`0`.
+-/
 theorem support_freePoisson_one {r : ℝ≥0} (hr : 0 < r) :
     (freePoisson r 1).support =
       if 1 ≤ r then Set.Icc ((1 - √r) ^ 2) ((1 + √r) ^ 2)
@@ -215,18 +229,18 @@ theorem support_freePoisson_one {r : ℝ≥0} (hr : 0 < r) :
   · exact absurd ((inv_le_one₀ hr).2 h₂) h₁
   · rw [Set.image_insert_eq, himage, mul_zero]
 
-/-- The topological support of the free Poisson law `π_{r, c}` is the image of the support of
-`MP_{1/r}` under `x ↦ r c x`. This holds for every jump size, negative or zero, and for the rate
-`0`, where both sides are `{0}`. -/
+/-- The topological support of the free Poisson law $`\pi_{r, c}` is the image of the support of
+$`\operatorname{MP}_{1/r}` under $`x \mapsto r c x`. This holds for every jump size, negative or
+zero, and for the rate $`0`, where both sides are $`\{0\}`. -/
 theorem support_freePoisson (r : ℝ≥0) (c : ℝ) :
     (freePoisson r c).support = (fun x ↦ r * c * x) '' (marchenkoPastur r⁻¹).support := by
   rw [freePoisson_def]
   simpa only [zero_add] using
     support_map_affine (μ := marchenkoPastur r⁻¹) (a := 0) (b := (r : ℝ) * c)
 
-/-- **Support of the free Poisson law for a general jump.** For `r > 0`, the support of the free
-Poisson law of rate `r` and jump size `c` is the image under `x ↦ c x` of
-`[(1 - √r)², (1 + √r)²]`, together with the atom `0` when `r < 1`. -/
+/-- *Support of the free Poisson law for a general jump.* For $`r > 0`, the support of the free
+Poisson law of rate {lean}`r` and jump size {lean}`c` is the image under $`x \mapsto c x` of
+$`[(1 - \sqrt{r})^2, (1 + \sqrt{r})^2]`, together with the atom $`0` when $`r < 1`. -/
 theorem support_freePoisson_of_pos {r : ℝ≥0} (hr : 0 < r) (c : ℝ) :
     (freePoisson r c).support = (c * ·) ''
       if 1 ≤ r then Set.Icc ((1 - √r) ^ 2) ((1 + √r) ^ 2)

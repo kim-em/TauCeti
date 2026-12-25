@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Exchangeability.Arrays.ConditionalLaw
 public import TauCeti.Probability.Process.Array.Tail.ConditionalLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform mixtures of jointly dissociated array laws
@@ -17,32 +20,37 @@ variable on the unit interval as the mixing variable. This isolates the global n
 Aldous--Hoover representation: it remains to represent the resulting measurable family by vertex
 (row and column) and cell noise.
 
-Both array symmetries are covered. `JointlyExchangeable.exists_dissociated_kernel` and
-`SeparatelyExchangeable.exists_jointlyDissociated_kernel` give the mixture as a Markov kernel from
-the unit interval, with its composition against volume equal to the original law;
-`JointlyExchangeable.exists_dissociated_coding` and
-`SeparatelyExchangeable.exists_jointlyDissociated_coding` realize that kernel using a second
-independent uniform variable. Their sections retain both the symmetry and joint dissociation, and
-their joint pushforward is the original array law. The second variable samples a whole array; it is
-not yet resolved into vertex (row and column) and cell variables.
+Both array symmetries are covered.
+{forward (full := TauCeti.Probability.JointlyExchangeable.exists_dissociated_kernel)}`JointlyExchangeable.exists_dissociated_kernel`
+and
+{forward (full := TauCeti.Probability.SeparatelyExchangeable.exists_jointlyDissociated_kernel)}`SeparatelyExchangeable.exists_jointlyDissociated_kernel`
+give the mixture as a Markov kernel from the unit interval, with its composition against volume
+equal to the original law;
+{forward (full := TauCeti.Probability.JointlyExchangeable.exists_dissociated_coding)}`JointlyExchangeable.exists_dissociated_coding`
+and
+{forward (full := TauCeti.Probability.SeparatelyExchangeable.exists_jointlyDissociated_coding)}`SeparatelyExchangeable.exists_jointlyDissociated_coding`
+realize that kernel using a second independent uniform variable. Their sections retain both the
+symmetry and joint dissociation, and their joint pushforward is the original array law. The second
+variable samples a whole array; it is not yet resolved into vertex (row and column) and cell
+variables.
 
-The components of a separately exchangeable law are asserted to be *jointly* dissociated, which is
+The components of a separately exchangeable law are asserted to be _jointly_ dissociated, which is
 what dropping the global variable of a separate coding asks of them
-(`AldousHoover.exists_map_separateArray_snd_eq_of_jointlyDissociated`).
+({name (scope := "TauCeti.Probability.Exchangeability.Arrays.AldousHoover.Dissociated")}`TauCeti.Probability.AldousHoover.exists_map_separateArray_snd_eq_of_jointlyDissociated`).
 
 The construction samples an array from the original law using uniform noise, then takes its
 conditional law given the corner tail. Thus it only randomizes a standard Borel array space;
 no standard Borel instance for the Giry space of probability measures is needed. The general,
 symmetry-free construction lives in
-`TauCeti.Probability.Process.Array.Tail.ConditionalLaw`; this file specializes it to the two
+{module}`TauCeti.Probability.Process.Array.Tail.ConditionalLaw`; this file specializes it to the two
 exchangeability predicates.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Lemma 4.22 (randomization).
+  _Journal of Multivariate Analysis_ 11 (1981), 581--598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Lemma 4.22 (randomization).
 -/
 
 public section
@@ -86,11 +94,12 @@ theorem JointlyExchangeable.exists_dissociated_coding
     (hρ.ae_jointlyExchangeable_condExpKernel_arrayTail.and
       hρ.ae_jointlyDissociated_condExpKernel_arrayTail)
 
-/-- **A separately exchangeable array law is a uniform mixture of separately exchangeable,
-jointly dissociated probability laws.** The components keep the two-axis symmetry of the original
-law, so this is the reduction of the separate Aldous--Hoover representation to its ergodic form;
-joint dissociation is the hypothesis that the global-variable-free separate coding
-(`AldousHoover.exists_map_separateArray_snd_eq_of_jointlyDissociated`) asks of a component. -/
+/-- *A separately exchangeable array law is a uniform mixture of separately exchangeable, jointly
+dissociated probability laws.* The components keep the two-axis symmetry of the original law, so
+this is the reduction of the separate Aldous--Hoover representation to its ergodic form; joint
+dissociation is the hypothesis that the global-variable-free separate coding
+({name (scope := "TauCeti.Probability.Exchangeability.Arrays.AldousHoover.Dissociated")}`TauCeti.Probability.AldousHoover.exists_map_separateArray_snd_eq_of_jointlyDissociated`)
+asks of a component. -/
 theorem SeparatelyExchangeable.exists_jointlyDissociated_kernel
     (hρ : SeparatelyExchangeable ρ fun p x => x p) :
     ∃ κ : ProbabilityTheory.Kernel unitInterval (ℕ × ℕ → α), IsMarkovKernel κ ∧
@@ -104,11 +113,11 @@ theorem SeparatelyExchangeable.exists_jointlyDissociated_kernel
     (hρ.ae_separatelyExchangeable_condExpKernel_arrayTail.and
       hρ.jointlyExchangeable.ae_jointlyDissociated_condExpKernel_arrayTail)
 
-/-- **A separately exchangeable array can be sampled by two independent uniform variables**: the
-first selects a separately exchangeable, jointly dissociated component law, and the second samples
-from that law. This is the separate-symmetry counterpart of
-`JointlyExchangeable.exists_dissociated_coding`; the second variable samples a whole array and is
-not yet resolved into row, column and cell variables. -/
+/-- *A separately exchangeable array can be sampled by two independent uniform variables*: the first
+selects a separately exchangeable, jointly dissociated component law, and the second samples from
+that law. This is the separate-symmetry counterpart of
+{name}`JointlyExchangeable.exists_dissociated_coding`; the second variable samples a whole array and
+is not yet resolved into row, column and cell variables. -/
 theorem SeparatelyExchangeable.exists_jointlyDissociated_coding
     (hρ : SeparatelyExchangeable ρ fun p x => x p) :
     ∃ f : unitInterval → unitInterval → (ℕ × ℕ → α),

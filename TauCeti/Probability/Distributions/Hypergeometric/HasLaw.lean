@@ -9,6 +9,9 @@ public import TauCeti.Probability.Distributions.Hypergeometric.GeneratingFunctio
 public import TauCeti.Probability.Distributions.Hypergeometric.Moments
 
 import TauCeti.Probability.Moments.IntegrableExpMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Observable formulas for the hypergeometric distribution
@@ -24,21 +27,24 @@ their measure-level counterparts.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.measureReal_le_hypergeometricMeasure` gives cumulative probabilities
-  for a native hypergeometric count;
-* `ProbabilityTheory.HasLaw.pgf_hypergeometricMeasure` gives its probability-generating function;
-* `ProbabilityTheory.HasLaw.integral_pow_map_cast_hypergeometricMeasure`,
-  `ProbabilityTheory.HasLaw.integral_map_cast_hypergeometricMeasure`, and
-  `ProbabilityTheory.HasLaw.variance_map_cast_hypergeometricMeasure` give the real-cast moments;
-* `ProbabilityTheory.HasLaw.integrableExpSet_map_cast_hypergeometricMeasure` identifies the exact
-  exponential-integrability domain;
-* `ProbabilityTheory.HasLaw.mgf_map_cast_hypergeometricMeasure`,
-  `ProbabilityTheory.HasLaw.cgf_map_cast_hypergeometricMeasure`, and
-  `ProbabilityTheory.HasLaw.charFun_map_cast_hypergeometricMeasure` give the real transforms.
+* {forward}`ProbabilityTheory.HasLaw.measureReal_le_hypergeometricMeasure` gives cumulative
+  probabilities for a native hypergeometric count;
+* {forward}`ProbabilityTheory.HasLaw.pgf_hypergeometricMeasure` gives its probability-generating
+  function;
+* {forward}`ProbabilityTheory.HasLaw.integral_pow_map_cast_hypergeometricMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.integral_map_cast_hypergeometricMeasure`, and
+  {forward}`ProbabilityTheory.HasLaw.variance_map_cast_hypergeometricMeasure` give the real-cast
+  moments;
+* {forward}`ProbabilityTheory.HasLaw.integrableExpSet_map_cast_hypergeometricMeasure` identifies the
+  exact exponential-integrability domain;
+* {forward}`ProbabilityTheory.HasLaw.mgf_map_cast_hypergeometricMeasure`,
+  {forward}`ProbabilityTheory.HasLaw.cgf_map_cast_hypergeometricMeasure`, and
+  {forward}`ProbabilityTheory.HasLaw.charFun_map_cast_hypergeometricMeasure` give the real
+  transforms.
 
 ## References
 
-* N. L. Johnson, A. W. Kemp, S. Kotz, *Univariate Discrete Distributions*, 3rd ed., Wiley,
+* N. L. Johnson, A. W. Kemp, S. Kotz, _Univariate Discrete Distributions_, 3rd ed., Wiley,
   2005, Chapter 6.
 -/
 
@@ -54,8 +60,8 @@ open TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- A native hypergeometric count is at most `k` with probability equal to the finite sum of its
-singleton masses through `k`. -/
+/-- A native hypergeometric count is at most {lean}`k` with probability equal to the finite sum of
+its singleton masses through {lean}`k`. -/
 theorem measureReal_le_hypergeometricMeasure {X : Ω → ℕ} {N K n : ℕ}
     (hX : HasLaw X (hypergeometricMeasure N K n) P) (hK : K ≤ N) (k : ℕ) :
     P.real {ω | X ω ≤ k} =
@@ -103,7 +109,7 @@ theorem integral_pow_map_cast_hypergeometricMeasure {X : Ω → ℝ} {N K n : �
   rw [← Function.comp_def (f := fun x : ℝ ↦ x ^ m), hX.integral_comp (by fun_prop),
     TauCeti.Probability.integral_pow_map_cast_hypergeometricMeasure hK hn]
 
-/-- The expectation of a real random variable with a valid cast hypergeometric law is `nK / N`.
+/-- The expectation of a real random variable with a valid cast hypergeometric law is $`nK / N`.
 The totalized quotient gives zero for an empty population. -/
 theorem integral_map_cast_hypergeometricMeasure {X : Ω → ℝ} {N K n : ℕ}
     (hX : HasLaw X ((hypergeometricMeasure N K n).map (Nat.cast : ℕ → ℝ)) P)
@@ -130,7 +136,7 @@ theorem integrable_exp_mul_map_cast_hypergeometricMeasure {X : Ω → ℝ} {N K 
   exact hX.integrable_comp_map_cast_hypergeometricMeasure (fun x ↦ Real.exp (t * x))
 
 /-- The exact exponential-integrability domain of a real random variable with a cast
-hypergeometric law is all of `ℝ`. -/
+hypergeometric law is all of $`\mathbb{R}`. -/
 theorem integrableExpSet_map_cast_hypergeometricMeasure {X : Ω → ℝ} {N K n : ℕ}
     (hX : HasLaw X ((hypergeometricMeasure N K n).map (Nat.cast : ℕ → ℝ)) P) :
     integrableExpSet X P = Set.univ := by

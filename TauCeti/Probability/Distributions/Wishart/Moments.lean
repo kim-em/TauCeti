@@ -11,69 +11,70 @@ import TauCeti.Analysis.SpecialFunctions.Log.SumLogOneSub
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.Probability.Moments.Basic
 import Mathlib.MeasureTheory.SpecificCodomains.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of Wishart laws
 
-A law `μ` on the symmetric matrices has the *Wishart trace transform* of degree `n` and scale `S`
-when, for every symmetric `Θ`, the moment-generating function of the trace statistic
-`A ↦ trace (Θ * A)` is `det (1 - (2 * t) • (√S * Θ * √S)) ^ (-n / 2)` wherever that pencil is
-positive definite. Both Wishart families have this transform, and it determines their first two
+A law $`\mu` on the symmetric matrices has the _Wishart trace transform_ of degree $`n` and scale
+$`S` when, for every symmetric $`\Theta`, the moment-generating function of the trace statistic
+$`A \mapsto \operatorname{trace}(\Theta \cdot A)` is
+$`\det (1 - (2 \cdot t) \cdot (\sqrt{S} \cdot \Theta \cdot \sqrt{S}))^{-n / 2}` wherever that pencil
+is positive definite. Both Wishart families have this transform, and it determines their first two
 moments. This file derives them once, for every law with a Wishart trace transform of
-positive-semidefinite scale: a symmetric trace statistic has mean `n * trace (Θ * S)` and variance
-`2 * n * trace (Θ * S * Θ * S)`, two such statistics have covariance
-`2 * n * trace (Θ * S * Φ * S)`, and the matrix itself has mean `n • S` and entrywise covariance
-`n * (S i k * S j l + S i l * S j k)`. The transform also forces finite moments of all orders.
-These are the second-order data of a Wishart law: `n • S` is its centre, and the covariance
-describes the fluctuation of every linear statistic of it.
+positive-semidefinite scale: a symmetric trace statistic has mean
+$`n \cdot \operatorname{trace}(\Theta \cdot S)` and variance
+$`2 \cdot n \cdot \operatorname{trace}(\Theta \cdot S \cdot \Theta \cdot S)`, two such statistics
+have covariance $`2 \cdot n \cdot \operatorname{trace}(\Theta \cdot S \cdot \Phi \cdot S)`, and the
+matrix itself has mean $`n \cdot S` and entrywise covariance
+$`n \cdot (S(i, k) \cdot S(j, l) + S(i, l) \cdot S(j, k))`. The transform also forces finite moments
+of all orders. These are the second-order data of a Wishart law: $`n \cdot S` is its centre, and the
+covariance describes the fluctuation of every linear statistic of it.
 
-The moments come from the cumulant-generating function at `0`. Near `0` the pencil is positive
+The moments come from the cumulant-generating function at $`0`. Near $`0` the pencil is positive
 definite, so the transform makes the trace statistic exponentially integrable there, and
-diagonalizing the sandwich `√S * Θ * √S` writes the cumulant-generating function as
-`-n / 2 * ∑ j, log (1 - 2 * t * λ j)`. Its first two derivatives at `0` are the mean and the
-variance of the statistic; polarization gives covariances, and the symmetrized elementary matrices
-`TauCeti.symmetricEntry i j` recover the entries.
+diagonalizing the sandwich $`\sqrt{S} \cdot \Theta \cdot \sqrt{S}` writes the cumulant-generating
+function as $`-n / 2 \cdot \sum_{j} \log(1 - 2 \cdot t \cdot \lambda(j))`. Its first two derivatives
+at $`0` are the mean and the variance of the statistic; polarization gives covariances, and the
+symmetrized elementary matrices {forward_lean}`TauCeti.symmetricEntry i j` recover the entries.
 
-The last two sections specialize these results to the two Wishart families: the Gaussian-Gram
-family `wishartGramMeasure ν S`, whose trace transform is
-`TauCeti.Probability.mgf_trace_mul_wishartGramMeasure_sqrt`, and the nonsingular density family
-`nonsingularWishartMeasure n S`, whose trace transform is
-`TauCeti.Probability.mgf_trace_mul_nonsingularWishartMeasure_sqrt`. The Gaussian-Gram family carries
-a
-natural degree and any scale, while the density family carries a real degree above `p - 1` and a
-positive-definite scale, so neither list of moments subsumes the other.
+The last two sections specialize these results to the two Wishart families: the Gaussian-Gram family
+{forward_lean (ns := TauCeti.Probability)}`wishartGramMeasure ν S`, whose trace transform is
+{name}`TauCeti.Probability.mgf_trace_mul_wishartGramMeasure_sqrt`, and the nonsingular density
+family {forward_lean (ns := TauCeti.Probability)}`nonsingularWishartMeasure n S`, whose trace
+transform is {name}`TauCeti.Probability.mgf_trace_mul_nonsingularWishartMeasure_sqrt`. The
+Gaussian-Gram family carries a natural degree and any scale, while the density family carries a real
+degree above $`p - 1` and a positive-definite scale, so neither list of moments subsumes the other.
 
 ## Main results
 
-* `TauCeti.Probability.isProbabilityMeasure_of_mgf_trace_mul_eq_det_rpow`: a Wishart trace
+* {forward}`TauCeti.Probability.isProbabilityMeasure_of_mgf_trace_mul_eq_det_rpow`: a Wishart trace
   transform, even at a
-  single `Θ`, forces total mass `1`;
-* `TauCeti.Probability.memLp_trace_mul_of_mgf_trace_mul_eq_det_rpow`,
-  `TauCeti.Probability.memLp_coe_apply_of_mgf_trace_mul_eq_det_rpow` and
-  `TauCeti.Probability.memLp_id_of_mgf_trace_mul_eq_det_rpow` give finite moments of all orders for
-  trace
-  statistics, entries and the matrix itself;
-* `TauCeti.Probability.integral_trace_mul_of_mgf_trace_mul_eq_det_rpow`,
-  `TauCeti.Probability.variance_trace_mul_of_mgf_trace_mul_eq_det_rpow` and
-  `TauCeti.Probability.covariance_trace_mul_of_mgf_trace_mul_eq_det_rpow` compute the mean and
-  variance of a
-  trace statistic and the covariance of two;
-* `TauCeti.Probability.integral_id_of_mgf_trace_mul_eq_det_rpow`,
-  `TauCeti.Probability.integral_coe_apply_of_mgf_trace_mul_eq_det_rpow` and
-  `TauCeti.Probability.covariance_coe_apply_of_mgf_trace_mul_eq_det_rpow` give the Bochner mean and
-  the
-  entrywise mean and covariance;
-* `TauCeti.Probability.integral_id_wishartGramMeasure`,
-  `TauCeti.Probability.covariance_coe_apply_wishartGramMeasure` and
+  single $`\Theta`, forces total mass $`1`;
+* {forward}`TauCeti.Probability.memLp_trace_mul_of_mgf_trace_mul_eq_det_rpow`,
+  {forward}`TauCeti.Probability.memLp_coe_apply_of_mgf_trace_mul_eq_det_rpow` and
+  {forward}`TauCeti.Probability.memLp_id_of_mgf_trace_mul_eq_det_rpow` give finite moments of all
+  orders for trace statistics, entries and the matrix itself;
+* {forward}`TauCeti.Probability.integral_trace_mul_of_mgf_trace_mul_eq_det_rpow`,
+  {forward}`TauCeti.Probability.variance_trace_mul_of_mgf_trace_mul_eq_det_rpow` and
+  {forward}`TauCeti.Probability.covariance_trace_mul_of_mgf_trace_mul_eq_det_rpow` compute the mean
+  and variance of a trace statistic and the covariance of two;
+* {forward}`TauCeti.Probability.integral_id_of_mgf_trace_mul_eq_det_rpow`,
+  {forward}`TauCeti.Probability.integral_coe_apply_of_mgf_trace_mul_eq_det_rpow` and
+  {forward}`TauCeti.Probability.covariance_coe_apply_of_mgf_trace_mul_eq_det_rpow` give the Bochner
+  mean and the entrywise mean and covariance;
+* {forward}`TauCeti.Probability.integral_id_wishartGramMeasure`,
+  {forward}`TauCeti.Probability.covariance_coe_apply_wishartGramMeasure` and
   their companions specialize all of these to the Gaussian-Gram family;
-* `TauCeti.Probability.integral_id_nonsingularWishartMeasure`,
-  `TauCeti.Probability.covariance_coe_apply_nonsingularWishartMeasure` and their companions do the
-  same for
-  the nonsingular density family.
+* {forward}`TauCeti.Probability.integral_id_nonsingularWishartMeasure`,
+  {forward}`TauCeti.Probability.covariance_coe_apply_nonsingularWishartMeasure` and their companions
+  do the same for the nonsingular density family.
 
 ## References
 
-* R. J. Muirhead, *Aspects of Multivariate Statistical Theory*, Wiley (1982), Theorem 3.2.3.
+* R. J. Muirhead, _Aspects of Multivariate Statistical Theory_, Wiley (1982), Theorem 3.2.3.
 -/
 
 public section
@@ -95,8 +96,8 @@ section TraceStatistic
 
 variable {Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
 
-/-- A Wishart trace transform at a single `Θ` already forces total mass `1`: at `t = 0` the
-moment-generating function is the total mass, and the determinant power is `1`. -/
+/-- A Wishart trace transform at a single {lean}`Θ` already forces total mass $`1`: at $`t = 0` the
+moment-generating function is the total mass, and the determinant power is $`1`. -/
 theorem isProbabilityMeasure_of_mgf_trace_mul_eq_det_rpow
     (hmgf : ∀ t : ℝ,
       (1 - (2 * t) • (CFC.sqrt S * (Θ : Matrix (Fin p) (Fin p) ℝ) * CFC.sqrt S)).PosDef →
@@ -156,8 +157,8 @@ private lemma cgf_trace_mul_eventuallyEq_sum_log_of_mgf_trace_mul_eq_det_rpow
   rw [hB.posDef_one_sub_smul_iff] at ht
   exact (sub_pos.2 (ht j)).ne'
 
-/-- Under a law with a Wishart trace transform at `Θ`, the trace statistic `A ↦ trace (Θ * A)`
-has finite moments of all orders. -/
+/-- Under a law with a Wishart trace transform at {lean}`Θ`, the trace statistic
+$`A \mapsto \operatorname{trace}(\Theta \cdot A)` has finite moments of all orders. -/
 theorem memLp_trace_mul_of_mgf_trace_mul_eq_det_rpow
     (hmgf : ∀ t : ℝ,
       (1 - (2 * t) • (CFC.sqrt S * (Θ : Matrix (Fin p) (Fin p) ℝ) * CFC.sqrt S)).PosDef →
@@ -171,9 +172,10 @@ theorem memLp_trace_mul_of_mgf_trace_mul_eq_det_rpow
   memLp_of_mem_interior_integrableExpSet
     (zero_mem_interior_integrableExpSet_of_mgf_trace_mul_eq_det_rpow hmgf) q
 
-/-- **The mean of a symmetric trace statistic under a law with a Wishart trace transform.** If
-the trace statistic `A ↦ trace (Θ * A)` has the Wishart moment-generating function of degree `n`
-and positive-semidefinite scale `S`, then its mean is `n * trace (Θ * S)`. -/
+/-- *The mean of a symmetric trace statistic under a law with a Wishart trace transform.* If the
+trace statistic $`A \mapsto \operatorname{trace}(\Theta \cdot A)` has the Wishart moment-generating
+function of degree {lean}`n` and positive-semidefinite scale {lean}`S`, then its mean is
+$`n \cdot \operatorname{trace}(\Theta \cdot S)`. -/
 theorem integral_trace_mul_of_mgf_trace_mul_eq_det_rpow (hS : S.PosSemidef)
     (hmgf : ∀ t : ℝ,
       (1 - (2 * t) • (CFC.sqrt S * (Θ : Matrix (Fin p) (Fin p) ℝ) * CFC.sqrt S)).PosDef →
@@ -204,9 +206,10 @@ theorem integral_trace_mul_of_mgf_trace_mul_eq_det_rpow (hS : S.PosSemidef)
     _ = n * ((Θ : Matrix (Fin p) (Fin p) ℝ) * S).trace := by
       rw [hS.trace_sqrt_mul_mul_sqrt]
 
-/-- **The variance of a symmetric trace statistic under a law with a Wishart trace transform.** If
-the trace statistic `A ↦ trace (Θ * A)` has the Wishart moment-generating function of degree `n`
-and positive-semidefinite scale `S`, then its variance is `2 * n * trace (Θ * S * Θ * S)`. -/
+/-- *The variance of a symmetric trace statistic under a law with a Wishart trace transform.* If the
+trace statistic $`A \mapsto \operatorname{trace}(\Theta \cdot A)` has the Wishart moment-generating
+function of degree {lean}`n` and positive-semidefinite scale {lean}`S`, then its variance is
+$`2 \cdot n \cdot \operatorname{trace}(\Theta \cdot S \cdot \Theta \cdot S)`. -/
 theorem variance_trace_mul_of_mgf_trace_mul_eq_det_rpow (hS : S.PosSemidef)
     (hmgf : ∀ t : ℝ,
       (1 - (2 * t) • (CFC.sqrt S * (Θ : Matrix (Fin p) (Fin p) ℝ) * CFC.sqrt S)).PosDef →
@@ -255,10 +258,11 @@ variable
 include hmgf
 
 omit hmgf in
-/-- **The covariance of two symmetric trace statistics under a law with a Wishart trace
-transform.** If the trace statistics at `Θ`, `Φ`, and `Θ + Φ` have the Wishart
-moment-generating function of degree `n` and positive-semidefinite scale `S`, then the statistics
-at `Θ` and `Φ` have covariance `2 * n * trace (Θ * S * Φ * S)`. -/
+/-- *The covariance of two symmetric trace statistics under a law with a Wishart trace transform.*
+If the trace statistics at {lean}`Θ`, {lean}`Φ`, and $`\Theta + \Phi` have the Wishart
+moment-generating function of degree {lean}`n` and positive-semidefinite scale {lean}`S`, then the
+statistics at {lean}`Θ` and {lean}`Φ` have covariance
+$`2 \cdot n \cdot \operatorname{trace}(\Theta \cdot S \cdot \Phi \cdot S)`. -/
 theorem covariance_trace_mul_of_mgf_trace_mul_eq_det_rpow (hS : S.PosSemidef)
     (Θ Φ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ))
     (hΘ : ∀ t : ℝ,
@@ -340,16 +344,16 @@ theorem integrable_id_of_mgf_trace_mul_eq_det_rpow :
     Integrable (fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) => A) μ :=
   memLp_one_iff_integrable.1 (by exact_mod_cast memLp_id_of_mgf_trace_mul_eq_det_rpow hmgf 1)
 
-/-- **The entrywise mean of a law with a Wishart trace transform** of degree `n` and
-positive-semidefinite scale `S` is `n Sᵢⱼ`. -/
+/-- *The entrywise mean of a law with a Wishart trace transform* of degree {lean}`n` and
+positive-semidefinite scale {lean}`S` is $`n S_{ij}`. -/
 theorem integral_coe_apply_of_mgf_trace_mul_eq_det_rpow (hS : S.PosSemidef) (i j : Fin p) :
     ∫ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
         (A : Matrix (Fin p) (Fin p) ℝ) i j ∂μ = n * S i j := by
   have h := integral_trace_mul_of_mgf_trace_mul_eq_det_rpow hS (hmgf (symmetricEntry i j))
   simpa only [trace_symmetricEntry_mul_coe, trace_symmetricEntry_mul i j hS.1] using h
 
-/-- **The mean of a law with a Wishart trace transform** of degree `n` and positive-semidefinite
-scale `S` is `n • S`. -/
+/-- *The mean of a law with a Wishart trace transform* of degree {lean}`n` and positive-semidefinite
+scale {lean}`S` is $`n \cdot S`. -/
 theorem integral_id_of_mgf_trace_mul_eq_det_rpow (hS : S.PosSemidef) :
     ∫ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ), A ∂μ =
       n • (⟨S, Matrix.isHermitian_iff_isSelfAdjoint.1 hS.1⟩ :
@@ -367,8 +371,8 @@ theorem integral_id_of_mgf_trace_mul_eq_det_rpow (hS : S.PosSemidef) :
   rw [integral_coe_apply_of_mgf_trace_mul_eq_det_rpow hmgf hS]
   simp
 
-/-- **The entrywise covariance of a law with a Wishart trace transform** of degree `n` and
-positive-semidefinite scale `S` is `n (Sᵢₖ Sⱼₗ + Sᵢₗ Sⱼₖ)`. -/
+/-- *The entrywise covariance of a law with a Wishart trace transform* of degree {lean}`n` and
+positive-semidefinite scale {lean}`S` is $`n (S_{ik} S_{jl} + S_{il} S_{jk})`. -/
 theorem covariance_coe_apply_of_mgf_trace_mul_eq_det_rpow (hS : S.PosSemidef)
     (i j k l : Fin p) :
     cov[fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) =>
@@ -401,8 +405,8 @@ end Matrix
 
 /-! ### The Gaussian-Gram family -/
 
-/-- Every symmetric trace statistic `A ↦ trace (Θ * A)` has finite moments of all orders under a
-Gaussian-Gram Wishart law. -/
+/-- Every symmetric trace statistic $`A \mapsto \operatorname{trace}(\Theta \cdot A)` has finite
+moments of all orders under a Gaussian-Gram Wishart law. -/
 theorem memLp_trace_mul_wishartGramMeasure
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) (S : Matrix (Fin p) (Fin p) ℝ)
     (ν : ℕ) (q : ℝ≥0) :
@@ -434,8 +438,9 @@ theorem integrable_id_wishartGramMeasure (S : Matrix (Fin p) (Fin p) ℝ) (ν : 
   integrable_id_of_mgf_trace_mul_eq_det_rpow
     (fun _ _ ht => mgf_trace_mul_wishartGramMeasure_sqrt ν S ht)
 
-/-- **The mean of a symmetric trace statistic under a Gaussian-Gram Wishart law.** The
-statistic `A ↦ trace (Θ * A)` has mean `ν * trace (Θ * S)`. -/
+/-- *The mean of a symmetric trace statistic under a Gaussian-Gram Wishart law.* The statistic
+$`A \mapsto \operatorname{trace}(\Theta \cdot A)` has mean
+$`\nu \cdot \operatorname{trace}(\Theta \cdot S)`. -/
 theorem integral_trace_mul_wishartGramMeasure (hS : S.PosSemidef)
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) (ν : ℕ) :
     ∫ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
@@ -445,9 +450,10 @@ theorem integral_trace_mul_wishartGramMeasure (hS : S.PosSemidef)
   integral_trace_mul_of_mgf_trace_mul_eq_det_rpow hS
     (fun _ ht => mgf_trace_mul_wishartGramMeasure_sqrt ν S ht)
 
-/-- **The variance of a symmetric trace statistic under a Gaussian-Gram Wishart law.** The
-statistic `A ↦ trace (Θ * A)` has variance `2 * ν * trace (Θ * S * Θ * S)`, twice the degree
-times the trace of the square of `Θ * S`. -/
+/-- *The variance of a symmetric trace statistic under a Gaussian-Gram Wishart law.* The statistic
+$`A \mapsto \operatorname{trace}(\Theta \cdot A)` has variance
+$`2 \cdot \nu \cdot \operatorname{trace}(\Theta \cdot S \cdot \Theta \cdot S)`, twice the degree
+times the trace of the square of $`\Theta \cdot S`. -/
 theorem variance_trace_mul_wishartGramMeasure (hS : S.PosSemidef)
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) (ν : ℕ) :
     Var[fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) =>
@@ -458,9 +464,10 @@ theorem variance_trace_mul_wishartGramMeasure (hS : S.PosSemidef)
   variance_trace_mul_of_mgf_trace_mul_eq_det_rpow hS
     (fun _ ht => mgf_trace_mul_wishartGramMeasure_sqrt ν S ht)
 
-/-- **The covariance of two symmetric trace statistics under a Gaussian-Gram Wishart law.** The
-statistics `A ↦ trace (Θ * A)` and `A ↦ trace (Φ * A)` have covariance
-`2 * ν * trace (Θ * S * Φ * S)`. -/
+/-- *The covariance of two symmetric trace statistics under a Gaussian-Gram Wishart law.* The
+statistics $`A \mapsto \operatorname{trace}(\Theta \cdot A)` and
+$`A \mapsto \operatorname{trace}(\Phi \cdot A)` have covariance
+$`2 \cdot \nu \cdot \operatorname{trace}(\Theta \cdot S \cdot \Phi \cdot S)`. -/
 theorem covariance_trace_mul_wishartGramMeasure (hS : S.PosSemidef)
     (Θ Φ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) (ν : ℕ) :
     cov[fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) =>
@@ -476,7 +483,7 @@ theorem covariance_trace_mul_wishartGramMeasure (hS : S.PosSemidef)
       (fun _ ht => mgf_trace_mul_wishartGramMeasure_sqrt ν S ht)
       (fun _ ht => mgf_trace_mul_wishartGramMeasure_sqrt ν S ht)
 
-/-- **The entrywise mean of a Gaussian-Gram Wishart matrix** is `ν Sᵢⱼ`. -/
+/-- *The entrywise mean of a Gaussian-Gram Wishart matrix* is $`\nu S_{ij}`. -/
 theorem integral_coe_apply_wishartGramMeasure (hS : S.PosSemidef) (ν : ℕ) (i j : Fin p) :
     ∫ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
         (A : Matrix (Fin p) (Fin p) ℝ) i j ∂wishartGramMeasure ν S =
@@ -484,7 +491,7 @@ theorem integral_coe_apply_wishartGramMeasure (hS : S.PosSemidef) (ν : ℕ) (i 
   integral_coe_apply_of_mgf_trace_mul_eq_det_rpow
     (fun _ _ ht => mgf_trace_mul_wishartGramMeasure_sqrt ν S ht) hS i j
 
-/-- **The mean of a Gaussian-Gram Wishart matrix** is the degree times its scale matrix. -/
+/-- *The mean of a Gaussian-Gram Wishart matrix* is the degree times its scale matrix. -/
 theorem integral_id_wishartGramMeasure (hS : S.PosSemidef) (ν : ℕ) :
     ∫ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ), A ∂wishartGramMeasure ν S =
       (ν : ℝ) •
@@ -493,8 +500,8 @@ theorem integral_id_wishartGramMeasure (hS : S.PosSemidef) (ν : ℕ) :
   integral_id_of_mgf_trace_mul_eq_det_rpow
     (fun _ _ ht => mgf_trace_mul_wishartGramMeasure_sqrt ν S ht) hS
 
-/-- **The entrywise covariance of a Gaussian-Gram Wishart matrix** is
-`ν (Sᵢₖ Sⱼₗ + Sᵢₗ Sⱼₖ)`. -/
+/-- *The entrywise covariance of a Gaussian-Gram Wishart matrix* is
+$`\nu (S_{ik} S_{jl} + S_{il} S_{jk})`. -/
 theorem covariance_coe_apply_wishartGramMeasure (hS : S.PosSemidef) (ν : ℕ)
     (i j k l : Fin p) :
     cov[fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) =>
@@ -510,8 +517,8 @@ theorem covariance_coe_apply_wishartGramMeasure (hS : S.PosSemidef) (ν : ℕ)
 
 section Nonsingular
 
-/-- Every symmetric trace statistic `A ↦ trace (Θ * A)` has finite moments of all orders under a
-nonsingular Wishart law. -/
+/-- Every symmetric trace statistic $`A \mapsto \operatorname{trace}(\Theta \cdot A)` has finite
+moments of all orders under a nonsingular Wishart law. -/
 theorem memLp_trace_mul_nonsingularWishartMeasure
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) (S : Matrix (Fin p) (Fin p) ℝ)
     (n : ℝ) (q : ℝ≥0) :
@@ -553,8 +560,9 @@ theorem integrable_id_nonsingularWishartMeasure (S : Matrix (Fin p) (Fin p) ℝ)
 variable (hS : S.PosDef) (hn : (p : ℝ) - 1 < n)
 include hS hn
 
-/-- **The mean of a symmetric trace statistic under a nonsingular Wishart law.** The statistic
-`A ↦ trace (Θ * A)` has mean `n * trace (Θ * S)`. -/
+/-- *The mean of a symmetric trace statistic under a nonsingular Wishart law.* The statistic
+$`A \mapsto \operatorname{trace}(\Theta \cdot A)` has mean
+$`n \cdot \operatorname{trace}(\Theta \cdot S)`. -/
 theorem integral_trace_mul_nonsingularWishartMeasure
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     ∫ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
@@ -564,9 +572,10 @@ theorem integral_trace_mul_nonsingularWishartMeasure
   integral_trace_mul_of_mgf_trace_mul_eq_det_rpow hS.posSemidef
     (fun _ ht => mgf_trace_mul_nonsingularWishartMeasure_sqrt hS hn ht)
 
-/-- **The variance of a symmetric trace statistic under a nonsingular Wishart law.** The statistic
-`A ↦ trace (Θ * A)` has variance `2 * n * trace (Θ * S * Θ * S)`, twice the degree times the trace
-of the square of `Θ * S`. -/
+/-- *The variance of a symmetric trace statistic under a nonsingular Wishart law.* The statistic
+$`A \mapsto \operatorname{trace}(\Theta \cdot A)` has variance
+$`2 \cdot n \cdot \operatorname{trace}(\Theta \cdot S \cdot \Theta \cdot S)`, twice the degree times
+the trace of the square of $`\Theta \cdot S`. -/
 theorem variance_trace_mul_nonsingularWishartMeasure
     (Θ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     Var[fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) =>
@@ -576,9 +585,10 @@ theorem variance_trace_mul_nonsingularWishartMeasure
   variance_trace_mul_of_mgf_trace_mul_eq_det_rpow hS.posSemidef
     (fun _ ht => mgf_trace_mul_nonsingularWishartMeasure_sqrt hS hn ht)
 
-/-- **The covariance of two symmetric trace statistics under a nonsingular Wishart law.** The
-statistics `A ↦ trace (Θ * A)` and `A ↦ trace (Φ * A)` have covariance
-`2 * n * trace (Θ * S * Φ * S)`. -/
+/-- *The covariance of two symmetric trace statistics under a nonsingular Wishart law.* The
+statistics $`A \mapsto \operatorname{trace}(\Theta \cdot A)` and
+$`A \mapsto \operatorname{trace}(\Phi \cdot A)` have covariance
+$`2 \cdot n \cdot \operatorname{trace}(\Theta \cdot S \cdot \Phi \cdot S)`. -/
 theorem covariance_trace_mul_nonsingularWishartMeasure
     (Θ Φ : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)) :
     cov[fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) =>
@@ -592,14 +602,14 @@ theorem covariance_trace_mul_nonsingularWishartMeasure
     (fun _ ht => mgf_trace_mul_nonsingularWishartMeasure_sqrt hS hn ht)
     (fun _ ht => mgf_trace_mul_nonsingularWishartMeasure_sqrt hS hn ht)
 
-/-- **The entrywise mean of a nonsingular Wishart matrix** is `n Sᵢⱼ`. -/
+/-- *The entrywise mean of a nonsingular Wishart matrix* is $`n S_{ij}`. -/
 theorem integral_coe_apply_nonsingularWishartMeasure (i j : Fin p) :
     ∫ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ),
         (A : Matrix (Fin p) (Fin p) ℝ) i j ∂nonsingularWishartMeasure n S = n * S i j :=
   integral_coe_apply_of_mgf_trace_mul_eq_det_rpow
     (fun _ _ ht => mgf_trace_mul_nonsingularWishartMeasure_sqrt hS hn ht) hS.posSemidef i j
 
-/-- **The mean of a nonsingular Wishart matrix** is the degree times its scale matrix. -/
+/-- *The mean of a nonsingular Wishart matrix* is the degree times its scale matrix. -/
 theorem integral_id_nonsingularWishartMeasure :
     ∫ A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ), A ∂nonsingularWishartMeasure n S =
       n • (⟨S, Matrix.isHermitian_iff_isSelfAdjoint.1 hS.isHermitian⟩ :
@@ -607,7 +617,8 @@ theorem integral_id_nonsingularWishartMeasure :
   integral_id_of_mgf_trace_mul_eq_det_rpow
     (fun _ _ ht => mgf_trace_mul_nonsingularWishartMeasure_sqrt hS hn ht) hS.posSemidef
 
-/-- **The entrywise covariance of a nonsingular Wishart matrix** is `n (Sᵢₖ Sⱼₗ + Sᵢₗ Sⱼₖ)`. -/
+/-- *The entrywise covariance of a nonsingular Wishart matrix* is
+$`n (S_{ik} S_{jl} + S_{il} S_{jk})`. -/
 theorem covariance_coe_apply_nonsingularWishartMeasure (i j k l : Fin p) :
     cov[fun A : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) =>
           (A : Matrix (Fin p) (Fin p) ℝ) i j,

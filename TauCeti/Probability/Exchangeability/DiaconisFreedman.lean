@@ -10,60 +10,65 @@ public import TauCeti.MeasureTheory.Measure.Measurability
 public import TauCeti.Probability.Exchangeability.MixedMarkovChain
 public import TauCeti.Probability.Exchangeability.RowExchangeable
 public import TauCeti.Probability.Process.SuccessorArray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From a row exchangeable successor array back to a mixture of Markov chains
 
 Diaconis and Freedman represent a recurrent Markov exchangeable process as a mixture of Markov
-chains by passing to its **successor array**: the array whose `(a, k)`-entry is the state the
-process moves to right after its `k`-th visit to `a`. Their argument has two halves. One half
-shows that the successor array of such a process is *row exchangeable* — its law is unchanged when
+chains by passing to its *successor array*: the array whose $`(a, k)`-entry is the state the
+process moves to right after its $`k`-th visit to $`a`. Their argument has two halves. One half
+shows that the successor array of such a process is _row exchangeable_ — its law is unchanged when
 the entries of each row are permuted, with a permutation chosen separately for each row. The other
 half is the change of variables that turns a description of the successor array's law back into a
 description of the path law. This file is the second half.
 
-The input is `TauCeti.Probability.RowExchangeable` for an array that almost surely records the
+The input is {name}`TauCeti.Probability.RowExchangeable` for an array that almost surely records the
 successors of the process at the cells it consumes — the successor array itself
-(`TauCeti.Probability.successorProcess`), or the visited successor array
-(`TauCeti.Probability.visitedSuccessorProcess`) whose unvisited rows are constant — and the output
-is `TauCeti.Probability.MixedMarkovChainWith`, with the row marginals of the array's directing
-measure as the random transition matrix. The mechanism is that the finite path event
-`{X i = w i, i ≤ n}` *is* an event of the array: by
-`TauCeti.eqOn_iff_visitCell_of_apply_visitCell_eq_succ` it says exactly that the array takes the
-prescribed values at the `n` cells the reference path `w` designates, which are cells the process
-consumes, and by `TauCeti.visitCell_injective` those cells are pairwise distinct. Distinct cells of
-a row exchangeable array are conditionally independent given the directing measure of its columns
-(`TauCeti.Probability.RowExchangeable.measure_setOf_forall_mem_eq_lintegral_prod`), each governed by
-its row's marginal, so the mass of that event is the mixture of a product of transition
+({name}`TauCeti.Probability.successorProcess`), or the visited successor array
+({name}`TauCeti.Probability.visitedSuccessorProcess`) whose unvisited rows are constant — and the
+output is {name}`TauCeti.Probability.MixedMarkovChainWith`, with the row marginals of the array's
+directing measure as the random transition matrix. The mechanism is that the finite path event
+$`\{X_i = w_i,\ i \le n\}` _is_ an event of the array: by
+{name}`TauCeti.eqOn_iff_visitCell_of_apply_visitCell_eq_succ` it says exactly that the array takes
+the prescribed values at the $`n` cells the reference path $`w` designates, which are cells the
+process consumes, and by {name}`TauCeti.visitCell_injective` those cells are pairwise distinct.
+Distinct cells of a row exchangeable array are conditionally independent given the directing measure
+of its columns
+({name}`TauCeti.Probability.RowExchangeable.measure_setOf_forall_mem_eq_lintegral_prod`), each
+governed by its row's marginal, so the mass of that event is the mixture of a product of transition
 probabilities — which is the defining identity of a mixture of Markov chains.
 
-The process is assumed to start almost surely at a fixed state `a₀`, so the initial-law witness is
-the Dirac measure at `a₀`. That is the form in which Diaconis and Freedman state their theorem, and
-it is what the change of variables gives on its own: the array's mixture identity constrains the
-array law alone, so carrying a genuinely random initial state through it would need the joint law
-of the initial state and the array, not just the array's law.
+The process is assumed to start almost surely at a fixed state $`a_0`, so the initial-law witness is
+the Dirac measure at $`a_0`. That is the form in which Diaconis and Freedman state their theorem,
+and it is what the change of variables gives on its own: the array's mixture identity constrains the
+array law alone, so carrying a genuinely random initial state through it would need the joint law of
+the initial state and the array, not just the array's law.
 
 This is the last step of the Diaconis–Freedman representation theorem that does not mention
 recurrence. Its other half, the row exchangeability of the visited successor array of a recurrent
 Markov exchangeable process, is
-`TauCeti.Probability.MarkovExchangeable.rowExchangeable_visitedSuccessorProcess`.
+{name (scope := "TauCeti.Probability.Exchangeability.Recurrence.RowExchangeable")}`TauCeti.Probability.MarkovExchangeable.rowExchangeable_visitedSuccessorProcess`.
 
 ## Main results
 
-* `TauCeti.Probability.mixedMarkovChainWith_of_rowExchangeable`: at a named mixing representative
-  for the columns of a row exchangeable array recording the successors at consumed cells, a process
-  starting almost surely at `a₀` is a mixture of Markov chains with the Dirac initial law at `a₀`
-  and the array's row marginals as transition matrix.
-* `TauCeti.Probability.mixedMarkovChain_of_rowExchangeable`: the existential form, with de Finetti
-  supplying the witness.
+* {forward}`TauCeti.Probability.mixedMarkovChainWith_of_rowExchangeable`: at a named mixing
+  representative for the columns of a row exchangeable array recording the successors at consumed
+  cells, a process starting almost surely at $`a_0` is a mixture of Markov chains with the Dirac
+  initial law at $`a_0` and the array's row marginals as transition matrix.
+* {forward}`TauCeti.Probability.mixedMarkovChain_of_rowExchangeable`: the existential form, with de
+  Finetti supplying the witness.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats exchangeable rather than
-Markov exchangeable sequences.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+exchangeable rather than Markov exchangeable sequences.
 -/
 
 public section
@@ -83,8 +88,8 @@ section Representation
 variable {μ : Measure Ω} {X : ℕ → Ω → α} {Y : α × ℕ → Ω → α} {a₀ : α}
   {lam : Ω → ProbabilityMeasure (α → α)}
 
-/-- The path event for a path starting at `a₀` is an array event, whose measure is the integral
-of the product of the row marginals of the mixing representative along the path. -/
+/-- The path event for a path starting at {lean}`a₀` is an array event, whose measure is the
+integral of the product of the row marginals of the mixing representative along the path. -/
 private theorem measure_setOf_forall_le_eq_lintegral_of_start [Countable α]
     [MeasurableSingletonClass α] [IsProbabilityMeasure μ]
     (h0 : ∀ᵐ ω ∂μ, X 0 ω = a₀)
@@ -121,12 +126,12 @@ private theorem measure_setOf_forall_le_eq_lintegral_of_start [Countable α]
     (measurableSet_singleton (w t.succ)), ← hwc t, ← hws t, visitCell_def]
   rfl
 
-/-- **The change of variables from a row exchangeable successor array back to the path law.** Let
-`Y` be an array that almost surely records, at each cell the process consumes, the state the
-process moves to next — as `TauCeti.Probability.successorProcess X` and
-`TauCeti.Probability.visitedSuccessorProcess X` both do, whatever their entries elsewhere. A
-process that starts almost surely at `a₀` and for which such an array is row exchangeable is a
-mixture of Markov chains: the Dirac measure at `a₀` is its initial-law witness, and the row
+/-- *The change of variables from a row exchangeable successor array back to the path law.* Let
+{lean}`Y` be an array that almost surely records, at each cell the process consumes, the state the
+process moves to next — as {lean}`TauCeti.Probability.successorProcess X` and
+{lean}`TauCeti.Probability.visitedSuccessorProcess X` both do, whatever their entries elsewhere. A
+process that starts almost surely at {lean}`a₀` and for which such an array is row exchangeable is a
+mixture of Markov chains: the Dirac measure at {lean}`a₀` is its initial-law witness, and the row
 marginals of the mixing representative of the array's columns form its transition-matrix
 witness. -/
 theorem mixedMarkovChainWith_of_rowExchangeable [Countable α]
@@ -171,7 +176,7 @@ theorem mixedMarkovChainWith_of_rowExchangeable [Countable α]
     rw [hnull]
     simp [hdirac]
 
-/-- **The change of variables, with de Finetti supplying the mixing representative.** A process
+/-- *The change of variables, with de Finetti supplying the mixing representative.* A process
 that starts almost surely at a fixed state, and for which some almost everywhere measurable array
 recording its successors at the cells it consumes is row exchangeable, is a mixture of Markov
 chains. -/

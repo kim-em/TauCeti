@@ -11,35 +11,40 @@ public import TauCeti.Probability.Distributions.LKJ.PartialCorrelation
 public import TauCeti.Probability.Distributions.LKJ.PrincipalBlock
 public import TauCeti.Probability.Distributions.LKJ.Symmetry
 public import Mathlib.Probability.Moments.Covariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entries of LKJ matrices
 
-Forgetting symmetry, an LKJ matrix of positive shape `η` has the law of the Gram matrix of
+Forgetting symmetry, an LKJ matrix of positive shape $`\eta` has the law of the Gram matrix of
 independent centered symmetric Beta partial correlations
-(`TauCeti.Probability.map_coe_lkjMeasure`). Through this representation the marginal laws of
-the independent-Beta construction become marginal laws of `TauCeti.Probability.lkjMeasure`.
+({name}`TauCeti.Probability.map_coe_lkjMeasure`). Through this representation the marginal laws of
+the independent-Beta construction become marginal laws of {name}`TauCeti.Probability.lkjMeasure`.
 
-* Every principal `q × q` block of a `p × p` LKJ matrix of shape `η` has the LKJ law of
-  dimension `q` and shape `η + (p - q) / 2`
-  (`TauCeti.Probability.map_symmetricCongruenceLinearMap_submatrix_one_lkjMeasure`, in
-  `TauCeti.Probability.Distributions.LKJ.PrincipalBlock`).
-* Consequently every off-diagonal entry `R i j` has the law of `-1 + 2 * X` with
-  `X ~ Beta(α, α)` and `α = η + (p - 2) / 2`: the lower entry of a `2 × 2` LKJ matrix is its
-  single partial correlation. Equivalently `(R i j + 1) / 2 ~ Beta(α, α)`. Diagonal entries
-  are almost surely one.
-* Off-diagonal entries have variance `1 / (2 * η + p - 1)`, and distinct strictly lower entries
-  have covariance zero.
+* Every principal $`q \times q` block of a $`p \times p` LKJ matrix of shape $`\eta` has the LKJ law
+  of dimension $`q` and shape $`\eta + (p - q) / 2`
+  ({name}`TauCeti.Probability.map_symmetricCongruenceLinearMap_submatrix_one_lkjMeasure`, in
+  {module}`TauCeti.Probability.Distributions.LKJ.PrincipalBlock`).
+* Consequently every off-diagonal entry $`R_{ij}` has the law of $`-1 + 2 \cdot X` with
+  $`X \sim \operatorname{Beta}(\alpha, \alpha)` and $`\alpha = \eta + (p - 2) / 2`: the lower entry
+  of a $`2 \times 2` LKJ matrix is its single partial correlation. Equivalently
+  $`(R_{ij} + 1) / 2 \sim \operatorname{Beta}(\alpha, \alpha)`. Diagonal entries are almost surely
+  one.
+* Off-diagonal entries have variance $`1 / (2 \cdot \eta + p - 1)`, and distinct strictly lower
+  entries have covariance zero.
 
 ## Main results
 
-* `TauCeti.Probability.map_coe_apply_lkjMeasure_of_ne` and
-  `TauCeti.Probability.map_coe_apply_add_one_div_two_lkjMeasure_of_ne`: off-diagonal entry laws;
-* `TauCeti.Probability.map_coe_apply_lkjMeasure_two_shape_one_of_ne`: in dimension two and at
-  shape one, the free correlation is uniform on `(-1, 1)`;
-* `TauCeti.Probability.map_coe_apply_self_lkjMeasure`: diagonal entry laws;
-* `TauCeti.Probability.variance_coe_apply_lkjMeasure_of_ne` and
-  `TauCeti.Probability.covariance_coe_apply_lkjMeasure`: entry variances and covariances.
+* {forward}`TauCeti.Probability.map_coe_apply_lkjMeasure_of_ne` and
+  {forward}`TauCeti.Probability.map_coe_apply_add_one_div_two_lkjMeasure_of_ne`: off-diagonal entry
+  laws;
+* {forward}`TauCeti.Probability.map_coe_apply_lkjMeasure_two_shape_one_of_ne`: in dimension two and
+  at shape one, the free correlation is uniform on $`(-1, 1)`;
+* {forward}`TauCeti.Probability.map_coe_apply_self_lkjMeasure`: diagonal entry laws;
+* {forward}`TauCeti.Probability.variance_coe_apply_lkjMeasure_of_ne` and
+  {forward}`TauCeti.Probability.covariance_coe_apply_lkjMeasure`: entry variances and covariances.
 
 ## References
 
@@ -57,7 +62,7 @@ namespace TauCeti.Probability
 
 variable {p : ℕ} {η : ℝ}
 
-/-- The lower entry of a `2 × 2` LKJ matrix is its single partial correlation, a centered
+/-- The lower entry of a $`2 \times 2` LKJ matrix is its single partial correlation, a centered
 symmetric Beta variable of the same shape. -/
 private theorem map_coe_apply_one_zero_lkjMeasure_two (hη : 0 < η) :
     (lkjMeasure 2 η).map (fun R : selfAdjoint.submodule ℝ (Matrix (Fin 2) (Fin 2) ℝ) ↦
@@ -87,9 +92,10 @@ private theorem map_coe_apply_one_zero_lkjMeasure_two (hη : 0 < η) :
     exact partialCorrelationGram_apply_zero_of_pos z Fin.zero_lt_one
   rw [hgram, (measurePreserving_eval _ ij₀).map_eq, hshape]
 
-/-- **Off-diagonal entries of LKJ matrices.** For `η > 0` and `i ≠ j`, the entry `R i j` of a
-`p × p` LKJ matrix of shape `η` has the law of `-1 + 2 * X` with `X ~ Beta(α, α)` and
-`α = η + (p - 2) / 2`. Dimensions are cast to the reals before subtraction. -/
+/-- *Off-diagonal entries of LKJ matrices.* For $`\eta > 0` and $`i \ne j`, the entry $`R_{ij}` of a
+$`p \times p` LKJ matrix of shape {lean}`η` has the law of $`-1 + 2 \cdot X` with
+$`X \sim \operatorname{Beta}(\alpha, \alpha)` and $`\alpha = \eta + (p - 2) / 2`. Dimensions are
+cast to the reals before subtraction. -/
 theorem map_coe_apply_lkjMeasure_of_ne (hη : 0 < η) {i j : Fin p} (hij : i ≠ j) :
     (lkjMeasure p η).map (fun R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
         (R : Matrix (Fin p) (Fin p) ℝ) i j) =
@@ -119,9 +125,9 @@ theorem map_coe_apply_lkjMeasure_of_ne (hη : 0 < η) {i j : Fin p} (hij : i ≠
   -- The block dimension is elaborated as `Nat.succ (Nat.succ 0)` from the type of `![j, i]`.
   norm_num
 
-/-- **Off-diagonal entries of LKJ matrices, Beta form.** For `η > 0` and `i ≠ j`, the
-affinely rescaled entry `(R i j + 1) / 2` of a `p × p` LKJ matrix of shape `η` has the law
-`Beta(α, α)` with `α = η + (p - 2) / 2`. -/
+/-- *Off-diagonal entries of LKJ matrices, Beta form.* For $`\eta > 0` and $`i \ne j`, the affinely
+rescaled entry $`(R_{ij} + 1) / 2` of a $`p \times p` LKJ matrix of shape {lean}`η` has the law
+$`\operatorname{Beta}(\alpha, \alpha)` with $`\alpha = \eta + (p - 2) / 2`. -/
 theorem map_coe_apply_add_one_div_two_lkjMeasure_of_ne (hη : 0 < η) {i j : Fin p}
     (hij : i ≠ j) :
     (lkjMeasure p η).map (fun R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -141,7 +147,7 @@ theorem map_coe_apply_add_one_div_two_lkjMeasure_of_ne (hη : 0 < η) {i j : Fin
   ring
 
 /-- In dimension two, every off-diagonal entry of an LKJ matrix of shape one is uniform on
-`(-1, 1)`. -/
+$`(-1, 1)`. -/
 theorem map_coe_apply_lkjMeasure_two_shape_one_of_ne {i j : Fin 2} (hij : i ≠ j) :
     (lkjMeasure 2 1).map
         (fun R : selfAdjoint.submodule ℝ (Matrix (Fin 2) (Fin 2) ℝ) ↦
@@ -152,7 +158,7 @@ theorem map_coe_apply_lkjMeasure_two_shape_one_of_ne {i j : Fin 2} (hij : i ≠ 
   convert map_uniformMeasure_affine (by norm_num : (-1 : ℝ) < 1) using 1
   norm_num
 
-/-- **Diagonal entries of LKJ matrices.** For `η > 0`, every diagonal entry of an LKJ matrix
+/-- *Diagonal entries of LKJ matrices.* For $`\eta > 0`, every diagonal entry of an LKJ matrix
 is almost surely one, so its law is the Dirac mass at one. -/
 theorem map_coe_apply_self_lkjMeasure (hη : 0 < η) (i : Fin p) :
     (lkjMeasure p η).map (fun R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
@@ -163,7 +169,7 @@ theorem map_coe_apply_self_lkjMeasure (hη : 0 < η) (i : Fin p) :
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- For `i ≠ j`, an entry of a random LKJ matrix has the corresponding centered symmetric Beta
+/-- For $`i \ne j`, an entry of a random LKJ matrix has the corresponding centered symmetric Beta
 law. -/
 theorem hasLaw_coe_apply_lkjMeasure_of_ne
     {R : Ω → selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ)}
@@ -174,8 +180,8 @@ theorem hasLaw_coe_apply_lkjMeasure_of_ne
   (⟨(selfAdjoint.measurable_coe_apply i j).aemeasurable,
       map_coe_apply_lkjMeasure_of_ne hη hij⟩ : HasLaw _ _ (lkjMeasure p η)).fun_comp hR
 
-/-- **Variance of an off-diagonal LKJ entry.** For `η > 0` and `i ≠ j`, the entry `R i j` of a
-`p × p` LKJ matrix of shape `η` has variance `1 / (2 * η + p - 1)`. -/
+/-- *Variance of an off-diagonal LKJ entry.* For $`\eta > 0` and $`i \ne j`, the entry $`R_{ij}` of
+a $`p \times p` LKJ matrix of shape {lean}`η` has variance $`1 / (2 \cdot \eta + p - 1)`. -/
 theorem variance_coe_apply_lkjMeasure_of_ne (hη : 0 < η) {i j : Fin p} (hij : i ≠ j) :
     Var[fun R : selfAdjoint.submodule ℝ (Matrix (Fin p) (Fin p) ℝ) ↦
         (R : Matrix (Fin p) (Fin p) ℝ) i j; lkjMeasure p η] = 1 / (2 * η + p - 1) := by
@@ -190,7 +196,7 @@ theorem variance_coe_apply_lkjMeasure_of_ne (hη : 0 < η) {i j : Fin p} (hij : 
       continuous_partialCorrelationGram.measurable.aemeasurable]
   exact variance_partialCorrelationGram hη hij
 
-/-- **Covariances of LKJ entries.** Distinct strictly lower entries of an LKJ matrix have
+/-- *Covariances of LKJ entries.* Distinct strictly lower entries of an LKJ matrix have
 covariance zero. Nonpositive shapes give the zero measure, for which the covariance is also
 zero. Zero covariance does not assert independence of the entries. -/
 theorem covariance_coe_apply_lkjMeasure {ij kl : strictLowerTriangle p} (hne : ij ≠ kl) :

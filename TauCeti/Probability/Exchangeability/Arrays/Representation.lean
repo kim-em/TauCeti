@@ -8,16 +8,18 @@ module
 public import TauCeti.Probability.Exchangeability.Arrays.Coding
 public import TauCeti.Probability.Process.Array.RowCoding
 
+set_option doc.verso true
+
 /-!
 # The canonical row-coding law of a separately exchangeable array
 
-The first-stage representation of a separately exchangeable array draws a random law `P` on
+The first-stage representation of a separately exchangeable array draws a random law $`P` on
 column paths, then independently draws one uniform variable for each row and samples that row
-from `P`. The resulting array law is `rowCodingArrayLaw`.
+from $`P`. The resulting array law is {forward}`TauCeti.Probability.rowCodingArrayLaw`.
 
-The general results in `Probability.Process.Array.RowCoding` identify the image under currying
-with the de Finetti barycenter of the law of `P`, and show that finite mixing laws are determined
-by their array laws. Here this gives uniqueness of the mixing law in the row-coding
+The general results in {module}`TauCeti.Probability.Process.Array.RowCoding` identify the image
+under currying with the de Finetti barycenter of the law of $`P`, and show that finite mixing laws
+are determined by their array laws. Here this gives uniqueness of the mixing law in the row-coding
 representation of a separately exchangeable array.
 
 This first-stage canonicality identifies the invariant random path law independently of a
@@ -26,11 +28,12 @@ chosen directing measure, for its resolution into column and cell noise.
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+  _Journal of Multivariate Analysis_ 11 (1981), 581--598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats sequences rather than
-arrays.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+sequences rather than arrays.
 -/
 
 public section
@@ -68,7 +71,7 @@ theorem separatelyExchangeable_rowCodingArrayLaw
     (fun p ↦ (measurable_pi_apply p).aemeasurable)).2
   exact ⟨⟨π, inferInstance⟩, hπ, by simp⟩
 
-/-- **Canonical row-coding representation.** A separately exchangeable array has a unique law on
+/-- *Canonical row-coding representation.* A separately exchangeable array has a unique law on
 path measures which is invariant under column reindexing and whose row-coding array law is the
 array law. -/
 theorem SeparatelyExchangeable.existsUnique_rowCodingArrayLaw

@@ -10,15 +10,18 @@ public import TauCeti.Probability.Process.PathLaw.Basic
 public import TauCeti.Probability.Process.Tail.ShiftInvariant
 public import Mathlib.MeasureTheory.MeasurableSpace.Invariants
 
+set_option doc.verso true
+
 /-!
 # Exchangeable σ-algebra on path space
 
-This file defines the σ-algebra of path-space events invariant under finitely supported
-permutations of the time coordinate.  It also relates the one-sided path
-tail σ-algebra to this exchangeable σ-algebra: a tail event is fixed by every finitely supported
-time permutation.  Combined with `invariants_shift_le_pathTail`, this gives the chain
+This file defines the σ-algebra of path-space events invariant under finitely supported permutations
+of the time coordinate. It also relates the one-sided path tail σ-algebra to this exchangeable
+σ-algebra: a tail event is fixed by every finitely supported time permutation. Combined with
+{name (full := TauCeti.Probability.invariants_shift_le_pathTail)}`invariants_shift_le_pathTail`,
+this gives the chain
 
-`invariants (shift α) ≤ pathTail α ≤ exchangeableSigma α`.
+$`\operatorname{invariants}(\operatorname{shift}(\alpha)) \le \operatorname{pathTail}(\alpha) \le \operatorname{exchangeableSigma}(\alpha)`.
 -/
 
 public section
@@ -40,8 +43,8 @@ def exchangeableSigma (α : Type*) [MeasurableSpace α] : MeasurableSpace (ℕ �
   ⨅ π : {π : Equiv.Perm ℕ // (MulAction.fixedBy ℕ π)ᶜ.Finite},
     MeasurableSpace.invariants (permReindex (α := α) π.val)
 
-/-- A set is measurable for `exchangeableSigma` iff it is ambient-measurable and fixed by every
-finitely supported time permutation. -/
+/-- A set is measurable for {name}`exchangeableSigma` iff it is ambient-measurable and fixed by
+every finitely supported time permutation. -/
 @[simp]
 theorem mem_exchangeableSigma_iff {s : Set (ℕ → α)} :
     MeasurableSet[exchangeableSigma α] s ↔
@@ -129,8 +132,8 @@ theorem comp_permReindex_eq_of_measurable_exchangeableSigma [MeasurableSpace β]
       (MulAction.fixedBy ℕ π)ᶜ.Finite} =>
       MeasurableSpace.invariants (permReindex (α := α) π.val)) ⟨π, hπ⟩) le_rfl)
 
-/-- If a set belongs to the future path σ-algebra from time `N` onward and `π` fixes every index
-`k ≥ N`, then reindexing paths by `π` leaves the set fixed. -/
+/-- If a set belongs to the future path σ-algebra from time {lean}`N` onward and {lean}`π` fixes
+every index $`k \ge N`, then reindexing paths by {lean}`π` leaves the set fixed. -/
 private theorem preimage_permReindex_eq_of_measurable_tailFamily
     {s : Set (ℕ → α)} {π : Equiv.Perm ℕ} {N : ℕ}
     (hs : MeasurableSet[tailFamily (fun k (x : ℕ → α) => x k) N] s)

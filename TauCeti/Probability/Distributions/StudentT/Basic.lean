@@ -12,53 +12,65 @@ public import Mathlib.Probability.Distributions.Cauchy
 import TauCeti.Analysis.SpecialFunctions.Gamma.Basic
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Student's t distribution
 
-Student's t law with `ν` degrees of freedom is the symmetric law on the line with density
-proportional to `(1 + x ^ 2 / ν) ^ (-(ν + 1) / 2)`. This file defines it, proves that it is a
-probability measure for `0 < ν`, identifies it as a `MeasureTheory.HasPDF` law with that density,
-records its reflection symmetry, and identifies the one degree of freedom member of the family with
-the standard Cauchy law. Polynomial and exponential moment results live in
-`TauCeti/Probability/Distributions/StudentT/Moments.lean`.
+Student's t law with $`\nu` degrees of freedom is the symmetric law on the line with density
+proportional to $`(1 + x^2 / \nu)^{-(\nu + 1) / 2}`. This file defines it, proves that it is a
+probability measure for $`0 < \nu`, identifies it as a {name}`MeasureTheory.HasPDF` law with that
+density, records its reflection symmetry, and identifies the one degree of freedom member of the
+family with the standard Cauchy law. Polynomial and exponential moment results live in
+{module -checked}`TauCeti.Probability.Distributions.StudentT.Moments`.
 
-**Boundary.** The number of degrees of freedom must be positive for the density to normalize, so
-both `studentTPDFReal` and `studentTMeasure` are *defined* to vanish for `ν ≤ 0`
-(`studentTMeasure_of_nonpos`); every formula describing the probability law carries `0 < ν` as a
-hypothesis.
+*Boundary.* The number of degrees of freedom must be positive for the density to normalize, so both
+{forward (full := TauCeti.Probability.studentTPDFReal)}`studentTPDFReal` and
+{forward (full := TauCeti.Probability.studentTMeasure)}`studentTMeasure` are _defined_ to vanish for
+$`\nu \le 0`
+({forward (full := TauCeti.Probability.studentTMeasure_of_nonpos)}`studentTMeasure_of_nonpos`);
+every formula describing the probability law carries $`0 < \nu` as a hypothesis.
 
 ## Main definitions
 
-* `TauCeti.Probability.studentTPDFReal` — the real-valued density;
-* `TauCeti.Probability.studentTPDF` — its `ℝ≥0∞`-valued companion;
-* `TauCeti.Probability.studentTMeasure` — the law;
-* `TauCeti.Probability.studentTMeasure_def` — its `withDensity` presentation.
+* {forward}`TauCeti.Probability.studentTPDFReal` — the real-valued density;
+* {forward}`TauCeti.Probability.studentTPDF` — its $`\mathbb{R}\ge0\infty`-valued companion;
+* {forward}`TauCeti.Probability.studentTMeasure` — the law;
+* {forward}`TauCeti.Probability.studentTMeasure_def` — its {name}`MeasureTheory.Measure.withDensity`
+  presentation.
 
 ## Main results
 
-* `isProbabilityMeasure_studentTMeasure` — it is a probability measure when `0 < ν`;
-* `hasPDF_of_hasLaw_studentTMeasure`, `pdf_eq_studentTPDF_of_hasLaw_studentTMeasure` and
-  `rnDeriv_studentTMeasure` — the `HasPDF` bridge, the density, and the Radon–Nikodym derivative;
-* `studentTMeasure_map_neg` — the law is invariant under reflection in the origin;
-* `ProbabilityTheory.HasLaw.neg_studentTMeasure` — the corresponding random-variable reflection;
-* `studentTMeasure_one` — one degree of freedom gives the standard Cauchy law
-  `ProbabilityTheory.cauchyMeasure 0 1`;
-* `measurable_studentTMeasure` — the family is measurable in its parameter, so it can be used as a
-  kernel.
+* {forward (full := TauCeti.Probability.isProbabilityMeasure_studentTMeasure)}`isProbabilityMeasure_studentTMeasure`
+  — it is a probability measure when $`0 < \nu`;
+* {forward (full := TauCeti.Probability.hasPDF_of_hasLaw_studentTMeasure)}`hasPDF_of_hasLaw_studentTMeasure`,
+  {forward (full := TauCeti.Probability.pdf_eq_studentTPDF_of_hasLaw_studentTMeasure)}`pdf_eq_studentTPDF_of_hasLaw_studentTMeasure`
+  and {forward (full := TauCeti.Probability.rnDeriv_studentTMeasure)}`rnDeriv_studentTMeasure` — the
+  {name}`MeasureTheory.HasPDF` bridge, the density, and the Radon–Nikodym derivative;
+* {forward (full := TauCeti.Probability.studentTMeasure_map_neg)}`studentTMeasure_map_neg` — the law
+  is invariant under reflection in the origin;
+* {forward}`ProbabilityTheory.HasLaw.neg_studentTMeasure` — the corresponding random-variable
+  reflection;
+* {forward (full := TauCeti.Probability.studentTMeasure_one)}`studentTMeasure_one` — one degree of
+  freedom gives the standard Cauchy law {lean}`ProbabilityTheory.cauchyMeasure 0 1`;
+* {forward (full := TauCeti.Probability.measurable_studentTMeasure)}`measurable_studentTMeasure` —
+  the family is measurable in its parameter, so it can be used as a kernel.
 
 ## Implementation
 
-The whole analytic content is the normalization. Scaling by `√ν` with
-`MeasureTheory.integral_comp_mul_left` reduces the total mass of `(1 + x ^ 2 / ν) ^ (-(ν + 1) / 2)`
-to that of the Cauchy-type kernel `(1 + x ^ 2) ^ (-(ν + 1) / 2)`, which is
-`TauCeti.integral_one_add_sq_rpow`: the value `Β(1 / 2, ν / 2)` of Euler's second beta integral.
-Writing that value as a quotient of Gamma values cancels the normalizing constant exactly. The
-moment modules reuse the same normalization and symmetry facts.
+The whole analytic content is the normalization. Scaling by $`\sqrt{\nu}` with
+{name (scope := "Mathlib.MeasureTheory.Measure.Haar.NormedSpace")}`MeasureTheory.integral_comp_mul_left`
+reduces the total mass of $`(1 + x^2 / \nu)^{-(\nu + 1) / 2}` to that of the Cauchy-type kernel
+$`(1 + x^2)^{-(\nu + 1) / 2}`, which is {name}`TauCeti.integral_one_add_sq_rpow`: the value
+$`\mathrm{B}(1 / 2, \nu / 2)` of Euler's second beta integral. Writing that value as a quotient of
+Gamma values cancels the normalizing constant exactly. The moment modules reuse the same
+normalization and symmetry facts.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2, 2nd ed.,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2, 2nd ed.,
   Wiley (1995), ch. 28.
 -/
 
@@ -78,16 +90,16 @@ variable {ν x : ℝ}
 
 /-! ### The density -/
 
-/-- The density of Student's t law with `ν` degrees of freedom, as a real-valued function.
+/-- The density of Student's t law with {lean}`ν` degrees of freedom, as a real-valued function.
 
-For `ν ≤ 0` there is no such law and the density is `0`. -/
+For $`\nu \le 0` there is no such law and the density is $`0`. -/
 def studentTPDFReal (ν x : ℝ) : ℝ :=
   if 0 < ν then
     Real.Gamma ((ν + 1) / 2) / (√(ν * π) * Real.Gamma (ν / 2)) *
       (1 + x ^ 2 / ν) ^ (-((ν + 1) / 2))
   else 0
 
-/-- The density of Student's t law, as a function valued in `ℝ≥0∞`. -/
+/-- The density of Student's t law, as a function valued in $`\mathbb{R}\ge0\infty`. -/
 def studentTPDF (ν x : ℝ) : ℝ≥0∞ :=
   ENNReal.ofReal (studentTPDFReal ν x)
 
@@ -104,8 +116,8 @@ theorem studentTPDFReal_of_pos (hν : 0 < ν) (x : ℝ) :
         (1 + x ^ 2 / ν) ^ (-((ν + 1) / 2)) := by
   rw [studentTPDFReal, ite_eq_left hν]
 
-/-- For a positive number of degrees of freedom the `ℝ≥0∞`-valued density is the Student t
-formula. -/
+/-- For a positive number of degrees of freedom the $`\mathbb{R}\ge0\infty`-valued density is the
+Student t formula. -/
 @[simp]
 theorem studentTPDF_of_pos (hν : 0 < ν) (x : ℝ) :
     studentTPDF ν x = ENNReal.ofReal
@@ -113,7 +125,7 @@ theorem studentTPDF_of_pos (hν : 0 < ν) (x : ℝ) :
         (1 + x ^ 2 / ν) ^ (-((ν + 1) / 2))) := by
   rw [studentTPDF, studentTPDFReal_of_pos hν]
 
-/-- Outside the valid parameter range the `ℝ≥0∞`-valued density vanishes. -/
+/-- Outside the valid parameter range the $`\mathbb{R}\ge0\infty`-valued density vanishes. -/
 @[simp]
 theorem studentTPDF_of_nonpos (hν : ν ≤ 0) (x : ℝ) : studentTPDF ν x = 0 := by
   rw [studentTPDF, studentTPDFReal_of_nonpos hν, ENNReal.ofReal_zero]
@@ -136,17 +148,18 @@ theorem studentTPDFReal_nonneg (ν x : ℝ) : 0 ≤ studentTPDFReal ν x := by
   · exact (studentTPDFReal_pos hν x).le
   · rw [studentTPDFReal_of_nonpos hν]
 
-/-- The `ℝ≥0∞`-valued density is the nonnegative coercion of the real density. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued density is the nonnegative coercion of the real density. -/
 theorem studentTPDF_eq_ofReal (ν x : ℝ) :
     studentTPDF ν x = ENNReal.ofReal (studentTPDFReal ν x) := by
   rw [studentTPDF]
 
-/-- The two Student t densities agree under `ENNReal.toReal`; the density is never infinite. -/
+/-- The two Student t densities agree under {name}`ENNReal.toReal`; the density is never infinite.
+-/
 @[simp]
 theorem toReal_studentTPDF (ν x : ℝ) : (studentTPDF ν x).toReal = studentTPDFReal ν x :=
   ENNReal.toReal_ofReal (studentTPDFReal_nonneg ν x)
 
-/-- The `ℝ≥0∞`-valued Student t density is finite. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Student t density is finite. -/
 theorem studentTPDF_lt_top (ν x : ℝ) : studentTPDF ν x < ⊤ := by
   rw [studentTPDF]
   exact ENNReal.ofReal_lt_top
@@ -156,7 +169,7 @@ theorem studentTPDF_lt_top (ν x : ℝ) : studentTPDF ν x < ⊤ := by
 theorem studentTPDFReal_neg (ν x : ℝ) : studentTPDFReal ν (-x) = studentTPDFReal ν x := by
   rw [studentTPDFReal, studentTPDFReal, neg_sq]
 
-/-- The `ℝ≥0∞`-valued Student t density is even in the sample point. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Student t density is even in the sample point. -/
 @[simp]
 theorem studentTPDF_neg (ν x : ℝ) : studentTPDF ν (-x) = studentTPDF ν x := by
   rw [studentTPDF, studentTPDF, studentTPDFReal_neg]
@@ -167,24 +180,25 @@ theorem measurable_studentTPDFReal (ν : ℝ) : Measurable (studentTPDFReal ν) 
   unfold studentTPDFReal
   exact Measurable.ite (by measurability) (by fun_prop) measurable_const
 
-/-- The `ℝ≥0∞`-valued Student t density is measurable. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Student t density is measurable. -/
 @[fun_prop]
 theorem measurable_studentTPDF (ν : ℝ) : Measurable (studentTPDF ν) :=
   (measurable_studentTPDFReal ν).ennreal_ofReal
 
 /-! ### The measure and its total mass -/
 
-/-- Student's t probability measure with `ν` degrees of freedom.
+/-- Student's t probability measure with {lean}`ν` degrees of freedom.
 
-For `ν ≤ 0` this is the zero measure, not a probability measure; see
-`studentTMeasure_of_nonpos`.
+For $`\nu \le 0` this is the zero measure, not a probability measure; see
+{forward}`studentTMeasure_of_nonpos`.
 
-This is presented as Lebesgue measure with density `studentTPDF ν`; use `studentTMeasure_def`
-when a proof needs the `withDensity` representation. -/
+This is presented as Lebesgue measure with density {lean}`studentTPDF ν`; use
+{forward}`studentTMeasure_def` when a proof needs the {name}`MeasureTheory.Measure.withDensity`
+representation. -/
 def studentTMeasure (ν : ℝ) : Measure ℝ :=
   volume.withDensity (studentTPDF ν)
 
-/-- The defining `withDensity` presentation of Student's t measure. -/
+/-- The defining {name}`MeasureTheory.Measure.withDensity` presentation of Student's t measure. -/
 theorem studentTMeasure_def (ν : ℝ) : studentTMeasure ν = volume.withDensity (studentTPDF ν) :=
   (rfl)
 
@@ -209,7 +223,7 @@ theorem integrable_studentTPDFReal (ν : ℝ) : Integrable (studentTPDFReal ν) 
     rw [h]
     exact integrable_zero ℝ ℝ volume
 
-/-- The Student t density integrates to `1`. -/
+/-- The Student t density integrates to $`1`. -/
 theorem integral_studentTPDFReal (hν : 0 < ν) : ∫ x, studentTPDFReal ν x = 1 := by
   have hs : (1 : ℝ) / 2 < (ν + 1) / 2 := by linarith
   have hG1 : Real.Gamma ((ν + 1) / 2) ≠ 0 := (Real.Gamma_pos_of_pos (by linarith)).ne'
@@ -221,14 +235,14 @@ theorem integral_studentTPDFReal (hν : 0 < ν) : ∫ x, studentTPDFReal ν x = 
     Real.Gamma_one_half_eq, hsum, Real.sqrt_mul hν.le]
   field_simp
 
-/-- The `ℝ≥0∞`-valued Student t density has total mass `1`. -/
+/-- The $`\mathbb{R}\ge0\infty`-valued Student t density has total mass $`1`. -/
 theorem lintegral_studentTPDF_eq_one (hν : 0 < ν) : ∫⁻ x, studentTPDF ν x = 1 := by
   simp_rw [studentTPDF]
   rw [← ofReal_integral_eq_lintegral_ofReal (integrable_studentTPDFReal ν)
       (ae_of_all _ fun y => studentTPDFReal_nonneg ν y),
     integral_studentTPDFReal hν, ENNReal.ofReal_one]
 
-/-- **For a positive number of degrees of freedom Student's t law is a probability measure.** -/
+/-- *For a positive number of degrees of freedom Student's t law is a probability measure.* -/
 theorem isProbabilityMeasure_studentTMeasure (hν : 0 < ν) :
     IsProbabilityMeasure (studentTMeasure ν) := by
   constructor
@@ -244,12 +258,13 @@ theorem hasPDF_of_hasLaw_studentTMeasure (hX : HasLaw X (studentTMeasure ν) P) 
     HasPDF X P volume :=
   hX.hasPDF (measurable_studentTPDF ν).aemeasurable
 
-/-- The density of a Student t law is `studentTPDF`. -/
+/-- The density of a Student t law is {name}`studentTPDF`. -/
 theorem pdf_eq_studentTPDF_of_hasLaw_studentTMeasure (hX : HasLaw X (studentTMeasure ν) P) :
     pdf X P volume =ᵐ[volume] studentTPDF ν :=
   hX.pdf_eq (measurable_studentTPDF ν).aemeasurable
 
-/-- The Radon–Nikodym derivative of a Student t law against Lebesgue measure is `studentTPDF`. -/
+/-- The Radon–Nikodym derivative of a Student t law against Lebesgue measure is {name}`studentTPDF`.
+-/
 theorem rnDeriv_studentTMeasure (ν : ℝ) :
     (studentTMeasure ν).rnDeriv volume =ᵐ[volume] studentTPDF ν :=
   Measure.rnDeriv_withDensity volume (measurable_studentTPDF ν)
@@ -315,7 +330,7 @@ theorem studentTPDFReal_one (x : ℝ) : studentTPDFReal 1 x = cauchyPDFReal 0 1 
   rw [div_one, sub_zero, one_pow, add_comm (x ^ 2) 1]
   ring
 
-/-- **Student's t law with one degree of freedom is the standard Cauchy law.** -/
+/-- *Student's t law with one degree of freedom is the standard Cauchy law.* -/
 theorem studentTMeasure_one : studentTMeasure 1 = cauchyMeasure 0 1 := by
   rw [studentTMeasure_def, cauchyMeasure_of_scale_ne_zero 0 one_ne_zero]
   congr 1

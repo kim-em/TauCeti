@@ -11,32 +11,35 @@ public import TauCeti.Probability.Distributions.Gaussian.ChiSquared
 public import TauCeti.Probability.Distributions.StudentT.Cdf
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Probability.Distributions.FisherSnedecor.Cdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Student t laws as Gaussian--chi-squared ratios
 
 This file proves the classical construction of a Student t variable: divide a standard Gaussian
 variable by the square root of an independent chi-squared variable divided by its degrees of
-freedom. The measure-level identity is primary, and a `HasLaw` formulation records the exact
-independence assumptions needed for random variables.
+freedom. The measure-level identity is primary, and a {name}`ProbabilityTheory.HasLaw` formulation
+records the exact independence assumptions needed for random variables.
 
 The proof first identifies the square of a Student t law with the Fisher--Snedecor law of
-parameters `1` and `ν`.  The candidate ratio has the same squared law by the Gaussian-square and
+parameters $`1` and $`\nu`.  The candidate ratio has the same squared law by the Gaussian-square and
 chi-squared-ratio identities, and both laws are invariant under reflection.  Extensionality for
 symmetric real probability measures then identifies them.
 
 ## Main results
 
-* `TauCeti.Probability.studentTMeasure_map_sq` — squaring a Student t variable gives an
-  `F(1, ν)` variable;
-* `TauCeti.Probability.map_div_sqrt_chiSquaredMeasure` — the measure-level Gaussian--chi-squared
-  ratio identity;
-* `TauCeti.Probability.hasLaw_studentT_of_gaussian_chiSquared` — the corresponding random-variable
-  theorem.
+* {forward}`TauCeti.Probability.studentTMeasure_map_sq` — squaring a Student t variable gives an
+  $`F(1, \nu)` variable;
+* {forward}`TauCeti.Probability.map_div_sqrt_chiSquaredMeasure` — the measure-level
+  Gaussian--chi-squared ratio identity;
+* {forward}`TauCeti.Probability.hasLaw_studentT_of_gaussian_chiSquared` — the corresponding
+  random-variable theorem.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   2nd ed., Wiley (1995), ch. 28.
 -/
 
@@ -50,8 +53,8 @@ namespace TauCeti
 
 namespace Probability
 
-/-- The square of a Student t law with `ν` degrees of freedom is the Fisher--Snedecor law
-with parameters `1` and `ν` (both sides vanish when `ν ≤ 0`). -/
+/-- The square of a Student t law with {lean}`ν` degrees of freedom is the Fisher--Snedecor law
+with parameters $`1` and {lean}`ν` (both sides vanish when $`\nu \le 0`). -/
 @[simp]
 theorem studentTMeasure_map_sq (ν : ℝ) :
     (studentTMeasure ν).map (fun x : ℝ ↦ x ^ 2) = fisherSnedecorMeasure 1 ν := by
@@ -101,7 +104,7 @@ theorem studentTMeasure_map_sq (ν : ℝ) :
       ring
 
 /-- Squaring the law of a standard Gaussian divided by the square root of an independent
-chi-squared variable (normalised by `ν > 0`) gives the `F(1, ν)` law. -/
+chi-squared variable (normalised by $`\nu > 0`) gives the $`F(1, \nu)` law. -/
 private lemma map_sq_map_div_sqrt_chiSquaredMeasure {ν : ℝ} (hν : 0 < ν) :
     (((gaussianReal 0 1).prod (chiSquaredMeasure ν)).map
         (fun z : ℝ × ℝ ↦ z.1 / √(z.2 / ν))).map (fun x : ℝ ↦ x ^ 2) =
@@ -142,7 +145,7 @@ private lemma map_sq_map_div_sqrt_chiSquaredMeasure {ν : ℝ} (hν : 0 < ν) :
       rw [hμ_sq, map_scaled_div_chiSquaredMeasure one_pos hν]
 
 /-- The law of a standard Gaussian divided by the square root of an independent chi-squared
-variable (normalised by `ν`) is symmetric under negation. -/
+variable (normalised by {lean}`ν`) is symmetric under negation. -/
 private lemma map_neg_map_div_sqrt_chiSquaredMeasure {ν : ℝ} (hν : 0 < ν) :
     (((gaussianReal 0 1).prod (chiSquaredMeasure ν)).map
         (fun z : ℝ × ℝ ↦ z.1 / √(z.2 / ν))).map (fun x : ℝ ↦ -x) =
@@ -170,8 +173,8 @@ private lemma map_neg_map_div_sqrt_chiSquaredMeasure {ν : ℝ} (hν : 0 < ν) :
     _ = μ.map ratio := by rw [hμ_reflect]
 
 /-- Dividing a standard Gaussian law by the square root of an independent chi-squared law,
-normalised by its positive degrees of freedom `ν`, gives the Student t law with `ν` degrees of
-freedom. -/
+normalised by its positive degrees of freedom {lean}`ν`, gives the Student t law with {lean}`ν`
+degrees of freedom. -/
 theorem map_div_sqrt_chiSquaredMeasure {ν : ℝ} (hν : 0 < ν) :
     ((gaussianReal 0 1).prod (chiSquaredMeasure ν)).map
         (fun z : ℝ × ℝ ↦ z.1 / √(z.2 / ν)) = studentTMeasure ν := by
@@ -187,8 +190,9 @@ theorem map_div_sqrt_chiSquaredMeasure {ν : ℝ} (hν : 0 < ν) :
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {Z V : Ω → ℝ}
 
-/-- If `Z` is standard Gaussian and `V` is an independent chi-squared variable with `ν > 0`
-degrees of freedom, then `Z / √(V / ν)` has the Student t law with `ν` degrees of freedom. -/
+/-- If {lean}`Z` is standard Gaussian and {lean}`V` is an independent chi-squared variable with
+$`\nu > 0` degrees of freedom, then $`Z / \sqrt{V / \nu}` has the Student t law with {lean}`ν`
+degrees of freedom. -/
 theorem hasLaw_studentT_of_gaussian_chiSquared (hν : 0 < ν) (hZV : IndepFun Z V P)
     (hZ : HasLaw Z (gaussianReal 0 1) P) (hV : HasLaw V (chiSquaredMeasure ν) P) :
     HasLaw (fun ω ↦ Z ω / √(V ω / ν)) (studentTMeasure ν) P := by

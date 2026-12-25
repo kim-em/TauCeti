@@ -9,6 +9,9 @@ public import TauCeti.Probability.Exchangeability.Arrays.Block.Basic
 public import Mathlib.Probability.Independence.Conditional
 import TauCeti.Probability.Independence.Conditional
 import TauCeti.Data.Set.Infinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local conditional independence of finite array blocks
@@ -18,34 +21,36 @@ conditionally independent of the entries outside the block given the other entri
 rectangle. This is the finite-block form of the local conditional-independence principle used to
 factor the visible-cell laws in the Aldous--Hoover representation.
 
-The block whose law is controlled may be a sub-block of the hidden block: if `C` is a finite set
-of cells in the rectangle and `B ⊆ C`, then `B` is conditionally independent of the complement of
-the hidden block `C` given the reservoir, the rectangle with `C` removed. Nothing forces `B` to
-be all of `C`, and `C` need not be minimal, so the reservoir -- the rest of the rectangle -- may be
-chosen coarsely as long as it still avoids `B`.
+The block whose law is controlled may be a sub-block of the hidden block: if $`C` is a finite set of
+cells in the rectangle and $`B \subseteq C`, then $`B` is conditionally independent of the
+complement of the hidden block $`C` given the reservoir, the rectangle with $`C` removed. Nothing
+forces $`B` to be all of $`C`, and $`C` need not be minimal, so the reservoir -- the rest of the
+rectangle -- may be chosen coarsely as long as it still avoids $`B`.
 
 A jointly exchangeable array is only invariant under relabelling both axes at once, so for it the
-infinite rectangle becomes an infinite square `S ×ˢ S`. The finite block may then contain diagonal
-entries and both orientations `(i, j)` and `(j, i)` of an off-diagonal cell, as the cell noise of
-the jointly exchangeable Aldous--Hoover representation requires.
+infinite rectangle becomes an infinite square {forward_lean}`S ×ˢ S`. The finite block may then
+contain diagonal entries and both orientations $`(i, j)` and $`(j, i)` of an off-diagonal cell, as
+the cell noise of the jointly exchangeable Aldous--Hoover representation requires.
 
-Both statements come from the reindexing criterion `condIndepFun_domRestrict_of_reindexing`: a
-self-injection of the index set fixing the block moves everything outside it into the reservoir,
-without changing the array law (`SeparatelyExchangeable.map_arrayBlock_eq`,
-`JointlyExchangeable.map_arrayBlock_diag_eq`).
+Both statements come from the reindexing criterion
+{name (full := TauCeti.Probability.condIndepFun_domRestrict_of_reindexing)}`condIndepFun_domRestrict_of_reindexing`:
+a self-injection of the index set fixing the block moves everything outside it into the reservoir,
+without changing the array law
+({name (full := TauCeti.Probability.SeparatelyExchangeable.map_arrayBlock_eq)}`SeparatelyExchangeable.map_arrayBlock_eq`,
+{name (full := TauCeti.Probability.JointlyExchangeable.map_arrayBlock_diag_eq)}`JointlyExchangeable.map_arrayBlock_diag_eq`).
 
 ## Main results
 
-* `SeparatelyExchangeable.condIndepFun_domRestrict_subblock_compl_of_finite_block_of_subset`
+* {forward (full := TauCeti.Probability.SeparatelyExchangeable.condIndepFun_domRestrict_subblock_compl_of_finite_block_of_subset)}`SeparatelyExchangeable.condIndepFun_domRestrict_subblock_compl_of_finite_block_of_subset`
   — local conditional independence inside an infinite rectangle;
-* `JointlyExchangeable.condIndepFun_domRestrict_subblock_compl_of_finite_block_of_subset`
+* {forward (full := TauCeti.Probability.JointlyExchangeable.condIndepFun_domRestrict_subblock_compl_of_finite_block_of_subset)}`JointlyExchangeable.condIndepFun_domRestrict_subblock_compl_of_finite_block_of_subset`
   — local conditional independence inside an infinite square, for jointly exchangeable arrays.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+  _Journal of Multivariate Analysis_ 11 (1981), 581--598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -59,8 +64,9 @@ namespace TauCeti.Probability
 variable {α : Type*} [MeasurableSpace α] [StandardBorelSpace α]
   {ρ : Measure (ℕ × ℕ → α)} [IsFiniteMeasure ρ]
 
-/-- Conditional independence of all entries in `U` follows when every finite subset can be fixed
-by a reindexing of the two axes that moves `D` into the intermediate conditioning set `R`. -/
+/-- Conditional independence of all entries in {lean}`U` follows when every finite subset can be
+fixed by a reindexing of the two axes that moves {lean}`D` into the intermediate conditioning set
+{lean}`R`. -/
 theorem SeparatelyExchangeable.condIndepFun_domRestrict_of_finite_reindexing
     (hρ : SeparatelyExchangeable ρ fun p x ↦ x p) (R D U : Set (ℕ × ℕ))
     (hRD : R ⊆ D)
@@ -74,18 +80,18 @@ theorem SeparatelyExchangeable.condIndepFun_domRestrict_of_finite_reindexing
   simpa only [Measure.map_id'] using
     hρ.map_arrayBlock_eq (fun p ↦ (measurable_pi_apply p).aemeasurable) ha hb
 
-/-- **A finite block of array entries in an infinite rectangle is conditionally independent of
-everything outside a finite block containing it, given the rest of the rectangle.**
+/-- *A finite block of array entries in an infinite rectangle is conditionally independent of
+everything outside a finite block containing it, given the rest of the rectangle.*
 
-The entries that are read off are the sub-block `B ⊆ C`, while the conditioning set is the
-rectangle with the whole hidden block `C` removed, and the events compared are those of the
-complement of `C`. Taking `B = C` recovers the statement that one finite block is conditionally
-independent of the rest of the array given the other entries of the rectangle; taking `B` to be
-a proper sub-block of `C` says the same for a part of the hidden block, with a reservoir that is
-allowed to hide more of the hidden block than that part needs.
+The entries that are read off are the sub-block $`B \subseteq C`, while the conditioning set is the
+rectangle with the whole hidden block {lean}`C` removed, and the events compared are those of the
+complement of {lean}`C`. Taking $`B = C` recovers the statement that one finite block is
+conditionally independent of the rest of the array given the other entries of the rectangle; taking
+{lean}`B` to be a proper sub-block of {lean}`C` says the same for a part of the hidden block, with a
+reservoir that is allowed to hide more of the hidden block than that part needs.
 
-`C` is the only set that has to be finite: `B` needs no finiteness hypothesis of its own, since
-`B ⊆ C`. -/
+{lean}`C` is the only set that has to be finite: {lean}`B` needs no finiteness hypothesis of its
+own, since $`B \subseteq C`. -/
 theorem SeparatelyExchangeable.condIndepFun_domRestrict_subblock_compl_of_finite_block_of_subset
     (hρ : SeparatelyExchangeable ρ fun p x ↦ x p) {S T : Set ℕ} (hS : S.Infinite)
     (hT : T.Infinite) {B C : Set (ℕ × ℕ)} (hC : C.Finite) (hBsub : B ⊆ C)
@@ -116,15 +122,15 @@ theorem SeparatelyExchangeable.condIndepFun_domRestrict_subblock_compl_of_finite
     have hpEq : p = (a p.1, b p.2) := Prod.ext hp1 hp2
     exact hpEq ▸ hc
 
-/-- **A finite block of entries of a jointly exchangeable array inside an infinite square is
+/-- *A finite block of entries of a jointly exchangeable array inside an infinite square is
 conditionally independent of everything outside a finite block containing it, given the rest of
-the square.**
+the square.*
 
 This is the jointly exchangeable form of
-`SeparatelyExchangeable.condIndepFun_domRestrict_subblock_compl_of_finite_block_of_subset`: the
-rectangle `S ×ˢ T` becomes the square `S ×ˢ S`, since only a simultaneous relabelling of both axes
-preserves the array law. The blocks may contain diagonal entries, and both orientations of an
-off-diagonal cell. -/
+{name}`SeparatelyExchangeable.condIndepFun_domRestrict_subblock_compl_of_finite_block_of_subset`:
+the rectangle {forward_lean}`S ×ˢ T` becomes the square {lean}`S ×ˢ S`, since only a simultaneous
+relabelling of both axes preserves the array law. The blocks may contain diagonal entries, and both
+orientations of an off-diagonal cell. -/
 theorem JointlyExchangeable.condIndepFun_domRestrict_subblock_compl_of_finite_block_of_subset
     (hρ : JointlyExchangeable ρ fun p x ↦ x p) {S : Set ℕ} (hS : S.Infinite)
     {B C : Set (ℕ × ℕ)} (hC : C.Finite) (hBsub : B ⊆ C) (hCsub : C ⊆ S ×ˢ S) :

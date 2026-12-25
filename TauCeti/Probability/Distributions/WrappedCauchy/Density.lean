@@ -15,21 +15,23 @@ import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Fourier
 import TauCeti.MeasureTheory.Integral.Bochner.WithDensity
 import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso true
+
 /-!
 # Density of the wrapped Cauchy law
 
-At positive scale `γ`, the wrapped Cauchy law with location `m` has density relative to normalized
-Haar measure given by the Poisson kernel with pole `exp (-γ) exp (i m)`. In angular coordinates,
-this is
+At positive scale $`\gamma`, the wrapped Cauchy law with location $`m` has density relative to
+normalized Haar measure given by the Poisson kernel with pole $`\exp(-\gamma) \exp(i m)`. In angular
+coordinates, this is
 
-`(1 - exp (-γ) ^ 2) / (1 + exp (-γ) ^ 2 - 2 * exp (-γ) * cos (θ - m))`.
+$`(1 - \exp (-\gamma)^2) / (1 + \exp (-\gamma)^2 - 2 \cdot \exp (-\gamma) \cdot \cos (\theta - m))`.
 
 Expanding the Poisson kernel as a geometric series gives the Fourier-series form: for real
-representatives `a` of `m` and `x` of `θ`,
+representatives $`a` of $`m` and $`x` of $`\theta`,
 
-`wrappedCauchyPDFReal a γ x = 1 + 2 * ∑ n ≥ 1, exp (-γ) ^ n * cos (n * (x - a))`,
+$`\operatorname{wrappedCauchyPDFReal}(a, \gamma, x) = 1 + 2 \sum_{n \ge 1} \exp(-\gamma)^n \cos(n (x - a))`,
 
-and this cosine series converges absolutely and uniformly in `x`, so it may be integrated termwise.
+and this cosine series converges absolutely and uniformly in $`x`, so it may be integrated termwise.
 
 The real and extended nonnegative densities are totalized at scale zero by the zero function. This
 correctly records that the zero-scale Dirac law has no density relative to Haar measure, while the
@@ -41,7 +43,7 @@ Fourier moments for circle probability measures identifies it with the wrapped C
 
 ## References
 
-* K. V. Mardia, P. E. Jupp, *Directional Statistics*, Wiley (2000), section 3.5.7.
+* K. V. Mardia, P. E. Jupp, _Directional Statistics_, Wiley (2000), section 3.5.7.
 -/
 
 public section
@@ -78,7 +80,7 @@ theorem wrappedCauchyPDFReal_apply (m : AddCircle (2 * π)) (γ : ℝ≥0)
           2 * Real.exp (-(γ : ℝ)) * Real.Angle.cos (θ - m)) := by
   rw [wrappedCauchyPDFReal]
 
-/-- The extended density is obtained from the real density by `ENNReal.ofReal`. -/
+/-- The extended density is obtained from the real density by {name}`ENNReal.ofReal`. -/
 @[simp]
 theorem wrappedCauchyPDF_apply (m : AddCircle (2 * π)) (γ : ℝ≥0)
     (θ : AddCircle (2 * π)) :
@@ -147,11 +149,11 @@ theorem continuous_wrappedCauchyPDFReal (m : AddCircle (2 * π)) (γ : ℝ≥0) 
   · exact continuous_const.congr fun θ ↦ (wrappedCauchyPDFReal_zero_scale m θ).symm
   · exact continuous_wrappedCauchyPDFReal_of_pos m (pos_iff_ne_zero.mpr hγ)
 
-/-- **Fourier series of the wrapped Cauchy density.** At positive scale, in real
-representatives, the density is `1 + 2 * ∑ n ≥ 1, exp (-γ) ^ n * cos (n * (x - a))`.
+/-- *Fourier series of the wrapped Cauchy density.* At positive scale, in real
+representatives, the density is $`1 + 2 \sum_{n \ge 1} \exp(-\gamma)^n \cos(n (x - a))`.
 
-The series converges absolutely: in `ℝ`, summability is unconditional and therefore equivalent to
-summability of the absolute values (`summable_abs_iff`). -/
+The series converges absolutely: in $`\mathbb{R}`, summability is unconditional and therefore
+equivalent to summability of the absolute values ({name}`summable_abs_iff`). -/
 theorem hasSum_wrappedCauchyPDFReal_coe {γ : ℝ≥0} (hγ : 0 < γ) (a x : ℝ) :
     HasSum (fun n : ℕ ↦ 2 * Real.exp (-(γ : ℝ)) ^ (n + 1) * Real.cos ((n + 1 : ℝ) * (x - a)))
       (wrappedCauchyPDFReal a γ x - 1) := by

@@ -11,36 +11,40 @@ import all Mathlib.Probability.Kernel.CondDistrib
 public import TauCeti.Probability.Exchangeability.Arrays.Strip.Cell.Context
 public import TauCeti.GroupTheory.Perm.Basic
 
+set_option doc.verso true
+
 /-!
 # A common conditional law for off-diagonal pairs
 
-For a jointly exchangeable array, the entries at `(i,j)` and `(j,i)` must be generated together:
+For a jointly exchangeable array, the entries at $`(i,j)` and $`(j,i)` must be generated together:
 the two entries can be dependent, and the Aldous--Hoover coding gives their unordered pair a
 single cell-noise variable. Fix a hidden sequence of vertices. The context of an ordered pair of
 visible, distinct vertices records the hidden block and both vertices' strips against it.
 The context observations and their deterministic transport and swap identities live in
-`TauCeti.Probability.Process.Array.Context`.
+{module}`TauCeti.Probability.Process.Array.Context`.
 
 Every such ordered pair has the same joint law with its context. Hence Mathlib's canonical
 conditional distribution gives one kernel for all off-diagonal pairs, and a single measurable
 randomization of that kernel works at every visible pair. This is the pair-valued counterpart of
-`SeparatelyExchangeable.exists_common_cell_coding`; the diagonal has a different orbit and must
-be treated separately. The randomization statement concerns each pair's conditional law; it does
-not yet assert conditional independence between different pairs.
+{name (full := TauCeti.Probability.SeparatelyExchangeable.exists_common_cell_coding)}`SeparatelyExchangeable.exists_common_cell_coding`;
+the diagonal has a different orbit and must be treated separately. The randomization statement
+concerns each pair's conditional law; it does not yet assert conditional independence between
+different pairs.
 
-The simultaneous coding of all pairs needs a larger context. The **square context** of a pair
-extends its context by the two diagonal entries `x (i, i)` and `x (j, j)`; its entries are exactly
-those of the square spanned by the hidden vertices and `i`, `j`, other than the pair itself. The
-diagonal entries cannot be left out: no relabelling of the vertices separates the pair from the
-diagonal entries at `i` and `j`, since all four cells live on the same two vertices. The square
-context has the same transport and common-law results as the context, and its common conditional
-kernel is the one realized in `Cell/OffDiagonalCoding.lean`.
+The simultaneous coding of all pairs needs a larger context. The *square context* of a pair extends
+its context by the two diagonal entries $`x(i, i)` and $`x(j, j)`; its entries are exactly those of
+the square spanned by the hidden vertices and $`i`, $`j`, other than the pair itself. The diagonal
+entries cannot be left out: no relabelling of the vertices separates the pair from the diagonal
+entries at $`i` and $`j`, since all four cells live on the same two vertices. The square context has
+the same transport and common-law results as the context, and its common conditional kernel is the
+one realized in
+{module -checked}`TauCeti.Probability.Exchangeability.Arrays.Strip.Cell.OffDiagonalCoding`.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+  _Journal of Multivariate Analysis_ 11 (1981), 581--598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -175,7 +179,7 @@ theorem JointlyExchangeable.map_offDiagonalPairSquareContext_entries_eq
   simpa only [hpermi, hpermj] using
     hρ.map_offDiagonalPairSquareContext_entries_eq_of_fixed e i j perm he'
 
-/-- **All visible off-diagonal pairs have the same conditional law given their square contexts.**
+/-- *All visible off-diagonal pairs have the same conditional law given their square contexts.*
 The equality is of Mathlib's canonical kernel versions, so it holds everywhere on the context
 space, not only on the support of the observed law. -/
 theorem JointlyExchangeable.condDistrib_offDiagonalPairSquareContext_eq

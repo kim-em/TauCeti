@@ -8,47 +8,53 @@ module
 public import TauCeti.Probability.Distributions.NoncentralBeta.Basic
 import TauCeti.Probability.Distributions.Beta.Measurability
 import TauCeti.Probability.Distributions.Beta.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities of noncentral Beta laws
 
-The Poisson-weighted Beta densities `betaPDFReal (a + j) b` form a convergent series at every
-point. For positive first shape `a` this series is the density of `noncentralBetaMeasure a b l`.
-At `a = 0` the zero-count component is the point mass at zero; its Beta density vanishes, so the
-series describes only the continuous component of mass `1 - exp (-l / 2)`, and the atom is kept
-separate.
+The Poisson-weighted Beta densities $`\operatorname{betaPDFReal}(a + j, b)` form a convergent series
+at every point. For positive first shape $`a` this series is the density of
+{forward_lean (ns := TauCeti.Probability)}`noncentralBetaMeasure a b l`. At $`a = 0` the zero-count
+component is the point mass at zero; its Beta density vanishes, so the series describes only the
+continuous component of mass $`1 - \exp (-l / 2)`, and the atom is kept separate.
 
 Convergence is a ratio test: raising the Poisson count by one multiplies a term by
-`(l / 2) / (j + 1) * x * (a + j + b) / (a + j)`, which tends to zero.
+$`(l / 2) / (j + 1) \cdot x \cdot (a + j + b) / (a + j)`, which tends to zero.
 Densities vanish off the open unit interval and for invalid shapes.
 
 ## Main definitions
 
-* `TauCeti.Probability.noncentralBetaPDFReal` and `TauCeti.Probability.noncentralBetaPDF` — the
-  real and extended densities of the continuous component.
+* {forward}`TauCeti.Probability.noncentralBetaPDFReal` and
+  {forward}`TauCeti.Probability.noncentralBetaPDF` — the real and extended densities of the
+  continuous component.
 
 ## Main results
 
-* `TauCeti.Probability.summable_poisson_mul_betaPDFReal` — convergence of the density series.
-* `TauCeti.Probability.noncentralBetaPDFReal_pos` — positivity on the open unit interval away from
-  the Dirac law.
-* `TauCeti.Probability.noncentralBetaMeasure_eq_withDensity` — the density at positive first
-  shape.
-* `TauCeti.Probability.noncentralBetaMeasure_zero_shape_eq_atom_add_withDensity` — the atom and
-  the continuous component at first shape zero.
-* `TauCeti.Probability.rnDeriv_noncentralBetaMeasure` and
-  `TauCeti.Probability.pdf_eq_noncentralBetaPDF_of_hasLaw_noncentralBetaMeasure` — the
+* {forward}`TauCeti.Probability.summable_poisson_mul_betaPDFReal` — convergence of the density
+  series.
+* {forward}`TauCeti.Probability.noncentralBetaPDFReal_pos` — positivity on the open unit interval
+  away from the Dirac law.
+* {forward}`TauCeti.Probability.noncentralBetaMeasure_eq_withDensity` — the density at positive
+  first shape.
+* {forward}`TauCeti.Probability.noncentralBetaMeasure_zero_shape_eq_atom_add_withDensity` — the atom
+  and the continuous component at first shape zero.
+* {forward}`TauCeti.Probability.rnDeriv_noncentralBetaMeasure` and
+  {forward}`TauCeti.Probability.pdf_eq_noncentralBetaPDF_of_hasLaw_noncentralBetaMeasure` — the
   Radon–Nikodym derivative and the density of a random variable, for all parameters.
 
 ## References
 
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Continuous Univariate Distributions*, vol. 2,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Continuous Univariate Distributions_, vol. 2,
   second edition, Wiley, 1995, chapter 30.
 * The formal density architecture is adapted from
-  `TauCeti.Probability.Distributions.NoncentralChiSquared.PDF`, notably
-  `noncentralChiSquaredPDFReal_zero_noncentrality`,
-  `noncentralChiSquaredMeasure_zero_degree_eq_atom_add_withDensity`, and
-  `rnDeriv_noncentralChiSquaredMeasure`.
+  {module -checked}`TauCeti.Probability.Distributions.NoncentralChiSquared.PDF`, notably
+  {name (scope := "TauCeti.Probability.Distributions.NoncentralChiSquared.PDF")}`ProbabilityTheory.noncentralChiSquaredPDFReal_zero_noncentrality`,
+  {name (scope := "TauCeti.Probability.Distributions.NoncentralChiSquared.PDF")}`ProbabilityTheory.noncentralChiSquaredMeasure_zero_degree_eq_atom_add_withDensity`,
+  and
+  {name (scope := "TauCeti.Probability.Distributions.NoncentralChiSquared.PDF")}`ProbabilityTheory.rnDeriv_noncentralChiSquaredMeasure`.
 -/
 
 public section
@@ -62,9 +68,9 @@ namespace TauCeti.Probability
 
 variable {a b x : ℝ} {l : ℝ≥0}
 
-/-- The real density of the continuous component of a noncentral Beta law: the Poisson mixture,
-with weights of rate `l / 2`, of the Beta densities `betaPDFReal (a + j) b`. At first shape zero
-the atom is excluded; for invalid shapes the density is zero. -/
+/-- The real density of the continuous component of a noncentral Beta law: the Poisson mixture, with
+weights of rate $`l / 2`, of the Beta densities {forward_lean}`betaPDFReal (a + j) b`. At first
+shape zero the atom is excluded; for invalid shapes the density is zero. -/
 def noncentralBetaPDFReal (a b : ℝ) (l : ℝ≥0) (x : ℝ) : ℝ :=
   if 0 ≤ a ∧ 0 < b then ∑' j : ℕ, (poissonMeasure (l / 2)).real {j} * betaPDFReal (a + j) b x
   else 0
@@ -91,7 +97,7 @@ theorem noncentralBetaPDFReal_of_not (h : ¬ (0 ≤ a ∧ 0 < b)) (l : ℝ≥0) 
   rw [noncentralBetaPDFReal, ite_eq_right h]
 
 /-- Raising the Poisson count by one multiplies a term of the density series by
-`(l / 2) / (j + 1) * x * (a + j + b) / (a + j)`. -/
+$`(l / 2) / (j + 1) \cdot x \cdot (a + j + b) / (a + j)`. -/
 private theorem poisson_mul_betaPDFReal_succ (l : ℝ≥0) (j : ℕ) (hc : a + j ≠ 0)
     (hcb : a + j + b ≠ 0) (x : ℝ) :
     (poissonMeasure (l / 2)).real {j + 1} * betaPDFReal (a + ↑(j + 1)) b x =
@@ -195,7 +201,7 @@ theorem noncentralBetaPDF_zero_noncentrality (a b x : ℝ) :
   rw [noncentralBetaPDF_eq_ofReal, noncentralBetaPDFReal_zero_noncentrality]
   split_ifs <;> simp only [betaPDF, ENNReal.ofReal_zero]
 
-/-- Away from the Dirac law at `a = l = 0`, the density is positive on the open unit interval. -/
+/-- Away from the Dirac law at $`a = l = 0`, the density is positive on the open unit interval. -/
 theorem noncentralBetaPDFReal_pos (ha : 0 ≤ a) (hb : 0 < b) (hne : a ≠ 0 ∨ l ≠ 0) (hx : 0 < x)
     (hx₁ : x < 1) : 0 < noncentralBetaPDFReal a b l x := by
   rw [noncentralBetaPDFReal_eq_tsum ha hb]
@@ -208,7 +214,7 @@ theorem noncentralBetaPDFReal_pos (ha : 0 ≤ a) (hb : 0 < b) (hne : a ≠ 0 ∨
   · exact hsum.tsum_pos hnonneg 1 (mul_pos (poissonMeasure_real_singleton_pos 1 (by positivity))
       (betaPDFReal_pos hx hx₁ (by positivity) hb))
 
-/-- Away from the Dirac law at `a = l = 0`, the extended density is positive on the open unit
+/-- Away from the Dirac law at $`a = l = 0`, the extended density is positive on the open unit
 interval. -/
 theorem noncentralBetaPDF_pos (ha : 0 ≤ a) (hb : 0 < b) (hne : a ≠ 0 ∨ l ≠ 0) (hx : 0 < x)
     (hx₁ : x < 1) : 0 < noncentralBetaPDF a b l x := by
@@ -276,15 +282,15 @@ private theorem withDensity_noncentralBetaPDF (ha : 0 ≤ a) (hb : 0 < b) (l : �
   refine congrArg Measure.sum (funext fun j ↦ ?_)
   rw [withDensity_smul _ (measurable_betaPDF _ _), betaMeasure]
 
-/-- At positive first shape the noncentral Beta law has the density `noncentralBetaPDF`. -/
+/-- At positive first shape the noncentral Beta law has the density {name}`noncentralBetaPDF`. -/
 theorem noncentralBetaMeasure_eq_withDensity (ha : 0 < a) (hb : 0 < b) (l : ℝ≥0) :
     noncentralBetaMeasure a b l = volume.withDensity (noncentralBetaPDF a b l) := by
   rw [noncentralBetaMeasure_eq_sum ha.le hb, withDensity_noncentralBetaPDF ha.le hb]
   refine congrArg Measure.sum (funext fun j ↦ ?_)
   rw [noncentralBetaComponent_of_pos (by positivity)]
 
-/-- At first shape zero the law is the atom of mass `exp (-l / 2)` at zero plus the continuous
-component with density `noncentralBetaPDF 0 b l`; this includes the pure atom at `l = 0`. -/
+/-- At first shape zero the law is the atom of mass {lean}`exp (-l / 2)` at zero plus the continuous
+component with density {lean}`noncentralBetaPDF 0 b l`; this includes the pure atom at $`l = 0`. -/
 theorem noncentralBetaMeasure_zero_shape_eq_atom_add_withDensity (hb : 0 < b) (l : ℝ≥0) :
     noncentralBetaMeasure 0 b l =
       ENNReal.ofReal (exp (-(l : ℝ) / 2)) • Measure.dirac 0 +
@@ -304,7 +310,7 @@ theorem lintegral_noncentralBetaPDF_eq_one (ha : 0 < a) (hb : 0 < b) (l : ℝ≥
   rwa [noncentralBetaMeasure_eq_withDensity ha hb, withDensity_apply _ MeasurableSet.univ,
     Measure.restrict_univ] at h
 
-/-- At first shape zero the continuous part has mass `1 - exp (-l / 2)`. -/
+/-- At first shape zero the continuous part has mass {lean}`1 - exp (-l / 2)`. -/
 theorem lintegral_noncentralBetaPDF_zero_shape (hb : 0 < b) (l : ℝ≥0) :
     ∫⁻ x, noncentralBetaPDF 0 b l x = 1 - ENNReal.ofReal (exp (-(l : ℝ) / 2)) := by
   have := isProbabilityMeasure_noncentralBetaMeasure le_rfl hb l
@@ -341,7 +347,7 @@ theorem integral_noncentralBetaPDFReal_eq_one (ha : 0 < a) (hb : 0 < b) (l : ℝ
   simp_rw [← noncentralBetaPDF_eq_ofReal]
   rw [lintegral_noncentralBetaPDF_eq_one ha hb l, ENNReal.toReal_one]
 
-/-- At first shape zero the real density integrates to `1 - exp (-l / 2)`. -/
+/-- At first shape zero the real density integrates to {lean}`1 - exp (-l / 2)`. -/
 theorem integral_noncentralBetaPDFReal_zero_shape (hb : 0 < b) (l : ℝ≥0) :
     ∫ x, noncentralBetaPDFReal 0 b l x = 1 - exp (-(l : ℝ) / 2) := by
   rw [integral_eq_lintegral_of_nonneg_ae (ae_of_all _ (noncentralBetaPDFReal_nonneg 0 b l))
@@ -383,7 +389,7 @@ theorem rnDeriv_noncentralBetaMeasure (a b : ℝ) (l : ℝ≥0) :
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {X : Ω → ℝ}
 
 /-- The density of a variable with a noncentral Beta law agrees almost everywhere with
-`noncentralBetaPDF`, for every parameter value. At first shape zero this is the density of the
+{name}`noncentralBetaPDF`, for every parameter value. At first shape zero this is the density of the
 continuous component only. -/
 theorem pdf_eq_noncentralBetaPDF_of_hasLaw_noncentralBetaMeasure
     (hX : HasLaw X (noncentralBetaMeasure a b l) P) :

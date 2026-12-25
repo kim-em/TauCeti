@@ -12,11 +12,13 @@ import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Probability.Stein.ConditionalPositivity
 
+set_option doc.verso true
+
 /-!
 # Conditional positivity of the Gaussian Stein factor
 
-The covariance identity `ContDiff.integral_mul_comp_stdGaussian` and the sign criterion
-`TauCeti.Probability.condExp_nonneg_of_stein_identity` give a nonnegative conditional
+The covariance identity {name}`ContDiff.integral_mul_comp_stdGaussian` and the sign criterion
+{name}`TauCeti.Probability.condExp_nonneg_of_stein_identity` give a nonnegative conditional
 expectation for the Stein factor of a function of a standard Gaussian vector.
 Subtracting the mean leaves the factor unchanged, so the function need not be centred.
 -/
@@ -27,9 +29,9 @@ open MeasureTheory ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- **Conditional positivity of the Gaussian Stein factor.** For `Z` a standard Gaussian
-vector and `g` a `C¹` function with polynomially growing gradient,
-`E[T_g(Z) | g(Z)] ≥ 0` almost surely, regardless of the mean of `g(Z)`. -/
+/-- *Conditional positivity of the Gaussian Stein factor.* For $`Z` a standard Gaussian
+vector and {lean}`g` a $`C^1` function with polynomially growing gradient,
+$`E[T_g(Z) | g(Z)] \ge 0` almost surely, regardless of the mean of $`g(Z)`. -/
 theorem _root_.ContDiff.condExp_gaussianSteinFactor_nonneg {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     {g : E → ℝ} (hg : ContDiff ℝ 1 g)

@@ -10,38 +10,47 @@ module
 public import TauCeti.Probability.Exchangeability.PathSpace.Exchangeable.Ergodic
 public import TauCeti.Probability.Exchangeability.PathSpace.Law.ZeroOne
 public import TauCeti.MeasureTheory.Group.ErgodicExtreme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extreme exchangeable laws
 
-The extreme points of the convex set of exchangeable probability measures on `ℕ → α` are exactly
-the i.i.d. product laws. The main theorem `exchangeable_extreme_iff_iid` states this using Mathlib's
-`Set.extremePoints` for the natural `ℝ≥0∞`-module structure on measures.
+The extreme points of the convex set of exchangeable probability measures on
+$`\mathbb{N} \to \alpha` are exactly the i.i.d. product laws. The main theorem
+{forward (full := TauCeti.Probability.exchangeable_extreme_iff_iid)}`exchangeable_extreme_iff_iid`
+states this using Mathlib's {name}`Set.extremePoints` for the natural $`\mathbb{R}\ge0\infty`-module
+structure on measures.
 
 The exchangeable probability laws are the probability laws invariant under the action of the
-finitely supported permutations of `ℕ` (`exchangeableLaw_iff_smulInvariantMeasure`). Extremality
-among them is therefore ergodicity of that action, by the general characterisation
-`ErgodicSMul.iff_mem_extremePoints` for a countable group; ergodicity is triviality of the
-exchangeable σ-algebra (`exchangeableSigma_trivial_iff_ergodicSMul`); and, for a standard Borel
-state space, triviality is the i.i.d. property (`exchangeableSigma_trivial_iff_iid`). The
-implication from i.i.d. to extreme needs no standard Borel hypothesis.
+finitely supported permutations of $`\mathbb{N}`
+({name (full := TauCeti.Probability.exchangeableLaw_iff_smulInvariantMeasure)}`exchangeableLaw_iff_smulInvariantMeasure`).
+Extremality among them is therefore ergodicity of that action, by the general characterisation
+{name}`ErgodicSMul.iff_mem_extremePoints` for a countable group; ergodicity is triviality of the
+exchangeable σ-algebra
+({name (full := TauCeti.Probability.exchangeableSigma_trivial_iff_ergodicSMul)}`exchangeableSigma_trivial_iff_ergodicSMul`);
+and, for a standard Borel state space, triviality is the i.i.d. property
+({name (full := TauCeti.Probability.exchangeableSigma_trivial_iff_iid)}`exchangeableSigma_trivial_iff_iid`).
+The implication from i.i.d. to extreme needs no standard Borel hypothesis.
 
 ## Main results
 
-* `exchangeableProbabilityMeasures`, with its membership and convexity lemmas, and
-  `exchangeableProbabilityMeasures_eq` — the exchangeable probability laws are the invariant
-  probability laws of the finitary action.
-* `infinitePi_mem_extremePoints_exchangeable` — an i.i.d. product law is an extreme exchangeable
-  law, over an arbitrary measurable space.
-* `exchangeable_extreme_iff_iid` — the extreme exchangeable probability laws are exactly the
-  i.i.d. product laws.
+* {forward (full := TauCeti.Probability.exchangeableProbabilityMeasures)}`exchangeableProbabilityMeasures`,
+  with its membership and convexity lemmas, and
+  {forward (full := TauCeti.Probability.exchangeableProbabilityMeasures_eq)}`exchangeableProbabilityMeasures_eq`
+  — the exchangeable probability laws are the invariant probability laws of the finitary action.
+* {forward (full := TauCeti.Probability.infinitePi_mem_extremePoints_exchangeable)}`infinitePi_mem_extremePoints_exchangeable`
+  — an i.i.d. product law is an extreme exchangeable law, over an arbitrary measurable space.
+* {forward (full := TauCeti.Probability.exchangeable_extreme_iff_iid)}`exchangeable_extreme_iff_iid`
+  — the extreme exchangeable probability laws are exactly the i.i.d. product laws.
 
 ## References
 
-* Olav Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005,
+* Olav Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005,
   Chapter 1.
-* Edwin Hewitt and Leonard J. Savage, *Symmetric measures on Cartesian products*, Transactions of
-  the American Mathematical Society **80** (1955), 470–501.
+* Edwin Hewitt and Leonard J. Savage, _Symmetric measures on Cartesian products_, Transactions of
+  the American Mathematical Society *80* (1955), 470–501.
 -/
 
 public section
@@ -86,7 +95,7 @@ theorem convex_exchangeableProbabilityMeasures :
     Convex ℝ≥0∞ (exchangeableProbabilityMeasures α) := by
   rw [exchangeableProbabilityMeasures_eq]; exact convex_invariantMeasuresOfMeasureUnivEq
 
-/-- **An i.i.d. law is an extreme exchangeable law.** The infinite product is ergodic for the
+/-- *An i.i.d. law is an extreme exchangeable law.* The infinite product is ergodic for the
 finitary permutation action, hence extreme among its invariant probability laws, which are the
 exchangeable ones. -/
 theorem infinitePi_mem_extremePoints_exchangeable (P : ProbabilityMeasure α) :
@@ -97,11 +106,11 @@ theorem infinitePi_mem_extremePoints_exchangeable (P : ProbabilityMeasure α) :
     ergodicSMul_infinitePi_const P
   exact ErgodicSMul.mem_extremePoints
 
-/-- **The extreme exchangeable laws are exactly the i.i.d. laws.** For a standard Borel
-state space, a probability measure on `ℕ → α` is an extreme point of the set of exchangeable
-probability measures if and only if it is an infinite product `P^{⊗ℕ}` for some probability
-measure `P` on `α`: extremality is ergodicity of the finitary permutation action, which is
-triviality of the exchangeable σ-algebra, which is the i.i.d. property. -/
+/-- *The extreme exchangeable laws are exactly the i.i.d. laws.* For a standard Borel state space, a
+probability measure on $`\mathbb{N} \to \alpha` is an extreme point of the set of exchangeable
+probability measures if and only if it is an infinite product $`P^{\otimes\mathbb{N}}` for some
+probability measure $`P` on {lean}`α`: extremality is ergodicity of the finitary permutation action,
+which is triviality of the exchangeable σ-algebra, which is the i.i.d. property. -/
 theorem exchangeable_extreme_iff_iid [StandardBorelSpace α]
     {ρ : Measure (ℕ → α)} :
     ρ ∈ extremePoints ℝ≥0∞

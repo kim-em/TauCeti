@@ -12,42 +12,52 @@ public import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
 
 import TauCeti.Analysis.InnerProductSpace.UnitVector
 import TauCeti.Statistics.Testing.NeymanPearson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian shift inequality
 
-Write `γ = stdGaussian E` on a finite-dimensional real inner product space `E` and
-`Φ = cdf (gaussianReal 0 1)`. Among functions `g` with values in `[0, 1]` almost everywhere and a
-given Gaussian integral, a half-space indicator loses the most under a translation `z ↦ z + δ`:
+Write $`\gamma = \operatorname{stdGaussian}(E)` on a finite-dimensional real inner product space
+$`E` and $`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))`. Among functions $`g` with
+values in $`[0, 1]` almost everywhere and a given Gaussian integral, a half-space indicator loses
+the most under a translation $`z \mapsto z + \delta`:
 
-* if `Φ t ≤ ∫ g dγ`, then `Φ (t - ‖δ‖) ≤ ∫ g (z + δ) dγ(z)`;
-* if `∫ g dγ ≤ Φ t`, then `∫ g (z + δ) dγ(z) ≤ Φ (t + ‖δ‖)`.
+* if $`\Phi(t) \le \int g \, d\gamma`, then
+  $`\Phi(t - \|\delta\|) \le \int g(z + \delta) \, d\gamma(z)`;
+* if $`\int g \, d\gamma \le \Phi(t)`, then
+  $`\int g(z + \delta) \, d\gamma(z) \le \Phi(t + \|\delta\|)`.
 
-Here `∫` is Lean's totalized Bochner integral, which is `0` when `g` is not almost everywhere
-strongly measurable; for a measurable `g` it is the ordinary Gaussian mean. Both bounds are
-attained, for `δ ≠ 0` and `u = ‖δ‖⁻¹ • δ`, by the indicators of the half-spaces
-`{z | ⟪z, u⟫ ≤ t}` and `{z | -t ≤ ⟪z, u⟫}`, which have mean `Φ t`.
+Here $`\int` is Lean's totalized Bochner integral, which is $`0` when $`g` is not almost everywhere
+strongly measurable; for a measurable $`g` it is the ordinary Gaussian mean. Both bounds are
+attained, for $`\delta \ne 0` and $`u = \|\delta\|^{-1} \cdot \delta`, by the indicators of the
+half-spaces $`\{z \mid \langle z, u \rangle \le t\}` and $`\{z \mid -t \le \langle z, u \rangle\}`,
+which have mean $`\Phi t`.
 
-These are the bounds through which Gaussian smoothing controls how fast a smoothed probability
-can change: applied to `z ↦ f (x + σ z)` with shift `δ / σ`, they bound the smoothing of `f` at
-`x + δ` in terms of its value at `x`, which gives the Lipschitz property of the smoothed probit
-and the certified radius of a smoothed classifier.
+These are the bounds through which Gaussian smoothing controls how fast a smoothed probability can
+change: applied to $`z \mapsto f(x + \sigma z)` with shift $`\delta / \sigma`, they bound the
+smoothing of $`f` at $`x + \delta` in terms of its value at $`x`, which gives the Lipschitz property
+of the smoothed probit and the certified radius of a smoothed classifier.
 
-The lower bound compares `g` with the half-space indicator `h` through the Cameron–Martin
-density `r z = exp (⟪z, δ⟫ - ‖δ‖² / 2)` of the translate of `γ`: with
-`c = exp (‖δ‖ t - ‖δ‖² / 2)`, the product `(g - h) (r - c)` is almost everywhere nonnegative. The
-upper bound is the lower bound for `1 - g` when `g` is almost everywhere strongly measurable;
-otherwise the translated integral is `0`, because translations preserve Gaussian null sets.
+The lower bound compares $`g` with the half-space indicator $`h` through the Cameron–Martin density
+$`r(z) = \exp(\langle z, \delta \rangle - \|\delta\|^2 / 2)` of the translate of $`\gamma`: with
+$`c = \exp(\|\delta\| t - \|\delta\|^2 / 2)`, the product $`(g - h)(r - c)` is almost everywhere
+nonnegative. The upper bound is the lower bound for $`1 - g` when $`g` is almost everywhere strongly
+measurable; otherwise the translated integral is $`0`, because translations preserve Gaussian null
+sets.
 
 ## Main results
 
-* `TauCeti.Probability.cdf_gaussianReal_sub_norm_le_integral_comp_add_right`: the lower form.
-* `TauCeti.Probability.integral_comp_add_right_le_cdf_gaussianReal_add_norm`: the upper form.
-* `TauCeti.Probability.integral_indicator_setOf_inner_le_comp_add_right`: the translated mean of
-  the indicator of a closed half-space with unit normal.
-* `TauCeti.Probability.integral_indicator_setOf_inner_le_and_comp_add_right` and
-  `TauCeti.Probability.integral_indicator_setOf_le_inner_and_comp_add_right`: the means and the
-  translated means of the extremal half-space indicators.
+* {forward}`TauCeti.Probability.cdf_gaussianReal_sub_norm_le_integral_comp_add_right`: the lower
+  form.
+* {forward}`TauCeti.Probability.integral_comp_add_right_le_cdf_gaussianReal_add_norm`: the upper
+  form.
+* {forward}`TauCeti.Probability.integral_indicator_setOf_inner_le_comp_add_right`: the translated
+  mean of the indicator of a closed half-space with unit normal.
+* {forward}`TauCeti.Probability.integral_indicator_setOf_inner_le_and_comp_add_right` and
+  {forward}`TauCeti.Probability.integral_indicator_setOf_le_inner_and_comp_add_right`: the means and
+  the translated means of the extremal half-space indicators.
 
 ## References
 
@@ -68,8 +78,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
 
-/-- Translated by `δ`, the indicator of the closed half-space `{x | ⟪x, u⟫ ≤ t}` with unit normal
-`u` has standard Gaussian mean `Φ (t - ⟪δ, u⟫)`. -/
+/-- Translated by {lean}`δ`, the indicator of the closed half-space {lean}`{x | ⟪x, u⟫ ≤ t}` with
+unit normal {lean}`u` has standard Gaussian mean $`\Phi(t - \langle \delta, u \rangle)`. -/
 theorem integral_indicator_setOf_inner_le_comp_add_right {u : E} (hu : ‖u‖ = 1) (δ : E)
     (t : ℝ) :
     ∫ z, {x : E | ⟪x, u⟫ ≤ t}.indicator 1 (z + δ) ∂stdGaussian E =
@@ -83,9 +93,9 @@ theorem integral_indicator_setOf_inner_le_comp_add_right {u : E} (hu : ‖u‖ =
   rw [Pi.one_comp, integral_indicator_one (measurableSet_le (by fun_prop) measurable_const),
     measureReal_stdGaussian_setOf_inner_le hu]
 
-/-- The indicator of the half-space `{x | ⟪x, ‖δ‖⁻¹ • δ⟫ ≤ t}` has standard Gaussian mean `Φ t`,
-and its translate by `δ ≠ 0` has mean `Φ (t - ‖δ‖)`: it attains the lower form of the Gaussian
-shift inequality. -/
+/-- The indicator of the half-space {lean}`{x | ⟪x, ‖δ‖⁻¹ • δ⟫ ≤ t}` has standard Gaussian mean
+$`\Phi t`, and its translate by $`\delta \ne 0` has mean $`\Phi (t - \|\delta\|)`: it attains the
+lower form of the Gaussian shift inequality. -/
 theorem integral_indicator_setOf_inner_le_and_comp_add_right {δ : E} (hδ : δ ≠ 0) (t : ℝ) :
     ∫ z, {x : E | ⟪x, ‖δ‖⁻¹ • δ⟫ ≤ t}.indicator 1 z ∂stdGaussian E =
         cdf (gaussianReal 0 1) t ∧
@@ -96,9 +106,9 @@ theorem integral_indicator_setOf_inner_le_and_comp_add_right {δ : E} (hδ : δ 
   rw [integral_indicator_setOf_inner_le_comp_add_right hu, real_inner_comm,
     real_inner_inv_norm_smul_self]
 
-/-- The indicator of the half-space `{x | -t ≤ ⟪x, ‖δ‖⁻¹ • δ⟫}` has standard Gaussian mean `Φ t`,
-and its translate by `δ ≠ 0` has mean `Φ (t + ‖δ‖)`: it attains the upper form of the Gaussian
-shift inequality. -/
+/-- The indicator of the half-space {lean}`{x | -t ≤ ⟪x, ‖δ‖⁻¹ • δ⟫}` has standard Gaussian mean
+$`\Phi t`, and its translate by $`\delta \ne 0` has mean $`\Phi (t + \|\delta\|)`: it attains the
+upper form of the Gaussian shift inequality. -/
 theorem integral_indicator_setOf_le_inner_and_comp_add_right {δ : E} (hδ : δ ≠ 0) (t : ℝ) :
     ∫ z, {x : E | -t ≤ ⟪x, ‖δ‖⁻¹ • δ⟫}.indicator 1 z ∂stdGaussian E =
         cdf (gaussianReal 0 1) t ∧
@@ -114,10 +124,11 @@ theorem integral_indicator_setOf_le_inner_and_comp_add_right {δ : E} (hδ : δ 
   rw [integral_indicator_setOf_inner_le_comp_add_right hu, inner_neg_right, real_inner_comm,
     real_inner_inv_norm_smul_self, sub_neg_eq_add]
 
-/-- **The Gaussian shift inequality, lower form.** If `g` takes values in `[0, 1]` almost
-everywhere and its standard Gaussian integral is at least `Φ t`, then the integral of its
-translate by `δ` is at least `Φ (t - ‖δ‖)`. No measurability hypothesis is needed: Lean's
-integral of `g` is `0` when `g` is not almost everywhere strongly measurable, and `0 < Φ t`. -/
+/-- *The Gaussian shift inequality, lower form.* If {lean}`g` takes values in $`[0, 1]` almost
+everywhere and its standard Gaussian integral is at least $`\Phi t`, then the integral of its
+translate by {lean}`δ` is at least $`\Phi (t - \|\delta\|)`. No measurability hypothesis is needed:
+Lean's integral of {lean}`g` is $`0` when {lean}`g` is not almost everywhere strongly measurable,
+and $`0 < \Phi t`. -/
 theorem cdf_gaussianReal_sub_norm_le_integral_comp_add_right {g : E → ℝ}
     (h0 : ∀ᵐ z ∂stdGaussian E, 0 ≤ g z) (h1 : ∀ᵐ z ∂stdGaussian E, g z ≤ 1) {t : ℝ}
     (ht : cdf (gaussianReal 0 1) t ≤ ∫ z, g z ∂stdGaussian E) (δ : E) :
@@ -173,10 +184,11 @@ theorem cdf_gaussianReal_sub_norm_le_integral_comp_add_right {g : E → ℝ}
     _ = ∫ z, g (z + δ) ∂stdGaussian E := by
         rw [integral_sub hrg hrh, hgδ, add_sub_cancel]
 
-/-- **The Gaussian shift inequality, upper form.** If `g` takes values in `[0, 1]` almost
-everywhere and its standard Gaussian integral is at most `Φ t`, then the integral of its
-translate by `δ` is at most `Φ (t + ‖δ‖)`. No measurability hypothesis is needed: when `g` is not
-almost everywhere strongly measurable, neither is its translate, whose integral is then `0`. -/
+/-- *The Gaussian shift inequality, upper form.* If {lean}`g` takes values in $`[0, 1]` almost
+everywhere and its standard Gaussian integral is at most $`\Phi t`, then the integral of its
+translate by {lean}`δ` is at most $`\Phi (t + \|\delta\|)`. No measurability hypothesis is needed:
+when {lean}`g` is not almost everywhere strongly measurable, neither is its translate, whose
+integral is then $`0`. -/
 theorem integral_comp_add_right_le_cdf_gaussianReal_add_norm {g : E → ℝ}
     (h0 : ∀ᵐ z ∂stdGaussian E, 0 ≤ g z) (h1 : ∀ᵐ z ∂stdGaussian E, g z ≤ 1) {t : ℝ}
     (ht : ∫ z, g z ∂stdGaussian E ≤ cdf (gaussianReal 0 1) t) (δ : E) :

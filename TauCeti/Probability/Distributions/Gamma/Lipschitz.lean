@@ -8,12 +8,14 @@ module
 public import TauCeti.Probability.Distributions.Gamma.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 
+set_option doc.verso true
+
 /-!
 # Lipschitz tests of a Gamma law
 
-The average of a Lipschitz test differs from its value at the mean by at most the Lipschitz
-constant times the standard deviation. For a Gamma law of shape `a` and rate `r`, this gives
-the error bound `K * √a / r` used to approximate a function by normalized Laplace coefficients.
+The average of a Lipschitz test differs from its value at the mean by at most the Lipschitz constant
+times the standard deviation. For a Gamma law of shape $`a` and rate $`r`, this gives the error
+bound $`K \cdot \sqrt{a} / r` used to approximate a function by normalized Laplace coefficients.
 -/
 
 public section
@@ -23,8 +25,8 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Probability
 
-/-- Averaging a function that is `K`-Lipschitz on the positive ray against a Gamma law changes
-its value at the mean `a / r` by at most `K * √a / r`. -/
+/-- Averaging a function that is {lean}`K`-Lipschitz on the positive ray against a Gamma law changes
+its value at the mean $`a / r` by at most $`K \cdot \sqrt{a} / r`. -/
 theorem norm_integral_gammaMeasure_sub_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] {a r : ℝ} (ha : 0 < a) (hr : 0 < r) {f : ℝ → E} {K : ℝ≥0}
     (hf : LipschitzOnWith K f (Ioi 0)) :

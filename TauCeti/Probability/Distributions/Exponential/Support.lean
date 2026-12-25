@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Distributions.Gamma.Support
 public import TauCeti.Probability.Distributions.Exponential.Basic
 
+set_option doc.verso true
+
 /-!
 # Topological support of the exponential distribution
 
@@ -23,7 +25,7 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti.Probability
 
-/-- An exponential law with positive rate has topological support `[0, ∞)`. -/
+/-- An exponential law with positive rate has topological support $`[0, \infty)`. -/
 @[simp]
 theorem support_expMeasure {r : ℝ} (hr : 0 < r) : (expMeasure r).support = Ici 0 := by
   simpa only [expMeasure] using support_gammaMeasure zero_lt_one hr
