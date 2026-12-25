@@ -11,23 +11,26 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import TauCeti.Algebra.BigOperators.Finset.LayerCake.Real
 import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 
+set_option doc.verso true
+
 /-!
 # Finite layer cakes and translation boundaries
 
-For a nonnegative finitely supported function `p`, put `F_t = {x | t < p x}` for `t ≥ 0`.
-There are finitely many nonnegative layer widths `w t` such that
+For a nonnegative finitely supported function $`p`, put $`F_t = \{x \mid t < p(x)\}` for $`t \ge 0`.
+There are finitely many nonnegative layer widths $`w(t)` such that
 
-* `∑ p = ∑_t w t * |F_t|`;
-* `∑_x |p (g⁻¹ • x) - p x| = ∑_t w t * |g • F_t △ F_t|` for every `g`.
+* $`\sum p = \sum_t w(t) \cdot |F_t|`;
+* $`\sum_x |p(g^{-1} \cdot x) - p(x)| = \sum_t w(t) \cdot |g \cdot F_t \mathbin{\triangle} F_t|` for
+  every $`g`.
 
 The same weights work for all translations: they depend only on the finite set of values of
-`p`, not on the translating element. These finite coarea identities are the counting version
+$`p`, not on the translating element. These finite coarea identities are the counting version
 of the layer-cake argument converting almost invariant probabilities into Følner sets.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, proof of Proposition G.5.2.
-* A. Garrido, *An introduction to amenable groups*, proof of Theorem 3.6.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, proof of Proposition G.5.2.
+* A. Garrido, _An introduction to amenable groups_, proof of Theorem 3.6.
 -/
 
 public section
@@ -39,9 +42,9 @@ namespace TauCeti
 
 variable {G X : Type*} [Group G] [MulAction G X] [DecidableEq X]
 
-/-- **Finite coarea identities.** The mass of a nonnegative finitely supported function and
-all its translation distances are weighted sums of superlevel cardinalities and boundaries,
-with common nonnegative weights. Each threshold with nonzero weight is zero or a value of `p`. -/
+/-- *Finite coarea identities.* The mass of a nonnegative finitely supported function and all its
+translation distances are weighted sums of superlevel cardinalities and boundaries, with common
+nonnegative weights. Each threshold with nonzero weight is zero or a value of {lean}`p`. -/
 theorem exists_finsupp_layerCake {p : X → ℝ} (hp : 0 ≤ p) (hfin : p.HasFiniteSupport) :
     ∃ w : ℝ →₀ ℝ, 0 ≤ w ∧
       (∀ t ∈ w.support, 0 ≤ t ∧ t ∈ insert 0 (hfin.toFinset.image p)) ∧

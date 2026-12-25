@@ -8,86 +8,96 @@ module
 public import TauCeti.GroupTheory.Coxeter.Reye.ModTwo
 public import TauCeti.LinearAlgebra.BilinearForm.Enriques.IsotropicTenSequence
 public import TauCeti.LinearAlgebra.SesquilinearForm.IsometryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The T246 Coxeter group as the reflection group of the Reye lattice
 
-Let `s` be an isotropic 10-sequence for a `ℤ`-valued bilinear form `B` on `M`
-(`LinearMap.BilinForm.IsotropicTenSequence`), with roots `β₀, …, β₉` of square `-2` and Reye
-lattice `R = ℤβ₀ ⊕ ⋯ ⊕ ℤβ₉`. The reflection of `R` in the root `βᵢ` is
+Let $`s` be an isotropic 10-sequence for a $`\mathbb{Z}`-valued bilinear form $`B` on $`M`
+({name}`LinearMap.BilinForm.IsotropicTenSequence`), with roots $`\beta_0, \ldots, \beta_9` of square
+$`-2` and Reye lattice $`R = \mathbb{Z}\beta_0 \oplus \cdots \oplus \mathbb{Z}\beta_9`. The
+reflection of $`R` in the root $`\beta_i` is
 
-`sᵢ(x) = x + (x · βᵢ) βᵢ`
+$`s_i(x) = x + (x \cdot \beta_i) \beta_i`
 
-(`LinearMap.BilinForm.IsotropicTenSequence.reyeReflection`), and the *reflection group* `W` of the
-Reye lattice is the subgroup of the linear automorphisms of `R` that these ten reflections generate
-(`LinearMap.BilinForm.IsotropicTenSequence.reyeReflectionGroup`).
+({forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeReflection`), and the _reflection group_
+$`W` of the Reye lattice is the subgroup of the linear automorphisms of $`R` that these ten
+reflections generate ({forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeReflectionGroup`).
 
-This file identifies `W` with the abstract Coxeter group `TauCeti.reyeDiagram.Group` of the T246
-diagram. In the basis `β` the intersection matrix is `-A`, where `A` is the integral Gram matrix
-`TauCeti.reyeDiagram.integralGramMatrix`, with `2` on the diagonal and `-1` on the edges; and `A` is
-twice the canonical form of the Coxeter matrix. So the reflection `sᵢ` is, in `β`-coordinates, the
-`i`-th generator `x ↦ x - (∑ⱼ xⱼ Aᵢⱼ) eᵢ` of the integral realization
-`CoxeterSystem.reflectionRepresentation` of the Coxeter system, which is faithful by Tits' theorem.
-Transporting it along the basis `β` gives the action
-`LinearMap.BilinForm.IsotropicTenSequence.reyeAction` of the T246 Coxeter group on `R` in which the
-simple generator `sᵢ` acts by the reflection in `βᵢ`. It is injective, its image is `W`, and every
-element acts by an isometry of the intersection form; so the generator-to-reflection map is an
-isomorphism `reyeDiagram.Group ≃* W`
-(`LinearMap.BilinForm.IsotropicTenSequence.reyeActionEquiv`).
+This file identifies $`W` with the abstract Coxeter group {lean}`TauCeti.reyeDiagram.Group` of the
+T246 diagram. In the basis $`\beta` the intersection matrix is $`-A`, where $`A` is the integral
+Gram matrix {lean}`TauCeti.reyeDiagram.integralGramMatrix`, with $`2` on the diagonal and $`-1` on
+the edges; and $`A` is twice the canonical form of the Coxeter matrix. So the reflection $`s_i` is,
+in $`\beta`-coordinates, the $`i`-th generator $`x \mapsto x - \left(\sum_j x_j A_{ij}\right) e_i`
+of the integral realization {name}`CoxeterSystem.reflectionRepresentation` of the Coxeter system,
+which is faithful by Tits' theorem. Transporting it along the basis $`\beta` gives the action
+{forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeAction` of the T246 Coxeter group on $`R` in
+which the simple generator $`s_i` acts by the reflection in $`\beta_i`. It is injective, its image
+is $`W`, and every element acts by an isometry of the intersection form; so the
+generator-to-reflection map is a group isomorphism from {lean}`TauCeti.reyeDiagram.Group` onto
+$`W` ({forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeActionEquiv`).
 
 No definiteness of the form is used (the T246 group is infinite and the form indefinite): the
 faithfulness is Tits' theorem for the geometric representation, which holds for every Coxeter
-system. As in `IsotropicTenSequence`, no symmetry or nondegeneracy of `B` is assumed: the pairings
-of the roots are known in both orders.
+system. As in {name (full := LinearMap.BilinForm.IsotropicTenSequence)}`IsotropicTenSequence`, no
+symmetry or nondegeneracy of $`B` is assumed: the pairings of the roots are known in both orders.
 
-The Reye lattice has index two in the lattice `L` spanned by `f₁, …, f₁₀` and `δ`, which is the
-whole numerical lattice in the geometric application, and `2L ⊆ R`. The reflections of `L` in the
-same roots satisfy the Coxeter relations, because they do on `R`, so the action extends to
-`L` (`LinearMap.BilinForm.IsotropicTenSequence.latticeAction`), again faithfully and by
-isometries. Since `2L ⊆ R`, a linear map from `L` to a torsion-free module, in particular an
-endomorphism of the free module `L`, is determined by its restriction to `R`
-(`LinearMap.BilinForm.IsotropicTenSequence.ext_reyeLattice`), so this extension is unique.
+The Reye lattice has index two in the lattice $`L` spanned by $`f_1, \ldots, f_{10}` and $`\delta`,
+which is the whole numerical lattice in the geometric application, and $`2L \subseteq R`. The
+reflections of $`L` in the same roots satisfy the Coxeter relations, because they do on $`R`, so the
+action extends to $`L` ({forward}`LinearMap.BilinForm.IsotropicTenSequence.latticeAction`), again
+faithfully and by isometries. Since $`2L \subseteq R`, a linear map from $`L` to a torsion-free
+module, in particular an endomorphism of the free module $`L`, is determined by its restriction to
+$`R` ({forward}`LinearMap.BilinForm.IsotropicTenSequence.ext_reyeLattice`), so this extension is
+unique.
 
 ## Main definitions
 
-* `LinearMap.BilinForm.IsotropicTenSequence.reyeReflection`: the reflection of `R` in `βᵢ`.
-* `LinearMap.BilinForm.IsotropicTenSequence.reyeReflectionGroup`: the reflection group `W`.
-* `LinearMap.BilinForm.IsotropicTenSequence.reyeAction`: the action of the T246 Coxeter group on
-  `R` by reflections.
-* `LinearMap.BilinForm.IsotropicTenSequence.reyeActionEquiv`: the isomorphism of the T246 Coxeter
-  group with `W`.
-* `LinearMap.BilinForm.IsotropicTenSequence.latticeReflection`,
-  `LinearMap.BilinForm.IsotropicTenSequence.latticeAction`: the reflections of `L` in the roots and
-  the action of the T246 Coxeter group on `L`.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeReflection`: the reflection of $`R` in
+  $`\beta_i`.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeReflectionGroup`: the reflection group
+  $`W`.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeAction`: the action of the T246 Coxeter
+  group on $`R` by reflections.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeActionEquiv`: the isomorphism of the T246
+  Coxeter group with $`W`.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.latticeReflection`,
+  {forward}`LinearMap.BilinForm.IsotropicTenSequence.latticeAction`: the reflections of $`L` in the
+  roots and the action of the T246 Coxeter group on $`L`.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsotropicTenSequence.apply_reyeRoot_reyeRoot_eq_neg_integralGramMatrix`:
-  `βᵢ · βⱼ = -Aᵢⱼ`, and `algebraMap_apply_reyeRoot_reyeRoot`: after extending scalars to `ℝ` the
-  intersection matrix of the roots is `-2` times the canonical form of the T246 Coxeter matrix.
-* `LinearMap.BilinForm.IsotropicTenSequence.restrict_reyeLattice`: the intersection form on `R` is
-  the negative of the form of `A` in the basis `β`.
-* `LinearMap.BilinForm.IsotropicTenSequence.reyeAction_simple`: the generator `sᵢ` acts by the
-  reflection in `βᵢ`, and `repr_reyeAction`: in `β`-coordinates the action is the integral
-  realization of the Coxeter system.
-* `LinearMap.BilinForm.IsotropicTenSequence.reyeAction_injective`: the action is faithful.
-* `LinearMap.BilinForm.IsotropicTenSequence.range_reyeAction`: its image is `W`.
-* `LinearMap.BilinForm.IsotropicTenSequence.reyeReflectionGroup_le_isometryGroup`: `W` consists of
-  isometries of the intersection form on `R`.
-* `LinearMap.BilinForm.IsotropicTenSequence.latticeAction_inclusion` and
-  `LinearMap.BilinForm.IsotropicTenSequence.eq_latticeAction_iff`: the action on `L` extends the
-  action on `R`, and is its only extension.
-* `LinearMap.BilinForm.IsotropicTenSequence.latticeAction_injective` and
-  `LinearMap.BilinForm.IsotropicTenSequence.latticeAction_mem_isometryGroup`: the action on `L` is
-  faithful and by isometries.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.apply_reyeRoot_reyeRoot_eq_neg_integralGramMatrix`:
+  $`\beta_i \cdot \beta_j = -A_{ij}`, and
+  {forward (full := LinearMap.BilinForm.IsotropicTenSequence.algebraMap_apply_reyeRoot_reyeRoot)}`algebraMap_apply_reyeRoot_reyeRoot`:
+  after extending scalars to $`\mathbb{R}` the intersection matrix of the roots is $`-2` times the
+  canonical form of the T246 Coxeter matrix.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.restrict_reyeLattice`: the intersection form on
+  $`R` is the negative of the form of $`A` in the basis $`\beta`.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeAction_simple`: the generator $`s_i` acts
+  by the reflection in $`\beta_i`, and
+  {forward (full := LinearMap.BilinForm.IsotropicTenSequence.repr_reyeAction)}`repr_reyeAction`: in
+  $`\beta`-coordinates the action is the integral realization of the Coxeter system.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeAction_injective`: the action is faithful.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.range_reyeAction`: its image is $`W`.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeReflectionGroup_le_isometryGroup`: $`W`
+  consists of isometries of the intersection form on $`R`.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.latticeAction_inclusion` and
+  {forward}`LinearMap.BilinForm.IsotropicTenSequence.eq_latticeAction_iff`: the action on $`L`
+  extends the action on $`R`, and is its only extension.
+* {forward}`LinearMap.BilinForm.IsotropicTenSequence.latticeAction_injective` and
+  {forward}`LinearMap.BilinForm.IsotropicTenSequence.latticeAction_mem_isometryGroup`: the action on
+  $`L` is faithful and by isometries.
 
 ## References
 
-* F. Cossec, I. Dolgachev, *On automorphisms of nodal Enriques surfaces*, Bull. Amer. Math. Soc.
+* F. Cossec, I. Dolgachev, _On automorphisms of nodal Enriques surfaces_, Bull. Amer. Math. Soc.
   12 (1985), 247–249, §2.
-* C. Peters, H. Sterk, *On K3 double planes covering Enriques surfaces*, Math. Ann. 376 (2020),
+* C. Peters, H. Sterk, _On K3 double planes covering Enriques surfaces_, Math. Ann. 376 (2020),
   1599–1628, Appendix A.2, Lemma A.5.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 5.4, Corollary
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 5.4, Corollary
   (faithfulness of the geometric representation).
 -/
 
@@ -101,25 +111,25 @@ variable {M : Type*} [AddCommGroup M] {B : LinearMap.BilinForm ℤ M} (s : Isotr
 
 /-! ### The intersection matrix of the roots and the T246 Coxeter matrix -/
 
-/-- **The intersection matrix of the roots is the negative of the integral Gram matrix of the T246
-diagram**: `βᵢ · βⱼ = -Aᵢⱼ`, where `A` has `2` on the diagonal, `-1` on the edges and `0`
-elsewhere. -/
+/-- *The intersection matrix of the roots is the negative of the integral Gram matrix of the T246
+diagram*: $`\beta_i \cdot \beta_j = -A_{ij}`, where $`A` has $`2` on the diagonal, $`-1` on the
+edges and $`0` elsewhere. -/
 theorem apply_reyeRoot_reyeRoot_eq_neg_integralGramMatrix (i j : Fin 10) :
     B (s.reyeRoot i) (s.reyeRoot j) = -reyeDiagram.integralGramMatrix i j := by
   rw [apply_reyeRoot_reyeRoot, CoxeterMatrix.integralGramMatrix_apply]
   revert i j
   decide
 
-/-- **The real comparison**: after extending scalars to `ℝ`, the intersection matrix of the roots
-is `-2` times the canonical bilinear form of the T246 Coxeter matrix on the simple roots. -/
+/-- *The real comparison*: after extending scalars to $`\mathbb{R}`, the intersection matrix of the
+roots is $`-2` times the canonical bilinear form of the T246 Coxeter matrix on the simple roots. -/
 theorem algebraMap_apply_reyeRoot_reyeRoot (i j : Fin 10) :
     algebraMap ℤ ℝ (B (s.reyeRoot i) (s.reyeRoot j)) =
       -(2 * reyeDiagram.geometricForm (Finsupp.single i 1) (Finsupp.single j 1)) := by
   rw [apply_reyeRoot_reyeRoot_eq_neg_integralGramMatrix, map_neg,
     algebraMap_integralGramMatrix_reyeDiagram]
 
-/-- **The intersection form on the Reye lattice** is the negative of the form of the integral Gram
-matrix of the T246 diagram in the basis `β₀, …, β₉`. -/
+/-- *The intersection form on the Reye lattice* is the negative of the form of the integral Gram
+matrix of the T246 diagram in the basis $`\beta_0, \ldots, \beta_9`. -/
 theorem restrict_reyeLattice :
     B.restrict s.reyeLattice = -Matrix.toBilin s.reyeBasis reyeDiagram.integralGramMatrix := by
   refine LinearMap.BilinForm.ext_basis s.reyeBasis fun i j ↦ ?_
@@ -133,53 +143,55 @@ private theorem apply_coe_eq_neg_toBilin (x y : s.reyeLattice) :
 
 /-! ### The reflections in the roots -/
 
-/-- The pairing with `-βᵢ` takes the value `2` on `βᵢ`, so it defines the reflection in `βᵢ`. -/
+/-- The pairing with $`-\beta_i` takes the value $`2` on $`\beta_i`, so it defines the reflection in
+$`\beta_i`. -/
 private theorem neg_flip_restrict_reyeBasis_self (i : Fin 10) :
     (-(B.restrict s.reyeLattice).flip (s.reyeBasis i)) (s.reyeBasis i) = 2 := by
   simp [s.apply_reyeRoot_reyeRoot_eq_neg_integralGramMatrix]
 
-/-- **The reflection of the Reye lattice in the root `βᵢ`**: `x ↦ x + (x · βᵢ) βᵢ`
-(`LinearMap.BilinForm.IsotropicTenSequence.coe_reyeReflection_apply`). It is Mathlib's
-`Module.reflection` in `βᵢ` along the pairing with `-βᵢ`. -/
+/-- *The reflection of the Reye lattice in the root $`\beta_i`*:
+$`x \mapsto x + (x \cdot \beta_i) \beta_i`
+({forward}`LinearMap.BilinForm.IsotropicTenSequence.coe_reyeReflection_apply`). It is Mathlib's
+{name}`Module.reflection` in $`\beta_i` along the pairing with $`-\beta_i`. -/
 noncomputable def reyeReflection (i : Fin 10) : s.reyeLattice ≃ₗ[ℤ] s.reyeLattice :=
   Module.reflection (s.neg_flip_restrict_reyeBasis_self i)
 
-/-- **The reflection formula** `sᵢ(x) = x + (x · βᵢ) βᵢ`. -/
+/-- *The reflection formula* $`s_i(x) = x + (x \cdot \beta_i) \beta_i`. -/
 @[simp]
 theorem coe_reyeReflection_apply (i : Fin 10) (x : s.reyeLattice) :
     (s.reyeReflection i x : M) = x + B x (s.reyeRoot i) • s.reyeRoot i := by
   simp [reyeReflection, Module.reflection_apply]
 
-/-- The reflection in `βᵢ` negates `βᵢ`. -/
+/-- The reflection in $`\beta_i` negates $`\beta_i`. -/
 @[simp]
 theorem reyeReflection_reyeBasis_self (i : Fin 10) :
     s.reyeReflection i (s.reyeBasis i) = -s.reyeBasis i :=
   Module.reflection_apply_self _
 
-/-- The reflection in `βᵢ` is an involution. -/
+/-- The reflection in $`\beta_i` is an involution. -/
 @[simp]
 theorem reyeReflection_mul_self (i : Fin 10) : s.reyeReflection i * s.reyeReflection i = 1 :=
   mul_eq_one_iff_eq_inv.2 (Module.reflection_inv _).symm
 
-/-- **The reflection group of the Reye lattice**: the subgroup `W` of the linear automorphisms of
-`R` generated by the reflections in the ten roots `β₀, …, β₉`. -/
+/-- *The reflection group of the Reye lattice*: the subgroup $`W` of the linear automorphisms of
+$`R` generated by the reflections in the ten roots $`\beta_0, \ldots, \beta_9`. -/
 noncomputable def reyeReflectionGroup : Subgroup (s.reyeLattice ≃ₗ[ℤ] s.reyeLattice) :=
   Subgroup.closure (Set.range s.reyeReflection)
 
-/-- `W` is generated by the reflections in the roots. -/
+/-- $`W` is generated by the reflections in the roots. -/
 theorem reyeReflectionGroup_def :
     s.reyeReflectionGroup = Subgroup.closure (Set.range s.reyeReflection) :=
   (rfl)
 
-/-- Each reflection in a root lies in `W`. -/
+/-- Each reflection in a root lies in $`W`. -/
 theorem reyeReflection_mem_reyeReflectionGroup (i : Fin 10) :
     s.reyeReflection i ∈ s.reyeReflectionGroup :=
   Subgroup.subset_closure ⟨i, rfl⟩
 
 /-! ### The action of the T246 Coxeter group -/
 
-/-- In the coordinates of the basis `β`, the pairing with `-βᵢ` is the `i`-th row of the integral
-Gram matrix of the T246 diagram. -/
+/-- In the coordinates of the basis $`\beta`, the pairing with $`-\beta_i` is the {lean}`i`-th row
+of the integral Gram matrix of the T246 diagram. -/
 private theorem linearCombination_integralGramMatrix_repr (i : Fin 10) (x : s.reyeLattice) :
     Finsupp.linearCombination ℤ (reyeDiagram.integralGramMatrix i) (s.reyeBasis.repr x) =
       -(B.restrict s.reyeLattice).flip (s.reyeBasis i) x := by
@@ -191,16 +203,16 @@ private theorem linearCombination_integralGramMatrix_repr (i : Fin 10) (x : s.re
         (CoxeterMatrix.isSymm_integralGramMatrix reyeDiagram).apply i j]) x
   simpa using h
 
-/-- **The action of the T246 Coxeter group on the Reye lattice**: the integral realization
-`CoxeterSystem.reflectionRepresentation` of the Coxeter system, transported along the basis
-`β₀, …, β₉`. The simple generator `sᵢ` acts by the reflection in `βᵢ`
-(`LinearMap.BilinForm.IsotropicTenSequence.reyeAction_simple`). -/
+/-- *The action of the T246 Coxeter group on the Reye lattice*: the integral realization
+{name}`CoxeterSystem.reflectionRepresentation` of the Coxeter system, transported along the basis
+$`\beta_0, \ldots, \beta_9`. The simple generator $`s_i` acts by the reflection in $`\beta_i`
+({forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeAction_simple`). -/
 noncomputable def reyeAction : reyeDiagram.Group →* (s.reyeLattice ≃ₗ[ℤ] s.reyeLattice) :=
   (LinearMap.GeneralLinearGroup.generalLinearEquiv ℤ s.reyeLattice).toMonoidHom.comp
     (reyeDiagram.toCoxeterSystem.reflectionRepresentationOfBasis (algebraMap ℤ ℝ).injective_int
       algebraMap_integralGramMatrix_reyeDiagram s.reyeBasis).asGroupHom
 
-/-- **In the coordinates of the basis `β`, the action is the integral realization** of the T246
+/-- *In the coordinates of the basis $`\beta`, the action is the integral realization* of the T246
 Coxeter system, the reflection representation of its integral Gram matrix. -/
 @[simp]
 theorem repr_reyeAction (w : reyeDiagram.Group) (x : s.reyeLattice) :
@@ -210,8 +222,8 @@ theorem repr_reyeAction (w : reyeDiagram.Group) (x : s.reyeLattice) :
   simp [reyeAction, LinearMap.GeneralLinearGroup.coeFn_generalLinearEquiv,
     Representation.asGroupHom_apply]
 
-/-- **The generator formula**: the simple generator `sᵢ` of the T246 Coxeter group acts on the Reye
-lattice by the reflection in `βᵢ`. -/
+/-- *The generator formula*: the simple generator $`s_i` of the T246 Coxeter group acts on the Reye
+lattice by the reflection in $`\beta_i`. -/
 @[simp]
 theorem reyeAction_simple (i : Fin 10) :
     s.reyeAction (reyeDiagram.simple i) = s.reyeReflection i := by
@@ -221,7 +233,7 @@ theorem reyeAction_simple (i : Fin 10) :
     reyeReflection, Module.reflection_apply]
   simp [sub_eq_add_neg]
 
-/-- **The action of the T246 Coxeter group on the Reye lattice is faithful**, by Tits' theorem for
+/-- *The action of the T246 Coxeter group on the Reye lattice is faithful*, by Tits' theorem for
 the geometric representation. -/
 theorem reyeAction_injective : Function.Injective s.reyeAction := by
   intro v w h
@@ -231,7 +243,7 @@ theorem reyeAction_injective : Function.Injective s.reyeAction := by
   rw [CoxeterSystem.repr_reflectionRepresentationOfBasis,
     CoxeterSystem.repr_reflectionRepresentationOfBasis, ← repr_reyeAction, ← repr_reyeAction, h]
 
-/-- **The image of the T246 Coxeter group is the reflection group** `W` of the Reye lattice. -/
+/-- *The image of the T246 Coxeter group is the reflection group* $`W` of the Reye lattice. -/
 theorem range_reyeAction : s.reyeAction.range = s.reyeReflectionGroup := by
   rw [reyeDiagram.toCoxeterSystem.range_eq_closure_range_comp_simple, reyeReflectionGroup_def]
   congr 2
@@ -251,7 +263,7 @@ theorem apply_reyeAction_reyeAction (w : reyeDiagram.Group) (x y : s.reyeLattice
   exact reyeDiagram.toCoxeterSystem.toBilin_reflectionRepresentationOfBasis
     (algebraMap ℤ ℝ).injective_int algebraMap_integralGramMatrix_reyeDiagram s.reyeBasis w x y
 
-/-- **The reflection group of the Reye lattice consists of isometries** of the intersection
+/-- *The reflection group of the Reye lattice consists of isometries* of the intersection
 form. -/
 theorem reyeReflectionGroup_le_isometryGroup :
     s.reyeReflectionGroup ≤ (B.restrict s.reyeLattice).isometryGroup := by
@@ -264,20 +276,20 @@ theorem reyeReflection_mem_isometryGroup (i : Fin 10) :
     s.reyeReflection i ∈ (B.restrict s.reyeLattice).isometryGroup :=
   s.reyeReflectionGroup_le_isometryGroup (s.reyeReflection_mem_reyeReflectionGroup i)
 
-/-- **The T246 Coxeter group is isomorphic to the reflection group of the Reye lattice**, by the
-isomorphism sending the simple generator `sᵢ` to the reflection in `βᵢ`
-(`LinearMap.BilinForm.IsotropicTenSequence.reyeActionEquiv_simple`). -/
+/-- *The T246 Coxeter group is isomorphic to the reflection group of the Reye lattice*, by the
+isomorphism sending the simple generator $`s_i` to the reflection in $`\beta_i`
+({forward}`LinearMap.BilinForm.IsotropicTenSequence.reyeActionEquiv_simple`). -/
 noncomputable def reyeActionEquiv : reyeDiagram.Group ≃* s.reyeReflectionGroup :=
   (MonoidHom.ofInjective s.reyeAction_injective).trans (MulEquiv.subgroupCongr s.range_reyeAction)
 
-/-- The isomorphism `reyeActionEquiv` is the action `reyeAction`. -/
+/-- The isomorphism {name}`reyeActionEquiv` is the action {name}`reyeAction`. -/
 @[simp]
 theorem coe_reyeActionEquiv_apply (w : reyeDiagram.Group) :
     (s.reyeActionEquiv w : s.reyeLattice ≃ₗ[ℤ] s.reyeLattice) = s.reyeAction w :=
   (rfl)
 
-/-- The isomorphism `reyeActionEquiv` sends the simple generator `sᵢ` to the reflection in
-`βᵢ`. -/
+/-- The isomorphism {name}`reyeActionEquiv` sends the simple generator $`s_i` to the reflection in
+$`\beta_i`. -/
 theorem reyeActionEquiv_simple (i : Fin 10) :
     s.reyeActionEquiv (reyeDiagram.simple i) =
       ⟨s.reyeReflection i, s.reyeReflection_mem_reyeReflectionGroup i⟩ :=
@@ -285,11 +297,11 @@ theorem reyeActionEquiv_simple (i : Fin 10) :
 
 /-! ### Extension to the lattice of the sequence
 
-The Reye lattice has index two in the lattice `L` spanned by `f₁, …, f₁₀` and `δ`, and `2L ⊆ R`.
-Since `2L ⊆ R`, a linear map from `L` to a torsion-free module, in particular an endomorphism of
-the free module `L`, is determined by its restriction to `R`; so the action of the T246 Coxeter
-group on `R` extends in at most one way to `L`. It does extend, by the reflections
-`x ↦ x + (x · βᵢ) βᵢ` of `L` in the same roots. -/
+The Reye lattice has index two in the lattice $`L` spanned by $`f_1, \ldots, f_{10}` and {name}`δ`,
+and $`2L \subseteq R`. Since $`2L \subseteq R`, a linear map from $`L` to a torsion-free module, in
+particular an endomorphism of the free module $`L`, is determined by its restriction to $`R`; so the
+action of the T246 Coxeter group on $`R` extends in at most one way to $`L`. It does extend, by the
+reflections $`x \mapsto x + (x \cdot \beta_i) \beta_i` of $`L` in the same roots. -/
 
 /-- The inclusion of the Reye lattice into the lattice spanned by the sequence. -/
 private abbrev ι : s.reyeLattice →ₗ[ℤ] s.lattice := Submodule.inclusion s.reyeLattice_le_lattice
@@ -301,8 +313,9 @@ private def twice (z : s.lattice) : s.reyeLattice :=
 private theorem ι_twice (z : s.lattice) : s.ι (s.twice z) = (2 : ℤ) • z :=
   Subtype.ext (by simp [twice])
 
-/-- **A linear map on the lattice spanned by the sequence is determined by its restriction to the
-Reye lattice**, when its target has no `ℤ`-torsion: `2x` lies in the Reye lattice for every `x`. -/
+/-- *A linear map on the lattice spanned by the sequence is determined by its restriction to the
+Reye lattice*, when its target has no $`\mathbb{Z}`-torsion: $`2x` lies in the Reye lattice for
+every $`x`. -/
 theorem ext_reyeLattice {N : Type*} [AddCommGroup N] [Module.IsTorsionFree ℤ N]
     {f g : s.lattice →ₗ[ℤ] N}
     (h : f ∘ₗ Submodule.inclusion s.reyeLattice_le_lattice =
@@ -317,33 +330,35 @@ private theorem neg_flip_restrict_lattice_self (i : Fin 10) :
       ⟨s.reyeRoot i, s.reyeRoot_mem_lattice i⟩ = 2 := by
   simp [s.apply_reyeRoot_reyeRoot_eq_neg_integralGramMatrix]
 
-/-- **The reflection of the lattice spanned by the sequence in the root `βᵢ`**:
-`x ↦ x + (x · βᵢ) βᵢ` (`LinearMap.BilinForm.IsotropicTenSequence.coe_latticeReflection_apply`).
-It restricts to the reflection `reyeReflection i` of the Reye lattice
-(`LinearMap.BilinForm.IsotropicTenSequence.latticeReflection_inclusion`). -/
+/-- *The reflection of the lattice spanned by the sequence in the root $`\beta_i`*:
+$`x \mapsto x + (x \cdot \beta_i) \beta_i`
+({forward}`LinearMap.BilinForm.IsotropicTenSequence.coe_latticeReflection_apply`). It restricts to
+the reflection {lean}`s.reyeReflection i` of the Reye lattice
+({forward}`LinearMap.BilinForm.IsotropicTenSequence.latticeReflection_inclusion`). -/
 noncomputable def latticeReflection (i : Fin 10) : s.lattice ≃ₗ[ℤ] s.lattice :=
   Module.reflection (s.neg_flip_restrict_lattice_self i)
 
-/-- The reflection formula `sᵢ(x) = x + (x · βᵢ) βᵢ` on the lattice spanned by the sequence. -/
+/-- The reflection formula $`s_i(x) = x + (x \cdot \beta_i) \beta_i` on the lattice spanned by the
+sequence. -/
 @[simp]
 theorem coe_latticeReflection_apply (i : Fin 10) (x : s.lattice) :
     (s.latticeReflection i x : M) = x + B x (s.reyeRoot i) • s.reyeRoot i := by
   simp [latticeReflection, Module.reflection_apply]
 
-/-- The reflection in `βᵢ` negates `βᵢ`. -/
+/-- The reflection in $`\beta_i` negates $`\beta_i`. -/
 @[simp]
 theorem latticeReflection_self (i : Fin 10) :
     s.latticeReflection i ⟨s.reyeRoot i, s.reyeRoot_mem_lattice i⟩ =
       -⟨s.reyeRoot i, s.reyeRoot_mem_lattice i⟩ :=
   Module.reflection_apply_self _
 
-/-- The reflection in `βᵢ` is an involution. -/
+/-- The reflection in $`\beta_i` is an involution. -/
 @[simp]
 theorem latticeReflection_mul_self (i : Fin 10) :
     s.latticeReflection i * s.latticeReflection i = 1 :=
   mul_eq_one_iff_eq_inv.2 (Module.reflection_inv _).symm
 
-/-- The reflection of the lattice in `βᵢ` restricts to the reflection of the Reye lattice. -/
+/-- The reflection of the lattice in $`\beta_i` restricts to the reflection of the Reye lattice. -/
 @[simp]
 theorem latticeReflection_inclusion (i : Fin 10) (x : s.reyeLattice) :
     s.latticeReflection i (Submodule.inclusion s.reyeLattice_le_lattice x) =
@@ -367,22 +382,22 @@ theorem isLiftable_latticeReflection : reyeDiagram.IsLiftable s.latticeReflectio
   refine LinearEquiv.toLinearMap_injective (s.ext_reyeLattice (LinearMap.ext fun x ↦ ?_))
   simp [hpow, hR]
 
-/-- **The action of the T246 Coxeter group on the lattice spanned by the sequence**, in which the
-simple generator `sᵢ` acts by the reflection in `βᵢ`. It extends the action on the Reye lattice
-(`LinearMap.BilinForm.IsotropicTenSequence.latticeAction_inclusion`), and is the only such extension
-(`LinearMap.BilinForm.IsotropicTenSequence.eq_latticeAction_iff`). -/
+/-- *The action of the T246 Coxeter group on the lattice spanned by the sequence*, in which the
+simple generator $`s_i` acts by the reflection in $`\beta_i`. It extends the action on the Reye
+lattice ({forward}`LinearMap.BilinForm.IsotropicTenSequence.latticeAction_inclusion`), and is the
+only such extension ({forward}`LinearMap.BilinForm.IsotropicTenSequence.eq_latticeAction_iff`). -/
 noncomputable def latticeAction : reyeDiagram.Group →* (s.lattice ≃ₗ[ℤ] s.lattice) :=
   reyeDiagram.toCoxeterSystem.lift ⟨_, s.isLiftable_latticeReflection⟩
 
-/-- The simple generator `sᵢ` acts on the lattice spanned by the sequence by the reflection in
-`βᵢ`. -/
+/-- The simple generator $`s_i` acts on the lattice spanned by the sequence by the reflection in
+$`\beta_i`. -/
 @[simp]
 theorem latticeAction_simple (i : Fin 10) :
     s.latticeAction (reyeDiagram.simple i) = s.latticeReflection i := by
   rw [← CoxeterMatrix.toCoxeterSystem_simple]
   exact reyeDiagram.toCoxeterSystem.lift_apply_simple s.isLiftable_latticeReflection i
 
-/-- **The action on the lattice spanned by the sequence extends the action on the Reye lattice.** -/
+/-- *The action on the lattice spanned by the sequence extends the action on the Reye lattice.* -/
 @[simp]
 theorem latticeAction_inclusion (w : reyeDiagram.Group) (x : s.reyeLattice) :
     s.latticeAction w (Submodule.inclusion s.reyeLattice_le_lattice x) =
@@ -394,8 +409,8 @@ theorem latticeAction_inclusion (w : reyeDiagram.Group) (x : s.reyeLattice) :
   | one => simp
   | mul v w hv hw => simp only [map_mul, mul_apply_eq_comp, hw, hv]
 
-/-- **The extension of the action to the lattice spanned by the sequence is unique**: an
-automorphism of the lattice is the action of `w` exactly when it restricts to the action of `w` on
+/-- *The extension of the action to the lattice spanned by the sequence is unique*: an automorphism
+of the lattice is the action of {lean}`w` exactly when it restricts to the action of {lean}`w` on
 the Reye lattice. -/
 theorem eq_latticeAction_iff {g : s.lattice ≃ₗ[ℤ] s.lattice} {w : reyeDiagram.Group} :
     g = s.latticeAction w ↔ ∀ x : s.reyeLattice,
@@ -412,7 +427,7 @@ theorem latticeAction_injective : Function.Injective s.latticeAction := by
     Submodule.inclusion_injective s.reyeLattice_le_lattice ?_)
   rw [← latticeAction_inclusion, ← latticeAction_inclusion, h]
 
-/-- **The T246 Coxeter group acts on the lattice spanned by the sequence by isometries** of the
+/-- *The T246 Coxeter group acts on the lattice spanned by the sequence by isometries* of the
 intersection form. Twice every vector lies in the Reye lattice, where the action is isometric. -/
 @[simp]
 theorem apply_latticeAction_latticeAction (w : reyeDiagram.Group) (x y : s.lattice) :

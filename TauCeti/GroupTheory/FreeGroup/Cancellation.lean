@@ -10,50 +10,53 @@ public import TauCeti.GroupTheory.FreeGroup.Substitution
 import Mathlib.Combinatorics.Enumerative.DoubleCounting
 import TauCeti.Data.List.Pairwise
 import TauCeti.GroupTheory.FreeGroup.Reduce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation pieces of a trivial product of reduced words
 
-Let `w₀, …, w_{l-1}` be reduced words over `α^{±1}` whose product is trivial in `FreeGroup α`.
-Fixing a process of free reductions of `w₀ ⋯ w_{l-1}` to the empty word, every `wⱼ` cancels
-completely, and it is graphically a product of the maximal nonempty subwords that cancel against a
-single other block. Naming these subwords by fresh letters `z ∈ Z` writes each `wⱼ` as a word
-`Vⱼ` over `Z^{±1}` (`TauCeti.CancellationPieces`):
+Let $`w_0, \ldots, w_{l-1}` be reduced words over $`\alpha^{\pm1}` whose product is trivial in
+{forward_lean}`FreeGroup α`. Fixing a process of free reductions of $`w_0 \cdots w_{l-1}` to the
+empty word, every $`w_j` cancels completely, and it is graphically a product of the maximal nonempty
+subwords that cancel against a single other block. Naming these subwords by fresh letters $`z \in Z`
+writes each $`w_j` as a word $`V_j` over $`Z^{\pm1}` ({forward}`TauCeti.CancellationPieces`):
 
-* `wⱼ` is the substitution of the pieces into `Vⱼ`, letter by letter and without free
+* $`w_j` is the substitution of the pieces into $`V_j`, letter by letter and without free
   reduction;
-* every signed letter of `Z^{±1}` occurs exactly once in `V₀ ⋯ V_{l-1}`, and no letter of `Z`
-  occurs twice in one `Vⱼ` (a block does not cancel with itself);
-* the product `V₀ ⋯ V_{l-1}` is trivial in `FreeGroup Z`;
+* every signed letter of $`Z^{\pm1}` occurs exactly once in $`V_0 \cdots V_{l-1}`, and no letter of
+  $`Z` occurs twice in one $`V_j` (a block does not cancel with itself);
+* the product $`V_0 \cdots V_{l-1}` is trivial in {forward_lean}`FreeGroup Z`;
 * two distinct blocks exchange at most one piece.
 
-Consequently each `Vⱼ` is reduced and has length at most `l - 1`, and there are at most
-`l (l - 1) / 2` pieces. This is the combinatorial core of Makanin's reduction of equations over
-free groups to generalised equations: the words `Vⱼ` of one equation form a row of a partition
+Consequently each $`V_j` is reduced and has length at most $`l - 1`, and there are at most
+$`l(l - 1) / 2` pieces. This is the combinatorial core of Makanin's reduction of equations over
+free groups to generalised equations: the words $`V_j` of one equation form a row of a partition
 table, and the pieces are a solution of the associated generalised equation.
 
 The pieces are built along the reduction process: the first free reduction of the product cancels
 the last letter of a block against the first letter of the next nonempty block; it either
 lengthens the piece already exchanged between these two blocks or starts a new one. That a new
 piece never joins two blocks that already exchange one is the non-crossing property of free
-reductions (`FreeGroup.mk_eq_one_of_mk_append_cons_append_cons_eq_one`).
+reductions ({name}`FreeGroup.mk_eq_one_of_mk_append_cons_append_cons_eq_one`).
 
 ## Main definitions and results
 
-* `TauCeti.CancellationPieces ws Z`: pieces indexed by `Z` and the words `Vⱼ` for the list
-  `ws` of blocks.
-* `TauCeti.exists_cancellationPieces`: a list of reduced words with trivial product has
-  cancellation pieces indexed by some `Fin p`. Conversely, a list with cancellation pieces has
-  trivial product (`TauCeti.CancellationPieces.mk_flatten`); `TauCeti.exists_cancellationPieces_iff`
-  combines the two.
-* `TauCeti.CancellationPieces.length_le_of_mem_patterns`: `|Vⱼ| ≤ l - 1`.
-* `TauCeti.CancellationPieces.card_le`: at most `l (l - 1) / 2` pieces.
+* {forward}`TauCeti.CancellationPieces` of $`ws` and $`Z`: pieces indexed by $`Z` and the words
+  $`V_j` for the list $`ws` of blocks.
+* {forward}`TauCeti.exists_cancellationPieces`: a list of reduced words with trivial product has
+  cancellation pieces indexed by some {forward_lean}`Fin p`. Conversely, a list with cancellation
+  pieces has trivial product ({forward}`TauCeti.CancellationPieces.mk_flatten`);
+  {forward}`TauCeti.exists_cancellationPieces_iff` combines the two.
+* {forward}`TauCeti.CancellationPieces.length_le_of_mem_patterns`: $`|V_j| \le l - 1`.
+* {forward}`TauCeti.CancellationPieces.card_le`: at most $`l(l - 1) / 2` pieces.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §4.2, proof of Lemma 14 and the definition of partition tables.
-* G. S. Makanin, *Equations in a free group*, Izv. Akad. Nauk SSSR Ser. Mat. 46 (1982).
+* G. S. Makanin, _Equations in a free group_, Izv. Akad. Nauk SSSR Ser. Mat. 46 (1982).
 -/
 
 public section
@@ -64,31 +67,33 @@ open FreeGroup
 
 variable {α Z Z' : Type*}
 
-/-- **Cancellation pieces** of a list `ws = [w₀, …, w_{l-1}]` of words over `α^{±1}`
-(Makanin; Kharlampovich–Myasnikov, §4.2): nonempty words `piece z` over `α^{±1}` indexed by `Z`,
-and words `patterns = [V₀, …, V_{l-1}]` over `Z^{±1}`, such that each `wⱼ` is the substitution of
-the pieces into `Vⱼ` without free reduction, every signed letter of `Z^{±1}` occurs exactly once in
-`V₀ ⋯ V_{l-1}`, no letter of `Z` occurs twice in one `Vⱼ`, the product `V₀ ⋯ V_{l-1}` is trivial
-in `FreeGroup Z`, and two distinct `Vⱼ` share at most one letter of `Z`. -/
+/-- *Cancellation pieces* of a list $`ws = [w_0, \ldots, w_{l-1}]` of words over $`\alpha^{\pm1}`
+(Makanin; Kharlampovich–Myasnikov, §4.2): nonempty words
+{forward_lean (ns := TauCeti.CancellationPieces)}`piece z` over $`\alpha^{\pm1}` indexed by
+{lean}`Z`, and words $`\operatorname{patterns} = [V_0, \ldots, V_{l-1}]` over $`Z^{\pm1}`, such that
+each $`w_j` is the substitution of the pieces into $`V_j` without free reduction, every signed
+letter of $`Z^{\pm1}` occurs exactly once in $`V_0 \cdots V_{l-1}`, no letter of {lean}`Z` occurs
+twice in one $`V_j`, the product $`V_0 \cdots V_{l-1}` is trivial in {lean}`FreeGroup Z`, and two
+distinct $`V_j` share at most one letter of {lean}`Z`. -/
 @[ext]
 structure CancellationPieces (ws : List (List (α × Bool))) (Z : Type*) where
-  /-- The word over `α^{±1}` named by a letter of `Z`. -/
+  /-- The word over $`\alpha^{\pm1}` named by a letter of {lean}`Z`. -/
   piece : Z → List (α × Bool)
-  /-- The words `V₀, …, V_{l-1}` over `Z^{±1}`, spelling out the blocks in pieces. -/
+  /-- The words $`V_0, \ldots, V_{l-1}` over $`Z^{\pm1}`, spelling out the blocks in pieces. -/
   patterns : List (List (Z × Bool))
   /-- Every piece is nonempty. -/
   piece_ne_nil (z : Z) : piece z ≠ []
-  /-- Each block is graphically the substitution of the pieces into its word over `Z^{±1}`. -/
+  /-- Each block is graphically the substitution of the pieces into its word over $`Z^{\pm1}`. -/
   map_flatMap_patterns : patterns.map (fun v => v.flatMap (substituteLetter piece)) = ws
-  /-- No signed letter of `Z^{±1}` occurs twice in `V₀ ⋯ V_{l-1}`. -/
+  /-- No signed letter of $`Z^{\pm1}` occurs twice in $`V_0 \cdots V_{l-1}`. -/
   nodup_flatten_patterns : patterns.flatten.Nodup
-  /-- Every signed letter of `Z^{±1}` occurs in `V₀ ⋯ V_{l-1}`. -/
+  /-- Every signed letter of $`Z^{\pm1}` occurs in $`V_0 \cdots V_{l-1}`. -/
   mem_flatten_patterns (z : Z) (b : Bool) : (z, b) ∈ patterns.flatten
-  /-- No letter of `Z` occurs twice in one word `Vⱼ`. -/
+  /-- No letter of {lean}`Z` occurs twice in one word $`V_j`. -/
   nodup_map_fst (v : List (Z × Bool)) : v ∈ patterns → (v.map Prod.fst).Nodup
-  /-- The product `V₀ ⋯ V_{l-1}` is trivial in `FreeGroup Z`. -/
+  /-- The product $`V_0 \cdots V_{l-1}` is trivial in {lean}`FreeGroup Z`. -/
   mk_flatten_patterns : mk patterns.flatten = 1
-  /-- Two distinct words `Vⱼ` share at most one letter of `Z`. -/
+  /-- Two distinct words $`V_j` share at most one letter of {lean}`Z`. -/
   pairwise_subsingleton : patterns.Pairwise fun v v' =>
     {z | z ∈ v.map Prod.fst ∧ z ∈ v'.map Prod.fst}.Subsingleton
 
@@ -99,12 +104,13 @@ namespace CancellationPieces
 
 variable {ws : List (List (α × Bool))} (P : CancellationPieces ws Z)
 
-/-- There is one word over `Z^{±1}` for each block. -/
+/-- There is one word over $`Z^{\pm1}` for each block. -/
 @[simp]
 theorem length_patterns : P.patterns.length = ws.length := by
   simpa only [List.length_map] using congrArg List.length P.map_flatMap_patterns
 
-/-- The `j`-th block is the substitution of the pieces into the `j`-th word over `Z^{±1}`. -/
+/-- The {lean}`j`-th block is the substitution of the pieces into the {lean}`j`-th word over
+$`Z^{\pm1}`. -/
 @[simp]
 theorem flatMap_getElem_patterns {j : ℕ} (hj : j < P.patterns.length) :
     P.patterns[j].flatMap (substituteLetter P.piece) = ws[j]'(P.length_patterns ▸ hj) := by
@@ -112,8 +118,8 @@ theorem flatMap_getElem_patterns {j : ℕ} (hj : j < P.patterns.length) :
     simpa using hj
   exact (List.getElem_map _ (h := h)).symm.trans (List.getElem_of_eq P.map_flatMap_patterns h)
 
-/-- The product `w₀ ⋯ w_{l-1}` of the blocks is the substitution of the pieces into
-`V₀ ⋯ V_{l-1}`. -/
+/-- The product $`w_0 \cdots w_{l-1}` of the blocks is the substitution of the pieces into
+$`V_0 \cdots V_{l-1}`. -/
 @[simp]
 theorem flatMap_flatten_patterns :
     P.patterns.flatten.flatMap (substituteLetter P.piece) = ws.flatten := by
@@ -121,16 +127,16 @@ theorem flatMap_flatten_patterns :
   simp only [List.flatMap_def, List.map_flatten, List.flatten_flatten, List.map_map,
     Function.comp_def]
 
-/-- The product `w₀ ⋯ w_{l-1}` of the blocks is trivial in the free group. -/
+/-- The product $`w_0 \cdots w_{l-1}` of the blocks is trivial in the free group. -/
 theorem mk_flatten (P : CancellationPieces ws Z) : FreeGroup.mk ws.flatten = 1 := by
   rw [← P.flatMap_flatten_patterns, mk_flatMap_substituteLetter, P.mk_flatten_patterns,
     _root_.map_one]
 
-/-- Each word over `Z^{±1}` is reduced. -/
+/-- Each word over $`Z^{\pm1}` is reduced. -/
 theorem isReduced_of_mem_patterns {v : List (Z × Bool)} (hv : v ∈ P.patterns) : IsReduced v :=
   isReduced_of_nodup_map_fst (P.nodup_map_fst v hv)
 
-/-- Every signed letter of `Z^{±1}` occurs exactly once in `V₀ ⋯ V_{l-1}`. -/
+/-- Every signed letter of $`Z^{\pm1}` occurs exactly once in $`V_0 \cdots V_{l-1}`. -/
 @[simp]
 theorem count_flatten_patterns [BEq Z] [LawfulBEq Z] (a : Z × Bool) :
     P.patterns.flatten.count a = 1 :=
@@ -150,7 +156,7 @@ theorem finite (P : CancellationPieces ws Z) : Finite Z := by
     (fun z => (⟨(z, true), P.mem_flatten_patterns z true⟩ : {a | a ∈ P.patterns.flatten}))
     fun z z' h => by simpa using congrArg Subtype.val h
 
-/-- Two distinct words over `Z^{±1}` share at most one letter of `Z`. -/
+/-- Two distinct words over $`Z^{\pm1}` share at most one letter of {lean}`Z`. -/
 theorem subsingleton_of_ne {i k : ℕ} (hi : i < P.patterns.length) (hk : k < P.patterns.length)
     (hik : i ≠ k) :
     {z | z ∈ P.patterns[i].map Prod.fst ∧ z ∈ P.patterns[k].map Prod.fst}.Subsingleton := by
@@ -159,7 +165,7 @@ theorem subsingleton_of_ne {i k : ℕ} (hi : i < P.patterns.length) (hk : k < P.
   · exact h i k hi hk hlt
   · simpa only [and_comm] using h k i hk hi hlt
 
-/-- **Kharlampovich–Myasnikov, §4.2.** Each word over `Z^{±1}` has length at most `l - 1`: a
+/-- *Kharlampovich–Myasnikov, §4.2.* Each word over $`Z^{\pm1}` has length at most $`l - 1`: a
 block exchanges at most one piece with each other block, and none with itself. -/
 theorem length_le_of_mem_patterns {v : List (Z × Bool)} (hv : v ∈ P.patterns) :
     v.length ≤ ws.length - 1 := by
@@ -188,7 +194,7 @@ theorem length_le_of_mem_patterns {v : List (Z × Bool)} (hv : v ∈ P.patterns)
       ⟨List.mem_map_of_mem ha'.1, List.mem_map.2 ⟨_, ha'.2, rfl⟩⟩
     exact List.inj_on_of_nodup_map hnd ha.1 ha'.1 h₁
 
-/-- **Kharlampovich–Myasnikov, §4.2.** There are at most `l (l - 1) / 2` pieces. -/
+/-- *Kharlampovich–Myasnikov, §4.2.* There are at most $`l(l - 1) / 2` pieces. -/
 theorem card_le (P : CancellationPieces ws Z) : Nat.card Z ≤ ws.length * (ws.length - 1) / 2 := by
   classical
   have := P.finite
@@ -228,10 +234,11 @@ private theorem nonempty_of_forall_eq_nil {ws : List (List (α × Bool))} (hws :
   conv_rhs => rw [← List.map_id ws]
   exact List.map_congr_left fun w hw => by simp [hws w hw]
 
-/-- **Lengthening a piece.** Suppose the patterns of `P` contain a block ending with `(y, c)`
-followed (after empty blocks) by a block beginning with `(y, !c)`. Appending a letter `(x, e)` to
-the first of the corresponding words and prepending `(x, !e)` to the second gives a list of words
-with cancellation pieces over the same patterns: the piece `y` absorbs the new letter. -/
+/-- *Lengthening a piece.* Suppose the patterns of {lean}`P` contain a block ending with $`(y, c)`
+followed (after empty blocks) by a block beginning with {lean}`(y, !c)`. Appending a letter
+$`(x, e)` to the first of the corresponding words and prepending {lean}`(x, !e)` to the second gives
+a list of words with cancellation pieces over the same patterns: the piece {lean}`y` absorbs the new
+letter. -/
 private theorem nonempty_of_continue {ws : List (List (α × Bool))} (P : CancellationPieces ws Z)
     {Vpre Vmid Vpost : List (List (Z × Bool))} {A C : List (Z × Bool)} {y : Z} {c : Bool}
     (hP : P.patterns = Vpre ++ (A ++ [(y, c)]) :: (Vmid ++ ((y, !c) :: C) :: Vpost)) (x : α)
@@ -277,8 +284,9 @@ private theorem nonempty_of_continue {ws : List (List (α × Bool))} (P : Cancel
       flatMap_substituteLetter_update_of_notMem hw _ _
     simp [hP, hV hpre, hV hmid, hV hpost, hw hA, hw hC, hc, hnc, ht]
 
-/-- If the patterns of `P` contain a block `A (z, c) B` followed (after empty blocks) by a block
-`C (z, !c) D`, then the word `B C` between the two occurrences of `z` is trivial. -/
+/-- If the patterns of {lean}`P` contain a block {lean}`A ++ (z, c) :: B` followed (after empty
+blocks) by a block {lean}`C ++ (z, !c) :: D`, then the word {lean}`B ++ C` between the two
+occurrences of {lean}`z` is trivial. -/
 private theorem mk_append_eq_one_of_patterns_eq {ws : List (List (α × Bool))}
     (P : CancellationPieces ws Z) {Vpre Vmid Vpost : List (List (Z × Bool))}
     {A B C D : List (Z × Bool)} {z : Z} {c : Bool}
@@ -293,9 +301,9 @@ private theorem mk_append_eq_one_of_patterns_eq {ws : List (List (α × Bool))}
     (hflat ▸ P.mk_flatten_patterns) <;>
     simp only [List.map_append, List.mem_append, not_or] <;> tauto
 
-/-- **Non-crossing.** If the patterns of `P` contain a block `v₁` followed (after empty blocks) by
-a block `v₂`, and `v₁` does not end with a letter whose inverse begins `v₂`, then `v₁` and `v₂`
-share no letter of `Z`. -/
+/-- *Non-crossing.* If the patterns of {lean}`P` contain a block {lean}`v₁` followed (after empty
+blocks) by a block {lean}`v₂`, and {lean}`v₁` does not end with a letter whose inverse begins
+{lean}`v₂`, then {lean}`v₁` and {lean}`v₂` share no letter of {lean}`Z`. -/
 private theorem disjoint_of_not_continue {ws : List (List (α × Bool))} (P : CancellationPieces ws Z)
     {Vpre Vmid Vpost : List (List (Z × Bool))} {v₁ v₂ : List (Z × Bool)}
     (hP : P.patterns = Vpre ++ v₁ :: (Vmid ++ v₂ :: Vpost)) (hmid : ∀ v ∈ Vmid, v = [])
@@ -324,8 +332,8 @@ private theorem disjoint_of_not_continue {ws : List (List (α × Bool))} (P : Ca
   · exact hne ⟨A ++ (z, c) :: B', invRev B' ++ (z, !c) :: D, a.1, a.2, by simp,
       by simp [invRev]⟩
 
-/-- The patterns after starting a new piece `n` exchanged between the blocks `v₁` and `v₂`, the
-old letters being renamed along `f`. -/
+/-- The patterns after starting a new piece {lean}`n` exchanged between the blocks {lean}`v₁` and
+{lean}`v₂`, the old letters being renamed along {lean}`f`. -/
 private def insertPiece (f : Z → Z') (n : Z') (Vpre Vmid Vpost : List (List (Z × Bool)))
     (v₁ v₂ : List (Z × Bool)) : List (List (Z' × Bool)) :=
   Vpre.map (List.map (Prod.map f id)) ++ (v₁.map (Prod.map f id) ++ [(n, true)]) ::
@@ -333,7 +341,7 @@ private def insertPiece (f : Z → Z') (n : Z') (Vpre Vmid Vpost : List (List (Z
       Vpost.map (List.map (Prod.map f id)))
 
 /-- The letters of the patterns after starting a new piece: the renamed old letters, with the
-cancelling pair `(n, true) (n, false)` inserted. -/
+cancelling pair {lean}`[(n, true), (n, false)]` inserted. -/
 private theorem flatten_insertPiece (f : Z → Z') (n : Z') (Vpre : List (List (Z × Bool)))
     {Vmid : List (List (Z × Bool))} (Vpost : List (List (Z × Bool))) (v₁ v₂ : List (Z × Bool))
     (hmid : ∀ v ∈ Vmid, v = []) :
@@ -410,8 +418,8 @@ private theorem pairwise_insertPiece {f : Z → Z'} (hf : f.Injective) {n : Z'} 
       · rfl
     · rfl
 
-/-- Substituting into the patterns after starting a new piece `n` with piece `[(x, e)]`: the
-blocks of `v₁` and `v₂` gain the letters `(x, e)` and `(x, !e)`. -/
+/-- Substituting into the patterns after starting a new piece {lean}`n` with piece $`[(x, e)]`: the
+blocks of {lean}`v₁` and {lean}`v₂` gain the letters $`(x, e)` and {lean}`(x, !e)`. -/
 private theorem map_flatMap_insertPiece {f : Z → Z'} {n : Z'} {u : Z → List (α × Bool)}
     {u' : Z' → List (α × Bool)} (hu : u' ∘ f = u) {x : α} {e : Bool} (hn : u' n = [(x, e)])
     (Vpre Vmid Vpost : List (List (Z × Bool))) (v₁ v₂ : List (Z × Bool)) :
@@ -425,8 +433,8 @@ private theorem map_flatMap_insertPiece {f : Z → Z'} {n : Z'} {u : Z → List 
   subst hu
   simp [insertPiece, Function.comp_def, hn, hx]
 
-/-- After starting a new piece `Fin.last p`, every signed letter of `Fin (p + 1)` occurs in the
-patterns if every signed letter of `Fin p` occurred before. -/
+/-- After starting a new piece {lean}`Fin.last p`, every signed letter of {lean}`Fin (p + 1)` occurs
+in the patterns if every signed letter of {lean}`Fin p` occurred before. -/
 private theorem mem_flatten_insertPiece {p : ℕ} {Vpre Vmid Vpost : List (List (Fin p × Bool))}
     {v₁ v₂ : List (Fin p × Bool)} (hmid : ∀ v ∈ Vmid, v = [])
     (h : ∀ z b, (z, b) ∈ (Vpre.flatten ++ v₁) ++ (v₂ ++ Vpost.flatten)) (z : Fin (p + 1))
@@ -442,10 +450,10 @@ private theorem mem_flatten_insertPiece {p : ℕ} {Vpre Vmid Vpost : List (List 
     · exact List.mem_append_left _ h'
     · exact List.mem_append_right _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ h'))
 
-/-- **A new piece.** Suppose the patterns of `P` contain a block `v₁` followed (after empty
-blocks) by a block `v₂` sharing no letter with it. Appending `(x, e)` to the word of `v₁` and
-prepending `(x, !e)` to the word of `v₂` gives a list of words with cancellation pieces with one
-more piece, `[(x, e)]`, exchanged between these two blocks. -/
+/-- *A new piece.* Suppose the patterns of {lean}`P` contain a block {lean}`v₁` followed (after
+empty blocks) by a block {lean}`v₂` sharing no letter with it. Appending $`(x, e)` to the word of
+{lean}`v₁` and prepending {lean}`(x, !e)` to the word of {lean}`v₂` gives a list of words with
+cancellation pieces with one more piece, $`[(x, e)]`, exchanged between these two blocks. -/
 private theorem nonempty_of_new {p : ℕ} {ws : List (List (α × Bool))}
     (P : CancellationPieces ws (Fin p)) {Vpre Vmid Vpost : List (List (Fin p × Bool))}
     {v₁ v₂ : List (Fin p × Bool)} (hP : P.patterns = Vpre ++ v₁ :: (Vmid ++ v₂ :: Vpost))
@@ -483,7 +491,7 @@ private theorem nonempty_of_new {p : ℕ} {ws : List (List (α × Bool))}
     | last => simp [hu]
     | cast z => simp [hu]
 
-/-- **One step of the reduction process.** Cancelling the last letter of a block against the
+/-- *One step of the reduction process.* Cancelling the last letter of a block against the
 first letter of the next nonempty block either lengthens a piece or starts a new one. -/
 private theorem exists_of_cancel {pre mid post : List (List (α × Bool))} {w₁ w₂ : List (α × Bool)}
     (hmid : ∀ w ∈ mid, w = []) {p : ℕ}
@@ -516,8 +524,9 @@ private theorem exists_of_cancel {pre mid post : List (List (α × Bool))} {w₁
 
 end Construction
 
-/-- **Makanin; Kharlampovich–Myasnikov, §4.2, proof of Lemma 14.** A list of reduced words whose
-product is trivial in the free group has cancellation pieces, indexed by `Fin p` for some `p`. -/
+/-- *Makanin; Kharlampovich–Myasnikov, §4.2, proof of Lemma 14.* A list of reduced words whose
+product is trivial in the free group has cancellation pieces, indexed by {forward_lean}`Fin p` for
+some $`p`. -/
 theorem exists_cancellationPieces {ws : List (List (α × Bool))} (hws : ∀ w ∈ ws, IsReduced w)
     (h : mk ws.flatten = 1) : ∃ p, Nonempty (CancellationPieces ws (Fin p)) := by
   induction hn : ws.flatten.length using Nat.strong_induction_on generalizing ws with
@@ -548,7 +557,7 @@ theorem exists_cancellationPieces {ws : List (List (α × Bool))} (hws : ∀ w �
     (by rw [hflat', ← (Red.Step.not (x := x) (b := e)).mk_eq, ← hflat, h]) rfl
   exact exists_of_cancel hmid P x e
 
-/-- **Makanin; Kharlampovich–Myasnikov, §4.2.** A list of reduced words has cancellation pieces
+/-- *Makanin; Kharlampovich–Myasnikov, §4.2.* A list of reduced words has cancellation pieces
 exactly when its product is trivial in the free group. -/
 theorem exists_cancellationPieces_iff {ws : List (List (α × Bool))}
     (hws : ∀ w ∈ ws, IsReduced w) :

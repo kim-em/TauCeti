@@ -7,37 +7,41 @@ module
 
 public import TauCeti.GroupTheory.CrossedCocycle.Basic
 public import TauCeti.Algebra.Category.Grp.Dense
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed cocycles and the diagram of finite free groups
 
-Let a group `Γ` act on a group `H`, and let `P` be a class of groups that contains a free group with
-at least two generators, for example the free groups of finite rank. A crossed cocycle on `Γ`
-restricts to a compatible family of crossed cocycles on the groups in `P` over `Γ`. This file proves
-that each compatible family comes from exactly one crossed cocycle on `Γ`.
+Let a group $`\Gamma` act on a group $`H`, and let $`P` be a class of groups that contains a free
+group with at least two generators, for example the free groups of finite rank. A crossed cocycle on
+$`\Gamma` restricts to a compatible family of crossed cocycles on the groups in $`P` over $`\Gamma`.
+This file proves that each compatible family comes from exactly one crossed cocycle on $`\Gamma`.
 
-The consequence is a statement on the morphisms from a colimit to one fixed object `A`. Let `T` be a
-diagram in any category on the groups in `P` over `Γ`. Suppose that the morphisms from `T u` to `A`
-are the crossed cocycles with values in `H` on the source of `u`, and that the transition morphisms
-of `T` restrict the cocycles along the homomorphisms over `Γ`. Then the morphisms from the colimit
-of `T` to `A` are the crossed cocycles on `Γ` with values in `H`.
+The consequence is a statement on the morphisms from a colimit to one fixed object $`A`. Let $`T` be
+a diagram in any category on the groups in $`P` over $`\Gamma`. Suppose that the morphisms from
+$`T(u)` to $`A` are the crossed cocycles with values in $`H` on the source of $`u`, and that the
+transition morphisms of $`T` restrict the cocycles along the homomorphisms over $`\Gamma`. Then the
+morphisms from the colimit of $`T` to $`A` are the crossed cocycles on $`\Gamma` with values in
+$`H`.
 
-The intended application is the free-cocycle presentation of Fargues and Scholze. There `T` is the
-diagram of the algebras that represent the crossed cocycles on free groups of finite rank, and `H`
-is the group of points in `A` of the dual group. This file does not construct that diagram, and it
-does not prove that the equivalences for all `A` together are natural.
+The intended application is the free-cocycle presentation of Fargues and Scholze. There $`T` is the
+diagram of the algebras that represent the crossed cocycles on free groups of finite rank, and $`H`
+is the group of points in $`A` of the dual group. This file does not construct that diagram, and it
+does not prove that the equivalences for all $`A` together are natural.
 
 ## Main declarations
 
-* `TauCeti.CrossedCocycle.existsUnique_of_freeGroup`: a compatible family of crossed cocycles comes
-  from exactly one crossed cocycle.
-* `TauCeti.CrossedCocycle.homEquivOfIsColimit`: for a fixed object `A`, the morphisms from the
-  colimit to `A` are the crossed cocycles on `Γ`, if the morphisms from each `T u` to `A` are the
-  crossed cocycles on the source of `u`, compatibly with the transition morphisms.
+* {forward}`TauCeti.CrossedCocycle.existsUnique_of_freeGroup`: a compatible family of crossed
+  cocycles comes from exactly one crossed cocycle.
+* {forward}`TauCeti.CrossedCocycle.homEquivOfIsColimit`: for a fixed object $`A`, the morphisms from
+  the colimit to $`A` are the crossed cocycles on $`\Gamma`, if the morphisms from each $`T(u)` to
+  $`A` are the crossed cocycles on the source of $`u`, compatibly with the transition morphisms.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   Definition VIII.3.4 and Proposition VIII.3.5.
 -/
 
@@ -52,8 +56,9 @@ namespace TauCeti.CrossedCocycle
 variable {P : ObjectProperty GrpCat.{u}} {I : Type*} {F Γ : GrpCat.{u}}
   {H : Type*} [Group H] {α : Γ →* MulAut H}
 
-/-- **A compatible family of crossed cocycles on the groups in `P` over `Γ` comes from exactly one
-crossed cocycle on `Γ`**, if `P` contains a free group with at least two generators. -/
+/-- *A compatible family of crossed cocycles on the groups in {lean}`P` over {lean}`Γ` comes from
+exactly one crossed cocycle on {lean}`Γ`*, if {lean}`P` contains a free group with at least two
+generators. -/
 theorem existsUnique_of_freeGroup [Nontrivial I] (hF : P F) (b : FreeGroup I ≃* F)
     (c : ∀ u : CostructuredArrow P.ι Γ, CrossedCocycle (α.comp u.hom.hom))
     (hc : ∀ {u v : CostructuredArrow P.ι Γ} (k : u ⟶ v) (x : u.left.obj),
@@ -67,11 +72,11 @@ theorem existsUnique_of_freeGroup [Nontrivial I] (hF : P F) (b : FreeGroup I ≃
     exact (c u).apply_mul x y
   exact ⟨⟨f, hmul⟩, hf, fun d hd ↦ DFunLike.coe_injective (huniq d hd)⟩
 
-/-- **The morphisms from a colimit to a fixed object are the crossed cocycles on `Γ`.** Let `T` be a
-diagram on the category of the groups in `P` over `Γ`. Suppose that the morphisms from `T u` to `A`
-are the crossed cocycles with values in `H` on the source of `u`, and that the transition morphisms
-of `T` restrict the cocycles. Then the morphisms from a colimit of `T` to `A` are the crossed
-cocycles on `Γ`. -/
+/-- *The morphisms from a colimit to a fixed object are the crossed cocycles on {lean}`Γ`.* Let
+{lean}`T` be a diagram on the category of the groups in {lean}`P` over {lean}`Γ`. Suppose that the
+morphisms from $`T(u)` to {lean}`A` are the crossed cocycles with values in {lean}`H` on the source
+of $`u`, and that the transition morphisms of {lean}`T` restrict the cocycles. Then the morphisms
+from a colimit of {lean}`T` to {lean}`A` are the crossed cocycles on {lean}`Γ`. -/
 noncomputable def homEquivOfIsColimit [Nontrivial I] (hF : P F) (b : FreeGroup I ≃* F)
     {𝒜 : Type*} [Category* 𝒜] {A : 𝒜} {T : CostructuredArrow P.ι Γ ⥤ 𝒜}
     (e : ∀ u, (T.obj u ⟶ A) ≃ CrossedCocycle (α.comp u.hom.hom))
@@ -94,9 +99,10 @@ noncomputable def homEquivOfIsColimit [Nontrivial I] (hF : P F) (b : FreeGroup I
         rw [← he, Equiv.apply_symm_apply, Equiv.apply_symm_apply, comap_apply, comap_apply]
         exact congrArg d (ConcreteCategory.congr_hom (CostructuredArrow.w k) x)
 
-/-- The cocycle of a morphism `f` has on the source of `u` the values of the cocycle of `f` after
-the coprojection at `u`. This is not a `simp` lemma: its left side is not in normal form, because
-`simp` rewrites the type of `u.hom.hom` with `ObjectProperty.ι_obj`. -/
+/-- The cocycle of a morphism {lean}`f` has on the source of {lean}`u` the values of the cocycle of
+{lean}`f` after the coprojection at {lean}`u`. This is not a {tactic}`simp` lemma: its left side is
+not in normal form, because {tactic}`simp` rewrites the type of {lean}`u.hom.hom` with
+{name}`ObjectProperty.ι_obj`. -/
 theorem homEquivOfIsColimit_apply [Nontrivial I] (hF : P F) (b : FreeGroup I ≃* F)
     {𝒜 : Type*} [Category* 𝒜] {A : 𝒜} {T : CostructuredArrow P.ι Γ ⥤ 𝒜}
     (e : ∀ u, (T.obj u ⟶ A) ≃ CrossedCocycle (α.comp u.hom.hom))
@@ -108,8 +114,8 @@ theorem homEquivOfIsColimit_apply [Nontrivial I] (hF : P F) (b : FreeGroup I ≃
   (existsUnique_of_freeGroup hF b (fun u ↦ e u (s.ι.app u ≫ f))
     fun k x ↦ by rw [he, s.w_assoc]).choose_spec.1 u x
 
-/-- The morphism of a cocycle `d`, after the coprojection at `u`, is the morphism of the restriction
-of `d` to the source of `u`. -/
+/-- The morphism of a cocycle {lean}`d`, after the coprojection at {lean}`u`, is the morphism of the
+restriction of {lean}`d` to the source of {lean}`u`. -/
 @[simp]
 theorem ι_app_comp_homEquivOfIsColimit_symm [Nontrivial I] (hF : P F) (b : FreeGroup I ≃* F)
     {𝒜 : Type*} [Category* 𝒜] {A : 𝒜} {T : CostructuredArrow P.ι Γ ⥤ 𝒜}

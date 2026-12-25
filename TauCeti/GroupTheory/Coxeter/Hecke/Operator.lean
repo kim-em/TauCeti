@@ -10,53 +10,60 @@ public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.GroupTheory.Coxeter.Matsumoto
 public import TauCeti.GroupTheory.Coxeter.StrongExchange
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular operators of an Iwahori–Hecke algebra
 
-Let `cs : CoxeterSystem M W` be a Coxeter system and `c` an element of a commutative semiring `R`.
-On the free `R`-module `W →₀ R`, with basis vectors `e w = Finsupp.single w 1`, this file defines
-for every simple reflection `s = cs.simple i` the two operators
+Let $`cs` of type {name}`CoxeterSystem` $`M` $`W` be a Coxeter system and $`c` an element of a
+commutative semiring $`R`. On the free $`R`-module of finitely supported functions from $`W` to
+$`R`, with basis vectors $`e(w)`, given by {name}`Finsupp.single` $`w` $`1`, this file defines for
+every simple reflection $`s = s_i` the two operators
 
-* `CoxeterSystem.heckeLeftMul cs c i`, with `e w ↦ e (s * w)` if `ℓ (s * w) > ℓ w` and
-  `e w ↦ c • e w + e (s * w)` if `ℓ (s * w) < ℓ w`, and
-* `CoxeterSystem.heckeRightMul cs c i`, the same rule for `w * s`.
+* {forward}`CoxeterSystem.heckeLeftMul` $`cs` $`c` $`i`, with $`e(w) \mapsto e(s \cdot w)` if
+  $`\mathcal{l}(s \cdot w) > \mathcal{l}(w)` and $`e(w) \mapsto c \cdot e(w) + e(s \cdot w)` if
+  $`\mathcal{l}(s \cdot w) < \mathcal{l}(w)`, and
+* {forward}`CoxeterSystem.heckeRightMul` $`cs` $`c` $`i`, the same rule for $`w \cdot s`.
 
-These are left and right multiplication by the generator `T s` in the regular representation of
-the Iwahori–Hecke algebra with quadratic relation `T s ^ 2 = c • T s + 1`, written in the basis
-`T w`. They are the device by which one proves that the `T w` are linearly independent: the
+These are left and right multiplication by the generator $`T(s)` in the regular representation of
+the Iwahori–Hecke algebra with quadratic relation $`T s^2 = c \cdot T s + 1`, written in the basis
+$`T(w)`. They are the device by which one proves that the $`T(w)` are linearly independent: the
 operators can be written down without knowing the algebra, and they satisfy its defining relations.
 
-The key point is that **left and right operators commute**
-(`CoxeterSystem.commute_heckeLeftMul_heckeRightMul`); the one non-formal case of this is
-the length lemma `CoxeterSystem.simple_mul_eq_mul_simple_of_length_eq`. Consequently an operator
-commuting with all right operators is determined by its value on `e 1`
-(`CoxeterSystem.ext_of_commute_heckeRightMul`). Since a product of left operators along a reduced
-word sends `e 1` to the basis vector of the element it spells
-(`CoxeterSystem.prod_map_heckeLeftMul_apply_single_one`), and braid words are reduced, the left
-operators satisfy the braid relations (`CoxeterSystem.prod_map_heckeLeftMul_braidWord`). Together
-with the quadratic relation (`CoxeterSystem.heckeLeftMul_mul_self`) these are the relations of the
-Iwahori–Hecke algebra.
+The key point is that *left and right operators commute*
+({forward}`CoxeterSystem.commute_heckeLeftMul_heckeRightMul`); the one non-formal case of this is
+the length lemma {name}`CoxeterSystem.simple_mul_eq_mul_simple_of_length_eq`. Consequently an
+operator commuting with all right operators is determined by its value on $`e(1)`
+({forward}`CoxeterSystem.ext_of_commute_heckeRightMul`). Since a product of left operators along a
+reduced word sends $`e(1)` to the basis vector of the element it spells
+({forward}`CoxeterSystem.prod_map_heckeLeftMul_apply_single_one`), and braid words are reduced, the
+left operators satisfy the braid relations
+({forward}`CoxeterSystem.prod_map_heckeLeftMul_braidWord`). Together with the quadratic relation
+({forward}`CoxeterSystem.heckeLeftMul_mul_self`) these are the relations of the Iwahori–Hecke
+algebra.
 
 ## Main definitions
 
-* `CoxeterSystem.heckeLeftMul`, `CoxeterSystem.heckeRightMul`: the left and right regular
-  operators of a simple reflection.
+* {forward}`CoxeterSystem.heckeLeftMul`, {forward}`CoxeterSystem.heckeRightMul`: the left and right
+  regular operators of a simple reflection.
 
 ## Main results
 
-* `CoxeterSystem.commute_heckeLeftMul_heckeRightMul`: left and right operators commute.
-* `CoxeterSystem.heckeLeftMul_mul_self`: the quadratic relation.
-* `CoxeterSystem.ext_of_commute_heckeRightMul`: an operator commuting with the right operators is
-  determined by its value on `e 1`.
-* `CoxeterSystem.prod_map_heckeLeftMul_apply_single_one`: left operators along a reduced word.
-* `CoxeterSystem.prod_map_heckeLeftMul_braidWord`: the braid relations.
+* {forward}`CoxeterSystem.commute_heckeLeftMul_heckeRightMul`: left and right operators commute.
+* {forward}`CoxeterSystem.heckeLeftMul_mul_self`: the quadratic relation.
+* {forward}`CoxeterSystem.ext_of_commute_heckeRightMul`: an operator commuting with the right
+  operators is determined by its value on $`e(1)`.
+* {forward}`CoxeterSystem.prod_map_heckeLeftMul_apply_single_one`: left operators along a reduced
+  word.
+* {forward}`CoxeterSystem.prod_map_heckeLeftMul_braidWord`: the braid relations.
 
 ## References
 
-* N. Iwahori, *On the structure of a Hecke ring of a Chevalley group over a finite field*,
+* N. Iwahori, _On the structure of a Hecke ring of a Chevalley group over a finite field_,
   J. Fac. Sci. Univ. Tokyo Sect. I 10 (1964), 215–236.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Chapter 7, whose
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Chapter 7, whose
   construction of the generic algebra this follows.
 -/
 
@@ -74,42 +81,44 @@ local prefix:100 "s " => cs.simple
 local prefix:100 "π " => cs.wordProd
 
 open scoped Classical in
-/-- Left multiplication by the Hecke generator `T (s i)` in the basis `T w`, with quadratic
-relation `T (s i) ^ 2 = c • T (s i) + 1`: the basis vector of `w` goes to that of `s i * w` when
-`i` is not a left descent of `w`, and to `c` times itself plus that of `s i * w` when it is. -/
+/-- Left multiplication by the Hecke generator $`T(s(i))` in the basis $`T(w)`, with quadratic
+relation $`T (s i)^2 = c \cdot T (s i) + 1`: the basis vector of $`w` goes to that of
+$`s(i) \cdot w` when {lean}`i` is not a left descent of $`w`, and to {lean}`c` times itself plus
+that of $`s(i) \cdot w` when it is. -/
 noncomputable def heckeLeftMul (i : B) : Module.End R (W →₀ R) :=
   linearCombination R fun w ↦
     (if cs.IsLeftDescent w i then single w c else 0) + single (s i * w) 1
 
 open scoped Classical in
-/-- Right multiplication by the Hecke generator `T (s i)` in the basis `T w`, with quadratic
-relation `T (s i) ^ 2 = c • T (s i) + 1`: the basis vector of `w` goes to that of `w * s i` when
-`i` is not a right descent of `w`, and to `c` times itself plus that of `w * s i` when it is. -/
+/-- Right multiplication by the Hecke generator $`T(s(i))` in the basis $`T(w)`, with quadratic
+relation $`T (s i)^2 = c \cdot T (s i) + 1`: the basis vector of $`w` goes to that of
+$`w \cdot s(i)` when {lean}`i` is not a right descent of $`w`, and to {lean}`c` times itself plus
+that of $`w \cdot s(i)` when it is. -/
 noncomputable def heckeRightMul (i : B) : Module.End R (W →₀ R) :=
   linearCombination R fun w ↦
     (if cs.IsRightDescent w i then single w c else 0) + single (w * s i) 1
 
 variable {cs c}
 
-/-- **Left multiplication, length increase.** -/
+/-- *Left multiplication, length increase.* -/
 @[simp]
 theorem heckeLeftMul_single_of_not_isLeftDescent {w : W} {i : B} (h : ¬cs.IsLeftDescent w i)
     (r : R) : cs.heckeLeftMul c i (single w r) = single (s i * w) r := by
   simp [heckeLeftMul, h]
 
-/-- **Left multiplication, length decrease.** -/
+/-- *Left multiplication, length decrease.* -/
 @[simp]
 theorem heckeLeftMul_single_of_isLeftDescent {w : W} {i : B} (h : cs.IsLeftDescent w i)
     (r : R) : cs.heckeLeftMul c i (single w r) = c • single w r + single (s i * w) r := by
   simp [heckeLeftMul, h, mul_comm]
 
-/-- **Right multiplication, length increase.** -/
+/-- *Right multiplication, length increase.* -/
 @[simp]
 theorem heckeRightMul_single_of_not_isRightDescent {w : W} {i : B} (h : ¬cs.IsRightDescent w i)
     (r : R) : cs.heckeRightMul c i (single w r) = single (w * s i) r := by
   simp [heckeRightMul, h]
 
-/-- **Right multiplication, length decrease.** -/
+/-- *Right multiplication, length decrease.* -/
 @[simp]
 theorem heckeRightMul_single_of_isRightDescent {w : W} {i : B} (h : cs.IsRightDescent w i)
     (r : R) : cs.heckeRightMul c i (single w r) = c • single w r + single (w * s i) r := by
@@ -117,8 +126,8 @@ theorem heckeRightMul_single_of_isRightDescent {w : W} {i : B} (h : cs.IsRightDe
 
 variable (cs c)
 
-/-- **The quadratic relation** for the left operators:
-`heckeLeftMul cs c i ^ 2 = c • heckeLeftMul cs c i + 1`. -/
+/-- *The quadratic relation* for the left operators:
+{lean}`heckeLeftMul cs c i ^ 2 = c • heckeLeftMul cs c i + 1`. -/
 theorem heckeLeftMul_mul_self (i : B) :
     cs.heckeLeftMul c i * cs.heckeLeftMul c i = c • cs.heckeLeftMul c i + 1 := by
   refine Finsupp.lhom_ext fun w r ↦ ?_
@@ -133,8 +142,8 @@ theorem heckeLeftMul_mul_self (i : B) :
     simp only [heckeLeftMul_single_of_not_isLeftDescent h, heckeLeftMul_single_of_isLeftDescent h',
       cs.simple_mul_simple_cancel_left]
 
-/-- **The quadratic relation** for the right operators:
-`heckeRightMul cs c i ^ 2 = c • heckeRightMul cs c i + 1`. -/
+/-- *The quadratic relation* for the right operators:
+{lean}`heckeRightMul cs c i ^ 2 = c • heckeRightMul cs c i + 1`. -/
 theorem heckeRightMul_mul_self (i : B) :
     cs.heckeRightMul c i * cs.heckeRightMul c i = c • cs.heckeRightMul c i + 1 := by
   refine Finsupp.lhom_ext fun w r ↦ ?_
@@ -148,8 +157,8 @@ theorem heckeRightMul_mul_self (i : B) :
         cs.simple_mul_simple_cancel_right]
     simp [h, h']
 
-/-- **Left and right operators commute**: `heckeLeftMul cs c i` and `heckeRightMul cs c j`
-commute for all `i` and `j`. -/
+/-- *Left and right operators commute*: {lean}`heckeLeftMul cs c i` and {lean}`heckeRightMul cs c j`
+commute for all {lean}`i` and {lean}`j`. -/
 theorem commute_heckeLeftMul_heckeRightMul (i j : B) :
     Commute (cs.heckeLeftMul c i) (cs.heckeRightMul c j) := by
   -- On a basis vector `e w` this is a case analysis on the lengths of `w`, `s i * w`, `w * s j`
@@ -176,7 +185,7 @@ theorem commute_heckeLeftMul_heckeRightMul (i j : B) :
     | abel1
 
 variable {c} in
-/-- **An operator commuting with the right operators is determined by its value on `e 1`.** -/
+/-- *An operator commuting with the right operators is determined by its value on $`e(1)`.* -/
 theorem ext_of_commute_heckeRightMul {f g : Module.End R (W →₀ R)}
     (hf : ∀ j, Commute f (cs.heckeRightMul c j)) (hg : ∀ j, Commute g (cs.heckeRightMul c j))
     (h : f (single 1 1) = g (single 1 1)) : f = g := by
@@ -196,8 +205,8 @@ theorem ext_of_commute_heckeRightMul {f g : Module.End R (W →₀ R)}
     have hlt : ℓ (w * s j) < n := hn ▸ hj
     rw [hsingle, (hf j).apply_apply, ih _ hlt _ rfl, ← (hg j).apply_apply]
 
-/-- Left operators along a reduced word `ω` send `e 1` to the basis vector of the element `ω`
-spells. -/
+/-- Left operators along a reduced word {lean}`ω` send $`e(1)` to the basis vector of the element
+{lean}`ω` spells. -/
 theorem prod_map_heckeLeftMul_apply_single_one {ω : List B} (hω : cs.IsReduced ω) :
     (ω.map (cs.heckeLeftMul c)).prod (single 1 1) = single (π ω) 1 := by
   induction ω with
@@ -209,7 +218,7 @@ theorem prod_map_heckeLeftMul_apply_single_one {ω : List B} (hω : cs.IsReduced
     rw [List.map_cons, List.prod_cons, mul_apply_eq_comp, ih hω',
       heckeLeftMul_single_of_not_isLeftDescent hi, cs.wordProd_cons]
 
-/-- **The braid relations** for the left operators: the two braid words at `(i, i')` give the
+/-- *The braid relations* for the left operators: the two braid words at $`(i, i')` give the
 same operator. -/
 theorem prod_map_heckeLeftMul_braidWord (i i' : B) :
     ((braidWord M i i').map (cs.heckeLeftMul c)).prod =

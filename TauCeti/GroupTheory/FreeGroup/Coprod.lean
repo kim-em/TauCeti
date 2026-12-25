@@ -8,27 +8,33 @@ module
 public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import TauCeti.GroupTheory.FreeGroup.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free products of free groups
 
-The free product `G ∗ H` of two free groups is free: free bases `b` of `G` and `b'` of `H` give
-the free basis `b.coprod b'` of `G ∗ H`, indexed by the disjoint union of their index types, whose
-elements are the images of the basis elements of the two factors. This is the binary analogue of
-Mathlib's `Monoid.CoprodI.FreeGroupBasis.coprodI` for the indexed free product `Monoid.CoprodI`.
+The free product $`G * H` of two free groups is free: free bases $`b` of $`G` and $`b'` of $`H` give
+the free basis {forward}`FreeGroupBasis.coprod` of $`G * H` built from $`b` and $`b'`, indexed by
+the disjoint union of their index types, whose elements are the images of the basis elements of the
+two factors. This is the binary analogue of
+Mathlib's {name (scope := "Mathlib.GroupTheory.CoprodI")}`Monoid.CoprodI.FreeGroupBasis.coprodI` for
+the indexed free product {name (scope := "Mathlib.GroupTheory.CoprodI")}`Monoid.CoprodI`.
 
 ## Main definitions
 
-* `FreeGroupBasis.coprod`: the free basis of `G ∗ H` given by free bases of `G` and `H`.
+* {forward}`FreeGroupBasis.coprod`: the free basis of $`G * H` given by free bases of $`G` and $`H`.
 
 ## Main results
 
-* `FreeGroupBasis.coprod_apply_inl`, `FreeGroupBasis.coprod_apply_inr`: its elements.
-* `FreeGroupBasis.coprod_repr_inl`, `FreeGroupBasis.coprod_repr_inr`: the coordinates in it of the
-  elements of the two factors.
-* The instance `IsFreeGroup (G ∗ H)` for free groups `G` and `H`.
-* `Monoid.Coprod.isPrimitive_inl`, `Monoid.Coprod.isPrimitive_inr`: a primitive element of a free
-  group stays primitive in its free product with any free group.
+* {forward}`FreeGroupBasis.coprod_apply_inl`, {forward}`FreeGroupBasis.coprod_apply_inr`: its
+  elements.
+* {forward}`FreeGroupBasis.coprod_repr_inl`, {forward}`FreeGroupBasis.coprod_repr_inr`: the
+  coordinates in it of the elements of the two factors.
+* The instance {name}`IsFreeGroup` $`(G * H)` for free groups $`G` and $`H`.
+* {forward}`Monoid.Coprod.isPrimitive_inl`, {forward}`Monoid.Coprod.isPrimitive_inr`: a primitive
+  element of a free group stays primitive in its free product with any free group.
 -/
 
 public section
@@ -39,9 +45,9 @@ namespace FreeGroupBasis
 
 variable {ι ι' G H : Type*} [Group G] [Group H]
 
-/-- The free basis of the free product `G ∗ H` indexed by `ι ⊕ ι'`, given by free bases of `G`
-indexed by `ι` and of `H` indexed by `ι'`; the binary analogue of
-`Monoid.CoprodI.FreeGroupBasis.coprodI`. -/
+/-- The free basis of the free product $`G * H` indexed by $`\iota \oplus \iota'`, given by free
+bases of {lean}`G` indexed by {lean}`ι` and of {lean}`H` indexed by {lean}`ι'`; the binary analogue
+of {name (scope := "Mathlib.GroupTheory.CoprodI")}`Monoid.CoprodI.FreeGroupBasis.coprodI`. -/
 def coprod (b : FreeGroupBasis ι G) (b' : FreeGroupBasis ι' H) :
     FreeGroupBasis (ι ⊕ ι') (G ∗ H) :=
   .ofRepr <| MonoidHom.toMulEquiv
@@ -62,15 +68,15 @@ theorem coprod_apply_inr (b : FreeGroupBasis ι G) (b' : FreeGroupBasis ι' H) (
     b.coprod b' (.inr i) = inr (b' i) :=
   FreeGroup.lift_apply_of (f := Sum.elim (inl ∘ b) (inr ∘ b')) (x := .inr i)
 
-/-- The coordinates of an element of `G` in the free basis `b.coprod b'` of `G ∗ H` are its
-coordinates in `b`, with the indices sent into the left summand. -/
+/-- The coordinates of an element of {lean}`G` in the free basis {lean}`b.coprod b'` of $`G * H` are
+its coordinates in {lean}`b`, with the indices sent into the left summand. -/
 @[simp]
 theorem coprod_repr_inl (b : FreeGroupBasis ι G) (b' : FreeGroupBasis ι' H) (x : G) :
     (b.coprod b').repr (inl x) = FreeGroup.map Sum.inl (b.repr x) := by
   simp [coprod]
 
-/-- The coordinates of an element of `H` in the free basis `b.coprod b'` of `G ∗ H` are its
-coordinates in `b'`, with the indices sent into the right summand. -/
+/-- The coordinates of an element of {lean}`H` in the free basis {lean}`b.coprod b'` of $`G * H` are
+its coordinates in {lean}`b'`, with the indices sent into the right summand. -/
 @[simp]
 theorem coprod_repr_inr (b : FreeGroupBasis ι G) (b' : FreeGroupBasis ι' H) (y : H) :
     (b.coprod b').repr (inr y) = FreeGroup.map Sum.inr (b'.repr y) := by
@@ -86,15 +92,15 @@ variable {G H : Type*} [Group G] [Group H]
 instance [IsFreeGroup G] [IsFreeGroup H] : IsFreeGroup (G ∗ H) :=
   ((IsFreeGroup.basis G).coprod (IsFreeGroup.basis H)).isFreeGroup
 
-/-- A primitive element of `G`, an element of some free basis of `G`, is primitive in `G ∗ H` for
-every free group `H`. -/
+/-- A primitive element of {lean}`G`, an element of some free basis of {lean}`G`, is primitive in
+$`G * H` for every free group {lean}`H`. -/
 theorem isPrimitive_inl [IsFreeGroup H] {x : G} (hx : Group.IsPrimitive x) :
     Group.IsPrimitive (inl x : G ∗ H) := by
   obtain ⟨ι, b, i, rfl⟩ := Group.isPrimitive_iff.1 hx
   simpa using (b.coprod (IsFreeGroup.basis H)).isPrimitive (.inl i)
 
-/-- A primitive element of `H`, an element of some free basis of `H`, is primitive in `G ∗ H` for
-every free group `G`. -/
+/-- A primitive element of {lean}`H`, an element of some free basis of {lean}`H`, is primitive in
+$`G * H` for every free group {lean}`G`. -/
 theorem isPrimitive_inr [IsFreeGroup G] {x : H} (hx : Group.IsPrimitive x) :
     Group.IsPrimitive (inr x : G ∗ H) := by
   obtain ⟨ι, b, i, rfl⟩ := Group.isPrimitive_iff.1 hx

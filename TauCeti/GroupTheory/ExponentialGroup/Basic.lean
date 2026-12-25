@@ -13,73 +13,86 @@ public import Mathlib.Algebra.Ring.Nat
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 import Mathlib.Algebra.Group.Commute.Hom
 import TauCeti.Algebra.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Groups with exponents in a ring
 
-Let `A` be a (semi)ring. A group `G` with an exponentiation `G → A → G`, written `g ^ a`, is an
-*`A`-group*, or *exponential group over `A`*, when
+Let $`A` be a (semi)ring. A group $`G` with an exponentiation $`G \to A \to G`, written $`g^a`, is
+an _$`A`-group_, or _exponential group over $`A`_, when
 
-* (E1) `g ^ 1 = g`, `g ^ (a + b) = g ^ a * g ^ b` and `g ^ (a * b) = (g ^ a) ^ b`;
-* (E2) exponentiation commutes with conjugation, `(g * h * g⁻¹) ^ a = g * h ^ a * g⁻¹`;
-* (E3) `(g * h) ^ a = g ^ a * h ^ a` whenever `g` and `h` commute.
+* (E1) $`g^1 = g`, $`g^{a + b} = g^a \cdot g^b` and $`g^{a \cdot b} = (g^a)^b`;
+* (E2) exponentiation commutes with conjugation,
+  $`(g \cdot h \cdot g^{-1})^a = g \cdot h^a \cdot g^{-1}`;
+* (E3) $`(g \cdot h)^a = g^a \cdot h^a` whenever $`g` and $`h` commute.
 
 Axioms (E1) and (E2) are Lyndon's; (E3) was added by Myasnikov and Remeslennikov. The case of
-interest is the polynomial ring `A = ℤ[t]`: Lyndon's free `ℤ[t]`-group `F^{ℤ[t]}` is the
-`ℤ[t]`-completion of a free group `F`, and when `F` is nonabelian it contains every finitely
-generated fully residually free group. In a `ℤ[t]`-group the laws give, for instance,
-`g ^ (t + 1) = g ^ t * g` (`IsExponentialGroup.pow_add_one`) and `(g ^ t) ^ t = g ^ t ^ 2`
-(`IsExponentialGroup.pow_sq`).
+interest is the polynomial ring $`A = \mathbb{Z}[t]`: Lyndon's free $`\mathbb{Z}[t]`-group
+$`F^{\mathbb{Z}[t]}` is the $`\mathbb{Z}[t]`-completion of a free group $`F`, and when $`F` is
+nonabelian it contains every finitely generated fully residually free group. In a
+$`\mathbb{Z}[t]`-group the laws give, for instance, $`g^{t + 1} = g^t \cdot g`
+({forward (full := TauCeti.IsExponentialGroup.pow_add_one)}`IsExponentialGroup.pow_add_one`) and
+$`(g^t)^t = g^{t^2}`
+({forward (full := TauCeti.IsExponentialGroup.pow_sq)}`IsExponentialGroup.pow_sq`).
 
 ## Main definitions
 
-* `TauCeti.IsExponentialGroup A G`: the exponentiation `Pow G A` makes the group `G` an `A`-group.
-* `TauCeti.IsExponentialGroup.compPow G f`: the exponentiation `g ^ a = g ^ f a` by `A`, pulled
-  back from an exponentiation by `B` along a map `f : A → B`. It is not an instance.
-* `TauCeti.IsExponentialGroup.MultiplicativePow.instPow`: the exponentiation
-  `ofAdd m ^ a = ofAdd (a • m)` on `Multiplicative M`, for scalars `A` acting on `M`. It is a
-  scoped instance.
+* {forward}`TauCeti.IsExponentialGroup` $`A` $`G`: the exponentiation {forward_lean}`Pow G A` makes
+  the group $`G` an $`A`-group.
+* {forward}`TauCeti.IsExponentialGroup.compPow` $`G` $`f`: the exponentiation $`g^a = g^f a` by
+  $`A`, pulled back from an exponentiation by $`B` along a map $`f : A \to B`. It is not an
+  instance.
+* {forward}`TauCeti.IsExponentialGroup.MultiplicativePow.instPow`: the exponentiation
+  $`\operatorname{ofAdd}(m)^a = \operatorname{ofAdd}(a \cdot m)` on
+  {forward_lean}`Multiplicative M`, for scalars $`A` acting on $`M`. It is a scoped instance.
 
 ## Main results
 
-* `TauCeti.IsExponentialGroup.pow_zero`, `one_pow`, `inv_pow`, `pow_neg`, `pow_natCast`,
-  `pow_ofNat`, `pow_intCast`: the laws `g ^ 0 = 1`, `1 ^ a = 1`, `g⁻¹ ^ a = (g ^ a)⁻¹`,
-  `g ^ (-a) = (g ^ a)⁻¹`, and the agreement of exponents `n : ℕ` and `n : ℤ`, cast to `A`, with
-  the usual powers. Kharlampovich and Myasnikov list the first two among the axioms; they follow
-  from (E1) and (E3).
-* `Commute.exponentialPow_right`, `TauCeti.IsExponentialGroup.pow_mem_centralizer`: an element
-  commuting with `h` commutes with every `h ^ a`, so centralizers are closed under
-  exponentiation.
-* Every group is a `ℤ`-group and an `ℕ`-group, with the usual powers.
-* `TauCeti.IsExponentialGroup.isExponentialGroup_compPow`: along a homomorphism of semirings
-  `f : A →+* B`, a `B`-group is an `A`-group with `g ^ a = g ^ f a`.
-* `Function.Injective.isExponentialGroup`: an exponentiation that an injective homomorphism
-  carries to the exponentiation of an `A`-group is an `A`-group structure.
-* `TauCeti.IsExponentialGroup.MultiplicativePow.instIsExponentialGroup`: a module `M` over a
-  commutative semiring `A` is an `A`-group, written multiplicatively.
+* {forward}`TauCeti.IsExponentialGroup.pow_zero`, {name}`one_pow`, {name}`inv_pow`,
+  {forward (full := TauCeti.IsExponentialGroup.pow_neg)}`pow_neg`,
+  {forward (full := TauCeti.IsExponentialGroup.pow_natCast)}`pow_natCast`,
+  {forward (full := TauCeti.IsExponentialGroup.pow_ofNat)}`pow_ofNat`,
+  {forward (full := TauCeti.IsExponentialGroup.pow_intCast)}`pow_intCast`: the laws $`g^0 = 1`,
+  $`1^a = 1`, $`{g^{-1}}^a = (g^a)^{-1}`, $`g^{-a} = (g^a)^{-1}`, and the agreement of exponents
+  $`n : \mathbb{N}` and $`n : \mathbb{Z}`, cast to $`A`, with the usual powers. Kharlampovich and
+  Myasnikov list the first two among the axioms; they follow from (E1) and (E3).
+* {forward}`Commute.exponentialPow_right`,
+  {forward}`TauCeti.IsExponentialGroup.pow_mem_centralizer`: an element commuting with $`h` commutes
+  with every $`h^a`, so centralizers are closed under exponentiation.
+* Every group is a $`\mathbb{Z}`-group and an $`\mathbb{N}`-group, with the usual powers.
+* {forward}`TauCeti.IsExponentialGroup.isExponentialGroup_compPow`: along a homomorphism of
+  semirings $`f` from $`A` to $`B`, a $`B`-group is an $`A`-group with $`g^a = g^f a`.
+* {forward}`Function.Injective.isExponentialGroup`: an exponentiation that an injective homomorphism
+  carries to the exponentiation of an $`A`-group is an $`A`-group structure.
+* {forward}`TauCeti.IsExponentialGroup.MultiplicativePow.instIsExponentialGroup`: a module $`M` over
+  a commutative semiring $`A` is an $`A`-group, written multiplicatively.
 
 ## Implementation notes
 
-`IsExponentialGroup A G` is a `Prop`-valued mixin on an exponentiation `Pow G A`, so that the
-`ℕ`- and `ℤ`-group structures of a group are carried by its usual powers, and an `A`-group
-structure is determined by the exponentiation. The conjugation law is stated in Mathlib's
-convention (`conj_pow`); the sources write `(g⁻¹ * h * g) ^ a = g⁻¹ * h ^ a * g`, which is the
-same law at `g⁻¹`.
+{forward (full := TauCeti.IsExponentialGroup)}`IsExponentialGroup` $`A` $`G` is a
+{lean}`Prop`-valued mixin on an exponentiation {forward_lean}`Pow G A`, so that the $`\mathbb{N}`-
+and $`\mathbb{Z}`-group structures of a group are carried by its usual powers, and an $`A`-group
+structure is determined by the exponentiation. The conjugation law is stated in Mathlib's convention
+({name}`conj_pow`); the sources write $`(g^{-1} \cdot h \cdot g)^a = g^{-1} \cdot h^a \cdot g`,
+which is the same law at $`g^{-1}`.
 
-The exponentiation on `Multiplicative M` by scalars is not a global instance: for `A = ℕ` or
-`A = ℤ` it would compete with the usual powers of the group `Multiplicative M`, to which it is
-only propositionally equal. It and the resulting `A`-group structure are scoped instances,
-activated by `open scoped TauCeti.IsExponentialGroup.MultiplicativePow`. The module structure
-makes `Multiplicative M` an `A`-group only for commutative `A`, since `(g ^ a) ^ b = g ^ (a * b)`
-reads `b • a • m = (a * b) • m`.
+The exponentiation on {forward_lean}`Multiplicative M` by scalars is not a global instance: for
+$`A = \mathbb{N}` or $`A = \mathbb{Z}` it would compete with the usual powers of the group
+{forward_lean}`Multiplicative M`, to which it is only propositionally equal. It and the resulting
+$`A`-group structure are scoped instances, activated by
+{syntax command}`open scoped TauCeti.IsExponentialGroup.MultiplicativePow`. The module structure
+makes {forward_lean}`Multiplicative M` an $`A`-group only for commutative $`A`, since
+$`(g^a)^b = g^{a \cdot b}` reads $`b \cdot a \cdot m = (a \cdot b) \cdot m`.
 
 ## References
 
 * A. G. Myasnikov, V. N. Remeslennikov, D. E. Serbin, *Regular free length functions on Lyndon's
-  free `ℤ[t]`-group `F^{ℤ[t]}`*, §2.1, axioms (E1)–(E3).
-* O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I*, §1,
+  free $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, §2.1, axioms (E1)–(E3).
+* O. Kharlampovich, A. Myasnikov, _Irreducible affine varieties over a free group. I_, §1,
   Definition 6.
-* R. C. Lyndon, *Groups with parametric exponents*, Trans. Amer. Math. Soc. 96 (1960).
+* R. C. Lyndon, _Groups with parametric exponents_, Trans. Amer. Math. Soc. 96 (1960).
 * A. G. Myasnikov, V. N. Remeslennikov, *Exponential groups. II. Extensions of centralizers and
   tensor completion of CSA-groups*, Internat. J. Algebra Comput. 6 (1996).
 -/
@@ -88,12 +101,12 @@ public section
 
 namespace TauCeti
 
-/-- A group `G` with an exponentiation `g ^ a` by the elements of a semiring `A` is an
-*`A`-group* (an *exponential group* over `A`) if `g ^ 1 = g`, `g ^ (a + b) = g ^ a * g ^ b`,
-`g ^ (a * b) = (g ^ a) ^ b`, exponentiation commutes with conjugation, and
-`(g * h) ^ a = g ^ a * h ^ a` for commuting `g` and `h`. -/
+/-- A group {lean}`G` with an exponentiation $`g^a` by the elements of a semiring {lean}`A` is an
+_{lean}`A`-group_ (an _exponential group_ over {lean}`A`) if $`g^1 = g`,
+$`g^{a + b} = g^a \cdot g^b`, $`g^{a \cdot b} = (g^a)^b`, exponentiation commutes with conjugation,
+and $`(g \cdot h)^a = g^a \cdot h^a` for commuting $`g` and $`h`. -/
 class IsExponentialGroup (A G : Type*) [Semiring A] [Group G] [Pow G A] : Prop where
-  /-- The exponent `1` acts trivially. -/
+  /-- The exponent $`1` acts trivially. -/
   protected pow_one (g : G) : g ^ (1 : A) = g
   /-- Exponentiation turns sums of exponents into products. -/
   protected pow_add (g : G) (a b : A) : g ^ (a + b) = g ^ a * g ^ b
@@ -112,15 +125,17 @@ open TauCeti
 
 variable {A G : Type*} [Semiring A] [Group G] [Pow G A] [IsExponentialGroup A G] {g h : G}
 
-/-- An element commuting with `h` commutes with the powers of `h` in an `A`-group. -/
+/-- An element commuting with {lean}`h` commutes with the powers of {lean}`h` in an {lean}`A`-group.
+-/
 theorem exponentialPow_right (hc : Commute g h) (a : A) : Commute g (h ^ a) :=
   hc.apply_right_of_conj (T := (· ^ a)) (IsExponentialGroup.conj_pow g h a)
 
-/-- The powers of `g` in an `A`-group commute with every element commuting with `g`. -/
+/-- The powers of {lean}`g` in an {lean}`A`-group commute with every element commuting with
+{lean}`g`. -/
 theorem exponentialPow_left (hc : Commute g h) (a : A) : Commute (g ^ a) h :=
   (hc.symm.exponentialPow_right a).symm
 
-/-- Powers of commuting elements of an `A`-group commute. -/
+/-- Powers of commuting elements of an {lean}`A`-group commute. -/
 theorem exponentialPow_exponentialPow (hc : Commute g h) (a b : A) : Commute (g ^ a) (h ^ b) :=
   (hc.exponentialPow_left a).exponentialPow_right b
 
@@ -220,7 +235,7 @@ section Instances
 
 variable (G : Type*) [Group G]
 
-/-- Every group is a `ℤ`-group, with its integer powers. -/
+/-- Every group is a $`\mathbb{Z}`-group, with its integer powers. -/
 instance : IsExponentialGroup ℤ G where
   pow_one := zpow_one
   pow_add := zpow_add
@@ -228,7 +243,7 @@ instance : IsExponentialGroup ℤ G where
   conj_pow _ _ _ := conj_zpow
   mul_pow hc a := hc.mul_zpow a
 
-/-- Every group is an `ℕ`-group, with its natural-number powers. -/
+/-- Every group is an $`\mathbb{N}`-group, with its natural-number powers. -/
 instance : IsExponentialGroup ℕ G where
   pow_one := pow_one
   pow_add := pow_add
@@ -242,22 +257,22 @@ section CompPow
 
 variable {A B : Type*} (G : Type*)
 
-/-- The exponentiation `g ^ a = g ^ f a` by the elements of `A`, pulled back from an
-exponentiation by `B` along a map `f : A → B`. It is not an instance. -/
+/-- The exponentiation $`g^a = g^f a` by the elements of {lean}`A`, pulled back from an
+exponentiation by {lean}`B` along a map $`f : A \to B`. It is not an instance. -/
 @[instance_reducible]
 def compPow (f : A → B) [Pow G B] : Pow G A :=
   ⟨fun g a => g ^ f a⟩
 
 variable {G} in
-/-- The defining formula of `compPow`. It is not a simp lemma: its left-hand side `g ^ a` matches
-every power, and with `f := id` it loops. -/
+/-- The defining formula of {name}`compPow`. It is not a simp lemma: its left-hand side $`g^a`
+matches every power, and with $`f = \operatorname{id}` it loops. -/
 theorem compPow_def (f : A → B) [Pow G B] (g : G) (a : A) :
     letI := compPow G f
     g ^ a = g ^ f a :=
   (rfl)
 
-/-- Along a homomorphism of semirings `f : A →+* B`, a `B`-group is an `A`-group with
-`g ^ a = g ^ f a`. -/
+/-- Along a homomorphism of semirings {lean}`f : A →+* B`, a {lean}`B`-group is an {lean}`A`-group
+with $`g^a = g^f a`. -/
 theorem isExponentialGroup_compPow [Group G] [Semiring A] [Semiring B] (f : A →+* B) [Pow G B]
     [IsExponentialGroup B G] :
     letI := compPow G f
@@ -273,10 +288,11 @@ end CompPow
 
 namespace MultiplicativePow
 
-/-- The exponentiation `ofAdd m ^ a = ofAdd (a • m)` on `Multiplicative M`, by scalars `A` acting
-on `M`. It is a scoped instance, activated by
-`open scoped TauCeti.IsExponentialGroup.MultiplicativePow`: for `A = ℕ` and `A = ℤ` it would
-compete with the usual powers of the group `Multiplicative M`. -/
+/-- The exponentiation $`\operatorname{ofAdd}(m)^a = \operatorname{ofAdd}(a \cdot m)` on
+{lean}`Multiplicative M`, by scalars {lean}`A` acting on {lean}`M`. It is a scoped instance,
+activated by {syntax command}`open scoped TauCeti.IsExponentialGroup.MultiplicativePow`: for
+$`A = \mathbb{N}` and $`A = \mathbb{Z}` it would compete with the usual powers of the group
+{lean}`Multiplicative M`. -/
 scoped instance instPow {A M : Type*} [SMul A M] : Pow (Multiplicative M) A :=
   ⟨fun x a => .ofAdd (a • x.toAdd)⟩
 
@@ -290,8 +306,8 @@ open TauCeti
 
 variable {A G H : Type*} [Semiring A] [Group G] [Group H] [Pow G A] [Pow H A]
 
-/-- An exponentiation on `G` that an injective homomorphism `f : G →* H` carries to the
-exponentiation of an `A`-group `H` makes `G` an `A`-group. -/
+/-- An exponentiation on {lean}`G` that an injective homomorphism {lean}`f : G →* H` carries to the
+exponentiation of an {lean}`A`-group {lean}`H` makes {lean}`G` an {lean}`A`-group. -/
 theorem isExponentialGroup [IsExponentialGroup A H] (f : G →* H) (hf : Function.Injective f)
     (hpow : ∀ (g : G) (a : A), f (g ^ a) = f g ^ a) : IsExponentialGroup A G where
   pow_one g := hf <| by rw [hpow, IsExponentialGroup.pow_one]
@@ -330,8 +346,8 @@ theorem ofAdd_multiplicativePow [SMul A M] (m : M) (a : A) :
     Multiplicative.ofAdd m ^ a = .ofAdd (a • m) := by
   rfl
 
-/-- A module over a commutative semiring `A` is an `A`-group, written multiplicatively, with
-exponentiation `ofAdd m ^ a = ofAdd (a • m)`. -/
+/-- A module over a commutative semiring {lean}`A` is an {lean}`A`-group, written multiplicatively,
+with exponentiation $`\operatorname{ofAdd}(m)^a = \operatorname{ofAdd}(a \cdot m)`. -/
 scoped instance instIsExponentialGroup [CommSemiring A] [AddCommGroup M] [Module A M] :
     IsExponentialGroup A (Multiplicative M) where
   pow_one x := by simp [multiplicativePow_def]

@@ -8,67 +8,75 @@ module
 public import TauCeti.GroupTheory.Coxeter.KazhdanLusztig.Inversion
 import TauCeti.Algebra.Polynomial.Laurent.Coeff
 import TauCeti.Algebra.Polynomial.Laurent.Symmetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kazhdan–Lusztig basis of an Iwahori–Hecke algebra
 
-Let `cs : CoxeterSystem M W` be a Coxeter system and let `H` be its Hecke algebra over
-`ℤ[v, v⁻¹]` with the normalized quadratic relation `T_s ^ 2 = (v - v⁻¹) T_s + 1`, with standard
-basis `T_w` (`CoxeterMatrix.HeckeAlgebra.basisTw`) and bar involution
-`CoxeterMatrix.HeckeAlgebra.bar` over `v ↦ v⁻¹`. In the normalization of Kazhdan and Lusztig,
-`T_w` is `q ^ (-ℓ(w) / 2)` times their standard basis element, with `q = v ^ 2`.
+Let {forward_lean}`fun (M : CoxeterMatrix B) (W : Type) [Group W] (cs : CoxeterSystem M W) => cs` be
+a Coxeter system and let $`H` be its Hecke algebra over $`\mathbb{Z}[v, v^{-1}]` with the normalized
+quadratic relation $`T_s^2 = (v - v^{-1}) T_s + 1`, with standard basis $`T_w`
+({name}`CoxeterMatrix.HeckeAlgebra.basisTw`) and bar involution
+{name}`CoxeterMatrix.HeckeAlgebra.bar` over $`v \mapsto v^{-1}`. In the normalization of Kazhdan and
+Lusztig, $`T_w` is $`q^{-\mathcal{l}(w) / 2}` times their standard basis element, with $`q = v^2`.
 
-The bar map is unitriangular in the basis `T_w`: its coefficients are supported on Bruhat order,
-and the coordinate of `bar x` at `y` is the inversion of the coordinate of `x` at `y` as soon as
-the coordinates of `x` vanish at all elements strictly above `y` in Bruhat order
-(`CoxeterSystem.basisTw_repr_bar_eq_invert`).
+The bar map is unitriangular in the basis $`T_w`: its coefficients are supported on Bruhat order,
+and the coordinate of $`\operatorname{bar}(x)` at $`y` is the inversion of the coordinate of $`x` at
+$`y` as soon as the coordinates of $`x` vanish at all elements strictly above $`y` in Bruhat order
+({forward}`CoxeterSystem.basisTw_repr_bar_eq_invert`).
 
-**Theorem (Kazhdan–Lusztig).** For every `w : W` there is a unique element `C_w` of `H` which is
+*Theorem (Kazhdan–Lusztig).* For every $`w : W` there is a unique element $`C_w` of $`H` which is
 fixed by the bar involution and satisfies
-`C_w ∈ T_w + Σ_(x < w) v⁻¹ ℤ[v⁻¹] T_x`. This is the element `C'_w` of Kazhdan and Lusztig, who
-write its coordinates as `v ^ (ℓ(x) - ℓ(w)) P(x, w)(v ^ 2)` with the Kazhdan–Lusztig polynomials
-`P(x, w)`; those polynomials are not defined in this file.
+$`C_w \in T_w + \Sigma_{x < w} v^{-1} \mathbb{Z}[v^{-1}] T_x`. This is the element $`C'_w` of
+Kazhdan and Lusztig, who write its coordinates as
+$`v^{\mathcal{l}(x) - \mathcal{l}(w)} P(x, w)(v^2)` with the Kazhdan–Lusztig polynomials $`P(x, w)`;
+those polynomials are not defined in this file.
 
-Uniqueness holds because a bar-invariant element whose coordinates all lie in `v⁻¹ ℤ[v⁻¹]` has
-a coordinate of maximal length fixed by `v ↦ v⁻¹`, hence zero. Existence is Lusztig's
-triangular construction: starting from `T_w`, the coordinates of the defect `bar C - C` are
-removed one length at a time, from the top down. At each step the defect is anti-invariant, so
-its top coordinates are antisymmetric Laurent polynomials, and each is cancelled by adding the
-negated inversion of its polynomial part
-(`LaurentPolynomial.toLaurent_trunc_sub_invert_of_invert_eq_neg`).
+Uniqueness holds because a bar-invariant element whose coordinates all lie in
+$`v^{-1} \mathbb{Z}[v^{-1}]` has a coordinate of maximal length fixed by $`v \mapsto v^{-1}`, hence
+zero. Existence is Lusztig's triangular construction: starting from $`T_w`, the coordinates of the
+defect $`\operatorname{bar}(C) - C` are removed one length at a time, from the top down. At each
+step the defect is anti-invariant, so its top coordinates are antisymmetric Laurent polynomials, and
+each is cancelled by adding the negated inversion of its polynomial part
+({name}`LaurentPolynomial.toLaurent_trunc_sub_invert_of_invert_eq_neg`).
 
-Since `C_w` is unitriangular with respect to `T_w` in Bruhat order, the elements `C_w` form a
-basis of `H` (`CoxeterSystem.kazhdanLusztigBasis`). For example `C_1 = 1` and
-`C_s = T_s + v⁻¹` for a simple reflection `s`.
+Since $`C_w` is unitriangular with respect to $`T_w` in Bruhat order, the elements $`C_w` form a
+basis of $`H` ({forward}`CoxeterSystem.kazhdanLusztigBasis`). For example $`C_1 = 1` and
+$`C_s = T_s + v^{-1}` for a simple reflection $`s`.
 
 ## Main definitions
 
-* `CoxeterSystem.IsKazhdanLusztigElement`: the conditions characterizing `C_w`.
-* `CoxeterSystem.kazhdanLusztigBasis`: the Kazhdan–Lusztig basis `C_w`.
+* {forward}`CoxeterSystem.IsKazhdanLusztigElement`: the conditions characterizing $`C_w`.
+* {forward}`CoxeterSystem.kazhdanLusztigBasis`: the Kazhdan–Lusztig basis $`C_w`.
 
 ## Main results
 
-* `CoxeterSystem.basisTw_repr_bar_eq_invert` and
-  `CoxeterSystem.basisTw_repr_bar_eq_zero_of_not_bruhatLE`: unitriangularity of the bar map.
-* `CoxeterSystem.IsKazhdanLusztigElement.eq`: the conditions determine at most one element.
-* `CoxeterSystem.existsUnique_isKazhdanLusztigElement`: **existence and uniqueness of the
-  Kazhdan–Lusztig basis elements.**
-* `CoxeterSystem.isKazhdanLusztigElement_kazhdanLusztigBasis`: the basis elements satisfy the
-  conditions, and `CoxeterSystem.IsKazhdanLusztigElement.eq_kazhdanLusztigBasis`: any element
-  satisfying them is a basis element.
-* `CoxeterSystem.kazhdanLusztigBasis_one` and `CoxeterSystem.kazhdanLusztigBasis_simple`: the
-  basis elements of the identity and of the simple reflections.
+* {forward}`CoxeterSystem.basisTw_repr_bar_eq_invert` and
+  {forward}`CoxeterSystem.basisTw_repr_bar_eq_zero_of_not_bruhatLE`: unitriangularity of the bar
+  map.
+* {forward}`CoxeterSystem.IsKazhdanLusztigElement.eq`: the conditions determine at most one element.
+* {forward}`CoxeterSystem.existsUnique_isKazhdanLusztigElement`: *existence and uniqueness of the
+  Kazhdan–Lusztig basis elements.*
+* {forward}`CoxeterSystem.isKazhdanLusztigElement_kazhdanLusztigBasis`: the basis elements satisfy
+  the conditions, and {forward}`CoxeterSystem.IsKazhdanLusztigElement.eq_kazhdanLusztigBasis`: any
+  element satisfying them is a basis element.
+* {forward}`CoxeterSystem.kazhdanLusztigBasis_one` and
+  {forward}`CoxeterSystem.kazhdanLusztigBasis_simple`: the basis elements of the identity and of the
+  simple reflections.
 
 ## References
 
-* D. Kazhdan and G. Lusztig, *Representations of Coxeter groups and Hecke algebras*,
+* D. Kazhdan and G. Lusztig, _Representations of Coxeter groups and Hecke algebras_,
   Invent. Math. 53 (1979), 165–184, Theorem 1.1.
-* G. Lusztig, *Hecke algebras with unequal parameters*, CRM Monograph Series 18, AMS (2003),
-  §5, for the triangular existence argument and for the normalization used here: Theorem 5.2
-  gives `c_w ∈ T_w + Σ v⁻¹ ℤ[v⁻¹] T_x` for the relation `(T_s - v)(T_s + v⁻¹) = 0`.
-* W. Soergel, *Kazhdan–Lusztig-Polynome und eine Kombinatorik für Kipp-Moduln*,
-  Represent. Theory 1 (1997), 37–68, §2, whose normalization `H_x + Σ v ℤ[v] H_y` matches the one
-  used here after exchanging `v` and `v⁻¹`.
+* G. Lusztig, _Hecke algebras with unequal parameters_, CRM Monograph Series 18, AMS (2003), §5, for
+  the triangular existence argument and for the normalization used here: Theorem 5.2 gives
+  $`c_w \in T_w + \Sigma v^{-1} \mathbb{Z}[v^{-1}] T_x` for the relation
+  $`(T_s - v)(T_s + v^{-1}) = 0`.
+* W. Soergel, _Kazhdan–Lusztig-Polynome und eine Kombinatorik für Kipp-Moduln_, Represent. Theory 1
+  (1997), 37–68, §2, whose normalization $`H_x + \Sigma v \mathbb{Z}[v] H_y` matches the one used
+  here after exchanging $`v` and $`v^{-1}`.
 -/
 
 public section
@@ -89,9 +97,9 @@ local notation "barKL" =>
 
 /-! ### Unitriangularity of the bar involution -/
 
-/-- **Top coordinates of the bar map.** If the coordinates of `x` in the basis `T_z` vanish at
-every `z` strictly above `y` in Bruhat order, then the coordinate of `bar x` at `y` is the
-inversion `v ↦ v⁻¹` of the coordinate of `x` at `y`. -/
+/-- *Top coordinates of the bar map.* If the coordinates of {lean}`x` in the basis $`T_z` vanish at
+every $`z` strictly above {lean}`y` in Bruhat order, then the coordinate of $`\operatorname{bar}(x)`
+at {lean}`y` is the inversion $`v \mapsto v^{-1}` of the coordinate of {lean}`x` at {lean}`y`. -/
 theorem basisTw_repr_bar_eq_invert {x : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])} {y : W}
     (hx : ∀ z, cs.BruhatLE y z → z ≠ y → (𝒯 cs).repr x z = 0) :
     (𝒯 cs).repr (barKL x) y = invert ((𝒯 cs).repr x y) := by
@@ -103,8 +111,8 @@ theorem basisTw_repr_bar_eq_invert {x : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T�
   · intro hy
     simp [Finsupp.notMem_support_iff.mp hy]
 
-/-- **Bruhat support of the bar map.** If the coordinates of `x` in the basis `T_z` vanish
-outside the Bruhat interval below `w`, then so do those of `bar x`. -/
+/-- *Bruhat support of the bar map.* If the coordinates of {lean}`x` in the basis $`T_z` vanish
+outside the Bruhat interval below {lean}`w`, then so do those of $`\operatorname{bar}(x)`. -/
 theorem basisTw_repr_bar_eq_zero_of_not_bruhatLE {x : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])}
     {w y : W} (hx : ∀ z, ¬cs.BruhatLE z w → (𝒯 cs).repr x z = 0) (hy : ¬cs.BruhatLE y w) :
     (𝒯 cs).repr (barKL x) y = 0 := by
@@ -119,24 +127,24 @@ theorem basisTw_repr_bar_eq_zero_of_not_bruhatLE {x : M.HeckeAlgebra (T 1 - T (-
 /-! ### The defining conditions and uniqueness -/
 
 variable (cs) in
-/-- The conditions characterizing the Kazhdan–Lusztig basis element `C_w` of the Hecke algebra
-over `ℤ[v, v⁻¹]` with parameter `v - v⁻¹`: the element `C` is fixed by the bar involution, its
-coordinate at `T_w` is one, its coordinates vanish outside the Bruhat interval below `w`, and
-every other coordinate lies in `v⁻¹ ℤ[v⁻¹]`. -/
+/-- The conditions characterizing the Kazhdan–Lusztig basis element $`C_w` of the Hecke algebra over
+$`\mathbb{Z}[v, v^{-1}]` with parameter $`v - v^{-1}`: the element {name}`C` is fixed by the bar
+involution, its coordinate at $`T_w` is one, its coordinates vanish outside the Bruhat interval
+below {lean}`w`, and every other coordinate lies in $`v^{-1} \mathbb{Z}[v^{-1}]`. -/
 structure IsKazhdanLusztigElement (w : W) (C : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])) :
     Prop where
   /-- The element is fixed by the bar involution. -/
   bar_eq : barKL C = C
-  /-- The coordinate at `T_w` is one. -/
+  /-- The coordinate at $`T_w` is one. -/
   repr_self : (𝒯 cs).repr C w = 1
-  /-- The coordinates vanish outside the Bruhat interval below `w`. -/
+  /-- The coordinates vanish outside the Bruhat interval below {lean}`w`. -/
   repr_eq_zero_of_not_bruhatLE : ∀ x, ¬cs.BruhatLE x w → (𝒯 cs).repr C x = 0
-  /-- Every coordinate other than that at `T_w` lies in `v⁻¹ ℤ[v⁻¹]`. -/
+  /-- Every coordinate other than that at $`T_w` lies in $`v^{-1} \mathbb{Z}[v^{-1}]`. -/
   coeff_repr_eq_zero : ∀ x, x ≠ w → ∀ n : ℤ, 0 ≤ n → ((𝒯 cs).repr C x).coeff n = 0
 
 namespace IsKazhdanLusztigElement
 
-/-- **Uniqueness of the Kazhdan–Lusztig basis elements**: at most one element satisfies the
+/-- *Uniqueness of the Kazhdan–Lusztig basis elements*: at most one element satisfies the
 defining conditions. -/
 theorem eq {w : W} {C C' : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])}
     (hC : cs.IsKazhdanLusztigElement w C) (hC' : cs.IsKazhdanLusztigElement w C') : C = C' := by
@@ -168,16 +176,18 @@ end IsKazhdanLusztigElement
 
 /-! ### Existence -/
 
-/-- The coordinates of the defect `bar C - C` are antisymmetric under `v ↦ v⁻¹` at every `y` above
-which they vanish, since `bar (bar C - C) = -(bar C - C)`. -/
+/-- The coordinates of the defect $`\operatorname{bar}(C) - C` are antisymmetric under
+$`v \mapsto v^{-1}` at every {lean}`y` above which they vanish, since
+$`\operatorname{bar}(\operatorname{bar}(C) - C) = -(\operatorname{bar}(C) - C)`. -/
 private theorem invert_basisTw_repr_bar_sub_self {C : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])}
     {y : W} (h : ∀ z, cs.length y < cs.length z → (𝒯 cs).repr (barKL C - C) z = 0) :
     invert ((𝒯 cs).repr (barKL C - C) y) = -(𝒯 cs).repr (barKL C - C) y := by
   rw [← basisTw_repr_bar_eq_invert fun z hyz hzy ↦ h z (hyz.length_lt_of_ne (Ne.symm hzy)),
     map_sub, bar_bar _ involutive_invert, ← neg_apply, ← map_neg, neg_sub]
 
-/-- Adding to `C` an element whose coordinates vanish above `y` changes the coordinate of the
-defect `bar C - C` at `y` by the inversion of its coordinate at `y` minus that coordinate. -/
+/-- Adding to {name}`C` an element whose coordinates vanish above {lean}`y` changes the coordinate
+of the defect $`\operatorname{bar}(C) - C` at {lean}`y` by the inversion of its coordinate at
+{lean}`y` minus that coordinate. -/
 private theorem basisTw_repr_bar_add_sub_add (C : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹]))
     {g : W →₀ ℤ[T;T⁻¹]} {y : W} (hg : ∀ z, cs.length y < cs.length z → g z = 0) :
     (𝒯 cs).repr (barKL (C + (𝒯 cs).repr.symm g) - (C + (𝒯 cs).repr.symm g)) y =
@@ -191,9 +201,10 @@ private theorem basisTw_repr_bar_add_sub_add (C : M.HeckeAlgebra (T 1 - T (-1) :
   rw [map_sub, sub_apply, hbar, LinearEquiv.apply_symm_apply]
 
 variable (cs) in
-/-- **Stage `k` of the triangular construction** of the Kazhdan–Lusztig basis element `C_w`: the
-element `C` satisfies every defining condition except bar invariance, and its defect `bar C - C`
-has vanishing coordinates at every `y` with `ℓ(w) ≤ ℓ(y) + k`. -/
+/-- *Stage {lean}`k` of the triangular construction* of the Kazhdan–Lusztig basis element $`C_w`:
+the element {name}`C` satisfies every defining condition except bar invariance, and its defect
+$`\operatorname{bar}(C) - C` has vanishing coordinates at every $`y` with
+$`\mathcal{l}(w) \le \mathcal{l}(y) + k`. -/
 private structure IsStage (w : W) (k : ℕ) (C : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])) :
     Prop where
   repr_self : (𝒯 cs).repr C w = 1
@@ -201,7 +212,7 @@ private structure IsStage (w : W) (k : ℕ) (C : M.HeckeAlgebra (T 1 - T (-1) : 
   coeff_repr_eq_zero : ∀ x, x ≠ w → ∀ n : ℤ, 0 ≤ n → ((𝒯 cs).repr C x).coeff n = 0
   repr_bar_sub_self : ∀ y, cs.length w ≤ cs.length y + k → (𝒯 cs).repr (barKL C - C) y = 0
 
-/-- The construction starts from `T_w`. -/
+/-- The construction starts from $`T_w`. -/
 private theorem isStage_Tw (w : W) : cs.IsStage w 0 (Tw (T 1 - T (-1) : ℤ[T;T⁻¹]) cs w) := by
   classical
   refine ⟨by simp, fun x hx ↦ ?_, fun x hx n _ ↦ ?_, fun y hy ↦ ?_⟩
@@ -215,9 +226,9 @@ private theorem isStage_Tw (w : W) : cs.IsStage w 0 (Tw (T 1 - T (-1) : ℤ[T;T�
       have := hyz.length_lt_of_ne (Ne.symm hzy)
       omega
 
-/-- **The step of the triangular construction**: the coordinates of the defect of length
-`ℓ(w) - k - 1` are antisymmetric, and adding the negated inversion of the polynomial part of each
-of them to the corresponding coordinate cancels them. -/
+/-- *The step of the triangular construction*: the coordinates of the defect of length
+$`\mathcal{l}(w) - k - 1` are antisymmetric, and adding the negated inversion of the polynomial part
+of each of them to the corresponding coordinate cancels them. -/
 private theorem IsStage.exists_succ {w : W} {k : ℕ}
     {C : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])} (hC : cs.IsStage w k C) :
     ∃ C', cs.IsStage w (k + 1) C' := by
@@ -267,7 +278,7 @@ private theorem IsStage.exists_succ {w : W} {k : ℕ}
     · rw [hCdef y (by omega)]
       simp
 
-/-- **Existence of the Kazhdan–Lusztig basis elements.** -/
+/-- *Existence of the Kazhdan–Lusztig basis elements.* -/
 theorem exists_isKazhdanLusztigElement (w : W) :
     ∃ C, cs.IsKazhdanLusztigElement w C := by
   have hstage (k : ℕ) : ∃ C, cs.IsStage w k C := by
@@ -279,8 +290,8 @@ theorem exists_isKazhdanLusztigElement (w : W) :
   rw [← sub_eq_zero, ← (𝒯 cs).repr.map_eq_zero_iff]
   exact Finsupp.ext fun y ↦ hdef y (Nat.le_add_left _ _)
 
-/-- **Theorem of Kazhdan and Lusztig**: for every `w`, exactly one element of the Hecke algebra
-is fixed by the bar involution and lies in `T_w + Σ_(x < w) v⁻¹ ℤ[v⁻¹] T_x`. -/
+/-- *Theorem of Kazhdan and Lusztig*: for every {lean}`w`, exactly one element of the Hecke algebra
+is fixed by the bar involution and lies in $`T_w + \Sigma_{x < w} v^{-1} \mathbb{Z}[v^{-1}] T_x`. -/
 theorem existsUnique_isKazhdanLusztigElement (w : W) :
     ∃! C, cs.IsKazhdanLusztigElement w C :=
   (exists_isKazhdanLusztigElement w).elim fun C hC ↦ ⟨C, hC, fun _ hC' ↦ hC'.eq hC⟩
@@ -309,7 +320,7 @@ private theorem linearIndependent_of_isKazhdanLusztigElement
       (hymax u hu).not_gt (h.length_lt_of_ne (Ne.symm huy)), mul_zero]
 
 /-- A family of elements satisfying the Kazhdan–Lusztig conditions spans the Hecke algebra: by
-induction on the length, `T_w` is `C_w` minus a combination of `T_x` with `x < w`. -/
+induction on the length, $`T_w` is $`C_w` minus a combination of $`T_x` with $`x < w`. -/
 private theorem top_le_span_of_isKazhdanLusztigElement
     {C : W → M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])}
     (hC : ∀ w, cs.IsKazhdanLusztigElement w (C w)) :
@@ -336,10 +347,11 @@ private theorem top_le_span_of_isKazhdanLusztigElement
     exact Submodule.smul_mem _ _ (ih _ (h ▸ hle.length_lt_of_ne hxw) x rfl)
 
 variable (cs) in
-/-- **The Kazhdan–Lusztig basis** `C_w` of the Hecke algebra over `ℤ[v, v⁻¹]` with parameter
-`v - v⁻¹`: `C_w` is the unique element fixed by the bar involution and lying in
-`T_w + Σ_(x < w) v⁻¹ ℤ[v⁻¹] T_x` (`CoxeterSystem.isKazhdanLusztigElement_kazhdanLusztigBasis`,
-`CoxeterSystem.IsKazhdanLusztigElement.eq_kazhdanLusztigBasis`). -/
+/-- *The Kazhdan–Lusztig basis* $`C_w` of the Hecke algebra over $`\mathbb{Z}[v, v^{-1}]` with
+parameter $`v - v^{-1}`: $`C_w` is the unique element fixed by the bar involution and lying in
+$`T_w + \Sigma_{x < w} v^{-1} \mathbb{Z}[v^{-1}] T_x`
+({forward}`CoxeterSystem.isKazhdanLusztigElement_kazhdanLusztigBasis`,
+{forward}`CoxeterSystem.IsKazhdanLusztigElement.eq_kazhdanLusztigBasis`). -/
 noncomputable def kazhdanLusztigBasis :
     Module.Basis W ℤ[T;T⁻¹] (M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])) :=
   .mk (linearIndependent_of_isKazhdanLusztigElement fun w ↦
@@ -348,20 +360,21 @@ noncomputable def kazhdanLusztigBasis :
       (exists_isKazhdanLusztigElement (cs := cs) w).choose_spec)
 
 variable (cs) in
-/-- The Kazhdan–Lusztig basis element `C_w` satisfies the Kazhdan–Lusztig conditions. -/
+/-- The Kazhdan–Lusztig basis element $`C_w` satisfies the Kazhdan–Lusztig conditions. -/
 theorem isKazhdanLusztigElement_kazhdanLusztigBasis (w : W) :
     cs.IsKazhdanLusztigElement w (cs.kazhdanLusztigBasis w) := by
   rw [kazhdanLusztigBasis, Module.Basis.mk_apply]
   exact (exists_isKazhdanLusztigElement w).choose_spec
 
-/-- An element satisfying the Kazhdan–Lusztig conditions for `w` is the basis element `C_w`. -/
+/-- An element satisfying the Kazhdan–Lusztig conditions for {lean}`w` is the basis element $`C_w`.
+-/
 theorem IsKazhdanLusztigElement.eq_kazhdanLusztigBasis {w : W}
     {C : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])} (hC : cs.IsKazhdanLusztigElement w C) :
     C = cs.kazhdanLusztigBasis w :=
   hC.eq (cs.isKazhdanLusztigElement_kazhdanLusztigBasis w)
 
-/-- An element is the Kazhdan–Lusztig basis element `C_w` exactly when it satisfies the
-Kazhdan–Lusztig conditions for `w`. -/
+/-- An element is the Kazhdan–Lusztig basis element $`C_w` exactly when it satisfies the
+Kazhdan–Lusztig conditions for {lean}`w`. -/
 theorem isKazhdanLusztigElement_iff_eq_kazhdanLusztigBasis {w : W}
     {C : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])} :
     cs.IsKazhdanLusztigElement w C ↔ C = cs.kazhdanLusztigBasis w :=
@@ -374,18 +387,18 @@ theorem bar_kazhdanLusztigBasis (w : W) :
     barKL (cs.kazhdanLusztigBasis w) = cs.kazhdanLusztigBasis w :=
   (cs.isKazhdanLusztigElement_kazhdanLusztigBasis w).bar_eq
 
-/-- The coordinate of `C_w` at `T_w` is one. -/
+/-- The coordinate of $`C_w` at $`T_w` is one. -/
 @[simp]
 theorem basisTw_repr_kazhdanLusztigBasis_self (w : W) :
     (𝒯 cs).repr (cs.kazhdanLusztigBasis w) w = 1 :=
   (cs.isKazhdanLusztigElement_kazhdanLusztigBasis w).repr_self
 
-/-- The coordinates of `C_w` vanish outside the Bruhat interval below `w`. -/
+/-- The coordinates of $`C_w` vanish outside the Bruhat interval below {lean}`w`. -/
 theorem basisTw_repr_kazhdanLusztigBasis_eq_zero_of_not_bruhatLE {w x : W} (h : ¬cs.BruhatLE x w) :
     (𝒯 cs).repr (cs.kazhdanLusztigBasis w) x = 0 :=
   (cs.isKazhdanLusztigElement_kazhdanLusztigBasis w).repr_eq_zero_of_not_bruhatLE x h
 
-/-- The coordinates of `C_w` at `T_x` with `x ≠ w` lie in `v⁻¹ ℤ[v⁻¹]`. -/
+/-- The coordinates of $`C_w` at $`T_x` with $`x \ne w` lie in $`v^{-1} \mathbb{Z}[v^{-1}]`. -/
 theorem coeff_basisTw_repr_kazhdanLusztigBasis_eq_zero_of_ne {w x : W} (h : x ≠ w) {n : ℤ}
     (hn : 0 ≤ n) :
     ((𝒯 cs).repr (cs.kazhdanLusztigBasis w) x).coeff n = 0 :=
@@ -394,7 +407,7 @@ theorem coeff_basisTw_repr_kazhdanLusztigBasis_eq_zero_of_ne {w x : W} (h : x �
 /-! ### Examples -/
 
 variable (cs) in
-/-- The Kazhdan–Lusztig basis element of the identity is `C_1 = 1`. -/
+/-- The Kazhdan–Lusztig basis element of the identity is $`C_1 = 1`. -/
 @[simp]
 theorem kazhdanLusztigBasis_one : cs.kazhdanLusztigBasis 1 = 1 := by
   classical
@@ -403,7 +416,7 @@ theorem kazhdanLusztigBasis_one : cs.kazhdanLusztigBasis 1 = 1 := by
   · rw [basisTw_repr_one, Finsupp.single_eq_of_ne fun h ↦ hx (by subst h; exact cs.bruhatLE_refl _)]
   · simp [Finsupp.single_eq_of_ne hx]
 
-/-- The Kazhdan–Lusztig basis element of a simple reflection `s` is `C_s = T_s + v⁻¹`. -/
+/-- The Kazhdan–Lusztig basis element of a simple reflection $`s` is $`C_s = T_s + v^{-1}`. -/
 theorem kazhdanLusztigBasis_simple (i : B) :
     cs.kazhdanLusztigBasis (cs.simple i) = T M (T 1 - T (-1) : ℤ[T;T⁻¹]) i +
       algebraMap ℤ[T;T⁻¹] (M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])) (T (-1)) := by

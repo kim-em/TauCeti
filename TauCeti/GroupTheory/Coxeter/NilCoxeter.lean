@@ -6,28 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.Coxeter.Matsumoto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square-zero braid generators
 
-Let `cs` be a Coxeter system. If a family in a monoid with zero satisfies the braid relations
+Let $`cs` be a Coxeter system. If a family in a monoid with zero satisfies the braid relations
 and each generator squares to zero, then every non-reduced word evaluates to zero.
 Together with Matsumoto's theorem, this gives the nilCoxeter multiplication rule: products
 along reduced expressions multiply to the product for the group element when lengths add,
 and to zero otherwise.
 
-`CoxeterSystem.existsUnique_nilCoxeterLift` constructs the unique family indexed by the
+{forward}`CoxeterSystem.existsUnique_nilCoxeterLift` constructs the unique family indexed by the
 Coxeter group with these multiplication laws and the prescribed simple generators. This
 applies both to nilCoxeter algebras and to polynomial divided-difference operators, without
 requiring a domain or a faithful representation.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   Section 2.2 (the nilHecke relations).
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Section 3.3 (the word property).
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Section 3.3 (the word property).
 
-The reduced-expression independence is supplied by `TauCeti.matsumoto`.
+The reduced-expression independence is supplied by {name}`TauCeti.matsumoto`.
 -/
 
 public section
@@ -77,8 +80,8 @@ theorem mul_eq_ite_of_reducedWordLift (F : W → G)
   · rw [← cs.wordProd_append, hF (ω ++ τ) (hred.mpr h)]
   · exact cs.prod_map_eq_zero_of_not_isReduced f hself hbraid (mt hred.mp h)
 
-/-- Square-zero braid generators extend uniquely to a family `F` on the Coxeter group with
-`F 1 = 1`, the prescribed simple values, and nilCoxeter multiplication. In particular, the
+/-- Square-zero braid generators extend uniquely to a family $`F` on the Coxeter group with
+$`F(1) = 1`, the prescribed simple values, and nilCoxeter multiplication. In particular, the
 extension is a function on the group, rather than a group homomorphism. -/
 theorem existsUnique_nilCoxeterLift :
     ∃! F : W → G, F 1 = 1 ∧ (∀ i, F (cs.simple i) = f i) ∧

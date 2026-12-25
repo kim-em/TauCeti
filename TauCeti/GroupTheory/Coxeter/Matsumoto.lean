@@ -8,6 +8,9 @@ module
 public import TauCeti.GroupTheory.Coxeter.BraidEquivalence
 public import TauCeti.GroupTheory.Coxeter.Dihedral
 public import TauCeti.GroupTheory.Coxeter.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Matsumoto's theorem
@@ -17,15 +20,16 @@ moves. Consequently, generators in an arbitrary monoid satisfying the braid rela
 well-defined value along reduced words. The generators need not be involutions, so this value
 need not be a monoid homomorphism.
 
-The relational statement is `TauCeti.braidEquivalent_of_isReduced_wordProd_eq`; the evaluation
-statement is `TauCeti.matsumoto`. Both apply to arbitrary Coxeter systems, including infinite
-groups and infinite Coxeter-matrix entries. `TauCeti.existsUnique_reducedWordLift` expresses the
-result as a universal property: there is a unique function on the group agreeing with evaluation
-of every reduced word.
+The relational statement is {forward}`TauCeti.braidEquivalent_of_isReduced_wordProd_eq`; the
+evaluation statement is {forward}`TauCeti.matsumoto`. Both apply to arbitrary Coxeter systems,
+including infinite groups and infinite Coxeter-matrix entries.
+{forward}`TauCeti.existsUnique_reducedWordLift` expresses the result as a universal property: there
+is a unique function on the group agreeing with evaluation of every reduced word.
 
 The two sides of a braid move are themselves reduced words
-(`CoxeterSystem.isReduced_braidWord`); more generally an alternating word is reduced as long as
-its length is at most the Coxeter-matrix entry (`CoxeterSystem.isReduced_alternatingWord`).
+({forward}`CoxeterSystem.isReduced_braidWord`); more generally an alternating word is reduced as
+long as its length is at most the Coxeter-matrix entry
+({forward}`CoxeterSystem.isReduced_alternatingWord`).
 
 ## Implementation notes
 
@@ -36,8 +40,8 @@ Coxeter-matrix entry. Induction then joins the original words to these expressio
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 1.9.
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 1.9.
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Section 3.3.
 -/
 
@@ -78,7 +82,7 @@ private theorem exists_braidEquivalent_cons_of_isLeftDescent_pair {i j : B} {w :
   · simp only [hpar, ↓reduceIte] at hA hB hredA hredB hbraid
     exact ⟨_, _, hredA, hredB, hA, hB, hbraid⟩
 
-/-- **Matsumoto's theorem, relational form.** Two reduced words representing the same element
+/-- *Matsumoto's theorem, relational form.* Two reduced words representing the same element
 of a Coxeter group are connected by braid moves. -/
 theorem braidEquivalent_of_isReduced_wordProd_eq {ω ω' : List B}
     (hω : cs.IsReduced ω) (hω' : cs.IsReduced ω')
@@ -130,7 +134,7 @@ theorem braidEquivalent_iff_wordProd_eq {ω ω' : List B}
     BraidEquivalent M ω ω' ↔ cs.wordProd ω = cs.wordProd ω' :=
   ⟨fun h => h.wordProd_eq cs, braidEquivalent_of_isReduced_wordProd_eq cs hω hω'⟩
 
-/-- **Matsumoto's theorem, monoid-valued form.** If the chosen generators satisfy all braid
+/-- *Matsumoto's theorem, monoid-valued form.* If the chosen generators satisfy all braid
 relations, evaluating a reduced word depends only on the element it represents. No square
 relations are required of the generators. -/
 theorem matsumoto {G : Type*} [Monoid G] (f : B → G)
@@ -154,9 +158,10 @@ theorem _root_.CoxeterSystem.exists_isReduced_prod_map_eq_mul_of_isLeftDescent
   refine ⟨σ, hσ, ?_⟩
   simpa only [List.map_cons, List.prod_cons] using matsumoto cs f hbraid hω hred hprod.symm
 
-/-- **Alternating words are reduced up to the Coxeter-matrix entry**: the word
-`alternatingWord i i' m` is reduced whenever `m ≤ M i i'`, and for every `m` when `M i i' = 0`
-(read as `∞`). This is the converse of Mathlib's `CoxeterSystem.not_isReduced_alternatingWord`. -/
+/-- *Alternating words are reduced up to the Coxeter-matrix entry*: the word
+{lean}`alternatingWord i i' m` is reduced whenever {lean}`m ≤ M i i'`, and for every {lean}`m` when
+{lean}`M i i' = 0` (read as $`\infty`). This is the converse of Mathlib's
+{name}`CoxeterSystem.not_isReduced_alternatingWord`. -/
 theorem _root_.CoxeterSystem.isReduced_alternatingWord {i i' : B} {m : ℕ}
     (hm : m ≤ M i i' ∨ M i i' = 0) : cs.IsReduced (alternatingWord i i' m) := by
   induction m with
@@ -196,7 +201,7 @@ theorem _root_.CoxeterSystem.isReduced_alternatingWord {i i' : B} {m : ℕ}
       have := cs.length_eq_orderOf_of_isLeftDescent_pair hmem hd' hd
       omega
 
-/-- **Braid words are reduced**: the two sides of the braid relation at `(i, i')` are reduced
+/-- *Braid words are reduced*: the two sides of the braid relation at $`(i, i')` are reduced
 words. -/
 theorem _root_.CoxeterSystem.isReduced_braidWord (i i' : B) :
     cs.IsReduced (braidWord M i i') :=

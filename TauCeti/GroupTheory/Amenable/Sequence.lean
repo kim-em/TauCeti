@@ -7,6 +7,9 @@ module
 
 public import TauCeti.GroupTheory.Amenable.Foelner
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Følner sequences in countable groups
@@ -20,13 +23,14 @@ The sets in the resulting sequence need not be nested or exhaust the group.
 
 ## Main results
 
-* `TauCeti.hasFoelnerSets_iff_exists_seq` and `TauCeti.hasAddFoelnerSets_iff_exists_seq`: the
-  countable Følner sequence criteria for multiplicative and additive groups.
+* {forward}`TauCeti.hasFoelnerSets_iff_exists_seq` and
+  {forward}`TauCeti.hasAddFoelnerSets_iff_exists_seq`: the countable Følner sequence criteria for
+  multiplicative and additive groups.
 
 ## References
 
-* A. Garrido, *An introduction to amenable groups*, Definitions 3.1 and 3.3, Theorem 3.6.
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix G.5.
+* A. Garrido, _An introduction to amenable groups_, Definitions 3.1 and 3.3, Theorem 3.6.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix G.5.
 -/
 
 public section

@@ -9,63 +9,68 @@ public import TauCeti.GroupTheory.Coxeter.DiagramAutomorphism.Length
 public import TauCeti.GroupTheory.Coxeter.Geometric.ParabolicLongest
 public import TauCeti.GroupTheory.FixedSubgroup
 public import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elements of a Coxeter group fixed by a diagram automorphism
 
-Let `cs : CoxeterSystem M W` be a Coxeter system and `e` a diagram automorphism of `M`, inducing
-the automorphism `σ = CoxeterSystem.diagramAut cs e he` of `W`. This file determines the subgroup
-`W^σ` of the elements fixed by `σ`.
+Let $`cs` of type {name}`CoxeterSystem` $`M` $`W` be a Coxeter system and $`e` a diagram
+automorphism of $`M`, inducing the automorphism $`\sigma` = {name}`CoxeterSystem.diagramAut` applied
+to $`cs`, $`e` and the proof $`he` of $`W`. This file determines the subgroup $`W^{\sigma}` of the
+elements fixed by $`\sigma`.
 
-For an index `i`, let `J` be its orbit under `e` and `W_J` the standard parabolic subgroup it
-generates, which `σ` preserves. An element of maximal length of `W_J`, the longest element of
-`W_J` when that group is finite, is fixed by `σ`, because `W_J` has at most one such element. The
-main theorem is that these elements generate the fixed subgroup:
+For an index $`i`, let $`J` be its orbit under $`e` and $`W_J` the standard parabolic subgroup it
+generates, which $`\sigma` preserves. An element of maximal length of $`W_J`, the longest element of
+$`W_J` when that group is finite, is fixed by $`\sigma`, because $`W_J` has at most one such
+element. The main theorem is that these elements generate the fixed subgroup:
 
-`W^σ = ⟨w₀ | w₀ has maximal length in W_J for an orbit J of e⟩`
+$`W^{\sigma} = \langle w_0 \mid w_0 \text{ has maximal length in } W_J \text{ for an orbit } J \text{ of } e \rangle`
 
-(`CoxeterSystem.fixedSubgroup_diagramAut`). Moreover the only elements of `W_J` fixed by `σ` are
-`1` and that element of maximal length, if there is one
-(`CoxeterSystem.eq_one_or_eq_of_diagramAut_eq_self`).
+({forward}`CoxeterSystem.fixedSubgroup_diagramAut`). Moreover the only elements of $`W_J` fixed by
+$`\sigma` are $`1` and that element of maximal length, if there is one
+({forward}`CoxeterSystem.eq_one_or_eq_of_diagramAut_eq_self`).
 
-The proof uses only the length function. The right descents of a fixed element `w` form a union
-of orbits of `e`. If `i` is one of them and `J` is its orbit, then every `j ∈ J` is a right
-descent of `w`, so `w = u * w₀` where `u` is the minimal representative of the coset `w W_J` and
-`w₀ ∈ W_J` has maximal length (`CoxeterSystem.forall_length_le_of_forall_isRightDescent_mul`).
-The automorphism preserves `W_J` and lengths, so it fixes `u` by the uniqueness of minimal coset
-representatives. As `u` is shorter than `w`, induction on the length applies.
+The proof uses only the length function. The right descents of a fixed element $`w` form a union of
+orbits of $`e`. If $`i` is one of them and $`J` is its orbit, then every $`j \in J` is a right
+descent of $`w`, so $`w = u \cdot w_0` where $`u` is the minimal representative of the coset
+$`w W_J` and $`w_0 \in W_J` has maximal length
+({name}`CoxeterSystem.forall_length_le_of_forall_isRightDescent_mul`). The automorphism preserves
+$`W_J` and lengths, so it fixes $`u` by the uniqueness of minimal coset representatives. As $`u` is
+shorter than $`w`, induction on the length applies.
 
-For the Weyl group `W` of a root system and a symmetry `e` of its Dynkin diagram, the group `W^σ`
-is the Weyl group of the corresponding twisted groups of Lie type, and the longest elements of
-the groups `W_J` are the generators used for it there. When the simple roots of each orbit are
-pairwise orthogonal, the longest element of `W_J` is the product of the commuting simple
+For the Weyl group $`W` of a root system and a symmetry $`e` of its Dynkin diagram, the group
+$`W^{\sigma}` is the Weyl group of the corresponding twisted groups of Lie type, and the longest
+elements of the groups $`W_J` are the generators used for it there. When the simple roots of each
+orbit are pairwise orthogonal, the longest element of $`W_J` is the product of the commuting simple
 reflections of the orbit, and the statement for the Weyl group of a root pairing is
-`RootPairing.fixedWeylGroup_eq_closure_simpleOrbitWeyl`. The theorem here is the statement for an
-arbitrary Coxeter system, and needs no hypothesis on the orbits: it covers the orbits of two
-adjacent nodes of the diagram `A₂ₙ`, where `W_J` is a symmetric group on three letters. An
-endomorphism of `W` that permutes the simple reflections is of the form `σ`
-(`CoxeterSystem.eq_diagramAut_of_forall_apply_simple_eq`).
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.OrbitSum.FixedWeylGroup")}`RootPairing.fixedWeylGroup_eq_closure_simpleOrbitWeyl`.
+The theorem here is the statement for an arbitrary Coxeter system, and needs no hypothesis on the
+orbits: it covers the orbits of two adjacent nodes of the diagram $`A_{2n}`, where $`W_J` is a
+symmetric group on three letters. An endomorphism of $`W` that permutes the simple reflections is of
+the form $`\sigma` ({name}`CoxeterSystem.eq_diagramAut_of_forall_apply_simple_eq`).
 
 ## Main results
 
-* `CoxeterSystem.isRightDescent_iff_of_sameCycle`: a fixed element has the same right descents
-  along every orbit of `e`.
-* `CoxeterSystem.forall_length_le_of_diagramAut_eq_self` and
-  `CoxeterSystem.eq_one_or_eq_of_diagramAut_eq_self`: a nontrivial fixed element of `W_J`, for `J`
-  inside one orbit, has maximal length in `W_J`; so `W_J` has at most one nontrivial fixed
-  element.
-* `CoxeterSystem.diagramAut_eq_self_of_forall_length_le`: an element of maximal length of `W_J`,
-  for `J` mapped into itself by `e`, is fixed.
-* `CoxeterSystem.exists_mul_eq_of_diagramAut_eq_self`: a nontrivial fixed element is a shorter
-  fixed element times the element of maximal length of some `W_J`, `J` an orbit.
-* `CoxeterSystem.fixedSubgroup_diagramAut`: **the fixed subgroup is generated by the elements of
-  maximal length of the standard parabolic subgroups of the orbits of `e`.**
+* {forward}`CoxeterSystem.isRightDescent_iff_of_sameCycle`: a fixed element has the same right
+  descents along every orbit of $`e`.
+* {forward}`CoxeterSystem.forall_length_le_of_diagramAut_eq_self` and
+  {forward}`CoxeterSystem.eq_one_or_eq_of_diagramAut_eq_self`: a nontrivial fixed element of $`W_J`,
+  for $`J` inside one orbit, has maximal length in $`W_J`; so $`W_J` has at most one nontrivial
+  fixed element.
+* {forward}`CoxeterSystem.diagramAut_eq_self_of_forall_length_le`: an element of maximal length of
+  $`W_J`, for $`J` mapped into itself by $`e`, is fixed.
+* {forward}`CoxeterSystem.exists_mul_eq_of_diagramAut_eq_self`: a nontrivial fixed element is a
+  shorter fixed element times the element of maximal length of some $`W_J`, $`J` an orbit.
+* {forward}`CoxeterSystem.fixedSubgroup_diagramAut`: *the fixed subgroup is generated by the
+  elements of maximal length of the standard parabolic subgroups of the orbits of $`e`.*
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Yale University (1967), Chapter 11.
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), Section 13.1.
-* M. Geck and L. Iancu, *Coxeter groups and automorphisms*, arXiv:1412.5428, for the argument by
+* R. Steinberg, _Lectures on Chevalley Groups_, Yale University (1967), Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), Section 13.1.
+* M. Geck and L. Iancu, _Coxeter groups and automorphisms_, arXiv:1412.5428, for the argument by
   lengths used here.
 -/
 
@@ -78,17 +83,17 @@ variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 
 local prefix:100 "ℓ " => cs.length
 
-/-- **An element fixed by the automorphism induced by a diagram automorphism `e` has the same
-right descents along every orbit of `e`.** -/
+/-- *An element fixed by the automorphism induced by a diagram automorphism {lean}`e` has the same
+right descents along every orbit of {lean}`e`.* -/
 theorem isRightDescent_iff_of_sameCycle (hw : cs.diagramAut e he w = w) (hij : e.SameCycle i j) :
     cs.IsRightDescent w i ↔ cs.IsRightDescent w j :=
   (hij.apply_eq_of_apply_eq (f := fun k ↦ cs.IsRightDescent w k) fun k ↦ propext <| by
     have h := cs.isRightDescent_diagramAut_iff e he (w := w) (i := k)
     rwa [hw] at h).to_iff
 
-/-- **A nontrivial fixed element of a standard parabolic subgroup `W_J` whose indices lie in one
-orbit of `e` has maximal length in `W_J`.** A right descent `i ∈ J` of it spreads along the orbit
-to all of `J`. -/
+/-- *A nontrivial fixed element of a standard parabolic subgroup $`W_J` whose indices lie in one
+orbit of {lean}`e` has maximal length in $`W_J`.* A right descent $`i \in J` of it spreads along the
+orbit to all of {lean}`J`. -/
 theorem forall_length_le_of_diagramAut_eq_self
     (hJ : ∀ ⦃i⦄, i ∈ J → ∀ ⦃j⦄, j ∈ J → e.SameCycle i j) (hw : w ∈ cs.parabolic J) (hw₁ : w ≠ 1)
     (hfix : cs.diagramAut e he w = w) : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w := by
@@ -96,8 +101,8 @@ theorem forall_length_le_of_diagramAut_eq_self
   exact (cs.forall_length_le_iff_forall_isRightDescent hw).mpr fun j hj ↦
     (cs.isRightDescent_iff_of_sameCycle e he hfix (hJ hi hj)).mp hdesc
 
-/-- **The only fixed elements of a standard parabolic subgroup `W_J` whose indices lie in one
-orbit of `e` are `1` and the element of maximal length of `W_J`.** -/
+/-- *The only fixed elements of a standard parabolic subgroup $`W_J` whose indices lie in one
+orbit of {lean}`e` are $`1` and the element of maximal length of $`W_J`.* -/
 theorem eq_one_or_eq_of_diagramAut_eq_self
     (hJ : ∀ ⦃i⦄, i ∈ J → ∀ ⦃j⦄, j ∈ J → e.SameCycle i j) (hw₀ : w₀ ∈ cs.parabolic J)
     (hmax : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀) (hw : w ∈ cs.parabolic J)
@@ -105,9 +110,9 @@ theorem eq_one_or_eq_of_diagramAut_eq_self
   or_iff_not_imp_left.mpr fun hw₁ ↦ cs.eq_of_forall_length_le hw₀ hmax hw
     (cs.forall_length_le_of_diagramAut_eq_self e he hJ hw hw₁ hfix)
 
-/-- **An element of maximal length of a standard parabolic subgroup `W_J` with `J` mapped into
-itself by `e` is fixed by the automorphism induced by `e`**: its image is again an element of
-maximal length of `W_J`, and there is at most one. -/
+/-- *An element of maximal length of a standard parabolic subgroup $`W_J` with {lean}`J` mapped into
+itself by {lean}`e` is fixed by the automorphism induced by {lean}`e`*: its image is again an
+element of maximal length of $`W_J`, and there is at most one. -/
 theorem diagramAut_eq_self_of_forall_length_le (hJ : Set.MapsTo e J J) (hw₀ : w₀ ∈ cs.parabolic J)
     (hmax : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀) : cs.diagramAut e he w₀ = w₀ := by
   refine cs.eq_of_forall_length_le hw₀ hmax (cs.parabolic_mono hJ.image_subset ?_) fun v hv ↦ ?_
@@ -116,15 +121,15 @@ theorem diagramAut_eq_self_of_forall_length_le (hJ : Set.MapsTo e J J) (hw₀ : 
   · rw [length_diagramAut]
     exact hmax v hv
 
-/-- If `J` is stable under `e`, the automorphism induced by `e` fixes the minimal representative
-of the coset `w W_J` of a fixed element `w`. -/
+/-- If {lean}`J` is stable under {lean}`e`, the automorphism induced by {lean}`e` fixes the minimal
+representative of the coset $`w W_J` of a fixed element {lean}`w`. -/
 theorem diagramAut_minimalCosetRep_eq_self (hJ : e '' J = J) (hfix : cs.diagramAut e he w = w) :
     cs.diagramAut e he (cs.minimalCosetRep J w) = cs.minimalCosetRep J w := by
   rw [← cs.minimalCosetRep_diagramAut e he, hJ, hfix]
 
-/-- **A nontrivial fixed element ends in the element of maximal length of the standard parabolic
-subgroup of an orbit**: it is `u * w₀` with `u` fixed and shorter, and `w₀` of maximal length in
-the standard parabolic subgroup of the orbit of some index `i`. -/
+/-- *A nontrivial fixed element ends in the element of maximal length of the standard parabolic
+subgroup of an orbit*: it is $`u \cdot w_0` with $`u` fixed and shorter, and $`w_0` of maximal
+length in the standard parabolic subgroup of the orbit of some index $`i`. -/
 theorem exists_mul_eq_of_diagramAut_eq_self (hfix : cs.diagramAut e he w = w) (hw₁ : w ≠ 1) :
     ∃ (u w₀ : W) (i : B), cs.diagramAut e he u = u ∧ ℓ u < ℓ w ∧
       w₀ ∈ cs.parabolic {j | e.SameCycle i j} ∧
@@ -148,11 +153,11 @@ theorem exists_mul_eq_of_diagramAut_eq_self (hfix : cs.diagramAut e he w = w) (h
   rw [cs.length_simple] at hpos
   omega
 
-/-- **The elements of a Coxeter group fixed by the automorphism induced by a diagram automorphism
-`e` form the subgroup generated by the elements of maximal length of the standard parabolic
-subgroups of the orbits of `e`.** When such a parabolic subgroup is finite, its element of maximal
-length is its longest element; an infinite one has no element of maximal length and contributes
-no generator. -/
+/-- *The elements of a Coxeter group fixed by the automorphism induced by a diagram automorphism
+{lean}`e` form the subgroup generated by the elements of maximal length of the standard parabolic
+subgroups of the orbits of {lean}`e`.* When such a parabolic subgroup is finite, its element of
+maximal length is its longest element; an infinite one has no element of maximal length and
+contributes no generator. -/
 theorem fixedSubgroup_diagramAut :
     TauCeti.fixedSubgroup (cs.diagramAut e he : W →* W) =
       Subgroup.closure {w₀ | ∃ i, w₀ ∈ cs.parabolic {j | e.SameCycle i j} ∧

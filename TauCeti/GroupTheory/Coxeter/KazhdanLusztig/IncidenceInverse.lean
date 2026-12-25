@@ -7,23 +7,26 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.KazhdanLusztig.PPolynomial
 public import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra.GeometricInverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The incidence inverse of the Kazhdan–Lusztig polynomials
 
-The KL family defines an element `CoxeterSystem.pIncidenceAlgebra` of the incidence algebra
-of the native Bruhat order, with coefficients in integer polynomials. Its strict part `P - 1`
+The KL family defines an element {forward}`CoxeterSystem.pIncidenceAlgebra` of the incidence algebra
+of the native Bruhat order, with coefficients in integer polynomials. Its strict part $`P - 1`
 is locally nilpotent: powers greater than the length difference vanish on each interval.
 
-`CoxeterSystem.pIncidenceInverse` is the finite geometric sum of powers of `-(P - 1)`, using
-the length difference as cutoff. Both convolution laws hold in the same incidence algebra,
-even for infinite Coxeter groups. Removing either endpoint gives the two triangular
-recursions for its entries. This is the unsigned incidence inverse; the inverse KL family
-is obtained by multiplying its entries by `(-1)` to the length difference.
+{forward}`CoxeterSystem.pIncidenceInverse` is the finite geometric sum of powers of $`-(P - 1)`,
+using the length difference as cutoff. Both convolution laws hold in the same incidence algebra,
+even for infinite Coxeter groups. Removing either endpoint gives the two triangular recursions for
+its entries. This is the unsigned incidence inverse; the inverse KL family is obtained by
+multiplying its entries by $`(-1)` to the length difference.
 
 ## References
 
-A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
 §5.1, for the KL family being inverted. The inversion here is the finite geometric-series
 identity applied separately on each Bruhat interval.
 -/

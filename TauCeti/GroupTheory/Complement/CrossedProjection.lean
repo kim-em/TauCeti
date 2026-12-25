@@ -11,37 +11,40 @@ public import TauCeti.Algebra.GroupAction.TypeTags
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Cocycle
 public import TauCeti.GroupTheory.GroupAction.ConjAct
 import TauCeti.GroupTheory.SemidirectProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements and normalized crossed projections
 
-For an abelian normal subgroup `N` of `G`, a complement determines a crossed map
-`c : G → N` which restricts to the identity on `N`. Conversely, the locus where
-such a map equals `1` is a complement. This file proves both constructions and the
-existence criterion, without any finiteness assumption. The same dictionary holds for an
-intermediate subgroup `H ≥ N`: the left projection along a local complement of `N` in `H` is a
-normalized crossed map `H → N`, the zero locus of such a map is a local complement, and the two
-constructions are mutually inverse (`Subgroup.localCrossedProjectionEquiv`). Conjugating a
-normalized crossed map `c` on `H` by `g` gives the normalized crossed map
-`x ↦ g • c (g⁻¹ * x * g)` on `g H g⁻¹` (`Subgroup.smul_apply_equivSMul_symm_inclusion`), whose
-zero locus is the conjugate of that of `c`. For `a ∈ N`, adding the principal crossed map
-`x ↦ x • a - a` to such a map conjugates its zero locus by `a`
-(`Subgroup.map_subtype_zeroLocus_add_smul_sub`); equivalently, two local complements of `N` in
-`H` are conjugate by `a` exactly when their left projections differ by that principal crossed map
-(`Subgroup.IsLocalComplement.eq_conj_smul_iff_leftProjection_eq`).
-
-Conjugating a complement `D` by `g` conjugates its crossed projection `c` to
-`x ↦ g • c (g⁻¹ * x * g)`. For `a ∈ N` this is `c` times the principal crossed map
-`x ↦ x • a / a`, so two complements are conjugate by `a` exactly when their crossed
+For an abelian normal subgroup $`N` of $`G`, a complement determines a crossed map $`c : G \to N`
+which restricts to the identity on $`N`. Conversely, the locus where such a map equals $`1` is a
+complement. This file proves both constructions and the existence criterion, without any finiteness
+assumption. The same dictionary holds for an intermediate subgroup $`H \ge N`: the left projection
+along a local complement of $`N` in $`H` is a normalized crossed map $`H \to N`, the zero locus of
+such a map is a local complement, and the two constructions are mutually inverse
+({forward}`Subgroup.localCrossedProjectionEquiv`). Conjugating a normalized crossed map $`c` on $`H`
+by $`g` gives the normalized crossed map $`x \mapsto g \cdot c(g^{-1} x g)` on $`g H g^{-1}`
+({forward}`Subgroup.smul_apply_equivSMul_symm_inclusion`), whose zero locus is the conjugate of that
+of $`c`. For $`a \in N`, adding the principal crossed map $`x \mapsto x \cdot a - a` to such a map
+conjugates its zero locus by $`a` ({forward}`Subgroup.map_subtype_zeroLocus_add_smul_sub`);
+equivalently, two local complements of $`N` in $`H` are conjugate by $`a` exactly when their left
 projections differ by that principal crossed map
-(`Subgroup.IsComplement'.eq_conj_smul_iff_crossedProjection_eq`).
+({forward}`Subgroup.IsLocalComplement.eq_conj_smul_iff_leftProjection_eq`).
+
+Conjugating a complement $`D` by $`g` conjugates its crossed projection $`c` to
+$`x \mapsto g \cdot c(g^{-1} x g)`. For $`a \in N` this is $`c` times the principal crossed map
+$`x \mapsto x \cdot a / a`, so two complements are conjugate by $`a` exactly when their crossed
+projections differ by that principal crossed map
+({forward}`Subgroup.IsComplement'.eq_conj_smul_iff_crossedProjection_eq`).
 
 The conjugation action is explicit rather than a global instance. The additive
-coefficient action uses `Additive.distribMulAction`, and kernels use the existing
-`groupCohomology.zeroLocus` rather than a second notion of cocycle kernel.
+coefficient action uses {name}`Additive.distribMulAction`, and kernels use the existing
+{name}`groupCohomology.zeroLocus` rather than a second notion of cocycle kernel.
 The crossed projection is the first component of Mathlib's complement decomposition
-(hence sends `1` to `1`, commutes with left multiplication from `N`, ignores right
-multiplication from the complement, and satisfies `c g = n ↔ n⁻¹ * g ∈ D`);
+(hence sends $`1` to $`1`, commutes with left multiplication from $`N`, ignores right
+multiplication from the complement, and satisfies $`c(g) = n \leftrightarrow n^{-1} \cdot g \in D`);
 its quotient-splitting formula supplies the crossed identity.
 
 ## References
@@ -75,7 +78,8 @@ noncomputable def crossedProjection (g : G) : N :=
 omit [N.Normal] in
 theorem crossedProjection_apply (g : G) : h.crossedProjection g = (h.equiv g).1 := (rfl)
 
-/-- The left component of `(SemidirectProduct.mulEquivSubgroup h).symm` is `h.crossedProjection`. -/
+/-- The left component of {lean}`(SemidirectProduct.mulEquivSubgroup h).symm` is
+{lean}`h.crossedProjection`. -/
 theorem mulEquivSubgroup_symm_left_eq_crossedProjection (g : G) :
     ((SemidirectProduct.mulEquivSubgroup h).symm g).left = h.crossedProjection g :=
   SemidirectProduct.mulEquivSubgroup_symm_apply_left h g
@@ -99,13 +103,13 @@ theorem crossedProjection_coe_right (d : D) : h.crossedProjection d = 1 :=
   h.equiv_fst_eq_one_of_mem_of_one_mem N.one_mem d.property
 
 omit [N.Normal] in
-/-- The crossed projection sends `1` to `1`. -/
+/-- The crossed projection sends $`1` to $`1`. -/
 @[simp]
 theorem crossedProjection_one : h.crossedProjection 1 = 1 :=
   congrArg Prod.fst (h.equiv_one N.one_mem D.one_mem)
 
 omit [N.Normal] in
-/-- Left multiplication by an element of `N` multiplies the crossed projection on the left. -/
+/-- Left multiplication by an element of {lean}`N` multiplies the crossed projection on the left. -/
 @[simp]
 theorem crossedProjection_mul_left (n : N) (g : G) :
     h.crossedProjection ((n : G) * g) = n * h.crossedProjection g :=
@@ -142,15 +146,16 @@ theorem crossedProjection_eq_one_iff (g : G) : h.crossedProjection g = 1 ↔ g �
   exact h.coe_equiv_fst_eq_one_iff_mem N.one_mem
 
 omit [N.Normal] in
-/-- The crossed projection of `g` equals `n` if and only if `n⁻¹ * g` lies in the complement. -/
+/-- The crossed projection of {lean}`g` equals {lean}`n` if and only if $`n^{-1} \cdot g` lies in
+the complement. -/
 theorem crossedProjection_eq_iff (g : G) (n : N) :
     h.crossedProjection g = n ↔ (n : G)⁻¹ * g ∈ D := by
   rw [eq_comm, ← inv_mul_eq_one, ← h.crossedProjection_mul_left n⁻¹ g, Subgroup.coe_inv,
     h.crossedProjection_eq_one_iff]
 
-/-- **Equivariance of crossed projections.** The crossed projection along the conjugate
-complement `g D g⁻¹` is `x ↦ g • c (g⁻¹ * x * g)`, where `c` is the crossed projection along
-`D`. -/
+/-- *Equivariance of crossed projections.* The crossed projection along the conjugate complement
+$`g D g^{-1}` is $`x \mapsto g \cdot c(g^{-1} x g)`, where $`c` is the crossed projection along
+{lean}`D`. -/
 theorem crossedProjection_conj_smul (g x : G) :
     (h.conj_smul g).crossedProjection x = g • h.crossedProjection (g⁻¹ * x * g) := by
   have hy : (h.crossedProjection (g⁻¹ * x * g) : G) * (h.equiv (g⁻¹ * x * g)).2 = g⁻¹ * x * g :=
@@ -168,24 +173,25 @@ theorem crossedProjection_conj_smul (g x : G) :
 
 end IsComplement'
 
-/-- For `H = ⊤`, the local left projection agrees with
-`Subgroup.IsComplement'.crossedProjection`. -/
+/-- For $`H = \top`, the local left projection agrees with
+{name}`Subgroup.IsComplement'.crossedProjection`. -/
 theorem IsLocalComplement.leftProjection_top_eq_crossedProjection {D : Subgroup G}
     (h : N.IsLocalComplement D ⊤) (x : (⊤ : Subgroup G)) :
     h.leftProjection x = (isLocalComplement_top_iff.mp h).crossedProjection x :=
   h.leftProjection_top x
 
 omit [N.Normal] in
-/-- When a local complement `K` of `N` in `H` is contained in a global complement `D` of `N`, its
-left projection is the restriction of the crossed projection along `D`. -/
+/-- When a local complement {lean}`K` of {lean}`N` in {lean}`H` is contained in a global complement
+{lean}`D` of {lean}`N`, its left projection is the restriction of the crossed projection along
+{lean}`D`. -/
 theorem IsLocalComplement.leftProjection_eq_crossedProjection {K H D : Subgroup G}
     [(N.subgroupOf H).Normal] (h : N.IsLocalComplement K H) (hD : N.IsComplement' D)
     (hKD : K ≤ D) (x : H) :
     h.leftProjection x = hD.crossedProjection x :=
   ((hD.crossedProjection_eq_iff (x : G) _).mpr (hKD ((h.leftProjection_eq_iff x _).mp rfl))).symm
 
-/-- The left projection of a local complement `K` of `N` in `H` satisfies the crossed identity
-for the conjugation action of `H` on `N`. -/
+/-- The left projection of a local complement {lean}`K` of {lean}`N` in {lean}`H` satisfies the
+crossed identity for the conjugation action of {lean}`H` on {lean}`N`. -/
 theorem IsLocalComplement.isMulCocycle₁_leftProjection [IsMulCommutative N] {K H : Subgroup G}
     (h : N.IsLocalComplement K H) : IsMulCocycle₁ h.leftProjection := by
   intro x y
@@ -198,9 +204,9 @@ theorem IsLocalComplement.isMulCocycle₁_leftProjection [IsMulCommutative N] {K
 
 variable [IsMulCommutative N]
 
-/-- **Conjugation by an element of `N`.** For `a ∈ N`, the left projection along the local
-complement `a K a⁻¹` of `N` in `H` is the left projection along `K` times the principal crossed
-map `x ↦ x • a / a`. -/
+/-- *Conjugation by an element of {lean}`N`.* For $`a \in N`, the left projection along the local
+complement $`a K a^{-1}` of {lean}`N` in {lean}`H` is the left projection along {lean}`K` times the
+principal crossed map $`x \mapsto x \cdot a / a`. -/
 theorem IsLocalComplement.leftProjection_conj_coe_smul {K H : Subgroup G}
     (h : N.IsLocalComplement K H) (a : N) (x : H) :
     (h.conj_smul_of_mem (h.left_le a.property)).leftProjection x =
@@ -214,9 +220,9 @@ theorem IsLocalComplement.leftProjection_conj_coe_smul {K H : Subgroup G}
     coe_conjugationAction_smul]
   group
 
-/-- Two local complements `K` and `K'` of an abelian normal subgroup `N` in `H` are conjugate by
-`a ∈ N` exactly when their left projections differ by the principal crossed map
-`x ↦ x • a / a`. -/
+/-- Two local complements {lean}`K` and {lean}`K'` of an abelian normal subgroup {lean}`N` in
+{lean}`H` are conjugate by $`a \in N` exactly when their left projections differ by the principal
+crossed map $`x \mapsto x \cdot a / a`. -/
 theorem IsLocalComplement.eq_conj_smul_iff_leftProjection_eq {K H : Subgroup G}
     (h : N.IsLocalComplement K H) {K' : Subgroup G} (h' : N.IsLocalComplement K' H) (a : N) :
     K' = MulAut.conj (a : G) • K ↔
@@ -233,9 +239,10 @@ theorem IsLocalComplement.eq_conj_smul_iff_leftProjection_eq {K H : Subgroup G}
     exact ⟨fun hg => (hmem ⟨g, h'.right_le hg⟩).mp hg,
       fun hg => (hmem ⟨g, ha.right_le hg⟩).mpr hg⟩
 
-/-- **Conjugation by an element of `N`.** For `a ∈ N`, the crossed projection along `a D a⁻¹` is
-the crossed projection along `D` times the principal crossed map `x ↦ x • a / a`. This is the
-case `H = ⊤` of `Subgroup.IsLocalComplement.leftProjection_conj_coe_smul`. -/
+/-- *Conjugation by an element of {lean}`N`.* For $`a \in N`, the crossed projection along
+$`a D a^{-1}` is the crossed projection along {lean}`D` times the principal crossed map
+$`x \mapsto x \cdot a / a`. This is the case $`H = \top` of
+{name}`Subgroup.IsLocalComplement.leftProjection_conj_coe_smul`. -/
 theorem IsComplement'.crossedProjection_conj_coe_smul {D : Subgroup G} (h : N.IsComplement' D)
     (a : N) (x : G) :
     (h.conj_smul a).crossedProjection x = h.crossedProjection x * (x • a / a) := by
@@ -245,9 +252,9 @@ theorem IsComplement'.crossedProjection_conj_coe_smul {D : Subgroup G} (h : N.Is
     (hl.conj_smul_of_mem (mem_top _)).leftProjection_top_eq_crossedProjection,
     Subgroup.smul_def] at hx
 
-/-- Two complements of an abelian normal subgroup `N` are conjugate by `a ∈ N` exactly when
-their crossed projections differ by the principal crossed map `x ↦ x • a / a`. This is the case
-`H = ⊤` of `Subgroup.IsLocalComplement.eq_conj_smul_iff_leftProjection_eq`. -/
+/-- Two complements of an abelian normal subgroup {lean}`N` are conjugate by $`a \in N` exactly when
+their crossed projections differ by the principal crossed map $`x \mapsto x \cdot a / a`. This is
+the case $`H = \top` of {name}`Subgroup.IsLocalComplement.eq_conj_smul_iff_leftProjection_eq`. -/
 theorem IsComplement'.eq_conj_smul_iff_crossedProjection_eq {D : Subgroup G}
     (h : N.IsComplement' D) {D' : Subgroup G} (h' : N.IsComplement' D') (a : N) :
     D' = MulAut.conj (a : G) • D ↔
@@ -258,7 +265,7 @@ theorem IsComplement'.eq_conj_smul_iff_crossedProjection_eq {D : Subgroup G}
   exact ⟨fun hD x => hD ⟨x, mem_top x⟩, fun hD x => hD x⟩
 
 /-- A normalized additive crossed map has complementary zero locus. This is the
-kernel construction for normalized multiplicative crossed maps read on `Additive N`. -/
+kernel construction for normalized multiplicative crossed maps read on {lean}`Additive N`. -/
 theorem isComplement'_zeroLocus {c : G → Additive N} (hc : IsCocycle₁ c)
     (hn : ∀ n : N, c n = Additive.ofMul n) : N.IsComplement' (zeroLocus hc) := by
   apply isComplement'_of_disjoint_and_mul_eq_univ
@@ -340,8 +347,9 @@ section Local
 
 variable {K H : Subgroup G} (hNH : N ≤ H)
 
-/-- For a normalized additive crossed map `c` on `H`, the value of `c` at `x` is the `N`-component
-of `x` along the zero locus: `(c x)⁻¹ * x` has trivial value. -/
+/-- For a normalized additive crossed map {lean}`c` on {lean}`H`, the value of {lean}`c` at
+{lean}`x` is the {lean}`N`-component of {lean}`x` along the zero locus: $`c(x)^{-1} x` has trivial
+value. -/
 private theorem coe_toMul_inv_mul_mem_map_zeroLocus {c : H → Additive N} (hc : IsCocycle₁ c)
     (hn : ∀ n : N, c (inclusion hNH n) = Additive.ofMul n) (x : H) :
     (((c x).toMul : N) : G)⁻¹ * x ∈ (zeroLocus hc).map H.subtype := by
@@ -354,8 +362,8 @@ private theorem coe_toMul_inv_mul_mem_map_zeroLocus {c : H → Additive N} (hc :
   rw [hs]
   simp [n]
 
-/-- A normalized additive crossed map on an intermediate subgroup `H ≥ N` has as zero locus a
-local complement of `N` in `H`. -/
+/-- A normalized additive crossed map on an intermediate subgroup $`H \ge N` has as zero locus a
+local complement of {lean}`N` in {lean}`H`. -/
 theorem isLocalComplement_map_zeroLocus {c : H → Additive N} (hc : IsCocycle₁ c)
     (hn : ∀ n : N, c (inclusion hNH n) = Additive.ofMul n) :
     N.IsLocalComplement ((zeroLocus hc).map H.subtype) H := by
@@ -393,8 +401,8 @@ theorem IsLocalComplement.map_zeroLocus_leftProjection (h : N.IsLocalComplement 
     exact ⟨⟨g, h.right_le hg⟩, by simpa using hg, rfl⟩
 
 variable (N H) in
-/-- Local complements of `N` in an intermediate subgroup `H ≥ N` correspond bijectively to
-normalized crossed maps `H → N`, read additively. -/
+/-- Local complements of {lean}`N` in an intermediate subgroup $`H \ge N` correspond bijectively to
+normalized crossed maps $`H \to N`, read additively. -/
 noncomputable def localCrossedProjectionEquiv :
     {K : Subgroup G // N.IsLocalComplement K H} ≃
       {c : H → Additive N // IsCocycle₁ c ∧ ∀ n : N, c (inclusion hNH n) = Additive.ofMul n} where
@@ -416,15 +424,16 @@ theorem localCrossedProjectionEquiv_apply (K : {K : Subgroup G // N.IsLocalCompl
     (localCrossedProjectionEquiv N H hNH K).val x =
       Additive.ofMul (K.property.leftProjection x) := (rfl)
 
-/-- The local complement of a normalized crossed map is its zero locus, viewed in `G`. -/
+/-- The local complement of a normalized crossed map is its zero locus, viewed in {lean}`G`. -/
 @[simp]
 theorem localCrossedProjectionEquiv_symm_apply
     (c : {c : H → Additive N // IsCocycle₁ c ∧ ∀ n : N, c (inclusion hNH n) = Additive.ofMul n}) :
     ((localCrossedProjectionEquiv N H hNH).symm c).val = (zeroLocus c.property.1).map H.subtype :=
   (rfl)
 
-/-- An abelian normal subgroup `N` has a local complement in an intermediate subgroup `H ≥ N`
-exactly when there is a crossed map `H → N` for conjugation which is the identity on `N`. -/
+/-- An abelian normal subgroup {lean}`N` has a local complement in an intermediate subgroup
+$`H \ge N` exactly when there is a crossed map $`H \to N` for conjugation which is the identity on
+{lean}`N`. -/
 theorem exists_isLocalComplement_iff_crossedProjection :
     (∃ K : Subgroup G, N.IsLocalComplement K H) ↔
       ∃ c : H → N, IsMulCocycle₁ c ∧ ∀ n : N, c (inclusion hNH n) = n := by
@@ -437,10 +446,11 @@ theorem exists_isLocalComplement_iff_crossedProjection :
     exact ⟨_, isLocalComplement_map_zeroLocus hNH ha (fun n => congrArg Additive.ofMul (hn n))⟩
 
 omit [IsMulCommutative N] in
-/-- Conjugating a normalized map `c` on `H` by `g` gives the map `x ↦ g • c (g⁻¹ * x * g)` on
-`g H g⁻¹`, which is again the identity on `N`. By `groupCohomology.IsCocycle₁.conj` and
-`groupCohomology.map_subtype_zeroLocus_conj`, a normalized crossed map conjugates to a normalized
-crossed map whose zero locus is conjugated by `g`. -/
+/-- Conjugating a normalized map {lean}`c` on {lean}`H` by {lean}`g` gives the map
+$`x \mapsto g \cdot c(g^{-1} x g)` on $`g H g^{-1}`, which is again the identity on {lean}`N`. By
+{name}`groupCohomology.IsCocycle₁.conj` and {name}`groupCohomology.map_subtype_zeroLocus_conj`, a
+normalized crossed map conjugates to a normalized crossed map whose zero locus is conjugated by
+{lean}`g`. -/
 theorem smul_apply_equivSMul_symm_inclusion {c : H → Additive N}
     (hn : ∀ n : N, c (inclusion hNH n) = Additive.ofMul n) (g : G)
     (hN : N ≤ MulAut.conj g • H) (n : N) :
@@ -451,25 +461,25 @@ theorem smul_apply_equivSMul_symm_inclusion {c : H → Additive N}
     simp [coe_conjugationAction_smul]
   rw [hx, hn, ← Additive.ofMul_smul, smul_inv_smul]
 
-/-- Adding the principal crossed map `x ↦ x • a - a` of `a ∈ N` to a crossed map `H → N`, read
-additively, gives a crossed map. -/
+/-- Adding the principal crossed map $`x \mapsto x \cdot a - a` of $`a \in N` to a crossed map
+$`H \to N`, read additively, gives a crossed map. -/
 theorem isCocycle₁_add_smul_sub {c : H → Additive N} (hc : IsCocycle₁ c) (a : N) :
     IsCocycle₁ fun x => c x + (x • Additive.ofMul a - Additive.ofMul a) :=
   hc.add (IsCoboundary₁.isCocycle₁ ⟨Additive.ofMul a, fun _ => rfl⟩)
 
-/-- Adding the principal crossed map `x ↦ x • a - a` of `a ∈ N` to a crossed map `H → N` which is
-the identity on `N` gives a map which is again the identity on `N`, since `N` acts trivially on
-itself. -/
+/-- Adding the principal crossed map $`x \mapsto x \cdot a - a` of $`a \in N` to a crossed map
+$`H \to N` which is the identity on {lean}`N` gives a map which is again the identity on {lean}`N`,
+since {lean}`N` acts trivially on itself. -/
 theorem apply_inclusion_add_smul_sub {c : H → Additive N}
     (hn : ∀ n : N, c (inclusion hNH n) = Additive.ofMul n) (a n : N) :
     c (inclusion hNH n) + (inclusion hNH n • Additive.ofMul a - Additive.ofMul a) =
       Additive.ofMul n := by
   simp [hn, Subgroup.smul_def, ← Additive.ofMul_smul, conjugationAction_coe_smul]
 
-/-- **Principal crossed maps conjugate zero loci.** Let `c : H → N` be a crossed map on an
-intermediate subgroup `H ≥ N` which is the identity on `N`, read additively, and let `a ∈ N`. The
-zero locus of `c` plus the principal crossed map `x ↦ x • a - a` is the conjugate `a K a⁻¹` of the
-zero locus `K` of `c`, both viewed in `G`. -/
+/-- *Principal crossed maps conjugate zero loci.* Let $`c : H \to N` be a crossed map on an
+intermediate subgroup $`H \ge N` which is the identity on {lean}`N`, read additively, and let
+$`a \in N`. The zero locus of {lean}`c` plus the principal crossed map $`x \mapsto x \cdot a - a` is
+the conjugate $`a K a^{-1}` of the zero locus $`K` of {lean}`c`, both viewed in {lean}`G`. -/
 theorem map_subtype_zeroLocus_add_smul_sub {c : H → Additive N} (hc : IsCocycle₁ c)
     (hn : ∀ n : N, c (inclusion hNH n) = Additive.ofMul n) (a : N) :
     (zeroLocus (isCocycle₁_add_smul_sub hc a)).map H.subtype =

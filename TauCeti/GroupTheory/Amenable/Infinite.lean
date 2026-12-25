@@ -7,27 +7,30 @@ module
 
 public import TauCeti.GroupTheory.Amenable.Discrete
 import TauCeti.Topology.ContinuousMap.Bounded.AddContent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant means on infinite discrete groups
 
-A left-invariant mean `m` on an infinite discrete group `G` gives the same value `c ≥ 0` to the
-characteristic function of every point. The characteristic functions of `N` distinct points sum
-to at most the constant function `1`, so `N c ≤ m 1 = 1` for every `N`, and hence `c = 0`.
-Consequently `m` vanishes on every finitely supported function
-(`TauCeti.Mean.IsLeftInvariant.apply_eq_zero_of_finite_support`, and
-`TauCeti.AddMean.IsLeftInvariant.apply_eq_zero_of_finite_support` for additive groups). So an
-invariant mean is a finitely additive probability on all subsets which is not countably additive:
-the points of a countably infinite amenable group, for instance `ℤ`, have content `0` each and
-content `1` together.
+A left-invariant mean $`m` on an infinite discrete group $`G` gives the same value $`c \ge 0` to the
+characteristic function of every point. The characteristic functions of $`N` distinct points sum to
+at most the constant function $`1`, so $`N c \le m 1 = 1` for every $`N`, and hence $`c = 0`.
+Consequently $`m` vanishes on every finitely supported function
+({forward}`TauCeti.Mean.IsLeftInvariant.apply_eq_zero_of_finite_support`, and
+{forward}`TauCeti.AddMean.IsLeftInvariant.apply_eq_zero_of_finite_support` for additive groups). So
+an invariant mean is a finitely additive probability on all subsets which is not countably additive:
+the points of a countably infinite amenable group, for instance $`\mathbb{Z}`, have content $`0`
+each and content $`1` together.
 
 The counting argument is
-`PositiveLinearMap.map_eq_zero_of_finite_support_of_indicator_singleton_eq`; left invariance
+{name}`PositiveLinearMap.map_eq_zero_of_finite_support_of_indicator_singleton_eq`; left invariance
 supplies its hypothesis that all points have the same value.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, Section 2.1.
 -/
 

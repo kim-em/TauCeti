@@ -12,64 +12,77 @@ public import TauCeti.GroupTheory.Amenable.Subgroup
 import TauCeti.GroupTheory.Amenable.Finite
 import TauCeti.GroupTheory.Amenable.Quotient
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of amenable discrete groups
 
-If `N` is a normal subgroup of a discrete group `G` and both `N` and `G ⧸ N` are amenable, then
-`G` is amenable. As for solvable groups in Mathlib (`isSolvable_of_ker_le_range`), the result is
-proved for homomorphisms `ψ : K →* G` and `φ : G →* Q` with `φ.ker ≤ ψ.range`: if `K` and `Q` are
-amenable discrete groups, then `G` is amenable for every group topology.
+If $`N` is a normal subgroup of a discrete group $`G` and both $`N` and $`G / N` are amenable, then
+$`G` is amenable. As for solvable groups in Mathlib
+({name (scope := "Mathlib.GroupTheory.Solvable")}`isSolvable_of_ker_le_range`), the result is proved
+for homomorphisms $`\psi : K \to G` and $`\varphi : G \to Q` with
+$`\ker \varphi \le \operatorname{range} \psi`: if $`K` and $`Q` are amenable discrete groups, then
+$`G` is amenable for every group topology.
 
-The mean on `G` is an iterated mean. For a mean `n` on `K` and a bounded function `f` on `G`,
-the *fiber average* `x ↦ n (k ↦ f (x * ψ k))` (`TauCeti.UCB.fiberAverage`) is again bounded by
-`‖f‖`, and it commutes with left translations. When `n` is left invariant, its value at `x`
-depends only on the coset `x * ψ.range`, hence only on `φ x`. Choosing a section `s` of `φ`, the
-function `q ↦ n (k ↦ f (s q * ψ k))` on `Q` is averaged by a mean `m` on `Q`
-(`TauCeti.Mean.extension`). Translating `f` by `g` translates this function on `Q` by `φ g`, so
-the iterated mean is left invariant when `n` and `m` are.
+The mean on $`G` is an iterated mean. For a mean $`n` on $`K` and a bounded function $`f` on $`G`,
+the _fiber average_ $`x \mapsto n(k \mapsto f(x \cdot \psi(k)))`
+({forward}`TauCeti.UCB.fiberAverage`) is again bounded by $`\|f\|`, and it commutes with left
+translations. When $`n` is left invariant, its value at $`x` depends only on the coset
+$`x \cdot \operatorname{range} \psi`, hence only on $`\varphi x`. Choosing a section $`s` of
+$`\varphi`, the function $`q \mapsto n(k \mapsto f(s(q) \cdot \psi(k)))` on $`Q` is averaged by a
+mean $`m` on $`Q` ({forward}`TauCeti.Mean.extension`). Translating $`f` by $`g` translates this
+function on $`Q` by $`\varphi g`, so the iterated mean is left invariant when $`n` and $`m` are.
 
 In particular, semidirect products of amenable discrete groups are amenable, and a discrete group
-containing an amenable subgroup `H` of finite index is amenable: the permutation action on the
-finite coset space `G ⧸ H` maps `G` into a finite group with kernel contained in `H`. Consequently,
-a discrete group acting with a finite orbit whose point stabilizer is amenable is itself amenable.
+containing an amenable subgroup $`H` of finite index is amenable: the permutation action on the
+finite coset space $`G / H` maps $`G` into a finite group with kernel contained in $`H`.
+Consequently, a discrete group acting with a finite orbit whose point stabilizer is amenable is
+itself amenable.
 
-A product `G × H` of discrete groups is the extension of `G` by `H` through the right factor
-inclusion `MonoidHom.inr` and the first projection `MonoidHom.fst`, whose kernel is the range of
-the inclusion. Along the section `x ↦ (x, 1)`, the iterated mean of this extension is the product
-mean `m.prod n` of `TauCeti.GroupTheory.Amenable.Prod`.
+A product $`G \times H` of discrete groups is the extension of $`G` by $`H` through the right factor
+inclusion {name}`MonoidHom.inr` and the first projection {name}`MonoidHom.fst`, whose kernel is the
+range of the inclusion. Along the section $`x \mapsto (x, 1)`, the iterated mean of this extension
+is the product mean $`\operatorname{prod}(m, n)` of {module}`TauCeti.GroupTheory.Amenable.Prod`.
 
 ## Main definitions
 
-* `TauCeti.UCB.fiberAverage ψ n`: the fiber average `f ↦ (x ↦ n (k ↦ f (x * ψ k)))`.
-* `TauCeti.Mean.extension ψ n s m`: the iterated mean `f ↦ m (q ↦ n (k ↦ f (s q * ψ k)))`.
+* {forward}`TauCeti.UCB.fiberAverage` applied to ψ and n: the fiber average
+  $`f \mapsto (x \mapsto n(k \mapsto f(x \cdot \psi(k))))`.
+* {forward}`TauCeti.Mean.extension` applied to ψ, n, s and m: the iterated mean
+  $`f \mapsto m(q \mapsto n(k \mapsto f(s(q) \cdot \psi(k))))`.
 
 ## Main results
 
-* `TauCeti.Mean.IsLeftInvariant.extension`: the iterated mean of left-invariant means along a
-  section of `φ` is left invariant when `φ.ker ≤ ψ.range`.
-* `TauCeti.Amenable.of_ker_le_range`, `TauCeti.AddAmenable.of_ker_le_range`: if `φ.ker ≤ ψ.range`
-  and `K`, `Q` are amenable discrete groups, then `G` is amenable for every group topology.
-* `TauCeti.amenable_iff_ker_and_codomain_of_surjective`,
-  `TauCeti.addAmenable_iff_ker_and_codomain_of_surjective`: a discrete group with a surjective
-  homomorphism `φ` onto a discrete group `Q` is amenable exactly when `φ.ker` and `Q` are.
-* `TauCeti.amenable_iff_subgroup_quotient`, `TauCeti.addAmenable_iff_addSubgroup_quotient`: a
-  discrete group with a normal subgroup `N` is amenable exactly when `N` and `G ⧸ N` are.
-* `TauCeti.Amenable.of_subgroup_quotient`, `TauCeti.AddAmenable.of_addSubgroup_quotient`: a
-  discrete group is amenable when it has an amenable normal subgroup with amenable quotient.
-* `TauCeti.Amenable.semidirectProduct`: a semidirect product of amenable discrete groups is
+* {forward}`TauCeti.Mean.IsLeftInvariant.extension`: the iterated mean of left-invariant means along
+  a section of $`\varphi` is left invariant when $`\ker \varphi \le \operatorname{range} \psi`.
+* {forward}`TauCeti.Amenable.of_ker_le_range`, {forward}`TauCeti.AddAmenable.of_ker_le_range`: if
+  $`\ker \varphi \le \operatorname{range} \psi` and $`K`, $`Q` are amenable discrete groups, then
+  $`G` is amenable for every group topology.
+* {forward}`TauCeti.amenable_iff_ker_and_codomain_of_surjective`,
+  {forward}`TauCeti.addAmenable_iff_ker_and_codomain_of_surjective`: a discrete group with a
+  surjective homomorphism $`\varphi` onto a discrete group $`Q` is amenable exactly when
+  $`\ker \varphi` and $`Q` are.
+* {forward}`TauCeti.amenable_iff_subgroup_quotient`,
+  {forward}`TauCeti.addAmenable_iff_addSubgroup_quotient`: a discrete group with a normal subgroup
+  $`N` is amenable exactly when $`N` and $`G / N` are.
+* {forward}`TauCeti.Amenable.of_subgroup_quotient`,
+  {forward}`TauCeti.AddAmenable.of_addSubgroup_quotient`: a discrete group is amenable when it has
+  an amenable normal subgroup with amenable quotient.
+* {forward}`TauCeti.Amenable.semidirectProduct`: a semidirect product of amenable discrete groups is
   amenable for every group topology.
-* `TauCeti.Amenable.of_finiteIndex`: a discrete group with a finite-index amenable subgroup is
-  amenable.
-* `TauCeti.Amenable.of_finite_orbit`: a discrete group acting with a finite orbit and amenable
-  point stabilizer is amenable.
-* `TauCeti.Mean.extension_inr_eq_prod`: for discrete groups, the iterated mean of the extension
-  `H → G × H → G` along `x ↦ (x, 1)` is the product mean.
+* {forward}`TauCeti.Amenable.of_finiteIndex`: a discrete group with a finite-index amenable subgroup
+  is amenable.
+* {forward}`TauCeti.Amenable.of_finite_orbit`: a discrete group acting with a finite orbit and
+  amenable point stabilizer is amenable.
+* {forward}`TauCeti.Mean.extension_inr_eq_prod`: for discrete groups, the iterated mean of the
+  extension $`H \to G \times H \to G` along $`x \mapsto (x, 1)` is the product mean.
 
 ## References
 
-* A. Garrido, *An introduction to amenable groups*, Proposition 2.2.
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Proposition G.2.2.
+* A. Garrido, _An introduction to amenable groups_, Proposition 2.2.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Proposition G.2.2.
 -/
 
 public section
@@ -87,8 +100,9 @@ variable {G K Q : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G]
 
 namespace UCB
 
-/-- The fiber average `x ↦ n (k ↦ f (x * ψ k))` of a bounded function `f` on a discrete group
-`G`, for a mean `n` on a discrete group `K` mapping to `G` by `ψ`. -/
+/-- The fiber average $`x \mapsto n(k \mapsto f(x \cdot \psi(k)))` of a bounded function $`f` on a
+discrete group {lean}`G`, for a mean {lean}`n` on a discrete group {lean}`K` mapping to {lean}`G` by
+{lean}`ψ`. -/
 def fiberAverage (ψ : K →* G) (n : Mean K) : UCB G →ₗ[ℝ] UCB G where
   toFun f := (discreteAlgEquiv G).symm <|
     .ofNormedAddCommGroupDiscrete (fun x => n (compRightAlgHomOfDiscrete (x * ψ ·) f)) ‖f‖
@@ -132,8 +146,8 @@ theorem fiberAverage_leftTranslation (ψ : K →* G) (n : Mean K) (g : G) (f : U
   ext k
   simp [leftTranslation_apply, mul_assoc]
 
-/-- For a left-invariant mean `n`, the fiber average is invariant under right multiplication by
-the image of `ψ`. -/
+/-- For a left-invariant mean {lean}`n`, the fiber average is invariant under right multiplication
+by the image of {lean}`ψ`. -/
 theorem fiberAverage_apply_mul {n : Mean K} (hn : n.IsLeftInvariant) (ψ : K →* G) (f : UCB G)
     (x : G) (k : K) :
     (fiberAverage ψ n f : G →ᵇ ℝ) (x * ψ k) = (fiberAverage ψ n f : G →ᵇ ℝ) x := by
@@ -145,8 +159,8 @@ theorem fiberAverage_apply_mul {n : Mean K} (hn : n.IsLeftInvariant) (ψ : K →
     simp [mul_assoc]
   rw [fiberAverage_apply, fiberAverage_apply, this, hn.apply_leftTranslation]
 
-/-- For a left-invariant mean `n` and `φ.ker ≤ ψ.range`, the value of the fiber average at `x`
-depends only on `φ x`. -/
+/-- For a left-invariant mean {lean}`n` and {lean}`φ.ker ≤ ψ.range`, the value of the fiber average
+at {lean}`x` depends only on {lean}`φ x`. -/
 theorem fiberAverage_apply_eq_of_map_eq {n : Mean K} (hn : n.IsLeftInvariant) {ψ : K →* G}
     {φ : G →* Q} (h : φ.ker ≤ ψ.range) (f : UCB G) {x y : G} (hxy : φ x = φ y) :
     (fiberAverage ψ n f : G →ᵇ ℝ) x = (fiberAverage ψ n f : G →ᵇ ℝ) y := by
@@ -159,22 +173,24 @@ namespace Mean
 
 variable [TopologicalSpace Q] [DiscreteTopology Q]
 
-/-- The iterated mean `f ↦ m (q ↦ n (k ↦ f (s q * ψ k)))` on a discrete group `G`, built from a
-mean `n` on `K`, a homomorphism `ψ : K →* G`, a map `s : Q → G` and a mean `m` on `Q`. -/
+/-- The iterated mean $`f \mapsto m(q \mapsto n(k \mapsto f(s(q) \cdot \psi(k))))` on a discrete
+group {lean}`G`, built from a mean {lean}`n` on {lean}`K`, a homomorphism {lean}`ψ : K →* G`, a map
+$`s : Q \to G` and a mean {lean}`m` on {lean}`Q`. -/
 def extension (ψ : K →* G) (n : Mean K) (s : Q → G) (m : Mean Q) : Mean G :=
   mk₀ ((m.mapOfDiscrete s).toPositiveLinearMap.toLinearMap ∘ₗ UCB.fiberAverage ψ n)
     (fun f hf => map_nonneg (m.mapOfDiscrete s) (by
       simpa using UCB.monotone_fiberAverage ψ n hf))
     (by simp)
 
-/-- The iterated mean formula: `extension ψ n s m f = m (q ↦ n (k ↦ f (s q * ψ k)))`. -/
+/-- The iterated mean formula: {lean}`extension ψ n s m f`
+$`= m(q \mapsto n(k \mapsto f(s(q) \cdot \psi(k))))`. -/
 @[simp]
 theorem extension_apply (ψ : K →* G) (n : Mean K) (s : Q → G) (m : Mean Q) (f : UCB G) :
     extension ψ n s m f = m.mapOfDiscrete s (UCB.fiberAverage ψ n f) :=
   mk₀_apply _ _ _ f
 
-/-- If `φ.ker ≤ ψ.range` and `s` is a section of `φ`, then the iterated mean of left-invariant
-means `n` on `K` and `m` on `Q` is left invariant. -/
+/-- If {lean}`φ.ker ≤ ψ.range` and {lean}`s` is a section of {lean}`φ`, then the iterated mean of
+left-invariant means {lean}`n` on {lean}`K` and {lean}`m` on {lean}`Q` is left invariant. -/
 theorem IsLeftInvariant.extension {n : Mean K} {m : Mean Q} (hn : n.IsLeftInvariant)
     (hm : m.IsLeftInvariant) {ψ : K →* G} {φ : G →* Q} (h : φ.ker ≤ ψ.range) {s : Q → G}
     (hs : ∀ q, φ (s q) = q) : (Mean.extension ψ n s m).IsLeftInvariant := by
@@ -192,8 +208,9 @@ end Mean
 
 end DiscreteMiddle
 
-/-- If `ψ : K →* G` and `φ : G →* Q` are homomorphisms with `φ.ker ≤ ψ.range` and `K`, `Q` are
-amenable discrete groups, then `G` is amenable for every group topology on `G`. -/
+/-- If {lean}`ψ : K →* G` and {lean}`φ : G →* Q` are homomorphisms with {lean}`φ.ker ≤ ψ.range` and
+{lean}`K`, {lean}`Q` are amenable discrete groups, then {lean}`G` is amenable for every group
+topology on {lean}`G`. -/
 theorem Amenable.of_ker_le_range {G K Q : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [Group K] [TopologicalSpace K] [DiscreteTopology K]
     [Group Q] [TopologicalSpace Q] [DiscreteTopology Q] [Amenable K] [Amenable Q]
@@ -207,16 +224,16 @@ theorem Amenable.of_ker_le_range {G K Q : Type*} [Group G] [TopologicalSpace G]
   obtain ⟨m, hm⟩ := Amenable.exists_isLeftInvariant (G := φ.range)
   exact ⟨⟨_, hn.extension hm (φ.ker_rangeRestrict ▸ h) (Function.surjInv_eq hφ)⟩⟩
 
-/-- A discrete group `G` with a surjective homomorphism `φ` onto a discrete group `Q` is amenable
-exactly when the kernel of `φ` and `Q` are amenable. -/
+/-- A discrete group {lean}`G` with a surjective homomorphism {lean}`φ` onto a discrete group
+{lean}`Q` is amenable exactly when the kernel of {lean}`φ` and {lean}`Q` are amenable. -/
 theorem amenable_iff_ker_and_codomain_of_surjective {G Q : Type*} [Group G] [TopologicalSpace G]
     [DiscreteTopology G] [Group Q] [TopologicalSpace Q] [DiscreteTopology Q] {φ : G →* Q}
     (hφ : Function.Surjective φ) : Amenable G ↔ Amenable φ.ker ∧ Amenable Q :=
   ⟨fun _ => ⟨inferInstance, .of_surjective φ hφ⟩,
     fun ⟨_, _⟩ => .of_ker_le_range φ.ker.subtype φ (by simp)⟩
 
-/-- A discrete group with a normal subgroup `N` is amenable exactly when `N` and `G ⧸ N` are
-amenable. -/
+/-- A discrete group with a normal subgroup {lean}`N` is amenable exactly when {lean}`N` and
+$`G / N` are amenable. -/
 theorem amenable_iff_subgroup_quotient {G : Type*} [Group G] [TopologicalSpace G]
     [DiscreteTopology G] (N : Subgroup G) [N.Normal] :
     Amenable G ↔ Amenable N ∧ Amenable (G ⧸ N) := by
@@ -268,16 +285,18 @@ variable {A B K Q : Type*} [AddGroup A] [TopologicalSpace A] [DiscreteTopology A
   [AddGroup K] [TopologicalSpace K] [DiscreteTopology K]
   [AddGroup Q] [TopologicalSpace Q] [DiscreteTopology Q]
 
-/-- If `ψ : K →+ B` and `φ : B →+ Q` are homomorphisms with `φ.ker ≤ ψ.range` and `K`, `Q` are
-amenable discrete additive groups, then `B` is amenable for every additive-group topology on `B`. -/
+/-- If {lean}`ψ : K →+ B` and {lean}`φ : B →+ Q` are homomorphisms with {lean}`φ.ker ≤ ψ.range` and
+{lean}`K`, {lean}`Q` are amenable discrete additive groups, then {lean}`B` is amenable for every
+additive-group topology on {lean}`B`. -/
 theorem AddAmenable.of_ker_le_range [AddAmenable K] [AddAmenable Q] (ψ : K →+ B) (φ : B →+ Q)
     (h : φ.ker ≤ ψ.range) : AddAmenable B :=
   ⟨.of_ker_le_range ψ.toMultiplicative φ.toMultiplicative (AddSubgroup.toSubgroup.monotone h)⟩
 
 attribute [to_additive existing] Amenable.of_ker_le_range
 
-/-- A discrete additive group `A` with a surjective homomorphism `φ` onto a discrete additive group
-`Q` is amenable exactly when the kernel of `φ` and `Q` are amenable. -/
+/-- A discrete additive group {lean}`A` with a surjective homomorphism {lean}`φ` onto a discrete
+additive group {lean}`Q` is amenable exactly when the kernel of {lean}`φ` and {lean}`Q` are
+amenable. -/
 theorem addAmenable_iff_ker_and_codomain_of_surjective {φ : A →+ Q} (hφ : Function.Surjective φ) :
     AddAmenable A ↔ AddAmenable φ.ker ∧ AddAmenable Q :=
   ⟨fun _ => ⟨inferInstance, .of_surjective φ hφ⟩,
@@ -286,8 +305,8 @@ theorem addAmenable_iff_ker_and_codomain_of_surjective {φ : A →+ Q} (hφ : Fu
 attribute [to_additive existing addAmenable_iff_ker_and_codomain_of_surjective]
   amenable_iff_ker_and_codomain_of_surjective
 
-/-- A discrete additive group with a normal additive subgroup `N` is amenable exactly when `N` and
-`A ⧸ N` are amenable. -/
+/-- A discrete additive group with a normal additive subgroup {lean}`N` is amenable exactly when
+{lean}`N` and $`A / N` are amenable. -/
 theorem addAmenable_iff_addSubgroup_quotient (N : AddSubgroup A) [N.Normal] :
     AddAmenable A ↔ AddAmenable N ∧ AddAmenable (A ⧸ N) := by
   have := QuotientAddGroup.discreteTopology (isOpen_discrete (N : Set A))
@@ -311,19 +330,21 @@ section Prod
 variable {G H : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G]
   [Group H] [TopologicalSpace H] [DiscreteTopology H]
 
-/-- Along the right factor inclusion `H →* G × H`, the fiber average of a bounded function `f` on
-`G × H` at `(x, 1)` is the mean `n (f (x, ·))` of the slice of `f` at `x`. -/
+/-- Along the right factor inclusion {lean}`H →* G × H`, the fiber average of a bounded function
+{lean}`f` on $`G \times H` at $`(x, 1)` is the mean $`n (f (x, \cdot))` of the slice of {lean}`f` at
+{lean}`x`. -/
 theorem UCB.fiberAverage_inr_apply_mk_one (n : Mean H) (f : UCB (G × H)) (x : G) :
     (UCB.fiberAverage (MonoidHom.inr G H) n f : G × H →ᵇ ℝ) (x, 1) =
       (UCB.applyRight n.toContinuousLinearMap f : G →ᵇ ℝ) x := by
   rw [UCB.fiberAverage_apply, UCB.applyRight_apply, Mean.coe_toContinuousLinearMap]
   exact congrArg n (UCB.ext fun y => by simp)
 
-/-- **Products as extensions.** A product `G × H` of discrete groups is the extension of `G` by
-`H` through the right factor inclusion `MonoidHom.inr` and the first projection `MonoidHom.fst`,
-whose kernel is the range of the inclusion (`MonoidHom.range_inr`, `MonoidHom.ker_fst`). Along
-the section `x ↦ (x, 1)` of the projection, the iterated mean `Mean.extension` of this extension
-is the product mean `m.prod n`. -/
+/-- *Products as extensions.* A product $`G \times H` of discrete groups is the extension of
+{lean}`G` by {lean}`H` through the right factor inclusion {name}`MonoidHom.inr` and the first
+projection {name}`MonoidHom.fst`, whose kernel is the range of the inclusion
+({name (scope := "TauCeti.Algebra.Group.Subgroup.Prod")}`MonoidHom.range_inr`,
+{name}`MonoidHom.ker_fst`). Along the section $`x \mapsto (x, 1)` of the projection, the iterated
+mean {name}`Mean.extension` of this extension is the product mean {lean}`m.prod n`. -/
 theorem Mean.extension_inr_eq_prod (m : Mean G) (n : Mean H) :
     Mean.extension (MonoidHom.inr G H) n (fun x => (x, 1)) m = m.prod n :=
   Mean.ext fun f => by

@@ -10,28 +10,31 @@ public import TauCeti.GroupTheory.GraphOfGroups.Cyclic
 import TauCeti.GroupTheory.CrossedCocycle.FreeGroup
 import TauCeti.GroupTheory.CrossedCocycle.Presented
 import TauCeti.GroupTheory.PresentedGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed cocycles on the discrete tame group
 
-The discrete tame group is the group with generators `τ` and `F` and the relation
-`F * τ * F⁻¹ = τ ^ q`. Let `τ` act trivially on a group `H`, and let `F` act by an automorphism `θ`.
-Then the crossed cocycles are the pairs `(x, y)` with `y * θ x = x ^ q * y`. If `H` is commutative,
-the relation is `θ x = x ^ q`, with no condition on `y`. For the inversion on the multiplicative
-group it says that `x ^ (q + 1) = 1`.
+The discrete tame group is the group with generators $`\tau` and $`F` and the relation
+$`F \cdot \tau \cdot F^{-1} = \tau^q`. Let $`\tau` act trivially on a group $`H`, and let $`F` act
+by an automorphism $`\theta`. Then the crossed cocycles are the pairs $`(x, y)` with
+$`y \cdot \theta(x) = x^q \cdot y`. If $`H` is commutative, the relation is $`\theta x = x^q`, with
+no condition on $`y`. For the inversion on the multiplicative group it says that $`x^{q + 1} = 1`.
 
 The proof uses the description of the crossed cocycles on a presented group,
-`TauCeti.CrossedCocycle.presentedGroupEquiv`.
+{name}`TauCeti.CrossedCocycle.presentedGroupEquiv`.
 
 ## Main declarations
 
-* `TauCeti.CrossedCocycle.tameEquiv`: crossed cocycles on the discrete tame group.
-* `TauCeti.CrossedCocycle.tameEquivOfComm`: the case of a commutative coefficient group.
+* {forward}`TauCeti.CrossedCocycle.tameEquiv`: crossed cocycles on the discrete tame group.
+* {forward}`TauCeti.CrossedCocycle.tameEquivOfComm`: the case of a commutative coefficient group.
 
 ## References
 
-* J.-F. Dat, D. Helm, R. Kurinczuk and G. Moss, *Moduli of Langlands parameters*, §1.
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*, §VIII.1.
+* J.-F. Dat, D. Helm, R. Kurinczuk and G. Moss, _Moduli of Langlands parameters_, §1.
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_, §VIII.1.
 -/
 
 public section
@@ -42,8 +45,9 @@ open GraphOfGroups
 
 variable {H : Type*} [Group H] {q : ℕ}
 
-/-- The value of a crossed cocycle on the free group at the relator `F * τ * F⁻¹ * τ ^ (-q)`, for
-`τ = FreeGroup.of false` with trivial action and `F = FreeGroup.of true`. -/
+/-- The value of a crossed cocycle on the free group at the relator
+$`F \cdot \tau \cdot F^{-1} \cdot \tau^{-q}`, for {forward_lean}`τ = FreeGroup.of false` with
+trivial action and {forward_lean}`F = FreeGroup.of true`. -/
 private theorem ofFreeGroup_baumslagSolitarRelator_eq_one_iff {α : FreeGroup Bool →* MulAut H}
     (hα : α (.of false) = 1) (x : Bool → H) :
     (ofFreeGroup x : CrossedCocycle α) (baumslagSolitarRelator (q : ℤ) 1) = 1 ↔
@@ -60,11 +64,12 @@ private theorem ofFreeGroup_baumslagSolitarRelator_eq_one_iff {α : FreeGroup Bo
     | succ k ih => simp [pow_succ, apply_mul, hα, ih]
   simp [apply_mul, hpow, hα]
 
-/-- **Crossed cocycles on the discrete tame group** `PresentedGroup {baumslagSolitarRelator q 1}`.
-Let `τ = PresentedGroup.of false` be the inertia generator, `F = PresentedGroup.of true` the
-Frobenius element, and `θ = α F`. The relator is `F * τ * F⁻¹ * τ ^ (-q)`. If `τ` acts trivially,
-then the crossed cocycles are the pairs `(x, y)` of values at `τ` and `F` with
-`y * θ x = x ^ q * y`. -/
+/-- *Crossed cocycles on the discrete tame group*
+{lean}`PresentedGroup {baumslagSolitarRelator q 1}`. Let {forward_lean}`τ = PresentedGroup.of false`
+be the inertia generator, {forward_lean}`F = PresentedGroup.of true` the Frobenius element, and
+$`\theta = \alpha F`. The relator is $`F \cdot \tau \cdot F^{-1} \cdot \tau^{-q}`. If $`\tau` acts
+trivially, then the crossed cocycles are the pairs $`(x, y)` of values at $`\tau` and $`F` with
+$`y \cdot \theta(x) = x^q \cdot y`. -/
 noncomputable def tameEquiv {α : PresentedGroup {baumslagSolitarRelator (q : ℤ) 1} →* MulAut H}
     (hα : α (.of false) = 1) :
     CrossedCocycle α ≃ {z : H × H // z.2 * α (.of true) z.1 = z.1 ^ q * z.2} :=
@@ -100,10 +105,11 @@ section Comm
 variable {H : Type*} [CommGroup H]
   {α : PresentedGroup {baumslagSolitarRelator (q : ℤ) 1} →* MulAut H} (hα : α (.of false) = 1)
 
-/-- **Crossed cocycles on the discrete tame group with commutative coefficients.** Let
-`τ = PresentedGroup.of false` act trivially, and let `F = PresentedGroup.of true` act by `θ = α F`.
-The crossed cocycles are the pairs of an element `x` with `θ x = x ^ q`, the value at `τ`, and an
-arbitrary element, the value at `F`. -/
+/-- *Crossed cocycles on the discrete tame group with commutative coefficients.* Let
+{forward_lean}`τ = PresentedGroup.of false` act trivially, and let
+{forward_lean}`F = PresentedGroup.of true` act by $`\theta = \alpha F`. The crossed cocycles are the
+pairs of an element $`x` with $`\theta x = x^q`, the value at $`\tau`, and an arbitrary element, the
+value at $`F`. -/
 noncomputable def tameEquivOfComm : CrossedCocycle α ≃ {x : H // α (.of true) x = x ^ q} × H :=
   (tameEquiv hα).trans <| (Equiv.subtypeEquivRight fun z ↦ by
     rw [mul_comm (z.1 ^ q), mul_right_inj]).trans Equiv.prodSubtypeFstEquivSubtypeProd

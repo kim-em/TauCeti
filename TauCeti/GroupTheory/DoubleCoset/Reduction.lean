@@ -9,12 +9,14 @@ import Mathlib.GroupTheory.QuotientGroup.Defs
 public import TauCeti.GroupTheory.Torsion.Basic
 public import TauCeti.RepresentationTheory.Induction.Mackey.Subgroup
 
+set_option doc.verso true
+
 /-!
 # Reduction of double-coset stabilizers
 
-Consider a class `Γ g K` in `Γ \ G / K`. In level coordinates its stabilizer is
-`K ∩ g⁻¹ Γ g`. A local projection need not be faithful on the ambient group `G`:
-faithfulness on `Γ` suffices to detect elements of this stabilizer. If the projection
+Consider a class $`\Gamma g K` in $`\Gamma \backslash G / K`. In level coordinates its stabilizer is
+$`K \cap g^{-1} \Gamma g`. A local projection need not be faithful on the ambient group $`G`:
+faithfulness on $`\Gamma` suffices to detect elements of this stabilizer. If the projection
 on the stabilizer factors through an integral group, reduction from that group is faithful on
 the stabilizer whenever the latter is torsion and the reduction kernel is torsion-free.
 -/
@@ -26,9 +28,9 @@ namespace TauCeti
 variable {G A B C : Type*} [Group G] [MulOneClass A] [Group B] [MulOneClass C]
   {Γ K : Subgroup G} {g : G}
 
-/-- Reduction is injective on a torsion double-coset stabilizer if the local projection `π` is
-injective on `Γ`, its restriction to `K ∩ g⁻¹Γg` factors as `j ∘ ρ` through the integral group
-`B`, and the kernel of the reduction `r` is torsion-free. -/
+/-- Reduction is injective on a torsion double-coset stabilizer if the local projection {lean}`π` is
+injective on {lean}`Γ`, its restriction to $`K \cap g^{-1} \Gamma g` factors as $`j \circ \rho`
+through the integral group {lean}`B`, and the kernel of the reduction {lean}`r` is torsion-free. -/
 theorem injective_mackey_reduction_of_isMulTorsionFree_ker
     {π : G →* A} (hπ : Set.InjOn π Γ) {j : B →* A} {ρ : mackeySubgroup g⁻¹ Γ K →* B}
     (hρ : j.comp ρ = π.domRestrict (mackeySubgroup g⁻¹ Γ K))
@@ -57,8 +59,9 @@ theorem injective_mackey_reduction_of_isMulTorsionFree_ker
       MonoidHom.comp_apply] using hst
   exact hinj (hq ⟨s, rfl⟩ ⟨t, rfl⟩ he)
 
-/-- If a reduction `r` of `K` is injective on the level-side stabilizer `K ∩ g⁻¹Γg`,
-then any sublevel `J ≤ K` in its kernel has trivial stabilizer `Γ ∩ gJg⁻¹`. -/
+/-- If a reduction {lean}`r` of {lean}`K` is injective on the level-side stabilizer
+$`K \cap g^{-1} \Gamma g`, then any sublevel $`J \le K` in its kernel has trivial stabilizer
+$`\Gamma \cap g J g^{-1}`. -/
 theorem mackeySubgroup_eq_bot_of_le_ker {J : Subgroup G} (hle : J ≤ K) {r : K →* A}
     (hinj : Function.Injective (r.comp (mackeyToK g⁻¹ Γ K)))
     (hred : J.subgroupOf K ≤ r.ker) : mackeySubgroup g J Γ = ⊥ := by
@@ -93,7 +96,7 @@ theorem injective_mackey_reduction_of_eq_bot {J : Subgroup G} {r : K →* A}
   exact Subtype.ext (by simpa only [u, OneMemClass.coe_one] using congrArg Subtype.val hu)
 
 /-- An injective homomorphism from the level-side stabilizer into a group gives divisibility
-of `Nat.card` for the conjugate stabilizer in `Γ`. -/
+of {name}`Nat.card` for the conjugate stabilizer in {lean}`Γ`. -/
 theorem natCard_mackeySubgroup_dvd_of_injective {f : mackeySubgroup g⁻¹ Γ K →* B}
     (hf : Function.Injective f) : Nat.card (mackeySubgroup g K Γ) ∣ Nat.card B := by
   rw [← Nat.card_congr (mackeySubgroupInvEquiv Γ K g).toEquiv]

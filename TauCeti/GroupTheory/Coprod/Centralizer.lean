@@ -11,25 +11,29 @@ import TauCeti.Algebra.Group.ULift
 import TauCeti.GroupTheory.Coprod.Factors
 import TauCeti.GroupTheory.CoprodI.Centralizer
 import TauCeti.GroupTheory.Subgroup.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers of factor elements in a free product of two groups
 
-In the free product `G ∗ H` of two groups, the centralizer of a nontrivial element `g` of `G` is
-the centralizer of `g` in `G`, and likewise for `H`. This is the case of the family
-`Monoid.Coprod.Factors G H` indexed by `Bool` (`Monoid.Coprod.equivCoprodI`) of the description of
-the centralizers of factor elements of a free product (`Monoid.CoprodI.centralizer_of_eq_map`).
+In the free product $`G * H` of two groups, the centralizer of a nontrivial element $`g` of $`G` is
+the centralizer of $`g` in $`G`, and likewise for $`H`. This is the case of the family
+{forward_lean}`Monoid.Coprod.Factors G H` indexed by {name}`Bool`
+({name}`Monoid.Coprod.equivCoprodI`) of the description of the centralizers of factor elements of a
+free product ({name}`Monoid.CoprodI.centralizer_of_eq_map`).
 
 ## Main results
 
-* `Monoid.Coprod.centralizer_inl_eq_map`: the centralizer of `inl g`, for `g ≠ 1`, is the image
-  of the centralizer of `g` in `G`.
-* `Monoid.Coprod.centralizer_inr_eq_map`: the centralizer of `inr h`, for `h ≠ 1`, is the image
-  of the centralizer of `h` in `H`.
+* {forward}`Monoid.Coprod.centralizer_inl_eq_map`: the centralizer of {name}`Monoid.Coprod.inl`
+  $`g`, for $`g \ne 1`, is the image of the centralizer of $`g` in $`G`.
+* {forward}`Monoid.Coprod.centralizer_inr_eq_map`: the centralizer of {name}`Monoid.Coprod.inr`
+  $`h`, for $`h \ne 1`, is the image of the centralizer of $`h` in $`H`.
 
 ## References
 
-* R. C. Lyndon, P. E. Schupp, *Combinatorial group theory*, Springer (1977), Chapter IV, §1
+* R. C. Lyndon, P. E. Schupp, _Combinatorial group theory_, Springer (1977), Chapter IV, §1
   (the normal form theorem for free products).
 -/
 
@@ -43,8 +47,8 @@ namespace Monoid.Coprod
 
 variable {G : Type u} {H : Type v} [Group G] [Group H]
 
-/-- **Centralizers of elements of the first factor of a free product.** The centralizer in `G ∗ H`
-of a nontrivial `g ∈ G` is the centralizer of `g` in `G`. -/
+/-- *Centralizers of elements of the first factor of a free product.* The centralizer in $`G * H`
+of a nontrivial $`g \in G` is the centralizer of {lean}`g` in {lean}`G`. -/
 theorem centralizer_inl_eq_map {g : G} (hg : g ≠ 1) :
     centralizer {(inl g : G ∗ H)} = (centralizer {g}).map inl := by
   simpa using MulEquiv.centralizer_image_eq_map equivCoprodI.symm
@@ -53,8 +57,8 @@ theorem centralizer_inl_eq_map {g : G} (hg : g ≠ 1) :
       rw [Set.image_singleton]
       exact CoprodI.centralizer_of_eq_map fun h1 => hg (congrArg ULift.down h1))
 
-/-- **Centralizers of elements of the second factor of a free product.** The centralizer in
-`G ∗ H` of a nontrivial `h ∈ H` is the centralizer of `h` in `H`. -/
+/-- *Centralizers of elements of the second factor of a free product.* The centralizer in
+$`G * H` of a nontrivial $`h \in H` is the centralizer of {lean}`h` in {lean}`H`. -/
 theorem centralizer_inr_eq_map {h : H} (hh : h ≠ 1) :
     centralizer {(inr h : G ∗ H)} = (centralizer {h}).map inr := by
   simpa using MulEquiv.centralizer_image_eq_map equivCoprodI.symm

@@ -7,69 +7,79 @@ module
 
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Parametric
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Refining a generalised equation: splitting items and adding bases
 
-Let `Ω` be a generalised equation over `F = F(A)` with `ρ` items. This file defines two operations
-on `Ω`, cutting its items into pieces and adding new bases, and relates the points, solutions and
-section partitions of the result to those of `Ω`, under the conditions stated below.
+Let $`\Omega` be a generalised equation over $`F = F(A)` with $`\rho` items. This file defines two
+operations on $`\Omega`, cutting its items into pieces and adding new bases, and relates the points,
+solutions and section partitions of the result to those of $`\Omega`, under the conditions stated
+below.
 
-* *Splitting items* (`TauCeti.GenEq.splitItems`). An order embedding
-  `bd : {0, …, ρ} ↪ {0, …, n}` of boundaries cuts the item `h_k` of `Ω` into the items
-  `h'_{bd k}, …, h'_{bd (k+1) - 1}` of an equation with `n` items, the end-points of the bases and
-  the boundary connections being moved along `bd`; a constant base goes to the last piece of its
-  item, and the items before `bd 0` and from `bd ρ` on are free. When no constant item is cut, the
-  equations of the result are those of `Ω` with every item replaced by the word of its pieces
-  (`TauCeti.GenEq.equations_splitItems`), so the points of its system are the tuples whose
-  products over the pieces are points of `Ω*` (`TauCeti.GenEq.mem_V_splitItems_iff`). When `bd`
-  fixes the end boundaries, a solution of `Ω` whose words are cut into nonempty pieces is a
-  solution of the result (`TauCeti.GenEq.Solution.splitItems`). For one cut this is the
-  introduction of a boundary by the elementary transformation ET5 of Makanin's process
-  (Kharlampovich–Myasnikov, §5.1, second kind), without the boundary connection that ET5 adds
-  through the new boundary.
-* *Adding bases* (`TauCeti.GenEq.addBases`). New dual pairs of variable bases, indexed by a finite
-  type with an involution, are added to those of `Ω`. The points of the result are the points of
-  `Ω*` satisfying the new basic equations (`TauCeti.GenEq.mem_V_addBases_iff`), and a solution of
-  `Ω` satisfying them letter by letter is a solution of the result
-  (`TauCeti.GenEq.Solution.addBases`). The bases, constant bases and boundary connections of `Ω`
-  are kept; `TauCeti.GenEq.ofBases` is the generalised equation given by such bases alone.
+* _Splitting items_ ({forward}`TauCeti.GenEq.splitItems`). An order embedding
+  $`\operatorname{bd} : \{0, \ldots, \rho\} \hookrightarrow \{0, \ldots, n\}` of boundaries cuts the
+  item $`h_k` of $`\Omega` into the items $`h'_{bd k}, \ldots, h'_{bd (k+1) - 1}` of an equation
+  with $`n` items, the end-points of the bases and the boundary connections being moved along
+  $`\operatorname{bd}`; a constant base goes to the last piece of its item, and the items before
+  $`\operatorname{bd}(0)` and from $`bd \rho` on are free. When no constant item is cut, the
+  equations of the result are those of $`\Omega` with every item replaced by the word of its pieces
+  ({forward}`TauCeti.GenEq.equations_splitItems`), so the points of its system are the tuples whose
+  products over the pieces are points of $`\Omega^*`
+  ({forward}`TauCeti.GenEq.mem_V_splitItems_iff`). When $`\operatorname{bd}` fixes the end
+  boundaries, a solution of $`\Omega` whose words are cut into nonempty pieces is a solution of the
+  result ({forward}`TauCeti.GenEq.Solution.splitItems`). For one cut this is the introduction of a
+  boundary by the elementary transformation ET5 of Makanin's process (Kharlampovich–Myasnikov, §5.1,
+  second kind), without the boundary connection that ET5 adds through the new boundary.
+* _Adding bases_ ({forward}`TauCeti.GenEq.addBases`). New dual pairs of variable bases, indexed by a
+  finite type with an involution, are added to those of $`\Omega`. The points of the result are the
+  points of $`\Omega^*` satisfying the new basic equations
+  ({forward}`TauCeti.GenEq.mem_V_addBases_iff`), and a solution of $`\Omega` satisfying them letter
+  by letter is a solution of the result ({forward}`TauCeti.GenEq.Solution.addBases`). The bases,
+  constant bases and boundary connections of $`\Omega` are kept; {name}`TauCeti.GenEq.ofBases` is
+  the generalised equation given by such bases alone.
 
-Section partitions are transported: a partition of the closed sections of `Ω` gives the pieces of
-an item the kind of the item when `bd` fixes the end boundaries
-(`TauCeti.GenEq.SectionPartition.splitItems`), and survives the addition of bases all of whose
-items have one kind (`TauCeti.GenEq.SectionPartition.addBases`).
+Section partitions are transported: a partition of the closed sections of $`\Omega` gives the pieces
+of an item the kind of the item when $`\operatorname{bd}` fixes the end boundaries
+({forward}`TauCeti.GenEq.SectionPartition.splitItems`), and survives the addition of bases all of
+whose items have one kind ({forward}`TauCeti.GenEq.SectionPartition.addBases`).
 
-In the second minimal replacement of Kharlampovich and Myasnikov ([IFT], Lemma 29) the content of
+In the second minimal replacement of Kharlampovich and Myasnikov (\[IFT\], Lemma 29) the content of
 the periodic sections is transferred to the parametric part by new bases; the equations of the
-transfer are obtained from `Ω` by these two operations, the items of the periodic sections and of
-the parameters being cut and the pieces identified by new bases.
+transfer are obtained from $`\Omega` by these two operations, the items of the periodic sections and
+of the parameters being cut and the pieces identified by new bases.
 
 ## Main definitions
 
-* `TauCeti.GenEq.splitItems`, `TauCeti.GenEq.Solution.splitItems`: splitting items along an order
-  embedding of boundaries, and the solution with cut words.
-* `TauCeti.GenEq.lastPiece`: the last piece of an item.
-* `TauCeti.GenEq.splitItemsWord`: a word in the items of `Ω` with every item replaced by the word
-  of its pieces.
-* `TauCeti.GenEq.addBases`, `TauCeti.GenEq.Solution.addBases`: adding variable bases, and a
-  solution satisfying the new basic equations.
-* `TauCeti.GenEq.SectionPartition.splitItems`, `TauCeti.GenEq.SectionPartition.addBases`: section
-  partitions under these operations.
+* {forward}`TauCeti.GenEq.splitItems`, {forward}`TauCeti.GenEq.Solution.splitItems`: splitting items
+  along an order embedding of boundaries, and the solution with cut words.
+* {forward}`TauCeti.GenEq.lastPiece`: the last piece of an item.
+* {forward}`TauCeti.GenEq.splitItemsWord`: a word in the items of $`\Omega` with every item replaced
+  by the word of its pieces.
+* {forward}`TauCeti.GenEq.addBases`, {forward}`TauCeti.GenEq.Solution.addBases`: adding variable
+  bases, and a solution satisfying the new basic equations.
+* {forward}`TauCeti.GenEq.SectionPartition.splitItems`,
+  {forward}`TauCeti.GenEq.SectionPartition.addBases`: section partitions under these operations.
 
 ## Main results
 
-* `TauCeti.GenEq.equations_splitItems`, `TauCeti.GenEq.mem_equations_addBases_iff`: the equations
-  of the results, with the equation-by-equation forms `TauCeti.GenEq.basicEquation_splitItems`,
-  `TauCeti.GenEq.coeffEquation_splitItems`, `TauCeti.GenEq.boundaryEquation_splitItems` and
-  `TauCeti.GenEq.basicEquation_addBases_castAdd`, `TauCeti.GenEq.basicEquation_addBases_natAdd`,
-  `TauCeti.GenEq.coeffEquation_addBases`, `TauCeti.GenEq.boundaryEquation_addBases`.
-* `TauCeti.GenEq.mem_V_splitItems_iff`, `TauCeti.GenEq.mem_V_addBases_iff`: the points of the
-  systems of the results.
+* {forward}`TauCeti.GenEq.equations_splitItems`,
+  {forward}`TauCeti.GenEq.mem_equations_addBases_iff`: the equations of the results, with the
+  equation-by-equation forms {forward}`TauCeti.GenEq.basicEquation_splitItems`,
+  {forward}`TauCeti.GenEq.coeffEquation_splitItems`,
+  {forward}`TauCeti.GenEq.boundaryEquation_splitItems` and
+  {forward}`TauCeti.GenEq.basicEquation_addBases_castAdd`,
+  {forward}`TauCeti.GenEq.basicEquation_addBases_natAdd`,
+  {forward}`TauCeti.GenEq.coeffEquation_addBases`,
+  {forward}`TauCeti.GenEq.boundaryEquation_addBases`.
+* {forward}`TauCeti.GenEq.mem_V_splitItems_iff`, {forward}`TauCeti.GenEq.mem_V_addBases_iff`: the
+  points of the systems of the results.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §5.1 (ET5) and §5.4.3 (Lemma 29).
 -/
 
@@ -90,23 +100,24 @@ section SplitItems
 
 variable (Ω : GenEq A) (n : ℕ) (bd : Fin (Ω.numItems + 1) ↪o Fin (n + 1))
 
-/-- The last piece of an item after splitting along `bd`: the item preceding the boundary
-`bd (k + 1)`. -/
+/-- The last piece of an item after splitting along {lean}`bd`: the item preceding the boundary
+$`\operatorname{bd}(k + 1)`. -/
 def lastPiece : Fin Ω.numItems ↪ Fin n where
   toFun k := (bd k.succ).pred ((Fin.zero_le _).trans_lt (bd.strictMono k.castSucc_lt_succ)).ne'
   inj' k k' h := by
     simpa using bd.injective (Fin.pred_inj.1 h)
 
-/-- The last piece of `h_k` ends at the boundary `bd (k + 1)`. -/
+/-- The last piece of $`h_k` ends at the boundary $`\operatorname{bd}(k + 1)`. -/
 @[simp]
 theorem succ_lastPiece (k : Fin Ω.numItems) : (lastPiece Ω n bd k).succ = bd k.succ :=
   Fin.succ_pred _ ((Fin.zero_le _).trans_lt (bd.strictMono k.castSucc_lt_succ)).ne'
 
-/-- Split the items of `Ω` along an order embedding `bd` of boundaries: the result has `n` items,
-the item `h_k` of `Ω` being replaced by the items between the boundaries `bd k` and `bd (k + 1)`;
-the end-points of the bases and the boundary connections are moved along `bd`, signs and duality
-are kept, and a constant base on `h_k` is put on its last piece. The items before `bd 0` and from
-`bd ρ` on lie in no base. -/
+/-- Split the items of {lean}`Ω` along an order embedding {lean}`bd` of boundaries: the result has
+{lean}`n` items, the item $`h_k` of {lean}`Ω` being replaced by the items between the boundaries
+$`\operatorname{bd}(k)` and $`\operatorname{bd}(k + 1)`; the end-points of the bases and the
+boundary connections are moved along {lean}`bd`, signs and duality are kept, and a constant base on
+$`h_k` is put on its last piece. The items before {lean}`bd 0` and from $`bd \rho` on lie in no
+base. -/
 abbrev splitItems : GenEq A where
   numItems := n
   numBases := Ω.numBases
@@ -131,17 +142,18 @@ abbrev splitItems : GenEq A where
 
 variable {Ω n bd}
 
-/-- The constant bases of the split equation are those of `Ω`, on the last piece of their item. -/
+/-- The constant bases of the split equation are those of {lean}`Ω`, on the last piece of their
+item. -/
 theorem mem_constBases_splitItems {b : Fin n × (A × Bool)} :
     b ∈ (Ω.splitItems n bd).constBases ↔
       ∃ b' ∈ Ω.constBases, (lastPiece Ω n bd b'.1, b'.2) = b :=
   Finset.mem_map
 
 variable (Ω n bd) in
-/-- The word in the items of the split equation obtained from a word in the items of `Ω` and the
-letters of `A` by replacing every item `h_k` by the word `h'[bd k, bd (k + 1)]` of its pieces, and
-an inverse item by the formal inverse of that word, without free reduction; the letters of `A` are
-kept. -/
+/-- The word in the items of the split equation obtained from a word in the items of {lean}`Ω` and
+the letters of {lean}`A` by replacing every item $`h_k` by the word
+$`h'[\operatorname{bd}(k), \operatorname{bd}(k + 1)]` of its pieces, and an inverse item by the
+formal inverse of that word, without free reduction; the letters of {lean}`A` are kept. -/
 def splitItemsWord (w : List ((Fin Ω.numItems ⊕ A) × Bool)) : List ((Fin n ⊕ A) × Bool) :=
   w.flatMap (FreeGroup.substituteLetter (Sum.elim
     (fun k ↦ (Ω.splitItems n bd).segment (bd k.castSucc) (bd k.succ) true)
@@ -157,14 +169,15 @@ theorem splitItemsWord_append (w w' : List ((Fin Ω.numItems ⊕ A) × Bool)) :
     splitItemsWord Ω n bd (w ++ w') = splitItemsWord Ω n bd w ++ splitItemsWord Ω n bd w' :=
   List.flatMap_append
 
-/-- The item `h_k ^ ±1` becomes the word `h'[bd k, bd (k + 1)] ^ ±1` of its pieces. -/
+/-- The item $`h_k^{\pm 1}` becomes the word
+$`h'[\operatorname{bd}(k), \operatorname{bd}(k + 1)]^{\pm 1}` of its pieces. -/
 @[simp]
 theorem splitItemsWord_singleton_inl (k : Fin Ω.numItems) (s : Bool) :
     splitItemsWord Ω n bd [(Sum.inl k, s)] =
       (Ω.splitItems n bd).segment (bd k.castSucc) (bd k.succ) s := by
   cases s <;> simp [splitItemsWord, segment_false]
 
-/-- A letter of `A^{±1}` is kept. -/
+/-- A letter of $`A^{\pm1}` is kept. -/
 @[simp]
 theorem splitItemsWord_singleton_inr (a : A) (s : Bool) :
     splitItemsWord Ω n bd [(Sum.inr a, s)] = [(Sum.inr a, s)] := by
@@ -189,8 +202,8 @@ private theorem segment_splitItems_true {i j : Fin (Ω.numItems + 1)} (hij : i �
       simp
     · simp [segment_eq_nil_of_le]
 
-/-- The word `h[i, j] ^ ±1` of `Ω` becomes, piece by piece, the word `h'[bd i, bd j] ^ ±1` of the
-split equation. -/
+/-- The word $`h[i, j]^{\pm 1}` of {lean}`Ω` becomes, piece by piece, the word
+$`h'[\operatorname{bd}(i), \operatorname{bd}(j)]^{\pm 1}` of the split equation. -/
 theorem segment_splitItems (i j : Fin (Ω.numItems + 1)) (s : Bool) :
     (Ω.splitItems n bd).segment (bd i) (bd j) s = splitItemsWord Ω n bd (Ω.segment i j s) := by
   have htrue : (Ω.splitItems n bd).segment (bd i) (bd j) true =
@@ -205,15 +218,15 @@ theorem segment_splitItems (i j : Fin (Ω.numItems + 1)) (s : Bool) :
     exact (FreeGroup.flatMap_substituteLetter_invRev _ _).symm
   · exact htrue
 
-/-- The basic equation of a base of the split equation is that of `Ω` with every item replaced by
-the word of its pieces. -/
+/-- The basic equation of a base of the split equation is that of {lean}`Ω` with every item replaced
+by the word of its pieces. -/
 theorem basicEquation_splitItems (μ : Fin Ω.numBases) :
     (Ω.splitItems n bd).basicEquation μ =
       Prod.map (splitItemsWord Ω n bd) (splitItemsWord Ω n bd) (Ω.basicEquation μ) :=
   Prod.ext (by simpa using segment_splitItems _ _ _) (by simpa using segment_splitItems _ _ _)
 
-/-- If the item `h_k` of a constant base `(k, a)` is not cut, the coefficient equation of the
-constant base on its last piece is that of `Ω` with `h_k` replaced by its piece. -/
+/-- If the item $`h_k` of a constant base $`(k, a)` is not cut, the coefficient equation of the
+constant base on its last piece is that of {lean}`Ω` with $`h_k` replaced by its piece. -/
 theorem coeffEquation_splitItems {b : Fin Ω.numItems × (A × Bool)}
     (hb : (bd b.1.succ : ℕ) = bd b.1.castSucc + 1) :
     (Ω.splitItems n bd).coeffEquation (lastPiece Ω n bd b.1, b.2) =
@@ -227,8 +240,8 @@ theorem coeffEquation_splitItems {b : Fin Ω.numItems × (A × Bool)}
   simp only [coeffEquation_fst, Prod.map_fst, splitItemsWord_singleton_inl]
   rw [← (Ω.splitItems n bd).segment_succ (lastPiece Ω n bd k) true, h, ← hb]
 
-/-- The boundary equation of a boundary connection `(bd p, μ, bd q)` of the split equation is that
-of `(p, μ, q)` in `Ω` with every item replaced by the word of its pieces. -/
+/-- The boundary equation of a boundary connection {lean}`(bd p, μ, bd q)` of the split equation is
+that of $`(p, \mu, q)` in {lean}`Ω` with every item replaced by the word of its pieces. -/
 theorem boundaryEquation_splitItems (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases)
     (q : Fin (Ω.numItems + 1)) :
     (Ω.splitItems n bd).boundaryEquation (bd p, μ, bd q) =
@@ -242,8 +255,8 @@ theorem boundaryEquation_splitItems (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.num
       (Ω.splitItems n bd).boundaryEquation_snd_of_sign_ne (c := (_, μ, _)) hs]
     exact segment_splitItems _ _ _
 
-/-- If no constant item is cut, the equations of the split equation are those of `Ω` with every
-item replaced by the word of its pieces. -/
+/-- If no constant item is cut, the equations of the split equation are those of {lean}`Ω` with
+every item replaced by the word of its pieces. -/
 theorem equations_splitItems
     (hconst : ∀ b ∈ Ω.constBases, (bd b.1.succ : ℕ) = bd b.1.castSucc + 1) :
     (Ω.splitItems n bd).equations =
@@ -277,8 +290,8 @@ theorem lift_mk_splitItemsWord {H : Type*} [Group H] (ι : FreeGroup A →* H) (
   rcases x with k | a <;> simp [FreeGroup.lift_mk]
 
 /-- If no constant item is cut, a tuple is a point of the system of the split equation exactly when
-the tuple of its products over the pieces of the items of `Ω` is a point of `Ω*`, in every group
-over `F(A)`. -/
+the tuple of its products over the pieces of the items of {lean}`Ω` is a point of $`\Omega^*`, in
+every group over $`F(A)`. -/
 theorem mem_V_splitItems_iff (hconst : ∀ b ∈ Ω.constBases, (bd b.1.succ : ℕ) = bd b.1.castSucc + 1)
     {H : Type*} [Group H] (ι : FreeGroup A →* H) {v : Fin n → H} :
     v ∈ V ι (Ω.splitItems n bd).toSystem ↔
@@ -355,9 +368,9 @@ private theorem existsUnique_splitItems_parent (h₀ : bd 0 = 0)
     simp only [Fin.le_def, Fin.val_succ, Fin.val_castSucc] at this h₁ h₂ hk₁ hk₂
     lia
 
-/-- A solution of `Ω` whose words are cut into nonempty pieces, for a splitting along `bd` which
-fixes the end boundaries: the words of the pieces form a solution of the split equation. (A
-constant item, whose word has one letter, is then not cut.) -/
+/-- A solution of {lean}`Ω` whose words are cut into nonempty pieces, for a splitting along
+{lean}`bd` which fixes the end boundaries: the words of the pieces form a solution of the split
+equation. (A constant item, whose word has one letter, is then not cut.) -/
 def Solution.splitItems (h₀ : bd 0 = 0) (hlast : bd (Fin.last Ω.numItems) = Fin.last n)
     (U : Ω.Solution) (W : Fin n → List (A × Bool)) (hne : ∀ k, W k ≠ [])
     (hW : ∀ k, substituteVars W ((Ω.splitItems n bd).segment (bd k.castSucc) (bd k.succ) true) =
@@ -437,8 +450,8 @@ private theorem itemKind_eq_of_isOpenBoundary_splitItems (h₀ : bd 0 = 0)
     exact P.itemKind_eq_of_isOpenBoundary p q hq'
       (Ω.isOpenBoundary_iff.2 ⟨μ, Ω.crosses_iff.2 (hq ▸ hμ)⟩)
 
-/-- For a splitting fixing the end boundaries, a section partition of `Ω` gives every piece of an
-item the kind of that item. -/
+/-- For a splitting fixing the end boundaries, a section partition of {lean}`Ω` gives every piece of
+an item the kind of that item. -/
 noncomputable def SectionPartition.splitItems (h₀ : bd 0 = 0)
     (hlast : bd (Fin.last Ω.numItems) = Fin.last n) (P : Ω.SectionPartition) :
     (Ω.splitItems n bd).SectionPartition where
@@ -463,10 +476,11 @@ variable (Ω : GenEq A) {β : Type*} [Finite β] (left right : β → Fin (Ω.nu
   (left_lt_right : ∀ b, left b < right b) (sign : β → Bool) (dual : β → β)
   (dual_involutive : Function.Involutive dual)
 
-/-- Add to `Ω` the variable bases indexed by a finite type `β`: the base `b` spans the items between
-the boundaries `left b < right b`, has sign `sign b` and dual `dual b`, for an involution `dual` of
-`β`. The items, the constant bases and the boundary connections are those of `Ω`. The new bases
-are numbered after those of `Ω`, by an arbitrary enumeration of `β`. -/
+/-- Add to {lean}`Ω` the variable bases indexed by a finite type {lean}`β`: the base $`b` spans the
+items between the boundaries {forward_lean}`left b < right b`, has sign {forward_lean}`sign b` and
+dual {forward_lean}`dual b`, for an involution {name}`dual` of {lean}`β`. The items, the constant
+bases and the boundary connections are those of {lean}`Ω`. The new bases are numbered after those of
+{lean}`Ω`, by an arbitrary enumeration of {lean}`β`. -/
 noncomputable abbrev addBases : GenEq A :=
   letI := Fintype.ofFinite β
   { numItems := Ω.numItems
@@ -493,14 +507,15 @@ noncomputable abbrev addBases : GenEq A :=
 
 variable {Ω left right left_lt_right sign dual dual_involutive}
 
-/-- The words `h[i, j] ^ ±1` of `Ω` with added bases are those of `Ω`. -/
+/-- The words $`h[i, j]^{\pm 1}` of {lean}`Ω` with added bases are those of {lean}`Ω`. -/
 @[simp]
 theorem segment_addBases (i j : ℕ) (s : Bool) :
     (Ω.addBases left right left_lt_right sign dual dual_involutive).segment i j s =
       Ω.segment i j s := by
   cases s <;> simp only [segment_false, segment_true]
 
-/-- The basic equation of an old base of `Ω` with added bases is its basic equation in `Ω`. -/
+/-- The basic equation of an old base of {lean}`Ω` with added bases is its basic equation in
+{lean}`Ω`. -/
 @[simp]
 theorem basicEquation_addBases_castAdd (μ : Fin Ω.numBases) :
     letI := Fintype.ofFinite β
@@ -508,8 +523,9 @@ theorem basicEquation_addBases_castAdd (μ : Fin Ω.numBases) :
       (Fin.castAdd _ μ) = Ω.basicEquation μ :=
   Prod.ext (by simp) (by simp)
 
-/-- The basic equation of a new base `b` is
-`h[left b, right b] ^ sign b = h[left (dual b), right (dual b)] ^ sign (dual b)`. -/
+/-- The basic equation of a new base {lean}`b` is
+$`h[\operatorname{left}(b), \operatorname{right}(b)]^{\operatorname{sign}(b)} = h[\operatorname{left}(\operatorname{dual}(b)), \operatorname{right}(\operatorname{dual}(b))]^{\operatorname{sign}(\operatorname{dual}(b))}`.
+-/
 @[simp]
 theorem basicEquation_addBases_natAdd (b : β) :
     letI := Fintype.ofFinite β
@@ -519,15 +535,15 @@ theorem basicEquation_addBases_natAdd (b : β) :
           Ω.segment (left (dual b)) (right (dual b)) (sign (dual b))) :=
   Prod.ext (by simp) (by simp)
 
-/-- The coefficient equations of `Ω` with added bases are those of `Ω`. -/
+/-- The coefficient equations of {lean}`Ω` with added bases are those of {lean}`Ω`. -/
 @[simp]
 theorem coeffEquation_addBases (b : Fin Ω.numItems × (A × Bool)) :
     (Ω.addBases left right left_lt_right sign dual dual_involutive).coeffEquation b =
       Ω.coeffEquation b :=
   Prod.ext (by simp) (by simp)
 
-/-- The boundary equation of a boundary connection `(p, μ, q)` of `Ω` is the same in `Ω` with added
-bases. -/
+/-- The boundary equation of a boundary connection $`(p, \mu, q)` of {lean}`Ω` is the same in
+{lean}`Ω` with added bases. -/
 @[simp]
 theorem boundaryEquation_addBases (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases)
     (q : Fin (Ω.numItems + 1)) :
@@ -544,8 +560,8 @@ theorem boundaryEquation_addBases (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBa
       boundaryEquation_snd_of_sign_ne _ (by simpa using hs)]
     simp
 
-/-- The equations of `Ω` with added bases are those of `Ω` and the basic equations of the new
-bases. -/
+/-- The equations of {lean}`Ω` with added bases are those of {lean}`Ω` and the basic equations of
+the new bases. -/
 theorem mem_equations_addBases_iff
     {e : List ((Fin Ω.numItems ⊕ A) × Bool) × List ((Fin Ω.numItems ⊕ A) × Bool)} :
     e ∈ (Ω.addBases left right left_lt_right sign dual dual_involutive).equations ↔
@@ -569,8 +585,8 @@ theorem mem_equations_addBases_iff
     · exact Or.inr (Or.inr ⟨_, Finset.mem_image_of_mem _ hc, boundaryEquation_addBases ..⟩)
     · exact Or.inl ⟨_, basicEquation_addBases_natAdd ..⟩
 
-/-- A tuple is a point of the system of `Ω` with added bases exactly when it is a point of `Ω*`
-satisfying the basic equations of the new bases, in every group over `F(A)`. -/
+/-- A tuple is a point of the system of {lean}`Ω` with added bases exactly when it is a point of
+$`\Omega^*` satisfying the basic equations of the new bases, in every group over $`F(A)`. -/
 theorem mem_V_addBases_iff {H : Type*} [Group H] (ι : FreeGroup A →* H) {v : Fin Ω.numItems → H} :
     v ∈ V ι (Ω.addBases left right left_lt_right sign dual dual_involutive).toSystem ↔
       v ∈ V ι Ω.toSystem ∧ ∀ b, FreeGroup.lift (Sum.elim v (ι ∘ FreeGroup.of))
@@ -585,8 +601,8 @@ theorem mem_V_addBases_iff {H : Type*} [Group H] (ι : FreeGroup A →* H) {v : 
 
 variable (left_lt_right dual_involutive)
 
-/-- A solution of `Ω` under which both sides of every new basic equation are reduced as written and
-agree letter by letter is a solution of `Ω` with the added bases. -/
+/-- A solution of {lean}`Ω` under which both sides of every new basic equation are reduced as
+written and agree letter by letter is a solution of {lean}`Ω` with the added bases. -/
 def Solution.addBases (U : Ω.Solution)
     (hred : ∀ b,
       FreeGroup.IsReduced (substituteVars U.word (Ω.segment (left b) (right b) (sign b))))
@@ -632,8 +648,8 @@ private theorem itemKind_eq_of_isOpenBoundary_addBases (P : Ω.SectionPartition)
     exact h ((Fintype.equivFin β).symm i) k' (by simp only [mem_sectionItems]; lia) k
       (by simp only [mem_sectionItems]; lia)
 
-/-- A section partition of `Ω` is a section partition of `Ω` with added bases when all items of each
-new base have one kind. -/
+/-- A section partition of {lean}`Ω` is a section partition of {lean}`Ω` with added bases when all
+items of each new base have one kind. -/
 def SectionPartition.addBases (P : Ω.SectionPartition)
     (h : ∀ b, ∀ k ∈ Ω.sectionItems (left b) (right b), ∀ k' ∈ Ω.sectionItems (left b) (right b),
       P.itemKind k = P.itemKind k') :

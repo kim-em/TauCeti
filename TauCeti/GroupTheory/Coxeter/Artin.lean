@@ -8,83 +8,96 @@ module
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.GroupTheory.Coxeter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Artin-Tits groups
 
-A Coxeter matrix `M` presents two different groups on the same generating set `B`. The Coxeter
-group `M.Group` imposes the relations `(s i * s i') ^ M i i' = 1`; equivalently, that each
-generator is an involution and that the two alternating words of length `M i i'` in `i` and `i'`
-have the same product. Dropping the involution half and keeping only the second half presents the
-*Artin-Tits group* (or generalised braid group) of `M`: generators `σ i`, one for each `i : B`,
-subject only to
+A Coxeter matrix $`M` presents two different groups on the same generating set $`B`. The Coxeter
+group {name}`CoxeterMatrix.Group` of $`M` imposes the relations
+$`(s(i) \cdot s(i'))^{M(i, i')} = 1`; equivalently, that each generator is an involution and that
+the two alternating words of length $`M(i, i')` in $`i` and $`i'` have the same product. Dropping
+the involution half and keeping only the second half presents the _Artin-Tits group_ (or generalised
+braid group) of $`M`: generators $`\sigma i`, one for each $`i : B`, subject only to
 
-`σ i * σ i' * σ i * ⋯ = σ i' * σ i * σ i' * ⋯` (both sides of length `M i i'`).
+$`\sigma(i) \cdot \sigma(i') \cdot \sigma(i) \cdot \cdots = \sigma(i') \cdot \sigma(i) \cdot \sigma(i') \cdot \cdots`
+(both sides of length $`M(i, i')`).
 
-The braid group on `n` strands is the Artin-Tits group of the Coxeter matrix of type `A`, and this
-file is where its presentation and universal property are proved once and for all; the type-`A`
-specialisation is `TauCeti.BraidGroup` in `TauCeti.GroupTheory.SpecificGroups.Braid.Basic`.
+The braid group on $`n` strands is the Artin-Tits group of the Coxeter matrix of type $`A`, and this
+file is where its presentation and universal property are proved once and for all; the type-$`A`
+specialisation is
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Braid.Basic")}`TauCeti.BraidGroup` in
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Braid.Basic`.
 
-The alternating words are Mathlib's `CoxeterSystem.braidWord`, so the relator is spelled with
-exactly the words that Mathlib's `CoxeterSystem.wordProd_braidWord_eq` proves equal in a Coxeter
-group. That is what makes `TauCeti.ArtinGroup.toCoxeterGroup`, the canonical surjection onto the
-Coxeter group, a one-line consequence of the universal property.
+The alternating words are Mathlib's {name}`CoxeterSystem.braidWord`, so the relator is spelled with
+exactly the words that Mathlib's {name}`CoxeterSystem.wordProd_braidWord_eq` proves equal in a
+Coxeter group. That is what makes {forward}`TauCeti.ArtinGroup.toCoxeterGroup`, the canonical
+surjection onto the Coxeter group, a one-line consequence of the universal property.
 
-Two degenerate entries of `M` are worth spelling out, because they are what makes the relator set
+Two degenerate entries of $`M` are worth spelling out, because they are what makes the relator set
 above correct rather than merely plausible.
 
-* On the diagonal, `M i i = 1`, and both alternating words are the one-letter word `[i]`, so the
-  relator is trivial. In particular **no** relation `σ i * σ i = 1` is imposed: an Artin-Tits
-  group is torsion-free-looking on its generators, and indeed `TauCeti.ArtinGroup.orderOf_gen`
-  shows every generator has infinite order.
-* When `M i i' = 0`, meaning that `s i * s i'` has infinite order in the Coxeter group, both
-  alternating words are empty and again no relation is imposed, which is the intended reading.
+* On the diagonal, $`M(i, i) = 1`, and both alternating words are the one-letter word $`[i]`, so the
+  relator is trivial. In particular *no* relation $`\sigma(i) \cdot \sigma(i) = 1` is imposed: an
+  Artin-Tits group is torsion-free-looking on its generators, and indeed
+  {forward}`TauCeti.ArtinGroup.orderOf_gen` shows every generator has infinite order.
+* When $`M(i, i') = 0`, meaning that $`s(i) \cdot s(i')` has infinite order in the Coxeter group,
+  both alternating words are empty and again no relation is imposed, which is the intended reading.
 
 ## Main definitions
 
-* `TauCeti.artinRelation M i i'`: the relator `⟨i i'⟩ * ⟨i' i⟩⁻¹` in `FreeGroup B`, where `⟨i i'⟩`
-  denotes the alternating word of length `M i i'` in `i` and `i'` that ends with `i'`.
-* `TauCeti.artinRelationsSet M`: the set of all such relators.
-* `TauCeti.ArtinGroup M`: the Artin-Tits group of `M`.
-* `TauCeti.ArtinGroup.gen M i`: its standard generator at the index `i`.
-* `TauCeti.ArtinGroup.IsLiftable` and `TauCeti.ArtinGroup.lift`: the universal property, as an
-  equivalence between families satisfying the braid relations and homomorphisms.
-* `TauCeti.ArtinGroup.closure_range_gen` and `TauCeti.ArtinGroup.gen_induction_on`: generation by
-  the standard generators and its induction principle.
-* `TauCeti.ArtinGroup.toCoxeterGroup`: the canonical map onto a Coxeter group with matrix `M`.
-* `TauCeti.ArtinGroup.exponentSum`: the total exponent of a word in the standard generators.
-* `TauCeti.ArtinGroup.exponentParity`: the exponent sum reduced modulo `2`.
+* {forward_lean}`TauCeti.artinRelation M i i'`: the relator
+  $`\langle i i'\rangle \cdot \langle i' i\rangle^{-1}` in {forward_lean}`FreeGroup B`, where
+  $`\langle i i'\rangle` denotes the alternating word of length $`M(i, i')` in $`i` and $`i'` that
+  ends with $`i'`.
+* {forward_lean}`TauCeti.artinRelationsSet M`: the set of all such relators.
+* {forward_lean}`TauCeti.ArtinGroup M`: the Artin-Tits group of $`M`.
+* {forward_lean}`TauCeti.ArtinGroup.gen M i`: its standard generator at the index $`i`.
+* {forward}`TauCeti.ArtinGroup.IsLiftable` and {forward}`TauCeti.ArtinGroup.lift`: the universal
+  property, as an equivalence between families satisfying the braid relations and homomorphisms.
+* {forward}`TauCeti.ArtinGroup.closure_range_gen` and
+  {forward}`TauCeti.ArtinGroup.gen_induction_on`: generation by the standard generators and its
+  induction principle.
+* {forward}`TauCeti.ArtinGroup.toCoxeterGroup`: the canonical map onto a Coxeter group with matrix
+  $`M`.
+* {forward}`TauCeti.ArtinGroup.exponentSum`: the total exponent of a word in the standard
+  generators.
+* {forward}`TauCeti.ArtinGroup.exponentParity`: the exponent sum reduced modulo $`2`.
 
 ## Main results
 
-* `TauCeti.prod_map_alternatingWord_two` and `TauCeti.prod_map_alternatingWord_three`: the
-  rank-two alternating-word evaluation rules used below.
-* `TauCeti.ArtinGroup.prod_map_gen_braidWord`: the defining braid relation holds.
-* `TauCeti.ArtinGroup.gen_mul_gen_comm` and `TauCeti.ArtinGroup.gen_braid`: the rank-two form of
-  that relation, at an entry `M i i' = 2` and at an entry `M i i' = 3`.
-* `TauCeti.ArtinGroup.toCoxeterGroup_surjective`: the map to the Coxeter group is surjective.
-* `TauCeti.ArtinGroup.existsUnique_comp_toCoxeterGroup_eq_iff` and
-  `TauCeti.ArtinGroup.ker_toCoxeterGroup_le_ker_iff`: a homomorphism factors through the map to
-  the Coxeter group exactly when it squares every standard generator to `1`.
-* `TauCeti.ArtinGroup.ker_toCoxeterGroup`: its kernel is normally generated by the squares of the
-  standard generators, so the Coxeter group is the Artin-Tits group modulo `σ i ^ 2 = 1`.
-* `TauCeti.ArtinGroup.ker_toCoxeterGroup_le_ker_exponentParity`: that kernel has even exponent
-  sum.
-* `TauCeti.ArtinGroup.exponentSum_surjective` and `TauCeti.ArtinGroup.exponentSum_bijective`:
-  for nonempty `B` the exponent sum is onto `ℤ`, and in rank one it is an isomorphism.
-* `TauCeti.ArtinGroup.exponentParity_surjective` and
-  `TauCeti.ArtinGroup.index_ker_exponentParity`: for nonempty `B` the exponent parity is onto
-  the group of order two, so its kernel has index two.
-* `TauCeti.ArtinGroup.hom_ext`: homomorphisms are determined by the standard generators.
-* `TauCeti.ArtinGroup.gen_ne_one` and `TauCeti.ArtinGroup.orderOf_gen`: a standard generator is
-  nontrivial, indeed of infinite order. These are the non-degeneracy statements which distinguish
-  the Artin-Tits presentation from the Coxeter presentation on the same generators.
+* {name}`TauCeti.prod_map_alternatingWord_two` and {name}`TauCeti.prod_map_alternatingWord_three`:
+  the rank-two alternating-word evaluation rules used below.
+* {forward}`TauCeti.ArtinGroup.prod_map_gen_braidWord`: the defining braid relation holds.
+* {forward}`TauCeti.ArtinGroup.gen_mul_gen_comm` and {forward}`TauCeti.ArtinGroup.gen_braid`: the
+  rank-two form of that relation, at an entry $`M(i, i') = 2` and at an entry $`M(i, i') = 3`.
+* {forward}`TauCeti.ArtinGroup.toCoxeterGroup_surjective`: the map to the Coxeter group is
+  surjective.
+* {forward}`TauCeti.ArtinGroup.existsUnique_comp_toCoxeterGroup_eq_iff` and
+  {forward}`TauCeti.ArtinGroup.ker_toCoxeterGroup_le_ker_iff`: a homomorphism factors through the
+  map to the Coxeter group exactly when it squares every standard generator to $`1`.
+* {forward}`TauCeti.ArtinGroup.ker_toCoxeterGroup`: its kernel is normally generated by the squares
+  of the standard generators, so the Coxeter group is the Artin-Tits group modulo $`\sigma i^2 = 1`.
+* {forward}`TauCeti.ArtinGroup.ker_toCoxeterGroup_le_ker_exponentParity`: that kernel has even
+  exponent sum.
+* {forward}`TauCeti.ArtinGroup.exponentSum_surjective` and
+  {forward}`TauCeti.ArtinGroup.exponentSum_bijective`: for nonempty $`B` the exponent sum is onto
+  $`\mathbb{Z}`, and in rank one it is an isomorphism.
+* {forward}`TauCeti.ArtinGroup.exponentParity_surjective` and
+  {forward}`TauCeti.ArtinGroup.index_ker_exponentParity`: for nonempty $`B` the exponent parity is
+  onto the group of order two, so its kernel has index two.
+* {forward}`TauCeti.ArtinGroup.hom_ext`: homomorphisms are determined by the standard generators.
+* {forward}`TauCeti.ArtinGroup.gen_ne_one` and {forward}`TauCeti.ArtinGroup.orderOf_gen`: a standard
+  generator is nontrivial, indeed of infinite order. These are the non-degeneracy statements which
+  distinguish the Artin-Tits presentation from the Coxeter presentation on the same generators.
 
 ## References
 
-* E. Artin, *Theorie der Zöpfe*, Abh. Math. Sem. Univ. Hamburg 4 (1925), 47-72.
-* E. Brieskorn, K. Saito, *Artin-Gruppen und Coxeter-Gruppen*, Invent. Math. 17 (1972), 245-271.
-* J. Birman, *Braids, Links, and Mapping Class Groups*, Annals of Mathematics Studies 82 (1974).
+* E. Artin, _Theorie der Zöpfe_, Abh. Math. Sem. Univ. Hamburg 4 (1925), 47-72.
+* E. Brieskorn, K. Saito, _Artin-Gruppen und Coxeter-Gruppen_, Invent. Math. 17 (1972), 245-271.
+* J. Birman, _Braids, Links, and Mapping Class Groups_, Annals of Mathematics Studies 82 (1974).
 -/
 
 public section
@@ -99,9 +112,9 @@ section Relations
 
 variable (M : CoxeterMatrix B)
 
-/-- The Artin-Tits relator of a Coxeter matrix `M` at a pair of indices: the quotient of the two
-alternating words of length `M i i'` in `i` and `i'`. It is trivial when `M i i' ∈ {0, 1}`, in
-particular on the diagonal. -/
+/-- The Artin-Tits relator of a Coxeter matrix {lean}`M` at a pair of indices: the quotient of the
+two alternating words of length {lean}`M i i'` in {lean}`i` and {lean}`i'`. It is trivial when
+{lean}`M i i' ∈ ({0, 1} : Set ℕ)`, in particular on the diagonal. -/
 def artinRelation (i i' : B) : FreeGroup B :=
   ((CoxeterSystem.braidWord M i i').map FreeGroup.of).prod *
     (((CoxeterSystem.braidWord M i' i).map FreeGroup.of).prod)⁻¹
@@ -125,13 +138,12 @@ theorem mem_artinRelationsSet {r : FreeGroup B} :
     r ∈ artinRelationsSet M ↔ ∃ i i', artinRelation M i i' = r := by
   simp [artinRelationsSet, uncurry, Prod.exists]
 
-/-- The Artin-Tits group of a Coxeter matrix `M`; that is, the group
-$$\langle \{σ_i\}_{i ∈ B} \mid \underbrace{σ_i σ_{i'} ⋯}_{M_{i,i'}} =
-  \underbrace{σ_{i'} σ_i ⋯}_{M_{i,i'}} \rangle .$$
-Unlike the Coxeter group of `M`, the generators are not required to be involutions. -/
+/-- The Artin-Tits group of a Coxeter matrix {lean}`M`; that is, the group
+$$`\langle \{σ_i\}_{i ∈ B} \mid \underbrace{σ_i σ_{i'} ⋯}_{M_{i,i'}} = \underbrace{σ_{i'} σ_i ⋯}_{M_{i,i'}} \rangle .`
+Unlike the Coxeter group of {lean}`M`, the generators are not required to be involutions. -/
 abbrev ArtinGroup : Type _ := PresentedGroup (artinRelationsSet M)
 
-/-- The standard generator `σ i` of the Artin-Tits group of `M`. -/
+/-- The standard generator $`\sigma i` of the Artin-Tits group of {lean}`M`. -/
 def ArtinGroup.gen (i : B) : ArtinGroup M := PresentedGroup.of i
 
 /-- Mathlib's presented-group generator is the standard Artin-Tits generator. -/
@@ -163,8 +175,8 @@ theorem ArtinGroup.gen_induction_on {p : ArtinGroup M → Prop} (g : ArtinGroup 
     (fun x ⟨i, hi⟩ ↦ hi ▸ gen i) one
     (fun x y _ _ hx hy ↦ mul x y hx hy) (fun x _ hx ↦ inv x hx) hg
 
-/-- The defining relation of the Artin-Tits group: the two alternating words of length `M i i'`
-in the standard generators `σ i` and `σ i'` have the same product. -/
+/-- The defining relation of the Artin-Tits group: the two alternating words of length
+{lean}`M i i'` in the standard generators $`\sigma i` and $`\sigma i'` have the same product. -/
 theorem ArtinGroup.prod_map_gen_braidWord (i i' : B) :
     ((CoxeterSystem.braidWord M i i').map (ArtinGroup.gen M)).prod =
       ((CoxeterSystem.braidWord M i' i).map (ArtinGroup.gen M)).prod := by
@@ -179,26 +191,26 @@ theorem ArtinGroup.prod_map_gen_braidWord (i i' : B) :
   rw [hof] at h
   exact h
 
-/-- Two standard generators commute when the corresponding entry of `M` is `2`. -/
+/-- Two standard generators commute when the corresponding entry of {lean}`M` is $`2`. -/
 theorem ArtinGroup.gen_mul_gen_comm {i i' : B} (h : M i i' = 2) :
     ArtinGroup.gen M i * ArtinGroup.gen M i' = ArtinGroup.gen M i' * ArtinGroup.gen M i :=
   (commute_of_prod_map_braidWord (ArtinGroup.prod_map_gen_braidWord M i i') h).eq
 
 /-- Two standard generators satisfy the length-three braid relation when the corresponding entry
-of `M` is `3`. -/
+of {lean}`M` is $`3`. -/
 theorem ArtinGroup.gen_braid {i i' : B} (h : M i i' = 3) :
     ArtinGroup.gen M i * ArtinGroup.gen M i' * ArtinGroup.gen M i =
       ArtinGroup.gen M i' * ArtinGroup.gen M i * ArtinGroup.gen M i' :=
   mul_mul_eq_of_prod_map_braidWord (ArtinGroup.prod_map_gen_braidWord M i i') h
 
-/-- The proposition that the values of `f : B → H` satisfy the Artin-Tits relations of `M`: for
-every pair of indices, the two alternating words of length `M i i'` have the same product. This
-is the Artin-Tits analogue of Mathlib's `CoxeterMatrix.IsLiftable`. -/
+/-- The proposition that the values of $`f : B \to H` satisfy the Artin-Tits relations of {lean}`M`:
+for every pair of indices, the two alternating words of length $`M(i, i')` have the same product.
+This is the Artin-Tits analogue of Mathlib's {name}`CoxeterMatrix.IsLiftable`. -/
 def ArtinGroup.IsLiftable {H : Type*} [Monoid H] (f : B → H) : Prop :=
   ∀ i i', ((CoxeterSystem.braidWord M i i').map f).prod =
     ((CoxeterSystem.braidWord M i' i).map f).prod
 
-/-- The defining property of `ArtinGroup.IsLiftable`. -/
+/-- The defining property of {name}`ArtinGroup.IsLiftable`. -/
 theorem ArtinGroup.isLiftable_iff {H : Type*} [Monoid H] (f : B → H) :
     ArtinGroup.IsLiftable M f ↔ ∀ i i', ((CoxeterSystem.braidWord M i i').map f).prod =
       ((CoxeterSystem.braidWord M i' i).map f).prod :=
@@ -214,8 +226,8 @@ theorem ArtinGroup.hom_ext {f g : ArtinGroup M →* G}
   simpa only [ArtinGroup.of_eq_gen] using h i
 
 /-- The universal property of the Artin-Tits presentation: families of elements of a group
-satisfying the braid relations of `M` correspond to homomorphisms out of `ArtinGroup M`. This
-mirrors Mathlib's `CoxeterSystem.lift`. -/
+satisfying the braid relations of {lean}`M` correspond to homomorphisms out of {lean}`ArtinGroup M`.
+This mirrors Mathlib's {name}`CoxeterSystem.lift`. -/
 def ArtinGroup.lift : {f : B → G // ArtinGroup.IsLiftable M f} ≃ (ArtinGroup M →* G) where
   toFun f := PresentedGroup.toGroup (f := f.val) <| by
     rintro r ⟨⟨i, i'⟩, rfl⟩
@@ -243,15 +255,16 @@ theorem ArtinGroup.lift_apply_gen {f : B → G} (hf : ArtinGroup.IsLiftable M f)
     ArtinGroup.lift M ⟨f, hf⟩ (ArtinGroup.gen M i) = f i :=
   congr($((ArtinGroup.lift M).left_inv ⟨f, hf⟩).val i)
 
-/-- The inverse of `ArtinGroup.lift` restricts a homomorphism to the standard generators. -/
+/-- The inverse of {name}`ArtinGroup.lift` restricts a homomorphism to the standard generators. -/
 @[simp]
 theorem ArtinGroup.lift_symm_apply_val (φ : ArtinGroup M →* G) (i : B) :
     ((ArtinGroup.lift M).symm φ).val i = φ (ArtinGroup.gen M i) :=
   (rfl)
 
-/-- The exponent-sum homomorphism, sending every standard generator to `1 : ℤ`. It is well defined
-because the two sides of every Artin-Tits relation are words of the same length; this is what
-fails for the Coxeter presentation, where `σ i * σ i = 1` has sides of lengths `2` and `0`. -/
+/-- The exponent-sum homomorphism, sending every standard generator to $`1 : \mathbb{Z}`. It is well
+defined because the two sides of every Artin-Tits relation are words of the same length; this is
+what fails for the Coxeter presentation, where $`\sigma(i) \cdot \sigma(i) = 1` has sides of lengths
+$`2` and $`0`. -/
 def ArtinGroup.exponentSum : ArtinGroup M →* Multiplicative ℤ :=
   ArtinGroup.lift M ⟨fun _ ↦ Multiplicative.ofAdd 1, (ArtinGroup.isLiftable_iff M _).2 fun i i' ↦ by
     simp only [CoxeterSystem.braidWord, List.map_const', CoxeterSystem.length_alternatingWord,
@@ -262,7 +275,7 @@ theorem ArtinGroup.exponentSum_gen (i : B) :
     ArtinGroup.exponentSum M (ArtinGroup.gen M i) = Multiplicative.ofAdd 1 :=
   ArtinGroup.lift_apply_gen M _ i
 
-/-- A power of a standard generator is trivial only for the exponent `0`; in particular the
+/-- A power of a standard generator is trivial only for the exponent $`0`; in particular the
 Artin-Tits presentation does not collapse. -/
 @[simp]
 theorem ArtinGroup.gen_zpow_eq_one_iff (i : B) (k : ℤ) :
@@ -288,19 +301,19 @@ theorem ArtinGroup.gen_ne_one (i : B) : ArtinGroup.gen M i ≠ 1 := by
   intro h
   simpa using (ArtinGroup.gen_pow_eq_one_iff M i 1).mp (by rwa [pow_one])
 
-/-- The exponent sum reduced modulo `2`, sending every standard generator to the nonidentity
-element of `Multiplicative (ZMod 2)`. It is the parity of the length of any word spelling an
+/-- The exponent sum reduced modulo $`2`, sending every standard generator to the nonidentity
+element of {lean}`Multiplicative (ZMod 2)`. It is the parity of the length of any word spelling an
 element. -/
 def ArtinGroup.exponentParity : ArtinGroup M →* Multiplicative (ZMod 2) :=
   (AddMonoidHom.toMultiplicative (Int.castAddHom (ZMod 2))).comp (ArtinGroup.exponentSum M)
 
-/-- The exponent parity is the exponent sum reduced modulo `2`. -/
+/-- The exponent parity is the exponent sum reduced modulo $`2`. -/
 theorem ArtinGroup.exponentParity_apply (g : ArtinGroup M) :
     ArtinGroup.exponentParity M g =
       Multiplicative.ofAdd ((ArtinGroup.exponentSum M g).toAdd : ZMod 2) := by
   simp [ArtinGroup.exponentParity]
 
-/-- The exponent parity is the exponent sum reduced modulo `2`, on the additive side. -/
+/-- The exponent parity is the exponent sum reduced modulo $`2`, on the additive side. -/
 theorem ArtinGroup.toAdd_exponentParity (g : ArtinGroup M) :
     (ArtinGroup.exponentParity M g).toAdd = ((ArtinGroup.exponentSum M g).toAdd : ZMod 2) := by
   rw [ArtinGroup.exponentParity_apply, toAdd_ofAdd]
@@ -315,7 +328,7 @@ theorem ArtinGroup.exponentParity_eq_one_iff (g : ArtinGroup M) :
     ArtinGroup.exponentParity M g = 1 ↔ Even (ArtinGroup.exponentSum M g).toAdd := by
   rw [← toAdd_eq_zero, ArtinGroup.toAdd_exponentParity, ZMod.intCast_eq_zero_iff_even]
 
-/-- As soon as there is a standard generator, the exponent sum is onto `ℤ`. -/
+/-- As soon as there is a standard generator, the exponent sum is onto $`\mathbb{Z}`. -/
 theorem ArtinGroup.exponentSum_surjective [Nonempty B] :
     Function.Surjective (ArtinGroup.exponentSum M) := fun k ↦
   ⟨ArtinGroup.gen M (Classical.arbitrary B) ^ k.toAdd, Multiplicative.toAdd.injective (by simp)⟩
@@ -331,8 +344,8 @@ theorem ArtinGroup.exponentSum_injective [Subsingleton B] :
     ArtinGroup.hom_ext M fun i ↦ by simpa using (hx i).symm
   exact Function.LeftInverse.injective (g := zpowersHom _ x) (DFunLike.congr_fun hid)
 
-/-- **An Artin-Tits group of rank one is infinite cyclic**: with exactly one standard generator,
-the exponent sum identifies the group with `ℤ`. -/
+/-- *An Artin-Tits group of rank one is infinite cyclic*: with exactly one standard generator,
+the exponent sum identifies the group with $`\mathbb{Z}`. -/
 theorem ArtinGroup.exponentSum_bijective [Nonempty B] [Subsingleton B] :
     Function.Bijective (ArtinGroup.exponentSum M) :=
   ⟨ArtinGroup.exponentSum_injective M, ArtinGroup.exponentSum_surjective M⟩
@@ -358,10 +371,10 @@ section Coxeter
 
 variable {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 
-/-- The canonical homomorphism from the Artin-Tits group of `M` onto a Coxeter group with matrix
-`M`, sending each standard generator to the corresponding simple reflection. It exists because the
-Coxeter relations imply the Artin-Tits relations, which is Mathlib's
-`CoxeterSystem.wordProd_braidWord_eq`. -/
+/-- The canonical homomorphism from the Artin-Tits group of {lean}`M` onto a Coxeter group with
+matrix {lean}`M`, sending each standard generator to the corresponding simple reflection. It exists
+because the Coxeter relations imply the Artin-Tits relations, which is Mathlib's
+{name}`CoxeterSystem.wordProd_braidWord_eq`. -/
 def ArtinGroup.toCoxeterGroup : ArtinGroup M →* W :=
   ArtinGroup.lift M
     ⟨cs.simple, (ArtinGroup.isLiftable_iff M _).2 fun i i' ↦ cs.wordProd_braidWord_eq i i'⟩
@@ -380,10 +393,10 @@ theorem ArtinGroup.toCoxeterGroup_surjective :
   rintro _ ⟨i, rfl⟩
   exact ⟨ArtinGroup.gen M i, ArtinGroup.toCoxeterGroup_gen cs i⟩
 
-/-- **The universal property of the Coxeter group as a quotient of the Artin-Tits group.** A
-homomorphism out of the Artin-Tits group of `M` factors through the canonical map onto a Coxeter
-group with matrix `M`, necessarily uniquely, exactly when it squares every standard generator to
-`1`. -/
+/-- *The universal property of the Coxeter group as a quotient of the Artin-Tits group.* A
+homomorphism out of the Artin-Tits group of {lean}`M` factors through the canonical map onto a
+Coxeter group with matrix {lean}`M`, necessarily uniquely, exactly when it squares every standard
+generator to $`1`. -/
 theorem ArtinGroup.existsUnique_comp_toCoxeterGroup_eq_iff {H : Type*} [Monoid H]
     {f : ArtinGroup M →* H} :
     (∃! g : W →* H, g.comp (ArtinGroup.toCoxeterGroup cs) = f) ↔
@@ -405,7 +418,7 @@ theorem ArtinGroup.existsUnique_comp_toCoxeterGroup_eq_iff {H : Type*} [Monoid H
     (MonoidHom.cancel_right (ArtinGroup.toCoxeterGroup_surjective cs)).1 (hg.trans hcomp.symm)⟩
 
 /-- A homomorphism out of the Artin-Tits group kills the kernel of the canonical map onto a
-Coxeter group exactly when it squares every standard generator to `1`. -/
+Coxeter group exactly when it squares every standard generator to $`1`. -/
 theorem ArtinGroup.ker_toCoxeterGroup_le_ker_iff {H : Type*} [Monoid H] {f : ArtinGroup M →* H} :
     (ArtinGroup.toCoxeterGroup cs).ker ≤ f.ker ↔ ∀ i, f (ArtinGroup.gen M i) ^ 2 = 1 := by
   refine ⟨fun h i ↦ ?_, fun h g hg ↦ ?_⟩
@@ -414,9 +427,9 @@ theorem ArtinGroup.ker_toCoxeterGroup_le_ker_iff {H : Type*} [Monoid H] {f : Art
   · obtain ⟨g', hg', -⟩ := (ArtinGroup.existsUnique_comp_toCoxeterGroup_eq_iff cs).2 h
     rw [MonoidHom.mem_ker, ← hg', MonoidHom.comp_apply, MonoidHom.mem_ker.1 hg, map_one]
 
-/-- **The Coxeter group is the Artin-Tits group modulo the squares of the generators.** The kernel
-of the canonical map onto a Coxeter group with matrix `M` is the normal subgroup generated by the
-squares `σ i ^ 2` of the standard generators. -/
+/-- *The Coxeter group is the Artin-Tits group modulo the squares of the generators.* The kernel of
+the canonical map onto a Coxeter group with matrix {lean}`M` is the normal subgroup generated by the
+squares $`\sigma i^2` of the standard generators. -/
 theorem ArtinGroup.ker_toCoxeterGroup :
     (ArtinGroup.toCoxeterGroup cs).ker =
       Subgroup.normalClosure (Set.range fun i ↦ ArtinGroup.gen M i ^ 2) := by

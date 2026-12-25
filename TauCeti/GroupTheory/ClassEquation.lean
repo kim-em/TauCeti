@@ -7,47 +7,51 @@ module
 
 public import Mathlib.GroupTheory.ClassEquation
 public import TauCeti.Algebra.Group.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class equation for a list of nonconjugate elements
 
-The class equation `Group.sum_card_conj_classes_eq_card` says that the conjugacy classes of a
-finite group `G` partition it. Combined with the orbit-stabilizer theorem
-`ConjClasses.ncard_carrier_mk`, which identifies the size of the class of `x` with the index of
-its centralizer, it gives a **mass criterion** for a candidate list of class representatives.
+The class equation {name}`Group.sum_card_conj_classes_eq_card` says that the conjugacy classes of a
+finite group $`G` partition it. Combined with the orbit-stabilizer theorem
+{name}`ConjClasses.ncard_carrier_mk`, which identifies the size of the class of $`x` with the index
+of its centralizer, it gives a *mass criterion* for a candidate list of class representatives.
 
-Let `l` be a list of pairwise nonconjugate elements of `G`. Their classes are distinct, hence
-disjoint, so the centralizer indices `[G : C_G(x)]` for `x ∈ l` sum to at most `|G|`; and the sum
-equals `|G|` exactly when the classes of the entries of `l` cover `G`.
+Let $`l` be a list of pairwise nonconjugate elements of $`G`. Their classes are distinct, hence
+disjoint, so the centralizer indices $`[G : C_G(x)]` for $`x \in l` sum to at most $`|G|`; and the
+sum equals $`|G|` exactly when the classes of the entries of $`l` cover $`G`.
 
-This is how a complete list of conjugacy-class representatives of a large finite group is
-certified in practice: the group order and the order of each centralizer are computed
-separately, and the identity `∑ x ∈ l, |G| / |C_G(x)| = |G|` then proves that no class was
-missed, without enumerating the group. `Subgroup.index_mul_card` converts centralizer orders into
-the indices used here.
+This is how a complete list of conjugacy-class representatives of a large finite group is certified
+in practice: the group order and the order of each centralizer are computed separately, and the
+identity $`\sum_{x \in l} |G| / |C_G(x)| = |G|` then proves that no class was missed, without
+enumerating the group. {name}`Subgroup.index_mul_card` converts centralizer orders into the indices
+used here.
 
 For a group too large to enumerate, neither hypothesis of the mass criterion is checked by
 listing elements. Two reductions replace such a listing.
 
-* Pairwise nonconjugacy follows from a *class invariant* that takes distinct values on the entries
-  of the list (`List.pairwise_not_isConj_of_nodup_map`). Element orders (`IsConj.orderOf_eq`), the
-  invariants of a power (`IsConj.pow`), the invariants of an image under a homomorphism
-  (`MonoidHom.map_isConj`) and the values of a class function such as a character
-  (`TauCeti.ClassFunction.eq_of_isConj`) are such invariants, and a tuple of invariants is again
-  one.
+* Pairwise nonconjugacy follows from a _class invariant_ that takes distinct values on the entries
+  of the list ({name}`List.pairwise_not_isConj_of_nodup_map`). Element orders
+  ({name}`IsConj.orderOf_eq`), the invariants of a power ({name}`IsConj.pow`), the invariants of an
+  image under a homomorphism ({name}`MonoidHom.map_isConj`) and the values of a class function such
+  as a character
+  ({name (scope := "TauCeti.RepresentationTheory.CharacterTable.ClassFunction.Basic")}`TauCeti.ClassFunction.eq_of_isConj`)
+  are such invariants, and a tuple of invariants is again one.
 * Lower bounds on the class sizes of the entries suffice in place of the exact centralizer
-  indices: if they sum to at least `|G|`, the list meets every class and each bound is exact. For
-  a single entry, `Subgroup.index_centralizer_eq_ncard_of_card_le_card_mul_ncard` computes the
+  indices: if they sum to at least $`|G|`, the list meets every class and each bound is exact. For
+  a single entry, {name}`Subgroup.index_centralizer_eq_ncard_of_card_le_card_mul_ncard` computes the
   class size from a subgroup of the centralizer and a set of exhibited conjugates.
 
 ## Main statements
 
-* `List.sum_index_centralizer_le_card`: the centralizer indices of a pairwise nonconjugate list
-  sum to at most the order of the group.
-* `List.sum_index_centralizer_eq_card_iff`: they sum to exactly the order of the group if and only
-  if every element of the group is conjugate to an entry of the list.
-* `List.sum_index_centralizer_eq_card_of_card_le_sum` and
-  `List.index_centralizer_eq_of_card_le_sum`: lower bounds on the class sizes of a pairwise
+* {forward}`List.sum_index_centralizer_le_card`: the centralizer indices of a pairwise nonconjugate
+  list sum to at most the order of the group.
+* {forward}`List.sum_index_centralizer_eq_card_iff`: they sum to exactly the order of the group if
+  and only if every element of the group is conjugate to an entry of the list.
+* {forward}`List.sum_index_centralizer_eq_card_of_card_le_sum` and
+  {forward}`List.index_centralizer_eq_of_card_le_sum`: lower bounds on the class sizes of a pairwise
   nonconjugate list that sum to at least the order of the group give the mass criterion, and are
   then the exact class sizes.
 -/
@@ -72,8 +76,8 @@ private theorem sum_index_centralizer_eq_sum_card_carrier [DecidableEq (ConjClas
   rw [List.sum_toFinset _ hnodup, List.map_map]
   simp only [Function.comp_def, ConjClasses.ncard_carrier_mk]
 
-/-- **The centralizer indices of pairwise nonconjugate elements sum to at most `|G|`.** Their
-conjugacy classes are distinct, hence disjoint, and the class of `x` has `[G : C_G(x)]`
+/-- *The centralizer indices of pairwise nonconjugate elements sum to at most $`|G|`.* Their
+conjugacy classes are distinct, hence disjoint, and the class of $`x` has $`[G : C_G(x)]`
 elements. -/
 theorem sum_index_centralizer_le_card [Finite G] (l : List G)
     (hl : l.Pairwise fun x y => ¬ IsConj x y) :
@@ -84,7 +88,7 @@ theorem sum_index_centralizer_le_card [Finite G] (l : List G)
     finsum_eq_sum_of_fintype]
   exact Finset.sum_le_sum_of_subset (Finset.subset_univ _)
 
-/-- **The mass criterion for conjugacy-class representatives.** A list of pairwise nonconjugate
+/-- *The mass criterion for conjugacy-class representatives.* A list of pairwise nonconjugate
 elements of a finite group meets every conjugacy class if and only if the centralizer indices
 of its entries sum to the order of the group. -/
 theorem sum_index_centralizer_eq_card_iff [Finite G] (l : List G)
@@ -109,10 +113,10 @@ theorem sum_index_centralizer_eq_card_iff [Finite G] (l : List G)
   rw [ConjClasses.ncard_carrier_mk] at hg'
   exact Subgroup.index_ne_zero_of_finite hg'
 
-/-- **The mass criterion from lower bounds on class sizes.** If `n x` is a lower bound for the
-size of the class of each entry `x` of a pairwise nonconjugate list, and these bounds sum to at
-least `|G|`, then the centralizer indices of the entries sum to `|G|`. By
-`List.sum_index_centralizer_eq_card_iff` the list therefore meets every conjugacy class. -/
+/-- *The mass criterion from lower bounds on class sizes.* If $`n(x)` is a lower bound for the
+size of the class of each entry $`x` of a pairwise nonconjugate list, and these bounds sum to at
+least $`|G|`, then the centralizer indices of the entries sum to $`|G|`. By
+{name}`List.sum_index_centralizer_eq_card_iff` the list therefore meets every conjugacy class. -/
 theorem sum_index_centralizer_eq_card_of_card_le_sum [Finite G] (l : List G)
     (hl : l.Pairwise fun x y => ¬ IsConj x y) {n : G → ℕ}
     (hn : ∀ x ∈ l, n x ≤ (Subgroup.centralizer {x}).index)
@@ -120,9 +124,10 @@ theorem sum_index_centralizer_eq_card_of_card_le_sum [Finite G] (l : List G)
     (l.map fun x => (Subgroup.centralizer {x}).index).sum = Nat.card G :=
   (l.sum_index_centralizer_le_card hl).antisymm (hsum.trans (sum_le_sum hn))
 
-/-- **Lower bounds on class sizes that sum to the group order are exact.** If `n x` is a lower
-bound for the size of the class of each entry `x` of a pairwise nonconjugate list, and these
-bounds sum to at least `|G|`, then the class of each entry `x` has exactly `n x` elements. -/
+/-- *Lower bounds on class sizes that sum to the group order are exact.* If {lean}`n x` is a lower
+bound for the size of the class of each entry {lean}`x` of a pairwise nonconjugate list, and these
+bounds sum to at least $`|G|`, then the class of each entry {lean}`x` has exactly {lean}`n x`
+elements. -/
 theorem index_centralizer_eq_of_card_le_sum [Finite G] (l : List G)
     (hl : l.Pairwise fun x y => ¬ IsConj x y) {n : G → ℕ}
     (hn : ∀ x ∈ l, n x ≤ (Subgroup.centralizer {x}).index)

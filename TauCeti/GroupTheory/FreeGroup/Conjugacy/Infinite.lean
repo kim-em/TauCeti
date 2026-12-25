@@ -10,19 +10,24 @@ public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 public import Mathlib.Algebra.Group.Conj
 import Mathlib.GroupTheory.FreeGroup.Reduce
 import TauCeti.GroupTheory.FreeGroup.CSA
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Infinite conjugacy classes in nonabelian free groups
 
 Nonabelian free groups are the canonical examples of ICC (infinite conjugacy class) groups, so
 Murray and von Neumann's ICC factor theorem shows that their group von Neumann algebras are factors
-(`TauCeti.isFactor_groupVonNeumannAlgebra_of_isFreeGroup`,
-`TauCeti.isFactor_groupVonNeumannAlgebra_freeGroup`, finite by
-`TauCeti.isFinite_groupVonNeumannAlgebra`; as further mathematical context, these
-infinite-dimensional finite factors are the classical type II₁ free-group factors). Since free
-groups are torsion-free and commutative transitive (`IsFreeGroup.isCommTransitive`),
-`IsFreeGroup.infinite_setOf_isConj` and `FreeGroup.infinite_setOf_isConj` follow immediately from
-`Group.IsCommTransitive.infinite_setOf_isConj`.
+({name (scope := "TauCeti.Analysis.VonNeumannAlgebra.Group.Factor")}`TauCeti.isFactor_groupVonNeumannAlgebra_of_isFreeGroup`,
+{name (scope := "TauCeti.Analysis.VonNeumannAlgebra.Group.Factor")}`TauCeti.isFactor_groupVonNeumannAlgebra_freeGroup`,
+finite by
+{name (scope := "TauCeti.Analysis.VonNeumannAlgebra.Group.Basic")}`TauCeti.isFinite_groupVonNeumannAlgebra`;
+as further mathematical context, these infinite-dimensional finite factors are the classical type
+II₁ free-group factors). Since free groups are torsion-free and commutative transitive
+({name}`IsFreeGroup.isCommTransitive`), {forward}`IsFreeGroup.infinite_setOf_isConj` and
+{forward}`FreeGroup.infinite_setOf_isConj` follow immediately from
+{name}`Group.IsCommTransitive.infinite_setOf_isConj`.
 -/
 
 public section

@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Normed.Module.Basic
 import Mathlib.Data.Nat.Cast.Order.Field
 import TauCeti.Analysis.Normed.Module.Basic
 
+set_option doc.verso true
+
 /-!
 # Norm bounds for weighted class sums
 
@@ -19,15 +21,18 @@ the number of double cosets gives a coarser bound. Infinite stabilisers contribu
 finiteness assumption on stabilisers is needed. Only the class set must be finite.
 
 These estimates apply in particular to algebraic modular forms and to their values after a
-field embedding: use `TauCeti.map_doubleCosetClassSum` to move an additive map through the sum
+field embedding: use {name}`TauCeti.map_doubleCosetClassSum` to move an additive map through the sum
 before estimating the norm. Bounds at the chosen representatives suffice; invariance of the
 function is not required for the estimates themselves.
 
-The cardinality bound is the archimedean class-sum estimate of [ShortProof],
-`New.sqrt_weylNormSq_classSum_le` in `src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean` of
+The cardinality bound is the archimedean class-sum estimate of \[ShortProof\], the source's
+archimedean class-sum lemma in [src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean][PAdicGauge] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean), commit
-`72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic PBC).
-The proof here uses the triangle inequality directly and also gives the sharper mass bound.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic
+PBC). The proof here uses the triangle inequality directly and also gives the sharper mass bound.
+
+[PAdicGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

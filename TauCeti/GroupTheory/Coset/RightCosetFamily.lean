@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of right cosets naming the same cosets
 
-Let `H` be a subgroup of a group `G`. A family `a : ι → G` names the right cosets `H aᵢ`, written
-`op (a i) • H` in Mathlib. If two families `a : ι → G` and `b : ι' → G` each name pairwise distinct
-right cosets, and the unions of their cosets agree, then they name the same cosets, so they are
-matched by a bijection `e : ι ≃ ι'` with `H b_{e i} = H aᵢ`.
+Let $`H` be a subgroup of a group $`G`. A family $`a : \iota \to G` names the right cosets $`H a_i`,
+written $`op(a(i)) \cdot H` in Mathlib. If two families $`a : \iota \to G` and $`b : \iota' \to G`
+each name pairwise distinct right cosets, and the unions of their cosets agree, then they name the
+same cosets, so they are matched by a bijection $`e : \iota \simeq \iota'` with
+$`H b_{e i} = H a_i`.
 
-This is the bookkeeping behind the independence of a Hecke operator from the representatives
-chosen: a Hecke operator is a sum over representatives `aᵢ` of the right cosets into which a double
-coset `H g H` decomposes, and when each summand depends only on the coset `H aᵢ`, two decompositions
+This is the bookkeeping behind the independence of a Hecke operator from the representatives chosen:
+a Hecke operator is a sum over representatives $`a_i` of the right cosets into which a double coset
+$`H g H` decomposes, and when each summand depends only on the coset $`H a_i`, two decompositions
 give the same sum.
 
 ## Main results
 
-* `Subgroup.exists_equiv_rightCoset_eq_of_iUnion_eq`: two families of pairwise distinct right cosets
-  with the same union are matched by a bijection of their index types.
+* {forward}`Subgroup.exists_equiv_rightCoset_eq_of_iUnion_eq`: two families of pairwise distinct
+  right cosets with the same union are matched by a bijection of their index types.
 -/
 
 public section
@@ -36,9 +40,11 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] {H : Subgroup G}
 
-/-- **Two families of right cosets with the same union are matched by a bijection.** If the right
-cosets `H aᵢ` are pairwise distinct, the right cosets `H bⱼ` are pairwise distinct, and
-`⋃ᵢ H aᵢ = ⋃ⱼ H bⱼ`, then there is a bijection `e : ι ≃ ι'` with `H b_{e i} = H aᵢ`. -/
+/-- *Two families of right cosets with the same union are matched by a bijection.* If the right
+cosets $`H a_i` are pairwise distinct, the right cosets $`H b_j` are pairwise distinct, and
+$`\bigcup_i H a_i = \bigcup_j H b_j`, then there is a bijection $`e : \iota \simeq \iota'` with
+$`H b_{e i} = H a_i`.
+-/
 theorem exists_equiv_rightCoset_eq_of_iUnion_eq {ι ι' : Type*} {a : ι → G} {b : ι' → G}
     (h : ⋃ i, op (a i) • (H : Set G) = ⋃ j, op (b j) • (H : Set G))
     (ha : Function.Injective fun i ↦ op (a i) • (H : Set G))

@@ -8,12 +8,14 @@ module
 public import TauCeti.GroupTheory.Coxeter.FiniteType.Graph
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Geometric
 
+set_option doc.verso true
+
 /-!
 # Positive definiteness of the finite Coxeter types
 
 The canonical form of each standard matrix is positive definite, even outside
 the valid ranges. For valid types we combine this with connectivity
-(Davis, *The Geometry and Topology of Coxeter Groups*, Lemma C.2.1 and Table C.1).
+(Davis, _The Geometry and Topology of Coxeter Groups_, Lemma C.2.1 and Table C.1).
 For a Dynkin type its Gram matrix is a diagonal rescaling of the symmetrized
 Cartan matrix. For I, H₃ and H₄ the leading minors give positivity directly.
 -/

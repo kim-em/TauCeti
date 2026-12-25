@@ -7,97 +7,114 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The longest element reverses the Bruhat order
 
-Let `cs : CoxeterSystem M W` be a Coxeter system. An element `w₀` is a **longest element**
-(`CoxeterSystem.IsLongest`) when `ℓ (u * w₀) + ℓ u = ℓ w₀` for every `u : W`. This is the length
-identity of the longest element of a finite Coxeter group, such as the longest element of a finite
-Weyl group. It forces `w₀` to be an involution of maximal length with every simple reflection as a
-left and right descent, and it determines `w₀`. Conversely, an element of maximal length is a
-longest element (`CoxeterSystem.isLongest_iff_forall_length_le`). The same holds inside a standard
-parabolic subgroup `W_J`: lengths complement in an element `w₀J` of maximal length of `W_J`
-(`CoxeterSystem.length_mul_add_length_of_forall_length_le`).
+Let $`cs`, a {name}`CoxeterSystem` for the Coxeter matrix $`M` and the group $`W` be a Coxeter
+system. An element $`w_0` is a *longest element* ({forward}`CoxeterSystem.IsLongest`) when
+$`\mathcal{l}(u \cdot w_0) + \mathcal{l}(u) = \mathcal{l}(w_0)` for every $`u : W`. This is the
+length identity of the longest element of a finite Coxeter group, such as the longest element of a
+finite Weyl group. It forces $`w_0` to be an involution of maximal length with every simple
+reflection as a left and right descent, and it determines $`w_0`. Conversely, an element of maximal
+length is a longest element ({forward}`CoxeterSystem.isLongest_iff_forall_length_le`). The same
+holds inside a standard parabolic subgroup $`W_J`: lengths complement in an element $`w_0J` of
+maximal length of $`W_J` ({forward}`CoxeterSystem.length_mul_add_length_of_forall_length_le`).
 
-The main point is that multiplication by `w₀` **reverses the Bruhat order**: an edge `u → t * u` of
-the Bruhat graph becomes the edge `t * u * w₀ → u * w₀`, since lengths are complemented in `ℓ w₀`.
-So `v * w₀ ≤ u * w₀` exactly when `u ≤ v`, and likewise on the left. In particular `w₀` is the
-greatest element.
+The main point is that multiplication by $`w_0` *reverses the Bruhat order*: an edge
+$`u \to t \cdot u` of the Bruhat graph becomes the edge $`t \cdot u \cdot w_0 \to u \cdot w_0`,
+since lengths are complemented in $`\mathcal{l} w_0`. So $`v \cdot w_0 \le u \cdot w_0` exactly when
+$`u \le v`, and likewise on the left. In particular $`w_0` is the greatest element.
 
-The same holds on parabolic quotients. Let `J` and `K` be sets of simple indices whose standard
-parabolic subgroups are exchanged by conjugation with `w₀`, that is `w₀ W_J w₀ = W_K`. Then the
-map `u W_J ↦ u w₀ W_K` is a bijection from `W / W_J` to `W / W_K`, its own inverse up to
-exchanging `J` and `K`. On minimal coset representatives it sends `u` to
-`CoxeterSystem.minimalCosetRep K (u * w₀)`, and it reverses the Bruhat orders of the two quotients.
+The same holds on parabolic quotients. Let $`J` and $`K` be sets of simple indices whose standard
+parabolic subgroups are exchanged by conjugation with $`w_0`, that is $`w_0 W_J w_0 = W_K`. Then the
+map $`u W_J \mapsto u w_0 W_K` is a bijection from $`W / W_J` to $`W / W_K`, its own inverse up to
+exchanging $`J` and $`K`. On minimal coset representatives it sends $`u` to the minimal
+representative of $`u w_0 W_K` ({name}`CoxeterSystem.minimalCosetRep` of $`K` and $`u w_0`), and it
+reverses the Bruhat orders of the two quotients.
 Hence it carries covers to covers in the opposite direction, and a saturated chain
-`x₀ ⋗ x₁ ⋗ ⋯ ⋗ x_l` of `W / W_J` to the saturated chain `x_l w₀ ⋗ ⋯ ⋗ x₀ w₀` of `W / W_K`
-(`CoxeterSystem.MinimalCosetRepChain.reverseMul`).
+$`x_0 \gtrdot x_1 \gtrdot \cdots \gtrdot x_l` of $`W / W_J` to the saturated chain
+$`x_l w_0 \gtrdot \cdots \gtrdot x_0 w_0` of $`W / W_K`
+({forward}`CoxeterSystem.MinimalCosetRepChain.reverseMul`).
 
-For a dominant weight `λ` of a finite root datum, `w₀` conjugates the stabilizer of `λ` to the
-stabilizer of the dominant weight `-w₀ λ`. This reversal of saturated chains of `W / W_λ` is then
-the order-theoretic part of Littelmann's duality `π ↦ π^*` on Lakshmibai–Seshadri paths, which
-reverses a path and sends paths of shape `λ` to paths of shape `-w₀ λ`.
+For a dominant weight $`\lambda` of a finite root datum, $`w_0` conjugates the stabilizer of
+$`\lambda` to the stabilizer of the dominant weight $`-w_0 \lambda`. This reversal of saturated
+chains of $`W / W_\lambda` is then the order-theoretic part of Littelmann's duality
+$`\pi \mapsto \pi^*` on Lakshmibai–Seshadri paths, which reverses a path and sends paths of shape
+$`\lambda` to paths of shape $`-w_0 \lambda`.
 
-Left multiplication by `w₀` also acts on `W / W_J`, now with no condition on `J`. If `w₀J` has
-maximal length in `W_J` and `u` is a minimal coset representative of `W / W_J`, the minimal coset
-representative of `w₀ u W_J` is `w₀ * u * w₀J`, of length `ℓ w₀ - ℓ u - ℓ w₀J`
-(`CoxeterSystem.IsLongest.minimalCosetRep_mul_left`). Read on the right cosets
-`W_J w` by inversion, this is the **Kostant involution** `w ↦ w₀J * w * w₀` of the minimal
-representatives of the cosets in `W_J \ W` (`CoxeterSystem.IsLongest.kostantInvolution`). For the
-Weyl group `W` of a split reductive group `G` and the Weyl group `W_J` of the Levi subgroup of a
-standard parabolic subgroup `P`, these minimal representatives are Kostant's representatives, and
-`ℓ w₀ - ℓ w₀J` is the number of positive roots outside the Levi subgroup, the dimension of `G / P`.
+Left multiplication by $`w_0` also acts on $`W / W_J`, now with no condition on $`J`. If $`w_0J` has
+maximal length in $`W_J` and $`u` is a minimal coset representative of $`W / W_J`, the minimal coset
+representative of $`w_0 u W_J` is $`w_0 \cdot u \cdot w_0J`, of length
+$`\mathcal{l} w_0 - \mathcal{l} u - \mathcal{l} w_0J`
+({forward}`CoxeterSystem.IsLongest.minimalCosetRep_mul_left`). Read on the right cosets $`W_J w` by
+inversion, this is the *Kostant involution* $`w \mapsto w_0J \cdot w \cdot w_0` of the minimal
+representatives of the cosets in $`W_J \backslash W`
+({forward}`CoxeterSystem.IsLongest.kostantInvolution`). For the Weyl group $`W` of a split reductive
+group $`G` and the Weyl group $`W_J` of the Levi subgroup of a standard parabolic subgroup $`P`,
+these minimal representatives are Kostant's representatives, and
+$`\mathcal{l} w_0 - \mathcal{l} w_0J` is the number of positive roots outside the Levi subgroup, the
+dimension of $`G / P`.
 
 ## Main definitions
 
-* `CoxeterSystem.IsLongest`: the length identity `ℓ (u * w₀) + ℓ u = ℓ w₀` of a longest element.
-* `CoxeterSystem.MinimalCosetRepChain.reverseMul`: the reversal of a saturated chain of `W / W_J`
-  by right multiplication with a longest element, a saturated chain of `W / W_K`.
-* `CoxeterSystem.IsLongest.kostantInvolution`: the involution `w ↦ w₀J * w * w₀` of the minimal
-  representatives of the right cosets `W_J w`.
+* {forward}`CoxeterSystem.IsLongest`: the length identity
+  $`\mathcal{l}(u \cdot w_0) + \mathcal{l}(u) = \mathcal{l}(w_0)` of a longest element.
+* {forward}`CoxeterSystem.MinimalCosetRepChain.reverseMul`: the reversal of a saturated chain of
+  $`W / W_J` by right multiplication with a longest element, a saturated chain of $`W / W_K`.
+* {forward}`CoxeterSystem.IsLongest.kostantInvolution`: the involution
+  $`w \mapsto w_0J \cdot w \cdot w_0` of the minimal representatives of the right cosets $`W_J w`.
 
 ## Main results
 
-* `CoxeterSystem.IsLongest.mul_self`, `CoxeterSystem.IsLongest.length_le` and
-  `CoxeterSystem.IsLongest.unique`: a longest element is an involution of maximal length, and there
-  is at most one.
-* `CoxeterSystem.isLongest_iff_forall_length_le`: **the longest element is the element of maximal
-  length**.
-* `CoxeterSystem.length_mul_add_length_of_forall_length_le` and
-  `CoxeterSystem.length_mul_left_add_length_of_forall_length_le`: lengths complement in an element
-  of maximal length of a standard parabolic subgroup.
-* `CoxeterSystem.eq_of_forall_length_le`: a standard parabolic subgroup has at most one element of
-  maximal length.
-* `CoxeterSystem.IsLongest.bruhatLE_mul_iff` and `CoxeterSystem.IsLongest.bruhatLE_mul_left_iff`:
-  **multiplication by `w₀` reverses the Bruhat order**.
-* `CoxeterSystem.IsLongest.bruhatLE`: every element lies below `w₀`.
-* `CoxeterSystem.IsLongest.minimalCosetRep_mul_minimalCosetRep_mul`: `u W_J ↦ u w₀ W_K` is an
-  involution on minimal coset representatives, up to exchanging `J` and `K`.
-* `CoxeterSystem.IsLongest.bruhatLE_minimalCosetRep_mul_iff`: **it reverses the Bruhat orders of
-  the parabolic quotients**.
-* `CoxeterSystem.IsLongest.minimalCosetRepCovBy_minimalCosetRep_mul_iff`: it reverses covers.
-* `CoxeterSystem.MinimalCosetRepChain.head_reverseMul`,
-  `CoxeterSystem.MinimalCosetRepChain.last_reverseMul` and
-  `CoxeterSystem.MinimalCosetRepChain.reverseMul_reverseMul`: the reversed chain runs between the
-  images of the ends of the chain, and reversing twice returns the chain.
-* `CoxeterSystem.IsLongest.minimalCosetRep_mul_left`: for a minimal coset representative `u` of
-  `W / W_J`, the minimal coset representative of `w₀ * u` is `w₀ * u * w₀J`.
-* `CoxeterSystem.IsLongest.length_add_length_le_of_isMinimalCosetRep` and
-  `CoxeterSystem.IsLongest.length_add_length_eq_iff_of_isMinimalCosetRep`: **`w₀ * w₀J` is the
-  unique longest minimal coset representative** of `W / W_J`, of length `ℓ w₀ - ℓ w₀J`.
-* `CoxeterSystem.IsLongest.kostantInvolution_involutive` and
-  `CoxeterSystem.IsLongest.length_kostantInvolution`: **the Kostant involution is an involution and
-  complements lengths**, `ℓ (w₀J * w * w₀) + ℓ w + ℓ w₀J = ℓ w₀`.
+* {forward}`CoxeterSystem.IsLongest.mul_self`, {forward}`CoxeterSystem.IsLongest.length_le` and
+  {forward}`CoxeterSystem.IsLongest.unique`: a longest element is an involution of maximal length,
+  and there is at most one.
+* {forward}`CoxeterSystem.isLongest_iff_forall_length_le`: *the longest element is the element of
+  maximal length*.
+* {forward}`CoxeterSystem.length_mul_add_length_of_forall_length_le` and
+  {forward}`CoxeterSystem.length_mul_left_add_length_of_forall_length_le`: lengths complement in an
+  element of maximal length of a standard parabolic subgroup.
+* {forward}`CoxeterSystem.eq_of_forall_length_le`: a standard parabolic subgroup has at most one
+  element of maximal length.
+* {forward}`CoxeterSystem.IsLongest.bruhatLE_mul_iff` and
+  {forward}`CoxeterSystem.IsLongest.bruhatLE_mul_left_iff`: *multiplication by $`w_0` reverses the
+  Bruhat order*.
+* {forward}`CoxeterSystem.IsLongest.bruhatLE`: every element lies below $`w_0`.
+* {forward}`CoxeterSystem.IsLongest.minimalCosetRep_mul_minimalCosetRep_mul`:
+  $`u W_J \mapsto u w_0 W_K` is an involution on minimal coset representatives, up to exchanging
+  $`J` and $`K`.
+* {forward}`CoxeterSystem.IsLongest.bruhatLE_minimalCosetRep_mul_iff`: *it reverses the Bruhat
+  orders of the parabolic quotients*.
+* {forward}`CoxeterSystem.IsLongest.minimalCosetRepCovBy_minimalCosetRep_mul_iff`: it reverses
+  covers.
+* {forward}`CoxeterSystem.MinimalCosetRepChain.head_reverseMul`,
+  {forward}`CoxeterSystem.MinimalCosetRepChain.last_reverseMul` and
+  {forward}`CoxeterSystem.MinimalCosetRepChain.reverseMul_reverseMul`: the reversed chain runs
+  between the images of the ends of the chain, and reversing twice returns the chain.
+* {forward}`CoxeterSystem.IsLongest.minimalCosetRep_mul_left`: for a minimal coset representative
+  $`u` of $`W / W_J`, the minimal coset representative of $`w_0 \cdot u` is
+  $`w_0 \cdot u \cdot w_0J`.
+* {forward}`CoxeterSystem.IsLongest.length_add_length_le_of_isMinimalCosetRep` and
+  {forward}`CoxeterSystem.IsLongest.length_add_length_eq_iff_of_isMinimalCosetRep`:
+  *$`w_0 \cdot w_0J` is the unique longest minimal coset representative* of $`W / W_J`, of length
+  $`\mathcal{l} w_0 - \mathcal{l} w_0J`.
+* {forward}`CoxeterSystem.IsLongest.kostantInvolution_involutive` and
+  {forward}`CoxeterSystem.IsLongest.length_kostantInvolution`: *the Kostant involution is an
+  involution and complements lengths*,
+  $`\mathcal{l}(w_0J \cdot w \cdot w_0) + \mathcal{l}(w) + \mathcal{l}(w_0J) = \mathcal{l}(w_0)`.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Sections 2.3 (properties of the longest element) and 2.5.
-* P. Littelmann, *Paths and root operators in representation theory*, Ann. of Math. 142 (1995),
-  499--525 (the dual path `π^*`).
-* G. Boxer and V. Pilloni, *Higher Hida theory for Siegel modular forms*, §1.4 (the involution
-  `w ↦ w₀,M w w₀,G` of Kostant representatives).
+* P. Littelmann, _Paths and root operators in representation theory_, Ann. of Math. 142 (1995),
+  499--525 (the dual path $`\pi^*`).
+* G. Boxer and V. Pilloni, _Higher Hida theory for Siegel modular forms_, §1.4 (the involution
+  $`w \mapsto w_0,M w w_0,G` of Kostant representatives).
 -/
 
 public section
@@ -110,10 +127,12 @@ local prefix:100 "ℓ " => cs.length
 local prefix:100 "s " => cs.simple
 local prefix:100 "π " => cs.wordProd
 
-/-- `w₀` is a **longest element** of the Coxeter system when `ℓ (u * w₀) + ℓ u = ℓ w₀` for every
-`u : W`: right multiplication by `w₀` complements lengths in `ℓ w₀`. The longest element of a
-finite Coxeter group has this property; it implies that `w₀` has maximal length
-(`CoxeterSystem.IsLongest.length_le`) and determines `w₀` (`CoxeterSystem.IsLongest.unique`). -/
+/-- {lean}`w₀` is a *longest element* of the Coxeter system when
+$`\mathcal{l}(u \cdot w_0) + \mathcal{l}(u) = \mathcal{l}(w_0)` for every $`u : W`: right
+multiplication by {lean}`w₀` complements lengths in $`\mathcal{l} w_0`. The longest element of a
+finite Coxeter group has this property; it implies that {lean}`w₀` has maximal length
+({forward}`CoxeterSystem.IsLongest.length_le`) and determines {lean}`w₀`
+({forward}`CoxeterSystem.IsLongest.unique`). -/
 def IsLongest (w₀ : W) : Prop := ∀ u, ℓ (u * w₀) + ℓ u = ℓ w₀
 
 /-- The defining length identity of a longest element. -/
@@ -126,9 +145,10 @@ section MaximalLength
 
 variable {J : Set B}
 
-/-- Let `w₀` have maximal length in `cs.parabolic J`, and let `u ∈ cs.parabolic J` be a prefix of
-`w₀`, in the sense that `ℓ (u⁻¹ * w₀) + ℓ u = ℓ w₀`. If `j ∈ J` is not a right descent of `u`, then
-it is a left descent of `u⁻¹ * w₀`. -/
+/-- Let {lean}`w₀` have maximal length in {lean}`cs.parabolic J`, and let {lean}`u ∈ cs.parabolic J`
+be a prefix of {lean}`w₀`, in the sense that
+$`\mathcal{l}(u^{-1} \cdot w_0) + \mathcal{l}(u) = \mathcal{l}(w_0)`. If $`j \in J` is not a right
+descent of {lean}`u`, then it is a left descent of $`u^{-1} \cdot w_0`. -/
 private theorem isLeftDescent_inv_mul_of_forall_length_le (hw₀ : w₀ ∈ cs.parabolic J)
     (h : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀) (hu : u ∈ cs.parabolic J)
     (hadd : ℓ (u⁻¹ * w₀) + ℓ u = ℓ w₀) {j : B} (hj : j ∈ J) (hnd : ¬ cs.IsRightDescent u j) :
@@ -168,9 +188,9 @@ private theorem isLeftDescent_inv_mul_of_forall_length_le (hw₀ : w₀ ∈ cs.p
     have := List.length_eraseIdx_add_one (show k - α.length < ξ.length by omega)
     omega
 
-/-- Every element of `cs.parabolic J` is a prefix of an element `w₀` of maximal length in
-`cs.parabolic J`. The proof is by induction on length, through the strong exchange condition: a
-reflection of `W_J` cannot lengthen `w₀`. -/
+/-- Every element of {lean}`cs.parabolic J` is a prefix of an element {lean}`w₀` of maximal length
+in {lean}`cs.parabolic J`. The proof is by induction on length, through the strong exchange
+condition: a reflection of $`W_J` cannot lengthen {lean}`w₀`. -/
 private theorem length_inv_mul_add_length_of_forall_length_le (hw₀ : w₀ ∈ cs.parabolic J)
     (h : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀) (n : ℕ) :
     ∀ u ∈ cs.parabolic J, ℓ u = n → ℓ (u⁻¹ * w₀) + ℓ u = ℓ w₀ := by
@@ -193,9 +213,10 @@ private theorem length_inv_mul_add_length_of_forall_length_le (hw₀ : w₀ ∈ 
     rw [hss] at hd
     omega
 
-/-- **Lengths complement in an element of maximal length of a standard parabolic subgroup.** If
-`w₀` has maximal length in `cs.parabolic J`, then `ℓ (u * w₀) + ℓ u = ℓ w₀` for every `u` in
-`cs.parabolic J`. -/
+/-- *Lengths complement in an element of maximal length of a standard parabolic subgroup.* If
+{lean}`w₀` has maximal length in {lean}`cs.parabolic J`, then
+$`\mathcal{l}(u \cdot w_0) + \mathcal{l}(u) = \mathcal{l}(w_0)` for every {lean}`u` in
+{lean}`cs.parabolic J`. -/
 theorem length_mul_add_length_of_forall_length_le (hw₀ : w₀ ∈ cs.parabolic J)
     (h : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀) (hu : u ∈ cs.parabolic J) :
     ℓ (u * w₀) + ℓ u = ℓ w₀ := by
@@ -219,13 +240,14 @@ theorem mul_mul_cancel_left_of_forall_length_le (hw₀ : w₀ ∈ cs.parabolic J
   rw [← mul_assoc, cs.mul_self_of_forall_length_le hw₀ h, one_mul]
 
 /-- An element of maximal length of a standard parabolic subgroup cancels against itself on the
-right: `u * w₀ * w₀ = u`. -/
+right: $`u \cdot w_0 \cdot w_0 = u`. -/
 theorem mul_mul_cancel_right_of_forall_length_le (hw₀ : w₀ ∈ cs.parabolic J)
     (h : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀) (u : W) : u * w₀ * w₀ = u := by
   rw [mul_assoc, cs.mul_self_of_forall_length_le hw₀ h, mul_one]
 
-/-- **Lengths complement in an element of maximal length of a standard parabolic subgroup**, for
-multiplication on the left: `ℓ (w₀ * u) + ℓ u = ℓ w₀` for every `u` in `cs.parabolic J`. -/
+/-- *Lengths complement in an element of maximal length of a standard parabolic subgroup*, for
+multiplication on the left: $`\mathcal{l}(w_0 \cdot u) + \mathcal{l}(u) = \mathcal{l}(w_0)` for
+every {lean}`u` in {lean}`cs.parabolic J`. -/
 theorem length_mul_left_add_length_of_forall_length_le (hw₀ : w₀ ∈ cs.parabolic J)
     (h : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀) (hu : u ∈ cs.parabolic J) :
     ℓ (w₀ * u) + ℓ u = ℓ w₀ := by
@@ -233,7 +255,7 @@ theorem length_mul_left_add_length_of_forall_length_le (hw₀ : w₀ ∈ cs.para
     ← cs.length_inv u]
   exact cs.length_mul_add_length_of_forall_length_le hw₀ h (inv_mem hu)
 
-/-- **A standard parabolic subgroup has at most one element of maximal length.** -/
+/-- *A standard parabolic subgroup has at most one element of maximal length.* -/
 theorem eq_of_forall_length_le {w₀' : W} (hw₀ : w₀ ∈ cs.parabolic J)
     (h : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀) (hw₀' : w₀' ∈ cs.parabolic J)
     (h' : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀') : w₀' = w₀ := by
@@ -253,7 +275,7 @@ variable {cs}
 theorem length_mul_add_length (h : cs.IsLongest w₀) (u : W) : ℓ (u * w₀) + ℓ u = ℓ w₀ :=
   h u
 
-/-- **A longest element has maximal length.** -/
+/-- *A longest element has maximal length.* -/
 theorem length_le (h : cs.IsLongest w₀) (u : W) : ℓ u ≤ ℓ w₀ := by
   have := h u
   omega
@@ -280,7 +302,7 @@ theorem length_mul_left_add_length (h : cs.IsLongest w₀) (u : W) : ℓ (w₀ *
   cs.length_mul_left_add_length_of_forall_length_le (J := Set.univ) (by simp [parabolic_univ])
     (fun v _ ↦ h.length_le v) (by simp [parabolic_univ])
 
-/-- **There is at most one longest element.** -/
+/-- *There is at most one longest element.* -/
 theorem unique {w₀' : W} (h : cs.IsLongest w₀) (h' : cs.IsLongest w₀') : w₀ = w₀' := by
   have h₁ := h' w₀
   have h₂ := h w₀'
@@ -318,20 +340,20 @@ theorem bruhatLE_mul (h : cs.IsLongest w₀) (huv : cs.BruhatLE u v) :
   | refl => exact Relation.ReflTransGen.refl
   | tail _ hs ih => exact Relation.ReflTransGen.head (h.bruhatStep_mul hs) ih
 
-/-- **Right multiplication by a longest element reverses the Bruhat order**: `v w₀ ≤ u w₀` exactly
-when `u ≤ v`. -/
+/-- *Right multiplication by a longest element reverses the Bruhat order*: $`v w_0 \le u w_0`
+exactly when $`u \le v`. -/
 theorem bruhatLE_mul_iff (h : cs.IsLongest w₀) :
     cs.BruhatLE (v * w₀) (u * w₀) ↔ cs.BruhatLE u v :=
   ⟨fun huv ↦ by simpa [h.mul_mul_cancel_right] using h.bruhatLE_mul huv, h.bruhatLE_mul⟩
 
-/-- **Left multiplication by a longest element reverses the Bruhat order**: `w₀ v ≤ w₀ u` exactly
-when `u ≤ v`. -/
+/-- *Left multiplication by a longest element reverses the Bruhat order*: $`w_0 v \le w_0 u` exactly
+when $`u \le v`. -/
 theorem bruhatLE_mul_left_iff (h : cs.IsLongest w₀) :
     cs.BruhatLE (w₀ * v) (w₀ * u) ↔ cs.BruhatLE u v := by
   rw [← bruhatLE_inv_iff, mul_inv_rev, mul_inv_rev, h.inv_eq, h.bruhatLE_mul_iff,
     bruhatLE_inv_iff]
 
-/-- **A longest element is the greatest element of the Bruhat order.** -/
+/-- *A longest element is the greatest element of the Bruhat order.* -/
 theorem bruhatLE (h : cs.IsLongest w₀) (u : W) : cs.BruhatLE u w₀ := by
   rw [← h.bruhatLE_mul_iff, h.mul_self]
   exact cs.one_bruhatLE _
@@ -340,14 +362,15 @@ theorem bruhatLE (h : cs.IsLongest w₀) (u : W) : cs.BruhatLE u w₀ := by
 
 variable {J K : Set B}
 
-/-- If conjugation by an involution `w₀` carries `W_J` onto `W_K`, it carries `W_K` onto `W_J`. -/
+/-- If conjugation by an involution {lean}`w₀` carries $`W_J` onto $`W_K`, it carries $`W_K` onto
+$`W_J`. -/
 theorem conj_mem_parabolic_iff_symm (h : cs.IsLongest w₀)
     (hJK : ∀ p, w₀ * p * w₀ ∈ cs.parabolic K ↔ p ∈ cs.parabolic J) (q : W) :
     w₀ * q * w₀ ∈ cs.parabolic J ↔ q ∈ cs.parabolic K := by
   rw [← hJK, mul_assoc w₀ q w₀, h.mul_mul_cancel_left, mul_assoc, h.mul_self, mul_one]
 
-/-- **`u W_J ↦ u w₀ W_K` is an involution**, up to exchanging `J` and `K`: on a minimal coset
-representative `u` of `W / W_J`, applying it twice returns `u`. -/
+/-- *$`u W_J \mapsto u w_0 W_K` is an involution*, up to exchanging {lean}`J` and {lean}`K`: on a
+minimal coset representative {lean}`u` of $`W / W_J`, applying it twice returns {lean}`u`. -/
 theorem minimalCosetRep_mul_minimalCosetRep_mul (h : cs.IsLongest w₀)
     (hJK : ∀ p, w₀ * p * w₀ ∈ cs.parabolic K ↔ p ∈ cs.parabolic J)
     (hu : cs.IsMinimalCosetRep J u) :
@@ -358,9 +381,9 @@ theorem minimalCosetRep_mul_minimalCosetRep_mul (h : cs.IsLongest w₀)
     (inv_mem (cs.inv_mul_minimalCosetRep_mem K (u * w₀)))
   simpa [mul_assoc, h.inv_eq, h.mul_self] using hp
 
-/-- **`u W_J ↦ u w₀ W_K` reverses the Bruhat orders of the parabolic quotients**: for minimal coset
-representatives `u` and `v` of `W / W_J`, the representative of `v w₀ W_K` lies below that of
-`u w₀ W_K` exactly when `u ≤ v`. -/
+/-- *$`u W_J \mapsto u w_0 W_K` reverses the Bruhat orders of the parabolic quotients*: for minimal
+coset representatives {lean}`u` and {lean}`v` of $`W / W_J`, the representative of $`v w_0 W_K` lies
+below that of $`u w_0 W_K` exactly when $`u \le v`. -/
 theorem bruhatLE_minimalCosetRep_mul_iff (h : cs.IsLongest w₀)
     (hJK : ∀ p, w₀ * p * w₀ ∈ cs.parabolic K ↔ p ∈ cs.parabolic J)
     (hu : cs.IsMinimalCosetRep J u) (hv : cs.IsMinimalCosetRep J v) :
@@ -371,8 +394,8 @@ theorem bruhatLE_minimalCosetRep_mul_iff (h : cs.IsLongest w₀)
   rwa [h.minimalCosetRep_mul_minimalCosetRep_mul hJK hu,
     h.minimalCosetRep_mul_minimalCosetRep_mul hJK hv] at this
 
-/-- `u W_J ↦ u w₀ W_K` carries a cover `y ⋖ x` of `W / W_J` to a cover `x w₀ ⋖ y w₀` of
-`W / W_K`. -/
+/-- $`u W_J \mapsto u w_0 W_K` carries a cover $`y \lessdot x` of $`W / W_J` to a cover
+$`x w_0 \lessdot y w_0` of $`W / W_K`. -/
 theorem minimalCosetRepCovBy_minimalCosetRep_mul (h : cs.IsLongest w₀)
     (hJK : ∀ p, w₀ * p * w₀ ∈ cs.parabolic K ↔ p ∈ cs.parabolic J) {x y : W}
     (hyx : cs.MinimalCosetRepCovBy J y x) :
@@ -395,9 +418,9 @@ theorem minimalCosetRepCovBy_minimalCosetRep_mul (h : cs.IsLongest w₀)
     · exact Or.inr (hz'.symm.trans (by rw [hzy']))
     · exact Or.inl (hz'.symm.trans (by rw [hzx']))
 
-/-- **`u W_J ↦ u w₀ W_K` reverses covers**: for minimal coset representatives `x` and `y` of
-`W / W_J`, the representative of `x w₀ W_K` is covered by that of `y w₀ W_K` exactly when `y` is
-covered by `x`. -/
+/-- *$`u W_J \mapsto u w_0 W_K` reverses covers*: for minimal coset representatives {lean}`x` and
+{lean}`y` of $`W / W_J`, the representative of $`x w_0 W_K` is covered by that of $`y w_0 W_K`
+exactly when {lean}`y` is covered by {lean}`x`. -/
 theorem minimalCosetRepCovBy_minimalCosetRep_mul_iff (h : cs.IsLongest w₀)
     (hJK : ∀ p, w₀ * p * w₀ ∈ cs.parabolic K ↔ p ∈ cs.parabolic J) {x y : W}
     (hx : cs.IsMinimalCosetRep J x) (hy : cs.IsMinimalCosetRep J y) :
@@ -410,13 +433,14 @@ theorem minimalCosetRepCovBy_minimalCosetRep_mul_iff (h : cs.IsLongest w₀)
 
 end IsLongest
 
-/-- **An element of maximal length is a longest element**: if no element of `W` is longer than
-`w₀`, then `ℓ (u * w₀) + ℓ u = ℓ w₀` for every `u : W`. -/
+/-- *An element of maximal length is a longest element*: if no element of {lean}`W` is longer than
+{lean}`w₀`, then $`\mathcal{l}(u \cdot w_0) + \mathcal{l}(u) = \mathcal{l}(w_0)` for every $`u : W`.
+-/
 theorem isLongest_of_forall_length_le (h : ∀ v, ℓ v ≤ ℓ w₀) : cs.IsLongest w₀ := fun _ ↦
   cs.length_mul_add_length_of_forall_length_le (J := Set.univ) (by simp [parabolic_univ])
     (fun v _ ↦ h v) (by simp [parabolic_univ])
 
-/-- **The longest element is the element of maximal length.** -/
+/-- *The longest element is the element of maximal length.* -/
 theorem isLongest_iff_forall_length_le : cs.IsLongest w₀ ↔ ∀ v, ℓ v ≤ ℓ w₀ :=
   ⟨IsLongest.length_le, cs.isLongest_of_forall_length_le⟩
 
@@ -426,8 +450,9 @@ namespace IsLongest
 
 variable {cs} {J : Set B} {w₀J : W}
 
-/-- Let `w₀` be the longest element. For a minimal coset representative `u` of `W / W_J` and any
-`x ∈ cs.parabolic J`, the length of `w₀ * u * x` is the complement `ℓ w₀ - ℓ u - ℓ x`. -/
+/-- Let {lean}`w₀` be the longest element. For a minimal coset representative {lean}`u` of
+$`W / W_J` and any {lean}`x ∈ cs.parabolic J`, the length of $`w_0 \cdot u \cdot x` is the
+complement $`\mathcal{l} w_0 - \mathcal{l} u - \mathcal{l} x`. -/
 theorem length_mul_mul_add_length_add_length (h : cs.IsLongest w₀) {x : W}
     (hx : x ∈ cs.parabolic J) (hu : cs.IsMinimalCosetRep J u) :
     ℓ (w₀ * u * x) + ℓ u + ℓ x = ℓ w₀ := by
@@ -436,8 +461,9 @@ theorem length_mul_mul_add_length_add_length (h : cs.IsLongest w₀) {x : W}
   rw [mul_assoc]
   omega
 
-/-- Let `w₀` be the longest element and `w₀J` an element of maximal length of `cs.parabolic J`.
-If `u` is a minimal coset representative of `W / W_J`, so is `w₀ * u * w₀J`. -/
+/-- Let {lean}`w₀` be the longest element and {lean}`w₀J` an element of maximal length of
+{lean}`cs.parabolic J`. If {lean}`u` is a minimal coset representative of $`W / W_J`, so is
+{lean}`w₀ * u * w₀J`. -/
 theorem isMinimalCosetRep_mul_mul (h : cs.IsLongest w₀) (hJ : w₀J ∈ cs.parabolic J)
     (h₀J : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀J) (hu : cs.IsMinimalCosetRep J u) :
     cs.IsMinimalCosetRep J (w₀ * u * w₀J) := by
@@ -451,26 +477,29 @@ theorem isMinimalCosetRep_mul_mul (h : cs.IsLongest w₀) (hJ : w₀J ∈ cs.par
   rw [← mul_assoc] at h₂
   omega
 
-/-- **Left multiplication by the longest element on `W / W_J`.** Let `w₀` be the longest element
-and `w₀J` an element of maximal length of `cs.parabolic J`. For a minimal coset representative `u`
-of `W / W_J`, the minimal coset representative of `w₀ * u` is `w₀ * u * w₀J`: the longest element
-of `u W_J` is `u * w₀J`, so the shortest element of `w₀ u W_J` is `w₀ * u * w₀J`. -/
+/-- *Left multiplication by the longest element on $`W / W_J`.* Let {lean}`w₀` be the longest
+element and {lean}`w₀J` an element of maximal length of {lean}`cs.parabolic J`. For a minimal coset
+representative {lean}`u` of $`W / W_J`, the minimal coset representative of $`w_0 \cdot u` is
+{lean}`w₀ * u * w₀J`: the longest element of $`u W_J` is {lean}`u * w₀J`, so the shortest element of
+$`w_0 u W_J` is {lean}`w₀ * u * w₀J`. -/
 theorem minimalCosetRep_mul_left (h : cs.IsLongest w₀) (hJ : w₀J ∈ cs.parabolic J)
     (h₀J : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀J) (hu : cs.IsMinimalCosetRep J u) :
     cs.minimalCosetRep J (w₀ * u) = w₀ * u * w₀J := by
   refine ((cs.eq_minimalCosetRep_iff).mpr ⟨h.isMinimalCosetRep_mul_mul hJ h₀J hu, ?_⟩).symm
   rwa [inv_mul_cancel_left]
 
-/-- Let `w₀` be the longest element and `w₀J ∈ cs.parabolic J`. A minimal coset representative `u`
-of `W / W_J` satisfies `ℓ u + ℓ w₀J ≤ ℓ w₀`. -/
+/-- Let {lean}`w₀` be the longest element and {lean}`w₀J ∈ cs.parabolic J`. A minimal coset
+representative {lean}`u` of $`W / W_J` satisfies
+$`\mathcal{l} u + \mathcal{l} w_0J \le \mathcal{l} w_0`. -/
 theorem length_add_length_le_of_isMinimalCosetRep (h : cs.IsLongest w₀)
     (hJ : w₀J ∈ cs.parabolic J) (hu : cs.IsMinimalCosetRep J u) : ℓ u + ℓ w₀J ≤ ℓ w₀ := by
   have := h.length_mul_mul_add_length_add_length hJ hu
   omega
 
-/-- **`w₀ * w₀J` is the unique longest minimal coset representative.** Let `w₀` be the longest
-element and `w₀J` an element of maximal length of `cs.parabolic J`. A minimal coset representative
-`u` of `W / W_J` has length `ℓ w₀ - ℓ w₀J` exactly when `u = w₀ * w₀J`. -/
+/-- *{lean}`w₀ * w₀J` is the unique longest minimal coset representative.* Let {lean}`w₀` be the
+longest element and {lean}`w₀J` an element of maximal length of {lean}`cs.parabolic J`. A minimal
+coset representative {lean}`u` of $`W / W_J` has length $`\mathcal{l} w_0 - \mathcal{l} w_0J`
+exactly when {lean}`u = w₀ * w₀J`. -/
 theorem length_add_length_eq_iff_of_isMinimalCosetRep (h : cs.IsLongest w₀)
     (hJ : w₀J ∈ cs.parabolic J) (h₀J : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀J)
     (hu : cs.IsMinimalCosetRep J u) : ℓ u + ℓ w₀J = ℓ w₀ ↔ u = w₀ * w₀J := by
@@ -487,28 +516,31 @@ theorem length_add_length_eq_iff_of_isMinimalCosetRep (h : cs.IsLongest w₀)
     calc w₀ * (w₀ * w₀J) * w₀J = w₀ * w₀⁻¹ * (w₀J * w₀J⁻¹) := by rw [h₀, hJ₀]; group
       _ = 1 := by group
 
-/-- Let `w₀` be the longest element and `w₀J` an element of maximal length of `cs.parabolic J`.
-Then `w ↦ w₀J * w * w₀` is an involution of `W`: `w₀J * (w₀J * w * w₀) * w₀ = w`. -/
+/-- Let {lean}`w₀` be the longest element and {lean}`w₀J` an element of maximal length of
+{lean}`cs.parabolic J`. Then $`w \mapsto w_0J \cdot w \cdot w_0` is an involution of {lean}`W`:
+{lean}`w₀J * (w₀J * w * w₀) * w₀ = w`. -/
 theorem mul_mul_mul_mul_cancel (h : cs.IsLongest w₀) (hJ : w₀J ∈ cs.parabolic J)
     (h₀J : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀J) (w : W) : w₀J * (w₀J * w * w₀) * w₀ = w := by
   rw [mul_assoc w₀J w, cs.mul_mul_cancel_left_of_forall_length_le hJ h₀J, h.mul_mul_cancel_right]
 
-/-- Let `w₀` be the longest element and `w₀J` an element of maximal length of `cs.parabolic J`.
-Then `(w₀J * w * w₀)⁻¹ = w₀ * w⁻¹ * w₀J`. -/
+/-- Let {lean}`w₀` be the longest element and {lean}`w₀J` an element of maximal length of
+{lean}`cs.parabolic J`. Then {lean}`(w₀J * w * w₀)⁻¹ = w₀ * w⁻¹ * w₀J`. -/
 theorem mul_mul_inv (h : cs.IsLongest w₀) (hJ : w₀J ∈ cs.parabolic J)
     (h₀J : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀J) (w : W) : (w₀J * w * w₀)⁻¹ = w₀ * w⁻¹ * w₀J := by
   rw [mul_inv_rev, mul_inv_rev, h.inv_eq, cs.inv_eq_of_forall_length_le hJ h₀J, ← mul_assoc]
 
-/-- `w₀J * w * w₀` is a minimal representative of a right coset `W_J w` whenever `w` is. Minimal
-representatives `w` of right cosets are spelled `cs.IsMinimalCosetRep J w⁻¹`. -/
+/-- {lean}`w₀J * w * w₀` is a minimal representative of a right coset $`W_J w` whenever {lean}`w`
+is. Minimal representatives {lean}`w` of right cosets are spelled
+{lean}`cs.IsMinimalCosetRep J w⁻¹`. -/
 theorem isMinimalCosetRep_inv_mul_mul (h : cs.IsLongest w₀) (hJ : w₀J ∈ cs.parabolic J)
     (h₀J : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀J) {w : W} (hw : cs.IsMinimalCosetRep J w⁻¹) :
     cs.IsMinimalCosetRep J (w₀J * w * w₀)⁻¹ := by
   rw [h.mul_mul_inv hJ h₀J]
   exact h.isMinimalCosetRep_mul_mul hJ h₀J hw
 
-/-- Let `w₀` be the longest element. For a minimal representative `w` of a right coset `W_J w`
-and any `x ∈ cs.parabolic J`, the length of `x * w * w₀` is the complement `ℓ w₀ - ℓ w - ℓ x`. -/
+/-- Let {lean}`w₀` be the longest element. For a minimal representative {lean}`w` of a right coset
+$`W_J w` and any {lean}`x ∈ cs.parabolic J`, the length of $`x \cdot w \cdot w_0` is the complement
+$`\mathcal{l} w_0 - \mathcal{l} w - \mathcal{l} x`. -/
 theorem length_mul_mul_add_length_add_length_of_isMinimalCosetRep_inv (h : cs.IsLongest w₀)
     {x : W} (hx : x ∈ cs.parabolic J) {w : W} (hw : cs.IsMinimalCosetRep J w⁻¹) :
     ℓ (x * w * w₀) + ℓ w + ℓ x = ℓ w₀ := by
@@ -517,14 +549,15 @@ theorem length_mul_mul_add_length_add_length_of_isMinimalCosetRep_inv (h : cs.Is
   rw [← cs.length_inv (x * w * w₀), hinv, ← cs.length_inv w, ← cs.length_inv x]
   exact h.length_mul_mul_add_length_add_length (inv_mem hx) hw
 
-/-- The **Kostant involution** `w ↦ w₀J * w * w₀` of the minimal representatives of the right
-cosets `W_J w`, for the longest element `w₀` and an element `w₀J` of maximal length of the standard
-parabolic subgroup `cs.parabolic J`. Minimal representatives `w` of right cosets are spelled
-`cs.IsMinimalCosetRep J w⁻¹`. It sends `ℓ w` to `ℓ w₀ - ℓ w₀J - ℓ w`
-(`CoxeterSystem.IsLongest.length_kostantInvolution`). When `W` is the Weyl group of a split
-reductive group `G` and `W_J` that of the Levi subgroup of a standard parabolic subgroup `P`,
-`ℓ w₀ - ℓ w₀J` is the number of positive roots outside the Levi subgroup, the dimension of
-`G / P`. -/
+/-- The *Kostant involution* $`w \mapsto w_0J \cdot w \cdot w_0` of the minimal representatives of
+the right cosets $`W_J w`, for the longest element {lean}`w₀` and an element {lean}`w₀J` of maximal
+length of the standard parabolic subgroup {lean}`cs.parabolic J`. Minimal representatives $`w` of
+right cosets are spelled {lean}`fun w : W => cs.IsMinimalCosetRep J w⁻¹`. It sends $`\mathcal{l} w`
+to $`\mathcal{l} w_0 - \mathcal{l} w_0J - \mathcal{l} w`
+({forward}`CoxeterSystem.IsLongest.length_kostantInvolution`). When {lean}`W` is the Weyl group of a
+split reductive group $`G` and $`W_J` that of the Levi subgroup of a standard parabolic subgroup
+$`P`, $`\mathcal{l} w_0 - \mathcal{l} w_0J` is the number of positive roots outside the Levi
+subgroup, the dimension of $`G / P`. -/
 def kostantInvolution (h : cs.IsLongest w₀) (hJ : w₀J ∈ cs.parabolic J)
     (h₀J : ∀ v ∈ cs.parabolic J, ℓ v ≤ ℓ w₀J) :
     Equiv.Perm {w : W // cs.IsMinimalCosetRep J w⁻¹} :=
@@ -540,7 +573,7 @@ theorem coe_kostantInvolution (w : {w : W // cs.IsMinimalCosetRep J w⁻¹}) :
     (h.kostantInvolution hJ h₀J w).val = w₀J * w.val * w₀ :=
   (rfl)
 
-/-- **The Kostant involution is an involution.** -/
+/-- *The Kostant involution is an involution.* -/
 theorem kostantInvolution_involutive : Function.Involutive (h.kostantInvolution hJ h₀J) :=
   Function.Involutive.toPerm_involutive _
 
@@ -553,7 +586,7 @@ theorem kostantInvolution_kostantInvolution (w : {w : W // cs.IsMinimalCosetRep 
 theorem kostantInvolution_symm : (h.kostantInvolution hJ h₀J).symm = h.kostantInvolution hJ h₀J :=
   Function.Involutive.toPerm_symm _
 
-/-- **The Kostant involution complements lengths**: `ℓ (w₀J * w * w₀) + ℓ w + ℓ w₀J = ℓ w₀`. -/
+/-- *The Kostant involution complements lengths*: `ℓ (w₀J * w * w₀) + ℓ w + ℓ w₀J = ℓ w₀`. -/
 theorem length_kostantInvolution (w : {w : W // cs.IsMinimalCosetRep J w⁻¹}) :
     ℓ (h.kostantInvolution hJ h₀J w).val + ℓ w.val + ℓ w₀J = ℓ w₀ :=
   h.length_mul_mul_add_length_add_length_of_isMinimalCosetRep_inv hJ w.property
@@ -566,10 +599,12 @@ namespace MinimalCosetRepChain
 
 variable {cs} {J K : Set B}
 
-/-- The **reversal of a saturated chain by a longest element**. Let conjugation by a longest element
-`w₀` carry `W_J` onto `W_K`. A saturated chain `x₀ ⋗ x₁ ⋗ ⋯ ⋗ x_l` of `W / W_J` is carried to the
-saturated chain `x_l w₀ ⋗ ⋯ ⋗ x₁ w₀ ⋗ x₀ w₀` of `W / W_K`, each coset `x w₀ W_K` represented by its
-minimal coset representative (`CoxeterSystem.IsLongest.minimalCosetRepCovBy_minimalCosetRep_mul`).
+/-- The *reversal of a saturated chain by a longest element*. Let conjugation by a longest element
+{lean}`w₀` carry $`W_J` onto $`W_K`. A saturated chain $`x_0 \gtrdot x_1 \gtrdot \cdots \gtrdot x_l`
+of $`W / W_J` is carried to the saturated chain
+$`x_l w_0 \gtrdot \cdots \gtrdot x_1 w_0 \gtrdot x_0 w_0` of $`W / W_K`, each coset $`x w_0 W_K`
+represented by its minimal coset representative
+({name}`CoxeterSystem.IsLongest.minimalCosetRepCovBy_minimalCosetRep_mul`).
 -/
 noncomputable def reverseMul (h : cs.IsLongest w₀)
     (hJK : ∀ p, w₀ * p * w₀ ∈ cs.parabolic K ↔ p ∈ cs.parabolic J)
@@ -591,19 +626,19 @@ theorem reverseMul_apply (k : Fin ((C.reverseMul h hJK).length + 1)) :
       cs.minimalCosetRep K ((C (Fin.rev ⟨k, by simpa using k.isLt⟩)).val * w₀) :=
   (rfl)
 
-/-- The reversed chain starts at the coset of the last element of the chain, times `w₀`. -/
+/-- The reversed chain starts at the coset of the last element of the chain, times {lean}`w₀`. -/
 @[simp]
 theorem head_reverseMul : (C.reverseMul h hJK).head.val = cs.minimalCosetRep K (C.last.val * w₀)
     := by
   simp [reverseMul]
 
-/-- The reversed chain ends at the coset of the first element of the chain, times `w₀`. -/
+/-- The reversed chain ends at the coset of the first element of the chain, times {lean}`w₀`. -/
 @[simp]
 theorem last_reverseMul : (C.reverseMul h hJK).last.val = cs.minimalCosetRep K (C.head.val * w₀)
     := by
   simp [reverseMul]
 
-/-- **Reversing a saturated chain twice by a longest element returns it.** -/
+/-- *Reversing a saturated chain twice by a longest element returns it.* -/
 @[simp]
 theorem reverseMul_reverseMul :
     (C.reverseMul h hJK).reverseMul h (h.conj_mem_parabolic_iff_symm hJK) = C := by

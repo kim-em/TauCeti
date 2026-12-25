@@ -10,10 +10,12 @@ public import TauCeti.Algebra.Group.Action.TwistedConj
 public import TauCeti.GroupTheory.FixedSubgroup
 public import TauCeti.GroupTheory.TwistedConjClasses
 
+set_option doc.verso true
+
 /-!
 # Twisted conjugacy on a fixed subgroup
 
-An endomorphism `F` restricts to the fixed subgroup of `F ^ d`, where it defines a twisted
+An endomorphism $`F` restricts to the fixed subgroup of $`F^d`, where it defines a twisted
 conjugation action. We describe its stabilizers and orbit classes in the ambient group.
 -/
 
@@ -27,7 +29,7 @@ variable {G : Type*} [Group G] (F : Monoid.End G) (d : ℕ)
 
 local notation "Gₙ" => fixedSubgroup ((F ^ d : Monoid.End G) : G →* G)
 
-/-- The twisted action on the `F^d`-fixed subgroup, read in the ambient group. -/
+/-- The twisted action on the $`F^d`-fixed subgroup, read in the ambient group. -/
 @[simp] theorem coe_fixedSubgroupPowEnd_twistedConjAction_smul (y δ : Gₙ) :
     letI := (F.fixedSubgroupPowEnd d).twistedConjAction.toSMul
     (↑(y • δ) : G) = (y : G) * δ * (F y)⁻¹ := by
@@ -36,7 +38,8 @@ local notation "Gₙ" => fixedSubgroup ((F ^ d : Monoid.End G) : G →* G)
   congr 3
   exact F.coe_fixedSubgroupPowEnd_apply d y
 
-/-- Membership in the twisted stabilizer of `δ` is the fixedness equation for the twisted action. -/
+/-- Membership in the twisted stabilizer of {lean}`δ` is the fixedness equation for the twisted
+action. -/
 theorem mem_stabilizer_fixedSubgroupPowEnd_twistedConjAction_iff (y δ : Gₙ) :
     y ∈ @MulAction.stabilizer Gₙ Gₙ _ (F.fixedSubgroupPowEnd d).twistedConjAction δ ↔
       (y : G) * δ * (F y)⁻¹ = δ := by
@@ -44,15 +47,15 @@ theorem mem_stabilizer_fixedSubgroupPowEnd_twistedConjAction_iff (y δ : Gₙ) :
   rw [MulAction.mem_stabilizer_iff, ← Subtype.coe_inj,
     coe_fixedSubgroupPowEnd_twistedConjAction_smul]
 
-/-- The twisted stabilizer can also be described using the action of `y⁻¹`. -/
+/-- The twisted stabilizer can also be described using the action of $`y^{-1}`. -/
 theorem mem_stabilizer_fixedSubgroupPowEnd_twistedConjAction_iff_inv (y δ : Gₙ) :
     y ∈ @MulAction.stabilizer Gₙ Gₙ _ (F.fixedSubgroupPowEnd d).twistedConjAction δ ↔
       (y : G)⁻¹ * δ * F y = δ := by
   simpa only [Subgroup.inv_mem_iff, Subgroup.coe_inv, map_inv, inv_inv] using
     F.mem_stabilizer_fixedSubgroupPowEnd_twistedConjAction_iff d y⁻¹ δ
 
-/-- The twisted classes of `a` and `b` coincide exactly when some `y` in the `F^d`-fixed subgroup
-satisfies `y⁻¹ * a * F y = b` in the ambient group. -/
+/-- The twisted classes of {lean}`a` and {lean}`b` coincide exactly when some $`y` in the
+$`F^d`-fixed subgroup satisfies $`y^{-1} \cdot a \cdot F(y) = b` in the ambient group. -/
 theorem fixedSubgroupPowEnd_twistedConjClasses_mk_eq_mk_iff {a b : Gₙ} :
     TwistedConjClasses.mk (F.fixedSubgroupPowEnd d) a =
         TwistedConjClasses.mk (F.fixedSubgroupPowEnd d) b ↔

@@ -7,18 +7,21 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.FiniteType.Basic
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.Graph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graphs of the finite Coxeter types
 
-The isomorphism `TauCeti.DynkinType.graphIsoToFiniteCoxeterType` identifies the
+The isomorphism {forward}`TauCeti.DynkinType.graphIsoToFiniteCoxeterType` identifies the
 Coxeter graphs before and after forgetting edge orientations.
 Every valid finite Coxeter type has a tree as its graph. All edges in A, D and E
 have label three, and the valid D and E graphs have a unique branch point
-(Davis, *The Geometry and Topology of Coxeter Groups*, Table 6.1).
+(Davis, _The Geometry and Topology of Coxeter Groups_, Table 6.1).
 
 The labelled diagram determines the valid type up to relabelling of the vertices
-(`TauCeti.FiniteCoxeterType.eq_of_valid_of_coxeterMatrix_eq`). For simply laced
+({forward}`TauCeti.FiniteCoxeterType.eq_of_valid_of_coxeterMatrix_eq`). For simply laced
 diagrams this follows from uniqueness of the Dynkin type. Otherwise the rank
 and a label at least four suffice, except that B₄ and F₄ differ in whether
 every vertex is incident with an edge labelled three.
@@ -96,7 +99,7 @@ theorem connected_graph {t : FiniteCoxeterType} (ht : t.Valid) :
 variable {t u : FiniteCoxeterType}
 
 /-- A label of at least four and the rank determine a valid type, with incidence
-with edges labelled three distinguishing F₄ from B₄. The parameter `p` allows
+with edges labelled three distinguishing F₄ from B₄. The parameter {lean}`p` allows
 the same decidable incidence test for both relabelled matrices. -/
 private theorem eq_of_four_le {p : Prop} [Decidable p]
     (hp : p ↔ ∀ a, ∃ b, t.coxeterMatrix a b = 3) (ht : t.Valid) {i j : Fin t.rank} {m : ℕ}

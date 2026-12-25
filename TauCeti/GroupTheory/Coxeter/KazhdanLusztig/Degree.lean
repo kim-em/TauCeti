@@ -8,22 +8,24 @@ module
 public import TauCeti.GroupTheory.Coxeter.KazhdanLusztig.RConditions
 public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 
+set_option doc.verso true
+
 /-!
 # Degree and monicity of R-polynomials
 
-Any family satisfying `TauCeti.RConditions` (Bruhat support, diagonal one, and the
-right-descent recursion) is monic of degree `ℓ(v) - ℓ(u)` on a comparable pair
-`u ≤ v`. Together with the support condition, this shows that its nonvanishing
+Any family satisfying {name}`TauCeti.RConditions` (Bruhat support, diagonal one, and the
+right-descent recursion) is monic of degree $`\mathcal{l}(v) - \mathcal{l}(u)` on a comparable pair
+$`u \le v`. Together with the support condition, this shows that its nonvanishing
 locus is exactly Bruhat order. The argument uses the lifting property: in an ascent step the
-`(q - 1) R(u, vs)` summand has the required leading term, while
-`q R(us, vs)` has smaller degree or vanishes.
+$`(q - 1) R(u, vs)` summand has the required leading term, while
+$`q R(us, vs)` has smaller degree or vanishes.
 
-These results apply to `TauCeti.RConditions`; they do not assert existence of
+These results apply to {name}`TauCeti.RConditions`; they do not assert existence of
 the polynomial family.
 
 ## References
 
-A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
 Proposition 5.1.3.
 -/
 

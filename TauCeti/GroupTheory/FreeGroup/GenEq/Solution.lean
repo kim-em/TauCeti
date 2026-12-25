@@ -8,55 +8,61 @@ module
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Basic
 import Mathlib.Algebra.BigOperators.Group.List.Basic
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of generalised equations over a free group
 
-A *solution* of a combinatorial generalised equation `Ω` over `F(A)` (Kharlampovich–Myasnikov,
-Definition 9) is a tuple of nonempty reduced words over `A^{±1}`, one for each item, such that
-after substitution every side of every equation is reduced as written and both sides agree letter
-by letter.
+A _solution_ of a combinatorial generalised equation $`\Omega` over $`F(A)`
+(Kharlampovich–Myasnikov, Definition 9) is a tuple of nonempty reduced words over $`A^{\pm1}`, one
+for each item, such that after substitution every side of every equation is reduced as written and
+both sides agree letter by letter.
 
-Every solution of `Ω` gives a point of the group equation system `Ω*` (`TauCeti.GenEq.toSystem`),
-hence an `F(A)`-homomorphism `F_{R(Ω)} → F(A)` (`TauCeti.GenEq.Solution.toHom`). The converse
-fails: a group solution may cancel within a side (see the examples at the end of the file). It
-holds for a tuple of nonempty reduced words which makes every side reduced as written (Remark 4),
-since two reduced words representing the same element of `F(A)` are equal
-(`TauCeti.GenEq.Solution.ofMemV`). This is the form in which the elementary transformations of
-Makanin's process produce solutions: they change the equations in a way that is easy to follow in
-the group, and it remains to check that every side is reduced.
+Every solution of $`\Omega` gives a point of the group equation system $`\Omega^*`
+({name}`TauCeti.GenEq.toSystem`), hence an $`F(A)`-homomorphism $`F_{R(\Omega)} \to F(A)`
+({forward}`TauCeti.GenEq.Solution.toHom`). The converse fails: a group solution may cancel within a
+side (see the examples at the end of the file). It holds for a tuple of nonempty reduced words which
+makes every side reduced as written (Remark 4), since two reduced words representing the same
+element of $`F(A)` are equal ({forward}`TauCeti.GenEq.Solution.ofMemV`). This is the form in which
+the elementary transformations of Makanin's process produce solutions: they change the equations in
+a way that is easy to follow in the group, and it remains to check that every side is reduced.
 
 Every generalised equation with a solution is formally consistent (Lemma 12(1),
-`TauCeti.GenEq.Solution.isFormallyConsistent`): the five combinatorial conditions are forced by
-comparing boundary positions (`TauCeti.GenEq.Solution.prefixLength`), together with the fact that
-a nonempty reduced word is not its own formal inverse.
+{forward}`TauCeti.GenEq.Solution.isFormallyConsistent`): the five combinatorial conditions are
+forced by comparing boundary positions ({forward}`TauCeti.GenEq.Solution.prefixLength`), together
+with the fact that a nonempty reduced word is not its own formal inverse.
 
 ## Main definitions
 
-* `TauCeti.GenEq.Solution`: solutions by nonempty reduced words, with graphical equality.
-* `TauCeti.GenEq.Solution.point`: the point of `F(A)^ρ` given by a solution.
-* `TauCeti.GenEq.Solution.toHom`: the `F(A)`-homomorphism `F_{R(Ω)} → F(A)` of a solution.
-* `TauCeti.GenEq.Solution.ofMemV`: the solution given by a tuple of nonempty reduced words which
-  is a point of `Ω*` and makes every side reduced as written.
-* `TauCeti.GenEq.Solution.ofNumBasesEqZero`: without variable or constant bases, every tuple of
-  nonempty reduced words is a solution.
-* `TauCeti.GenEq.Solution.prefixLength`: the position of a boundary in the words of a solution.
+* {forward}`TauCeti.GenEq.Solution`: solutions by nonempty reduced words, with graphical equality.
+* {forward}`TauCeti.GenEq.Solution.point`: the point of $`F(A)^{\rho}` given by a solution.
+* {forward}`TauCeti.GenEq.Solution.toHom`: the $`F(A)`-homomorphism $`F_{R(\Omega)} \to F(A)` of a
+  solution.
+* {forward}`TauCeti.GenEq.Solution.ofMemV`: the solution given by a tuple of nonempty reduced words
+  which is a point of $`\Omega^*` and makes every side reduced as written.
+* {forward}`TauCeti.GenEq.Solution.ofNumBasesEqZero`: without variable or constant bases, every
+  tuple of nonempty reduced words is a solution.
+* {forward}`TauCeti.GenEq.Solution.prefixLength`: the position of a boundary in the words of a
+  solution.
 
 ## Main results
 
-* `TauCeti.GenEq.Solution.point_mem_V`: a solution of `Ω` is a solution of `Ω*` in `F(A)`.
-* `TauCeti.GenEq.Solution.isFormallyConsistent`: a generalised equation with a solution is
+* {forward}`TauCeti.GenEq.Solution.point_mem_V`: a solution of $`\Omega` is a solution of
+  $`\Omega^*` in $`F(A)`.
+* {forward}`TauCeti.GenEq.Solution.isFormallyConsistent`: a generalised equation with a solution is
   formally consistent.
-* `TauCeti.GenEq.Solution.substituteVars_boundaryEquation_eq_iff`: under a solution, the
-  boundary equation of a triple `(p, μ, q)` with `p ≤ β(μ)` holds exactly when its two sides have
-  the same length; for a boundary `q` of `Δ(μ)`, when `p` and `q` lie at the same position of the
-  words of `μ` and `Δ(μ)`.
+* {forward}`TauCeti.GenEq.Solution.substituteVars_boundaryEquation_eq_iff`: under a solution, the
+  boundary equation of a triple $`(p, \mu, q)` with $`p \le \beta(\mu)` holds exactly when its two
+  sides have the same length; for a boundary $`q` of $`\Delta(\mu)`, when $`p` and $`q` lie at the
+  same position of the words of $`\mu` and $`\Delta(\mu)`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §4.1, Definition 9, Remark 4 and Lemma 12(1).
-* G. S. Makanin, *Equations in a free group*, Izv. Akad. Nauk SSSR Ser. Mat. 46 (1982).
+* G. S. Makanin, _Equations in a free group_, Izv. Akad. Nauk SSSR Ser. Mat. 46 (1982).
 -/
 
 public section
@@ -74,7 +80,7 @@ variable {A : Type*} (Ω : GenEq A)
 /-! ### Solutions -/
 
 /-- A solution of a generalised equation (Kharlampovich–Myasnikov, Definition 9): a tuple of
-nonempty reduced words over `A^{±1}`, one for each item, such that after substitution both sides
+nonempty reduced words over $`A^{\pm1}`, one for each item, such that after substitution both sides
 of every equation are reduced as written and agree letter by letter. In particular no item may be
 assigned the empty word. -/
 @[ext]
@@ -95,19 +101,19 @@ namespace Solution
 
 variable {Ω} (U : Ω.Solution)
 
-/-- The point of `F(A)^ρ` given by a solution. -/
+/-- The point of $`F(A)^{\rho}` given by a solution. -/
 def point : Fin Ω.numItems → FreeGroup A := fun k => FreeGroup.mk (U.word k)
 
 @[simp]
 theorem point_apply (k : Fin Ω.numItems) : U.point k = FreeGroup.mk (U.word k) := (rfl)
 
 /-- A solution is determined by its point, since a reduced word is determined by the element of
-`F(A)` it represents. -/
+$`F(A)` it represents. -/
 theorem point_injective : Function.Injective (point : Ω.Solution → Fin Ω.numItems → FreeGroup A) :=
   fun U U' h => Solution.ext <| funext fun k =>
     (U.isReduced_word k).eq_of_mk_eq (U'.isReduced_word k) (congrFun h k)
 
-/-- Evaluating a word in the items and the letters of `A` at the point of a solution is
+/-- Evaluating a word in the items and the letters of {lean}`A` at the point of a solution is
 substituting the words of the items and reducing. -/
 @[simp]
 theorem eval_point_mk (w : List ((Fin Ω.numItems ⊕ A) × Bool)) :
@@ -116,8 +122,8 @@ theorem eval_point_mk (w : List ((Fin Ω.numItems ⊕ A) × Bool)) :
   rw [mk_substituteVars, EqIneqSystem.eval_eq_lift]
   rfl
 
-/-- Both sides of any equation of `Ω` evaluate to the same element of `F(A)` under the item words
-of a solution `U`. -/
+/-- Both sides of any equation of {lean}`Ω` evaluate to the same element of $`F(A)` under the item
+words of a solution {lean}`U`. -/
 theorem lift_mk_eq_of_mem_equations
     {e : List ((Fin Ω.numItems ⊕ A) × Bool) × List ((Fin Ω.numItems ⊕ A) × Bool)}
     (he : e ∈ Ω.equations) :
@@ -127,14 +133,14 @@ theorem lift_mk_eq_of_mem_equations
         (FreeGroup.mk e.2) := by
   simpa only [mk_substituteVars] using congrArg FreeGroup.mk (U.subst_eq e he)
 
-/-- A solution of a generalised equation is a solution of the system `Ω*` in `F(A)`. -/
+/-- A solution of a generalised equation is a solution of the system $`\Omega^*` in $`F(A)`. -/
 theorem point_mem_V : U.point ∈ V (MonoidHom.id (FreeGroup A)) Ω.toSystem :=
   Ω.mem_V_toSystem_iff.2 fun _ he => by
     simpa only [MonoidHom.coe_id, Function.id_comp, funext U.point_apply] using
       U.lift_mk_eq_of_mem_equations he
 
-/-- In a solution, a nonempty word in the items and the letters of `A` has a nonempty substituted
-word: every item carries a nonempty word. -/
+/-- In a solution, a nonempty word in the items and the letters of {lean}`A` has a nonempty
+substituted word: every item carries a nonempty word. -/
 theorem substituteVars_word_ne_nil {w : List ((Fin Ω.numItems ⊕ A) × Bool)} (hw : w ≠ []) :
     substituteVars U.word w ≠ [] := by
   obtain ⟨⟨c | a, s⟩, w, rfl⟩ := List.exists_cons_of_ne_nil hw
@@ -143,15 +149,15 @@ theorem substituteVars_word_ne_nil {w : List ((Fin Ω.numItems ⊕ A) × Bool)} 
   · rw [FreeGroup.substituteVars_cons]
     simp
 
-/-- In a solution, the substituted word of a word in the items and the letters of `A` is empty
+/-- In a solution, the substituted word of a word in the items and the letters of {lean}`A` is empty
 exactly when the word is empty. -/
 @[simp]
 theorem substituteVars_word_eq_nil_iff {w : List ((Fin Ω.numItems ⊕ A) × Bool)} :
     substituteVars U.word w = [] ↔ w = [] :=
   ⟨not_imp_not.1 U.substituteVars_word_ne_nil, fun h => h ▸ FreeGroup.substituteVars_nil _⟩
 
-/-- The solution given by a tuple of nonempty reduced words which is a point of `Ω*` in `F(A)` and
-makes both sides of every equation reduced as written. -/
+/-- The solution given by a tuple of nonempty reduced words which is a point of $`\Omega^*` in
+$`F(A)` and makes both sides of every equation reduced as written. -/
 def ofMemV (w : Fin Ω.numItems → List (A × Bool)) (hw : ∀ k, FreeGroup.IsReduced (w k))
     (hw' : ∀ k, w k ≠ [])
     (hred : ∀ e ∈ Ω.equations, FreeGroup.IsReduced (substituteVars w e.1) ∧
@@ -164,7 +170,7 @@ def ofMemV (w : Fin Ω.numItems → List (A × Bool)) (hw : ∀ k, FreeGroup.IsR
   isReduced_subst := hred
   subst_eq e he := substituteVars_eq_of_mem_V hV he (hred e he).1 (hred e he).2
 
-/-- The words of the solution built from a point of `Ω*` are the given words. -/
+/-- The words of the solution built from a point of $`\Omega^*` are the given words. -/
 @[simp]
 theorem ofMemV_word (w : Fin Ω.numItems → List (A × Bool)) (hw : ∀ k, FreeGroup.IsReduced (w k))
     (hw' : ∀ k, w k ≠ [])
@@ -192,7 +198,8 @@ theorem ofNumBasesEqZero_word (h : Ω.numBases = 0) (hb : Ω.constBases = ∅)
     (w : Fin Ω.numItems → List (A × Bool)) (hw : ∀ k, FreeGroup.IsReduced (w k))
     (hw' : ∀ k, w k ≠ []) : (ofNumBasesEqZero h hb w hw hw').word = w := (rfl)
 
-/-- The `F(A)`-homomorphism `F_{R(Ω)} → F(A)` of a solution, sending each item to its word. -/
+/-- The $`F(A)`-homomorphism $`F_{R(\Omega)} \to F(A)` of a solution, sending each item to its word.
+-/
 def toHom : GHom (CoordGroup.coeff (MonoidHom.id (FreeGroup A)) Ω.toSystem)
     (MonoidHom.id (FreeGroup A)) := CoordGroup.evalGHom U.point U.point_mem_V
 
@@ -215,8 +222,8 @@ namespace Solution
 
 variable {Ω} (U : Ω.Solution)
 
-/-- The total length of the words of the items before boundary `i`: the position of boundary `i`
-in the words of a solution. -/
+/-- The total length of the words of the items before boundary {lean}`i`: the position of boundary
+{lean}`i` in the words of a solution. -/
 def prefixLength (i : ℕ) : ℕ :=
   (((List.finRange Ω.numItems).take i).map fun k => (U.word k).length).sum
 
@@ -224,13 +231,13 @@ theorem prefixLength_def (i : ℕ) :
     U.prefixLength i = (((List.finRange Ω.numItems).take i).map fun k => (U.word k).length).sum :=
   (rfl)
 
-/-- Boundary `0` sits at the start of the words of a solution. -/
+/-- Boundary $`0` sits at the start of the words of a solution. -/
 @[simp]
 theorem prefixLength_zero : U.prefixLength 0 = 0 := by
   simp [prefixLength]
 
-/-- The length of the substituted word `h[i, j] ^ ±1` is the total length of the words of the
-items between the boundaries `i` and `j`. -/
+/-- The length of the substituted word $`h[i, j]^{\pm 1}` is the total length of the words of the
+items between the boundaries {lean}`i` and {lean}`j`. -/
 theorem length_substituteVars_segment (s : Bool) (i j : ℕ) :
     (substituteVars U.word (Ω.segment i j s)).length =
       ((((List.finRange Ω.numItems).take j).drop i).map fun k => (U.word k).length).sum := by
@@ -241,21 +248,23 @@ theorem length_substituteVars_segment (s : Bool) (i j : ℕ) :
   · rw [segment_false, substituteVars_invRev, FreeGroup.invRev_length, h]
   · exact h
 
-/-- The word `U[α(μ), β(μ)]` of a variable base is reduced as written. -/
+/-- The word $`U[\alpha(\mu), \beta(\mu)]` of a variable base is reduced as written. -/
 theorem isReduced_substituteVars_segment (μ : Fin Ω.numBases) :
     FreeGroup.IsReduced (substituteVars U.word (Ω.segment (Ω.left μ) (Ω.right μ) true)) :=
   (Ω.isReduced_substituteVars_segment_iff U.word _ _ (Ω.sign μ)).1 <| by
     simpa only [basicEquation_fst] using (U.isReduced_subst _ (Ω.basicEquation_mem_equations μ)).1
 
 /-- Inside a variable base the words of a solution are reduced as written: for
-`α(ν) ≤ i ≤ j ≤ β(ν)`, the word `U[i, j]` is a factor of `U[α(ν), β(ν)]`, and for `j < i` it is
-empty. -/
+$`\alpha(\nu) \le i \le j \le \beta(\nu)`, the word $`U[i, j]` is a factor of
+$`U[\alpha(\nu), \beta(\nu)]`, and for $`j < i` it is empty. -/
 theorem isReduced_substituteVars_segment_of_le (ν : Fin Ω.numBases) {i j : ℕ}
     (hi : Ω.left ν ≤ i) (hj : j ≤ Ω.right ν) :
     FreeGroup.IsReduced (substituteVars U.word (Ω.segment i j true)) :=
   Ω.isReduced_substituteVars_segment_of_le_of_le (U.isReduced_substituteVars_segment ν) hi hj
 
-/-- When `ε(μ) = ε(Δμ)`, a solution assigns the same word to the bases `μ` and `Δ(μ)`. -/
+/-- When $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, a solution assigns the same word to the bases
+{lean}`μ` and $`\Delta(\mu)`.
+-/
 theorem substituteVars_segment_eq_of_sign_eq {μ : Fin Ω.numBases}
     (hs : Ω.sign μ = Ω.sign (Ω.dual μ)) :
     substituteVars U.word (Ω.segment (Ω.left μ) (Ω.right μ) true) =
@@ -267,8 +276,8 @@ theorem substituteVars_segment_eq_of_sign_eq {μ : Fin Ω.numBases}
     exact FreeGroup.invRev_injective e
   · exact e
 
-/-- When `ε(μ) ≠ ε(Δμ)`, a solution assigns to the base `μ` the formal inverse of the word of
-`Δ(μ)`. -/
+/-- When $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`, a solution assigns to the base {lean}`μ`
+the formal inverse of the word of $`\Delta(\mu)`. -/
 theorem substituteVars_segment_eq_invRev_of_sign_ne {μ : Fin Ω.numBases}
     (hs : Ω.sign μ ≠ Ω.sign (Ω.dual μ)) :
     substituteVars U.word (Ω.segment (Ω.left μ) (Ω.right μ) true) = FreeGroup.invRev
@@ -281,16 +290,16 @@ theorem substituteVars_segment_eq_invRev_of_sign_ne {μ : Fin Ω.numBases}
     rw [← e, FreeGroup.invRev_invRev]
   · rwa [segment_false, substituteVars_invRev] at e
 
-/-- The substituted word `h[i, j] ^ ±1` spans the words of a solution from boundary `i` to
-boundary `j`. -/
+/-- The substituted word $`h[i, j]^{\pm 1}` spans the words of a solution from boundary {lean}`i` to
+boundary {lean}`j`. -/
 theorem length_substituteVars_segment_add_prefixLength (s : Bool) {i j : ℕ} (hij : i ≤ j) :
     (substituteVars U.word (Ω.segment i j s)).length + U.prefixLength i = U.prefixLength j := by
   rw [U.length_substituteVars_segment, prefixLength, prefixLength]
   conv_rhs => rw [← List.take_append_drop i (List.take j (List.finRange Ω.numItems))]
   rw [List.map_append, List.sum_append, List.take_take, min_eq_left hij, add_comm]
 
-/-- The word of an item `hₖ` spans the words of a solution from boundary `k` to boundary `k + 1`:
-the prefix length grows across `hₖ` by the length of its word. -/
+/-- The word of an item $`h_k` spans the words of a solution from boundary {lean}`k` to boundary
+$`k + 1`: the prefix length grows across $`h_k` by the length of its word. -/
 theorem prefixLength_succ (k : Fin Ω.numItems) :
     U.prefixLength (k + 1) = U.prefixLength k + (U.word k).length := by
   have := U.length_substituteVars_segment_add_prefixLength true (Nat.le_add_right k 1)
@@ -321,8 +330,8 @@ theorem prefixLength_mono : Monotone U.prefixLength := fun i j hij => by
   have := U.length_substituteVars_segment_add_prefixLength true hij
   omega
 
-/-- The substituted word `h[i, j] ^ ±1` has length `P(j) - P(i)` for the prefix length `P` of a
-solution; for `j ≤ i` both are zero. -/
+/-- The substituted word $`h[i, j]^{\pm 1}` has length $`P(j) - P(i)` for the prefix length $`P` of
+a solution; for $`j \le i` both are zero. -/
 theorem length_substituteVars_segment_eq_sub (s : Bool) (i j : ℕ) :
     (substituteVars U.word (Ω.segment i j s)).length = U.prefixLength j - U.prefixLength i := by
   rcases le_total i j with hij | hji
@@ -332,8 +341,9 @@ theorem length_substituteVars_segment_eq_sub (s : Bool) (i j : ℕ) :
     have := U.prefixLength_mono hji
     omega
 
-/-- The basic equation of a base `μ` of a generalised equation with a solution, as an identity
-between prefix lengths: the words of the dual bases `μ` and `Δ(μ)` have the same length. -/
+/-- The basic equation of a base {lean}`μ` of a generalised equation with a solution, as an identity
+between prefix lengths: the words of the dual bases {lean}`μ` and $`\Delta(\mu)` have the same
+length. -/
 theorem prefixLength_right_add_prefixLength_left_dual (μ : Fin Ω.numBases) :
     U.prefixLength (Ω.right μ) + U.prefixLength (Ω.left (Ω.dual μ)) =
       U.prefixLength (Ω.right (Ω.dual μ)) + U.prefixLength (Ω.left μ) := by
@@ -353,10 +363,11 @@ theorem prefixLength_injOn : Set.InjOn U.prefixLength (Set.Iic Ω.numItems) := b
   · rfl
   · exact absurd h (U.prefixLength_lt hij hi).ne'
 
-/-- A reduced substituted segment `h[a, b]` cannot equal the formal inverse of a substituted
-segment `h[c, d]` with `a ≤ c < b`: an overlap would be a nonempty reduced word equal to its own
+/-- A reduced substituted segment $`h[a, b]` cannot equal the formal inverse of a substituted
+segment $`h[c, d]` with $`a \le c < b`: an overlap would be a nonempty reduced word equal to its own
 formal inverse, and a segment inside another one is too short. This is applied to the two bases of
-the basic equation of `μ`, for `ε(μ) = 1` and `ε(Δμ) = -1`, to show that they cannot overlap. -/
+the basic equation of $`\mu`, for $`\varepsilon(\mu) = 1` and $`\varepsilon(\Delta\mu) = -1`, to
+show that they cannot overlap. -/
 private theorem not_overlap {a b c d : ℕ} (hab : a < b) (hb : b ≤ Ω.numItems) (hcd : c < d)
     (hac : a ≤ c) (hcb : c < b)
     (hred : FreeGroup.IsReduced (substituteVars U.word (Ω.segment a b true)))
@@ -417,7 +428,7 @@ private theorem disjoint_of_sign_ne (μ : Fin Ω.numBases) (hμ : Ω.sign μ ≠
   · refine U.not_overlap hy' (Ω.right (Ω.dual x)).is_le hx' h hne.2 ry ?_
     rw [ex, FreeGroup.invRev_invRev]
 
-/-- The boundary equation of a connection `(p, μ, q)` of a generalised equation with a solution,
+/-- The boundary equation of a connection $`(p, \mu, q)` of a generalised equation with a solution,
 as an identity between prefix lengths. -/
 theorem prefixLength_boundary {c : Fin (Ω.numItems + 1) × Fin Ω.numBases ×
     Fin (Ω.numItems + 1)} (hc : c ∈ Ω.connections) :
@@ -496,10 +507,11 @@ private theorem eq_add_one_of_prefixLength_eq {i j : ℕ} (hj : j ≤ Ω.numItem
   have := U.prefixLength_add_le hlt.le hj
   omega
 
-/-- Let the boundaries `q` and `q'` lie, in the words of a solution, at the positions of the two
-end-points of an item `hₖ` carrying a one-letter word, in the sense of the boundary equations of
-`(k, μ, q)` and `(k + 1, μ, q')` (`TauCeti.GenEq.Solution.prefixLength_boundary`). Then `q` and
-`q'` are adjacent. -/
+/-- Let the boundaries {lean}`q` and {lean}`q'` lie, in the words of a solution, at the positions of
+the two end-points of an item $`h_k` carrying a one-letter word, in the sense of the boundary
+equations of $`(k, \mu, q)` and $`(k + 1, \mu, q')`
+({name}`TauCeti.GenEq.Solution.prefixLength_boundary`). Then {lean}`q` and {lean}`q'` are adjacent.
+-/
 theorem adjacent_of_length_word_eq_one_of_prefixLength_eq {k : Fin Ω.numItems}
     (hk : (U.word k).length = 1) {μ : Fin Ω.numBases} {q q' : Fin (Ω.numItems + 1)}
     (e : if Ω.sign μ = Ω.sign (Ω.dual μ) then
@@ -538,7 +550,7 @@ private theorem connections_adjacent (b : Fin Ω.numItems × (A × Bool)) (hb : 
     (U.prefixLength_boundary hc')
 
 include U in
-/-- **Kharlampovich–Myasnikov, Lemma 12(1).** A generalised equation with a solution is formally
+/-- *Kharlampovich–Myasnikov, Lemma 12(1).* A generalised equation with a solution is formally
 consistent. -/
 theorem isFormallyConsistent : Ω.IsFormallyConsistent :=
   ⟨U.disjoint_of_sign_ne, U.connections_monotone_or_antitone, U.eq_of_left_eq, U.label_eq,
@@ -548,26 +560,26 @@ end Solution
 
 /-! ### Boundary equations under a solution
 
-For a boundary `p` of a variable base `μ` and a boundary `q` of `Δ(μ)`, the boundary equation of
-the triple `(p, μ, q)` makes sense whether or not `(p, μ, q)` is a boundary connection of `Ω`.
-Under a solution `U`, its two sides are factors of the words of `μ` and `Δ(μ)`, so it holds
-exactly when `p` and `q` lie at the same position of these words. -/
+For a boundary $`p` of a variable base $`\mu` and a boundary $`q` of $`\Delta(\mu)`, the boundary
+equation of the triple $`(p, \mu, q)` makes sense whether or not $`(p, \mu, q)` is a boundary
+connection of $`\Omega`. Under a solution $`U`, its two sides are factors of the words of $`\mu` and
+$`\Delta(\mu)`, so it holds exactly when $`p` and $`q` lie at the same position of these words. -/
 
 namespace Solution
 
 variable {Ω} (U : Ω.Solution) {p : Fin (Ω.numItems + 1)} {μ : Fin Ω.numBases}
   {q : Fin (Ω.numItems + 1)}
 
-/-- Under a solution, the left side `h[α(μ), p]` of the boundary equation of `(p, μ, q)` is
-reduced as written for `p ≤ β(μ)`: it is a prefix of the word of `μ`. -/
+/-- Under a solution, the left side $`h[\alpha(\mu), p]` of the boundary equation of $`(p, \mu, q)`
+is reduced as written for $`p \le \beta(\mu)`: it is a prefix of the word of {lean}`μ`. -/
 theorem isReduced_substituteVars_boundaryEquation_fst (hp : p ≤ Ω.right μ) :
     FreeGroup.IsReduced (substituteVars U.word (Ω.boundaryEquation (p, μ, q)).1) := by
   rw [boundaryEquation_fst]
   exact U.isReduced_substituteVars_segment_of_le μ le_rfl hp
 
-/-- Under a solution, the right side of the boundary equation of `(p, μ, q)` is reduced as
-written for a boundary `q` of `Δ(μ)`: it is a factor of the word of `Δ(μ)`, or the formal inverse
-of one. -/
+/-- Under a solution, the right side of the boundary equation of $`(p, \mu, q)` is reduced as
+written for a boundary {lean}`q` of $`\Delta(\mu)`: it is a factor of the word of $`\Delta(\mu)`, or
+the formal inverse of one. -/
 theorem isReduced_substituteVars_boundaryEquation_snd (hq₁ : Ω.left (Ω.dual μ) ≤ q)
     (hq₂ : q ≤ Ω.right (Ω.dual μ)) :
     FreeGroup.IsReduced (substituteVars U.word (Ω.boundaryEquation (p, μ, q)).2) := by
@@ -578,11 +590,14 @@ theorem isReduced_substituteVars_boundaryEquation_snd (hq₁ : Ω.left (Ω.dual 
       isReduced_substituteVars_segment_iff]
     exact U.isReduced_substituteVars_segment_of_le _ hq₁ le_rfl
 
-/-- Under a solution and for `p ≤ β(μ)`, the boundary equation of `(p, μ, q)` holds letter by
-letter exactly when its two sides have the same length: `|U[α(μ), p]| = |U[α(Δμ), q]|` when
-`ε(μ) = ε(Δμ)`, and `|U[α(μ), p]| = |U[q, β(Δμ)]|` otherwise. For a boundary `q` of `Δ(μ)`, this
-says that `p` and `q` lie at the same position of the words of `μ` and `Δ(μ)`, counted from the
-left end of both when `ε(μ) = ε(Δμ)` and from the right end of `Δ(μ)` otherwise. -/
+/-- Under a solution and for $`p \le \beta(\mu)`, the boundary equation of $`(p, \mu, q)` holds
+letter by letter exactly when its two sides have the same length:
+$`|U[\alpha(\mu), p]| = |U[\alpha(\Delta\mu), q]|` when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and $`|U[\alpha(\mu), p]| = |U[q, \beta(\Delta\mu)]|`
+otherwise. For a boundary {lean}`q` of $`\Delta(\mu)`, this says that {lean}`p` and {lean}`q` lie at
+the same position of the words of {lean}`μ` and $`\Delta(\mu)`, counted from the left end of both
+when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and from the right end of $`\Delta(\mu)`
+otherwise. -/
 theorem substituteVars_boundaryEquation_eq_iff (hp : p ≤ Ω.right μ) :
     substituteVars U.word (Ω.boundaryEquation (p, μ, q)).1 =
         substituteVars U.word (Ω.boundaryEquation (p, μ, q)).2 ↔
@@ -630,9 +645,10 @@ theorem substituteVars_boundaryEquation_eq_iff (hp : p ≤ Ω.right μ) :
       have := U.prefixLength_lt hq (Ω.left (Ω.dual μ)).is_le
       omega
 
-/-- Under a solution, the boundary equation of the dual triple `(q, Δ(μ), p)` holds exactly when
-the boundary equation of `(p, μ, q)` holds, for a boundary `p` of `μ` and a boundary `q` of
-`Δ(μ)`: the words of `μ` and `Δ(μ)` have the same length. -/
+/-- Under a solution, the boundary equation of the dual triple $`(q, \Delta(\mu), p)` holds exactly
+when the boundary equation of $`(p, \mu, q)` holds, for a boundary {lean}`p` of {lean}`μ` and a
+boundary {lean}`q` of $`\Delta(\mu)`: the words of {lean}`μ` and $`\Delta(\mu)` have the same
+length. -/
 theorem substituteVars_boundaryEquation_dual_eq_iff (hp₁ : Ω.left μ ≤ p) (hp₂ : p ≤ Ω.right μ)
     (hq₁ : Ω.left (Ω.dual μ) ≤ q) (hq₂ : q ≤ Ω.right (Ω.dual μ)) :
     substituteVars U.word (Ω.boundaryEquation (q, Ω.dual μ, p)).1 =
@@ -660,11 +676,11 @@ instance : Unique (empty : GenEq A).Solution where
 
 /-! ### Examples -/
 
-/-- The generalised equation of Kharlampovich–Myasnikov, Fig. 2, read off a cancellation tree of
-the Malcev equation `[x, y][b, a] = 1` over `F(a, b)`, with `a = 0` and `b = 1`. Numbering the
-items `h₁, …, h₁₀` as in the source, its basic equations are `h₁ = h₇`, `h₂ = h₈`, `h₅ = h₆`,
-`h₁h₂h₃h₄ = h₆h₇` and `h₅ = h₈h₉h₁₀`, and its coefficient equations are `h₃ = b`, `h₄ = a`,
-`h₉ = a` and `h₁₀ = b`. -/
+/-- The generalised equation of Kharlampovich–Myasnikov, Fig. 2, read off a cancellation tree of the
+Malcev equation $`[x, y][b, a] = 1` over $`F(a, b)`, with $`a = 0` and $`b = 1`. Numbering the items
+$`h_1, \ldots, h_{10}` as in the source, its basic equations are $`h_1 = h_7`, $`h_2 = h_8`,
+$`h_5 = h_6`, $`h_1h_2h_3h_4 = h_6h_7` and $`h_5 = h_8h_9h_{10}`, and its coefficient equations are
+$`h_3 = b`, $`h_4 = a`, $`h_9 = a` and $`h_{10} = b`. -/
 private abbrev malcevExample : GenEq (Fin 2) where
   numItems := 10
   numBases := 10
@@ -679,9 +695,9 @@ private abbrev malcevExample : GenEq (Fin 2) where
   bounds_of_mem_connections := fun _ hc => absurd hc (Finset.notMem_empty _)
   dual_mem_connections := fun _ hc => absurd hc (Finset.notMem_empty _)
 
-/-- A solution of the generalised equation of Fig. 2: `h₁ = h₇ = ba`, `h₂ = h₈ = b`,
-`h₅ = h₆ = bab`, together with the letters `h₃ = b`, `h₄ = a`, `h₉ = a` and `h₁₀ = b`. Both sides
-of `h₁h₂h₃h₄ = h₆h₇` become the reduced word `babba`. -/
+/-- A solution of the generalised equation of Fig. 2: $`h_1 = h_7 = ba`, $`h_2 = h_8 = b`,
+$`h_5 = h_6 = bab`, together with the letters $`h_3 = b`, $`h_4 = a`, $`h_9 = a` and $`h_{10} = b`.
+Both sides of $`h_1h_2h_3h_4 = h_6h_7` become the reduced word $`babba`. -/
 private def malcevSolution : malcevExample.Solution where
   word := ![[(1, true), (0, true)], [(1, true)], [(1, true)], [(0, true)],
     [(1, true), (0, true), (1, true)], [(1, true), (0, true), (1, true)], [(1, true), (0, true)],
@@ -701,7 +717,7 @@ private def malcevSolution : malcevExample.Solution where
 /-- The generalised equation of Fig. 2 is formally consistent, since it has a solution. -/
 example : malcevExample.IsFormallyConsistent := malcevSolution.isFormallyConsistent
 
-/-- The generalised equation with the single basic equation `h₁h₂ = h₃`. -/
+/-- The generalised equation with the single basic equation $`h_1h_2 = h_3`. -/
 private abbrev cancelExample : GenEq (Fin 2) where
   numItems := 3
   numBases := 2
@@ -716,7 +732,7 @@ private abbrev cancelExample : GenEq (Fin 2) where
   bounds_of_mem_connections := fun _ hc => absurd hc (Finset.notMem_empty _)
   dual_mem_connections := fun _ hc => absurd hc (Finset.notMem_empty _)
 
-/-- The assignment `h₁ = a`, `h₂ = a⁻¹b`, `h₃ = b`, with `a = 0` and `b = 1`. -/
+/-- The assignment $`h_1 = a`, $`h_2 = a^{-1}b`, $`h_3 = b`, with $`a = 0` and $`b = 1`. -/
 private def cancelWord : Fin 3 → List (Fin 2 × Bool) :=
   ![[(0, true)], [(0, false), (1, true)], [(1, true)]]
 
@@ -739,7 +755,7 @@ example : (fun k => FreeGroup.mk (cancelWord k)) ∈
     fun _ hb => absurd hb (Finset.notMem_empty _),
     fun _ hc => absurd hc (Finset.notMem_empty _)⟩
 
-/-- The generalised equation with the single basic equation `h₁ = h₂`. -/
+/-- The generalised equation with the single basic equation $`h_1 = h_2`. -/
 private abbrev equalExample : GenEq A where
   numItems := 2
   numBases := 2

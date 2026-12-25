@@ -11,60 +11,80 @@ public import Mathlib.GroupTheory.Subgroup.Center
 public import TauCeti.Algebra.Group.End
 public import TauCeti.GroupTheory.GroupAction.ConjAct
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The outer automorphism group of a group
 
-For an arbitrary group `G`, the inner automorphisms `MulAut.conj g : x ↦ g * x * g⁻¹` form a normal
-subgroup of the automorphism group `MulAut G`, because `φ * conj g * φ⁻¹ = conj (φ g)`. The
-quotient is the **outer automorphism group** `TauCeti.OuterAut G = Aut(G) / Inn(G)`. No finiteness
-or topology is assumed: the main examples are fundamental groups of closed surfaces, which are
-infinite, and whose outer automorphism groups receive the mapping class groups in the
-Dehn–Nielsen–Baer theorem.
+For an arbitrary group $`G`, the inner automorphisms {name}`MulAut.conj` $`g`,
+$`x \mapsto g x g^{-1}`, form a normal subgroup of the automorphism group
+$`\operatorname{MulAut}(G)`, because
+$`\varphi \cdot \operatorname{conj}(g) \cdot \varphi^{-1} = \operatorname{conj}(\varphi(g))`. The
+quotient is the *outer automorphism group* {forward}`TauCeti.OuterAut`
+$`G = \operatorname{Aut}(G) / \operatorname{Inn}(G)`. No finiteness or topology is assumed: the main
+examples are fundamental groups of closed surfaces, which are infinite, and whose outer automorphism
+groups receive the mapping class groups in the Dehn–Nielsen–Baer theorem.
 
-An isomorphism `e : G ≃* H` transports automorphisms by `MulAut.congr e`, which carries the inner
-automorphism by `g` to the inner automorphism by `e g`, and hence induces
-`TauCeti.OuterAut.congr e : OuterAut G ≃* OuterAut H`. The case used for fundamental groups is the
-inversion `(MulEquiv.inv' G).symm : Gᵐᵒᵖ ≃* G`, `op g ↦ g⁻¹`, which identifies the opposite group
-(the fundamental group with first-traverse concatenation as its product) with `G`; on
-automorphisms it is the identification `φ ↦ MulEquiv.op φ` (`MulAut.congr_inv'`), so the two natural
-ways of comparing `OuterAut Gᵐᵒᵖ` with `OuterAut G` agree.
+An isomorphism $`e \colon G \simeq_{*} H` transports automorphisms by {name}`MulAut.congr`
+applied to $`e`, which carries the inner automorphism by $`g` to the inner automorphism by
+$`e(g)`, and hence induces
+{forward}`TauCeti.OuterAut.congr` $`e`, a multiplicative isomorphism from
+$`\operatorname{OuterAut}(G)` to $`\operatorname{OuterAut}(H)`. The case used for fundamental groups
+is the inversion, the inverse of {name}`MulEquiv.inv'` $`G`, a multiplicative isomorphism
+$`G^{\mathrm{mop}} \simeq_{*} G`, $`op g \mapsto g^{-1}`, which identifies the
+opposite group (the fundamental group with first-traverse concatenation as its product) with $`G`;
+on automorphisms it is the identification $`\varphi \mapsto {}` {name}`MulEquiv.op` $`\varphi`
+({forward}`MulAut.congr_inv'`), so the two natural ways of comparing
+$`\operatorname{OuterAut}(G^{\mathrm{mop}})` with $`\operatorname{OuterAut}(G)` agree.
 
-For commutative `G` every inner automorphism is trivial, and `OuterAut G` is `MulAut G`
-(`TauCeti.OuterAut.mulEquivOfIsMulCommutative`).
+For commutative $`G` every inner automorphism is trivial, and $`\operatorname{OuterAut}(G)` is
+$`\operatorname{MulAut}(G)` ({forward}`TauCeti.OuterAut.mulEquivOfIsMulCommutative`).
 
 ## Main definitions
 
-* `TauCeti.OuterAut G`: the quotient of `MulAut G` by the range of `MulAut.conj`.
-* `TauCeti.OuterAut.mk`: the quotient map `MulAut G →* OuterAut G`; it is surjective
-  (`QuotientGroup.mk'_surjective`) with kernel the inner automorphisms (`QuotientGroup.ker_mk'`).
-* `TauCeti.OuterAut.congr`: the isomorphism of outer automorphism groups induced by an isomorphism
-  of groups.
-* `TauCeti.OuterAut.mulEquivOfIsMulCommutative`: for commutative `G`, `OuterAut G ≃* MulAut G`.
-* `MonoidHom.outerAutMulActionOfCommMonoid`: for a commutative monoid `K`, the based action
-  `φ • ρ = ρ ∘ φ⁻¹` of `MulAut G` on `G →* K` descends to `OuterAut G`.
+* {forward}`TauCeti.OuterAut` $`G`: the quotient of $`\operatorname{MulAut}(G)` by the range of
+  {name}`MulAut.conj`.
+* {forward}`TauCeti.OuterAut.mk`: the quotient map a monoid homomorphism from
+  $`\operatorname{MulAut}(G)` to $`\operatorname{OuterAut}(G)`; it is surjective
+  ({name}`QuotientGroup.mk'_surjective`) with kernel the inner automorphisms
+  ({name}`QuotientGroup.ker_mk'`).
+* {forward}`TauCeti.OuterAut.congr`: the isomorphism of outer automorphism groups induced by an
+  isomorphism of groups.
+* {forward}`TauCeti.OuterAut.mulEquivOfIsMulCommutative`: for commutative $`G`,
+  $`\operatorname{OuterAut}(G) \simeq_{*} \operatorname{MulAut}(G)`.
+* {forward}`MonoidHom.outerAutMulActionOfCommMonoid`: for a commutative monoid $`K`, the based
+  action $`\varphi \cdot \rho = \rho \circ \varphi^{-1}` of $`\operatorname{MulAut}(G)` on monoid
+  homomorphisms from $`G` to $`K` descends to $`\operatorname{OuterAut}(G)`.
 
 ## Main results
 
-* `MulAut.normal_range_conj`: the inner automorphisms form a normal subgroup, because
-  `φ * conj g * φ⁻¹ = conj (φ g)` (`MulAut.mul_conj_mul_inv`).
-* `MulAut.ker_conj`: the kernel of `MulAut.conj` is the centre, and the inner automorphisms are
-  all trivial exactly when `G` is commutative (`MulAut.range_conj_eq_bot_iff`).
-* `MulAut.conj_injective_iff`: conjugation is injective exactly when the centre is trivial.
-* `MulAut.centralizer_range_conj_eq_bot`: over a group with trivial centre, the inner automorphisms
-  have trivial centralizer in the automorphism group.
-* `MulAut.quotientCenterEquivRangeConj`: conjugation induces an isomorphism from the quotient by the
-  centre onto the inner automorphism subgroup, using `QuotientGroup.quotientKerEquivRange`.
-* `MulAut.map_congr_range_conj`: transport along an isomorphism `e`, which sends `conj g` to
-  `conj (e g)` (`MulAut.congr_conj`), identifies the inner automorphism subgroups.
-* `MulAut.congr_inv'`: transport along the inversion `G ≃* Gᵐᵒᵖ` is `MulEquiv.op`.
-* `TauCeti.OuterAut.mk_eq_one_iff` and `TauCeti.OuterAut.mk_eq_mk_iff`: two automorphisms have the
-  same outer class exactly when they differ by an inner automorphism.
-* `TauCeti.OuterAut.instSubsingleton`: the outer automorphism group of a trivial group is trivial.
+* {forward}`MulAut.normal_range_conj`: the inner automorphisms form a normal subgroup, because
+  $`\varphi \cdot \operatorname{conj}(g) \cdot \varphi^{-1} = \operatorname{conj}(\varphi(g))`
+  ({name}`MulAut.mul_conj_mul_inv`).
+* {forward}`MulAut.ker_conj`: the kernel of {name}`MulAut.conj` is the centre, and the inner
+  automorphisms are all trivial exactly when $`G` is commutative
+  ({forward}`MulAut.range_conj_eq_bot_iff`).
+* {forward}`MulAut.conj_injective_iff`: conjugation is injective exactly when the centre is trivial.
+* {forward}`MulAut.centralizer_range_conj_eq_bot`: over a group with trivial centre, the inner
+  automorphisms have trivial centralizer in the automorphism group.
+* {forward}`MulAut.quotientCenterEquivRangeConj`: conjugation induces an isomorphism from the
+  quotient by the centre onto the inner automorphism subgroup, using
+  {name}`QuotientGroup.quotientKerEquivRange`.
+* {forward}`MulAut.map_congr_range_conj`: transport along an isomorphism $`e`, which sends
+  $`\operatorname{conj}(g)` to $`\operatorname{conj}(e(g))` ({name}`MulAut.congr_conj`), identifies
+  the inner automorphism subgroups.
+* {forward}`MulAut.congr_inv'`: transport along the inversion $`G \simeq_{*} G^{\mathrm{mop}}` is
+  {name}`MulEquiv.op`.
+* {forward}`TauCeti.OuterAut.mk_eq_one_iff` and {forward}`TauCeti.OuterAut.mk_eq_mk_iff`: two
+  automorphisms have the same outer class exactly when they differ by an inner automorphism.
+* {forward}`TauCeti.OuterAut.instSubsingleton`: the outer automorphism group of a trivial group is
+  trivial.
 
 ## References
 
-* B. Farb, D. Margalit, *A Primer on Mapping Class Groups*, Princeton University Press (2012),
+* B. Farb, D. Margalit, _A Primer on Mapping Class Groups_, Princeton University Press (2012),
   Chapter 8 (the outer automorphism group of a surface group and the Dehn–Nielsen–Baer theorem).
 -/
 
@@ -82,40 +102,41 @@ instance normal_range_conj : (conj : G →* MulAut G).range.Normal where
     rintro _ ⟨g, rfl⟩ φ
     exact ⟨φ g, (mul_conj_mul_inv φ g).symm⟩
 
-/-- The kernel of the conjugation homomorphism `G →* MulAut G` is the centre of `G`. -/
+/-- The kernel of the conjugation homomorphism {lean}`G →* MulAut G` is the centre of {lean}`G`. -/
 theorem ker_conj : (conj : G →* MulAut G).ker = Subgroup.center G := by
   ext g
   simp only [MonoidHom.mem_ker, MulEquiv.ext_iff, conj_apply, one_apply,
     Subgroup.mem_center_iff, mul_inv_eq_iff_eq_mul]
   exact forall_congr' fun _ ↦ eq_comm
 
-/-- Conjugation induces an isomorphism from `G ⧸ Subgroup.center G` to the inner
-automorphism subgroup `(MulAut.conj : G →* MulAut G).range`. -/
+/-- Conjugation induces an isomorphism from {lean}`G ⧸ Subgroup.center G` to the inner
+automorphism subgroup {lean}`(MulAut.conj : G →* MulAut G).range`. -/
 noncomputable def quotientCenterEquivRangeConj (G : Type*) [Group G] :
     G ⧸ Subgroup.center G ≃* (conj : G →* MulAut G).range :=
   (QuotientGroup.quotientMulEquivOfEq ker_conj.symm).trans
     (QuotientGroup.quotientKerEquivRange conj)
 
-/-- The isomorphism `quotientCenterEquivRangeConj` sends the class of `g` to conjugation by `g`
-as an element of the inner automorphism subgroup. -/
+/-- The isomorphism {name}`quotientCenterEquivRangeConj` sends the class of {lean}`g` to conjugation
+by {lean}`g` as an element of the inner automorphism subgroup. -/
 @[simp] theorem quotientCenterEquivRangeConj_apply_mk (g : G) :
     quotientCenterEquivRangeConj G (QuotientGroup.mk g) = conj.rangeRestrict g := by
   rw [quotientCenterEquivRangeConj, MulEquiv.trans_apply, QuotientGroup.quotientMulEquivOfEq_mk,
     TauCeti.QuotientGroup.quotientKerEquivRange_apply_mk]
   exact Subtype.ext (MonoidHom.coe_rangeRestrict conj g).symm
 
-/-- The inverse of `quotientCenterEquivRangeConj` sends conjugation by `g` to the class of `g`. -/
+/-- The inverse of {name}`quotientCenterEquivRangeConj` sends conjugation by {lean}`g` to the class
+of {lean}`g`. -/
 @[simp] theorem quotientCenterEquivRangeConj_symm_apply (g : G) :
     (quotientCenterEquivRangeConj G).symm (conj.rangeRestrict g) = QuotientGroup.mk g :=
   (quotientCenterEquivRangeConj G).symm_apply_eq.mpr (quotientCenterEquivRangeConj_apply_mk g)
 
-/-- Every inner automorphism is trivial exactly when `G` is commutative. -/
+/-- Every inner automorphism is trivial exactly when {lean}`G` is commutative. -/
 theorem range_conj_eq_bot_iff : (conj : G →* MulAut G).range = ⊥ ↔ IsMulCommutative G := by
   rw [MonoidHom.range_eq_bot_iff, ← MonoidHom.ker_eq_top_iff, ker_conj,
     Subgroup.center_eq_top_iff]
 
-/-- The conjugation homomorphism `G →* MulAut G` is injective exactly when `G` has trivial
-centre. -/
+/-- The conjugation homomorphism {lean}`G →* MulAut G` is injective exactly when {lean}`G` has
+trivial centre. -/
 theorem conj_injective_iff :
     Function.Injective (conj : G →* MulAut G) ↔ Subgroup.center G = ⊥ := by
   rw [← MonoidHom.ker_eq_bot_iff, ker_conj]
@@ -133,8 +154,8 @@ theorem centralizer_range_conj_eq_bot (h : Subgroup.center G = ⊥) :
   rw [one_apply]
   exact conj_injective_iff.2 h hφg
 
-/-- Transport along an isomorphism `e` carries the inner automorphisms of `G` onto those of
-`H`. -/
+/-- Transport along an isomorphism {lean}`e` carries the inner automorphisms of {lean}`G` onto those
+of {lean}`H`. -/
 theorem map_congr_range_conj (e : G ≃* H) :
     (conj : G →* MulAut G).range.map (congr e : MulAut G →* MulAut H) =
       (conj : H →* MulAut H).range := by
@@ -146,8 +167,9 @@ theorem map_congr_range_conj (e : G ≃* H) :
   · rintro ⟨h, rfl⟩
     exact ⟨e.symm h, (congr_conj e _).trans (by rw [MulEquiv.apply_symm_apply])⟩
 
-/-- Transport along the inversion `g ↦ op g⁻¹` from `G` to its opposite group is the
-identification `φ ↦ MulEquiv.op φ` of automorphisms: an automorphism commutes with inversion. -/
+/-- Transport along the inversion $`g \mapsto op g^{-1}` from {lean}`G` to its opposite group is the
+identification $`\varphi \mapsto {}` {name}`MulEquiv.op` $`\varphi` of automorphisms: an
+automorphism commutes with inversion. -/
 theorem congr_inv' (φ : MulAut G) : congr (MulEquiv.inv' G) φ = MulEquiv.op φ := by
   ext x
   simp
@@ -156,8 +178,9 @@ end MulAut
 
 namespace TauCeti
 
-/-- The **outer automorphism group** `Out(G) = Aut(G) / Inn(G)` of a group `G`: the automorphisms
-of `G` modulo the inner automorphisms, the range of `MulAut.conj`. -/
+/-- The *outer automorphism group*
+$`\operatorname{Out}(G) = \operatorname{Aut}(G) / \operatorname{Inn}(G)` of a group {lean}`G`: the
+automorphisms of {lean}`G` modulo the inner automorphisms, the range of {name}`MulAut.conj`. -/
 abbrev OuterAut (G : Type*) [Group G] : Type _ :=
   MulAut G ⧸ (MulAut.conj : G →* MulAut G).range
 
@@ -226,14 +249,15 @@ theorem congr_conj (g : G) : congr (MulAut.conj g) = MulEquiv.refl (OuterAut G) 
   rw [congr_mk, hf, MulEquiv.refl_apply]
   simp
 
-/-- Inversion `Gᵐᵒᵖ ≃* G`, `op g ↦ g⁻¹`, identifies the outer automorphism group of the opposite
-group with that of `G`; it sends the class of `MulEquiv.op φ` to the class of `φ`. -/
+/-- Inversion {lean}`Gᵐᵒᵖ ≃* G`, $`op g \mapsto g^{-1}`, identifies the outer automorphism group of
+the opposite group with that of {lean}`G`; it sends the class of {lean}`MulEquiv.op φ` to the class
+of {lean}`φ`. -/
 theorem congr_symm_inv'_mk_op (φ : MulAut G) :
     congr (MulEquiv.inv' G).symm (MulEquiv.op φ : OuterAut Gᵐᵒᵖ) = (φ : OuterAut G) := by
   rw [congr_mk, ← MulAut.congr_inv', ← MulAut.congr_symm, MulEquiv.symm_apply_apply]
 
-/-- For commutative `G` every inner automorphism is trivial, so the outer automorphism group is
-the automorphism group. -/
+/-- For commutative {lean}`G` every inner automorphism is trivial, so the outer automorphism group
+is the automorphism group. -/
 def mulEquivOfIsMulCommutative [IsMulCommutative G] : OuterAut G ≃* MulAut G :=
   (QuotientGroup.quotientMulEquivOfEq
     (MulAut.range_conj_eq_bot_iff.mpr inferInstance)).trans QuotientGroup.quotientBot

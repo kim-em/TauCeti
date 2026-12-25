@@ -11,44 +11,49 @@ public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 import TauCeti.GroupTheory.FreeGroup.ConjugateBasis
 import TauCeti.GroupTheory.FreeGroup.PingPong
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Free groups of countable rank are linear over `ℤ`
+# Free groups of countable rank are linear over $`\mathbb{Z}`
 
-The matrices `A = [[1, 2], [0, 1]]` and `B = [[1, 0], [2, 1]]` freely generate a free subgroup of
-rank two of `SL(2, ℤ)` (Sanov). The proof is ping-pong on `ℤ²`: every nonzero power of `A` maps
-the cone `{|x| < |y|}` into the cone `{|y| < |x|}`, and every nonzero power of `B` does the
-reverse. In Mathlib's vocabulary, `A` and `B` are the transvections
-`Matrix.SpecialLinearGroup.transvection` with parameter `2` at the positions `(0, 1)` and
-`(1, 0)`.
+The matrices $`A = [[1, 2], [0, 1]]` and $`B = [[1, 0], [2, 1]]` freely generate a free subgroup of
+rank two of $`\operatorname{SL}(2, \mathbb{Z})` (Sanov). The proof is ping-pong on $`\mathbb{Z}^2`:
+every nonzero power of $`A` maps the cone $`\{|x| < |y|\}` into the cone $`\{|y| < |x|\}`, and every
+nonzero power of $`B` does the reverse. In Mathlib's vocabulary, $`A` and $`B` are the transvections
+{name}`Matrix.SpecialLinearGroup.transvection` with parameter $`2` at the positions $`(0, 1)` and
+$`(1, 0)`.
 
-The conjugates `Bᵏ A B⁻ᵏ`, for an indexed family of exponents `k : ι → ℤ`, freely generate a free
-subgroup (meaning their `FreeGroup.lift` is injective) if and only if `k` is injective. Hence every
-free group of countable rank embeds in `SL(2, ℤ)`.
+The conjugates $`B^k A B^{-k}`, for an indexed family of exponents $`k : \iota \to \mathbb{Z}`,
+freely generate a free subgroup (meaning their {name}`FreeGroup.lift` is injective) if and only if
+$`k` is injective. Hence every free group of countable rank embeds in
+$`\operatorname{SL}(2, \mathbb{Z})`.
 
-Linearity over the Noetherian ring `ℤ` is the input from which equational Noetherianity of free
-groups of finite rank follows, through the Hilbert basis theorem.
+Linearity over the Noetherian ring $`\mathbb{Z}` is the input from which equational Noetherianity of
+free groups of finite rank follows, through the Hilbert basis theorem.
 
 ## Main results
 
-* `TauCeti.injective_freeGroup_lift_transvection_of_two_le_abs`: Sanov's theorem, in the general
-  form over a linearly ordered commutative ring: the transvections with parameters `c`, `d`,
-  `2 ≤ |c|`, `2 ≤ |d|`, freely generate a free subgroup of `SL(2, R)`.
-* `TauCeti.injective_freeGroup_lift_conj_transvection_iff_of_two_le_abs`: the conjugates
-  `Bᵏ⁽ⁱ⁾ A B⁻ᵏ⁽ⁱ⁾` freely generate a free subgroup of `SL(2, R)` (have injective `FreeGroup.lift`)
-  if and only if `k` is injective.
-* `TauCeti.injective_freeGroup_lift_transvection_two`: Sanov's theorem, `A` and `B` freely
-  generate a free subgroup of `SL(2, ℤ)`.
-* `TauCeti.injective_freeGroup_lift_conj_transvection_two_iff`: the conjugates `Bᵏ⁽ⁱ⁾ A B⁻ᵏ⁽ⁱ⁾`
-  freely generate a free subgroup of `SL(2, ℤ)` if and only if `k` is injective.
-* `TauCeti.exists_injective_freeGroup_SL`: every free group of countable rank embeds in
-  `SL(2, ℤ)`.
+* {forward}`TauCeti.injective_freeGroup_lift_transvection_of_two_le_abs`: Sanov's theorem, in the
+  general form over a linearly ordered commutative ring: the transvections with parameters $`c`,
+  $`d`, $`2 \le |c|`, $`2 \le |d|`, freely generate a free subgroup of $`\operatorname{SL}(2, R)`.
+* {forward}`TauCeti.injective_freeGroup_lift_conj_transvection_iff_of_two_le_abs`: the conjugates
+  $`B^{k(i)} A B^{-k(i)}` freely generate a free subgroup of $`\operatorname{SL}(2, R)` (have
+  injective {name}`FreeGroup.lift`) if and only if $`k` is injective.
+* {forward}`TauCeti.injective_freeGroup_lift_transvection_two`: Sanov's theorem, $`A` and $`B`
+  freely generate a free subgroup of $`\operatorname{SL}(2, \mathbb{Z})`.
+* {forward}`TauCeti.injective_freeGroup_lift_conj_transvection_two_iff`: the conjugates
+  $`B^{k(i)} A B^{-k(i)}` freely generate a free subgroup of $`\operatorname{SL}(2, \mathbb{Z})` if
+  and only if $`k` is injective.
+* {forward}`TauCeti.exists_injective_freeGroup_SL`: every free group of countable rank embeds in
+  $`\operatorname{SL}(2, \mathbb{Z})`.
 
 ## References
 
-* I. N. Sanov, *A property of a representation of a free group*, Doklady Akad. Nauk SSSR 57
+* I. N. Sanov, _A property of a representation of a free group_, Doklady Akad. Nauk SSSR 57
   (1947), 657–659.
-* P. de la Harpe, *Topics in geometric group theory*, University of Chicago Press, 2000,
+* P. de la Harpe, _Topics in geometric group theory_, University of Chicago Press, 2000,
   §II.B.
 * G. Baumslag, A. Myasnikov, V. Remeslennikov, *Algebraic geometry over groups I. Algebraic sets
   and ideal theory*, J. Algebra 219 (1999), §2.2 (free groups are linear, hence equationally
@@ -65,8 +70,9 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- A nonzero power of the transvection with parameter `c`, `2 ≤ |c|`, at `(i, j)` maps the cone
-`{|v i| < |v j|}` of `R²` into the opposite cone `{|v j| < |v i|}`. -/
+/-- A nonzero power of the transvection with parameter {lean}`c`, $`2 \le |c|`, at $`(i, j)` maps
+the cone {lean}`{v : Fin 2 → R | |v i| < |v j|}` of $`R^2` into the opposite cone
+{lean}`{v : Fin 2 → R | |v j| < |v i|}`. -/
 private lemma transvection_zpow_smul_subset {i j : Fin 2} (hij : i ≠ j) {c : R} (hc : 2 ≤ |c|)
     {n : ℤ} (hn : n ≠ 0) :
     transvection hij c ^ n • {v : Fin 2 → R | |v i| < |v j|} ⊆
@@ -89,16 +95,17 @@ private lemma transvection_zpow_smul_subset {i j : Fin 2} (hij : i ≠ j) {c : R
 
 variable (R) in
 omit [IsStrictOrderedRing R] in
-/-- The cone `{|v 1| < |v 0|}` of `R²` meets the opposite cone in no point. -/
+/-- The cone {lean}`{v : Fin 2 → R | |v 1| < |v 0|}` of $`R^2` meets the opposite cone in no point.
+-/
 private lemma disjoint_cones :
     Disjoint {v : Fin 2 → R | |v 1| < |v 0|} {v : Fin 2 → R | |v 0| < |v 1|} :=
   Set.disjoint_left.mpr fun _ h h' => by
     simp only [Set.mem_ofPred_eq] at h h'
     exact lt_asymm h h'
 
-/-- **Sanov's theorem**, in the general form over a linearly ordered commutative ring `R`: for
-`c, d : R` with `2 ≤ |c|` and `2 ≤ |d|`, the matrices `[[1, c], [0, 1]]` and `[[1, 0], [d, 1]]`
-freely generate a free subgroup of rank two of `SL(2, R)`. -/
+/-- *Sanov's theorem*, in the general form over a linearly ordered commutative ring {lean}`R`: for
+$`c, d : R` with $`2 \le |c|` and $`2 \le |d|`, the matrices $`[[1, c], [0, 1]]` and
+$`[[1, 0], [d, 1]]` freely generate a free subgroup of rank two of $`\operatorname{SL}(2, R)`. -/
 theorem injective_freeGroup_lift_transvection_of_two_le_abs {c d : R} (hc : 2 ≤ |c|)
     (hd : 2 ≤ |d|) :
     Function.Injective (FreeGroup.lift ![transvection (zero_ne_one : (0 : Fin 2) ≠ 1) c,
@@ -107,10 +114,10 @@ theorem injective_freeGroup_lift_transvection_of_two_le_abs {c d : R} (hc : 2 �
     (fun _ hn => transvection_zpow_smul_subset _ hc hn)
     (fun _ hn => transvection_zpow_smul_subset _ hd hn)
 
-/-- For a family of exponents `k : ι → ℤ`, the conjugates `Bᵏ⁽ⁱ⁾ A B⁻ᵏ⁽ⁱ⁾` of
-`A = [[1, c], [0, 1]]` by powers of `B = [[1, 0], [d, 1]]`, with `2 ≤ |c|` and `2 ≤ |d|`, freely
-generate a free subgroup of `SL(2, R)` (that is, their `FreeGroup.lift` is injective) if and only
-if `k` is injective. -/
+/-- For a family of exponents $`k : \iota \to \mathbb{Z}`, the conjugates $`B^{k(i)} A B^{-k(i)}` of
+$`A = [[1, c], [0, 1]]` by powers of $`B = [[1, 0], [d, 1]]`, with $`2 \le |c|` and $`2 \le |d|`,
+freely generate a free subgroup of $`\operatorname{SL}(2, R)` (that is, their {name}`FreeGroup.lift`
+is injective) if and only if {lean}`k` is injective. -/
 theorem injective_freeGroup_lift_conj_transvection_iff_of_two_le_abs {ι : Type*} {k : ι → ℤ}
     {c d : R} (hc : 2 ≤ |c|) (hd : 2 ≤ |d|) :
     Function.Injective (FreeGroup.lift fun i =>
@@ -121,18 +128,19 @@ theorem injective_freeGroup_lift_conj_transvection_iff_of_two_le_abs {ι : Type*
   injective_freeGroup_lift_conj_zpow_iff
     (injective_freeGroup_lift_transvection_of_two_le_abs hc hd)
 
-/-- **Sanov's theorem.** The matrices `[[1, 2], [0, 1]]` and `[[1, 0], [2, 1]]` freely generate
-a free subgroup of rank two of `SL(2, ℤ)`. This is the case `R = ℤ`, `c = d = 2` of
-`injective_freeGroup_lift_transvection_of_two_le_abs`. -/
+/-- *Sanov's theorem.* The matrices $`[[1, 2], [0, 1]]` and $`[[1, 0], [2, 1]]` freely generate a
+free subgroup of rank two of $`\operatorname{SL}(2, \mathbb{Z})`. This is the case
+$`R = \mathbb{Z}`, $`c = d = 2` of {name}`injective_freeGroup_lift_transvection_of_two_le_abs`. -/
 theorem injective_freeGroup_lift_transvection_two :
     Function.Injective (FreeGroup.lift ![transvection (zero_ne_one : (0 : Fin 2) ≠ 1) (2 : ℤ),
       transvection (one_ne_zero : (1 : Fin 2) ≠ 0) (2 : ℤ)]) :=
   injective_freeGroup_lift_transvection_of_two_le_abs (by norm_num) (by norm_num)
 
-/-- For a family of exponents `k : ι → ℤ`, the conjugates `Bᵏ⁽ⁱ⁾ A B⁻ᵏ⁽ⁱ⁾` of
-`A = [[1, 2], [0, 1]]` by powers of `B = [[1, 0], [2, 1]]` freely generate a free subgroup of
-`SL(2, ℤ)` (that is, their `FreeGroup.lift` is injective) if and only if `k` is injective. This is
-the case `R = ℤ`, `c = d = 2` of `injective_freeGroup_lift_conj_transvection_iff_of_two_le_abs`. -/
+/-- For a family of exponents $`k : \iota \to \mathbb{Z}`, the conjugates $`B^{k(i)} A B^{-k(i)}` of
+$`A = [[1, 2], [0, 1]]` by powers of $`B = [[1, 0], [2, 1]]` freely generate a free subgroup of
+$`\operatorname{SL}(2, \mathbb{Z})` (that is, their {name}`FreeGroup.lift` is injective) if and only
+if {lean}`k` is injective. This is the case $`R = \mathbb{Z}`, $`c = d = 2` of
+{name}`injective_freeGroup_lift_conj_transvection_iff_of_two_le_abs`. -/
 theorem injective_freeGroup_lift_conj_transvection_two_iff {ι : Type*} {k : ι → ℤ} :
     Function.Injective (FreeGroup.lift fun i =>
       transvection (one_ne_zero : (1 : Fin 2) ≠ 0) (2 : ℤ) ^ k i *
@@ -141,8 +149,8 @@ theorem injective_freeGroup_lift_conj_transvection_two_iff {ι : Type*} {k : ι 
       Function.Injective k :=
   injective_freeGroup_lift_conj_transvection_iff_of_two_le_abs (by norm_num) (by norm_num)
 
-/-- **Free groups of countable rank are linear over `ℤ`.** Every free group on a countable basis
-embeds in `SL(2, ℤ)`. -/
+/-- *Free groups of countable rank are linear over $`\mathbb{Z}`.* Every free group on a countable
+basis embeds in $`\operatorname{SL}(2, \mathbb{Z})`. -/
 theorem exists_injective_freeGroup_SL (ι : Type*) [Countable ι] :
     ∃ f : FreeGroup ι →* SL(2, ℤ), Function.Injective f := by
   obtain ⟨k, hk⟩ := Countable.exists_injective_nat ι

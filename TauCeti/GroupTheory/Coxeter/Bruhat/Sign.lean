@@ -8,42 +8,47 @@ module
 public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 import TauCeti.GroupTheory.Coxeter.ChainProperty
 import TauCeti.GroupTheory.Coxeter.KazhdanLusztig.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Balanced signs on the covers of the Bruhat order
 
-Let `cs : CoxeterSystem M W` be a Coxeter system. The covers of the Bruhat order are the pairs
-`u ≤ v` with `ℓ v = ℓ u + 1`, and a **square** consists of two paths of covers `u < v₁ < w` and
-`u < v₂ < w` with `v₁ ≠ v₂`. Signs `ε u v = ±1` on the covers are **balanced** if the four signs of
-every square multiply to `-1`. This file proves that every Coxeter system has a balanced sign.
+Let $`cs` of type {name}`CoxeterSystem` $`M` $`W` be a Coxeter system. The covers of the Bruhat
+order are the pairs $`u \le v` with $`\mathcal{l} v = \mathcal{l} u + 1`, and a *square* consists of
+two paths of covers $`u < v_1 < w` and $`u < v_2 < w` with $`v_1 \ne v_2`. Signs
+$`\varepsilon u v = \pm1` on the covers are *balanced* if the four signs of every square multiply to
+$`-1`. This file proves that every Coxeter system has a balanced sign.
 
 Balanced signs turn commuting squares of maps into a complex. A Bruhat interval of length two has
-exactly two middle elements (`CoxeterSystem.BruhatLE.ncard_middle_eq_two`), so in the composite of
-two consecutive maps `Σ ε u v • f u v` the two contributions of every square cancel. Bernstein,
-Gelfand and Gelfand use such signs for the differentials of their resolution of a finite-dimensional
-simple module by direct sums of Verma modules.
+exactly two middle elements ({name}`CoxeterSystem.BruhatLE.ncard_middle_eq_two`), so in the
+composite of two consecutive maps $`\Sigma \varepsilon u v \cdot f u v` the two contributions of
+every square cancel. Bernstein, Gelfand and Gelfand use such signs for the differentials of their
+resolution of a finite-dimensional simple module by direct sums of Verma modules.
 
-The sign is constructed by recursion on the length of the top of a cover. Choose a left descent `s`
-of every `w ≠ 1` and give the cover `s * w < w` the sign `1`. Every other cover `u < w` lies in the
-square with bottom `s * u` and top `w` whose other middle element is `s * w`, and this square
-determines its sign.
+The sign is constructed by recursion on the length of the top of a cover. Choose a left descent $`s`
+of every $`w \ne 1` and give the cover $`s \cdot w < w` the sign $`1`. Every other cover $`u < w`
+lies in the square with bottom $`s \cdot u` and top $`w` whose other middle element is $`s \cdot w`,
+and this square determines its sign.
 
 ## Main definitions
 
-* `CoxeterSystem.IsBalancedSign`: balanced signs on the covers of the Bruhat order.
+* {forward}`CoxeterSystem.IsBalancedSign`: balanced signs on the covers of the Bruhat order.
 
 ## Main results
 
-* `CoxeterSystem.exists_isBalancedSign`: **every Coxeter system has a balanced sign**.
-* `CoxeterSystem.IsBalancedSign.sum_mul_eq_zero`: if `ℓ w = ℓ u + 2`, the products `ε u v * ε v w`
-  over the elements `v` of length `ℓ u + 1` between `u` and `w` add up to zero.
+* {forward}`CoxeterSystem.exists_isBalancedSign`: *every Coxeter system has a balanced sign*.
+* {forward}`CoxeterSystem.IsBalancedSign.sum_mul_eq_zero`: if $`\mathcal{l} w = \mathcal{l} u + 2`,
+  the products $`\varepsilon(u, v) \cdot \varepsilon(v, w)` over the elements $`v` of length
+  $`\mathcal{l} u + 1` between $`u` and $`w` add up to zero.
 
 ## References
 
 * J. Bernstein, I. M. Gelfand and S. I. Gelfand, *Differential operators on the base affine space
-  and a study of 𝔤-modules*, in *Lie Groups and their Representations* (Budapest, 1971), Halsted
+  and a study of 𝔤-modules*, in _Lie Groups and their Representations_ (Budapest, 1971), Halsted
   (1975), 21–64, Lemma 10.4, for Weyl groups.
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005), (2.22) and
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005), (2.22) and
   Corollary 2.7.14, for a Bruhat interval of any Coxeter group.
 -/
 
@@ -59,18 +64,20 @@ local prefix:100 "s " => cs.simple
 /-! ### Balanced signs -/
 
 variable (cs) in
-/-- Signs `ε u v = ±1` on the covers of the Bruhat order, the pairs `u ≤ v` with `ℓ v = ℓ u + 1`,
-are **balanced** if the four signs of every square `u < v₁ < w`, `u < v₂ < w` of covers with
-`v₁ ≠ v₂` multiply to `-1`. The values of `ε` at all other pairs are irrelevant. -/
+/-- Signs $`\varepsilon u v = \pm1` on the covers of the Bruhat order, the pairs $`u \le v` with
+$`\mathcal{l} v = \mathcal{l} u + 1`, are *balanced* if the four signs of every square
+$`u < v_1 < w`, $`u < v_2 < w` of covers with $`v_1 \ne v_2` multiply to $`-1`. The values of
+{lean}`ε` at all other pairs are irrelevant. -/
 structure IsBalancedSign (ε : W → W → ℤˣ) : Prop where
-  /-- The four signs of a square multiply to `-1`. -/
+  /-- The four signs of a square multiply to $`-1`. -/
   mul_eq_neg_one ⦃u v₁ v₂ w : W⦄ (h₁ : cs.BruhatLE u v₁) (h₁' : cs.BruhatLE v₁ w)
     (h₂ : cs.BruhatLE u v₂) (h₂' : cs.BruhatLE v₂ w) (hv₁ : ℓ v₁ = ℓ u + 1) (hv₂ : ℓ v₂ = ℓ u + 1)
     (hw : ℓ w = ℓ u + 2) (hne : v₁ ≠ v₂) : ε u v₁ * ε v₁ w * (ε u v₂ * ε v₂ w) = -1
 
-/-- **Consecutive covers with balanced signs cancel.** If `ε` is balanced and `ℓ w = ℓ u + 2`, then
-the products `ε u v * ε v w` over the elements `v` of length `ℓ u + 1` with `u ≤ v ≤ w` add up to
-zero. The elements `u` and `w` need not be comparable. -/
+/-- *Consecutive covers with balanced signs cancel.* If {lean}`ε` is balanced and
+$`\mathcal{l} w = \mathcal{l} u + 2`, then the products $`\varepsilon(u, v) \cdot \varepsilon(v, w)`
+over the elements $`v` of length $`\mathcal{l} u + 1` with $`u \le v \le w` add up to zero. The
+elements {lean}`u` and {lean}`w` need not be comparable. -/
 theorem IsBalancedSign.sum_mul_eq_zero {ε : W → W → ℤˣ} (hε : cs.IsBalancedSign ε)
     (hw : ℓ w = ℓ u + 2) :
     ∑ v ∈ (cs.interval_finite u w).toFinset with ℓ v = ℓ u + 1, (ε u v * ε v w : ℤ) = 0 := by
@@ -94,11 +101,12 @@ theorem IsBalancedSign.sum_mul_eq_zero {ε : W → W → ℤˣ} (hε : cs.IsBala
 
 /-! ### Existence
 
-In this section a cover is an instance of `CoxeterSystem.MinimalCosetRepCovBy ∅`, and the signs are
-written as powers of `-1`, so that a square is balanced if its four exponents have an odd sum. -/
+In this section a cover is an instance of {name}`CoxeterSystem.MinimalCosetRepCovBy` for the empty
+set $`\emptyset`, and the signs are written as powers of $`-1`, so that a square is balanced if its
+four exponents have an odd sum. -/
 
 variable (cs) in
-/-- A chosen left descent of `w ≠ 1`. -/
+/-- A chosen left descent of $`w \ne 1`. -/
 private noncomputable def leftDescent (hw : w ≠ 1) : B :=
   (cs.exists_leftDescent_of_ne_one hw).choose
 
@@ -106,9 +114,10 @@ private theorem isLeftDescent_leftDescent (hw : w ≠ 1) : cs.IsLeftDescent w (l
   (cs.exists_leftDescent_of_ne_one hw).choose_spec
 
 open scoped Classical in
-/-- The exponents of a balanced sign, by recursion on the length of the top `w` of a cover. For the
-chosen left descent `s` of `w`, the cover `s * w < w` has exponent `0`, and every other cover
-`u < w` has an exponent for which the square `s * u < u < w`, `s * u < s * w < w` is balanced. -/
+/-- The exponents of a balanced sign, by recursion on the length of the top {lean}`w` of a cover.
+For the chosen left descent $`s` of {lean}`w`, the cover $`s \cdot w < w` has exponent $`0`, and
+every other cover $`u < w` has an exponent for which the square $`s \cdot u < u < w`,
+$`s \cdot u < s \cdot w < w` is balanced. -/
 private noncomputable def signExp (cs : CoxeterSystem M W) (u w : W) : ℕ :=
   if hw : w = 1 then 0
   else if h : cs.length u + 1 = cs.length w ∧ u ≠ cs.simple (leftDescent cs hw) * w then
@@ -131,7 +140,7 @@ private theorem signExp_of_ne (hw : w ≠ 1) (hlen : ℓ u + 1 = ℓ w)
       signExp cs (s (leftDescent cs hw) * u) (s (leftDescent cs hw) * w) := by
   rw [signExp, dite_eq_right hw, dite_eq_left ⟨hlen, hne⟩]
 
-/-- The exponents `σ` have an odd sum over every square with top `w`. -/
+/-- The exponents {lean}`σ` have an odd sum over every square with top {lean}`w`. -/
 private abbrev IsOddAt (cs : CoxeterSystem M W) (σ : W → W → ℕ) (w : W) : Prop :=
   ∀ ⦃u v₁ v₂ : W⦄, cs.MinimalCosetRepCovBy ∅ u v₁ → cs.MinimalCosetRepCovBy ∅ v₁ w →
     cs.MinimalCosetRepCovBy ∅ u v₂ → cs.MinimalCosetRepCovBy ∅ v₂ w → v₁ ≠ v₂ →
@@ -141,7 +150,7 @@ section Step
 
 variable {σ : W → W → ℕ} {i : B}
 
-/-- The squares through the cover `s i * w < w`, given the squares with shorter tops. -/
+/-- The squares through the cover $`s(i) \cdot w < w`, given the squares with shorter tops. -/
 private theorem odd_of_simple_mul (hσ₀ : σ (s i * w) w = 0)
     (hσ : σ v w = 1 + σ (s i * v) v + σ (s i * v) (s i * w))
     (IH : ∀ x, ℓ x < ℓ w → IsOddAt cs σ x) (hu : cs.MinimalCosetRepCovBy ∅ u (s i * w))
@@ -175,7 +184,7 @@ private theorem odd_of_simple_mul (hσ₀ : σ (s i * w) w = 0)
       omega
     · exact absurd (by rw [← h, cs.simple_mul_simple_cancel_left]) hu'
 
-/-- The squares that avoid the cover `s i * w < w`, given the squares with shorter tops. -/
+/-- The squares that avoid the cover $`s(i) \cdot w < w`, given the squares with shorter tops. -/
 private theorem odd_of_ne (hi : cs.IsLeftDescent w i) {v₁ v₂ : W}
     (hσ₁ : σ v₁ w = 1 + σ (s i * v₁) v₁ + σ (s i * v₁) (s i * w))
     (hσ₂ : σ v₂ w = 1 + σ (s i * v₂) v₂ + σ (s i * v₂) (s i * w))
@@ -234,8 +243,8 @@ private theorem isOddAt_signExp (w : W) : IsOddAt cs (signExp cs) w := by
 termination_by cs.length w
 
 variable (cs) in
-/-- **Every Coxeter system has a balanced sign**: there are signs `ε u v = ±1` on the covers of the
-Bruhat order such that the four signs of every square of covers multiply to `-1`. -/
+/-- *Every Coxeter system has a balanced sign*: there are signs $`\varepsilon u v = \pm1` on the
+covers of the Bruhat order such that the four signs of every square of covers multiply to $`-1`. -/
 theorem exists_isBalancedSign : ∃ ε : W → W → ℤˣ, cs.IsBalancedSign ε := by
   refine ⟨fun u w ↦ (-1) ^ signExp cs u w, ⟨fun u v₁ v₂ w h₁ h₁' h₂ h₂' hv₁ hv₂ hw hne ↦ ?_⟩⟩
   simp only [← pow_add]

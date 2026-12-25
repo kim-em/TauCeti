@@ -11,28 +11,38 @@ public import TauCeti.LinearAlgebra.ExteriorPower.GeneralLinearGroup
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Diagonal
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Kronecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure properties of finite conjugacy orbits
 
-A pair, or a finite family, of homomorphisms with finite conjugacy orbits under a subgroup of
-source automorphisms gives a homomorphism into the product with finite conjugacy orbit: its
-stabilizer contains the intersection of the finitely many stabilizers. Postcomposing with a
-homomorphism of target groups preserves finite orbits, so finite orbits of matrix representations
-pass to finite direct sums (`TauCeti.blockDiagonal'GL`), tensor products
-(`Matrix.GeneralLinearGroup.kroneckerHom`), duals (`Matrix.GeneralLinearGroup.inverseTranspose`),
-determinants and exterior powers (`LinearMap.GeneralLinearGroup.exteriorPowerHom`).
+A pair, or a finite family, of homomorphisms with finite conjugacy orbits under a subgroup of source
+automorphisms gives a homomorphism into the product with finite conjugacy orbit: its stabilizer
+contains the intersection of the finitely many stabilizers. Postcomposing with a homomorphism of
+target groups preserves finite orbits, so finite orbits of matrix representations pass to finite
+direct sums ({name}`TauCeti.blockDiagonal'GL`), tensor products
+({name}`Matrix.GeneralLinearGroup.kroneckerHom`), duals
+({name}`Matrix.GeneralLinearGroup.inverseTranspose`), determinants and exterior powers
+({name}`LinearMap.GeneralLinearGroup.exteriorPowerHom`).
 
 ## Main declarations
 
-* `TauCeti.HasFiniteConjugacyOrbitUnder.prod`: finiteness for the pair `ρ.prod σ`.
-* `TauCeti.HasFiniteConjugacyOrbitUnder.pi`: finiteness for a finite family `MonoidHom.pi ρ`.
-* `TauCeti.HasFiniteConjugacyOrbitUnder.directSum`, `.tensor`, `.dual`, `.det` and
-  `.exteriorPower`: finiteness for the associated representations.
+* {forward}`TauCeti.HasFiniteConjugacyOrbitUnder.prod`: finiteness for the pair
+  {name}`MonoidHom.prod` of two homomorphisms.
+* {forward}`TauCeti.HasFiniteConjugacyOrbitUnder.pi`: finiteness for a finite family
+  $`\prod_i \rho_i`.
+* {forward}`TauCeti.HasFiniteConjugacyOrbitUnder.directSum`,
+  {forward}`TauCeti.HasFiniteConjugacyOrbitUnder.tensor`,
+  {forward}`TauCeti.HasFiniteConjugacyOrbitUnder.dual`,
+  {forward}`TauCeti.HasFiniteConjugacyOrbitUnder.det` and
+  {forward}`TauCeti.HasFiniteConjugacyOrbitUnder.exteriorPower`: finiteness for the associated
+  representations.
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), Definition 1.1.1 and Proposition 2.1.1 (closure properties of MCG-finite
   representations).
 -/
@@ -48,8 +58,8 @@ section Prod
 variable {G K K' : Type*} [Monoid G] [Group K] [Group K'] {H : Subgroup (MulAut G)}
   {ρ : G →* K} {σ : G →* K'}
 
-/-- **Pairs of finite orbits.** If `ρ` and `σ` have finite conjugacy orbits under `H`, so does
-the homomorphism `ρ.prod σ` into the product. -/
+/-- *Pairs of finite orbits.* If {lean}`ρ` and {lean}`σ` have finite conjugacy orbits under
+{lean}`H`, so does the homomorphism {lean}`ρ.prod σ` into the product. -/
 theorem HasFiniteConjugacyOrbitUnder.prod (hρ : HasFiniteConjugacyOrbitUnder H ρ)
     (hσ : HasFiniteConjugacyOrbitUnder H σ) : HasFiniteConjugacyOrbitUnder H (ρ.prod σ) := by
   obtain ⟨S, hS, hcS⟩ := hasFiniteConjugacyOrbitUnder_iff_exists_finite.mp hρ
@@ -63,8 +73,8 @@ theorem HasFiniteConjugacyOrbitUnder.prod (hρ : HasFiniteConjugacyOrbitUnder H 
   · simpa using DFunLike.congr_fun hk x
   · simpa using DFunLike.congr_fun hk' x
 
-/-- **Finite families of finite orbits.** If each `ρ i` in a finite family has finite conjugacy
-orbit under `H`, so does the homomorphism `MonoidHom.pi ρ` into the product. -/
+/-- *Finite families of finite orbits.* If each $`\rho i` in a finite family has finite conjugacy
+orbit under {lean}`H`, so does the homomorphism {lean}`MonoidHom.pi ρ` into the product. -/
 theorem HasFiniteConjugacyOrbitUnder.pi {ι : Type*} [Finite ι] {L : ι → Type*}
     [∀ i, Group (L i)] {ρ : ∀ i, G →* L i} (h : ∀ i, HasFiniteConjugacyOrbitUnder H (ρ i)) :
     HasFiniteConjugacyOrbitUnder H (MonoidHom.pi ρ) := by

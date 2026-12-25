@@ -11,40 +11,45 @@ public import TauCeti.GroupTheory.BranchTuple.ComponentRing.Basic
 import Mathlib.Tactic.Group
 import TauCeti.Algebra.Homology.Homotopy
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null-homotopies on the K-complex of the component ring
 
-Let `c` be a conjugacy class of a group `G`, let `k` be a commutative ring and let
-`R = TauCeti.ComponentRing k c` be the component ring, with generators `r_g` for `g ∈ c`. The
-K-complex `K(R)` of `R` as a left module over itself (`TauCeti.kComplex`) is a complex of right
-`R`-modules, right multiplication by `x` acting on the coefficients
-(`TauCeti.kComplexMulRight`). This file shows that right multiplication by a generator `r_g` is
-null-homotopic.
+Let $`c` be a conjugacy class of a group $`G`, let $`k` be a commutative ring and let $`R` the
+component ring {name}`TauCeti.ComponentRing` of $`k` and $`c` be the component ring, with generators
+$`r_g` for $`g \in c`. The K-complex $`K(R)` of $`R` as a left module over itself
+({name}`TauCeti.kComplex`) is a complex of right $`R`-modules, right multiplication by $`x` acting
+on the coefficients ({name}`TauCeti.kComplexMulRight`). This file shows that right multiplication by
+a generator $`r_g` is null-homotopic.
 
-The homotopy `S_g : K(R)_q → K(R)_(q+1)` (`TauCeti.ComponentRing.kComplexHomotopy`) sends the
-basis element `(w; s)` of a tuple `w` and a braid orbit `s` to `(b g b⁻¹, w; s)`, where `b` is the
-ordered product of `w` followed by `s`; the prefix depends on `s` only through its ordered
-product, which is an invariant of the braid orbit. It satisfies `d S_g + S_g d = (· r_g)`.
-Consequently right multiplication by `r_g` induces zero on the homology of `K(R)`, and so does
-right multiplication by any element killed by the augmentation `R → k`, since such an element is
-a sum of products ending in a generator. In particular a stabilization sum `U` of positive block
-length acts by zero on `H_q(K(R))`; combined with the stability of `U` on `R`, this is the input
-for bounding the degrees in which `H_q(K(R))` is nonzero.
+The homotopy $`S_g : K(R)_q \to K(R)_{q+1}` ({forward}`TauCeti.ComponentRing.kComplexHomotopy`)
+sends the basis element $`(w; s)` of a tuple $`w` and a braid orbit $`s` to $`(b g b^{-1}, w; s)`,
+where $`b` is the ordered product of $`w` followed by $`s`; the prefix depends on $`s` only through
+its ordered product, which is an invariant of the braid orbit. It satisfies
+$`d S_g + S_g d = (\cdot r_g)`. Consequently right multiplication by $`r_g` induces zero on the
+homology of $`K(R)`, and so does right multiplication by any element killed by the augmentation
+$`R \to k`, since such an element is a sum of products ending in a generator. In particular a
+stabilization sum $`U` of positive block length acts by zero on $`H_q(K(R))`; combined with the
+stability of $`U` on $`R`, this is the input for bounding the degrees in which $`H_q(K(R))` is
+nonzero.
 
 ## Main declarations
 
-* `TauCeti.ComponentRing.kComplexHomotopy`: the map `S_g`, with its value on a basis element
-  `TauCeti.ComponentRing.kComplexHomotopy_single_single`.
-* `TauCeti.ComponentRing.d_comp_kComplexHomotopy_add_kComplexHomotopy_comp_d` and
-  `TauCeti.ComponentRing.d_comp_kComplexHomotopy_zero_eq_mapRange`: the identity
-  `d S_g + S_g d = (· r_g)` in positive degrees and in degree zero.
-* `TauCeti.ComponentRing.kComplexMulRightGenHomotopy`: the homotopy from right multiplication
-  by `r_g` to zero.
-* `TauCeti.ComponentRing.homologyMap_kComplexMulRight_eq_zero`: the augmentation ideal acts by
-  zero on the homology of `K(R)`; `TauCeti.ComponentRing.homologyMap_kComplexMulRight_gen` and
-  `TauCeti.ComponentRing.homologyMap_kComplexMulRight_stabilizationSum` for a generator and for
-  the stabilization sum.
+* {forward}`TauCeti.ComponentRing.kComplexHomotopy`: the map $`S_g`, with its value on a basis
+  element {forward}`TauCeti.ComponentRing.kComplexHomotopy_single_single`.
+* {forward}`TauCeti.ComponentRing.d_comp_kComplexHomotopy_add_kComplexHomotopy_comp_d` and
+  {forward}`TauCeti.ComponentRing.d_comp_kComplexHomotopy_zero_eq_mapRange`: the identity
+  $`d S_g + S_g d = (\cdot r_g)` in positive degrees and in degree zero.
+* {forward}`TauCeti.ComponentRing.kComplexMulRightGenHomotopy`: the homotopy from right
+  multiplication by $`r_g` to zero.
+* {forward}`TauCeti.ComponentRing.homologyMap_kComplexMulRight_eq_zero`: the augmentation ideal acts
+  by zero on the homology of $`K(R)`;
+  {forward}`TauCeti.ComponentRing.homologyMap_kComplexMulRight_gen` and
+  {forward}`TauCeti.ComponentRing.homologyMap_kComplexMulRight_stabilizationSum` for a generator and
+  for the stabilization sum.
 
 ## References
 
@@ -69,13 +74,13 @@ variable {k : Type*} [CommRing k] {G : Type*} [Group G] {c : ConjClasses G}
 
 /-! ### The null-homotopy of right multiplication by a generator -/
 
-/-- The entry `b g b⁻¹` that the null-homotopy `S_g` prepends to the basis element `(w; s)`: the
-conjugate of `g` by the ordered product `b` of `w` followed by `s`. -/
+/-- The entry $`b g b^{-1}` that the null-homotopy $`S_g` prepends to the basis element $`(w; s)`:
+the conjugate of {lean}`g` by the ordered product $`b` of {lean}`w` followed by {lean}`s`. -/
 def kComplexHomotopyPrefix (g : c.carrier) {q : ℕ} (w : Fin q → c.carrier)
     (s : BraidOrbitMonoid c.carrier) : c.carrier :=
   ⟨product (ofTuple w * s) * g * (product (ofTuple w * s))⁻¹, c.conj_mem_carrier g.property _⟩
 
-/-- The value of `kComplexHomotopyPrefix g w s` in `G`. -/
+/-- The value of {lean}`kComplexHomotopyPrefix g w s` in {lean}`G`. -/
 @[simp]
 theorem coe_kComplexHomotopyPrefix (g : c.carrier) {q : ℕ} (w : Fin q → c.carrier)
     (s : BraidOrbitMonoid c.carrier) :
@@ -84,10 +89,10 @@ theorem coe_kComplexHomotopyPrefix (g : c.carrier) {q : ℕ} (w : Fin q → c.ca
   (rfl)
 
 variable (k c) in
-/-- The map `S_g : K(R)_q → K(R)_(q+1)` of the K-complex of the component ring `R`: it sends the
-basis element `(w; s)` of a tuple `w` and a braid orbit `s` to `(b g b⁻¹, w; s)`, where `b` is
-the ordered product of `w` followed by `s`. It is a homotopy from right multiplication by the
-generator `r_g` to zero (`TauCeti.ComponentRing.kComplexMulRightGenHomotopy`). -/
+/-- The map $`S_g : K(R)_q \to K(R)_{q+1}` of the K-complex of the component ring $`R`: it sends the
+basis element $`(w; s)` of a tuple $`w` and a braid orbit $`s` to $`(b g b^{-1}, w; s)`, where $`b`
+is the ordered product of $`w` followed by $`s`. It is a homotopy from right multiplication by the
+generator $`r_g` to zero ({forward}`TauCeti.ComponentRing.kComplexMulRightGenHomotopy`). -/
 def kComplexHomotopy (g : c.carrier) (q : ℕ) :
     ((Fin q → c.carrier) →₀ ComponentRing k c.carrier) →ₗ[k]
       (Fin (q + 1) → c.carrier) →₀ ComponentRing k c.carrier :=
@@ -97,8 +102,8 @@ def kComplexHomotopy (g : c.carrier) (q : ℕ) :
           lsingle s) ∘ₗ
       (coeffLinearEquiv k).toLinearMap
 
-/-- The map `S_g` on a basis element `(w; s)`: it prepends the conjugate `b g b⁻¹` of `g` by the
-ordered product `b` of `w` followed by `s`. -/
+/-- The map $`S_g` on a basis element $`(w; s)`: it prepends the conjugate $`b g b^{-1}` of
+{lean}`g` by the ordered product $`b` of {lean}`w` followed by {lean}`s`. -/
 @[simp]
 theorem kComplexHomotopy_single_single (g : c.carrier) {q : ℕ} (w : Fin q → c.carrier)
     (s : BraidOrbitMonoid c.carrier) (a : k) :
@@ -106,7 +111,7 @@ theorem kComplexHomotopy_single_single (g : c.carrier) {q : ℕ} (w : Fin q → 
       Finsupp.single (Fin.cons (kComplexHomotopyPrefix g w s) w) (single s a) := by
   simp [kComplexHomotopy]
 
-/-- `S_g` on the empty tuple and the empty braid orbit is the one-term tuple `(g)`. -/
+/-- $`S_g` on the empty tuple and the empty braid orbit is the one-term tuple $`(g)`. -/
 @[simp]
 theorem kComplexHomotopy_zero_single_one (g : c.carrier) (w : Fin 0 → c.carrier) :
     kComplexHomotopy k c g 0 (Finsupp.single w 1) = Finsupp.single ![g] 1 := by
@@ -114,8 +119,8 @@ theorem kComplexHomotopy_zero_single_one (g : c.carrier) (w : Fin 0 → c.carrie
   congr 2
   exacts [Subtype.ext (by simp), Subsingleton.elim _ _]
 
-/-- The face `∂₀ S_g` of the null-homotopy: deleting the prepended entry acts on `(w; s)` by
-right multiplication by `r_g`. -/
+/-- The face $`\partial_0 S_g` of the null-homotopy: deleting the prepended entry acts on $`(w; s)`
+by right multiplication by $`r_g`. -/
 private theorem d_kComplexHomotopy_first (g : c.carrier) {q : ℕ} (w : Fin q → c.carrier)
     (s : BraidOrbitMonoid c.carrier) (a : k) :
     gen k (KComplex.suffixConj
@@ -127,8 +132,9 @@ private theorem d_kComplexHomotopy_first (g : c.carrier) {q : ℕ} (w : Fin q �
     product_ofTuple_eq_partialProd]
   group
 
-/-- Deleting the entry at position `i` of `w` and putting its conjugate `suffixConj w i` in front
-of `s` does not change the ordered product of `w` followed by `s`. -/
+/-- Deleting the entry at position {lean}`i` of {lean}`w` and putting its conjugate
+$`\operatorname{suffixConj}(w, i)` in front of {lean}`s` does not change the ordered product of
+{lean}`w` followed by {lean}`s`. -/
 private theorem product_ofTuple_removeNth_mul {q : ℕ} (w : Fin (q + 1) → c.carrier)
     (i : Fin (q + 1)) (s : BraidOrbitMonoid c.carrier) :
     product (ofTuple (i.removeNth w) *
@@ -137,8 +143,8 @@ private theorem product_ofTuple_removeNth_mul {q : ℕ} (w : Fin (q + 1) → c.c
   simp only [← mul_assoc, map_mul, product_of, product_ofTuple_eq_partialProd,
     KComplex.partialProd_removeNth_mul_suffixConj]
 
-/-- The entry prepended by `S_g` agrees on `(w; s)` and on the face of `w` at position `i`, whose
-deleted entry is moved in front of `s`. -/
+/-- The entry prepended by $`S_g` agrees on $`(w; s)` and on the face of {lean}`w` at position
+{lean}`i`, whose deleted entry is moved in front of {lean}`s`. -/
 private theorem kComplexHomotopyPrefix_removeNth (g : c.carrier) {q : ℕ}
     (w : Fin (q + 1) → c.carrier) (i : Fin (q + 1)) (s : BraidOrbitMonoid c.carrier) :
     kComplexHomotopyPrefix g (i.removeNth w)
@@ -146,8 +152,8 @@ private theorem kComplexHomotopyPrefix_removeNth (g : c.carrier) {q : ℕ}
       kComplexHomotopyPrefix g w s :=
   Subtype.ext <| by simp only [coe_kComplexHomotopyPrefix, product_ofTuple_removeNth_mul]
 
-/-- **The null-homotopy identity in positive degrees**: `d S_g + S_g d` is right multiplication
-by the generator `r_g` on `K(R)_(q+1)`. -/
+/-- *The null-homotopy identity in positive degrees*: $`d S_g + S_g d` is right multiplication
+by the generator $`r_g` on $`K(R)_{q+1}`. -/
 theorem d_comp_kComplexHomotopy_add_kComplexHomotopy_comp_d (g : c.carrier) (q : ℕ) :
     KComplex.d k (ComponentRing k c.carrier) (gen k) (q + 1) ∘ₗ kComplexHomotopy k c g (q + 1) +
         kComplexHomotopy k c g q ∘ₗ KComplex.d k (ComponentRing k c.carrier) (gen k) q =
@@ -176,8 +182,8 @@ theorem d_comp_kComplexHomotopy_add_kComplexHomotopy_comp_d (g : c.carrier) (q :
       d_kComplexHomotopy_first]
     simp [add_assoc, pow_succ]
 
-/-- **The null-homotopy identity in degree zero**: `d S_g` is right multiplication by the
-generator `r_g` on `K(R)_0`. -/
+/-- *The null-homotopy identity in degree zero*: $`d S_g` is right multiplication by the
+generator $`r_g` on $`K(R)_0`. -/
 theorem d_comp_kComplexHomotopy_zero_eq_mapRange (g : c.carrier) :
     KComplex.d k (ComponentRing k c.carrier) (gen k) 0 ∘ₗ kComplexHomotopy k c g 0 =
       Finsupp.mapRange.linearMap
@@ -194,9 +200,9 @@ theorem d_comp_kComplexHomotopy_zero_eq_mapRange (g : c.carrier) :
     simp
 
 variable (k) in
-/-- **Right multiplication by a generator is null-homotopic.** The maps `S_g` of
-`TauCeti.ComponentRing.kComplexHomotopy` form a homotopy from right multiplication by `r_g` on the
-K-complex of the component ring to zero. -/
+/-- *Right multiplication by a generator is null-homotopic.* The maps $`S_g` of
+{name}`TauCeti.ComponentRing.kComplexHomotopy` form a homotopy from right multiplication by $`r_g`
+on the K-complex of the component ring to zero. -/
 def kComplexMulRightGenHomotopy (g : c.carrier) :
     Homotopy (kComplexMulRight k (gen k) (isHurwitzFamily_gen c) (gen k g)) 0 :=
   -- The sides are composites or sums of `ModuleCat.ofHom`s between the terms of the complex,
@@ -210,21 +216,22 @@ def kComplexMulRightGenHomotopy (g : c.carrier) :
       exact congrArg ModuleCat.ofHom
         ((add_comm _ _).trans (d_comp_kComplexHomotopy_add_kComplexHomotopy_comp_d g q)).symm
 
-/-- The homotopy `kComplexMulRightGenHomotopy` is `S_g` from degree `i` to degree `i + 1`. -/
+/-- The homotopy {name}`kComplexMulRightGenHomotopy` is $`S_g` from degree {lean}`i` to degree
+$`i + 1`. -/
 @[simp]
 theorem kComplexMulRightGenHomotopy_hom (g : c.carrier) (i : ℕ) :
     (kComplexMulRightGenHomotopy k g).hom i (i + 1) =
       ModuleCat.ofHom (kComplexHomotopy k c g i) :=
   Homotopy.mkChainComplex_hom_succ _ _ _ _ i
 
-/-- Right multiplication by a generator `r_g` induces zero on the homology of the K-complex of the
+/-- Right multiplication by a generator $`r_g` induces zero on the homology of the K-complex of the
 component ring. -/
 theorem homologyMap_kComplexMulRight_gen (g : c.carrier) (q : ℕ) :
     HomologicalComplex.homologyMap
       (kComplexMulRight k (gen k) (isHurwitzFamily_gen c) (gen k g)) q = 0 := by
   rw [(kComplexMulRightGenHomotopy k g).homologyMap_eq, HomologicalComplex.homologyMap_zero]
 
-/-- **The augmentation ideal kills the homology of `K(R)`.** Right multiplication by an element of
+/-- *The augmentation ideal kills the homology of $`K(R)`.* Right multiplication by an element of
 the component ring killed by the augmentation, that is an element with no component of length
 zero, induces zero on every homology group of the K-complex of the component ring. -/
 theorem homologyMap_kComplexMulRight_eq_zero {x : ComponentRing k c.carrier}
@@ -249,7 +256,7 @@ theorem homologyMap_kComplexMulRight_eq_zero {x : ComponentRing k c.carrier}
     · simp [← single_mul_gen, kComplexMulRight_mul, HomologicalComplex.homologyMap_comp,
         homologyMap_kComplexMulRight_gen]
 
-/-- A stabilization sum `U = ∑_(a ∈ c) r_a ^ m` of positive block length acts by zero on every
+/-- A stabilization sum $`U = \sum_{a \in c} r_a^m` of positive block length acts by zero on every
 homology group of the K-complex of the component ring. -/
 theorem homologyMap_kComplexMulRight_stabilizationSum [Fintype c.carrier] {m : ℕ} (hm : m ≠ 0)
     (q : ℕ) :

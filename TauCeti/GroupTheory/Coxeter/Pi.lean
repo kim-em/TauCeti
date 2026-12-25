@@ -8,34 +8,40 @@ module
 public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 public import Mathlib.GroupTheory.NoncommPiCoprod
 import TauCeti.GroupTheory.Coxeter.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of Coxeter systems
 
 A finite product of Coxeter groups is a Coxeter group. For a finite family of Coxeter systems
-`cs k : CoxeterSystem (M k) (W k)`, the simple reflections of `∏ k, W k` are those of the factors,
-so they are indexed by `Σ k, B k`. The Coxeter matrix has the blocks `M k` on the diagonal, and the
-entry `2` at indices of different factors. The length of an element of the product is the sum of
-the lengths of its components, and the Bruhat order is the componentwise Bruhat order. The empty
-product is the trivial group with no simple reflections.
+$`\operatorname{cs}(k)`, a {name}`CoxeterSystem` for $`M(k)` and $`W(k)`, the simple reflections of
+$`\prod_k W(k)` are those of the factors, so they are indexed by $`\Sigma k, B k`. The Coxeter
+matrix has the blocks {forward_lean (ns := CoxeterMatrix)}`M k` on the diagonal, and the entry $`2`
+at indices of different factors. The length of an element of the product is the sum of the lengths
+of its components, and the Bruhat order is the componentwise Bruhat order. The empty product is the
+trivial group with no simple reflections.
 
-This is the external counterpart of `CoxeterSystem.piParabolicMulEquiv`, which splits a given
-Coxeter group along a partition of its simple reflections.
+This is the external counterpart of
+{name (scope := "TauCeti.GroupTheory.Coxeter.Product")}`CoxeterSystem.piParabolicMulEquiv`, which
+splits a given Coxeter group along a partition of its simple reflections.
 
 ## Main definitions
 
-* `CoxeterMatrix.sigma`: the Coxeter matrix with diagonal blocks `M k`.
-* `CoxeterSystem.pi`: the product of finitely many Coxeter systems.
+* {forward}`CoxeterMatrix.sigma`: the Coxeter matrix with diagonal blocks
+  {forward_lean (ns := CoxeterMatrix)}`M k`.
+* {forward}`CoxeterSystem.pi`: the product of finitely many Coxeter systems.
 
 ## Main results
 
-* `CoxeterSystem.length_pi`: the length is the sum of the lengths of the components.
-* `CoxeterSystem.bruhatLE_pi_iff`: the Bruhat order is the componentwise order.
+* {forward}`CoxeterSystem.length_pi`: the length is the sum of the lengths of the components.
+* {forward}`CoxeterSystem.bruhatLE_pi_iff`: the Bruhat order is the componentwise order.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter IV, §1, no. 9.
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Chapter 2.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter IV, §1, no. 9.
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Chapter 2.
 -/
 
 public section
@@ -46,9 +52,9 @@ variable {κ : Type*} [DecidableEq κ] {B : κ → Type*}
 
 namespace CoxeterMatrix
 
-/-- The **Coxeter matrix with diagonal blocks `M k`**, on the disjoint union of their index types:
-its entry at two indices of the same block `k` is that of `M k`, and its entry at indices of
-different blocks is `2`. -/
+/-- The *Coxeter matrix with diagonal blocks {forward_lean}`M k`*, on the disjoint union of their
+index types: its entry at two indices of the same block $`k` is that of {forward_lean}`M k`, and its
+entry at indices of different blocks is $`2`. -/
 def sigma (M : ∀ k, CoxeterMatrix (B k)) : CoxeterMatrix (Σ k, B k) where
   M := Matrix.of fun i j ↦ if h : i.1 = j.1 then M j.1 (h ▸ i.2) j.2 else 2
   isSymm := Matrix.IsSymm.ext fun ⟨k, i⟩ ⟨l, j⟩ ↦ by
@@ -71,7 +77,7 @@ variable (M : ∀ k, CoxeterMatrix (B k))
 theorem sigma_apply_same (k : κ) (i j : B k) : sigma M ⟨k, i⟩ ⟨k, j⟩ = M k i j := by
   simp [sigma]
 
-/-- The entries outside the diagonal blocks are `2`. -/
+/-- The entries outside the diagonal blocks are $`2`. -/
 theorem sigma_apply_of_ne {k l : κ} (h : k ≠ l) (i : B k) (j : B l) :
     sigma M ⟨k, i⟩ ⟨l, j⟩ = 2 := by
   simp [sigma, h]
@@ -122,7 +128,7 @@ private theorem pairwise_commute_toSigmaGroup : Pairwise fun k l ↦ ∀ (u : W 
 
 variable [Fintype κ]
 
-/-- **A finite product of Coxeter systems is a Coxeter system**, whose simple reflections are
+/-- *A finite product of Coxeter systems is a Coxeter system*, whose simple reflections are
 those of the factors. -/
 protected noncomputable def pi : CoxeterSystem (CoxeterMatrix.sigma M) (∀ k, W k) :=
   ⟨MonoidHom.toMulEquiv
@@ -146,7 +152,7 @@ theorem pi_simple (i : Σ k, B k) :
   lift_apply_simple _ (isLiftable_mulSingle_simple cs) i
 
 /-- The length is at most the sum of the lengths of the components: multiply together the components
-in `s` one at a time. -/
+in {lean}`s` one at a time. -/
 private theorem length_pi_le (s : Finset κ) (w : ∀ k, W k) (hw : ∀ k ∉ s, w k = 1) :
     (CoxeterSystem.pi cs).length w ≤ ∑ k ∈ s, (cs k).length (w k) := by
   induction s using Finset.induction_on generalizing w with
@@ -195,7 +201,7 @@ private theorem sum_length_wordProd_pi_le (ω : List (Σ k, B k)) :
     simp only [Finset.mem_univ, ite_true]
     omega
 
-/-- **The length in a product of Coxeter systems is the sum of the lengths of the components.** -/
+/-- *The length in a product of Coxeter systems is the sum of the lengths of the components.* -/
 theorem length_pi (w : ∀ k, W k) :
     (CoxeterSystem.pi cs).length w = ∑ k, (cs k).length (w k) := by
   refine (length_pi_le cs Finset.univ w (by simp)).antisymm ?_
@@ -246,7 +252,7 @@ private theorem bruhatLE_update {u w : ∀ k, W k} {k : κ} {a b : W k} (h : (cs
         simpa using hlt.le
       · simp [hl]
 
-/-- **The Bruhat order of a product of Coxeter systems is the componentwise Bruhat order.** -/
+/-- *The Bruhat order of a product of Coxeter systems is the componentwise Bruhat order.* -/
 @[simp]
 theorem bruhatLE_pi_iff {u w : ∀ k, W k} :
     (CoxeterSystem.pi cs).BruhatLE u w ↔ ∀ k, (cs k).BruhatLE (u k) (w k) := by

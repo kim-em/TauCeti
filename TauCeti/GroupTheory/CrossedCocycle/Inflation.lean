@@ -8,78 +8,93 @@ module
 public import Mathlib.Topology.Algebra.Group.Quotient
 public import TauCeti.GroupTheory.CrossedCocycle.Restriction.Basic
 public import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inflation and descent of crossed cocycles
 
-Let a group `Γ` act on a group `H` by `α : Γ →* MulAut H`, and let `P` be a normal subgroup of
-`Γ` acting trivially, so that `α` factors through an action `α'` of `Γ ⧸ P`; the factorization is
-recorded by the hypothesis `hα : ∀ γ : Γ, α' γ = α γ`. When `P ≤ α.ker`, the canonical choice is
-`α' = QuotientGroup.lift P α hP`, with `hα` given by `QuotientGroup.lift_mk`.
+Let a group $`\Gamma` act on a group $`H` by a group homomorphism $`\alpha` from $`\Gamma` to
+{name}`MulAut` $`H`, and let $`P` be a normal subgroup of $`\Gamma` acting trivially, so that
+$`\alpha` factors through an action $`\alpha'` of $`\Gamma / P`; the factorization is recorded by
+the hypothesis $`h\alpha : \forall \gamma \in \Gamma,\ \alpha'(\gamma) = \alpha(\gamma)`. When
+$`P \le \ker(\alpha)`, the canonical choice is $`\alpha'` equal to {name}`QuotientGroup.lift`
+applied to $`P`, $`\alpha` and $`hP`, with $`h\alpha` given by {name}`QuotientGroup.lift_mk`.
 
-**Inflation** sends a crossed cocycle `d` for `α'` to the crossed cocycle `γ ↦ d γ` for `α`, which
-is trivial on `P`. Conversely a crossed cocycle `c` for `α` that is trivial on `P` is constant on
-the cosets of `P`, so it **descends** to the crossed cocycle `γ ↦ c γ` of `Γ ⧸ P`. These are
-inverse bijections between the crossed cocycles for `α'` and those for `α` trivial on `P`
-(`TauCeti.CrossedCocycle.inflateEquiv`), and both commute with gauge. Since the gauge group `H` is
-the same on both sides, inflation is injective on gauge classes, and its image consists of the
-classes of cocycles trivial on `P` (`TauCeti.CrossedCocycle.GaugeClass.range_inflate`).
+*Inflation* sends a crossed cocycle $`d` for $`\alpha'` to the crossed cocycle
+$`\gamma \mapsto d \gamma` for $`\alpha`, which is trivial on $`P`. Conversely a crossed cocycle
+$`c` for $`\alpha` that is trivial on $`P` is constant on the cosets of $`P`, so it *descends* to
+the crossed cocycle $`\gamma \mapsto c \gamma` of $`\Gamma / P`. These are inverse bijections
+between the crossed cocycles for $`\alpha'` and those for $`\alpha` trivial on $`P`
+({forward}`TauCeti.CrossedCocycle.inflateEquiv`), and both commute with gauge. Since the gauge group
+$`H` is the same on both sides, inflation is injective on gauge classes, and its image consists of
+the classes of cocycles trivial on $`P`
+({forward}`TauCeti.CrossedCocycle.GaugeClass.range_inflate`).
 
-The factorization `hα` forces `P` to act trivially, since `α p = α' 1 = 1` for `p ∈ P`
-(`TauCeti.QuotientGroup.le_ker_of_forall_eq`). So the construction does not apply to a subgroup
-acting nontrivially: for `C₂` acting on `ℤ` by negation, no action of the trivial quotient
-`C₂ ⧸ C₂` induces it, although the unit cocycle is trivial on all of `C₂`.
+The factorization $`h\alpha` forces $`P` to act trivially, since $`\alpha p = \alpha' 1 = 1` for
+$`p \in P` ({name}`TauCeti.QuotientGroup.le_ker_of_forall_eq`). So the construction does not apply
+to a subgroup acting nontrivially: for $`C_2` acting on $`\mathbb{Z}` by negation, no action of the
+trivial quotient $`C_2 / C_2` induces it, although the unit cocycle is trivial on all of $`C_2`.
 
-For normal subgroups `P' ≤ P` acting trivially, triviality on `P` implies triviality on `P'`, so
-inflating to `Γ` and descending to `Γ ⧸ P'` is an injective map from the crossed cocycles of
-`Γ ⧸ P` to those of `Γ ⧸ P'` (`TauCeti.CrossedCocycle.inflateOfLE`), compatible with identities and
-composition. For a Langlands parameter of a Weil group `W_E` and open normal subgroups `P` of wild
-inertia, these are the transition maps between the parameters trivial on `P` and those trivial on
-the smaller `P'`.
+For normal subgroups $`P' \le P` acting trivially, triviality on $`P` implies triviality on $`P'`,
+so inflating to $`\Gamma` and descending to $`\Gamma / P'` is an injective map from the crossed
+cocycles of $`\Gamma / P` to those of $`\Gamma / P'`
+({forward}`TauCeti.CrossedCocycle.inflateOfLE`), compatible with identities and composition. For a
+Langlands parameter of a Weil group $`W_E` and open normal subgroups $`P` of wild inertia, these are
+the transition maps between the parameters trivial on $`P` and those trivial on the smaller $`P'`.
 
-When `Γ` is a topological group and `Γ ⧸ P` carries the quotient topology, a crossed cocycle of
-`Γ ⧸ P` is continuous exactly when its inflation is
-(`TauCeti.CrossedCocycle.continuous_inflate_iff`), so descent and inflation restrict to the
+When $`\Gamma` is a topological group and $`\Gamma / P` carries the quotient topology, a crossed
+cocycle of $`\Gamma / P` is continuous exactly when its inflation is
+({forward}`TauCeti.CrossedCocycle.continuous_inflate_iff`), so descent and inflation restrict to the
 continuous crossed cocycles.
 
-The cocycles of `TauCeti.NonabelianH1` have a related descent,
-`TauCeti.NonabelianH1.Cocycle.descend`, for a normal subgroup `N` that need not act trivially; it
-lands in the fixed points of `N` and assumes continuous cocycles for a `MulDistribMulAction`.
+The cocycles of
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Basic")}`TauCeti.NonabelianH1`
+have a related descent,
+{name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Inflation")}`TauCeti.NonabelianH1.Cocycle.descend`,
+for a normal subgroup $`N` that need not act trivially; it lands in the fixed points of $`N` and
+assumes continuous cocycles for a {name}`MulDistribMulAction`.
 
 ## Main definitions
 
-* `TauCeti.CrossedCocycle.inflate`: inflation `γ ↦ d γ` of a crossed cocycle of `Γ ⧸ P`.
-* `TauCeti.CrossedCocycle.descend`: the crossed cocycle of `Γ ⧸ P` induced by a crossed cocycle
-  trivial on `P`.
-* `TauCeti.CrossedCocycle.inflateEquiv`: the bijection between the crossed cocycles of `Γ ⧸ P` and
-  the crossed cocycles of `Γ` trivial on `P`.
-* `TauCeti.CrossedCocycle.inflateOfLE`: inflation from `Γ ⧸ P` to `Γ ⧸ P'` for `P' ≤ P`.
-* `TauCeti.CrossedCocycle.GaugeClass.inflate`: inflation of gauge classes.
+* {forward}`TauCeti.CrossedCocycle.inflate`: inflation $`\gamma \mapsto d \gamma` of a crossed
+  cocycle of $`\Gamma / P`.
+* {forward}`TauCeti.CrossedCocycle.descend`: the crossed cocycle of $`\Gamma / P` induced by a
+  crossed cocycle trivial on $`P`.
+* {forward}`TauCeti.CrossedCocycle.inflateEquiv`: the bijection between the crossed cocycles of
+  $`\Gamma / P` and the crossed cocycles of $`\Gamma` trivial on $`P`.
+* {forward}`TauCeti.CrossedCocycle.inflateOfLE`: inflation from $`\Gamma / P` to $`\Gamma / P'` for
+  $`P' \le P`.
+* {forward}`TauCeti.CrossedCocycle.GaugeClass.inflate`: inflation of gauge classes.
 
 ## Main results
 
-* `TauCeti.CrossedCocycle.inflate_descend` and `TauCeti.CrossedCocycle.descend_inflate`:
-  descent and inflation are inverse.
-* `TauCeti.CrossedCocycle.inflate_eq_comap` and
-  `TauCeti.CrossedCocycle.GaugeClass.inflate_eq_comap`: for the action
-  `α'.comp (QuotientGroup.mk' P)`, inflation is restriction along the quotient map.
-* `TauCeti.CrossedCocycle.eq_descend_iff`: the descent is the unique crossed cocycle of `Γ ⧸ P`
-  whose inflation is the given cocycle.
-* `TauCeti.CrossedCocycle.inflate_smul` and `TauCeti.CrossedCocycle.descend_smul`: inflation and
-  descent commute with gauge.
-* `TauCeti.CrossedCocycle.inflateOfLE_injective`: inflation from `Γ ⧸ P` to `Γ ⧸ P'` is
-  injective; it is compatible with identity (`TauCeti.CrossedCocycle.inflateOfLE_self`) and
-  composition (`TauCeti.CrossedCocycle.inflateOfLE_inflateOfLE`).
-* `TauCeti.CrossedCocycle.GaugeClass.inflate_injective`: inflation is injective on gauge classes.
-* `TauCeti.CrossedCocycle.continuous_inflate_iff` and
-  `TauCeti.CrossedCocycle.continuous_descend_iff`: inflation and descent preserve and reflect
-  continuity.
+* {forward}`TauCeti.CrossedCocycle.inflate_descend` and
+  {forward}`TauCeti.CrossedCocycle.descend_inflate`: descent and inflation are inverse.
+* {forward}`TauCeti.CrossedCocycle.inflate_eq_comap` and
+  {forward}`TauCeti.CrossedCocycle.GaugeClass.inflate_eq_comap`: for the action the composite of
+  $`\alpha'` with the quotient map {name}`QuotientGroup.mk'` $`P`, inflation is restriction along
+  the quotient map.
+* {forward}`TauCeti.CrossedCocycle.eq_descend_iff`: the descent is the unique crossed cocycle of
+  $`\Gamma / P` whose inflation is the given cocycle.
+* {forward}`TauCeti.CrossedCocycle.inflate_smul` and {forward}`TauCeti.CrossedCocycle.descend_smul`:
+  inflation and descent commute with gauge.
+* {forward}`TauCeti.CrossedCocycle.inflateOfLE_injective`: inflation from $`\Gamma / P` to
+  $`\Gamma / P'` is injective; it is compatible with identity
+  ({forward}`TauCeti.CrossedCocycle.inflateOfLE_self`) and composition
+  ({forward}`TauCeti.CrossedCocycle.inflateOfLE_inflateOfLE`).
+* {forward}`TauCeti.CrossedCocycle.GaugeClass.inflate_injective`: inflation is injective on gauge
+  classes.
+* {forward}`TauCeti.CrossedCocycle.continuous_inflate_iff` and
+  {forward}`TauCeti.CrossedCocycle.continuous_descend_iff`: inflation and descent preserve and
+  reflect continuity.
 
 ## References
 
-* L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, Remark VIII.1.2
+* L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_, Remark VIII.1.2
   and the proof of Theorem VIII.1.3.
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.8.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.8.
 -/
 
 public section
@@ -88,13 +103,13 @@ namespace TauCeti.CrossedCocycle
 
 variable {Γ H : Type*} [Group Γ] [Group H] {α : Γ →* MulAut H}
 
-/-- A crossed cocycle trivial on `P` is constant on the left cosets `γ * P`. -/
+/-- A crossed cocycle trivial on {lean}`P` is constant on the left cosets $`\gamma \cdot P`. -/
 theorem apply_mul_of_mem {P : Subgroup Γ} {c : CrossedCocycle α} (hc : ∀ p ∈ P, c p = 1)
     (γ : Γ) {p : Γ} (hp : p ∈ P) : c (γ * p) = c γ := by
   simp [c.apply_mul, hc p hp]
 
-/-- **A crossed cocycle trivial on a normal subgroup has values fixed by this subgroup.** See Serre,
-*Galois Cohomology*, I.5.8. -/
+/-- *A crossed cocycle trivial on a normal subgroup has values fixed by this subgroup.* See Serre,
+_Galois Cohomology_, I.5.8. -/
 theorem map_apply_of_mem_normal {N : Subgroup Γ} [N.Normal] {c : CrossedCocycle α}
     (hc : ∀ n ∈ N, c n = 1) (γ : Γ) {n : Γ} (hn : n ∈ N) : α n (c γ) = c γ := by
   have h := apply_mul_of_mem hc γ (Subgroup.Normal.conj_mem' ‹_› n hn γ)
@@ -111,8 +126,9 @@ variable {P : Subgroup Γ} [P.Normal] {α' : Γ ⧸ P →* MulAut H}
 
 section Inflate
 
-/-- **Inflation** of a crossed cocycle `d` of `Γ ⧸ P` for `α'` to the crossed cocycle
-`γ ↦ d γ` of `Γ` for an action `α` factoring through `α'`. -/
+/-- *Inflation* of a crossed cocycle {lean}`d` of $`\Gamma / P` for {lean}`α'` to the crossed
+cocycle $`\gamma \mapsto d \gamma` of {lean}`Γ` for an action {lean}`α` factoring through
+{lean}`α'`. -/
 def inflate (d : CrossedCocycle α') (hα : ∀ γ : Γ, α' γ = α γ) : CrossedCocycle α where
   toFun γ := d γ
   map_mul' γ δ := by rw [QuotientGroup.mk_mul, d.apply_mul, hα]
@@ -123,7 +139,7 @@ variable (hα : ∀ γ : Γ, α' γ = α γ)
 theorem inflate_apply (d : CrossedCocycle α') (γ : Γ) : d.inflate hα γ = d γ :=
   (rfl)
 
-/-- An inflated crossed cocycle is trivial on `P`. -/
+/-- An inflated crossed cocycle is trivial on {lean}`P`. -/
 theorem inflate_apply_of_mem (d : CrossedCocycle α') {p : Γ} (hp : p ∈ P) :
     d.inflate hα p = 1 := by
   rw [inflate_apply, (QuotientGroup.eq_one_iff p).mpr hp, apply_one]
@@ -137,15 +153,15 @@ theorem inflate_one : (1 : CrossedCocycle α').inflate hα = 1 :=
 theorem inflate_smul (h : H) (d : CrossedCocycle α') : (h • d).inflate hα = h • d.inflate hα :=
   ext fun _ ↦ by simp [hα]
 
-/-- For the action `α'.comp (QuotientGroup.mk' P)`, inflation is restriction along the quotient
-map. -/
+/-- For the action {lean}`α'.comp (QuotientGroup.mk' P)`, inflation is restriction along the
+quotient map. -/
 @[simp]
 theorem inflate_eq_comap (d : CrossedCocycle α')
     (hα' : ∀ γ : Γ, α' γ = α'.comp (QuotientGroup.mk' P) γ) :
     d.inflate hα' = d.comap (QuotientGroup.mk' P) :=
   ext fun γ ↦ by rw [inflate_apply, comap_apply, QuotientGroup.mk'_apply]
 
-/-- Inflation from `Γ ⧸ P` to `Γ` is injective. -/
+/-- Inflation from $`\Gamma / P` to {lean}`Γ` is injective. -/
 theorem inflate_injective : Function.Injective fun d : CrossedCocycle α' ↦ d.inflate hα :=
   fun _ _ h ↦ comap_injective (QuotientGroup.mk'_surjective P)
     (ext fun γ ↦ by simpa using congr($h γ))
@@ -154,8 +170,9 @@ theorem inflate_injective : Function.Injective fun d : CrossedCocycle α' ↦ d.
 theorem inflate_inj {d d' : CrossedCocycle α'} : d.inflate hα = d'.inflate hα ↔ d = d' :=
   (inflate_injective hα).eq_iff
 
-/-- The crossed cocycle of `Γ ⧸ P` for `α'` induced by a crossed cocycle `c` of `Γ` for `α` that
-is trivial on `P`: its value at the class of `γ` is `c γ` (`TauCeti.CrossedCocycle.descend_apply`).
+/-- The crossed cocycle of $`\Gamma / P` for {lean}`α'` induced by a crossed cocycle {lean}`c` of
+{lean}`Γ` for {lean}`α` that is trivial on {lean}`P`: its value at the class of $`\gamma` is
+$`c \gamma` ({forward}`TauCeti.CrossedCocycle.descend_apply`).
 -/
 def descend (c : CrossedCocycle α) (hc : ∀ p ∈ P, c p = 1) : CrossedCocycle α' where
   toFun q := Quotient.liftOn' q c fun γ δ h ↦ by
@@ -178,14 +195,14 @@ theorem inflate_descend (c : CrossedCocycle α) (hc : ∀ p ∈ P, c p = 1) :
     (c.descend hα hc).inflate hα = c :=
   ext fun _ ↦ by simp
 
-/-- Descending the inflation of a crossed cocycle of `Γ ⧸ P` recovers it. -/
+/-- Descending the inflation of a crossed cocycle of $`\Gamma / P` recovers it. -/
 @[simp]
 theorem descend_inflate (d : CrossedCocycle α') :
     (d.inflate hα).descend hα (fun _ hp ↦ d.inflate_apply_of_mem hα hp) = d :=
   inflate_injective hα (inflate_descend hα _ _)
 
-/-- **Uniqueness of descent**: the descent of `c` is the only crossed cocycle of `Γ ⧸ P` whose
-inflation is `c`. -/
+/-- *Uniqueness of descent*: the descent of {lean}`c` is the only crossed cocycle of $`\Gamma / P`
+whose inflation is {lean}`c`. -/
 theorem eq_descend_iff {c : CrossedCocycle α} (hc : ∀ p ∈ P, c p = 1) {d : CrossedCocycle α'} :
     d = c.descend hα hc ↔ d.inflate hα = c := by
   rw [← inflate_inj hα, inflate_descend]
@@ -202,8 +219,8 @@ theorem descend_smul (h : H) (c : CrossedCocycle α) (hc : ∀ p ∈ P, (h • c
       simpa using smul_apply_eq_one_of_mem (QuotientGroup.le_ker_of_forall_eq hα) hc h⁻¹ hp :=
   ((eq_descend_iff hα _).mpr (by simp)).symm
 
-/-- Inflation is a bijection from the crossed cocycles of `Γ ⧸ P` for `α'` onto the crossed
-cocycles of `Γ` for `α` trivial on `P`, with inverse descent. -/
+/-- Inflation is a bijection from the crossed cocycles of $`\Gamma / P` for {lean}`α'` onto the
+crossed cocycles of {lean}`Γ` for {lean}`α` trivial on {lean}`P`, with inverse descent. -/
 def inflateEquiv : CrossedCocycle α' ≃ {c : CrossedCocycle α // ∀ p ∈ P, c p = 1} where
   toFun d := ⟨d.inflate hα, fun _ hp ↦ d.inflate_apply_of_mem hα hp⟩
   invFun c := c.val.descend hα c.property
@@ -229,9 +246,9 @@ section InflateOfLE
 variable {P' P'' : Subgroup Γ} [P'.Normal] [P''.Normal] {α'' : Γ ⧸ P' →* MulAut H}
   {α''' : Γ ⧸ P'' →* MulAut H}
 
-/-- **Inflation** from `Γ ⧸ P` to `Γ ⧸ P'` for `P' ≤ P` and compatible actions: the crossed
-cocycle of `Γ ⧸ P'` whose value at the class of `γ` is the value of `d` at the class of `γ`
-(`TauCeti.CrossedCocycle.inflateOfLE_apply`). -/
+/-- *Inflation* from $`\Gamma / P` to $`\Gamma / P'` for $`P' \le P` and compatible actions: the
+crossed cocycle of $`\Gamma / P'` whose value at the class of $`\gamma` is the value of {lean}`d` at
+the class of $`\gamma` ({forward}`TauCeti.CrossedCocycle.inflateOfLE_apply`). -/
 def inflateOfLE (d : CrossedCocycle α') (hP : P' ≤ P) (hα : ∀ γ : Γ, α' γ = α'' γ) :
     CrossedCocycle α'' :=
   (d.inflate (α := α''.comp (QuotientGroup.mk' P')) fun γ ↦ by simpa using hα γ).descend
@@ -244,7 +261,7 @@ theorem inflateOfLE_apply (d : CrossedCocycle α') (γ : Γ) :
     d.inflateOfLE hP hα γ = d γ :=
   (rfl)
 
-/-- Inflating to `Γ ⧸ P'` and then to `Γ` is inflation to `Γ`. -/
+/-- Inflating to $`\Gamma / P'` and then to {lean}`Γ` is inflation to {lean}`Γ`. -/
 @[simp]
 theorem inflate_inflateOfLE (d : CrossedCocycle α') (hα' : ∀ γ : Γ, α'' γ = α γ) :
     (d.inflateOfLE hP hα).inflate hα' = d.inflate fun γ ↦ (hα γ).trans (hα' γ) :=
@@ -255,13 +272,14 @@ theorem inflateOfLE_one : (1 : CrossedCocycle α').inflateOfLE hP hα = 1 :=
   ext fun q ↦ by
     induction q using QuotientGroup.induction_on with | H γ => simp
 
-/-- Inflation from `Γ ⧸ P` to itself is the identity. -/
+/-- Inflation from $`\Gamma / P` to itself is the identity. -/
 @[simp]
 theorem inflateOfLE_self (d : CrossedCocycle α') : d.inflateOfLE le_rfl (fun _ ↦ rfl) = d :=
   ext fun q ↦ by
     induction q using QuotientGroup.induction_on with | H γ => simp
 
-/-- Inflation from `Γ ⧸ P` to `Γ ⧸ P'` and then to `Γ ⧸ P''` is inflation to `Γ ⧸ P''`. -/
+/-- Inflation from $`\Gamma / P` to $`\Gamma / P'` and then to $`\Gamma / P''` is inflation to
+$`\Gamma / P''`. -/
 @[simp]
 theorem inflateOfLE_inflateOfLE (d : CrossedCocycle α') (hP' : P'' ≤ P')
     (hα' : ∀ γ : Γ, α'' γ = α''' γ) :
@@ -270,7 +288,7 @@ theorem inflateOfLE_inflateOfLE (d : CrossedCocycle α') (hP' : P'' ≤ P')
   ext fun q ↦ by
     induction q using QuotientGroup.induction_on with | H γ => simp
 
-/-- Inflation from `Γ ⧸ P` to `Γ ⧸ P'` is injective. -/
+/-- Inflation from $`\Gamma / P` to $`\Gamma / P'` is injective. -/
 theorem inflateOfLE_injective :
     Function.Injective fun d : CrossedCocycle α' ↦ d.inflateOfLE hP hα :=
   fun _ _ h ↦ comap_injective (QuotientGroup.mk'_surjective P)
@@ -306,7 +324,7 @@ theorem inflate_mk (d : CrossedCocycle α') :
     inflate (Quotient.mk'' d) hα = Quotient.mk'' (d.inflate hα) :=
   MulActionHom.orbitRelQuotientMap_mk _ d
 
-/-- For the action `α'.comp (QuotientGroup.mk' P)`, inflation of gauge classes is restriction
+/-- For the action {lean}`α'.comp (QuotientGroup.mk' P)`, inflation of gauge classes is restriction
 along the quotient map. -/
 @[simp]
 theorem inflate_eq_comap (x : GaugeClass α')
@@ -315,8 +333,8 @@ theorem inflate_eq_comap (x : GaugeClass α')
   induction x using Quotient.inductionOn with | h d =>
   rw [inflate_mk, comap_mk, CrossedCocycle.inflate_eq_comap]
 
-/-- Inflation is injective on gauge classes: two crossed cocycles of `Γ ⧸ P` whose inflations are
-gauge equivalent are already gauge equivalent. -/
+/-- Inflation is injective on gauge classes: two crossed cocycles of $`\Gamma / P` whose inflations
+are gauge equivalent are already gauge equivalent. -/
 theorem inflate_injective : Function.Injective fun x : GaugeClass α' ↦ x.inflate hα :=
   MulActionHom.orbitRelQuotientMap_injective _ (CrossedCocycle.inflate_injective hα)
     Function.surjective_id
@@ -325,7 +343,8 @@ theorem inflate_injective : Function.Injective fun x : GaugeClass α' ↦ x.infl
 theorem inflate_inj {x y : GaugeClass α'} : x.inflate hα = y.inflate hα ↔ x = y :=
   (inflate_injective hα).eq_iff
 
-/-- The gauge classes inflated from `Γ ⧸ P` are the classes of crossed cocycles trivial on `P`. -/
+/-- The gauge classes inflated from $`\Gamma / P` are the classes of crossed cocycles trivial on
+{lean}`P`. -/
 theorem range_inflate :
     Set.range (fun x : GaugeClass α' ↦ x.inflate hα) =
       {x | ∃ c : CrossedCocycle α, (∀ p ∈ P, c p = 1) ∧ Quotient.mk'' c = x} := by
@@ -345,7 +364,7 @@ section Topology
 
 variable [TopologicalSpace Γ] [TopologicalSpace H] (hα : ∀ γ : Γ, α' γ = α γ)
 
-/-- A crossed cocycle of `Γ ⧸ P`, with the quotient topology, is continuous exactly when its
+/-- A crossed cocycle of $`\Gamma / P`, with the quotient topology, is continuous exactly when its
 inflation is. -/
 @[simp]
 theorem continuous_inflate_iff {d : CrossedCocycle α'} :
@@ -353,8 +372,8 @@ theorem continuous_inflate_iff {d : CrossedCocycle α'} :
   have hd : ⇑(d.inflate hα) = d ∘ QuotientGroup.mk := funext (inflate_apply hα d)
   rw [hd, ← (QuotientGroup.isQuotientMap_mk P).continuous_iff]
 
-/-- The descent of a crossed cocycle trivial on `P` is continuous exactly when the crossed cocycle
-is. -/
+/-- The descent of a crossed cocycle trivial on {lean}`P` is continuous exactly when the crossed
+cocycle is. -/
 @[simp]
 theorem continuous_descend_iff {c : CrossedCocycle α} (hc : ∀ p ∈ P, c p = 1) :
     Continuous (c.descend hα hc) ↔ Continuous c := by

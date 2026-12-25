@@ -18,96 +18,116 @@ import TauCeti.GroupTheory.Coxeter.Graph
 import TauCeti.GroupTheory.GroupExtension.Splitting
 import TauCeti.LinearAlgebra.BilinearForm.Dual.Transvection
 import TauCeti.LinearAlgebra.QuadraticForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isometries of the Reye quadratic form fixing its polar radical
 
-Let `q` be the quadratic form `TauCeti.reyeQuadratic` on `H = F₂¹⁰`, the reduction modulo `2` of
-half the norm of the Reye lattice, and `b` its polar form. The radical of `b` is the plane spanned
-by `u = e₀ + e₅ + e₇ + e₉` and `z = e₁ + e₃ + e₅ + e₇ + e₉`, with `q(u) = 0` and `q(z) = 1`, so `q`
-does not descend to the eight-dimensional symplectic space `H / rad(b)`
-(`TauCeti.ReyeSymplecticQuotient`). The reflection group of the Reye lattice acts on `H` through
-the group `O_rad` of isometries of `q` fixing `rad(b)` pointwise
-(`TauCeti.reyeRadicalFixingSubgroup`, defined in `TauCeti.GroupTheory.Coxeter.Reye.ModTwo`). This
-file determines the structure of that group: it is a split extension
+Let $`q` be the quadratic form {name}`TauCeti.reyeQuadratic` on $`H = F_2^{10}`, the reduction
+modulo $`2` of half the norm of the Reye lattice, and $`b` its polar form. The radical of $`b` is
+the plane spanned by $`u = e_0 + e_5 + e_7 + e_9` and $`z = e_1 + e_3 + e_5 + e_7 + e_9`, with
+$`q(u) = 0` and $`q(z) = 1`, so $`q` does not descend to the eight-dimensional symplectic space
+$`H / \operatorname{rad}(b)` ({forward}`TauCeti.ReyeSymplecticQuotient`). The reflection group of
+the Reye lattice acts on $`H` through the group $`O_{\mathrm{rad}}` of isometries of $`q` fixing
+$`\operatorname{rad}(b)` pointwise ({name}`TauCeti.reyeRadicalFixingSubgroup`, defined in
+{module}`TauCeti.GroupTheory.Coxeter.Reye.ModTwo`). This file determines the structure of that
+group: it is a split extension
 
-`1 → (H / rad(b))* → O_rad → Sp(H / rad(b)) → 1`.
+$`1 \to (H / \operatorname{rad}(b))^* \to O_{\mathrm{rad}} \to \operatorname{Sp}(H / \operatorname{rad}(b)) \to 1`.
 
-* The map to the symplectic group `Sp(H / rad(b))` of the induced alternating form
-  (`TauCeti.reyeSymplecticReduction`) is the action on the quotient. Composed with the action
-  `TauCeti.reyeRadicalFixingAction` of the T246 Coxeter group, it gives the action of that group
-  on `H / rad(b)` (`TauCeti.reyeSymplecticAction`), where the simple generators act by symplectic
+* The map to the symplectic group $`\operatorname{Sp}(H / \operatorname{rad}(b))` of the induced
+  alternating form ({forward}`TauCeti.reyeSymplecticReduction`) is the action on the quotient.
+  Composed with the action {name}`TauCeti.reyeRadicalFixingAction` of the T246 Coxeter group, it
+  gives the action of that group on $`H / \operatorname{rad}(b)`
+  ({forward}`TauCeti.reyeSymplecticAction`), where the simple generators act by symplectic
   transvections. Since the T246 diagram is connected and the induced form is nondegenerate, a
-  nonzero subspace of the dual `(H / rad(b))*` stable under precomposition with them is
-  everything (`TauCeti.eq_top_of_comp_reyeSymplecticAction_simple_mem`, an instance of the
-  general criterion `LinearMap.BilinForm.Nondegenerate.eq_top_of_comp_transvection_mem`).
-* The kernel of `reyeSymplecticReduction : O_rad → Sp(H / rad(b))` consists of the **shears**
-  `T_ℓ(x) = x + ℓ([x]) u` for linear forms `ℓ` on `H / rad(b)`, where `[x]` is the class of `x`
-  (`TauCeti.reyeShear`, `TauCeti.range_reyeShear`). Conjugation acts on them through the dual action
-  `g · ℓ = ℓ ∘ [g]⁻¹`, where `[g]` is the induced map on `H / rad(b)`
-  (`TauCeti.mul_reyeShear_mul_inv`).
-* A linear section `σ` of `H → H / rad(b)` (equivalently, a complement `V = range σ` of the
-  radical) gives a splitting `g ↦ S_g` (`TauCeti.reyeSymplecticSection`), where in the
-  decomposition `x = σ([x]) + r` with `r ∈ rad(b)`,
+  nonzero subspace of the dual $`(H / \operatorname{rad}(b))^*` stable under precomposition with
+  them is everything ({forward}`TauCeti.eq_top_of_comp_reyeSymplecticAction_simple_mem`, an instance
+  of the general criterion
+  {name}`LinearMap.BilinForm.Nondegenerate.eq_top_of_comp_transvection_mem`).
+* The kernel of {forward}`TauCeti.reyeSymplecticReduction`, the map
+  $`O_{\mathrm{rad}} \to \operatorname{Sp}(H / \operatorname{rad}(b))`, consists of the *shears*
+  $`T_{\mathcal{l}}(x) = x + \mathcal{l}([x]) u` for linear forms $`\mathcal{l}` on
+  $`H / \operatorname{rad}(b)`, where $`[x]` is the class of $`x` ({forward}`TauCeti.reyeShear`,
+  {forward}`TauCeti.range_reyeShear`). Conjugation acts on them through the dual action
+  $`g \cdot \mathcal{l} = \mathcal{l} \circ [g]^{-1}`, where $`[g]` is the induced map on
+  $`H / \operatorname{rad}(b)` ({forward}`TauCeti.mul_reyeShear_mul_inv`).
+* A linear section $`\sigma` of $`H \to H / \operatorname{rad}(b)` (equivalently, a complement
+  $`V = \operatorname{range}(\sigma)` of the radical) gives a splitting $`g \mapsto S_g`
+  ({forward}`TauCeti.reyeSymplecticSection`), where in the decomposition $`x = \sigma([x]) + r` with
+  $`r \in \operatorname{rad}(b)`,
 
-  `S_g(x) = σ(g [x]) + r + (q(σ(g [x])) + q(σ([x]))) z`.
+  $`S_g(x) = \sigma(g [x]) + r + (q(\sigma(g [x])) + q(\sigma([x]))) z`.
 
-  The correction term along `z` is what makes `S_g` an isometry of `q`: `q` is additive along
-  `rad(b)` and `q(c z) = c`, so the correction compensates the change of `q` from `σ([x])` to
-  `σ(g [x])`.
+  The correction term along $`z` is what makes $`S_g` an isometry of $`q`: $`q` is additive along
+  $`\operatorname{rad}(b)` and $`q(c z) = c`, so the correction compensates the change of $`q` from
+  $`\sigma([x])` to $`\sigma(g [x])`.
 
-These are assembled into the group extension `TauCeti.reyeRadicalFixingExtension` and its
-splitting `TauCeti.reyeRadicalFixingSplitting`, so that Mathlib's
-`GroupExtension.Splitting.semidirectProductMulEquiv` identifies `O_rad` with the semidirect
-product `(H / rad(b))* ⋊ Sp(H / rad(b))`. Consequently a subgroup of `O_rad` containing every shear
-and mapping onto `Sp(H / rad(b))` is all of `O_rad` (`TauCeti.eq_top_of_range_reyeShear_le`); this
-is the criterion for identifying the image of the T246 reflection group modulo `2`.
+These are assembled into the group extension {forward}`TauCeti.reyeRadicalFixingExtension` and its
+splitting {forward}`TauCeti.reyeRadicalFixingSplitting`, so that Mathlib's
+{name}`GroupExtension.Splitting.semidirectProductMulEquiv` identifies $`O_{\mathrm{rad}}` with the
+semidirect product
+$`(H / \operatorname{rad}(b))^* \rtimes \operatorname{Sp}(H / \operatorname{rad}(b))`. Consequently
+a subgroup of $`O_{\mathrm{rad}}` containing every shear and mapping onto
+$`\operatorname{Sp}(H / \operatorname{rad}(b))` is all of $`O_{\mathrm{rad}}`
+({forward}`TauCeti.eq_top_of_range_reyeShear_le`); this is the criterion for identifying the image
+of the T246 reflection group modulo $`2`.
 
 ## Main definitions
 
-* `TauCeti.ReyeSymplecticQuotient`: the quotient `H / rad(b)`.
-* `TauCeti.reyeSymplecticReduction`: the action of `O_rad` (`TauCeti.reyeRadicalFixingSubgroup`)
-  on `H / rad(b)`, as isometries of the induced alternating form.
-* `TauCeti.reyeSymplecticAction`: the induced action of the T246 Coxeter group on `H / rad(b)`.
-* `TauCeti.reyeShear`: the shears `x ↦ x + ℓ([x]) u`.
-* `TauCeti.reyeSymplecticSection`: the splitting determined by a linear section of the quotient
-  map.
-* `TauCeti.reyeRadicalFixingExtension`, `TauCeti.reyeRadicalFixingSplitting`: the split extension.
+* {forward}`TauCeti.ReyeSymplecticQuotient`: the quotient $`H / \operatorname{rad}(b)`.
+* {forward}`TauCeti.reyeSymplecticReduction`: the action of $`O_{\mathrm{rad}}`
+  ({name}`TauCeti.reyeRadicalFixingSubgroup`) on $`H / \operatorname{rad}(b)`, as isometries of the
+  induced alternating form.
+* {forward}`TauCeti.reyeSymplecticAction`: the induced action of the T246 Coxeter group on
+  $`H / \operatorname{rad}(b)`.
+* {forward}`TauCeti.reyeShear`: the shears $`x \mapsto x + \mathcal{l}([x]) u`.
+* {forward}`TauCeti.reyeSymplecticSection`: the splitting determined by a linear section of the
+  quotient map.
+* {forward}`TauCeti.reyeRadicalFixingExtension`, {forward}`TauCeti.reyeRadicalFixingSplitting`: the
+  split extension.
 
 ## Main results
 
-* `TauCeti.eq_smul_reyeRadicalU_of_mem_ker`: the isotropic vectors of the radical are the multiples
-  of `u`.
-* `TauCeti.finrank_reyeSymplecticQuotient`: `H / rad(b)` is eight-dimensional.
-* `TauCeti.mem_ker_reyeSymplecticReduction_iff`: an isometry acts trivially on `H / rad(b)` exactly
-  when all its displacements `g x - x` lie in the polar radical; likewise for an element of the
-  T246 Coxeter group (`TauCeti.mem_ker_reyeSymplecticAction_iff`).
-* `TauCeti.reyeSymplecticAction_simple_apply`: the simple generator `sᵢ` acts on `H / rad(b)` as
-  the symplectic transvection along `[eᵢ]`.
-* `TauCeti.ker_reyeReductionAction_le_ker_reyeSymplecticAction`: the kernel of the action on `H`
-  is contained in the kernel of the action on `H / rad(b)`.
-* `TauCeti.eq_top_of_comp_reyeSymplecticAction_simple_mem`: a nonzero subspace of the dual of
-  `H / rad(b)` stable under precomposition with the action of the simple generators is all of it.
-* `TauCeti.reyeShear_injective`, `TauCeti.range_reyeShear`: the shears form the kernel of the
-  symplectic reduction, freely parametrized by the dual of `H / rad(b)`.
-* `TauCeti.mul_reyeShear_mul_inv`: conjugating a shear by `g` precomposes its linear form with
-  the inverse of the induced symplectic map.
-* `TauCeti.reyeSymplecticReduction_reyeSymplecticSection`,
-  `TauCeti.reyeSymplecticReduction_surjective`: the section is a right inverse of the reduction,
-  which is therefore surjective.
-* `TauCeti.reyeSymplecticSection_eq_reyeShear_mul_mul_inv`: changing the section `σ` conjugates
-  the splitting by the shear of the `u`-coordinate of the change.
-* `TauCeti.reyeRadicalFixingExtension_conjAct_apply`,
-  `TauCeti.reyeRadicalFixingSplitting_conjAct_apply`: in the semidirect product decomposition the
-  symplectic group acts on the dual of `H / rad(b)` by `g · ℓ = ℓ ∘ g⁻¹`.
-* `TauCeti.reyeRadicalFixingSplitting_semidirectProductMulEquiv_symm_left_apply`: the dual
+* {forward}`TauCeti.eq_smul_reyeRadicalU_of_mem_ker`: the isotropic vectors of the radical are the
+  multiples of $`u`.
+* {forward}`TauCeti.finrank_reyeSymplecticQuotient`: $`H / \operatorname{rad}(b)` is
+  eight-dimensional.
+* {forward}`TauCeti.mem_ker_reyeSymplecticReduction_iff`: an isometry acts trivially on
+  $`H / \operatorname{rad}(b)` exactly when all its displacements $`g(x) - x` lie in the polar
+  radical; likewise for an element of the T246 Coxeter group
+  ({forward}`TauCeti.mem_ker_reyeSymplecticAction_iff`).
+* {forward}`TauCeti.reyeSymplecticAction_simple_apply`: the simple generator $`s_i` acts on
+  $`H / \operatorname{rad}(b)` as the symplectic transvection along $`[e_i]`.
+* {forward}`TauCeti.ker_reyeReductionAction_le_ker_reyeSymplecticAction`: the kernel of the action
+  on $`H` is contained in the kernel of the action on $`H / \operatorname{rad}(b)`.
+* {forward}`TauCeti.eq_top_of_comp_reyeSymplecticAction_simple_mem`: a nonzero subspace of the dual
+  of $`H / \operatorname{rad}(b)` stable under precomposition with the action of the simple
+  generators is all of it.
+* {forward}`TauCeti.reyeShear_injective`, {forward}`TauCeti.range_reyeShear`: the shears form the
+  kernel of the symplectic reduction, freely parametrized by the dual of
+  $`H / \operatorname{rad}(b)`.
+* {forward}`TauCeti.mul_reyeShear_mul_inv`: conjugating a shear by $`g` precomposes its linear form
+  with the inverse of the induced symplectic map.
+* {forward}`TauCeti.reyeSymplecticReduction_reyeSymplecticSection`,
+  {forward}`TauCeti.reyeSymplecticReduction_surjective`: the section is a right inverse of the
+  reduction, which is therefore surjective.
+* {forward}`TauCeti.reyeSymplecticSection_eq_reyeShear_mul_mul_inv`: changing the section $`\sigma`
+  conjugates the splitting by the shear of the $`u`-coordinate of the change.
+* {forward}`TauCeti.reyeRadicalFixingExtension_conjAct_apply`,
+  {forward}`TauCeti.reyeRadicalFixingSplitting_conjAct_apply`: in the semidirect product
+  decomposition the symplectic group acts on the dual of $`H / \operatorname{rad}(b)` by
+  $`g \cdot \mathcal{l} = \mathcal{l} \circ g^{-1}`.
+* {forward}`TauCeti.reyeRadicalFixingSplitting_semidirectProductMulEquiv_symm_left_apply`: the dual
   coordinate of an isometry in the semidirect product decomposition.
-* `TauCeti.eq_top_of_range_reyeShear_le`: a subgroup containing the shears and mapping onto the
-  symplectic group is all of `O_rad`.
+* {forward}`TauCeti.eq_top_of_range_reyeShear_le`: a subgroup containing the shears and mapping onto
+  the symplectic group is all of $`O_{\mathrm{rad}}`.
 
 ## References
 
-* F. Cossec, I. Dolgachev, *On automorphisms of nodal Enriques surfaces*, Bull. Amer. Math. Soc.
+* F. Cossec, I. Dolgachev, _On automorphisms of nodal Enriques surfaces_, Bull. Amer. Math. Soc.
   12 (1985), 247–249, §2 and Proposition 1.
 -/
 
@@ -118,20 +138,20 @@ open TauCeti.QuadraticMap (orthogonalGroup)
 
 namespace TauCeti
 
-/-- The quotient `H / rad(b)` of `F₂¹⁰` by the radical of the polar form of `reyeQuadratic`. The
-polar form descends to it as the nondegenerate alternating form
-`QuadraticMap.polarQuotientBilin reyeQuadratic`, but `reyeQuadratic` itself does not. -/
+/-- The quotient $`H / \operatorname{rad}(b)` of $`F_2^{10}` by the radical of the polar form of
+{name}`reyeQuadratic`. The polar form descends to it as the nondegenerate alternating form
+{lean}`QuadraticMap.polarQuotientBilin reyeQuadratic`, but {name}`reyeQuadratic` itself does not. -/
 abbrev ReyeSymplecticQuotient : Type := ReyeReduction ⧸ LinearMap.ker (polarBilin reyeQuadratic)
 
-/-- The symplectic quotient `H / rad(b)` is eight-dimensional. -/
+/-- The symplectic quotient $`H / \operatorname{rad}(b)` is eight-dimensional. -/
 @[simp]
 theorem finrank_reyeSymplecticQuotient : Module.finrank (ZMod 2) ReyeSymplecticQuotient = 8 := by
   rw [Submodule.finrank_quotient, finrank_ker_polarBilin_reyeQuadratic, Module.finrank_fin_fun]
 
 /-! ### The radical and the isotropic vectors in it -/
 
-/-- The isotropic vectors of the polar radical are the multiples of `u = e₀ + e₅ + e₇ + e₉`; the
-multiple is read off from the coordinate `y₀`. -/
+/-- The isotropic vectors of the polar radical are the multiples of $`u = e_0 + e_5 + e_7 + e_9`;
+the multiple is read off from the coordinate $`y_0`. -/
 theorem eq_smul_reyeRadicalU_of_mem_ker {y : ReyeReduction}
     (hy : y ∈ LinearMap.ker (polarBilin reyeQuadratic)) (hq : reyeQuadratic y = 0) :
     y = y 0 • reyeRadicalU := by
@@ -142,7 +162,7 @@ theorem eq_smul_reyeRadicalU_of_mem_ker {y : ReyeReduction}
   revert a
   decide
 
-/-- A vector of the polar radical is `v₀ u + b z` for some `b`. -/
+/-- A vector of the polar radical is $`v_0 u + b z` for some $`b`. -/
 private theorem exists_eq_smul_add_smul_of_mem_ker {v : ReyeReduction}
     (hv : v ∈ LinearMap.ker (polarBilin reyeQuadratic)) :
     ∃ b : ZMod 2, v = v 0 • reyeRadicalU + b • reyeRadicalZ := by
@@ -150,7 +170,7 @@ private theorem exists_eq_smul_add_smul_of_mem_ker {v : ReyeReduction}
   obtain ⟨a, b, rfl⟩ := hv
   exact ⟨b, by simp [reyeRadicalU, reyeRadicalZ]⟩
 
-/-- Adding `a u + b z` to a vector changes its value under `q` by `b`. -/
+/-- Adding $`a u + b z` to a vector changes its value under $`q` by {lean}`b`. -/
 private theorem reyeQuadratic_add_smul_add_smul (x : ReyeReduction) (a b : ZMod 2) :
     reyeQuadratic (x + (a • reyeRadicalU + b • reyeRadicalZ)) = reyeQuadratic x + b := by
   rw [map_add_of_mem_ker_polarBilin reyeQuadratic _ (add_mem
@@ -159,13 +179,13 @@ private theorem reyeQuadratic_add_smul_add_smul (x : ReyeReduction) (a b : ZMod 
 
 /-! ### The symplectic reduction -/
 
-/-- **The symplectic reduction**: the action of an isometry fixing the radical on the symplectic
-quotient `H / rad(b)`, as an isometry of the induced alternating form. -/
+/-- *The symplectic reduction*: the action of an isometry fixing the radical on the symplectic
+quotient $`H / \operatorname{rad}(b)`, as an isometry of the induced alternating form. -/
 noncomputable def reyeSymplecticReduction :
     reyeRadicalFixingSubgroup →* (polarQuotientBilin reyeQuadratic).isometryGroup :=
   (orthogonalGroupToPolarQuotient reyeQuadratic).comp reyeRadicalFixingSubgroup.subtype
 
-/-- The symplectic reduction sends the class of `x` to the class of `g x`. -/
+/-- The symplectic reduction sends the class of {lean}`x` to the class of $`g(x)`. -/
 @[simp]
 theorem reyeSymplecticReduction_apply_mk (g : reyeRadicalFixingSubgroup) (x : ReyeReduction) :
     ((reyeSymplecticReduction g : (polarQuotientBilin reyeQuadratic).isometryGroup) :
@@ -174,8 +194,9 @@ theorem reyeSymplecticReduction_apply_mk (g : reyeRadicalFixingSubgroup) (x : Re
         (((g : orthogonalGroup reyeQuadratic) : ReyeReduction ≃ₗ[ZMod 2] ReyeReduction) x) :=
   orthogonalGroupToPolarQuotient_apply_mk _ _ _
 
-/-- **The kernel of the symplectic reduction**: `g` acts trivially on `H / rad(b)` exactly when
-every displacement `g x - x` lies in the polar radical. -/
+/-- *The kernel of the symplectic reduction*: {lean}`g` acts trivially on
+$`H / \operatorname{rad}(b)` exactly when every displacement $`g(x) - x` lies in the polar radical.
+-/
 theorem mem_ker_reyeSymplecticReduction_iff {g : reyeRadicalFixingSubgroup} :
     g ∈ reyeSymplecticReduction.ker ↔ ∀ x : ReyeReduction,
       ((g : orthogonalGroup reyeQuadratic) : ReyeReduction ≃ₗ[ZMod 2] ReyeReduction) x - x ∈
@@ -183,19 +204,19 @@ theorem mem_ker_reyeSymplecticReduction_iff {g : reyeRadicalFixingSubgroup} :
   rw [MonoidHom.mem_ker, reyeSymplecticReduction, MonoidHom.comp_apply, ← MonoidHom.mem_ker,
     mem_ker_orthogonalGroupToPolarQuotient_iff, Subgroup.coe_subtype]
 
-/-- **The action of the T246 Coxeter group on the symplectic quotient** `H / rad(b)`, by isometries
-of the alternating form induced by the polar form. -/
+/-- *The action of the T246 Coxeter group on the symplectic quotient* $`H / \operatorname{rad}(b)`,
+by isometries of the alternating form induced by the polar form. -/
 noncomputable def reyeSymplecticAction :
     reyeDiagram.Group →* (polarQuotientBilin reyeQuadratic).isometryGroup :=
   reyeSymplecticReduction.comp reyeRadicalFixingAction
 
-/-- The symplectic action factors through the action on `H` by isometries fixing the polar radical
+/-- The symplectic action factors through the action on $`H` by isometries fixing the polar radical
 pointwise. -/
 theorem reyeSymplecticAction_def :
     reyeSymplecticAction = reyeSymplecticReduction.comp reyeRadicalFixingAction :=
   (rfl)
 
-/-- The symplectic action of `w` sends the class of `x` to the class of `w x`. -/
+/-- The symplectic action of {lean}`w` sends the class of {lean}`x` to the class of $`w(x)`. -/
 @[simp]
 theorem reyeSymplecticAction_apply_mk (w : reyeDiagram.Group) (x : ReyeReduction) :
     ((reyeSymplecticAction w : (polarQuotientBilin reyeQuadratic).isometryGroup) :
@@ -205,8 +226,8 @@ theorem reyeSymplecticAction_apply_mk (w : reyeDiagram.Group) (x : ReyeReduction
   rw [reyeSymplecticAction_def, MonoidHom.comp_apply, reyeSymplecticReduction_apply_mk,
     coe_reyeRadicalFixingAction]
 
-/-- **The simple generators act on the symplectic quotient by transvections**: `sᵢ` acts as the
-symplectic transvection `y ↦ y + b(y, [eᵢ]) [eᵢ]` of the induced alternating form `b`. -/
+/-- *The simple generators act on the symplectic quotient by transvections*: $`s_i` acts as the
+symplectic transvection $`y \mapsto y + b(y, [e_i]) [e_i]` of the induced alternating form $`b`. -/
 @[simp]
 theorem reyeSymplecticAction_simple_apply (i : Fin 10) (y : ReyeSymplecticQuotient) :
     ((reyeSymplecticAction (reyeDiagram.simple i) :
@@ -218,8 +239,9 @@ theorem reyeSymplecticAction_simple_apply (i : Fin 10) (y : ReyeSymplecticQuotie
   rw [reyeSymplecticAction_apply_mk, reyeReductionAction_simple_apply, polarQuotientBilin_mk,
     Submodule.Quotient.mk_add, Submodule.Quotient.mk_smul]
 
-/-- **The kernel `Wbar(2)` of the symplectic action**: `w` acts trivially on `H / rad(b)` exactly
-when every displacement `w x - x` lies in the polar radical. -/
+/-- *The kernel $`\overline{W}(2)` of the symplectic action*: {lean}`w` acts trivially on
+$`H / \operatorname{rad}(b)` exactly when every displacement $`w(x) - x` lies in the polar radical.
+-/
 theorem mem_ker_reyeSymplecticAction_iff {w : reyeDiagram.Group} :
     w ∈ reyeSymplecticAction.ker ↔ ∀ x : ReyeReduction,
       (reyeReductionAction w : ReyeReduction ≃ₗ[ZMod 2] ReyeReduction) x - x ∈
@@ -227,15 +249,15 @@ theorem mem_ker_reyeSymplecticAction_iff {w : reyeDiagram.Group} :
   rw [reyeSymplecticAction_def, ← MonoidHom.comap_ker, Subgroup.mem_comap,
     mem_ker_reyeSymplecticReduction_iff, coe_reyeRadicalFixingAction]
 
-/-- **`W(2) ≤ Wbar(2)`**: an element of the T246 Coxeter group acting trivially on `H` acts
-trivially on `H / rad(b)`. -/
+/-- *$`W(2) \le \overline{W}(2)`*: an element of the T246 Coxeter group acting trivially on $`H`
+acts trivially on $`H / \operatorname{rad}(b)`. -/
 theorem ker_reyeReductionAction_le_ker_reyeSymplecticAction :
     reyeReductionAction.ker ≤ reyeSymplecticAction.ker := by
   rw [reyeSymplecticAction_def, ← MonoidHom.comap_ker, ← ker_reyeRadicalFixingAction]
   exact MonoidHom.ker_le_comap _ _
 
-/-- Adjacent nodes `i`, `j` of the T246 diagram have `b([eᵢ], [eⱼ]) = 1`: their Coxeter entry is
-`3`, hence their Gram entry is `-1`, which is `1` modulo two. -/
+/-- Adjacent nodes {lean}`i`, {lean}`j` of the T246 diagram have $`b([e_i], [e_j]) = 1`: their
+Coxeter entry is $`3`, hence their Gram entry is $`-1`, which is $`1` modulo two. -/
 private theorem polarQuotientBilin_single_single_of_adj {i j : Fin 10}
     (hij : reyeDiagram.graph.Adj i j) :
     polarQuotientBilin reyeQuadratic (Submodule.Quotient.mk (Pi.single i 1))
@@ -260,11 +282,12 @@ variable {S : Submodule (ZMod 2) (Module.Dual (ZMod 2) ReyeSymplecticQuotient)}
       ReyeSymplecticQuotient ≃ₗ[ZMod 2] ReyeSymplecticQuotient).toLinearMap ∈ S)
 include hS
 
-/-- **A nonzero subspace of the dual of `H / rad(b)` stable under the simple generators is
-everything**: if `S` is stable under precomposition with the action of every simple generator on
-`H / rad(b)` and contains a nonzero form, then `S` is the whole dual. This is
-`LinearMap.BilinForm.Nondegenerate.eq_top_of_comp_transvection_mem` for the classes `[eᵢ]`, which
-span `H / rad(b)`, joined by the T246 diagram, which is connected. -/
+/-- *A nonzero subspace of the dual of $`H / \operatorname{rad}(b)` stable under the simple
+generators is everything*: if {lean}`S` is stable under precomposition with the action of every
+simple generator on $`H / \operatorname{rad}(b)` and contains a nonzero form, then {lean}`S` is the
+whole dual. This is {name}`LinearMap.BilinForm.Nondegenerate.eq_top_of_comp_transvection_mem` for
+the classes $`[e_i]`, which span $`H / \operatorname{rad}(b)`, joined by the T246 diagram, which is
+connected. -/
 theorem eq_top_of_comp_reyeSymplecticAction_simple_mem (hne : S ≠ ⊥) : S = ⊤ := by
   -- The simple generator `sᵢ` acts on `H / rad(b)` as the transvection along `[eᵢ]`.
   have hs (i : Fin 10) : ((reyeSymplecticAction (reyeDiagram.simple i) :
@@ -287,12 +310,12 @@ end Stable
 
 /-! ### Shears -/
 
-/-- The linear form `x ↦ ℓ([x])` on `F₂¹⁰` vanishes on `u`. -/
+/-- The linear form $`x \mapsto \mathcal{l}([x])` on $`F_2^{10}` vanishes on $`u`. -/
 private theorem dual_mkQ_reyeRadicalU (ℓ : Module.Dual (ZMod 2) ReyeSymplecticQuotient) :
     (ℓ ∘ₗ (LinearMap.ker (polarBilin reyeQuadratic)).mkQ) reyeRadicalU = 0 := by
   simp [(Submodule.Quotient.mk_eq_zero _).mpr reyeRadicalU_mem_ker_polarBilin]
 
-/-- The underlying transvection `x ↦ x + ℓ([x]) u` of a shear. -/
+/-- The underlying transvection $`x \mapsto x + \mathcal{l}([x]) u` of a shear. -/
 private noncomputable def reyeShearEquiv (ℓ : Module.Dual (ZMod 2) ReyeSymplecticQuotient) :
     ReyeReduction ≃ₗ[ZMod 2] ReyeReduction :=
   LinearEquiv.transvection (dual_mkQ_reyeRadicalU ℓ)
@@ -317,8 +340,9 @@ private theorem reyeShearEquiv_mem_reyeRadicalFixingSubgroup
   mem_reyeRadicalFixingSubgroup_iff.mpr fun x hx ↦ by
     simp [reyeShearEquiv_apply, (Submodule.Quotient.mk_eq_zero _).mpr hx]
 
-/-- **The shears** `T_ℓ(x) = x + ℓ([x]) u`, for `ℓ` a linear form on the symplectic quotient: they
-are isometries of `q` fixing the polar radical, and `T_{ℓ + ℓ'} = T_ℓ T_{ℓ'}`. -/
+/-- *The shears* $`T_{\mathcal{l}}(x) = x + \mathcal{l}([x]) u`, for $`\mathcal{l}` a linear form on
+the symplectic quotient: they are isometries of $`q` fixing the polar radical, and
+$`T_{\mathcal{l} + \mathcal{l}'} = T_{\mathcal{l}} T_{\mathcal{l}'}`. -/
 noncomputable def reyeShear :
     Multiplicative (Module.Dual (ZMod 2) ReyeSymplecticQuotient) →* reyeRadicalFixingSubgroup where
   toFun ℓ := ⟨⟨reyeShearEquiv ℓ.toAdd, reyeShearEquiv_mem_orthogonalGroup ℓ.toAdd⟩,
@@ -331,7 +355,7 @@ noncomputable def reyeShear :
     rw [LinearEquiv.transvection.trans_of_right_eq (dual_mkQ_reyeRadicalU _)
       (dual_mkQ_reyeRadicalU _) (dual_mkQ_reyeRadicalU (ℓ.toAdd + ℓ'.toAdd))]
 
-/-- The shear `T_ℓ` acts by `x ↦ x + ℓ([x]) u`. -/
+/-- The shear $`T_{\mathcal{l}}` acts by $`x \mapsto x + \mathcal{l}([x]) u`. -/
 @[simp]
 theorem reyeShear_apply (ℓ : Multiplicative (Module.Dual (ZMod 2) ReyeSymplecticQuotient))
     (x : ReyeReduction) :
@@ -352,8 +376,8 @@ theorem reyeShear_injective : Function.Injective reyeShear := by
   simp only [reyeShear_apply, OneMemClass.coe_one, one_apply_eq_self, add_eq_left] at h
   simpa [reyeRadicalU] using congr_fun h 0
 
-/-- **The shears form the kernel of the symplectic reduction**: an isometry of `q` fixing the polar
-radical acts trivially on `H / rad(b)` exactly when it is a shear. -/
+/-- *The shears form the kernel of the symplectic reduction*: an isometry of $`q` fixing the polar
+radical acts trivially on $`H / \operatorname{rad}(b)` exactly when it is a shear. -/
 theorem range_reyeShear : reyeShear.range = reyeSymplecticReduction.ker := by
   ext g
   rw [mem_ker_reyeSymplecticReduction_iff]
@@ -389,8 +413,9 @@ theorem reyeSymplecticReduction_reyeShear
   rw [← MonoidHom.mem_ker, ← range_reyeShear]
   exact ⟨ℓ, rfl⟩
 
-/-- **The action of the symplectic group on the shears**: conjugating the shear `T_ℓ` by `g`
-gives the shear of `ℓ ∘ [g]⁻¹`, where `[g]` is the symplectic reduction of `g`. -/
+/-- *The action of the symplectic group on the shears*: conjugating the shear $`T_{\mathcal{l}}` by
+{lean}`g` gives the shear of $`\mathcal{l} \circ [g]^{-1}`, where $`[g]` is the symplectic reduction
+of {lean}`g`. -/
 theorem mul_reyeShear_mul_inv (g : reyeRadicalFixingSubgroup)
     (ℓ : Module.Dual (ZMod 2) ReyeSymplecticQuotient) :
     g * reyeShear (Multiplicative.ofAdd ℓ) * g⁻¹ =
@@ -418,7 +443,7 @@ private theorem mk_section (y : ReyeSymplecticQuotient) :
     (Submodule.Quotient.mk (σ y) : ReyeSymplecticQuotient) = y :=
   LinearMap.congr_fun hσ y
 
-/-- `x - σ([x])` lies in the radical. -/
+/-- $`x - \sigma([x])` lies in the radical. -/
 private theorem sub_section_mem_ker (x : ReyeReduction) :
     x - σ (Submodule.Quotient.mk x) ∈ LinearMap.ker (polarBilin reyeQuadratic) := by
   rw [← Submodule.Quotient.eq, mk_section hσ]
@@ -428,8 +453,9 @@ private theorem polar_section_section (y y' : ReyeSymplecticQuotient) :
     polar reyeQuadratic (σ y) (σ y') = polarQuotientBilin reyeQuadratic y y' := by
   rw [← polarQuotientBilin_mk, mk_section hσ, mk_section hσ]
 
-/-- The correction coefficient `y ↦ q(σ(g y)) + q(σ(y))` of the section: it is linear because `g`
-preserves the alternating form and `q` is additive up to that form in characteristic two. -/
+/-- The correction coefficient $`y \mapsto q(\sigma(g y)) + q(\sigma(y))` of the section: it is
+linear because {lean}`g` preserves the alternating form and $`q` is additive up to that form in
+characteristic two. -/
 private noncomputable def sectionCorrection (g : (polarQuotientBilin reyeQuadratic).isometryGroup) :
     Module.Dual (ZMod 2) ReyeSymplecticQuotient where
   toFun y := reyeQuadratic (σ ((g : ReyeSymplecticQuotient ≃ₗ[ZMod 2] _) y)) +
@@ -451,7 +477,8 @@ private theorem sectionCorrection_apply (g : (polarQuotientBilin reyeQuadratic).
       reyeQuadratic (σ y) :=
   (rfl)
 
-/-- The linear map `S_g(x) = σ(g [x]) + (x - σ([x])) + c_g([x]) z` underlying the section. -/
+/-- The linear map $`S_g(x) = \sigma(g [x]) + (x - \sigma([x])) + c_g([x]) z` underlying the
+section. -/
 private noncomputable def sectionMap (g : (polarQuotientBilin reyeQuadratic).isometryGroup) :
     ReyeReduction →ₗ[ZMod 2] ReyeReduction :=
   σ ∘ₗ (g : ReyeSymplecticQuotient ≃ₗ[ZMod 2] _).toLinearMap ∘ₗ
@@ -468,7 +495,7 @@ private theorem sectionMap_apply (g : (polarQuotientBilin reyeQuadratic).isometr
         sectionCorrection hσ g (Submodule.Quotient.mk x) • reyeRadicalZ :=
   (rfl)
 
-/-- The class of `S_g(x)` is `g [x]`. -/
+/-- The class of $`S_g(x)` is $`g [x]`. -/
 private theorem mk_sectionMap (g : (polarQuotientBilin reyeQuadratic).isometryGroup)
     (x : ReyeReduction) :
     (Submodule.Quotient.mk (sectionMap hσ g x) : ReyeSymplecticQuotient) =
@@ -492,7 +519,7 @@ private theorem sectionMap_one : sectionMap hσ 1 = LinearMap.id := by
   refine LinearMap.ext fun x ↦ ?_
   simp [sectionMap_apply, sectionCorrection_apply, CharTwo.add_self_eq_zero]
 
-/-- The section map is invertible, with inverse the section map of `g⁻¹`. -/
+/-- The section map is invertible, with inverse the section map of $`g^{-1}`. -/
 private noncomputable def sectionEquiv (g : (polarQuotientBilin reyeQuadratic).isometryGroup) :
     ReyeReduction ≃ₗ[ZMod 2] ReyeReduction :=
   LinearEquiv.ofLinearMap (sectionMap hσ g) (sectionMap hσ g⁻¹)
@@ -530,11 +557,11 @@ private theorem sectionEquiv_mem_reyeRadicalFixingSubgroup
     simp [sectionEquiv_apply, sectionMap_apply, sectionCorrection_apply,
       (Submodule.Quotient.mk_eq_zero _).mpr hx]
 
-/-- **The symplectic section** determined by a linear section `σ` of the quotient map
-`H → H / rad(b)`: the isometry `S_g` of `q` fixing the polar radical that acts on
-`x = σ([x]) + r` by `S_g(x) = σ(g [x]) + r + (q(σ(g [x])) + q(σ([x]))) z`. It is a group
-homomorphism and a right inverse of the symplectic reduction
-(`TauCeti.reyeSymplecticReduction_reyeSymplecticSection`). -/
+/-- *The symplectic section* determined by a linear section {lean}`σ` of the quotient map
+$`H \to H / \operatorname{rad}(b)`: the isometry $`S_g` of $`q` fixing the polar radical that acts
+on $`x = \sigma([x]) + r` by $`S_g(x) = \sigma(g [x]) + r + (q(\sigma(g [x])) + q(\sigma([x]))) z`.
+It is a group homomorphism and a right inverse of the symplectic reduction
+({forward}`TauCeti.reyeSymplecticReduction_reyeSymplecticSection`). -/
 noncomputable def reyeSymplecticSection :
     (polarQuotientBilin reyeQuadratic).isometryGroup →* reyeRadicalFixingSubgroup where
   toFun g := ⟨⟨sectionEquiv hσ g, sectionEquiv_mem_orthogonalGroup hσ g⟩,
@@ -574,7 +601,7 @@ theorem reyeSymplecticReduction_reyeSymplecticSection
   exact mk_sectionMap hσ g x
 
 /-- Two linear sections of the quotient map differ by a vector of the radical, which is
-`a u + b z` with `a` its coordinate `y₀`. -/
+$`a u + b z` with $`a` its coordinate $`y_0`. -/
 private theorem exists_section_eq_add {σ' : ReyeSymplecticQuotient →ₗ[ZMod 2] ReyeReduction}
     (hσ' : (LinearMap.ker (polarBilin reyeQuadratic)).mkQ ∘ₗ σ' = LinearMap.id)
     (y : ReyeSymplecticQuotient) :
@@ -583,7 +610,7 @@ private theorem exists_section_eq_add {σ' : ReyeSymplecticQuotient →ₗ[ZMod 
     (by rw [← Submodule.Quotient.eq, mk_section hσ', mk_section hσ])
   exact ⟨b, by rw [← hb, add_sub_cancel]⟩
 
-/-- The section map of `σ'` differs from that of `σ` by a multiple of `u`. -/
+/-- The section map of {lean}`σ'` differs from that of {lean}`σ` by a multiple of $`u`. -/
 private theorem sectionMap_eq_add {σ' : ReyeSymplecticQuotient →ₗ[ZMod 2] ReyeReduction}
     (hσ' : (LinearMap.ker (polarBilin reyeQuadratic)).mkQ ∘ₗ σ' = LinearMap.id)
     (g : (polarQuotientBilin reyeQuadratic).isometryGroup) (x : ReyeReduction) :
@@ -602,9 +629,9 @@ private theorem sectionMap_eq_add {σ' : ReyeSymplecticQuotient →ₗ[ZMod 2] R
     reyeQuadratic_add_smul_add_smul, reyeQuadratic_add_smul_add_smul]
   linear_combination (norm := module) CharTwo.add_self_eq_zero b₁ • reyeRadicalZ
 
-/-- **Changing the section conjugates the splitting by a shear**: if `σ'` is another linear section
-of the quotient map, and `α = (σ' - σ)₀` is the coordinate of `σ' - σ` along `u`, then
-`S'_g = T_α S_g T_α⁻¹`. -/
+/-- *Changing the section conjugates the splitting by a shear*: if {lean}`σ'` is another linear
+section of the quotient map, and $`\alpha = (\sigma' - \sigma)_0` is the coordinate of
+$`\sigma' - \sigma` along $`u`, then $`S'_g = T_{\alpha} S_g T_{\alpha}^{-1}`. -/
 theorem reyeSymplecticSection_eq_reyeShear_mul_mul_inv
     {σ' : ReyeSymplecticQuotient →ₗ[ZMod 2] ReyeReduction}
     (hσ' : (LinearMap.ker (polarBilin reyeQuadratic)).mkQ ∘ₗ σ' = LinearMap.id)
@@ -630,16 +657,16 @@ theorem reyeSymplecticSection_eq_reyeShear_mul_mul_inv
 
 end Section
 
-/-- **The symplectic reduction is surjective**: every isometry of the alternating form on
-`H / rad(b)` lifts to an isometry of `q` fixing the polar radical. -/
+/-- *The symplectic reduction is surjective*: every isometry of the alternating form on
+$`H / \operatorname{rad}(b)` lifts to an isometry of $`q` fixing the polar radical. -/
 theorem reyeSymplecticReduction_surjective : Function.Surjective reyeSymplecticReduction := by
   obtain ⟨σ, hσ⟩ := (LinearMap.ker (polarBilin reyeQuadratic)).mkQ.exists_rightInverse_of_surjective
     (Submodule.range_mkQ _)
   exact fun g ↦ ⟨reyeSymplecticSection hσ g, reyeSymplecticReduction_reyeSymplecticSection hσ g⟩
 
-/-- **A subgroup containing every shear and mapping onto the symplectic group is everything.** This
-is how a subgroup of `O_rad`, such as the image of the T246 reflection group, is shown to be all
-of `O_rad`. -/
+/-- *A subgroup containing every shear and mapping onto the symplectic group is everything.* This is
+how a subgroup of $`O_{\mathrm{rad}}`, such as the image of the T246 reflection group, is shown to
+be all of $`O_{\mathrm{rad}}`. -/
 theorem eq_top_of_range_reyeShear_le {H : Subgroup reyeRadicalFixingSubgroup}
     (hshear : reyeShear.range ≤ H) (hsurj : H.map reyeSymplecticReduction = ⊤) : H = ⊤ := by
   rw [range_reyeShear] at hshear
@@ -647,9 +674,9 @@ theorem eq_top_of_range_reyeShear_le {H : Subgroup reyeRadicalFixingSubgroup}
 
 /-! ### The split extension -/
 
-/-- **The isometries of `q` fixing the polar radical form a split extension**
-`1 → (H / rad(b))* → O_rad → Sp(H / rad(b)) → 1`, with the shears as kernel and the symplectic
-reduction as quotient map. -/
+/-- *The isometries of $`q` fixing the polar radical form a split extension*
+$`1 \to (H / \operatorname{rad}(b))^* \to O_{\mathrm{rad}} \to \operatorname{Sp}(H / \operatorname{rad}(b)) \to 1`,
+with the shears as kernel and the symplectic reduction as quotient map. -/
 noncomputable def reyeRadicalFixingExtension :
     GroupExtension (Multiplicative (Module.Dual (ZMod 2) ReyeSymplecticQuotient))
       reyeRadicalFixingSubgroup (polarQuotientBilin reyeQuadratic).isometryGroup where
@@ -668,8 +695,8 @@ theorem reyeRadicalFixingExtension_rightHom :
     reyeRadicalFixingExtension.rightHom = reyeSymplecticReduction :=
   (rfl)
 
-/-- The splitting of `TauCeti.reyeRadicalFixingExtension` given by the symplectic section of a
-linear section `σ` of the quotient map. -/
+/-- The splitting of {name}`TauCeti.reyeRadicalFixingExtension` given by the symplectic section of a
+linear section {lean}`σ` of the quotient map. -/
 noncomputable def reyeRadicalFixingSplitting {σ : ReyeSymplecticQuotient →ₗ[ZMod 2] ReyeReduction}
     (hσ : (LinearMap.ker (polarBilin reyeQuadratic)).mkQ ∘ₗ σ = LinearMap.id) :
     reyeRadicalFixingExtension.Splitting :=
@@ -681,9 +708,9 @@ theorem coe_reyeRadicalFixingSplitting {σ : ReyeSymplecticQuotient →ₗ[ZMod 
     ⇑(reyeRadicalFixingSplitting hσ) = reyeSymplecticSection hσ :=
   (rfl)
 
-/-- The coordinate in the dual of `H / rad(b)` of `g` in the semidirect product decomposition,
-evaluated at `[x]`: it is the `u`-coordinate `(k x - x)₀` of the displacement of
-`k = g S_{[g]}⁻¹`, where `[g]` is the symplectic reduction of `g`. -/
+/-- The coordinate in the dual of $`H / \operatorname{rad}(b)` of {lean}`g` in the semidirect
+product decomposition, evaluated at $`[x]`: it is the $`u`-coordinate $`(k x - x)_0` of the
+displacement of $`k = g S_{[g]}^{-1}`, where $`[g]` is the symplectic reduction of {lean}`g`. -/
 @[simp]
 theorem reyeRadicalFixingSplitting_semidirectProductMulEquiv_symm_left_apply
     {σ : ReyeSymplecticQuotient →ₗ[ZMod 2] ReyeReduction}
@@ -700,8 +727,9 @@ theorem reyeRadicalFixingSplitting_semidirectProductMulEquiv_symm_left_apply
   rw [← h, reyeShear_apply, add_sub_cancel_left]
   simp [reyeRadicalU]
 
-/-- Conjugation by `g` in `O_rad` acts on the dual of `H / rad(b)` by `ℓ ↦ ℓ ∘ [g]⁻¹`, where `[g]`
-is the symplectic reduction of `g`. -/
+/-- Conjugation by {lean}`g` in $`O_{\mathrm{rad}}` acts on the dual of $`H / \operatorname{rad}(b)`
+by $`\mathcal{l} \mapsto \mathcal{l} \circ [g]^{-1}`, where $`[g]` is the symplectic reduction of
+{lean}`g`. -/
 @[simp]
 theorem reyeRadicalFixingExtension_conjAct_apply (g : reyeRadicalFixingSubgroup)
     (ℓ : Multiplicative (Module.Dual (ZMod 2) ReyeSymplecticQuotient)) :
@@ -714,7 +742,7 @@ theorem reyeRadicalFixingExtension_conjAct_apply (g : reyeRadicalFixingSubgroup)
   exact mul_reyeShear_mul_inv g ℓ.toAdd
 
 /-- The action of the symplectic group on the shears in the semidirect product decomposition: it is
-the dual action `g · ℓ = ℓ ∘ g⁻¹`, whatever the section. -/
+the dual action $`g \cdot \mathcal{l} = \mathcal{l} \circ g^{-1}`, whatever the section. -/
 theorem reyeRadicalFixingSplitting_conjAct_apply
     {σ : ReyeSymplecticQuotient →ₗ[ZMod 2] ReyeReduction}
     (hσ : (LinearMap.ker (polarBilin reyeQuadratic)).mkQ ∘ₗ σ = LinearMap.id)

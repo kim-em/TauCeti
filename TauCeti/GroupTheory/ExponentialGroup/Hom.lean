@@ -6,41 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.ExponentialGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms commuting with exponentiation
 
-For monoids `G` and `H` with exponentiations `g ^ a` by the elements of a type `A`, a
-`ExponentialHom A G H` is a monoid homomorphism `f : G →* H` with `f (g ^ a) = f g ^ a`. Between
-groups with exponents in a ring `A` (`TauCeti.IsExponentialGroup`) these are the
-*`A`-homomorphisms*, the morphisms of the category of `A`-groups in which the `A`-completion of a
-group is defined.
+For monoids $`G` and $`H` with exponentiations $`g^a` by the elements of a type $`A`, a
+{forward}`TauCeti.ExponentialHom` $`A` $`G` $`H` is a monoid homomorphism $`f` from $`G` to $`H`
+with $`f (g^a) = f g^a`. Between groups with exponents in a ring $`A`
+({name}`TauCeti.IsExponentialGroup`) these are the _$`A`-homomorphisms_, the morphisms of the
+category of $`A`-groups in which the $`A`-completion of a group is defined.
 
 ## Main definitions
 
-* `TauCeti.ExponentialHom A G H`: the monoid homomorphisms `G →* H` commuting with exponentiation
-  by `A`.
-* `TauCeti.ExponentialHom.id`, `TauCeti.ExponentialHom.comp`: identity and composition.
-* `TauCeti.IsExponentialGroup.powHom g`: the `A`-homomorphism `Multiplicative A → G`,
-  `ofAdd a ↦ g ^ a`, for an element `g` of an `A`-group over a commutative semiring `A`.
+* {forward}`TauCeti.ExponentialHom` $`A` $`G` $`H`: the monoid homomorphisms from $`G` to $`H`
+  commuting with exponentiation by $`A`.
+* {forward}`TauCeti.ExponentialHom.id`, {forward}`TauCeti.ExponentialHom.comp`: identity and
+  composition.
+* {forward}`TauCeti.IsExponentialGroup.powHom` $`g`: the $`A`-homomorphism
+  {forward_lean}`Multiplicative A → G`, $`\operatorname{ofAdd}(a) \mapsto g^a`, for an element $`g`
+  of an $`A`-group over a commutative semiring $`A`.
 
 ## Implementation notes
 
-`powHom` uses the exponentiation `ofAdd a ^ b = ofAdd (b * a)` of `Multiplicative A` by `A`, a
-scoped instance activated by `open scoped TauCeti.IsExponentialGroup.MultiplicativePow`.
+{forward (full := TauCeti.IsExponentialGroup.powHom)}`powHom` uses the exponentiation
+$`\operatorname{ofAdd}(a)^b = \operatorname{ofAdd}(b \cdot a)` of {forward_lean}`Multiplicative A`
+by $`A`, a scoped instance activated by
+{syntax command}`open scoped TauCeti.IsExponentialGroup.MultiplicativePow`.
 
 ## References
 
 * A. G. Myasnikov, V. N. Remeslennikov, D. E. Serbin, *Regular free length functions on Lyndon's
-  free `ℤ[t]`-group `F^{ℤ[t]}`*, §2.1.
+  free $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, §2.1.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A monoid homomorphism commuting with exponentiation by the elements of `A`. Between
-`A`-groups, these are the `A`-homomorphisms. -/
+/-- A monoid homomorphism commuting with exponentiation by the elements of {lean}`A`. Between
+{lean}`A`-groups, these are the {lean}`A`-homomorphisms. -/
 structure ExponentialHom (A G H : Type*) [MulOneClass G] [MulOneClass H] [Pow G A] [Pow H A]
     extends G →* H where
   /-- The homomorphism commutes with exponentiation. -/
@@ -78,7 +85,7 @@ theorem coe_mk (f : G →* H) (hf : ∀ (g : G) (a : A), f (g ^ a) = f g ^ a) :
 theorem toMonoidHom_injective : Function.Injective (toMonoidHom : ExponentialHom A G H → G →* H) :=
   fun _ _ h => ext fun g => DFunLike.congr_fun h g
 
-/-- An `A`-homomorphism commutes with exponentiation. -/
+/-- An {lean}`A`-homomorphism commutes with exponentiation. -/
 @[simp]
 protected theorem map_pow (f : ExponentialHom A G H) (g : G) (a : A) : f (g ^ a) = f g ^ a :=
   f.map_pow' g a
@@ -136,9 +143,10 @@ open scoped MultiplicativePow
 
 variable (A : Type*) {G : Type*} [CommSemiring A] [Group G] [Pow G A] [IsExponentialGroup A G]
 
-/-- For an element `g` of an `A`-group over a commutative semiring `A`, the homomorphism
-`Multiplicative A → G`, `ofAdd a ↦ g ^ a`; it commutes with exponentiation, where
-`Multiplicative A` carries `ofAdd a ^ b = ofAdd (b * a)`. -/
+/-- For an element {lean}`g` of an {lean}`A`-group over a commutative semiring {lean}`A`, the
+homomorphism {lean}`Multiplicative A → G`, $`\operatorname{ofAdd}(a) \mapsto g^a`; it commutes with
+exponentiation, where {lean}`Multiplicative A` carries
+$`\operatorname{ofAdd}(a)^b = \operatorname{ofAdd}(b \cdot a)`. -/
 def powHom (g : G) : ExponentialHom A (Multiplicative A) G where
   toFun x := g ^ x.toAdd
   map_one' := by rw [toAdd_one, IsExponentialGroup.pow_zero]

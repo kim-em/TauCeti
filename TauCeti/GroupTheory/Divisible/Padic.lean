@@ -8,23 +8,26 @@ module
 public import TauCeti.GroupTheory.Divisible.Classification
 public import TauCeti.GroupTheory.Divisible.MaxDivisible
 public import TauCeti.NumberTheory.Padics.PruferQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of divisible abelian groups using p-adic quotients
 
-A divisible abelian group is a direct sum of copies of `ℚ` and of `ℚ_p/ℤ_p`.
-The multiplicities are indexed by bases of its torsion-free quotient and its `p`-torsion.
-This also classifies the maximal divisible subgroup of an arbitrary abelian group. Conversely,
-an arbitrary decomposition into rational and p-adic quotient copies determines both
-multiplicities as the corresponding module ranks.
+A divisible abelian group is a direct sum of copies of $`\mathbb{Q}` and of
+$`\mathbb{Q}_p/\mathbb{Z}_p`. The multiplicities are indexed by bases of its torsion-free quotient
+and its $`p`-torsion. This also classifies the maximal divisible subgroup of an arbitrary abelian
+group. Conversely, an arbitrary decomposition into rational and p-adic quotient copies determines
+both multiplicities as the corresponding module ranks.
 
 ## Main results
 
-* `Module.Basis.exists_addEquiv_rat_padicQuotientSum`: classification of divisible groups.
-* `Module.Basis.exists_addEquiv_maxDivisible_rat_padicQuotientSum`: classification of the maximal
-  divisible subgroup, with summands labelled by the caller's basis index types.
-* `AddEquiv.lift_rank_quotient_torsion_eq_lift_mk_of_padicQuotient` and
-  `AddEquiv.lift_rank_torsionBy_eq_lift_mk_of_padicQuotient`: recover the rational and
+* {forward}`Module.Basis.exists_addEquiv_rat_padicQuotientSum`: classification of divisible groups.
+* {forward}`Module.Basis.exists_addEquiv_maxDivisible_rat_padicQuotientSum`: classification of the
+  maximal divisible subgroup, with summands labelled by the caller's basis index types.
+* {forward}`AddEquiv.lift_rank_quotient_torsion_eq_lift_mk_of_padicQuotient` and
+  {forward}`AddEquiv.lift_rank_torsionBy_eq_lift_mk_of_padicQuotient`: recover the rational and
   p-primary multiplicities from any p-adic quotient decomposition.
 -/
 
@@ -40,9 +43,9 @@ private noncomputable def pruferSumEquivPadicQuotientSum {ι : Nat.Primes → Ty
   DFinsupp.mapRange.addEquiv fun p ↦
     Finsupp.mapRange.addEquiv (ratCirclePrimaryEquivPadicQuotient p)
 
-/-- **Classification of divisible abelian groups in the p-adic quotient model.** Rational
-copies are indexed by a basis of the torsion-free quotient, and copies of `ℚ_p/ℤ_p` by a basis
-of the `p`-torsion. The rational projection and the inverse on canonical cyclic generators
+/-- *Classification of divisible abelian groups in the p-adic quotient model.* Rational copies are
+indexed by a basis of the torsion-free quotient, and copies of $`\mathbb{Q}_p/\mathbb{Z}_p` by a
+basis of the $`p`-torsion. The rational projection and the inverse on canonical cyclic generators
 agree with these bases. -/
 theorem _root_.Module.Basis.exists_addEquiv_rat_padicQuotientSum {A ι₀ : Type*} [AddCommGroup A]
     [IsDivisibleBy A ℕ] [Module ℚ (A ⧸ AddCommGroup.torsion A)]
@@ -87,7 +90,7 @@ theorem _root_.Module.Basis.exists_addEquiv_rat_padicQuotientSum {A ι₀ : Type
     exact heT p i a
 
 /-- The maximal divisible subgroup of an arbitrary abelian group has a p-adic quotient
-decomposition indexed by the caller's bases of its torsion-free quotient and `p`-torsion.
+decomposition indexed by the caller's bases of its torsion-free quotient and $`p`-torsion.
 No divisibility assumption on the ambient group is needed. -/
 theorem _root_.Module.Basis.exists_addEquiv_maxDivisible_rat_padicQuotientSum
     {A ι₀ : Type*} [AddCommGroup A]
@@ -126,8 +129,8 @@ theorem _root_.AddEquiv.lift_rank_quotient_torsion_eq_lift_mk_of_padicQuotient
   AddEquiv.lift_rank_quotient_torsion_eq_lift_mk
     (e.trans (AddEquiv.prodCongr (AddEquiv.refl _) pruferSumEquivPadicQuotientSum.symm))
 
-/-- In any p-adic quotient decomposition, the number of copies at `p` is the dimension of the
-`p`-torsion of the original group. -/
+/-- In any p-adic quotient decomposition, the number of copies at {lean}`p` is the dimension of the
+{lean}`p`-torsion of the original group. -/
 theorem _root_.AddEquiv.lift_rank_torsionBy_eq_lift_mk_of_padicQuotient
     {A : Type u} {ι₀ : Type v} {ι : Nat.Primes → Type w} [AddCommGroup A]
     (e : A ≃+ (ι₀ →₀ ℚ) ×

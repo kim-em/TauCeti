@@ -14,80 +14,89 @@ import Mathlib.Data.Set.Monotone
 import Mathlib.Order.SuccPred.Archimedean
 import Mathlib.Order.SuccPred.Fin
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric covers and the gluing of decomposition trees
 
-Let `Ω` be a parametric generalised equation over a free group `F = F(A)`. Kharlampovich and
-Myasnikov (§5.6, Theorem 5) build a finite tree `T_sol(Ω, Λ)` whose terminal vertices carry
-generalised equations `Ω_v` such that every solution `U` of `Ω` is the composite
-`U = U_v ∘ σ_n ∘ π_n ∘ ⋯ ∘ π_1 ∘ σ_0` of a solution `U_v` of a terminal equation, the canonical
-epimorphisms `π_i` of the edges of a branch and canonical automorphisms `σ_i` of the coordinate
-groups along it; the canonical automorphisms fix the parametric items and the epimorphisms send
-each parametric item to a product of consecutive parametric items, so that the values of the
-parameters are fixed words in the items of the terminal equation, reduced as written.
+Let $`\Omega` be a parametric generalised equation over a free group $`F = F(A)`. Kharlampovich and
+Myasnikov (§5.6, Theorem 5) build a finite tree $`T_{\operatorname{sol}}(\Omega, \Lambda)` whose
+terminal vertices carry generalised equations $`\Omega_v` such that every solution $`U` of $`\Omega`
+is the composite $`U = U_v \circ \sigma_n \circ \pi_n \circ \cdots \circ \pi_1 \circ \sigma_0` of a
+solution $`U_v` of a terminal equation, the canonical epimorphisms $`\pi_i` of the edges of a branch
+and canonical automorphisms $`\sigma_i` of the coordinate groups along it; the canonical
+automorphisms fix the parametric items and the epimorphisms send each parametric item to a product
+of consecutive parametric items, so that the values of the parameters are fixed words in the items
+of the terminal equation, reduced as written.
 
-We record what this construction gives for solutions. A *branch* from `Ω` to `T`
-(`TauCeti.ParamGenEq.Branch`) is a finite sequence of parametric generalised equations from `Ω` to
-`T` with an `F(A)`-homomorphism `πᵢ` of coordinate groups for each step. Its *composites*
-(`TauCeti.ParamGenEq.Branch.homs`) are the homomorphisms `σₙ ∘ πₙ ∘ ⋯ ∘ σ₁ ∘ π₁ ∘ σ₀`, where each
-`σᵢ` is an automorphism of the coordinate group of the `i`-th equation of the branch fixing the
-coefficients and the items outside its active sections (`TauCeti.ParamGenEq.activeAut`), as the
-canonical automorphisms of the source do. A *parametric cover* of `Ω`
-(`TauCeti.ParamGenEq.IsParamCover`) is a finite family of parametric generalised equations `T j`,
-each with a branch `B j` from `Ω` to `T j` and a map `bd j` from the boundaries of `Ω` to those of
-`T j`, such that every parametric item `k` of `Ω` is sent to the segment between `bd j k` and
-`bd j (k + 1)`, which is nonempty and consists of parametric items, every parametric item of `T j`
-lying in the segment of exactly one parametric item of `Ω`; every composite along `B j` sends each
-parametric item of `Ω` to its segment; and every solution `U` of `Ω` is `U' ∘ Φ` for a solution
-`U'` of some `T j` and a composite `Φ` along `B j`, the segment of each parametric item, evaluated
-at `U'`, being the word of `U` at that item letter by letter. The branches are data of the cover
-and only the automorphisms `σᵢ` depend on the solution, as in the fundamental sequences of the
-source; the values of the parameters are fixed words in the items of `T j`, whatever the `σᵢ`
-(Theorem 5 (3)). These words are reduced as written at the solution `U'` given for `U`, where they
-spell the words of `U`; this is the form of Theorem 5 (3) that the cut equations of Theorem 8 use.
-At other solutions of `T j` they may cancel, for instance when `T j` splits a parameter into two
-free items. Conversely, a composite along `B j` is an `F(A)`-homomorphism of coordinate groups,
-so composing with it turns every solution of the group equation of `T j` into a solution of the
-group equation of `Ω`, with the same values of the parameters (Theorem 5 (2)).
+We record what this construction gives for solutions. A _branch_ from $`\Omega` to $`T`
+({forward}`TauCeti.ParamGenEq.Branch`) is a finite sequence of parametric generalised equations from
+$`\Omega` to $`T` with an $`F(A)`-homomorphism $`\pi_i` of coordinate groups for each step. Its
+_composites_ ({forward}`TauCeti.ParamGenEq.Branch.homs`) are the homomorphisms
+$`\sigma_n \circ \pi_n \circ \cdots \circ \sigma_1 \circ \pi_1 \circ \sigma_0`, where each
+$`\sigma_i` is an automorphism of the coordinate group of the $`i`-th equation of the branch fixing
+the coefficients and the items outside its active sections ({name}`TauCeti.ParamGenEq.activeAut`),
+as the canonical automorphisms of the source do. A _parametric cover_ of $`\Omega`
+({forward}`TauCeti.ParamGenEq.IsParamCover`) is a finite family of parametric generalised equations
+$`T(j)`, each with a branch $`B(j)` from $`\Omega` to $`T(j)` and a map $`\operatorname{bd}(j)` from
+the boundaries of $`\Omega` to those of $`T(j)`, such that every parametric item $`k` of $`\Omega`
+is sent to the segment between $`\operatorname{bd}(j, k)` and $`\operatorname{bd}(j, k + 1)`, which
+is nonempty and consists of parametric items, every parametric item of $`T(j)` lying in the segment
+of exactly one parametric item of $`\Omega`; every composite along $`B(j)` sends each parametric
+item of $`\Omega` to its segment; and every solution $`U` of $`\Omega` is $`U' \circ \Phi` for a
+solution $`U'` of some $`T(j)` and a composite $`\Phi` along $`B(j)`, the segment of each parametric
+item, evaluated at $`U'`, being the word of $`U` at that item letter by letter. The branches are
+data of the cover and only the automorphisms $`\sigma_i` depend on the solution, as in the
+fundamental sequences of the source; the values of the parameters are fixed words in the items of
+$`T(j)`, whatever the $`\sigma_i` (Theorem 5 (3)). These words are reduced as written at the
+solution $`U'` given for $`U`, where they spell the words of $`U`; this is the form of Theorem 5 (3)
+that the cut equations of Theorem 8 use. At other solutions of $`T(j)` they may cancel, for instance
+when $`T(j)` splits a parameter into two free items. Conversely, a composite along $`B(j)` is an
+$`F(A)`-homomorphism of coordinate groups, so composing with it turns every solution of the group
+equation of $`T(j)` into a solution of the group equation of $`\Omega`, with the same values of the
+parameters (Theorem 5 (2)).
 
 A parametric generalised equation covers itself, and covers compose: if the members of a cover of
-`Ω` have covers, the composite family covers `Ω`. Gluing decomposition trees at the leaves whose
-coordinate groups are proper quotients terminates because there is no infinite descending chain of
-proper quotients of coordinate groups (`TauCeti.GenEq.wellFounded_isProperQuotient`); this replaces
-the source's argument by König's lemma. The result is `TauCeti.ParamGenEq.hasParamCover_of_forall`:
-if every parametric generalised equation has a cover by equations each of which has a property `p`
-or has as coordinate group a proper quotient of its own, then every parametric generalised
-equation has a cover by equations with the property `p`. For the equation `y = x` with parameter
-`x`, one terminal equation, the parameter section alone, covers the solutions (examples at the end
-of the file).
+$`\Omega` have covers, the composite family covers $`\Omega`. Gluing decomposition trees at the
+leaves whose coordinate groups are proper quotients terminates because there is no infinite
+descending chain of proper quotients of coordinate groups
+({name}`TauCeti.GenEq.wellFounded_isProperQuotient`); this replaces the source's argument by König's
+lemma. The result is {forward}`TauCeti.ParamGenEq.hasParamCover_of_forall`: if every parametric
+generalised equation has a cover by equations each of which has a property $`p` or has as coordinate
+group a proper quotient of its own, then every parametric generalised equation has a cover by
+equations with the property $`p`. For the equation $`y = x` with parameter $`x`, one terminal
+equation, the parameter section alone, covers the solutions (examples at the end of the file).
 
 ## Main definitions
 
-* `TauCeti.ParamGenEq.Branch`: a finite sequence of equations with homomorphisms of coordinate
-  groups between consecutive ones.
-* `TauCeti.ParamGenEq.Branch.homs`: the composites along a branch with automorphisms of the active
-  parts.
-* `TauCeti.ParamGenEq.IsParamCover`: a finite family of equations with branches covering the
-  solutions of `Ω`, with the parametric items sent to segments of parametric items.
-* `TauCeti.ParamGenEq.HasParamCover`: `Ω` has a parametric cover by equations with a property.
+* {forward}`TauCeti.ParamGenEq.Branch`: a finite sequence of equations with homomorphisms of
+  coordinate groups between consecutive ones.
+* {forward}`TauCeti.ParamGenEq.Branch.homs`: the composites along a branch with automorphisms of the
+  active parts.
+* {forward}`TauCeti.ParamGenEq.IsParamCover`: a finite family of equations with branches covering
+  the solutions of $`\Omega`, with the parametric items sent to segments of parametric items.
+* {forward}`TauCeti.ParamGenEq.HasParamCover`: $`\Omega` has a parametric cover by equations with a
+  property.
 
 ## Main results
 
-* `TauCeti.ParamGenEq.Branch.comp_mem_homs_append`: composites along two branches compose to a
-  composite along their concatenation.
-* `TauCeti.ParamGenEq.Branch.append_nil`, `TauCeti.ParamGenEq.Branch.append_assoc`: the branch
-  with no step is a unit for concatenation, and concatenation is associative.
-* `TauCeti.ParamGenEq.isParamCover_self`, `TauCeti.ParamGenEq.hasParamCover_self`: an equation
-  covers itself.
-* `TauCeti.ParamGenEq.IsParamCover.comp`, `TauCeti.ParamGenEq.HasParamCover.bind`: parametric
-  covers compose.
-* `TauCeti.ParamGenEq.hasParamCover_of_forall`: gluing decomposition trees at the leaves whose
-  coordinate groups are proper quotients.
+* {forward}`TauCeti.ParamGenEq.Branch.comp_mem_homs_append`: composites along two branches compose
+  to a composite along their concatenation.
+* {forward}`TauCeti.ParamGenEq.Branch.append_nil`,
+  {forward}`TauCeti.ParamGenEq.Branch.append_assoc`: the branch with no step is a unit for
+  concatenation, and concatenation is associative.
+* {forward}`TauCeti.ParamGenEq.isParamCover_self`, {forward}`TauCeti.ParamGenEq.hasParamCover_self`:
+  an equation covers itself.
+* {forward}`TauCeti.ParamGenEq.IsParamCover.comp`, {forward}`TauCeti.ParamGenEq.HasParamCover.bind`:
+  parametric covers compose.
+* {forward}`TauCeti.ParamGenEq.hasParamCover_of_forall`: gluing decomposition trees at the leaves
+  whose coordinate groups are proper quotients.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.6, Theorem 5.
 -/
 
@@ -103,29 +112,32 @@ variable {A : Type*}
 
 /-! ### Branches -/
 
-/-- A branch from `Ω` to `T`: a finite sequence of parametric generalised equations from `Ω` to
-`T`, as along a path of a solution tree, with an `F(A)`-homomorphism of coordinate groups for each
-step. -/
+/-- A branch from $`\Omega` to $`T`: a finite sequence of parametric generalised equations from
+$`\Omega` to $`T`, as along a path of a solution tree, with an $`F(A)`-homomorphism of coordinate
+groups for each step. -/
 inductive Branch : ParamGenEq A → ParamGenEq A → Type _
   /-- The branch with no step. -/
   | nil (Ω : ParamGenEq A) : Branch Ω Ω
-  /-- A step `π` from `Ω` to `V`, followed by a branch from `V` to `T`. -/
+  /-- A step {lean}`π` from {lean}`Ω` to {name}`V`, followed by a branch from {name}`V` to
+  {lean}`T`. -/
   | cons {Ω V T : ParamGenEq A} (π : GenEq.CoordHom Ω.toGenEq V.toGenEq) (b : Branch V T) :
       Branch Ω T
 
 namespace Branch
 
-/-- The composites along a branch: the homomorphisms `σₙ ∘ πₙ ∘ ⋯ ∘ σ₁ ∘ π₁ ∘ σ₀` of coordinate
-groups, where the `πᵢ` are the homomorphisms of the steps and `σᵢ` is an automorphism of the
-coordinate group of the `i`-th equation of the branch fixing the coefficients and the items
-outside its active sections. This follows the composites along the branches of a Makanin–Razborov
-diagram, `TauCeti.LimitGroup.MRDiagram.branchHoms`, with the automorphisms of the active parts in
-place of the modular automorphisms. -/
+/-- The composites along a branch: the homomorphisms
+$`\sigma_n \circ \pi_n \circ \cdots \circ \sigma_1 \circ \pi_1 \circ \sigma_0` of coordinate groups,
+where the $`\pi_i` are the homomorphisms of the steps and $`\sigma_i` is an automorphism of the
+coordinate group of the $`i`-th equation of the branch fixing the coefficients and the items outside
+its active sections. This follows the composites along the branches of a Makanin–Razborov diagram,
+{name (scope := "TauCeti.GroupTheory.LimitGroup.MRDiagram.Basic")}`TauCeti.LimitGroup.MRDiagram.branchHoms`,
+with the automorphisms of the active parts in place of the modular automorphisms. -/
 def homs : ∀ {Ω T : ParamGenEq A}, Branch Ω T → Set (GenEq.CoordHom Ω.toGenEq T.toGenEq)
   | _, _, nil Ω => {Φ | ∃ σ ∈ Ω.activeAut, ∀ x, Φ x = σ x}
   | Ω, _, cons π b => {Φ | ∃ σ ∈ Ω.activeAut, ∃ Ψ ∈ b.homs, ∀ x, Φ x = Ψ (π (σ x))}
 
-/-- The concatenation of a branch from `Ω` to `V` and a branch from `V` to `T`. -/
+/-- The concatenation of a branch from {lean}`Ω` to {name}`V` and a branch from {name}`V` to
+{lean}`T`. -/
 def append : ∀ {Ω V T : ParamGenEq A}, Branch Ω V → Branch V T → Branch Ω T
   | _, _, _, nil _, b' => b'
   | _, _, _, cons π b, b' => cons π (b.append b')
@@ -220,15 +232,15 @@ end Branch
 
 /-! ### Parametric covers -/
 
-/-- The equations `T j`, with the branches `B j` from `Ω` to `T j` and the maps `bd j` on
-boundaries, form a parametric cover of `Ω`: each parametric item `k` of `Ω` goes to the nonempty
-segment of `T j` between `bd j k` and `bd j (k + 1)`, all of whose items are parametric, every
-parametric item of `T j` lying in the segment of exactly one parametric item of `Ω`; every
-composite along the branch `B j` sends each parametric item of `Ω` to its segment; and every
-solution `U` of `Ω` is the composite of a solution `U'` of some `T j` with a composite along
-`B j`, the segment of each parametric item evaluated at `U'` being the word of `U` at that item
-letter by letter, so reduced as written; at the other solutions of `T j` the segments may
-cancel. -/
+/-- The equations $`T(j)`, with the branches $`B(j)` from {lean}`Ω` to $`T(j)` and the maps
+$`\operatorname{bd}(j)` on boundaries, form a parametric cover of {lean}`Ω`: each parametric item
+$`k` of {lean}`Ω` goes to the nonempty segment of $`T(j)` between $`\operatorname{bd}(j, k)` and
+$`\operatorname{bd}(j, k + 1)`, all of whose items are parametric, every parametric item of $`T(j)`
+lying in the segment of exactly one parametric item of {lean}`Ω`; every composite along the branch
+$`B(j)` sends each parametric item of {lean}`Ω` to its segment; and every solution $`U` of {lean}`Ω`
+is the composite of a solution $`U'` of some $`T(j)` with a composite along $`B(j)`, the segment of
+each parametric item evaluated at $`U'` being the word of $`U` at that item letter by letter, so
+reduced as written; at the other solutions of $`T(j)` the segments may cancel. -/
 structure IsParamCover (Ω : ParamGenEq A) {n : ℕ} (T : Fin n → ParamGenEq A)
     (B : ∀ j, Branch Ω (T j)) (bd : ∀ j, Fin (Ω.numItems + 1) → Fin ((T j).numItems + 1)) :
     Prop where
@@ -238,7 +250,7 @@ structure IsParamCover (Ω : ParamGenEq A) {n : ℕ} (T : Fin n → ParamGenEq A
   isParamItem : ∀ j k, Ω.IsParamItem k → ∀ k' : Fin (T j).numItems,
     bd j k.castSucc ≤ k'.castSucc → k'.succ ≤ bd j k.succ → (T j).IsParamItem k'
   /-- Every parametric item of a member of the family lies in the segment of exactly one
-  parametric item of `Ω`. -/
+  parametric item of {lean}`Ω`. -/
   existsUnique_isParamItem : ∀ j (k' : Fin (T j).numItems), (T j).IsParamItem k' →
     ∃! k, Ω.IsParamItem k ∧ bd j k.castSucc ≤ k'.castSucc ∧ k'.succ ≤ bd j k.succ
   /-- Every composite along the branch of a member sends each parametric item to its segment. -/
@@ -250,7 +262,7 @@ structure IsParamCover (Ω : ParamGenEq A) {n : ℕ} (T : Fin n → ParamGenEq A
       U'.toHom.comp Φ = U.toHom ∧ ∀ k, Ω.IsParamItem k →
         substituteVars U'.word ((T j).segment (bd j k.castSucc) (bd j k.succ) true) = U.word k
 
-/-- `Ω` has a parametric cover by finitely many equations with the property `p`. -/
+/-- {lean}`Ω` has a parametric cover by finitely many equations with the property {lean}`p`. -/
 def HasParamCover (Ω : ParamGenEq A) (p : ParamGenEq A → Prop) : Prop :=
   ∃ (n : ℕ) (T : Fin n → ParamGenEq A) (B : ∀ j, Branch Ω (T j))
     (bd : ∀ j, Fin (Ω.numItems + 1) → Fin ((T j).numItems + 1)),
@@ -310,7 +322,8 @@ private theorem map_segment_eq {β : Type*} [Monoid β] {T S : GenEq A}
 
 section Comp
 
-/-! Composing a cover `(T, bd)` of `Ω` with a cover `(S, bd')` of one of its members `T j`. -/
+/-! Composing a cover $`(T, \operatorname{bd})` of $`\Omega` with a cover $`(S, \operatorname{bd}')`
+of one of its members $`T(j)`. -/
 
 variable {Ω : ParamGenEq A} {n : ℕ} {T : Fin n → ParamGenEq A}
   {bd : ∀ j, Fin (Ω.numItems + 1) → Fin ((T j).numItems + 1)} {j : Fin n} {m : ℕ}
@@ -411,9 +424,9 @@ private theorem IsParamCover.substituteVars_comp {U' : (T j).Solution} {U'' : (S
 
 end Comp
 
-/-- Composition of covers: the members of covers of the members of a cover of `Ω`, indexed by
-`Fin (∑ j, m j) ≃ Σ j, Fin (m j)`, with the concatenated branches and the composite boundary maps,
-cover `Ω`. -/
+/-- Composition of covers: the members of covers of the members of a cover of {lean}`Ω`, indexed by
+{lean}`Fin (∑ j, m j) ≃ Σ j, Fin (m j)`, with the concatenated branches and the composite boundary
+maps, cover {lean}`Ω`. -/
 theorem IsParamCover.comp {Ω : ParamGenEq A} {n : ℕ} {T : Fin n → ParamGenEq A}
     {B : ∀ j, Branch Ω (T j)} {bd : ∀ j, Fin (Ω.numItems + 1) → Fin ((T j).numItems + 1)}
     (hT : Ω.IsParamCover T B bd) {m : Fin n → ℕ} {S : ∀ j, Fin (m j) → ParamGenEq A}
@@ -442,37 +455,38 @@ theorem IsParamCover.comp {Ω : ParamGenEq A} {n : ℕ} {T : Fin n → ParamGenE
       rw [← GHom.comp_assoc, hU'', hU'], fun k hk => by
         rw [hT.substituteVars_comp (hS j) t hw' hk, hw k hk]⟩
 
-/-- A parametric generalised equation with the property `p` has a parametric cover by equations
-with the property `p`: itself. -/
+/-- A parametric generalised equation with the property {lean}`p` has a parametric cover by
+equations with the property {lean}`p`: itself. -/
 theorem hasParamCover_self {Ω : ParamGenEq A} {p : ParamGenEq A → Prop} (hp : p Ω) :
     Ω.HasParamCover p :=
   hasParamCover_iff.2 ⟨1, _, _, _, isParamCover_self Ω, fun _ => hp⟩
 
-/-- Parametric covers compose: if `Ω` has a parametric cover by equations with the property `q`,
-and every equation with the property `q` has a parametric cover by equations with the property
-`p`, then `Ω` has a parametric cover by equations with the property `p`. -/
+/-- Parametric covers compose: if {lean}`Ω` has a parametric cover by equations with the property
+{lean}`q`, and every equation with the property {lean}`q` has a parametric cover by equations with
+the property {lean}`p`, then {lean}`Ω` has a parametric cover by equations with the property
+{lean}`p`. -/
 theorem HasParamCover.bind {Ω : ParamGenEq A} {p q : ParamGenEq A → Prop} (h : Ω.HasParamCover q)
     (hq : ∀ T, q T → T.HasParamCover p) : Ω.HasParamCover p := by
   obtain ⟨n, T, B, bd, hT, hqT⟩ := hasParamCover_iff.1 h
   choose m S B' bd' hS hpS using fun j => hq (T j) (hqT j)
   exact hasParamCover_iff.2 ⟨_, _, _, _, hT.comp hS, fun i => hpS _ _⟩
 
-/-- **Gluing decomposition trees** (Kharlampovich–Myasnikov, §5.6, finiteness of `T_sol(Ω, Λ)`).
-Let `p` be a property of parametric generalised equations. If every parametric generalised
-equation has a parametric cover by equations that have the property `p` or whose coordinate group
-is a proper quotient of its own, then every parametric generalised equation has a parametric cover
-by equations with the property `p`. -/
+/-- *Gluing decomposition trees* (Kharlampovich–Myasnikov, §5.6, finiteness of
+$`T_{\operatorname{sol}}(\Omega, \Lambda)`). Let {lean}`p` be a property of parametric generalised
+equations. If every parametric generalised equation has a parametric cover by equations that have
+the property {lean}`p` or whose coordinate group is a proper quotient of its own, then every
+parametric generalised equation has a parametric cover by equations with the property {lean}`p`. -/
 theorem hasParamCover_of_forall (p : ParamGenEq A → Prop)
     (h : ∀ Ω' : ParamGenEq A, Ω'.HasParamCover fun T =>
       p T ∨ T.toGenEq.IsProperQuotient Ω'.toGenEq) (Ω : ParamGenEq A) : Ω.HasParamCover p :=
   (InvImage.wf toGenEq GenEq.wellFounded_isProperQuotient).induction Ω fun Ω ih =>
     (h Ω).bind fun T hT => hT.elim hasParamCover_self (ih T)
 
-/-! ### The equation `y = x` with parameter `x` -/
+/-! ### The equation $`y = x` with parameter $`x` -/
 
-/-- The generalised equation of `y = x` with `x` as parameter, over `F(a, b)`: an active item
-`h₀` (the section of `y`) and a parametric item `h₁` (the section of `x`), with the dual bases
-`[0, 1]` on `h₀` and `[1, 2]` on `h₁`, so that its basic equation is `h₀ = h₁`. -/
+/-- The generalised equation of $`y = x` with $`x` as parameter, over $`F(a, b)`: an active item
+$`h_0` (the section of $`y`) and a parametric item $`h_1` (the section of $`x`), with the dual bases
+$`[0, 1]` on $`h_0` and $`[1, 2]` on $`h_1`, so that its basic equation is $`h_0 = h_1`. -/
 private abbrev yEqX : ParamGenEq Bool where
   numItems := 2
   numBases := 2
@@ -488,7 +502,7 @@ private abbrev yEqX : ParamGenEq Bool where
   dual_mem_connections := by simp
   partition := ⟨![.active, .parametric], by decide⟩
 
-/-- One parametric item and no bases: the terminal equation of `y = x`. -/
+/-- One parametric item and no bases: the terminal equation of $`y = x`. -/
 private abbrev oneParam : ParamGenEq Bool where
   numItems := 1
   numBases := 0

@@ -8,42 +8,48 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Acyclic
 public import TauCeti.GroupTheory.BruhatTits.LatticeClass
 import TauCeti.RingTheory.LocalRing.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice classes of a plane form a tree
 
-Let `O` be a discrete valuation ring with fraction field `K` and maximal ideal `𝔪`, and let `V` be
-a finite-dimensional `K`-vector space. This file proves that the adjacency graph
-`TauCeti.LatticeClass.graph O K V` of homothety classes of full `O`-lattices in `V` is connected,
-and that it is a tree when `V` has dimension at most two. For `V = K²` this is the tree of
-`SL₂(K)` (Serre, *Trees*, Chapter II, §1.1, Theorem 1).
+Let $`O` be a discrete valuation ring with fraction field $`K` and maximal ideal $`\mathfrak{m}`,
+and let $`V` be a finite-dimensional $`K`-vector space. This file proves that the adjacency graph
+{name}`TauCeti.LatticeClass.graph` of homothety classes of full $`O`-lattices in $`V` is connected,
+and that it is a tree when $`V` has dimension at most two. For $`V = K^2` this is the tree of
+$`\operatorname{SL}_2(K)` (Serre, _Trees_, Chapter II, §1.1, Theorem 1).
 
-*Connectedness.* Given full lattices `M ≤ L` with `𝔪ⁿ L ≤ M`, the lattice `L' = M + 𝔪 L` lies
-between `𝔪 L` and `L`. Either `L' = L`, and then `M = L` by Nakayama's lemma; or `L' = 𝔪 L`, and
-then `ϖ⁻¹ M ≤ L` is a representative of the class of `M` with `𝔪ⁿ⁻¹ L ≤ ϖ⁻¹ M`; or the class of
-`L'` is adjacent to that of `L` and `𝔪ⁿ⁻¹ L' ≤ M`. Induction on `n` joins the classes of `L` and
-`M` by a walk, and every two classes have representatives in this position. This part holds in
-every dimension.
+_Connectedness._ Given full lattices $`M \le L` with $`\mathfrak{m}^n L \le M`, the lattice
+$`L' = M + \mathfrak{m} L` lies between $`\mathfrak{m} L` and $`L`. Either $`L' = L`, and then
+$`M = L` by Nakayama's lemma; or $`L' = \mathfrak{m} L`, and then $`\varpi^{-1} M \le L` is a
+representative of the class of $`M` with $`\mathfrak{m}^{n-1} L \le \varpi^{-1} M`; or the class of
+$`L'` is adjacent to that of $`L` and $`\mathfrak{m}^{n-1} L' \le M`. Induction on $`n` joins the
+classes of $`L` and $`M` by a walk, and every two classes have representatives in this position.
+This part holds in every dimension.
 
-*Acyclicity.* A walk which never immediately retraces an edge, such as a cycle, lifts to a chain of
-representatives `L₀ ⊋ L₁ ⊋ ⋯ ⊋ Lₙ` with `𝔪 Lᵢ ⊊ Lᵢ₊₁ ⊊ Lᵢ` and `Lᵢ₊₂ ≠ 𝔪 Lᵢ`. In dimension at
-most two, `Lᵢ₊₂` and `𝔪 Lᵢ` are distinct lines of the plane `Lᵢ₊₁ ⧸ 𝔪 Lᵢ₊₁`, so they meet in
-`𝔪 Lᵢ₊₁` (`TauCeti.IsLocalRing.inf_le_maximalIdeal_smul`). Going back along the chain, it follows
-that `Lₙ` is not contained in `𝔪 Lᵢ` for any `i < n`. For a closed walk `Lₙ` is a homothetic
-multiple of `L₀` strictly inside it, hence inside `𝔪 L₀`, a contradiction.
+_Acyclicity._ A walk which never immediately retraces an edge, such as a cycle, lifts to a chain of
+representatives $`L_0 \supsetneq L_1 \supsetneq \cdots \supsetneq L_n` with
+$`\mathfrak{m} L_i \subsetneq L_{i+1} \subsetneq L_i` and $`L_{i+2} \ne \mathfrak{m} L_i`. In
+dimension at most two, $`L_{i+2}` and $`\mathfrak{m} L_i` are distinct lines of the plane
+$`L_{i+1} / \mathfrak{m} L_{i+1}`, so they meet in $`\mathfrak{m} L_{i+1}`
+({name}`TauCeti.IsLocalRing.inf_le_maximalIdeal_smul`). Going back along the chain, it follows that
+$`L_n` is not contained in $`\mathfrak{m} L_i` for any $`i < n`. For a closed walk $`L_n` is a
+homothetic multiple of $`L_0` strictly inside it, hence inside $`\mathfrak{m} L_0`, a contradiction.
 
 ## Main results
 
-* `TauCeti.LatticeClass.graph_adj_mk_right_iff`: adjacency of two classes, read on a fixed
+* {forward}`TauCeti.LatticeClass.graph_adj_mk_right_iff`: adjacency of two classes, read on a fixed
   representative of the second one.
-* `TauCeti.LatticeClass.graph_connected`: over a finite-dimensional space the graph of lattice
-  classes is connected.
-* `TauCeti.LatticeClass.graph_isAcyclic`: in dimension at most two it has no cycles.
-* `TauCeti.LatticeClass.graph_isTree`: in dimension at most two it is a tree.
+* {forward}`TauCeti.LatticeClass.graph_connected`: over a finite-dimensional space the graph of
+  lattice classes is connected.
+* {forward}`TauCeti.LatticeClass.graph_isAcyclic`: in dimension at most two it has no cycles.
+* {forward}`TauCeti.LatticeClass.graph_isTree`: in dimension at most two it is a tree.
 
 ## References
 
-* J.-P. Serre, *Trees*, Springer (1980), Chapter II, §1.1, Theorem 1.
+* J.-P. Serre, _Trees_, Springer (1980), Chapter II, §1.1, Theorem 1.
 -/
 
 public section
@@ -57,8 +63,9 @@ variable {O K V : Type*} [CommRing O] [Field K] [Algebra O K] [AddCommGroup V] [
   [Module K V] [IsScalarTower O K V] [IsFractionRing O K] [IsDomain O]
   [IsDiscreteValuationRing O]
 
-/-- **Adjacency on a fixed representative of the second class.** A class `x` is adjacent to the
-class of `M` exactly when it has a representative `L` with `𝔪 L ⊊ M ⊊ L`. -/
+/-- *Adjacency on a fixed representative of the second class.* A class {lean}`x` is adjacent to the
+class of {lean}`M` exactly when it has a representative $`L` with
+$`\mathfrak{m} L \subsetneq M \subsetneq L`. -/
 theorem graph_adj_mk_right_iff {x : LatticeClass O K V} {M : fullLattices O K V} :
     (graph O K V).Adj x (mk M) ↔ ∃ L : fullLattices O K V, mk L = x ∧
       maximalIdeal O • (L : Submodule O V) < M ∧ (M : Submodule O V) < L := by
@@ -76,7 +83,7 @@ theorem graph_adj_mk_right_iff {x : LatticeClass O K V} {M : fullLattices O K V}
 
 section Connected
 
-/-- Full lattices `M ≤ L` with `𝔪ⁿ L ≤ M` have classes joined by a walk. -/
+/-- Full lattices $`M \le L` with $`\mathfrak{m}^n L \le M` have classes joined by a walk. -/
 private theorem reachable_mk_of_le (n : ℕ) {L M : fullLattices O K V}
     (hML : (M : Submodule O V) ≤ L) (hLM : maximalIdeal O ^ n • (L : Submodule O V) ≤ M) :
     (graph O K V).Reachable (mk L) (mk M) := by
@@ -115,9 +122,9 @@ private theorem reachable_mk_of_le (n : ℕ) {L M : fullLattices O K V}
       rw [hL'', hL', Submodule.smul_sup, ← Submodule.mul_smul, ← pow_succ]
       exact sup_le Submodule.smul_le_right hLM
 
-/-- **The graph of lattice classes is connected.** Over a discrete valuation ring with fraction
-field `K`, any two homothety classes of full lattices in a finite-dimensional `K`-vector space are
-joined by a walk in `TauCeti.LatticeClass.graph`. -/
+/-- *The graph of lattice classes is connected.* Over a discrete valuation ring with fraction field
+{lean}`K`, any two homothety classes of full lattices in a finite-dimensional {lean}`K`-vector space
+are joined by a walk in {name}`TauCeti.LatticeClass.graph`. -/
 theorem graph_connected [FiniteDimensional K V] : (graph O K V).Connected := by
   have : Nonempty (LatticeClass O K V) :=
     ⟨mk ⟨_, mem_fullLattices.2 (Submodule.IsFullLattice.span_range_basis (R := O) K
@@ -141,10 +148,11 @@ end Connected
 
 section Acyclic
 
-/-- **A walk without backtracking lifts to a descending chain of lattices.** In dimension at most
-two, let `p` be a nonempty walk from `u` to `w` whose consecutive edges are distinct, and let `M`
-represent `w`. Then `u` and the second vertex of `p` have representatives `L` and `L'` with
-`𝔪 L ⊊ L' ⊊ L` and `M ≤ L'`, and `M` is not contained in `𝔪 L`. -/
+/-- *A walk without backtracking lifts to a descending chain of lattices.* In dimension at most two,
+let {lean}`p` be a nonempty walk from {lean}`u` to {lean}`w` whose consecutive edges are distinct,
+and let {lean}`M` represent {lean}`w`. Then {lean}`u` and the second vertex of {lean}`p` have
+representatives $`L` and $`L'` with $`\mathfrak{m} L \subsetneq L' \subsetneq L` and $`M \le L'`,
+and {lean}`M` is not contained in $`\mathfrak{m} L`. -/
 private theorem exists_lt_of_isChain_edges (hV : Module.finrank K V ≤ 2)
     {u w : LatticeClass O K V} (p : (graph O K V).Walk u w)
     (hp : List.IsChain (· ≠ ·) p.edges) (hnil : ¬p.Nil) (M : fullLattices O K V)
@@ -181,9 +189,9 @@ private theorem exists_lt_of_isChain_edges (hV : Module.finrank K V ≤ 2)
     exact (le_inf hM hML'').trans (IsLocalRing.inf_le_maximalIdeal_smul hef
       (smul_mono_right _ hL'L.le) h𝔪L h₁.le h₂ hne)
 
-/-- **The graph of lattice classes of a plane has no cycles.** Over a discrete valuation ring with
-fraction field `K`, the graph `TauCeti.LatticeClass.graph` of a `K`-vector space of dimension at
-most two is acyclic. -/
+/-- *The graph of lattice classes of a plane has no cycles.* Over a discrete valuation ring with
+fraction field {lean}`K`, the graph {name}`TauCeti.LatticeClass.graph` of a {lean}`K`-vector space
+of dimension at most two is acyclic. -/
 theorem graph_isAcyclic (hV : Module.finrank K V ≤ 2) : (graph O K V).IsAcyclic := by
   intro v c hc
   obtain ⟨M, rfl⟩ := mk_surjective v
@@ -194,10 +202,11 @@ theorem graph_isAcyclic (hV : Module.finrank K V ≤ 2) : (graph O K V).IsAcycli
   rw [SubMulAction.val_smul] at hML' hM𝔪
   exact hM𝔪 (Submodule.smul_le_maximalIdeal_smul_of_smul_lt (hML'.trans_lt hL'L))
 
-/-- **The lattice classes of a plane form a tree.** Over a discrete valuation ring `O` with fraction
-field `K`, the homothety classes of full `O`-lattices in a `K`-vector space of dimension at most
-two, with the adjacency `𝔪 L ⊊ M ⊊ L`, form a tree. For `V = K²` this is the tree of `SL₂(K)`
-(Serre, *Trees*, Chapter II, §1.1, Theorem 1). -/
+/-- *The lattice classes of a plane form a tree.* Over a discrete valuation ring {lean}`O` with
+fraction field {lean}`K`, the homothety classes of full {lean}`O`-lattices in a {lean}`K`-vector
+space of dimension at most two, with the adjacency $`\mathfrak{m} L \subsetneq M \subsetneq L`, form
+a tree. For $`V = K^2` this is the tree of $`\operatorname{SL}_2(K)` (Serre, _Trees_, Chapter II,
+§1.1, Theorem 1). -/
 theorem graph_isTree [FiniteDimensional K V] (hV : Module.finrank K V ≤ 2) :
     (graph O K V).IsTree :=
   ⟨graph_connected, graph_isAcyclic hV⟩

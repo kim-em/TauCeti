@@ -10,16 +10,24 @@ public import TauCeti.Algebra.Group.FiniteStructure
 public import Mathlib.Basic.Finite.Sigma
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Fintype.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite families of finite groups of bounded order
 
-The bounded family is a subtype of `TauCeti.IsoClass`, using its existing class map and
+The bounded family is a subtype of {name}`TauCeti.IsoClass`, using its existing class map and
 isomorphism criterion. Multiplication tables are used only to prove that this subtype is finite.
-`BoundedGroupIsoClass.mk` introduces any finite group of bounded order;
-`BoundedGroupIsoClass.card_le` and `BoundedGroupIsoClass.eq_iff_nonempty_mulEquiv` describe
-its representatives. The `Finite (BoundedGroupIsoClass B)` instance proves that this family
-is finite. `existsUnique_boundedGroupIsoClass_mulEquiv` gives unique coverage.
+{forward (full := TauCeti.BoundedGroupIsoClass.mk)}`BoundedGroupIsoClass.mk` introduces any finite
+group of bounded order;
+{forward (full := TauCeti.BoundedGroupIsoClass.card_le)}`BoundedGroupIsoClass.card_le` and
+{forward (full := TauCeti.BoundedGroupIsoClass.eq_iff_nonempty_mulEquiv)}`BoundedGroupIsoClass.eq_iff_nonempty_mulEquiv`
+describe its representatives. The
+{forward_lean (ns := TauCeti.BoundedGroupIsoClass)}`Finite (BoundedGroupIsoClass B)` instance proves
+that this family is finite.
+{forward (full := TauCeti.existsUnique_boundedGroupIsoClass_mulEquiv)}`existsUnique_boundedGroupIsoClass_mulEquiv`
+gives unique coverage.
 -/
 
 public section
@@ -41,8 +49,8 @@ private instance {B : ℕ} (T : GroupTable B) : Fintype T.Carrier :=
 private theorem GroupTable.card_le {B : ℕ} (T : GroupTable B) : Nat.card T.Carrier ≤ B := by
   simpa [GroupTable.Carrier] using Nat.le_of_lt_succ T.1.isLt
 
-/-- The isomorphism classes having a finite representative of order at most `B`.
-The underlying class belongs to the existing `IsoClass`; no new quotient is introduced. -/
+/-- The isomorphism classes having a finite representative of order at most {lean}`B`.
+The underlying class belongs to the existing {name}`IsoClass`; no new quotient is introduced. -/
 abbrev BoundedGroupIsoClass (B : ℕ) :=
   {c : IsoClass // ∃ H : FiniteGrp.{0}, IsoClass.mk H = c ∧ Nat.card H ≤ B}
 
@@ -67,11 +75,11 @@ noncomputable instance {B : ℕ} (C : BoundedGroupIsoClass B) : Finite C.Carrier
 noncomputable instance {B : ℕ} (C : BoundedGroupIsoClass B) : Fintype C.Carrier :=
   Fintype.ofFinite C.Carrier
 
-/-- Every chosen carrier in the bounded family has order at most `B`. -/
+/-- Every chosen carrier in the bounded family has order at most {lean}`B`. -/
 theorem card_le {B : ℕ} (C : BoundedGroupIsoClass B) : Nat.card C.Carrier ≤ B :=
   (Classical.choose_spec C.property).2
 
-/-- Introduce a finite group of order at most `B` into the bounded family. -/
+/-- Introduce a finite group of order at most {lean}`B` into the bounded family. -/
 noncomputable def mk {B : ℕ} (G : Type*) [Group G] [Finite G]
     (hG : Nat.card G ≤ B) : BoundedGroupIsoClass B := by
   refine ⟨IsoClass.mk G, ?_⟩
@@ -113,7 +121,7 @@ The groups may lie in different universes, and each has its own bound witness. -
 
 end BoundedGroupIsoClass
 
-/-- There are only finitely many isomorphism classes of groups of order at most `B`. -/
+/-- There are only finitely many isomorphism classes of groups of order at most {lean}`B`. -/
 noncomputable instance (B : ℕ) : Finite (BoundedGroupIsoClass B) := by
   let f : GroupTable B → BoundedGroupIsoClass B :=
     fun T ↦ BoundedGroupIsoClass.mk T.Carrier T.card_le
@@ -133,7 +141,8 @@ noncomputable instance (B : ℕ) : Finite (BoundedGroupIsoClass B) := by
   exact (BoundedGroupIsoClass.val_mk T.Carrier T.card_le).trans
     ((IsoClass.mk_eq_mk_iff.mpr hTG).trans C.mk_representative)
 
-/-- Every finite group of order at most `B` is isomorphic to a unique member of the bounded family.
+/-- Every finite group of order at most {lean}`B` is isomorphic to a unique member of the bounded
+family.
 -/
 theorem existsUnique_boundedGroupIsoClass_mulEquiv (B : ℕ) (G : Type*) [Group G] [Finite G]
     (hG : Nat.card G ≤ B) :

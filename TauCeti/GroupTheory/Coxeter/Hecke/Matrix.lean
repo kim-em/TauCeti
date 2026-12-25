@@ -11,26 +11,28 @@ public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.Instances.Matrix
 
+set_option doc.verso true
+
 /-!
 # Regular Hecke matrices on a fixed carrier
 
 For any Coxeter system, we define the matrices of the rescaled regular Hecke generators
 without using a parameter-dependent quotient as their carrier. Their off-diagonal entries
-are `s`, their descent diagonal entries are `s² - 1`, and all other entries are zero.
+are $`s`, their descent diagonal entries are $`s^2 - 1`, and all other entries are zero.
 Both matrices are symmetric, commute with the opposite action, and satisfy the quadratic
 and braid relations, even at nonunit parameters. The relations follow from the regular operators in
-`TauCeti.GroupTheory.Coxeter.Hecke.Operator` by polynomial specialization.
+{module}`TauCeti.GroupTheory.Coxeter.Hecke.Operator` by polynomial specialization.
 
-At `s = √Q` their entries depend continuously on `Q`, including at `Q = 1`. For positive
-real parameters these are the regular Hecke matrices in orthonormal PBW coordinates.
-The type-A multiplication comparisons are in
-`TauCeti.Algebra.TypeAHeckeAlgebra.Regular.Matrix`; the orthonormality statement is in
-`TauCeti.Algebra.TypeAHeckeAlgebra.Regular.Form`. This fixed-carrier realization permits
-continuous finite-dimensional spectral projection and rank arguments.
+At $`s = \sqrt{Q}` their entries depend continuously on $`Q`, including at $`Q = 1`. For positive
+real parameters these are the regular Hecke matrices in orthonormal PBW coordinates. The type-A
+multiplication comparisons are in
+{module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.Regular.Matrix`; the orthonormality statement is
+in {module -checked}`TauCeti.Algebra.TypeAHeckeAlgebra.Regular.Form`. This fixed-carrier realization
+permits continuous finite-dimensional spectral projection and rank arguments.
 
 ## References
 
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999).
 -/
 
@@ -171,8 +173,8 @@ theorem commute_heckeLeftMatrix_heckeRightMatrix (i j : B) :
       (LinearMap.toMatrixAlgEquiv Finsupp.basisSingleOne) |>.eq
 
 open Classical in
-/-- The rescaled left regular Hecke matrix satisfies `(g_i + 1)(g_i - s²) = 0`
-even when `s` is not a unit. -/
+/-- The rescaled left regular Hecke matrix satisfies $`(g_i + 1)(g_i - s^2) = 0`
+even when {lean}`s` is not a unit. -/
 theorem heckeLeftMatrix_mul_self [DecidableEq W] (i : B) :
     heckeLeftMatrix cs s i * heckeLeftMatrix cs s i =
       (s ^ 2 - 1) • heckeLeftMatrix cs s i + s ^ 2 • 1 := by
@@ -189,8 +191,8 @@ theorem heckeLeftMatrix_mul_self [DecidableEq W] (i : B) :
   simp [cs.heckeLeftMul_mul_self, smul_add, smul_smul, mul_sub, sub_mul, sq, mul_assoc]
 
 open Classical in
-/-- The rescaled right regular Hecke matrix satisfies `(g_i + 1)(g_i - s²) = 0`
-even when `s` is not a unit. -/
+/-- The rescaled right regular Hecke matrix satisfies $`(g_i + 1)(g_i - s^2) = 0`
+even when {lean}`s` is not a unit. -/
 theorem heckeRightMatrix_mul_self [DecidableEq W] (i : B) :
     heckeRightMatrix cs s i * heckeRightMatrix cs s i =
       (s ^ 2 - 1) • heckeRightMatrix cs s i + s ^ 2 • 1 := by
@@ -283,16 +285,16 @@ theorem continuous_heckeRightMatrix (i : B) :
     (continuous_if_const _ (fun _ ↦ (continuous_id.pow 2).sub continuous_const)
       (fun _ ↦ continuous_const))
 
-/-- Left multiplication by `g_i` in the orthonormal regular carrier is continuous in
-`Q > 0`, and through `Q = 1`, when `q = √Q`. The entry formula extends continuously to
-all real `Q`; its interpretation as a Hecke module requires `Q > 0`. -/
+/-- Left multiplication by $`g_i` in the orthonormal regular carrier is continuous in
+$`Q > 0`, and through $`Q = 1`, when $`q = \sqrt{Q}`. The entry formula extends continuously to
+all real $`Q`; its interpretation as a Hecke module requires $`Q > 0`. -/
 @[fun_prop]
 theorem continuous_heckeLeftMatrix_sqrt (i : B) :
     Continuous (fun Q : ℝ ↦ heckeLeftMatrix cs (Real.sqrt Q) i) :=
   (continuous_heckeLeftMatrix cs i).comp Real.continuous_sqrt
 
-/-- Right multiplication by `g_i` in the orthonormal regular carrier is continuous in
-`Q > 0`, and through `Q = 1`, when `q = √Q`. -/
+/-- Right multiplication by $`g_i` in the orthonormal regular carrier is continuous in
+$`Q > 0`, and through $`Q = 1`, when $`q = \sqrt{Q}`. -/
 @[fun_prop]
 theorem continuous_heckeRightMatrix_sqrt (i : B) :
     Continuous (fun Q : ℝ ↦ heckeRightMatrix cs (Real.sqrt Q) i) :=

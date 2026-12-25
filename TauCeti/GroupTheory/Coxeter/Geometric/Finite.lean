@@ -13,59 +13,68 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Normed.Module.QuadraticMap
 import TauCeti.GroupTheory.Coxeter.Geometric.Transport
 import TauCeti.Topology.Algebra.QuadraticForm.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Coxeter groups and positive definite forms
 
-Let `cs : CoxeterSystem M W` be a Coxeter system with Coxeter matrix `M` on an arbitrary index type
-`I`, and let `B = CoxeterMatrix.geometricForm M` be the canonical bilinear form on `I →₀ ℝ`, with
-`B(αᵢ, αⱼ) = -cos (π / M i j)` on the simple roots `αᵢ`. This file proves the finiteness criterion
-for Coxeter groups: `W` is finite exactly when `I` is finite and `B` is positive definite
-(`CoxeterSystem.finite_iff_geometricForm_posDef`). It is the starting point of the classification
-of finite Coxeter groups, which classifies the positive definite Coxeter matrices instead.
+Let $`cs`, of type {forward_lean}`CoxeterSystem M W`, be a Coxeter system with Coxeter matrix $`M`
+on an arbitrary index type $`I`, and let {forward_lean}`B = CoxeterMatrix.geometricForm M` be the
+canonical bilinear form on {forward_lean}`I →₀ ℝ`, with
+$`B(\alpha_i, \alpha_j) = -\cos(\pi / M(i, j))` on the simple roots $`\alpha_i`. This file proves
+the finiteness criterion for Coxeter groups: $`W` is finite exactly when $`I` is finite and $`B` is
+positive definite ({forward}`CoxeterSystem.finite_iff_geometricForm_posDef`). It is the starting
+point of the classification of finite Coxeter groups, which classifies the positive definite Coxeter
+matrices instead.
 
-**A finite Coxeter group has a positive definite form.** Averaging the coordinate inner product
-over `W` gives a `W`-invariant symmetric positive definite form `B'`. Invariance under the `i`-th
-simple reflection, which negates `αᵢ` and fixes the hyperplane `B(αᵢ, ·) = 0`, forces
-`B'(αᵢ, ·) = cᵢ B(αᵢ, ·)` with `cᵢ = B'(αᵢ, αᵢ) > 0`. By symmetry of both forms `cᵢ = cⱼ` whenever
-`B(αᵢ, αⱼ) ≠ 0`, so `B` is the pullback of `B'` along the rescaling `αᵢ ↦ cᵢ^(-1/2) αᵢ`, and is
-positive definite. The last two steps use only a positive definite form invariant under the simple
-reflections, on an arbitrary index set (`CoxeterMatrix.geometricForm_posDef_of_invariant`); the
-average supplies one for a finite group (`CoxeterSystem.geometricForm_posDef_of_finite`).
+*A finite Coxeter group has a positive definite form.* Averaging the coordinate inner product over
+$`W` gives a $`W`-invariant symmetric positive definite form $`B'`. Invariance under the $`i`-th
+simple reflection, which negates $`\alpha_i` and fixes the hyperplane $`B(\alpha_i, \cdot) = 0`,
+forces $`B'(\alpha_i, \cdot) = c_i B(\alpha_i, \cdot)` with $`c_i = B'(\alpha_i, \alpha_i) > 0`. By
+symmetry of both forms $`c_i = c_j` whenever $`B(\alpha_i, \alpha_j) \ne 0`, so $`B` is the pullback
+of $`B'` along the rescaling $`\alpha_i \mapsto c_i^{-1/2} \alpha_i`, and is positive definite. The
+last two steps use only a positive definite form invariant under the simple reflections, on an
+arbitrary index set ({forward}`CoxeterMatrix.geometricForm_posDef_of_invariant`); the average
+supplies one for a finite group ({forward}`CoxeterSystem.geometricForm_posDef_of_finite`).
 
-**A positive definite form gives a finite Coxeter group.** Let `C` be the chamber of the vectors
-`x` with `B(αᵢ, x) > 0` for every `i`. The sign criterion
-(`CoxeterSystem.geometricRepresentation_single_neg_iff`) shows that `C` and `ρ(w) C` are disjoint
-for `w ≠ 1` (`CoxeterSystem.eq_one_of_forall_geometricForm_pos`), and this holds for every Coxeter
-system. When `I` is finite and `B` is positive definite, `C` is a nonempty open cone, the unit set
-`D = {x | B(x, x) < 1}` is bounded and `W`-invariant, and every `ρ(w)` preserves Lebesgue measure,
-being of determinant `±1`. The sets `ρ(w) (C ∩ D)` are then pairwise disjoint subsets of `D` of
-one common positive measure, so there are only finitely many of them
-(`CoxeterSystem.finite_of_geometricForm_posDef`). Here `ρ`, `C` and `D` are read in the coordinates
-`I → ℝ` of `CoxeterSystem.geometricRepresentationFun`, where Lebesgue measure lives.
+*A positive definite form gives a finite Coxeter group.* Let $`C` be the chamber of the vectors $`x`
+with $`B(\alpha_i, x) > 0` for every $`i`. The sign criterion
+({name}`CoxeterSystem.geometricRepresentation_single_neg_iff`) shows that $`C` and $`\rho(w) C` are
+disjoint for $`w \ne 1` ({forward}`CoxeterSystem.eq_one_of_forall_geometricForm_pos`), and this
+holds for every Coxeter system. When $`I` is finite and $`B` is positive definite, $`C` is a
+nonempty open cone, the unit set $`D = \{x \mid B(x, x) < 1\}` is bounded and $`W`-invariant, and
+every $`\rho(w)` preserves Lebesgue measure, being of determinant $`\pm1`. The sets
+$`\rho(w) (C \cap D)` are then pairwise disjoint subsets of $`D` of one common positive measure, so
+there are only finitely many of them ({forward}`CoxeterSystem.finite_of_geometricForm_posDef`). Here
+$`\rho`, $`C` and $`D` are read in the coordinates $`I \to \mathbb{R}` of
+{name}`CoxeterSystem.geometricRepresentationFun`, where Lebesgue measure lives.
 
-A positive definite form has no infinite entry (`CoxeterMatrix.ne_zero_of_geometricForm_posDef`),
-since `B` vanishes at `αᵢ + αⱼ` when `M i j = 0` and `i ≠ j`. For positive definiteness under
-restriction, see `CoxeterMatrix.geometricForm_posDef_of_eq` in
-`TauCeti.GroupTheory.Coxeter.Geometric.Comparison`.
+A positive definite form has no infinite entry
+({forward}`CoxeterMatrix.ne_zero_of_geometricForm_posDef`), since $`B` vanishes at
+$`\alpha_i + \alpha_j` when {forward_lean (ns := CoxeterMatrix)}`M i j = 0` and $`i \ne j`. For
+positive definiteness under restriction, see
+{name (scope := "TauCeti.GroupTheory.Coxeter.Geometric.Comparison")}`CoxeterMatrix.geometricForm_posDef_of_eq`
+in {module -checked}`TauCeti.GroupTheory.Coxeter.Geometric.Comparison`.
 
 ## Main results
 
-* `CoxeterMatrix.geometricForm_posDef_of_invariant`: a positive definite form invariant under the
-  simple reflections makes the canonical form positive definite.
-* `CoxeterMatrix.ne_zero_of_geometricForm_posDef`: a positive definite canonical form has no
-  infinite entry.
-* `CoxeterSystem.eq_one_of_forall_geometricForm_pos`: an element of `W` that maps a vector of the
-  chamber into the chamber is the identity.
-* `CoxeterSystem.geometricForm_posDef_of_finite`: the canonical form of a finite Coxeter group is
-  positive definite.
-* `CoxeterSystem.finite_of_geometricForm_posDef`: a Coxeter group with finitely many generators and
-  positive definite canonical form is finite.
-* `CoxeterSystem.finite_iff_geometricForm_posDef`: **the finiteness criterion**.
+* {forward}`CoxeterMatrix.geometricForm_posDef_of_invariant`: a positive definite form invariant
+  under the simple reflections makes the canonical form positive definite.
+* {forward}`CoxeterMatrix.ne_zero_of_geometricForm_posDef`: a positive definite canonical form has
+  no infinite entry.
+* {forward}`CoxeterSystem.eq_one_of_forall_geometricForm_pos`: an element of $`W` that maps a vector
+  of the chamber into the chamber is the identity.
+* {forward}`CoxeterSystem.geometricForm_posDef_of_finite`: the canonical form of a finite Coxeter
+  group is positive definite.
+* {forward}`CoxeterSystem.finite_of_geometricForm_posDef`: a Coxeter group with finitely many
+  generators and positive definite canonical form is finite.
+* {forward}`CoxeterSystem.finite_iff_geometricForm_posDef`: *the finiteness criterion*.
 
 ## References
 
-* M. W. Davis, *The Geometry and Topology of Coxeter Groups*, Princeton University Press (2008),
+* M. W. Davis, _The Geometry and Topology of Coxeter Groups_, Princeton University Press (2008),
   Lemma 6.6.1 and Theorem 6.12.9.
 -/
 
@@ -90,8 +99,8 @@ private theorem geometricForm_pos_of_pos {u x : I →₀ ℝ} (hu : 0 < u)
   refine Finset.sum_pos' (fun j _ ↦ mul_nonneg (hu.le j) (hx j).le) ⟨i, hi, mul_pos ?_ (hx i)⟩
   exact lt_of_le_of_ne (hu.le i) (Finsupp.mem_support_iff.mp hi).symm
 
-/-- A form invariant under the `i`-th simple reflection is proportional to the canonical form on the
-`i`-th simple root: `B'(αᵢ, y) = B'(αᵢ, αᵢ) B(αᵢ, y)`. -/
+/-- A form invariant under the {lean}`i`-th simple reflection is proportional to the canonical form
+on the {lean}`i`-th simple root: $`B'(\alpha_i, y) = B'(\alpha_i, \alpha_i) B(\alpha_i, y)`. -/
 private theorem apply_single_eq_mul_geometricForm (B' : LinearMap.BilinForm ℝ (I →₀ ℝ)) (i : I)
     (h : ∀ y, B' (M.geometricReflection i (single i 1)) (M.geometricReflection i y) =
       B' (single i 1) y) (y : I →₀ ℝ) :
@@ -101,11 +110,12 @@ private theorem apply_single_eq_mul_geometricForm (B' : LinearMap.BilinForm ℝ 
     LinearMap.neg_apply, map_sub, map_smul, smul_eq_mul] at hy
   linarith
 
-/-- **A positive definite form preserved by the simple reflections makes the canonical form
-positive definite.** Let `B'` be a positive definite bilinear form on `I →₀ ℝ` invariant under every
-simple reflection; after symmetrizing, `B'(αᵢ, ·) = cᵢ B(αᵢ, ·)` with `cᵢ = B'(αᵢ, αᵢ) > 0`, and the
-canonical form is the pullback of `B'` along the rescaling `αᵢ ↦ cᵢ^(-1/2) αᵢ`, hence positive
-definite. The index set is arbitrary. -/
+/-- *A positive definite form preserved by the simple reflections makes the canonical form positive
+definite.* Let {lean}`B'` be a positive definite bilinear form on {lean}`I →₀ ℝ` invariant under
+every simple reflection; after symmetrizing, $`B'(\alpha_i, \cdot) = c_i B(\alpha_i, \cdot)` with
+$`c_i = B'(\alpha_i, \alpha_i) > 0`, and the canonical form is the pullback of {lean}`B'` along the
+rescaling $`\alpha_i \mapsto c_i^{-1/2} \alpha_i`, hence positive definite. The index set is
+arbitrary. -/
 theorem geometricForm_posDef_of_invariant {B' : LinearMap.BilinForm ℝ (I →₀ ℝ)}
     (hpos : B'.toQuadraticMap.PosDef)
     (hinv : ∀ i x y, B' (M.geometricReflection i x) (M.geometricReflection i y) = B' x y) :
@@ -143,8 +153,8 @@ theorem geometricForm_posDef_of_invariant {B' : LinearMap.BilinForm ℝ (I →�
   rw [LinearMap.BilinMap.toQuadraticMap_apply, hform, LinearMap.compl₁₂_apply]
   exact hSpos _ fun h ↦ hx (linearIndependent_iff.mp hΔ x h)
 
-/-- **A positive definite canonical form has no infinite entry**: at an entry `M i j = 0`, read as
-`∞`, with `i ≠ j`, the canonical form vanishes at `αᵢ + αⱼ`. -/
+/-- *A positive definite canonical form has no infinite entry*: at an entry {lean}`M i j = 0`, read
+as $`\infty`, with $`i \ne j`, the canonical form vanishes at $`\alpha_i + \alpha_j`. -/
 theorem ne_zero_of_geometricForm_posDef (hB : M.geometricForm.toQuadraticMap.PosDef) (i j : I) :
     M i j ≠ 0 := by
   rcases eq_or_ne i j with rfl | hij
@@ -156,8 +166,8 @@ theorem ne_zero_of_geometricForm_posDef (hB : M.geometricForm.toQuadraticMap.Pos
   rw [LinearMap.BilinMap.toQuadraticMap_apply] at h
   simp [M.geometricForm_comm (single j 1) (single i 1), h0] at h
 
-/-- When the canonical form is positive definite and `I` is finite, the chamber is nonempty: some
-vector pairs positively with every simple root. -/
+/-- When the canonical form is positive definite and {lean}`I` is finite, the chamber is nonempty:
+some vector pairs positively with every simple root. -/
 private theorem exists_forall_geometricForm_pos [Finite I]
     (hB : M.geometricForm.toQuadraticMap.PosDef) :
     ∃ x : I →₀ ℝ, ∀ i, 0 < M.geometricForm (single i 1) x := by
@@ -212,9 +222,9 @@ variable {I W : Type*} [Group W] {M : CoxeterMatrix I} (cs : CoxeterSystem M W)
 
 /-! ### The chamber -/
 
-/-- **The chamber meets its translates only for the identity.** If a vector `x` and its image
-`ρ(w) x` both lie in the chamber, the set of vectors pairing positively with every simple root, then
-`w = 1`. No finiteness or definiteness hypothesis is needed. -/
+/-- *The chamber meets its translates only for the identity.* If a vector {lean}`x` and its image
+$`\rho(w) x` both lie in the chamber, the set of vectors pairing positively with every simple root,
+then $`w = 1`. No finiteness or definiteness hypothesis is needed. -/
 theorem eq_one_of_forall_geometricForm_pos {w : W} {x : I →₀ ℝ}
     (hx : ∀ i, 0 < M.geometricForm (single i 1) x)
     (hwx : ∀ i, 0 < M.geometricForm (single i 1) (cs.geometricRepresentation w x)) : w = 1 := by
@@ -232,9 +242,9 @@ theorem eq_one_of_forall_geometricForm_pos {w : W} {x : I →₀ ℝ}
 /-! ### Finite Coxeter groups have positive definite forms -/
 
 include cs in
-/-- **The canonical form of a finite Coxeter group is positive definite.** Averaging the coordinate
-inner product over `W` gives a positive definite form invariant under the simple reflections, to
-which `CoxeterMatrix.geometricForm_posDef_of_invariant` applies. -/
+/-- *The canonical form of a finite Coxeter group is positive definite.* Averaging the coordinate
+inner product over {lean}`W` gives a positive definite form invariant under the simple reflections,
+to which {name}`CoxeterMatrix.geometricForm_posDef_of_invariant` applies. -/
 theorem geometricForm_posDef_of_finite [Finite W] : M.geometricForm.toQuadraticMap.PosDef := by
   have : Finite I := .of_injective _ cs.simple_injective
   have := Fintype.ofFinite I
@@ -263,7 +273,7 @@ section Finite
 
 variable [Finite I]
 
-/-- The transported geometric representation has determinant `±1`, its simple reflections being
+/-- The transported geometric representation has determinant $`\pm1`, its simple reflections being
 involutions. -/
 private theorem abs_det_geometricRepresentationFun (w : W) :
     |LinearMap.det (cs.geometricRepresentationFun w)| = 1 := by
@@ -277,8 +287,8 @@ private theorem abs_det_geometricRepresentationFun (w : W) :
   | mul w w' hw hw' => rw [map_mul, map_mul, abs_mul, hw, hw', mul_one]
 
 include cs in
-/-- **A Coxeter group with finitely many generators and positive definite canonical form is
-finite.** -/
+/-- *A Coxeter group with finitely many generators and positive definite canonical form is
+finite.* -/
 theorem finite_of_geometricForm_posDef (hB : M.geometricForm.toQuadraticMap.PosDef) :
     Finite W := by
   have := Fintype.ofFinite I
@@ -321,7 +331,7 @@ theorem finite_of_geometricForm_posDef (hB : M.geometricForm.toQuadraticMap.PosD
 end Finite
 
 include cs in
-/-- **The finiteness criterion for Coxeter groups.** A Coxeter group is finite exactly when its
+/-- *The finiteness criterion for Coxeter groups.* A Coxeter group is finite exactly when its
 index set is finite and its canonical bilinear form is positive definite. The index set is
 arbitrary. -/
 theorem finite_iff_geometricForm_posDef :

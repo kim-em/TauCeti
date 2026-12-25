@@ -13,19 +13,21 @@ public import TauCeti.GroupTheory.FixedSubgroup.TwistedConj
 import Mathlib.GroupTheory.Rank
 import TauCeti.GroupTheory.FixedSubgroup.Lang
 
+set_option doc.verso true
+
 /-!
 # Shintani norm classes
 
-A Lang lift `x` of `δ`, with `x⁻¹ * F x = δ`, gives the norm representative
-`F^d x * x⁻¹` when `δ` is fixed by `F^d`. The resulting conjugacy class in the fixed subgroup
-of `F` depends only on the twisted conjugacy class of `δ`. The correspondence is a bijection
-when left and right Lang lifts exist for the points of the respective fixed subgroups.
-Conjugation by the Lang lift identifies the twisted stabilizer with the ordinary centralizer,
-giving the norm fiber count by orbit–stabilizer. These are the group-theoretic steps in
-Shintani descent, before identifying the fixed subgroups with groups of rational points.
+A Lang lift $`x` of $`\delta`, with $`x^{-1} \cdot F(x) = \delta`, gives the norm representative
+$`F^d(x) \cdot x^{-1}` when $`\delta` is fixed by $`F^d`. The resulting conjugacy class in the fixed
+subgroup of $`F` depends only on the twisted conjugacy class of $`\delta`. The correspondence is a
+bijection when left and right Lang lifts exist for the points of the respective fixed subgroups.
+Conjugation by the Lang lift identifies the twisted stabilizer with the ordinary centralizer, giving
+the norm fiber count by orbit–stabilizer. These are the group-theoretic steps in Shintani descent,
+before identifying the fixed subgroups with groups of rational points.
 
 The construction uses the Lang-lift description of the norm from T. Shintani,
-*Two remarks on irreducible characters of finite general linear groups*, J. Math. Soc. Japan
+_Two remarks on irreducible characters of finite general linear groups_, J. Math. Soc. Japan
 28 (1976), 396–414.
 -/
 
@@ -40,23 +42,23 @@ variable {G : Type*} [Group G] (F : Monoid.End G) (d : ℕ)
 local notation "G₁" => fixedSubgroup F
 local notation "Gₙ" => fixedSubgroup ((F ^ d : Monoid.End G) : G →* G)
 
-/-- The ordinary representative obtained from a Lang lift of a point fixed by `F^d`. -/
+/-- The ordinary representative obtained from a Lang lift of a point fixed by $`F^d`. -/
 def shintaniNormRep (δ : Gₙ) (x : G) (hx : x⁻¹ * F x = δ) : G₁ :=
   ⟨(F ^ d) x * x⁻¹,
     (F.map_mul_inv_eq_self_iff_map_inv_mul_eq_self (F ^ d) (Commute.self_pow F d) x).mpr
       (hx.symm ▸ δ.property)⟩
 
-/-- The representative is the right Lang defect of the same lift, for `F^d`. -/
+/-- The representative is the right Lang defect of the same lift, for $`F^d`. -/
 @[simp] theorem coe_shintaniNormRep (δ : Gₙ) (x : G) (hx : x⁻¹ * F x = δ) :
     (F.shintaniNormRep d δ x hx : G) = (F ^ d) x * x⁻¹ := (rfl)
 
-/-- The twisted representative obtained from a right Lang lift of an `F`-fixed point. -/
+/-- The twisted representative obtained from a right Lang lift of an {lean}`F`-fixed point. -/
 def shintaniTwistedRep (γ : G₁) (x : G) (hx : (F ^ d) x * x⁻¹ = γ) : Gₙ :=
   ⟨x⁻¹ * F x,
     (F.map_mul_inv_eq_self_iff_map_inv_mul_eq_self (F ^ d) (Commute.self_pow F d) x).mp
       (hx.symm ▸ γ.property)⟩
 
-/-- The twisted representative is the left Lang defect of the same lift, for `F`. -/
+/-- The twisted representative is the left Lang defect of the same lift, for {lean}`F`. -/
 @[simp] theorem coe_shintaniTwistedRep (γ : G₁) (x : G) (hx : (F ^ d) x * x⁻¹ = γ) :
     (F.shintaniTwistedRep d γ x hx : G) = x⁻¹ * F x := (rfl)
 
@@ -71,8 +73,8 @@ theorem isConj_twistedNorm_shintaniNormRep (δ : Gₙ) (x : G) (hx : x⁻¹ * F 
   rw [coe_shintaniNormRep, ← hx, hnorm]
   group
 
-/-- For any two Lang lifts, their ordinary representatives are conjugate in `G^F` exactly
-when the original points are twisted conjugate in `G^(F^d)`. -/
+/-- For any two Lang lifts, their ordinary representatives are conjugate in $`G^F` exactly
+when the original points are twisted conjugate in $`G^{F^d}`. -/
 theorem isConj_shintaniNormRep_iff {a b : Gₙ} {x z : G}
     (hx : x⁻¹ * F x = a) (hz : z⁻¹ * F z = b) :
     IsConj (F.shintaniNormRep d a x hx) (F.shintaniNormRep d b z hz) ↔
@@ -185,9 +187,9 @@ private theorem shintaniClassOf_eq {δ : Gₙ} {x : G} (hx : x⁻¹ * F x = δ) 
   ConjClasses.mk_eq_mk_iff_isConj.mpr <| (F.isConj_shintaniNormRep_iff d _ hx).mpr rfl
 
 include hF hFd in
-/-- The Shintani correspondence: if points in `G^(F^d)` admit left Lang lifts for `F`
-and points in `G^F` admit right Lang lifts for `F^d`, the `F`-twisted conjugacy classes in
-`G^(F^d)` correspond bijectively to ordinary conjugacy classes in `G^F`. -/
+/-- The Shintani correspondence: if points in $`G^{F^d}` admit left Lang lifts for {lean}`F`
+and points in $`G^F` admit right Lang lifts for $`F^d`, the {lean}`F`-twisted conjugacy classes in
+$`G^{F^d}` correspond bijectively to ordinary conjugacy classes in $`G^F`. -/
 noncomputable def shintaniNormClassEquiv :
     (F.fixedSubgroupPowEnd d).TwistedConjClasses ≃ ConjClasses G₁ := by
   refine Equiv.ofBijective (TwistedConjClasses.lift (shintaniClassOf F d hF) fun y δ ↦
@@ -243,9 +245,9 @@ theorem card_orbit_twistedConjAction_mul_card_fixedSubgroup {δ : Gₙ} {x : G} 
   rw [← hG, ← ho, ← hcent, ← hstab, ← ht]
   ac_rfl
 
-/-- The element-level norm fiber over `C` and the conjugacy class `C` have the same proportion
-of their respective fixed subgroups, in cross-multiplied form. The identity uses `Nat.card`,
-which is zero for infinite types. -/
+/-- The element-level norm fiber over {lean}`C` and the conjugacy class {lean}`C` have the same
+proportion of their respective fixed subgroups, in cross-multiplied form. The identity uses
+{name}`Nat.card`, which is zero for infinite types. -/
 theorem card_shintaniNormClassEquiv_comp_mk_fiber_mul
     (hF : ∀ δ : Gₙ, ∃ x : G, x⁻¹ * F x = δ)
     (hFd : ∀ γ : G₁, ∃ x : G, (F ^ d) x * x⁻¹ = γ) (C : ConjClasses G₁) :

@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.Order.Ring.IsNonarchimedean
 public import Mathlib.Analysis.Normed.Group.Seminorm
 public import TauCeti.GroupTheory.DoubleCoset.DeltaForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauge bounds for delta forms
@@ -17,18 +20,21 @@ charges one copy of its size per element of the stabilizer. A nonarchimedean gau
 only the largest term, so there is no stabilizer factor in the local bound. The seminorm may
 vary with the evaluation point, as happens when measuring coefficients in local frames.
 
-These estimates follow the argument for `New.Rows.weylGauge_deltaForm_le` and
-`New.Rows.weylNormSq_deltaForm_le` in `src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean` of
+These estimates follow the argument for the source's lemma bounding the Weyl gauge of a delta form
+(weylGauge\_deltaForm\_le in the New.Rows namespace) and the source's lemma bounding the squared
+Weyl norm of a delta form in [src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean][PAdicGauge] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh)
 (Apache 2.0, Copyright 2026 Anthropic, PBC). This file ports TauCetiProject/TauCeti#49227 by
 sqrt-of-2.
 
 ## Main results
 
-* `TauCeti.seminorm_deltaForm_le_natCard_mul`: a delta form is at most the stabilizer order times
-  the size of its coefficient, for pointwise seminorms nonincreasing under the transports.
-* `TauCeti.seminorm_deltaForm_le_of_isNonarchimedean`: for nonarchimedean seminorms, the bound
-  holds with no stabilizer factor.
+* {forward}`TauCeti.seminorm_deltaForm_le_natCard_mul`: a delta form is at most the stabilizer order
+  times the size of its coefficient, for pointwise seminorms nonincreasing under the transports.
+* {forward}`TauCeti.seminorm_deltaForm_le_of_isNonarchimedean`: for nonarchimedean seminorms, the
+  bound holds with no stabilizer factor.
+
+[PAdicGauge]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean
 -/
 
 public section
@@ -67,9 +73,9 @@ theorem seminorm_deltaForm_le_natCard_mul (χ : K →* M) (p : G → F) (x : G) 
 /-- If the pointwise seminorms are nonincreasing under the transports of the coefficient, a
 nonarchimedean gauge of a delta form is at most the gauge of its defining coefficient, with no
 stabilizer-order factor. The pointwise seminorm can vary with the evaluation point,
-and only the seminorm at the evaluation point `y` need be nonarchimedean. No finiteness
+and only the seminorm at the evaluation point {lean}`y` need be nonarchimedean. No finiteness
 assumption is needed: if the sum has infinitely many nonzero terms, the delta form is zero by
-the convention for `finsum`. -/
+the convention for {name}`finsum`. -/
 theorem seminorm_deltaForm_le_of_isNonarchimedean (χ : K →* M) (p : G → F) (x : G) (v : W)
     (h : ∀ (γ : Γ) (k : K), p ((γ : G) * x * k) (χ k • γ • v) ≤ p x v) (y : G)
     (hp : IsNonarchimedean (p y)) : p y (deltaForm Γ χ x v y) ≤ p x v := by

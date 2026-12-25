@@ -12,88 +12,105 @@ public import Mathlib.GroupTheory.DoubleCoset
 import Mathlib.Tactic.Group
 import TauCeti.GroupTheory.DoubleCoset.Inv
 import TauCeti.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double cosets as orbits
 
-For subgroups `H` and `K` of a group `G`, a double coset is an orbit in two ways.
+For subgroups $`H` and $`K` of a group $`G`, a double coset is an orbit in two ways.
 
-The double coset `KsH` is the preimage in `G` of the `K`-orbit of the coset `sH`
-(`TauCeti.preimage_orbit_eq_doubleCoset`), so the partition of `G ⧸ H` into `K`-orbits is the
-partition of `G` into `K`-`H` double cosets.
+The double coset $`KsH` is the preimage in $`G` of the $`K`-orbit of the coset $`sH`
+({forward}`TauCeti.preimage_orbit_eq_doubleCoset`), so the partition of $`G / H` into $`K`-orbits is
+the partition of $`G` into $`K`-$`H` double cosets.
 
-Globally, the diagonal action of `G` on `(G ⧸ H) × (G ⧸ K)` has
-orbits in bijection with the double cosets `H \ G / K`: the orbit of `(aH, bK)` is recorded by the
-double coset `H a⁻¹ b K`, and every orbit meets the slice `{(H, gK) | g : G}`.
+Globally, the diagonal action of $`G` on $`(G / H) \times (G / K)` has orbits in bijection with the
+double cosets $`H \backslash G / K`: the orbit of $`(aH, bK)` is recorded by the double coset
+$`H a^{-1} b K`, and every orbit meets the slice $`\{(H, gK) \mid g \in G\}`.
 
 Combining that bijection with Burnside's lemma counts double cosets by a sum of fixed-point
 numbers, which is the group-theoretic half of the statement that the permutation character of
-`G` on `G ⧸ H` pairs with the permutation character on `G ⧸ K` to `#(H \ G / K)`.
+$`G` on $`G / H` pairs with the permutation character on $`G / K` to $`\#(H \backslash G / K)`.
 
 ## Main definitions
 
-* `TauCeti.doubleCosetEquivOrbitQuotient`: the bijection
-  `H \ G / K ≃ ((G ⧸ H) × (G ⧸ K)) / G`.
-* `TauCeti.doubleCosetQuotientEquivOrbitRelQuotient`: the class set `Γ \ G / J` as the orbit
-  space of `J` acting on `G ⧸ Γ`, by `Γ g J ↦ J • g⁻¹ Γ`.
-* `TauCeti.orbitRelQuotientEquivOrbitRelQuotient`: the orbits of `J` on `G ⧸ Γ` correspond to
-  the orbits of `Γ` on `G ⧸ J`, by `J • gΓ ↦ Γ • g⁻¹J`.
-* `TauCeti.orbitOfCosetTranslate`: the `𝒢`-orbit a class in `ℋ ⧸ 𝒢.subgroupOf ℋ` translates a
-  point into — the index map along which a coset sum is regrouped into an orbit sum.
-* `Subgroup.orbitOfRightCoset`: for a subgroup `Γ` and a point `v`, the map `Γ g ↦ Γ (g • v)`
-  from right cosets of `Γ` to `Γ`-orbits induced by the orbit map of `v`.
+* {forward}`TauCeti.doubleCosetEquivOrbitQuotient`: the bijection
+  $`H \backslash G / K \simeq ((G / H) \times (G / K)) / G`.
+* {forward}`TauCeti.doubleCosetQuotientEquivOrbitRelQuotient`: the class set
+  $`\Gamma \backslash G / J` as the orbit space of $`J` acting on $`G / \Gamma`, by
+  $`\Gamma g J \mapsto J \cdot g^{-1} \Gamma`.
+* {forward}`TauCeti.orbitRelQuotientEquivOrbitRelQuotient`: the orbits of $`J` on $`G / \Gamma`
+  correspond to the orbits of $`\Gamma` on $`G / J`, by
+  $`J \cdot g\Gamma \mapsto \Gamma \cdot g^{-1}J`.
+* {forward}`TauCeti.orbitOfCosetTranslate`: the $`\mathcal{G}`-orbit a class in
+  $`\mathcal{H} / \mathcal{G}` translates a point into — the index map along which a coset sum is
+  regrouped into an orbit sum.
+* {forward}`Subgroup.orbitOfRightCoset`: for a subgroup $`\Gamma` and a point $`v`, the map
+  $`\Gamma g \mapsto \Gamma (g \cdot v)` from right cosets of $`\Gamma` to $`\Gamma`-orbits induced
+  by the orbit map of $`v`.
 
 ## Main statements
 
-* `TauCeti.mem_doubleCoset_iff_mk_mem_orbit`: an element lies in `KsH` exactly when its coset
-  lies in the `K`-orbit of `sH`.
-* `TauCeti.orbitRel_smul_iff_mem_doubleCoset_stabilizer`: the same for an arbitrary action —
-  two translates of a point share a `K`-orbit exactly when the translating elements share a
-  `K`-`stabilizer` double coset.
-* `TauCeti.orbitOfCosetTranslate_eq_iff`: the fibres of that index map are the orbits of
-  `stabilizer ℋ p` on `ℋ ⧸ 𝒢.subgroupOf ℋ`, so a fibre count is an orbit-stabiliser count.
-* `TauCeti.card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_coset`: that count, carried out —
-  the fibre size times the order of the stabiliser of the class inside `stabilizer ℋ p` is the
-  order of `stabilizer ℋ p`.
-* `TauCeti.orbitOfCosetTranslate_smul`: translating the point by `u ∈ ℋ` translates the coset
-  argument by `u⁻¹`, so a sum over the cosets depends only on the `ℋ`-orbit of the point.
-* `TauCeti.card_fiber_orbitOfCosetTranslate_mul_cardStabilizerOnOrbit`: the multiplicity identity
-  behind regrouping a sum over `ℋ ⧸ 𝒢.subgroupOf ℋ` into a sum over `𝒢`-orbits — the fibre size
-  times the stabiliser order on the orbit is `|stabilizer ℋ p|`, with
-  `TauCeti.card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_inv_smul` its form at a chosen
-  representative. Stated multiplicatively, so it holds also when the stabilisers are infinite
-  (`Nat.card = 0`).
-* `TauCeti.card_fiber_orbitOfCosetTranslate_eq_relIndex`: the fibre size itself, as the relative
-  index of the stabilisers of the translate `h⁻¹ • p` in `𝒢` and in `ℋ`; this determines the
-  fibre also when the stabilisers are infinite.
-* `Subgroup.ncard_fiber_orbitOfRightCoset_eq_relIndex`: the fibre of `Subgroup.orbitOfRightCoset`
-  over the orbit of `x ∈ G • v` has `Γ.relIndex (stabilizer G x)` elements, the right-coset
-  counterpart of `TauCeti.card_fiber_orbitOfCosetTranslate_eq_relIndex` taken in `G` itself.
-* `TauCeti.preimage_orbit_eq_doubleCoset`: the double coset `KsH` is the preimage of the
-  `K`-orbit of `sH`.
-* `TauCeti.card_doubleCosetQuotient_eq_card_orbitQuotient`: the two sides of that bijection have
-  the same cardinality.
-* `TauCeti.mem_orbit_iff_inv_mem_doubleCoset`: `(yH, K)` lies in the orbit of `(H, gK)` exactly
-  when `y⁻¹ ∈ H g K`; `TauCeti.mk_mem_orbit_iff_inv_mul_mem_doubleCoset` is the same for a general
-  pair `(xH, yK)`, with `x⁻¹ y` in place of `y⁻¹`, and
-  `TauCeti.mk_one_mem_orbit_iff_mem_doubleCoset` specialises it to `(H, yK)` and `y ∈ H g K`.
-* `TauCeti.doubleCoset_eq_iUnion_op_out_inv_smul`: the inverses `t.out⁻¹` of representatives of
-  the left cosets `t` with `t.out⁻¹ ∈ H g K` represent the right cosets of `H` in `H g K`, without
-  repetition by `QuotientGroup.op_out_inv_smul_injective`.
-* `TauCeti.sum_card_fixedBy_mul_card_fixedBy_eq_card_doubleCosetQuotient_mul_card_group`:
+* {forward}`TauCeti.mem_doubleCoset_iff_mk_mem_orbit`: an element lies in $`KsH` exactly when its
+  coset lies in the $`K`-orbit of $`sH`.
+* {forward}`TauCeti.orbitRel_smul_iff_mem_doubleCoset_stabilizer`: the same for an arbitrary action
+  — two translates of a point share a $`K`-orbit exactly when the translating elements share a
+  $`K`-{name}`MulAction.stabilizer` double coset.
+* {forward}`TauCeti.orbitOfCosetTranslate_eq_iff`: the fibres of that index map are the orbits of
+  $`\operatorname{stabilizer}(\mathcal{H}, p)` on $`\mathcal{H} / \mathcal{G}` (with $`\mathcal{G}`
+  viewed in $`\mathcal{H}` by {name}`Subgroup.subgroupOf`), so a fibre count is an orbit-stabiliser
+  count.
+* {forward}`TauCeti.card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_coset`: that count, carried
+  out — the fibre size times the order of the stabiliser of the class inside
+  $`\operatorname{stabilizer}(\mathcal{H}, p)` is the order of
+  $`\operatorname{stabilizer}(\mathcal{H}, p)`.
+* {forward}`TauCeti.orbitOfCosetTranslate_smul`: translating the point by $`u \in \mathcal{H}`
+  translates the coset argument by $`u^{-1}`, so a sum over the cosets depends only on the
+  $`\mathcal{H}`-orbit of the point.
+* {forward}`TauCeti.card_fiber_orbitOfCosetTranslate_mul_cardStabilizerOnOrbit`: the multiplicity
+  identity behind regrouping a sum over $`\mathcal{H} / \mathcal{G}` (with $`\mathcal{G}` viewed in
+  $`\mathcal{H}` by {name}`Subgroup.subgroupOf`) into a sum over $`\mathcal{G}`-orbits — the fibre
+  size times the stabiliser order on the orbit is $`|\operatorname{stabilizer}(\mathcal{H}, p)|`,
+  with {forward}`TauCeti.card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_inv_smul` its form at
+  a chosen representative. Stated multiplicatively, so it holds also when the stabilisers are
+  infinite ({lean}`Nat.card = 0`).
+* {forward}`TauCeti.card_fiber_orbitOfCosetTranslate_eq_relIndex`: the fibre size itself, as the
+  relative index of the stabilisers of the translate $`h^{-1} \cdot p` in $`\mathcal{G}` and in
+  $`\mathcal{H}`; this determines the fibre also when the stabilisers are infinite.
+* {forward}`Subgroup.ncard_fiber_orbitOfRightCoset_eq_relIndex`: the fibre of
+  {forward}`Subgroup.orbitOfRightCoset` over the orbit of $`x \in G \cdot v` has
+  $`\operatorname{relIndex}(\Gamma, \operatorname{stabilizer}(G, x))` ({name}`Subgroup.relIndex`)
+  elements, the right-coset counterpart of
+  {forward}`TauCeti.card_fiber_orbitOfCosetTranslate_eq_relIndex` taken in $`G` itself.
+* {forward}`TauCeti.preimage_orbit_eq_doubleCoset`: the double coset $`KsH` is the preimage of the
+  $`K`-orbit of $`sH`.
+* {forward}`TauCeti.card_doubleCosetQuotient_eq_card_orbitQuotient`: the two sides of that bijection
+  have the same cardinality.
+* {forward}`TauCeti.mem_orbit_iff_inv_mem_doubleCoset`: $`(yH, K)` lies in the orbit of $`(H, gK)`
+  exactly when $`y^{-1} \in H g K`; {forward}`TauCeti.mk_mem_orbit_iff_inv_mul_mem_doubleCoset` is
+  the same for a general pair $`(xH, yK)`, with $`x^{-1} y` in place of $`y^{-1}`, and
+  {forward}`TauCeti.mk_one_mem_orbit_iff_mem_doubleCoset` specialises it to $`(H, yK)` and
+  $`y \in H g K`.
+* {forward}`TauCeti.doubleCoset_eq_iUnion_op_out_inv_smul`: the inverses
+  $`\operatorname{out}(t)^{-1}` of representatives of the left cosets $`t` with
+  $`\operatorname{out}(t)^{-1} \in H g K` represent the right cosets of $`H` in $`H g K`, without
+  repetition by {name}`QuotientGroup.op_out_inv_smul_injective`.
+* {forward}`TauCeti.sum_card_fixedBy_mul_card_fixedBy_eq_card_doubleCosetQuotient_mul_card_group`:
   Burnside's lemma read through that bijection,
-  `∑ g, |(G ⧸ H)^g| * |(G ⧸ K)^g| = #(H \ G / K) * |G|`.
+  $`\sum_g |(G / H)^g| \cdot |(G / K)^g| = \#(H \backslash G / K) \cdot |G|`.
 
 ## Implementation notes
 
-Mathlib's `DoubleCoset.Quotient (H : Set G) K` takes the two subgroups as sets, and its
-representatives multiply as `h * a * k`. The bijection below is built from the slice map
-`g ↦ orbit of (H, gK)`, which is surjective because `a • (H, a⁻¹bK) = (aH, bK)`, and injective
-because the pair `(aH, bK)` determines `H a⁻¹ b K`.
+Mathlib's {name}`DoubleCoset.Quotient` applied to $`H`, as a {name}`Set` of $`G`, and to $`K` takes
+the two subgroups as sets, and its representatives multiply as $`h \cdot a \cdot k`. The bijection
+below is built from the slice map $`g \mapsto` the orbit of $`(H, gK)`, which is surjective because
+$`a \cdot (H, a^{-1}bK) = (aH, bK)`, and injective because the pair $`(aH, bK)` determines
+$`H a^{-1} b K`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Chapter 7.3.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Chapter 7.3.
 -/
 
 public section
@@ -106,8 +123,8 @@ variable {G : Type*} [Group G]
 
 section SingleCoset
 
-/-- The double coset `KsH` consists exactly of those `x` whose class in `G ⧸ H` lies in the
-`K`-orbit of the class of `s`. -/
+/-- The double coset $`KsH` consists exactly of those {lean}`x` whose class in $`G / H` lies in the
+{lean}`K`-orbit of the class of {lean}`s`. -/
 @[simp]
 theorem mem_doubleCoset_iff_mk_mem_orbit (s : G) (H K : Subgroup G) {x : G} :
     x ∈ DoubleCoset.doubleCoset s (K : Set G) (H : Set G) ↔
@@ -126,8 +143,9 @@ theorem mem_doubleCoset_iff_mk_mem_orbit (s : G) (H K : Subgroup G) {x : G} :
       smul_eq_mul, QuotientGroup.eq] at hkx
     exact ⟨k, k.property, ((k : G) * s)⁻¹ * x, hkx, (mul_inv_cancel_left _ _).symm⟩
 
-/-- The double coset `KsH` is the preimage, under `G → G ⧸ H`, of the `K`-orbit of the coset `sH`.
-So the partition of `G` into `K`-`H` double cosets is the partition of `G ⧸ H` into `K`-orbits. -/
+/-- The double coset $`KsH` is the preimage, under $`G \to G / H`, of the {lean}`K`-orbit of the
+coset $`sH`. So the partition of {lean}`G` into {lean}`K`-{lean}`H` double cosets is the partition
+of $`G / H` into {lean}`K`-orbits. -/
 theorem preimage_orbit_eq_doubleCoset (s : G) (H K : Subgroup G) :
     QuotientGroup.mk ⁻¹' (orbit K ((s : G ⧸ H)))
       = DoubleCoset.doubleCoset s (K : Set G) (H : Set G) :=
@@ -139,16 +157,16 @@ section Orbits
 
 variable (H K : Subgroup G)
 
-/-- The orbit of the pair of cosets `(H, gK)` under the diagonal action of `G` on
-`(G ⧸ H) × (G ⧸ K)`. Every orbit is of this form, and `doubleCosetOrbit_eq_iff` says that the
-double coset `HgK` is a complete invariant of it. -/
+/-- The orbit of the pair of cosets $`(H, gK)` under the diagonal action of {lean}`G` on
+$`(G / H) \times (G / K)`. Every orbit is of this form, and {forward}`doubleCosetOrbit_eq_iff` says
+that the double coset $`HgK` is a complete invariant of it. -/
 def doubleCosetOrbit (g : G) : orbitRel.Quotient G ((G ⧸ H) × (G ⧸ K)) :=
   Quotient.mk'' (((1 : G) : G ⧸ H), ((g : G) : G ⧸ K))
 
 variable {H K}
 
-/-- Two points of the slice `{(H, gK) | g : G}` lie in the same orbit exactly when their labels
-lie in the same double coset. -/
+/-- Two points of the slice $`\{(H, gK) \mid g \in G\}` lie in the same orbit exactly when their
+labels lie in the same double coset. -/
 @[simp]
 theorem doubleCosetOrbit_eq_iff {a b : G} :
     doubleCosetOrbit H K a = doubleCosetOrbit H K b ↔
@@ -167,7 +185,7 @@ theorem doubleCosetOrbit_eq_iff {a b : G} :
     exact ⟨QuotientGroup.eq.mpr (by simpa using H.inv_mem hh),
       QuotientGroup.eq.mpr (by simpa [mul_assoc] using hk)⟩
 
-/-- `(yH, K)` lies in the orbit of `(H, gK)` exactly when `y⁻¹ ∈ H g K`. -/
+/-- $`(yH, K)` lies in the orbit of $`(H, gK)` exactly when $`y^{-1} \in H g K`. -/
 theorem mem_orbit_iff_inv_mem_doubleCoset (g y : G) :
     ((y : G ⧸ H), ((1 : G) : G ⧸ K)) ∈ orbit G (((1 : G) : G ⧸ H), (g : G ⧸ K)) ↔
       y⁻¹ ∈ DoubleCoset.doubleCoset g (H : Set G) K := by
@@ -183,7 +201,7 @@ theorem mem_orbit_iff_inv_mem_doubleCoset (g y : G) :
       simpa [mul_assoc] using inv_mem ha
     · simpa [mul_assoc] using hb
 
-/-- `(xH, yK)` lies in the orbit of `(H, gK)` exactly when `x⁻¹ y ∈ H g K`. -/
+/-- $`(xH, yK)` lies in the orbit of $`(H, gK)` exactly when $`x^{-1} y \in H g K`. -/
 theorem mk_mem_orbit_iff_inv_mul_mem_doubleCoset (g x y : G) :
     ((x : G ⧸ H), (y : G ⧸ K)) ∈ orbit G (((1 : G) : G ⧸ H), (g : G ⧸ K)) ↔
       x⁻¹ * y ∈ DoubleCoset.doubleCoset g (H : Set G) K := by
@@ -192,7 +210,7 @@ theorem mk_mem_orbit_iff_inv_mul_mem_doubleCoset (g x y : G) :
   rw [hxy, ← orbit_eq_iff, orbit_smul, orbit_eq_iff, mem_orbit_iff_inv_mem_doubleCoset,
     mul_inv_rev, inv_inv]
 
-/-- `(H, yK)` lies in the orbit of `(H, gK)` exactly when `y ∈ H g K`. -/
+/-- $`(H, yK)` lies in the orbit of $`(H, gK)` exactly when $`y \in H g K`. -/
 theorem mk_one_mem_orbit_iff_mem_doubleCoset (g y : G) :
     (((1 : G) : G ⧸ H), (y : G ⧸ K)) ∈ orbit G (((1 : G) : G ⧸ H), (g : G ⧸ K)) ↔
       y ∈ DoubleCoset.doubleCoset g (H : Set G) K := by
@@ -200,9 +218,9 @@ theorem mk_one_mem_orbit_iff_mem_doubleCoset (g y : G) :
 
 variable (H K)
 
-/-- **Double cosets are orbits.** The double cosets `H \ G / K` are in bijection with the orbits
-of `G` acting diagonally on `(G ⧸ H) × (G ⧸ K)`, the double coset of `g` corresponding to the
-orbit of `(H, gK)`. -/
+/-- *Double cosets are orbits.* The double cosets $`H \backslash G / K` are in bijection with the
+orbits of {lean}`G` acting diagonally on $`(G / H) \times (G / K)`, the double coset of $`g`
+corresponding to the orbit of $`(H, gK)`. -/
 noncomputable def doubleCosetEquivOrbitQuotient :
     DoubleCoset.Quotient (H : Set G) K ≃ orbitRel.Quotient G ((G ⧸ H) × (G ⧸ K)) :=
   Equiv.ofBijective
@@ -225,8 +243,8 @@ theorem doubleCosetEquivOrbitQuotient_apply_mk (g : G) :
   -- are only definitionally equal after unfolding the (unexposed) definitions above.
   (rfl)
 
-/-- The number of double cosets `H \ G / K` is the number of orbits of `G` on
-`(G ⧸ H) × (G ⧸ K)`. -/
+/-- The number of double cosets $`H \backslash G / K` is the number of orbits of {lean}`G` on
+$`(G / H) \times (G / K)`. -/
 theorem card_doubleCosetQuotient_eq_card_orbitQuotient :
     Nat.card (DoubleCoset.Quotient (H : Set G) K) =
       Nat.card (orbitRel.Quotient G ((G ⧸ H) × (G ⧸ K))) :=
@@ -237,8 +255,8 @@ section ClassSet
 
 variable (Γ J : Subgroup G)
 
-/-- Two cosets `g⁻¹ Γ` and `h⁻¹ Γ` lie in one `J`-orbit exactly when `g` and `h` lie in one
-double coset `Γ g J`. -/
+/-- Two cosets $`g^{-1} \Gamma` and $`h^{-1} \Gamma` lie in one {lean}`J`-orbit exactly when
+{lean}`g` and {lean}`h` lie in one double coset $`\Gamma g J`. -/
 theorem orbitRel_mk_inv_eq_iff_doubleCoset_mk_eq {g h : G} :
     (Quotient.mk'' ((g⁻¹ : G) : G ⧸ Γ) : orbitRel.Quotient J (G ⧸ Γ)) =
         Quotient.mk'' ((h⁻¹ : G) : G ⧸ Γ) ↔
@@ -251,8 +269,10 @@ theorem orbitRel_mk_inv_eq_iff_doubleCoset_mk_eq {g h : G} :
   · rintro ⟨γ, hγ, u, hu, h'⟩
     exact ⟨u, hu, γ, hγ, by rw [h']; group⟩
 
-/-- **The class set as an orbit space.** The double coset space `Γ \ G / J` is the orbit space of
-`J` acting on the left cosets `G ⧸ Γ`, by `Γ g J ↦ J • g⁻¹ Γ`. -/
+/-- *The class set as an orbit space.* The double coset space $`\Gamma \backslash G / J` is the
+orbit space of {lean}`J` acting on the left cosets $`G / \Gamma`, by
+$`\Gamma g J \mapsto J \cdot g^{-1} \Gamma`.
+-/
 noncomputable def doubleCosetQuotientEquivOrbitRelQuotient :
     DoubleCoset.Quotient (Γ : Set G) J ≃ orbitRel.Quotient J (G ⧸ Γ) :=
   Equiv.ofBijective
@@ -279,16 +299,17 @@ theorem doubleCosetQuotientEquivOrbitRelQuotient_symm_mk (g : G) :
       DoubleCoset.mk Γ J g⁻¹ := by
   rw [Equiv.symm_apply_eq, doubleCosetQuotientEquivOrbitRelQuotient_mk, inv_inv]
 
-/-- **Exchanging the acting subgroup and the subgroup divided out.** The orbits of `J` on the
-cosets `G ⧸ Γ` correspond to the orbits of `Γ` on the cosets `G ⧸ J`, the orbit of `gΓ` going to
-the orbit of `g⁻¹J`: both orbit spaces are double coset spaces, `Γ \ G / J` and `J \ G / Γ`, which
-inversion exchanges (`DoubleCoset.quotientInvEquiv`). -/
+/-- *Exchanging the acting subgroup and the subgroup divided out.* The orbits of {lean}`J` on the
+cosets $`G / \Gamma` correspond to the orbits of {lean}`Γ` on the cosets $`G / J`, the orbit of
+$`g\Gamma` going to the orbit of $`g^{-1}J`: both orbit spaces are double coset spaces,
+$`\Gamma \backslash G / J` and $`J \backslash G / \Gamma`, which inversion exchanges
+({name}`DoubleCoset.quotientInvEquiv`). -/
 noncomputable def orbitRelQuotientEquivOrbitRelQuotient :
     orbitRel.Quotient J (G ⧸ Γ) ≃ orbitRel.Quotient Γ (G ⧸ J) :=
   (doubleCosetQuotientEquivOrbitRelQuotient Γ J).symm.trans
     ((DoubleCoset.quotientInvEquiv Γ J).trans (doubleCosetQuotientEquivOrbitRelQuotient J Γ))
 
-/-- The orbit of `gΓ` under `J` goes to the orbit of `g⁻¹J` under `Γ`. -/
+/-- The orbit of $`g\Gamma` under {lean}`J` goes to the orbit of $`g^{-1}J` under {lean}`Γ`. -/
 @[simp]
 theorem orbitRelQuotientEquivOrbitRelQuotient_mk (g : G) :
     orbitRelQuotientEquivOrbitRelQuotient Γ J (Quotient.mk'' (g : G ⧸ Γ)) =
@@ -303,8 +324,8 @@ open scoped Pointwise
 
 variable {H K}
 
-/-- If `S` is the set of left cosets `t` with `t.out⁻¹ ∈ H g K`, the inverses `t.out⁻¹` represent
-the right cosets of `H` in `H g K`. -/
+/-- If {lean}`S` is the set of left cosets $`t` with $`\operatorname{out}(t)^{-1} \in H g K`, the
+inverses $`\operatorname{out}(t)^{-1}` represent the right cosets of {lean}`H` in $`H g K`. -/
 theorem doubleCoset_eq_iUnion_op_out_inv_smul (g : G) {S : Set (G ⧸ H)}
     (hS : ∀ t : G ⧸ H, t ∈ S ↔ (t.out⁻¹ : G) ∈ DoubleCoset.doubleCoset g (H : Set G) K) :
     DoubleCoset.doubleCoset g (H : Set G) K =
@@ -335,13 +356,14 @@ section GeneralAction
 
 variable {α : Type*} [MulAction G α]
 
-/-- **Two translates of a point lie in one `K`-orbit exactly when the translating elements lie
-in one double coset.** For `K ≤ G` acting on `α` and a point `p`, the `K`-orbits inside the
-`G`-orbit of `p` are indexed by the `K`-`stabilizer G p` double cosets.
+/-- *Two translates of a point lie in one {lean}`K`-orbit exactly when the translating elements lie
+in one double coset.* For $`K \le G` acting on {lean}`α` and a point {lean}`p`, the {lean}`K`-orbits
+inside the {lean}`G`-orbit of {lean}`p` are indexed by the {lean}`K`-{lean}`stabilizer G p` double
+cosets.
 
-This is the companion of `mem_doubleCoset_iff_mk_mem_orbit` for an arbitrary action rather than
-the action on `G ⧸ H`: taking `H = stabilizer G p` there and transporting along
-`MulAction.orbitEquivQuotientStabilizer` gives the same statement. -/
+This is the companion of {name}`mem_doubleCoset_iff_mk_mem_orbit` for an arbitrary action rather
+than the action on $`G / H`: taking $`H = \operatorname{stabilizer}(G, p)` there and transporting
+along {name}`MulAction.orbitEquivQuotientStabilizer` gives the same statement. -/
 theorem orbitRel_smul_iff_mem_doubleCoset_stabilizer (K : Subgroup G) (p : α) (x y : G) :
     orbitRel K α (x • p) (y • p) ↔
       x ∈ DoubleCoset.doubleCoset y (K : Set G) (stabilizer G p : Set G) := by
@@ -355,14 +377,16 @@ theorem orbitRel_smul_iff_mem_doubleCoset_stabilizer (K : Subgroup G) (p : α) (
     refine ⟨⟨a, ha⟩, ?_⟩
     rw [Subgroup.smul_def, mul_smul, mul_smul, mem_stabilizer_iff.mp (SetLike.mem_coe.mp hb)]
 
-/-- **The `𝒢`-orbit that a coset translates a point into.** For `𝒢 ≤ ℋ ≤ G` acting on `α` and a
-point `p`, a class in `ℋ ⧸ 𝒢.subgroupOf ℋ` determines the `𝒢`-orbit of `h⁻¹ • p`, independently
-of the representative `h`.
+/-- *The {lean}`𝒢`-orbit that a coset translates a point into.* For
+$`\mathcal{G} \le \mathcal{H} \le G` acting on {lean}`α` and a point {lean}`p`, a class in
+{lean}`ℋ ⧸ 𝒢.subgroupOf ℋ` determines the {lean}`𝒢`-orbit of $`h^{-1} \cdot p`, independently of the
+representative $`h`.
 
-Well-definedness is the content: another representative is `h * g` with `g ∈ 𝒢`, and
-`(h * g)⁻¹ • p = g⁻¹ • (h⁻¹ • p)` lies in the same `𝒢`-orbit. This is the index map along which
-a sum over the coset space `ℋ ⧸ 𝒢.subgroupOf ℋ` is regrouped into a sum over `𝒢`-orbits, with
-`orbitRel_smul_iff_mem_doubleCoset_stabilizer` identifying its fibres as double cosets. -/
+Well-definedness is the content: another representative is $`h \cdot g` with $`g \in \mathcal{G}`,
+and $`(h \cdot g)^{-1} \cdot p = g^{-1} \cdot (h^{-1} \cdot p)` lies in the same {lean}`𝒢`-orbit.
+This is the index map along which a sum over the coset space {lean}`ℋ ⧸ 𝒢.subgroupOf ℋ` is regrouped
+into a sum over {lean}`𝒢`-orbits, with {name}`orbitRel_smul_iff_mem_doubleCoset_stabilizer`
+identifying its fibres as double cosets. -/
 noncomputable def orbitOfCosetTranslate {𝒢 ℋ : Subgroup G} (p : α) (q : ℋ ⧸ 𝒢.subgroupOf ℋ) :
     orbitRel.Quotient 𝒢 α :=
   Quotient.liftOn' q (fun h ↦ Quotient.mk'' ((h : G)⁻¹ • p))
@@ -373,7 +397,8 @@ noncomputable def orbitOfCosetTranslate {𝒢 ℋ : Subgroup G} (p : α) (q : �
         (Subgroup.mem_subgroupOf.mp (QuotientGroup.leftRel_apply.mp hab))⟩, by
         simp [Subgroup.smul_def, mul_smul]⟩
 
-/-- Evaluating `orbitOfCosetTranslate` on the class of `h` gives the orbit of `h⁻¹ • p`. -/
+/-- Evaluating {name}`orbitOfCosetTranslate` on the class of {lean}`h` gives the orbit of
+$`h^{-1} \cdot p`. -/
 -- The two sides are the same term after `Quotient.liftOn'` reduces on a representative. The
 -- definition is deliberately not `@[expose]`d, so the parentheses in `(rfl)` keep the
 -- definitional step inside this module and leave this lemma as the whole interface for importers.
@@ -382,8 +407,8 @@ theorem orbitOfCosetTranslate_mk {𝒢 ℋ : Subgroup G} (p : α) (h : ℋ) :
     orbitOfCosetTranslate (𝒢 := 𝒢) p (⟦h⟧ : ℋ ⧸ 𝒢.subgroupOf ℋ) = Quotient.mk'' ((h : G)⁻¹ • p) :=
   (rfl)
 
-/-- Translating the base point by `u ∈ ℋ` translates the coset argument of
-`orbitOfCosetTranslate` by `u⁻¹`. -/
+/-- Translating the base point by $`u \in \mathcal{H}` translates the coset argument of
+{name}`orbitOfCosetTranslate` by $`u^{-1}`. -/
 theorem orbitOfCosetTranslate_smul {𝒢 ℋ : Subgroup G} (u : ℋ) (p : α)
     (c : ℋ ⧸ 𝒢.subgroupOf ℋ) :
     orbitOfCosetTranslate (𝒢 := 𝒢) (u • p) c = orbitOfCosetTranslate p (u⁻¹ • c) := by
@@ -392,17 +417,17 @@ theorem orbitOfCosetTranslate_smul {𝒢 ℋ : Subgroup G} (u : ℋ) (p : α)
     rw [MulAction.Quotient.smul_mk, orbitOfCosetTranslate_mk, orbitOfCosetTranslate_mk]
     simp [Subgroup.smul_def, mul_smul]
 
-/-- **The fibres of `orbitOfCosetTranslate` are the `stabilizer ℋ p`-orbits.** Two classes have
-the same image exactly when they lie in one orbit of the stabilizer of `p`, acting on the coset
-space by left translation.
+/-- *The fibres of {name}`orbitOfCosetTranslate` are the {lean}`stabilizer ℋ p`-orbits.* Two classes
+have the same image exactly when they lie in one orbit of the stabilizer of {lean}`p`, acting on the
+coset space by left translation.
 
 This is the fibre description the definition exists for: it turns a fibre of that index map into
 an orbit, so that a fibre count becomes an orbit-stabiliser count via
-`MulAction.index_stabilizer`.
+{name}`MulAction.index_stabilizer`.
 
-`hle : 𝒢 ≤ ℋ` is what puts the translating element back inside `ℋ`: the witness
-`orbitRel_smul_iff_mem_doubleCoset_stabilizer` produces lies in `𝒢`, and the stabilising factor
-is an element of `ℋ` only once `𝒢` is. -/
+{lean}`hle : 𝒢 ≤ ℋ` is what puts the translating element back inside {lean}`ℋ`: the witness
+{name}`orbitRel_smul_iff_mem_doubleCoset_stabilizer` produces lies in {lean}`𝒢`, and the stabilising
+factor is an element of {lean}`ℋ` only once {lean}`𝒢` is. -/
 theorem orbitOfCosetTranslate_eq_iff {𝒢 ℋ : Subgroup G} (hle : 𝒢 ≤ ℋ) (p : α)
     (q r : ℋ ⧸ 𝒢.subgroupOf ℋ) :
     orbitOfCosetTranslate p q = orbitOfCosetTranslate (𝒢 := 𝒢) p r ↔
@@ -442,8 +467,8 @@ theorem orbitOfCosetTranslate_eq_iff {𝒢 ℋ : Subgroup G} (hle : 𝒢 ≤ ℋ
         rw [Subgroup.coe_inv, Subgroup.coe_mul, Subgroup.coe_inv, Subgroup.coe_mul]
         simp [mul_assoc]
 
-/-- The fibre of `orbitOfCosetTranslate` through `q` is the `stabilizer ℋ p`-orbit of `q`, so it
-has as many elements as that orbit. -/
+/-- The fibre of {name}`orbitOfCosetTranslate` through {lean}`q` is the {lean}`stabilizer ℋ p`-orbit
+of {lean}`q`, so it has as many elements as that orbit. -/
 private theorem card_fiber_orbitOfCosetTranslate_eq_ncard_orbit {𝒢 ℋ : Subgroup G}
     (hle : 𝒢 ≤ ℋ) (p : α) (q : ℋ ⧸ 𝒢.subgroupOf ℋ) :
     Nat.card {r : ℋ ⧸ 𝒢.subgroupOf ℋ // orbitOfCosetTranslate p r =
@@ -455,30 +480,31 @@ private theorem card_fiber_orbitOfCosetTranslate_eq_ncard_orbit {𝒢 ℋ : Subg
   -- unstated defeq, which has already been renamed once upstream (`Set.coe_setOf`)
   rw [← hset, ← Nat.card_coe_set_eq, Set.coe_ofPred]
 
-/-- **The fibre size as an index.** The number of coset classes that translate `p` into the same
-orbit as `q` does is the index of the stabiliser of `q` inside `stabilizer ℋ p`.
+/-- *The fibre size as an index.* The number of coset classes that translate {lean}`p` into the same
+orbit as {lean}`q` does is the index of the stabiliser of {lean}`q` inside {lean}`stabilizer ℋ p`.
 
-`q` ranges over arbitrary classes, and no finiteness is assumed: unlike the multiplicative form
-`card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_coset` below, this determines the fibre size
-even when the stabilisers are infinite. For a chosen representative, see
-`card_fiber_orbitOfCosetTranslate_eq_relIndex`. -/
+{lean}`q` ranges over arbitrary classes, and no finiteness is assumed: unlike the multiplicative
+form {forward}`card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_coset` below, this determines
+the fibre size even when the stabilisers are infinite. For a chosen representative, see
+{forward}`card_fiber_orbitOfCosetTranslate_eq_relIndex`. -/
 theorem card_fiber_orbitOfCosetTranslate_eq_index_stabilizer {𝒢 ℋ : Subgroup G}
     (hle : 𝒢 ≤ ℋ) (p : α) (q : ℋ ⧸ 𝒢.subgroupOf ℋ) :
     Nat.card {r : ℋ ⧸ 𝒢.subgroupOf ℋ // orbitOfCosetTranslate p r =
         orbitOfCosetTranslate (𝒢 := 𝒢) p q} = (stabilizer (stabilizer ℋ p) q).index := by
   rw [card_fiber_orbitOfCosetTranslate_eq_ncard_orbit hle, index_stabilizer]
 
-/-- **Orbit-stabiliser for the fibres of `orbitOfCosetTranslate`.** The number of coset classes
-that translate `p` into the same orbit as `q` does, times the order of the stabiliser of `q`
-inside `stabilizer ℋ p`, is the order of `stabilizer ℋ p`.
+/-- *Orbit-stabiliser for the fibres of {name}`orbitOfCosetTranslate`.* The number of coset classes
+that translate {lean}`p` into the same orbit as {lean}`q` does, times the order of the stabiliser of
+{lean}`q` inside {lean}`stabilizer ℋ p`, is the order of {lean}`stabilizer ℋ p`.
 
-`q` ranges over arbitrary classes rather than classes of a chosen representative, so a consumer
-already holding a class can apply this directly, with no `QuotientGroup.induction_on` step and no
-representative to discharge afterwards. Use `..._inv_smul` below when a representative is what is
-in hand instead.
+{lean}`q` ranges over arbitrary classes rather than classes of a chosen representative, so a
+consumer already holding a class can apply this directly, with no {name}`QuotientGroup.induction_on`
+step and no representative to discharge afterwards. Use
+{forward}`TauCeti.card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_inv_smul` below when a
+representative is what is in hand instead.
 
-Carries no finiteness hypothesis, and holds verbatim in the infinite case under `Nat.card`'s
-convention that an infinite type has cardinality `0` — so it may be used without first
+Carries no finiteness hypothesis, and holds verbatim in the infinite case under {name}`Nat.card`'s
+convention that an infinite type has cardinality $`0` — so it may be used without first
 establishing that any of the three groups is finite. -/
 theorem card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_coset {𝒢 ℋ : Subgroup G}
     (hle : 𝒢 ≤ ℋ) (p : α) (q : ℋ ⧸ 𝒢.subgroupOf ℋ) :
@@ -488,19 +514,19 @@ theorem card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_coset {𝒢 ℋ : S
   rw [card_fiber_orbitOfCosetTranslate_eq_ncard_orbit hle, ← MulAction.index_stabilizer,
     Subgroup.index_mul_card]
 
-/-- **The multiplicity identity at a chosen representative.** For `h : ℋ`, the number of coset
-classes translating `p` into the same orbit as the class of `h` does, times the order of the
-stabiliser of the translate `h⁻¹ • p` **inside `𝒢`**, is the order of the stabiliser of `p`
-**inside `ℋ`**.
+/-- *The multiplicity identity at a chosen representative.* For $`h : \mathcal{H}`, the number of
+coset classes translating {lean}`p` into the same orbit as the class of {lean}`h` does, times the
+order of the stabiliser of the translate $`h^{-1} \cdot p` *inside {lean}`𝒢`*, is the order of the
+stabiliser of {lean}`p` *inside {lean}`ℋ`*.
 
 The orbit-indexed form, which is what a consumer summing over orbits wants, is
-`card_fiber_orbitOfCosetTranslate_mul_cardStabilizerOnOrbit` below.
+{forward}`card_fiber_orbitOfCosetTranslate_mul_cardStabilizerOnOrbit` below.
 
-This is the form to reach for when a representative `h : ℋ` is what is in hand rather than a
-class, and when the stabiliser weight is wanted in `𝒢` itself rather than in `𝒢.subgroupOf ℋ` —
-the shape a coset-indexed sum over `𝒢`-stabilisers needs. For an arbitrary class, and for the
-weight in `𝒢.subgroupOf ℋ`, use
-`card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_coset` above. -/
+This is the form to reach for when a representative $`h : \mathcal{H}` is what is in hand rather
+than a class, and when the stabiliser weight is wanted in {lean}`𝒢` itself rather than in
+{lean}`𝒢.subgroupOf ℋ` — the shape a coset-indexed sum over {lean}`𝒢`-stabilisers needs. For an
+arbitrary class, and for the weight in {lean}`𝒢.subgroupOf ℋ`, use
+{name}`card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_coset` above. -/
 theorem card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_inv_smul {𝒢 ℋ : Subgroup G}
     (hle : 𝒢 ≤ ℋ) (p : α) (h : ℋ) :
     Nat.card {r : ℋ ⧸ 𝒢.subgroupOf ℋ // orbitOfCosetTranslate p r =
@@ -510,14 +536,15 @@ theorem card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_inv_smul {𝒢 ℋ 
     card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_coset hle]
 
 open scoped Pointwise in
-/-- **The fibre size as a relative index.** The representative specialisation of
-`card_fiber_orbitOfCosetTranslate_eq_index_stabilizer`: for `h : ℋ`, the number of coset classes
-translating `p` into the same `𝒢`-orbit as the class of `h` is the relative index of `𝒢` in the
-stabiliser of the translate `h⁻¹ • p` in `ℋ`, that is,
-`[stabilizer ℋ (h⁻¹ • p) : stabilizer 𝒢 (h⁻¹ • p)]`.
+/-- *The fibre size as a relative index.* The representative specialisation of
+{name}`card_fiber_orbitOfCosetTranslate_eq_index_stabilizer`: for $`h : \mathcal{H}`, the number of
+coset classes translating {lean}`p` into the same {lean}`𝒢`-orbit as the class of {lean}`h` is the
+relative index of {lean}`𝒢` in the stabiliser of the translate $`h^{-1} \cdot p` in {lean}`ℋ`, that
+is,
+$`[\operatorname{stabilizer}(\mathcal{H}, h^{-1} \cdot p) : \operatorname{stabilizer}(\mathcal{G}, h^{-1} \cdot p)]`.
 
-The multiplicative identity `card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_inv_smul`
-degenerates to `0 = 0` when the stabilisers are infinite; this form determines the fibre size in
+The multiplicative identity {name}`card_fiber_orbitOfCosetTranslate_mul_card_stabilizer_inv_smul`
+degenerates to $`0 = 0` when the stabilisers are infinite; this form determines the fibre size in
 every case, for instance for the infinite cyclic stabilisers of cusps of Fuchsian groups. -/
 theorem card_fiber_orbitOfCosetTranslate_eq_relIndex {𝒢 ℋ : Subgroup G}
     (hle : 𝒢 ≤ ℋ) (p : α) (h : ℋ) :
@@ -537,13 +564,13 @@ theorem card_fiber_orbitOfCosetTranslate_eq_relIndex {𝒢 ℋ : Subgroup G}
           mem_stabilizer_iff, MulAut.smul_def, MulAut.conj_apply, mul_smul, mul_smul,
           smul_eq_iff_eq_inv_smul]
 
-/-- **The orbit-indexed form**, which is the one a consumer wants: the weight is
-`TauCeti.cardStabilizerOnOrbit`, a function of the orbit rather than of a representative.
+/-- *The orbit-indexed form*, which is the one a consumer wants: the weight is
+{name}`TauCeti.cardStabilizerOnOrbit`, a function of the orbit rather than of a representative.
 
-A sum over `MulAction.orbitRel.Quotient 𝒢 α` weights each orbit once, and in a sum such as
-`Σ_P (1/e_P)` the weight `e_P` is read off the orbit, so a use site holding a class `q` can apply
-this directly instead of doing `QuotientGroup.induction_on` and rewriting the order into orbit form
-by hand. -/
+A sum over {lean}`MulAction.orbitRel.Quotient 𝒢 α` weights each orbit once, and in a sum such as
+$`\Sigma_P (1/e_P)` the weight $`e_P` is read off the orbit, so a use site holding a class {lean}`q`
+can apply this directly instead of doing {name}`QuotientGroup.induction_on` and rewriting the order
+into orbit form by hand. -/
 theorem card_fiber_orbitOfCosetTranslate_mul_cardStabilizerOnOrbit {𝒢 ℋ : Subgroup G}
     (hle : 𝒢 ≤ ℋ) (p : α) (q : ℋ ⧸ 𝒢.subgroupOf ℋ) :
     Nat.card {r : ℋ ⧸ 𝒢.subgroupOf ℋ // orbitOfCosetTranslate p r =
@@ -564,9 +591,10 @@ end GeneralAction
 
 end Orbits
 
-/-- **Double cosets are counted by fixed cosets.** For a finite group `G` and subgroups `H` and
-`K`, the sum over `g : G` of the number of cosets of `H` fixed by `g` times the number of cosets
-of `K` fixed by `g` is the number of double cosets `H \ G / K`, times the order of `G`. -/
+/-- *Double cosets are counted by fixed cosets.* For a finite group {lean}`G` and subgroups
+{lean}`H` and {lean}`K`, the sum over $`g : G` of the number of cosets of {lean}`H` fixed by $`g`
+times the number of cosets of {lean}`K` fixed by $`g` is the number of double cosets
+$`H \backslash G / K`, times the order of {lean}`G`. -/
 theorem sum_card_fixedBy_mul_card_fixedBy_eq_card_doubleCosetQuotient_mul_card_group
     [Fintype G] (H K : Subgroup G) :
     ∑ g : G, Nat.card (fixedBy (G ⧸ H) g) * Nat.card (fixedBy (G ⧸ K) g) =
@@ -583,8 +611,8 @@ open QuotientGroup
 
 variable {G α : Type*} [Group G] [MulAction G α]
 
-/-- The map `Γ g ↦ Γ (g • v)` from right cosets of `Γ` to `Γ`-orbits induced by the orbit map
-of `v`. -/
+/-- The map $`\Gamma g \mapsto \Gamma (g \cdot v)` from right cosets of {lean}`Γ` to
+{lean}`Γ`-orbits induced by the orbit map of {lean}`v`. -/
 def orbitOfRightCoset (Γ : Subgroup G) (v : α) :
     Quotient (rightRel Γ) → orbitRel.Quotient Γ α :=
   Quotient.lift (fun g ↦ Quotient.mk (orbitRel Γ α) (g • v)) fun a b hab ↦ by
@@ -594,16 +622,16 @@ def orbitOfRightCoset (Γ : Subgroup G) (v : α) :
 
 variable {Γ : Subgroup G} {v : α}
 
-/-- `Subgroup.orbitOfRightCoset` sends the coset of `g` to the orbit of `g • v`. -/
+/-- {name}`Subgroup.orbitOfRightCoset` sends the coset of {lean}`g` to the orbit of $`g \cdot v`. -/
 @[simp]
 theorem orbitOfRightCoset_mk (g : G) :
     Γ.orbitOfRightCoset v (Quotient.mk (rightRel Γ) g) = Quotient.mk (orbitRel Γ α) (g • v) :=
   (rfl)
 
-/-- **The fibre of `Subgroup.orbitOfRightCoset` over the orbit of `x = g • v`** has
-`[stabilizer G x : Γ ⊓ stabilizer G x]` elements: the coset of `h * g` for `h` in the stabilizer
-of `x` runs through the fibre, and two such cosets agree exactly when the elements of the
-stabilizer differ by an element of `Γ`. -/
+/-- *The fibre of {name}`Subgroup.orbitOfRightCoset` over the orbit of $`x = g \cdot v`* has
+$`[\operatorname{stabilizer}(G, x) : \Gamma \sqcap \operatorname{stabilizer}(G, x)]` elements: the
+coset of $`h \cdot g` for $`h` in the stabilizer of {lean}`x` runs through the fibre, and two such
+cosets agree exactly when the elements of the stabilizer differ by an element of {lean}`Γ`. -/
 theorem ncard_fiber_orbitOfRightCoset_eq_relIndex {x : α} (hx : x ∈ orbit G v) :
     (Γ.orbitOfRightCoset v ⁻¹' {Quotient.mk (orbitRel Γ α) x}).ncard =
       Γ.relIndex (stabilizer G x) := by
@@ -645,7 +673,7 @@ theorem ncard_fiber_orbitOfRightCoset_eq_relIndex {x : α} (hx : x ∈ orbit G v
   rw [← hrange, ← Set.image_univ, Set.ncard_image_of_injective _ hψ, Set.ncard_univ,
     Nat.card_congr (quotientRightRelEquivQuotientLeftRel _), relIndex, index_eq_card]
 
-/-- The fibres of `Subgroup.orbitOfRightCoset` over the orbits of points of `G • v` are
+/-- The fibres of {name}`Subgroup.orbitOfRightCoset` over the orbits of points of $`G \cdot v` are
 nonempty. -/
 theorem nonempty_fiber_orbitOfRightCoset {x : α} (hx : x ∈ orbit G v) :
     (Γ.orbitOfRightCoset v ⁻¹' {Quotient.mk (orbitRel Γ α) x}).Nonempty := by

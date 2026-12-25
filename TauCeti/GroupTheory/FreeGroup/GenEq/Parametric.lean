@@ -10,73 +10,82 @@ public import Mathlib.Data.Fintype.Pi
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Order.UpperLower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametric generalised equations
 
-A *parametric generalised equation* (Kharlampovich–Myasnikov, Definition 11) is a generalised
-equation `Ω` together with a partition of the set `Σ_Ω` of its closed sections into *active*,
-*non-active*, *parametric* and *constant* sections; the active and non-active sections together are
-the *variable* sections. Every item and every base of a closed section `σ` is called active,
-non-active, parametric or constant according to the kind of `σ`.
+A _parametric generalised equation_ (Kharlampovich–Myasnikov, Definition 11) is a generalised
+equation $`\Omega` together with a partition of the set $`\Sigma_{\Omega}` of its closed sections
+into _active_, _non-active_, _parametric_ and _constant_ sections; the active and non-active
+sections together are the _variable_ sections. Every item and every base of a closed section
+$`\sigma` is called active, non-active, parametric or constant according to the kind of $`\sigma`.
 
-We record the partition by the kind of each item, `TauCeti.GenEq.SectionPartition.itemKind`,
-subject to the condition that two consecutive items separated by an open boundary have the same
-kind. Since the closed sections partition the items, this is the same as an assignment of a kind
-to each closed section (`TauCeti.GenEq.sectionPartitionEquiv`). Recording the kinds on items keeps
-the data easy to transport along the transformations of Makanin's process, which act on items and
-boundaries and change the closed sections: closing a section only refines the closed sections, and
-transporting a closed section permutes the items.
+We record the partition by the kind of each item,
+{forward}`TauCeti.GenEq.SectionPartition.itemKind`, subject to the condition that two consecutive
+items separated by an open boundary have the same kind. Since the closed sections partition the
+items, this is the same as an assignment of a kind to each closed section
+({forward}`TauCeti.GenEq.sectionPartitionEquiv`). Recording the kinds on items keeps the data easy
+to transport along the transformations of Makanin's process, which act on items and boundaries and
+change the closed sections: closing a section only refines the closed sections, and transporting a
+closed section permutes the items.
 
-A parametric generalised equation is in *standard form* (Definition 12) when
+A parametric generalised equation is in _standard form_ (Definition 12) when
 
-1. the active sections come first, then the non-active sections, then the parametric sections,
-   and the constant sections come last: the kind of the items increases from left to right, that
-   is, there are `ρ_A ≤ ρ_NA ≤ ρ_P ≤ ρ` such that the active, non-active, parametric and constant
-   items are those of the sections `[0, ρ_A]`, `[ρ_A, ρ_NA]`, `[ρ_NA, ρ_P]` and `[ρ_P, ρ]`;
-2. for every letter of `A^{±1}` at most one constant base is labelled by it, and every constant
+1. the active sections come first, then the non-active sections, then the parametric sections, and
+   the constant sections come last: the kind of the items increases from left to right, that is,
+   there are $`\rho_A \le \rho_{NA} \le \rho_P \le \rho` such that the active, non-active,
+   parametric and constant items are those of the sections $`[0, \rho_A]`, $`[\rho_A, \rho_{NA}]`,
+   $`[\rho_{NA}, \rho_P]` and $`[\rho_P, \rho]`;
+2. for every letter of $`A^{\pm1}` at most one constant base is labelled by it, and every constant
    base lies in a constant section;
 3. every free item lies in a constant section.
 
-The source numbers the boundaries from `1`, so its sections `[1, ρ_A + 1]`, … are the sections
-`[0, ρ_A]`, … here. It also asks for `1 ≤ ρ_A` and for an additional number `ρ_C` that plays no
-role; we allow an empty active part, so that every parametric generalised equation, including one
-without active sections, can be brought to a standard form.
+The source numbers the boundaries from $`1`, so its sections $`[1, \rho_A + 1]`, … are the sections
+$`[0, \rho_A]`, … here. It also asks for $`1 \le \rho_A` and for an additional number $`\rho_C` that
+plays no role; we allow an empty active part, so that every parametric generalised equation,
+including one without active sections, can be brought to a standard form.
 
 ## Main definitions
 
-* `TauCeti.GenEq.SectionKind`: the kinds active, non-active, parametric and constant, in this
-  order.
-* `TauCeti.GenEq.SectionPartition`: a partition of the closed sections of a generalised equation
-  into the four kinds, with the kinds `itemKind`, `sectionKind` and `baseKind` of items, closed
-  sections and variable bases.
-* `TauCeti.GenEq.sectionPartitionEquiv`: section partitions are the assignments of kinds to closed
-  sections; in particular there are finitely many of them.
-* `TauCeti.GenEq.SectionPartition.withKind`: a section partition with a set of closed sections
-  redeclared of a given kind.
-* `TauCeti.GenEq.SectionPartition.IsStandardForm`: the standard form of Definition 12, decidable.
-* `TauCeti.ParamGenEq`: a generalised equation bundled with a section partition, so that a family
-  of parametric generalised equations carries the partitions along with the equations;
-  `TauCeti.ParamGenEq.IsParamItem`: its parametric items.
+* {forward}`TauCeti.GenEq.SectionKind`: the kinds active, non-active, parametric and constant, in
+  this order.
+* {forward}`TauCeti.GenEq.SectionPartition`: a partition of the closed sections of a generalised
+  equation into the four kinds, with the kinds
+  {forward (full := TauCeti.GenEq.SectionPartition.itemKind)}`itemKind`,
+  {forward (full := TauCeti.GenEq.SectionPartition.sectionKind)}`sectionKind` and
+  {forward (full := TauCeti.GenEq.SectionPartition.baseKind)}`baseKind` of items, closed sections
+  and variable bases.
+* {forward}`TauCeti.GenEq.sectionPartitionEquiv`: section partitions are the assignments of kinds to
+  closed sections; in particular there are finitely many of them.
+* {forward}`TauCeti.GenEq.SectionPartition.withKind`: a section partition with a set of closed
+  sections redeclared of a given kind.
+* {forward}`TauCeti.GenEq.SectionPartition.IsStandardForm`: the standard form of Definition 12,
+  decidable.
+* {forward}`TauCeti.ParamGenEq`: a generalised equation bundled with a section partition, so that a
+  family of parametric generalised equations carries the partitions along with the equations;
+  {forward}`TauCeti.ParamGenEq.IsParamItem`: its parametric items.
 
 ## Main results
 
-* `TauCeti.GenEq.SectionPartition.itemKind_eq_sectionKind`: the items of a closed section have its
-  kind.
-* `TauCeti.GenEq.SectionPartition.itemKind_eq_baseKind`: the items of a variable base have its
-  kind.
-* `TauCeti.GenEq.SectionKind.monotone_iff`: a sequence of kinds increases exactly when it is
-  cut by numbers `ρ_A ≤ ρ_NA ≤ ρ_P` into active, non-active, parametric and constant parts.
-  Applied to the kinds of the items, this is the first condition of the standard form in the
-  form of the source.
-* `TauCeti.GenEq.card_sectionPartition`: a generalised equation with `n` closed sections has
-  `4 ^ n` section partitions.
+* {forward}`TauCeti.GenEq.SectionPartition.itemKind_eq_sectionKind`: the items of a closed section
+  have its kind.
+* {forward}`TauCeti.GenEq.SectionPartition.itemKind_eq_baseKind`: the items of a variable base have
+  its kind.
+* {forward}`TauCeti.GenEq.SectionKind.monotone_iff`: a sequence of kinds increases exactly when it
+  is cut by numbers $`\rho_A \le \rho_{NA} \le \rho_P` into active, non-active, parametric and
+  constant parts. Applied to the kinds of the items, this is the first condition of the standard
+  form in the form of the source.
+* {forward}`TauCeti.GenEq.card_sectionPartition`: a generalised equation with $`n` closed sections
+  has $`4^n` section partitions.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §4.3, Definitions 11 and 12.
-* O. Kharlampovich, A. Myasnikov, *Effective JSJ decompositions*, Contemp. Math. 378 (2005), §4.3,
+* O. Kharlampovich, A. Myasnikov, _Effective JSJ decompositions_, Contemp. Math. 378 (2005), §4.3,
   Definitions 4.9 and 4.10.
 -/
 
@@ -104,8 +113,8 @@ namespace SectionKind
 
 -- Exposed so that comparisons of kinds, and the standard form, can be decided by evaluation in
 -- other files.
-/-- The position of a kind in the order `active, nonActive, parametric, constant` in which the
-sections of a standard form occur. -/
+/-- The position of a kind in the order {name}`active`, {name}`nonActive`, {name}`parametric`,
+{name}`constant` in which the sections of a standard form occur. -/
 @[expose]
 def toFin : SectionKind → Fin 4
   | active => 0
@@ -168,9 +177,10 @@ instance : BoundedOrder SectionKind where
 /-- There are four kinds of sections. -/
 @[simp] theorem card : Fintype.card SectionKind = 4 := (rfl)
 
-/-- A sequence `f₀, …, f_{n-1}` of kinds increases exactly when there are `ρ_A ≤ ρ_NA ≤ ρ_P ≤ n`
-such that `fₖ` is active for `k < ρ_A`, non-active for `ρ_A ≤ k < ρ_NA`, parametric for
-`ρ_NA ≤ k < ρ_P` and constant for `ρ_P ≤ k`. -/
+/-- A sequence $`f_0, \ldots, f_{n-1}` of kinds increases exactly when there are
+$`\rho_A \le \rho_{NA} \le \rho_P \le n` such that $`f_k` is active for $`k < \rho_A`, non-active
+for $`\rho_A \le k < \rho_{NA}`, parametric for $`\rho_{NA} \le k < \rho_P` and constant for
+$`\rho_P \le k`. -/
 theorem monotone_iff {n : ℕ} {f : Fin n → SectionKind} : Monotone f ↔
     ∃ ρA ρNA ρP : ℕ, ρA ≤ ρNA ∧ ρNA ≤ ρP ∧ ρP ≤ n ∧ ∀ k : Fin n,
       f k = if (k : ℕ) < ρA then active else if (k : ℕ) < ρNA then nonActive
@@ -208,11 +218,11 @@ variable {A : Type*} (Ω : GenEq A)
 
 /-! ### Section partitions -/
 
-/-- A partition of the closed sections of `Ω` into active, non-active, parametric and constant
+/-- A partition of the closed sections of {lean}`Ω` into active, non-active, parametric and constant
 sections (Kharlampovich–Myasnikov, Definition 11), recorded by the kind of each item: an item has
 the kind of the closed section containing it, so two consecutive items separated by an open
 boundary have the same kind. A generalised equation together with a section partition is a
-*parametric generalised equation*. -/
+_parametric generalised equation_. -/
 @[ext]
 structure SectionPartition where
   /-- The kind of an item: the kind of the closed section containing it. -/
@@ -297,8 +307,8 @@ theorem sectionKind_closedSectionOfBase (μ : Fin Ω.numBases) :
 end SectionPartition
 
 /-- A section partition is the same as an assignment of a kind to every closed section, that is, a
-partition `Σ_Ω = AΣ ∪ NAΣ ∪ PΣ ∪ CΣ` of the closed sections as in Definition 11: an item takes the
-kind of its closed section. -/
+partition $`\Sigma_\Omega = A\Sigma \cup NA\Sigma \cup P\Sigma \cup C\Sigma` of the closed sections
+as in Definition 11: an item takes the kind of its closed section. -/
 def sectionPartitionEquiv : Ω.SectionPartition ≃ (Ω.closedSections → SectionKind) where
   toFun P := P.sectionKind
   invFun f :=
@@ -346,7 +356,7 @@ instance : DecidableEq Ω.SectionPartition :=
 instance : Fintype Ω.SectionPartition :=
   Fintype.ofEquiv _ Ω.sectionPartitionEquiv.symm
 
-/-- A generalised equation with `n` closed sections has `4 ^ n` section partitions. -/
+/-- A generalised equation with $`n` closed sections has $`4^n` section partitions. -/
 theorem card_sectionPartition : Fintype.card Ω.SectionPartition = 4 ^ #Ω.closedSections := by
   rw [Fintype.card_congr Ω.sectionPartitionEquiv, Fintype.card_fun, Fintype.card_coe,
     SectionKind.card]
@@ -355,7 +365,8 @@ namespace SectionPartition
 
 variable {Ω}
 
-/-- The section partition `P` with the closed sections of a set `D` redeclared of kind `κ`. -/
+/-- The section partition {lean}`P` with the closed sections of a set {lean}`D` redeclared of kind
+{lean}`κ`. -/
 def withKind (P : Ω.SectionPartition) (D : Finset Ω.closedSections) (κ : SectionKind) :
     Ω.SectionPartition :=
   Ω.sectionPartitionEquiv.symm fun s ↦ if s ∈ D then κ else P.sectionKind s
@@ -388,13 +399,13 @@ variable {Ω} (P : Ω.SectionPartition)
 Definition 12) when
 1. the kind of the items increases from left to right: the active sections come first, then the
    non-active sections, then the parametric sections, and the constant sections come last;
-2. for every letter of `A^{±1}` at most one constant base is labelled by it, and every constant
+2. for every letter of $`A^{\pm1}` at most one constant base is labelled by it, and every constant
    base lies in a constant section;
 3. every free item lies in a constant section. -/
 structure IsStandardForm : Prop where
   /-- The kind of the items increases from left to right. -/
   monotone_itemKind : Monotone P.itemKind
-  /-- At most one constant base is labelled by a given letter of `A^{±1}`. -/
+  /-- At most one constant base is labelled by a given letter of $`A^{\pm1}`. -/
   injOn_label : Set.InjOn Prod.snd (Ω.constBases : Set (Fin Ω.numItems × (A × Bool)))
   /-- Every constant base lies in a constant section. -/
   itemKind_eq_constant_of_mem_constBases : ∀ b ∈ Ω.constBases, P.itemKind b.1 = constant
@@ -424,9 +435,9 @@ end SectionPartition
 
 /-! ### Examples -/
 
-/-- The generalised equation with items `h₀, …, h₇`, basic equations `h₀h₁ = h₄h₅` and
-`h₂h₃ = h₀h₁`, the coefficient equation `h₆ = a` (with `a = 0`) and a free item `h₇`. Its closed
-sections are `[0, 2]`, `[2, 4]`, `[4, 6]`, `[6, 7]` and `[7, 8]`. -/
+/-- The generalised equation with items $`h_0, \ldots, h_7`, basic equations $`h_0h_1 = h_4h_5` and
+$`h_2h_3 = h_0h_1`, the coefficient equation $`h_6 = a` (with $`a = 0`) and a free item $`h_7`. Its
+closed sections are $`[0, 2]`, $`[2, 4]`, $`[4, 6]`, $`[6, 7]` and $`[7, 8]`. -/
 private abbrev standardExample : GenEq (Fin 2) where
   numItems := 8
   numBases := 4
@@ -468,9 +479,9 @@ example : standardExample.degree 0 = 2 := by
 example : standardExample.IsFreeItem 7 := by
   decide
 
-/-- The partition of the closed sections of `standardExample` into the active section `[0, 2]`,
-the non-active section `[2, 4]`, the parametric section `[4, 6]` and the constant sections `[6, 7]`
-and `[7, 8]`. -/
+/-- The partition of the closed sections of {name}`standardExample` into the active section
+$`[0, 2]`, the non-active section $`[2, 4]`, the parametric section $`[4, 6]` and the constant
+sections $`[6, 7]` and $`[7, 8]`. -/
 private def standardPartition : standardExample.SectionPartition where
   itemKind := ![active, active, nonActive, nonActive, parametric, parametric, constant, constant]
   itemKind_eq_of_isOpenBoundary := by decide
@@ -511,7 +522,7 @@ example : ¬ (⟨![active, active, nonActive, nonActive, parametric, parametric,
     parametric], by decide⟩ : standardExample.SectionPartition).IsStandardForm := by
   decide
 
-/-- The generalised equation `standardExample` with a second constant base `h₇ = a`. -/
+/-- The generalised equation {name}`standardExample` with a second constant base $`h_7 = a`. -/
 private abbrev twoLetterExample : GenEq (Fin 2) :=
   { standardExample with constBases := {(6, (0, true)), (7, (0, true))} }
 

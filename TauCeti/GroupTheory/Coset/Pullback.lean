@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Quotient
 
+set_option doc.verso true
+
 /-!
 # Pulling back a coset through a group homomorphism
 
@@ -22,8 +24,9 @@ open scoped Pointwise
 
 namespace MonoidHom
 
-/-- If `a * φ g ∈ K`, the set of `x` with `a * φ x ∈ K` is the left coset of `K.comap φ`
-represented by `g`. Neither `K` nor `K.comap φ` needs to be normal. -/
+/-- If {lean}`a * φ g ∈ K`, the set of $`x` with $`a \cdot \varphi(x) \in K` is the left coset of
+{lean}`K.comap φ` represented by {lean}`g`. Neither {lean}`K` nor {lean}`K.comap φ` needs to be
+normal. -/
 theorem setOf_mul_mem_subgroup_eq_smul_comap {G H : Type*} [Group G] [Group H]
     (φ : G →* H) (K : Subgroup H) {a : H} {g : G} (hg : a * φ g ∈ K) :
     {x | a * φ x ∈ K} = g • (K.comap φ : Set G) := by
@@ -38,8 +41,8 @@ theorem setOf_mul_mem_subgroup_eq_smul_comap {G H : Type*} [Group G] [Group H]
 
 end MonoidHom
 
-/-- The elements of `H` fixing `g J` are exactly those whose right translates by `g` lie in
-`g J`. -/
+/-- The elements of {lean}`H` fixing {lean}`g • (J : Set G)` are exactly those whose right
+translates by {lean}`g` lie in {lean}`g • (J : Set G)`. -/
 theorem Subgroup.stabilizer_quotient_mk_eq_preimage {G : Type*} [Group G]
     (J H : Subgroup G) (g : G) :
     (MulAction.stabilizer H (g : G ⧸ J) : Set H) =

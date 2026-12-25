@@ -9,29 +9,33 @@ public import Mathlib.Data.Finset.Defs
 public import TauCeti.GroupTheory.FreeGroup.ConjugateBasis
 import Mathlib.Basic.Countable.Defs
 import TauCeti.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free groups are discriminated by the free group of rank two
 
-Every finite family of nonidentity elements of a free group `FreeGroup ι`, of arbitrary rank,
-survives simultaneously under a single homomorphism to `FreeGroup (Fin 2)`.
+Every finite family of nonidentity elements of a free group {forward_lean}`FreeGroup ι`, of
+arbitrary rank, survives simultaneously under a single homomorphism to {lean}`FreeGroup (Fin 2)`.
 
-The finitely many elements lie in a free factor `FreeGroup β` of countable rank, and a retraction
-of `FreeGroup ι` onto `FreeGroup β` fixes them (`FreeGroup.exists_countable_retraction`), so it
-keeps them nontrivial. Then `FreeGroup β` embeds in `FreeGroup (Fin 2)` by
-`FreeGroup.injective_lift_conj_zpow_iff_of_ne`.
+The finitely many elements lie in a free factor {forward_lean}`FreeGroup β` of countable rank, and a
+retraction of {forward_lean}`FreeGroup ι` onto {forward_lean}`FreeGroup β` fixes them
+({name}`FreeGroup.exists_countable_retraction`), so it keeps them nontrivial. Then
+{forward_lean}`FreeGroup β` embeds in {lean}`FreeGroup (Fin 2)` by
+{name}`FreeGroup.injective_lift_conj_zpow_iff_of_ne`.
 
 This shows that the choice of free target in the definitions of residually free and fully
 residually free groups is immaterial: the free group of rank two always suffices.
 
 ## Main results
 
-* `FreeGroup.exists_monoidHom_fin_two_forall_ne_one`: finitely many nonidentity elements of a free
-  group survive under one homomorphism to `FreeGroup (Fin 2)`.
+* {forward}`FreeGroup.exists_monoidHom_fin_two_forall_ne_one`: finitely many nonidentity elements of
+  a free group survive under one homomorphism to {lean}`FreeGroup (Fin 2)`.
 
 ## References
 
-* C. Champetier, V. Guirardel, *Limit groups as limits of free groups*, Israel J. Math. 146
+* C. Champetier, V. Guirardel, _Limit groups as limits of free groups_, Israel J. Math. 146
   (2005), §2.3.
 -/
 
@@ -41,7 +45,7 @@ namespace FreeGroup
 
 variable {ι : Type*}
 
-/-- **Free groups are discriminated by `F₂`.** Finitely many nonidentity elements of a free group
+/-- *Free groups are discriminated by $`F_2`.* Finitely many nonidentity elements of a free group
 of arbitrary rank survive simultaneously under one homomorphism to the free group of rank two. -/
 theorem exists_monoidHom_fin_two_forall_ne_one (s : Finset (FreeGroup ι))
     (hs : ∀ x ∈ s, x ≠ 1) :

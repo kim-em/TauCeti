@@ -24,8 +24,9 @@ multiplicative ({name}`CommGroup`) notation, with no hypothesis on rank, torsion
 First, for a finitely generated commutative group, choosing a finite generating tuple
 {forward_lean}`S : Fin n → A` ({name}`AddGroup.fg_iff_exists_fin_generating_family` /
 {name}`Group.fg_iff_exists_fin_generating_family`) yields a surjective homomorphism
-`TauCeti.zmultiplesPiHom S : (Fin n → ℤ) →+ A` or
-`TauCeti.zpowersPiHom S : (Fin n → Multiplicative ℤ) →* G`
+{name}`TauCeti.zmultiplesPiHom` (an additive homomorphism from {forward_lean}`Fin n → ℤ` to $`A`)
+or {name}`TauCeti.zpowersPiHom` (a monoid homomorphism from
+{forward_lean}`Fin n → Multiplicative ℤ` to $`G`)
 ({name}`TauCeti.zmultiplesPiHom_surjective` / {name}`TauCeti.zpowersPiHom_surjective`). Equipping
 the integers with the discrete topology makes the finite power {forward_lean}`Fin n → ℤ` a discrete
 amenable group by amenability of $`\mathbb{Z}` and finite-product closure, so surjectivity passes

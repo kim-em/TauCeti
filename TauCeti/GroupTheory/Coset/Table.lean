@@ -9,6 +9,9 @@ public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.GroupTheory.Index
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.GroupTheory.GroupAction.Orbit.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coset tables
@@ -19,54 +22,67 @@ This is how an upper bound on the order of a group given by a presentation is pr
 coset enumeration produces such a table, and the check shows that the enumerated cosets are all
 the cosets of the subgroup.
 
-Here a table `T : TauCeti.CosetTable m k` on `k` points for `m` generators consists of the action
-`T.act t : Fin k → Fin k` of each generator `t` and, for each point `i`, a word `T.word i` in the
-generators. Given a group `G`, generators `g : Fin m → G` and a base point `a` of a `G`-set, the
-point `i` is interpreted as `T.point g a i = (T.word i).prod • a`, the base point moved by the word.
+Here a table {forward_lean (ns := TauCeti)}`(T : TauCeti.CosetTable m k)` on $`k` points for $`m`
+generators consists of the action
+{forward_lean (ns := TauCeti)}`((T : CosetTable m k).act t : Fin k → Fin k)` of each generator $`t`
+and, for each point $`i`, a word {forward_lean (ns := TauCeti)}`(T : CosetTable m k).word i` in the
+generators. Given a group $`G`, generators {forward_lean (ns := TauCeti)}`(g : Fin m → G)` and a
+base point $`a` of a $`G`-set, the point $`i` is interpreted as
+$`\operatorname{point}_T(g, a, i) = \operatorname{prod}(\operatorname{word}_T(i)) \cdot a`, the base
+point moved by the word.
 
-Checking that `g t • T.point g a i = T.point g a (T.act t i)` for every generator and every point
-is a statement in `G`, not a finite computation. It is established from a *deduction
-certificate*, recording the deductions made during coset enumeration. Initially the edges
-`(t, i)` with `T.word (T.act t i) = t :: T.word i` hold by definition of the points. A deduction
-scans a *closed word* `t :: u` at a point `i`, that is a word acting trivially on the point `i`:
-either a relator of the presentation, at any point, or a generator of the subgroup, at a point
-whose word is empty. If every edge along `u` is already known and the table carries
-`T.trace u i` to `i` along `t`, then the edge `(t, T.trace u i)` holds as well. The Boolean
-`TauCeti.CosetTable.check` runs a list of deductions and verifies that every edge ends up
-known; it is a finite computation, run by `decide`.
+Checking that
+{forward_lean (ns := TauCeti)}`∀ {G α : Type} [Group G] [MulAction G α] (T : CosetTable m k) (g : Fin m → G) (a : α) t i, g t • T.point g a i = T.point g a (T.act t i)`
+for every generator and every point is a statement in $`G`, not a finite computation. It is
+established from a *deduction certificate*, recording the deductions made during coset enumeration.
+Initially the edges $`(t, i)` with
+{forward_lean (ns := TauCeti)}`∀ (T : CosetTable m k) t i, T.word (T.act t i) = t :: T.word i` hold
+by definition of the points. A deduction scans a _closed word_ $`t :: u` at a point $`i`, that is a
+word acting trivially on the point $`i`: either a relator of the presentation, at any point, or a
+generator of the subgroup, at a point whose word is empty. If every edge along $`u` is already known
+and the table carries {forward_lean (ns := TauCeti)}`(T : CosetTable m k).trace u i` to $`i` along
+$`t`, then the edge {forward_lean (ns := TauCeti)}`(t, (T : CosetTable m k).trace u i)` holds as
+well. The Boolean {forward}`TauCeti.CosetTable.check` runs a list of deductions and verifies that
+every edge ends up known; it is a finite computation, run by {name}`decide`.
 
 ## Main definitions
 
-* `TauCeti.CosetTable`: the action of the generators on `k` points, and a word for each point.
-* `TauCeti.CosetTable.point`: the point of a `G`-set named by an index of the table.
-* `TauCeti.CosetTable.checkAction`: the Boolean check that a certificate establishes every edge.
-* `TauCeti.CosetTable.check`: the Boolean check of a deduction certificate.
+* {forward}`TauCeti.CosetTable`: the action of the generators on $`k` points, and a word for each
+  point.
+* {forward}`TauCeti.CosetTable.point`: the point of a $`G`-set named by an index of the table.
+* {forward}`TauCeti.CosetTable.checkAction`: the Boolean check that a certificate establishes every
+  edge.
+* {forward}`TauCeti.CosetTable.check`: the Boolean check of a deduction certificate.
 
 ## Main results
 
-* `TauCeti.CosetTable.prod_smul_point_of_edges`: sound edges along a word determine its action
-  on a named point, for any monoid action.
-* `TauCeti.CosetTable.smul_mem_range_point_of_edges`: a nonempty table with sound generator
+* {forward}`TauCeti.CosetTable.prod_smul_point_of_edges`: sound edges along a word determine its
+  action on a named point, for any monoid action.
+* {forward}`TauCeti.CosetTable.smul_mem_range_point_of_edges`: a nonempty table with sound generator
   edges covers the orbit under the generated subgroup, without an empty-word row or a certificate.
-* `TauCeti.CosetTable.smul_point`: a certified table describes the action of the generators on
-  the points it names.
-* `TauCeti.CosetTable.smul_mem_range_point`: the points named by a certified table contain the
-  orbit of the base point under the subgroup generated by the generators.
-* `TauCeti.CosetTable.index_le_of_edges` and `TauCeti.CosetTable.finiteIndex_of_edges`: a
-  nonempty table on `k` points with sound generator edges on the cosets of a subgroup `H` shows
-  `H.index ≤ k` and that `H` has finite index, however the edges were established.
-* `TauCeti.CosetTable.index_eq_iff_injective_of_edges`: such a table gives the exact subgroup
-  index `k` exactly when its named cosets are distinct.
-* `TauCeti.CosetTable.index_le` and `TauCeti.CosetTable.finiteIndex`: a certified table on `k`
-  points for a subgroup `H` shows `H.index ≤ k`, and in particular that `H` has finite index.
-* `TauCeti.CosetTable.index_eq_iff_injective`: a certified table on `k` points gives the exact
-  subgroup index `k` exactly when its named cosets are distinct.
+* {forward}`TauCeti.CosetTable.smul_point`: a certified table describes the action of the generators
+  on the points it names.
+* {forward}`TauCeti.CosetTable.smul_mem_range_point`: the points named by a certified table contain
+  the orbit of the base point under the subgroup generated by the generators.
+* {forward}`TauCeti.CosetTable.index_le_of_edges` and
+  {forward}`TauCeti.CosetTable.finiteIndex_of_edges`: a nonempty table on $`k` points with sound
+  generator edges on the cosets of a subgroup $`H` shows
+  {forward_lean}`∀ {G : Type} [Group G] (H : Subgroup G) (k : ℕ), H.index ≤ k` and that $`H` has
+  finite index, however the edges were established.
+* {forward}`TauCeti.CosetTable.index_eq_iff_injective_of_edges`: such a table gives the exact
+  subgroup index $`k` exactly when its named cosets are distinct.
+* {forward}`TauCeti.CosetTable.index_le` and {forward}`TauCeti.CosetTable.finiteIndex`: a certified
+  table on $`k` points for a subgroup $`H` shows
+  {forward_lean}`∀ {G : Type} [Group G] (H : Subgroup G) (k : ℕ), H.index ≤ k`, and in particular
+  that $`H` has finite index.
+* {forward}`TauCeti.CosetTable.index_eq_iff_injective`: a certified table on $`k` points gives the
+  exact subgroup index $`k` exactly when its named cosets are distinct.
 
 ## References
 
 * J. A. Todd, H. S. M. Coxeter, *A practical method for enumerating cosets of a finite abstract
   group*, Proc. Edinburgh Math. Soc. 5 (1936), 26–34.
-* D. F. Holt, B. Eick, E. A. O'Brien, *Handbook of Computational Group Theory*, Chapman &
+* D. F. Holt, B. Eick, E. A. O'Brien, _Handbook of Computational Group Theory_, Chapman &
   Hall/CRC, 2005, Chapter 5.
 -/
 
@@ -76,13 +92,13 @@ open scoped Pointwise
 
 namespace TauCeti
 
-/-- A coset table on `k` points for `m` generators: the action of each generator on the points,
-together with a word in the generators for each point, naming the point as the image of a base
-point under that word. -/
+/-- A coset table on {lean}`k` points for {lean}`m` generators: the action of each generator on the
+points, together with a word in the generators for each point, naming the point as the image of a
+base point under that word. -/
 structure CosetTable (m k : ℕ) where
-  /-- The action of the generator `t` on the points. -/
+  /-- The action of the generator $`t` on the points. -/
   act : Fin m → Fin k → Fin k
-  /-- A word in the generators naming the point `i`, read as a product from left to right. -/
+  /-- A word in the generators naming the point $`i`, read as a product from left to right. -/
   word : Fin k → List (Fin m)
 
 namespace CosetTable
@@ -91,25 +107,27 @@ variable {m k : ℕ} (T : CosetTable m k)
 
 /-! ### The Boolean certificate check
 
-The bodies below are exposed because a certificate is checked by `decide`, which has to evaluate
-them. -/
+The bodies below are exposed because a certificate is checked by {name}`decide`, which has to
+evaluate them. -/
 
-/-- The point reached from `i` along the word `u`, applying its letters from right to left, as
-the product of the word acts on a point. -/
+/-- The point reached from {lean}`i` along the word {lean}`u`, applying its letters from right to
+left, as the product of the word acts on a point. -/
 @[expose]
 def trace (u : List (Fin m)) (i : Fin k) : Fin k :=
   u.foldr T.act i
 
-/-- The edges `(t, j)` of the table traversed by `T.trace u i`: each letter `t` of `u` together
+/-- The edges $`(t, j)` of the table traversed by
+{forward_lean (ns := TauCeti)}`(T : CosetTable m k).trace u i`: each letter $`t` of $`u` together
 with the point it is applied to. -/
 @[expose]
 def edges : List (Fin m) → Fin k → List (Fin m × Fin k)
   | [], _ => []
   | t :: u, i => (t, T.trace u i) :: edges u i
 
-/-- One deduction: scanning the closed word `t :: u` at the point `i`. If every edge of `u` is
-among the known edges and the table carries `T.trace u i` to `i` along `t`, the edge
-`(t, T.trace u i)` is added to the known edges. -/
+/-- One deduction: scanning the closed word $`t :: u` at the point {lean}`i`. If every edge of $`u`
+is among the known edges and the table carries
+{forward_lean (ns := TauCeti)}`(T : CosetTable m k).trace u i` to {lean}`i` along $`t`, the edge
+{forward_lean (ns := TauCeti)}`(t, (T : CosetTable m k).trace u i)` is added to the known edges. -/
 @[expose]
 def deduce (known : List (Fin m × Fin k)) (i : Fin k) : List (Fin m) → List (Fin m × Fin k)
   | [] => known
@@ -118,25 +136,26 @@ def deduce (known : List (Fin m × Fin k)) (i : Fin k) : List (Fin m) → List (
       (t, T.trace u i) :: known
     else known
 
-/-- The edges `(t, i)` holding by definition of the points: those with
-`T.word (T.act t i) = t :: T.word i`. -/
+/-- The edges $`(t, i)` holding by definition of the points: those with
+{forward_lean (ns := TauCeti)}`∀ (T : CosetTable m k) t i, T.word (T.act t i) = t :: T.word i`. -/
 @[expose]
 def treeEdges : List (Fin m × Fin k) :=
   (List.finRange m ×ˢ List.finRange k).filter fun e ↦ T.word (T.act e.1 e.2) = e.1 :: T.word e.2
 
-/-- The action check of a deduction certificate `cert` for the relators `rels` and the subgroup
-generators `stab`. It verifies that each deduction scans a relator, or a subgroup generator at a
-point with the empty word, and that running the deductions makes every edge of the table known. -/
+/-- The action check of a deduction certificate {lean}`cert` for the relators {lean}`rels` and the
+subgroup generators {lean}`stab`. It verifies that each deduction scans a relator, or a subgroup
+generator at a point with the empty word, and that running the deductions makes every edge of the
+table known. -/
 @[expose]
 def checkAction (rels stab : List (List (Fin m))) (cert : List (Fin k × List (Fin m))) : Bool :=
   cert.all (fun c ↦ c.2 ∈ rels || (T.word c.1 = [] && c.2 ∈ stab)) &&
     (List.finRange m).all fun t ↦ (List.finRange k).all fun i ↦
       (t, i) ∈ cert.foldl (fun known c ↦ T.deduce known c.1 c.2) T.treeEdges
 
-/-- The check of a deduction certificate `cert` for the relators `rels` and the subgroup
-generators `stab`. It verifies that some point has the empty word, that each deduction `(i, r)`
-scans a relator, or a subgroup generator at a point with the empty word, and that running the
-deductions in order from `T.treeEdges` makes every edge of the table known. -/
+/-- The check of a deduction certificate {lean}`cert` for the relators {lean}`rels` and the subgroup
+generators {lean}`stab`. It verifies that some point has the empty word, that each deduction
+$`(i, r)` scans a relator, or a subgroup generator at a point with the empty word, and that running
+the deductions in order from {lean}`T.treeEdges` makes every edge of the table known. -/
 @[expose]
 def check (rels stab : List (List (Fin m))) (cert : List (Fin k × List (Fin m))) : Bool :=
   (List.finRange k).any (T.word · = []) &&
@@ -155,8 +174,8 @@ section Monoid
 
 variable {G α : Type*} [Monoid G] [MulAction G α] (g : Fin m → G) (a : α)
 
-/-- The point of a `G`-set named by the index `i` of the table: the base point `a` moved by the
-word `T.word i` in the generators `g`. -/
+/-- The point of a {lean}`G`-set named by the index {lean}`i` of the table: the base point {lean}`a`
+moved by the word {lean}`T.word i` in the generators {lean}`g`. -/
 def point (i : Fin k) : α :=
   ((T.word i).map g).prod • a
 
@@ -212,9 +231,9 @@ private theorem sound_foldl {rels stab : List (List (Fin m))}
     · rw [hrels _ h, one_smul]
     · rw [point_def, hw, List.map_nil, List.prod_nil, one_smul, hstab _ h]
 
-/-- **Soundness of a certified coset table.** If the relators `rels` hold for the generators `g`
-and the words `stab` fix the base point `a`, a table whose certificate checks describes the action
-of each generator on the points it names. -/
+/-- *Soundness of a certified coset table.* If the relators {lean}`rels` hold for the generators
+{lean}`g` and the words {lean}`stab` fix the base point {lean}`a`, a table whose certificate checks
+describes the action of each generator on the points it names. -/
 theorem smul_point {rels stab : List (List (Fin m))} {cert : List (Fin k × List (Fin m))}
     (hT : T.checkAction rels stab cert = true) (hrels : ∀ r ∈ rels, (r.map g).prod = 1)
     (hstab : ∀ r ∈ stab, (r.map g).prod • a = a) (t : Fin m) (i : Fin k) :
@@ -259,8 +278,8 @@ private theorem neZero_and_smul_point {rels stab : List (List (Fin m))}
   obtain ⟨i, -, -⟩ := List.any_eq_true.1 hT.1
   exact ⟨⟨Nat.ne_zero_of_lt i.isLt⟩, smul_point hT.2 hrels hstab⟩
 
-/-- The points named by a certified coset table contain the orbit of the base point `a` under the
-subgroup generated by the generators `g`. -/
+/-- The points named by a certified coset table contain the orbit of the base point {lean}`a` under
+the subgroup generated by the generators {lean}`g`. -/
 theorem smul_mem_range_point {rels stab : List (List (Fin m))}
     {cert : List (Fin k × List (Fin m))} (hT : T.check rels stab cert = true)
     (hrels : ∀ r ∈ rels, (r.map g).prod = 1) (hstab : ∀ r ∈ stab, (r.map g).prod • a = a)
@@ -270,9 +289,9 @@ theorem smul_mem_range_point {rels stab : List (List (Fin m))}
   smul_mem_range_point_of_edges hedges hx
 
 /-- The points named by a nonempty table with sound generator edges are all the points of a
-pretransitive `G`-set, if the generators `g` generate `G`. No empty-word row or deduction
-certificate is required. For the cosets of a subgroup `H`, take the base point
-`((1 : G) : G ⧸ H)`. -/
+pretransitive {lean}`G`-set, if the generators {lean}`g` generate {lean}`G`. No empty-word row or
+deduction certificate is required. For the cosets of a subgroup $`H`, take the base point
+$`((1 : G) : G / H)`. -/
 theorem surjective_point_of_edges [NeZero k] [MulAction.IsPretransitive G α]
     (hg : Subgroup.closure (Set.range g) = ⊤)
     (hedges : ∀ t i, g t • T.point g a i = T.point g a (T.act t i)) :
@@ -281,24 +300,25 @@ theorem surjective_point_of_edges [NeZero k] [MulAction.IsPretransitive G α]
     rintro _ ⟨t, rfl⟩ i
     exact ⟨T.act t i, (hedges t i).symm⟩
 
-/-- A nonempty table on `k` points with sound generator edges on the cosets of `H` shows that
-`H` has index at most `k`, if the generators `g` generate `G`. -/
+/-- A nonempty table on {lean}`k` points with sound generator edges on the cosets of {lean}`H` shows
+that {lean}`H` has index at most {lean}`k`, if the generators {lean}`g` generate {lean}`G`. -/
 theorem index_le_of_edges [NeZero k] {H : Subgroup G} (hg : Subgroup.closure (Set.range g) = ⊤)
     (hedges : ∀ t i,
       g t • T.point g ((1 : G) : G ⧸ H) i = T.point g ((1 : G) : G ⧸ H) (T.act t i)) :
     H.index ≤ k :=
   (H.index_le_of_surjective (surjective_point_of_edges hg hedges)).trans_eq (Nat.card_fin k)
 
-/-- A subgroup `H` admitting a nonempty table with sound generator edges on its cosets has finite
-index, if the generators `g` generate `G`. -/
+/-- A subgroup {lean}`H` admitting a nonempty table with sound generator edges on its cosets has
+finite index, if the generators {lean}`g` generate {lean}`G`. -/
 theorem finiteIndex_of_edges [NeZero k] {H : Subgroup G} (hg : Subgroup.closure (Set.range g) = ⊤)
     (hedges : ∀ t i,
       g t • T.point g ((1 : G) : G ⧸ H) i = T.point g ((1 : G) : G ⧸ H) (T.act t i)) :
     H.FiniteIndex :=
   H.finiteIndex_of_surjective (surjective_point_of_edges hg hedges)
 
-/-- Every element of the subgroup generated by the generators `g` lies in the left coset of some
-representative word of a nonempty table with sound generator edges on the cosets of `H`. -/
+/-- Every element of the subgroup generated by the generators {lean}`g` lies in the left coset of
+some representative word of a nonempty table with sound generator edges on the cosets of {lean}`H`.
+-/
 theorem exists_inv_word_mul_mem_of_edges [NeZero k] {H : Subgroup G}
     (hedges : ∀ t i,
       g t • T.point g ((1 : G) : G ⧸ H) i = T.point g ((1 : G) : G ⧸ H) (T.act t i))
@@ -308,9 +328,9 @@ theorem exists_inv_word_mul_mem_of_edges [NeZero k] {H : Subgroup G}
   refine ⟨i, QuotientGroup.eq.mp ?_⟩
   simpa [point_def, MulAction.Quotient.smul_mk] using hi
 
-/-- A nonempty table on `k` points with sound generator edges on the cosets of `H` shows that
-`H` has index exactly `k` if and only if the cosets it names are distinct, if the generators `g`
-generate `G`. -/
+/-- A nonempty table on {lean}`k` points with sound generator edges on the cosets of {lean}`H` shows
+that {lean}`H` has index exactly {lean}`k` if and only if the cosets it names are distinct, if the
+generators {lean}`g` generate {lean}`G`. -/
 theorem index_eq_iff_injective_of_edges [NeZero k] {H : Subgroup G}
     (hg : Subgroup.closure (Set.range g) = ⊤)
     (hedges : ∀ t i,
@@ -321,8 +341,8 @@ theorem index_eq_iff_injective_of_edges [NeZero k] {H : Subgroup G}
   refine ⟨fun h ↦ (hsurj.bijective_of_nat_card_le (by rw [Nat.card_fin, h])).1, fun hinj ↦ ?_⟩
   rw [← Nat.card_eq_of_bijective _ ⟨hinj, hsurj⟩, Nat.card_fin]
 
-/-- The edges of a table whose certificate checks for a subgroup `H` are sound on the cosets of
-`H`, and the table is nonempty. -/
+/-- The edges of a table whose certificate checks for a subgroup {lean}`H` are sound on the cosets
+of {lean}`H`, and the table is nonempty. -/
 private theorem neZero_and_smul_point_mk_one {H : Subgroup G}
     {rels stab : List (List (Fin m))} {cert : List (Fin k × List (Fin m))}
     (hT : T.check rels stab cert = true) (hrels : ∀ r ∈ rels, (r.map g).prod = 1)
@@ -332,9 +352,9 @@ private theorem neZero_and_smul_point_mk_one {H : Subgroup G}
   neZero_and_smul_point hT hrels fun r hr ↦ by
     simpa [MulAction.Quotient.smul_mk, QuotientGroup.eq] using hstab r hr
 
-/-- The points named by a certified coset table are all the points of a pretransitive `G`-set, if
-the generators `g` generate `G`. For the cosets of a subgroup `H`, take the base point
-`((1 : G) : G ⧸ H)`, which a word fixes exactly when its product lies in `H`. -/
+/-- The points named by a certified coset table are all the points of a pretransitive {lean}`G`-set,
+if the generators {lean}`g` generate {lean}`G`. For the cosets of a subgroup $`H`, take the base
+point $`((1 : G) : G / H)`, which a word fixes exactly when its product lies in $`H`. -/
 theorem surjective_point [MulAction.IsPretransitive G α] {rels stab : List (List (Fin m))}
     {cert : List (Fin k × List (Fin m))} (hg : Subgroup.closure (Set.range g) = ⊤)
     (hT : T.check rels stab cert = true) (hrels : ∀ r ∈ rels, (r.map g).prod = 1)
@@ -343,8 +363,8 @@ theorem surjective_point [MulAction.IsPretransitive G α] {rels stab : List (Lis
   have ⟨_, hedges⟩ := neZero_and_smul_point hT hrels hstab
   surjective_point_of_edges hg hedges
 
-/-- Every element of the subgroup generated by the generators `g` lies in the left coset of some
-representative word of a certified table. -/
+/-- Every element of the subgroup generated by the generators {lean}`g` lies in the left coset of
+some representative word of a certified table. -/
 theorem exists_inv_word_mul_mem {H : Subgroup G} {rels stab : List (List (Fin m))}
     {cert : List (Fin k × List (Fin m))} (hT : T.check rels stab cert = true)
     (hrels : ∀ r ∈ rels, (r.map g).prod = 1) (hstab : ∀ r ∈ stab, (r.map g).prod ∈ H)
@@ -353,9 +373,10 @@ theorem exists_inv_word_mul_mem {H : Subgroup G} {rels stab : List (List (Fin m)
   have ⟨_, hedges⟩ := neZero_and_smul_point_mk_one hT hrels hstab
   exists_inv_word_mul_mem_of_edges hedges hx
 
-/-- **Coset enumeration bounds the index.** If the generators `g` generate `G`, the relators
-`rels` hold for them and the words `stab` lie in the subgroup `H`, a coset table on `k` points
-whose certificate checks shows that `H` has index at most `k`. -/
+/-- *Coset enumeration bounds the index.* If the generators {lean}`g` generate {lean}`G`, the
+relators {lean}`rels` hold for them and the words {lean}`stab` lie in the subgroup {lean}`H`, a
+coset table on {lean}`k` points whose certificate checks shows that {lean}`H` has index at most
+{lean}`k`. -/
 theorem index_le {H : Subgroup G} {rels stab : List (List (Fin m))}
     {cert : List (Fin k × List (Fin m))} (hg : Subgroup.closure (Set.range g) = ⊤)
     (hT : T.check rels stab cert = true) (hrels : ∀ r ∈ rels, (r.map g).prod = 1)
@@ -363,8 +384,8 @@ theorem index_le {H : Subgroup G} {rels stab : List (List (Fin m))}
   have ⟨_, hedges⟩ := neZero_and_smul_point_mk_one hT hrels hstab
   index_le_of_edges hg hedges
 
-/-- A certified coset table on `k` points for a subgroup `H` shows that `H` has index exactly `k`
-if and only if the cosets it names are distinct. -/
+/-- A certified coset table on {lean}`k` points for a subgroup {lean}`H` shows that {lean}`H` has
+index exactly {lean}`k` if and only if the cosets it names are distinct. -/
 theorem index_eq_iff_injective {H : Subgroup G} {rels stab : List (List (Fin m))}
     {cert : List (Fin k × List (Fin m))} (hg : Subgroup.closure (Set.range g) = ⊤)
     (hT : T.check rels stab cert = true) (hrels : ∀ r ∈ rels, (r.map g).prod = 1)

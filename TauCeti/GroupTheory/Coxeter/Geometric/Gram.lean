@@ -11,22 +11,25 @@ import Mathlib.Algebra.Order.Star.Real
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.LinearAlgebra.Matrix.Determinant.FinFour
 import TauCeti.LinearAlgebra.Matrix.FinsuppBilinForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gram matrix of the geometric representation
 
-`CoxeterMatrix.geometricGram` records the values of the canonical form on simple roots.
+{forward}`CoxeterMatrix.geometricGram` records the values of the canonical form on simple roots.
 Off-diagonal entries are nonpositive and decrease as the labels increase, counting
 zero as infinity.
 The coordinate expansion identifies positive definiteness of the form with positive
 definiteness of the matrix for any index type. In finite rank, a nonzero vector with
 nonpositive Gram quadratic form rules out positive definiteness by
-`CoxeterMatrix.not_geometricForm_posDef_of_dotProduct_mulVec_nonpos`.
-On `Fin n`, Sylvester's criterion reduces the test to the leading principal minors
+{forward}`CoxeterMatrix.not_geometricForm_posDef_of_dotProduct_mulVec_nonpos`.
+On {forward_lean}`Fin n`, Sylvester's criterion reduces the test to the leading principal minors
 of orders two through n.
 
 For I, H₃ and H₄ we compute the determinants in unit-root normalization and
-prove positive definiteness (Davis, *The Geometry and Topology of Coxeter Groups*,
+prove positive definiteness (Davis, _The Geometry and Topology of Coxeter Groups_,
 Lemma C.2.1 and Table C.1). This includes the commuting pair at dihedral parameter zero.
 -/
 
@@ -43,7 +46,7 @@ def geometricGram : Matrix ι ι ℝ :=
   LinearMap.BilinForm.toMatrixAux (fun i ↦ Finsupp.single i 1) M.geometricForm
 
 /-- The Gram entry is the negative cosine of the Coxeter angle.
-The infinite label is encoded as zero, giving the entry `-1`. -/
+The infinite label is encoded as zero, giving the entry $`-1`. -/
 @[simp] theorem geometricGram_apply (i j : ι) :
     M.geometricGram i j = -cos (π / M i j) := by
   simp [geometricGram]
@@ -110,7 +113,7 @@ theorem posDef_geometricGram_iff {n : ℕ} (N : CoxeterMatrix (Fin n)) :
   · interval_cases k <;> simp [leadingBlock_apply]
   · exact h k hge hk
 
-/-- The dihedral Gram determinant is `sin (π / (m + 2)) ^ 2`, including the commuting pair. -/
+/-- The dihedral Gram determinant is {lean}`sin (π / (m + 2)) ^ 2`, including the commuting pair. -/
 theorem det_geometricGram_I (m : ℕ) :
     (CoxeterMatrix.I m).geometricGram.det = sin (π / (m + 2 : ℝ)) ^ 2 := by
   simpa using (CoxeterMatrix.I m).det_leadingBlock_two_geometricGram le_rfl
@@ -123,12 +126,12 @@ theorem posDef_geometricGram_I (m : ℕ) : (CoxeterMatrix.I m).geometricGram.Pos
   rw [leadingBlock_self, det_geometricGram_I]
   exact pow_pos (TauCeti.sin_pi_div_pos (by linarith [Nat.cast_nonneg (α := ℝ) m])) _
 
-/-- The Gram determinant for H₃ in unit-root normalization is `(3 - √5) / 8`. -/
+/-- The Gram determinant for H₃ in unit-root normalization is $`(3 - \sqrt{5}) / 8`. -/
 theorem det_geometricGram_H₃ : H₃.geometricGram.det = (3 - √5) / 8 := by
   norm_num [det_fin_three, H₃, cos_pi_div_three, cos_pi_div_five]
   linarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]
 
-/-- The Gram determinant for H₄ in unit-root normalization is `(7 - 3 * √5) / 32`. -/
+/-- The Gram determinant for H₄ in unit-root normalization is $`(7 - 3 \cdot \sqrt{5}) / 32`. -/
 theorem det_geometricGram_H₄ : H₄.geometricGram.det = (7 - 3 * √5) / 32 := by
   norm_num [det_fin_four, H₄, cos_pi_div_three, cos_pi_div_five]
   linarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 5)]

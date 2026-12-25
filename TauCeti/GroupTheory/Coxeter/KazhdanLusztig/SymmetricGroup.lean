@@ -8,17 +8,21 @@ module
 public import TauCeti.GroupTheory.Coxeter.KazhdanLusztig.RtPolynomial
 public import TauCeti.GroupTheory.Perm.Coxeter
 import TauCeti.GroupTheory.Perm.LongestElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tilde-R polynomials in the symmetric group
 
 The full Bruhat interval on three letters gives a tilde-R polynomial with two terms.
-`TauCeti.rtPolynomial_one_revPerm_three` specializes the reduced word calculation
-`CoxeterSystem.rtPolynomial_one_simple_mul_simple_mul_simple` to the adjacent transpositions
-of `TauCeti.permCoxeterSystem`. The length formula
-`TauCeti.permCoxeterSystem_length_revPerm` verifies that the word for `Fin.revPerm` is reduced.
+{forward}`TauCeti.rtPolynomial_one_revPerm_three` specializes the reduced word calculation
+{name}`CoxeterSystem.rtPolynomial_one_simple_mul_simple_mul_simple` to the adjacent transpositions
+of {name}`TauCeti.permCoxeterSystem`. The length formula
+{name}`TauCeti.permCoxeterSystem_length_revPerm` verifies that the word for {name}`Fin.revPerm` is
+reduced.
 
-The normalization is that of A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*,
+The normalization is that of A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_,
 Springer GTM 231 (2005), Propositions 5.3.1–5.3.2.
 -/
 
@@ -29,7 +33,7 @@ open Polynomial
 namespace TauCeti
 
 /-- In the symmetric group on three letters, the tilde-R polynomial from the identity
-to the reverse permutation is `q³ + q`. -/
+to the reverse permutation is $`q^3 + q`. -/
 @[simp↓] theorem rtPolynomial_one_revPerm_three :
     (permCoxeterSystem 3).rtPolynomial 1 Fin.revPerm = X ^ 3 + X := by
   have hw : (permCoxeterSystem 3).simple 0 * (permCoxeterSystem 3).simple 1 *

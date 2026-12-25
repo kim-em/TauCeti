@@ -19,68 +19,78 @@ import TauCeti.Data.ZMod.MonoidHomEquiv
 import TauCeti.Data.ZMod.Torsion
 import TauCeti.GroupTheory.Index.Comap
 import TauCeti.Algebra.Group.Hom.SurjectionCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Counting injective homomorphisms and automorphisms of finite abelian `p`-groups
+# Counting injective homomorphisms and automorphisms of finite abelian $`p`-groups
 
-The Cohen–Lenstra weight of a finite abelian `p`-group `A` is proportional to `1 / |Aut A|`. This
-file counts the automorphisms of the standard representative
-`A_λ = ZMod (p ^ λ₀) × ZMod (p ^ λ₁) × ⋯` of a class `(n, λ)` (`TauCeti.FinAbPGroupClass`), with
-the parts `λ₀ ≥ λ₁ ≥ ⋯` of `λ` in decreasing order. More generally it counts the injective
-homomorphisms from `A_λ` into any finite abelian group `X`; these are the automorphisms when
-`X = A_λ`, since an injective endomorphism of a finite group is bijective.
+The Cohen–Lenstra weight of a finite abelian $`p`-group $`A` is proportional to
+$`1 / |\operatorname{Aut} A|`. This file counts the automorphisms of the standard representative
+$`A_\lambda = \operatorname{ZMod}(p^{\lambda_0}) \times \operatorname{ZMod}(p^{\lambda_1}) \times \cdots`
+of a class $`(n, \lambda)` ({name}`TauCeti.FinAbPGroupClass`), with the parts
+$`\lambda_0 \ge \lambda_1 \ge \cdots` of $`\lambda` in decreasing order. More generally it counts
+the injective homomorphisms from $`A_\lambda` into any finite abelian group $`X`; these are the
+automorphisms when $`X = A_\lambda`, since an injective endomorphism of a finite group is bijective.
 
-The count is in terms of the orders of the torsion subgroups `X[p ^ k]` of the target:
-`|Inj(A_λ, X)| = ∏ₖ (|X[p ^ λₖ]| - p ^ k · |X[p ^ (λₖ - 1)]|)`. For `X = A_λ`, where
-`|A_λ[p ^ k]| = p ^ ∑ⱼ min k λⱼ` (`TauCeti.FinAbPGroupClass.card_torsionBy_pow`), this gives
-`|Aut A_λ| = ∏ₖ (p ^ (∑ⱼ min λₖ λⱼ) - p ^ (k + ∑ⱼ min (λₖ - 1) λⱼ))`, an equivalent form of
-the formula of Hillar and Rhea: with `d = #{j | λₖ ≤ λⱼ}` the `k`-th factor is
-`p ^ (∑ⱼ min (λₖ - 1) λⱼ) · (p ^ d - p ^ k)`. For instance
-`|Aut (ZMod (p ^ 2) × ZMod p)| = (p ^ 3 - p ^ 2) (p ^ 2 - p) = p ^ 3 (p - 1) ^ 2`.
+The count is in terms of the orders of the torsion subgroups $`X[p^k]` of the target:
+$`|\operatorname{Inj}(A_\lambda, X)| = \prod_k \left(|X[p^{\lambda_k}]| - p^k \cdot |X[p^{\lambda_k - 1}]|\right)`.
+For $`X = A_\lambda`, where $`|A_\lambda[p^k]| = p^{\sum_j \min(k, \lambda_j)}`
+({name}`TauCeti.FinAbPGroupClass.card_torsionBy_pow`), this gives
+$`|\operatorname{Aut} A_\lambda| = \prod_k \left(p^{\sum_j \min(\lambda_k, \lambda_j)} - p^{k + \sum_j \min(\lambda_k - 1, \lambda_j)}\right)`,
+an equivalent form of the formula of Hillar and Rhea: with
+$`d = \#\{j \mid \lambda_k \le \lambda_j\}` the $`k`-th factor is
+$`p^{\sum_j \min(\lambda_k - 1, \lambda_j)} \cdot (p^d - p^k)`. For instance
+$`|\operatorname{Aut}(\operatorname{ZMod}(p^2) \times \operatorname{ZMod}(p))| = (p^3 - p^2)(p^2 - p) = p^3 (p - 1)^2`.
 
 Regrouping the factors by the blocks of equal parts gives the form in which the count enters the
-Cohen–Lenstra weights: with `λ'` the conjugate partition and `mᵢ` the multiplicity of the part `i`,
-`|Aut A_λ| = p ^ (∑ᵢ (λ'ᵢ) ^ 2) · ∏ᵢ (p⁻¹; p⁻¹)_{mᵢ}`, where
-`(q; q)_m = (1 - q) (1 - q ^ 2) ⋯ (1 - q ^ m)`. For instance `λ = (2, 1)` has `λ' = (2, 1)` and
-`m₁ = m₂ = 1`, giving `p ^ 5 (1 - p⁻¹) ^ 2 = p ^ 3 (p - 1) ^ 2` again.
+Cohen–Lenstra weights: with $`\lambda'` the conjugate partition and $`m_i` the multiplicity of the
+part $`i`,
+$`|\operatorname{Aut} A_\lambda| = p^{\sum_i (\lambda'_i)^2} \cdot \prod_i (p^{-1}; p^{-1})_{m_i}`,
+where $`(q; q)_m = (1 - q)(1 - q^2) \cdots (1 - q^m)`. For instance $`\lambda = (2, 1)` has
+$`\lambda' = (2, 1)` and $`m_1 = m_2 = 1`, giving $`p^5 (1 - p^{-1})^2 = p^3 (p - 1)^2` again.
 
 ## Main results
 
-* `TauCeti.injective_iff_of_prod_zmod`: a homomorphism out of `B × ZMod (p ^ e)` is injective
-  exactly when its restriction `g` to `B` is, and the image of the elements of order `p` of the
-  new factor avoids the image under `g` of the elements of `B` killed by `p`.
-* `TauCeti.natCard_injective_prod_zmod`: if every element of `B` killed by `p` is a multiple of
-  `p ^ (e - 1)`, then `|Inj(B × ZMod (p ^ e), X)| =
-  |Inj(B, X)| · (|X[p ^ e]| - |B[p]| · |X[p ^ (e - 1)]|)`.
-* `TauCeti.natCard_injective_pi_zmod`: the product formula for `Inj(∏ᵢ ZMod (p ^ eᵢ), X)` with
-  `e₀ ≥ e₁ ≥ ⋯ ≥ 1`.
-* `TauCeti.FinAbPGroupClass.natCard_injective_toGroup`,
-  `TauCeti.FinAbPGroupClass.natCard_addEquiv_toGroup`: the counts for the representatives.
-* `TauCeti.FinAbPGroupClass.natCard_addEquiv_toGroup_eq_pow_mul_prod_qPochhammer`: the
-  automorphism count `p ^ (∑ᵢ (λ'ᵢ) ^ 2) · ∏ᵢ (p⁻¹; p⁻¹)_{mᵢ}` in terms of the conjugate
-  partition and the multiplicities of the parts.
+* {forward}`TauCeti.injective_iff_of_prod_zmod`: a homomorphism out of
+  {forward_lean}`B × ZMod (p ^ e)` is injective exactly when its restriction $`g` to $`B` is, and
+  the image of the elements of order $`p` of the new factor avoids the image under $`g` of the
+  elements of $`B` killed by $`p`.
+* {forward}`TauCeti.natCard_injective_prod_zmod`: if every element of $`B` killed by $`p` is a
+  multiple of $`p^{e - 1}`, then
+  $`|\operatorname{Inj}(B \times \operatorname{ZMod}(p^e), X)| = |\operatorname{Inj}(B, X)| \cdot \left(|X[p^e]| - |B[p]| \cdot |X[p^{e - 1}]|\right)`.
+* {forward}`TauCeti.natCard_injective_pi_zmod`: the product formula for
+  $`\operatorname{Inj}(\prod_i \operatorname{ZMod}(p^{e_i}), X)` with
+  $`e_0 \ge e_1 \ge \cdots \ge 1`.
+* {forward}`TauCeti.FinAbPGroupClass.natCard_injective_toGroup`,
+  {forward}`TauCeti.FinAbPGroupClass.natCard_addEquiv_toGroup`: the counts for the representatives.
+* {forward}`TauCeti.FinAbPGroupClass.natCard_addEquiv_toGroup_eq_pow_mul_prod_qPochhammer`: the
+  automorphism count $`p^{\sum_i (\lambda'_i)^2} \cdot \prod_i (p^{-1}; p^{-1})_{m_i}` in terms of
+  the conjugate partition and the multiplicities of the parts.
 
 ## Proof
 
 An injective homomorphism is built one cyclic factor at a time, the smallest factor
-`ZMod (p ^ e)` last. Its kernel is a `p`-group, so it is injective exactly when no element of
-order `p` lies in the kernel; for an injective restriction `g` to the earlier factors this says
-that `p ^ (e - 1) • x`, for `x` the image of `1`, avoids the subgroup `S = g(B[p])` of `X[p]`. As
-the earlier factors are at least as large, `S` lies in `p ^ (e - 1) • X[p ^ e]`, and the `x` in
-`X[p ^ e]` with `p ^ (e - 1) • x ∈ S` are the preimage of `S` under multiplication by
-`p ^ (e - 1)`, whose kernel is `X[p ^ (e - 1)]`. So `x` can be chosen in
-`|X[p ^ e]| - |S| · |X[p ^ (e - 1)]|` ways, independently of `g`, and `|S| = p ^ k` after `k`
+{forward_lean}`ZMod (p ^ e)` last. Its kernel is a $`p`-group, so it is injective exactly when no
+element of order $`p` lies in the kernel; for an injective restriction $`g` to the earlier factors
+this says that $`p^{e - 1} \cdot x`, for $`x` the image of $`1`, avoids the subgroup $`S = g(B[p])`
+of $`X[p]`. As the earlier factors are at least as large, $`S` lies in $`p^{e - 1} \cdot X[p^e]`,
+and the $`x` in $`X[p^e]` with $`p^{e - 1} \cdot x \in S` are the preimage of $`S` under
+multiplication by $`p^{e - 1}`, whose kernel is $`X[p^{e - 1}]`. So $`x` can be chosen in
+$`|X[p^e]| - |S| \cdot |X[p^{e - 1}]|` ways, independently of $`g`, and $`|S| = p^k` after $`k`
 factors.
 
-For the conjugate form, the `k`-th factor is `p ^ (∑ⱼ min λₖ λⱼ) (1 - p ^ (k - dₖ))`, where
-`dₖ = #{j | λₖ ≤ λⱼ}` is the last position of the block of parts equal to `λₖ`
-(`List.SortedGE.prod_countP_sub_eq_prod_count` regroups these factors block by block), and
-`∑ₖ ∑ⱼ min λₖ λⱼ = ∑ᵢ (λ'ᵢ) ^ 2`
-(`Nat.Partition.sum_map_sum_map_min_eq_sum_sq_conjugate_parts`).
+For the conjugate form, the $`k`-th factor is
+$`p^{\sum_j \min(\lambda_k, \lambda_j)} (1 - p^{k - d_k})`, where
+$`d_k = \#\{j \mid \lambda_k \le \lambda_j\}` is the last position of the block of parts equal to
+$`\lambda_k` ({name}`List.SortedGE.prod_countP_sub_eq_prod_count` regroups these factors block by
+block), and $`\sum_k \sum_j \min(\lambda_k, \lambda_j) = \sum_i (\lambda'_i)^2`
+({name}`Nat.Partition.sum_map_sum_map_min_eq_sum_sq_conjugate_parts`).
 
 ## References
 
-* C. J. Hillar, D. L. Rhea, *Automorphisms of finite abelian groups*, Amer. Math. Monthly 114
+* C. J. Hillar, D. L. Rhea, _Automorphisms of finite abelian groups_, Amer. Math. Monthly 114
   (2007), Theorem 4.1.
 * P. Majumder, *An elementary proof of a power series identity for the weighted sum of all finite
   abelian p-groups*, arXiv:1407.3066, Lemma 3.
@@ -94,9 +104,10 @@ namespace TauCeti
 
 variable {B X : Type*} [AddCommGroup B] [AddCommGroup X] {p e : ℕ}
 
-/-- The step of the injectivity criterion: under its hypotheses, a kernel element killed by `p`
-vanishes. Such an element is `(b, p ^ (e - 1) • t)`; if `p ∣ t.val` it is `(b, 0)`, and otherwise
-`p ^ (e - 1) • f (0, 1)` is a multiple of `t.val • p ^ (e - 1) • f (0, 1) = -g b`. -/
+/-- The step of the injectivity criterion: under its hypotheses, a kernel element killed by
+{lean}`p` vanishes. Such an element is $`(b, p^{e - 1} \cdot t)`; if $`p \mid \operatorname{val}(t)`
+it is $`(b, 0)`, and otherwise {lean}`p ^ (e - 1) • f (0, 1)` is a multiple of
+$`\operatorname{val}(t) \cdot p^{e - 1} \cdot f(0, 1) = -g(b)`. -/
 private theorem eq_zero_of_nsmul_eq_zero (hp : p.Prime) (he : e ≠ 0) (f : B × ZMod (p ^ e) →+ X)
     (hg : Injective (f.comp (AddMonoidHom.inl B (ZMod (p ^ e)))))
     (hx : p ^ (e - 1) • f (0, 1) ∉
@@ -135,10 +146,11 @@ private theorem eq_zero_of_nsmul_eq_zero (hp : p.Prime) (he : e ≠ 0) (f : B ×
     rw [hbez]
     exact zsmul_mem hv _
 
-/-- **Injectivity criterion for one more cyclic factor.** A homomorphism `f` out of
-`B × ZMod (p ^ e)`, with `p` prime and `e ≠ 0`, is injective exactly when its restriction `g` to
-`B` is injective and `p ^ (e - 1) • f (0, 1)`, the image of the elements of order `p` of the new
-factor, does not lie in the image under `g` of the elements of `B` killed by `p`. -/
+/-- *Injectivity criterion for one more cyclic factor.* A homomorphism {lean}`f` out of
+{lean}`B × ZMod (p ^ e)`, with {lean}`p` prime and $`e \ne 0`, is injective exactly when its
+restriction $`g` to {lean}`B` is injective and {lean}`p ^ (e - 1) • f (0, 1)`, the image of the
+elements of order {lean}`p` of the new factor, does not lie in the image under $`g` of the elements
+of {lean}`B` killed by {lean}`p`. -/
 theorem injective_iff_of_prod_zmod (hp : p.Prime) (he : e ≠ 0) (f : B × ZMod (p ^ e) →+ X) :
     Injective f ↔ Injective (f.comp (AddMonoidHom.inl B (ZMod (p ^ e)))) ∧
       p ^ (e - 1) • f (0, 1) ∉
@@ -174,9 +186,9 @@ theorem injective_iff_of_prod_zmod (hp : p.Prime) (he : e ≠ 0) (f : B × ZMod 
         (ih _ (by rw [map_nsmul, hy, nsmul_zero]) ?_)
       rwa [smul_smul, ← pow_succ]
 
-/-- Restricting the injective homomorphisms `B × ZMod (p ^ e) →+ X` to `B`, the fibre over an
-injective `g` has `|X[p ^ e]| - |B[p]| · |X[p ^ (e - 1)]|` elements, provided every element of
-`B` killed by `p` is a multiple of `p ^ (e - 1)`. -/
+/-- Restricting the injective homomorphisms {lean}`B × ZMod (p ^ e) →+ X` to {lean}`B`, the fibre
+over an injective {lean}`g` has $`|X[p^e]| - |B[p]| \cdot |X[p^{e - 1}]|` elements, provided every
+element of {lean}`B` killed by {lean}`p` is a multiple of $`p^{e - 1}`. -/
 private theorem natCard_fiber_eq [Finite X] (he : e ≠ 0)
     (hB : ∀ b : B, p • b = 0 → ∃ c : B, p ^ (e - 1) • c = b) {g : B →+ X} (hg : Injective g) :
     Nat.card {x : AddSubgroup.torsionBy X (p ^ e : ℕ) //
@@ -210,11 +222,11 @@ private theorem natCard_fiber_eq [Finite X] (he : e ≠ 0)
       Nat.card {x // φ x ∉ S} := Nat.card_congr (Equiv.subtypeEquivRight fun x ↦ by simp [φ])
   omega
 
-/-- **Counting injective homomorphisms out of `B × ZMod (p ^ e)`.** Let `p` be prime, `e ≠ 0`,
-and suppose every element of `B` killed by `p` is a multiple of `p ^ (e - 1)` (for instance `B` is
-a product of cyclic groups of orders `p ^ eᵢ` with `eᵢ ≥ e`). Then the injective homomorphisms
-`B × ZMod (p ^ e) →+ X` into a finite group `X` number
-`|Inj(B, X)| · (|X[p ^ e]| - |B[p]| · |X[p ^ (e - 1)]|)`. -/
+/-- *Counting injective homomorphisms out of {lean}`B × ZMod (p ^ e)`.* Let {lean}`p` be prime,
+$`e \ne 0`, and suppose every element of {lean}`B` killed by {lean}`p` is a multiple of $`p^{e - 1}`
+(for instance {lean}`B` is a product of cyclic groups of orders $`p^e_i` with $`e_i \ge e`). Then
+the injective homomorphisms {lean}`B × ZMod (p ^ e) →+ X` into a finite group {lean}`X` number
+$`|\operatorname{Inj}(B, X)| \cdot \left(|X[p^e]| - |B[p]| \cdot |X[p^{e - 1}]|\right)`. -/
 theorem natCard_injective_prod_zmod [Finite X] (hp : p.Prime) (he : e ≠ 0)
     (hB : ∀ b : B, p • b = 0 → ∃ c : B, p ^ (e - 1) • c = b) :
     Nat.card {f : B × ZMod (p ^ e) →+ X // Injective f} =
@@ -260,10 +272,10 @@ theorem natCard_injective_prod_zmod [Finite X] (hp : p.Prime) (he : e ≠ 0)
     Finset.sum_congr rfl fun g _ ↦ (hfib g).trans (natCard_fiber_eq he hB g.property),
     Finset.sum_const, Finset.card_univ, smul_eq_mul, ← Nat.card_eq_fintype_card]
 
-/-- **Counting injective homomorphisms out of a product of cyclic `p`-groups.** Let `p` be prime
-and `e₀ ≥ e₁ ≥ ⋯ ≥ e_{r-1} ≥ 1`. The injective homomorphisms from
-`ZMod (p ^ e₀) × ⋯ × ZMod (p ^ e_{r-1})` to a finite abelian group `X` number
-`∏ₖ (|X[p ^ eₖ]| - p ^ k · |X[p ^ (eₖ - 1)]|)`. -/
+/-- *Counting injective homomorphisms out of a product of cyclic {lean}`p`-groups.* Let {lean}`p` be
+prime and $`e_0 \ge e_1 \ge \cdots \ge e_{r-1} \ge 1`. The injective homomorphisms from
+$`\operatorname{ZMod}(p^{e_0}) \times \cdots \times \operatorname{ZMod}(p^{e_{r-1}})` to a finite
+abelian group {lean}`X` number $`\prod_k \left(|X[p^{e_k}]| - p^k \cdot |X[p^{e_k - 1}]|\right)`. -/
 theorem natCard_injective_pi_zmod [Finite X] (hp : p.Prime) {r : ℕ} (e : Fin r → ℕ)
     (he : Antitone e) (he0 : ∀ i, e i ≠ 0) :
     Nat.card {f : (∀ i, ZMod (p ^ e i)) →+ X // Injective f} =
@@ -308,9 +320,10 @@ theorem natCard_injective_pi_zmod [Finite X] (hp : p.Prime) {r : ℕ} (e : Fin r
 
 namespace FinAbPGroupClass
 
-/-- The injective homomorphisms from the representative of a class `(n, λ)` into a finite
-abelian group `X` number `∏ₖ (|X[p ^ λₖ]| - p ^ k · |X[p ^ (λₖ - 1)]|)`, the parts
-`λ₀ ≥ λ₁ ≥ ⋯` of `λ` listed in decreasing order. -/
+/-- The injective homomorphisms from the representative of a class $`(n, \lambda)` into a finite
+abelian group {lean}`X` number
+$`\prod_k \left(|X[p^{\lambda_k}]| - p^k \cdot |X[p^{\lambda_k - 1}]|\right)`, the parts
+$`\lambda_0 \ge \lambda_1 \ge \cdots` of $`\lambda` listed in decreasing order. -/
 theorem natCard_injective_toGroup [Finite X] (hp : p.Prime) (A : FinAbPGroupClass) :
     Nat.card {f : toGroup p A →+ X // Injective f} =
       ∏ k : Fin (A.2.parts.sort (· ≥ ·)).length,
@@ -321,9 +334,11 @@ theorem natCard_injective_toGroup [Finite X] (hp : p.Prime) (A : FinAbPGroupClas
     (List.sortedGE_iff_pairwise.2 (Multiset.pairwise_sort _ _)).antitone_get
     fun _ ↦ (A.2.parts_pos ((Multiset.mem_sort _).1 (List.getElem_mem _))).ne'
 
-/-- **Automorphism count of a finite abelian `p`-group.** The representative
-`A_λ = ZMod (p ^ λ₀) × ZMod (p ^ λ₁) × ⋯` of a class `(n, λ)`, with parts `λ₀ ≥ λ₁ ≥ ⋯`, has
-`∏ₖ (p ^ (∑ⱼ min λₖ λⱼ) - p ^ (k + ∑ⱼ min (λₖ - 1) λⱼ))` additive automorphisms. -/
+/-- *Automorphism count of a finite abelian {lean}`p`-group.* The representative
+$`A_\lambda = \operatorname{ZMod}(p^{\lambda_0}) \times \operatorname{ZMod}(p^{\lambda_1}) \times \cdots`
+of a class $`(n, \lambda)`, with parts $`\lambda_0 \ge \lambda_1 \ge \cdots`, has
+$`\prod_k \left(p^{\sum_j \min(\lambda_k, \lambda_j)} - p^{k + \sum_j \min(\lambda_k - 1, \lambda_j)}\right)`
+additive automorphisms. -/
 theorem natCard_addEquiv_toGroup (hp : p.Prime) (A : FinAbPGroupClass) :
     Nat.card (toGroup p A ≃+ toGroup p A) =
       ∏ k : Fin (A.2.parts.sort (· ≥ ·)).length,
@@ -337,12 +352,13 @@ theorem natCard_addEquiv_toGroup (hp : p.Prime) (A : FinAbPGroupClass) :
   rw [← h, natCard_injective_toGroup hp]
   simp only [card_torsionBy_pow, pow_add]
 
-/-- **Automorphism count of a finite abelian `p`-group in terms of the conjugate partition.** The
-representative `A_λ` of a class `(n, λ)` has `p ^ (∑ᵢ (λ'ᵢ) ^ 2) · ∏ᵢ (p⁻¹; p⁻¹)_{mᵢ}`
-automorphisms, where `λ'` is the conjugate partition, `mᵢ` is the multiplicity of the part `i` of
-`λ` and `(q; q)_m = (1 - q) (1 - q ^ 2) ⋯ (1 - q ^ m)`. Equivalently
-`|Aut A_λ| = p ^ (∑ᵢ (λ'ᵢ) ^ 2) ∏ᵢ ∏_{s=1}^{mᵢ} (1 - p ^ (-s))`. The identity holds in every field
-in which `p` is nonzero. -/
+/-- *Automorphism count of a finite abelian {lean}`p`-group in terms of the conjugate partition.*
+The representative $`A_\lambda` of a class $`(n, \lambda)` has
+$`p^{\sum_i (\lambda'_i)^2} \cdot \prod_i (p^{-1}; p^{-1})_{m_i}` automorphisms, where $`\lambda'`
+is the conjugate partition, $`m_i` is the multiplicity of the part $`i` of $`\lambda` and
+$`(q; q)_m = (1 - q)(1 - q^2) \cdots (1 - q^m)`. Equivalently
+$`|\operatorname{Aut} A_\lambda| = p^{\sum_i (\lambda'_i)^2} \prod_i \prod_{s=1}^{m_i} (1 - p^{-s})`.
+The identity holds in every field in which {lean}`p` is nonzero. -/
 theorem natCard_addEquiv_toGroup_eq_pow_mul_prod_qPochhammer (hp : p.Prime) {K : Type*} [Field K]
     (hpK : (p : K) ≠ 0) (A : FinAbPGroupClass) :
     (Nat.card (toGroup p A ≃+ toGroup p A) : K) =

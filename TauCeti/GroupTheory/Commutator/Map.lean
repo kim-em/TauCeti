@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Group.Subgroup.Map
 public import TauCeti.GroupTheory.Commutator.Basic
 
+set_option doc.verso true
+
 /-!
 # The commutator map on the central quotient
 

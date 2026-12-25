@@ -12,6 +12,9 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.Analysis.Normed.Ring.Finite
 import TauCeti.GroupTheory.FiniteAbelian.CharacterOrthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ultrametric bounds for finite Fourier transforms
@@ -23,21 +26,24 @@ commutative quotient.
 
 ## Main declarations
 
-* `RingHom.exists_norm_le_norm_fourierTransform` gives the finite Fourier bound.
-* `Subgroup.exists_norm_le_norm_twistedClassSum` gives the quotient form with arbitrary
+* {forward}`RingHom.exists_norm_le_norm_fourierTransform` gives the finite Fourier bound.
+* {forward}`Subgroup.exists_norm_le_norm_twistedClassSum` gives the quotient form with arbitrary
   representatives and base point.
 
 ## References
 
 The class-sum application follows [ShortProof](https://github.com/lsernau/grh-lean) at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, in
-`grh/src/New/OneLift/HeckeValues/TwistedValueHeights.lean`.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], in
+[grh/src/New/OneLift/HeckeValues/TwistedValueHeights.lean][TwistedValueHeights].
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TwistedValueHeights]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/HeckeValues/TwistedValueHeights.lean
 -/
 
 public section
 
-/-- Some normalized Fourier coefficient has, after applying the ultrametric place `place`,
-norm at least `‖place (s q₀)‖`. -/
+/-- Some normalized Fourier coefficient has, after applying the ultrametric place {lean}`place`,
+norm at least {lean}`‖place (s q₀)‖`. -/
 theorem RingHom.exists_norm_le_norm_fourierTransform {Q K : Type*} [Fintype Q] [CommGroup Q]
     [NormedField K] [IsUltrametricDist K] (place : ℂ →+* K) (s : Q → ℂ) (q₀ : Q) :
     ∃ χ : Q →* ℂˣ, ‖place (s q₀)‖ ≤
@@ -62,8 +68,8 @@ theorem RingHom.exists_norm_le_norm_fourierTransform {Q K : Type*} [Fintype Q] [
     _ = _ := by
       simp only [f, map_mul, map_inv₀, map_natCast, map_sum, norm_mul, hinv χ, one_mul]
 
-/-- Some translate and character trivial on `H` give a normalized twisted class sum whose image
-under `place` has norm at least `‖place (s z₀)‖`. -/
+/-- Some translate and character trivial on {lean}`H` give a normalized twisted class sum whose
+image under {lean}`place` has norm at least {lean}`‖place (s z₀)‖`. -/
 theorem Subgroup.exists_norm_le_norm_twistedClassSum {G K : Type*} [CommGroup G]
     (H : Subgroup G) [Fintype (G ⧸ H)] [NormedField K] [IsUltrametricDist K]
     (place : ℂ →+* K) (rep : (G ⧸ H) → G)

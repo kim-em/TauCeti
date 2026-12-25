@@ -10,12 +10,14 @@ public import TauCeti.GroupTheory.Coxeter.FiniteType.PosDef
 import TauCeti.GroupTheory.Coxeter.Geometric.Component
 import TauCeti.GroupTheory.Coxeter.Geometric.Finite
 
+set_option doc.verso true
+
 /-!
 # Classification of finite Coxeter systems
 
 A connected positive definite diagram of finite rank has a unique valid finite type.
 The uniqueness of the standard labelled diagrams is proved in
-`TauCeti.FiniteCoxeterType.eq_of_valid_of_coxeterMatrix_eq`.
+{name}`TauCeti.FiniteCoxeterType.eq_of_valid_of_coxeterMatrix_eq`.
 
 The component decomposition of the geometric form and the finiteness criterion
 then classify arbitrary finite Coxeter systems (Davis, *The Geometry and Topology
@@ -26,7 +28,7 @@ public section
 
 open TauCeti
 
-/-- **Classification of connected positive definite Coxeter matrices of finite rank**
+/-- *Classification of connected positive definite Coxeter matrices of finite rank*
 (Davis, Theorem C.1.2). The type is unique, but the relabelling need not be. -/
 theorem CoxeterMatrix.existsUnique_finiteCoxeterType {I : Type*} [Finite I] (M : CoxeterMatrix I)
     (hconn : M.graph.Connected) (hpos : M.geometricForm.toQuadraticMap.PosDef) :
@@ -38,7 +40,7 @@ theorem CoxeterMatrix.existsUnique_finiteCoxeterType {I : Type*} [Finite I] (M :
   refine FiniteCoxeterType.eq_of_valid_of_coxeterMatrix_eq hu ht (f.symm.trans e) fun i j ↦ ?_
   rw [Equiv.trans_apply, Equiv.trans_apply, ← he, hf, f.apply_symm_apply, f.apply_symm_apply]
 
-/-- **Classification of finite Coxeter groups.** A Coxeter system is finite precisely
+/-- *Classification of finite Coxeter groups.* A Coxeter system is finite precisely
 when its index type is finite and every connected component is a valid finite type
 up to relabelling. -/
 theorem CoxeterSystem.finite_iff_forall_connectedComponent {I W : Type*} [Group W]

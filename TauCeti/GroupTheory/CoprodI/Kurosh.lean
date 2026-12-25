@@ -11,31 +11,36 @@ public import Mathlib.GroupTheory.DoubleCoset
 import TauCeti.GroupTheory.GraphOfGroups.BassSerre.FreeProduct
 import TauCeti.GroupTheory.GTree.QuotientGraphOfGroups
 import TauCeti.GroupTheory.GTree.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kurosh subgroup theorem
 
-Let `U` be a subgroup of a free product `G = ∗ᵢ Gᵢ` of groups. **Kurosh's subgroup theorem** says
-that `U` is the free product of a free group and of subgroups `U ∩ g Gᵢ g⁻¹`, one for each double
-coset `U g Gᵢ` for which this intersection is nontrivial.
+Let $`U` be a subgroup of a free product $`G = \ast_i G_i` of groups. *Kurosh's subgroup theorem*
+says that $`U` is the free product of a free group and of subgroups $`U \cap g G_i g^{-1}`, one for
+each double coset $`U g G_i` for which this intersection is nontrivial.
 
-The proof restricts the action of `G` on the Bass–Serre tree of the free product
-(`GraphOfGroups.exists_gTree_coprodI`) to `U`. Dart stabilizers stay trivial, so `U` is the free
-product of a free group and of the stabilizers in `U` of one vertex from each `U`-orbit of
-vertices with nontrivial stabilizer (`GTree.exists_bijective_coprod_lift_stabilizer`). A vertex
-with nontrivial stabilizer in `G` is a translate `g • t i` of the vertex `t i` fixed by `Gᵢ`, with
-stabilizer `g Gᵢ g⁻¹`, and two such translates `g • t i` and `g' • t i'` lie in one `U`-orbit
-exactly when `i = i'` and `g'` lies in the double coset `U g Gᵢ`.
+The proof restricts the action of $`G` on the Bass–Serre tree of the free product
+({name (full := TauCeti.GraphOfGroups.exists_gTree_coprodI)}`GraphOfGroups.exists_gTree_coprodI`) to
+$`U`. Dart stabilizers stay trivial, so $`U` is the free product of a free group and of the
+stabilizers in $`U` of one vertex from each $`U`-orbit of vertices with nontrivial stabilizer
+({name (full := TauCeti.GTree.exists_bijective_coprod_lift_stabilizer)}`GTree.exists_bijective_coprod_lift_stabilizer`).
+A vertex with nontrivial stabilizer in $`G` is a translate $`g \cdot t i` of the vertex $`t i` fixed
+by $`G_i`, with stabilizer $`g G_i g^{-1}`, and two such translates $`g \cdot t i` and
+$`g' \cdot t i'` lie in one $`U`-orbit exactly when $`i = i'` and $`g'` lies in the double coset
+$`U g G_i`.
 
 ## Main results
 
-* `Subgroup.exists_bijective_coprod_lift_subgroupOf_conj`: the Kurosh subgroup theorem.
+* {forward}`Subgroup.exists_bijective_coprod_lift_subgroupOf_conj`: the Kurosh subgroup theorem.
 
 ## References
 
-* A. G. Kurosch, *Die Untergruppen der freien Produkte von beliebigen Gruppen*, Math. Ann. 109
+* A. G. Kurosch, _Die Untergruppen der freien Produkte von beliebigen Gruppen_, Math. Ann. 109
   (1934), 647–660.
-* J.-P. Serre, *Trees*, Chapter I, §5.5, Theorem 14.
+* J.-P. Serre, _Trees_, Chapter I, §5.5, Theorem 14.
 -/
 
 public section
@@ -48,11 +53,12 @@ namespace Subgroup
 
 variable {ι : Type u} {M : ι → Type w} [∀ i, Group (M i)]
 
-/-- **The Kurosh subgroup theorem.** Every subgroup `U` of a free product `∗ᵢ Mᵢ` is the internal
-free product of a free subgroup, the image of an injective `f : FreeGroup X →* U`, and of the
-subgroups `U ∩ gⱼ M_{iⱼ} gⱼ⁻¹`, where `M_{iⱼ}` is the range of `Monoid.CoprodI.of`. These
-intersections are nontrivial, and `j ↦ (iⱼ, U gⱼ M_{iⱼ})` is a bijection onto the pairs of an index
-`i` and a double coset `U g Mᵢ` for which `U ∩ g Mᵢ g⁻¹` is nontrivial. -/
+/-- *The Kurosh subgroup theorem.* Every subgroup {lean}`U` of a free product $`\ast_i M_i` is the
+internal free product of a free subgroup, the image of an injective $`f`, a group homomorphism from
+the free group {name}`FreeGroup` on $`X` to $`U`, and of the subgroups
+$`U \cap g_j M_{i_j} g_j^{-1}`, where $`M_{i_j}` is the range of {name}`Monoid.CoprodI.of`. These
+intersections are nontrivial, and $`j \mapsto (i_j, U g_j M_{i_j})` is a bijection onto the pairs of
+an index $`i` and a double coset $`U g M_i` for which $`U \cap g M_i g^{-1}` is nontrivial. -/
 theorem exists_bijective_coprod_lift_subgroupOf_conj (U : Subgroup (CoprodI M)) :
     ∃ (J : Type (max u w)) (i : J → ι) (g : J → CoprodI M) (X : Type (max u w))
       (f : FreeGroup X →* U),

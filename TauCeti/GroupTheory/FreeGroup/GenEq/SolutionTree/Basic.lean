@@ -9,37 +9,40 @@ public import TauCeti.GroupTheory.FreeGroup.GenEq.CoordGroup
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Parametric
 public import Mathlib.Algebra.Group.Action.End
 public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Terminal parametric generalised equations and automorphisms of the active part
 
-The solution tree of a parametric generalised equation `Ω` (Kharlampovich–Myasnikov, §5.6)
-transforms the active and non-active part of `Ω` until only parametric sections and the constant
-part remain, the constant part lying in no variable base, so that it is made of items carrying a
-constant base and of free items; such an equation is *terminal*
-(`TauCeti.ParamGenEq.IsTerminal`).
+The solution tree of a parametric generalised equation $`\Omega` (Kharlampovich–Myasnikov, §5.6)
+transforms the active and non-active part of $`\Omega` until only parametric sections and the
+constant part remain, the constant part lying in no variable base, so that it is made of items
+carrying a constant base and of free items; such an equation is _terminal_
+({forward}`TauCeti.ParamGenEq.IsTerminal`).
 
 Along the tree, solutions are transformed by groups of canonical automorphisms of the coordinate
 groups, which fix all variables in the non-active part (§5.6 of the source): the items of the
 non-active, parametric and constant sections. The automorphisms of the coordinate group fixing the
-coefficients and these items form the group `TauCeti.ParamGenEq.activeAut`; every group of
-canonical automorphisms of `Ω` is a subgroup of it.
+coefficients and these items form the group {forward}`TauCeti.ParamGenEq.activeAut`; every group of
+canonical automorphisms of $`\Omega` is a subgroup of it.
 
 ## Main definitions
 
-* `TauCeti.ParamGenEq.IsTerminal`: every item is parametric, or lies in the constant part and in
-  no variable base, decidable.
-* `TauCeti.ParamGenEq.activeAut`: the automorphisms of the coordinate group fixing the coefficients
-  and the items outside the active sections.
+* {forward}`TauCeti.ParamGenEq.IsTerminal`: every item is parametric, or lies in the constant part
+  and in no variable base, decidable.
+* {forward}`TauCeti.ParamGenEq.activeAut`: the automorphisms of the coordinate group fixing the
+  coefficients and the items outside the active sections.
 
 ## Main results
 
-* `TauCeti.ParamGenEq.apply_item_of_mem_activeAut`: the automorphisms of `activeAut` fix the
-  parametric items.
+* {forward}`TauCeti.ParamGenEq.apply_item_of_mem_activeAut`: the automorphisms of
+  {forward (full := TauCeti.ParamGenEq.activeAut)}`activeAut` fix the parametric items.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.6.
 -/
 
@@ -70,8 +73,8 @@ instance : Decidable Ω.IsTerminal :=
     (Ω.partition.itemKind k = .constant ∧ ∀ μ, ¬ ((Ω.left μ : ℕ) ≤ k ∧ (k : ℕ) < Ω.right μ)))
     (by simp [isTerminal_iff])
 
-/-- The automorphisms of the coordinate group `F_{R(Ω)}` fixing the coefficients and every item
-outside the active sections, that is, every variable of the non-active part. -/
+/-- The automorphisms of the coordinate group $`F_{R(\Omega)}` fixing the coefficients and every
+item outside the active sections, that is, every variable of the non-active part. -/
 def activeAut : Subgroup (MulAut Ω.coordGroup) :=
   fixingSubgroup (MulAut Ω.coordGroup)
     (Set.range (CoordGroup.coeff (MonoidHom.id (FreeGroup A)) Ω.toSystem) ∪

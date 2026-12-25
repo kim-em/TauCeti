@@ -8,15 +8,17 @@ module
 public import TauCeti.Algebra.GroupAction.OrbitRelQuotient.Map
 public import TauCeti.GroupTheory.CrossedCocycle.Basic
 
+set_option doc.verso true
+
 /-!
 # Restriction of crossed cocycle gauge classes
 
 The gauge-orbit quotient is the algebraic nonabelian first cohomology set. Its restriction maps
-come from the equivariance of restriction and reuse `MulActionHom.orbitRelQuotientMap`.
+come from the equivariance of restriction and reuse {name}`MulActionHom.orbitRelQuotientMap`.
 
 ## References
 
-* L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, §VIII.1.1.
+* L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_, §VIII.1.1.
 -/
 
 public section

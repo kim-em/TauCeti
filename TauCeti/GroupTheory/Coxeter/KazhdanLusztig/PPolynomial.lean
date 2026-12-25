@@ -7,6 +7,9 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.KazhdanLusztig.PConditions
 public import TauCeti.Algebra.Polynomial.Reverse.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Construction of Kazhdan–Lusztig polynomials
@@ -16,14 +19,14 @@ strict interval to be anti-reciprocal. The inversion formula for R-polynomials s
 the cancellation in this assertion. Negative truncation below half the length difference
 then solves the full reciprocal equation, including its upper coefficients.
 
-`CoxeterSystem.pPolynomial` is the resulting family on arbitrary Coxeter groups.
-`CoxeterSystem.existsUnique_pConditions` establishes existence and uniqueness of the
+{forward}`CoxeterSystem.pPolynomial` is the resulting family on arbitrary Coxeter groups.
+{forward}`CoxeterSystem.existsUnique_pConditions` establishes existence and uniqueness of the
 reciprocal characterization. The established Eulerian identity gives constant coefficient
 one on comparable pairs, so the polynomial vanishes exactly outside Bruhat order.
 
 ## References
 
-A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
 Theorem 5.1.4.
 -/
 
@@ -186,7 +189,7 @@ theorem reflect_pPolynomial {u v : W} (huv : cs.BruhatLE u v) :
       · obtain ⟨-, hav, hlt⟩ := cs.bruhatLE_and_length_sub_lt_of_mem_interval_erase ha
         exact ih _ (by omega) hav rfl
 
-/-- **Existence of Kazhdan–Lusztig polynomials.** The recursively constructed family satisfies
+/-- *Existence of Kazhdan–Lusztig polynomials.* The recursively constructed family satisfies
 support, diagonal one, the strict half-degree bound and the reciprocal identity. -/
 theorem pConditions_pPolynomial : TauCeti.PConditions cs cs.pPolynomial := by
   classical
@@ -194,7 +197,7 @@ theorem pConditions_pPolynomial : TauCeti.PConditions cs cs.pPolynomial := by
     cs.pPolynomial_self, fun _ _ h hne => cs.two_mul_natDegree_pPolynomial_lt h hne,
     fun _ _ h => cs.reflect_pPolynomial h⟩
 
-/-- **Existence and uniqueness of Kazhdan–Lusztig polynomials** for any Coxeter system. -/
+/-- *Existence and uniqueness of Kazhdan–Lusztig polynomials* for any Coxeter system. -/
 theorem existsUnique_pConditions : ∃! P : W → W → ℤ[X], TauCeti.PConditions cs P :=
   ⟨cs.pPolynomial, cs.pConditions_pPolynomial,
     fun _ hP => hP.eq cs.pConditions_pPolynomial⟩

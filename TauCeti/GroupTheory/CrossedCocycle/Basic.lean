@@ -7,62 +7,75 @@ module
 
 public import Mathlib.Algebra.Group.Action.End
 public import Mathlib.GroupTheory.GroupAction.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed cocycles and their gauge action
 
-Let a monoid `Γ` act on a group `H` through a homomorphism `α : Γ →* MulAut H`; `H` need not be
-commutative. A **crossed cocycle** is a map `c : Γ → H` with
+Let a monoid $`\Gamma` act on a group $`H` through a homomorphism $`\alpha` from $`\Gamma` to
+{name}`MulAut` $`H`; $`H` need not be commutative. A *crossed cocycle* is a map $`c : \Gamma \to H`
+with
 
-`c (γ * δ) = c γ * α γ (c δ)`,
+$`c(\gamma \cdot \delta) = c(\gamma) \cdot \alpha(\gamma, c(\delta))`,
 
-and **gauge** by `h : H` is the map `(h • c) γ = h * c γ * (α γ h)⁻¹`. Gauge is an action of `H`
-on crossed cocycles, and an `α`-equivariant homomorphism of coefficient groups sends crossed
-cocycles to crossed cocycles compatibly with gauge. For trivial `α` crossed cocycles are exactly
-the homomorphisms `Γ →* H`.
+and *gauge* by $`h : H` is the map
+$`(h \cdot c)(\gamma) = h \, c(\gamma) \, (\alpha(\gamma)(h))^{-1}`. Gauge is an action of $`H` on
+crossed cocycles, and an $`\alpha`-equivariant homomorphism of coefficient groups sends crossed
+cocycles to crossed cocycles compatibly with gauge. For trivial $`\alpha` crossed cocycles are
+exactly the homomorphisms from $`\Gamma` to $`H`.
 
-No topology is involved: the coefficient groups that occur are the groups of points `H^∨(B)` of a
-group scheme on arbitrary coefficient algebras `B`, and the action is part of the data of the
-semidirect product, so it is given as a homomorphism to `MulAut H`.
+No topology is involved: the coefficient groups that occur are the groups of points $`H^\vee(B)` of
+a group scheme on arbitrary coefficient algebras $`B`, and the action is part of the data of the
+semidirect product, so it is given as a homomorphism to {name}`MulAut` $`H`.
 
 Related files:
 
-* `TauCeti/GroupTheory/CrossedCocycle/Splitting.lean` identifies crossed cocycles for `β ∘ η`,
-  where `η : Γ →* Q` and `β : Q →* MulAut H`, with the homomorphisms `Γ →* H ⋊[β] Q` lifting `η`,
-  and, for `η` the identity of a group, with the splittings of the semidirect product. This is the
-  underlying algebraic correspondence by which a Langlands parameter `Γ →* H^∨ ⋊ Γ` projecting to
-  the identity of `Γ` is a crossed cocycle with values in the dual group `H^∨`.
-* `TauCeti/GroupTheory/CrossedCocycle/NonabelianH1.lean` identifies the continuous crossed
-  cocycles, for topological groups and an action `α` agreeing with a `MulDistribMulAction`, with
-  the cocycles of `TauCeti.NonabelianH1`. When `Γ` is discrete every crossed cocycle is
-  continuous, so all crossed cocycles are cocycles of `TauCeti.NonabelianH1`.
+* {module -checked}`TauCeti.GroupTheory.CrossedCocycle.Splitting` identifies crossed cocycles for
+  $`\beta \circ \eta`, where $`\eta` is a monoid homomorphism from $`\Gamma` to $`Q` and $`\beta` is
+  a monoid homomorphism from $`Q` to {name}`MulAut` $`H`, with the homomorphisms from $`\Gamma` to
+  the semidirect product $`H \rtimes_{\beta} Q` lifting $`\eta`, and, for $`\eta` the identity of a
+  group, with the splittings of the semidirect product. This is the underlying algebraic
+  correspondence by which a Langlands parameter from $`\Gamma` to $`H^\vee \rtimes \Gamma`
+  projecting to the identity of $`\Gamma` is a crossed cocycle with values in the dual group
+  $`H^\vee`.
+* {module -checked}`TauCeti.GroupTheory.CrossedCocycle.NonabelianH1` identifies the continuous
+  crossed cocycles, for topological groups and an action $`\alpha` agreeing with a
+  {name}`MulDistribMulAction`, with the cocycles of
+  {name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Basic")}`TauCeti.NonabelianH1`.
+  When $`\Gamma` is discrete every crossed cocycle is continuous, so all crossed cocycles are
+  cocycles of
+  {name (scope := "TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Basic")}`TauCeti.NonabelianH1`.
 
 ## Main definitions
 
-* `TauCeti.CrossedCocycle α`: the crossed cocycles for the action `α : Γ →* MulAut H`.
-* `TauCeti.CrossedCocycle.instMulAction`: the gauge action of `H`.
-* `TauCeti.CrossedCocycle.GaugeClass`: gauge orbits of crossed cocycles.
-* `TauCeti.CrossedCocycle.comap`: restriction along a monoid homomorphism.
-* `TauCeti.CrossedCocycle.map`: change of coefficients along an equivariant homomorphism.
-* `TauCeti.CrossedCocycle.equivMonoidHom`: for the trivial action, crossed cocycles are
+* {forward_lean}`TauCeti.CrossedCocycle α`: the crossed cocycles for the action $`\alpha` from
+  $`\Gamma` to {name}`MulAut` $`H`.
+* {forward}`TauCeti.CrossedCocycle.instMulAction`: the gauge action of $`H`.
+* {forward}`TauCeti.CrossedCocycle.GaugeClass`: gauge orbits of crossed cocycles.
+* {forward}`TauCeti.CrossedCocycle.comap`: restriction along a monoid homomorphism.
+* {forward}`TauCeti.CrossedCocycle.map`: change of coefficients along an equivariant homomorphism.
+* {forward}`TauCeti.CrossedCocycle.equivMonoidHom`: for the trivial action, crossed cocycles are
   homomorphisms.
-* `TauCeti.CrossedCocycle.ofMonoidHom`: a homomorphism with values fixed by the action, as a
-  crossed cocycle.
-* `TauCeti.CrossedCocycle.conjInv`: the crossed cocycle `γ ↦ γ⁻¹` for conjugation.
+* {forward}`TauCeti.CrossedCocycle.ofMonoidHom`: a homomorphism with values fixed by the action, as
+  a crossed cocycle.
+* {forward}`TauCeti.CrossedCocycle.conjInv`: the crossed cocycle $`\gamma \mapsto \gamma^{-1}` for
+  conjugation.
 
 ## Main results
 
-* `TauCeti.CrossedCocycle.action_apply_eq_pow_of_mul_eq_pow_mul`: the tame relation, for commutative
-  values.
-* `TauCeti.CrossedCocycle.map_smul`: change of coefficients commutes with gauge.
-* `TauCeti.CrossedCocycle.map_id` and `TauCeti.CrossedCocycle.map_map`: change of coefficients
-  is functorial.
+* {forward}`TauCeti.CrossedCocycle.action_apply_eq_pow_of_mul_eq_pow_mul`: the tame relation, for
+  commutative values.
+* {forward}`TauCeti.CrossedCocycle.map_smul`: change of coefficients commutes with gauge.
+* {forward}`TauCeti.CrossedCocycle.map_id` and {forward}`TauCeti.CrossedCocycle.map_map`: change of
+  coefficients is functorial.
 
 ## References
 
-* J.-F. Dat, D. Helm, R. Kurinczuk, G. Moss, *Moduli of Langlands parameters*, §1.2 and §2.1.
-* L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, §VIII.1.1.
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.1.
+* J.-F. Dat, D. Helm, R. Kurinczuk, G. Moss, _Moduli of Langlands parameters_, §1.2 and §2.1.
+* L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_, §VIII.1.1.
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.1.
 -/
 
 public section
@@ -71,13 +84,15 @@ namespace TauCeti
 
 variable {Γ H : Type*} [Monoid Γ] [Group H]
 
-/-- A **crossed cocycle** of `Γ` with values in `H` for the action `α : Γ →* MulAut H`: a map
-`c : Γ → H` with `c (γ * δ) = c γ * α γ (c δ)`. For trivial `α` these are the homomorphisms
-`Γ →* H` (`TauCeti.CrossedCocycle.equivMonoidHom`). -/
+/-- A *crossed cocycle* of {lean}`Γ` with values in {lean}`H` for the action
+{lean}`α : Γ →* MulAut H`: a map $`c : \Gamma \to H` with
+$`c(\gamma \cdot \delta) = c(\gamma) \cdot \alpha(\gamma, c(\delta))`. For trivial {lean}`α` these
+are the homomorphisms {lean}`Γ →* H` ({forward}`TauCeti.CrossedCocycle.equivMonoidHom`). -/
 structure CrossedCocycle (α : Γ →* MulAut H) where
   /-- The underlying map of a crossed cocycle. -/
   toFun : Γ → H
-  /-- The crossed cocycle identity `c (γ * δ) = c γ * α γ (c δ)`. -/
+  /-- The crossed cocycle identity
+  $`c(\gamma \cdot \delta) = c(\gamma) \cdot \alpha(\gamma, c(\delta))`. -/
   map_mul' : ∀ γ δ : Γ, toFun (γ * δ) = toFun γ * α γ (toFun δ)
 
 namespace CrossedCocycle
@@ -104,7 +119,7 @@ theorem coe_mk (f : Γ → H) (hf : ∀ γ δ : Γ, f (γ * δ) = f γ * α γ (
 theorem apply_mul (c : CrossedCocycle α) (γ δ : Γ) : c (γ * δ) = c γ * α γ (c δ) :=
   c.map_mul' γ δ
 
-/-- A crossed cocycle takes the value `1` at `1`. -/
+/-- A crossed cocycle takes the value $`1` at $`1`. -/
 @[simp]
 theorem apply_one (c : CrossedCocycle α) : c 1 = 1 := by
   simpa using c.apply_mul 1 1
@@ -117,7 +132,7 @@ theorem apply_inv {Γ : Type*} [Group Γ] {α : Γ →* MulAut H} (c : CrossedCo
   simpa using (c.apply_mul γ⁻¹ γ).symm
 
 /-- Two elements with the same action have the same value under a crossed cocycle exactly when the
-value at their quotient is `1`. -/
+value at their quotient is $`1`. -/
 theorem apply_mul_inv_eq_one_iff {Γ : Type*} [Group Γ] {α : Γ →* MulAut H} (c : CrossedCocycle α)
     {γ δ : Γ} (h : α γ = α δ) : c (γ * δ⁻¹) = 1 ↔ c γ = c δ := by
   simp [c.apply_mul, h, mul_inv_eq_one]
@@ -129,9 +144,10 @@ theorem apply_pow_of_eq_one (c : CrossedCocycle α) {τ : Γ} (hτ : α τ = 1) 
   | zero => simp
   | succ n ih => simp [pow_succ, c.apply_mul, ih, hτ]
 
-/-- **The tame relation for commutative values.** Let `F * τ = τ ^ q * F` and let `τ` act
-trivially. Then the action of `F` on the value at `τ` is the `q`-th power. For the trivial action
-this says that the value is killed by `q - 1`, and for the inversion that it is killed by `q + 1`.
+/-- *The tame relation for commutative values.* Let $`F \cdot \tau = \tau^q \cdot F` and let
+{lean}`τ` act trivially. Then the action of {lean}`F` on the value at {lean}`τ` is the {lean}`q`-th
+power. For the trivial action this says that the value is killed by $`q - 1`, and for the inversion
+that it is killed by $`q + 1`.
 -/
 theorem action_apply_eq_pow_of_mul_eq_pow_mul {H : Type*} [CommGroup H] {α : Γ →* MulAut H}
     (c : CrossedCocycle α) {F τ : Γ} {q : ℕ} (h : F * τ = τ ^ q * F) (hτ : α τ = 1) :
@@ -139,7 +155,7 @@ theorem action_apply_eq_pow_of_mul_eq_pow_mul {H : Type*} [CommGroup H] {α : Γ
   have h1 := congrArg c h
   simpa [c.apply_mul, c.apply_pow_of_eq_one hτ, hτ, mul_comm (c F)] using h1
 
-/-- The unit crossed cocycle `γ ↦ 1`. -/
+/-- The unit crossed cocycle $`\gamma \mapsto 1`. -/
 instance : One (CrossedCocycle α) :=
   ⟨⟨fun _ ↦ 1, fun γ _ ↦ by simp⟩⟩
 
@@ -156,7 +172,8 @@ instance [Subsingleton H] : Subsingleton (CrossedCocycle α) :=
 
 /-! ### The gauge action -/
 
-/-- **Gauge** by `h : H` sends a crossed cocycle `c` to `γ ↦ h * c γ * (α γ h)⁻¹`. -/
+/-- *Gauge* by $`h : H` sends a crossed cocycle $`c` to
+$`\gamma \mapsto h \, c(\gamma) \, (\alpha(\gamma)(h))^{-1}`. -/
 instance : SMul H (CrossedCocycle α) where
   smul h c :=
     { toFun γ := h * c γ * (α γ h)⁻¹
@@ -168,7 +185,7 @@ theorem smul_apply (h : H) (c : CrossedCocycle α) (γ : Γ) :
     (h • c) γ = h * c γ * (α γ h)⁻¹ :=
   (rfl)
 
-/-- Gauge is an action of `H` on crossed cocycles. -/
+/-- Gauge is an action of {lean}`H` on crossed cocycles. -/
 instance instMulAction : MulAction H (CrossedCocycle α) where
   one_smul c := ext fun γ ↦ by simp
   mul_smul h k c := ext fun γ ↦ by simp [mul_assoc]
@@ -183,8 +200,8 @@ section Map
 
 variable {H' H'' : Type*} [Group H'] [Group H''] {α' : Γ →* MulAut H'} {α'' : Γ →* MulAut H''}
 
-/-- An `α`-equivariant homomorphism `f : H →* H'` sends crossed cocycles to crossed cocycles,
-by `c ↦ f ∘ c`. -/
+/-- An {lean}`α`-equivariant homomorphism {lean}`f : H →* H'` sends crossed cocycles to crossed
+cocycles, by $`c \mapsto f \circ c`. -/
 def map (f : H →* H') (hf : ∀ γ x, f (α γ x) = α' γ (f x)) (c : CrossedCocycle α) :
     CrossedCocycle α' where
   toFun γ := f (c γ)
@@ -226,7 +243,7 @@ section Restriction
 
 variable {Δ Θ : Type*} [Monoid Δ] [Monoid Θ]
 
-/-- Restriction along `f` gives a crossed cocycle for the pulled-back action. -/
+/-- Restriction along {lean}`f` gives a crossed cocycle for the pulled-back action. -/
 def comap (c : CrossedCocycle α) (f : Δ →* Γ) : CrossedCocycle (α.comp f) where
   toFun δ := c (f δ)
   map_mul' δ ε := by simpa only [map_mul, MonoidHom.comp_apply] using c.apply_mul (f δ) (f ε)
@@ -276,7 +293,7 @@ end Restriction
 
 /-! ### Trivial action -/
 
-/-- For the trivial action, crossed cocycles are exactly the homomorphisms `Γ →* H`. -/
+/-- For the trivial action, crossed cocycles are exactly the homomorphisms {lean}`Γ →* H`. -/
 def equivMonoidHom : CrossedCocycle (1 : Γ →* MulAut H) ≃ (Γ →* H) where
   toFun c :=
     { toFun := c
@@ -297,8 +314,8 @@ theorem equivMonoidHom_symm_apply (f : Γ →* H) (γ : Γ) : equivMonoidHom.sym
 
 /-! ### Homomorphisms with fixed values -/
 
-/-- A homomorphism `c : Γ →* H` whose values are fixed by the action `α` is a crossed cocycle
-for `α`. -/
+/-- A homomorphism {lean}`c : Γ →* H` whose values are fixed by the action {lean}`α` is a crossed
+cocycle for {lean}`α`. -/
 def ofMonoidHom (c : Γ →* H) (hc : ∀ γ δ, α γ (c δ) = c δ) : CrossedCocycle α where
   toFun := c
   map_mul' γ δ := by rw [map_mul, hc]
@@ -308,8 +325,8 @@ theorem ofMonoidHom_apply (c : Γ →* H) (hc : ∀ γ δ, α γ (c δ) = c δ) 
     ofMonoidHom c hc γ = c γ :=
   (rfl)
 
-/-- For the trivial action, `TauCeti.CrossedCocycle.ofMonoidHom` is the inverse of
-`TauCeti.CrossedCocycle.equivMonoidHom`. -/
+/-- For the trivial action, {name}`TauCeti.CrossedCocycle.ofMonoidHom` is the inverse of
+{name}`TauCeti.CrossedCocycle.equivMonoidHom`. -/
 theorem ofMonoidHom_eq_equivMonoidHom_symm (c : Γ →* H)
     (hc : ∀ γ δ, (1 : Γ →* MulAut H) γ (c δ) = c δ) :
     ofMonoidHom c hc = equivMonoidHom.symm c :=
@@ -317,7 +334,8 @@ theorem ofMonoidHom_eq_equivMonoidHom_symm (c : Γ →* H)
 
 /-! ### The conjugation action -/
 
-/-- A group acting on itself by conjugation has the crossed cocycle `γ ↦ γ⁻¹`. -/
+/-- A group acting on itself by conjugation has the crossed cocycle $`\gamma \mapsto \gamma^{-1}`.
+-/
 def conjInv (G : Type*) [Group G] : CrossedCocycle (MulAut.conj : G →* MulAut G) where
   toFun γ := γ⁻¹
   map_mul' γ δ := by simp [mul_assoc]

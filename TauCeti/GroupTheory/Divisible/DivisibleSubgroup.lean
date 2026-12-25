@@ -9,53 +9,62 @@ public import Mathlib.Algebra.DirectSum.Basic
 public import Mathlib.GroupTheory.Divisible
 public import Mathlib.GroupTheory.Exponent
 public import Mathlib.LinearAlgebra.DFinsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elements divisible by every positive integer
 
-For an abelian group `A`, `TauCeti.AddCommGroup.divisibleSubgroup A`, written `div A`, is the
-subgroup `⋂_{m ≥ 1} m A`: an element `x` lies in it when, for each `m ≥ 1`, some `y ∈ A` has
-`m • y = x`. The roots are taken in `A`, with no compatibility between different `m` and no
-requirement that they lie in `div A` itself, so `div A` need not be a divisible group: it contains
-the largest divisible subgroup of `A` (`TauCeti.AddCommGroup.maxDivisible_le_divisibleSubgroup`) but
-may be larger. For a number field `F` and positive even `n`, the finite subgroup `div K_n(F)` is
-compared with the wild kernel of `F`.
+For an abelian group $`A`, {forward}`TauCeti.AddCommGroup.divisibleSubgroup` of $`A`, written
+$`\operatorname{div}(A)`, is the subgroup $`\bigcap_{m \ge 1} m A`: an element $`x` lies in it when,
+for each $`m \ge 1`, some $`y \in A` has $`m \cdot y = x`. The roots are taken in $`A`, with no
+compatibility between different $`m` and no requirement that they lie in $`\operatorname{div}(A)`
+itself, so $`\operatorname{div}(A)` need not be a divisible group: it contains the largest divisible
+subgroup of $`A`
+({name (scope := "TauCeti.GroupTheory.Divisible.MaxDivisible")}`TauCeti.AddCommGroup.maxDivisible_le_divisibleSubgroup`)
+but may be larger. For a number field $`F` and positive even $`n`, the finite subgroup
+$`\operatorname{div} K_n(F)` is compared with the wild kernel of $`F`.
 
 The subgroup is functorial, identified by isomorphisms, compatible with products and direct sums,
-the whole group for a divisible group, and zero for a group of bounded exponent and for `ℤ`. For a
-finite subgroup `T`, the intersections `T ⊓ m A` equal `T ⊓ div A` for every nonzero multiple `m`
-of a single positive `m₀`
-(`TauCeti.AddCommGroup.exists_inf_range_nsmul_eq_inf_divisibleSubgroup`): finitely many moduli
-exclude the finitely many elements of `T` outside `div A`. When `T` contains `div A`, these
-intersections are `div A` itself. A modulus annihilating `T` need not be such an `m₀`.
+the whole group for a divisible group, and zero for a group of bounded exponent and for
+$`\mathbb{Z}`. For a finite subgroup $`T`, the intersections $`T \sqcap m A` equal
+$`T \sqcap \operatorname{div}(A)` for every nonzero multiple $`m` of a single positive $`m_0`
+({forward}`TauCeti.AddCommGroup.exists_inf_range_nsmul_eq_inf_divisibleSubgroup`): finitely many
+moduli exclude the finitely many elements of $`T` outside $`\operatorname{div}(A)`. When $`T`
+contains $`\operatorname{div}(A)`, these intersections are $`\operatorname{div}(A)` itself. A
+modulus annihilating $`T` need not be such an $`m_0`.
 
 ## Main definitions
 
-* `TauCeti.AddCommGroup.divisibleSubgroup A`: the subgroup `⋂_{m ≥ 1} m A`.
+* {forward}`TauCeti.AddCommGroup.divisibleSubgroup` of $`A`: the subgroup $`\bigcap_{m \ge 1} m A`.
 
 ## Main results
 
-* `TauCeti.AddCommGroup.mem_divisibleSubgroup_iff`: membership through roots in `A`.
-* `TauCeti.AddCommGroup.divisibleSubgroup_le_range_nsmul`,
-  `TauCeti.AddCommGroup.le_divisibleSubgroup`: `div A` lies in every `m A` with `m ≠ 0`, and
-  contains every subgroup whose elements have roots in `A` of every positive order.
-* `TauCeti.AddCommGroup.divisibleSubgroup_eq_top`: `div A = A` for a divisible group.
-* `AddMonoidHom.map_divisibleSubgroup_le`, `AddEquiv.map_divisibleSubgroup`: functoriality, and
-  identification by additive equivalences.
-* `TauCeti.AddCommGroup.divisibleSubgroup_prod`, `TauCeti.AddCommGroup.divisibleSubgroup_pi`,
-  `TauCeti.AddCommGroup.mem_divisibleSubgroup_directSum_iff`: products and direct sums.
-* `TauCeti.AddCommGroup.divisibleSubgroup_eq_bot_of_exponentExists`,
-  `TauCeti.AddCommGroup.divisibleSubgroup_int`: `div A = 0` for groups of bounded exponent, in
-  particular finite groups, and for `ℤ`.
-* `TauCeti.AddCommGroup.exists_inf_range_nsmul_eq_inf_divisibleSubgroup`,
-  `TauCeti.AddCommGroup.exists_inf_range_nsmul_eq_divisibleSubgroup`: the eventual
+* {forward}`TauCeti.AddCommGroup.mem_divisibleSubgroup_iff`: membership through roots in $`A`.
+* {forward}`TauCeti.AddCommGroup.divisibleSubgroup_le_range_nsmul`,
+  {forward}`TauCeti.AddCommGroup.le_divisibleSubgroup`: $`\operatorname{div}(A)` lies in every
+  $`m A` with $`m \ne 0`, and contains every subgroup whose elements have roots in $`A` of every
+  positive order.
+* {forward}`TauCeti.AddCommGroup.divisibleSubgroup_eq_top`: $`\operatorname{div}(A) = A` for a
+  divisible group.
+* {forward}`AddMonoidHom.map_divisibleSubgroup_le`, {forward}`AddEquiv.map_divisibleSubgroup`:
+  functoriality, and identification by additive equivalences.
+* {forward}`TauCeti.AddCommGroup.divisibleSubgroup_prod`,
+  {forward}`TauCeti.AddCommGroup.divisibleSubgroup_pi`,
+  {forward}`TauCeti.AddCommGroup.mem_divisibleSubgroup_directSum_iff`: products and direct sums.
+* {forward}`TauCeti.AddCommGroup.divisibleSubgroup_eq_bot_of_exponentExists`,
+  {forward}`TauCeti.AddCommGroup.divisibleSubgroup_int`: $`\operatorname{div}(A) = 0` for groups of
+  bounded exponent, in particular finite groups, and for $`\mathbb{Z}`.
+* {forward}`TauCeti.AddCommGroup.exists_inf_range_nsmul_eq_inf_divisibleSubgroup`,
+  {forward}`TauCeti.AddCommGroup.exists_inf_range_nsmul_eq_divisibleSubgroup`: the eventual
   multiplication-intersection theorem.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Graduate Studies in
   Mathematics 145, American Mathematical Society (2013), V.6.8.2.
-* C. A. Weibel, *Higher wild kernels and divisibility in the K-theory of number fields*, author
+* C. A. Weibel, _Higher wild kernels and divisibility in the K-theory of number fields_, author
   preprint (2004), Introduction and Corollary 4.6.
 -/
 
@@ -69,8 +78,9 @@ open AddSubgroup
 
 variable (A : Type*) [AddCommGroup A]
 
-/-- The subgroup `div A = ⋂_{m ≥ 1} m A` of elements of an abelian group `A` divisible by every
-positive integer. The roots are taken in `A`, so `div A` need not be a divisible group. -/
+/-- The subgroup $`\operatorname{div}(A) = \bigcap_{m \ge 1} m A` of elements of an abelian group
+{lean}`A` divisible by every positive integer. The roots are taken in {lean}`A`, so
+$`\operatorname{div}(A)` need not be a divisible group. -/
 def divisibleSubgroup : AddSubgroup A :=
   ⨅ (n : ℕ) (_ : n ≠ 0), (nsmulAddMonoidHom (α := A) n).range
 
@@ -80,31 +90,32 @@ theorem divisibleSubgroup_def :
 
 variable {A}
 
-/-- **Ambient roots.** An element lies in `div A` exactly when, for every `n ≠ 0`, it is `n • y`
-for some `y ∈ A`. -/
+/-- *Ambient roots.* An element lies in $`\operatorname{div}(A)` exactly when, for every $`n \ne 0`,
+it is $`n \cdot y` for some $`y \in A`. -/
 theorem mem_divisibleSubgroup_iff {x : A} :
     x ∈ divisibleSubgroup A ↔ ∀ n : ℕ, n ≠ 0 → ∃ y : A, n • y = x := by
   simp [divisibleSubgroup_def, mem_iInf]
 
-/-- `div A` lies in every subgroup `n A` with `n ≠ 0`. -/
+/-- $`\operatorname{div}(A)` lies in every subgroup $`n A` with $`n \ne 0`. -/
 theorem divisibleSubgroup_le_range_nsmul {n : ℕ} (hn : n ≠ 0) :
     divisibleSubgroup A ≤ (nsmulAddMonoidHom (α := A) n).range := fun _ hx ↦
   mem_divisibleSubgroup_iff.1 hx n hn
 
-/-- **Universal containment.** A subgroup whose elements have roots in `A` of every positive order
-lies in `div A`. -/
+/-- *Universal containment.* A subgroup whose elements have roots in {lean}`A` of every positive
+order lies in $`\operatorname{div}(A)`. -/
 theorem le_divisibleSubgroup {D : AddSubgroup A}
     (hD : ∀ x ∈ D, ∀ n : ℕ, n ≠ 0 → ∃ y : A, n • y = x) : D ≤ divisibleSubgroup A :=
   fun x hx ↦ mem_divisibleSubgroup_iff.2 (hD x hx)
 
-/-- `div A` is the whole group exactly when the group is divisible. -/
+/-- $`\operatorname{div}(A)` is the whole group exactly when the group is divisible. -/
 theorem divisibleSubgroup_eq_top_iff :
     divisibleSubgroup A = ⊤ ↔ ∀ n : ℕ, n ≠ 0 → Surjective fun x : A ↦ n • x := by
   simp only [eq_top_iff', mem_divisibleSubgroup_iff, Surjective]
   exact forall_comm.trans (forall_congr' fun _ ↦ forall_comm)
 
-/-- A group divisible by every nonzero integer is its own `div`. Mathlib provides this
-divisibility for `AddCircle p` and for division rings of characteristic zero, such as `ℚ`. -/
+/-- A group divisible by every nonzero integer is its own $`\operatorname{div}`. Mathlib provides
+this divisibility for $`\operatorname{AddCircle}(p)` and for division rings of characteristic zero,
+such as $`\mathbb{Q}`. -/
 @[simp]
 theorem divisibleSubgroup_eq_top [IsDivisibleBy A ℤ] : divisibleSubgroup A = ⊤ :=
   divisibleSubgroup_eq_top_iff.2 fun n hn ↦ by
@@ -118,19 +129,21 @@ open TauCeti.AddCommGroup
 
 variable {A B : Type*} [AddCommGroup A] [AddCommGroup B]
 
-/-- An additive homomorphism carries elements of `div A` to elements of `div B`. -/
+/-- An additive homomorphism carries elements of $`\operatorname{div}(A)` to elements of
+$`\operatorname{div}(B)`. -/
 theorem map_mem_divisibleSubgroup (f : A →+ B) {x : A} (hx : x ∈ divisibleSubgroup A) :
     f x ∈ divisibleSubgroup B := by
   refine mem_divisibleSubgroup_iff.2 fun n hn ↦ ?_
   obtain ⟨y, hy⟩ := mem_divisibleSubgroup_iff.1 hx n hn
   exact ⟨f y, by rw [← map_nsmul, hy]⟩
 
-/-- An additive homomorphism carries `div A` into `div B`, stated with preimages. -/
+/-- An additive homomorphism carries $`\operatorname{div}(A)` into $`\operatorname{div}(B)`, stated
+with preimages. -/
 theorem divisibleSubgroup_le_comap (f : A →+ B) :
     divisibleSubgroup A ≤ (divisibleSubgroup B).comap f := fun _ ↦
   f.map_mem_divisibleSubgroup
 
-/-- An additive homomorphism carries `div A` into `div B`. -/
+/-- An additive homomorphism carries $`\operatorname{div}(A)` into $`\operatorname{div}(B)`. -/
 theorem map_divisibleSubgroup_le (f : A →+ B) :
     (divisibleSubgroup A).map f ≤ divisibleSubgroup B :=
   AddSubgroup.map_le_iff_le_comap.2 f.divisibleSubgroup_le_comap
@@ -143,7 +156,7 @@ open TauCeti.AddCommGroup
 
 variable {A B : Type*} [AddCommGroup A] [AddCommGroup B]
 
-/-- An additive equivalence identifies the subgroups `div`. -/
+/-- An additive equivalence identifies the subgroups $`\operatorname{div}`. -/
 @[simp]
 theorem map_divisibleSubgroup (e : A ≃+ B) :
     (divisibleSubgroup A).map e = divisibleSubgroup B := by
@@ -164,7 +177,7 @@ section Products
 
 variable {B : Type*} [AddCommGroup B]
 
-/-- `div` of a product is the product of the subgroups `div`. -/
+/-- $`\operatorname{div}` of a product is the product of the subgroups $`\operatorname{div}`. -/
 @[simp]
 theorem divisibleSubgroup_prod :
     divisibleSubgroup (A × B) = (divisibleSubgroup A).prod (divisibleSubgroup B) := by
@@ -176,7 +189,8 @@ theorem divisibleSubgroup_prod :
   simp only [divisibleSubgroup_def, mem_iInf, hsmul, AddMonoidHom.range_prodMap, mem_prod,
     imp_and, forall_and]
 
-/-- `div` of a product of a family is the product of the subgroups `div`. -/
+/-- $`\operatorname{div}` of a product of a family is the product of the subgroups
+$`\operatorname{div}`. -/
 @[simp]
 theorem divisibleSubgroup_pi {ι : Type*} {A : ι → Type*} [∀ i, AddCommGroup (A i)] :
     divisibleSubgroup (∀ i, A i) = AddSubgroup.pi Set.univ fun i ↦ divisibleSubgroup (A i) := by
@@ -188,7 +202,8 @@ theorem divisibleSubgroup_pi {ι : Type*} {A : ι → Type*} [∀ i, AddCommGrou
   · choose y hy using fun i ↦ h i n hn
     exact ⟨y, funext hy⟩
 
-/-- An element of a direct sum lies in `div` exactly when each of its components does. -/
+/-- An element of a direct sum lies in $`\operatorname{div}` exactly when each of its components
+does. -/
 @[simp]
 theorem mem_divisibleSubgroup_directSum_iff {ι : Type*} {A : ι → Type*}
     [∀ i, AddCommGroup (A i)] {x : DirectSum ι A} :
@@ -210,7 +225,7 @@ end Products
 
 section Exponent
 
-/-- A group of bounded exponent has `div A = 0`. -/
+/-- A group of bounded exponent has $`\operatorname{div}(A) = 0`. -/
 theorem divisibleSubgroup_eq_bot_of_exponentExists (h : AddMonoid.ExponentExists A) :
     divisibleSubgroup A = ⊥ := by
   rw [eq_bot_iff]
@@ -218,14 +233,14 @@ theorem divisibleSubgroup_eq_bot_of_exponentExists (h : AddMonoid.ExponentExists
   obtain ⟨y, rfl⟩ := mem_divisibleSubgroup_iff.1 hx _ (AddMonoid.exponent_ne_zero.2 h)
   exact (mem_bot).2 (AddMonoid.exponent_nsmul_eq_zero y)
 
-/-- A finite group has `div A = 0`. -/
+/-- A finite group has $`\operatorname{div}(A) = 0`. -/
 @[simp]
 theorem divisibleSubgroup_eq_bot_of_finite [Finite A] : divisibleSubgroup A = ⊥ :=
   divisibleSubgroup_eq_bot_of_exponentExists AddMonoid.ExponentExists.of_finite
 
 end Exponent
 
-/-- The integers have `div ℤ = 0`. -/
+/-- The integers have $`\operatorname{div}(\mathbb{Z}) = 0`. -/
 @[simp]
 theorem divisibleSubgroup_int : divisibleSubgroup ℤ = ⊥ := by
   rw [eq_bot_iff]
@@ -234,8 +249,9 @@ theorem divisibleSubgroup_int : divisibleSubgroup ℤ = ⊥ := by
   rw [nsmul_eq_mul] at hy
   exact mem_bot.2 <| Int.eq_zero_of_dvd_of_natAbs_lt_natAbs ⟨y, hy.symm⟩ (by omega)
 
-/-- **Eventual multiplication-intersection.** If `T` is a finite subgroup, there is an `m₀ ≠ 0`
-with `T ⊓ m A = T ⊓ div A` for every `m ≠ 0` divisible by `m₀`. -/
+/-- *Eventual multiplication-intersection.* If {lean}`T` is a finite subgroup, there is an
+$`m_0 \ne 0` with $`T \sqcap m(A) = T \sqcap \operatorname{div}(A)` for every $`m \ne 0` divisible
+by $`m_0`. -/
 theorem exists_inf_range_nsmul_eq_inf_divisibleSubgroup (T : AddSubgroup A) [Finite T] :
     ∃ m₀ : ℕ, m₀ ≠ 0 ∧ ∀ m : ℕ, m ≠ 0 → m₀ ∣ m →
       T ⊓ (nsmulAddMonoidHom (α := A) m).range = T ⊓ divisibleSubgroup A := by
@@ -259,8 +275,9 @@ theorem exists_inf_range_nsmul_eq_inf_divisibleSubgroup (T : AddSubgroup A) [Fin
   refine hf x hx' (k • y) ?_
   rw [smul_smul, ← hk, ← hy, nsmulAddMonoidHom_apply]
 
-/-- **Eventual multiplication-intersection.** If `T` is a finite subgroup containing `div A`, there
-is an `m₀ ≠ 0` with `T ⊓ m A = div A` for every `m ≠ 0` divisible by `m₀`. -/
+/-- *Eventual multiplication-intersection.* If {lean}`T` is a finite subgroup containing
+$`\operatorname{div}(A)`, there is an $`m_0 \ne 0` with $`T \sqcap m(A) = \operatorname{div}(A)` for
+every $`m \ne 0` divisible by $`m_0`. -/
 theorem exists_inf_range_nsmul_eq_divisibleSubgroup {T : AddSubgroup A} [Finite T]
     (hT : divisibleSubgroup A ≤ T) :
     ∃ m₀ : ℕ, m₀ ≠ 0 ∧ ∀ m : ℕ, m ≠ 0 → m₀ ∣ m →

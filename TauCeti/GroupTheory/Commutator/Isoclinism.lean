@@ -9,49 +9,57 @@ public import TauCeti.GroupTheory.Commutator.Map
 public import TauCeti.GroupTheory.QuotientGroup.Prod
 public import TauCeti.GroupTheory.Solvable.DerivedLength
 import TauCeti.GroupTheory.Nilpotent.LowerCentralSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isoclinism of groups
 
-Two groups `G` and `H` are isoclinic when there are isomorphisms `G ⧸ Z(G) ≃* H ⧸ Z(H)` and
-`G' ≃* H'` of the central quotients and of the commutator subgroups that are compatible with the
-commutator maps `TauCeti.commutatorMap`. Isoclinism is an equivalence relation that is coarser
-than isomorphism: a group `G` is isoclinic to `G × A` for every commutative group `A`.
+Two groups $`G` and $`H` are isoclinic when there are isomorphisms $`G / Z(G) \simeq_{*} H / Z(H)`
+and $`G' \simeq_{*} H'` of the central quotients and of the commutator subgroups that are compatible
+with the commutator maps {name}`TauCeti.commutatorMap`. Isoclinism is an equivalence relation that
+is coarser than isomorphism: a group $`G` is isoclinic to $`G \times A` for every commutative group
+$`A`.
 
 ## Main definitions
 
-* `TauCeti.Isoclinism G H`: an isoclinism from `G` to `H`.
-* `TauCeti.Isoclinic G H`: the groups `G` and `H` are isoclinic.
-* `TauCeti.Isoclinism.refl`, `TauCeti.Isoclinism.symm`, `TauCeti.Isoclinism.trans`,
-  `MulEquiv.toIsoclinism`, `TauCeti.Isoclinism.inl`: isoclinisms from identities, inverses,
-  composites, group isomorphisms and the inclusion `G → G × A` for a commutative group `A`.
+* {forward}`TauCeti.Isoclinism` $`G` $`H`: an isoclinism from $`G` to $`H`.
+* {forward}`TauCeti.Isoclinic` $`G` $`H`: the groups $`G` and $`H` are isoclinic.
+* {forward}`TauCeti.Isoclinism.refl`, {forward}`TauCeti.Isoclinism.symm`,
+  {forward}`TauCeti.Isoclinism.trans`, {forward}`MulEquiv.toIsoclinism`,
+  {forward}`TauCeti.Isoclinism.inl`: isoclinisms from identities, inverses, composites, group
+  isomorphisms and the inclusion $`G \to G \times A` for a commutative group $`A`.
 
 ## Main statements
 
-* `TauCeti.Isoclinism.ext_centralQuotient`: an isoclinism is determined by its isomorphism of
-  central quotients.
-* `TauCeti.Isoclinic.refl`, `TauCeti.Isoclinic.symm`, `TauCeti.Isoclinic.trans`: isoclinism is
-  an equivalence relation.
-* `TauCeti.isoclinic_prod`: a group `G` is isoclinic to `G × A` for every commutative group `A`.
-* `TauCeti.Isoclinic.nonempty_centralQuotient_mulEquiv`,
-  `TauCeti.Isoclinic.nonempty_commutator_mulEquiv`: isoclinic groups have isomorphic central
-  quotients and isomorphic commutator subgroups.
-* `TauCeti.Isoclinism.centralQuotient_mk_coe`: on the commutator subgroup, the isomorphism of
-  central quotients is induced by the isomorphism of commutator subgroups.
-* `TauCeti.Isoclinism.coe_derived_mem_lowerCentralSeries_iff`,
-  `TauCeti.Isoclinism.coe_derived_mem_derivedSeries_iff`: the isomorphism of commutator subgroups
-  matches the terms of the lower central series and of the derived series from the second on.
-* `TauCeti.Isoclinic.isNilpotent_iff`: isoclinic groups are nilpotent together.
-* `TauCeti.Isoclinic.nilpotencyClass_eq`: nontrivial nilpotent isoclinic groups have the same
-  nilpotency class.
-* `TauCeti.Isoclinic.derivedLength_eq`: nontrivial isoclinic groups have the same derived length.
+* {forward}`TauCeti.Isoclinism.ext_centralQuotient`: an isoclinism is determined by its isomorphism
+  of central quotients.
+* {forward}`TauCeti.Isoclinic.refl`, {forward}`TauCeti.Isoclinic.symm`,
+  {forward}`TauCeti.Isoclinic.trans`: isoclinism is an equivalence relation.
+* {forward}`TauCeti.isoclinic_prod`: a group $`G` is isoclinic to $`G \times A` for every
+  commutative group $`A`.
+* {forward}`TauCeti.Isoclinic.nonempty_centralQuotient_mulEquiv`,
+  {forward}`TauCeti.Isoclinic.nonempty_commutator_mulEquiv`: isoclinic groups have isomorphic
+  central quotients and isomorphic commutator subgroups.
+* {forward}`TauCeti.Isoclinism.centralQuotient_mk_coe`: on the commutator subgroup, the isomorphism
+  of central quotients is induced by the isomorphism of commutator subgroups.
+* {forward}`TauCeti.Isoclinism.coe_derived_mem_lowerCentralSeries_iff`,
+  {forward}`TauCeti.Isoclinism.coe_derived_mem_derivedSeries_iff`: the isomorphism of commutator
+  subgroups matches the terms of the lower central series and of the derived series from the second
+  on.
+* {forward}`TauCeti.Isoclinic.isNilpotent_iff`: isoclinic groups are nilpotent together.
+* {forward}`TauCeti.Isoclinic.nilpotencyClass_eq`: nontrivial nilpotent isoclinic groups have the
+  same nilpotency class.
+* {forward}`TauCeti.Isoclinic.derivedLength_eq`: nontrivial isoclinic groups have the same derived
+  length.
 
 ## References
 
-* P. Hall, *The classification of prime-power groups*, J. reine angew. Math. 182 (1940),
-  130-141: the definition pp. 132-133, the equivalence relation p. 133, the terms of the lower
-  central and derived series from the second on as invariants p. 134, `G` isoclinic to `G × A`
-  for commutative `A` p. 135.
+* P. Hall, _The classification of prime-power groups_, J. reine angew. Math. 182 (1940), 130-141:
+  the definition pp. 132-133, the equivalence relation p. 133, the terms of the lower central and
+  derived series from the second on as invariants p. 134, $`G` isoclinic to $`G \times A` for
+  commutative $`A` p. 135.
 -/
 
 public section
@@ -63,8 +71,8 @@ namespace TauCeti
 
 variable (G H K : Type*) [Group G] [Group H] [Group K]
 
-/-- An isoclinism from `G` to `H`: isomorphisms of the central quotients and of the commutator
-subgroups that are compatible with the commutator maps. -/
+/-- An isoclinism from {lean}`G` to {lean}`H`: isomorphisms of the central quotients and of the
+commutator subgroups that are compatible with the commutator maps. -/
 structure Isoclinism where
   /-- The isomorphism of the central quotients. -/
   centralQuotient : G ⧸ center G ≃* H ⧸ center H
@@ -76,7 +84,8 @@ structure Isoclinism where
 
 attribute [simp] Isoclinism.compat
 
-/-- The groups `G` and `H` are isoclinic: there is an isoclinism from `G` to `H`. -/
+/-- The groups {lean}`G` and {lean}`H` are isoclinic: there is an isoclinism from {lean}`G` to
+{lean}`H`. -/
 def Isoclinic : Prop := Nonempty (Isoclinism G H)
 
 variable {G H} in
@@ -87,9 +96,9 @@ theorem isoclinic_iff_nonempty : Isoclinic G H ↔ Nonempty (Isoclinism G H) :=
 namespace Isoclinism
 
 variable {G H} in
-/-- Two isoclinisms with the same isomorphism of central quotients are equal: the commutator
-values `commutatorMap G x y` generate `commutator G`, and the compatibility condition fixes the
-isomorphism of commutator subgroups on them. -/
+/-- Two isoclinisms with the same isomorphism of central quotients are equal: the commutator values
+$`\operatorname{commutatorMap}(G, x, y)` generate {lean}`commutator G`, and the compatibility
+condition fixes the isomorphism of commutator subgroups on them. -/
 @[ext]
 theorem ext_centralQuotient {e f : Isoclinism G H} (h : e.centralQuotient = f.centralQuotient) :
     e = f := by
@@ -102,7 +111,7 @@ theorem ext_centralQuotient {e f : Isoclinism G H} (h : e.centralQuotient = f.ce
   cases hd
   rfl
 
-/-- The identity isoclinism of `G`. -/
+/-- The identity isoclinism of {lean}`G`. -/
 @[refl]
 def refl : Isoclinism G G where
   centralQuotient := MulEquiv.refl _
@@ -214,9 +223,9 @@ theorem centralQuotient_mk_coe (e : Isoclinism G H) (g : commutator G) :
     simp only [map_commutatorElement, QuotientGroup.mk'_apply, ha', hb']
   exact DFunLike.congr_fun hf g
 
-/-- An element of `⁅A, B⁆` is sent by the isomorphism of commutator subgroups into `⁅A', B'⁆`
-when the isomorphism of central quotients sends the classes of `A` into the classes of `A'`
-and the classes of `B` into the classes of `B'`. -/
+/-- An element of {lean}`⁅A, B⁆` is sent by the isomorphism of commutator subgroups into
+{lean}`⁅A', B'⁆` when the isomorphism of central quotients sends the classes of {lean}`A` into the
+classes of {lean}`A'` and the classes of {lean}`B` into the classes of {lean}`B'`. -/
 theorem coe_derived_mem_commutator (e : Isoclinism G H) {A B : Subgroup G} {A' B' : Subgroup H}
     (hA : ∀ a ∈ A, ∃ a' ∈ A', e.centralQuotient a = a')
     (hB : ∀ b ∈ B, ∃ b' ∈ B', e.centralQuotient b = b') {g : commutator G}
@@ -233,8 +242,8 @@ theorem coe_derived_mem_commutator (e : Isoclinism G H) {A B : Subgroup G} {A' B
     exact commutator_mem_commutator ha' hb'
   exact (Subgroup.mem_map_iff_mem (commutator G).subtype_injective).1 (hle hg)
 
-/-- The isomorphism of commutator subgroups sends the term `k + 1` of the lower central series
-of `G` into the term `k + 1` of the lower central series of `H`. -/
+/-- The isomorphism of commutator subgroups sends the term $`k + 1` of the lower central series
+of {lean}`G` into the term $`k + 1` of the lower central series of {lean}`H`. -/
 theorem coe_derived_mem_lowerCentralSeries (e : Isoclinism G H) {k : ℕ} {g : commutator G}
     (hg : (g : G) ∈ lowerCentralSeries (⊤ : Subgroup G) (k + 1)) :
     (e.derived g : H) ∈ lowerCentralSeries (⊤ : Subgroup H) (k + 1) := by
@@ -259,8 +268,8 @@ theorem coe_derived_mem_lowerCentralSeries_iff (e : Isoclinism G H) (k : ℕ) (g
   simpa only [symm_derived, MulEquiv.symm_apply_apply] using
     e.symm.coe_derived_mem_lowerCentralSeries h
 
-/-- The isomorphism of commutator subgroups sends the term `k + 1` of the derived series of `G`
-into the term `k + 1` of the derived series of `H`. -/
+/-- The isomorphism of commutator subgroups sends the term $`k + 1` of the derived series of
+{lean}`G` into the term $`k + 1` of the derived series of {lean}`H`. -/
 theorem coe_derived_mem_derivedSeries (e : Isoclinism G H) {k : ℕ} {g : commutator G}
     (hg : (g : G) ∈ Subgroup.derivedSeries G (k + 1)) :
     (e.derived g : H) ∈ Subgroup.derivedSeries H (k + 1) := by
@@ -286,7 +295,7 @@ theorem coe_derived_mem_derivedSeries_iff (e : Isoclinism G H) (k : ℕ) (g : co
   simpa only [symm_derived, MulEquiv.symm_apply_apply] using
     e.symm.coe_derived_mem_derivedSeries h
 
-/-- Isoclinic groups have the same terms of the lower central series equal to `⊥`, from the
+/-- Isoclinic groups have the same terms of the lower central series equal to $`\bot`, from the
 second term on. -/
 theorem lowerCentralSeries_succ_eq_bot_iff (e : Isoclinism G H) (k : ℕ) :
     lowerCentralSeries (⊤ : Subgroup G) (k + 1) = ⊥ ↔
@@ -295,7 +304,7 @@ theorem lowerCentralSeries_succ_eq_bot_iff (e : Isoclinism G H) (k : ℕ) :
     (top_lowerCentralSeries_succ_le_commutator k) (top_lowerCentralSeries_succ_le_commutator k)
     (e.coe_derived_mem_lowerCentralSeries_iff k)
 
-/-- Isoclinic groups have the same terms of the derived series equal to `⊥`, from the second
+/-- Isoclinic groups have the same terms of the derived series equal to $`\bot`, from the second
 term on. -/
 theorem derivedSeries_succ_eq_bot_iff (e : Isoclinism G H) (k : ℕ) :
     Subgroup.derivedSeries G (k + 1) = ⊥ ↔ Subgroup.derivedSeries H (k + 1) = ⊥ :=
@@ -309,8 +318,8 @@ section Inl
 
 variable (A : Type*) [Group A] [IsMulCommutative A]
 
-/-- The isoclinism from `G` to `G × A` induced by the inclusion `g ↦ (g, 1)`, for a commutative
-group `A`. -/
+/-- The isoclinism from {lean}`G` to $`G \times A` induced by the inclusion $`g \mapsto (g, 1)`, for
+a commutative group {lean}`A`. -/
 noncomputable def Isoclinism.inl : Isoclinism G (G × A) where
   centralQuotient := centralQuotientInl G A
   derived := commutatorInl G A
@@ -322,13 +331,15 @@ noncomputable def Isoclinism.inl : Isoclinism G (G × A) where
       coe_commutatorMap_mk, coe_commutatorMap_mk]
     simp [commutatorElement_def]
 
-/-- The isoclinism `Isoclinism.inl G A` acts on central quotients by `centralQuotientInl G A`. -/
+/-- The isoclinism {lean}`Isoclinism.inl G A` acts on central quotients by
+{lean}`centralQuotientInl G A`. -/
 @[simp]
 theorem Isoclinism.inl_centralQuotient :
     (Isoclinism.inl G A).centralQuotient = centralQuotientInl G A :=
   (rfl)
 
-/-- The isoclinism `Isoclinism.inl G A` acts on commutator subgroups by `commutatorInl G A`. -/
+/-- The isoclinism {lean}`Isoclinism.inl G A` acts on commutator subgroups by
+{lean}`commutatorInl G A`. -/
 @[simp]
 theorem Isoclinism.inl_derived : (Isoclinism.inl G A).derived = commutatorInl G A :=
   (rfl)
@@ -349,7 +360,8 @@ theorem _root_.MulEquiv.toIsoclinism_centralQuotient (e : G ≃* H) :
     e.toIsoclinism.centralQuotient = QuotientGroup.congr _ _ e (map_center_eq e) :=
   (rfl)
 
-/-- The isoclinism of a group isomorphism acts on commutator subgroups by `e.commutatorCongr`. -/
+/-- The isoclinism of a group isomorphism acts on commutator subgroups by {lean}`e.commutatorCongr`.
+-/
 @[simp]
 theorem _root_.MulEquiv.toIsoclinism_derived (e : G ≃* H) :
     e.toIsoclinism.derived = e.commutatorCongr :=
@@ -443,7 +455,7 @@ theorem derivedLength_eq (h : Isoclinic G H) [Nontrivial G] [Nontrivial H] :
 end Isoclinic
 
 variable (G) in
-/-- Every group `G` is isoclinic to `G × A` for a commutative group `A`. -/
+/-- Every group {lean}`G` is isoclinic to $`G \times A` for a commutative group {lean}`A`. -/
 theorem isoclinic_prod (A : Type*) [Group A] [IsMulCommutative A] : Isoclinic G (G × A) :=
   (Isoclinism.inl G A).isoclinic
 

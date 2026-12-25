@@ -14,114 +14,126 @@ public import TauCeti.GroupTheory.Coxeter.Length
 public import TauCeti.GroupTheory.Coxeter.Matrix
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Angle
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard geometric representation of a Coxeter system
 
-Let `cs : CoxeterSystem M W` be a Coxeter system with Coxeter matrix `M : CoxeterMatrix B`. This
-file builds the representation of `W` that Jacques Tits used to analyse Coxeter groups: the free
-real vector space `B →₀ ℝ` on the index set, with the `i`-th basis vector read as the `i`-th
-*simple root* `αᵢ`, carries the symmetric bilinear form
+Let $`cs` (of type {name}`CoxeterSystem` $`M` $`W`) be a Coxeter system with Coxeter matrix $`M` (of
+type {name}`CoxeterMatrix` $`B`). This file builds the representation of $`W` that Jacques Tits used
+to analyse Coxeter groups: the free real vector space {forward_lean}`B →₀ ℝ` on the index set, with
+the $`i`-th basis vector read as the $`i`-th _simple root_ $`\alpha_i`, carries the symmetric
+bilinear form
 
-```text
+```
 B(αᵢ, αᵢ') = -cos (π / M i i'),
 ```
 
-and `W` acts with the `i`-th simple reflection acting as the orthogonal reflection
-`v ↦ v - 2 B(αᵢ, v) αᵢ` in the hyperplane `B(αᵢ, ·) = 0`. Mathlib's convention that an entry
-`M i i' = 0` stands for `∞` is exactly right here: `π / 0` is `0` in Lean, so such a pair
-contributes `-cos 0 = -1`, the degenerate Gram matrix of a pair of parallel walls. The diagonal
-entries are `-cos π = 1`, so every simple root is a unit vector.
+and $`W` acts with the $`i`-th simple reflection acting as the orthogonal reflection
+$`v \mapsto v - 2 B(\alpha_i, v) \alpha_i` in the hyperplane $`B(\alpha_i, \cdot) = 0`. Mathlib's
+convention that an entry {forward_lean (ns := CoxeterMatrix)}`M i i' = 0` stands for $`\infty` is
+exactly right here: $`\pi / 0` is $`0` in Lean, so such a pair contributes $`-\cos 0 = -1`, the
+degenerate Gram matrix of a pair of parallel walls. The diagonal entries are $`-\cos \pi = 1`, so
+every simple root is a unit vector.
 
 ## What this file is for
 
 The Coxeter relations hold in this representation, which is what makes the action exist; but the
-point of building it is the *converse* divisibility that comes out of it. The defining relations
-of a Coxeter group give only `orderOf (s i * s i') ∣ M i i'`
-(`CoxeterSystem.simple_mul_simple_pow`), and a presentation can a priori collapse. Restricting
+point of building it is the _converse_ divisibility that comes out of it. The defining relations of
+a Coxeter group give only $`\operatorname{orderOf}(s(i) \cdot s(i')) \mid M(i, i')`
+({name}`CoxeterSystem.simple_mul_simple_pow`), and a presentation can a priori collapse. Restricting
 the action to the plane spanned by two simple roots computes the order on the nose: that plane is
-Euclidean as soon as `M i i'` is finite and at least two, the two reflections compose to the
-rotation through `2 π / M i i'`, and a rotation through `2 π / m` has order exactly `m`. When
-`M i i' = 0` the plane is degenerate and the composite is a shear, of infinite order. So
+Euclidean as soon as {forward_lean (ns := CoxeterMatrix)}`M i i'` is finite and at least two, the
+two reflections compose to the rotation through $`2 \pi / M i i'`, and a rotation through
+$`2 \pi / m` has order exactly $`m`. When {forward_lean (ns := CoxeterMatrix)}`M i i' = 0` the plane
+is degenerate and the composite is a shear, of infinite order. So
 
-```text
-orderOf (cs.simple i * cs.simple i') = M i i'
+```leanTerm
+fun {B W : Type} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W) (i i' : B) =>
+  orderOf (cs.simple i * cs.simple i') = M i i'
 ```
 
-uniformly in `i` and `i'`, with `0` read as `∞`
-(`CoxeterSystem.orderOf_simple_mul_simple`). A further collapse is ruled out at the same time:
-distinct indices give distinct simple reflections.
+uniformly in $`i` and $`i'`, with $`0` read as $`\infty`
+({forward}`CoxeterSystem.orderOf_simple_mul_simple`). A further collapse is ruled out at the same
+time: distinct indices give distinct simple reflections.
 
-Exactness, not just divisibility, is what a braid move needs. The braid move at `(i, i')` rewrites
-the alternating word `s i s i' s i ⋯` of length `M i i'` into the alternating word of the same
-length that starts with `s i'`, and the induction step of **Matsumoto's theorem** needs those words
-to be reduced. Were `orderOf (s i * s i')` a proper divisor `d` of `M i i'`, the alternating word of
-length `2 * d` would already be trivial and the length-`M i i'` one would not be reduced.
+Exactness, not just divisibility, is what a braid move needs. The braid move at $`(i, i')` rewrites
+the alternating word $`s i s i' s i \cdots` of length {forward_lean (ns := CoxeterMatrix)}`M i i'`
+into the alternating word of the same length that starts with $`s(i')`, and the induction step of
+*Matsumoto's theorem* needs those words to be reduced. Were
+$`\operatorname{orderOf}(s(i) \cdot s(i'))` a proper divisor $`d` of
+{forward_lean (ns := CoxeterMatrix)}`M i i'`, the alternating word of length $`2 \cdot d` would
+already be trivial and the length-{forward_lean (ns := CoxeterMatrix)}`M i i'` one would not be
+reduced.
 
 ## The route
 
-Everything rests on one two-dimensional computation. In the
-coordinates `αᵢ, αᵢ'` the composite `σᵢ σᵢ'` of the two simple reflections has matrix
-`!![4 c ^ 2 - 1, -(2 c); 2 c, -1]` with `c = cos (π / M i i')`, of determinant one and trace
-`2 cos (2 π / M i i')`; an induction on the exponent, whose step is the pair of addition formulas
-for `cos` and `sin`, turns its `k`-th power into the rotation matrix through `2 k π / M i i'`
-written in those coordinates. Two consequences are read off. At `k = M i i'` the angle is `2 π`
-and both simple roots are fixed; since the Gram matrix of the two simple roots is invertible, the
-plane splits off its orthogonal complement -- on which the composite is the identity, both
-reflections fixing it -- so the braid relation holds on the whole space. And `σᵢ σᵢ'` can fix the
-first simple root only if the angle `2 k π / M i i'` is a multiple of `2 π`, which pins the order
-down.
+Everything rests on one two-dimensional computation. In the coordinates $`\alpha_i, \alpha_i'` the
+composite $`\sigma_i \sigma_i'` of the two simple reflections has matrix
+$`\begin{pmatrix} 4 c^2 - 1 & -(2 c) \\ 2 c & -1 \end{pmatrix}` with $`c = \cos(\pi / M(i, i'))`, of
+determinant one and trace $`2 \cos(2 \pi / M(i, i'))`; an induction on the exponent, whose step is
+the pair of addition formulas for $`\cos` and $`\sin`, turns its $`k`-th power into the rotation
+matrix through $`2 k \pi / M i i'` written in those coordinates. Two consequences are read off. At
+{forward_lean (ns := CoxeterMatrix)}`k = M i i'` the angle is $`2 \pi` and both simple roots are
+fixed; since the Gram matrix of the two simple roots is invertible, the plane splits off its
+orthogonal complement -- on which the composite is the identity, both reflections fixing it -- so
+the braid relation holds on the whole space. And $`\sigma_i \sigma_i'` can fix the first simple root
+only if the angle $`2 k \pi / M i i'` is a multiple of $`2 \pi`, which pins the order down.
 
-The second simple root is handled without a second induction: `σᵢ' σᵢ` is the inverse of
-`σᵢ σᵢ'`, and the two commute, so the first computation with the indices exchanged transfers.
+The second simple root is handled without a second induction: $`\sigma_i' \sigma_i` is the inverse
+of $`\sigma_i \sigma_i'`, and the two commute, so the first computation with the indices exchanged
+transfers.
 
 ## Main results
 
-* `CoxeterMatrix.geometricForm`: **the canonical bilinear form** of a Coxeter matrix, with
-  `CoxeterMatrix.geometricForm_single_single` its Gram matrix and
-  `CoxeterMatrix.geometricForm_comm` its symmetry, and
-  `CoxeterMatrix.geometricForm_eq_zero_of_eq_two` the orthogonality of vectors whose supports are
-  joined only by entries `2`.
-* `CoxeterMatrix.geometricReflection`: **the simple reflections**, with
-  `CoxeterMatrix.geometricReflection_mul_self` saying that they are involutions,
-  `CoxeterMatrix.geometricReflection_apply_single_self` that the `i`-th one negates the `i`-th
-  simple root, and `CoxeterMatrix.geometricForm_geometricReflection` that they are orthogonal for
-  the canonical form.
-* `CoxeterMatrix.geometricForm_mapDomain_mapDomain` and
-  `CoxeterMatrix.mapDomain_geometricReflection`: **a map of index types along which the Coxeter
-  matrices agree** carries the canonical form to the canonical form and intertwines the simple
-  reflections.
-* `CoxeterMatrix.geometricForm_restrict`: **the canonical form of a restriction**
-  (`CoxeterMatrix.restrict`) is the pullback of the canonical form along extension by zero.
-* `CoxeterMatrix.isLiftable_geometricReflection`: **the simple reflections satisfy the Coxeter
-  relations**, so they lift along `CoxeterSystem.lift`.
-* `CoxeterSystem.geometricRepresentation`: **the standard geometric representation**, with
-  `CoxeterSystem.geometricRepresentation_simple` its values on the simple reflections and
-  `CoxeterSystem.geometricForm_geometricRepresentation` its orthogonality.
-* `CoxeterMatrix.pow_geometricReflection_mul_apply_single_of_eq_zero`: **for an entry `∞` the
-  product of two simple reflections is a shear**: its `k`-th power moves `αᵢ` to
-  `(2 k + 1) αᵢ + 2 k αᵢ'`.
-* `CoxeterSystem.simple_mul_simple_pow_eq_one_iff` and
-  `CoxeterSystem.orderOf_simple_mul_simple`: **the entry `M i i'` is the exact order of
-  `s i * s i'`**, not merely a multiple of it.
-* `CoxeterSystem.simple_injective`: **distinct indices give distinct simple reflections**.
-* `CoxeterSystem.IsReduced.eq_singleton_of_wordProd_eq_simple`: the only reduced word for a
+* {forward}`CoxeterMatrix.geometricForm`: *the canonical bilinear form* of a Coxeter matrix, with
+  {forward}`CoxeterMatrix.geometricForm_single_single` its Gram matrix and
+  {forward}`CoxeterMatrix.geometricForm_comm` its symmetry, and
+  {forward}`CoxeterMatrix.geometricForm_eq_zero_of_eq_two` the orthogonality of vectors whose
+  supports are joined only by entries $`2`.
+* {forward}`CoxeterMatrix.geometricReflection`: *the simple reflections*, with
+  {forward}`CoxeterMatrix.geometricReflection_mul_self` saying that they are involutions,
+  {forward}`CoxeterMatrix.geometricReflection_apply_single_self` that the $`i`-th one negates the
+  $`i`-th simple root, and {forward}`CoxeterMatrix.geometricForm_geometricReflection` that they are
+  orthogonal for the canonical form.
+* {forward}`CoxeterMatrix.geometricForm_mapDomain_mapDomain` and
+  {forward}`CoxeterMatrix.mapDomain_geometricReflection`: *a map of index types along which the
+  Coxeter matrices agree* carries the canonical form to the canonical form and intertwines the
+  simple reflections.
+* {forward}`CoxeterMatrix.geometricForm_restrict`: *the canonical form of a restriction*
+  ({name}`CoxeterMatrix.restrict`) is the pullback of the canonical form along extension by zero.
+* {forward}`CoxeterMatrix.isLiftable_geometricReflection`: *the simple reflections satisfy the
+  Coxeter relations*, so they lift along {name}`CoxeterSystem.lift`.
+* {forward}`CoxeterSystem.geometricRepresentation`: *the standard geometric representation*, with
+  {forward}`CoxeterSystem.geometricRepresentation_simple` its values on the simple reflections and
+  {forward}`CoxeterSystem.geometricForm_geometricRepresentation` its orthogonality.
+* {forward}`CoxeterMatrix.pow_geometricReflection_mul_apply_single_of_eq_zero`: *for an entry
+  $`\infty` the product of two simple reflections is a shear*: its $`k`-th power moves $`\alpha_i`
+  to $`(2 k + 1) \alpha_i + 2 k \alpha_i'`.
+* {forward}`CoxeterSystem.simple_mul_simple_pow_eq_one_iff` and
+  {forward}`CoxeterSystem.orderOf_simple_mul_simple`: *the entry
+  {forward_lean (ns := CoxeterMatrix)}`M i i'` is the exact order of $`s(i) \cdot s(i')`*, not
+  merely a multiple of it.
+* {forward}`CoxeterSystem.simple_injective`: *distinct indices give distinct simple reflections*.
+* {forward}`CoxeterSystem.IsReduced.eq_singleton_of_wordProd_eq_simple`: the only reduced word for a
   simple reflection is its one-letter word. In particular, the chosen reduced word has this form
-  (`CoxeterSystem.reducedWord_simple`).
+  ({forward}`CoxeterSystem.reducedWord_simple`).
 
 ## What is not proved here
 
-Tits' theorem proper -- that the geometric representation is *faithful*, so that a Coxeter group
-is a reflection group -- is a strictly stronger statement, proved by the "root bookkeeping"
-argument that tracks which simple roots a reduced word makes negative. It is proved in
-`TauCeti/GroupTheory/Coxeter/Geometric/Sign.lean`, and none of the results above needs it: the
-exact order of a product of two simple reflections only needs the representation to be nontrivial
-on a single rank-two plane.
+Tits' theorem proper -- that the geometric representation is _faithful_, so that a Coxeter group is
+a reflection group -- is a strictly stronger statement, proved by the "root bookkeeping" argument
+that tracks which simple roots a reduced word makes negative. It is proved in
+{module -checked}`TauCeti.GroupTheory.Coxeter.Geometric.Sign`, and none of the results above needs
+it: the exact order of a product of two simple reflections only needs the representation to be
+nontrivial on a single rank-two plane.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Springer (2002), Ch. V, Section 4.3.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 5.3.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Springer (2002), Ch. V, Section 4.3.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 5.3.
 -/
 
 public section
@@ -134,15 +146,16 @@ variable {B : Type*} (M : CoxeterMatrix B)
 
 /-! ### The canonical bilinear form -/
 
-/-- **The canonical bilinear form of a Coxeter matrix** on the free real vector space on the
-index set: the symmetric form whose Gram matrix in the basis of simple roots has entries
-`-cos (π / M i i')`. The diagonal entries are `-cos π = 1`, and a pair of indices with no
-relation between them (`M i i' = 0`, read as `∞`) contributes `-cos 0 = -1`. -/
+/-- *The canonical bilinear form of a Coxeter matrix* on the free real vector space on the index
+set: the symmetric form whose Gram matrix in the basis of simple roots has entries
+$`-\cos(\pi / M(i, i'))`. The diagonal entries are $`-\cos \pi = 1`, and a pair of indices with no
+relation between them ({forward_lean}`M i i' = 0`, read as $`\infty`) contributes $`-\cos 0 = -1`.
+-/
 noncomputable def geometricForm : LinearMap.BilinForm ℝ (B →₀ ℝ) :=
   Finsupp.linearCombination ℝ fun i ↦
     Finsupp.linearCombination ℝ fun i' ↦ -cos (π / M i i')
 
-/-- **The Gram matrix of the canonical form** in the basis of simple roots. -/
+/-- *The Gram matrix of the canonical form* in the basis of simple roots. -/
 @[simp]
 theorem geometricForm_single_single (i i' : B) (a b : ℝ) :
     M.geometricForm (Finsupp.single i a) (Finsupp.single i' b) =
@@ -150,13 +163,13 @@ theorem geometricForm_single_single (i i' : B) (a b : ℝ) :
   simp only [geometricForm, Finsupp.linearCombination_single, LinearMap.smul_apply, smul_eq_mul]
   ring
 
-/-- The diagonal entries of the canonical form are `1`, the Coxeter matrix having `1` on its
-diagonal and `-cos π` being `1`. -/
+/-- The diagonal entries of the canonical form are $`1`, the Coxeter matrix having $`1` on its
+diagonal and $`-\cos \pi` being $`1`. -/
 theorem geometricForm_single_self (i : B) :
     M.geometricForm (Finsupp.single i 1) (Finsupp.single i 1) = 1 := by
   simp
 
-/-- **The canonical form is symmetric**, the Coxeter matrix being symmetric. -/
+/-- *The canonical form is symmetric*, the Coxeter matrix being symmetric. -/
 theorem geometricForm_comm (u v : B →₀ ℝ) : M.geometricForm u v = M.geometricForm v u := by
   induction u using Finsupp.induction_linear with
   | zero => simp
@@ -169,8 +182,8 @@ theorem geometricForm_comm (u v : B →₀ ℝ) : M.geometricForm u v = M.geomet
       rw [geometricForm_single_single, geometricForm_single_single, M.symmetric i i']
       ring
 
-/-- **Vectors whose supports are joined only by entries `2` are orthogonal** for the canonical
-form: each Gram entry between them is `-cos (π / 2) = 0`. -/
+/-- *Vectors whose supports are joined only by entries $`2` are orthogonal* for the canonical
+form: each Gram entry between them is $`-\cos (\pi / 2) = 0`. -/
 theorem geometricForm_eq_zero_of_eq_two {x y : B →₀ ℝ}
     (h : ∀ i ∈ x.support, ∀ j ∈ y.support, M i j = 2) : M.geometricForm x y = 0 := by
   have hx : M.geometricForm x = x.sum fun i a ↦ a • M.geometricForm (Finsupp.single i 1) := by
@@ -187,22 +200,23 @@ theorem geometricForm_eq_zero_of_eq_two {x y : B →₀ ℝ}
 
 /-! ### The simple reflections -/
 
-/-- **The simple reflection of the geometric representation** attached to an index `i`: the
-reflection `v ↦ v - 2 B(αᵢ, v) αᵢ` of the free real vector space on the index set in the
-hyperplane orthogonal to the `i`-th simple root `αᵢ`, for the canonical form `B`. -/
+/-- *The simple reflection of the geometric representation* attached to an index {lean}`i`: the
+reflection $`v \mapsto v - 2 B(\alpha_i, v) \alpha_i` of the free real vector space on the index set
+in the hyperplane orthogonal to the {lean}`i`-th simple root $`\alpha_i`, for the canonical form
+{lean}`B`. -/
 noncomputable def geometricReflection (i : B) : Module.End ℝ (B →₀ ℝ) :=
   LinearMap.id -
     (LinearMap.toSpanSingleton ℝ (B →₀ ℝ) (Finsupp.single i 1)).comp
       ((2 : ℝ) • M.geometricForm (Finsupp.single i 1))
 
-/-- **The reflection formula** `v ↦ v - 2 B(αᵢ, v) αᵢ`. -/
+/-- *The reflection formula* $`v \mapsto v - 2 B(\alpha_i, v) \alpha_i`. -/
 @[simp]
 theorem geometricReflection_apply (i : B) (v : B →₀ ℝ) :
     M.geometricReflection i v =
       v - (2 * M.geometricForm (Finsupp.single i 1) v) • Finsupp.single i 1 := by
   simp [geometricReflection, LinearMap.toSpanSingleton_apply]
 
-/-- **The `i`-th simple reflection negates the `i`-th simple root.** -/
+/-- *The {lean}`i`-th simple reflection negates the {lean}`i`-th simple root.* -/
 theorem geometricReflection_apply_single_self (i : B) :
     M.geometricReflection i (Finsupp.single i 1) = -Finsupp.single i (1 : ℝ) := by
   rw [geometricReflection_apply, geometricForm_single_self]
@@ -216,17 +230,18 @@ theorem geometricReflection_apply_pair (i j : B) (a b : ℝ) :
     diagonal, Nat.cast_one, div_one, cos_pi]
   module
 
-/-- **A simple reflection changes only the coefficient of its own simple root.** -/
+/-- *A simple reflection changes only the coefficient of its own simple root.* -/
 theorem geometricReflection_apply_apply_of_ne {i j : B} (h : j ≠ i) (v : B →₀ ℝ) :
     M.geometricReflection i v j = v j := by
   simp [h.symm]
 
-/-- A vector orthogonal to the `i`-th simple root is fixed by the `i`-th simple reflection. -/
+/-- A vector orthogonal to the {lean}`i`-th simple root is fixed by the {lean}`i`-th simple
+reflection. -/
 theorem geometricReflection_apply_of_eq_zero {i : B} {v : B →₀ ℝ}
     (h : M.geometricForm (Finsupp.single i 1) v = 0) : M.geometricReflection i v = v := by
   simp [h]
 
-/-- **The simple reflections are involutions.** -/
+/-- *The simple reflections are involutions.* -/
 theorem geometricReflection_mul_self (i : B) :
     M.geometricReflection i * M.geometricReflection i = 1 := by
   refine LinearMap.ext fun v ↦ ?_
@@ -234,7 +249,7 @@ theorem geometricReflection_mul_self (i : B) :
     map_smul, geometricForm_single_self]
   module
 
-/-- **The simple reflections preserve the canonical form**, so the geometric representation is
+/-- *The simple reflections preserve the canonical form*, so the geometric representation is
 orthogonal for it. -/
 theorem geometricForm_geometricReflection (i : B) (u v : B →₀ ℝ) :
     M.geometricForm (M.geometricReflection i u) (M.geometricReflection i v) =
@@ -250,7 +265,7 @@ section MapDomain
 
 variable {M} {B' : Type*} {M' : CoxeterMatrix B'} {f : B → B'}
 
-/-- **The canonical forms are compatible with a map of index types** along which the Coxeter
+/-- *The canonical forms are compatible with a map of index types* along which the Coxeter
 matrices agree: the induced map of free real vector spaces is an isometry. -/
 theorem geometricForm_mapDomain_mapDomain (hf : ∀ i j, M i j = M' (f i) (f j))
     (u v : B →₀ ℝ) :
@@ -264,8 +279,9 @@ theorem geometricForm_mapDomain_mapDomain (hf : ∀ i j, M i j = M' (f i) (f j))
     | add v₁ v₂ h₁ h₂ => simp only [Finsupp.mapDomain_add, map_add, h₁, h₂]
     | single j b => simp [Finsupp.mapDomain_single, hf]
 
-/-- **The simple reflections are intertwined by a map of index types** along which the Coxeter
-matrices agree: the induced map sends the `i`-th simple reflection to the `f i`-th one. -/
+/-- *The simple reflections are intertwined by a map of index types* along which the Coxeter
+matrices agree: the induced map sends the {lean}`i`-th simple reflection to the {lean}`f i`-th one.
+-/
 theorem mapDomain_geometricReflection (hf : ∀ i j, M i j = M' (f i) (f j)) (i : B)
     (v : B →₀ ℝ) :
     (M.geometricReflection i v).mapDomain f =
@@ -277,8 +293,8 @@ theorem mapDomain_geometricReflection (hf : ∀ i j, M i j = M' (f i) (f j)) (i 
 
 end MapDomain
 
-/-- **The canonical form of a restriction** is the pullback of the canonical form along extension
-by zero, which sends the simple root of `i ∈ J` to the simple root of `i`. -/
+/-- *The canonical form of a restriction* is the pullback of the canonical form along extension
+by zero, which sends the simple root of $`i \in J` to the simple root of $`i`. -/
 theorem geometricForm_restrict (J : Set B) (u v : J →₀ ℝ) :
     (M.restrict J).geometricForm u v =
       M.geometricForm (u.mapDomain Subtype.val) (v.mapDomain Subtype.val) :=
@@ -290,11 +306,11 @@ section RankTwo
 
 variable (i i' : B)
 
-/-- **One step of the rotation.** On the plane spanned by the two simple roots `αᵢ` and `αᵢ'`,
-the composite of the two simple reflections acts by the matrix
-`!![4 c ^ 2 - 1, -(2 c); 2 c, -1]` of determinant one, where `c = cos (π / M i i')`. For the
-degenerate instance `i = i'` the two coordinates coincide and the formula still holds, both
-sides then being the identity. -/
+/-- *One step of the rotation.* On the plane spanned by the two simple roots $`\alpha_i` and
+$`\alpha_i'`, the composite of the two simple reflections acts by the matrix
+$`\begin{pmatrix} 4 c^2 - 1 & -(2 c) \\ 2 c & -1 \end{pmatrix}` of determinant one, where
+$`c = \cos(\pi / M(i, i'))`. For the degenerate instance $`i = i'` the two coordinates coincide and
+the formula still holds, both sides then being the identity. -/
 private theorem geometricReflection_mul_apply (x y : ℝ) :
     (M.geometricReflection i * M.geometricReflection i')
         (x • Finsupp.single i (1 : ℝ) + y • Finsupp.single i' (1 : ℝ)) =
@@ -323,8 +339,9 @@ private theorem pow_geometricReflection_mul_apply_eq_self {v : B →₀ ℝ}
     rw [pow_succ', mul_apply_eq_comp, ih, mul_apply_eq_comp,
       M.geometricReflection_apply_of_eq_zero h', M.geometricReflection_apply_of_eq_zero h]
 
-/-- The `cos` half of the induction step of `pow_geometricReflection_mul_apply_single`, as an
-identity of real numbers: the Pythagorean relation between `s` and `c` is what makes it hold. -/
+/-- The {name}`cos` half of the induction step of
+{forward}`CoxeterMatrix.pow_geometricReflection_mul_apply_single`, as an identity of real numbers:
+the Pythagorean relation between {lean}`s` and {lean}`c` is what makes it hold. -/
 private theorem cos_rotation_step {u w c s : ℝ} (hs : s ≠ 0) (hsc : s ^ 2 = 1 - c ^ 2) :
     (4 * c ^ 2 - 1) * (u + c * (w / s)) - 2 * c * (w / s) =
       u * (2 * c ^ 2 - 1) - w * (2 * s * c) +
@@ -332,16 +349,17 @@ private theorem cos_rotation_step {u w c s : ℝ} (hs : s ≠ 0) (hsc : s ^ 2 = 
   field_simp
   linear_combination (2 * c * w) * hsc
 
-/-- The `sin` half of the induction step of `pow_geometricReflection_mul_apply_single`. -/
+/-- The {name}`sin` half of the induction step of
+{forward}`CoxeterMatrix.pow_geometricReflection_mul_apply_single`. -/
 private theorem sin_rotation_step {u w c s : ℝ} (hs : s ≠ 0) :
     2 * c * (u + c * (w / s)) - w / s = (w * (2 * c ^ 2 - 1) + u * (2 * s * c)) / s := by
   field_simp
   ring
 
-/-- **The rotation formula.** Writing `θ = π / M i i'`, the `k`-th power of the composite of the
-two simple reflections acts on the first simple root as the rotation through the angle `2 k θ`
-of the plane the two simple roots span, the plane being Euclidean for the canonical form as soon
-as `sin θ ≠ 0`. -/
+/-- *The rotation formula.* Writing $`\theta = \pi / M i i'`, the {lean}`k`-th power of the
+composite of the two simple reflections acts on the first simple root as the rotation through the
+angle $`2 k \theta` of the plane the two simple roots span, the plane being Euclidean for the
+canonical form as soon as $`\sin \theta \ne 0`. -/
 private theorem pow_geometricReflection_mul_apply_single
     (hs : sin (π / M i i') ≠ 0) (k : ℕ) :
     ((M.geometricReflection i * M.geometricReflection i') ^ k) (Finsupp.single i 1) =
@@ -360,7 +378,8 @@ private theorem pow_geometricReflection_mul_apply_single
     rw [hangle, Real.cos_add, Real.sin_add, Real.cos_two_mul, Real.sin_two_mul,
       cos_rotation_step hs hsc, sin_rotation_step hs]
 
-/-- At `k = M i i'` the angle `2 k θ` is `2 π`, so the rotation returns the first simple root. -/
+/-- At {forward_lean}`k = M i i'` the angle $`2 k \theta` is $`2 \pi`, so the rotation returns the
+first simple root. -/
 private theorem pow_geometricReflection_mul_apply_single_left
     (hs : sin (π / M i i') ≠ 0) (hm : (M i i' : ℝ) ≠ 0) :
     ((M.geometricReflection i * M.geometricReflection i') ^ M i i') (Finsupp.single i 1) =
@@ -382,10 +401,10 @@ private theorem pow_geometricReflection_mul_apply_single_right
     (M.geometricReflection_mul_mul_geometricReflection_mul i i')) (Finsupp.single i' 1)
   rwa [mul_apply_eq_comp, hswap, one_apply_eq_self] at hinv
 
-/-- **The braid relation in the geometric representation**, for a finite Coxeter-matrix entry at
-least two: the rotation through `2 π / M i i'` has order dividing `M i i'`. The plane spanned by
-the two simple roots is Euclidean, so it splits off its orthogonal complement, on which the
-rotation is the identity. -/
+/-- *The braid relation in the geometric representation*, for a finite Coxeter-matrix entry at least
+two: the rotation through $`2 \pi / M i i'` has order dividing {lean}`M i i'`. The plane spanned by
+the two simple roots is Euclidean, so it splits off its orthogonal complement, on which the rotation
+is the identity. -/
 private theorem geometricReflection_mul_pow_eq_one (hm : 2 ≤ M i i') :
     (M.geometricReflection i * M.geometricReflection i') ^ M i i' = 1 := by
   have hm0 : (M i i' : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
@@ -419,10 +438,10 @@ private theorem geometricReflection_mul_pow_eq_one (hm : 2 ≤ M i i') :
     M.pow_geometricReflection_mul_apply_single_left i i' hs hm0,
     M.pow_geometricReflection_mul_apply_single_right i i' hs hm0]
 
-/-- **The parabolic rotation formula.** When `M i i' = 0`, read as `∞`, the plane spanned by the
-two simple roots carries a degenerate form and the rotation is a shear: its `k`-th power moves the
-first simple root `αᵢ` to `(2 k + 1) αᵢ + 2 k αᵢ'`, shifting it by `2 k` times the sum of the two
-roots. -/
+/-- *The parabolic rotation formula.* When {lean}`M i i' = 0`, read as $`\infty`, the plane spanned
+by the two simple roots carries a degenerate form and the rotation is a shear: its {lean}`k`-th
+power moves the first simple root $`\alpha_i` to $`(2 k + 1) \alpha_i + 2 k \alpha_i'`, shifting it
+by $`2 k` times the sum of the two roots. -/
 theorem pow_geometricReflection_mul_apply_single_of_eq_zero (h : M i i' = 0) (k : ℕ) :
     ((M.geometricReflection i * M.geometricReflection i') ^ k) (Finsupp.single i 1) =
       (2 * k + 1 : ℝ) • Finsupp.single i (1 : ℝ) + (2 * k : ℝ) • Finsupp.single i' (1 : ℝ) := by
@@ -434,7 +453,7 @@ theorem pow_geometricReflection_mul_apply_single_of_eq_zero (h : M i i' = 0) (k 
     push_cast
     module
 
-/-- **The Coxeter-matrix entry is the exact order of the rotation** in the geometric
+/-- *The Coxeter-matrix entry is the exact order of the rotation* in the geometric
 representation: the composite of two simple reflections is killed by an exponent exactly when
 that exponent is a multiple of the corresponding entry. The divisibility that the defining
 relations of a Coxeter group give is only one half of this. -/
@@ -487,7 +506,7 @@ private theorem pow_geometricReflection_mul_eq_one_iff (n : ℕ) :
 
 end RankTwo
 
-/-- **The simple reflections of the geometric representation satisfy the Coxeter relations.** -/
+/-- *The simple reflections of the geometric representation satisfy the Coxeter relations.* -/
 theorem isLiftable_geometricReflection : M.IsLiftable M.geometricReflection := fun i i' ↦
   (M.pow_geometricReflection_mul_eq_one_iff i i' (M i i')).2 dvd_rfl
 
@@ -497,36 +516,37 @@ namespace CoxeterSystem
 
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 
-/-- **The standard geometric representation of a Coxeter system**: the representation of `W` on
-the free real vector space on the index set in which the `i`-th simple reflection acts as the
-reflection `v ↦ v - 2 B(αᵢ, v) αᵢ` in the hyperplane orthogonal to the `i`-th simple root, for
-the canonical bilinear form `B = CoxeterMatrix.geometricForm M`.
+/-- *The standard geometric representation of a Coxeter system*: the representation of {lean}`W` on
+the free real vector space on the index set in which the $`i`-th simple reflection acts as the
+reflection $`v \mapsto v - 2 B(\alpha_i, v) \alpha_i` in the hyperplane orthogonal to the $`i`-th
+simple root, for the canonical bilinear form {forward_lean}`B = CoxeterMatrix.geometricForm M`.
 
-The Coxeter relations hold, but for three different reasons. At `i = i'` the entry is `1` and the
-relation says that a reflection is an involution. For `i ≠ i'` with `M i i'` nonzero, hence at least
-two (an off-diagonal entry is never `1`), the plane spanned by the two simple roots is Euclidean and
-the two reflections compose to the rotation through `2 π / M i i'`, whose `M i i'`-th power is the
-identity. For `i ≠ i'` with `M i i' = 0`, read as `∞`, that plane is instead degenerate and the
-composite is a shear, of infinite order; there the relation to be checked is the vacuous
-`(σᵢ σᵢ')^0 = 1`. -/
+The Coxeter relations hold, but for three different reasons. At $`i = i'` the entry is $`1` and the
+relation says that a reflection is an involution. For $`i \ne i'` with
+{forward_lean (ns := CoxeterMatrix)}`M i i'` nonzero, hence at least two (an off-diagonal entry is
+never $`1`), the plane spanned by the two simple roots is Euclidean and the two reflections compose
+to the rotation through $`2 \pi / M i i'`, whose {forward_lean (ns := CoxeterMatrix)}`M i i'`-th
+power is the identity. For $`i \ne i'` with {forward_lean (ns := CoxeterMatrix)}`M i i' = 0`, read
+as $`\infty`, that plane is instead degenerate and the composite is a shear, of infinite order;
+there the relation to be checked is the vacuous $`(\sigma_i \sigma_i')^0 = 1`. -/
 noncomputable def geometricRepresentation : Representation ℝ W (B →₀ ℝ) :=
   cs.lift ⟨M.geometricReflection, M.isLiftable_geometricReflection⟩
 
-/-- **Each simple reflection of a Coxeter system acts by its geometric reflection**, the
+/-- *Each simple reflection of a Coxeter system acts by its geometric reflection*, the
 reflection in the hyperplane orthogonal to the corresponding simple root. -/
 @[simp]
 theorem geometricRepresentation_simple (i : B) :
     cs.geometricRepresentation (cs.simple i) = M.geometricReflection i :=
   cs.lift_apply_simple M.isLiftable_geometricReflection i
 
-/-- The image of `αᵢ` under `w * s i` is the negative of its image under `w`. -/
+/-- The image of $`\alpha_i` under $`w \cdot s(i)` is the negative of its image under {lean}`w`. -/
 theorem geometricRepresentation_mul_simple_single (w : W) (i : B) :
     cs.geometricRepresentation (w * cs.simple i) (Finsupp.single i 1) =
       -cs.geometricRepresentation w (Finsupp.single i 1) := by
   rw [map_mul, mul_apply_eq_comp, geometricRepresentation_simple,
     M.geometricReflection_apply_single_self, map_neg]
 
-/-- **The geometric representation is orthogonal** for the canonical bilinear form. -/
+/-- *The geometric representation is orthogonal* for the canonical bilinear form. -/
 theorem geometricForm_geometricRepresentation (w : W) (u v : B →₀ ℝ) :
     M.geometricForm (cs.geometricRepresentation w u) (cs.geometricRepresentation w v) =
       M.geometricForm u v := by
@@ -535,10 +555,10 @@ theorem geometricForm_geometricRepresentation (w : W) (u v : B →₀ ℝ) :
   | one => simp
   | mul w w' hw hw' => rw [map_mul, mul_apply_eq_comp, mul_apply_eq_comp, hw, hw']
 
-/-- **The exact relation satisfied by two simple reflections**: the product of two simple
+/-- *The exact relation satisfied by two simple reflections*: the product of two simple
 reflections is killed by an exponent exactly when that exponent is a multiple of the
 corresponding entry of the Coxeter matrix. One half of this is the defining relation
-`CoxeterSystem.simple_mul_simple_pow`; the other half comes from the geometric
+{name}`CoxeterSystem.simple_mul_simple_pow`; the other half comes from the geometric
 representation, in which the product acts on the plane of the two simple roots with exactly this
 order. -/
 theorem simple_mul_simple_pow_eq_one_iff (i i' : B) (n : ℕ) :
@@ -551,16 +571,17 @@ theorem simple_mul_simple_pow_eq_one_iff (i i' : B) (n : ℕ) :
   · obtain ⟨k, rfl⟩ := h
     rw [pow_mul, cs.simple_mul_simple_pow, one_pow]
 
-/-- **The entries of the Coxeter matrix are the exact orders of the products of pairs of simple
-reflections.** The defining relations give only the divisibility
-`orderOf (s i * s i') ∣ M i i'`; the reverse divisibility comes from the geometric
-representation. An entry `M i i' = 0`, read as `∞`, says that the product has infinite order. -/
+/-- *The entries of the Coxeter matrix are the exact orders of the products of pairs of simple
+reflections.* The defining relations give only the divisibility
+$`\operatorname{orderOf}(s(i) \cdot s(i')) \mid M(i, i')`; the reverse divisibility comes from the
+geometric representation. An entry {lean}`M i i' = 0`, read as $`\infty`, says that the product has
+infinite order. -/
 theorem orderOf_simple_mul_simple (i i' : B) :
     orderOf (cs.simple i * cs.simple i') = M i i' :=
   Nat.dvd_antisymm (orderOf_dvd_of_pow_eq_one (cs.simple_mul_simple_pow i i'))
     ((cs.simple_mul_simple_pow_eq_one_iff i i' _).1 (pow_orderOf_eq_one _))
 
-/-- **The simple reflections are pairwise distinct.** -/
+/-- *The simple reflections are pairwise distinct.* -/
 theorem simple_injective : Function.Injective cs.simple := fun i i' h ↦
   by_contra fun hne ↦ M.off_diagonal i i' hne <| by
     rw [← cs.orderOf_simple_mul_simple, h, cs.simple_mul_simple_self, orderOf_one]

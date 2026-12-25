@@ -7,67 +7,75 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.Geometric.ParabolicLongest
 public import TauCeti.GroupTheory.Coxeter.Reye.ModTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The longest elements of the E₈ and E₇ parabolic subgroups of T246
 
-The T246 Coxeter group `W` (`TauCeti.reyeDiagram`) is the reflection group of the Reye lattice `R`
-of a general nodal Enriques surface, with simple reflections `s₀, …, s₉` in roots `β₀, …, β₉`. Its
-diagram is the chain `1 - 2 - ⋯ - 9` with the extra edge `0 - 4`. Three of its standard parabolic
-subgroups are finite Weyl groups:
+The T246 Coxeter group $`W` ({name}`TauCeti.reyeDiagram`) is the reflection group of the Reye
+lattice $`R` of a general nodal Enriques surface, with simple reflections $`s_0, \ldots, s_9` in
+roots $`\beta_0, \ldots, \beta_9`. Its diagram is the chain $`1 - 2 - \cdots - 9` with the extra
+edge $`0 - 4`. Three of its standard parabolic subgroups are finite Weyl groups:
 
-* the nodes `{0, 2, 3, …, 8}` span a diagram of type E₈;
-* the nodes `{0, 1, …, 6}` and `{0, 2, 3, …, 7}` span diagrams of type E₇.
+* the nodes $`\{0, 2, 3, \ldots, 8\}` span a diagram of type E₈;
+* the nodes $`\{0, 1, \ldots, 6\}` and $`\{0, 2, 3, \ldots, 7\}` span diagrams of type E₇.
 
-Cossec and Dolgachev describe the two congruence kernels of the action of `W` on `R / 2R` through
-the longest elements `B`, `K` and `K'` of these three parabolic subgroups: the kernel `W(2)` is the
-normal closure of `B` and `K`, and the elements acting trivially on the symplectic quotient of
-`R / 2R` form the normal closure of `B`, `K` and `G = K' s₉`. This file constructs `B`, `K` and
-`K'`, proves that they are the elements of maximal length of their parabolic subgroups, and computes
-their actions on `R` and on `R / 2R`.
+Cossec and Dolgachev describe the two congruence kernels of the action of $`W` on $`R / 2R` through
+the longest elements $`B`, $`K` and $`K'` of these three parabolic subgroups: the kernel $`W(2)` is
+the normal closure of $`B` and $`K`, and the elements acting trivially on the symplectic quotient of
+$`R / 2R` form the normal closure of $`B`, $`K` and $`G = K' s_9`. This file constructs $`B`, $`K`
+and $`K'`, proves that they are the elements of maximal length of their parabolic subgroups, and
+computes their actions on $`R` and on $`R / 2R`.
 
-Each of E₇ and E₈ has Coxeter number `h` with only odd exponents, so the `h / 2`-th power of a
-Coxeter element acts as `-1` on the span of the simple roots, as does the longest element. Hence
+Each of E₇ and E₈ has Coxeter number $`h` with only odd exponents, so the $`h / 2`-th power of a
+Coxeter element acts as $`-1` on the span of the simple roots, as does the longest element. Hence
 
-`B = (s₀ s₂ s₃ s₄ s₅ s₆ s₇ s₈)¹⁵`, `K = (s₀ s₁ s₂ s₃ s₄ s₅ s₆)⁹`, `K' = (s₀ s₂ s₃ s₄ s₅ s₆ s₇)⁹`
+$`B = (s_0 s_2 s_3 s_4 s_5 s_6 s_7 s_8)^{15}`, $`K = (s_0 s_1 s_2 s_3 s_4 s_5 s_6)^9`,
+$`K' = (s_0 s_2 s_3 s_4 s_5 s_6 s_7)^9`
 
-(`TauCeti.reyeLongestE8`, `TauCeti.reyeLongestE7`, `TauCeti.reyeLongestE7'`). On the integral
-reflection representation, in the coordinates of the roots `βᵢ`, each of them negates the roots
-of its node set; this is a finite computation, checked by the kernel. By the geometric sign
-criterion every node of the set is then a right descent, so each element has maximal length in its
-parabolic subgroup (`CoxeterSystem.forall_length_le_iff_forall_isRightDescent`), and it is the
-only such element (`CoxeterSystem.eq_iff_of_forall_isRightDescent`).
+({forward}`TauCeti.reyeLongestE8`, {forward}`TauCeti.reyeLongestE7`,
+{forward}`TauCeti.reyeLongestE7'`). On the integral reflection representation, in the coordinates of
+the roots $`\beta_i`, each of them negates the roots of its node set; this is a finite computation,
+checked by the kernel. By the geometric sign criterion every node of the set is then a right
+descent, so each element has maximal length in its parabolic subgroup
+({name}`CoxeterSystem.forall_length_le_iff_forall_isRightDescent`), and it is the only such element
+({name}`CoxeterSystem.eq_iff_of_forall_isRightDescent`).
 
-On `R / 2R = F₂¹⁰` (`TauCeti.ReyeReduction`), `B` and `K` act trivially, so the normal closure of
-`B` and `K` lies in the kernel of `TauCeti.reyeReductionAction`. The element `G = K' s₉` acts by the
-shear `x ↦ x + x₈ u`, where `u = e₀ + e₅ + e₇ + e₉` lies in the radical of the polar form;
-so `G` acts trivially on the quotient by that radical but not on `R / 2R`.
+On $`R / 2R = F_2^{10}` ({name}`TauCeti.ReyeReduction`), $`B` and $`K` act trivially, so the normal
+closure of $`B` and $`K` lies in the kernel of {name}`TauCeti.reyeReductionAction`. The element
+$`G = K' s_9` acts by the shear $`x \mapsto x + x_8 u`, where $`u = e_0 + e_5 + e_7 + e_9` lies in
+the radical of the polar form; so $`G` acts trivially on the quotient by that radical but not on
+$`R / 2R`.
 
 ## Main definitions
 
-* `TauCeti.reyeLongestE8`, `TauCeti.reyeLongestE7`, `TauCeti.reyeLongestE7'`: the longest
-  elements `B`, `K`, `K'` of the parabolic subgroups on `{0, 2, …, 8}`, `{0, 1, …, 6}` and
-  `{0, 2, …, 7}`.
+* {forward}`TauCeti.reyeLongestE8`, {forward}`TauCeti.reyeLongestE7`,
+  {forward}`TauCeti.reyeLongestE7'`: the longest elements $`B`, $`K`, $`K'` of the parabolic
+  subgroups on $`\{0, 2, \ldots, 8\}`, $`\{0, 1, \ldots, 6\}` and $`\{0, 2, \ldots, 7\}`.
 
 ## Main results
 
-* `TauCeti.eq_reyeLongestE8_iff`, `TauCeti.eq_reyeLongestE7_iff`, `TauCeti.eq_reyeLongestE7'_iff`:
-  each is the unique element of maximal length of its parabolic subgroup.
-* `TauCeti.reflectionRepresentation_reyeLongestE8_single` and its E₇ analogues: each negates the
-  roots of its node set.
-* `TauCeti.reyeReductionAction_reyeLongestE8`, `TauCeti.reyeReductionAction_reyeLongestE7`:
-  `B` and `K` act trivially on `R / 2R`, and
-  `TauCeti.normalClosure_reyeLongestE8_reyeLongestE7_le_ker_reyeReductionAction`: so does their
-  normal closure.
-* `TauCeti.reyeReductionAction_reyeLongestE7'_mul_simple_apply`: `G = K' s₉` acts on `R / 2R` by
-  the shear `x ↦ x + x₈ u`, and `TauCeti.reyeReductionAction_reyeLongestE7'_mul_simple_ne_one`:
-  it does not act trivially.
+* {forward}`TauCeti.eq_reyeLongestE8_iff`, {forward}`TauCeti.eq_reyeLongestE7_iff`,
+  {forward}`TauCeti.eq_reyeLongestE7'_iff`: each is the unique element of maximal length of its
+  parabolic subgroup.
+* {forward}`TauCeti.reflectionRepresentation_reyeLongestE8_single` and its E₇ analogues: each
+  negates the roots of its node set.
+* {forward}`TauCeti.reyeReductionAction_reyeLongestE8`,
+  {forward}`TauCeti.reyeReductionAction_reyeLongestE7`: $`B` and $`K` act trivially on $`R / 2R`,
+  and {forward}`TauCeti.normalClosure_reyeLongestE8_reyeLongestE7_le_ker_reyeReductionAction`: so
+  does their normal closure.
+* {forward}`TauCeti.reyeReductionAction_reyeLongestE7'_mul_simple_apply`: $`G = K' s_9` acts on
+  $`R / 2R` by the shear $`x \mapsto x + x_8 u`, and
+  {forward}`TauCeti.reyeReductionAction_reyeLongestE7'_mul_simple_ne_one`: it does not act
+  trivially.
 
 ## References
 
-* F. Cossec, I. Dolgachev, *On automorphisms of nodal Enriques surfaces*, Bull. Amer. Math. Soc.
+* F. Cossec, I. Dolgachev, _On automorphisms of nodal Enriques surfaces_, Bull. Amer. Math. Soc.
   12 (1985), 247–249, §2 and Proposition 1.
-* N. Bourbaki, *Lie Groups and Lie Algebras*, Chapters 4–6, Springer (2002), Chapter V, §6.2
+* N. Bourbaki, _Lie Groups and Lie Algebras_, Chapters 4–6, Springer (2002), Chapter V, §6.2
   (powers of Coxeter elements) and Plates V and VI (types E₇ and E₈).
 -/
 
@@ -79,28 +87,29 @@ open CoxeterSystem
 
 /-! ### The three longest elements -/
 
-/-- The longest element `B` of the standard parabolic subgroup of type E₈ on the nodes
-`{0, 2, 3, …, 8}`, the fifteenth power of the Coxeter element `s₀ s₂ s₃ s₄ s₅ s₆ s₇ s₈`. It is
-characterized by `TauCeti.eq_reyeLongestE8_iff`. -/
+/-- The longest element $`B` of the standard parabolic subgroup of type E₈ on the nodes
+$`\{0, 2, 3, \ldots, 8\}`, the fifteenth power of the Coxeter element
+$`s_0 s_2 s_3 s_4 s_5 s_6 s_7 s_8`. It is characterized by {forward}`TauCeti.eq_reyeLongestE8_iff`.
+-/
 def reyeLongestE8 : reyeDiagram.Group :=
   reyeDiagram.toCoxeterSystem.wordProd [0, 2, 3, 4, 5, 6, 7, 8] ^ 15
 
-/-- The longest element `K` of the standard parabolic subgroup of type E₇ on the nodes
-`{0, 1, …, 6}`, the ninth power of the Coxeter element `s₀ s₁ s₂ s₃ s₄ s₅ s₆`. It is
-characterized by `TauCeti.eq_reyeLongestE7_iff`. -/
+/-- The longest element $`K` of the standard parabolic subgroup of type E₇ on the nodes
+$`\{0, 1, \ldots, 6\}`, the ninth power of the Coxeter element $`s_0 s_1 s_2 s_3 s_4 s_5 s_6`. It is
+characterized by {forward}`TauCeti.eq_reyeLongestE7_iff`. -/
 def reyeLongestE7 : reyeDiagram.Group :=
   reyeDiagram.toCoxeterSystem.wordProd [0, 1, 2, 3, 4, 5, 6] ^ 9
 
-/-- The longest element `K'` of the standard parabolic subgroup of type E₇ on the nodes
-`{0, 2, 3, …, 7}`, the ninth power of the Coxeter element `s₀ s₂ s₃ s₄ s₅ s₆ s₇`. It is
-characterized by `TauCeti.eq_reyeLongestE7'_iff`. -/
+/-- The longest element $`K'` of the standard parabolic subgroup of type E₇ on the nodes
+$`\{0, 2, 3, \ldots, 7\}`, the ninth power of the Coxeter element $`s_0 s_2 s_3 s_4 s_5 s_6 s_7`. It
+is characterized by {forward}`TauCeti.eq_reyeLongestE7'_iff`. -/
 def reyeLongestE7' : reyeDiagram.Group :=
   reyeDiagram.toCoxeterSystem.wordProd [0, 2, 3, 4, 5, 6, 7] ^ 9
 
 /-! ### Computing the integral action on words -/
 
-/-- The integral Gram matrix of T246, written out so that the kernel can evaluate it: `2` on the
-diagonal, `-1` on the edges `reyeEdges` and `0` elsewhere. -/
+/-- The integral Gram matrix of T246, written out so that the kernel can evaluate it: $`2` on the
+diagonal, $`-1` on the edges {name}`reyeEdges` and $`0` elsewhere. -/
 private def reyeGram (i j : Fin 10) : ℤ :=
   if i = j then 2 else if (i, j) ∈ reyeEdges ∨ (j, i) ∈ reyeEdges then -1 else 0
 
@@ -109,8 +118,9 @@ private theorem integralGramMatrix_reyeDiagram (i j : Fin 10) :
   rw [CoxeterMatrix.integralGramMatrix_apply, reyeDiagram_apply, reyeGram]
   split_ifs <;> rfl
 
-/-- The `i`-th simple reflection of the integral reflection representation of T246, on the
-coordinate functions: `y ↦ y - (∑ⱼ yⱼ Aᵢⱼ) eᵢ` for the integral Gram matrix `A`. -/
+/-- The {lean}`i`-th simple reflection of the integral reflection representation of T246, on the
+coordinate functions: $`y \mapsto y - \left(\sum_j y_j A_{ij}\right) e_i` for the integral Gram
+matrix $`A`. -/
 private def intReflection (i : Fin 10) (y : Fin 10 → ℤ) : Fin 10 → ℤ :=
   y - ((List.finRange 10).map fun j ↦ y j * reyeGram i j).sum • Pi.single i 1
 
@@ -124,7 +134,7 @@ private theorem coe_reflectionRepresentation_simple (i : Fin 10) (x : Fin 10 →
   simp only [smul_eq_mul, integralGramMatrix_reyeDiagram]
 
 /-- On a power of a word, the integral action is the iterate of the composite of the reflections
-`intReflection` along the word. -/
+{name}`intReflection` along the word. -/
 private theorem coe_reflectionRepresentation_wordProd_pow (ω : List (Fin 10)) (n : ℕ)
     (x : Fin 10 →₀ ℤ) :
     ⇑(reyeDiagram.toCoxeterSystem.reflectionRepresentation (algebraMap ℤ ℝ).injective_int
@@ -142,7 +152,7 @@ private theorem coe_reflectionRepresentation_wordProd_pow (ω : List (Fin 10)) (
   | zero => simp
   | succ n ih => rw [pow_succ, map_mul, mul_apply_eq_comp, ih, hω, Function.iterate_succ_apply]
 
-/-- On a basis vector, the action of `W` on `R / 2R` is the reduction of the integral action. -/
+/-- On a basis vector, the action of $`W` on $`R / 2R` is the reduction of the integral action. -/
 private theorem reyeReductionAction_apply_single (w : reyeDiagram.Group) (k : Fin 10) :
     (reyeReductionAction w : ReyeReduction ≃ₗ[ZMod 2] ReyeReduction) (Pi.single k 1) =
       fun l ↦ ((reyeDiagram.toCoxeterSystem.reflectionRepresentation
@@ -153,7 +163,7 @@ private theorem reyeReductionAction_apply_single (w : reyeDiagram.Group) (k : Fi
   funext l
   rcases eq_or_ne l k with rfl | hl <;> simp [*]
 
-/-- Two isometries of `reyeQuadratic` agreeing on the basis vectors are equal. -/
+/-- Two isometries of {name}`reyeQuadratic` agreeing on the basis vectors are equal. -/
 private theorem orthogonalGroup_ext_single
     {g g' : TauCeti.QuadraticMap.orthogonalGroup reyeQuadratic}
     (h : ∀ k, (g : ReyeReduction ≃ₗ[ZMod 2] ReyeReduction) (Pi.single k 1) =
@@ -163,25 +173,25 @@ private theorem orthogonalGroup_ext_single
 
 /-! ### The longest element of type E₈ -/
 
-/-- The kernel computation that `B` negates `βⱼ` for `j ∈ {0, 2, 3, …, 8}`. -/
+/-- The kernel computation that $`B` negates $`\beta_j` for $`j \in \{0, 2, 3, \ldots, 8\}`. -/
 private theorem reyeLongestE8_aux :
     ∀ j ∈ ([0, 2, 3, 4, 5, 6, 7, 8] : List (Fin 10)),
       (fun y ↦ [0, 2, 3, 4, 5, 6, 7, 8].foldr intReflection y)^[15] (Pi.single j 1) =
         -Pi.single j 1 := by
   decide +kernel
 
-/-- The kernel computation that `B` fixes every basis vector of `R / 2R`. -/
+/-- The kernel computation that $`B` fixes every basis vector of $`R / 2R`. -/
 private theorem reyeLongestE8_mod_two_aux :
     ∀ k : Fin 10, (fun l ↦ (((fun y ↦ [0, 2, 3, 4, 5, 6, 7, 8].foldr intReflection y)^[15]
       (Pi.single k 1) l : ℤ) : ZMod 2)) = Pi.single k 1 := by
   decide +kernel
 
-/-- `B` lies in the standard parabolic subgroup on `{0, 2, 3, …, 8}`. -/
+/-- $`B` lies in the standard parabolic subgroup on $`\{0, 2, 3, \ldots, 8\}`. -/
 theorem reyeLongestE8_mem_parabolic :
     reyeLongestE8 ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 2, 3, 4, 5, 6, 7, 8} :=
   pow_mem (wordProd_mem_parabolic _ (by simp)) _
 
-/-- `B` acts as `-1` on the roots `βⱼ` of its node set `{0, 2, 3, …, 8}`. -/
+/-- $`B` acts as $`-1` on the roots $`\beta_j` of its node set $`\{0, 2, 3, \ldots, 8\}`. -/
 theorem reflectionRepresentation_reyeLongestE8_single {j : Fin 10}
     (hj : j ∈ ({0, 2, 3, 4, 5, 6, 7, 8} : Set (Fin 10))) :
     reyeDiagram.toCoxeterSystem.reflectionRepresentation (algebraMap ℤ ℝ).injective_int
@@ -192,8 +202,8 @@ theorem reflectionRepresentation_reyeLongestE8_single {j : Fin 10}
     Finsupp.coe_single]
   exact reyeLongestE8_aux j (by simpa using hj)
 
-/-- **`B` is the unique element of maximal length** of the parabolic subgroup of type E₈ on
-`{0, 2, 3, …, 8}`. -/
+/-- *$`B` is the unique element of maximal length* of the parabolic subgroup of type E₈ on
+$`\{0, 2, 3, \ldots, 8\}`. -/
 theorem eq_reyeLongestE8_iff {w : reyeDiagram.Group} :
     w = reyeLongestE8 ↔ w ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 2, 3, 4, 5, 6, 7, 8} ∧
       ∀ v ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 2, 3, 4, 5, 6, 7, 8},
@@ -202,13 +212,13 @@ theorem eq_reyeLongestE8_iff {w : reyeDiagram.Group} :
     isRightDescent_of_reflectionRepresentation_single_eq_neg _ _
       algebraMap_integralGramMatrix_reyeDiagram (reflectionRepresentation_reyeLongestE8_single hj)
 
-/-- `B` has maximal length in the parabolic subgroup on `{0, 2, 3, …, 8}`. -/
+/-- $`B` has maximal length in the parabolic subgroup on $`\{0, 2, 3, \ldots, 8\}`. -/
 theorem length_le_length_reyeLongestE8 {v : reyeDiagram.Group}
     (hv : v ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 2, 3, 4, 5, 6, 7, 8}) :
     reyeDiagram.toCoxeterSystem.length v ≤ reyeDiagram.toCoxeterSystem.length reyeLongestE8 :=
   (eq_reyeLongestE8_iff.1 rfl).2 v hv
 
-/-- **`B` acts trivially on `R / 2R`.** -/
+/-- *$`B` acts trivially on $`R / 2R`.* -/
 @[simp]
 theorem reyeReductionAction_reyeLongestE8 : reyeReductionAction reyeLongestE8 = 1 :=
   orthogonalGroup_ext_single fun k ↦ by
@@ -216,27 +226,27 @@ theorem reyeReductionAction_reyeLongestE8 : reyeReductionAction reyeLongestE8 = 
       coe_reflectionRepresentation_wordProd_pow, Finsupp.coe_single]
     exact reyeLongestE8_mod_two_aux k
 
-/-! ### The longest element of type E₇ on `{0, 1, …, 6}` -/
+/-! ### The longest element of type E₇ on $`\{0, 1, \ldots, 6\}` -/
 
-/-- The kernel computation that `K` negates `βⱼ` for `j ∈ {0, 1, …, 6}`. -/
+/-- The kernel computation that $`K` negates $`\beta_j` for $`j \in \{0, 1, \ldots, 6\}`. -/
 private theorem reyeLongestE7_aux :
     ∀ j ∈ ([0, 1, 2, 3, 4, 5, 6] : List (Fin 10)),
       (fun y ↦ [0, 1, 2, 3, 4, 5, 6].foldr intReflection y)^[9] (Pi.single j 1) =
         -Pi.single j 1 := by
   decide +kernel
 
-/-- The kernel computation that `K` fixes every basis vector of `R / 2R`. -/
+/-- The kernel computation that $`K` fixes every basis vector of $`R / 2R`. -/
 private theorem reyeLongestE7_mod_two_aux :
     ∀ k : Fin 10, (fun l ↦ (((fun y ↦ [0, 1, 2, 3, 4, 5, 6].foldr intReflection y)^[9]
       (Pi.single k 1) l : ℤ) : ZMod 2)) = Pi.single k 1 := by
   decide +kernel
 
-/-- `K` lies in the standard parabolic subgroup on `{0, 1, …, 6}`. -/
+/-- $`K` lies in the standard parabolic subgroup on $`\{0, 1, \ldots, 6\}`. -/
 theorem reyeLongestE7_mem_parabolic :
     reyeLongestE7 ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 1, 2, 3, 4, 5, 6} :=
   pow_mem (wordProd_mem_parabolic _ (by simp)) _
 
-/-- `K` acts as `-1` on the roots `βⱼ` of its node set `{0, 1, …, 6}`. -/
+/-- $`K` acts as $`-1` on the roots $`\beta_j` of its node set $`\{0, 1, \ldots, 6\}`. -/
 theorem reflectionRepresentation_reyeLongestE7_single {j : Fin 10}
     (hj : j ∈ ({0, 1, 2, 3, 4, 5, 6} : Set (Fin 10))) :
     reyeDiagram.toCoxeterSystem.reflectionRepresentation (algebraMap ℤ ℝ).injective_int
@@ -247,8 +257,8 @@ theorem reflectionRepresentation_reyeLongestE7_single {j : Fin 10}
     Finsupp.coe_single]
   exact reyeLongestE7_aux j (by simpa using hj)
 
-/-- **`K` is the unique element of maximal length** of the parabolic subgroup of type E₇ on
-`{0, 1, …, 6}`. -/
+/-- *$`K` is the unique element of maximal length* of the parabolic subgroup of type E₇ on
+$`\{0, 1, \ldots, 6\}`. -/
 theorem eq_reyeLongestE7_iff {w : reyeDiagram.Group} :
     w = reyeLongestE7 ↔ w ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 1, 2, 3, 4, 5, 6} ∧
       ∀ v ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 1, 2, 3, 4, 5, 6},
@@ -257,13 +267,13 @@ theorem eq_reyeLongestE7_iff {w : reyeDiagram.Group} :
     isRightDescent_of_reflectionRepresentation_single_eq_neg _ _
       algebraMap_integralGramMatrix_reyeDiagram (reflectionRepresentation_reyeLongestE7_single hj)
 
-/-- `K` has maximal length in the parabolic subgroup on `{0, 1, …, 6}`. -/
+/-- $`K` has maximal length in the parabolic subgroup on $`\{0, 1, \ldots, 6\}`. -/
 theorem length_le_length_reyeLongestE7 {v : reyeDiagram.Group}
     (hv : v ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 1, 2, 3, 4, 5, 6}) :
     reyeDiagram.toCoxeterSystem.length v ≤ reyeDiagram.toCoxeterSystem.length reyeLongestE7 :=
   (eq_reyeLongestE7_iff.1 rfl).2 v hv
 
-/-- **`K` acts trivially on `R / 2R`.** -/
+/-- *$`K` acts trivially on $`R / 2R`.* -/
 @[simp]
 theorem reyeReductionAction_reyeLongestE7 : reyeReductionAction reyeLongestE7 = 1 :=
   orthogonalGroup_ext_single fun k ↦ by
@@ -271,36 +281,36 @@ theorem reyeReductionAction_reyeLongestE7 : reyeReductionAction reyeLongestE7 = 
       coe_reflectionRepresentation_wordProd_pow, Finsupp.coe_single]
     exact reyeLongestE7_mod_two_aux k
 
-/-- **The normal closure of `B` and `K` acts trivially on `R / 2R`.** -/
+/-- *The normal closure of $`B` and $`K` acts trivially on $`R / 2R`.* -/
 theorem normalClosure_reyeLongestE8_reyeLongestE7_le_ker_reyeReductionAction :
     Subgroup.normalClosure {reyeLongestE8, reyeLongestE7} ≤ reyeReductionAction.ker := by
   refine Subgroup.normalClosure_le_normal ?_
   rintro _ (rfl | rfl)
   exacts [reyeReductionAction_reyeLongestE8, reyeReductionAction_reyeLongestE7]
 
-/-! ### The longest element of type E₇ on `{0, 2, 3, …, 7}` -/
+/-! ### The longest element of type E₇ on $`\{0, 2, 3, \ldots, 7\}` -/
 
-/-- The kernel computation that `K'` negates `βⱼ` for `j ∈ {0, 2, 3, …, 7}`. -/
+/-- The kernel computation that $`K'` negates $`\beta_j` for $`j \in \{0, 2, 3, \ldots, 7\}`. -/
 private theorem reyeLongestE7'_aux :
     ∀ j ∈ ([0, 2, 3, 4, 5, 6, 7] : List (Fin 10)),
       (fun y ↦ [0, 2, 3, 4, 5, 6, 7].foldr intReflection y)^[9] (Pi.single j 1) =
         -Pi.single j 1 := by
   decide +kernel
 
-/-- The kernel computation that `K' s₉` sends the basis vector `eₖ` of `R / 2R` to
-`eₖ + (eₖ)₈ u`. -/
+/-- The kernel computation that $`K' s_9` sends the basis vector $`e_k` of $`R / 2R` to
+$`e_k + (e_k)_8 u`. -/
 private theorem reyeLongestE7'_mul_simple_mod_two_aux :
     ∀ k : Fin 10, (fun l ↦ (((fun y ↦ [0, 2, 3, 4, 5, 6, 7].foldr intReflection y)^[9]
       (intReflection 9 (Pi.single k 1)) l : ℤ) : ZMod 2)) =
       Pi.single k 1 + (Pi.single k 1 : ReyeReduction) 8 • reyeRadicalU := by
   decide +kernel
 
-/-- `K'` lies in the standard parabolic subgroup on `{0, 2, 3, …, 7}`. -/
+/-- $`K'` lies in the standard parabolic subgroup on $`\{0, 2, 3, \ldots, 7\}`. -/
 theorem reyeLongestE7'_mem_parabolic :
     reyeLongestE7' ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 2, 3, 4, 5, 6, 7} :=
   pow_mem (wordProd_mem_parabolic _ (by simp)) _
 
-/-- `K'` acts as `-1` on the roots `βⱼ` of its node set `{0, 2, 3, …, 7}`. -/
+/-- $`K'` acts as $`-1` on the roots $`\beta_j` of its node set $`\{0, 2, 3, \ldots, 7\}`. -/
 theorem reflectionRepresentation_reyeLongestE7'_single {j : Fin 10}
     (hj : j ∈ ({0, 2, 3, 4, 5, 6, 7} : Set (Fin 10))) :
     reyeDiagram.toCoxeterSystem.reflectionRepresentation (algebraMap ℤ ℝ).injective_int
@@ -311,8 +321,8 @@ theorem reflectionRepresentation_reyeLongestE7'_single {j : Fin 10}
     Finsupp.coe_single]
   exact reyeLongestE7'_aux j (by simpa using hj)
 
-/-- **`K'` is the unique element of maximal length** of the parabolic subgroup of type E₇ on
-`{0, 2, 3, …, 7}`. -/
+/-- *$`K'` is the unique element of maximal length* of the parabolic subgroup of type E₇ on
+$`\{0, 2, 3, \ldots, 7\}`. -/
 theorem eq_reyeLongestE7'_iff {w : reyeDiagram.Group} :
     w = reyeLongestE7' ↔ w ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 2, 3, 4, 5, 6, 7} ∧
       ∀ v ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 2, 3, 4, 5, 6, 7},
@@ -321,14 +331,14 @@ theorem eq_reyeLongestE7'_iff {w : reyeDiagram.Group} :
     isRightDescent_of_reflectionRepresentation_single_eq_neg _ _
       algebraMap_integralGramMatrix_reyeDiagram (reflectionRepresentation_reyeLongestE7'_single hj)
 
-/-- `K'` has maximal length in the parabolic subgroup on `{0, 2, 3, …, 7}`. -/
+/-- $`K'` has maximal length in the parabolic subgroup on $`\{0, 2, 3, \ldots, 7\}`. -/
 theorem length_le_length_reyeLongestE7' {v : reyeDiagram.Group}
     (hv : v ∈ reyeDiagram.toCoxeterSystem.parabolic {0, 2, 3, 4, 5, 6, 7}) :
     reyeDiagram.toCoxeterSystem.length v ≤ reyeDiagram.toCoxeterSystem.length reyeLongestE7' :=
   (eq_reyeLongestE7'_iff.1 rfl).2 v hv
 
-/-- **`G = K' s₉` acts on `R / 2R` by the shear `x ↦ x + x₈ u`**, where
-`u = e₀ + e₅ + e₇ + e₉` lies in the radical of the polar form of `reyeQuadratic`. -/
+/-- *$`G = K' s_9` acts on $`R / 2R` by the shear $`x \mapsto x + x_8 u`*, where
+$`u = e_0 + e_5 + e_7 + e_9` lies in the radical of the polar form of {name}`reyeQuadratic`. -/
 theorem reyeReductionAction_reyeLongestE7'_mul_simple_apply (x : ReyeReduction) :
     (reyeReductionAction (reyeLongestE7' * reyeDiagram.simple 9) :
       ReyeReduction ≃ₗ[ZMod 2] ReyeReduction) x = x + x 8 • reyeRadicalU := by
@@ -345,7 +355,7 @@ theorem reyeReductionAction_reyeLongestE7'_mul_simple_apply (x : ReyeReduction) 
     (Pi.basisFun (ZMod 2) (Fin 10)).ext fun k ↦ by simpa using h k
   simpa using LinearMap.congr_fun hG x
 
-/-- `G = K' s₉` does not act trivially on `R / 2R`: it sends `e₈` to `e₈ + u`. -/
+/-- $`G = K' s_9` does not act trivially on $`R / 2R`: it sends $`e_8` to $`e_8 + u`. -/
 theorem reyeReductionAction_reyeLongestE7'_mul_simple_ne_one :
     reyeReductionAction (reyeLongestE7' * reyeDiagram.simple 9) ≠ 1 := by
   intro h

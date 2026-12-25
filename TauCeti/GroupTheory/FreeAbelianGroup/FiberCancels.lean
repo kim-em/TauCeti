@@ -9,6 +9,8 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.GroupTheory.FreeAbelianGroup
 import Mathlib.Algebra.Module.BigOperators
 
+set_option doc.verso true
+
 /-!
 # Fiberwise cancellation in free abelian groups
 
@@ -34,7 +36,7 @@ through `v` (`TauCeti.FiberCancels.mono`) and in particular under postcompositio
 
 ## References
 
-* [ShortProof]: `grh-lean`, https://github.com/lsernau/grh-lean, file
+* [ShortProof](https://github.com/lsernau/grh-lean): `grh-lean`, file
   `src/Lib/Cohomology/Etale/Basic.lean` (`New.Variety.Cancels`, `New.Variety.Cancels.mono`);
   Apache 2.0, Copyright 2026 Anthropic, PBC. Generalized here to arbitrary finite index types and
   target types.
@@ -46,18 +48,19 @@ namespace TauCeti
 
 variable {I V V' : Type*} [Fintype I]
 
-/-- The integer weights `m : I → ℤ` cancel on every fiber of `v : I → V`, i.e.,
-`∑ i, m i • FreeAddCommGroup.of (v i) = 0` in `FreeAddCommGroup V`. -/
+/-- The integer weights $`m : I \to \mathbb{Z}` cancel on every fiber of $`v : I \to V`, i.e.,
+{lean}`∑ i, m i • FreeAddCommGroup.of (v i) = 0` in {lean}`FreeAddCommGroup V`. -/
 def FiberCancels (m : I → ℤ) (v : I → V) : Prop :=
   ∑ i : I, m i • FreeAddCommGroup.of (v i) = 0
 
-/-- Defining characterization of `FiberCancels` as vanishing of the formal sum in
-`FreeAddCommGroup V`. -/
+/-- Defining characterization of {name}`FiberCancels` as vanishing of the formal sum in
+{lean}`FreeAddCommGroup V`. -/
 theorem fiberCancels_def {m : I → ℤ} {v : I → V} :
     FiberCancels m v ↔ ∑ i : I, m i • FreeAddCommGroup.of (v i) = 0 :=
   Iff.rfl
 
-/-- If `m` cancels on the fibers of `v` and `v'` factors through `v`, then `m` cancels on `v'`. -/
+/-- If {lean}`m` cancels on the fibers of {lean}`v` and {lean}`v'` factors through {lean}`v`, then
+{lean}`m` cancels on {lean}`v'`. -/
 theorem FiberCancels.mono {m : I → ℤ} {v : I → V} {v' : I → V'} (h : FiberCancels m v)
     (hv : Function.FactorsThrough v' v) : FiberCancels m v' := by
   let g : V → FreeAddCommGroup V' := Function.extend v (FreeAddCommGroup.of ∘ v') 0
@@ -69,19 +72,21 @@ theorem FiberCancels.mono {m : I → ℤ} {v : I → V} {v' : I → V'} (h : Fib
         simp [map_sum, map_zsmul, FreeAddCommGroup.lift_apply_of, hg]
     _ = 0 := by rw [h, map_zero]
 
-/-- Postcomposing `v` with any function preserves fiberwise cancellation. -/
+/-- Postcomposing {lean}`v` with any function preserves fiberwise cancellation. -/
 theorem FiberCancels.comp {m : I → ℤ} {v : I → V} (h : FiberCancels m v) (g : V → V') :
     FiberCancels m (g ∘ v) :=
   h.mono fun _ _ hij ↦ congrArg g hij
 
-/-- Evaluating a cancelling formal sum in any additive commutative group `A` along `f : V → A`
-gives `∑ i, m i • f (v i) = 0`. -/
+/-- Evaluating a cancelling formal sum in any additive commutative group {lean}`A` along
+$`f : V \to A` gives {lean}`∑ i, m i • f (v i) = 0`. -/
 theorem FiberCancels.sum_zsmul_eq_zero {A : Type*} [AddCommGroup A] {m : I → ℤ} {v : I → V}
     (h : FiberCancels m v) (f : V → A) : ∑ i : I, m i • f (v i) = 0 := by
   simpa [map_sum, map_zsmul, FreeAddCommGroup.lift_apply_of] using
     congrArg (FreeAddCommGroup.lift f) (fiberCancels_def.mp h)
 
-/-- Weights `m` cancel on `v` iff the sum of `m i` over each fiber `v⁻¹(x)` is zero. -/
+/-- Weights {lean}`m` cancel on {lean}`v` iff the sum of $`m(i)` over each fiber $`v^{-1}(x)` is
+zero.
+-/
 theorem fiberCancels_iff_sum_fiber_eq_zero [DecidableEq V] {m : I → ℤ} {v : I → V} :
     FiberCancels m v ↔ ∀ x : V, ∑ i ∈ Finset.univ.filter (fun i ↦ v i = x), m i = 0 := by
   refine ⟨fun h x ↦ by

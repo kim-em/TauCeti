@@ -9,28 +9,31 @@ public import TauCeti.GroupTheory.Coxeter.Basic
 public import TauCeti.GroupTheory.Coxeter.NilCoxeter
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coxeter generators acting on filtered modules
 
-Let `F` be an `ℕ`-indexed family of submodules of a module `V` and let `T i` be endomorphisms,
-indexed by the generators of a Coxeter system, raising the index by at most one. Suppose the
-nilCoxeter relations hold up to lower index: `T i (T i x)` and the difference of the two braid
-words of the pair `i, j` applied to `x ∈ F m` lie one step below the expected index. Then
-every non-reduced word lowers the index of its value, and any two reduced expressions of the
+Let $`F` be an $`\mathbb{N}`-indexed family of submodules of a module $`V` and let $`T_i` be
+endomorphisms, indexed by the generators of a Coxeter system, raising the index by at most one.
+Suppose the nilCoxeter relations hold up to lower index: $`T_i(T_i(x))` and the difference of the
+two braid words of the pair $`i, j` applied to $`x \in F m` lie one step below the expected index.
+Then every non-reduced word lowers the index of its value, and any two reduced expressions of the
 same group element agree up to lower index
-(`CoxeterSystem.prod_map_apply_mem_of_not_isReduced`,
-`CoxeterSystem.prod_map_apply_sub_prod_map_apply_mem_of_isReduced`).
+({forward}`CoxeterSystem.prod_map_apply_mem_of_not_isReduced`,
+{forward}`CoxeterSystem.prod_map_apply_sub_prod_map_apply_mem_of_isReduced`).
 
 This is the straightening principle for algebras whose relations become those of a nilCoxeter
 algebra after passing to an associated graded object, such as quiver Hecke algebras filtered by
-the number of crossings. No monotonicity of `F`, finiteness of the Coxeter system or
-commutativity of the coefficient ring is needed. For type `A`,
-`TauCeti.prod_map_braidWord_coxeterMatrixA_apply_sub_mem` reduces the braid hypothesis to
+the number of crossings. No monotonicity of $`F`, finiteness of the Coxeter system or
+commutativity of the coefficient ring is needed. For type $`A`,
+{forward}`TauCeti.prod_map_braidWord_coxeterMatrixA_apply_sub_mem` reduces the braid hypothesis to
 distant commutation and the length-three braid relation.
 
-The proof applies the word results `CoxeterSystem.prod_map_eq_zero_of_not_isReduced` and
-`TauCeti.matsumoto` to the operators induced on the associated graded module of sequences.
+The proof applies the word results {name}`CoxeterSystem.prod_map_eq_zero_of_not_isReduced` and
+{name}`TauCeti.matsumoto` to the operators induced on the associated graded module of sequences.
 -/
 
 public section
@@ -41,10 +44,10 @@ variable {B W : Type*} [Group W] {M : CoxeterMatrix B}
   {k V : Type*} [Ring k] [AddCommGroup V] [Module k V]
   {F : ℕ → Submodule k V} {T : B → Module.End k V}
 
-/-! ### The associated graded module of sequences -/
+/-! ## The associated graded module of sequences -/
 
 variable (F) in
-/-- The stage strictly below index `m`. -/
+/-- The stage strictly below index $`m`. -/
 private def lower : ℕ → Submodule k V
   | 0 => ⊥
   | m + 1 => F m
@@ -66,7 +69,7 @@ private theorem map_mem_lower (hT : ∀ i m, ∀ x ∈ F m, T i x ∈ F (m + 1))
   | succ m => exact hT i m x hx
 
 variable (T) in
-/-- Application of `T i`, shifting a sequence by one place. -/
+/-- Application of {lean}`T i`, shifting a sequence by one place. -/
 private def shift (i : B) : (ℕ → V) →ₗ[k] (ℕ → V) :=
   LinearMap.pi fun
     | 0 => 0
@@ -130,7 +133,7 @@ private def filteredShift (hT : ∀ i m, ∀ x ∈ F m, T i x ∈ F (m + 1)) (i 
     filtered F →ₗ[k] filtered F :=
   (shift T i).restrict fun _ hg => shift_mem_filtered hT i hg
 
-/-- The operator induced by `T i` on the associated graded module. -/
+/-- The operator induced by {lean}`T i` on the associated graded module. -/
 private def gradedShift (hT : ∀ i m, ∀ x ∈ F m, T i x ∈ F (m + 1)) (i : B) :
     Module.End k (Graded F) :=
   Submodule.mapQ _ _ (filteredShift hT i) fun _ hg => shift_mem_lowerFiltered hT i hg
@@ -237,9 +240,10 @@ private theorem prod_map_gradedShift_braidWord (i j : B) :
 variable (cs : CoxeterSystem M W)
 
 include hT hself hbraid in
-/-- **Non-reduced words lower the index.** If the generators act by operators raising the index
-by at most one, and satisfy the nilCoxeter relations up to lower index, then a non-reduced word
-applied to an element of index `m` has index at most `m + ℓ - 1`, where `ℓ` is its length. -/
+/-- *Non-reduced words lower the index.* If the generators act by operators raising the index by at
+most one, and satisfy the nilCoxeter relations up to lower index, then a non-reduced word applied to
+an element of index {lean}`m` has index at most $`m + \mathcal{l} - 1`, where $`\mathcal{l}` is its
+length. -/
 theorem prod_map_apply_mem_of_not_isReduced {ω : List B} (hω : ¬cs.IsReduced ω) {m : ℕ}
     {x : V} (hx : x ∈ F m) : (ω.map T).prod x ∈ F (m + ω.length - 1) :=
   lower_le _ <| mem_lower_of_prod_map_gradedShift_eq_zero hT
@@ -247,10 +251,10 @@ theorem prod_map_apply_mem_of_not_isReduced {ω : List B} (hω : ¬cs.IsReduced 
       (prod_map_gradedShift_braidWord hT hbraid) hω) hx
 
 include hT hbraid in
-/-- **Reduced expressions agree up to lower index.** If the generators act by operators raising
+/-- *Reduced expressions agree up to lower index.* If the generators act by operators raising
 the index by at most one, and satisfy the braid relations up to lower index, then two reduced
-expressions of the same group element, applied to an element of index `m`, agree up to index
-`m + ℓ - 1`, where `ℓ` is their common length. -/
+expressions of the same group element, applied to an element of index {lean}`m`, agree up to index
+$`m + \mathcal{l} - 1`, where $`\mathcal{l}` is their common length. -/
 theorem prod_map_apply_sub_prod_map_apply_mem_of_isReduced {ω ω' : List B}
     (hω : cs.IsReduced ω) (hω' : cs.IsReduced ω') (hprod : cs.wordProd ω = cs.wordProd ω')
     {m : ℕ} {x : V} (hx : x ∈ F m) :
@@ -265,10 +269,10 @@ namespace TauCeti
 
 variable {k V : Type*} [Ring k] [AddCommGroup V] [Module k V] {F : ℕ → Submodule k V}
 
-/-- For type `A`, the braid hypothesis of `CoxeterSystem.prod_map_apply_mem_of_not_isReduced`
-follows from commutation of distant generators up to an error in `F (l + 1)` and the
-length-three braid relation of adjacent generators up to an error in `F (l + 2)`, for inputs in
-`F l`; in both cases the error lies one index below the expected index. -/
+/-- For type $`A`, the braid hypothesis of {name}`CoxeterSystem.prod_map_apply_mem_of_not_isReduced`
+follows from commutation of distant generators up to an error in {lean}`F (l + 1)` and the
+length-three braid relation of adjacent generators up to an error in {lean}`F (l + 2)`, for inputs
+in {lean}`F l`; in both cases the error lies one index below the expected index. -/
 theorem prod_map_braidWord_coxeterMatrixA_apply_sub_mem {m : ℕ} {T : Fin m → Module.End k V}
     (hcomm : ∀ {i j : Fin m}, (i : ℕ) + 2 ≤ j ∨ (j : ℕ) + 2 ≤ i →
       ∀ l, ∀ x ∈ F l, T i (T j x) - T j (T i x) ∈ F (l + 1))

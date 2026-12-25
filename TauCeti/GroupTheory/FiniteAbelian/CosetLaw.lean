@@ -10,16 +10,18 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Analysis.Normed.Ring.Finite
 import Mathlib.RingTheory.IntegralDomain
 
+set_option doc.verso true
+
 /-!
 # Character sums and coset laws
 
-A finite set whose coset counts approximate prescribed shares has character sums close to
-its size times the corresponding Fourier coefficients. For a profile with one weight at the
-identity and a constant weight off the identity, these coefficients are explicit. In particular,
-shares in ratio `4 : 3` give the weight `1 / (3 * |G| + 1)` at every nontrivial character of `G`.
+A finite set whose coset counts approximate prescribed shares has character sums close to its size
+times the corresponding Fourier coefficients. For a profile with one weight at the identity and a
+constant weight off the identity, these coefficients are explicit. In particular, shares in ratio
+$`4 : 3` give the weight $`1 / (3 \cdot |G| + 1)` at every nontrivial character of $`G`.
 
 The character-sum comparison is the estimate in Levent Alpöge's formalization,
-`UpperTheory.Comparison₂.tops_sum` (`PrimitiveCosets/TopsSum.lean`).
+the source's comparison lemma on tops sums (the source's file on tops sums for primitive cosets).
 -/
 
 public section
@@ -46,9 +48,10 @@ theorem norm_sum_comp_sub_card_mul_sum_le {α Q : Type*} [Group Q] [Fintype Q] [
     (χ.isOfFinOrder (isOfFinOrder_of_finite q)).norm_eq_one, mul_one]
   norm_cast
 
-/-- If the count in each coset of `H` differs from its prescribed share of `S` by at most
-`η * |S|`, then each quotient character sum differs from its predicted value by at most
-`[G : H] * η * |S|`. A character on `G` trivial on `H` can be descended by `QuotientGroup.lift`.
+/-- If the count in each coset of {lean}`H` differs from its prescribed share of {lean}`S` by at
+most $`\eta \cdot |S|`, then each quotient character sum differs from its predicted value by at most
+$`[G : H] \cdot \eta \cdot |S|`. A character on {lean}`G` trivial on {lean}`H` can be descended by
+{name}`QuotientGroup.lift`.
 -/
 theorem norm_sum_character_sub_coset_law_le {G : Type*} [Group G] {H : Subgroup G} [H.Normal]
     [Fintype (G ⧸ H)] [DecidableEq (G ⧸ H)]
@@ -62,7 +65,7 @@ theorem norm_sum_character_sub_coset_law_le {G : Type*} [Group G] {H : Subgroup 
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, mul_assoc]
 
 /-- Real shares invariant under inversion give a real character coefficient for the transform
-with kernel `χ`, without any assumption of nonnegativity or total mass. -/
+with kernel {lean}`χ`, without any assumption of nonnegativity or total mass. -/
 theorem im_sum_mul_apply_eq_zero_of_inv {Q : Type*} [Group Q] [Fintype Q]
     (χ : Q →* ℂ) (ν : Q → ℝ) (hν : ∀ q, ν q⁻¹ = ν q) :
     (∑ q, (ν q : ℂ) * χ q).im = 0 := by
@@ -74,9 +77,9 @@ theorem im_sum_mul_apply_eq_zero_of_inv {Q : Type*} [Group Q] [Fintype Q]
     Equiv.sum_comp (Equiv.inv Q) (fun q ↦ (ν q : ℂ) * χ q)
 
 open scoped Classical in
-/-- For a profile with share proportional to `1` at the identity and to `b` elsewhere,
-the normalized coefficient at the trivial character is `1`. At any nontrivial character
-it is `(1 - b) / (1 + (|Q| - 1) * b)`. -/
+/-- For a profile with share proportional to $`1` at the identity and to {lean}`b` elsewhere,
+the normalized coefficient at the trivial character is $`1`. At any nontrivial character
+it is $`(1 - b) / (1 + (|Q| - 1) \cdot b)`. -/
 theorem sum_normalized_twoLevel_mul_apply {Q : Type*} [Group Q] [Fintype Q]
     (χ : Q →* ℂ) (b : ℝ) (hb : 1 + ((Fintype.card Q : ℝ) - 1) * b ≠ 0) :
     ∑ q : Q, (((if q = 1 then 1 else b) / (1 + ((Fintype.card Q : ℝ) - 1) * b) : ℝ) : ℂ) *

@@ -13,30 +13,32 @@ public import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 import Mathlib.Tactic.Module
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Deformed simple reflections of a finite graph
 
-For a unit `q` in a commutative ring, the graph Cartan rows have diagonal coefficient
-`1 + q²` and edge coefficient `q`. Subtracting the value of a row times its vertex vector
-gives a linear automorphism. Its inverse subtracts `q⁻²` times the same row.
+For a unit $`q` in a commutative ring, the graph Cartan rows have diagonal coefficient
+$`1 + q^2` and edge coefficient $`q`. Subtracting the value of a row times its vertex vector
+gives a linear automorphism. Its inverse subtracts $`q^{-2}` times the same row.
 
-These transformations satisfy the graph's Artin relations. At `q = -1` the Cartan rows
-are the rows of `SimpleGraph.graphCartanMatrix`, and the transformations are the standard
+These transformations satisfy the graph's Artin relations. At $`q = -1` the Cartan rows
+are the rows of {name}`SimpleGraph.graphCartanMatrix`, and the transformations are the standard
 simple reflections.
-The construction uses the existing rank-one matrix calculus `TauCeti.oneSubVecMulVecGL`
-and its commutation and braid theorems. The ordinary specialization uses `Module.reflection`.
+The construction uses the existing rank-one matrix calculus {name}`TauCeti.oneSubVecMulVecGL`
+and its commutation and braid theorems. The ordinary specialization uses {name}`Module.reflection`.
 
 The vertex module and its operators are defined algebraically; identifying them with
 graded Grothendieck classes requires a separate comparison.
 
 ## References
 
-* Huerfano--Khovanov, *A category for the adjoint representation*, Section 2.2, equation (11),
+* Huerfano--Khovanov, _A category for the adjoint representation_, Section 2.2, equation (11),
   for the Cartan coefficients, and Section 4.6 for the evaluation-complex braid action.
-  The identity-minus-row sign here corresponds to placing the evaluation term in degree `-1`.
-* Khovanov--Seidel, *Quivers, Floer cohomology, and braid group actions*, Section 2e.1 and
-  Proposition 2.8, for the type-A reduced Burau formulas. Replace the grading parameter by `q²`;
-  rescaling the vertex vector at `j` by `qʲ` gives the symmetric edge coefficient used here.
+  The identity-minus-row sign here corresponds to placing the evaluation term in degree $`-1`.
+* Khovanov--Seidel, _Quivers, Floer cohomology, and braid group actions_, Section 2e.1 and
+  Proposition 2.8, for the type-A reduced Burau formulas. Replace the grading parameter by $`q^2`;
+  rescaling the vertex vector at $`j` by $`q^j` gives the symmetric edge coefficient used here.
 -/
 
 public section
@@ -113,7 +115,7 @@ theorem deformedReflection_apply (q : Rˣ) (i : V) (x : V → R) :
   simp only [deformedReflection, MulEquiv.trans_apply, deformedReflectionGL,
     TauCeti.oneSubVecMulVecGL_toLinearEquiv_apply, deformedCartanRow_apply, dotProduct]
 
-/-- The inverse subtracts `q⁻²` times the same Cartan-row value. -/
+/-- The inverse subtracts $`q^{-2}` times the same Cartan-row value. -/
 theorem deformedReflection_symm_apply (q : Rˣ) (i : V) (x : V → R) :
     (G.deformedReflection q i).symm x =
       x - ((↑q⁻¹ : R) ^ 2 * G.deformedCartanRow (q : R) i x) • Pi.single i 1 := by
@@ -176,14 +178,14 @@ theorem deformedReflectionRepresentation_gen_inv (q : Rˣ) (i : V) :
   rw [map_inv, deformedReflectionRepresentation_gen]
   exact LinearEquiv.ext fun x ↦ by simp only [LinearEquiv.coe_inv]
 
-/-- The vertex direction is multiplied by `-q²`. -/
+/-- The vertex direction is multiplied by $`-q^2`. -/
 @[simp]
 theorem deformedReflection_single_self (q : Rˣ) (i : V) :
     G.deformedReflection q i (Pi.single i 1) = -(q : R) ^ 2 • Pi.single i 1 := by
   rw [deformedReflection_apply, deformedCartanRow_single, deformedCartanEntry_self]
   module
 
-/-- An adjacent vertex direction acquires `-q` times the reflecting direction. -/
+/-- An adjacent vertex direction acquires $`-q` times the reflecting direction. -/
 @[simp]
 theorem deformedReflection_single_of_adj (q : Rˣ) {i j : V} (h : G.Adj i j) :
     G.deformedReflection q i (Pi.single j 1) =
@@ -200,7 +202,7 @@ theorem deformedReflection_single_of_not_adj (q : Rˣ) {i j : V}
     G.deformedCartanEntry_of_not_adj (q : R) hne h]
   simp
 
-/-- At `q = -1`, a deformed reflection is Mathlib's ordinary simple reflection. -/
+/-- At $`q = -1`, a deformed reflection is Mathlib's ordinary simple reflection. -/
 theorem deformedReflection_neg_one (i : V) :
     G.deformedReflection (-1 : Rˣ) i =
       Module.reflection (x := Pi.single i 1) (f := G.deformedCartanRow (-1 : R) i)

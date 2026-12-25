@@ -13,34 +13,38 @@ public import TauCeti.GroupTheory.FreeGroup.Reduce
 import Mathlib.Tactic.Linarith
 import TauCeti.Data.List.Commutation
 import TauCeti.GroupTheory.FreeGroup.ProperPower.Word
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive-recursive maximal roots in free groups
 
-Every nontrivial element `x` of a free group is `r ^ k` for a unique pair `(r, k)` with `k ≠ 0`
-and `r` not a proper power (`IsFreeGroup.exists_maximalRoot`). This file shows that this pair is
-primitive recursive on signed-letter lists over any primitively encodable alphabet: some
-primitive-recursive function sends every word representing `x ≠ 1` to the reduced word of `r`
-together with `k`, and sends every word representing the identity to `([], 0)`. Inputs may be
+Every nontrivial element $`x` of a free group is $`r^k` for a unique pair $`(r, k)` with $`k \ne 0`
+and $`r` not a proper power ({name}`IsFreeGroup.exists_maximalRoot`). This file shows that this pair
+is primitive recursive on signed-letter lists over any primitively encodable alphabet: some
+primitive-recursive function sends every word representing $`x \ne 1` to the reduced word of $`r`
+together with $`k`, and sends every word representing the identity to $`([], 0)`. Inputs may be
 unreduced, and the alphabet need not be finite.
 
-The computation uses the shortest-period description of the maximal root. Write the reduced
-word of `x` as `c v c⁻¹` with `v` cyclically reduced, using Mathlib's
-`FreeGroup.reduceCyclically` and `FreeGroup.reduceCyclically.conjugator`. The least positive
-length `j` of a block `b` whose repetition is `v` gives the root `c b c⁻¹` and the exponent
-`|v| / j`. A shorter period of `b` would be a shorter period of `v`, so `b` is not a proper power.
+The computation uses the shortest-period description of the maximal root. Write the reduced word of
+$`x` as $`c v c^{-1}` with $`v` cyclically reduced, using Mathlib's
+{name}`FreeGroup.reduceCyclically` and {name}`FreeGroup.reduceCyclically.conjugator`. The least
+positive length $`j` of a block $`b` whose repetition is $`v` gives the root $`c b c^{-1}` and the
+exponent $`|v| / j`. A shorter period of $`b` would be a shorter period of $`v`, so $`b` is not a
+proper power.
 
 ## Main results
 
-* `FreeGroup.exists_primrec_maximalRoot`: a primitive-recursive function computes the
-  maximal-root pair of every nontrivial element and sends the identity to `([], 0)`.
+* {forward}`FreeGroup.exists_primrec_maximalRoot`: a primitive-recursive function computes the
+  maximal-root pair of every nontrivial element and sends the identity to $`([], 0)`.
 
 ## References
 
 * O. Kharlampovich, A. Myasnikov, V. Remeslennikov, D. Serbin, *Subgroups of fully residually
   free groups: algorithmic problems*, Contemp. Math. 360 (2004), §5, proof of Lemma 21
   (maximal roots of elements of a free group).
-* R. C. Lyndon and P. E. Schupp, *Combinatorial Group Theory*, Chapter I, §1
+* R. C. Lyndon and P. E. Schupp, _Combinatorial Group Theory_, Chapter I, §1
   (cyclic reduction and powers of cyclically reduced words).
 -/
 
@@ -177,10 +181,10 @@ private theorem primrec_rootWord [Primcodable α] :
 
 end Algorithm
 
-/-- **Maximal roots are primitive recursive.** Over a primitively encodable alphabet there is
+/-- *Maximal roots are primitive recursive.* Over a primitively encodable alphabet there is
 a primitive-recursive function on signed-letter lists that sends every word representing the
-identity to `([], 0)`, and every word representing a nontrivial `x` to `(r.toWord, k)` for the
-unique pair with `k ≠ 0`, `r ^ k = x` and `r` not a proper power. The input need not be
+identity to $`([], 0)`, and every word representing a nontrivial $`x` to `(r.toWord, k)` for the
+unique pair with $`k \ne 0`, $`r^k = x` and $`r` not a proper power. The input need not be
 reduced. -/
 theorem exists_primrec_maximalRoot [Primcodable α] [DecidableEq α] :
     ∃ f : List (α × Bool) → List (α × Bool) × ℕ, Primrec f ∧

@@ -9,45 +9,52 @@ public import Mathlib.Algebra.Group.Pointwise.Set.BigOperators
 public import TauCeti.GroupTheory.DoubleCoset.ClassSum
 public import TauCeti.GroupTheory.DoubleCoset.Pi
 public import TauCeti.RepresentationTheory.Induction.Mackey.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Class integrals of jointly invariant sums at free product levels
 
-Let `Γ i` and `K i` be subgroups of groups `G i`, for finitely many `i`. For a finite family of
-functions `f a` on `∀ i, G i`, each left invariant under `∏ Γ i` and fixed by right translation
-by a subgroup of finite index in `∏ K i`, the class integrals `I_{∏ Γ i, ∏ K i}(f a)` add up to the
-class integral of `∑ a, f a` (`TauCeti.classIntegral_finsetSum`). If that sum is right invariant
-under `∏ K i` itself, it can be evaluated at one tuple of representatives per tuple of classes,
-even when none of the `f a` can.
-If moreover the levels `K i` are free, that is every stabilizer `Γ i ∩ g K i g⁻¹` is trivial, no
-class carries a weight: the sum of the class integrals is the plain sum over the tuples of classes
-of `Γ i \ G i / K i` (`TauCeti.sum_classIntegral_pi_eq_finsum`). So it is a sum of
-`∏ i, #(Γ i \ G i / K i)` values of `∑ a, f a` (`TauCeti.sum_classIntegral_pi_mem_nsmul`).
-The product case reduces, through `DoubleCoset.quotientPiEquiv`, to the case of one group
-(`TauCeti.sum_classIntegral_eq_finsum` in `TauCeti.GroupTheory.DoubleCoset.ClassSum`).
+Let $`\Gamma i` and $`K i` be subgroups of groups $`G i`, for finitely many $`i`. For a finite
+family of functions $`f(a)` on $`\prod_i G i`, each left invariant under $`\prod \Gamma i` and fixed
+by right translation by a subgroup of finite index in $`\prod K i`, the class integrals
+$`I_{\prod \Gamma i, \prod K i}(f(a))` add up to the class integral of $`\sum_a f(a)`
+({name}`TauCeti.classIntegral_finsetSum`). If that sum is right invariant under $`\prod K i` itself,
+it can be evaluated at one tuple of representatives per tuple of classes, even when none of the
+$`f(a)` can. If moreover the levels $`K i` are free, that is every stabilizer
+$`\Gamma i \cap g K i g^{-1}` is trivial, no class carries a weight: the sum of the class integrals
+is the plain sum over the tuples of classes of $`\Gamma i \backslash G i / K i`
+({forward}`TauCeti.sum_classIntegral_pi_eq_finsum`). So it is a sum of
+$`\prod_i \#(\Gamma i \backslash G i / K i)` values of $`\sum_a f(a)`
+({forward}`TauCeti.sum_classIntegral_pi_mem_nsmul`). The product case reduces, through
+{name}`DoubleCoset.quotientPiEquiv`, to the case of one group
+({name}`TauCeti.sum_classIntegral_eq_finsum` in {module}`TauCeti.GroupTheory.DoubleCoset.ClassSum`).
 
-This file is the product-level form of that evaluation. Jointly invariant combinations of chains
-of kernel lifts are evaluated stage by stage, through the one-group form, in
-`Representation.CoindKernel.IsJointlyInvariant.sum_compUpTo_eq_finsum`.
+This file is the product-level form of that evaluation. Jointly invariant combinations of chains of
+kernel lifts are evaluated stage by stage, through the one-group form, in
+{name (scope := "TauCeti.RepresentationTheory.Coinduced.KernelLift.Chain")}`Representation.CoindKernel.IsJointlyInvariant.sum_compUpTo_eq_finsum`.
 
 ## Main results
 
-* `TauCeti.sum_classIntegral_pi_eq_finsum`: at free product levels, a sum of class integrals
-  whose integrands have a right invariant sum is an unweighted sum over tuples of classes.
-* `TauCeti.sum_classIntegral_pi_mem_nsmul`: such a sum is a sum of `∏ i, #(Γ i \ G i / K i)`
-  elements of any set that contains the values of the summed integrand at the representatives.
+* {forward}`TauCeti.sum_classIntegral_pi_eq_finsum`: at free product levels, a sum of class
+  integrals whose integrands have a right invariant sum is an unweighted sum over tuples of classes.
+* {forward}`TauCeti.sum_classIntegral_pi_mem_nsmul`: such a sum is a sum of
+  $`\prod_i \#(\Gamma i \backslash G i / K i)` elements of any set that contains the values of the
+  summed integrand at the representatives.
 
 ## Provenance
 
 The denominator-free evaluation is that of
-`New.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct` and its consequence
-`New.IsJointlyInvariant.sum_chain_mem_nsmul` in
-[`New/UpperBound/Objects/LiftChains.lean` of lsernau/grh-lean][short-proof] (Apache 2.0,
+[New.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct][LiftChains-225] and its consequence
+the source's membership lemma for such sums of chains in the file
+[New/UpperBound/Objects/LiftChains.lean of lsernau/grh-lean][short-proof] (Apache 2.0,
 Copyright 2026 Anthropic, PBC). The formalization is adapted from
 TauCetiProject/TauCeti#49177 by sqrt-of-2, here without topology: finitely many classes and
 finite relative indices suffice.
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean
+[LiftChains-225]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LiftChains.lean#L225
 -/
 
 public section
@@ -62,13 +69,14 @@ variable {ι : Type*} [Finite ι] {G : ι → Type*} [∀ i, Group (G i)]
   {W : Type*} [AddCommGroup W] [Module ℚ W] {Γ K : ∀ i, Subgroup (G i)}
   [∀ i, Finite (DoubleCoset.Quotient (Γ i : Set (G i)) (K i))]
 
-/-- **Jointly invariant class integrals at free levels.** For finitely many `i`, let
-`Γ i \ G i / K i` be finite and let the levels `K i` be free: every stabilizer `Γ i ∩ g K i g⁻¹` is
-trivial. Let each `f a`, `a ∈ s`, be left invariant under `∏ Γ i` and fixed by right translation
-by a subgroup of finite index in `∏ K i`, and let the sum `∑ a ∈ s, f a` be right invariant under
-`∏ K i`. Then the sum of the class integrals `I_{∏ Γ i, ∏ K i}(f a)` is the unweighted sum, over
-the tuples `q` of classes in `Γ i \ G i / K i`, of `∑ a ∈ s, f a` at the tuple of chosen
-representatives `c i (q i)`. -/
+/-- *Jointly invariant class integrals at free levels.* For finitely many $`i`, let
+$`\Gamma i \backslash G i / K i` be finite and let the levels $`K i` be free: every stabilizer
+$`\Gamma i \cap g K i g^{-1}` is trivial. Let each $`f(a)`, $`a \in s`, be left invariant under
+$`\prod \Gamma i` and fixed by right translation by a subgroup of finite index in $`\prod K i`, and
+let the sum {lean}`∑ a ∈ s, f a` be right invariant under $`\prod K i`. Then the sum of the class
+integrals $`I_{\prod \Gamma i, \prod K i}(f(a))` is the unweighted sum, over the tuples $`q` of
+classes in $`\Gamma i \backslash G i / K i`, of {lean}`∑ a ∈ s, f a` at the tuple of chosen
+representatives $`c(i, q(i))`. -/
 theorem sum_classIntegral_pi_eq_finsum (hfree : ∀ i g, mackeySubgroup g (K i) (Γ i) = ⊥)
     {α : Type*} (s : Finset α) {f : α → (∀ i, G i) → W}
     (hl : ∀ a ∈ s, ∀ γ ∈ Subgroup.pi Set.univ Γ, ∀ g, f a (γ * g) = f a g)
@@ -93,11 +101,11 @@ theorem sum_classIntegral_pi_eq_finsum (hfree : ∀ i g, mackeySubgroup g (K i) 
   rw [sum_classIntegral_eq_finsum hbot s hl hf hr _ hc', ← finsum_comp_equiv e.symm]
   simp only [Equiv.apply_symm_apply]
 
-/-- **A jointly invariant sum of class integrals at free levels is a sum of class-many values.**
-Under the hypotheses of `TauCeti.sum_classIntegral_pi_eq_finsum`, if `A` contains the value of
-`∑ a ∈ s, f a` at the representatives of every tuple of classes, then the sum of the class
-integrals is a sum of `∏ i, #(Γ i \ G i / K i)` elements of `A`, this number being the number of
-tuples of classes (`Nat.card_pi`). -/
+/-- *A jointly invariant sum of class integrals at free levels is a sum of class-many values.* Under
+the hypotheses of {name}`TauCeti.sum_classIntegral_pi_eq_finsum`, if {lean}`A` contains the value of
+{lean}`∑ a ∈ s, f a` at the representatives of every tuple of classes, then the sum of the class
+integrals is a sum of $`\prod_i \#(\Gamma i \backslash G i / K i)` elements of {lean}`A`, this
+number being the number of tuples of classes ({name}`Nat.card_pi`). -/
 theorem sum_classIntegral_pi_mem_nsmul (hfree : ∀ i g, mackeySubgroup g (K i) (Γ i) = ⊥)
     {α : Type*} (s : Finset α) {f : α → (∀ i, G i) → W}
     (hl : ∀ a ∈ s, ∀ γ ∈ Subgroup.pi Set.univ Γ, ∀ g, f a (γ * g) = f a g)

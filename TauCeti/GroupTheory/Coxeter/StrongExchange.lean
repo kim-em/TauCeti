@@ -10,73 +10,80 @@ public import Mathlib.GroupTheory.Coxeter.Inversion
 public import TauCeti.GroupTheory.Coxeter.Basic
 import Mathlib.Data.List.GetD
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong exchange condition
 
-Let `cs : CoxeterSystem M W` be a Coxeter system, let `ω` be a word, reduced or not, and let `t` be
-a reflection of `W`, that is, a conjugate of a simple reflection. The **strong exchange condition**
-says that if left multiplication by `t` shortens `π ω`, then `t * π ω` is spelled by `ω` with
-exactly one letter deleted:
+Let $`cs` of type {name}`CoxeterSystem` $`M` $`W` be a Coxeter system, let $`\omega` be a word,
+reduced or not, and let $`t` be a reflection of $`W`, that is, a conjugate of a simple reflection.
+The *strong exchange condition* says that if left multiplication by $`t` shortens $`\pi \omega`,
+then $`t \cdot \pi(\omega)` is spelled by $`\omega` with exactly one letter deleted:
 
-`t * π ω = π (ω.eraseIdx j)` for some `j < ω.length`.
+$`t \cdot \pi(\omega) = \pi(\operatorname{eraseIdx}(\omega, j))` for some
+$`j < \operatorname{length}(\omega)`.
 
-The letter to delete is located by the left inversion sequence `cs.leftInvSeq ω`, whose `j`-th
-entry `s_{i_1} ⋯ s_{i_j} ⋯ s_{i_1}` is precisely the reflection that deleting the `j`-th letter
-performs (`CoxeterSystem.getD_leftInvSeq_mul_wordProd`). Mathlib proves that every entry of the
-inversion sequence of a reduced word is a left inversion; the content here is the converse, that
-every left inversion occurs in the inversion sequence of any word — so that for a reduced word the
-two lists agree.
+The letter to delete is located by the left inversion sequence
+$`\operatorname{leftInvSeq}_{cs}(\omega)`, whose $`j`-th entry
+$`s_{i_1} \cdots s_{i_j} \cdots s_{i_1}` is precisely the reflection that deleting the $`j`-th
+letter performs ({name}`CoxeterSystem.getD_leftInvSeq_mul_wordProd`). Mathlib proves that every
+entry of the inversion sequence of a reduced word is a left inversion; the content here is the
+converse, that every left inversion occurs in the inversion sequence of any word — so that for a
+reduced word the two lists agree.
 
-The **exchange condition** (the case of a simple reflection) and the **deletion condition** (a word
+The *exchange condition* (the case of a simple reflection) and the *deletion condition* (a word
 that is not reduced can be shortened by deleting two of its letters) follow.
 
 Two elementary facts about reduced words are recorded first, both read off the length equation that
 reducedness is: a reduced word repeats no letter adjacently, and prefixing a reduced word for
-`s_i * w` by a left descent `i` of `w` gives a reduced word for `w`.
+$`s_i \cdot w` by a left descent $`i` of $`w` gives a reduced word for $`w`.
 
 ## Main results
 
-* `CoxeterSystem.IsReduced.isChain_ne`: **a reduced word has no two adjacent equal letters.**
-* `CoxeterSystem.IsReduced.isLeftDescent_wordProd_cons`: the first letter of a reduced word is a
-  left descent of the element it spells.
-* `CoxeterSystem.isReduced_cons_of_isLeftDescent`: a left descent `i` of `w` turns a reduced word
-  for `s_i * w` into a reduced word for `w`.
-* `CoxeterSystem.isReduced_cons_of_not_isLeftDescent`: if `i` is not a left descent of `w`, then
-  `i` followed by a reduced word for `w` is a reduced word for `s_i * w`.
-* `CoxeterSystem.mem_rightInvSeq_of_isRightInversion` and
-  `CoxeterSystem.mem_leftInvSeq_of_isLeftInversion`: **every inversion occurs in the inversion
-  sequence** of any word spelling the element.
-* `CoxeterSystem.mem_rightInvSeq_iff_isRightInversion` and
-  `CoxeterSystem.mem_leftInvSeq_iff_isLeftInversion`: **the inversion sequence of a reduced word
-  lists exactly the inversions** of the element it spells.
-* `CoxeterSystem.strongExchange` and `CoxeterSystem.strongExchange_right`: **the strong exchange
-  condition**, in its left and right multiplication forms.
-* `CoxeterSystem.exchangeCondition` and `CoxeterSystem.exchangeCondition_right`: **the exchange
-  condition**, the case of a simple reflection, where the shortened word is again reduced.
-* `CoxeterSystem.simple_mul_eq_mul_simple_of_length_eq`: if `s i * w * s j` has the length of `w`
-  and `s i * w` that of `w * s j`, then `s i * w = w * s j`.
-* `CoxeterSystem.deletionCondition`: **the deletion condition**, that a word which is not reduced
-  spells the same element as the word with two of its letters deleted.
-* `CoxeterSystem.exists_isReduced_sublist`: **every word has a reduced sublist spelling the same
-  element**.
+* {forward}`CoxeterSystem.IsReduced.isChain_ne`: *a reduced word has no two adjacent equal letters.*
+* {forward}`CoxeterSystem.IsReduced.isLeftDescent_wordProd_cons`: the first letter of a reduced word
+  is a left descent of the element it spells.
+* {forward}`CoxeterSystem.isReduced_cons_of_isLeftDescent`: a left descent $`i` of $`w` turns a
+  reduced word for $`s_i \cdot w` into a reduced word for $`w`.
+* {forward}`CoxeterSystem.isReduced_cons_of_not_isLeftDescent`: if $`i` is not a left descent of
+  $`w`, then $`i` followed by a reduced word for $`w` is a reduced word for $`s_i \cdot w`.
+* {forward}`CoxeterSystem.mem_rightInvSeq_of_isRightInversion` and
+  {forward}`CoxeterSystem.mem_leftInvSeq_of_isLeftInversion`: *every inversion occurs in the
+  inversion sequence* of any word spelling the element.
+* {forward}`CoxeterSystem.mem_rightInvSeq_iff_isRightInversion` and
+  {forward}`CoxeterSystem.mem_leftInvSeq_iff_isLeftInversion`: *the inversion sequence of a reduced
+  word lists exactly the inversions* of the element it spells.
+* {forward}`CoxeterSystem.strongExchange` and {forward}`CoxeterSystem.strongExchange_right`: *the
+  strong exchange condition*, in its left and right multiplication forms.
+* {forward}`CoxeterSystem.exchangeCondition` and {forward}`CoxeterSystem.exchangeCondition_right`:
+  *the exchange condition*, the case of a simple reflection, where the shortened word is again
+  reduced.
+* {forward}`CoxeterSystem.simple_mul_eq_mul_simple_of_length_eq`: if $`s(i) \cdot w \cdot s(j)` has
+  the length of $`w` and $`s(i) \cdot w` that of $`w \cdot s(j)`, then
+  $`s(i) \cdot w = w \cdot s(j)`.
+* {forward}`CoxeterSystem.deletionCondition`: *the deletion condition*, that a word which is not
+  reduced spells the same element as the word with two of its letters deleted.
+* {forward}`CoxeterSystem.exists_isReduced_sublist`: *every word has a reduced sublist spelling the
+  same element*.
 
 ## References
 
-`Mathlib/GroupTheory/Coxeter/Inversion.lean` records, without proving it, that the inversion
-sequence of a reduced word for `w` consists of all of the inversions of `w`; that statement is
-`CoxeterSystem.mem_rightInvSeq_iff_isRightInversion` and
-`CoxeterSystem.mem_leftInvSeq_iff_isLeftInversion` below. The root-system-level statement for a
-Weyl group, proved from the geometry of the positive roots rather than from the reflection cocycle
-used here, is
-`RootPairing.exists_wordProd_drop_apply_eq_and_wordProd_eraseIdx_eq_mul_ofIdx` in
-`TauCeti/LinearAlgebra/RootSystem/Inversions/StrongExchange.lean`; it does not imply the present
-one, which is about an arbitrary Coxeter system.
+{module}`Mathlib.GroupTheory.Coxeter.Inversion` records, without proving it, that the inversion
+sequence of a reduced word for $`w` consists of all of the inversions of $`w`; that statement is
+{forward}`CoxeterSystem.mem_rightInvSeq_iff_isRightInversion` and
+{forward}`CoxeterSystem.mem_leftInvSeq_iff_isLeftInversion` below. The root-system-level statement
+for a Weyl group, proved from the geometry of the positive roots rather than from the reflection
+cocycle used here, is
+{name (scope := "TauCeti.LinearAlgebra.RootSystem.Inversions.StrongExchange")}`RootPairing.exists_wordProd_drop_apply_eq_and_wordProd_eraseIdx_eq_mul_ofIdx`
+in {module -checked}`TauCeti.LinearAlgebra.RootSystem.Inversions.StrongExchange`; it does not imply
+the present one, which is about an arbitrary Coxeter system.
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Sections 1.3 and 1.4, whose reflection cocycle this follows.
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapitres IV-VI, Ch. IV, §1.4.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Sections 5.8 and 5.11.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapitres IV-VI, Ch. IV, §1.4.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Sections 5.8 and 5.11.
 -/
 
 public section
@@ -96,7 +103,7 @@ section Reduced
 
 variable {cs}
 
-/-- **A reduced word has no two adjacent equal letters.** Deleting such a pair leaves the product
+/-- *A reduced word has no two adjacent equal letters.* Deleting such a pair leaves the product
 unchanged and the word shorter, so the original word was not of minimal length. -/
 theorem IsReduced.isChain_ne {ω : List B} (hω : cs.IsReduced ω) : ω.IsChain (· ≠ ·) := by
   revert hω
@@ -127,8 +134,9 @@ theorem IsReduced.isLeftDescent_wordProd_cons {a : B} {ω : List B} (hω : cs.Is
 
 end Reduced
 
-/-- A left descent `i` of `w` turns a reduced word for `cs.simple i * w` into a reduced word for
-`w`: the length equation it must satisfy is exactly the defining property of a left descent. -/
+/-- A left descent {lean}`i` of {lean}`w` turns a reduced word for {lean}`cs.simple i * w` into a
+reduced word for {lean}`w`: the length equation it must satisfy is exactly the defining property of
+a left descent. -/
 theorem isReduced_cons_of_isLeftDescent {i : B} {w : W} (hd : cs.IsLeftDescent w i) {ω : List B}
     (hω : cs.IsReduced ω) (hprod : π ω = cs.simple i * w) : cs.IsReduced (i :: ω) := by
   have hw : π (i :: ω) = w := by
@@ -136,8 +144,8 @@ theorem isReduced_cons_of_isLeftDescent {i : B} {w : W} (hd : cs.IsLeftDescent w
   have hlen : ℓ (cs.simple i * w) + 1 = ℓ w := cs.isLeftDescent_iff.mp hd
   rw [IsReduced, hw, List.length_cons, ← hω.eq, hprod, hlen]
 
-/-- If `i` is not a left descent of `w`, then prefixing `i` to a reduced word for `w` gives a
-reduced word for `cs.simple i * w`. -/
+/-- If {lean}`i` is not a left descent of {lean}`w`, then prefixing {lean}`i` to a reduced word for
+{lean}`w` gives a reduced word for {lean}`cs.simple i * w`. -/
 theorem isReduced_cons_of_not_isLeftDescent {i : B} {w : W} (hd : ¬cs.IsLeftDescent w i)
     {ω : List B} (hω : cs.IsReduced ω) (hprod : π ω = w) : cs.IsReduced (i :: ω) := by
   rw [IsReduced, cs.wordProd_cons, hprod, List.length_cons, ← hω.eq, hprod]
@@ -189,9 +197,9 @@ private theorem simple_conj_eq_simple_iff (i : B) (w : W) :
   · rintro rfl
     rw [cs.simple_mul_simple_self, one_mul]
 
-/-- The `2 * m` entries of the left inversion sequence of an alternating word of length `2 * m`
-repeat after `m` steps, once `(s_i * s_{i'}) ^ m = 1`, so the sequence is a list concatenated with
-itself. -/
+/-- The $`2 \cdot m` entries of the left inversion sequence of an alternating word of length
+$`2 \cdot m` repeat after {lean}`m` steps, once $`(s_i \cdot s_{i'})^m = 1`, so the sequence is a
+list concatenated with itself. -/
 private theorem leftInvSeq_alternatingWord_two_mul (i i' : B) {m : ℕ}
     (hm : (cs.simple i * cs.simple i') ^ m = 1) :
     lis (CoxeterSystem.alternatingWord i' i (2 * m))
@@ -224,7 +232,7 @@ section Cocycle
 
 variable [DecidableEq W]
 
-/-- The involution of `W × ZMod 2` attached to a simple reflection: it conjugates the first
+/-- The involution of {lean}`W × ZMod 2` attached to a simple reflection: it conjugates the first
 coordinate and flips the second exactly at the simple reflection itself. -/
 private def reflectionSwapFun (i : B) (p : W × ZMod 2) : W × ZMod 2 :=
   (cs.simple i * p.1 * cs.simple i, p.2 + if p.1 = cs.simple i then 1 else 0)
@@ -237,7 +245,7 @@ private theorem reflectionSwapFun_involutive (i : B) :
     Prod.mk.injEq, true_and]
   exact hz _ _
 
-/-- The permutation of `W × ZMod 2` attached to a simple reflection. -/
+/-- The permutation of {lean}`W × ZMod 2` attached to a simple reflection. -/
 private def reflectionSwap (i : B) : Equiv.Perm (W × ZMod 2) :=
   (reflectionSwapFun_involutive cs i).toPerm _
 
@@ -290,12 +298,13 @@ private theorem isLiftable_reflectionSwap : M.IsLiftable (reflectionSwap cs) := 
     CharTwo.add_self_eq_zero]
   simp
 
-/-- The action of the Coxeter group on `W × ZMod 2` generated by the `reflectionSwap`. -/
+/-- The action of the Coxeter group on {lean}`W × ZMod 2` generated by the {name}`reflectionSwap`.
+-/
 private noncomputable def reflectionSwapHom : W →* Equiv.Perm (W × ZMod 2) :=
   cs.lift ⟨reflectionSwap cs, isLiftable_reflectionSwap cs⟩
 
-/-- The **reflection parity** of `t` at `v`: the parity of the number of occurrences of `t` in the
-right inversion sequence of any word spelling `v`. -/
+/-- The *reflection parity* of {lean}`t` at {lean}`v`: the parity of the number of occurrences of
+{lean}`t` in the right inversion sequence of any word spelling {lean}`v`. -/
 private noncomputable def reflectionParity (v t : W) : ZMod 2 :=
   (reflectionSwapHom cs v (t, 0)).2
 
@@ -342,7 +351,7 @@ private theorem reflectionParity_simple_self (i : B) :
   rw [reflectionParity, reflectionSwapHom, cs.lift_apply_simple, reflectionSwap_apply]
   simp
 
-/-- **The reflection parity of a reflection at itself is `1`.** This is a formal consequence of the
+/-- *The reflection parity of a reflection at itself is $`1`.* This is a formal consequence of the
 cocycle identity together with the corresponding statement for a simple reflection. -/
 private theorem reflectionParity_self_of_isReflection {t : W} (ht : cs.IsReflection t) :
     reflectionParity cs t t = 1 := by
@@ -360,9 +369,9 @@ private theorem reflectionParity_self_of_isReflection {t : W} (ht : cs.IsReflect
   revert x
   decide
 
-/-- A reflection of parity `1` is a right inversion: it occurs in the right inversion sequence of
-any reduced word, and Mathlib's `CoxeterSystem.isRightInversion_of_mem_rightInvSeq` reads off the
-length drop. -/
+/-- A reflection of parity $`1` is a right inversion: it occurs in the right inversion sequence of
+any reduced word, and Mathlib's {name}`CoxeterSystem.isRightInversion_of_mem_rightInvSeq` reads off
+the length drop. -/
 private theorem isRightInversion_of_reflectionParity {v t : W}
     (h : reflectionParity cs v t = 1) : cs.IsRightInversion v t := by
   obtain ⟨ω, hω, rfl⟩ := cs.exists_isReduced v
@@ -372,9 +381,10 @@ private theorem isRightInversion_of_reflectionParity {v t : W}
   rw [List.count_eq_zero.mpr hmem, Nat.cast_zero] at h
   exact zero_ne_one h
 
-/-- Conversely, a right inversion has reflection parity `1`: were it `0`, the cocycle identity
-would make the parity of `t` at `v * t` equal to `1`, so `t` would be a right inversion of `v * t`
-as well as of `v`, which `CoxeterSystem.IsReflection.not_isRightInversion_mul_left_iff` forbids. -/
+/-- Conversely, a right inversion has reflection parity $`1`: were it $`0`, the cocycle identity
+would make the parity of {lean}`t` at $`v \cdot t` equal to $`1`, so {lean}`t` would be a right
+inversion of $`v \cdot t` as well as of {lean}`v`, which
+{name}`CoxeterSystem.IsReflection.not_isRightInversion_mul_left_iff` forbids. -/
 private theorem reflectionParity_of_isRightInversion {v t : W}
     (h : cs.IsRightInversion v t) : reflectionParity cs v t = 1 := by
   by_contra hne
@@ -392,7 +402,7 @@ end Cocycle
 
 /-! ### The inversion sequence lists the inversions -/
 
-/-- **Every right inversion occurs in the right inversion sequence** of any word spelling the
+/-- *Every right inversion occurs in the right inversion sequence* of any word spelling the
 element. This is the strong exchange condition in its membership form; no reducedness is needed. -/
 theorem mem_rightInvSeq_of_isRightInversion (ω : List B) {t : W}
     (ht : cs.IsRightInversion (π ω) t) : t ∈ ris ω := by
@@ -402,7 +412,7 @@ theorem mem_rightInvSeq_of_isRightInversion (ω : List B) {t : W}
   rw [reflectionParity_wordProd, List.count_eq_zero.mpr hmem, Nat.cast_zero] at hp
   exact zero_ne_one hp
 
-/-- **Every left inversion occurs in the left inversion sequence** of any word spelling the
+/-- *Every left inversion occurs in the left inversion sequence* of any word spelling the
 element. -/
 theorem mem_leftInvSeq_of_isLeftInversion (ω : List B) {t : W}
     (ht : cs.IsLeftInversion (π ω) t) : t ∈ lis ω := by
@@ -410,15 +420,15 @@ theorem mem_leftInvSeq_of_isLeftInversion (ω : List B) {t : W}
   refine mem_rightInvSeq_of_isRightInversion cs _ ?_
   rwa [cs.wordProd_reverse, CoxeterSystem.isRightInversion_inv_iff]
 
-/-- **The right inversion sequence of a reduced word lists exactly the right inversions** of the
+/-- *The right inversion sequence of a reduced word lists exactly the right inversions* of the
 element it spells. The forward implication is
-`CoxeterSystem.isRightInversion_of_mem_rightInvSeq`; the converse holds for any word. -/
+{name}`CoxeterSystem.isRightInversion_of_mem_rightInvSeq`; the converse holds for any word. -/
 @[simp]
 theorem mem_rightInvSeq_iff_isRightInversion {ω : List B} (hω : cs.IsReduced ω) {t : W} :
     t ∈ ris ω ↔ cs.IsRightInversion (π ω) t :=
   ⟨cs.isRightInversion_of_mem_rightInvSeq hω, mem_rightInvSeq_of_isRightInversion cs ω⟩
 
-/-- **The left inversion sequence of a reduced word lists exactly the left inversions** of the
+/-- *The left inversion sequence of a reduced word lists exactly the left inversions* of the
 element it spells. -/
 @[simp]
 theorem mem_leftInvSeq_iff_isLeftInversion {ω : List B} (hω : cs.IsReduced ω) {t : W} :
@@ -427,9 +437,9 @@ theorem mem_leftInvSeq_iff_isLeftInversion {ω : List B} (hω : cs.IsReduced ω)
 
 /-! ### The strong exchange condition -/
 
-/-- **The strong exchange condition.** If a reflection `t` shortens the element spelled by the word
-`ω` on the left, then `t * π ω` is spelled by `ω` with one letter deleted. The word `ω` need not be
-reduced. -/
+/-- *The strong exchange condition.* If a reflection {lean}`t` shortens the element spelled by the
+word {lean}`ω` on the left, then $`t \cdot \pi(\omega)` is spelled by {lean}`ω` with one letter
+deleted. The word {lean}`ω` need not be reduced. -/
 theorem strongExchange {ω : List B} {t : W} (ht : cs.IsLeftInversion (π ω) t) :
     ∃ j < ω.length, t * π ω = π (ω.eraseIdx j) := by
   obtain ⟨j, hj, hjt⟩ := List.mem_iff_getElem.mp (mem_leftInvSeq_of_isLeftInversion cs ω ht)
@@ -438,7 +448,7 @@ theorem strongExchange {ω : List B} {t : W} (ht : cs.IsLeftInversion (π ω) t)
   rw [← hjt, ← List.getD_eq_getElem (lis ω) 1 (by rw [cs.length_leftInvSeq]; exact hj),
     cs.getD_leftInvSeq_mul_wordProd]
 
-/-- **The strong exchange condition**, in the form for multiplication on the right. -/
+/-- *The strong exchange condition*, in the form for multiplication on the right. -/
 theorem strongExchange_right {ω : List B} {t : W} (ht : cs.IsRightInversion (π ω) t) :
     ∃ j < ω.length, π ω * t = π (ω.eraseIdx j) := by
   obtain ⟨j, hj, hjt⟩ := List.mem_iff_getElem.mp (mem_rightInvSeq_of_isRightInversion cs ω ht)
@@ -447,10 +457,10 @@ theorem strongExchange_right {ω : List B} {t : W} (ht : cs.IsRightInversion (π
   rw [← hjt, ← List.getD_eq_getElem (ris ω) 1 (by rw [cs.length_rightInvSeq]; exact hj),
     cs.wordProd_mul_getD_rightInvSeq]
 
-/-- **The exchange condition**: if a simple reflection is a left descent of the element spelled by
-a reduced word, then multiplying by it deletes one letter of the word, and the shortened word is
-again reduced. Unlike in `strongExchange`, the length drops by exactly one here, so the hypothesis
-that `ω` is reduced buys the reducedness of `ω.eraseIdx j`. -/
+/-- *The exchange condition*: if a simple reflection is a left descent of the element spelled by a
+reduced word, then multiplying by it deletes one letter of the word, and the shortened word is again
+reduced. Unlike in {name}`strongExchange`, the length drops by exactly one here, so the hypothesis
+that {lean}`ω` is reduced buys the reducedness of $`\operatorname{eraseIdx}(\omega, j)`. -/
 theorem exchangeCondition {ω : List B} (hω : cs.IsReduced ω) {i : B}
     (hi : cs.IsLeftDescent (π ω) i) :
     ∃ j < ω.length, cs.simple i * π ω = π (ω.eraseIdx j) ∧ cs.IsReduced (ω.eraseIdx j) := by
@@ -463,7 +473,7 @@ theorem exchangeCondition {ω : List B} (hω : cs.IsReduced ω) {i : B}
   -- `IsReduced` is a length equation.
   exact show ℓ (π (ω.eraseIdx j)) = (ω.eraseIdx j).length from by omega
 
-/-- **The exchange condition**, in the form for multiplication on the right. -/
+/-- *The exchange condition*, in the form for multiplication on the right. -/
 theorem exchangeCondition_right {ω : List B} (hω : cs.IsReduced ω) {i : B}
     (hi : cs.IsRightDescent (π ω) i) :
     ∃ j < ω.length, π ω * cs.simple i = π (ω.eraseIdx j) ∧ cs.IsReduced (ω.eraseIdx j) := by
@@ -476,8 +486,8 @@ theorem exchangeCondition_right {ω : List B} (hω : cs.IsReduced ω) {i : B}
   -- `IsReduced` is a length equation.
   exact show ℓ (π (ω.eraseIdx j)) = (ω.eraseIdx j).length from by omega
 
-/-- The case of `CoxeterSystem.simple_mul_eq_mul_simple_of_length_eq` in which `i` is not a left
-descent of `w`. -/
+/-- The case of {forward}`CoxeterSystem.simple_mul_eq_mul_simple_of_length_eq` in which {lean}`i` is
+not a left descent of {lean}`w`. -/
 private theorem simple_mul_eq_mul_simple_of_length_eq_aux {i j : B} {w : W}
     (hw : ℓ (cs.simple i * w) = ℓ w + 1) (h₁ : ℓ (cs.simple i * w * cs.simple j) = ℓ w)
     (h₂ : ℓ (cs.simple i * w) = ℓ (w * cs.simple j)) :
@@ -501,10 +511,12 @@ private theorem simple_mul_eq_mul_simple_of_length_eq_aux {i j : B} {w : W}
     rw [← hprod, List.length_eraseIdx_of_lt (by simpa using hk), ← h₂, hw, hω.eq] at hle
     omega
 
-/-- If `ℓ (s i * w * s j) = ℓ w` and `ℓ (s i * w) = ℓ (w * s j)`, then `s i * w = w * s j`. This
-is the case in which multiplying `w` by `s i` on the left and by `s j` on the right cannot be told
-apart by lengths alone; it is what makes the left and right regular actions of an Iwahori–Hecke
-algebra commute (J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Chapter 7). -/
+/-- If $`\mathcal{l}(s(i) \cdot w \cdot s(j)) = \mathcal{l}(w)` and
+$`\mathcal{l}(s(i) \cdot w) = \mathcal{l}(w \cdot s(j))`, then $`s(i) \cdot w = w \cdot s(j)`. This
+is the case in which multiplying {lean}`w` by $`s(i)` on the left and by $`s(j)` on the right cannot
+be told apart by lengths alone; it is what makes the left and right regular actions of an
+Iwahori–Hecke algebra commute (J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Chapter 7).
+-/
 theorem simple_mul_eq_mul_simple_of_length_eq {i j : B} {w : W}
     (h₁ : ℓ (cs.simple i * w * cs.simple j) = ℓ w)
     (h₂ : ℓ (cs.simple i * w) = ℓ (w * cs.simple j)) :
@@ -522,7 +534,7 @@ theorem simple_mul_eq_mul_simple_of_length_eq {i j : B} {w : W}
 
 /-! ### The deletion condition -/
 
-/-- **The deletion condition**: a word that is not reduced spells the same element as the word with
+/-- *The deletion condition*: a word that is not reduced spells the same element as the word with
 two of its letters deleted. -/
 theorem deletionCondition {ω : List B} (hω : ¬ cs.IsReduced ω) :
     ∃ j k, j < k ∧ k < ω.length ∧ π ω = π ((ω.eraseIdx k).eraseIdx j) := by
@@ -563,7 +575,7 @@ theorem deletionCondition {ω : List B} (hω : ¬ cs.IsReduced ω) :
       List.eraseIdx_append_of_lt_length (by rw [hlenk]; exact hj)]
   rw [hera, cs.wordProd_append, ← hje, ← hprod, ← cs.wordProd_append, List.take_append_drop]
 
-/-- **Every word has a reduced sublist spelling the same element.** This shrinks an arbitrary word
+/-- *Every word has a reduced sublist spelling the same element.* This shrinks an arbitrary word
 to a reduced one without leaving the sublists of the original, so a subword of a given word can
 always be taken to be a reduced word for the element it spells. -/
 theorem exists_isReduced_sublist (ω : List B) :

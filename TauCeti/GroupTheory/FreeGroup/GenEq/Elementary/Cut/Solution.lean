@@ -9,64 +9,77 @@ public import TauCeti.GroupTheory.FreeGroup.GenEq.Constraint
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Elementary.Cut.Basic
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Transformation
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting a base at a boundary connection: solutions, coordinate groups, and transformation
 
-Continuing `TauCeti.GroupTheory.FreeGroup.GenEq.Elementary.Cut.Basic`, this file relates the group
-solutions, coordinate groups, and graphical solutions of a generalised equation `Ω` to those of
-`Ω′ = Ω.cutBase p μ q hc hμ` obtained by cutting a non-self-dual variable base `μ` (`μ ≠ Δ(μ)`) and
-its dual `Δ(μ)` at a boundary connection `(p, μ, q)` (elementary transformation ET1 of Makanin's
-process, Kharlampovich–Myasnikov, §5.1).
+Continuing {module}`TauCeti.GroupTheory.FreeGroup.GenEq.Elementary.Cut.Basic`, this file relates the
+group solutions, coordinate groups, and graphical solutions of a generalised equation $`\Omega` to
+those of the equation $`\Omega'` (the {name}`TauCeti.GenEq.cutBase` of $`\Omega` at $`p, \mu, q`)
+obtained by cutting a non-self-dual variable base $`\mu` ($`\mu \ne \Delta(\mu)`) and its dual
+$`\Delta(\mu)` at a boundary connection $`(p, \mu, q)` (elementary
+transformation ET1 of Makanin's process, Kharlampovich–Myasnikov, §5.1).
 
-* **Group solutions and coordinate groups.** Every point of `Ω*` in an `F(A)`-group is a point of
-  `Ω′*` (`TauCeti.GenEq.V_toSystem_subset_cutBase`) without any formal-consistency hypothesis. When
-  `Ω` is formally consistent, `Ω*` and `Ω′*` have the exact same points
-  (`TauCeti.GenEq.V_toSystem_cutBase`), and the identity on the items induces an
-  `F(A)`-isomorphism `F_{R(Ω)} → F_{R(Ω′)}` of coordinate groups (`TauCeti.GenEq.cutBaseHom`,
-  `TauCeti.GenEq.cutBaseHom_bijective`).
-* **Graphical solutions.** Every graphical solution `U` of `Ω` transfers with the same item words to
-  a graphical solution `U.cutBase hc hμ` of `Ω′` (`TauCeti.GenEq.Solution.cutBase`), and when `Ω` is
-  formally consistent it is the unique solution of `Ω′` whose homomorphism factors `U.toHom` through
-  `cutBaseHom` (`TauCeti.GenEq.toHom_comp_cutBaseHom_eq_iff`). In particular, if `Ω` has a
-  solution then `Ω′` is formally consistent
-  (`TauCeti.GenEq.isFormallyConsistent_cutBase_of_nonempty_solution`).
-* **Backward graphical equivalence and creases.** When `Ω` is formally consistent, the graphical
-  solutions of `Ω` are in bijection with those graphical solutions of `Ω′` for which the word
-  `U′[α(μ), β(μ)]` is reduced as written (`TauCeti.GenEq.solutionEquivCutBase`). If the cut
-  boundary `p` remains open in `Ω′`, another base crosses `p` and prevents cancellation across the
-  cut, so `Ω.Solution ≃ Ω′.Solution` unconditionally (`TauCeti.GenEq.solutionEquivCutBaseOfOpen`).
-  When `p` becomes closed, cancellation at the crease can occur, as a four-item example at the end
-  of the file demonstrates.
-* **Transformation packaging.** `TauCeti.GenEq.cutBaseTransformation` packages ET1 on a formally
-  consistent `Ω` as a `TauCeti.GenEq.Transformation` (retaining `Ω′` iff it is formally consistent)
-  that transfers solutions uniquely (`TauCeti.GenEq.transfersUniquely_cutBaseTransformation`).
+* *Group solutions and coordinate groups.* Every point of $`\Omega^*` in an $`F(A)`-group is a point
+  of $`\Omega'^*` ({forward}`TauCeti.GenEq.V_toSystem_subset_cutBase`) without any
+  formal-consistency hypothesis. When $`\Omega` is formally consistent, $`\Omega^*` and $`\Omega'^*`
+  have the exact same points ({forward}`TauCeti.GenEq.V_toSystem_cutBase`), and the identity on the
+  items induces an $`F(A)`-isomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` of coordinate groups
+  ({forward}`TauCeti.GenEq.cutBaseHom`, {forward}`TauCeti.GenEq.cutBaseHom_bijective`).
+* *Graphical solutions.* Every graphical solution $`U` of $`\Omega` transfers with the same item
+  words to a graphical solution $`U`'s transfer {forward}`TauCeti.GenEq.Solution.cutBase` (built
+  from hc and hμ) of $`\Omega'` ({forward}`TauCeti.GenEq.Solution.cutBase`), and when $`\Omega` is
+  formally consistent it is the unique solution of $`\Omega'` whose homomorphism factors the
+  homomorphism {name}`TauCeti.GenEq.Solution.toHom` of $`U` through
+  {forward (full := TauCeti.GenEq.cutBaseHom)}`cutBaseHom`
+  ({forward}`TauCeti.GenEq.toHom_comp_cutBaseHom_eq_iff`). In particular, if $`\Omega` has a
+  solution then $`\Omega'` is formally consistent
+  ({forward}`TauCeti.GenEq.isFormallyConsistent_cutBase_of_nonempty_solution`).
+* *Backward graphical equivalence and creases.* When $`\Omega` is formally consistent, the graphical
+  solutions of $`\Omega` are in bijection with those graphical solutions of $`\Omega'` for which the
+  word $`U'[\alpha(\mu), \beta(\mu)]` is reduced as written
+  ({forward}`TauCeti.GenEq.solutionEquivCutBase`). If the cut boundary $`p` remains open in
+  $`\Omega'`, another base crosses $`p` and prevents cancellation across the cut, so
+  $`\operatorname{Solution}(\Omega) \simeq \operatorname{Solution}(\Omega')` unconditionally
+  ({forward}`TauCeti.GenEq.solutionEquivCutBaseOfOpen`). When $`p` becomes closed, cancellation at
+  the crease can occur, as a four-item example at the end of the file demonstrates.
+* *Transformation packaging.* {forward}`TauCeti.GenEq.cutBaseTransformation` packages ET1 on a
+  formally consistent $`\Omega` as a {name}`TauCeti.GenEq.Transformation` (retaining $`\Omega'` iff
+  it is formally consistent) that transfers solutions uniquely
+  ({forward}`TauCeti.GenEq.transfersUniquely_cutBaseTransformation`).
 
 ## Main definitions
 
-* `TauCeti.GenEq.cutBaseHom`: the `F(A)`-homomorphism `F_{R(Ω)} → F_{R(Ω′)}` induced by the
-  identity on the items.
-* `TauCeti.GenEq.Solution.cutBase`: transfer of a solution of `Ω` to `Ω′`.
-* `TauCeti.GenEq.solutionEquivCutBase`, `TauCeti.GenEq.solutionEquivCutBaseOfOpen`: equivalences
-  between solutions of `Ω` and solutions of `Ω′`.
-* `TauCeti.GenEq.cutBaseTransformation`, `TauCeti.GenEq.cutBaseTransformationIndex`: ET1 packaged
-  as a `Transformation Ω` together with its successor-index constructor.
+* {forward}`TauCeti.GenEq.cutBaseHom`: the $`F(A)`-homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}`
+  induced by the identity on the items.
+* {forward}`TauCeti.GenEq.Solution.cutBase`: transfer of a solution of $`\Omega` to $`\Omega'`.
+* {forward}`TauCeti.GenEq.solutionEquivCutBase`,
+  {forward}`TauCeti.GenEq.solutionEquivCutBaseOfOpen`: equivalences between solutions of $`\Omega`
+  and solutions of $`\Omega'`.
+* {forward}`TauCeti.GenEq.cutBaseTransformation`,
+  {forward}`TauCeti.GenEq.cutBaseTransformationIndex`: ET1 packaged as a
+  {forward_lean (ns := TauCeti.GenEq.Solution)}`Transformation Ω` together with its successor-index
+  constructor.
 
 ## Main results
 
-* `TauCeti.GenEq.V_toSystem_cutBase`, `TauCeti.GenEq.cutBaseHom_bijective`: ET1 preserves group
-  solutions and induces an `F(A)`-isomorphism of coordinate groups when `Ω` is formally consistent.
-* `TauCeti.GenEq.toHom_comp_cutBaseHom_eq_iff`,
-  `TauCeti.GenEq.transfersUniquely_cutBaseTransformation`: ET1 transfers graphical solutions
-  uniquely.
-* `TauCeti.GenEq.isReduced_cutBase_of_isOpenBoundary`: an open cut boundary prevents cancellation
-  between the two pieces of `μ`.
+* {forward}`TauCeti.GenEq.V_toSystem_cutBase`, {forward}`TauCeti.GenEq.cutBaseHom_bijective`: ET1
+  preserves group solutions and induces an $`F(A)`-isomorphism of coordinate groups when $`\Omega`
+  is formally consistent.
+* {forward}`TauCeti.GenEq.toHom_comp_cutBaseHom_eq_iff`,
+  {forward}`TauCeti.GenEq.transfersUniquely_cutBaseTransformation`: ET1 transfers graphical
+  solutions uniquely.
+* {forward}`TauCeti.GenEq.isReduced_cutBase_of_isOpenBoundary`: an open cut boundary prevents
+  cancellation between the two pieces of $`\mu`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.1, ET1.
-* O. Kharlampovich, A. Myasnikov, *Effective JSJ decompositions*, Contemp. Math. 378 (2005), §5.1,
+* O. Kharlampovich, A. Myasnikov, _Effective JSJ decompositions_, Contemp. Math. 378 (2005), §5.1,
   ET1.
 * O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-archimedean
   words*, Internat. J. Algebra Comput. 23 (2013), §11.3, ET1.
@@ -88,8 +101,8 @@ variable {A : Type*} (Ω : GenEq A)
 -- Not `@[simp]`: Mathlib's `FreeGroup.lift_mk` is `@[simp]` and simplifies `FreeGroup.lift f
 -- (FreeGroup.mk _)`, so these evaluation lemmas are used through `rw` like `lift_mk_segment`.
 
-/-- Two signed segments with equal signs have equal images under `FreeGroup.lift f` if and only if
-their positive versions have equal images. -/
+/-- Two signed segments with equal signs have equal images under {lean}`FreeGroup.lift f` if and
+only if their positive versions have equal images. -/
 theorem lift_mk_segment_eq_iff_of_eq {H : Type*} [Group H] {f : Fin Ω.numItems ⊕ A → H}
     {i₁ j₁ i₂ j₂ : ℕ} {s₁ s₂ : Bool} (hs : s₁ = s₂) :
     FreeGroup.lift f (FreeGroup.mk (Ω.segment i₁ j₁ s₁)) =
@@ -102,8 +115,8 @@ theorem lift_mk_segment_eq_iff_of_eq {H : Type*} [Group H] {f : Fin Ω.numItems 
     exact inv_inj
   · rfl
 
-/-- Two signed segments with opposite signs have equal images under `FreeGroup.lift f` if and only
-if the image of the first positive segment equals the inverse of the image of the second. -/
+/-- Two signed segments with opposite signs have equal images under {lean}`FreeGroup.lift f` if and
+only if the image of the first positive segment equals the inverse of the image of the second. -/
 theorem lift_mk_segment_eq_iff_of_ne {H : Type*} [Group H] {f : Fin Ω.numItems ⊕ A → H}
     {i₁ j₁ i₂ j₂ : ℕ} {s₁ s₂ : Bool} (hs : s₁ ≠ s₂) :
     FreeGroup.lift f (FreeGroup.mk (Ω.segment i₁ j₁ s₁)) =
@@ -117,8 +130,9 @@ theorem lift_mk_segment_eq_iff_of_ne {H : Type*} [Group H] {f : Fin Ω.numItems 
   · rw [Ω.lift_mk_segment f i₁ j₁ true, Ω.lift_mk_segment f i₂ j₂ false]
     rfl
 
-/-- Under `FreeGroup.lift f`, the basic equation of a base `μ` with `ε(μ) = ε(Δμ)` reduces to
-equality of the positive segments `h[α(μ), β(μ)]` and `h[α(Δμ), β(Δμ)]`. -/
+/-- Under {lean}`FreeGroup.lift f`, the basic equation of a base {lean}`μ` with
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)` reduces to equality of the positive segments
+$`h[\alpha(\mu), \beta(\mu)]` and $`h[\alpha(\Delta\mu), \beta(\Delta\mu)]`. -/
 theorem lift_mk_basicEquation_eq_iff_of_sign_eq {H : Type*} [Group H]
     {f : Fin Ω.numItems ⊕ A → H} {μ : Fin Ω.numBases} (hs : Ω.sign μ = Ω.sign (Ω.dual μ)) :
     (FreeGroup.lift f (FreeGroup.mk (Ω.basicEquation μ).1) =
@@ -128,8 +142,9 @@ theorem lift_mk_basicEquation_eq_iff_of_sign_eq {H : Type*} [Group H]
           (FreeGroup.mk (Ω.segment (Ω.left (Ω.dual μ)) (Ω.right (Ω.dual μ)) true)) := by
   rw [basicEquation_fst, basicEquation_snd, Ω.lift_mk_segment_eq_iff_of_eq hs]
 
-/-- Under `FreeGroup.lift f`, the basic equation of a base `μ` with `ε(μ) ≠ ε(Δμ)` reduces to
-`h[α(μ), β(μ)] = h[α(Δμ), β(Δμ)]⁻¹`. -/
+/-- Under {lean}`FreeGroup.lift f`, the basic equation of a base {lean}`μ` with
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)` reduces to
+$`h[\alpha(\mu), \beta(\mu)] = h[\alpha(\Delta\mu), \beta(\Delta\mu)]^{-1}`. -/
 theorem lift_mk_basicEquation_eq_iff_of_sign_ne {H : Type*} [Group H]
     {f : Fin Ω.numItems ⊕ A → H} {μ : Fin Ω.numBases} (hs : Ω.sign μ ≠ Ω.sign (Ω.dual μ)) :
     (FreeGroup.lift f (FreeGroup.mk (Ω.basicEquation μ).1) =
@@ -139,7 +154,8 @@ theorem lift_mk_basicEquation_eq_iff_of_sign_ne {H : Type*} [Group H]
           (FreeGroup.mk (Ω.segment (Ω.left (Ω.dual μ)) (Ω.right (Ω.dual μ)) true)))⁻¹ := by
   rw [basicEquation_fst, basicEquation_snd, Ω.lift_mk_segment_eq_iff_of_ne hs]
 
-/-- Under `FreeGroup.lift f`, the basic equation of `Δ(μ)` is equivalent to that of `μ`. -/
+/-- Under {lean}`FreeGroup.lift f`, the basic equation of $`\Delta(\mu)` is equivalent to that of
+{lean}`μ`. -/
 theorem lift_mk_basicEquation_dual_eq_iff {H : Type*} [Group H]
     {f : Fin Ω.numItems ⊕ A → H} (μ : Fin Ω.numBases) :
     (FreeGroup.lift f (FreeGroup.mk (Ω.basicEquation (Ω.dual μ)).1) =
@@ -148,8 +164,9 @@ theorem lift_mk_basicEquation_dual_eq_iff {H : Type*} [Group H]
         FreeGroup.lift f (FreeGroup.mk (Ω.basicEquation μ).2) := by
   simp only [basicEquation_fst, basicEquation_snd, Ω.dual_involutive μ, eq_comm]
 
-/-- Under `FreeGroup.lift f`, the boundary equation of `(p, μ, q)` with `ε(μ) = ε(Δμ)` reduces to
-`h[α(μ), p] = h[α(Δμ), q]`. -/
+/-- Under {lean}`FreeGroup.lift f`, the boundary equation of $`(p, \mu, q)` with
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)` reduces to
+$`h[\alpha(\mu), p] = h[\alpha(\Delta\mu), q]`. -/
 theorem lift_mk_boundaryEquation_eq_iff_of_sign_eq {H : Type*} [Group H]
     {f : Fin Ω.numItems ⊕ A → H}
     {c : Fin (Ω.numItems + 1) × Fin Ω.numBases × Fin (Ω.numItems + 1)}
@@ -160,8 +177,9 @@ theorem lift_mk_boundaryEquation_eq_iff_of_sign_eq {H : Type*} [Group H]
         FreeGroup.lift f (FreeGroup.mk (Ω.segment (Ω.left (Ω.dual c.2.1)) c.2.2 true)) := by
   rw [boundaryEquation_fst, Ω.boundaryEquation_snd_of_sign_eq hs]
 
-/-- Under `FreeGroup.lift f`, the boundary equation of `(p, μ, q)` with `ε(μ) ≠ ε(Δμ)` reduces to
-`h[α(μ), p] = h[q, β(Δμ)]⁻¹`. -/
+/-- Under {lean}`FreeGroup.lift f`, the boundary equation of $`(p, \mu, q)` with
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)` reduces to
+$`h[\alpha(\mu), p] = h[q, \beta(\Delta\mu)]^{-1}`. -/
 theorem lift_mk_boundaryEquation_eq_iff_of_sign_ne {H : Type*} [Group H]
     {f : Fin Ω.numItems ⊕ A → H}
     {c : Fin (Ω.numItems + 1) × Fin Ω.numBases × Fin (Ω.numItems + 1)}
@@ -175,9 +193,9 @@ theorem lift_mk_boundaryEquation_eq_iff_of_sign_ne {H : Type*} [Group H]
     Ω.lift_mk_segment f c.2.2 (Ω.right (Ω.dual c.2.1)) false]
   rfl
 
-/-- Under `FreeGroup.lift f`, given the basic equation of `μ`, the boundary equation of the dual
-triple `(q, Δ(μ), p)` is equivalent to that of `(p, μ, q)` for any boundaries
-`p ∈ [α(μ), β(μ)]` and `q ∈ [α(Δμ), β(Δμ)]`. -/
+/-- Under {lean}`FreeGroup.lift f`, given the basic equation of {lean}`μ`, the boundary equation of
+the dual triple $`(q, \Delta(\mu), p)` is equivalent to that of $`(p, \mu, q)` for any boundaries
+$`p \in [\alpha(\mu), \beta(\mu)]` and $`q \in [\alpha(\Delta\mu), \beta(\Delta\mu)]`. -/
 theorem lift_mk_boundaryEquation_dual_eq_iff {H : Type*} [Group H]
     {f : Fin Ω.numItems ⊕ A → H} {p : Fin (Ω.numItems + 1)} {μ : Fin Ω.numBases}
     {q : Fin (Ω.numItems + 1)} (hp₁ : Ω.left μ ≤ p) (hp₂ : p ≤ Ω.right μ)
@@ -315,8 +333,9 @@ private theorem lift_boundaryEquation_cutPiece_one_iff {H : Type*} [Group H]
       Ω.lift_mk_segment_eq_mul f hq' hq₂.le, mul_inv_rev, ← hc₀,
       mul_right_inj]
 
-/-- Every point of `Ω*` in an `F(A)`-group is a point of `(Ω.cutBase p μ q hc hμ)*`. This forward
-inclusion requires no formal-consistency hypothesis on `Ω`. -/
+/-- Every point of $`\Omega^*` in an $`F(A)`-group is a point of $`\Omega'^*`, where $`\Omega'` =
+{lean}`Ω.cutBase p μ q hc hμ`. This forward inclusion requires no formal-consistency hypothesis on
+{lean}`Ω`. -/
 theorem V_toSystem_subset_cutBase {H : Type*} [Group H] (ι : FreeGroup A →* H) :
     V ι Ω.toSystem ⊆ V ι (Ω.cutBase p μ q hc hμ).toSystem := by
   intro v hv
@@ -384,8 +403,8 @@ theorem V_toSystem_subset_cutBase {H : Type*} [Group H] (ι : FreeGroup A →* H
           ((Ω.cutBase p μ q hc hμ).lift_mk_boundaryEquation_dual_eq_iff
             h₁.le h₂.le h₃.le h₄.le hpiece1).2 (hconn1 hc_dual)
 
-/-- **ET1 on group solutions.** In a formally consistent generalised equation, cutting `μ` at
-`(p, μ, q)` preserves the set of group solutions in every `F(A)`-group. -/
+/-- *ET1 on group solutions.* In a formally consistent generalised equation, cutting {lean}`μ` at
+$`(p, \mu, q)` preserves the set of group solutions in every $`F(A)`-group. -/
 theorem V_toSystem_cutBase (hΩ : Ω.IsFormallyConsistent) {H : Type*} [Group H]
     (ι : FreeGroup A →* H) :
     V ι (Ω.cutBase p μ q hc hμ).toSystem = V ι Ω.toSystem := by
@@ -442,27 +461,30 @@ theorem V_toSystem_cutBase (hΩ : Ω.IsFormallyConsistent) {H : Type*} [Group H]
       exact hv _ ((Ω.cutBase p μ q hc hμ).boundaryEquation_mem_equations
         ((mem_connections_cutBase_cutSurv hc hμ).2 hc₀))
 
-/-- **ET1 on coordinate groups.** The `F(A)`-homomorphism `F_{R(Ω)} → F_{R(Ω′)}` induced by the
-identity on the items, where `Ω` is formally consistent and `Ω′ = Ω.cutBase p μ q hc hμ`. -/
+/-- *ET1 on coordinate groups.* The $`F(A)`-homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` induced
+by the identity on the items, where {lean}`Ω` is formally consistent and
+$`\Omega'` = {lean}`Ω.cutBase p μ q hc hμ`. -/
 def cutBaseHom (hΩ : Ω.IsFormallyConsistent) :
     GHom (CoordGroup.coeff (.id (FreeGroup A)) Ω.toSystem)
       (CoordGroup.coeff (.id (FreeGroup A)) (Ω.cutBase p μ q hc hμ).toSystem) :=
   CoordGroup.homOfVSubset (V_toSystem_cutBase hc hμ hΩ _).le
 
-/-- The homomorphism `F_{R(Ω)} → F_{R(Ω′)}` of ET1 is the identity on the words in the items. -/
+/-- The homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` of ET1 is the identity on the words in the
+items. -/
 -- Not `@[simp]`: the reducible `cutBase` in the codomain keeps `simp` from indexing this lemma
 -- uninstantiated, so it is used through `rw`.
 theorem cutBaseHom_mk (hΩ : Ω.IsFormallyConsistent) (w : GX (FreeGroup A) (Fin Ω.numItems)) :
     cutBaseHom hc hμ hΩ (w : Ω.coordGroup) = (w : (Ω.cutBase p μ q hc hμ).coordGroup) :=
   CoordGroup.homOfVSubset_mk _ w
 
-/-- The coordinate-group homomorphism `F_{R(Ω)} → F_{R(Ω′)}` of ET1 is surjective. -/
+/-- The coordinate-group homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` of ET1 is surjective. -/
 theorem cutBaseHom_surjective (hΩ : Ω.IsFormallyConsistent) :
     Function.Surjective (cutBaseHom hc hμ hΩ) :=
   CoordGroup.homOfVSubset_surjective _
 
-/-- **ET1 on coordinate groups.** When `Ω` is formally consistent, the identity on the items induces
-an `F(A)`-isomorphism between the coordinate groups of `Ω` and `Ω.cutBase p μ q hc hμ`. -/
+/-- *ET1 on coordinate groups.* When {lean}`Ω` is formally consistent, the identity on the items
+induces an $`F(A)`-isomorphism between the coordinate groups of {lean}`Ω` and
+{lean}`Ω.cutBase p μ q hc hμ`. -/
 theorem cutBaseHom_bijective (hΩ : Ω.IsFormallyConsistent) :
     Function.Bijective (cutBaseHom hc hμ hΩ) :=
   ⟨CoordGroup.homOfVSubset_injective _ (V_toSystem_cutBase hc hμ hΩ _).ge,
@@ -479,9 +501,10 @@ variable {A : Type*} {Ω : GenEq A} {p : Fin (Ω.numItems + 1)} {μ : Fin Ω.num
 
 namespace Solution
 
-/-- Every graphical solution `U` of `Ω` transfers to a graphical solution of
-`Ω.cutBase p μ q hc hμ` with the same item words: each new piece is a subsegment of `μ` or `Δ(μ)`,
-so its word in `U` is a subword of a reduced word and therefore reduced as written. -/
+/-- Every graphical solution {lean}`U` of {lean}`Ω` transfers to a graphical solution of
+{lean}`Ω.cutBase p μ q hc hμ` with the same item words: each new piece is a subsegment of {lean}`μ`
+or $`\Delta(\mu)`, so its word in {lean}`U` is a subword of a reduced word and therefore reduced as
+written. -/
 def cutBase (U : Ω.Solution) : (Ω.cutBase p μ q hc hμ).Solution :=
   Solution.ofMemV U.word U.isReduced_word U.word_ne_nil
     ((forall_mem_equations _).2
@@ -514,32 +537,32 @@ def cutBase (U : Ω.Solution) : (Ω.cutBase p μ q hc hμ).Solution :=
               ((left_cutOrigBase_le hc hμ _).trans hl₂.le) (cutRight_le_right_cutOrigBase hc hμ _)⟩)
     (funext U.point_apply ▸ V_toSystem_subset_cutBase hc hμ _ U.point_mem_V)
 
-/-- `Solution.cutBase` preserves the words of the items. -/
+/-- {name}`Solution.cutBase` preserves the words of the items. -/
 @[simp]
 theorem cutBase_word (U : Ω.Solution) : (U.cutBase hc hμ).word = U.word :=
   Solution.ofMemV_word ..
 
-/-- `Solution.cutBase` preserves the point of a solution in `F(A)^ρ`. -/
+/-- {name}`Solution.cutBase` preserves the point of a solution in $`F(A)^{\rho}`. -/
 @[simp]
 theorem cutBase_point (U : Ω.Solution) : (U.cutBase hc hμ).point = U.point := by
   ext
   simp
 
-/-- `Solution.cutBase` preserves the prefix lengths of all boundaries. -/
+/-- {name}`Solution.cutBase` preserves the prefix lengths of all boundaries. -/
 @[simp]
 theorem cutBase_prefixLength (U : Ω.Solution) :
     (U.cutBase hc hμ).prefixLength = U.prefixLength := by
   ext
   simp [prefixLength_def]
 
-/-- `Solution.cutBase` preserves alphabet constraints on the items. -/
+/-- {name}`Solution.cutBase` preserves alphabet constraints on the items. -/
 @[simp]
 theorem isConstrained_cutBase_iff (U : Ω.Solution) (D : Fin Ω.numItems → Set A) :
     (U.cutBase hc hμ).IsConstrained D ↔ U.IsConstrained D := by
   simp [isConstrained_iff]
 
-/-- In `U.cutBase hc hμ`, the words of the two pieces `cutPiece μ hμ 0` and `cutPiece μ hμ 1`
-concatenate without cancellation to the word of `μ` in `U`. -/
+/-- In {lean}`U.cutBase hc hμ`, the words of the two pieces {lean}`Ω.cutPiece μ hμ 0` and
+{lean}`Ω.cutPiece μ hμ 1` concatenate without cancellation to the word of {lean}`μ` in {lean}`U`. -/
 theorem substituteVars_cutPiece_zero_append_one (U : Ω.Solution) :
     substituteVars (U.cutBase hc hμ).word
         ((Ω.cutBase p μ q hc hμ).segment ((Ω.cutBase p μ q hc hμ).left (Ω.cutPiece μ hμ 0))
@@ -556,24 +579,25 @@ theorem substituteVars_cutPiece_zero_append_one (U : Ω.Solution) :
 
 end Solution
 
-/-- If `Ω` admits a graphical solution, `Ω.cutBase p μ q hc hμ` is formally consistent;
-contrapositively, if cutting a base breaks formal consistency, `Ω` has no graphical solution. -/
+/-- If {lean}`Ω` admits a graphical solution, {lean}`Ω.cutBase p μ q hc hμ` is formally consistent;
+contrapositively, if cutting a base breaks formal consistency, {lean}`Ω` has no graphical solution.
+-/
 theorem isFormallyConsistent_cutBase_of_nonempty_solution (hne : Nonempty Ω.Solution) :
     (Ω.cutBase p μ q hc hμ).IsFormallyConsistent :=
   let ⟨U⟩ := hne
   (U.cutBase hc hμ).isFormallyConsistent
 
-/-- The homomorphism `F_{R(Ω′)} → F(A)` of `U.cutBase hc hμ` composed with `cutBaseHom` is
-`U.toHom`. -/
+/-- The homomorphism $`F_{R(\Omega')} \to F(A)` of {lean}`U.cutBase hc hμ` composed with
+{name}`cutBaseHom` is {lean}`U.toHom`. -/
 theorem toHom_comp_cutBaseHom (hΩ : Ω.IsFormallyConsistent) (U : Ω.Solution) :
     (U.cutBase hc hμ).toHom.comp (cutBaseHom hc hμ hΩ) = U.toHom := by
   ext k
   rw [GHom.coe_comp, Function.comp_apply, cutBaseHom_mk]
   simp
 
-/-- **ET1 transfers solutions uniquely.** For any solution `U` of a formally consistent `Ω`,
-`U.cutBase hc hμ` is the unique solution of `Ω.cutBase p μ q hc hμ` whose homomorphism factors
-`U.toHom` through `cutBaseHom`. -/
+/-- *ET1 transfers solutions uniquely.* For any solution {lean}`U` of a formally consistent
+{lean}`Ω`, {lean}`U.cutBase hc hμ` is the unique solution of {lean}`Ω.cutBase p μ q hc hμ` whose
+homomorphism factors {lean}`U.toHom` through {name}`cutBaseHom`. -/
 theorem toHom_comp_cutBaseHom_eq_iff (hΩ : Ω.IsFormallyConsistent) (U : Ω.Solution)
     (U' : (Ω.cutBase p μ q hc hμ).Solution) :
     U'.toHom.comp (cutBaseHom hc hμ hΩ) = U.toHom ↔ U' = U.cutBase hc hμ := by
@@ -585,10 +609,11 @@ theorem toHom_comp_cutBaseHom_eq_iff (hΩ : Ω.IsFormallyConsistent) (U : Ω.Sol
   · rintro rfl
     exact toHom_comp_cutBaseHom hc hμ hΩ U
 
-/-- For any solution `U′` of `Ω.cutBase p μ q hc hμ`, the word `U′[α(Δμ), β(Δμ)]` of the dual base
-is reduced as written if and only if the word `U′[α(μ), β(μ)]` of `μ` is reduced as written: the two
-words are either identical (when `ε(μ) = ε(Δμ)`) or formal inverses of one another (when
-`ε(μ) ≠ ε(Δμ)`). -/
+/-- For any solution $`U'` of {lean}`Ω.cutBase p μ q hc hμ`, the word
+$`U'[\alpha(\Delta\mu), \beta(\Delta\mu)]` of the dual base is reduced as written if and only if the
+word $`U'[\alpha(\mu), \beta(\mu)]` of {lean}`μ` is reduced as written: the two words are either
+identical (when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`) or formal inverses of one another
+(when $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`). -/
 theorem isReduced_substituteVars_dual_iff_of_cutBase (U' : (Ω.cutBase p μ q hc hμ).Solution) :
     FreeGroup.IsReduced
         (substituteVars U'.word (Ω.segment (Ω.left (Ω.dual μ)) (Ω.right (Ω.dual μ)) true)) ↔
@@ -660,9 +685,10 @@ private theorem isReduced_subst_of_cutBase (U' : (Ω.cutBase p μ q hc hμ).Solu
       · rw [Ω.boundaryEquation_snd_of_sign_ne hs]
         exact hsub (Ω.dual c₀.2.1) h₃.le le_rfl _
 
-/-- **ET1 on graphical solutions.** When `Ω` is formally consistent, the graphical solutions of `Ω`
-are in bijection with those graphical solutions of `Ω.cutBase p μ q hc hμ` for which the word
-`U′[α(μ), β(μ)]` is reduced as written. The words of the items are unchanged. -/
+/-- *ET1 on graphical solutions.* When {lean}`Ω` is formally consistent, the graphical solutions of
+{lean}`Ω` are in bijection with those graphical solutions of {lean}`Ω.cutBase p μ q hc hμ` for which
+the word $`U'[\alpha(\mu), \beta(\mu)]` is reduced as written. The words of the items are unchanged.
+-/
 def solutionEquivCutBase (hΩ : Ω.IsFormallyConsistent) :
     Ω.Solution ≃ {U' : (Ω.cutBase p μ q hc hμ).Solution //
       FreeGroup.IsReduced (substituteVars U'.word (Ω.segment (Ω.left μ) (Ω.right μ) true))} where
@@ -675,7 +701,7 @@ def solutionEquivCutBase (hΩ : Ω.IsFormallyConsistent) :
   left_inv U := Solution.ext ((Solution.ofMemV_word ..).trans (U.cutBase_word hc hμ))
   right_inv U' := Subtype.ext (Solution.ext (by simp))
 
-/-- `solutionEquivCutBase` sends `U` to `U.cutBase hc hμ`. -/
+/-- {name}`solutionEquivCutBase` sends {lean}`U` to {lean}`U.cutBase hc hμ`. -/
 @[simp]
 theorem solutionEquivCutBase_apply_coe (hΩ : Ω.IsFormallyConsistent) (U : Ω.Solution) :
     (solutionEquivCutBase hc hμ hΩ U : (Ω.cutBase p μ q hc hμ).Solution) = U.cutBase hc hμ :=
@@ -687,28 +713,30 @@ variable (hΩ : Ω.IsFormallyConsistent)
   (U' : {U' : (Ω.cutBase p μ q hc hμ).Solution //
     FreeGroup.IsReduced (substituteVars U'.word (Ω.segment (Ω.left μ) (Ω.right μ) true))})
 
-/-- The inverse of `solutionEquivCutBase` preserves the words of the items. -/
+/-- The inverse of {name}`solutionEquivCutBase` preserves the words of the items. -/
 @[simp]
 theorem solutionEquivCutBase_symm_apply_word :
     ((solutionEquivCutBase hc hμ hΩ).symm U').word = U'.val.word :=
   Solution.ofMemV_word ..
 
-/-- The inverse of `solutionEquivCutBase` preserves the point of a solution. -/
+/-- The inverse of {name}`solutionEquivCutBase` preserves the point of a solution. -/
 @[simp]
 theorem solutionEquivCutBase_symm_apply_point :
     ((solutionEquivCutBase hc hμ hΩ).symm U').point = U'.val.point := by
   ext
   simp
 
-/-- The inverse of `solutionEquivCutBase` preserves the prefix lengths of all boundaries. -/
+/-- The inverse of {name}`solutionEquivCutBase` preserves the prefix lengths of all boundaries. -/
 @[simp]
 theorem solutionEquivCutBase_symm_apply_prefixLength :
     ((solutionEquivCutBase hc hμ hΩ).symm U').prefixLength = U'.val.prefixLength := by
   ext
   simp [Solution.prefixLength_def]
 
-/-- The homomorphism `F_{R(Ω)} → F(A)` of `(solutionEquivCutBase hc hμ hΩ).symm U′` is `U′.1.toHom`
-composed with `cutBaseHom`. -/
+/-- The homomorphism $`F_{R(\Omega)} \to F(A)` of
+{lean}`(solutionEquivCutBase hc hμ hΩ).symm U'` is the homomorphism
+{name}`TauCeti.GenEq.Solution.toHom` of the underlying solution of $`U'` composed with
+{name}`cutBaseHom`. -/
 theorem solutionEquivCutBase_symm_apply_toHom :
     ((solutionEquivCutBase hc hμ hΩ).symm U').toHom = U'.val.toHom.comp (cutBaseHom hc hμ hΩ) := by
   conv_rhs => rw [← (solutionEquivCutBase hc hμ hΩ).apply_symm_apply U']
@@ -716,9 +744,10 @@ theorem solutionEquivCutBase_symm_apply_toHom :
 
 end EquivSymm
 
-/-- If the cut boundary `p` remains open in `Ω.cutBase p μ q hc hμ`, another variable base crosses
-`p`, so the two cut pieces of `μ` glue without cancellation and `U′[α(μ), β(μ)]` is automatically
-reduced as written for every solution `U′` of `Ω.cutBase`. -/
+/-- If the cut boundary {lean}`p` remains open in {lean}`Ω.cutBase p μ q hc hμ`, another variable
+base crosses {lean}`p`, so the two cut pieces of {lean}`μ` glue without cancellation and
+$`U'[\alpha(\mu), \beta(\mu)]` is automatically reduced as written for every solution $`U'` of
+{lean}`Ω.cutBase`. -/
 theorem isReduced_cutBase_of_isOpenBoundary
     (hp : (Ω.cutBase p μ q hc hμ).IsOpenBoundary p) (U' : (Ω.cutBase p μ q hc hμ).Solution) :
     FreeGroup.IsReduced (substituteVars U'.word (Ω.segment (Ω.left μ) (Ω.right μ) true)) := by
@@ -733,30 +762,30 @@ theorem isReduced_cutBase_of_isOpenBoundary
   rw [← segment_cutBase hc hμ]
   exact U'.isReduced_substituteVars_segment_of_isOpenBoundary hp h₀ h₁
 
-/-- **ET1 when the cut boundary stays open.** If `Ω` is formally consistent and `p` remains an open
-boundary in `Ω.cutBase p μ q hc hμ`, graphical solutions of `Ω` and of `Ω.cutBase p μ q hc hμ` are
-in unconditional bijection with the same item words. -/
+/-- *ET1 when the cut boundary stays open.* If {lean}`Ω` is formally consistent and {lean}`p`
+remains an open boundary in {lean}`Ω.cutBase p μ q hc hμ`, graphical solutions of {lean}`Ω` and of
+{lean}`Ω.cutBase p μ q hc hμ` are in unconditional bijection with the same item words. -/
 def solutionEquivCutBaseOfOpen (hΩ : Ω.IsFormallyConsistent)
     (hp : (Ω.cutBase p μ q hc hμ).IsOpenBoundary p) :
     Ω.Solution ≃ (Ω.cutBase p μ q hc hμ).Solution :=
   (solutionEquivCutBase hc hμ hΩ).trans
     (Equiv.subtypeUnivEquiv (isReduced_cutBase_of_isOpenBoundary hc hμ hp))
 
-/-- `solutionEquivCutBaseOfOpen` sends `U` to `U.cutBase hc hμ`. -/
+/-- {name}`solutionEquivCutBaseOfOpen` sends {lean}`U` to {lean}`U.cutBase hc hμ`. -/
 @[simp]
 theorem solutionEquivCutBaseOfOpen_apply (hΩ : Ω.IsFormallyConsistent)
     (hp : (Ω.cutBase p μ q hc hμ).IsOpenBoundary p) (U : Ω.Solution) :
     solutionEquivCutBaseOfOpen hc hμ hΩ hp U = U.cutBase hc hμ :=
   (rfl)
 
-/-- The inverse of `solutionEquivCutBaseOfOpen` preserves the words of the items. -/
+/-- The inverse of {name}`solutionEquivCutBaseOfOpen` preserves the words of the items. -/
 @[simp]
 theorem solutionEquivCutBaseOfOpen_symm_apply_word (hΩ : Ω.IsFormallyConsistent)
     (hp : (Ω.cutBase p μ q hc hμ).IsOpenBoundary p) (U' : (Ω.cutBase p μ q hc hμ).Solution) :
     ((solutionEquivCutBaseOfOpen hc hμ hΩ hp).symm U').word = U'.word :=
   Solution.ofMemV_word ..
 
-/-- The inverse of `solutionEquivCutBaseOfOpen` preserves the point of a solution. -/
+/-- The inverse of {name}`solutionEquivCutBaseOfOpen` preserves the point of a solution. -/
 @[simp]
 theorem solutionEquivCutBaseOfOpen_symm_apply_point (hΩ : Ω.IsFormallyConsistent)
     (hp : (Ω.cutBase p μ q hc hμ).IsOpenBoundary p) (U' : (Ω.cutBase p μ q hc hμ).Solution) :
@@ -764,7 +793,8 @@ theorem solutionEquivCutBaseOfOpen_symm_apply_point (hΩ : Ω.IsFormallyConsiste
   ext
   simp
 
-/-- The inverse of `solutionEquivCutBaseOfOpen` preserves the prefix lengths of all boundaries. -/
+/-- The inverse of {name}`solutionEquivCutBaseOfOpen` preserves the prefix lengths of all
+boundaries. -/
 @[simp]
 theorem solutionEquivCutBaseOfOpen_symm_apply_prefixLength (hΩ : Ω.IsFormallyConsistent)
     (hp : (Ω.cutBase p μ q hc hμ).IsOpenBoundary p) (U' : (Ω.cutBase p μ q hc hμ).Solution) :
@@ -772,8 +802,9 @@ theorem solutionEquivCutBaseOfOpen_symm_apply_prefixLength (hΩ : Ω.IsFormallyC
   ext
   simp [Solution.prefixLength_def]
 
-/-- The homomorphism `F_{R(Ω)} → F(A)` of `(solutionEquivCutBaseOfOpen hc hμ hΩ hp).symm U′` is
-`U′.toHom` composed with `cutBaseHom`. -/
+/-- The homomorphism $`F_{R(\Omega)} \to F(A)` of
+{lean}`(solutionEquivCutBaseOfOpen hc hμ hΩ hp).symm U'` is the homomorphism
+{name}`TauCeti.GenEq.Solution.toHom` of $`U'` composed with {name}`cutBaseHom`. -/
 theorem solutionEquivCutBaseOfOpen_symm_apply_toHom (hΩ : Ω.IsFormallyConsistent)
     (hp : (Ω.cutBase p μ q hc hμ).IsOpenBoundary p) (U' : (Ω.cutBase p μ q hc hμ).Solution) :
     ((solutionEquivCutBaseOfOpen hc hμ hΩ hp).symm U').toHom =
@@ -783,7 +814,7 @@ theorem solutionEquivCutBaseOfOpen_symm_apply_toHom (hΩ : Ω.IsFormallyConsiste
 
 end GraphicalSolutions
 
-/-! ### Packaging ET1 as a `Transformation` -/
+/-! ### Packaging ET1 as a {name}`Transformation` -/
 
 section Transformation
 
@@ -791,10 +822,11 @@ variable {A : Type*} {Ω : GenEq A} {p : Fin (Ω.numItems + 1)} {μ : Fin Ω.num
   {q : Fin (Ω.numItems + 1)} (hc : (p, μ, q) ∈ Ω.connections) (hμ : μ ≠ Ω.dual μ)
   (hΩ : Ω.IsFormallyConsistent)
 
-/-- **ET1 as a `Transformation`.** The transformation of a formally consistent `Ω` determined by
-cutting `μ` at `(p, μ, q)`: its family of successors consists of `Ω.cutBase p μ q hc hμ` whenever
-that cut is formally consistent (and is empty otherwise, in which case `Ω` has no graphical solution
-by `isFormallyConsistent_cutBase_of_nonempty_solution`). -/
+/-- *ET1 as a {name}`Transformation`.* The transformation of a formally consistent {lean}`Ω`
+determined by cutting {lean}`μ` at $`(p, \mu, q)`: its family of successors consists of
+{lean}`Ω.cutBase p μ q hc hμ` whenever that cut is formally consistent (and is empty otherwise, in
+which case {lean}`Ω` has no graphical solution by
+{name}`isFormallyConsistent_cutBase_of_nonempty_solution`). -/
 -- `@[expose]` is required by Lean 4's module system (as on `Transformation.id`,
 -- `Transformation.bind`, and `Transformation.ofFamily`): the codomain of `Transformation.hom i`
 -- and the fibre of `Transformation.transfer U` depend on `target i`, so `cutBaseTransformation_hom`
@@ -805,29 +837,29 @@ by `isFormallyConsistent_cutBase_of_nonempty_solution`). -/
     (fun _ => cutBaseHom hc hμ hΩ) (fun _ => cutBaseHom_surjective hc hμ hΩ)
     (fun U => ⟨(), U.cutBase hc hμ⟩) (fun U => toHom_comp_cutBaseHom hc hμ hΩ U)
 
-/-- The unique successor index of `cutBaseTransformation hc hμ hΩ` when `Ω.cutBase p μ q hc hμ` is
-formally consistent. -/
+/-- The unique successor index of {lean}`cutBaseTransformation hc hμ hΩ` when
+{lean}`Ω.cutBase p μ q hc hμ` is formally consistent. -/
 def cutBaseTransformationIndex (h : (Ω.cutBase p μ q hc hμ).IsFormallyConsistent) :
     (cutBaseTransformation hc hμ hΩ).ι :=
   ⟨(), h⟩
 
-/-- `cutBaseTransformation hc hμ hΩ` has at most one successor. -/
+/-- {lean}`cutBaseTransformation hc hμ hΩ` has at most one successor. -/
 instance : Subsingleton (cutBaseTransformation hc hμ hΩ).ι :=
   inferInstanceAs (Subsingleton { _x : Unit // (Ω.cutBase p μ q hc hμ).IsFormallyConsistent })
 
-/-- Every successor in `cutBaseTransformation` is `Ω.cutBase p μ q hc hμ`. -/
+/-- Every successor in {name}`cutBaseTransformation` is {lean}`Ω.cutBase p μ q hc hμ`. -/
 @[simp]
 theorem cutBaseTransformation_target (i : (cutBaseTransformation hc hμ hΩ).ι) :
     (cutBaseTransformation hc hμ hΩ).target i = Ω.cutBase p μ q hc hμ :=
   (rfl)
 
-/-- Every coordinate-group homomorphism in `cutBaseTransformation` is `cutBaseHom`. -/
+/-- Every coordinate-group homomorphism in {name}`cutBaseTransformation` is {name}`cutBaseHom`. -/
 @[simp]
 theorem cutBaseTransformation_hom (i : (cutBaseTransformation hc hμ hΩ).ι) :
     (cutBaseTransformation hc hμ hΩ).hom i = cutBaseHom hc hμ hΩ :=
   (rfl)
 
-/-- `cutBaseTransformation` transfers `U` to `U.cutBase hc hμ`. -/
+/-- {name}`cutBaseTransformation` transfers {lean}`U` to {lean}`U.cutBase hc hμ`. -/
 @[simp]
 theorem cutBaseTransformation_transfer (U : Ω.Solution) :
     (cutBaseTransformation hc hμ hΩ).transfer U =
@@ -835,14 +867,14 @@ theorem cutBaseTransformation_transfer (U : Ω.Solution) :
         U.cutBase hc hμ⟩ :=
   (rfl)
 
-/-- `cutBaseTransformation hc hμ hΩ` has a successor if and only if `Ω.cutBase p μ q hc hμ` is
-formally consistent. -/
+/-- {lean}`cutBaseTransformation hc hμ hΩ` has a successor if and only if
+{lean}`Ω.cutBase p μ q hc hμ` is formally consistent. -/
 theorem nonempty_cutBaseTransformation_iff :
     Nonempty (cutBaseTransformation hc hμ hΩ).ι ↔ (Ω.cutBase p μ q hc hμ).IsFormallyConsistent :=
   ⟨fun ⟨i⟩ => (cutBaseTransformation hc hμ hΩ).isFormallyConsistent_target i,
     fun h => ⟨cutBaseTransformationIndex hc hμ hΩ h⟩⟩
 
-/-- **ET1 transfers solutions uniquely.** -/
+/-- *ET1 transfers solutions uniquely.* -/
 theorem transfersUniquely_cutBaseTransformation :
     (cutBaseTransformation hc hμ hΩ).TransfersUniquely :=
   Transformation.transfersUniquely_of_subsingleton _
@@ -853,9 +885,9 @@ end Transformation
 
 section Examples
 
-/-- The formally consistent generalised equation `h₀h₁ = h₂h₃` with connection `(1, μ, 3)`
-(`h₀ = h₂`): after cutting `μ = [0, 2]` at `1`, the cut boundaries `1` and `3` become closed
-(a *crease*). -/
+/-- The formally consistent generalised equation $`h_0h_1 = h_2h_3` with connection $`(1, \mu, 3)`
+($`h_0 = h_2`): after cutting $`\mu = [0, 2]` at $`1`, the cut boundaries $`1` and $`3` become
+closed (a _crease_). -/
 private abbrev creaseExample : GenEq (Fin 2) where
   numItems := 4
   numBases := 2

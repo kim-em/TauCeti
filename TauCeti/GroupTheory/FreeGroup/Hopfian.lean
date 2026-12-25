@@ -15,37 +15,43 @@ import TauCeti.GroupTheory.FreeGroup.Basis
 import TauCeti.GroupTheory.FreeGroup.Rank
 import TauCeti.GroupTheory.FreeGroup.ResiduallyP
 import TauCeti.GroupTheory.ResiduallyFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjections between free groups of the same finite rank are injective
 
 Free groups are residually finite, and a finitely generated residually finite group is Hopfian
-(Malcev): each of its surjective endomorphisms is injective. Consequently, if `FreeGroup α` with
-`α` finite surjects onto a group with a free basis `ι` having at least as many elements as `α`,
-the surjection is an isomorphism. This is the usual way to recognise that a generating family of
-the right cardinality is a free basis. Together with the Nielsen–Schreier theorem, it shows that a
-homomorphism from `FreeGroup α` to a free group is injective as soon as every homomorphism
-`FreeGroup α →* ℤ/2` factors through it. Hopficity also gives the automorphism criterion: for a
-finite free basis, an endomorphism is an automorphism exactly when the images of the basis
-elements generate.
+(Malcev): each of its surjective endomorphisms is injective. Consequently, if
+{forward_lean}`FreeGroup α` with $`\alpha` finite surjects onto a group with a free basis $`\iota`
+having at least as many elements as $`\alpha`, the surjection is an isomorphism. This is the usual
+way to recognise that a generating family of the right cardinality is a free basis. Together with
+the Nielsen–Schreier theorem, it shows that a homomorphism from {forward_lean}`FreeGroup α` to a
+free group is injective as soon as every homomorphism from $`\operatorname{FreeGroup}(\alpha)` to
+$`\mathbb{Z}/2` factors through it. Hopficity also gives the automorphism criterion: for a finite
+free basis, an endomorphism is an automorphism exactly when the images of the basis elements
+generate.
 
 ## Main results
 
-* `FreeGroupBasis.injective_of_surjective_of_card_le`: a surjection from `FreeGroup α` onto a group
-  with a free basis `ι`, where `#α ≤ #ι`, is injective.
-* `FreeGroupBasis.bijective_iff_closure_range_eq_top`: for a finite free basis `b`, an
-  endomorphism is bijective iff the images of the basis elements `b i` generate.
-* `IsFreeGroup.injective_of_forall_exists_comp_eq`: a homomorphism from `FreeGroup α` to a free
-  group is injective if every homomorphism `FreeGroup α →* ℤ/2` factors through it.
-* `PresentedGroup.not_isFreeGroup`: a group presented on finitely many generators, with a
-  nontrivial relator, all of whose relators die in `ℤ/2` under every assignment of the generators,
-  is not free.
+* {forward}`FreeGroupBasis.injective_of_surjective_of_card_le`: a surjection from
+  {forward_lean}`FreeGroup α` onto a group with a free basis $`\iota`, where
+  {forward_lean}`Nat.card α ≤ Nat.card ι`, is injective.
+* {forward}`FreeGroupBasis.bijective_iff_closure_range_eq_top`: for a finite free basis $`b`, an
+  endomorphism is bijective iff the images of the basis elements $`b(i)` generate.
+* {forward}`IsFreeGroup.injective_of_forall_exists_comp_eq`: a homomorphism from
+  {forward_lean}`FreeGroup α` to a free group is injective if every homomorphism
+  from $`\operatorname{FreeGroup}(\alpha)` to $`\mathbb{Z}/2` factors through it.
+* {forward}`PresentedGroup.not_isFreeGroup`: a group presented on finitely many generators, with a
+  nontrivial relator, all of whose relators die in $`\mathbb{Z}/2` under every assignment of the
+  generators, is not free.
 
 ## References
 
-* A. I. Malcev, *On isomorphic matrix representations of infinite groups*, Mat. Sb. 8 (50)
+* A. I. Malcev, _On isomorphic matrix representations of infinite groups_, Mat. Sb. 8 (50)
   (1940), 405–422.
-* R. C. Lyndon, P. E. Schupp, *Combinatorial group theory*, Springer (1977), Chapter I,
+* R. C. Lyndon, P. E. Schupp, _Combinatorial group theory_, Springer (1977), Chapter I,
   Proposition 3.5.
 -/
 
@@ -55,8 +61,9 @@ namespace FreeGroupBasis
 
 variable {ι α H : Type*} [Group H] {f : FreeGroup α →* H}
 
-/-- **Free groups of finite rank are Hopfian.** A surjection from the free group on a finite type
-`α` onto a group with a free basis `ι` is injective as soon as `#α ≤ #ι`. -/
+/-- *Free groups of finite rank are Hopfian.* A surjection from the free group on a finite type
+{lean}`α` onto a group with a free basis {lean}`ι` is injective as soon as
+{forward_lean}`Nat.card α ≤ Nat.card ι`. -/
 theorem injective_of_surjective_of_card_le (b : FreeGroupBasis ι H) [Finite α]
     (hf : Function.Surjective f) (h : Nat.card α ≤ Nat.card ι) : Function.Injective f := by
   have := b.finite_of_surjective hf
@@ -74,8 +81,9 @@ namespace IsFreeGroup
 
 variable {α H : Type*} [Group H] [IsFreeGroup H] {f : FreeGroup α →* H}
 
-/-- A homomorphism from the free group on a finite type `α` to a free group is injective as soon
-as every homomorphism `FreeGroup α →* ℤ/2` factors through it. -/
+/-- A homomorphism from the free group on a finite type {lean}`α` to a free group is injective as
+soon as every homomorphism from $`\operatorname{FreeGroup}(\alpha)` to $`\mathbb{Z}/2` factors
+through it. -/
 theorem injective_of_forall_exists_comp_eq [Finite α]
     (h : ∀ v : α → Multiplicative (ZMod 2),
       ∃ φ : H →* Multiplicative (ZMod 2), φ.comp f = FreeGroup.lift v) :
@@ -96,8 +104,8 @@ namespace PresentedGroup
 variable {α : Type*} [Finite α] {rels : Set (FreeGroup α)}
 
 /-- If a group presented on finitely many generators is free, and every assignment of elements of
-`ℤ/2` to the generators kills the relators, then the presentation map from the free group on the
-generators is injective. -/
+$`\mathbb{Z}/2` to the generators kills the relators, then the presentation map from the free group
+on the generators is injective. -/
 theorem injective_mk_of_isFreeGroup [IsFreeGroup (PresentedGroup rels)]
     (h : ∀ v : α → Multiplicative (ZMod 2), ∀ r ∈ rels, FreeGroup.lift v r = 1) :
     Function.Injective (mk rels) :=
@@ -105,7 +113,7 @@ theorem injective_mk_of_isFreeGroup [IsFreeGroup (PresentedGroup rels)]
     fun _ ↦ (toGroup.of (h v)).trans FreeGroup.lift_apply_of.symm⟩
 
 /-- A group presented on finitely many generators is not free if it has a nontrivial relator and
-every assignment of elements of `ℤ/2` to the generators kills the relators. -/
+every assignment of elements of $`\mathbb{Z}/2` to the generators kills the relators. -/
 theorem not_isFreeGroup
     (h : ∀ v : α → Multiplicative (ZMod 2), ∀ r ∈ rels, FreeGroup.lift v r = 1)
     {r : FreeGroup α} (hr : r ∈ rels) (hr1 : r ≠ 1) : ¬IsFreeGroup (PresentedGroup rels) :=
@@ -117,8 +125,9 @@ namespace FreeGroupBasis
 
 variable {α H : Type*} [Group H]
 
-/-- **Automorphism criterion.** For a group `H` with a free basis `b` indexed by a finite type, an
-endomorphism of `H` is bijective exactly when the images of the basis elements generate `H`. -/
+/-- *Automorphism criterion.* For a group {lean}`H` with a free basis {lean}`b` indexed by a finite
+type, an endomorphism of {lean}`H` is bijective exactly when the images of the basis elements
+generate {lean}`H`. -/
 theorem bijective_iff_closure_range_eq_top (b : FreeGroupBasis α H) [Finite α] (φ : H →* H) :
     Function.Bijective φ ↔ Subgroup.closure (Set.range (φ ∘ b)) = ⊤ := by
   rw [Set.range_comp, ← MonoidHom.map_closure, b.closure_range_eq_top, ← MonoidHom.range_eq_map,

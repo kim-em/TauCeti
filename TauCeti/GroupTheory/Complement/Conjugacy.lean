@@ -14,34 +14,38 @@ import TauCeti.GroupTheory.Coset.Card
 import TauCeti.GroupTheory.Index.Basic
 import TauCeti.GroupTheory.NormalSubgroup.MinimalNormal
 import TauCeti.GroupTheory.PGroup.Coset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy of coprime complements
 
-Let `N` be a normal subgroup of a group `G` whose order is coprime to its index. Mathlib proves
-that `N` has a complement (`Subgroup.exists_right_complement'_of_coprime`, the Schur–Zassenhaus
-theorem). This file proves the conjugacy half: if `N` or `G ⧸ N` is solvable, any two complements
-of `N` are conjugate by an element of `N`.
+Let $`N` be a normal subgroup of a group $`G` whose order is coprime to its index. Mathlib proves
+that $`N` has a complement ({name}`Subgroup.exists_right_complement'_of_coprime`, the
+Schur–Zassenhaus theorem). This file proves the conjugacy half: if $`N` or $`G / N` is solvable, any
+two complements of $`N` are conjugate by an element of $`N`.
 
-For abelian `N`, a complement `K` is the stabilizer of its own class in Mathlib's
-`Subgroup.QuotientDiff`, on which `N` acts transitively (`Subgroup.exists_smul_eq`); conjugating
-the base point conjugates the stabilizer. For solvable `N`, one passes to the quotient by an
-abelian minimal normal subgroup `A ≤ N` and finishes with the abelian case inside the subgroup
-`K ⊔ A`. For solvable `G ⧸ N`, a nontrivial normal `p`-subgroup `Q` of one complement lies in a
-conjugate `K₁` of the other (as `p` does not divide `|N|`), and `K₁` normalizes `Q`; one then
-applies induction either in `G ⧸ Q`, when `Q` is normal, or in the normalizer of `Q`.
+For abelian $`N`, a complement $`K` is the stabilizer of its own class in Mathlib's
+{name}`Subgroup.QuotientDiff`, on which $`N` acts transitively ({name}`Subgroup.exists_smul_eq`);
+conjugating the base point conjugates the stabilizer. For solvable $`N`, one passes to the quotient
+by an abelian minimal normal subgroup $`A \le N` and finishes with the abelian case inside the
+subgroup $`K \sqcup A`. For solvable $`G / N`, a nontrivial normal $`p`-subgroup $`Q` of one
+complement lies in a conjugate $`K_1` of the other (as $`p` does not divide $`|N|`), and $`K_1`
+normalizes $`Q`; one then applies induction either in $`G / Q`, when $`Q` is normal, or in the
+normalizer of $`Q`.
 
 ## Main results
 
-* `Subgroup.IsComplement'.exists_mem_conj_smul_eq_of_isSolvable`: complements of a solvable normal
-  subgroup of coprime order and index are conjugate.
-* `Subgroup.IsComplement'.exists_mem_conj_smul_eq_of_isSolvable_quotient`: complements of a normal
-  subgroup of coprime order and index with solvable quotient are conjugate.
+* {forward}`Subgroup.IsComplement'.exists_mem_conj_smul_eq_of_isSolvable`: complements of a solvable
+  normal subgroup of coprime order and index are conjugate.
+* {forward}`Subgroup.IsComplement'.exists_mem_conj_smul_eq_of_isSolvable_quotient`: complements of a
+  normal subgroup of coprime order and index with solvable quotient are conjugate.
 
 ## References
 
-* L. Ribes, P. Zalesskii, *Profinite Groups*, 2nd ed., Springer, 2010, Theorem 2.3.15.
-* I. M. Isaacs, *Finite Group Theory*, Graduate Studies in Mathematics 92, American Mathematical
+* L. Ribes, P. Zalesskii, _Profinite Groups_, 2nd ed., Springer, 2010, Theorem 2.3.15.
+* I. M. Isaacs, _Finite Group Theory_, Graduate Studies in Mathematics 92, American Mathematical
   Society, 2008, Chapter 3.
 -/
 
@@ -55,8 +59,8 @@ universe u
 
 variable {G : Type*} [Group G] {N H K : Subgroup G}
 
-/-- Two complements of `N` are conjugate by an element of `N` when `N` is trivial or the whole
-group, for then they coincide. -/
+/-- Two complements of {lean}`N` are conjugate by an element of {lean}`N` when {lean}`N` is trivial
+or the whole group, for then they coincide. -/
 private theorem IsComplement'.exists_mem_conj_smul_eq_of_eq_bot_or_eq_top (hH : N.IsComplement' H)
     (hK : N.IsComplement' K) (h : N = ⊥ ∨ N = ⊤) : ∃ n ∈ N, MulAut.conj n • H = K := by
   refine ⟨1, one_mem N, ?_⟩
@@ -79,13 +83,14 @@ section Abelian
 
 open MulAction MulOpposite
 
-/-- The class in `N.QuotientDiff` of a complement of `N`, viewed as a left transversal. -/
+/-- The class in {lean}`N.QuotientDiff` of a complement of {lean}`N`, viewed as a left transversal.
+-/
 private noncomputable def IsComplement'.quotientDiffMk [IsMulCommutative N] [N.FiniteIndex]
     (hK : N.IsComplement' K) : N.QuotientDiff :=
   Quotient.mk'' ⟨(K : Set G), hK.symm⟩
 
-/-- A complement `K` of an abelian normal subgroup `N` of coprime order and index is the
-stabilizer of its class in `N.QuotientDiff`. -/
+/-- A complement {lean}`K` of an abelian normal subgroup {lean}`N` of coprime order and index is the
+stabilizer of its class in {lean}`N.QuotientDiff`. -/
 private theorem IsComplement'.eq_stabilizer_quotientDiffMk [N.Normal] [IsMulCommutative N]
     [N.FiniteIndex] (hcop : Nat.Coprime (Nat.card N) N.index) (hK : N.IsComplement' K) :
     K = stabilizer G hK.quotientDiffMk := by
@@ -98,7 +103,7 @@ private theorem IsComplement'.eq_stabilizer_quotientDiffMk [N.Normal] [IsMulComm
 
 /-- Complements of an abelian normal subgroup whose order is coprime to its index are conjugate by
 an element of the subgroup. This is the base case of
-`Subgroup.IsComplement'.exists_mem_conj_smul_eq_of_isSolvable`. -/
+{forward}`Subgroup.IsComplement'.exists_mem_conj_smul_eq_of_isSolvable`. -/
 private theorem IsComplement'.exists_mem_conj_smul_eq_of_isMulCommutative [N.Normal]
     [IsMulCommutative N] (hcop : Nat.Coprime (Nat.card N) N.index) (hH : N.IsComplement' H)
     (hK : N.IsComplement' K) :
@@ -158,18 +163,18 @@ private theorem exists_conj_smul_eq_of_isSolvable_of_finite {G : Type u} [Group 
   exact ⟨z * y, by
     rw [map_mul, mul_smul, conj_smul_eq_of_conj_smul_subgroupOf_eq hH₁L le_sup_left z hz]⟩
 
-/-- **Conjugacy of coprime complements, solvable normal subgroup.** If `N` is a solvable normal
-subgroup whose order is coprime to its index, any two complements of `N` are conjugate by an
-element of `N`. -/
+/-- *Conjugacy of coprime complements, solvable normal subgroup.* If {lean}`N` is a solvable normal
+subgroup whose order is coprime to its index, any two complements of {lean}`N` are conjugate by an
+element of {lean}`N`. -/
 theorem IsComplement'.exists_mem_conj_smul_eq_of_isSolvable [N.Normal] [Group.IsSolvable N]
     (hcop : Nat.Coprime (Nat.card N) N.index) (hH : N.IsComplement' H) (hK : N.IsComplement' K) :
     ∃ n ∈ N, MulAut.conj n • H = K :=
   exists_mem_conj_smul_eq_of_finite hcop hH hK fun _ =>
     exists_conj_smul_eq_of_isSolvable_of_finite hcop hH hK
 
-/-- Let `Q ≤ H` be a nontrivial `p`-subgroup normalized by a complement `H` of the normal
-subgroup `N`, where `|N|` and `|H|` are coprime. Then some conjugate of any other complement `K`
-contains `Q` and normalizes it. -/
+/-- Let $`Q \le H` be a nontrivial {lean}`p`-subgroup normalized by a complement {lean}`H` of the
+normal subgroup {lean}`N`, where $`|N|` and $`|H|` are coprime. Then some conjugate of any other
+complement {lean}`K` contains {lean}`Q` and normalizes it. -/
 private theorem IsComplement'.exists_le_conj_smul_le_normalizer [N.Normal] [Finite G] {p : ℕ}
     [Fact p.Prime] {Q : Subgroup G} (hH : N.IsComplement' H) (hK : N.IsComplement' K)
     (hcop : Nat.Coprime (Nat.card N) (Nat.card H)) (hQp : IsPGroup p Q) (hQ1 : Q ≠ ⊥)
@@ -232,9 +237,9 @@ private theorem exists_conj_smul_eq_of_isSolvable_right_of_finite {G : Type u} [
     obtain ⟨z, hz⟩ := ih _ hcard hcopL hc (hK₁.subgroupOf_of_le hK₁Q) rfl
     exact ⟨z, conj_smul_eq_of_conj_smul_subgroupOf_eq hHQ hK₁Q z hz⟩
 
-/-- **Conjugacy of coprime complements, solvable quotient.** If `N` is a normal subgroup whose
-order is coprime to its index and `G ⧸ N` is solvable, any two complements of `N` are conjugate by
-an element of `N`. -/
+/-- *Conjugacy of coprime complements, solvable quotient.* If {lean}`N` is a normal subgroup whose
+order is coprime to its index and $`G / N` is solvable, any two complements of {lean}`N` are
+conjugate by an element of {lean}`N`. -/
 theorem IsComplement'.exists_mem_conj_smul_eq_of_isSolvable_quotient [N.Normal]
     [Group.IsSolvable (G ⧸ N)] (hcop : Nat.Coprime (Nat.card N) N.index) (hH : N.IsComplement' H)
     (hK : N.IsComplement' K) : ∃ n ∈ N, MulAut.conj n • H = K :=

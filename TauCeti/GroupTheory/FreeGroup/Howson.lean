@@ -8,6 +8,9 @@ module
 public import TauCeti.Combinatorics.Graph.Stallings.Construction
 public import TauCeti.Combinatorics.Graph.Stallings.Product
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Howson property of free groups
@@ -20,13 +23,13 @@ darts. A graph with finitely many darts accepts a finitely generated subgroup.
 
 ## Main results
 
-* `Subgroup.FG.inf_of_isFreeGroup`: Howson's theorem.
+* {forward}`Subgroup.FG.inf_of_isFreeGroup`: Howson's theorem.
 
 ## References
 
-* A. G. Howson, *On the intersection of finitely generated free groups*, J. London Math. Soc. 29
+* A. G. Howson, _On the intersection of finitely generated free groups_, J. London Math. Soc. 29
   (1954), 428–434.
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 9, Proposition 9.4 and Corollary 9.5.
 -/
 
@@ -34,7 +37,7 @@ public section
 
 open TauCeti
 
-/-- **Howson's theorem**: in a free group, the intersection of two finitely generated subgroups
+/-- *Howson's theorem*: in a free group, the intersection of two finitely generated subgroups
 is finitely generated. -/
 theorem Subgroup.FG.inf_of_isFreeGroup {G : Type*} [Group G] [IsFreeGroup G]
     {H K : Subgroup G} (hH : H.FG) (hK : K.FG) : (H ⊓ K).FG := by

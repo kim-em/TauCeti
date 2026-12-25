@@ -7,11 +7,14 @@ module
 
 public import TauCeti.GroupTheory.BranchTuple.BraidOrbitMonoid
 public import TauCeti.GroupTheory.BranchTuple.Hurwitz.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Braid orbits of the marked Hurwitz fibre
 
-`ConjClasses.hurwitzFiberOrbitEquiv` identifies the orbits of the marked fibre with the
+{forward}`ConjClasses.hurwitzFiberOrbitEquiv` identifies the orbits of the marked fibre with the
 words of the corresponding length in the braid-orbit monoid. This gives the indexing set
 for the homogeneous basis of the component ring.
 -/

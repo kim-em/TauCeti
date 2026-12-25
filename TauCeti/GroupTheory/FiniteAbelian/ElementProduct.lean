@@ -8,22 +8,26 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Defs
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import TauCeti.Algebra.BigOperators.Finset.Involution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Product of all elements of a finite commutative group
 
-In a finite commutative group `G`, pairing each element with its inverse cancels all elements
-satisfying `g * g ≠ 1`, reducing `∏ g : G, g` to the product over the `2`-torsion subgroup
-`S = {g : G | g * g = 1}`. If `G` has a unique element `x` of order `2`, then `S = {1, x}` and
-the product is `x ≠ 1`. Otherwise, either `S = {1}` or `S` contains two distinct nonidentity
-elements `x` and `y`; for any nonidentity `a ∈ S`, left multiplication by `a` partitions `S` into
-two-element orbits whose products equal `a`, so `Finset.prod_mem_of_involution` places the product
-in the submonoid `{1, a}`. Taking `a = x` and `a = y` forces `∏ g : G, g = 1`.
+In a finite commutative group $`G`, pairing each element with its inverse cancels all elements
+satisfying $`g \cdot g \ne 1`, reducing $`\prod_{g \in G} g` to the product over the $`2`-torsion
+subgroup $`S = \{g \in G \mid g \cdot g = 1\}`. If $`G` has a unique element $`x` of order $`2`,
+then $`S = \{1, x\}` and the product is $`x \ne 1`. Otherwise, either $`S = \{1\}` or $`S` contains
+two distinct nonidentity elements $`x` and $`y`; for any nonidentity $`a \in S`, left multiplication
+by $`a` partitions $`S` into two-element orbits whose products equal $`a`, so
+{name}`Finset.prod_mem_of_involution` places the product in the submonoid $`\{1, a\}`. Taking
+$`a = x` and $`a = y` forces $`\prod_{g \in G} g = 1`.
 
 ## Main results
 
-* `CommGroup.prod_univ_eq_one_iff`: `∏ g : G, g = 1` if and only if `G` does not have a unique
-  element of order `2` (additively, `AddCommGroup.sum_univ_eq_zero_iff`).
+* {forward}`CommGroup.prod_univ_eq_one_iff`: $`\prod_{g \in G} g = 1` if and only if $`G` does not
+  have a unique element of order $`2` (additively, {forward}`AddCommGroup.sum_univ_eq_zero_iff`).
 -/
 
 public section
@@ -42,11 +46,11 @@ private theorem prod_univ_eq_prod_filter_mul_self_eq_one {G : Type*} [CommGroup 
       rw [← mul_inv, inv_eq_one]; exact (Finset.mem_filter.mp hg).2⟩)
     (fun g _ ↦ inv_inv g)
 
-/-- **The product of all elements of a finite commutative group is `1` if and only if the group
-does not have a unique element of order `2`.** -/
+/-- *The product of all elements of a finite commutative group is $`1` if and only if the group
+does not have a unique element of order $`2`.* -/
 @[to_additive
-  /-- **The sum of all elements of a finite commutative additive group is `0` if and only if the
-  group does not have a unique element of order `2`.** -/]
+  /-- *The sum of all elements of a finite commutative additive group is `0` if and only if the
+  group does not have a unique element of order `2`.* -/]
 theorem prod_univ_eq_one_iff {G : Type*} [CommGroup G] [Fintype G] :
     ∏ g : G, g = 1 ↔ ¬ ∃! x : G, x ≠ 1 ∧ x * x = 1 := by
   classical

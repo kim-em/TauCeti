@@ -10,26 +10,31 @@ public import Mathlib.LinearAlgebra.Basis.Submodule
 import Mathlib.Data.DFinsupp.FiniteInfinite
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 import TauCeti.Algebra.Group.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral basis of the dual of a finitely generated abelian group
 
-Let `H` be a finitely generated abelian group and `K` a division ring of characteristic zero, such
-as `ℝ`. The homomorphisms `H →+ K` form a finite-dimensional `K`-vector space, and the
-integer-valued ones form a lattice in it: they are the `ℤ`-span of a `K`-basis
-(`AddCommGroup.exists_basis_addMonoidHom`). The coordinates of `f : H →+ K` in this basis are
-its values `f c₁, …, f c_n` at suitable elements `c₁, …, c_n` of `H`.
+Let $`H` be a finitely generated abelian group and $`K` a division ring of characteristic zero, such
+as $`\mathbb{R}`. The homomorphisms from $`H` to $`K` form a finite-dimensional $`K`-vector space,
+and the integer-valued ones form a lattice in it: they are the $`\mathbb{Z}`-span of a $`K`-basis
+({forward}`AddCommGroup.exists_basis_addMonoidHom`). The coordinates of a homomorphism $`f` from
+$`H` to $`K` in this basis are its values $`f c_1, \ldots, f c_n` at suitable elements
+$`c_1, \ldots, c_n` of $`H`.
 
-Torsion elements of `H` contribute nothing: a homomorphism into a torsion-free group is determined
-by its values on the free part of a splitting `H ≃ ℤⁿ × T` with `T` finite
-(`AddMonoidHom.apply_symm_zero_eq_zero`, `AddMonoidHom.apply_eq_apply_symm_fst`,
-`AddMonoidHom.apply_eq_sum_zsmul_of_addEquiv`). The basis vectors are the coordinate functionals
-of the free part of `H`, read through the structure theorem
-`AddCommGroup.equiv_free_prod_directSum_zmod`.
+Torsion elements of $`H` contribute nothing: a homomorphism into a torsion-free group is determined
+by its values on the free part of a splitting $`H \simeq \mathbb{Z}^n \times T` with $`T` finite
+({forward}`AddMonoidHom.apply_symm_zero_eq_zero`, {forward}`AddMonoidHom.apply_eq_apply_symm_fst`,
+{forward}`AddMonoidHom.apply_eq_sum_zsmul_of_addEquiv`). The basis vectors are the coordinate
+functionals of the free part of $`H`, read through the structure theorem
+{name}`AddCommGroup.equiv_free_prod_directSum_zmod`.
 
-A typical instance is the first singular homology group `H = H₁(M; ℤ)` of a compact manifold. With
-`K = ℝ`, the vector space `H →+ ℝ` is the first de Rham cohomology of `M`, and the integer-valued
-homomorphisms are the classes with integral periods.
+A typical instance is the first singular homology group $`H = H_1(M; \mathbb{Z})` of a compact
+manifold. With $`K = \mathbb{R}`, the vector space of homomorphisms from $`H` to $`\mathbb{R}` is
+the first de Rham cohomology of $`M`, and the integer-valued homomorphisms are the classes with
+integral periods.
 -/
 
 public section
@@ -38,27 +43,28 @@ open Module Submodule
 
 namespace AddMonoidHom
 
-/-- If `e : H ≃+ F × T` splits `H` into a factor `F` and a finite group `T`, then a homomorphism
-`f` from `H` into an abelian group without torsion kills the `T`-factor. -/
+/-- If {lean}`e : H ≃+ F × T` splits {lean}`H` into a factor {lean}`F` and a finite group {lean}`T`,
+then a homomorphism {lean}`f` from {lean}`H` into an abelian group without torsion kills the
+{lean}`T`-factor. -/
 theorem apply_symm_zero_eq_zero {H F T G : Type*} [AddCommGroup H] [AddCommGroup F]
     [AddCommGroup T] [Finite T] [AddCommGroup G] [HasUniqueDiv G] (e : H ≃+ F × T) (f : H →+ G)
     (t : T) : f (e.symm (0, t)) = 0 :=
   (f.isOfFinAddOrder ((e.symm.toAddMonoidHom.comp (AddMonoidHom.inr _ _)).isOfFinAddOrder
     (isOfFinAddOrder_of_finite t))).eq_zero'
 
-/-- **A homomorphism into a torsion-free group only sees the free part.** If `e : H ≃+ F × T`
-splits `H` into a factor `F` and a finite group `T`, then a homomorphism `f` from `H` into an
-abelian group without torsion kills the `T`-component: `f x` only depends on the `F`-component of
-`e x`. -/
+/-- *A homomorphism into a torsion-free group only sees the free part.* If {lean}`e : H ≃+ F × T`
+splits {lean}`H` into a factor {lean}`F` and a finite group {lean}`T`, then a homomorphism {lean}`f`
+from {lean}`H` into an abelian group without torsion kills the {lean}`T`-component: {lean}`f x` only
+depends on the {lean}`F`-component of {lean}`e x`. -/
 theorem apply_eq_apply_symm_fst {H F T G : Type*} [AddCommGroup H] [AddCommGroup F]
     [AddCommGroup T] [Finite T] [AddCommGroup G] [HasUniqueDiv G] (e : H ≃+ F × T) (f : H →+ G)
     (x : H) : f x = f (e.symm ((e x).1, 0)) :=
   f.apply_eq_apply_symm_fst_of_forall e (f.apply_symm_zero_eq_zero e) x
 
-/-- If `e : H ≃+ (Fin n →₀ ℤ) × T` splits `H` into a free part and a finite group `T`, as in the
-structure theorem `AddCommGroup.equiv_free_prod_directSum_zmod`, then a homomorphism `f` from `H`
-into an abelian group without torsion is determined by its values on the elements
-`e.symm (single i 1, 0)` of the free part. -/
+/-- If {lean}`e : H ≃+ (Fin n →₀ ℤ) × T` splits {lean}`H` into a free part and a finite group
+{lean}`T`, as in the structure theorem {name}`AddCommGroup.equiv_free_prod_directSum_zmod`, then a
+homomorphism {lean}`f` from {lean}`H` into an abelian group without torsion is determined by its
+values on the elements {lean}`fun i => e.symm (Finsupp.single i 1, 0)` of the free part. -/
 theorem apply_eq_sum_zsmul_of_addEquiv {H T G : Type*} [AddCommGroup H] [AddCommGroup T] [Finite T]
     [AddCommGroup G] [HasUniqueDiv G] {n : ℕ} (e : H ≃+ (Fin n →₀ ℤ) × T) (f : H →+ G) (x : H) :
     f x = ∑ i, (e x).1 i • f (e.symm (Finsupp.single i 1, 0)) := by
@@ -78,10 +84,10 @@ namespace AddCommGroup
 
 variable (K H : Type*) [DivisionRing K] [CharZero K] [AddCommGroup H] [AddGroup.FG H]
 
-/-- **The dual of a finitely generated abelian group in characteristic zero has an integral
-basis.** For a finitely generated abelian group `H`, the `K`-vector space `H →+ K` has a
-basis `b` whose coordinates are evaluations at elements `c i` of `H`, and whose `ℤ`-span is
-exactly the set of integer-valued homomorphisms. -/
+/-- *The dual of a finitely generated abelian group in characteristic zero has an integral basis.*
+For a finitely generated abelian group {lean}`H`, the {lean}`K`-vector space {lean}`H →+ K` has a
+basis $`b` whose coordinates are evaluations at elements $`c(i)` of {lean}`H`, and whose
+$`\mathbb{Z}`-span is exactly the set of integer-valued homomorphisms. -/
 theorem exists_basis_addMonoidHom :
     ∃ (n : ℕ) (c : Fin n → H) (b : Basis (Fin n) K (H →+ K)),
       (∀ f i, b.repr f i = f (c i)) ∧

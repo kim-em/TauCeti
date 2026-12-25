@@ -7,6 +7,8 @@ module
 
 public import TauCeti.GroupTheory.FreeGroup.CyclicallyReduced
 
+set_option doc.verso true
+
 /-!
 # Bounds on root exponents in a free group
 
@@ -14,7 +16,7 @@ The cyclically reduced part of a nonidentity word has positive length. Consequen
 the exponent of any positive power representing a nonidentity element is bounded by
 the length of that element's reduced word.
 
-The length calculation is in `TauCeti.GroupTheory.FreeGroup.CyclicallyReduced`.
+The length calculation is in {module}`TauCeti.GroupTheory.FreeGroup.CyclicallyReduced`.
 -/
 
 public section

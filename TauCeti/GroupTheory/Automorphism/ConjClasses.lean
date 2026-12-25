@@ -9,30 +9,35 @@ public import Mathlib.Algebra.Group.Subgroup.Lattice
 public import Mathlib.GroupTheory.GroupAction.Defs
 public import TauCeti.Algebra.Group.Conj
 public import Mathlib.Algebra.Group.Subgroup.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms fixing the conjugacy classes of a family
 
-For a family `p` of elements of a group `G`, `TauCeti.autFixingConjClasses p` is the subgroup of
-automorphisms of `G` sending each `p i` to a conjugate of itself. In terms of the action of
-`MulAut G` on `ConjClasses G` (`TauCeti.instMulActionMulAutConjClasses`) it is the intersection of
-the stabilizers of the classes of the `p i`. It contains every inner automorphism, and it is
-everything when the family is empty.
+For a family $`p` of elements of a group $`G`, {forward}`TauCeti.autFixingConjClasses` of $`p` is
+the subgroup of automorphisms of $`G` sending each $`p(i)` to a conjugate of itself. In terms of the
+action of $`\operatorname{MulAut}(G)` on {name}`ConjClasses` of $`G`
+({name}`TauCeti.instMulActionMulAutConjClasses`) it is the intersection of the stabilizers of the
+classes of the $`p(i)`. It contains every inner automorphism, and it is everything when the family
+is empty.
 
 ## Main definitions
 
-* `TauCeti.autFixingConjClasses`: the automorphisms fixing the conjugacy class of every member
-  of a family.
+* {forward}`TauCeti.autFixingConjClasses`: the automorphisms fixing the conjugacy class of every
+  member of a family.
 
 ## Main results
 
-* `TauCeti.autFixingConjClasses_eq_iInf_stabilizer`: the subgroup is the intersection of the
-  stabilizers of the classes `ConjClasses.mk (p i)`.
-* `TauCeti.range_conj_le_autFixingConjClasses`: inner automorphisms fix every conjugacy class.
-* `TauCeti.isConj_apply_iff_of_mem_autFixingConjClasses`: an automorphism in the subgroup does
-  not change which elements `p i` is conjugate to.
-* `TauCeti.map_apply_of_mem_autFixingConjClasses`: a homomorphism to a commutative monoid takes
-  the same value on `p i` and on its image under an automorphism in the subgroup.
+* {forward}`TauCeti.autFixingConjClasses_eq_iInf_stabilizer`: the subgroup is the intersection of
+  the stabilizers of the classes {name}`ConjClasses.mk` applied to $`p(i)`.
+* {forward}`TauCeti.range_conj_le_autFixingConjClasses`: inner automorphisms fix every conjugacy
+  class.
+* {forward}`TauCeti.isConj_apply_iff_of_mem_autFixingConjClasses`: an automorphism in the subgroup
+  does not change which elements $`p(i)` is conjugate to.
+* {forward}`TauCeti.map_apply_of_mem_autFixingConjClasses`: a homomorphism to a commutative monoid
+  takes the same value on $`p(i)` and on its image under an automorphism in the subgroup.
 -/
 
 public section
@@ -41,7 +46,8 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] {ι : Type*}
 
-/-- The automorphisms of `G` sending each member `p i` of a family to a conjugate of `p i`. -/
+/-- The automorphisms of {lean}`G` sending each member $`p(i)` of a family to a conjugate of
+$`p(i)`. -/
 def autFixingConjClasses (p : ι → G) : Subgroup (MulAut G) where
   carrier := {φ | ∀ i, IsConj (φ (p i)) (p i)}
   one_mem' _ := IsConj.refl _
@@ -55,14 +61,14 @@ variable {p : ι → G} {φ : MulAut G}
 theorem mem_autFixingConjClasses : φ ∈ autFixingConjClasses p ↔ ∀ i, IsConj (φ (p i)) (p i) :=
   Iff.rfl
 
-/-- Membership in `autFixingConjClasses p` through the action of `MulAut G` on conjugacy
+/-- Membership in {lean}`autFixingConjClasses p` through the action of {lean}`MulAut G` on conjugacy
 classes. -/
 theorem mem_autFixingConjClasses_iff_smul :
     φ ∈ autFixingConjClasses p ↔ ∀ i, φ • ConjClasses.mk (p i) = ConjClasses.mk (p i) := by
   simp [ConjClasses.mk_eq_mk_iff_isConj]
 
-/-- `autFixingConjClasses p` is the intersection of the stabilizers of the conjugacy classes of
-the `p i`. -/
+/-- {lean}`autFixingConjClasses p` is the intersection of the stabilizers of the conjugacy classes
+of the $`p(i)`. -/
 theorem autFixingConjClasses_eq_iInf_stabilizer (p : ι → G) :
     autFixingConjClasses p = ⨅ i, MulAction.stabilizer (MulAut G) (ConjClasses.mk (p i)) := by
   ext φ
@@ -79,14 +85,14 @@ theorem autFixingConjClasses_of_isEmpty [IsEmpty ι] (p : ι → G) :
     autFixingConjClasses p = ⊤ :=
   eq_top_iff.2 fun _ _ i ↦ isEmptyElim i
 
-/-- An automorphism fixing the class of `p i` does not change which elements `p i` is conjugate
-to. -/
+/-- An automorphism fixing the class of {lean}`p i` does not change which elements {lean}`p i` is
+conjugate to. -/
 theorem isConj_apply_iff_of_mem_autFixingConjClasses (hφ : φ ∈ autFixingConjClasses p) (i : ι)
     {x : G} : IsConj (φ (p i)) x ↔ IsConj (p i) x :=
   ⟨(hφ i).symm.trans, (hφ i).trans⟩
 
-/-- A homomorphism to a commutative monoid takes the same value on `p i` and on its image under an
-automorphism fixing the class of `p i`. -/
+/-- A homomorphism to a commutative monoid takes the same value on {lean}`p i` and on its image
+under an automorphism fixing the class of {lean}`p i`. -/
 theorem map_apply_of_mem_autFixingConjClasses {K : Type*} [CommMonoid K] (χ : G →* K)
     (hφ : φ ∈ autFixingConjClasses p) (i : ι) : χ (φ (p i)) = χ (p i) :=
   isConj_iff_eq.1 (χ.map_isConj (hφ i))

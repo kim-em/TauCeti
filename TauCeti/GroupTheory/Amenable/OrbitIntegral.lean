@@ -8,55 +8,60 @@ module
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import TauCeti.GroupTheory.Amenable.Basic
 public import TauCeti.MeasureTheory.Function.StronglyMeasurable.InnerRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Integrals of translation orbits in `UCB` and invariant means
+# Integrals of translation orbits in {forward_lean (ns := TauCeti.Mean.IsLeftInvariant)}`UCB` and
+invariant means
 
-Let `μ` be a measure on a topological group `G` and `h` an integrable real function on `G`. For
-`f` in `TauCeti.UCB G` the orbit map `y ↦ L_y f`, with `(L_y f)(x) = f (y⁻¹ * x)`, is continuous
-for the supremum norm, so the `UCB G`-valued Bochner integral
+Let $`\mu` be a measure on a topological group $`G` and $`h` an integrable real function on $`G`.
+For $`f` in {name}`TauCeti.UCB` of $`G` the orbit map $`y \mapsto L_y f`, with
+$`(L_y(f))(x) = f(y^{-1} \cdot x)`, is continuous for the supremum norm, so the {name}`TauCeti.UCB`
+of $`G`-valued Bochner integral
 
-```text
-∫ y, h y • L_y f ∂μ  ∈  UCB G
-```
+$$`\int h(y) \cdot L_y f \, d\mu(y) \in \operatorname{UCB}(G)`
 
-is defined. It is the function `x ↦ ∫ y, h y * f (y⁻¹ * x) ∂μ`, the convolution of `h` with `f`,
-and its supremum norm is at most `(∫ ‖h‖) * ‖f‖`; it is nonnegative when `h` and `f` are. Since a
-mean is a continuous linear functional, it commutes with the integral:
-`m (∫ y, h y • L_y f ∂μ) = ∫ y, h y * m (L_y f) ∂μ`. For a left-invariant mean the integrand is
-`h y * m f`, so
+is defined. It is the function $`x \mapsto \int h(y) \cdot f(y^{-1} \cdot x) \, d\mu(y)`, the
+convolution of $`h` with $`f`, and its supremum norm is at most
+$`\left(\int \|h\|\right) \cdot \|f\|`; it is nonnegative when $`h` and $`f` are. Since a mean is a
+continuous linear functional, it commutes with the integral:
+$`m\left(\int h(y) \cdot L_y f \, d\mu(y)\right) = \int h(y) \cdot m(L_y f) \, d\mu(y)`. For a
+left-invariant mean the integrand is $`h(y) \cdot m(f)`, so
 
-```text
-m (∫ y, h y • L_y f ∂μ) = (∫ y, h y ∂μ) * m f.
-```
+$$`m\left(\int h(y) \cdot L_y f \, d\mu(y)\right) = \left(\int h(y) \, d\mu(y)\right) \cdot m(f).`
 
-In particular a left-invariant mean does not see convolution of a function in `UCB G` with a
-kernel of integral one. This is the identity `m (h ⋆ ψ) = m ψ` used to extend an invariant mean
-on `UCB G` to an invariant mean on `L∞` of a Haar measure, by smoothing `L∞` functions into
-`UCB G`.
+In particular a left-invariant mean does not see convolution of a function in {name}`TauCeti.UCB` of
+$`G` with a kernel of integral one. This is the identity $`m(h \star \psi) = m(\psi)` used to extend
+an invariant mean on {name}`TauCeti.UCB` of $`G` to an invariant mean on $`L^\infty` of a Haar
+measure, by smoothing $`L^\infty` functions into {name}`TauCeti.UCB` of $`G`.
 
-No σ-finiteness of `μ` and no second countability of `G` is assumed. The measure is only asked to
-be inner regular for compact sets on sets of finite measure, as every regular measure is; for
-instance a Haar measure of a locally compact group, which need not be σ-finite. An integrable `h`
-lives on a σ-finite set, which up to a null set is a countable union of compact sets, and the
-orbit map has separable image on each of them
-(`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_smul`).
+No σ-finiteness of $`\mu` and no second countability of $`G` is assumed. The measure is only asked
+to be inner regular for compact sets on sets of finite measure, as every regular measure is; for
+instance a Haar measure of a locally compact group, which need not be σ-finite. An integrable $`h`
+lives on a σ-finite set, which up to a null set is a countable union of compact sets, and the orbit
+map has separable image on each of them
+({name}`MeasureTheory.AEFinStronglyMeasurable.aestronglyMeasurable_smul`).
 
 ## Main results
 
-* `TauCeti.UCB.integrable_smul_leftTranslation`: the orbit integrand `y ↦ h y • L_y f` is
-  integrable.
-* `TauCeti.UCB.integral_smul_leftTranslation_apply`: the orbit integral is the convolution
-  `x ↦ ∫ y, h y * f (y⁻¹ * x) ∂μ`.
-* `TauCeti.UCB.norm_integral_smul_leftTranslation_le`: its norm is at most `(∫ ‖h‖) * ‖f‖`.
-* `TauCeti.UCB.integral_smul_leftTranslation_nonneg`: it is nonnegative when `h` and `f` are.
-* `TauCeti.Mean.apply_integral_smul_leftTranslation`: a mean commutes with the orbit integral.
-* `TauCeti.Mean.IsLeftInvariant.apply_integral_smul_leftTranslation`: a left-invariant mean takes
-  the value `(∫ h) * m f` at the orbit integral.
+* {forward}`TauCeti.UCB.integrable_smul_leftTranslation`: the orbit integrand
+  $`y \mapsto h y \cdot L_y f` is integrable.
+* {forward}`TauCeti.UCB.integral_smul_leftTranslation_apply`: the orbit integral is the convolution
+  $`x \mapsto \int h(y) \cdot f(y^{-1} \cdot x) \, d\mu(y)`.
+* {forward}`TauCeti.UCB.norm_integral_smul_leftTranslation_le`: its norm is at most
+  $`\left(\int \|h\|\right) \cdot \|f\|`.
+* {forward}`TauCeti.UCB.integral_smul_leftTranslation_nonneg`: it is nonnegative when $`h` and $`f`
+  are.
+* {forward}`TauCeti.Mean.apply_integral_smul_leftTranslation`: a mean commutes with the orbit
+  integral.
+* {forward}`TauCeti.Mean.IsLeftInvariant.apply_integral_smul_leftTranslation`: a left-invariant mean
+  takes the value $`\left(\int h\right) \cdot m(f)` at the orbit integral.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix G, proof of
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix G, proof of
   Theorem G.3.1.
 -/
 
@@ -72,8 +77,8 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Meas
 
 namespace UCB
 
-/-- The norm of the orbit integral `∫ y, h y • L_y f ∂μ` is at most `(∫ ‖h‖) * ‖f‖`, for every
-function `h` and every measure `μ`. -/
+/-- The norm of the orbit integral $`\int h(y) \cdot L_y f \, d\mu(y)` is at most
+$`\left(\int \|h\|\right) \cdot \|f\|`, for every function {lean}`h` and every measure {lean}`μ`. -/
 theorem norm_integral_smul_leftTranslation_le (f : UCB G) :
     ‖∫ y, h y • leftTranslation y f ∂μ‖ ≤ (∫ y, ‖h y‖ ∂μ) * ‖f‖ := by
   refine (norm_integral_le_integral_norm _).trans_eq ?_
@@ -81,7 +86,8 @@ theorem norm_integral_smul_leftTranslation_le (f : UCB G) :
 
 variable [BorelSpace G] [μ.InnerRegularCompactLTTop]
 
-/-- For an integrable `h`, the orbit integrand `y ↦ h y • L_y f` is integrable in `UCB G`. -/
+/-- For an integrable {lean}`h`, the orbit integrand $`y \mapsto h y \cdot L_y f` is integrable in
+{lean}`UCB G`. -/
 theorem integrable_smul_leftTranslation (hh : Integrable h μ) (f : UCB G) :
     Integrable (fun y => h y • leftTranslation y f) μ :=
   hh.smul_bdd_of_continuous ‖f‖ (continuous_leftTranslation_apply f) (.of_forall fun _ =>
@@ -93,7 +99,8 @@ namespace Mean
 
 variable [BorelSpace G] [μ.InnerRegularCompactLTTop]
 
-/-- A mean commutes with the orbit integral: `m (∫ y, h y • L_y f ∂μ) = ∫ y, h y * m (L_y f) ∂μ`.
+/-- A mean commutes with the orbit integral:
+$`m\left(\int h(y) \cdot L_y f \, d\mu(y)\right) = \int h(y) \cdot m(L_y f) \, d\mu(y)`.
 -/
 theorem apply_integral_smul_leftTranslation (m : Mean G) (hh : Integrable h μ) (f : UCB G) :
     m (∫ y, h y • UCB.leftTranslation y f ∂μ) = ∫ y, h y * m (UCB.leftTranslation y f) ∂μ := by
@@ -101,8 +108,9 @@ theorem apply_integral_smul_leftTranslation (m : Mean G) (hh : Integrable h μ) 
     ← ContinuousLinearMap.integral_comp_comm _ (UCB.integrable_smul_leftTranslation hh f)]
   simp only [map_smul, smul_eq_mul]
 
-/-- A left-invariant mean takes the value `(∫ h) * m f` at the orbit integral
-`∫ y, h y • L_y f ∂μ`. In particular it takes the value `m f` when `h` has integral one. -/
+/-- A left-invariant mean takes the value $`\left(\int h\right) \cdot m(f)` at the orbit integral
+$`\int h(y) \cdot L_y f \, d\mu(y)`. In particular it takes the value {lean}`m f` when {lean}`h` has
+integral one. -/
 theorem IsLeftInvariant.apply_integral_smul_leftTranslation {m : Mean G} (hm : m.IsLeftInvariant)
     (hh : Integrable h μ) (f : UCB G) :
     m (∫ y, h y • UCB.leftTranslation y f ∂μ) = (∫ y, h y ∂μ) * m f := by
@@ -115,16 +123,16 @@ namespace UCB
 
 variable [BorelSpace G] [μ.InnerRegularCompactLTTop]
 
-/-- The orbit integral `∫ y, h y • L_y f ∂μ` is the convolution
-`x ↦ ∫ y, h y * f (y⁻¹ * x) ∂μ`, evaluated at every point. -/
+/-- The orbit integral $`\int h(y) \cdot L_y f \, d\mu(y)` is the convolution
+$`x \mapsto \int h(y) \cdot f(y^{-1} \cdot x) \, d\mu(y)`, evaluated at every point. -/
 theorem integral_smul_leftTranslation_apply (hh : Integrable h μ) (f : UCB G) (x : G) :
     ((∫ y, h y • leftTranslation y f ∂μ : UCB G) : G →ᵇ ℝ) x =
       ∫ y, h y * (f : G →ᵇ ℝ) (y⁻¹ * x) ∂μ := by
   simpa only [Mean.eval_apply, leftTranslation_apply] using
     (Mean.eval G x).apply_integral_smul_leftTranslation hh f
 
-/-- The orbit integral `∫ y, h y • L_y f ∂μ` is nonnegative when `h` is almost everywhere
-nonnegative and `f` is nonnegative. -/
+/-- The orbit integral $`\int h(y) \cdot L_y f \, d\mu(y)` is nonnegative when {lean}`h` is almost
+everywhere nonnegative and {lean}`f` is nonnegative. -/
 theorem integral_smul_leftTranslation_nonneg (hh : Integrable h μ) (hh₀ : 0 ≤ᵐ[μ] h) {f : UCB G}
     (hf : 0 ≤ f) : 0 ≤ ∫ y, h y • leftTranslation y f ∂μ := by
   refine le_def.2 fun x => ?_

@@ -10,37 +10,41 @@ public import Mathlib.GroupTheory.Commutator.Basic
 
 import Mathlib.GroupTheory.Abelianization.Defs
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting a homomorphism by central commutators
 
-Let `f f' : G →* H` be two group homomorphisms that differ by central factors lying in the
-commutator subgroup: `f' g = f g * z(g)` with `z(g) ∈ Z(H) ∩ [H, H]` for every `g`. Then `f` is
-surjective exactly when `f'` is (`MonoidHom.surjective_iff_of_inv_mul_mem_center_inf_commutator`).
-Indeed `z` is then a homomorphism to the abelian group `Z(H)`, so it kills `[G, G]`: the two maps
-agree on `[G, G]`, whose image under a surjective `f` is all of `[H, H]`, and this contains the
-correction factors.
+Let $`f, f' : G \to H` be two group homomorphisms that differ by central factors lying in the
+commutator subgroup: $`f'(g) = f(g) \cdot z(g)` with $`z(g) \in Z(H) \cap [H, H]` for every $`g`.
+Then $`f` is surjective exactly when $`f'` is
+({forward}`MonoidHom.surjective_iff_of_inv_mul_mem_center_inf_commutator`). Indeed $`z` is then a
+homomorphism to the abelian group $`Z(H)`, so it kills $`[G, G]`: the two maps agree on $`[G, G]`,
+whose image under a surjective $`f` is all of $`[H, H]`, and this contains the correction factors.
 
-The case in view is a Galois representation twisted by a quadratic character: `f'(g) = ±f(g)`,
-where `-1` is central in an automorphism group and is a commutator there. For an additive group
-`A ≃ B × B`, such as the free module of rank two over `ℤ/nℤ`, negation is central in `AddAut A`
-(`AddAut.ofAdd_neg_mem_center`) and is the commutator of the coordinate swap with the negation of
-the second coordinate (`AddAut.ofAdd_neg_mem_commutator`). So twisting the action of a group on
-`A` by a sign character does not change whether its image is all of `AddAut A`: this is the
-group-theoretic reason why surjectivity of the mod `n` Galois representation of an elliptic curve
-depends only on its `j`-invariant, away from `j = 0, 1728`.
+The case in view is a Galois representation twisted by a quadratic character: $`f'(g) = \pm f(g)`,
+where $`-1` is central in an automorphism group and is a commutator there. For an additive group
+$`A \simeq B \times B`, such as the free module of rank two over $`\mathbb{Z}/n\mathbb{Z}`, negation
+is central in {name}`AddAut` of $`A` ({forward}`AddAut.ofAdd_neg_mem_center`) and is the commutator
+of the coordinate swap with the negation of the second coordinate
+({forward}`AddAut.ofAdd_neg_mem_commutator`). So twisting the action of a group on $`A` by a sign
+character does not change whether its image is all of $`\operatorname{AddAut}(A)`: this is the
+group-theoretic reason why surjectivity of the mod $`n` Galois representation of an elliptic curve
+depends only on its $`j`-invariant, away from $`j = 0, 1728`.
 
 ## Main results
 
-* `MonoidHom.surjective_iff_of_inv_mul_mem_center_inf_commutator`: two homomorphisms differing by
-  central commutator factors are surjective together.
-* `AddAut.ofAdd_neg_mem_center`: negation is central among additive automorphisms.
-* `AddAut.ofAdd_neg_mem_commutator`: on `A ≃ B × B`, negation lies in the commutator subgroup of
-  the additive automorphism group.
+* {forward}`MonoidHom.surjective_iff_of_inv_mul_mem_center_inf_commutator`: two homomorphisms
+  differing by central commutator factors are surjective together.
+* {forward}`AddAut.ofAdd_neg_mem_center`: negation is central among additive automorphisms.
+* {forward}`AddAut.ofAdd_neg_mem_commutator`: on $`A \simeq B \times B`, negation lies in the
+  commutator subgroup of the additive automorphism group.
 
 ## References
 
-* E. Lemos, *Some cases of Serre's uniformity problem*, Math. Z. 292 (2019), §2, proof of
+* E. Lemos, _Some cases of Serre's uniformity problem_, Math. Z. 292 (2019), §2, proof of
   Theorem 1.1, where twisting by a quadratic character is shown to preserve surjectivity.
 -/
 
@@ -54,7 +58,7 @@ namespace MonoidHom
 
 variable {G H : Type*} [Group G] [Group H] {f f' : G →* H}
 
-/-- One direction of `MonoidHom.surjective_iff_of_inv_mul_mem_center_inf_commutator`. -/
+/-- One direction of {forward}`MonoidHom.surjective_iff_of_inv_mul_mem_center_inf_commutator`. -/
 private theorem surjective_of_inv_mul_mem_center_inf_commutator
     (h : ∀ g, (f g)⁻¹ * f' g ∈ center H ⊓ commutator H) (hf : Function.Surjective f) :
     Function.Surjective f' := by
@@ -82,9 +86,9 @@ private theorem surjective_of_inv_mul_mem_center_inf_commutator
   obtain ⟨c, hc⟩ := hrange (mem_inf.1 (h g)).2
   exact ⟨g * c⁻¹, by rw [map_mul, map_inv, hc]; group⟩
 
-/-- **Homomorphisms differing by central commutators are surjective together.** If, for every
-`g`, the correction `(f g)⁻¹ * f' g` is central and lies in the commutator subgroup of `H`, then
-`f` is surjective exactly when `f'` is. -/
+/-- *Homomorphisms differing by central commutators are surjective together.* If, for every $`g`,
+the correction $`f(g)^{-1} \cdot f'(g)` is central and lies in the commutator subgroup of {lean}`H`,
+then {lean}`f` is surjective exactly when {lean}`f'` is. -/
 theorem surjective_iff_of_inv_mul_mem_center_inf_commutator
     (h : ∀ g, (f g)⁻¹ * f' g ∈ center H ⊓ commutator H) :
     Function.Surjective f ↔ Function.Surjective f' :=
@@ -98,7 +102,7 @@ namespace AddAut
 
 variable (A : Type*) [AddCommGroup A]
 
-/-- **Negation is a central additive automorphism**: it commutes with every additive
+/-- *Negation is a central additive automorphism*: it commutes with every additive
 automorphism. -/
 theorem ofAdd_neg_mem_center :
     Multiplicative.ofAdd (AddEquiv.neg A) ∈ center (Multiplicative (AddAut A)) :=
@@ -109,7 +113,7 @@ theorem ofAdd_neg_mem_center :
 
 variable {A} {B : Type*} [AddCommGroup B]
 
-/-- **Negation is a commutator of additive automorphisms of `B × B`**, and so of any additive
+/-- *Negation is a commutator of additive automorphisms of $`B \times B`*, and so of any additive
 group isomorphic to it: it is the commutator of the coordinate swap with the negation of the second
 coordinate. -/
 theorem ofAdd_neg_mem_commutator (e : A ≃+ B × B) :

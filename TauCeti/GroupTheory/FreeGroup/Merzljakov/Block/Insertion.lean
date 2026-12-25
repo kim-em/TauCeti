@@ -7,58 +7,62 @@ module
 
 public import TauCeti.GroupTheory.FreeGroup.Merzljakov.Word
 import TauCeti.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inserting a letter into the blocks of a word
 
-For letters `a`, `b`, `x` and an exponent `m`, `FreeGroup.blockInsert a b x m w` is the word
-obtained from `w` by inserting the letter `x` before the last letter of every occurrence of the
-block `b a^m b`, and the letter `x⁻¹` after the first letter of every occurrence of its formal
-inverse `b⁻¹ a^{-m} b⁻¹`. When `a ≠ b`, two occurrences of the block share at most one letter, at
-their ends, and so do two occurrences of its inverse; then `blockInsert` replaces every occurrence
-of `b a^m b` by `b a^m x b` and every occurrence of `b⁻¹ a^{-m} b⁻¹` by `b⁻¹ x⁻¹ a^{-m} b⁻¹`. This
-is the replacement used in the proof of Merzljakov's theorem to turn a solution of an equation in a
-free group, whose values at the universally quantified variables are Merzljakov words, into a
-solution over the free group with new generators.
+For letters $`a`, $`b`, $`x` and an exponent $`m`, `FreeGroup.blockInsert a b x m w` is the word
+obtained from $`w` by inserting the letter $`x` before the last letter of every occurrence of the
+block $`b a^m b`, and the letter $`x^{-1}` after the first letter of every occurrence of its formal
+inverse $`b^{-1} a^{-m} b^{-1}`. When $`a \ne b`, two occurrences of the block share at most one
+letter, at their ends, and so do two occurrences of its inverse; then `blockInsert` replaces every
+occurrence of $`b a^m b` by $`b a^m x b` and every occurrence of $`b^{-1} a^{-m} b^{-1}` by
+$`b^{-1} x^{-1} a^{-m} b^{-1}`. This is the replacement used in the proof of Merzljakov's theorem to
+turn a solution of an equation in a free group, whose values at the universally quantified variables
+are Merzljakov words, into a solution over the free group with new generators.
 
-Here a word is a list of signed letters `α × Bool` and a subword is an infix, `List.IsInfix`.
+Here a word is a list of signed letters {forward_lean}`α × Bool` and a subword is an infix,
+{name}`List.IsInfix`.
 
 ## Main definitions
 
-* `FreeGroup.blockInsert a b x m w`: insert `x` into the blocks `b a^m b` of `w`, and `x⁻¹` into
-  their formal inverses.
+* `FreeGroup.blockInsert a b x m w`: insert $`x` into the blocks $`b a^m b` of $`w`, and $`x^{-1}`
+  into their formal inverses.
 
 ## Main results
 
-* `FreeGroup.mem_blockInsert_iff`: the letters of the new word are those of the old word, `x` if
-  the block occurs, and `x⁻¹` if its formal inverse occurs.
-* `FreeGroup.blockInsert_eq_self_iff`: the word is left unchanged exactly when neither the block
-  nor its formal inverse occurs in it.
-* `FreeGroup.blockInsert_invRev`: the replacement commutes with formal inverses.
-* `FreeGroup.blockInsert_append`, `FreeGroup.blockInsert_flatten`: the replacement commutes with
-  a concatenation that does not split a block or an inverse block.
-* `FreeGroup.blockInsert_merzljakovWord`: the value on a Merzljakov word in which the exponent
-  `m` occurs once.
-* `FreeGroup.isReduced_blockInsert`: the new word is reduced exactly when the old word is.
-* `FreeGroup.map_mk_blockInsert`: a homomorphism killing `x` does not see the replacement.
-* `FreeGroup.isInfix_of_isInfix_blockInsert`: the replacement creates no occurrence of a word
-  containing neither `x` nor `x⁻¹`.
-* `FreeGroup.isUnsplit_map_blockInsert`: if a factorisation splits no occurrence of a word
-  containing neither `x` nor `x⁻¹`, neither does the factorisation obtained by applying
+* {forward}`FreeGroup.mem_blockInsert_iff`: the letters of the new word are those of the old word,
+  $`x` if the block occurs, and $`x^{-1}` if its formal inverse occurs.
+* {forward}`FreeGroup.blockInsert_eq_self_iff`: the word is left unchanged exactly when neither the
+  block nor its formal inverse occurs in it.
+* {forward}`FreeGroup.blockInsert_invRev`: the replacement commutes with formal inverses.
+* {forward}`FreeGroup.blockInsert_append`, {forward}`FreeGroup.blockInsert_flatten`: the replacement
+  commutes with a concatenation that does not split a block or an inverse block.
+* {forward}`FreeGroup.blockInsert_merzljakovWord`: the value on a Merzljakov word in which the
+  exponent $`m` occurs once.
+* {forward}`FreeGroup.isReduced_blockInsert`: the new word is reduced exactly when the old word is.
+* {forward}`FreeGroup.map_mk_blockInsert`: a homomorphism killing $`x` does not see the replacement.
+* {forward}`FreeGroup.isInfix_of_isInfix_blockInsert`: the replacement creates no occurrence of a
+  word containing neither $`x` nor $`x^{-1}`.
+* {forward}`FreeGroup.isUnsplit_map_blockInsert`: if a factorisation splits no occurrence of a word
+  containing neither $`x` nor $`x^{-1}`, neither does the factorisation obtained by applying
   `blockInsert` to each factor.
 
 ## Implementation notes
 
-`FreeGroup.blockInsert` is defined position by position: at each position of the word it looks
-whether a block ends there or an inverse block has just begun. The proofs go through a private
-recursive description of the same word, which also records the letters before and after the part
-of the word being read.
+{forward}`FreeGroup.blockInsert` is defined position by position: at each position of the word it
+looks whether a block ends there or an inverse block has just begun. The proofs go through a private
+recursive description of the same word, which also records the letters before and after the part of
+the word being read.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), 1–203, Section 4.4, proof of Merzljakov's Theorem.
-* Yu. I. Merzljakov, *Positive formulae on free groups*, Algebra i Logika 5 (1966), 25–42.
+* Yu. I. Merzljakov, _Positive formulae on free groups_, Algebra i Logika 5 (1966), 25–42.
 -/
 
 public section
@@ -69,8 +73,8 @@ open List
 
 variable {α : Type*} {a b x : α} {m k k' : ℕ} {l u u₀ v w t t₀ : List (α × Bool)}
 
-/-- The word `l` occurs in `u ++ v` in such a way that the gap between `u` and `v` comes after
-the first `k` letters of the occurrence. -/
+/-- The word {lean}`l` occurs in $`u ++ v` in such a way that the gap between {lean}`u` and
+{lean}`v` comes after the first {lean}`k` letters of the occurrence. -/
 private def OccursAt (l : List (α × Bool)) (k : ℕ) (u v : List (α × Bool)) : Prop :=
   ∃ s t, s ++ l ++ t = u ++ v ∧ s.length + k = u.length
 
@@ -151,18 +155,18 @@ private theorem getLast?_and_prefix_iff :
 
 variable [DecidableEq α]
 
-/-- The letters inserted at the gap between `u` and `v` of the word `u ++ v`: the letter `x` if
-the gap is before the last letter of an occurrence of the block `b a^m b`, and `x⁻¹` if it is
-after the first letter of an occurrence of the formal inverse of the block. -/
+/-- The letters inserted at the gap between {lean}`u` and {lean}`v` of the word $`u ++ v`: the
+letter {lean}`x` if the gap is before the last letter of an occurrence of the block $`b a^m b`, and
+$`x^{-1}` if it is after the first letter of an occurrence of the formal inverse of the block. -/
 private def gapInsert (a b x : α) (m : ℕ) (u v : List (α × Bool)) : List (α × Bool) :=
   (if (b, true) :: replicate m (a, true) <:+ u ∧ v.head? = some (b, true)
     then [(x, true)] else []) ++
   (if u.getLast? = some (b, false) ∧ replicate m (a, false) ++ [(b, false)] <+: v
     then [(x, false)] else [])
 
-/-- The word obtained from `w` by inserting the letter `x` before the last letter of every
-occurrence of the block `b a^m b`, and `x⁻¹` after the first letter of every occurrence of its
-formal inverse `b⁻¹ a^{-m} b⁻¹`. -/
+/-- The word obtained from {lean}`w` by inserting the letter {lean}`x` before the last letter of
+every occurrence of the block $`b a^m b`, and $`x^{-1}` after the first letter of every occurrence
+of its formal inverse $`b^{-1} a^{-m} b^{-1}`. -/
 def blockInsert (a b x : α) (m : ℕ) (w : List (α × Bool)) : List (α × Bool) :=
   (range w.length).flatMap fun p ↦
     (if (b, true) :: replicate m (a, true) <:+ w.take p ∧ w[p]? = some (b, true)
@@ -171,8 +175,8 @@ def blockInsert (a b x : α) (m : ℕ) (w : List (α × Bool)) : List (α × Boo
         replicate m (a, false) ++ [(b, false)] <+: w.drop p
       then [(x, false)] else []) ++ w[p]?.toList
 
-/-- The defining formula of `FreeGroup.blockInsert`: at each position `p` of `w`, the letters
-inserted at the gap before position `p`, followed by the letter at position `p`. -/
+/-- The defining formula of {name}`FreeGroup.blockInsert`: at each position $`p` of {lean}`w`, the
+letters inserted at the gap before position $`p`, followed by the letter at position $`p`. -/
 theorem blockInsert_def (a b x : α) (m : ℕ) (w : List (α × Bool)) :
     blockInsert a b x m w = (range w.length).flatMap fun p ↦
       (if (b, true) :: replicate m (a, true) <:+ w.take p ∧ w[p]? = some (b, true)
@@ -182,8 +186,8 @@ theorem blockInsert_def (a b x : α) (m : ℕ) (w : List (α × Bool)) :
         then [(x, false)] else []) ++ w[p]?.toList :=
   (rfl)
 
-/-- The word `v` with the insertions of `blockInsert` made in the word `u ++ v ++ t`, at the gaps
-before the letters of `v`. -/
+/-- The word $`v` with the insertions of {name}`blockInsert` made in the word $`u ++ v ++ t`, at the
+gaps before the letters of $`v`. -/
 private def insertAux (a b x : α) (m : ℕ) :
     List (α × Bool) → List (α × Bool) → List (α × Bool) → List (α × Bool)
   | _, [], _ => []
@@ -442,9 +446,9 @@ theorem blockInsert_eq_nil_iff : blockInsert a b x m w = [] ↔ w = [] :=
   ⟨fun h ↦ eq_nil_of_sublist_nil (h ▸ sublist_blockInsert a b x m w),
     fun h ↦ h ▸ blockInsert_nil a b x m⟩
 
-/-- A letter belongs to the new word exactly when it belongs to the old word, or it is `x` and
-the block occurs in the old word, or it is `x⁻¹` and the formal inverse of the block occurs in the
-old word. -/
+/-- A letter belongs to the new word exactly when it belongs to the old word, or it is {lean}`x` and
+the block occurs in the old word, or it is $`x^{-1}` and the formal inverse of the block occurs in
+the old word. -/
 @[simp, grind =]
 theorem mem_blockInsert_iff {c : α × Bool} : c ∈ blockInsert a b x m w ↔ c ∈ w ∨
     (c = (x, true) ∧ merzljakovBlock a b m <:+: w) ∨
@@ -459,7 +463,8 @@ theorem mem_blockInsert_iff {c : α × Bool} : c ∈ blockInsert a b x m w ↔ c
     · obtain ⟨u, v, rfl, h⟩ := exists_occursAt_of_isInfix hw (k := 1) (by simp)
       exact (gapInsert_infix_blockInsert u v).subset (mem_gapInsert_of_occursAt_invRev h)
 
-/-- Every signed letter of the new word is `x`, `x⁻¹` or a signed letter of the old word. -/
+/-- Every signed letter of the new word is {lean}`x`, $`x^{-1}` or a signed letter of the old word.
+-/
 theorem fst_eq_or_mem_of_mem_blockInsert {c : α × Bool} (hc : c ∈ blockInsert a b x m w) :
     c.1 = x ∨ c ∈ w := by
   rcases mem_blockInsert_iff.1 hc with hc | ⟨rfl, -⟩ | ⟨rfl, -⟩ <;> simp [hc]
@@ -561,7 +566,7 @@ private theorem blockInsert_append_cons_of_unique {p t : List (α × Bool)}
   rw [blockInsert_eq_insertAux, insertAux_append, nil_append, insertAux_cons, e₁, e₂, e₃]
   simp
 
-/-- The replacement inserts `x` once into the block itself, before its last letter. -/
+/-- The replacement inserts {lean}`x` once into the block itself, before its last letter. -/
 @[simp, grind =]
 theorem blockInsert_merzljakovBlock (a b x : α) (m : ℕ) :
     blockInsert a b x m (merzljakovBlock a b m) =
@@ -578,8 +583,8 @@ theorem blockInsert_merzljakovBlock (a b x : α) (m : ℕ) :
       length_nil] at this ⊢
     omega
 
-/-- In a Merzljakov word over distinct letters `a ≠ b` in which the exponent `m` occurs once, the
-replacement inserts `x` once, after `a^m`. -/
+/-- In a Merzljakov word over distinct letters $`a \ne b` in which the exponent {lean}`m` occurs
+once, the replacement inserts {lean}`x` once, after $`a^m`. -/
 theorem blockInsert_merzljakovWord (hab : a ≠ b) {ms₁ ms₂ : List ℕ} (h₁ : m ∉ ms₁)
     (h₂ : m ∉ ms₂) :
     blockInsert a b x m (merzljakovWord a b (ms₁ ++ m :: ms₂)) =
@@ -617,7 +622,7 @@ private theorem map_mk_insertAux {G : Type*} [Monoid G] (φ : FreeGroup α →* 
       ← singleton_append, ← mul_mk, _root_.map_mul, ih, ← _root_.map_mul, mul_mk,
       singleton_append]
 
-/-- A homomorphism killing the letter `x` does not see the replacement. -/
+/-- A homomorphism killing the letter {lean}`x` does not see the replacement. -/
 theorem map_mk_blockInsert {G : Type*} [Monoid G] (φ : FreeGroup α →* G) (hφ : φ (of x) = 1)
     (a b : α) (m : ℕ) (w : List (α × Bool)) : φ (mk (blockInsert a b x m w)) = φ (mk w) := by
   rw [blockInsert_eq_insertAux, map_mk_insertAux φ hφ]
@@ -685,20 +690,20 @@ private theorem isInfix_of_isInfix_insertAux {u₁ : List (α × Bool)} (hu : �
           (fun c hc ↦ hu c (mem_cons_of_mem _ hc)) h.2⟩).isInfix
     · exact infix_cons (ih h)
 
-/-- A word containing neither `x` nor `x⁻¹` that occurs in the new word already occurs in the
-old word: the replacement creates no occurrence of a word in the other letters. -/
+/-- A word containing neither {lean}`x` nor $`x^{-1}` that occurs in the new word already occurs in
+the old word: the replacement creates no occurrence of a word in the other letters. -/
 theorem isInfix_of_isInfix_blockInsert {u : List (α × Bool)}
     (h : u <:+: blockInsert a b x m w) (hu : ∀ c ∈ u, c.1 ≠ x) : u <:+: w :=
   isInfix_of_isInfix_insertAux hu (blockInsert_eq_insertAux a b x m w ▸ h)
 
-/-- A prefix of `blockInsert a b x m w` containing neither `x` nor `x⁻¹` is already a prefix of
-`w`. -/
+/-- A prefix of {lean}`blockInsert a b x m w` containing neither {lean}`x` nor $`x^{-1}` is already
+a prefix of {lean}`w`. -/
 theorem prefix_of_prefix_blockInsert {u : List (α × Bool)}
     (h : u <+: blockInsert a b x m w) (hu : ∀ c ∈ u, c.1 ≠ x) : u <+: w :=
   prefix_of_prefix_insertAux hu (blockInsert_eq_insertAux a b x m w ▸ h)
 
-/-- A suffix of `blockInsert a b x m w` containing neither `x` nor `x⁻¹` is already a suffix of
-`w`. -/
+/-- A suffix of {lean}`blockInsert a b x m w` containing neither {lean}`x` nor $`x^{-1}` is already
+a suffix of {lean}`w`. -/
 theorem suffix_of_suffix_blockInsert {u : List (α × Bool)}
     (h : u <:+ blockInsert a b x m w) (hu : ∀ c ∈ u, c.1 ≠ x) : u <:+ w := by
   obtain ⟨s, hs⟩ := h
@@ -744,8 +749,8 @@ private theorem suffix_flatten_of_suffix_map_blockInsert {u : List (α × Bool)}
       hu (c.1, !c.2) (TauCeti.FreeGroup.mem_invRev_iff.1 hc)
   exact ⟨invRev t, by simpa [invRev_append, ← invRev_flatten] using congrArg invRev ht⟩
 
-/-- If a factorisation `L` splits no occurrence of a word `u` containing neither `x` nor `x⁻¹`,
-then neither does `L.map (blockInsert a b x m)`. -/
+/-- If a factorisation {lean}`L` splits no occurrence of a word {lean}`u` containing neither
+{lean}`x` nor $`x^{-1}`, then neither does {lean}`L.map (blockInsert a b x m)`. -/
 theorem isUnsplit_map_blockInsert {u : List (α × Bool)} {L : List (List (α × Bool))}
     (huL : u.IsUnsplit L) (hu : ∀ c ∈ u, c.1 ≠ x) :
     u.IsUnsplit (L.map (blockInsert a b x m)) := by

@@ -11,53 +11,59 @@ public import Mathlib.Algebra.Group.Action.Sum
 public import Mathlib.Combinatorics.SimpleGraph.Cayley
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.GroupTheory.GroupAction.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coned-off Cayley graph of a group relative to a family of subgroups
 
-Let `G` be a group, `A` a set of elements of `G` and `ℋ` a family of subgroups of `G`. The
-*coned-off Cayley graph* `TauCeti.Group.conedOffCayleyGraph A ℋ` has as vertices the elements of
-`G` and the left cosets `g H` of the subgroups `H ∈ ℋ`. An element `g` is joined to `g a` for every
-`a ∈ A` with `g a ≠ g`, and to its coset `g H` for every `H ∈ ℋ`; two cosets are never joined.
-On the elements of `G` it is the Cayley graph `SimpleGraph.mulCayley A`, and the coset `g H` is a
-cone vertex over the elements of `g H`. The group `G` acts on it by left multiplication, freely on
-the elements of `G`, and the stabilizer of the coset `g H` is `g H g⁻¹`. This is Farb's coned-off
-Cayley graph; it differs from the relative Cayley graph `Γ(G, A ∪ ⋃ ℋ)`, whose only vertices are
-the elements of `G`.
+Let $`G` be a group, $`A` a set of elements of $`G` and $`\mathcal{H}` a family of subgroups of
+$`G`. The _coned-off Cayley graph_ {forward}`TauCeti.Group.conedOffCayleyGraph` A ℋ has as vertices
+the elements of $`G` and the left cosets $`g H` of the subgroups $`H \in \mathcal{H}`. An element
+$`g` is joined to $`g a` for every $`a \in A` with $`g a \ne g`, and to its coset $`g H` for every
+$`H \in \mathcal{H}`; two cosets are never joined. On the elements of $`G` it is the Cayley graph
+{name}`SimpleGraph.mulCayley` A, and the coset $`g H` is a cone vertex over the elements of $`g H`.
+The group $`G` acts on it by left multiplication, freely on the elements of $`G`, and the stabilizer
+of the coset $`g H` is $`g H g^{-1}`. This is Farb's coned-off Cayley graph; it differs from the
+relative Cayley graph $`\Gamma(G, A \cup \bigcup \mathcal{H})`, whose only vertices are the elements
+of $`G`.
 
-Guirardel and Levitt attach to a presentation of `G` relative to `ℋ` a two-complex whose universal
-cover contains, for every `H ∈ ℋ`, lifts of a subcomplex carrying `H`. When `A` consists of the
-images of the generators and of the subwords of the relators, the flag complex of this graph
-contains the relator discs triangulated by fans and plays the role of that universal cover, with
-every such lift coned off to a point. For finite `A` and `ℋ` the action has finitely many orbits of
-vertices, edges and triangles: this is the cocompactness used by Dunwoody's bound on the number
-of non-parallel tracks.
+Guirardel and Levitt attach to a presentation of $`G` relative to $`\mathcal{H}` a two-complex whose
+universal cover contains, for every $`H \in \mathcal{H}`, lifts of a subcomplex carrying $`H`. When
+$`A` consists of the images of the generators and of the subwords of the relators, the flag complex
+of this graph contains the relator discs triangulated by fans and plays the role of that universal
+cover, with every such lift coned off to a point. For finite $`A` and $`\mathcal{H}` the action has
+finitely many orbits of vertices, edges and triangles: this is the cocompactness used by Dunwoody's
+bound on the number of non-parallel tracks.
 
 ## Main definitions
 
-* `TauCeti.Group.ConedOffCayleyVertex`: the vertices, `G ⊕ Σ H : ℋ, G ⧸ H`, with the action of `G`
-  by left multiplication.
-* `TauCeti.Group.conedOffCayleyGraph`: the coned-off Cayley graph.
+* {forward}`TauCeti.Group.ConedOffCayleyVertex`: the vertices,
+  $`G \oplus \Sigma H : \mathcal{H}, G / H`, with the action of $`G` by left multiplication.
+* {forward}`TauCeti.Group.conedOffCayleyGraph`: the coned-off Cayley graph.
 
 ## Main results
 
-* `TauCeti.Group.comap_inl_conedOffCayleyGraph`: on the elements of `G` it is the Cayley graph.
-* `TauCeti.Group.conedOffCayleyGraph_adj_smul_iff`: left multiplication preserves adjacency.
-* `TauCeti.Group.stabilizer_conedOffCayleyVertex_inl`,
-  `TauCeti.Group.stabilizer_conedOffCayleyVertex_inr`: the action is free on the elements of `G`,
-  and the stabilizer of `g H` is `g H g⁻¹`.
-* `TauCeti.Group.hasFiniteFlagTwoSkeletonQuotient_conedOffCayleyGraph`: for finite `A` and `ℋ`
-  there are finitely many orbits of vertices, edges and triangles.
-* `TauCeti.Group.conedOffCayleyGraph_connected_iff`: the graph is connected exactly when `A` and
-  the subgroups in `ℋ` generate `G`.
+* {forward}`TauCeti.Group.comap_inl_conedOffCayleyGraph`: on the elements of $`G` it is the Cayley
+  graph.
+* {forward}`TauCeti.Group.conedOffCayleyGraph_adj_smul_iff`: left multiplication preserves
+  adjacency.
+* {forward}`TauCeti.Group.stabilizer_conedOffCayleyVertex_inl`,
+  {forward}`TauCeti.Group.stabilizer_conedOffCayleyVertex_inr`: the action is free on the elements
+  of $`G`, and the stabilizer of $`g H` is $`g H g^{-1}`.
+* {forward}`TauCeti.Group.hasFiniteFlagTwoSkeletonQuotient_conedOffCayleyGraph`: for finite $`A` and
+  $`\mathcal{H}` there are finitely many orbits of vertices, edges and triangles.
+* {forward}`TauCeti.Group.conedOffCayleyGraph_connected_iff`: the graph is connected exactly when
+  $`A` and the subgroups in $`\mathcal{H}` generate $`G`.
 
 ## References
 
-* B. Farb, *Relatively hyperbolic groups*, Geom. Funct. Anal. 8 (1998), 810–840: the coned-off
+* B. Farb, _Relatively hyperbolic groups_, Geom. Funct. Anal. 8 (1998), 810–840: the coned-off
   Cayley graph.
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §2.5: the
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §2.5: the
   two-complex of a relative finite presentation, before the proof of Proposition 2.24.
-* M. J. Dunwoody, *The accessibility of finitely presented groups*, Invent. Math. 81 (1985),
+* M. J. Dunwoody, _The accessibility of finitely presented groups_, Invent. Math. 81 (1985),
   449–457, §1 (almost finitely presented groups) and §2, Theorem 2.2 (the bound on non-parallel
   tracks).
 -/
@@ -72,14 +78,14 @@ namespace Group
 
 variable {G : Type*} [Group G]
 
-/-- The vertices of the coned-off Cayley graph: the elements of `G` and the left cosets of the
-subgroups in the family `ℋ`. The group `G` acts on them by left multiplication. -/
+/-- The vertices of the coned-off Cayley graph: the elements of {lean}`G` and the left cosets of the
+subgroups in the family {lean}`ℋ`. The group {lean}`G` acts on them by left multiplication. -/
 abbrev ConedOffCayleyVertex (ℋ : Set (Subgroup G)) :=
   G ⊕ (Σ H : ℋ, G ⧸ (H : Subgroup G))
 
-/-- The coned-off Cayley graph of `G` with respect to a set `A` of elements and a family `ℋ` of
-subgroups: `g` is adjacent to `g a` for `a ∈ A` (when they are distinct), and to its coset
-`g H` for every `H ∈ ℋ`. -/
+/-- The coned-off Cayley graph of {lean}`G` with respect to a set {lean}`A` of elements and a family
+{lean}`ℋ` of subgroups: $`g` is adjacent to $`g a` for $`a \in A` (when they are distinct), and to
+its coset $`g H` for every $`H \in \mathcal{H}`. -/
 def conedOffCayleyGraph (A : Set G) (ℋ : Set (Subgroup G)) : SimpleGraph (ConedOffCayleyVertex ℋ) :=
   SimpleGraph.fromRel fun x y =>
     match x, y with
@@ -89,20 +95,20 @@ def conedOffCayleyGraph (A : Set G) (ℋ : Set (Subgroup G)) : SimpleGraph (Cone
 
 variable {A : Set G} {ℋ : Set (Subgroup G)}
 
-/-- Two elements of `G` are adjacent exactly when they are distinct and differ on the right by an
-element of `A` or of its inverse. -/
+/-- Two elements of {lean}`G` are adjacent exactly when they are distinct and differ on the right by
+an element of {lean}`A` or of its inverse. -/
 @[simp] theorem conedOffCayleyGraph_adj_inl_inl {g g' : G} :
     (conedOffCayleyGraph A ℋ).Adj (.inl g) (.inl g') ↔ g ≠ g' ∧ (g⁻¹ * g' ∈ A ∨ g'⁻¹ * g ∈ A) := by
   simp [conedOffCayleyGraph]
 
-/-- An element `g` of `G` is adjacent to a coset of a subgroup in the family exactly when the
-coset is `g H`. -/
+/-- An element {lean}`g` of {lean}`G` is adjacent to a coset of a subgroup in the family exactly
+when the coset is $`g H`. -/
 @[simp] theorem conedOffCayleyGraph_adj_inl_inr {g : G} {H : ℋ} {c : G ⧸ (H : Subgroup G)} :
     (conedOffCayleyGraph A ℋ).Adj (.inl g) (.inr ⟨H, c⟩) ↔ (g : G ⧸ (H : Subgroup G)) = c := by
   simp [conedOffCayleyGraph]
 
-/-- A coset of a subgroup in the family is adjacent to an element `g` of `G` exactly when the
-coset is `g H`. -/
+/-- A coset of a subgroup in the family is adjacent to an element {lean}`g` of {lean}`G` exactly
+when the coset is $`g H`. -/
 @[simp] theorem conedOffCayleyGraph_adj_inr_inl {g : G} {H : ℋ} {c : G ⧸ (H : Subgroup G)} :
     (conedOffCayleyGraph A ℋ).Adj (.inr ⟨H, c⟩) (.inl g) ↔ (g : G ⧸ (H : Subgroup G)) = c := by
   rw [SimpleGraph.adj_comm, conedOffCayleyGraph_adj_inl_inr]
@@ -112,7 +118,7 @@ coset is `g H`. -/
     ¬(conedOffCayleyGraph A ℋ).Adj (.inr x) (.inr y) := by
   simp [conedOffCayleyGraph]
 
-/-- On the elements of `G`, the coned-off Cayley graph is the Cayley graph of `A`. -/
+/-- On the elements of {lean}`G`, the coned-off Cayley graph is the Cayley graph of {lean}`A`. -/
 @[simp] theorem comap_inl_conedOffCayleyGraph :
     (conedOffCayleyGraph A ℋ).comap Sum.inl = SimpleGraph.mulCayley A := by
   ext
@@ -136,13 +142,13 @@ theorem stabilizer_conedOffCayleyVertex_inl (g : G) :
   ext
   simp
 
-/-- The stabilizer of the coset vertex `H` is the subgroup `H` itself. -/
+/-- The stabilizer of the coset vertex {lean}`H` is the subgroup {lean}`H` itself. -/
 theorem stabilizer_conedOffCayleyVertex_inr_one (H : ℋ) :
     stabilizer G (Sum.inr ⟨H, ((1 : G) : G ⧸ (H : Subgroup G))⟩ : ConedOffCayleyVertex ℋ) = H := by
   ext
   simp [QuotientGroup.eq]
 
-/-- The stabilizer of the coset vertex `g H` is the conjugate `g H g⁻¹`. -/
+/-- The stabilizer of the coset vertex $`g H` is the conjugate $`g H g^{-1}`. -/
 theorem stabilizer_conedOffCayleyVertex_inr (H : ℋ) (g : G) :
     stabilizer G (Sum.inr ⟨H, (g : G ⧸ (H : Subgroup G))⟩ : ConedOffCayleyVertex ℋ) =
       (H : Subgroup G).map (MulAut.conj g).toMonoidHom := by
@@ -174,8 +180,8 @@ private theorem exists_forall_eq_or_adj_of_isClique {a b c : ConedOffCayleyVerte
   induction c using QuotientGroup.induction_on with | H g =>
   exact ⟨g, fun x hx => .inr (key x hx ▸ conedOffCayleyGraph_adj_inl_inr.2 rfl)⟩
 
-/-- For finite `A` and a finite family `ℋ`, left multiplication has finitely many orbits of
-vertices, edges and triangles of the coned-off Cayley graph. -/
+/-- For finite {lean}`A` and a finite family {lean}`ℋ`, left multiplication has finitely many orbits
+of vertices, edges and triangles of the coned-off Cayley graph. -/
 theorem hasFiniteFlagTwoSkeletonQuotient_conedOffCayleyGraph (hA : A.Finite) (hℋ : ℋ.Finite) :
     (conedOffCayleyGraph A ℋ).HasFiniteFlagTwoSkeletonQuotient G := by
   have hfin : ((conedOffCayleyGraph A ℋ).neighborSet (.inl 1)).Finite := by
@@ -195,8 +201,8 @@ theorem hasFiniteFlagTwoSkeletonQuotient_conedOffCayleyGraph (hA : A.Finite) (h�
     · exact Set.mem_insert_of_mem _ (by simpa using (conedOffCayleyGraph_adj_smul_iff g⁻¹).2 hx)
   exact ⟨g⁻¹, key a (by simp), key b (by simp), key c (by simp)⟩
 
-/-- Every vertex of the coned-off Cayley graph is reachable from the identity when `A` and the
-subgroups in the family generate `G`. -/
+/-- Every vertex of the coned-off Cayley graph is reachable from the identity when {lean}`A` and the
+subgroups in the family generate {lean}`G`. -/
 private theorem reachable_inl_one_of_sup_eq_top (h : Subgroup.closure A ⊔ sSup ℋ = ⊤)
     (v : ConedOffCayleyVertex ℋ) : (conedOffCayleyGraph A ℋ).Reachable (.inl 1) v := by
   -- the elements `k` such that every `g` is joined to `g * k` form a subgroup
@@ -222,8 +228,8 @@ private theorem reachable_inl_one_of_sup_eq_top (h : Subgroup.closure A ⊔ sSup
   · induction c using QuotientGroup.induction_on with | H g =>
     exact (hK g).trans (conedOffCayleyGraph_adj_inl_inr.2 rfl).reachable
 
-/-- An element of `G` joined to the identity in the coned-off Cayley graph lies in the subgroup
-generated by `A` and the subgroups in the family. -/
+/-- An element of {lean}`G` joined to the identity in the coned-off Cayley graph lies in the
+subgroup generated by {lean}`A` and the subgroups in the family. -/
 private theorem mem_sup_of_reachable_inl_one {g : G}
     (h : (conedOffCayleyGraph A ℋ).Reachable (.inl 1) (.inl g)) :
     g ∈ Subgroup.closure A ⊔ sSup ℋ := by
@@ -251,8 +257,8 @@ private theorem mem_sup_of_reachable_inl_one {g : G}
     | cons huv _ ih => exact fun hu => ih (step huv hu)
   simpa only [P] using key w (by simpa only [P] using K.one_mem)
 
-/-- The coned-off Cayley graph is connected exactly when `A` and the subgroups in the family
-generate `G`. -/
+/-- The coned-off Cayley graph is connected exactly when {lean}`A` and the subgroups in the family
+generate {lean}`G`. -/
 theorem conedOffCayleyGraph_connected_iff :
     (conedOffCayleyGraph A ℋ).Connected ↔ Subgroup.closure A ⊔ sSup ℋ = ⊤ :=
   ⟨fun h => (Subgroup.eq_top_iff' _).2 fun _ => mem_sup_of_reachable_inl_one (h.preconnected _ _),

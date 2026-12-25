@@ -8,29 +8,34 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivial factors and quotients of free products of two monoids
 
-If one factor of a free product `M ∗ N` is trivial, the inclusion of the other factor is onto;
-when `M` and `N` are monoids, it is bijective.
+If one factor of a free product $`M * N` is trivial, the inclusion of the other factor is onto;
+when $`M` and $`N` are monoids, it is bijective.
 
-Killing relators that lie in one free factor of a free product `G ∗ H` of groups only affects that
-factor: for a set `R` of elements of `H`, the quotient of `G ∗ H` by the normal closure of `R` is
-the free product of `G` and the quotient of `H` by the normal closure of `R`.
+Killing relators that lie in one free factor of a free product $`G * H` of groups only affects that
+factor: for a set $`R` of elements of $`H`, the quotient of $`G * H` by the normal closure of $`R`
+is the free product of $`G` and the quotient of $`H` by the normal closure of $`R`.
 
 ## Main definitions
 
-* `Monoid.Coprod.quotientNormalClosureInrEquiv R`: the isomorphism
-  `(G ∗ H) ⧸ ncl(R) ≃* G ∗ (H ⧸ ncl(R))` for `R ⊆ H`.
+* {forward}`Monoid.Coprod.quotientNormalClosureInrEquiv` applied to $`R`: the isomorphism
+  $`(G \ast H) / \operatorname{ncl}(R) \simeq_{*} G \ast (H / \operatorname{ncl}(R))` for
+  $`R \subseteq H`.
 
 ## Main results
 
-* `Monoid.Coprod.inl_surjective`, `Monoid.Coprod.inr_surjective`: if one factor of a free product
-  `M ∗ N` is trivial, the inclusion of the other one is onto.
-* `Monoid.Coprod.inl_bijective`, `Monoid.Coprod.inr_bijective`: if one factor of a free product
-  `M ∗ N` of monoids is trivial, the inclusion of the other one is bijective.
-* `Monoid.Coprod.subsingleton_iff`: the free product is trivial exactly when both factors are.
+* {forward}`Monoid.Coprod.inl_surjective`, {forward}`Monoid.Coprod.inr_surjective`: if one factor of
+  a free product $`M * N` is trivial, the inclusion of the other one is onto.
+* {forward}`Monoid.Coprod.inl_bijective`, {forward}`Monoid.Coprod.inr_bijective`: if one factor of a
+  free product $`M * N` of monoids is trivial, the inclusion of the other one is bijective.
+* {forward}`Monoid.Coprod.subsingleton_iff`: the free product is trivial exactly when both factors
+  are.
 -/
 
 public section
@@ -45,7 +50,7 @@ section MulOneClass
 
 variable [MulOneClass M] [MulOneClass N]
 
-/-- If `N` is trivial, every element of the free product `M ∗ N` comes from `M`. -/
+/-- If {lean}`N` is trivial, every element of the free product $`M * N` comes from {lean}`M`. -/
 theorem inl_surjective [Subsingleton N] : Function.Surjective (inl : M →* Coprod M N) := fun x ↦ by
   induction x using induction_on with
   | inl m => exact ⟨m, rfl⟩
@@ -55,7 +60,7 @@ theorem inl_surjective [Subsingleton N] : Function.Surjective (inl : M →* Copr
     obtain ⟨b, rfl⟩ := hy
     exact ⟨a * b, map_mul _ _ _⟩
 
-/-- If `M` is trivial, every element of the free product `M ∗ N` comes from `N`. -/
+/-- If {lean}`M` is trivial, every element of the free product $`M * N` comes from {lean}`N`. -/
 theorem inr_surjective [Subsingleton M] : Function.Surjective (inr : N →* Coprod M N) := by
   rw [← swap_comp_inl, MonoidHom.coe_comp]
   exact swap_surjective.comp inl_surjective
@@ -64,11 +69,13 @@ end MulOneClass
 
 variable [Monoid M] [Monoid N]
 
-/-- If `N` is trivial, the inclusion of `M` into the free product `M ∗ N` is bijective. -/
+/-- If {lean}`N` is trivial, the inclusion of {lean}`M` into the free product $`M * N` is bijective.
+-/
 theorem inl_bijective [Subsingleton N] : Function.Bijective (inl : M →* Coprod M N) :=
   ⟨inl_injective, inl_surjective⟩
 
-/-- If `M` is trivial, the inclusion of `N` into the free product `M ∗ N` is bijective. -/
+/-- If {lean}`M` is trivial, the inclusion of {lean}`N` into the free product $`M * N` is bijective.
+-/
 theorem inr_bijective [Subsingleton M] : Function.Bijective (inr : N →* Coprod M N) :=
   ⟨inr_injective, inr_surjective⟩
 
@@ -87,9 +94,9 @@ open Subgroup
 
 variable {G H : Type*} [Group G] [Group H] (R : Set H)
 
-/-- Relators in the right factor of a free product only affect that factor: for `R ⊆ H`, the
-quotient of `G ∗ H` by the normal closure of `R` is the free product of `G` and the quotient of
-`H` by the normal closure of `R`. -/
+/-- Relators in the right factor of a free product only affect that factor: for $`R \subseteq H`,
+the quotient of $`G * H` by the normal closure of {lean}`R` is the free product of {lean}`G` and the
+quotient of {lean}`H` by the normal closure of {lean}`R`. -/
 def quotientNormalClosureInrEquiv :
     Coprod G H ⧸ normalClosure ((inr : H →* Coprod G H) '' R) ≃*
       Coprod G (H ⧸ normalClosure R) :=

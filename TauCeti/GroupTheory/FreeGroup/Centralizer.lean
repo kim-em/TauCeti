@@ -13,45 +13,49 @@ import Mathlib.Tactic.Linarith
 import TauCeti.Algebra.Group.Subgroup.Centralizer
 import TauCeti.Algebra.Group.Torsion
 import TauCeti.GroupTheory.FreeGroup.CyclicallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers in free groups
 
-Mathlib's `FreeGroup.centralizer_of` says that the centralizer of a generator `of a` of a free
-group is the cyclic subgroup it generates. Consequently, an element commuting with two distinct
-generators is trivial, and nonzero powers of distinct generators do not commute. Mathlib's
-`IsFreeGroup.center_eq_bot_or_top` says that the centre of a free group is trivial or everything,
-`IsFreeGroup.commute_trans` that commutation is transitive on the nontrivial elements of a free
-group, and `IsFreeGroup.isCyclic_centralizer` that the centralizer of a nontrivial element is
-cyclic.
+Mathlib's {name}`FreeGroup.centralizer_of` says that the centralizer of a generator
+{forward_lean (ns := FreeGroup)}`of a` of a free group is the cyclic subgroup it generates.
+Consequently, an element commuting with two distinct generators is trivial, and nonzero powers of
+distinct generators do not commute. Mathlib's {name}`IsFreeGroup.center_eq_bot_or_top` says that the
+centre of a free group is trivial or everything, {name}`IsFreeGroup.commute_trans` that commutation
+is transitive on the nontrivial elements of a free group, and
+{name}`IsFreeGroup.isCyclic_centralizer` that the centralizer of a nontrivial element is cyclic.
 
 These are the facts from which maximal roots of elements of a free group are built, in
-`TauCeti.GroupTheory.FreeGroup.MaximalRoot.Basic`. Unique roots in a free group come from
-Mathlib's `HasUniqueRoots` instance for groups with `IsFreeGroup`.
+{module -checked}`TauCeti.GroupTheory.FreeGroup.MaximalRoot.Basic`. Unique roots in a free group
+come from Mathlib's {name}`HasUniqueRoots` instance for groups with {name}`IsFreeGroup`.
 
-Write the reduced word of `u ≠ 1` as `c ++ v ++ c⁻¹` with `v` cyclically reduced; the reduced
-word of `u ^ m` is then `c ++ vᵐ ++ c⁻¹` for `m ≥ 1`. If the reduced words of large powers of `u`
-and of `u'` agree on a long enough prefix, reading the common prefix past both conjugators shows
-`u ^ |v'| = u' ^ |v|`; since roots are unique in a free group, commuting with a nonzero power is
-commuting with its base, so `u` and `u'` commute. Consequently, if `u` and `v` do not commute,
-the cancellation in `u ^ m * v ^ n` stays below `‖u‖ ‖v‖` once `m, n ≥ ‖u‖ ‖v‖`, while the
-reduced word of `u ^ m` has at least `m` letters: for large exponents the cancellation is an
-arbitrarily small fraction of the lengths of the powers.
+Write the reduced word of $`u \ne 1` as $`c ++ v ++ c^{-1}` with $`v` cyclically reduced; the
+reduced word of $`u^m` is then $`c ++ v^m ++ c^{-1}` for $`m \ge 1`. If the reduced words of large
+powers of $`u` and of $`u'` agree on a long enough prefix, reading the common prefix past both
+conjugators shows $`u^{|v'|} = u'^{|v|}`; since roots are unique in a free group, commuting with a
+nonzero power is commuting with its base, so $`u` and $`u'` commute. Consequently, if $`u` and $`v`
+do not commute, the cancellation in $`u^m \cdot v^n` stays below $`\|u\| \|v\|` once
+$`m, n \ge \|u\| \|v\|`, while the reduced word of $`u^m` has at least $`m` letters: for large
+exponents the cancellation is an arbitrarily small fraction of the lengths of the powers.
 
 ## Main results
 
-* `FreeGroup.eq_one_of_commute_of_of_commute_of`: an element commuting with two distinct generators
-  is trivial.
-* `FreeGroup.commute_of_zpow_of_zpow_iff`: nonzero powers of distinct generators do not commute.
-* `FreeGroup.commute_of_take_toWord_pow_eq`: if the reduced words of `u ^ L` and `v ^ L` have the
-  same first `L` letters for one `L ≥ ‖u‖ ‖v‖`, then `u` and `v` commute.
-* `FreeGroup.exists_forall_commonPrefixLength_lt`: for noncommuting `u` and `v` and every `λ`,
-  `λ` times the cancellation in `u ^ m * v ^ n` is less than the larger of the lengths of `u ^ m`
-  and `v ^ n` for all large `m` and `n`.
+* {forward}`FreeGroup.eq_one_of_commute_of_of_commute_of`: an element commuting with two distinct
+  generators is trivial.
+* {forward}`FreeGroup.commute_of_zpow_of_zpow_iff`: nonzero powers of distinct generators do not
+  commute.
+* {forward}`FreeGroup.commute_of_take_toWord_pow_eq`: if the reduced words of $`u^L` and $`v^L` have
+  the same first $`L` letters for one $`L \ge \|u\| \|v\|`, then $`u` and $`v` commute.
+* {forward}`FreeGroup.exists_forall_commonPrefixLength_lt`: for noncommuting $`u` and $`v` and every
+  $`\lambda`, $`\lambda` times the cancellation in $`u^m \cdot v^n` is less than the larger of the
+  lengths of $`u^m` and $`v^n` for all large $`m` and $`n`.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §7.3, Corollary 13 (cancellation between large powers).
 -/
 
@@ -72,8 +76,8 @@ theorem eq_one_of_commute_of_of_commute_of {a b : α} (hab : a ≠ b) {z : FreeG
   obtain ⟨n, hn⟩ := Subgroup.mem_zpowers_iff.1 (commute_of_iff.mp hb.symm)
   rw [(eq_of_of_zpow_eq_of_zpow hab hn.symm).1, zpow_zero]
 
-/-- Nonzero powers of distinct generators of a free group do not commute: `of a ^ m` and
-`of b ^ n` commute only when `m = 0` or `n = 0`. -/
+/-- Nonzero powers of distinct generators of a free group do not commute: {lean}`of a ^ m` and
+{lean}`of b ^ n` commute only when $`m = 0` or $`n = 0`. -/
 @[simp]
 theorem commute_of_zpow_of_zpow_iff {a b : α} (hab : a ≠ b) {m n : ℤ} :
     Commute (of a ^ m) (of b ^ n) ↔ m = 0 ∨ n = 0 := by
@@ -86,8 +90,8 @@ variable [DecidableEq α]
 
 open reduceCyclically
 
-/-- The reduced word of `u ^ (j + d)` for `j + d ≠ 0`: the conjugator `c`, then `j` and `d`
-copies of the cyclic reduction `v`, then `c⁻¹`. -/
+/-- The reduced word of $`u^{j + d}` for $`j + d \ne 0`: the conjugator $`c`, then {lean}`j` and
+{lean}`d` copies of the cyclic reduction $`v`, then $`c^{-1}`. -/
 private theorem toWord_pow_add (u : FreeGroup α) {j d : ℕ} (h : j + d ≠ 0) :
     (u ^ (j + d)).toWord = conjugator u.toWord ++
       ((List.replicate j (reduceCyclically u.toWord)).flatten ++
@@ -97,8 +101,8 @@ private theorem toWord_pow_add (u : FreeGroup α) {j d : ℕ} (h : j + d ≠ 0) 
   rw [List.replicate_add, List.flatten_append]
   simp only [List.append_assoc]
 
-/-- Reading `j` more periods of the reduced word of `u ^ m`, past the conjugator, multiplies on
-the left by `u ^ j`. -/
+/-- Reading {lean}`j` more periods of the reduced word of $`u^m`, past the conjugator, multiplies on
+the left by $`u^j`. -/
 private theorem mk_take_toWord_pow_add {u : FreeGroup α} (hu : u ≠ 1) {n j m : ℕ}
     (hc : (conjugator u.toWord).length ≤ n)
     (hn : n + j * (reduceCyclically u.toWord).length ≤
@@ -136,10 +140,10 @@ private theorem mk_take_toWord_pow_add {u : FreeGroup α} (hu : u ≠ 1) {n j m 
   simp only [← mul_mk, ← pow_mk, hu', conj_pow]
   group
 
-/-- If the reduced words of `u ^ L` and `v ^ L` have the same first `L` letters for one
-`L ≥ ‖u‖ ‖v‖`, where `‖·‖` is the word length, then `u` and `v` commute. This is a
-free-group form of the fact that two periodic words which agree on a long enough segment have
-commuting periods, applied to the attracting rays of `u` and `v`. -/
+/-- If the reduced words of $`u^L` and $`v^L` have the same first {lean}`L` letters for one
+$`L \ge \|u\| \|v\|`, where $`\|\cdot\|` is the word length, then {lean}`u` and {lean}`v` commute.
+This is a free-group form of the fact that two periodic words which agree on a long enough segment
+have commuting periods, applied to the attracting rays of {lean}`u` and {lean}`v`. -/
 theorem commute_of_take_toWord_pow_eq {u v : FreeGroup α} {L : ℕ}
     (hL : u.norm * v.norm ≤ L)
     (h : (u ^ L).toWord.take L = (v ^ L).toWord.take L) : Commute u v := by
@@ -170,11 +174,11 @@ theorem commute_of_take_toWord_pow_eq {u v : FreeGroup α} {L : ℕ}
     ← Commute.pow_right_iff hp.ne' (Group.isUnit _), mul_right_cancel (h₁.symm.trans h₂)]
   exact Commute.refl _
 
-/-- **Cancellation between large powers** ([IFT], Corollary 13). If `u` and `v` do not commute,
-then for every `λ` there are `m₀` and `n₀` such that, for all `m ≥ m₀` and `n ≥ n₀`, `λ` times
-the cancellation in the product `u ^ m * v ^ n` is less than the larger of the lengths of the
-reduced words of `u ^ m` and `v ^ n`. The cancellation is the length of the common prefix of the
-reduced words of `(u ^ m)⁻¹` and `v ^ n`. -/
+/-- *Cancellation between large powers* (\[IFT\], Corollary 13). If {lean}`u` and {lean}`v` do not
+commute, then for every $`\lambda` there are $`m_0` and $`n_0` such that, for all $`m \ge m_0` and
+$`n \ge n_0`, $`\lambda` times the cancellation in the product $`u^m \cdot v^n` is less than the
+larger of the lengths of the reduced words of $`u^m` and $`v^n`. The cancellation is the length of
+the common prefix of the reduced words of $`(u^m)^{-1}` and $`v^n`. -/
 theorem exists_forall_commonPrefixLength_lt {u v : FreeGroup α} (huv : ¬Commute u v) (lam : ℕ) :
     ∃ m₀ n₀ : ℕ, ∀ m ≥ m₀, ∀ n ≥ n₀, lam * List.commonPrefixLength (u ^ m)⁻¹.toWord (v ^ n).toWord <
       max (u ^ m).toWord.length (v ^ n).toWord.length := by

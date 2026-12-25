@@ -7,30 +7,33 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.KazhdanLusztig.RtPolynomial
 import Mathlib.Data.Set.Finite.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinguished subexpressions and tilde-R polynomials
 
 A Boolean mask chooses a subexpression of a Coxeter word. Both lists store the last
-position first, so `CoxeterSystem.maskProd` multiplies the chosen reflections in the
-order of the reversed word. A mask is `CoxeterSystem.Distinguished` if it has the right
+position first, so {forward}`CoxeterSystem.maskProd` multiplies the chosen reflections in the
+order of the reversed word. A mask is {forward}`CoxeterSystem.Distinguished` if it has the right
 length and never omits a right descent of the product so far.
 
-* `CoxeterSystem.finite_distinguishedMasks` proves that for a fixed word only finitely
+* {forward}`CoxeterSystem.finite_distinguishedMasks` proves that for a fixed word only finitely
   many distinguished masks give a prescribed product, even in an infinite Coxeter group.
-* `CoxeterSystem.bijOn_cons_distinguishedMasks` describes the possible prefixes for
+* {forward}`CoxeterSystem.bijOn_cons_distinguishedMasks` describes the possible prefixes for
   each choice at the last position.
-* `CoxeterSystem.deodhar` expresses any family satisfying `TauCeti.RtConditions`, in
-  particular `CoxeterSystem.rtPolynomial`, as a sum over distinguished masks of a
+* {forward}`CoxeterSystem.deodhar` expresses any family satisfying {name}`TauCeti.RtConditions`, in
+  particular {name}`CoxeterSystem.rtPolynomial`, as a sum over distinguished masks of a
   reduced word. The exponent counts omissions even when selected reflections cancel.
-* `CoxeterSystem.distinguishedMasks_iji_one_of_ne` identifies both masks for the identity
-  on a word `s t s` with distinct simple reflections.
+* {forward}`CoxeterSystem.distinguishedMasks_iji_one_of_ne` identifies both masks for the identity
+  on a word $`s t s` with distinct simple reflections.
 
 ## References
 
 * V. V. Deodhar, *On some geometric aspects of Bruhat orderings. I. A finer decomposition
   of Bruhat cells*, Invent. Math. 79 (1985), 499–511.
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Proposition 5.3.6 and Theorem 5.3.7, pp. 145–147, for the combinatorial formula.
 -/
 
@@ -43,7 +46,7 @@ namespace CoxeterSystem
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 
 /-- Pair the lists from their heads, ignoring any unpaired tail. Multiply the letters
-selected by `true` in reverse order. -/
+selected by {name}`true` in reverse order. -/
 def maskProd : List B → List Bool → W
   | i :: ω, b :: m => maskProd ω m * (if b then cs.simple i else 1)
   | _, _ => 1
@@ -94,7 +97,7 @@ variable {cs} in
     | nil => simp at h
     | cons b m => simp [ih ((cs.distinguished_cons i ω b m).mp h).1]
 
-/-- The distinguished masks on `ω` whose selected product is `u`. -/
+/-- The distinguished masks on {lean}`ω` whose selected product is {lean}`u`. -/
 def distinguishedMasks (ω : List B) (u : W) : Set (List Bool) :=
   {m | cs.Distinguished ω m ∧ cs.maskProd ω m = u}
 
@@ -124,8 +127,9 @@ theorem cons_mem_distinguishedMasks {i : B} {ω : List B} {u : W} {b : Bool} {m 
   · grind [distinguished_cons, maskProd_cons]
   · simp [← eq_mul_inv_iff_mul_eq]
 
-/-- Prefix bijections for the choice `b` at the last letter `i`. Selection changes the required
-prefix product to `u * cs.simple i`. Omission keeps `u` and requires an ascent there. -/
+/-- Prefix bijections for the choice {lean}`b` at the last letter {lean}`i`. Selection changes the
+required prefix product to {lean}`u * cs.simple i`. Omission keeps {lean}`u` and requires an ascent
+there. -/
 theorem bijOn_cons_distinguishedMasks (i : B) (ω : List B) (u : W) (b : Bool) :
     Set.BijOn (List.cons b)
       (cs.distinguishedMasks ω (if b then u * cs.simple i else u) ∩
@@ -140,8 +144,8 @@ theorem bijOn_cons_distinguishedMasks (i : B) (ω : List B) (u : W) (b : Bool) :
     apply Set.mem_image_of_mem
     simpa only [Set.mem_inter_iff, Set.mem_ofPred_eq] using cs.cons_mem_distinguishedMasks.mp hm
 
-/-- For distinct simple reflections `s, t`, exactly two distinguished masks on `s t s`
-give the identity. Their weights are `X³` and `X`, respectively. -/
+/-- For distinct simple reflections $`s, t`, exactly two distinguished masks on $`s t s`
+give the identity. Their weights are $`X^3` and {name}`X`, respectively. -/
 theorem distinguishedMasks_iji_one_of_ne {i j : B} (hij : i ≠ j) :
     cs.distinguishedMasks [i, j, i] 1 =
       {[false, false, false], [true, false, true]} := by
@@ -153,8 +157,8 @@ theorem distinguishedMasks_iji_one_of_ne {i j : B} (hij : i ≠ j) :
         hij.symm]
   · grind
 
-/-- **Deodhar's formula** for the tilde-R polynomials. Each distinguished mask with
-product `u` on a reduced word contributes one power of `X` per omitted reflection. -/
+/-- *Deodhar's formula* for the tilde-R polynomials. Each distinguished mask with
+product {lean}`u` on a reduced word contributes one power of {name}`X` per omitted reflection. -/
 theorem deodhar {Rt : W → W → ℕ[X]} (h : RtConditions cs Rt) (ω : List B)
     (hω : cs.IsReduced ω.reverse) (u : W) :
     Rt u (cs.wordProd ω.reverse) =

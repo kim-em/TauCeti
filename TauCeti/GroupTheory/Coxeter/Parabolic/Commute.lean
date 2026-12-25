@@ -8,18 +8,20 @@ module
 public import TauCeti.GroupTheory.Coxeter.LongestElement
 public import TauCeti.GroupTheory.Coxeter.Restriction
 
+set_option doc.verso true
+
 /-!
 # Commutation of longest elements of standard parabolic subgroups
 
-For disjoint sets of nodes `I` and `J` of a Coxeter system, suppose that the standard
-parabolic subgroups `W_I` and `W_J` have longest elements. These two elements commute if
-and only if every simple reflection of `I` commutes with every simple reflection of `J`.
+For disjoint sets of nodes $`I` and $`J` of a Coxeter system, suppose that the standard
+parabolic subgroups $`W_I` and $`W_J` have longest elements. These two elements commute if
+and only if every simple reflection of $`I` commutes with every simple reflection of $`J`.
 Thus folding a Coxeter diagram by replacing each block by its longest element retains
 exactly the edges between distinct blocks, ignoring edge labels.
 
-The key step works for arbitrary commuting `u ∈ W_I` and `v ∈ W_J`: every left descent of
-`u` commutes with `v`. We use Deodhar's lemma in the form
-`CoxeterSystem.IsMinimalCosetRep.simple_mul_or_exists_eq_mul_simple`.
+The key step works for arbitrary commuting $`u \in W_I` and $`v \in W_J`: every left descent of
+$`u` commutes with $`v`. We use Deodhar's lemma in the form
+{name}`CoxeterSystem.IsMinimalCosetRep.simple_mul_or_exists_eq_mul_simple`.
 -/
 
 public section
@@ -56,7 +58,7 @@ theorem commute_simple_of_isLeftDescent_of_commute (hIJ : Disjoint I J)
     have hik := (Set.mem_insert_iff.mp (cs.simple_mem_parabolic_iff.mp hi')).resolve_right hiJ
     exact hik ▸ hk
 
-/-- **Commutation criterion for parabolic longest elements.** For disjoint node sets,
+/-- *Commutation criterion for parabolic longest elements.* For disjoint node sets,
 the longest elements commute exactly when all simple reflections across the two sets do. -/
 theorem commute_iff_of_forall_length_le (hIJ : Disjoint I J) (hu : u ∈ cs.parabolic I)
     (hmaxu : ∀ x ∈ cs.parabolic I, ℓ x ≤ ℓ u) (hv : v ∈ cs.parabolic J)

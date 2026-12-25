@@ -7,70 +7,78 @@ module
 
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Solution
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tied boundaries of a generalised equation
 
-A boundary `p` of a variable base `μ` of a generalised equation `Ω` is *`μ`-tied* to a boundary
-`q` of the dual base `Δ(μ)` when `(p, μ, q)` is a boundary connection (Kharlampovich–Myasnikov,
-§5.1, ET2 and ET4). It is convenient to extend this to the end-points of `μ`, as the source does
-for the removal of a lonely base: `α(μ)` is tied to `α(Δμ)` and `β(μ)` to `β(Δμ)` when
-`ε(μ) = ε(Δμ)`, and `α(μ)` is tied to `β(Δμ)` and `β(μ)` to `α(Δμ)` otherwise.
+A boundary $`p` of a variable base $`\mu` of a generalised equation $`\Omega` is _$`\mu`-tied_ to a
+boundary $`q` of the dual base $`\Delta(\mu)` when $`(p, \mu, q)` is a boundary connection
+(Kharlampovich–Myasnikov, §5.1, ET2 and ET4). It is convenient to extend this to the end-points of
+$`\mu`, as the source does for the removal of a lonely base: $`\alpha(\mu)` is tied to
+$`\alpha(\Delta\mu)` and $`\beta(\mu)` to $`\beta(\Delta\mu)` when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and $`\alpha(\mu)` is tied to $`\beta(\Delta\mu)` and
+$`\beta(\mu)` to $`\alpha(\Delta\mu)` otherwise.
 
-In a formally consistent generalised equation a boundary of `μ` is tied to at most one boundary,
-and the tie is strictly increasing when `ε(μ) = ε(Δμ)` and strictly decreasing otherwise. The
-source states the weak monotonicity (Definition 10(2)); the tie is strict because the dual
-connections are monotone as well. This is what makes the transfer of a base (ET2) and the removal
-of a lonely base (ET4) well defined: the boundaries of `μ` cut `Δ(μ)` into consecutive nonempty
-segments.
+In a formally consistent generalised equation a boundary of $`\mu` is tied to at most one boundary,
+and the tie is strictly increasing when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and strictly
+decreasing otherwise. The source states the weak monotonicity (Definition 10(2)); the tie is strict
+because the dual connections are monotone as well. This is what makes the transfer of a base (ET2)
+and the removal of a lonely base (ET4) well defined: the boundaries of $`\mu` cut $`\Delta(\mu)`
+into consecutive nonempty segments.
 
 ## Main definitions
 
-* `TauCeti.GenEq.IsTiedTo`: the boundary `p` of `μ` is tied to the boundary `q` of `Δ(μ)`, with a
-  `Decidable` instance.
-* `TauCeti.GenEq.tiedBoundary`: the boundary of `Δ(μ)` to which a boundary of `μ` is tied.
-* `TauCeti.GenEq.tiedSegment`: the *matched word* of an item of `μ`, the word of the segment of
-  `Δ(μ)` between the boundaries tied to its end-points, inverted when `ε(μ) ≠ ε(Δμ)`.
+* {forward}`TauCeti.GenEq.IsTiedTo`: the boundary $`p` of $`\mu` is tied to the boundary $`q` of
+  $`\Delta(\mu)`, with a {name}`Decidable` instance.
+* {forward}`TauCeti.GenEq.tiedBoundary`: the boundary of $`\Delta(\mu)` to which a boundary of
+  $`\mu` is tied.
+* {forward}`TauCeti.GenEq.tiedSegment`: the _matched word_ of an item of $`\mu`, the word of the
+  segment of $`\Delta(\mu)` between the boundaries tied to its end-points, inverted when
+  $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`.
 
 ## Main results
 
-* `TauCeti.GenEq.IsTiedTo.dual`: ties are symmetric under passing to the dual base.
-* `TauCeti.GenEq.IsFormallyConsistent.isTiedTo_unique`: in a formally consistent generalised
-  equation a boundary is tied to at most one boundary.
-* `TauCeti.GenEq.IsFormallyConsistent.lt_of_isTiedTo_of_sign_eq`,
-  `TauCeti.GenEq.IsFormallyConsistent.lt_of_isTiedTo_of_sign_ne`: the tie is strictly increasing
-  for dual bases of equal signs and strictly decreasing for dual bases of opposite signs.
-* `TauCeti.GenEq.IsFormallyConsistent.strictMonoOn_tiedBoundary_of_sign_eq`,
-  `TauCeti.GenEq.IsFormallyConsistent.strictAntiOn_tiedBoundary_of_sign_ne`,
-  `TauCeti.GenEq.IsFormallyConsistent.injOn_tiedBoundary`: monotonicity and injectivity of
-  `tiedBoundary μ` on the tied boundaries of `μ`.
-* `TauCeti.GenEq.IsFormallyConsistent.lift_mk_segment_eq_of_isTiedTo_of_sign_eq`,
-  `TauCeti.GenEq.IsFormallyConsistent.lift_mk_segment_eq_inv_of_isTiedTo_of_sign_ne`: any group
-  assignment satisfying the equations of `μ` identifies each segment between tied boundaries of `μ`
-  with the corresponding segment of `Δ(μ)` (or its inverse).
-* `TauCeti.GenEq.Solution.substituteVars_segment_eq_of_isTiedTo_of_sign_eq`,
-  `TauCeti.GenEq.Solution.substituteVars_segment_eq_invRev_of_isTiedTo_of_sign_ne`: the same
-  identification as reduced words under a graphical solution.
-* `TauCeti.GenEq.min_tiedBoundary_lt_right_dual` shows that the minimum of the two tied
+* {forward}`TauCeti.GenEq.IsTiedTo.dual`: ties are symmetric under passing to the dual base.
+* {forward}`TauCeti.GenEq.IsFormallyConsistent.isTiedTo_unique`: in a formally consistent
+  generalised equation a boundary is tied to at most one boundary.
+* {forward}`TauCeti.GenEq.IsFormallyConsistent.lt_of_isTiedTo_of_sign_eq`,
+  {forward}`TauCeti.GenEq.IsFormallyConsistent.lt_of_isTiedTo_of_sign_ne`: the tie is strictly
+  increasing for dual bases of equal signs and strictly decreasing for dual bases of opposite signs.
+* {forward}`TauCeti.GenEq.IsFormallyConsistent.strictMonoOn_tiedBoundary_of_sign_eq`,
+  {forward}`TauCeti.GenEq.IsFormallyConsistent.strictAntiOn_tiedBoundary_of_sign_ne`,
+  {forward}`TauCeti.GenEq.IsFormallyConsistent.injOn_tiedBoundary`: monotonicity and injectivity of
+  {forward_lean (ns := TauCeti.GenEq.IsFormallyConsistent)}`tiedBoundary μ` on the tied boundaries
+  of $`\mu`.
+* {forward}`TauCeti.GenEq.IsFormallyConsistent.lift_mk_segment_eq_of_isTiedTo_of_sign_eq`,
+  {forward}`TauCeti.GenEq.IsFormallyConsistent.lift_mk_segment_eq_inv_of_isTiedTo_of_sign_ne`: any
+  group assignment satisfying the equations of $`\mu` identifies each segment between tied
+  boundaries of $`\mu` with the corresponding segment of $`\Delta(\mu)` (or its inverse).
+* {forward}`TauCeti.GenEq.Solution.substituteVars_segment_eq_of_isTiedTo_of_sign_eq`,
+  {forward}`TauCeti.GenEq.Solution.substituteVars_segment_eq_invRev_of_isTiedTo_of_sign_ne`: the
+  same identification as reduced words under a graphical solution.
+* {forward}`TauCeti.GenEq.min_tiedBoundary_lt_right_dual` shows that the minimum of the two tied
   boundaries lies strictly before the end of the dual base, even without formal consistency.
-* `TauCeti.GenEq.IsFormallyConsistent.tiedSegment_of_sign_eq`,
-  `TauCeti.GenEq.IsFormallyConsistent.tiedSegment_of_sign_ne`,
-  `TauCeti.GenEq.IsFormallyConsistent.tiedSegment_ne_nil`,
-  `TauCeti.GenEq.isReduced_substituteVars_tiedSegment`: for an item of `μ` whose end-points are
-  tied, in a formally consistent generalised equation, the matched word is the nonempty word
-  `h[b(k), b(k + 1)]` or `h[b(k + 1), b(k)]⁻¹`, a factor of the word of `Δ(μ)` or the formal
-  inverse of one.
-* `TauCeti.GenEq.Solution.prefixLength_of_isTiedTo`: a tie `(p, q)` of `μ` as an identity between
-  the positions of `p` and `q` in the words of a solution.
-* `TauCeti.GenEq.Solution.adjacent_of_length_word_eq_one_of_isTiedTo`,
-  `TauCeti.GenEq.Solution.adjacent_of_mem_constBases`: under a solution, the boundaries to which
-  the two end-points of an item with a one-letter word, for instance a constant item, are tied
+* {forward}`TauCeti.GenEq.IsFormallyConsistent.tiedSegment_of_sign_eq`,
+  {forward}`TauCeti.GenEq.IsFormallyConsistent.tiedSegment_of_sign_ne`,
+  {forward}`TauCeti.GenEq.IsFormallyConsistent.tiedSegment_ne_nil`,
+  {forward}`TauCeti.GenEq.isReduced_substituteVars_tiedSegment`: for an item of $`\mu` whose
+  end-points are tied, in a formally consistent generalised equation, the matched word is the
+  nonempty word $`h[b(k), b(k + 1)]` or $`h[b(k + 1), b(k)]^{-1}`, a factor of the word of
+  $`\Delta(\mu)` or the formal inverse of one.
+* {forward}`TauCeti.GenEq.Solution.prefixLength_of_isTiedTo`: a tie $`(p, q)` of $`\mu` as an
+  identity between the positions of $`p` and $`q` in the words of a solution.
+* {forward}`TauCeti.GenEq.Solution.adjacent_of_length_word_eq_one_of_isTiedTo`,
+  {forward}`TauCeti.GenEq.Solution.adjacent_of_mem_constBases`: under a solution, the boundaries to
+  which the two end-points of an item with a one-letter word, for instance a constant item, are tied
   through the same base are adjacent. For a constant item and ties by boundary connections this is
   condition 5 of formal consistency (Definition 10(5)).
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §4.1, Definition 10, and §5.1, ET2 and ET4.
 -/
 
@@ -82,10 +90,11 @@ namespace GenEq
 
 variable {A : Type*} (Ω : GenEq A)
 
-/-- The boundary `p` of the variable base `μ` is tied to the boundary `q` of `Δ(μ)`: either
-`(p, μ, q)` is a boundary connection, or `p` is an end-point of `μ` and `q` is the corresponding
-end-point of `Δ(μ)`, that is the end-point on the same side when `ε(μ) = ε(Δμ)` and on the
-opposite side otherwise. -/
+/-- The boundary {lean}`p` of the variable base {lean}`μ` is tied to the boundary {lean}`q` of
+$`\Delta(\mu)`: either $`(p, \mu, q)` is a boundary connection, or {lean}`p` is an end-point of
+{lean}`μ` and {lean}`q` is the corresponding end-point of $`\Delta(\mu)`, that is the end-point on
+the same side when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and on the opposite side otherwise.
+-/
 def IsTiedTo (μ : Fin Ω.numBases) (p q : Fin (Ω.numItems + 1)) : Prop :=
   (p, μ, q) ∈ Ω.connections ∨
     (p = Ω.left μ ∧ q = if Ω.sign μ = Ω.sign (Ω.dual μ) then Ω.left (Ω.dual μ)
@@ -103,7 +112,7 @@ theorem isTiedTo_iff {μ : Fin Ω.numBases} {p q : Fin (Ω.numItems + 1)} :
         else Ω.left (Ω.dual μ)) :=
   Iff.rfl
 
-/-- Whether a boundary of `μ` is tied to a boundary of `Δ(μ)` is decidable. -/
+/-- Whether a boundary of {lean}`μ` is tied to a boundary of $`\Delta(\mu)` is decidable. -/
 instance (μ : Fin Ω.numBases) (p q : Fin (Ω.numItems + 1)) : Decidable (Ω.IsTiedTo μ p q) :=
   decidable_of_iff _ Ω.isTiedTo_iff.symm
 
@@ -114,14 +123,15 @@ variable {Ω} {μ : Fin Ω.numBases} {p p' q q' : Fin (Ω.numItems + 1)}
 theorem isTiedTo_of_mem_connections (hc : (p, μ, q) ∈ Ω.connections) : Ω.IsTiedTo μ p q :=
   Or.inl hc
 
-/-- Away from the end-points of `μ`, a boundary is tied exactly through a boundary connection. -/
+/-- Away from the end-points of {lean}`μ`, a boundary is tied exactly through a boundary connection.
+-/
 @[grind =>]
 theorem isTiedTo_iff_mem_connections (hp₁ : p ≠ Ω.left μ) (hp₂ : p ≠ Ω.right μ) :
     Ω.IsTiedTo μ p q ↔ (p, μ, q) ∈ Ω.connections := by
   simp [isTiedTo_iff, hp₁, hp₂]
 
-/-- The initial boundary of `μ` is tied exactly to the initial boundary of `Δ(μ)` when
-`ε(μ) = ε(Δμ)`, and exactly to its terminal boundary otherwise. -/
+/-- The initial boundary of {lean}`μ` is tied exactly to the initial boundary of $`\Delta(\mu)` when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and exactly to its terminal boundary otherwise. -/
 @[simp, grind =]
 theorem isTiedTo_left_iff : Ω.IsTiedTo μ (Ω.left μ) q ↔
     q = if Ω.sign μ = Ω.sign (Ω.dual μ) then Ω.left (Ω.dual μ) else Ω.right (Ω.dual μ) := by
@@ -130,14 +140,15 @@ theorem isTiedTo_left_iff : Ω.IsTiedTo μ (Ω.left μ) q ↔
   exacts [absurd (Ω.bounds_of_mem_connections _ h).1 (lt_irrefl _), h,
     absurd h (Ω.left_lt_right μ).ne]
 
-/-- The initial boundary of `μ` is tied to the corresponding end-point of `Δ(μ)`: its initial
-boundary when `ε(μ) = ε(Δμ)`, and its terminal boundary otherwise. -/
+/-- The initial boundary of {lean}`μ` is tied to the corresponding end-point of $`\Delta(\mu)`: its
+initial boundary when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and its terminal boundary
+otherwise. -/
 theorem isTiedTo_left : Ω.IsTiedTo μ (Ω.left μ)
     (if Ω.sign μ = Ω.sign (Ω.dual μ) then Ω.left (Ω.dual μ) else Ω.right (Ω.dual μ)) :=
   isTiedTo_left_iff.2 rfl
 
-/-- The terminal boundary of `μ` is tied exactly to the terminal boundary of `Δ(μ)` when
-`ε(μ) = ε(Δμ)`, and exactly to its initial boundary otherwise. -/
+/-- The terminal boundary of {lean}`μ` is tied exactly to the terminal boundary of $`\Delta(\mu)`
+when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and exactly to its initial boundary otherwise. -/
 @[simp, grind =]
 theorem isTiedTo_right_iff : Ω.IsTiedTo μ (Ω.right μ) q ↔
     q = if Ω.sign μ = Ω.sign (Ω.dual μ) then Ω.right (Ω.dual μ) else Ω.left (Ω.dual μ) := by
@@ -146,63 +157,68 @@ theorem isTiedTo_right_iff : Ω.IsTiedTo μ (Ω.right μ) q ↔
   exacts [absurd (Ω.bounds_of_mem_connections _ h).2.1 (lt_irrefl _),
     absurd h (Ω.left_lt_right μ).ne', h]
 
-/-- The terminal boundary of `μ` is tied to the corresponding end-point of `Δ(μ)`: its terminal
-boundary when `ε(μ) = ε(Δμ)`, and its initial boundary otherwise. -/
+/-- The terminal boundary of {lean}`μ` is tied to the corresponding end-point of $`\Delta(\mu)`: its
+terminal boundary when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and its initial boundary
+otherwise. -/
 theorem isTiedTo_right : Ω.IsTiedTo μ (Ω.right μ)
     (if Ω.sign μ = Ω.sign (Ω.dual μ) then Ω.right (Ω.dual μ) else Ω.left (Ω.dual μ)) :=
   isTiedTo_right_iff.2 rfl
 
-/-- A tied boundary of `μ` is not to the left of `μ`. -/
+/-- A tied boundary of {lean}`μ` is not to the left of {lean}`μ`. -/
 @[grind →]
 theorem IsTiedTo.left_le (h : Ω.IsTiedTo μ p q) : Ω.left μ ≤ p := by
   rcases h with h | ⟨rfl, -⟩ | ⟨rfl, -⟩
   exacts [(Ω.bounds_of_mem_connections _ h).1.le, le_rfl, (Ω.left_lt_right μ).le]
 
-/-- A tied boundary of `μ` is not to the right of `μ`. -/
+/-- A tied boundary of {lean}`μ` is not to the right of {lean}`μ`. -/
 @[grind →]
 theorem IsTiedTo.le_right (h : Ω.IsTiedTo μ p q) : p ≤ Ω.right μ := by
   rcases h with h | ⟨rfl, -⟩ | ⟨rfl, -⟩
   exacts [(Ω.bounds_of_mem_connections _ h).2.1.le, (Ω.left_lt_right μ).le, le_rfl]
 
-/-- Ties are symmetric: if `p` is `μ`-tied to `q`, then `q` is `Δ(μ)`-tied to `p`. -/
+/-- Ties are symmetric: if {lean}`p` is {lean}`μ`-tied to {lean}`q`, then {lean}`q` is
+$`\Delta(\mu)`-tied to {lean}`p`. -/
 theorem IsTiedTo.dual (h : Ω.IsTiedTo μ p q) : Ω.IsTiedTo (Ω.dual μ) q p := by
   rw [isTiedTo_iff, Ω.dual_involutive μ]
   rcases h with h | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
   · exact Or.inl (Ω.dual_mem_connections _ h)
   all_goals by_cases hs : Ω.sign μ = Ω.sign (Ω.dual μ) <;> simp [hs, eq_comm]
 
-/-- The boundary `q` is `Δ(μ)`-tied to `p` exactly when `p` is `μ`-tied to `q`. -/
+/-- The boundary {lean}`q` is $`\Delta(\mu)`-tied to {lean}`p` exactly when {lean}`p` is
+{lean}`μ`-tied to {lean}`q`. -/
 theorem isTiedTo_dual_iff : Ω.IsTiedTo (Ω.dual μ) q p ↔ Ω.IsTiedTo μ p q :=
   ⟨fun h => Ω.dual_involutive μ ▸ h.dual, IsTiedTo.dual⟩
 
-/-- A boundary of `μ` is tied to the initial boundary of `Δ(μ)` exactly when it is the initial
-boundary of `μ` and `ε(μ) = ε(Δμ)`, or the terminal boundary of `μ` and `ε(μ) ≠ ε(Δμ)`. -/
+/-- A boundary of {lean}`μ` is tied to the initial boundary of $`\Delta(\mu)` exactly when it is the
+initial boundary of {lean}`μ` and $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, or the terminal
+boundary of {lean}`μ` and $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`. -/
 @[grind =]
 theorem isTiedTo_left_dual_iff : Ω.IsTiedTo μ p (Ω.left (Ω.dual μ)) ↔
     p = if Ω.sign μ = Ω.sign (Ω.dual μ) then Ω.left μ else Ω.right μ := by
   rw [← isTiedTo_dual_iff, isTiedTo_left_iff, Ω.dual_involutive μ]
   grind
 
-/-- A boundary of `μ` is tied to the terminal boundary of `Δ(μ)` exactly when it is the terminal
-boundary of `μ` and `ε(μ) = ε(Δμ)`, or the initial boundary of `μ` and `ε(μ) ≠ ε(Δμ)`. -/
+/-- A boundary of {lean}`μ` is tied to the terminal boundary of $`\Delta(\mu)` exactly when it is
+the terminal boundary of {lean}`μ` and $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, or the initial
+boundary of {lean}`μ` and $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`. -/
 @[grind =]
 theorem isTiedTo_right_dual_iff : Ω.IsTiedTo μ p (Ω.right (Ω.dual μ)) ↔
     p = if Ω.sign μ = Ω.sign (Ω.dual μ) then Ω.right μ else Ω.left μ := by
   rw [← isTiedTo_dual_iff, isTiedTo_right_iff, Ω.dual_involutive μ]
   grind
 
-/-- A boundary to which a boundary of `μ` is tied is not to the left of `Δ(μ)`. -/
+/-- A boundary to which a boundary of {lean}`μ` is tied is not to the left of $`\Delta(\mu)`. -/
 @[grind →]
 theorem IsTiedTo.left_dual_le (h : Ω.IsTiedTo μ p q) : Ω.left (Ω.dual μ) ≤ q :=
   h.dual.left_le
 
-/-- A boundary to which a boundary of `μ` is tied is not to the right of `Δ(μ)`. -/
+/-- A boundary to which a boundary of {lean}`μ` is tied is not to the right of $`\Delta(\mu)`. -/
 @[grind →]
 theorem IsTiedTo.le_right_dual (h : Ω.IsTiedTo μ p q) : q ≤ Ω.right (Ω.dual μ) :=
   h.dual.le_right
 
-/-- In a formally consistent generalised equation a boundary of `μ` is tied to at most one
-boundary of `Δ(μ)`. -/
+/-- In a formally consistent generalised equation a boundary of {lean}`μ` is tied to at most one
+boundary of $`\Delta(\mu)`. -/
 @[grind →]
 theorem IsFormallyConsistent.isTiedTo_unique (hΩ : Ω.IsFormallyConsistent)
     (h : Ω.IsTiedTo μ p q) (h' : Ω.IsTiedTo μ p q') : q = q' := by
@@ -216,8 +232,8 @@ theorem IsFormallyConsistent.isTiedTo_unique (hΩ : Ω.IsFormallyConsistent)
   · exact (isTiedTo_left_iff.1 h').symm
   · exact (isTiedTo_right_iff.1 h').symm
 
-/-- In a formally consistent generalised equation the ties of a base `μ` with `ε(μ) = ε(Δμ)` are
-strictly increasing. -/
+/-- In a formally consistent generalised equation the ties of a base {lean}`μ` with
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)` are strictly increasing. -/
 @[grind =>]
 theorem IsFormallyConsistent.lt_of_isTiedTo_of_sign_eq (hΩ : Ω.IsFormallyConsistent)
     (hs : Ω.sign μ = Ω.sign (Ω.dual μ)) (h : Ω.IsTiedTo μ p q) (h' : Ω.IsTiedTo μ p' q')
@@ -228,8 +244,8 @@ theorem IsFormallyConsistent.lt_of_isTiedTo_of_sign_eq (hΩ : Ω.IsFormallyConsi
     grind
   all_goals grind [left_lt_right]
 
-/-- In a formally consistent generalised equation the ties of a base `μ` with `ε(μ) ≠ ε(Δμ)` are
-strictly decreasing. -/
+/-- In a formally consistent generalised equation the ties of a base {lean}`μ` with
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)` are strictly decreasing. -/
 @[grind =>]
 theorem IsFormallyConsistent.lt_of_isTiedTo_of_sign_ne (hΩ : Ω.IsFormallyConsistent)
     (hs : Ω.sign μ ≠ Ω.sign (Ω.dual μ)) (h : Ω.IsTiedTo μ p q) (h' : Ω.IsTiedTo μ p' q')
@@ -241,12 +257,13 @@ theorem IsFormallyConsistent.lt_of_isTiedTo_of_sign_ne (hΩ : Ω.IsFormallyConsi
   all_goals grind [left_lt_right]
 
 variable (Ω) in
-/-- The boundary of `Δ(μ)` to which the boundary `p` of `μ` is tied; the boundary `p` itself if
-`p` is not tied. -/
+/-- The boundary of $`\Delta(\mu)` to which the boundary {lean}`p` of {lean}`μ` is tied; the
+boundary {lean}`p` itself if {lean}`p` is not tied. -/
 def tiedBoundary (μ : Fin Ω.numBases) (p : Fin (Ω.numItems + 1)) : Fin (Ω.numItems + 1) :=
   if h : ∃ q, Ω.IsTiedTo μ p q then Fin.find (Ω.IsTiedTo μ p) h else p
 
-/-- A boundary of `μ` is tied to `tiedBoundary μ p` exactly when it is tied to some boundary. -/
+/-- A boundary of {lean}`μ` is tied to {forward_lean}`tiedBoundary μ p` exactly when it is tied to
+some boundary. -/
 @[simp]
 theorem isTiedTo_tiedBoundary_iff :
     Ω.IsTiedTo μ p (Ω.tiedBoundary μ p) ↔ ∃ q, Ω.IsTiedTo μ p q := by
@@ -254,54 +271,57 @@ theorem isTiedTo_tiedBoundary_iff :
   rw [tiedBoundary, dite_eq_left h]
   exact Fin.find_spec h
 
-/-- A boundary of `μ` that is tied to some boundary is tied to `tiedBoundary μ p`. -/
+/-- A boundary of {lean}`μ` that is tied to some boundary is tied to
+{forward_lean}`tiedBoundary μ p`. -/
 theorem IsTiedTo.isTiedTo_tiedBoundary (h : Ω.IsTiedTo μ p q) :
     Ω.IsTiedTo μ p (Ω.tiedBoundary μ p) :=
   isTiedTo_tiedBoundary_iff.2 ⟨q, h⟩
 
 grind_pattern IsTiedTo.isTiedTo_tiedBoundary => Ω.IsTiedTo μ p q, Ω.tiedBoundary μ p
 
-/-- A boundary of `μ` that is not tied is its own `tiedBoundary`. -/
+/-- A boundary of {lean}`μ` that is not tied is its own {name}`tiedBoundary`. -/
 theorem tiedBoundary_of_not_exists (h : ¬ ∃ q, Ω.IsTiedTo μ p q) : Ω.tiedBoundary μ p = p :=
   dite_eq_right h
 
-/-- The initial boundary of `μ` is tied to the initial boundary of `Δ(μ)` when `ε(μ) = ε(Δμ)`, and
-to its terminal boundary otherwise. -/
+/-- The initial boundary of {lean}`μ` is tied to the initial boundary of $`\Delta(\mu)` when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and to its terminal boundary otherwise. -/
 @[simp, grind =]
 theorem tiedBoundary_left : Ω.tiedBoundary μ (Ω.left μ) =
     if Ω.sign μ = Ω.sign (Ω.dual μ) then Ω.left (Ω.dual μ) else Ω.right (Ω.dual μ) :=
   isTiedTo_left_iff.1 isTiedTo_left.isTiedTo_tiedBoundary
 
-/-- The terminal boundary of `μ` is tied to the terminal boundary of `Δ(μ)` when `ε(μ) = ε(Δμ)`,
-and to its initial boundary otherwise. -/
+/-- The terminal boundary of {lean}`μ` is tied to the terminal boundary of $`\Delta(\mu)` when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and to its initial boundary otherwise. -/
 @[simp, grind =]
 theorem tiedBoundary_right : Ω.tiedBoundary μ (Ω.right μ) =
     if Ω.sign μ = Ω.sign (Ω.dual μ) then Ω.right (Ω.dual μ) else Ω.left (Ω.dual μ) :=
   isTiedTo_right_iff.1 isTiedTo_right.isTiedTo_tiedBoundary
 
-/-- In a formally consistent generalised equation, `tiedBoundary` is the boundary to which a
+/-- In a formally consistent generalised equation, {name}`tiedBoundary` is the boundary to which a
 tied boundary is tied. -/
 @[grind =>]
 theorem IsFormallyConsistent.tiedBoundary_eq (hΩ : Ω.IsFormallyConsistent)
     (h : Ω.IsTiedTo μ p q) : Ω.tiedBoundary μ p = q :=
   hΩ.isTiedTo_unique h.isTiedTo_tiedBoundary h
 
-/-- In a formally consistent generalised equation `tiedBoundary μ` is strictly increasing on the
-tied boundaries of a base `μ` with `ε(μ) = ε(Δμ)`. -/
+/-- In a formally consistent generalised equation {forward_lean}`tiedBoundary μ` is strictly
+increasing on the tied boundaries of a base {lean}`μ` with
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`. -/
 theorem IsFormallyConsistent.strictMonoOn_tiedBoundary_of_sign_eq (hΩ : Ω.IsFormallyConsistent)
     (hs : Ω.sign μ = Ω.sign (Ω.dual μ)) :
     StrictMonoOn (Ω.tiedBoundary μ) {p | ∃ q, Ω.IsTiedTo μ p q} := fun _ hp _ hp' =>
   hΩ.lt_of_isTiedTo_of_sign_eq hs (isTiedTo_tiedBoundary_iff.2 hp) (isTiedTo_tiedBoundary_iff.2 hp')
 
-/-- In a formally consistent generalised equation `tiedBoundary μ` is strictly decreasing on the
-tied boundaries of a base `μ` with `ε(μ) ≠ ε(Δμ)`. -/
+/-- In a formally consistent generalised equation {forward_lean}`tiedBoundary μ` is strictly
+decreasing on the tied boundaries of a base {lean}`μ` with
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`. -/
 theorem IsFormallyConsistent.strictAntiOn_tiedBoundary_of_sign_ne (hΩ : Ω.IsFormallyConsistent)
     (hs : Ω.sign μ ≠ Ω.sign (Ω.dual μ)) :
     StrictAntiOn (Ω.tiedBoundary μ) {p | ∃ q, Ω.IsTiedTo μ p q} := fun _ hp _ hp' =>
   hΩ.lt_of_isTiedTo_of_sign_ne hs (isTiedTo_tiedBoundary_iff.2 hp) (isTiedTo_tiedBoundary_iff.2 hp')
 
-/-- In a formally consistent generalised equation the ties of a base `μ` with `ε(μ) = ε(Δμ)`
-preserve `≤`. -/
+/-- In a formally consistent generalised equation the ties of a base {lean}`μ` with
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)` preserve $`\le`. -/
 theorem IsFormallyConsistent.le_of_isTiedTo_of_sign_eq (hΩ : Ω.IsFormallyConsistent)
     (hs : Ω.sign μ = Ω.sign (Ω.dual μ)) (h : Ω.IsTiedTo μ p q) (h' : Ω.IsTiedTo μ p' q')
     (hp : p ≤ p') : q ≤ q' := by
@@ -309,8 +329,8 @@ theorem IsFormallyConsistent.le_of_isTiedTo_of_sign_eq (hΩ : Ω.IsFormallyConsi
   · exact (hΩ.isTiedTo_unique h h').le
   · exact (hΩ.lt_of_isTiedTo_of_sign_eq hs h h' hp).le
 
-/-- In a formally consistent generalised equation the ties of a base `μ` with `ε(μ) ≠ ε(Δμ)`
-reverse `≤`. -/
+/-- In a formally consistent generalised equation the ties of a base {lean}`μ` with
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)` reverse $`\le`. -/
 theorem IsFormallyConsistent.le_of_isTiedTo_of_sign_ne (hΩ : Ω.IsFormallyConsistent)
     (hs : Ω.sign μ ≠ Ω.sign (Ω.dual μ)) (h : Ω.IsTiedTo μ p q) (h' : Ω.IsTiedTo μ p' q')
     (hp : p ≤ p') : q' ≤ q := by
@@ -318,8 +338,8 @@ theorem IsFormallyConsistent.le_of_isTiedTo_of_sign_ne (hΩ : Ω.IsFormallyConsi
   · exact (hΩ.isTiedTo_unique h' h).le
   · exact (hΩ.lt_of_isTiedTo_of_sign_ne hs h h' hp).le
 
-/-- In a formally consistent generalised equation `tiedBoundary μ` is injective on the tied
-boundaries of `μ`. -/
+/-- In a formally consistent generalised equation {forward_lean}`tiedBoundary μ` is injective on the
+tied boundaries of {lean}`μ`. -/
 theorem IsFormallyConsistent.injOn_tiedBoundary (hΩ : Ω.IsFormallyConsistent) :
     Set.InjOn (Ω.tiedBoundary μ) {p | ∃ q, Ω.IsTiedTo μ p q} := by
   by_cases hs : Ω.sign μ = Ω.sign (Ω.dual μ)
@@ -332,9 +352,10 @@ section Segments
 
 open FreeGroup (substituteVars mk_substituteVars)
 
-/-- If a group assignment satisfies the basic equation of `μ` and the boundary equation of
-`(p, μ, q)` (when `(p, μ, q)` is a boundary connection), and `ε(μ) = ε(Δμ)`, then for every tie
-`(p, q)` of `μ` the prefix `h[α(μ), p]` evaluates to `h[α(Δμ), q]`. -/
+/-- If a group assignment satisfies the basic equation of {lean}`μ` and the boundary equation of
+$`(p, \mu, q)` (when $`(p, \mu, q)` is a boundary connection), and
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, then for every tie $`(p, q)` of {lean}`μ` the prefix
+$`h[\alpha(\mu), p]` evaluates to $`h[\alpha(\Delta\mu), q]`. -/
 theorem IsTiedTo.lift_mk_segment_left_of_sign_eq {H : Type*} [Group H]
     {f : Fin Ω.numItems ⊕ A → H} (hs : Ω.sign μ = Ω.sign (Ω.dual μ)) (h : Ω.IsTiedTo μ p q)
     (hb : FreeGroup.lift f (FreeGroup.mk (Ω.basicEquation μ).1) =
@@ -351,9 +372,10 @@ theorem IsTiedTo.lift_mk_segment_left_of_sign_eq {H : Type*} [Group H]
   · simp only [hs, ite_true]
     exact Ω.lift_mk_segment_eq_of_sign_eq hs hb
 
-/-- If a group assignment satisfies the basic equation of `μ` and the boundary equation of
-`(p, μ, q)` (when `(p, μ, q)` is a boundary connection), and `ε(μ) ≠ ε(Δμ)`, then for every tie
-`(p, q)` of `μ` the prefix `h[α(μ), p]` evaluates to `h[q, β(Δμ)]⁻¹`. -/
+/-- If a group assignment satisfies the basic equation of {lean}`μ` and the boundary equation of
+$`(p, \mu, q)` (when $`(p, \mu, q)` is a boundary connection), and
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`, then for every tie $`(p, q)` of {lean}`μ` the prefix
+$`h[\alpha(\mu), p]` evaluates to $`h[q, \beta(\Delta\mu)]^{-1}`. -/
 theorem IsTiedTo.lift_mk_segment_left_of_sign_ne {H : Type*} [Group H]
     {f : Fin Ω.numItems ⊕ A → H} (hs : Ω.sign μ ≠ Ω.sign (Ω.dual μ)) (h : Ω.IsTiedTo μ p q)
     (hb : FreeGroup.lift f (FreeGroup.mk (Ω.basicEquation μ).1) =
@@ -371,9 +393,9 @@ theorem IsTiedTo.lift_mk_segment_left_of_sign_ne {H : Type*} [Group H]
     exact Ω.lift_mk_segment_eq_inv_of_sign_ne hs hb
 
 /-- In a formally consistent generalised equation, any group assignment satisfying the basic
-equation of `μ` and the boundary equations of `(p, μ, q)` and `(p', μ, q')` (when they are boundary
-connections) identifies `h[p, p']` with `h[q, q']` whenever `p, p'` are `μ`-tied to `q, q'` and
-`ε(μ) = ε(Δμ)`. -/
+equation of {lean}`μ` and the boundary equations of $`(p, \mu, q)` and $`(p', \mu, q')` (when they
+are boundary connections) identifies $`h[p, p']` with $`h[q, q']` whenever $`p, p'` are
+{lean}`μ`-tied to $`q, q'` and $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`. -/
 theorem IsFormallyConsistent.lift_mk_segment_eq_of_isTiedTo_of_sign_eq {H : Type*} [Group H]
     {f : Fin Ω.numItems ⊕ A → H} (hΩ : Ω.IsFormallyConsistent)
     (hs : Ω.sign μ = Ω.sign (Ω.dual μ)) (h : Ω.IsTiedTo μ p q) (h' : Ω.IsTiedTo μ p' q')
@@ -398,9 +420,9 @@ theorem IsFormallyConsistent.lift_mk_segment_eq_of_isTiedTo_of_sign_eq {H : Type
       Ω.lift_mk_segment_eq_one f (hΩ.lt_of_isTiedTo_of_sign_eq hs h' h hp).le]
 
 /-- In a formally consistent generalised equation, any group assignment satisfying the basic
-equation of `μ` and the boundary equations of `(p, μ, q)` and `(p', μ, q')` (when they are boundary
-connections) identifies `h[p, p']` with `h[q', q]⁻¹` whenever `p, p'` are `μ`-tied to `q, q'` and
-`ε(μ) ≠ ε(Δμ)`. -/
+equation of {lean}`μ` and the boundary equations of $`(p, \mu, q)` and $`(p', \mu, q')` (when they
+are boundary connections) identifies $`h[p, p']` with $`h[q', q]^{-1}` whenever $`p, p'` are
+{lean}`μ`-tied to $`q, q'` and $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`. -/
 theorem IsFormallyConsistent.lift_mk_segment_eq_inv_of_isTiedTo_of_sign_ne {H : Type*} [Group H]
     {f : Fin Ω.numItems ⊕ A → H} (hΩ : Ω.IsFormallyConsistent)
     (hs : Ω.sign μ ≠ Ω.sign (Ω.dual μ)) (h : Ω.IsTiedTo μ p q) (h' : Ω.IsTiedTo μ p' q')
@@ -424,8 +446,8 @@ theorem IsFormallyConsistent.lift_mk_segment_eq_inv_of_isTiedTo_of_sign_ne {H : 
   · rw [Ω.lift_mk_segment_eq_one f hp.le,
       Ω.lift_mk_segment_eq_one f (hΩ.lt_of_isTiedTo_of_sign_ne hs h' h hp).le, inv_one]
 
-/-- Under a solution `U`, a segment `U[p, p']` between `μ`-tied boundaries `(p, q)` and `(p', q')`
-equals `U[q, q']` when `ε(μ) = ε(Δμ)`. -/
+/-- Under a solution {lean}`U`, a segment $`U[p, p']` between {lean}`μ`-tied boundaries $`(p, q)`
+and $`(p', q')` equals $`U[q, q']` when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`. -/
 theorem Solution.substituteVars_segment_eq_of_isTiedTo_of_sign_eq (U : Ω.Solution)
     (hs : Ω.sign μ = Ω.sign (Ω.dual μ)) (h : Ω.IsTiedTo μ p q) (h' : Ω.IsTiedTo μ p' q') :
     substituteVars U.word (Ω.segment p p' true) =
@@ -438,8 +460,9 @@ theorem Solution.substituteVars_segment_eq_of_isTiedTo_of_sign_eq (U : Ω.Soluti
     (fun hc => U.lift_mk_eq_of_mem_equations (Ω.boundaryEquation_mem_equations hc))
     (fun hc' => U.lift_mk_eq_of_mem_equations (Ω.boundaryEquation_mem_equations hc'))
 
-/-- Under a solution `U`, a segment `U[p, p']` between `μ`-tied boundaries `(p, q)` and `(p', q')`
-equals the formal inverse of `U[q', q]` when `ε(μ) ≠ ε(Δμ)`. -/
+/-- Under a solution {lean}`U`, a segment $`U[p, p']` between {lean}`μ`-tied boundaries $`(p, q)`
+and $`(p', q')` equals the formal inverse of $`U[q', q]` when
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`. -/
 theorem Solution.substituteVars_segment_eq_invRev_of_isTiedTo_of_sign_ne (U : Ω.Solution)
     (hs : Ω.sign μ ≠ Ω.sign (Ω.dual μ)) (h : Ω.IsTiedTo μ p q) (h' : Ω.IsTiedTo μ p' q') :
     substituteVars U.word (Ω.segment p p' true) =
@@ -454,22 +477,22 @@ theorem Solution.substituteVars_segment_eq_invRev_of_isTiedTo_of_sign_ne (U : Ω
 
 end Segments
 
-/-! ### The segment of `Δ(μ)` matched with an item of `μ` -/
+/-! ### The segment of $`\Delta(\mu)` matched with an item of $`\mu` -/
 
 section TiedSegment
 
 variable {k : Fin Ω.numItems}
 
-/-- The segment of `Δ(μ)` matched with an item of `μ` whose end-points are tied starts inside
-`Δ(μ)`. -/
+/-- The segment of $`\Delta(\mu)` matched with an item of {lean}`μ` whose end-points are tied starts
+inside $`\Delta(\mu)`. -/
 theorem left_dual_le_min_tiedBoundary (h₁ : Ω.IsTiedTo μ k.castSucc (Ω.tiedBoundary μ k.castSucc))
     (h₂ : Ω.IsTiedTo μ k.succ (Ω.tiedBoundary μ k.succ)) :
     (Ω.left (Ω.dual μ) : ℕ) ≤ min (Ω.tiedBoundary μ k.castSucc : ℕ) (Ω.tiedBoundary μ k.succ) :=
   le_min (Fin.le_def.1 h₁.left_dual_le) (Fin.le_def.1 h₂.left_dual_le)
 
 /-- If both end-points of an item are tied, the minimum of their tied boundaries lies strictly
-before the end of the dual base. Only one boundary of `μ` can be tied to that end, even without
-formal consistency. -/
+before the end of the dual base. Only one boundary of {lean}`μ` can be tied to that end, even
+without formal consistency. -/
 theorem min_tiedBoundary_lt_right_dual (h₁ : Ω.IsTiedTo μ k.castSucc (Ω.tiedBoundary μ k.castSucc))
     (h₂ : Ω.IsTiedTo μ k.succ (Ω.tiedBoundary μ k.succ)) :
     min (Ω.tiedBoundary μ k.castSucc : ℕ) (Ω.tiedBoundary μ k.succ) < Ω.right (Ω.dual μ) := by
@@ -479,23 +502,25 @@ theorem min_tiedBoundary_lt_right_dual (h₁ : Ω.IsTiedTo μ k.castSucc (Ω.tie
   rw [h₂.le_right_dual.antisymm (Fin.le_def.mpr hr), isTiedTo_right_dual_iff] at h₂
   exact k.castSucc_lt_succ.ne (h₁.trans h₂.symm)
 
-/-- The segment of `Δ(μ)` matched with an item of `μ` whose end-points are tied ends inside
-`Δ(μ)`. -/
+/-- The segment of $`\Delta(\mu)` matched with an item of {lean}`μ` whose end-points are tied ends
+inside $`\Delta(\mu)`. -/
 theorem max_tiedBoundary_le_right_dual (h₁ : Ω.IsTiedTo μ k.castSucc (Ω.tiedBoundary μ k.castSucc))
     (h₂ : Ω.IsTiedTo μ k.succ (Ω.tiedBoundary μ k.succ)) :
     max (Ω.tiedBoundary μ k.castSucc : ℕ) (Ω.tiedBoundary μ k.succ) ≤ Ω.right (Ω.dual μ) :=
   max_le (Fin.le_def.1 h₁.le_right_dual) (Fin.le_def.1 h₂.le_right_dual)
 
-/-- In a formally consistent generalised equation, when `ε(μ) = ε(Δμ)`, the boundaries tied to the
-end-points of an item of `μ` come in the same order as the end-points. -/
+/-- In a formally consistent generalised equation, when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, the boundaries tied to the end-points of an item of
+{lean}`μ` come in the same order as the end-points. -/
 theorem IsFormallyConsistent.tiedBoundary_castSucc_lt_succ_of_sign_eq
     (hΩ : Ω.IsFormallyConsistent) (h₁ : Ω.IsTiedTo μ k.castSucc (Ω.tiedBoundary μ k.castSucc))
     (h₂ : Ω.IsTiedTo μ k.succ (Ω.tiedBoundary μ k.succ)) (hs : Ω.sign μ = Ω.sign (Ω.dual μ)) :
     Ω.tiedBoundary μ k.castSucc < Ω.tiedBoundary μ k.succ :=
   hΩ.lt_of_isTiedTo_of_sign_eq hs h₁ h₂ k.castSucc_lt_succ
 
-/-- In a formally consistent generalised equation, when `ε(μ) ≠ ε(Δμ)`, the boundaries tied to the
-end-points of an item of `μ` come in the opposite order. -/
+/-- In a formally consistent generalised equation, when
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`, the boundaries tied to the end-points of an item of
+{lean}`μ` come in the opposite order. -/
 theorem IsFormallyConsistent.tiedBoundary_succ_lt_castSucc_of_sign_ne
     (hΩ : Ω.IsFormallyConsistent) (h₁ : Ω.IsTiedTo μ k.castSucc (Ω.tiedBoundary μ k.castSucc))
     (h₂ : Ω.IsTiedTo μ k.succ (Ω.tiedBoundary μ k.succ)) (hs : Ω.sign μ ≠ Ω.sign (Ω.dual μ)) :
@@ -503,7 +528,7 @@ theorem IsFormallyConsistent.tiedBoundary_succ_lt_castSucc_of_sign_ne
   hΩ.lt_of_isTiedTo_of_sign_ne hs h₁ h₂ k.castSucc_lt_succ
 
 /-- In a formally consistent generalised equation the boundaries tied to the two end-points of an
-item of `μ` are distinct: the segment of `Δ(μ)` between them is nonempty. -/
+item of {lean}`μ` are distinct: the segment of $`\Delta(\mu)` between them is nonempty. -/
 theorem IsFormallyConsistent.min_lt_max_tiedBoundary (hΩ : Ω.IsFormallyConsistent)
     (h₁ : Ω.IsTiedTo μ k.castSucc (Ω.tiedBoundary μ k.castSucc))
     (h₂ : Ω.IsTiedTo μ k.succ (Ω.tiedBoundary μ k.succ)) :
@@ -515,14 +540,16 @@ theorem IsFormallyConsistent.min_lt_max_tiedBoundary (hΩ : Ω.IsFormallyConsist
   · exact (hΩ.tiedBoundary_succ_lt_castSucc_of_sign_ne h₁ h₂ hs).ne'
 
 variable (Ω μ) in
-/-- The *matched word* of the item `k` with respect to the base `μ`: the word
-`h[min (b(k), b(k + 1)), max (b(k), b(k + 1))] ^ ±1`, with exponent `+1` when `ε(μ) = ε(Δμ)` and
-`-1` otherwise, where `b = Ω.tiedBoundary μ`. Since `tiedBoundary` returns an untied boundary
-unchanged, this is defined for every item. When both end-points of `k` are tied and `Ω` is formally
-consistent, it is the word `h[b(k), b(k + 1)]` of the segment of `Δ(μ)` matched with `k` when
-`ε(μ) = ε(Δμ)` (`TauCeti.GenEq.IsFormallyConsistent.tiedSegment_of_sign_eq`), and the formal
-inverse `h[b(k + 1), b(k)]⁻¹` of the word of that segment otherwise
-(`TauCeti.GenEq.IsFormallyConsistent.tiedSegment_of_sign_ne`). -/
+/-- The _matched word_ of the item {lean}`k` with respect to the base {lean}`μ`: the word
+$`h[\min(b(k), b(k + 1)), \max(b(k), b(k + 1))]^{\pm 1}`, with exponent $`+1` when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and $`-1` otherwise, where $`b` =
+{lean}`Ω.tiedBoundary μ`. Since {name}`tiedBoundary` returns an untied boundary unchanged, this is
+defined for every item. When both end-points of {lean}`k` are tied and {lean}`Ω` is formally
+consistent, it is the word $`h[b(k), b(k + 1)]` of the segment of $`\Delta(\mu)` matched with
+{lean}`k` when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`
+({forward}`TauCeti.GenEq.IsFormallyConsistent.tiedSegment_of_sign_eq`), and the formal inverse
+$`h[b(k + 1), b(k)]^{-1}` of the word of that segment otherwise
+({forward}`TauCeti.GenEq.IsFormallyConsistent.tiedSegment_of_sign_ne`). -/
 def tiedSegment (k : Fin Ω.numItems) : List ((Fin Ω.numItems ⊕ A) × Bool) :=
   Ω.segment (min (Ω.tiedBoundary μ k.castSucc : ℕ) (Ω.tiedBoundary μ k.succ))
     (max (Ω.tiedBoundary μ k.castSucc : ℕ) (Ω.tiedBoundary μ k.succ))
@@ -530,7 +557,9 @@ def tiedSegment (k : Fin Ω.numItems) : List ((Fin Ω.numItems ⊕ A) × Bool) :
 
 variable (Ω μ) in
 /-- The matched word of an item, unfolded: the segment between the smaller and the larger of the
-boundaries `tiedBoundary μ` assigns to its end-points, inverted when `ε(μ) ≠ ε(Δμ)`. -/
+boundaries {forward_lean}`tiedBoundary μ` assigns to its end-points, inverted when
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`.
+-/
 theorem tiedSegment_def (k : Fin Ω.numItems) :
     Ω.tiedSegment μ k =
       Ω.segment (min (Ω.tiedBoundary μ k.castSucc : ℕ) (Ω.tiedBoundary μ k.succ))
@@ -538,8 +567,9 @@ theorem tiedSegment_def (k : Fin Ω.numItems) :
         (decide (Ω.sign μ = Ω.sign (Ω.dual μ))) :=
   (rfl)
 
-/-- In a formally consistent generalised equation, when `ε(μ) = ε(Δμ)`, the matched word of an
-item `hₖ` of `μ` whose end-points are tied is `h[b(k), b(k + 1)]`. -/
+/-- In a formally consistent generalised equation, when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, the matched word of an item $`h_k` of {lean}`μ` whose
+end-points are tied is $`h[b(k), b(k + 1)]`. -/
 theorem IsFormallyConsistent.tiedSegment_of_sign_eq (hΩ : Ω.IsFormallyConsistent)
     (h₁ : Ω.IsTiedTo μ k.castSucc (Ω.tiedBoundary μ k.castSucc))
     (h₂ : Ω.IsTiedTo μ k.succ (Ω.tiedBoundary μ k.succ)) (hs : Ω.sign μ = Ω.sign (Ω.dual μ)) :
@@ -548,8 +578,9 @@ theorem IsFormallyConsistent.tiedSegment_of_sign_eq (hΩ : Ω.IsFormallyConsiste
   have hlt := Fin.lt_def.1 (hΩ.tiedBoundary_castSucc_lt_succ_of_sign_eq h₁ h₂ hs)
   rw [tiedSegment_def, min_eq_left hlt.le, max_eq_right hlt.le, decide_eq_true hs]
 
-/-- In a formally consistent generalised equation, when `ε(μ) ≠ ε(Δμ)`, the matched word of an
-item `hₖ` of `μ` whose end-points are tied is `h[b(k + 1), b(k)]⁻¹`. -/
+/-- In a formally consistent generalised equation, when
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`, the matched word of an item $`h_k` of {lean}`μ`
+whose end-points are tied is $`h[b(k + 1), b(k)]^{-1}`. -/
 theorem IsFormallyConsistent.tiedSegment_of_sign_ne (hΩ : Ω.IsFormallyConsistent)
     (h₁ : Ω.IsTiedTo μ k.castSucc (Ω.tiedBoundary μ k.castSucc))
     (h₂ : Ω.IsTiedTo μ k.succ (Ω.tiedBoundary μ k.succ)) (hs : Ω.sign μ ≠ Ω.sign (Ω.dual μ)) :
@@ -558,7 +589,7 @@ theorem IsFormallyConsistent.tiedSegment_of_sign_ne (hΩ : Ω.IsFormallyConsiste
   have hlt := Fin.lt_def.1 (hΩ.tiedBoundary_succ_lt_castSucc_of_sign_ne h₁ h₂ hs)
   rw [tiedSegment_def, min_eq_right hlt.le, max_eq_left hlt.le, decide_eq_false hs]
 
-/-- In a formally consistent generalised equation the matched word of an item of `μ` whose
+/-- In a formally consistent generalised equation the matched word of an item of {lean}`μ` whose
 end-points are tied is nonempty. -/
 theorem IsFormallyConsistent.tiedSegment_ne_nil (hΩ : Ω.IsFormallyConsistent)
     (h₁ : Ω.IsTiedTo μ k.castSucc (Ω.tiedBoundary μ k.castSucc))
@@ -569,9 +600,9 @@ theorem IsFormallyConsistent.tiedSegment_ne_nil (hΩ : Ω.IsFormallyConsistent)
   have := Fin.is_le (Ω.right (Ω.dual μ))
   lia
 
-/-- If substituting `W` makes the word of `Δ(μ)` reduced as written, it makes the matched word of
-every item of `μ` whose end-points are tied reduced as written: this is a factor of the word of
-`Δ(μ)`, or the formal inverse of one. -/
+/-- If substituting {lean}`W` makes the word of $`\Delta(\mu)` reduced as written, it makes the
+matched word of every item of {lean}`μ` whose end-points are tied reduced as written: this is a
+factor of the word of $`\Delta(\mu)`, or the formal inverse of one. -/
 theorem isReduced_substituteVars_tiedSegment {W : Fin Ω.numItems → List (A × Bool)}
     (hW : FreeGroup.IsReduced (FreeGroup.substituteVars W
       (Ω.segment (Ω.left (Ω.dual μ)) (Ω.right (Ω.dual μ)) true)))
@@ -586,10 +617,11 @@ end TiedSegment
 
 /-! ### Ties under a solution -/
 
-/-- The tie of a boundary `p` of `μ` to a boundary `q` of `Δ(μ)`, as an identity between the
-positions of `p` and `q` in the words of a solution: `p` lies as far from the left end of the word
-of `μ` as `q` from the left end of the word of `Δ(μ)` when `ε(μ) = ε(Δμ)`, and from its right end
-otherwise. -/
+/-- The tie of a boundary {lean}`p` of {lean}`μ` to a boundary {lean}`q` of $`\Delta(\mu)`, as an
+identity between the positions of {lean}`p` and {lean}`q` in the words of a solution: {lean}`p` lies
+as far from the left end of the word of {lean}`μ` as {lean}`q` from the left end of the word of
+$`\Delta(\mu)` when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and from its right end otherwise.
+-/
 theorem Solution.prefixLength_of_isTiedTo (U : Ω.Solution) (h : Ω.IsTiedTo μ p q) :
     if Ω.sign μ = Ω.sign (Ω.dual μ) then
       U.prefixLength p + U.prefixLength (Ω.left (Ω.dual μ)) =
@@ -622,10 +654,10 @@ theorem Solution.adjacent_of_mem_constBases (U : Ω.Solution) {b : Fin Ω.numIte
 
 /-! ### Examples -/
 
-/-- The generalised equation with four items, the dual bases `μ = [0, 2]` and `Δ(μ) = [2, 4]` of
-signs `+1` and `s`, and the boundary connection `(1, μ, 3)` with its dual. For `s = true` its
-equations are `h₀h₁ = h₂h₃` and `h₀ = h₂`; for `s = false` they are `h₀h₁ = (h₂h₃)⁻¹` and
-`h₀ = h₃⁻¹`. -/
+/-- The generalised equation with four items, the dual bases $`\mu = [0, 2]` and
+$`\Delta(\mu) = [2, 4]` of signs $`+1` and {lean}`s`, and the boundary connection $`(1, \mu, 3)`
+with its dual. For {lean}`s = true` its equations are $`h_0h_1 = h_2h_3` and $`h_0 = h_2`; for
+{lean}`s = false` they are $`h_0h_1 = (h_2h_3)^{-1}` and $`h_0 = h_3^{-1}`. -/
 private abbrev tiedExample (s : Bool) : GenEq (Fin 2) where
   numItems := 4
   numBases := 2

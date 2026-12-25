@@ -7,53 +7,58 @@ module
 
 import Mathlib.Data.Fin.VecNotation
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Section
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting a closed section
 
 The derived transformation D2 of Makanin's process (Kharlampovich–Myasnikov, §5.2) cuts a closed
-section out of a generalised equation `Ω`, with its bases and boundary connections, and puts it
-between two other closed sections or at the end. For closed boundaries `i ≤ j ≤ m`,
-`TauCeti.GenEq.moveSection` moves the items of `[i, j]` behind the items of `[j, m]`: the items
-`0, …, i - 1` and `m, …` keep their place, the items of `[j, m]` move down by `j - i`, and the
-items of `[i, j]` move up by `m - j`. No base crosses a closed boundary, so every base lies in
-one of the four blocks and moves with it. Moving a section to the left is moving the block before
-it to the right. When `i ≤ j ≤ m` fails, nothing moves (`TauCeti.GenEq.moveSection_eq_self`).
+section out of a generalised equation $`\Omega`, with its bases and boundary connections, and puts
+it between two other closed sections or at the end. For closed boundaries $`i \le j \le m`,
+{forward}`TauCeti.GenEq.moveSection` moves the items of $`[i, j]` behind the items of $`[j, m]`: the
+items $`0, \ldots, i - 1` and $`m, \ldots` keep their place, the items of $`[j, m]` move down by
+$`j - i`, and the items of $`[i, j]` move up by $`m - j`. No base crosses a closed boundary, so
+every base lies in one of the four blocks and moves with it. Moving a section to the left is moving
+the block before it to the right. When $`i \le j \le m` fails, nothing moves
+({forward}`TauCeti.GenEq.moveSection_eq_self`).
 
-The result has the same number of items, its equations are the equations of `Ω` with the items
-renamed, its bases, items and boundaries are those of `Ω` moved, the renaming induces an
-`F(A)`-isomorphism of coordinate groups (`TauCeti.GenEq.moveSectionHom`), and the solutions
-correspond, with the words permuted (`TauCeti.GenEq.solutionEquivMoveSection`). Moving the block
-`[i, i + (m - j)]` of the result back behind `[i + (m - j), m]` restores `Ω`.
+The result has the same number of items, its equations are the equations of $`\Omega` with the items
+renamed, its bases, items and boundaries are those of $`\Omega` moved, the renaming induces an
+$`F(A)`-isomorphism of coordinate groups ({forward}`TauCeti.GenEq.moveSectionHom`), and the
+solutions correspond, with the words permuted ({forward}`TauCeti.GenEq.solutionEquivMoveSection`).
+Moving the block $`[i, i + (m - j)]` of the result back behind $`[i + (m - j), m]` restores
+$`\Omega`.
 
 ## Main definitions
 
-* `TauCeti.GenEq.moveItem`, `TauCeti.GenEq.moveBoundary`: the permutations of the items and of the
-  boundaries moving the block `[i, j]` behind the block `[j, m]`.
-* `TauCeti.GenEq.moveSection`: the generalised equation with the block `[i, j]` moved behind the
-  block `[j, m]`.
-* `TauCeti.GenEq.moveSectionHom`: the `F(A)`-homomorphism of coordinate groups induced by the
-  permutation of the items.
-* `TauCeti.GenEq.solutionEquivMoveSection`: the bijection between the solutions.
+* {forward}`TauCeti.GenEq.moveItem`, {forward}`TauCeti.GenEq.moveBoundary`: the permutations of the
+  items and of the boundaries moving the block $`[i, j]` behind the block $`[j, m]`.
+* {forward}`TauCeti.GenEq.moveSection`: the generalised equation with the block $`[i, j]` moved
+  behind the block $`[j, m]`.
+* {forward}`TauCeti.GenEq.moveSectionHom`: the $`F(A)`-homomorphism of coordinate groups induced by
+  the permutation of the items.
+* {forward}`TauCeti.GenEq.solutionEquivMoveSection`: the bijection between the solutions.
 
 ## Main results
 
-* `TauCeti.GenEq.equations_moveSection`: the equations of the moved equation are the equations
-  of `Ω` with the items renamed.
-* `TauCeti.GenEq.isClosedBoundary_moveSection_iff`: a boundary of the moved equation is closed
-  exactly when the boundary it comes from is; likewise for crossing, open boundaries, the items
-  of a base, constant and free items, and the degree.
-* `TauCeti.GenEq.moveSection_moveSection`: moving the section back restores `Ω`.
-* `TauCeti.GenEq.isFormallyConsistent_moveSection_iff`: the moved equation is formally consistent
-  exactly when `Ω` is.
-* `TauCeti.GenEq.comp_moveItem_mem_V_iff`: the group solutions correspond.
-* `TauCeti.GenEq.moveSectionHom_bijective`: the coordinate groups are isomorphic.
-* `TauCeti.GenEq.toHom_comp_moveSectionHom_eq_iff`: a solution of `Ω` factors through the
-  isomorphism exactly through the corresponding solution of the moved equation.
+* {forward}`TauCeti.GenEq.equations_moveSection`: the equations of the moved equation are the
+  equations of $`\Omega` with the items renamed.
+* {forward}`TauCeti.GenEq.isClosedBoundary_moveSection_iff`: a boundary of the moved equation is
+  closed exactly when the boundary it comes from is; likewise for crossing, open boundaries, the
+  items of a base, constant and free items, and the degree.
+* {forward}`TauCeti.GenEq.moveSection_moveSection`: moving the section back restores $`\Omega`.
+* {forward}`TauCeti.GenEq.isFormallyConsistent_moveSection_iff`: the moved equation is formally
+  consistent exactly when $`\Omega` is.
+* {forward}`TauCeti.GenEq.comp_moveItem_mem_V_iff`: the group solutions correspond.
+* {forward}`TauCeti.GenEq.moveSectionHom_bijective`: the coordinate groups are isomorphic.
+* {forward}`TauCeti.GenEq.toHom_comp_moveSectionHom_eq_iff`: a solution of $`\Omega` factors through
+  the isomorphism exactly through the corresponding solution of the moved equation.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.2, D2.
 -/
 
@@ -70,10 +75,10 @@ variable {A : Type*} (Ω : GenEq A)
 
 /-! ### Moving a block of places -/
 
-/-- The new place of the item (or of the left end-point of a base) `k` when the block `[i, j]` is
-moved behind the block `[j, m]`: the places before `i` and from `m` on are fixed, those of
-`[i, j]` move up by `m - j` and those of `[j, m]` move down by `j - i`. When `i ≤ j ≤ m` fails,
-every place is fixed (`TauCeti.GenEq.moveIdx_eq_id`). -/
+/-- The new place of the item (or of the left end-point of a base) {lean}`k` when the block
+$`[i, j]` is moved behind the block $`[j, m]`: the places before {lean}`i` and from {lean}`m` on are
+fixed, those of $`[i, j]` move up by $`m - j` and those of $`[j, m]` move down by $`j - i`. When
+$`i \le j \le m` fails, every place is fixed ({forward}`TauCeti.GenEq.moveIdx_eq_id`). -/
 def moveIdx (i j m k : ℕ) : ℕ :=
   if k < i then k else if k < j then k + (m - j) else if k < m then k - (j - i) else k
 
@@ -82,56 +87,56 @@ theorem moveIdx_def (i j m k : ℕ) : moveIdx i j m k =
     if k < i then k else if k < j then k + (m - j) else if k < m then k - (j - i) else k :=
   (rfl)
 
-/-- The places before the block `[i, j]` are fixed. -/
+/-- The places before the block $`[i, j]` are fixed. -/
 theorem moveIdx_eq_self_of_lt {i j m k : ℕ} (hk : k < i) : moveIdx i j m k = k := by
   grind
 
-/-- The places of the block `[i, j]` move up by `m - j`. -/
+/-- The places of the block $`[i, j]` move up by $`m - j`. -/
 theorem moveIdx_eq_add_of_le_of_lt {i j m k : ℕ} (hi : i ≤ k) (hj : k < j) :
     moveIdx i j m k = k + (m - j) := by
   grind
 
-/-- The places of the block `[j, m]` move down by `j - i`. -/
+/-- The places of the block $`[j, m]` move down by $`j - i`. -/
 theorem moveIdx_eq_sub_of_le_of_lt {i j m k : ℕ} (hj : j ≤ k) (hm : k < m) :
     moveIdx i j m k = k - (j - i) := by
   grind
 
-/-- The places from `m` on are fixed. -/
+/-- The places from {lean}`m` on are fixed. -/
 theorem moveIdx_eq_self_of_le {i j m k : ℕ} (hk : m ≤ k) : moveIdx i j m k = k := by
   grind
 
 /-- Moving an empty block, or moving a block behind an empty block, fixes every place; in
-particular nothing moves when `i ≤ j ≤ m` fails. -/
+particular nothing moves when $`i \le j \le m` fails. -/
 theorem moveIdx_eq_id {i j m : ℕ} (h : j ≤ i ∨ m ≤ j) : moveIdx i j m = id :=
   funext fun _ => by grind
 
-/-- Moving blocks inside `[0, n]` keeps the places below `n`. -/
+/-- Moving blocks inside $`[0, n]` keeps the places below {lean}`n`. -/
 theorem moveIdx_lt {i j m n k : ℕ} (hm : m ≤ n) (hk : k < n) : moveIdx i j m k < n := by
   grind
 
-/-- Moving the block `[i, j]` behind `[j, m]` and then the block `[i, i + (m - j)]` behind
-`[i + (m - j), m]` restores every place. -/
+/-- Moving the block $`[i, j]` behind $`[j, m]` and then the block $`[i, i + (m - j)]` behind
+$`[i + (m - j), m]` restores every place. -/
 @[simp]
 theorem moveIdx_moveIdx {i j m k : ℕ} : moveIdx i (i + (m - j)) m (moveIdx i j m k) = k := by
   grind
 
-/-- Moving the block `[i, i + (m - j)]` behind `[i + (m - j), m]` and then the block `[i, j]`
-behind `[j, m]` restores every place. -/
+/-- Moving the block $`[i, i + (m - j)]` behind $`[i + (m - j), m]` and then the block $`[i, j]`
+behind $`[j, m]` restores every place. -/
 @[simp]
 theorem moveIdx_moveIdx_add_sub {i j m k : ℕ} :
     moveIdx i j m (moveIdx i (i + (m - j)) m k) = k := by
   grind
 
-/-- `moveIdx i j m` is injective. -/
+/-- {lean}`moveIdx i j m` is injective. -/
 theorem moveIdx_injective {i j m : ℕ} : Function.Injective (moveIdx i j m) :=
   Function.LeftInverse.injective fun _ => moveIdx_moveIdx
 
-/-- `moveIdx i j m` is a bijection of `ℕ`. -/
+/-- {lean}`moveIdx i j m` is a bijection of $`\mathbb{N}`. -/
 theorem moveIdx_bijective {i j m : ℕ} : Function.Bijective (moveIdx i j m) :=
   ⟨moveIdx_injective, Function.RightInverse.surjective fun _ => moveIdx_moveIdx_add_sub⟩
 
-/-- Disjoint intervals `[a, b]`, `[c, d]` that none of the boundaries `i`, `j`, `m` cuts stay
-disjoint when the blocks are moved. -/
+/-- Disjoint intervals $`[a, b]`, $`[c, d]` that none of the boundaries {lean}`i`, {lean}`j`,
+{lean}`m` cuts stay disjoint when the blocks are moved. -/
 private theorem moveIdx_disjoint {i j m a b c d : ℕ} (hab : a < b) (hcd : c < d)
     (hi : (i ≤ a ∨ b ≤ i) ∧ (i ≤ c ∨ d ≤ i)) (hj : (j ≤ a ∨ b ≤ j) ∧ (j ≤ c ∨ d ≤ j))
     (hm : (m ≤ a ∨ b ≤ m) ∧ (m ≤ c ∨ d ≤ m)) (h : b ≤ c ∨ d ≤ a) :
@@ -140,34 +145,35 @@ private theorem moveIdx_disjoint {i j m a b c d : ℕ} (hab : a < b) (hcd : c < 
   unfold moveIdx
   split_ifs <;> lia
 
-/-- A block `[a, a + d]` that none of the boundaries `i`, `j`, `m` cuts moves as a whole. -/
+/-- A block $`[a, a + d]` that none of the boundaries {lean}`i`, {lean}`j`, {lean}`m` cuts moves as
+a whole. -/
 theorem moveIdx_add {i j m a d t : ℕ} (hi : i ≤ a ∨ a + d ≤ i) (hj : j ≤ a ∨ a + d ≤ j)
     (hm : m ≤ a ∨ a + d ≤ m) (ht : t < d) : moveIdx i j m (a + t) = moveIdx i j m a + t := by
   unfold moveIdx
   split_ifs <;> lia
 
-/-- The permutation of the items moving the block `[i, j]` behind the block `[j, m]`. -/
+/-- The permutation of the items moving the block $`[i, j]` behind the block $`[j, m]`. -/
 def moveItem (i j m : Fin (Ω.numItems + 1)) : Equiv.Perm (Fin Ω.numItems) where
   toFun k := ⟨moveIdx i j m k, moveIdx_lt m.is_le k.is_lt⟩
   invFun k := ⟨moveIdx i (i + (m - j)) m k, moveIdx_lt m.is_le k.is_lt⟩
   left_inv _ := Fin.ext moveIdx_moveIdx
   right_inv _ := Fin.ext moveIdx_moveIdx_add_sub
 
-/-- The permutation moving the block `[i, j]` behind `[j, m]` sends the item `k` to
-`moveIdx i j m k`. -/
+/-- The permutation moving the block $`[i, j]` behind $`[j, m]` sends the item {lean}`k` to
+{lean}`moveIdx i j m k`. -/
 @[simp, grind =]
 theorem coe_moveItem (i j m : Fin (Ω.numItems + 1)) (k : Fin Ω.numItems) :
     (Ω.moveItem i j m k : ℕ) = moveIdx i j m k :=
   (rfl)
 
-/-- The inverse of the permutation moving the block `[i, j]` behind `[j, m]` moves the block
-`[i, i + (m - j)]` behind `[i + (m - j), m]`. -/
+/-- The inverse of the permutation moving the block $`[i, j]` behind $`[j, m]` moves the block
+$`[i, i + (m - j)]` behind $`[i + (m - j), m]`. -/
 @[simp, grind =]
 theorem coe_moveItem_symm (i j m : Fin (Ω.numItems + 1)) (k : Fin Ω.numItems) :
     ((Ω.moveItem i j m).symm k : ℕ) = moveIdx i (i + (m - j)) m k :=
   (rfl)
 
-/-- The permutation of the boundaries moving the block `[i, j]` behind the block `[j, m]`: a
+/-- The permutation of the boundaries moving the block $`[i, j]` behind the block $`[j, m]`: a
 boundary goes with the item to its right, and the last boundary stays. -/
 def moveBoundary (i j m : Fin (Ω.numItems + 1)) : Equiv.Perm (Fin (Ω.numItems + 1)) where
   toFun k := ⟨moveIdx i j m k, moveIdx_lt m.is_lt.le k.is_lt⟩
@@ -175,26 +181,26 @@ def moveBoundary (i j m : Fin (Ω.numItems + 1)) : Equiv.Perm (Fin (Ω.numItems 
   left_inv _ := Fin.ext moveIdx_moveIdx
   right_inv _ := Fin.ext moveIdx_moveIdx_add_sub
 
-/-- The permutation of the boundaries moving the block `[i, j]` behind `[j, m]` sends the boundary
-`k` to `moveIdx i j m k`. -/
+/-- The permutation of the boundaries moving the block $`[i, j]` behind $`[j, m]` sends the boundary
+{lean}`k` to {lean}`moveIdx i j m k`. -/
 @[simp, grind =]
 theorem coe_moveBoundary (i j m : Fin (Ω.numItems + 1)) (k : Fin (Ω.numItems + 1)) :
     (Ω.moveBoundary i j m k : ℕ) = moveIdx i j m k :=
   (rfl)
 
-/-- The inverse of the permutation of the boundaries moving the block `[i, j]` behind `[j, m]`
-moves the block `[i, i + (m - j)]` behind `[i + (m - j), m]`. -/
+/-- The inverse of the permutation of the boundaries moving the block $`[i, j]` behind $`[j, m]`
+moves the block $`[i, i + (m - j)]` behind $`[i + (m - j), m]`. -/
 @[simp, grind =]
 theorem coe_moveBoundary_symm (i j m : Fin (Ω.numItems + 1)) (k : Fin (Ω.numItems + 1)) :
     ((Ω.moveBoundary i j m).symm k : ℕ) = moveIdx i (i + (m - j)) m k :=
   (rfl)
 
-/-- When `i ≤ j ≤ m` fails, or one of the two blocks is empty, no item moves. -/
+/-- When $`i \le j \le m` fails, or one of the two blocks is empty, no item moves. -/
 theorem moveItem_eq_one {i j m : Fin (Ω.numItems + 1)} (h : j ≤ i ∨ m ≤ j) :
     Ω.moveItem i j m = 1 :=
   Equiv.ext fun k => Fin.ext <| congrFun (moveIdx_eq_id (h.imp Fin.le_def.1 Fin.le_def.1)) k
 
-/-- When `i ≤ j ≤ m` fails, or one of the two blocks is empty, no boundary moves. -/
+/-- When $`i \le j \le m` fails, or one of the two blocks is empty, no boundary moves. -/
 theorem moveBoundary_eq_one {i j m : Fin (Ω.numItems + 1)} (h : j ≤ i ∨ m ≤ j) :
     Ω.moveBoundary i j m = 1 :=
   Equiv.ext fun k => Fin.ext <| congrFun (moveIdx_eq_id (h.imp Fin.le_def.1 Fin.le_def.1)) k
@@ -202,9 +208,9 @@ theorem moveBoundary_eq_one {i j m : Fin (Ω.numItems + 1)} (h : j ≤ i ∨ m �
 /-! ### Moving a section -/
 
 variable {Ω} in
-/-- No closed boundary cuts a base, so the move shifts a base as a whole: a place `p` of the base
-`μ`, that is `α(μ) ≤ p < β(μ)`, moves to the place at distance `p - α(μ)` from
-`moveIdx i j m α(μ)`. -/
+/-- No closed boundary cuts a base, so the move shifts a base as a whole: a place {lean}`p` of the
+base {lean}`μ`, that is $`\alpha(\mu) \le p < \beta(\mu)`, moves to the place at distance
+$`p - \alpha(\mu)` from $`\operatorname{moveIdx}(i, j, m, \alpha(\mu))`. -/
 theorem moveIdx_eq_of_le_of_lt {i j m : Fin (Ω.numItems + 1)} (hi : Ω.IsClosedBoundary i)
     (hj : Ω.IsClosedBoundary j) (hm : Ω.IsClosedBoundary m) (μ : Fin Ω.numBases) {p : ℕ}
     (h₁ : Ω.left μ ≤ p) (h₂ : p < Ω.right μ) :
@@ -216,11 +222,11 @@ theorem moveIdx_eq_of_le_of_lt {i j m : Fin (Ω.numItems + 1)} (hi : Ω.IsClosed
     (t := p - Ω.left μ) (by lia) (by lia) (by lia) (by lia)
   rwa [Nat.add_sub_cancel' h₁] at this
 
-/-- **D2.** Move the items between the closed boundaries `i ≤ j` behind the items between `j`
-and the closed boundary `m ≥ j`, with their bases, constant bases and boundary connections. A
-base starting at `α` keeps its length and starts at `moveIdx i j m α`; a boundary `p` strictly
-inside a base goes to `moveIdx i j m p`. When `i ≤ j ≤ m` fails, nothing moves
-(`TauCeti.GenEq.moveSection_eq_self`). -/
+/-- *D2.* Move the items between the closed boundaries $`i \le j` behind the items between {lean}`j`
+and the closed boundary $`m \ge j`, with their bases, constant bases and boundary connections. A
+base starting at $`\alpha` keeps its length and starts at {forward_lean}`moveIdx i j m α`; a
+boundary $`p` strictly inside a base goes to {forward_lean}`moveIdx i j m p`. When $`i \le j \le m`
+fails, nothing moves ({forward}`TauCeti.GenEq.moveSection_eq_self`). -/
 abbrev moveSection (i j m : Fin (Ω.numItems + 1)) (hi : Ω.IsClosedBoundary i)
     (hj : Ω.IsClosedBoundary j) (hm : Ω.IsClosedBoundary m) : GenEq A where
   numItems := Ω.numItems
@@ -259,8 +265,8 @@ abbrev moveSection (i j m : Fin (Ω.numItems + 1)) (hi : Ω.IsClosedBoundary i)
 
 /-! ### The equations of the moved equation -/
 
-/-- A segment `h[x, x + d]` that none of the boundaries `i`, `j`, `m` cuts moves to the segment of
-the same length starting at `moveIdx i j m x`, with the items renamed. -/
+/-- A segment $`h[x, x + d]` that none of the boundaries {lean}`i`, {lean}`j`, {lean}`m` cuts moves
+to the segment of the same length starting at {lean}`moveIdx i j m x`, with the items renamed. -/
 theorem segment_moveIdx {i j m : Fin (Ω.numItems + 1)} {x d : ℕ}
     (hi : (i : ℕ) ≤ x ∨ x + d ≤ i) (hj : (j : ℕ) ≤ x ∨ x + d ≤ j) (hm : (m : ℕ) ≤ x ∨ x + d ≤ m)
     (s : Bool) :
@@ -298,7 +304,7 @@ theorem segment_moveIdx {i j m : Fin (Ω.numItems + 1)} {x d : ℕ}
 variable {Ω} {i j m : Fin (Ω.numItems + 1)}
   (hi : Ω.IsClosedBoundary i) (hj : Ω.IsClosedBoundary j) (hm : Ω.IsClosedBoundary m)
 
-/-- The constant bases of the moved equation are those of `Ω` with their items moved. -/
+/-- The constant bases of the moved equation are those of {lean}`Ω` with their items moved. -/
 theorem mem_constBases_moveSection {b : Fin Ω.numItems × (A × Bool)} :
     b ∈ (Ω.moveSection i j m hi hj hm).constBases ↔
       ((Ω.moveItem i j m).symm b.1, b.2) ∈ Ω.constBases := by
@@ -306,7 +312,7 @@ theorem mem_constBases_moveSection {b : Fin Ω.numItems × (A × Bool)} :
   obtain ⟨b, hb', rfl⟩ := Finset.mem_map.1 hb
   simpa using hb'
 
-/-- The boundary connections of the moved equation are those of `Ω` with their boundaries
+/-- The boundary connections of the moved equation are those of {lean}`Ω` with their boundaries
 moved. -/
 theorem mem_connections_moveSection
     {c : Fin (Ω.numItems + 1) × Fin Ω.numBases × Fin (Ω.numItems + 1)} :
@@ -317,15 +323,15 @@ theorem mem_connections_moveSection
   obtain ⟨c, hc', rfl⟩ := Finset.mem_image.1 hc
   simpa using hc'
 
-/-- The moved equation has the items of `Ω`, so the same words `h[a, b] ^ ±1`. -/
+/-- The moved equation has the items of {lean}`Ω`, so the same words $`h[a, b]^{\pm 1}`. -/
 @[simp]
 theorem segment_moveSection (a b : ℕ) (s : Bool) :
     (Ω.moveSection i j m hi hj hm).segment a b s = Ω.segment a b s := by
   cases s <;> simp only [segment_false, segment_true]
 
 include hi hj hm in
-/-- A segment `h[x, y]` inside a base moves to the segment of the same length starting at
-`moveIdx i j m x`, with the items renamed. -/
+/-- A segment $`h[x, y]` inside a base moves to the segment of the same length starting at
+{lean}`moveIdx i j m x`, with the items renamed. -/
 private theorem segment_moveIdx_of_le (μ : Fin Ω.numBases) {x y : ℕ} (hx : (Ω.left μ : ℕ) ≤ x)
     (hxy : x ≤ y) (hy : y ≤ Ω.right μ) (s : Bool) :
     Ω.segment (moveIdx i j m x) (moveIdx i j m x + (y - x)) s =
@@ -383,8 +389,8 @@ theorem boundaryEquation_moveSection
       rw [this]
       exact segment_moveIdx_of_le hi hj hm (Ω.dual μ) h₃.le h₄.le le_rfl _
 
-/-- The equations of the moved equation are the equations of `Ω` with the item `hₖ` renamed to
-`h_{moveItem k}`. -/
+/-- The equations of the moved equation are the equations of {lean}`Ω` with the item $`h_k` renamed
+to $`h_{\operatorname{moveItem}(k)}`. -/
 theorem equations_moveSection : (Ω.moveSection i j m hi hj hm).equations =
       (fun e => (e.1.map (Prod.map (Sum.map (Ω.moveItem i j m) id) id),
         e.2.map (Prod.map (Sum.map (Ω.moveItem i j m) id) id))) '' Ω.equations := by
@@ -570,7 +576,8 @@ theorem isClosedBoundary_moveSection_iff {p : Fin (Ω.numItems + 1)} :
   rw [← not_isOpenBoundary, ← not_isOpenBoundary, isOpenBoundary_moveSection_iff]
 
 include hi hj hm in
-/-- The boundaries `i`, `m` and, when `i ≤ j`, `i + (m - j)` of the moved equation are closed. -/
+/-- The boundaries {lean}`i`, {lean}`m` and, when $`i \le j`, $`i + (m - j)` of the moved equation
+are closed. -/
 private theorem isClosedBoundary_moveSection {p : Fin (Ω.numItems + 1)}
     (hp : (p : ℕ) = i ∨ (p : ℕ) = m ∨ i ≤ j ∧ (p : ℕ) = i + (m - j)) :
     (Ω.moveSection i j m hi hj hm).IsClosedBoundary p := by
@@ -584,23 +591,23 @@ private theorem isClosedBoundary_moveSection {p : Fin (Ω.numItems + 1)}
   unfold moveIdx at hμ
   split_ifs at hμ <;> lia
 
-/-- The left end `i` of the moved blocks is a closed boundary of the moved equation. -/
+/-- The left end {lean}`i` of the moved blocks is a closed boundary of the moved equation. -/
 theorem isClosedBoundary_moveSection_left : (Ω.moveSection i j m hi hj hm).IsClosedBoundary i :=
   isClosedBoundary_moveSection hi hj hm (Or.inl rfl)
 
-/-- The right end `m` of the moved blocks is a closed boundary of the moved equation. -/
+/-- The right end {lean}`m` of the moved blocks is a closed boundary of the moved equation. -/
 theorem isClosedBoundary_moveSection_right : (Ω.moveSection i j m hi hj hm).IsClosedBoundary m :=
   isClosedBoundary_moveSection hi hj hm (Or.inr (Or.inl rfl))
 
-/-- When `i ≤ j`, the boundary `i + (m - j)` between the two moved blocks `[i, i + (m - j)]` (the
-former `[j, m]`) and `[i + (m - j), m]` (the former `[i, j]`) is closed. -/
+/-- When $`i \le j`, the boundary $`i + (m - j)` between the two moved blocks $`[i, i + (m - j)]`
+(the former $`[j, m]`) and $`[i + (m - j), m]` (the former $`[i, j]`) is closed. -/
 theorem isClosedBoundary_moveSection_middle (hij : i ≤ j) {p : Fin (Ω.numItems + 1)}
     (hp : (p : ℕ) = i + (m - j)) : (Ω.moveSection i j m hi hj hm).IsClosedBoundary p :=
   isClosedBoundary_moveSection hi hj hm (Or.inr (Or.inr ⟨hij, hp⟩))
 
 /-! ### Moving back -/
 
-/-- When `i ≤ j ≤ m` fails, or one of the two blocks is empty, nothing moves. -/
+/-- When $`i \le j \le m` fails, or one of the two blocks is empty, nothing moves. -/
 theorem moveSection_eq_self (h : j ≤ i ∨ m ≤ j) : Ω.moveSection i j m hi hj hm = Ω := by
   have e : ∀ k, moveIdx i j m k = k := congrFun (moveIdx_eq_id (h.imp Fin.le_def.1 Fin.le_def.1))
   have e₁ := Ω.moveItem_eq_one h
@@ -621,8 +628,8 @@ theorem moveSection_eq_self (h : j ≤ i ∨ m ≤ j) : Ω.moveSection i j m hi 
   · rw [e₂]
     simp
 
-/-- Moving the block `[i, i + (m - j)]` of the moved equation back behind `[i + (m - j), m]`
-restores `Ω`. -/
+/-- Moving the block $`[i, i + (m - j)]` of the moved equation back behind $`[i + (m - j), m]`
+restores {lean}`Ω`. -/
 theorem moveSection_moveSection {j' : Fin (Ω.numItems + 1)} (h : (j' : ℕ) = i + (m - j))
     (hi' : (Ω.moveSection i j m hi hj hm).IsClosedBoundary i)
     (hj' : (Ω.moveSection i j m hi hj hm).IsClosedBoundary j')
@@ -647,7 +654,7 @@ theorem moveSection_moveSection {j' : Fin (Ω.numItems + 1)} (h : (j' : ℕ) = i
     obtain ⟨p, μ, q⟩ := c
     simp [h, moveBoundary]
 
-/-- The moved equation is formally consistent exactly when `Ω` is. -/
+/-- The moved equation is formally consistent exactly when {lean}`Ω` is. -/
 @[simp]
 theorem isFormallyConsistent_moveSection_iff :
     (Ω.moveSection i j m hi hj hm).IsFormallyConsistent ↔ Ω.IsFormallyConsistent := by
@@ -666,8 +673,8 @@ theorem isFormallyConsistent_moveSection_iff :
 
 /-! ### Group solutions and coordinate groups -/
 
-/-- **D2 on group solutions.** A tuple is a point of `Ω*` exactly when the tuple with the items
-permuted is a point of the system of `Ω` with a section moved. -/
+/-- *D2 on group solutions.* A tuple is a point of $`\Omega^*` exactly when the tuple with the items
+permuted is a point of the system of {lean}`Ω` with a section moved. -/
 theorem comp_moveItem_mem_V_iff {H : Type*} [Group H] (ι : FreeGroup A →* H)
     {v : Fin Ω.numItems → H} : v ∘ Ω.moveItem i j m ∈ V ι Ω.toSystem ↔
       v ∈ V ι (Ω.moveSection i j m hi hj hm).toSystem := by
@@ -681,8 +688,8 @@ theorem comp_moveItem_mem_V_iff {H : Type*} [Group H] (ι : FreeGroup A →* H)
     simp [FreeGroup.lift_mk, List.map_map, Function.comp_def, Sum.elim_map]
   exact forall₂_congr fun e _ => by rw [h, h]
 
-/-- **D2 on coordinate groups.** The `F(A)`-homomorphism `F_{R(Ω)} → F_{R(Ω′)}` induced by the
-permutation of the items, where `Ω′` is `Ω` with a section moved. -/
+/-- *D2 on coordinate groups.* The $`F(A)`-homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` induced
+by the permutation of the items, where $`\Omega'` is {lean}`Ω` with a section moved. -/
 def moveSectionHom : GHom (CoordGroup.coeff (.id (FreeGroup A)) Ω.toSystem)
     (CoordGroup.coeff (.id (FreeGroup A)) (Ω.moveSection i j m hi hj hm).toSystem) :=
   CoordGroup.homOfMapsToWordMap _ _ _ (fun k => inr (FreeGroup.of (Ω.moveItem i j m k)))
@@ -690,8 +697,8 @@ def moveSectionHom : GHom (CoordGroup.coeff (.id (FreeGroup A)) Ω.toSystem)
       rw [show wordMap _ _ v = v ∘ Ω.moveItem i j m from funext fun k => by simp]
       exact (comp_moveItem_mem_V_iff hi hj hm _).2 hv)
 
-/-- The homomorphism `F_{R(Ω)} → F_{R(Ω′)}` renames the items of a word along the permutation of
-the items. -/
+/-- The homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` renames the items of a word along the
+permutation of the items. -/
 -- Not `@[simp]`: the reducible `moveSection` in the codomain keeps `simp` from indexing this lemma
 -- uninstantiated, so it is used through `rw`.
 theorem moveSectionHom_mk (w : GX (FreeGroup A) (Fin Ω.numItems)) :
@@ -701,7 +708,8 @@ theorem moveSectionHom_mk (w : GX (FreeGroup A) (Fin Ω.numItems)) :
           (Ω.moveSection i j m hi hj hm).coordGroup) :=
   CoordGroup.homOfMapsToWordMap_mk _ _ _ _ _ w
 
-/-- The homomorphism `F_{R(Ω)} → F_{R(Ω′)}` sends the item `hₖ` to `h_{moveItem k}`. -/
+/-- The homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` sends the item $`h_k` to
+$`h_{\operatorname{moveItem}(k)}`. -/
 theorem moveSectionHom_inr_of (k : Fin Ω.numItems) :
     moveSectionHom hi hj hm
         ((inr (FreeGroup.of k) : GX (FreeGroup A) (Fin Ω.numItems)) : Ω.coordGroup) =
@@ -709,7 +717,8 @@ theorem moveSectionHom_inr_of (k : Fin Ω.numItems) :
         (Ω.moveSection i j m hi hj hm).coordGroup) := by
   rw [moveSectionHom_mk, eval_inr_of]
 
-/-- **D2 on coordinate groups.** The homomorphism `F_{R(Ω)} → F_{R(Ω′)}` is an isomorphism. -/
+/-- *D2 on coordinate groups.* The homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` is an
+isomorphism. -/
 theorem moveSectionHom_bijective : Function.Bijective (moveSectionHom hi hj hm) := by
   -- The inverse is induced by the inverse permutation of the items.
   let ψ : GHom (CoordGroup.coeff (.id (FreeGroup A)) (Ω.moveSection i j m hi hj hm).toSystem)
@@ -736,7 +745,7 @@ theorem moveSectionHom_bijective : Function.Bijective (moveSectionHom hi hj hm) 
 /-! ### Solutions -/
 
 /-- A property of the two substituted sides of every equation of the moved equation is the
-property of `Ω` for the words with the items renamed. -/
+property of {lean}`Ω` for the words with the items renamed. -/
 private theorem forall_mem_equations_moveSection (W : Fin Ω.numItems → List (A × Bool))
     (P : List (A × Bool) → List (A × Bool) → Prop) :
     (∀ e ∈ (Ω.moveSection i j m hi hj hm).equations,
@@ -746,7 +755,7 @@ private theorem forall_mem_equations_moveSection (W : Fin Ω.numItems → List (
   rw [equations_moveSection hi hj hm, Set.forall_mem_image]
   simp only [FreeGroup.substituteVars_map]
 
-/-- **D2 on solutions.** A generalised equation and the equation with a section moved have the
+/-- *D2 on solutions.* A generalised equation and the equation with a section moved have the
 same solutions, with the words of the items permuted. -/
 def solutionEquivMoveSection : Ω.Solution ≃ (Ω.moveSection i j m hi hj hm).Solution where
   toFun U :=
@@ -768,30 +777,30 @@ def solutionEquivMoveSection : Ω.Solution ≃ (Ω.moveSection i j m hi hj hm).S
   left_inv U := Solution.ext (funext fun k => by simp)
   right_inv U := Solution.ext (funext fun k => by simp)
 
-/-- The solution of the moved equation corresponding to `U` assigns to the item `moveItem k` the
-word of `U` at `k`. -/
+/-- The solution of the moved equation corresponding to {lean}`U` assigns to the item
+{forward_lean}`moveItem k` the word of {lean}`U` at $`k`. -/
 @[simp]
 theorem solutionEquivMoveSection_apply_word (U : Ω.Solution) :
     (solutionEquivMoveSection hi hj hm U).word = U.word ∘ (Ω.moveItem i j m).symm :=
   (rfl)
 
-/-- The solution of `Ω` corresponding to a solution `U` of the moved equation assigns to the item
-`k` the word of `U` at `moveItem k`. -/
+/-- The solution of {lean}`Ω` corresponding to a solution {lean}`U` of the moved equation assigns to
+the item $`k` the word of {lean}`U` at {forward_lean}`moveItem k`. -/
 @[simp]
 theorem solutionEquivMoveSection_symm_apply_word (U : (Ω.moveSection i j m hi hj hm).Solution) :
     ((solutionEquivMoveSection hi hj hm).symm U).word = U.word ∘ Ω.moveItem i j m :=
   (rfl)
 
-/-- The point of the solution of the moved equation corresponding to `U` is the point of `U` with
-the items permuted. -/
+/-- The point of the solution of the moved equation corresponding to {lean}`U` is the point of
+{lean}`U` with the items permuted. -/
 @[simp]
 theorem solutionEquivMoveSection_apply_point (U : Ω.Solution) :
     (solutionEquivMoveSection hi hj hm U).point = U.point ∘ (Ω.moveItem i j m).symm := by
   ext
   simp
 
-/-- The point of the solution of `Ω` corresponding to a solution `U` of the moved equation is the
-point of `U` with the items permuted. -/
+/-- The point of the solution of {lean}`Ω` corresponding to a solution {lean}`U` of the moved
+equation is the point of {lean}`U` with the items permuted. -/
 @[simp]
 theorem solutionEquivMoveSection_symm_apply_point
     (U : (Ω.moveSection i j m hi hj hm).Solution) :
@@ -799,16 +808,16 @@ theorem solutionEquivMoveSection_symm_apply_point
   ext
   simp
 
-/-- A solution of `Ω` is the composite of the corresponding solution of `Ω′` with
-`F_{R(Ω)} → F_{R(Ω′)}`. -/
+/-- A solution of {lean}`Ω` is the composite of the corresponding solution of $`\Omega'` with
+$`F_{R(\Omega)} \to F_{R(\Omega')}`. -/
 theorem toHom_comp_moveSectionHom (U : Ω.Solution) :
     (solutionEquivMoveSection hi hj hm U).toHom.comp (moveSectionHom hi hj hm) = U.toHom :=
   CoordGroup.gHom_ext fun k => by
     rw [GHom.coe_comp, Function.comp_apply, moveSectionHom_inr_of]
     simp
 
-/-- **D2 transfers solutions uniquely.** The solution of the moved equation through which a
-solution `U` of `Ω` factors is the one corresponding to `U`. -/
+/-- *D2 transfers solutions uniquely.* The solution of the moved equation through which a
+solution {lean}`U` of {lean}`Ω` factors is the one corresponding to {lean}`U`. -/
 theorem toHom_comp_moveSectionHom_eq_iff (U : Ω.Solution)
     (U' : (Ω.moveSection i j m hi hj hm).Solution) :
     U'.toHom.comp (moveSectionHom hi hj hm) = U.toHom ↔
@@ -822,8 +831,8 @@ theorem toHom_comp_moveSectionHom_eq_iff (U : Ω.Solution)
   · rintro rfl
     exact toHom_comp_moveSectionHom hi hj hm U
 
-/-- The homomorphism of the solution of `Ω` corresponding to a solution `U` of the moved equation
-is that of `U` composed with `F_{R(Ω)} → F_{R(Ω′)}`. -/
+/-- The homomorphism of the solution of {lean}`Ω` corresponding to a solution {lean}`U` of the moved
+equation is that of {lean}`U` composed with $`F_{R(\Omega)} \to F_{R(\Omega')}`. -/
 theorem solutionEquivMoveSection_symm_apply_toHom
     (U : (Ω.moveSection i j m hi hj hm).Solution) :
     ((solutionEquivMoveSection hi hj hm).symm U).toHom =
@@ -833,7 +842,7 @@ theorem solutionEquivMoveSection_symm_apply_toHom
 
 /-! ### Example -/
 
-/-- The generalised equation `h₀ = h₁`, `h₂ = a` over `F(a)`. -/
+/-- The generalised equation $`h_0 = h_1`, $`h_2 = a` over $`F(a)`. -/
 private abbrev exampleEq : GenEq Unit where
   numItems := 3
   numBases := 2
@@ -848,7 +857,7 @@ private abbrev exampleEq : GenEq Unit where
   bounds_of_mem_connections := fun _ hc => absurd hc (Finset.notMem_empty _)
   dual_mem_connections := fun _ hc => absurd hc (Finset.notMem_empty _)
 
-/-- The boundary `2` of `h₀ = h₁`, `h₂ = a` is closed. -/
+/-- The boundary $`2` of $`h_0 = h_1`, $`h_2 = a` is closed. -/
 private theorem exampleEq_isClosedBoundary_two : exampleEq.IsClosedBoundary 2 :=
   exampleEq.isClosedBoundary_iff.2 <| Fin.forall_fin_two.2
     ⟨by rw [crosses_iff]; decide, by rw [crosses_iff]; decide⟩

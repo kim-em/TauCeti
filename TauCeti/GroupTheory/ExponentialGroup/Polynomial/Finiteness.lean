@@ -10,20 +10,23 @@ public import Mathlib.GroupTheory.Finiteness
 public import TauCeti.GroupTheory.ExponentialGroup.Hom
 import Mathlib.Algebra.Polynomial.Basis
 import Mathlib.RingTheory.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite generation in groups with exponents in `ℤ[t]`
+# Finite generation in groups with exponents in $`\mathbb{Z}[t]`
 
-The monomials `t ^ k` generate the additive group of `ℤ[t]`, which is not finitely generated. So in
-a `ℤ[t]`-group, if the powers `x ^ p` of an element `x` are pairwise distinct, the powers
-`x ^ (t ^ k)` generate a subgroup isomorphic to the additive group of `ℤ[t]`, which is not finitely
-generated.
+The monomials $`t^k` generate the additive group of $`\mathbb{Z}[t]`, which is not finitely
+generated. So in a $`\mathbb{Z}[t]`-group, if the powers $`x^p` of an element $`x` are pairwise
+distinct, the powers $`x^{t^k}` generate a subgroup isomorphic to the additive group of
+$`\mathbb{Z}[t]`, which is not finitely generated.
 
 ## Main results
 
-* `TauCeti.IsExponentialGroup.not_fg_closure_range_pow_X_pow`: in a `ℤ[t]`-group, the powers
-  `x ^ (t ^ k)` of an element `x` whose powers `x ^ p` are pairwise distinct generate a subgroup
-  that is not finitely generated.
+* {forward}`TauCeti.IsExponentialGroup.not_fg_closure_range_pow_X_pow`: in a $`\mathbb{Z}[t]`-group,
+  the powers $`x^{t^k}` of an element $`x` whose powers $`x^p` are pairwise distinct generate a
+  subgroup that is not finitely generated.
 -/
 
 public section
@@ -35,8 +38,8 @@ namespace TauCeti.IsExponentialGroup
 variable {G : Type*} [Group G] [Pow G ℤ[X]] [IsExponentialGroup ℤ[X] G]
 
 open scoped MultiplicativePow in
-/-- In a `ℤ[t]`-group, if the powers `x ^ p` of an element `x` are pairwise distinct, the powers
-`x ^ (t ^ k)` generate a subgroup that is not finitely generated. -/
+/-- In a $`\mathbb{Z}[t]`-group, if the powers $`x^p` of an element {lean}`x` are pairwise distinct,
+the powers $`x^{t^k}` generate a subgroup that is not finitely generated. -/
 theorem not_fg_closure_range_pow_X_pow {x : G} (hx : Function.Injective (powHom ℤ[X] x)) :
     ¬(Subgroup.closure (Set.range fun k : ℕ => x ^ (X ^ k : ℤ[X]))).FG := by
   let φ := (powHom ℤ[X] x).toMonoidHom

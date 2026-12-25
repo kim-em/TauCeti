@@ -16,36 +16,41 @@ set_option doc.verso true
 # Directed unions of amenable subgroups
 
 A topological group is amenable when it is exhausted, finite set by finite set, by images of
-amenable topological groups. Given continuous homomorphisms `φ i : K i →ₜ* G` from amenable groups,
-push a left-invariant mean `m` on `UCB (K i)` forward to the mean `f ↦ m (f ∘ φ i)` on `UCB G`;
-since `(L_(φ i k) f) ∘ φ i = L_k (f ∘ φ i)`, this mean satisfies every invariance equation
-`m (L_g f) = m f` with `g` in the range of `φ i`. If every finite subset of `G` lies in the range
-of some `φ i`, then every finite family of invariance equations has a solution, and the
-finite-intersection criterion `TauCeti.amenable_iff_forall_finset_exists`, which rests on the
-weak-* compactness of the space of means, produces a left-invariant mean on `UCB G`.
+amenable topological groups. Given continuous homomorphisms $`\varphi_i : K_i \to G` from
+amenable groups, push a left-invariant mean $`m` on $`\mathrm{UCB}(K_i)` forward to the mean
+$`f \mapsto m(f \circ \varphi_i)` on $`\mathrm{UCB}(G)`; since
+$`(L_{\varphi_i(k)} f) \circ \varphi_i = L_k (f \circ \varphi_i)`, this mean satisfies every
+invariance equation $`m(L_g f) = m(f)` with $`g` in the range of $`\varphi_i`. If every finite
+subset of $`G` lies in the range of some $`\varphi_i`, then every finite family of invariance
+equations has a solution, and the finite-intersection criterion
+{name}`TauCeti.amenable_iff_forall_finset_exists`, which rests on the weak-\* compactness of the
+space of means, produces a left-invariant mean on $`\mathrm{UCB}(G)`.
 
 Specializing to inclusions of subgroups, with their subspace topologies, gives the closure of
-amenability under directed suprema: if `H i` is a directed family of amenable subgroups of `G`,
-then the subgroup `⨆ i, H i` is amenable, and `G` is amenable when this supremum is all of `G`. For
-a nonempty directed family the supremum is the union `⋃ i, H i`; for the empty family it is the
-trivial subgroup, which is amenable. Since every finite subset of `G` lies in a finitely generated
-subgroup, a topological group whose finitely generated subgroups are all amenable is amenable.
+amenability under directed suprema: if $`H_i` is a directed family of amenable subgroups of $`G`,
+then the subgroup $`\bigvee_i H_i` is amenable, and $`G` is amenable when this supremum is all
+of $`G`. For a nonempty directed family the supremum is the union $`\bigcup_i H_i`; for the empty
+family it is the trivial subgroup, which is amenable. Since every finite subset of $`G` lies in a
+finitely generated subgroup, a topological group whose finitely generated subgroups are all
+amenable is amenable.
 
-No discreteness is needed: the subgroups carry the subspace topology, and a function in `UCB G`
-restricts to a function in the `UCB` space of each of them.
+No discreteness is needed: the subgroups carry the subspace topology, and a function in
+$`\mathrm{UCB}(G)` restricts to a function in the {name (full := TauCeti.UCB)}`UCB` space of each
+of them.
 
 ## Main results
 
-* `TauCeti.Amenable.of_forall_finset_subset_range`,
-  `TauCeti.AddAmenable.of_forall_finset_subset_range`: a topological group is amenable if each of
-  its finite subsets lies in the range of a continuous homomorphism from an amenable topological
-  group, drawn from a fixed family.
-* `TauCeti.amenable_iSup_of_directed`, `TauCeti.addAmenable_iSup_of_directed`: the supremum of a
-  directed family of amenable subgroups is an amenable subgroup.
-* `TauCeti.Amenable.of_directed_of_iSup_eq_top`, `TauCeti.AddAmenable.of_directed_of_iSup_eq_top`:
-  a topological group which is the supremum of a directed family of amenable subgroups is amenable.
-* `TauCeti.Amenable.of_forall_fg`, `TauCeti.AddAmenable.of_forall_fg`: a topological group whose
-  finitely generated subgroups are amenable is amenable.
+* {forward}`TauCeti.Amenable.of_forall_finset_subset_range`,
+  {forward}`TauCeti.AddAmenable.of_forall_finset_subset_range`: a topological group is amenable if
+  each of its finite subsets lies in the range of a continuous homomorphism from an amenable
+  topological group, drawn from a fixed family.
+* {forward}`TauCeti.amenable_iSup_of_directed`, {forward}`TauCeti.addAmenable_iSup_of_directed`:
+  the supremum of a directed family of amenable subgroups is an amenable subgroup.
+* {forward}`TauCeti.Amenable.of_directed_of_iSup_eq_top`,
+  {forward}`TauCeti.AddAmenable.of_directed_of_iSup_eq_top`: a topological group which is the
+  supremum of a directed family of amenable subgroups is amenable.
+* {forward}`TauCeti.Amenable.of_forall_fg`, {forward}`TauCeti.AddAmenable.of_forall_fg`: a
+  topological group whose finitely generated subgroups are amenable is amenable.
 
 ## References
 
@@ -60,8 +65,8 @@ namespace TauCeti
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 /-- A topological group {lean}`G` is amenable if, for a family of continuous homomorphisms
-`φ i : K i →ₜ* G` from amenable topological groups, every finite subset of {lean}`G` lies in the
-range of some $`\varphi i`. -/
+$`\varphi i : K i \to G` from amenable topological groups, every finite subset of {lean}`G` lies
+in the range of some $`\varphi i`. -/
 theorem Amenable.of_forall_finset_subset_range {ι : Type*} {K : ι → Type*} [∀ i, Group (K i)]
     [∀ i, TopologicalSpace (K i)] [∀ i, IsTopologicalGroup (K i)] [∀ i, Amenable (K i)]
     (φ : ∀ i, K i →ₜ* G) (h : ∀ s : Finset G, ∃ i, (s : Set G) ⊆ Set.range (φ i)) :
@@ -114,8 +119,8 @@ section Additive
 variable {A : Type*} [AddGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A]
 
 /-- An additive topological group {lean}`A` is amenable if, for a family of continuous additive
-homomorphisms `φ i : K i →ₜ+ A` from amenable additive topological groups, every finite subset of
-{lean}`A` lies in the range of some $`\varphi i`. -/
+homomorphisms $`\varphi i : K i \to A` from amenable additive topological groups, every finite
+subset of {lean}`A` lies in the range of some $`\varphi i`. -/
 theorem AddAmenable.of_forall_finset_subset_range {ι : Type*} {K : ι → Type*}
     [∀ i, AddGroup (K i)] [∀ i, TopologicalSpace (K i)] [∀ i, IsTopologicalAddGroup (K i)]
     [∀ i, AddAmenable (K i)] (φ : ∀ i, K i →ₜ+ A)

@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.Coset.Basic
 import Mathlib.Tactic.Group
 
+set_option doc.verso true
+
 /-!
 # Testing coset membership after translation by a normalizer
 
@@ -21,8 +23,8 @@ open scoped Pointwise
 
 namespace Subgroup
 
-/-- On the coset `aJ`, testing whether `d⁻¹ x k` belongs to `a'J` is independent of `x`,
-provided `k` normalizes `J`. The criterion is `a⁻¹ d a' ∈ kJ`. -/
+/-- On the coset $`aJ`, testing whether $`d^{-1} x k` belongs to $`a'J` is independent of {lean}`x`,
+provided {lean}`k` normalizes {lean}`J`. The criterion is $`a^{-1} d a' \in kJ`. -/
 theorem inv_mul_mul_mem_leftCoset_iff {B : Type*} [Group B] (J : Subgroup B) {k a a' d x : B}
     (hk : k ∈ Subgroup.normalizer (J : Set B)) (hx : x ∈ a • (J : Set B)) :
     d⁻¹ * x * k ∈ a' • (J : Set B) ↔ a⁻¹ * d * a' ∈ k • (J : Set B) := by

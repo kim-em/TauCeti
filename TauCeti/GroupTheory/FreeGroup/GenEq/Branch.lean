@@ -8,67 +8,76 @@ module
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Transformation
 public import TauCeti.GroupTheory.GroupAlgGeom.WordMap
 public import TauCeti.GroupTheory.LimitGroup.NTQ.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Branches of the solution tree of a generalised equation
 
-In the Makanin–Razborov process a generalised equation `Ω` over `F = F(A)` is rewritten along the
-branches of a finite tree. Every solution of `Ω` factors along some branch of this tree, from `Ω`
-to a generalised equation `Ω'` at its end, as a composite `σ₀ π₁ σ₁ ⋯ πₙ σₙ U'`: canonical
-epimorphisms `πᵢ` of coordinate groups, canonical automorphisms `σᵢ` of the coordinate groups on
-the way, and a solution `U'` of `Ω'`. Covering all solutions is a property of the family of branches
-of the tree, not of a single branch. The composites along one branch are recorded by a block of
-triangular quasi-quadratic levels over the system `Ω'*`: an automorphism fixing a subgroup of the
+In the Makanin–Razborov process a generalised equation $`\Omega` over $`F = F(A)` is rewritten along
+the branches of a finite tree. Every solution of $`\Omega` factors along some branch of this tree,
+from $`\Omega` to a generalised equation $`\Omega'` at its end, as a composite
+$`\sigma_0 \pi_1 \sigma_1 \cdots \pi_n \sigma_n U'`: canonical epimorphisms $`\pi_i` of coordinate
+groups, canonical automorphisms $`\sigma_i` of the coordinate groups on the way, and a solution
+$`U'` of $`\Omega'`. Covering all solutions is a property of the family of branches of the tree, not
+of a single branch. The composites along one branch are recorded by a block of triangular
+quasi-quadratic levels over the system $`\Omega'^*`: an automorphism fixing a subgroup of the
 coordinate group and acting on the rest through a quadratic system, or through the extension of a
-centralizer, gives the values of a solution of that level in the coordinate group of `Ω'`
+centralizer, gives the values of a solution of that level in the coordinate group of $`\Omega'`
 (Kharlampovich–Myasnikov, the diagram of Case 14 and Lemma 8).
 
-A *branch* from `Ω` to `Ω'` (`TauCeti.GenEq.Branch Ω Ω'`) is a block over `Ω'*` and a word map
-from the items of `Ω` to the variables of the block that sends the solutions of the block to group
-solutions of `Ω`; the points of `Ω` it reaches over a set of base points (solutions of `Ω'`) are
-the images of the fundamental points of the block over them, and its *image* is the set of points
-it reaches over the solutions of `Ω'`. The definition says nothing about which solutions of `Ω` a
-branch reaches: it carries no coverage guarantee. Branches compose: a branch followed by a branch of
-its end is reached through a single branch.
+A _branch_ from $`\Omega` to $`\Omega'` ({forward_lean}`TauCeti.GenEq.Branch Ω Ω'`) is a block over
+$`\Omega'^*` and a word map from the items of $`\Omega` to the variables of the block that sends the
+solutions of the block to group solutions of $`\Omega`; the points of $`\Omega` it reaches over a
+set of base points (solutions of $`\Omega'`) are the images of the fundamental points of the block
+over them, and its _image_ is the set of points it reaches over the solutions of $`\Omega'`. The
+definition says nothing about which solutions of $`\Omega` a branch reaches: it carries no coverage
+guarantee. Branches compose: a branch followed by a branch of its end is reached through a single
+branch.
 
-Two kinds of edges are treated. A transformation of `Ω` gives, for each of its successors, the
-branch with no level of its homomorphism of coordinate groups, and every solution of `Ω` is reached
-through the branch of the successor to which the transformation transfers it. For a level over the
-end (a quadratic system, an extension of a centralizer, a free abelian group or free variables) and
-a word map from the items of `Ω`, there is the branch of that level; if a homomorphism
-`F_{R(Ω)} → F_{R(Ω')}` is given, at the items, by this word map evaluated at a solution of the level
-in `F_{R(Ω')}`, then its composite with any solution of `Ω'` is reached through that branch. This
-last result is conditional: the level, its solution and the factorisation at the items are
-hypotheses, and this file does not construct these data for the edges of the actual tree.
+Two kinds of edges are treated. A transformation of $`\Omega` gives, for each of its successors, the
+branch with no level of its homomorphism of coordinate groups, and every solution of $`\Omega` is
+reached through the branch of the successor to which the transformation transfers it. For a level
+over the end (a quadratic system, an extension of a centralizer, a free abelian group or free
+variables) and a word map from the items of $`\Omega`, there is the branch of that level; if a
+homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` is given, at the items, by this word map evaluated
+at a solution of the level in $`F_{R(\Omega')}`, then its composite with any solution of $`\Omega'`
+is reached through that branch. This last result is conditional: the level, its solution and the
+factorisation at the items are hypotheses, and this file does not construct these data for the edges
+of the actual tree.
 
 ## Main definitions
 
-* `TauCeti.GenEq.Branch`: a branch from one generalised equation to another.
-* `TauCeti.GenEq.Branch.imageOf`, `TauCeti.GenEq.Branch.image`: the points of `Ω` reached through
-  a branch, over given base points, respectively over the solutions of its end.
-* `TauCeti.GenEq.Branch.refl`: the branch from `Ω` to itself.
-* `TauCeti.GenEq.Branch.ofGHom`: the branch of a homomorphism of coordinate groups.
-* `TauCeti.GenEq.Branch.ofLevel`: the branch of one level over a generalised equation.
+* {forward}`TauCeti.GenEq.Branch`: a branch from one generalised equation to another.
+* {forward}`TauCeti.GenEq.Branch.imageOf`, {forward}`TauCeti.GenEq.Branch.image`: the points of
+  $`\Omega` reached through a branch, over given base points, respectively over the solutions of its
+  end.
+* {forward}`TauCeti.GenEq.Branch.refl`: the branch from $`\Omega` to itself.
+* {forward}`TauCeti.GenEq.Branch.ofGHom`: the branch of a homomorphism of coordinate groups.
+* {forward}`TauCeti.GenEq.Branch.ofLevel`: the branch of one level over a generalised equation.
 
 ## Main results
 
-* `TauCeti.GenEq.Branch.imageOf_subset_V`: over base points that are group solutions of the end,
-  a branch reaches group solutions of `Ω`.
-* `TauCeti.GenEq.Branch.mem_imageOf_ofGHom`, `TauCeti.GenEq.Branch.mem_imageOf_ofLevel`: the
-  points reached through the branch of a homomorphism and through the branch of one level.
-* `TauCeti.GenEq.Transformation.point_mem_imageOf_ofGHom`: a solution of `Ω` is reached, over its
-  transfer, through the branch of the successor to which a transformation transfers it.
-* `TauCeti.GenEq.Branch.toHom_comp_mem_imageOf_ofLevel`: if a homomorphism of coordinate groups
-  (in the source, a canonical automorphism followed by a canonical epimorphism) factors, at the
-  items, through a solution of a level, then its composite with a solution of the end is reached
+* {forward}`TauCeti.GenEq.Branch.imageOf_subset_V`: over base points that are group solutions of the
+  end, a branch reaches group solutions of $`\Omega`.
+* {forward}`TauCeti.GenEq.Branch.mem_imageOf_ofGHom`,
+  {forward}`TauCeti.GenEq.Branch.mem_imageOf_ofLevel`: the points reached through the branch of a
+  homomorphism and through the branch of one level.
+* {forward}`TauCeti.GenEq.Transformation.point_mem_imageOf_ofGHom`: a solution of $`\Omega` is
+  reached, over its transfer, through the branch of the successor to which a transformation
+  transfers it.
+* {forward}`TauCeti.GenEq.Branch.toHom_comp_mem_imageOf_ofLevel`: if a homomorphism of coordinate
+  groups (in the source, a canonical automorphism followed by a canonical epimorphism) factors, at
+  the items, through a solution of a level, then its composite with a solution of the end is reached
   through the branch of that level over the point of that solution.
-* `TauCeti.GenEq.Branch.exists_comp`: branches compose.
+* {forward}`TauCeti.GenEq.Branch.exists_comp`: branches compose.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §5.1 (the commutative diagram of a transformation), §5.6 (Theorem 5).
-* [VAR-II] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
+* \[VAR-II\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
   Systems in triangular quasi-quadratic form and description of residually free groups*,
   J. Algebra 200 (1998), §5 (Case 14, Lemmas 8–9) and §7 (Lemma 17).
 -/
@@ -83,17 +92,18 @@ namespace TauCeti.GenEq
 
 variable {A : Type u}
 
-/-- A *branch* from a generalised equation `Ω` to a generalised equation `Ω'`: a block of TQ levels
-over the system `Ω'*` in the variables `vars`, and a word map from the items of `Ω` to the variables
-of the block that sends the solutions of the block to group solutions of `Ω`. -/
+/-- A _branch_ from a generalised equation {lean}`Ω` to a generalised equation {lean}`Ω'`: a block
+of TQ levels over the system $`\Omega'^*` in the variables
+{forward (full := TauCeti.GenEq.Branch.vars)}`vars`, and a word map from the items of {lean}`Ω` to
+the variables of the block that sends the solutions of the block to group solutions of {lean}`Ω`. -/
 structure Branch (Ω Ω' : GenEq A) where
-  /-- The variables of the block: the items of `Ω'` and the variables of the levels. -/
+  /-- The variables of the block: the items of {lean}`Ω'` and the variables of the levels. -/
   vars : Type
-  /-- The block of levels over the system `Ω'*`. -/
+  /-- The block of levels over the system $`\Omega'^*`. -/
   block : Block (FreeGroup A) (Fin Ω'.numItems) Ω'.toSystem vars
-  /-- The value of each item of `Ω`, as a word in the variables of the block. -/
+  /-- The value of each item of {lean}`Ω`, as a word in the variables of the block. -/
   wordMap : Fin Ω.numItems → GX (FreeGroup A) vars
-  /-- The word map sends solutions of the block to group solutions of `Ω`. -/
+  /-- The word map sends solutions of the block to group solutions of {lean}`Ω`. -/
   mapsTo : Set.MapsTo (GroupAlgGeom.wordMap (MonoidHom.id (FreeGroup A)) wordMap)
     (V (MonoidHom.id (FreeGroup A)) block.equations) (V (MonoidHom.id (FreeGroup A)) Ω.toSystem)
 
@@ -101,8 +111,8 @@ namespace Branch
 
 variable {Ω Ω' : GenEq A}
 
-/-- The points of `Ω` reached through a branch over the base points `P₀`: the images under the
-word map of the fundamental points of the block over `P₀`. -/
+/-- The points of {lean}`Ω` reached through a branch over the base points {lean}`P₀`: the images
+under the word map of the fundamental points of the block over {lean}`P₀`. -/
 def imageOf (b : Branch Ω Ω') (P₀ : Set (Fin Ω'.numItems → FreeGroup A)) :
     Set (Fin Ω.numItems → FreeGroup A) :=
   GroupAlgGeom.wordMap (MonoidHom.id (FreeGroup A)) b.wordMap '' b.block.fundPoints P₀
@@ -111,22 +121,22 @@ theorem imageOf_def (b : Branch Ω Ω') (P₀ : Set (Fin Ω'.numItems → FreeGr
     b.imageOf P₀ = GroupAlgGeom.wordMap (MonoidHom.id (FreeGroup A)) b.wordMap ''
       b.block.fundPoints P₀ := (rfl)
 
-/-- The *image* of a branch: the points of `Ω` reached through it over the solutions of the
+/-- The _image_ of a branch: the points of {lean}`Ω` reached through it over the solutions of the
 generalised equation at its end. -/
 def image (b : Branch Ω Ω') : Set (Fin Ω.numItems → FreeGroup A) :=
   b.imageOf (Set.range Solution.point)
 
 theorem image_def (b : Branch Ω Ω') : b.image = b.imageOf (Set.range Solution.point) := (rfl)
 
-/-- A point of `Ω` is reached through a branch over the base points `P₀` if and only if it is the
-image under the word map of a fundamental point of the block over `P₀`. -/
+/-- A point of {lean}`Ω` is reached through a branch over the base points {lean}`P₀` if and only if
+it is the image under the word map of a fundamental point of the block over {lean}`P₀`. -/
 theorem mem_imageOf_iff {b : Branch Ω Ω'} {P₀ : Set (Fin Ω'.numItems → FreeGroup A)}
     {v : Fin Ω.numItems → FreeGroup A} :
     v ∈ b.imageOf P₀ ↔ ∃ p ∈ b.block.fundPoints P₀,
       GroupAlgGeom.wordMap (MonoidHom.id (FreeGroup A)) b.wordMap p = v := Iff.rfl
 
-/-- A point of `Ω` is in the image of a branch if and only if it is the image under the word map
-of a fundamental point of the block over the points of the solutions of the end. -/
+/-- A point of {lean}`Ω` is in the image of a branch if and only if it is the image under the word
+map of a fundamental point of the block over the points of the solutions of the end. -/
 theorem mem_image_iff {b : Branch Ω Ω'} {v : Fin Ω.numItems → FreeGroup A} :
     v ∈ b.image ↔ ∃ p ∈ b.block.fundPoints (Set.range Solution.point),
       GroupAlgGeom.wordMap (MonoidHom.id (FreeGroup A)) b.wordMap p = v := Iff.rfl
@@ -138,14 +148,14 @@ theorem imageOf_mono (b : Branch Ω Ω') {P₀ P₁ : Set (Fin Ω'.numItems → 
   Set.image_mono (b.block.fundPoints_mono h)
 
 /-- Over base points that are group solutions of the end, the points reached through a branch are
-group solutions of `Ω`. -/
+group solutions of {lean}`Ω`. -/
 theorem imageOf_subset_V (b : Branch Ω Ω') {P₀ : Set (Fin Ω'.numItems → FreeGroup A)}
     (hP₀ : P₀ ⊆ V (MonoidHom.id (FreeGroup A)) Ω'.toSystem) :
     b.imageOf P₀ ⊆ V (MonoidHom.id (FreeGroup A)) Ω.toSystem :=
   (b.mapsTo.mono_left (b.block.fundPoints_subset_V hP₀)).image_subset
 
-/-- The branch with no level of a word map `w` from the items of `Ω` to those of `Ω'` that sends
-the group solutions of `Ω'` to group solutions of `Ω`. -/
+/-- The branch with no level of a word map {lean}`w` from the items of {lean}`Ω` to those of
+{lean}`Ω'` that sends the group solutions of {lean}`Ω'` to group solutions of {lean}`Ω`. -/
 private def ofWordMap (w : Fin Ω.numItems → GX (FreeGroup A) (Fin Ω'.numItems))
     (hw : Set.MapsTo (GroupAlgGeom.wordMap (MonoidHom.id (FreeGroup A)) w)
       (V (MonoidHom.id (FreeGroup A)) Ω'.toSystem) (V (MonoidHom.id (FreeGroup A)) Ω.toSystem)) :
@@ -163,11 +173,11 @@ private theorem imageOf_ofWordMap {w : Fin Ω.numItems → GX (FreeGroup A) (Fin
   rw [imageOf_def]
   exact congrArg (Set.image _) (Block.fundPoints_base P₀)
 
-/-- The branch from `Ω` to itself, with no level. -/
+/-- The branch from {lean}`Ω` to itself, with no level. -/
 def refl (Ω : GenEq A) : Branch Ω Ω :=
   ofWordMap (fun k ↦ inr (FreeGroup.of k)) (mapsTo_wordMap_id _ _)
 
-/-- The branch from `Ω` to itself reaches exactly its base points. -/
+/-- The branch from {lean}`Ω` to itself reaches exactly its base points. -/
 @[simp]
 theorem imageOf_refl (Ω : GenEq A) (P₀ : Set (Fin Ω.numItems → FreeGroup A)) :
     (refl Ω).imageOf P₀ = P₀ := by
@@ -176,8 +186,9 @@ theorem imageOf_refl (Ω : GenEq A) (P₀ : Set (Fin Ω.numItems → FreeGroup A
 
 /-! ### The branch of a homomorphism of coordinate groups -/
 
-/-- The branch, with no level, of an `F(A)`-homomorphism `φ : F_{R(Ω)} → F_{R(Ω')}`: the items of
-`Ω` are sent to representatives of their images under `φ`. -/
+/-- The branch, with no level, of an $`F(A)`-homomorphism
+$`\varphi : F_{R(\Omega)} \to F_{R(\Omega')}`: the items of {lean}`Ω` are sent to representatives of
+their images under {lean}`φ`. -/
 noncomputable def ofGHom (φ : GHom (CoordGroup.coeff (.id (FreeGroup A)) Ω.toSystem)
     (CoordGroup.coeff (.id (FreeGroup A)) Ω'.toSystem)) : Branch Ω Ω' :=
   ofWordMap _ (CoordGroup.exists_wordMap_representation _ _ _ φ).choose_spec.choose
@@ -193,9 +204,10 @@ private theorem apply_inr_of_eq_ofGHom (k : Fin Ω.numItems) :
   obtain ⟨hw, hφ⟩ := (CoordGroup.exists_wordMap_representation _ _ _ φ).choose_spec
   rw [← DFunLike.congr_fun hφ, CoordGroup.homOfMapsToWordMap_mk, eval_inr_of]
 
-/-- Over base points that are group solutions of `Ω'`, the points reached through the branch of
-`φ` are the points `k ↦ π_u (φ hₖ)` of `Ω`, where `π_u : F_{R(Ω')} → F(A)` is evaluation at a base
-point `u` and `hₖ` are the items of `Ω`. -/
+/-- Over base points that are group solutions of {lean}`Ω'`, the points reached through the branch
+of {lean}`φ` are the points $`k \mapsto \pi_u(\varphi(h_k))` of {lean}`Ω`, where
+$`\pi_u : F_{R(\Omega')} \to F(A)` is evaluation at a base point $`u` and $`h_k` are the items of
+{lean}`Ω`. -/
 theorem mem_imageOf_ofGHom {P₀ : Set (Fin Ω'.numItems → FreeGroup A)}
     (hP₀ : P₀ ⊆ V (MonoidHom.id (FreeGroup A)) Ω'.toSystem) {v : Fin Ω.numItems → FreeGroup A} :
     v ∈ (ofGHom φ).imageOf P₀ ↔ ∃ u, ∃ hu : u ∈ P₀, v = fun k ↦ CoordGroup.evalGHom u (hP₀ hu)
@@ -209,8 +221,9 @@ theorem mem_imageOf_ofGHom {P₀ : Set (Fin Ω'.numItems → FreeGroup A)}
   rw [ofGHom, imageOf_ofWordMap]
   exact ⟨fun ⟨u, hu, hv⟩ ↦ ⟨u, hu, hv ▸ key u hu⟩, fun ⟨u, hu, hv⟩ ↦ ⟨u, hu, hv ▸ key u hu⟩⟩
 
-/-- Composing the homomorphism of a solution `U'` of `Ω'` with `φ` gives a point of `Ω` reached
-through the branch of `φ` over every set of base points containing the point of `U'`. -/
+/-- Composing the homomorphism of a solution {lean}`U'` of {lean}`Ω'` with {lean}`φ` gives a point
+of {lean}`Ω` reached through the branch of {lean}`φ` over every set of base points containing the
+point of {lean}`U'`. -/
 theorem toHom_comp_mem_imageOf_ofGHom {P₀ : Set (Fin Ω'.numItems → FreeGroup A)}
     {U' : Ω'.Solution} (hU' : U'.point ∈ P₀) :
     (fun k ↦ U'.toHom (φ ((inr (FreeGroup.of k) : GX (FreeGroup A) (Fin Ω.numItems)) :
@@ -223,7 +236,7 @@ end ofGHom
 
 end Branch
 
-/-- A solution of `Ω` is reached, over the point of its transfer, through the branch of the
+/-- A solution of {lean}`Ω` is reached, over the point of its transfer, through the branch of the
 homomorphism to the successor to which a transformation transfers it. -/
 theorem Transformation.point_mem_imageOf_ofGHom {Ω : GenEq A} (T : Transformation Ω)
     (U : Ω.Solution) :
@@ -245,9 +258,10 @@ section ofLevel
 
 variable {X : Type} [Finite X]
 
-/-- The branch of one level `L` over the generalised equation `Ω'`, in the variables `X`, with a
-word map `w` from the items of `Ω` to the variables of the level and the items of `Ω'` that sends
-the solutions of `L` over `Ω'*` to group solutions of `Ω`. -/
+/-- The branch of one level {lean}`L` over the generalised equation {lean}`Ω'`, in the variables
+{lean}`X`, with a word map {lean}`w` from the items of {lean}`Ω` to the variables of the level and
+the items of {lean}`Ω'` that sends the solutions of {lean}`L` over $`\Omega'^*` to group solutions
+of {lean}`Ω`. -/
 def ofLevel (L : BlockLevel (GX (FreeGroup A) (Fin Ω'.numItems)) X)
     (w : Fin Ω.numItems → GX (FreeGroup A) (X ⊕ Fin Ω'.numItems))
     (hw : Set.MapsTo (GroupAlgGeom.wordMap (MonoidHom.id (FreeGroup A)) w)
@@ -264,9 +278,9 @@ variable {L : BlockLevel (GX (FreeGroup A) (Fin Ω'.numItems)) X}
     (V (MonoidHom.id (FreeGroup A)) (Block.cons (.base (S₀ := Ω'.toSystem)) X L).equations)
     (V (MonoidHom.id (FreeGroup A)) Ω.toSystem)}
 
-/-- The points reached through the branch of one level over the base points `P₀`: the values of
-the word map at a base point `u` and at the values at `u` of a solution of the level in the
-coordinate group `F_{R(Ω')}`. -/
+/-- The points reached through the branch of one level over the base points {lean}`P₀`: the values
+of the word map at a base point $`u` and at the values at $`u` of a solution of the level in the
+coordinate group $`F_{R(\Omega')}`. -/
 theorem mem_imageOf_ofLevel {P₀ : Set (Fin Ω'.numItems → FreeGroup A)}
     {v : Fin Ω.numItems → FreeGroup A} :
     v ∈ (ofLevel L w hw).imageOf P₀ ↔ ∃ u ∈ P₀, ∃ s : X → GX (FreeGroup A) (Fin Ω'.numItems),
@@ -287,12 +301,12 @@ theorem mem_imageOf_ofLevel {P₀ : Set (Fin Ω'.numItems → FreeGroup A)}
     exact ⟨Sum.elim (fun x ↦ eval (MonoidHom.id (FreeGroup A)) u (s x)) u,
       ⟨by rwa [Sum.elim_comp_inr], s, hs, by rw [Sum.elim_comp_inl, Sum.elim_comp_inr]⟩, rfl⟩
 
-/-- **Composites through a level are fundamental.** Let `ψ : F_{R(Ω)} → F_{R(Ω')}` (in the source,
-a canonical automorphism of `F_{R(Ω)}` followed by a canonical epimorphism) send each item of `Ω`
-to the word `w` of that item evaluated at a solution `s` of the level `L` in `F_{R(Ω')}` and at
-the items of `Ω'`. Then composing the homomorphism of a solution `U'` of `Ω'` with `ψ` gives a
-point reached through the branch of `L` over every set of base points containing the point of
-`U'`. -/
+/-- *Composites through a level are fundamental.* Let $`\psi : F_{R(\Omega)} \to F_{R(\Omega')}` (in
+the source, a canonical automorphism of $`F_{R(\Omega)}` followed by a canonical epimorphism) send
+each item of {lean}`Ω` to the word {lean}`w` of that item evaluated at a solution {lean}`s` of the
+level {lean}`L` in $`F_{R(\Omega')}` and at the items of {lean}`Ω'`. Then composing the homomorphism
+of a solution {lean}`U'` of {lean}`Ω'` with {lean}`ψ` gives a point reached through the branch of
+{lean}`L` over every set of base points containing the point of {lean}`U'`. -/
 theorem toHom_comp_mem_imageOf_ofLevel {s : X → GX (FreeGroup A) (Fin Ω'.numItems)}
     (hs : (fun x ↦ (s x : Ω'.coordGroup)) ∈
       V (QuotientGroup.mk' (Rad (MonoidHom.id (FreeGroup A)) Ω'.toSystem)) L.equations)
@@ -316,9 +330,10 @@ end ofLevel
 
 /-! ### Composition of branches -/
 
-/-- **Branches compose.** A branch from `Ω` to `Ω'` followed by a branch from `Ω'` to `Ω''` is
-reached through one branch from `Ω` to `Ω''`: over any base points, every point reached through
-the first branch over the points reached through the second is reached through it. -/
+/-- *Branches compose.* A branch from {lean}`Ω` to {lean}`Ω'` followed by a branch from {lean}`Ω'`
+to {lean}`Ω''` is reached through one branch from {lean}`Ω` to {lean}`Ω''`: over any base points,
+every point reached through the first branch over the points reached through the second is reached
+through it. -/
 theorem exists_comp {Ω'' : GenEq A} (b : Branch Ω Ω') (b' : Branch Ω' Ω'') :
     ∃ c : Branch Ω Ω'', ∀ P₀ : Set (Fin Ω''.numItems → FreeGroup A),
       b.imageOf (b'.imageOf P₀) ⊆ c.imageOf P₀ := by
@@ -331,7 +346,7 @@ theorem exists_comp {Ω'' : GenEq A} (b : Branch Ω Ω') (b' : Branch Ω' Ω'') 
 
 /-! ### Examples -/
 
-/-- The generalised equation `h₀ = h₁`: two items, each the only item of a base, the two bases
+/-- The generalised equation $`h_0 = h_1`: two items, each the only item of a base, the two bases
 dual to each other. -/
 private abbrev equalExample : GenEq A where
   numItems := 2
@@ -374,7 +389,8 @@ private theorem mapsTo_equalExample {Y : Type} (y : Y) (s : Set (Y → FreeGroup
   refine (mem_V_toSystem_iff _).2 ((forall_mem_equations _).2 ⟨?_, by simp, by simp⟩)
   simp [Fin.forall_fin_two, h₀, h₁]
 
-/-- The branch from `h₀ = h₁` to one free item `y`, without levels: both items are sent to `y`. -/
+/-- The branch from $`h_0 = h_1` to one free item $`y`, without levels: both items are sent to $`y`.
+-/
 private def equalBranch : Branch (equalExample (A := A)) oneItemExample :=
   ofWordMap _ (mapsTo_equalExample 0 _)
 

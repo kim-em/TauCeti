@@ -10,6 +10,8 @@ public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 import Mathlib.LinearAlgebra.Projection
 
+set_option doc.verso true
+
 /-!
 # Complements from additive retractions
 
@@ -24,8 +26,8 @@ namespace AddSubgroup
 
 variable {A : Type*} [AddCommGroup A]
 
-/-- The kernel of a retraction `r : A →+ D` onto a subgroup `D` of an abelian group
-is a complement of `D`. -/
+/-- The kernel of a retraction {lean}`r : A →+ D` onto a subgroup {lean}`D` of an abelian group
+is a complement of {lean}`D`. -/
 theorem isCompl_ker_of_retraction {D : AddSubgroup A} (r : A →+ D) (hr : ∀ x : D, r x = x) :
     IsCompl D r.ker :=
   -- `LinearMap.isCompl_of_proj` for the `ℤ`-linear map `r.toIntLinearMap`. The carrier of
@@ -35,8 +37,8 @@ theorem isCompl_ker_of_retraction {D : AddSubgroup A} (r : A →+ D) (hr : ∀ x
   toIntSubmodule.isCompl_iff.2 <|
     LinearMap.isCompl_of_proj (p := D.toIntSubmodule) (f := r.toIntLinearMap) hr
 
-/-- A retraction onto `D` splits the ambient group as the product of `D` and its quotient.
-The forward map pairs the retraction with the quotient map. -/
+/-- A retraction onto {lean}`D` splits the ambient group as the product of {lean}`D` and its
+quotient. The forward map pairs the retraction with the quotient map. -/
 noncomputable def addEquivProdQuotientOfRetraction (D : AddSubgroup A) (r : A →+ D)
     (hr : ∀ x : D, r x = x) : A ≃+ D × (A ⧸ D) :=
   -- The carriers of `D.toIntSubmodule` and its quotient carry the same additive group

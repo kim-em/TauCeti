@@ -7,64 +7,68 @@ module
 
 public import Mathlib.GroupTheory.Coxeter.Length
 import Mathlib.Data.Fintype.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parity and the functoriality of the length function of a Coxeter system
 
-Let `cs : CoxeterSystem M W` be a Coxeter system. A simple reflection has length one, so it is not
-the identity and has order exactly two (`CoxeterSystem.orderOf_simple`).
+Let $`cs` (a term of {name}`CoxeterSystem` $`M` $`W`) be a Coxeter system. A simple reflection has
+length one, so it is not the identity and has order exactly two
+({forward}`CoxeterSystem.orderOf_simple`).
 
 Left multiplication by a fixed simple reflection changes the length of an element by exactly one
-(`CoxeterSystem.length_mul_mod_two`), so it flips the parity of the length. This file packages
-that pairing as an explicit equivalence `CoxeterSystem.lengthParityEquiv` between the elements of
-even length and the elements of odd length, and records its two immediate consequences: the two
-parity classes are equinumerous, and a Coxeter group with at least one simple reflection has even
-order. The same fact shows that an element of maximal length in a finite Coxeter group has every
-simple reflection as a left descent.
+({name}`CoxeterSystem.length_mul_mod_two`), so it flips the parity of the length. This file packages
+that pairing as an explicit equivalence {forward}`CoxeterSystem.lengthParityEquiv` between the
+elements of even length and the elements of odd length, and records its two immediate consequences:
+the two parity classes are equinumerous, and a Coxeter group with at least one simple reflection has
+even order. The same fact shows that an element of maximal length in a finite Coxeter group has
+every simple reflection as a left descent.
 
 Finally, the length function is transported along the two canonical constructions on Coxeter
-systems, `CoxeterSystem.reindex` and `CoxeterSystem.map`: relabelling the simple reflections or
-pushing the system through a group isomorphism leaves lengths unchanged. Both follow from the
-fact that a homomorphism carrying simple reflections to simple reflections does not increase
-length. More generally, length depends only on the indexed simple reflections, even across
+systems, {name}`CoxeterSystem.reindex` and {name}`CoxeterSystem.map`: relabelling the simple
+reflections or pushing the system through a group isomorphism leaves lengths unchanged. Both follow
+from the fact that a homomorphism carrying simple reflections to simple reflections does not
+increase length. More generally, length depends only on the indexed simple reflections, even across
 different Coxeter matrices. These facts feed the Poincaré polynomial in
-`TauCeti/GroupTheory/Coxeter/Poincare.lean`.
+{module -checked}`TauCeti.GroupTheory.Coxeter.Poincare`.
 
 ## Main definitions
 
-* `CoxeterSystem.lengthParityEquiv`: left multiplication by a simple reflection, as an
+* {forward}`CoxeterSystem.lengthParityEquiv`: left multiplication by a simple reflection, as an
   equivalence between the even-length and the odd-length elements.
-* `CoxeterSystem.reducedWord`: a chosen reduced word for each element. The identity has
-  the empty word (`CoxeterSystem.reducedWord_one`).
-* `CoxeterSystem.lengthPowHom`: raising an element `a` with `a ^ 2 = 1` to the Coxeter length, as a
-  homomorphism `W →* G`.
+* {forward}`CoxeterSystem.reducedWord`: a chosen reduced word for each element. The identity has
+  the empty word ({forward}`CoxeterSystem.reducedWord_one`).
+* {forward}`CoxeterSystem.lengthPowHom`: raising an element $`a` with $`a^2 = 1` to the Coxeter
+  length, as a monoid homomorphism $`W \to G`.
 
 ## Main results
 
-* `CoxeterSystem.simple_ne_one` and `CoxeterSystem.orderOf_simple`: a simple reflection has
-  order exactly two.
-* `CoxeterSystem.length_le_one_of_subsingleton` and
-  `CoxeterSystem.length_eq_one_iff_of_subsingleton`: with at most one simple reflection, every
-  element has length at most one, and the simple reflection is the only element of length one.
-* `CoxeterSystem.natCard_length_even_eq_natCard_length_odd`: as many elements have even length
-  as odd length, provided there is at least one simple reflection.
-* `CoxeterSystem.even_natCard_of_nonempty_index`: hence a Coxeter group of positive rank has even
-  order.
-* `CoxeterSystem.exists_forall_isLeftDescent`: a finite Coxeter group has an element of which
-  every simple reflection is a left descent.
-* `CoxeterSystem.induction_on_rightDescent`: induction on elements along right descents.
-* `CoxeterSystem.length_apply_le_of_map_simple`: a homomorphism carrying simple reflections to
-  simple reflections does not increase length.
-* `CoxeterSystem.wordProd_map`: a word for `CoxeterSystem.map` is the image of the word for the
-  original system.
-* `CoxeterSystem.length_reindex` and `CoxeterSystem.length_map`: the length function is unchanged
-  by `CoxeterSystem.reindex` and by `CoxeterSystem.map`.
+* {forward}`CoxeterSystem.simple_ne_one` and {forward}`CoxeterSystem.orderOf_simple`: a simple
+  reflection has order exactly two.
+* {forward}`CoxeterSystem.length_le_one_of_subsingleton` and
+  {forward}`CoxeterSystem.length_eq_one_iff_of_subsingleton`: with at most one simple reflection,
+  every element has length at most one, and the simple reflection is the only element of length one.
+* {forward}`CoxeterSystem.natCard_length_even_eq_natCard_length_odd`: as many elements have even
+  length as odd length, provided there is at least one simple reflection.
+* {forward}`CoxeterSystem.even_natCard_of_nonempty_index`: hence a Coxeter group of positive rank
+  has even order.
+* {forward}`CoxeterSystem.exists_forall_isLeftDescent`: a finite Coxeter group has an element of
+  which every simple reflection is a left descent.
+* {forward}`CoxeterSystem.induction_on_rightDescent`: induction on elements along right descents.
+* {forward}`CoxeterSystem.length_apply_le_of_map_simple`: a homomorphism carrying simple reflections
+  to simple reflections does not increase length.
+* {forward}`CoxeterSystem.wordProd_map`: a word for {name}`CoxeterSystem.map` is the image of the
+  word for the original system.
+* {forward}`CoxeterSystem.length_reindex` and {forward}`CoxeterSystem.length_map`: the length
+  function is unchanged by {name}`CoxeterSystem.reindex` and by {name}`CoxeterSystem.map`.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Section 1.4.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 1.11.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 1.11.
 -/
 
 public section
@@ -96,12 +100,12 @@ theorem IsReduced.append_of_length_mul {cs : CoxeterSystem M W} {α β : List B}
 
 /-! ### Simple reflections are involutions -/
 
-/-- **A simple reflection is not the identity**: it has length one. -/
+/-- *A simple reflection is not the identity*: it has length one. -/
 @[simp]
 theorem simple_ne_one (i : B) : cs.simple i ≠ 1 := fun h => by
   simpa [h] using cs.length_simple i
 
-/-- **Each simple reflection has order exactly two.** -/
+/-- *Each simple reflection has order exactly two.* -/
 @[simp]
 theorem orderOf_simple (i : B) : orderOf (cs.simple i) = 2 :=
   orderOf_eq_prime (cs.simple_sq i) (cs.simple_ne_one i)
@@ -120,7 +124,8 @@ theorem length_le_one_of_subsingleton [Subsingleton B] (w : W) : cs.length w ≤
     simp only [List.length_cons] at hω
     omega
 
-/-- With at most one simple reflection `sᵢ`, an element has length one exactly when it is `sᵢ`. -/
+/-- With at most one simple reflection $`s_i`, an element has length one exactly when it is $`s_i`.
+-/
 theorem length_eq_one_iff_of_subsingleton [Subsingleton B] (i : B) {w : W} :
     cs.length w = 1 ↔ w = cs.simple i := by
   refine ⟨fun hw ↦ ?_, fun hw ↦ by rw [hw, cs.length_simple]⟩
@@ -151,26 +156,26 @@ theorem even_length_simple_mul_iff (i : B) (w : W) :
   rw [Nat.even_iff, Nat.odd_iff, length_simple_mul_mod_two]
   omega
 
-/-- **Left multiplication by a simple reflection matches the two parity classes.** It is an
-involution of `W` exchanging the elements of even length with those of odd length. -/
+/-- *Left multiplication by a simple reflection matches the two parity classes.* It is an
+involution of {lean}`W` exchanging the elements of even length with those of odd length. -/
 def lengthParityEquiv (i : B) :
     {w : W // Even (cs.length w)} ≃ {w : W // Odd (cs.length w)} :=
   (Equiv.mulLeft (cs.simple i)).subtypeEquiv fun w => (cs.odd_length_simple_mul_iff i w).symm
 
-/-- `lengthParityEquiv` is left multiplication by the simple reflection. -/
+/-- {name}`lengthParityEquiv` is left multiplication by the simple reflection. -/
 @[simp]
 theorem lengthParityEquiv_apply_coe (i : B) (x : {w : W // Even (cs.length w)}) :
     (cs.lengthParityEquiv i x : W) = cs.simple i * (x : W) := (rfl)
 
-/-- The inverse of `lengthParityEquiv` is again left multiplication by the simple reflection: the
-simple reflection is its own inverse. -/
+/-- The inverse of {name}`lengthParityEquiv` is again left multiplication by the simple reflection:
+the simple reflection is its own inverse. -/
 @[simp]
 theorem lengthParityEquiv_symm_apply_coe (i : B) (x : {w : W // Odd (cs.length w)}) :
     ((cs.lengthParityEquiv i).symm x : W) = cs.simple i * (x : W) := by
   conv_rhs => rw [← (cs.lengthParityEquiv i).apply_symm_apply x, lengthParityEquiv_apply_coe,
     simple_mul_simple_cancel_left]
 
-/-- **The two parity classes of a Coxeter group of positive rank are equinumerous**: there are as
+/-- *The two parity classes of a Coxeter group of positive rank are equinumerous*: there are as
 many elements of even length as of odd length. No finiteness is needed, since the two classes are
 matched by an explicit bijection. -/
 theorem natCard_length_even_eq_natCard_length_odd [Nonempty B] :
@@ -178,17 +183,18 @@ theorem natCard_length_even_eq_natCard_length_odd [Nonempty B] :
   Nat.card_congr (cs.lengthParityEquiv (Classical.arbitrary B))
 
 include cs in
-/-- **A Coxeter group of positive rank has even order**: a simple reflection is an element of order
-two, so two divides the order of the group. (For infinite `W` this reads `Even 0`, since
-`Nat.card W = 0`; the content is the finite case.) -/
+/-- *A Coxeter group of positive rank has even order*: a simple reflection is an element of order
+two, so two divides the order of the group. (For infinite {lean}`W` this reads {lean}`Even 0`, since
+{lean}`Nat.card W = 0`; the content is the finite case.) -/
 theorem even_natCard_of_nonempty_index [Nonempty B] : Even (Nat.card W) :=
   even_iff_two_dvd.mpr <|
     cs.orderOf_simple (Classical.arbitrary B) ▸ orderOf_dvd_natCard _
 
-/-- **Raising an involution to the Coxeter length is a group homomorphism.** If `a ^ 2 = 1` in a
-monoid `G`, then `w ↦ a ^ cs.length w` is a monoid homomorphism `W →* G`: by
-`CoxeterSystem.length_mul_mod_two`, `cs.length (u * v)` and `cs.length u + cs.length v` have the
-same parity, and powers of `a` depend only on the exponent modulo two. -/
+/-- *Raising an involution to the Coxeter length is a group homomorphism.* If $`a^2 = 1` in a monoid
+{lean}`G`, then {lean}`fun w ↦ a ^ cs.length w` is a monoid homomorphism {lean}`W →* G`: by
+{name}`CoxeterSystem.length_mul_mod_two`, {lean}`fun u v : W => cs.length (u * v)` and
+{lean}`fun u v : W => cs.length u + cs.length v` have the same parity, and powers of {lean}`a`
+depend only on the exponent modulo two. -/
 noncomputable def lengthPowHom {G : Type*} [Monoid G] (a : G) (ha : a ^ 2 = 1) : W →* G where
   toFun w := a ^ cs.length w
   map_one' := by simp
@@ -196,27 +202,28 @@ noncomputable def lengthPowHom {G : Type*} [Monoid G] (a : G) (ha : a ^ 2 = 1) :
     rw [pow_eq_pow_mod (cs.length (u * v)) ha, cs.length_mul_mod_two,
       ← pow_eq_pow_mod (cs.length u + cs.length v) ha, pow_add]
 
-/-- `CoxeterSystem.lengthPowHom` raises `a` to the Coxeter length. -/
+/-- {name}`CoxeterSystem.lengthPowHom` raises {lean}`a` to the Coxeter length. -/
 @[simp]
 theorem lengthPowHom_apply {G : Type*} [Monoid G] (a : G) (ha : a ^ 2 = 1) (w : W) :
     cs.lengthPowHom a ha w = a ^ cs.length w := (rfl)
 
-/-- On the identity of `G`, `CoxeterSystem.lengthPowHom` is the trivial homomorphism. -/
+/-- On the identity of {lean}`G`, {name}`CoxeterSystem.lengthPowHom` is the trivial homomorphism. -/
 @[simp]
 theorem lengthPowHom_one {G : Type*} [Monoid G] (h : (1 : G) ^ 2 = 1 := one_pow 2) :
     cs.lengthPowHom (1 : G) h = 1 := by
   ext w
   simp
 
-/-- In a commutative monoid, `CoxeterSystem.lengthPowHom` squares to the trivial homomorphism. -/
+/-- In a commutative monoid, {name}`CoxeterSystem.lengthPowHom` squares to the trivial homomorphism.
+-/
 @[simp]
 theorem lengthPowHom_mul_self {G : Type*} [CommMonoid G] (a : G) (ha : a ^ 2 = 1) :
     cs.lengthPowHom a ha * cs.lengthPowHom a ha = 1 := by
   ext w
   simp [← sq, pow_right_comm _ _ 2, ha]
 
-/-- Postcomposing `CoxeterSystem.lengthPowHom` with a monoid homomorphism pushes the base element
-forward. -/
+/-- Postcomposing {name}`CoxeterSystem.lengthPowHom` with a monoid homomorphism pushes the base
+element forward. -/
 theorem comp_lengthPowHom {G H : Type*} [Monoid G] [Monoid H] (f : G →* H) (a : G)
     (ha : a ^ 2 = 1) :
     f.comp (cs.lengthPowHom a ha) =
@@ -226,10 +233,10 @@ theorem comp_lengthPowHom {G H : Type*} [Monoid G] [Monoid H] (f : G →* H) (a 
 
 /-! ### An element with every simple reflection as a left descent -/
 
-/-- **A finite Coxeter group has an element of which every simple reflection is a left descent.**
-Any element of maximal length will do: left multiplication by a simple reflection changes the
-length by one, so it cannot raise it. (There is exactly one such element, the longest element `w₀`,
-but uniqueness is not proved here.) -/
+/-- *A finite Coxeter group has an element of which every simple reflection is a left descent.* Any
+element of maximal length will do: left multiplication by a simple reflection changes the length by
+one, so it cannot raise it. (There is exactly one such element, the longest element $`w_0`, but
+uniqueness is not proved here.) -/
 theorem exists_forall_isLeftDescent [Finite W] : ∃ w : W, ∀ i, cs.IsLeftDescent w i := by
   obtain ⟨w, hw⟩ := Finite.exists_max cs.length
   refine ⟨w, fun i ↦ ?_⟩
@@ -240,9 +247,9 @@ theorem exists_forall_isLeftDescent [Finite W] : ∃ w : W, ∀ i, cs.IsLeftDesc
 
 /-! ### Induction along right descents -/
 
-/-- **Induction along right descents.** A property holding at the identity, and passing from
-`w * s i` to `w` whenever `i` is a right descent of `w`, holds at every element. The induction
-is on the length, which drops by one across a right descent. -/
+/-- *Induction along right descents.* A property holding at the identity, and passing from
+$`w \cdot s(i)` to {lean}`w` whenever $`i` is a right descent of {lean}`w`, holds at every element.
+The induction is on the length, which drops by one across a right descent. -/
 @[elab_as_elim]
 theorem induction_on_rightDescent {P : W → Prop} (w : W) (one : P 1)
     (step : ∀ w i, cs.IsRightDescent w i → P (w * cs.simple i) → P w) : P w := by
@@ -264,12 +271,12 @@ noncomputable def reducedWord (w : W) : List B :=
 theorem isReduced_reducedWord (w : W) : cs.IsReduced (cs.reducedWord w) :=
   (Classical.choose_spec (cs.exists_isReduced w)).1
 
-/-- The chosen reduced word of `w` is a word for `w`. -/
+/-- The chosen reduced word of {lean}`w` is a word for {lean}`w`. -/
 @[simp]
 theorem wordProd_reducedWord (w : W) : cs.wordProd (cs.reducedWord w) = w :=
   (Classical.choose_spec (cs.exists_isReduced w)).2.symm
 
-/-- The chosen reduced word of `w` has length `ℓ(w)`. -/
+/-- The chosen reduced word of {lean}`w` has length $`\mathcal{l}(w)`. -/
 @[simp]
 theorem length_reducedWord (w : W) : (cs.reducedWord w).length = cs.length w := by
   rw [← (cs.isReduced_reducedWord w).eq, wordProd_reducedWord]
@@ -285,9 +292,9 @@ section Transport
 
 variable {B' H : Type*} [Group H] {M' : CoxeterMatrix B'}
 
-/-- **Length does not increase along a homomorphism matching simple reflections**: if
-`φ : W →* H` carries each simple reflection of `cs` to a simple reflection of `cs'`, then it
-carries a word for `w` to a word of the same length for `φ w`. -/
+/-- *Length does not increase along a homomorphism matching simple reflections*: if
+{lean}`φ : W →* H` carries each simple reflection of {lean}`cs` to a simple reflection of
+{lean}`cs'`, then it carries a word for {lean}`w` to a word of the same length for {lean}`φ w`. -/
 theorem length_apply_le_of_map_simple (cs' : CoxeterSystem M' H) (φ : W →* H) (f : B → B')
     (hφ : ∀ i, φ (cs.simple i) = cs'.simple (f i)) (w : W) :
     cs'.length (φ w) ≤ cs.length w := by
@@ -306,15 +313,15 @@ theorem wordProd_map (e : W ≃* H) (ω : List B) :
   rw [wordProd, wordProd, map_list_prod, List.map_map]
   exact congrArg List.prod (List.map_congr_left fun i _ => cs.map_simple e i)
 
-/-- **The length function is unchanged by reindexing the simple reflections**: a bijection of the
+/-- *The length function is unchanged by reindexing the simple reflections*: a bijection of the
 indexing set carries words to words of the same length. -/
 @[simp]
 theorem length_reindex (e : B ≃ B') (w : W) : (cs.reindex e).length w = cs.length w :=
   le_antisymm (by simpa using cs.length_apply_le_of_map_simple (cs.reindex e) (.id W) e (by simp) w)
     (by simpa using (cs.reindex e).length_apply_le_of_map_simple cs (.id W) e.symm (by simp) w)
 
-/-- **The length function is transported by a group isomorphism**: an isomorphism `e : W ≃* H`
-matches the simple reflections of `cs` with those of `cs.map e`, hence their lengths. -/
+/-- *The length function is transported by a group isomorphism*: an isomorphism {lean}`e : W ≃* H`
+matches the simple reflections of {lean}`cs` with those of {lean}`cs.map e`, hence their lengths. -/
 @[simp]
 theorem length_map (e : W ≃* H) (w : W) : (cs.map e).length (e w) = cs.length w :=
   le_antisymm (by simpa using cs.length_apply_le_of_map_simple (cs.map e) e id (by simp) w)

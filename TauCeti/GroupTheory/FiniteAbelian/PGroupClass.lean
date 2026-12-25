@@ -11,49 +11,58 @@ public import TauCeti.GroupTheory.FiniteAbelian.InvariantFactors
 import TauCeti.Combinatorics.Enumerative.Partition.Basic
 import TauCeti.Data.Multiset.Sort
 import TauCeti.Data.ZMod.PiReverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Partition classes of finite abelian `p`-groups
+# Partition classes of finite abelian $`p`-groups
 
-A finite abelian `p`-group of order `p ^ n` is determined up to isomorphism by a partition
-`λ = (λ₁ ≥ λ₂ ≥ ⋯)` of `n`: it is isomorphic to exactly one of the groups
-`A_λ = ZMod (p ^ λ₁) × ZMod (p ^ λ₂) × ⋯`. The type `TauCeti.FinAbPGroupClass` of pairs
-`(n, λ)` is therefore a carrier for the isomorphism classes of finite abelian `p`-groups, for
-every prime `p` at once, and `TauCeti.FinAbPGroupClass.toGroup p A` is the standard
-representative of the class `A`. Probability laws on finite abelian `p`-groups, such as the
-Cohen–Lenstra measure, and their surjection moments are sums over this carrier.
+A finite abelian $`p`-group of order $`p^n` is determined up to isomorphism by a partition
+$`\lambda = (\lambda_1 \ge \lambda_2 \ge \cdots)` of $`n`: it is isomorphic to exactly one of the
+groups $`A_\lambda = \mathbb{Z}/p^{\lambda_1} \times \mathbb{Z}/p^{\lambda_2} \times \cdots`. The
+type {forward}`TauCeti.FinAbPGroupClass` of pairs $`(n, \lambda)` is therefore a carrier for the
+isomorphism classes of finite abelian $`p`-groups, for every prime $`p` at once, and
+{forward_lean}`TauCeti.FinAbPGroupClass.toGroup p A` is the standard representative of the class
+$`A`. Probability laws on finite abelian $`p`-groups, such as the Cohen–Lenstra measure, and their
+surjection moments are sums over this carrier.
 
 ## Main definitions
 
-* `TauCeti.FinAbPGroupClass`: pairs `(n, λ)` of a natural number and a partition of it.
-* `TauCeti.FinAbPGroupClass.toGroup`: the product of the cyclic groups `ZMod (p ^ λᵢ)`, the parts
-  taken in decreasing order.
-* The class `0 = (0, ∅)` of the trivial group.
+* {forward}`TauCeti.FinAbPGroupClass`: pairs $`(n, \lambda)` of a natural number and a partition of
+  it.
+* {forward}`TauCeti.FinAbPGroupClass.toGroup`: the product of the cyclic groups
+  $`\operatorname{ZMod}(p^{\lambda_i})`, the parts taken in decreasing order.
+* The class $`0 = (0, \emptyset)` of the trivial group.
 
 ## Main results
 
-* `TauCeti.FinAbPGroupClass.card_toGroup`: the representative of `(n, λ)` has order `p ^ n`.
-* `TauCeti.FinAbPGroupClass.invariantFactors_toGroup`: its invariant factors are the powers
-  `p ^ λᵢ`, in increasing order.
-* `TauCeti.FinAbPGroupClass.card_torsionBy_pow`: exactly `p ^ ∑ᵢ min k λᵢ` of its elements are
-  killed by `p ^ k`; in particular `card_torsionBy_prime` counts `p ^ (number of parts)` elements
-  killed by `p`.
-* `TauCeti.FinAbPGroupClass.existsUnique_nonempty_addEquiv_toGroup`: every finite abelian
-  `p`-group is isomorphic to the representative of exactly one class.
-* `TauCeti.FinAbPGroupClass.nonempty_addEquiv_toGroup_iff`: distinct classes have
+* {forward}`TauCeti.FinAbPGroupClass.card_toGroup`: the representative of $`(n, \lambda)` has order
+  $`p^n`.
+* {forward}`TauCeti.FinAbPGroupClass.invariantFactors_toGroup`: its invariant factors are the powers
+  $`p^{\lambda_i}`, in increasing order.
+* {forward}`TauCeti.FinAbPGroupClass.card_torsionBy_pow`: exactly $`p^{\sum_i \min(k, \lambda_i)}`
+  of its elements are killed by $`p^k`; in particular
+  {forward (full := TauCeti.FinAbPGroupClass.card_torsionBy_prime)}`card_torsionBy_prime` counts
+  $`p^{\text{number of parts}}` elements killed by $`p`.
+* {forward}`TauCeti.FinAbPGroupClass.existsUnique_nonempty_addEquiv_toGroup`: every finite abelian
+  $`p`-group is isomorphic to the representative of exactly one class.
+* {forward}`TauCeti.FinAbPGroupClass.nonempty_addEquiv_toGroup_iff`: distinct classes have
   non-isomorphic representatives.
 
 ## Proof
 
-The representative is a product of cyclic groups `ZMod (p ^ λᵢ)`, and reversing the order of its
-factors turns it into a product over the divisibility chain `p ^ λ_last ∣ ⋯ ∣ p ^ λ₁`, so its
-invariant factors (`TauCeti.AddCommGroup.invariantFactors`) are the powers `p ^ λᵢ` in increasing
-order. Uniqueness follows because the invariant factors are a complete isomorphism invariant and
-`e ↦ p ^ e` is injective for `p > 1`. Conversely the invariant factors of a finite abelian
-`p`-group divide its order `p ^ n`, so they are powers of `p` and their exponents form a partition
-of `n` whose representative has the same invariant factors. (For products indexed by arbitrary
+The representative is a product of cyclic groups $`\operatorname{ZMod}(p^{\lambda_i})`, and
+reversing the order of its factors turns it into a product over the divisibility chain
+$`p^{\lambda_{\mathrm{last}}} \mid \cdots \mid p^{\lambda_1}`, so its invariant factors
+({name}`TauCeti.AddCommGroup.invariantFactors`) are the powers $`p^{\lambda_i}` in increasing order.
+Uniqueness follows because the invariant factors are a complete isomorphism invariant and
+$`e \mapsto p^e` is injective for $`p > 1`. Conversely the invariant factors of a finite abelian
+$`p`-group divide its order $`p^n`, so they are powers of $`p` and their exponents form a partition
+of $`n` whose representative has the same invariant factors. (For products indexed by arbitrary
 finite types, the uniqueness of the exponents up to reindexing is
-`ZMod.exists_equiv_exponents_of_pi_pow_addEquiv`; invariant factors give existence as well.)
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Cyclic.ElementaryDivisors")}`ZMod.exists_equiv_exponents_of_pi_pow_addEquiv`;
+invariant factors give existence as well.)
 
 ## References
 
@@ -67,34 +76,35 @@ public section
 
 namespace TauCeti
 
-/-- The isomorphism classes of finite abelian `p`-groups, as pairs `(n, λ)` of a natural number
-`n` and a partition `λ` of `n`. For a prime `p` the class `(n, λ)` is the class of
-`FinAbPGroupClass.toGroup p (n, λ)`, a group of order `p ^ n`; the empty partition of `0` is the
-class of the trivial group. -/
+/-- The isomorphism classes of finite abelian $`p`-groups, as pairs $`(n, \lambda)` of a natural
+number $`n` and a partition $`\lambda` of $`n`. For a prime $`p` the class $`(n, \lambda)` is the
+class of $`\operatorname{toGroup}(p, (n, \lambda))`, a group of order $`p^n`; the empty partition of
+$`0` is the class of the trivial group. -/
 abbrev FinAbPGroupClass := Σ n, Nat.Partition n
 
 namespace FinAbPGroupClass
 
-/-- The standard representative `ZMod (p ^ λ₁) × ZMod (p ^ λ₂) × ⋯` of the class `(n, λ)`, the
-product of the cyclic groups `ZMod (p ^ λᵢ)` over the parts of `λ` listed in decreasing
-order. -/
+/-- The standard representative
+$`\operatorname{ZMod}(p^{\lambda_1}) \times \operatorname{ZMod}(p^{\lambda_2}) \times \cdots` of the
+class $`(n, \lambda)`, the product of the cyclic groups $`\operatorname{ZMod}(p^{\lambda_i})` over
+the parts of $`\lambda` listed in decreasing order. -/
 abbrev toGroup (p : ℕ) (A : FinAbPGroupClass) :=
   (i : Fin (A.2.parts.sort (· ≥ ·)).length) → ZMod (p ^ (A.2.parts.sort (· ≥ ·))[i])
 
-/-- The class `(0, ∅)` of the trivial group. -/
+/-- The class $`(0, \emptyset)` of the trivial group. -/
 instance : Zero FinAbPGroupClass := ⟨⟨0, default⟩⟩
 
 @[simp]
 theorem fst_zero : (0 : FinAbPGroupClass).1 = 0 := (rfl)
 
-/-- A class is trivial exactly when its partition is a partition of `0`. -/
+/-- A class is trivial exactly when its partition is a partition of $`0`. -/
 theorem eq_zero_iff {A : FinAbPGroupClass} : A = 0 ↔ A.1 = 0 := by
   refine ⟨fun h ↦ h ▸ rfl, fun h ↦ sigmaPartition_ext ?_⟩
   obtain ⟨n, μ⟩ := A
   subst h
   simp
 
-/-- The representative of a class has order `p ^ n`. -/
+/-- The representative of a class has order $`p^n`. -/
 @[simp]
 theorem card_toGroup (p : ℕ) (A : FinAbPGroupClass) : Nat.card (toGroup p A) = p ^ A.1 := by
   simp only [Nat.card_pi, Nat.card_zmod, Finset.prod_pow_eq_pow_sum, Fin.getElem_fin,
@@ -108,15 +118,15 @@ instance (p : ℕ) : Subsingleton (toGroup p 0) := by
     exact inferInstanceAs (IsEmpty (Fin 0))
   infer_instance
 
-/-- For `p > 1`, the representative of a class is trivial exactly when the class is `0`. -/
+/-- For $`p > 1`, the representative of a class is trivial exactly when the class is $`0`. -/
 theorem subsingleton_toGroup_iff {p : ℕ} (hp : 1 < p) {A : FinAbPGroupClass} :
     Subsingleton (toGroup p A) ↔ A = 0 := by
   have : NeZero p := ⟨by omega⟩
   rw [← Finite.card_le_one_iff_subsingleton, card_toGroup, eq_zero_iff, ← pow_zero p,
     Nat.pow_le_pow_iff_right hp, Nat.le_zero]
 
-/-- For `p > 1`, the invariant factors of the representative of `(n, λ)` are the powers
-`p ^ λᵢ`, the parts of `λ` listed in increasing order. -/
+/-- For $`p > 1`, the invariant factors of the representative of $`(n, \lambda)` are the powers
+$`p^{\lambda_i}`, the parts of $`\lambda` listed in increasing order. -/
 theorem invariantFactors_toGroup {p : ℕ} [NeZero p] (hp : p ≠ 1) (A : FinAbPGroupClass) :
     AddCommGroup.invariantFactors (toGroup p A) = A.2.parts.sort.map (p ^ ·) := by
   have hp' : 1 < p := by have := NeZero.ne p; omega
@@ -135,7 +145,8 @@ theorem invariantFactors_toGroup {p : ℕ} [NeZero p] (hp : p ≠ 1) (A : FinAbP
       (finCongr (List.length_map _))).symm.toAddEquiv.trans
         (AddEquiv.piCongrRight fun j ↦ (ZMod.ringEquivCongr (by simp)).toAddEquiv)
 
-/-- The representative of `(n, λ)` has exactly `p ^ ∑ᵢ min k λᵢ` elements killed by `p ^ k`. -/
+/-- The representative of $`(n, \lambda)` has exactly $`p^{\sum_i \min(k, \lambda_i)}` elements
+killed by $`p^k`. -/
 theorem card_torsionBy_pow {p : ℕ} [NeZero p] (A : FinAbPGroupClass) (k : ℕ) :
     Nat.card (AddSubgroup.torsionBy (toGroup p A) ((p ^ k : ℕ) : ℤ)) =
       p ^ (A.2.parts.map (min k)).sum := by
@@ -152,8 +163,8 @@ theorem card_torsionBy_pow {p : ℕ} [NeZero p] (A : FinAbPGroupClass) (k : ℕ)
   | empty => simp
   | cons a s ih => simp [ih, pow_add]
 
-/-- The representative of `(n, λ)` has exactly `p ^ r` elements killed by `p`, where `r` is
-the number of parts of `λ`, the `p`-rank of the group. -/
+/-- The representative of $`(n, \lambda)` has exactly $`p^r` elements killed by {lean}`p`, where
+$`r` is the number of parts of $`\lambda`, the {lean}`p`-rank of the group. -/
 theorem card_torsionBy_prime {p : ℕ} [NeZero p] (A : FinAbPGroupClass) :
     Nat.card (AddSubgroup.torsionBy (toGroup p A) (p : ℤ)) = p ^ Multiset.card A.2.parts := by
   have h := card_torsionBy_pow (p := p) A 1
@@ -161,7 +172,7 @@ theorem card_torsionBy_prime {p : ℕ} [NeZero p] (A : FinAbPGroupClass) :
     Multiset.map_const', Multiset.sum_replicate, smul_eq_mul, mul_one] at h
   exact h
 
-/-- For `p > 1`, distinct classes have non-isomorphic representatives. -/
+/-- For $`p > 1`, distinct classes have non-isomorphic representatives. -/
 theorem nonempty_addEquiv_toGroup_iff {p : ℕ} (hp : 1 < p) {A B : FinAbPGroupClass} :
     Nonempty (toGroup p A ≃+ toGroup p B) ↔ A = B := by
   have : NeZero p := ⟨by omega⟩
@@ -171,7 +182,7 @@ theorem nonempty_addEquiv_toGroup_iff {p : ℕ} (hp : 1 < p) {A B : FinAbPGroupC
   rw [← Multiset.sort_eq A.2.parts (· ≤ ·), ← Multiset.sort_eq B.2.parts (· ≤ ·),
     (List.map_injective_iff.2 (Nat.pow_right_injective hp)) h]
 
-/-- Every finite abelian `p`-group is isomorphic to the representative of some class. -/
+/-- Every finite abelian {lean}`p`-group is isomorphic to the representative of some class. -/
 theorem exists_nonempty_addEquiv_toGroup {p : ℕ} (hp : p.Prime) (G : Type*) [AddCommGroup G]
     [Finite G] (hG : IsAddPGroup p G) : ∃ A : FinAbPGroupClass, Nonempty (G ≃+ toGroup p A) := by
   have : Fact p.Prime := ⟨hp⟩
@@ -205,8 +216,8 @@ theorem exists_nonempty_addEquiv_toGroup {p : ℕ} (hp : p.Prime) (G : Type*) [A
   rw [invariantFactors_toGroup hp.ne_one]
   exact he.symm.trans (congrArg (List.map (p ^ ·)) hsort.symm)
 
-/-- **Classification of finite abelian `p`-groups.** Every finite abelian `p`-group is isomorphic
-to the representative of exactly one class. -/
+/-- *Classification of finite abelian {lean}`p`-groups.* Every finite abelian {lean}`p`-group is
+isomorphic to the representative of exactly one class. -/
 theorem existsUnique_nonempty_addEquiv_toGroup {p : ℕ} (hp : p.Prime) (G : Type*)
     [AddCommGroup G] [Finite G] (hG : IsAddPGroup p G) :
     ∃! A : FinAbPGroupClass, Nonempty (G ≃+ toGroup p A) := by
@@ -214,7 +225,7 @@ theorem existsUnique_nonempty_addEquiv_toGroup {p : ℕ} (hp : p.Prime) (G : Typ
   exact ⟨A, ⟨e⟩, fun B ⟨f⟩ ↦ ((nonempty_addEquiv_toGroup_iff hp.one_lt).1 ⟨f.symm.trans e⟩)⟩
 
 /-- The representative of a class has at least one additive automorphism, so the automorphism
-count `|Aut A_λ|` in the Cohen–Lenstra weights is positive. -/
+count $`|\operatorname{Aut} A_\lambda|` in the Cohen–Lenstra weights is positive. -/
 theorem natCard_addEquiv_pos {p : ℕ} [NeZero p] (A : FinAbPGroupClass) :
     0 < Nat.card (toGroup p A ≃+ toGroup p A) :=
   Nat.card_pos_iff.2 ⟨⟨AddEquiv.refl _⟩, inferInstance⟩

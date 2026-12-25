@@ -28,7 +28,8 @@ indexed by such a preorder.
 
 For Mathlib's concrete model {name}`DirectLimit` $`G`, $`f` of the colimit of a directed system of
 groups, the same argument applies directly: every finite subset of {name}`DirectLimit` $`G`, $`f`
-lies in the image of a single canonical map {lean}`DirectLimit.Monoid.of G f i`
+lies in the image of a single canonical map
+{name (full := TauCeti.DirectLimit.Monoid.of)}`DirectLimit.Monoid.of` $`G`, $`f`, $`i`
 ({name (full := TauCeti.DirectLimit.Monoid.exists_subset_range_of)}`DirectLimit.Monoid.exists_subset_range_of`).
 This needs neither that the groups live in a common universe with the index set, nor that the
 transition maps be injective. The identification of {name}`DirectLimit` $`G`, $`f` with the colimit

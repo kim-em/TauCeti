@@ -12,59 +12,76 @@ public import TauCeti.GroupTheory.FreeGroup.GenEq.Tied
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting a base at a boundary connection: combinatorics and formal consistency
 
-Given a boundary connection `(p, μ, q)` of a generalised equation `Ω` on a variable base
-`μ ≠ Δ(μ)`, the elementary transformation ET1 of Makanin's process (Kharlampovich–Myasnikov, §5.1)
-cuts `μ` at `p` into two variable bases `μ₁ = [α(μ), p]` and `μ₂ = [p, β(μ)]` with the sign of `μ`,
-cuts the dual base `Δ(μ)` at `q` into `[α(Δμ), q]` and `[q, β(Δμ)]` with the sign of `Δ(μ)`, pairs
-`μ₁, μ₂` with those two pieces in the same order when `ε(μ) = ε(Δμ)` and in opposite order when
-`ε(μ) ≠ ε(Δμ)`, and retains each boundary connection whose boundaries lie strictly inside a dual
-pair of pieces (`TauCeti.GenEq.cutBase`). Since `TauCeti.GenEq` only requires `dual` to be an
-involution without ruling out fixed points, `cutBase` takes `hμ : μ ≠ Ω.dual μ` so that
-`{μ, Δ(μ)}` is a genuine pair of distinct dual bases replaced by four pieces.
+Given a boundary connection $`(p, \mu, q)` of a generalised equation $`\Omega` on a variable base
+$`\mu \ne \Delta(\mu)`, the elementary transformation ET1 of Makanin's process
+(Kharlampovich–Myasnikov, §5.1) cuts $`\mu` at $`p` into two variable bases
+$`\mu_1 = [\alpha(\mu), p]` and $`\mu_2 = [p, \beta(\mu)]` with the sign of $`\mu`, cuts the dual
+base $`\Delta(\mu)` at $`q` into $`[\alpha(\Delta\mu), q]` and $`[q, \beta(\Delta\mu)]` with the
+sign of $`\Delta(\mu)`, pairs $`\mu_1, \mu_2` with those two pieces in the same order when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and in opposite order when
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`, and retains each boundary connection whose
+boundaries lie strictly inside a dual pair of pieces ({forward}`TauCeti.GenEq.cutBase`). Since
+{name}`TauCeti.GenEq` only requires {forward_lean (ns := TauCeti.GenEq.IsOpenBoundary)}`dual` to be
+an involution without ruling out fixed points,
+{forward_lean (ns := TauCeti.GenEq.IsOpenBoundary)}`cutBase` takes a hypothesis hμ stating that
+$`\mu` differs from its dual ({name}`TauCeti.GenEq.dual` of $`\Omega` at $`\mu`) so that
+$`\{\mu, \Delta(\mu)\}` is a genuine pair of distinct dual bases replaced by four pieces.
 
-Writing `Ω′ = Ω.cutBase p μ q hc hμ`:
+Writing $`\Omega'` for {forward}`TauCeti.GenEq.cutBase` applied to $`\Omega`, $`p`, $`\mu`, $`q`,
+$`hc` and $`h\mu`:
 
-* `Ω′` has the same items and constant bases as `Ω`, two more variable bases
-  (`TauCeti.GenEq.numBases_cutBase`), the same item degrees (`TauCeti.GenEq.degree_cutBase`), fewer
-  bases crossing `p` (`TauCeti.GenEq.card_crosses_cutBase_lt`), and—when `Ω` is formally
-  consistent—two fewer boundary connections (`TauCeti.GenEq.card_connections_cutBase`, deleting
-  `(p, μ, q)` and `(q, Δ(μ), p)` and restricting every other connection to a unique piece).
-* Every closed boundary of `Ω` remains closed (`TauCeti.GenEq.IsClosedBoundary.cutBase`), so
-  parametric section partitions and standard form carry over unchanged
-  (`TauCeti.GenEq.SectionPartition.cutBase`,
-  `TauCeti.GenEq.SectionPartition.isStandardForm_cutBase_iff`).
-* Given that `Ω` is formally consistent, `Ω′` is formally consistent if and only if, whenever
-  `p = q` and `ε(μ) = ε(Δμ)`, every connection `(p′, μ, q′)` strictly to the right of `p` satisfies
-  `p′ = q′` (`TauCeti.GenEq.isFormallyConsistent_cutBase_iff`). In particular, `Ω′` is formally
-  consistent whenever `p ≠ q` or `ε(μ) ≠ ε(Δμ)`; a five-item unsolvable example at the end of the
-  file shows how formal consistency can fail when `p = q`.
+* $`\Omega'` has the same items and constant bases as $`\Omega`, two more variable bases
+  ({forward}`TauCeti.GenEq.numBases_cutBase`), the same item degrees
+  ({forward}`TauCeti.GenEq.degree_cutBase`), fewer bases crossing $`p`
+  ({forward}`TauCeti.GenEq.card_crosses_cutBase_lt`), and—when $`\Omega` is formally consistent—two
+  fewer boundary connections ({forward}`TauCeti.GenEq.card_connections_cutBase`, deleting
+  $`(p, \mu, q)` and $`(q, \Delta(\mu), p)` and restricting every other connection to a unique
+  piece).
+* Every closed boundary of $`\Omega` remains closed
+  ({forward}`TauCeti.GenEq.IsClosedBoundary.cutBase`), so parametric section partitions and standard
+  form carry over unchanged ({forward}`TauCeti.GenEq.SectionPartition.cutBase`,
+  {forward}`TauCeti.GenEq.SectionPartition.isStandardForm_cutBase_iff`).
+* Given that $`\Omega` is formally consistent, $`\Omega'` is formally consistent if and only if,
+  whenever $`p = q` and $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, every connection
+  $`(p', \mu, q')` strictly to the right of $`p` satisfies $`p' = q'`
+  ({forward}`TauCeti.GenEq.isFormallyConsistent_cutBase_iff`). In particular, $`\Omega'` is formally
+  consistent whenever $`p \ne q` or $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`; a five-item
+  unsolvable example at the end of the file shows how formal consistency can fail when $`p = q`.
 
-Group solutions, coordinate-group isomorphisms, graphical solutions, and the `Transformation`
-packaging of ET1 are developed in `TauCeti.GroupTheory.FreeGroup.GenEq.Elementary.Cut.Solution`.
+Group solutions, coordinate-group isomorphisms, graphical solutions, and the Transformation
+packaging of ET1 are developed in
+{module -checked}`TauCeti.GroupTheory.FreeGroup.GenEq.Elementary.Cut.Solution`.
 
 ## Main definitions
 
-* `TauCeti.GenEq.cutSurv`, `TauCeti.GenEq.cutPiece`: indices in `Ω′` of surviving bases outside
-  `{μ, Δ(μ)}` and of the four split pieces replacing `μ` and `Δ(μ)`.
-* `TauCeti.GenEq.cutBase`: cut a dual pair `μ, Δ(μ)` (`μ ≠ Δ(μ)`) at `(p, μ, q)`.
-* `TauCeti.GenEq.SectionPartition.cutBase`: transport of a parametric section partition to `Ω′`.
+* {forward}`TauCeti.GenEq.cutSurv`, {forward}`TauCeti.GenEq.cutPiece`: indices in $`\Omega'` of
+  surviving bases outside $`\{\mu, \Delta(\mu)\}` and of the four split pieces replacing $`\mu` and
+  $`\Delta(\mu)`.
+* {forward}`TauCeti.GenEq.cutBase`: cut a dual pair $`\mu, \Delta(\mu)` ($`\mu \ne \Delta(\mu)`) at
+  $`(p, \mu, q)`.
+* {forward}`TauCeti.GenEq.SectionPartition.cutBase`: transport of a parametric section partition to
+  $`\Omega'`.
 
 ## Main results
 
-* `TauCeti.GenEq.numBases_cutBase`, `TauCeti.GenEq.card_connections_cutBase`,
-  `TauCeti.GenEq.card_crosses_cutBase_lt`, `TauCeti.GenEq.degree_cutBase`: combinatorial invariants
-  of `cutBase`.
-* `TauCeti.GenEq.isFormallyConsistent_cutBase_iff`: characterisation of formal consistency of `Ω′`.
+* {forward}`TauCeti.GenEq.numBases_cutBase`, {forward}`TauCeti.GenEq.card_connections_cutBase`,
+  {forward}`TauCeti.GenEq.card_crosses_cutBase_lt`, {forward}`TauCeti.GenEq.degree_cutBase`:
+  combinatorial invariants of {forward_lean (ns := TauCeti.GenEq.IsOpenBoundary)}`cutBase`.
+* {forward}`TauCeti.GenEq.isFormallyConsistent_cutBase_iff`: characterisation of formal consistency
+  of $`\Omega'`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.1, ET1.
-* O. Kharlampovich, A. Myasnikov, *Effective JSJ decompositions*, Contemp. Math. 378 (2005), §5.1,
+* O. Kharlampovich, A. Myasnikov, _Effective JSJ decompositions_, Contemp. Math. 378 (2005), §5.1,
   ET1.
 * O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-archimedean
   words*, Internat. J. Algebra Comput. 23 (2013), §11.3, ET1.
@@ -82,15 +99,15 @@ section CutData
 
 variable {A : Type*} (Ω : GenEq A)
 
-/-- The number of variable bases of `Ω` outside `{μ, Δ(μ)}` (definitionally
-`(Ω.removePair μ).numBases`, exposed as an `abbrev` so `simp` matches `Ω.dualCompl` at reducible
-transparency). -/
+/-- The number of variable bases of {lean}`Ω` outside $`\{\mu, \Delta(\mu)\}` (definitionally
+{lean}`(Ω.removePair μ).numBases`, exposed as an {name}`Lean.Parser.Command.abbrev` so
+{tactic}`simp` matches {lean}`Ω.dualCompl` at reducible transparency). -/
 abbrev cutSurvCard (μ : Fin Ω.numBases) : ℕ :=
   ({μ, Ω.dual μ} : Finset (Fin Ω.numBases))ᶜ.card
 
 variable {Ω} in
-/-- Removing a pair of distinct dual bases `{μ, Δ(μ)}` and adding four split pieces increases
-`numBases` by `2`. -/
+/-- Removing a pair of distinct dual bases $`\{\mu, \Delta(\mu)\}` and adding four split pieces
+increases {name}`numBases` by $`2`. -/
 theorem cutSurvCard_add_four {μ : Fin Ω.numBases} (hμ : μ ≠ Ω.dual μ) :
     Ω.cutSurvCard μ + 4 = Ω.numBases + 2 := by
   have hle : 2 ≤ Ω.numBases := by
@@ -99,30 +116,34 @@ theorem cutSurvCard_add_four {μ : Fin Ω.numBases} (hμ : μ ≠ Ω.dual μ) :
   simp only [cutSurvCard, Finset.card_compl, Finset.card_pair hμ, Fintype.card_fin]
   omega
 
-/-- The variable base of `Ω` corresponding to the `ν`-th surviving base outside `{μ, Δ(μ)}`. -/
+/-- The variable base of {lean}`Ω` corresponding to the {lean}`ν`-th surviving base outside
+$`\{\mu, \Delta(\mu)\}`. -/
 def cutSurvEmb (μ : Fin Ω.numBases) (ν : Fin (Ω.cutSurvCard μ)) : Fin Ω.numBases :=
   ({μ, Ω.dual μ} : Finset (Fin Ω.numBases))ᶜ.orderEmbOfFin rfl ν
 
-/-- The index in `Ω.cutBase p μ q hc hμ` of a surviving variable base `ν` of `Ω.removePair μ`. -/
+/-- The index in {forward}`TauCeti.GenEq.cutBase` applied to {lean}`Ω`, $`p`, {lean}`μ`, $`q`, $`hc`
+and {lean}`hμ` of a surviving variable base {lean}`ν` of {lean}`Ω.removePair μ`. -/
 def cutSurv (μ : Fin Ω.numBases) (hμ : μ ≠ Ω.dual μ) (ν : Fin (Ω.cutSurvCard μ)) :
     Fin (Ω.numBases + 2) :=
   (Fin.castAdd 4 ν).cast (Ω.cutSurvCard_add_four hμ)
 
-/-- The index in `Ω.cutBase p μ q hc hμ` of one of the four new variable bases replacing `μ` and
-`Δ(μ)`: `0` and `1` are the left and right pieces `[α(μ), p]` and `[p, β(μ)]` of `μ`, and `2` and
-`3` are their respective duals in `Δ(μ)`. -/
+/-- The index in {forward}`TauCeti.GenEq.cutBase` applied to {lean}`Ω`, $`p`, {lean}`μ`, $`q`, $`hc`
+and {lean}`hμ` of one of the four new variable bases replacing {lean}`μ` and $`\Delta(\mu)`: $`0`
+and $`1` are the left and right pieces $`[\alpha(\mu), p]` and $`[p, \beta(\mu)]` of {lean}`μ`, and
+$`2` and $`3` are their respective duals in $`\Delta(\mu)`. -/
 def cutPiece (μ : Fin Ω.numBases) (hμ : μ ≠ Ω.dual μ) (i : Fin 4) : Fin (Ω.numBases + 2) :=
   (Fin.natAdd (Ω.cutSurvCard μ) i).cast (Ω.cutSurvCard_add_four hμ)
 
-/-- For each variable base of `Ω.cutBase p μ q hc hμ`, the variable base of `Ω` from which it
-arises: a surviving base outside `{μ, Δ(μ)}` maps to itself, the pieces `0` and `1` map to `μ`, and
-their duals `2` and `3` map to `Δ(μ)`. -/
+/-- For each variable base of {forward}`TauCeti.GenEq.cutBase` applied to {lean}`Ω`, $`p`,
+{lean}`μ`, $`q`, $`hc` and {lean}`hμ`, the variable base of {lean}`Ω` from which it arises: a
+surviving base outside $`\{\mu, \Delta(\mu)\}` maps to itself, the pieces $`0` and $`1` map to
+{lean}`μ`, and their duals $`2` and $`3` map to $`\Delta(\mu)`. -/
 def cutOrigBase (μ : Fin Ω.numBases) (hμ : μ ≠ Ω.dual μ) (β : Fin (Ω.numBases + 2)) :
     Fin Ω.numBases :=
   Fin.append (Ω.cutSurvEmb μ) ![μ, μ, Ω.dual μ, Ω.dual μ]
     (β.cast (Ω.cutSurvCard_add_four hμ).symm)
 
-/-- The initial boundaries of the variable bases after cutting `μ` at `(p, μ, q)`. -/
+/-- The initial boundaries of the variable bases after cutting {lean}`μ` at $`(p, \mu, q)`. -/
 def cutLeft (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (q : Fin (Ω.numItems + 1))
     (hμ : μ ≠ Ω.dual μ) (β : Fin (Ω.numBases + 2)) : Fin (Ω.numItems + 1) :=
   Fin.append (fun ν => Ω.left (Ω.cutSurvEmb μ ν))
@@ -131,7 +152,7 @@ def cutLeft (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (q : Fin (Ω.numI
       if Ω.sign μ = Ω.sign (Ω.dual μ) then q else Ω.left (Ω.dual μ)]
     (β.cast (Ω.cutSurvCard_add_four hμ).symm)
 
-/-- The terminal boundaries of the variable bases after cutting `μ` at `(p, μ, q)`. -/
+/-- The terminal boundaries of the variable bases after cutting {lean}`μ` at $`(p, \mu, q)`. -/
 def cutRight (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (q : Fin (Ω.numItems + 1))
     (hμ : μ ≠ Ω.dual μ) (β : Fin (Ω.numBases + 2)) : Fin (Ω.numItems + 1) :=
   Fin.append (fun ν => Ω.right (Ω.cutSurvEmb μ ν))
@@ -140,8 +161,9 @@ def cutRight (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (q : Fin (Ω.num
       if Ω.sign μ = Ω.sign (Ω.dual μ) then Ω.right (Ω.dual μ) else q]
     (β.cast (Ω.cutSurvCard_add_four hμ).symm)
 
-/-- The duality involution on the variable bases after cutting `μ`: surviving bases keep their
-duals in `Ω.removePair μ`, while the four new pieces are paired as `0 ↔ 2` and `1 ↔ 3`. -/
+/-- The duality involution on the variable bases after cutting {lean}`μ`: surviving bases keep their
+duals in {lean}`Ω.removePair μ`, while the four new pieces are paired as $`0 \leftrightarrow 2` and
+$`1 \leftrightarrow 3`. -/
 def cutDual (μ : Fin Ω.numBases) (hμ : μ ≠ Ω.dual μ) (β : Fin (Ω.numBases + 2)) :
     Fin (Ω.numBases + 2) :=
   Fin.append (fun ν => Ω.cutSurv μ hμ ((Ω.removePair μ).dual ν))
@@ -178,8 +200,9 @@ theorem cutPiece_ne_cutSurv (hμ : μ ≠ Ω.dual μ) (i : Fin 4) (ν : Fin (Ω.
     Ω.cutPiece μ hμ i ≠ Ω.cutSurv μ hμ ν :=
   (cutSurv_ne_cutPiece hμ ν i).symm
 
-/-- Case split on a variable base of `Ω.cutBase`: it is either a surviving base `cutSurv μ hμ ν` or
-one of the four new pieces `cutPiece μ hμ i`. -/
+/-- Case split on a variable base of {lean}`Ω.cutBase`: it is either a surviving base
+{lean}`Ω.cutSurv μ hμ` applied to some ν or one of the four new pieces {lean}`Ω.cutPiece μ hμ`
+applied to some i. -/
 @[elab_as_elim]
 theorem cutBase_cases (hμ : μ ≠ Ω.dual μ) {P : Fin (Ω.numBases + 2) → Prop}
     (surv : ∀ ν, P (Ω.cutSurv μ hμ ν)) (piece : ∀ i, P (Ω.cutPiece μ hμ i))
@@ -200,7 +223,7 @@ theorem exists_cutBase (hμ : μ ≠ Ω.dual μ) {P : Fin (Ω.numBases + 2) → 
   ⟨fun ⟨β, hβ⟩ => cutBase_cases hμ (fun _ h => Or.inl ⟨_, h⟩) (fun _ h => Or.inr ⟨_, h⟩) β hβ,
     fun h => h.elim (fun ⟨_, hν⟩ => ⟨_, hν⟩) (fun ⟨_, hi⟩ => ⟨_, hi⟩)⟩
 
-/-- Case split on an index `i : Fin 4` of one of the four split pieces. -/
+/-- Case split on an index {lean}`i : Fin 4` of one of the four split pieces. -/
 @[elab_as_elim]
 theorem cutPiece_cases {P : Fin 4 → Prop} (h₀ : P 0) (h₁ : P 1) (h₂ : P 2) (h₃ : P 3)
     (i : Fin 4) : P i := by
@@ -303,7 +326,8 @@ theorem cutDual_involutive : Function.Involutive (Ω.cutDual μ hμ) :=
   cutBase_cases hμ (fun ν => by simp [dualCompl_involutive (Ω.dual_mem_pair μ) ν])
     (cutPiece_cases (by simp) (by simp) (by simp) (by simp))
 
-/-- Passing to the dual base in `Ω.cutBase` corresponds to passing to the dual base in `Ω`. -/
+/-- Passing to the dual base in {lean}`Ω.cutBase` corresponds to passing to the dual base in
+{lean}`Ω`. -/
 @[simp]
 theorem cutOrigBase_cutDual (β : Fin (Ω.numBases + 2)) :
     Ω.cutOrigBase μ hμ (Ω.cutDual μ hμ β) = Ω.dual (Ω.cutOrigBase μ hμ β) :=
@@ -311,8 +335,8 @@ theorem cutOrigBase_cutDual (β : Fin (Ω.numBases + 2)) :
     (cutPiece_cases (by simp) (by simp) (by simp [Ω.dual_involutive μ])
       (by simp [Ω.dual_involutive μ])) β
 
-/-- Distinct bases of `Ω.cutBase` mapping to the same base of `Ω` span disjoint intervals: if their
-intervals overlap, the two bases coincide. -/
+/-- Distinct bases of {lean}`Ω.cutBase` mapping to the same base of {lean}`Ω` span disjoint
+intervals: if their intervals overlap, the two bases coincide. -/
 theorem eq_of_cutOrigBase_eq {β₁ β₂ : Fin (Ω.numBases + 2)}
     (horig : Ω.cutOrigBase μ hμ β₁ = Ω.cutOrigBase μ hμ β₂)
     (h₁₂ : Ω.cutLeft p μ q hμ β₁ < Ω.cutRight p μ q hμ β₂)
@@ -343,7 +367,7 @@ theorem eq_of_cutOrigBase_eq {β₁ β₂ : Fin (Ω.numBases + 2)}
 
 end Pieces
 
-/-- Every base of `Ω.cutBase` spans a nonempty interval of boundaries. -/
+/-- Every base of {lean}`Ω.cutBase` spans a nonempty interval of boundaries. -/
 theorem cutLeft_lt_cutRight (hc : (p, μ, q) ∈ Ω.connections) (hμ : μ ≠ Ω.dual μ)
     (β : Fin (Ω.numBases + 2)) : Ω.cutLeft p μ q hμ β < Ω.cutRight p μ q hμ β := by
   obtain ⟨hp₁, hp₂, hq₁, hq₂⟩ := Ω.bounds_of_mem_connections (p, μ, q) hc
@@ -352,8 +376,8 @@ theorem cutLeft_lt_cutRight (hc : (p, μ, q) ∈ Ω.connections) (hμ : μ ≠ �
       (by by_cases hs : Ω.sign μ = Ω.sign (Ω.dual μ) <;> simp [hs, hq₁, hq₂])
       (by by_cases hs : Ω.sign μ = Ω.sign (Ω.dual μ) <;> simp [hs, hq₁, hq₂])) β
 
-/-- Every base of `Ω.cutBase` starts at or after the start of the base of `Ω` from which it
-arises. -/
+/-- Every base of {lean}`Ω.cutBase` starts at or after the start of the base of {lean}`Ω` from which
+it arises. -/
 theorem left_cutOrigBase_le (hc : (p, μ, q) ∈ Ω.connections) (hμ : μ ≠ Ω.dual μ)
     (β : Fin (Ω.numBases + 2)) : Ω.left (Ω.cutOrigBase μ hμ β) ≤ Ω.cutLeft p μ q hμ β := by
   obtain ⟨hp₁, -, hq₁, -⟩ := Ω.bounds_of_mem_connections (p, μ, q) hc
@@ -362,7 +386,7 @@ theorem left_cutOrigBase_le (hc : (p, μ, q) ∈ Ω.connections) (hμ : μ ≠ �
       (by by_cases hs : Ω.sign μ = Ω.sign (Ω.dual μ) <;> simp [hs, hq₁.le])
       (by by_cases hs : Ω.sign μ = Ω.sign (Ω.dual μ) <;> simp [hs, hq₁.le])) β
 
-/-- Every base of `Ω.cutBase` ends at or before the end of the base of `Ω` from which it
+/-- Every base of {lean}`Ω.cutBase` ends at or before the end of the base of {lean}`Ω` from which it
 arises. -/
 theorem cutRight_le_right_cutOrigBase (hc : (p, μ, q) ∈ Ω.connections) (hμ : μ ≠ Ω.dual μ)
     (β : Fin (Ω.numBases + 2)) : Ω.cutRight p μ q hμ β ≤ Ω.right (Ω.cutOrigBase μ hμ β) := by
@@ -375,11 +399,12 @@ theorem cutRight_le_right_cutOrigBase (hc : (p, μ, q) ∈ Ω.connections) (hμ 
 -- Reducible, so that the items and base count of `cutBase` are reducibly `Ω.numItems` and
 -- `Ω.numBases + 2`.
 variable (Ω) in
-/-- **ET1: cutting a base at a boundary connection** (Kharlampovich–Myasnikov, §5.1). Replace the
-distinct dual pair `μ, Δ(μ)` (`μ ≠ Δ(μ)`) by two dual pairs splitting `μ` at `p` and `Δ(μ)` at `q`,
-retaining each boundary connection whose boundaries lie strictly inside a dual pair of pieces (when
-`Ω` is formally consistent, this deletes `(p, μ, q)` and `(q, Δ(μ), p)` and restricts every other
-connection to a unique piece). -/
+/-- *ET1: cutting a base at a boundary connection* (Kharlampovich–Myasnikov, §5.1). Replace the
+distinct dual pair $`\mu, \Delta(\mu)` ($`\mu \ne \Delta(\mu)`) by two dual pairs splitting
+{lean}`μ` at {lean}`p` and $`\Delta(\mu)` at {lean}`q`, retaining each boundary connection whose
+boundaries lie strictly inside a dual pair of pieces (when {lean}`Ω` is formally consistent, this
+deletes $`(p, \mu, q)` and $`(q, \Delta(\mu), p)` and restricts every other connection to a unique
+piece). -/
 abbrev cutBase (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (q : Fin (Ω.numItems + 1))
     (hc : (p, μ, q) ∈ Ω.connections) (hμ : μ ≠ Ω.dual μ) : GenEq A where
   numItems := Ω.numItems
@@ -407,18 +432,19 @@ abbrev cutBase (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (q : Fin (Ω.n
 
 end CutData
 
-/-! ### Combinatorial invariants of `cutBase` -/
+/-! ### Combinatorial invariants of {forward}`cutBase` -/
 
 section Combinatorics
 
 variable {A : Type*} {Ω : GenEq A} {p : Fin (Ω.numItems + 1)} {μ : Fin Ω.numBases}
   {q : Fin (Ω.numItems + 1)} (hc : (p, μ, q) ∈ Ω.connections) (hμ : μ ≠ Ω.dual μ)
 
-/-- Cutting a dual pair `{μ, Δ(μ)}` adds two variable bases, replacing the pair by four pieces. -/
+/-- Cutting a dual pair $`\{\mu, \Delta(\mu)\}` adds two variable bases, replacing the pair by four
+pieces. -/
 theorem numBases_cutBase : (Ω.cutBase p μ q hc hμ).numBases = Ω.numBases + 2 :=
   (rfl)
 
-/-- Membership in the boundary connections of `Ω.cutBase p μ q hc hμ`. -/
+/-- Membership in the boundary connections of {lean}`Ω.cutBase p μ q hc hμ`. -/
 theorem mem_connections_cutBase
     {c : Fin (Ω.numItems + 1) × Fin (Ω.numBases + 2) × Fin (Ω.numItems + 1)} :
     c ∈ (Ω.cutBase p μ q hc hμ).connections ↔
@@ -428,7 +454,8 @@ theorem mem_connections_cutBase
         c.2.2 < Ω.cutRight p μ q hμ (Ω.cutDual μ hμ c.2.1) := by
   simp
 
-/-- Boundary connections through bases outside `{μ, Δ(μ)}` are unchanged by `cutBase`. -/
+/-- Boundary connections through bases outside $`\{\mu, \Delta(\mu)\}` are unchanged by
+{name}`cutBase`. -/
 theorem mem_connections_cutBase_cutSurv {p' q' : Fin (Ω.numItems + 1)}
     {ν : Fin (Ω.cutSurvCard μ)} :
     (p', Ω.cutSurv μ hμ ν, q') ∈ (Ω.cutBase p μ q hc hμ).connections ↔
@@ -439,27 +466,27 @@ theorem mem_connections_cutBase_cutSurv {p' q' : Fin (Ω.numItems + 1)}
     cutRight_cutSurv, cutSurvEmb_dual]
   exact ⟨fun h => h.1, fun h => ⟨h, Ω.bounds_of_mem_connections _ h⟩⟩
 
-/-- The segments `h[i, j] ^ ±1` only depend on the items, which `cutBase` preserves. -/
+/-- The segments $`h[i, j]^{\pm 1}` only depend on the items, which {name}`cutBase` preserves. -/
 @[simp]
 theorem segment_cutBase (i j : ℕ) (s : Bool) :
     (Ω.cutBase p μ q hc hμ).segment i j s = Ω.segment i j s := by
   cases s <;> simp only [segment_false, segment_true]
 
-/-- The basic equation of a surviving base is its basic equation in `Ω`. -/
+/-- The basic equation of a surviving base is its basic equation in {lean}`Ω`. -/
 @[simp]
 theorem basicEquation_cutBase_cutSurv (ν : Fin (Ω.cutSurvCard μ)) :
     (Ω.cutBase p μ q hc hμ).basicEquation (Ω.cutSurv μ hμ ν) =
       Ω.basicEquation (Ω.cutSurvEmb μ ν) :=
   Prod.ext (by simp) (by simp)
 
-/-- `cutBase` preserves the coefficient equations. -/
+/-- {name}`cutBase` preserves the coefficient equations. -/
 @[simp]
 theorem coeffEquation_cutBase (b : Fin Ω.numItems × (A × Bool)) :
     (Ω.cutBase p μ q hc hμ).coeffEquation b = Ω.coeffEquation b :=
   Prod.ext (by simp) (by simp)
 
 /-- The boundary equation of a connection through a surviving base is its boundary equation in
-`Ω`. -/
+{lean}`Ω`. -/
 @[simp]
 theorem boundaryEquation_cutBase_cutSurv (p' q' : Fin (Ω.numItems + 1))
     (ν : Fin (Ω.cutSurvCard μ)) :
@@ -469,13 +496,14 @@ theorem boundaryEquation_cutBase_cutSurv (p' q' : Fin (Ω.numItems + 1))
   by_cases hs : Ω.sign (Ω.cutSurvEmb μ ν) = Ω.sign (Ω.dual (Ω.cutSurvEmb μ ν)) <;>
     simp [boundaryEquation_snd_of_sign_eq, boundaryEquation_snd_of_sign_ne, hs]
 
-/-- A boundary crosses a surviving base in `Ω.cutBase` iff it crosses it in `Ω`. -/
+/-- A boundary crosses a surviving base in {lean}`Ω.cutBase` iff it crosses it in {lean}`Ω`. -/
 @[simp]
 theorem crosses_cutBase_cutSurv {r : Fin (Ω.numItems + 1)} {ν : Fin (Ω.cutSurvCard μ)} :
     (Ω.cutBase p μ q hc hμ).Crosses r (Ω.cutSurv μ hμ ν) ↔ Ω.Crosses r (Ω.cutSurvEmb μ ν) := by
   simp [crosses_iff]
 
-/-- A boundary crosses one of the two pieces of `μ` iff it crosses `μ` and differs from `p`. -/
+/-- A boundary crosses one of the two pieces of {lean}`μ` iff it crosses {lean}`μ` and differs from
+{lean}`p`. -/
 theorem crosses_cutBase_cutPiece_zero_or_one_iff {r : Fin (Ω.numItems + 1)} :
     (Ω.cutBase p μ q hc hμ).Crosses r (Ω.cutPiece μ hμ 0) ∨
         (Ω.cutBase p μ q hc hμ).Crosses r (Ω.cutPiece μ hμ 1) ↔
@@ -485,8 +513,8 @@ theorem crosses_cutBase_cutPiece_zero_or_one_iff {r : Fin (Ω.numItems + 1)} :
     cutRight_cutPiece_one]
   grind
 
-/-- A boundary crosses one of the two pieces of `Δ(μ)` iff it crosses `Δ(μ)` and differs from
-`q`. -/
+/-- A boundary crosses one of the two pieces of $`\Delta(\mu)` iff it crosses $`\Delta(\mu)` and
+differs from {lean}`q`. -/
 theorem crosses_cutBase_cutPiece_two_or_three_iff {r : Fin (Ω.numItems + 1)} :
     (Ω.cutBase p μ q hc hμ).Crosses r (Ω.cutPiece μ hμ 2) ∨
         (Ω.cutBase p μ q hc hμ).Crosses r (Ω.cutPiece μ hμ 3) ↔
@@ -496,8 +524,9 @@ theorem crosses_cutBase_cutPiece_two_or_three_iff {r : Fin (Ω.numItems + 1)} :
     cutRight_cutPiece_three]
   split_ifs <;> grind
 
-/-- Open boundaries of `Ω.cutBase`: a boundary is open after cutting `μ` at `(p, μ, q)` iff it
-crosses a base outside `{μ, Δ(μ)}`, crosses `μ` away from `p`, or crosses `Δ(μ)` away from `q`. -/
+/-- Open boundaries of {lean}`Ω.cutBase`: a boundary is open after cutting {lean}`μ` at
+$`(p, \mu, q)` iff it crosses a base outside $`\{\mu, \Delta(\mu)\}`, crosses {lean}`μ` away from
+{lean}`p`, or crosses $`\Delta(\mu)` away from {lean}`q`. -/
 theorem isOpenBoundary_cutBase_iff {r : Fin (Ω.numItems + 1)} :
     (Ω.cutBase p μ q hc hμ).IsOpenBoundary r ↔
       (∃ ν ∉ ({μ, Ω.dual μ} : Finset (Fin Ω.numBases)), Ω.Crosses r ν) ∨
@@ -512,21 +541,21 @@ theorem isOpenBoundary_cutBase_iff {r : Fin (Ω.numItems + 1)} :
   rw [hsurv, crosses_cutBase_cutPiece_zero_or_one_iff hc hμ,
     crosses_cutBase_cutPiece_two_or_three_iff hc hμ]
 
-/-- Every open boundary of `Ω.cutBase` was already open in `Ω`. -/
+/-- Every open boundary of {lean}`Ω.cutBase` was already open in {lean}`Ω`. -/
 theorem IsOpenBoundary.of_cutBase {r : Fin (Ω.numItems + 1)}
     (hr : (Ω.cutBase p μ q hc hμ).IsOpenBoundary r) : Ω.IsOpenBoundary r := by
   rcases (isOpenBoundary_cutBase_iff hc hμ).1 hr with ⟨ν, -, hν⟩ | ⟨hμ', -⟩ | ⟨hΔ, -⟩
   exacts [hν.isOpenBoundary, hμ'.isOpenBoundary, hΔ.isOpenBoundary]
 
-/-- Every closed boundary of `Ω` remains closed in `Ω.cutBase`. -/
+/-- Every closed boundary of {lean}`Ω` remains closed in {lean}`Ω.cutBase`. -/
 theorem IsClosedBoundary.cutBase {r : Fin (Ω.numItems + 1)} (hr : Ω.IsClosedBoundary r) :
     (Ω.cutBase p μ q hc hμ).IsClosedBoundary r :=
   (Ω.cutBase p μ q hc hμ).not_isOpenBoundary.1 fun hopen =>
     Ω.not_isOpenBoundary.2 hr (IsOpenBoundary.of_cutBase hc hμ hopen)
 
-/-- Cutting `μ` at `(p, μ, q)` strictly decreases the number of variable bases crossing `p`.
-Iterating this step closes open boundaries with boundary connections (derived transformation
-D1). -/
+/-- Cutting {lean}`μ` at $`(p, \mu, q)` strictly decreases the number of variable bases crossing
+{lean}`p`. Iterating this step closes open boundaries with boundary connections (derived
+transformation D1). -/
 theorem card_crosses_cutBase_lt :
     #{β | (Ω.cutBase p μ q hc hμ).Crosses p β} < #{ν | Ω.Crosses p ν} := by
   have hmaps : Set.MapsTo (Ω.cutOrigBase μ hμ)
@@ -553,7 +582,7 @@ theorem card_crosses_cutBase_lt :
   simp only [Finset.card_singleton] at hadd
   omega
 
-/-- The items of the two pieces of `μ` partition the items of `μ`. -/
+/-- The items of the two pieces of {lean}`μ` partition the items of {lean}`μ`. -/
 theorem baseItems_cutPiece_zero_union_one :
     (Ω.cutBase p μ q hc hμ).baseItems (Ω.cutPiece μ hμ 0) ∪
         (Ω.cutBase p μ q hc hμ).baseItems (Ω.cutPiece μ hμ 1) =
@@ -565,7 +594,7 @@ theorem baseItems_cutPiece_zero_union_one :
     cutLeft_cutPiece_one, cutRight_cutPiece_one]
   have := Fin.lt_def.1 hp₁; have := Fin.lt_def.1 hp₂; omega
 
-/-- The items of the two pieces of `Δ(μ)` partition the items of `Δ(μ)`. -/
+/-- The items of the two pieces of $`\Delta(\mu)` partition the items of $`\Delta(\mu)`. -/
 theorem baseItems_cutPiece_two_union_three :
     (Ω.cutBase p μ q hc hμ).baseItems (Ω.cutPiece μ hμ 2) ∪
         (Ω.cutBase p μ q hc hμ).baseItems (Ω.cutPiece μ hμ 3) =
@@ -577,13 +606,13 @@ theorem baseItems_cutPiece_two_union_three :
     cutLeft_cutPiece_three, cutRight_cutPiece_three]
   have := Fin.lt_def.1 hq₁; have := Fin.lt_def.1 hq₂; split_ifs <;> omega
 
-/-- `cutBase` preserves constant items. -/
+/-- {name}`cutBase` preserves constant items. -/
 @[simp]
 theorem isConstantItem_cutBase_iff {k : Fin Ω.numItems} :
     (Ω.cutBase p μ q hc hμ).IsConstantItem k ↔ Ω.IsConstantItem k := by
   simp only [isConstantItem_iff]
 
-/-- `cutBase` preserves free items. -/
+/-- {name}`cutBase` preserves free items. -/
 @[simp]
 theorem isFreeItem_cutBase_iff {k : Fin Ω.numItems} :
     (Ω.cutBase p μ q hc hμ).IsFreeItem k ↔ Ω.IsFreeItem k := by
@@ -611,8 +640,8 @@ theorem isFreeItem_cutBase_iff {k : Fin Ω.numItems} :
     · obtain ⟨ν₀, rfl⟩ := exists_cutSurvEmb_eq hmem
       exact Or.inl ⟨ν₀, by simpa [mem_baseItems] using hν⟩
 
-/-- Cutting `μ` at `(p, μ, q)` preserves the degree of every item: `μ` is partitioned into two
-disjoint pieces and `Δ(μ)` into two disjoint pieces. -/
+/-- Cutting {lean}`μ` at $`(p, \mu, q)` preserves the degree of every item: {lean}`μ` is partitioned
+into two disjoint pieces and $`\Delta(\mu)` into two disjoint pieces. -/
 theorem degree_cutBase (k : Fin Ω.numItems) :
     (Ω.cutBase p μ q hc hμ).degree k = Ω.degree k := by
   simp only [degree_def]
@@ -640,7 +669,7 @@ theorem degree_cutBase (k : Fin Ω.numItems) :
     · obtain ⟨ν₀, rfl⟩ := exists_cutSurvEmb_eq hmem
       exact ⟨Ω.cutSurv μ hμ ν₀, by simpa [mem_baseItems] using hν, by simp⟩
 
-/-- Map a connection of `Ω.cutBase` back to the connection of `Ω` from which it came. -/
+/-- Map a connection of {lean}`Ω.cutBase` back to the connection of {lean}`Ω` from which it came. -/
 private def unliftConnection
     (c : Fin (Ω.numItems + 1) × Fin (Ω.numBases + 2) × Fin (Ω.numItems + 1)) :
     Fin (Ω.numItems + 1) × Fin Ω.numBases × Fin (Ω.numItems + 1) :=
@@ -695,8 +724,8 @@ private theorem card_connections_sdiff_pair_add_two :
   rw [← hpair]
   exact Finset.card_sdiff_add_card_eq_card hsub
 
-/-- Cutting `μ` at `(p, μ, q)` removes at least the two connections `(p, μ, q)` and
-`(q, Δ(μ), p)`. -/
+/-- Cutting {lean}`μ` at $`(p, \mu, q)` removes at least the two connections $`(p, \mu, q)` and
+$`(q, \Delta(\mu), p)`. -/
 theorem card_connections_cutBase_add_two_le :
     #(Ω.cutBase p μ q hc hμ).connections + 2 ≤ #Ω.connections := by
   have hle := Finset.card_le_card_of_injOn (unliftConnection hμ)
@@ -704,15 +733,17 @@ theorem card_connections_cutBase_add_two_le :
   have hadd := card_connections_sdiff_pair_add_two hc hμ
   omega
 
-/-- Cutting `μ` at `(p, μ, q)` strictly decreases the number of boundary connections. Iterating this
-step eliminates all boundary connections (derived transformation D3, complete cut). -/
+/-- Cutting {lean}`μ` at $`(p, \mu, q)` strictly decreases the number of boundary connections.
+Iterating this step eliminates all boundary connections (derived transformation D3, complete cut).
+-/
 theorem card_connections_cutBase_lt :
     #(Ω.cutBase p μ q hc hμ).connections < #Ω.connections := by
   have := card_connections_cutBase_add_two_le hc hμ
   omega
 
-/-- In a formally consistent generalised equation, a connection `(p', μ, q')` with `p' < p` becomes
-a connection on `cutPiece μ hμ 0` in `Ω.cutBase`, and its dual becomes one on `cutPiece μ hμ 2`. -/
+/-- In a formally consistent generalised equation, a connection $`(p', \mu, q')` with $`p' < p`
+becomes a connection on {lean}`Ω.cutPiece μ hμ 0` in {lean}`Ω.cutBase`, and its dual becomes one on
+{lean}`Ω.cutPiece μ hμ 2`. -/
 theorem mem_connections_cutBase_of_lt (hΩ : Ω.IsFormallyConsistent)
     {p' q' : Fin (Ω.numItems + 1)} (hc' : (p', μ, q') ∈ Ω.connections) (hpp' : p' < p) :
     (p', Ω.cutPiece μ hμ 0, q') ∈ (Ω.cutBase p μ q hc hμ).connections ∧
@@ -731,8 +762,9 @@ theorem mem_connections_cutBase_of_lt (hΩ : Ω.IsFormallyConsistent)
         (isTiedTo_of_mem_connections hc) hpp']
   exact ⟨hmid, by simpa using (Ω.cutBase p μ q hc hμ).dual_mem_connections _ hmid⟩
 
-/-- In a formally consistent generalised equation, a connection `(p', μ, q')` with `p < p'` becomes
-a connection on `cutPiece μ hμ 1` in `Ω.cutBase`, and its dual becomes one on `cutPiece μ hμ 3`. -/
+/-- In a formally consistent generalised equation, a connection $`(p', \mu, q')` with $`p < p'`
+becomes a connection on {lean}`Ω.cutPiece μ hμ 1` in {lean}`Ω.cutBase`, and its dual becomes one on
+{lean}`Ω.cutPiece μ hμ 3`. -/
 theorem mem_connections_cutBase_of_gt (hΩ : Ω.IsFormallyConsistent)
     {p' q' : Fin (Ω.numItems + 1)} (hc' : (p', μ, q') ∈ Ω.connections) (hpp' : p < p') :
     (p', Ω.cutPiece μ hμ 1, q') ∈ (Ω.cutBase p μ q hc hμ).connections ∧
@@ -751,9 +783,9 @@ theorem mem_connections_cutBase_of_gt (hΩ : Ω.IsFormallyConsistent)
         (isTiedTo_of_mem_connections hc') hpp']
   exact ⟨hmid, by simpa using (Ω.cutBase p μ q hc hμ).dual_mem_connections _ hmid⟩
 
-/-- In a formally consistent generalised equation, cutting `μ` at `(p, μ, q)` decreases the number
-of boundary connections by exactly `2`: `(p, μ, q)` and `(q, Δ(μ), p)` are deleted, and every other
-connection is retained on a unique piece. -/
+/-- In a formally consistent generalised equation, cutting {lean}`μ` at $`(p, \mu, q)` decreases the
+number of boundary connections by exactly $`2`: $`(p, \mu, q)` and $`(q, \Delta(\mu), p)` are
+deleted, and every other connection is retained on a unique piece. -/
 theorem card_connections_cutBase (hΩ : Ω.IsFormallyConsistent) :
     #(Ω.cutBase p μ q hc hμ).connections + 2 = #Ω.connections := by
   rw [← card_connections_sdiff_pair_add_two hc hμ]
@@ -791,20 +823,21 @@ theorem card_connections_cutBase (hΩ : Ω.IsFormallyConsistent) :
     exact ⟨(p', Ω.cutSurv μ hμ ν₀, q'), (mem_connections_cutBase_cutSurv hc hμ).2 hc₀,
       by simp [unliftConnection]⟩
 
-/-- Transport a parametric section partition of `Ω` to `Ω.cutBase`, keeping the kind of every
-item: cutting bases only closes boundaries, so open boundaries of `Ω.cutBase` were open in `Ω`. -/
+/-- Transport a parametric section partition of {lean}`Ω` to {lean}`Ω.cutBase`, keeping the kind of
+every item: cutting bases only closes boundaries, so open boundaries of {lean}`Ω.cutBase` were open
+in {lean}`Ω`. -/
 def SectionPartition.cutBase (P : Ω.SectionPartition) :
     (Ω.cutBase p μ q hc hμ).SectionPartition where
   itemKind := P.itemKind
   itemKind_eq_of_isOpenBoundary k k' hk hopen :=
     P.itemKind_eq_of_isOpenBoundary k k' hk (IsOpenBoundary.of_cutBase hc hμ hopen)
 
-/-- `SectionPartition.cutBase` preserves the kind of every item. -/
+/-- {name}`SectionPartition.cutBase` preserves the kind of every item. -/
 @[simp]
 theorem SectionPartition.cutBase_itemKind (P : Ω.SectionPartition) :
     (P.cutBase hc hμ).itemKind = P.itemKind := (rfl)
 
-/-- Transporting a section partition along `cutBase` preserves standard form. -/
+/-- Transporting a section partition along {name}`cutBase` preserves standard form. -/
 @[simp]
 theorem SectionPartition.isStandardForm_cutBase_iff (P : Ω.SectionPartition) :
     (P.cutBase hc hμ).IsStandardForm ↔ P.IsStandardForm := by
@@ -836,10 +869,11 @@ private theorem cutBase_disjoint_of_sign_ne (hΩ : Ω.IsFormallyConsistent)
       (cutRight_le_right_cutOrigBase hc hμ (Ω.cutDual μ hμ β)).trans <|
         (cutOrigBase_cutDual hμ β ▸ h).trans (left_cutOrigBase_le hc hμ β)
 
-/-- Given that `Ω` is formally consistent, `Ω.cutBase p μ q hc hμ` is formally consistent if and
-only if, whenever `p = q` and `ε(μ) = ε(Δμ)`, every connection `(p′, μ, q′)` of `Ω` strictly to the
-right of `p` satisfies `p′ = q′` (the matched-pair condition on the right-hand pieces `[p, β(μ)]`
-and `[p, β(Δμ)]`). -/
+/-- Given that {lean}`Ω` is formally consistent, {lean}`Ω.cutBase p μ q hc hμ` is formally
+consistent if and only if, whenever $`p = q` and $`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, every
+connection $`(p', \mu, q')` of {lean}`Ω` strictly to the right of {lean}`p` satisfies $`p' = q'`
+(the matched-pair condition on the right-hand pieces $`[p, \beta(\mu)]` and
+$`[p, \beta(\Delta\mu)]`). -/
 theorem isFormallyConsistent_cutBase_iff (hΩ : Ω.IsFormallyConsistent) :
     (Ω.cutBase p μ q hc hμ).IsFormallyConsistent ↔
       (p = q → Ω.sign μ = Ω.sign (Ω.dual μ) →
@@ -898,12 +932,14 @@ theorem isFormallyConsistent_cutBase_iff (hΩ : Ω.IsFormallyConsistent) :
           simpa [Ω.dual_involutive μ] using Ω.dual_mem_connections (r₁, Ω.dual μ, r₂) hc₀'
         exact (H hpq hs (r₂, μ, r₁) hc₀_dual rfl (by simpa using hl₂)).symm
 
-/-- When `p ≠ q`, cutting `μ` at `(p, μ, q)` preserves formal consistency unconditionally. -/
+/-- When $`p \ne q`, cutting {lean}`μ` at $`(p, \mu, q)` preserves formal consistency
+unconditionally. -/
 theorem IsFormallyConsistent.cutBase_of_ne (hΩ : Ω.IsFormallyConsistent) (hpq : p ≠ q) :
     (Ω.cutBase p μ q hc hμ).IsFormallyConsistent :=
   (isFormallyConsistent_cutBase_iff hc hμ hΩ).2 fun h => absurd h hpq
 
-/-- When `ε(μ) ≠ ε(Δμ)`, cutting `μ` at `(p, μ, q)` preserves formal consistency unconditionally. -/
+/-- When $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`, cutting {lean}`μ` at $`(p, \mu, q)`
+preserves formal consistency unconditionally. -/
 theorem IsFormallyConsistent.cutBase_of_sign_ne (hΩ : Ω.IsFormallyConsistent)
     (hs : Ω.sign μ ≠ Ω.sign (Ω.dual μ)) : (Ω.cutBase p μ q hc hμ).IsFormallyConsistent :=
   (isFormallyConsistent_cutBase_iff hc hμ hΩ).2 fun _ h => absurd h hs
@@ -914,8 +950,9 @@ end FormalConsistency
 
 section Examples
 
-/-- Four items `h₀, h₁, h₂, h₃`, dual bases `μ = [0, 2]` (sign `+1`) and `Δ(μ) = [2, 4]` (sign `s`),
-and the boundary connection `(1, μ, 3)` with its dual. -/
+/-- Four items $`h_0, h_1, h_2, h_3`, dual bases $`\mu = [0, 2]` (sign $`+1`) and
+$`\Delta(\mu) = [2, 4]` (sign {lean}`s`), and the boundary connection $`(1, \mu, 3)` with its dual.
+-/
 private abbrev cutPairExample (s : Bool) : GenEq (Fin 2) where
   numItems := 4
   numBases := 2
@@ -964,10 +1001,11 @@ example :
       Ω'.left (Ω₀.cutPiece 0 hμ 3) = 2 ∧ Ω'.right (Ω₀.cutPiece 0 hμ 3) = 3 := by
   decide
 
-/-- An unsolvable formally consistent generalised equation (`μ = [0, 4]`, `Δ(μ) = [1, 5]`, both of
-sign `+1`, with connections `(2, μ, 2)` and `(3, μ, 4)`) whose cut at `(2, μ, 2)` is not formally
-consistent: cutting exposes the matched pair `[2, 4] ~ [2, 5]` starting at `2`, through which the
-retained connection `(3, _, 4)` violates Condition 3 of formal consistency. -/
+/-- An unsolvable formally consistent generalised equation ($`\mu = [0, 4]`,
+$`\Delta(\mu) = [1, 5]`, both of sign $`+1`, with connections $`(2, \mu, 2)` and $`(3, \mu, 4)`)
+whose cut at $`(2, \mu, 2)` is not formally consistent: cutting exposes the matched pair
+$`[2, 4] \sim [2, 5]` starting at $`2`, through which the retained connection {lean}`(3, _, 4)`
+violates Condition 3 of formal consistency. -/
 private abbrev unsolvableCutExample : GenEq (Fin 2) where
   numItems := 5
   numBases := 2

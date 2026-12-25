@@ -8,39 +8,43 @@ module
 public import Mathlib.Algebra.DirectSum.Module
 import Mathlib.Algebra.Module.BigOperators
 public import TauCeti.GroupTheory.Coxeter.Bruhat.Sign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex of a family of modules along the Bruhat order
 
-Let `cs : CoxeterSystem M W` be a Coxeter system, and let `C w` be modules indexed by the elements
-of `W`, with maps `f u w : C w → C u`. For signs `ε u w`, the map
-`CoxeterSystem.bruhatDifferential` goes from the direct sum of the `C w` over the elements of
-length `i + 1` to the direct sum over the elements of length `i`. Its component `C w → C u` is
-`ε u w • f u w` when `u ≤ w` in the Bruhat order, and zero otherwise. If the maps compose along the
-chains `u ≤ v ≤ w` of consecutive lengths and the signs are balanced
-(`CoxeterSystem.IsBalancedSign`), two consecutive differentials compose to zero: the two elements
-between `u` and `w` with `ℓ w = ℓ u + 2` contribute with opposite signs
-(`CoxeterSystem.IsBalancedSign.sum_mul_eq_zero`).
+Let $`cs` of type {name}`CoxeterSystem` $`M` $`W` be a Coxeter system, and let $`C w` be modules
+indexed by the elements of $`W`, with maps $`f u w : C w \to C u`. For signs $`\varepsilon u w`, the
+map {forward}`CoxeterSystem.bruhatDifferential` goes from the direct sum of the $`C w` over the
+elements of length $`i + 1` to the direct sum over the elements of length $`i`. Its component
+$`C w \to C u` is $`\varepsilon u w \cdot f u w` when $`u \le w` in the Bruhat order, and zero
+otherwise. If the maps compose along the chains $`u \le v \le w` of consecutive lengths and the
+signs are balanced ({name}`CoxeterSystem.IsBalancedSign`), two consecutive differentials compose to
+zero: the two elements between $`u` and $`w` with $`\mathcal{l} w = \mathcal{l} u + 2` contribute
+with opposite signs ({name}`CoxeterSystem.IsBalancedSign.sum_mul_eq_zero`).
 
-This is the shape of the Bernstein–Gelfand–Gelfand resolution, where `C w` is the Verma module of
-highest weight `w·lam`.
+This is the shape of the Bernstein–Gelfand–Gelfand resolution, where $`C w` is the Verma module of
+highest weight $`w \cdot \mathit{lam}`.
 
 ## Main definitions
 
-* `CoxeterSystem.bruhatLevel`: the elements of a given length below a given element.
-* `CoxeterSystem.bruhatDifferential`: the differential.
+* {forward}`CoxeterSystem.bruhatLevel`: the elements of a given length below a given element.
+* {forward}`CoxeterSystem.bruhatDifferential`: the differential.
 
 ## Main results
 
-* `CoxeterSystem.component_bruhatDifferential_lof`: the components of the differential.
-* `CoxeterSystem.bruhatDifferential_comp_bruhatDifferential`: the differential squares to zero.
+* {forward}`CoxeterSystem.component_bruhatDifferential_lof`: the components of the differential.
+* {forward}`CoxeterSystem.bruhatDifferential_comp_bruhatDifferential`: the differential squares to
+  zero.
 
 ## References
 
 * J. Bernstein, I. M. Gelfand and S. I. Gelfand, *Differential operators on the base affine space
-  and a study of 𝔤-modules*, in *Lie Groups and their Representations* (Budapest, 1971), Halsted
+  and a study of 𝔤-modules*, in _Lie Groups and their Representations_ (Budapest, 1971), Halsted
   (1975), 21–64, §10.
-* J. E. Humphreys, *Representations of Semisimple Lie Algebras in the BGG Category `O`*, GSM 94,
+* J. E. Humphreys, _Representations of Semisimple Lie Algebras in the BGG Category $`O`_, GSM 94,
   §§6.1–6.3.
 -/
 
@@ -55,27 +59,28 @@ variable {B W A : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W
 
 local prefix:100 "ℓ" => cs.length
 
-/-- The elements of length `i` below `w` in the Bruhat order. -/
+/-- The elements of length {lean}`i` below {lean}`w` in the Bruhat order. -/
 noncomputable def bruhatLevel (w : W) (i : ℕ) : Finset {u : W // ℓ u = i} :=
   (cs.finite_setOf_bruhatLE w).toFinset.subtype (ℓ · = i)
 
-/-- An element of length `i` lies in `CoxeterSystem.bruhatLevel cs w i` exactly when it lies below
-`w` in the Bruhat order. -/
+/-- An element of length {lean}`i` lies in {lean}`CoxeterSystem.bruhatLevel cs w i` exactly when it
+lies below {lean}`w` in the Bruhat order. -/
 @[simp]
 theorem mem_bruhatLevel {w : W} {i : ℕ} {u : {u : W // ℓ u = i}} :
     u ∈ cs.bruhatLevel w i ↔ cs.BruhatLE u w := by
   simp [bruhatLevel]
 
-/-- The identity is the only element of length zero below `w`. -/
+/-- The identity is the only element of length zero below {lean}`w`. -/
 @[simp]
 theorem bruhatLevel_zero (w : W) : cs.bruhatLevel w 0 = {⟨1, cs.length_one⟩} := by
   ext ⟨u, hu⟩
   obtain rfl := cs.length_eq_zero_iff.mp hu
   exact iff_of_true (cs.mem_bruhatLevel.mpr (cs.one_bruhatLE w)) (Finset.mem_singleton_self _)
 
-/-- **The differential of the Bruhat complex**, from the direct sum of the `C w` over the elements
-of length `i + 1` to the direct sum over the elements of length `i`. Its component `C w → C u` is
-`ε u w • f u w` when `u ≤ w` in the Bruhat order, and zero otherwise. -/
+/-- *The differential of the Bruhat complex*, from the direct sum of the $`C w` over the elements of
+length $`i + 1` to the direct sum over the elements of length {lean}`i`. Its component
+$`C w \to C u` is $`\varepsilon u w \cdot f u w` when $`u \le w` in the Bruhat order, and zero
+otherwise. -/
 noncomputable def bruhatDifferential (f : ∀ u w, C w →ₗ[A] C u) (ε : W → W → ℤˣ) (i : ℕ) :
     (⨁ w : {w : W // ℓ w = i + 1}, C w) →ₗ[A] ⨁ u : {u : W // ℓ u = i}, C u :=
   letI := Classical.decEq {w : W // ℓ w = i + 1}
@@ -85,8 +90,8 @@ noncomputable def bruhatDifferential (f : ∀ u w, C w →ₗ[A] C u) (ε : W �
 
 variable {f : ∀ u w, C w →ₗ[A] C u} {ε : W → W → ℤˣ} {i : ℕ}
 
-/-- The differential on the summand `C w`: the sum, over the elements `u ≤ w` of length `i`, of
-`ε u w • f u w`. -/
+/-- The differential on the summand {lean}`C w`: the sum, over the elements $`u \le w` of length
+{lean}`i`, of $`\varepsilon u w \cdot f u w`. -/
 @[simp]
 theorem bruhatDifferential_lof [h₁ : DecidableEq {w : W // ℓ w = i + 1}]
     [h₂ : DecidableEq {u : W // ℓ u = i}] (w : {w : W // ℓ w = i + 1}) (x : C w) :
@@ -98,8 +103,8 @@ theorem bruhatDifferential_lof [h₁ : DecidableEq {w : W // ℓ w = i + 1}]
   rw [bruhatDifferential, DirectSum.toModule_lof]
   simp only [LinearMap.sum_apply, LinearMap.smul_apply, LinearMap.comp_apply]
 
-/-- The component `C w → C u` of the differential is `ε u w • f u w` if `u ≤ w` in the Bruhat
-order, and zero otherwise. -/
+/-- The component {lean}`C w → C u` of the differential is {lean}`ε u w • f u w` if $`u \le w` in
+the Bruhat order, and zero otherwise. -/
 theorem component_bruhatDifferential_lof [DecidableEq {w : W // ℓ w = i + 1}]
     (w : {w : W // ℓ w = i + 1}) (u : {u : W // ℓ u = i}) [Decidable (cs.BruhatLE u w)]
     (x : C w) :
@@ -117,7 +122,7 @@ theorem component_bruhatDifferential_lof [DecidableEq {w : W // ℓ w = i + 1}]
     rintro rfl
     exact h (cs.mem_bruhatLevel.mp hv)
 
-/-- **The Bruhat complex is a complex.** If the maps compose along the chains `u ≤ v ≤ w` of
+/-- *The Bruhat complex is a complex.* If the maps compose along the chains $`u \le v \le w` of
 consecutive lengths and the signs are balanced, two consecutive differentials compose to zero. -/
 theorem bruhatDifferential_comp_bruhatDifferential (hε : cs.IsBalancedSign ε)
     (hf : ∀ ⦃u v w⦄, cs.BruhatLE u v → cs.BruhatLE v w → ℓ v = ℓ u + 1 → ℓ w = ℓ v + 1 →

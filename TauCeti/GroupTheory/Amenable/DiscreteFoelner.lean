@@ -21,15 +21,16 @@ set_option doc.verso true
 # Amenable discrete groups have Følner sets
 
 Let $`G` be a discrete group. We prove that $`G` is amenable, in the sense of a left-invariant mean
-on `TauCeti.UCB G` (which for discrete $`G` consists of all bounded functions), exactly when it has
-Følner sets: for every finite $`K \subseteq G` and $`\varepsilon > 0` there is a finite nonempty
-$`F \subseteq G` with `|gF △ F| < ε · |F|` for all $`g \in K`.
+on {name}`TauCeti.UCB` $`G` (which for discrete $`G` consists of all bounded functions), exactly
+when it has Følner sets: for every finite $`K \subseteq G` and $`\varepsilon > 0` there is a finite
+nonempty $`F \subseteq G` with $`|gF \mathbin{\triangle} F| < \varepsilon \cdot |F|` for all
+$`g \in K`.
 
 The implication from Følner sets to amenability is {name}`TauCeti.Amenable.of_hasFoelnerSets`. For
 the converse we establish *Reiter's condition* directly on finitely supported probabilities
-`p : Convexity.StdSimplex ℝ G` embedded in $`\mathcal{l}^1(G)` via
+{forward_lean}`(p : Convexity.StdSimplex ℝ G)` embedded in $`\mathcal{l}^1(G)` via
 {name}`Convexity.StdSimplex.toLp`: for every finite $`K \subseteq G` and $`\delta > 0` there is
-`p : StdSimplex ℝ G` such that
+{forward_lean}`(p : Convexity.StdSimplex ℝ G)` such that
 
 ```
 ∑_{g ∈ K} ‖lp.leftTranslation 1 ℝ g (p.toLp 1) - p.toLp 1‖ < δ.
@@ -37,34 +38,39 @@ the converse we establish *Reiter's condition* directly on finitely supported pr
 
 The proof is by Hahn–Banach separation in the $`\mathcal{l}^1` direct sum
 {forward_lean}`PiLp 1 (fun _ : K ↦ lp (fun _ : G ↦ ℝ) 1)` equipped with the sum norm. The map
-`TauCeti.stdSimplexLeftTranslationSub K` sends a finitely supported probability $`p` to the family
-`(L_g (p.toLp 1) - p.toLp 1)_{g ∈ K}`, whose norm is directly
-`∑_{g ∈ K} ‖L_g (p.toLp 1) - p.toLp 1‖` and whose range is convex (and equal to the convex hull of
-the point-mass differences $`(\delta_{g x} - \delta_x)_{g \in K}`). If $`0` were not in the norm
-closure of this convex range, a continuous linear functional $`\Lambda` would strictly separate
-them, giving $`u > 0` with `Λ (stdSimplexLeftTranslationSub K (.single x)) > u` for every $`x : G`.
-Composing $`\Lambda` with the coordinate inclusions {name}`PiLp.singleCLM` and identifying
-$`(\mathcal{l}^1(G))^*` with `G →ᵇ ℝ` via {name}`lp.bcfDualEquiv` produces bounded functions
-`f_g : G →ᵇ ℝ` with `f_g y = Λ (ι_g δ_y)` and $`\|f_g\| \le \|\Lambda\|` such that
-`∑_{g ∈ K} (f_g (g * x) - f_g x) ≥ u` uniformly in $`x`, contradicting left invariance of a mean on
-`UCB G`. Reiter's condition then yields Følner sets among the superlevel sets of $`p`, by
+{forward}`TauCeti.stdSimplexLeftTranslationSub` applied to $`K` sends a finitely supported
+probability $`p` to the family $`(L_g(\operatorname{toLp}(p)) - \operatorname{toLp}(p))_{g \in K}`,
+whose norm is directly $`\sum_{g \in K} \|L_g(\operatorname{toLp}(p)) - \operatorname{toLp}(p)\|`
+and whose range is convex (and equal to the convex hull of the point-mass differences
+$`(\delta_{g x} - \delta_x)_{g \in K}`). If $`0` were not in the norm closure of this convex range,
+a continuous linear functional $`\Lambda` would strictly separate them, giving $`u > 0` with
+$`\Lambda(\operatorname{stdSimplexLeftTranslationSub}(K, \operatorname{single}(x))) > u` for every
+$`x : G`. Composing $`\Lambda` with the coordinate inclusions {name}`PiLp.singleCLM` and identifying
+$`(\mathcal{l}^1(G))^*` with the space of bounded continuous functions from $`G` to $`\mathbb{R}`
+via {name}`lp.bcfDualEquiv` produces bounded functions $`f_g` from $`G` to $`\mathbb{R}` with
+$`f_g(y) = \Lambda(\iota_g(\delta_y))` and $`\|f_g\| \le \|\Lambda\|` such that
+$`\sum_{g \in K} (f_g(g \cdot x) - f_g(x)) \ge u` uniformly in $`x`, contradicting left invariance
+of a mean on {name (full := TauCeti.UCB)}`UCB` $`G`. Reiter's condition then yields Følner sets
+among the superlevel sets of $`p`, by
 {name}`TauCeti.hasFoelnerSets_of_forall_exists_sum_tsum_abs_sub_lt`.
 
 ## Main definitions
 
 * {forward}`TauCeti.stdSimplexLeftTranslationSub`: the translation-difference map
-  `p ↦ (L_g (p.toLp 1) - p.toLp 1)_{g ∈ K}` into
+  $`p \mapsto (L_g(\operatorname{toLp}(p)) - \operatorname{toLp}(p))_{g \in K}` into
   {forward_lean}`PiLp 1 (fun _ : K ↦ lp (fun _ : G ↦ ℝ) 1)`.
 
 ## Main results
 
 * {forward}`TauCeti.zero_mem_closure_range_stdSimplexLeftTranslationSub_iff`: $`0` lies in the norm
-  closure of `Set.range (stdSimplexLeftTranslationSub K)` iff there exist finitely supported
-  probabilities with arbitrarily small `∑_{g ∈ K} ‖L_g (p.toLp 1) - p.toLp 1‖`.
+  closure of $`\operatorname{range}(\operatorname{stdSimplexLeftTranslationSub}(K))` iff there exist
+  finitely supported probabilities with arbitrarily small
+  $`\sum_{g \in K} \|L_g(\operatorname{toLp}(p)) - \operatorname{toLp}(p)\|`.
 * {forward}`TauCeti.Amenable.zero_mem_closure_range_stdSimplexLeftTranslationSub`,
   {forward}`TauCeti.amenable_iff_forall_zero_mem_closure_range_stdSimplexLeftTranslationSub`: a
   discrete group is amenable iff $`0` lies in the norm closure of
-  `Set.range (stdSimplexLeftTranslationSub K)` for every finite $`K \subseteq G`.
+  $`\operatorname{range}(\operatorname{stdSimplexLeftTranslationSub}(K))` for every finite
+  $`K \subseteq G`.
 * {forward}`TauCeti.Amenable.exists_stdSimplex_sum_norm_leftTranslation_sub_lt`,
   {forward}`TauCeti.amenable_iff_exists_stdSimplex_sum_norm_leftTranslation_sub_lt`: Reiter's
   $`\mathcal{l}^1` condition in terms of {forward_lean}`Convexity.StdSimplex ℝ G`.
@@ -80,8 +86,9 @@ $`(\mathcal{l}^1(G))^*` with `G →ᵇ ℝ` via {name}`lp.bcfDualEquiv` produces
   discrete groups.
 * {forward}`TauCeti.amenable_iff_maxFoelner_neBot`,
   {forward}`TauCeti.addAmenable_iff_maxAddFoelner_neBot`: for any measurable space with measurable
-  singletons, a discrete group is amenable exactly when `maxFoelner G Measure.count` (or
-  `maxAddFoelner A Measure.count`) is nontrivial.
+  singletons, a discrete group is amenable exactly when
+  $`\operatorname{maxFoelner}(G, \operatorname{count})` (or
+  $`\operatorname{maxAddFoelner}(A, \operatorname{count})`) is nontrivial.
 * {forward}`TauCeti.amenable_iff_exists_finset_of_closure_eq_top`,
   {forward}`TauCeti.amenable_iff_exists_finset_of_closure_finset_eq_top`,
   {forward}`TauCeti.addAmenable_iff_exists_finset_of_closure_eq_top`, and
@@ -121,9 +128,9 @@ private def leftTranslationSubLinearMap (K : Finset G) :
       (lp.leftTranslation 1 ℝ (g : G)).toLinearEquiv.toLinearMap - LinearMap.id)
 
 /-- For a finite subset $`K \subseteq G` and a finitely supported probability
-{lean}`p : StdSimplex ℝ G`, the family `(L_g (p.toLp 1) - p.toLp 1)_{g ∈ K}` in the finite
-$`\mathcal{l}^1` product {lean}`PiLp 1 (fun _ : K ↦ lp (fun _ : G ↦ ℝ) 1)` equipped with the sum
-norm. -/
+{lean}`p : StdSimplex ℝ G`, the family
+$`(L_g(\operatorname{toLp}(p)) - \operatorname{toLp}(p))_{g \in K}` in the finite $`\mathcal{l}^1`
+product {lean}`PiLp 1 (fun _ : K ↦ lp (fun _ : G ↦ ℝ) 1)` equipped with the sum norm. -/
 def stdSimplexLeftTranslationSub (K : Finset G) (p : StdSimplex ℝ G) :
     PiLp 1 (fun _ : K ↦ lp (fun _ : G ↦ ℝ) 1) :=
   leftTranslationSubLinearMap K (p.toLp 1)
@@ -134,7 +141,8 @@ theorem stdSimplexLeftTranslationSub_apply (K : Finset G) (p : StdSimplex ℝ G)
   simp [stdSimplexLeftTranslationSub, leftTranslationSubLinearMap]
 
 /-- In {lean}`PiLp 1`, the norm of {lean}`stdSimplexLeftTranslationSub K p` is the sum over
-$`g \in K` of the $`\mathcal{l}^1` translation errors `‖L_g (p.toLp 1) - p.toLp 1‖`. -/
+$`g \in K` of the $`\mathcal{l}^1` translation errors
+$`\|L_g(\operatorname{toLp}(p)) - \operatorname{toLp}(p)\|`. -/
 @[simp]
 theorem norm_stdSimplexLeftTranslationSub (K : Finset G) (p : StdSimplex ℝ G) :
     ‖stdSimplexLeftTranslationSub K p‖ =
@@ -143,7 +151,7 @@ theorem norm_stdSimplexLeftTranslationSub (K : Finset G) (p : StdSimplex ℝ G) 
   simp only [stdSimplexLeftTranslationSub_apply]
   exact K.sum_coe_sort fun g ↦ ‖lp.leftTranslation 1 ℝ g (p.toLp 1) - p.toLp 1‖
 
-/-- On a point mass `StdSimplex.single x`, the $`g`-th coordinate of
+/-- On a point mass {lean}`(StdSimplex.single x : StdSimplex ℝ G)`, the $`g`-th coordinate of
 {lean}`stdSimplexLeftTranslationSub K (.single x)` is $`\delta_{g \cdot x} - \delta_x`. -/
 theorem stdSimplexLeftTranslationSub_single [DecidableEq G] (K : Finset G) (x : G) :
     stdSimplexLeftTranslationSub K (.single x) =
@@ -183,15 +191,16 @@ theorem range_stdSimplexLeftTranslationSub_eq_convexHull (K : Finset G) :
   ext x
   simp [stdSimplexLeftTranslationSub]
 
-/-- The set of translation-difference vectors `stdSimplexLeftTranslationSub K p` as $`p` ranges over
-finitely supported probabilities is convex. -/
+/-- The set of translation-difference vectors {name}`stdSimplexLeftTranslationSub` applied to
+{lean}`K` and $`p` as $`p` ranges over finitely supported probabilities is convex. -/
 theorem convex_range_stdSimplexLeftTranslationSub (K : Finset G) :
     Convex ℝ (Set.range (stdSimplexLeftTranslationSub K)) :=
   range_stdSimplexLeftTranslationSub_eq_convexHull K ▸ convex_convexHull ℝ _
 
 /-- $`0` lies in the norm closure of {lean}`Set.range (stdSimplexLeftTranslationSub K)` if and only
-if for every $`\delta > 0` there is a finitely supported probability `p : StdSimplex ℝ G` with
-`∑_{g ∈ K} ‖L_g (p.toLp 1) - p.toLp 1‖ < δ`. -/
+if for every $`\delta > 0` there is a finitely supported probability
+{forward_lean}`(p : Convexity.StdSimplex ℝ G)` with
+$`\sum_{g \in K} \|L_g(\operatorname{toLp}(p)) - \operatorname{toLp}(p)\| < \delta`. -/
 theorem zero_mem_closure_range_stdSimplexLeftTranslationSub_iff (K : Finset G) :
     0 ∈ closure (Set.range (stdSimplexLeftTranslationSub K)) ↔
       ∀ δ : ℝ, 0 < δ → ∃ p : StdSimplex ℝ G,
@@ -247,8 +256,9 @@ theorem Amenable.zero_mem_closure_range_stdSimplexLeftTranslationSub [Amenable G
   linarith
 
 /-- *Reiter's condition in $`\mathcal{l}^1(G)`.* In an amenable discrete group, for every finite
-$`K \subseteq G` and $`\delta > 0` there is a finitely supported probability `p : StdSimplex ℝ G`
-with `∑_{g ∈ K} ‖L_g (p.toLp 1) - p.toLp 1‖ < δ`. -/
+$`K \subseteq G` and $`\delta > 0` there is a finitely supported probability
+{forward_lean}`(p : Convexity.StdSimplex ℝ G)` with
+$`\sum_{g \in K} \|L_g(\operatorname{toLp}(p)) - \operatorname{toLp}(p)\| < \delta`. -/
 theorem Amenable.exists_stdSimplex_sum_norm_leftTranslation_sub_lt [Amenable G] (K : Finset G)
     {δ : ℝ} (hδ : 0 < δ) :
     ∃ p : StdSimplex ℝ G,
@@ -258,7 +268,7 @@ theorem Amenable.exists_stdSimplex_sum_norm_leftTranslation_sub_lt [Amenable G] 
 
 /-- *Reiter's condition.* In an amenable discrete group, for every finite {lean}`K` and
 $`\varepsilon > 0` there is a finitely supported probability density $`p` with
-`∑_{g ∈ K} ∑_x |p (g⁻¹ x) - p x| < ε`. -/
+$`\sum_{g \in K} \sum_x |p(g^{-1} x) - p(x)| < \varepsilon`. -/
 theorem Amenable.exists_sum_tsum_abs_sub_lt [Amenable G] (K : Finset G) {ε : ℝ} (hε : 0 < ε) :
     ∃ p : G → ℝ, 0 ≤ p ∧ p.HasFiniteSupport ∧ ∑' x, p x = 1 ∧
       ∑ g ∈ K, ∑' x, |p (g⁻¹ * x) - p x| < ε :=
@@ -267,7 +277,7 @@ theorem Amenable.exists_sum_tsum_abs_sub_lt [Amenable G] (K : Finset G) {ε : �
 
 /-- A discrete group is amenable exactly when it satisfies *Reiter's condition*: for every
 finite $`K` and $`\varepsilon > 0` there is a finitely supported probability density $`p` with
-`∑_{g ∈ K} ∑_x |p (g⁻¹ x) - p x| < ε`. -/
+$`\sum_{g \in K} \sum_x |p(g^{-1} x) - p(x)| < \varepsilon`. -/
 theorem amenable_iff_exists_sum_tsum_abs_sub_lt :
     Amenable G ↔ ∀ K : Finset G, ∀ ε : ℝ, 0 < ε →
       ∃ p : G → ℝ, 0 ≤ p ∧ p.HasFiniteSupport ∧ ∑' x, p x = 1 ∧
@@ -276,8 +286,8 @@ theorem amenable_iff_exists_sum_tsum_abs_sub_lt :
     fun h ↦ .of_hasFoelnerSets (hasFoelnerSets_of_forall_exists_sum_tsum_abs_sub_lt h)⟩
 
 /-- A discrete group is amenable exactly when for every finite $`K \subseteq G` and $`\delta > 0`
-there is a finitely supported probability `p : StdSimplex ℝ G` with
-`∑_{g ∈ K} ‖L_g (p.toLp 1) - p.toLp 1‖ < δ`. -/
+there is a finitely supported probability {forward_lean}`(p : Convexity.StdSimplex ℝ G)` with
+$`\sum_{g \in K} \|L_g(\operatorname{toLp}(p)) - \operatorname{toLp}(p)\| < \delta`. -/
 theorem amenable_iff_exists_stdSimplex_sum_norm_leftTranslation_sub_lt :
     Amenable G ↔ ∀ K : Finset G, ∀ δ : ℝ, 0 < δ →
       ∃ p : StdSimplex ℝ G,
@@ -287,7 +297,8 @@ theorem amenable_iff_exists_stdSimplex_sum_norm_leftTranslation_sub_lt :
       exists_sum_tsum_abs_sub_lt_of_stdSimplex (h K ε hε)⟩
 
 /-- A discrete group is amenable if and only if $`0` lies in the norm closure of
-`Set.range (stdSimplexLeftTranslationSub K)` for every finite $`K \subseteq G`. -/
+$`\operatorname{range}(\operatorname{stdSimplexLeftTranslationSub}(K))` for every finite
+$`K \subseteq G`. -/
 theorem amenable_iff_forall_zero_mem_closure_range_stdSimplexLeftTranslationSub :
     Amenable G ↔ ∀ K : Finset G, 0 ∈ closure (Set.range (stdSimplexLeftTranslationSub K)) := by
   simp_rw [zero_mem_closure_range_stdSimplexLeftTranslationSub_iff]
@@ -303,15 +314,15 @@ theorem amenable_iff_hasFoelnerSets : Amenable G ↔ HasFoelnerSets G :=
   ⟨fun _ ↦ Amenable.hasFoelnerSets, .of_hasFoelnerSets⟩
 
 /-- For any measurable space on {lean}`G` with measurable singletons, a discrete group {lean}`G` is
-amenable exactly when Mathlib's maximal counting-measure Følner filter `maxFoelner G Measure.count`
-is nontrivial. -/
+amenable exactly when Mathlib's maximal counting-measure Følner filter
+$`\operatorname{maxFoelner}(G, \operatorname{count})` is nontrivial. -/
 theorem amenable_iff_maxFoelner_neBot [MeasurableSpace G] [MeasurableSingletonClass G] :
     Amenable G ↔ NeBot (maxFoelner G (MeasureTheory.Measure.count : MeasureTheory.Measure G)) :=
   amenable_iff_hasFoelnerSets.trans hasFoelnerSets_iff_maxFoelner_neBot
 
 /-- A discrete group is amenable exactly when for every finite $`K \subseteq G` and every
-$`\varepsilon > 0` there is a finite nonempty $`F \subseteq G` with `|gF △ F| < ε · |F|` for all
-$`g \in K`. -/
+$`\varepsilon > 0` there is a finite nonempty $`F \subseteq G` with
+$`|gF \mathbin{\triangle} F| < \varepsilon \cdot |F|` for all $`g \in K`. -/
 theorem amenable_iff_exists_finset [DecidableEq G] :
     Amenable G ↔ ∀ K : Finset G, ∀ ε : ℝ, 0 < ε →
       ∃ F : Finset G, F.Nonempty ∧ ∀ g ∈ K, (#((g • F) ∆ F) : ℝ) < ε * #F := by
@@ -319,7 +330,7 @@ theorem amenable_iff_exists_finset [DecidableEq G] :
 
 /-- A discrete group generated by {lean}`S` is amenable exactly when for every finite
 $`K \subseteq S` and every $`\varepsilon > 0` there is a finite nonempty $`F \subseteq G` with
-`|gF △ F| < ε · |F|` for all $`g \in K`. -/
+$`|gF \mathbin{\triangle} F| < \varepsilon \cdot |F|` for all $`g \in K`. -/
 theorem amenable_iff_exists_finset_of_closure_eq_top [DecidableEq G] {S : Set G}
     (hS : Subgroup.closure S = ⊤) :
     Amenable G ↔ ∀ K : Finset G, (K : Set G) ⊆ S → ∀ ε : ℝ, 0 < ε →
@@ -327,8 +338,8 @@ theorem amenable_iff_exists_finset_of_closure_eq_top [DecidableEq G] {S : Set G}
   amenable_iff_hasFoelnerSets.trans (hasFoelnerSets_iff_of_closure_eq_top hS)
 
 /-- A discrete group generated by a finite set {lean}`S` is amenable exactly when for every
-$`\varepsilon > 0` there is a finite nonempty $`F \subseteq G` with `|sF △ F| < ε · |F|` for all
-$`s \in S`. -/
+$`\varepsilon > 0` there is a finite nonempty $`F \subseteq G` with
+$`|sF \mathbin{\triangle} F| < \varepsilon \cdot |F|` for all $`s \in S`. -/
 theorem amenable_iff_exists_finset_of_closure_finset_eq_top [DecidableEq G] {S : Finset G}
     (hS : Subgroup.closure (S : Set G) = ⊤) :
     Amenable G ↔ ∀ ε : ℝ, 0 < ε →
@@ -423,7 +434,7 @@ attribute [to_additive existing addAmenable_iff_hasAddFoelnerSets] amenable_iff_
 
 /-- For any measurable space on {lean}`A` with measurable singletons, a discrete additive group
 {lean}`A` is amenable exactly when Mathlib's maximal counting-measure additive Følner filter
-`maxAddFoelner A Measure.count` is nontrivial. -/
+$`\operatorname{maxAddFoelner}(A, \operatorname{count})` is nontrivial. -/
 theorem addAmenable_iff_maxAddFoelner_neBot [MeasurableSpace A] [MeasurableSingletonClass A] :
     AddAmenable A ↔
       NeBot (maxAddFoelner A (MeasureTheory.Measure.count : MeasureTheory.Measure A)) :=
@@ -432,8 +443,8 @@ theorem addAmenable_iff_maxAddFoelner_neBot [MeasurableSpace A] [MeasurableSingl
 attribute [to_additive existing addAmenable_iff_maxAddFoelner_neBot] amenable_iff_maxFoelner_neBot
 
 /-- A discrete additive group is amenable exactly when for every finite $`K \subseteq A` and every
-$`\varepsilon > 0` there is a finite nonempty $`F \subseteq A` with `|(a +ᵥ F) △ F| < ε · |F|` for
-all $`a \in K`. -/
+$`\varepsilon > 0` there is a finite nonempty $`F \subseteq A` with
+$`|(a + F) \mathbin{\triangle} F| < \varepsilon \cdot |F|` for all $`a \in K`. -/
 theorem addAmenable_iff_exists_finset [DecidableEq A] :
     AddAmenable A ↔ ∀ K : Finset A, ∀ ε : ℝ, 0 < ε →
       ∃ F : Finset A, F.Nonempty ∧ ∀ a ∈ K, (#((a +ᵥ F) ∆ F) : ℝ) < ε * #F :=
@@ -443,7 +454,7 @@ attribute [to_additive existing addAmenable_iff_exists_finset] amenable_iff_exis
 
 /-- A discrete additive group generated by {lean}`S` is amenable exactly when for every finite
 $`K \subseteq S` and every $`\varepsilon > 0` there is a finite nonempty $`F \subseteq A` with
-`|(a +ᵥ F) △ F| < ε · |F|` for all $`a \in K`. -/
+$`|(a + F) \mathbin{\triangle} F| < \varepsilon \cdot |F|` for all $`a \in K`. -/
 theorem addAmenable_iff_exists_finset_of_closure_eq_top [DecidableEq A] {S : Set A}
     (hS : AddSubgroup.closure S = ⊤) :
     AddAmenable A ↔ ∀ K : Finset A, (K : Set A) ⊆ S → ∀ ε : ℝ, 0 < ε →
@@ -454,8 +465,8 @@ attribute [to_additive existing addAmenable_iff_exists_finset_of_closure_eq_top]
   amenable_iff_exists_finset_of_closure_eq_top
 
 /-- A discrete additive group generated by a finite set {lean}`S` is amenable exactly when for every
-$`\varepsilon > 0` there is a finite nonempty $`F \subseteq A` with `|(s +ᵥ F) △ F| < ε · |F|` for
-all $`s \in S`. -/
+$`\varepsilon > 0` there is a finite nonempty $`F \subseteq A` with
+$`|(s + F) \mathbin{\triangle} F| < \varepsilon \cdot |F|` for all $`s \in S`. -/
 theorem addAmenable_iff_exists_finset_of_closure_finset_eq_top [DecidableEq A] {S : Finset A}
     (hS : AddSubgroup.closure (S : Set A) = ⊤) :
     AddAmenable A ↔ ∀ ε : ℝ, 0 < ε →

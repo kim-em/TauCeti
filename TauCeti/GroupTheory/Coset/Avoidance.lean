@@ -15,24 +15,29 @@ import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.GroupTheory.Index
 import TauCeti.GroupTheory.Coset.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Avoiding small sets along several surjective homomorphisms
 
-Let `ρ i : Γ →* H i`, for `i` in a finite index type, be surjective homomorphisms onto finite
-groups, and let `B i ⊆ H i`. If the proportions `|B i| / |H i|` add up to less than `1`, then some
-`γ ∈ Γ` has `ρ i γ ∉ B i` for every `i` at once
-(`TauCeti.exists_forall_apply_notMem_of_sum_ncard_div_lt_one`). No independence of the `ρ i` is
-assumed: `Γ` may map onto a diagonal, or any other subdirect product of the `H i`.
+Let $`\rho i` (a group homomorphism from $`\Gamma` to $`H i`), for $`i` in a finite index type, be
+surjective homomorphisms onto finite groups, and let $`B i \subseteq H i`. If the proportions
+$`|B i| / |H i|` add up to less than $`1`, then some $`\gamma \in \Gamma` has
+$`\rho i \gamma \notin B i` for every $`i` at once
+({forward}`TauCeti.exists_forall_apply_notMem_of_sum_ncard_div_lt_one`). No independence of the
+$`\rho i` is assumed: $`\Gamma` may map onto a diagonal, or any other subdirect product of the
+$`H i`.
 
-The image of `Γ` in `∀ i, H i` is a finite group `K`, and each coordinate projection `K → H i` is
-surjective, so all its fibres have the size of its kernel. The elements of `K` whose `i`-th
-coordinate lies in `B i` therefore form the proportion `|B i| / |H i|` of `K`, and these sets
-cannot cover `K` when their proportions add up to less than `1`.
+The image of $`\Gamma` in $`\prod_{i} H i` is a finite group $`K`, and each coordinate projection
+$`K \to H i` is surjective, so all its fibres have the size of its kernel. The elements of $`K`
+whose $`i`-th coordinate lies in $`B i` therefore form the proportion $`|B i| / |H i|` of $`K`, and
+these sets cannot cover $`K` when their proportions add up to less than $`1`.
 
 This is how one finds a single Galois element whose images under several residual representations
 with large image are simultaneously regular, as in the proof of Lemma 8.2 of the OpenAI preprint
-*Modularity of elliptic curves over imaginary quadratic fields* (4 October 2026), where the
+_Modularity of elliptic curves over imaginary quadratic fields_ (4 October 2026), where the
 representations are an elliptic curve and its conjugate, whose joint image need not be the whole
 product.
 -/
@@ -41,9 +46,10 @@ public section
 
 namespace TauCeti
 
-/-- **Avoiding small sets along surjective homomorphisms.** Let `ρ i : Γ →* H i` be finitely many
-surjective homomorphisms onto finite groups and `B i ⊆ H i`. If `∑ i, |B i| / |H i| < 1`, then
-some `γ` has `ρ i γ ∉ B i` for every `i`. The `ρ i` need not be independent. -/
+/-- *Avoiding small sets along surjective homomorphisms.* Let $`\rho i` (a group homomorphism from
+$`\Gamma` to $`H i`) be finitely many surjective homomorphisms onto finite groups and
+$`B i \subseteq H i`. If $`\sum_{i} |B i| / |H i| < 1`, then some $`\gamma` has
+$`\rho i \gamma \notin B i` for every $`i`. The $`\rho i` need not be independent. -/
 theorem exists_forall_apply_notMem_of_sum_ncard_div_lt_one {Γ ι : Type*} [Group Γ] [Fintype ι]
     {H : ι → Type*} [∀ i, Group (H i)] [∀ i, Finite (H i)] (ρ : ∀ i, Γ →* H i)
     (hρ : ∀ i, Function.Surjective (ρ i)) (B : ∀ i, Set (H i))

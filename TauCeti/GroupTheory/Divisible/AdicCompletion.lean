@@ -9,23 +9,25 @@ public import TauCeti.GroupTheory.Divisible.LocalizationAtPrime
 public import TauCeti.RingTheory.AdicCompletion.Regular.Basis
 import TauCeti.RingTheory.AdicCompletion.Basic
 
+set_option doc.verso true
+
 /-!
 # Rational vector spaces associated to completion at a prime
 
-Let `M` be a module without `p`-torsion over a commutative ring in which the integers prime
-to `p` are units. The kernel of the map to the `p`-adic completion is the maximal divisible
+Let $`M` be a module without $`p`-torsion over a commutative ring in which the integers prime
+to $`p` are units. The kernel of the map to the $`p`-adic completion is the maximal divisible
 subgroup. Both this kernel and the cokernel admit rational vector-space structures.
 
-If `P` is the span of lifts of a basis modulo `p`, the quotient of `M` by the sum of `P` and
-the maximal divisible subgroup also admits a rational vector-space structure. This does
-not assert that `P` is a direct summand of `M`. No finiteness hypothesis on the basis is
-required. As in `TauCeti.nonempty_ratModule`, we leave the choice of the unique structure
-local to callers.
+If $`P` is the span of lifts of a basis modulo $`p`, the quotient of $`M` by the sum of $`P` and the
+maximal divisible subgroup also admits a rational vector-space structure. This does not assert that
+$`P` is a direct summand of $`M`. No finiteness hypothesis on the basis is required. As in
+{name (scope := "TauCeti.GroupTheory.Divisible.RatModule")}`TauCeti.nonempty_ratModule`, we leave
+the choice of the unique structure local to callers.
 
 ## References
 
-* C. Weibel, *The K-book*, proof of Proposition VI.7.3 and Warning VI.7.5.
-* C. Weibel, *Algebraic K-theory of rings of integers in local and global fields*,
+* C. Weibel, _The K-book_, proof of Proposition VI.7.3 and Warning VI.7.5.
+* C. Weibel, _Algebraic K-theory of rings of integers in local and global fields_,
   Handbook of K-theory, Corollary 63.
 -/
 
@@ -42,13 +44,13 @@ variable {I : Ideal R} (hI : I = Ideal.span {(p : R)}) (hM : IsSMulRegular M (p 
 
 include hp hR hI hM
 
-/-- For a `p`-torsion-free module over a `ℤ_(p)`-algebra, the kernel of completion at `p`
-is precisely the maximal divisible subgroup. -/
+/-- For a {lean}`p`-torsion-free module over a $`\mathbb{Z}_p`-algebra, the kernel of completion at
+{lean}`p` is precisely the maximal divisible subgroup. -/
 theorem TauCeti.AddCommGroup.maxDivisible_eq_ker_adicCompletionOf :
     maxDivisible M = (LinearMap.ker (of I M)).toAddSubgroup := by
   rw [hI, ker_of_span_singleton, maxDivisible_eq_toAddSubgroup_iInf_pow_smul_top hp hR hM]
 
-/-- The kernel of completion at `p` admits a rational vector-space structure. -/
+/-- The kernel of completion at {lean}`p` admits a rational vector-space structure. -/
 theorem IsSMulRegular.nonempty_ratModule_ker_adicCompletionOf :
     Nonempty (Module ℚ (LinearMap.ker (of I M))) := by
   apply nonempty_ratModule_of_bijective_smul_prime hp hR
@@ -59,7 +61,7 @@ theorem IsSMulRegular.nonempty_ratModule_ker_adicCompletionOf :
   rw [hker] at hy
   exact ⟨⟨y, hy⟩, Subtype.ext ((Nat.cast_smul_eq_nsmul R p y).trans he)⟩
 
-/-- The cokernel of completion at `p` admits a rational vector-space structure. -/
+/-- The cokernel of completion at {lean}`p` admits a rational vector-space structure. -/
 theorem IsSMulRegular.nonempty_ratModule_quotient_range_adicCompletionOf :
     Nonempty (Module ℚ (AdicCompletion I M ⧸ LinearMap.range (of I M))) := by
   rw [hI]

@@ -11,63 +11,70 @@ public import TauCeti.GroupTheory.BranchTuple.Basic
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 import Mathlib.Tactic.Group
 import TauCeti.Data.List.ProdOfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hurwitz action of the braid group on branch tuples
 
-Moving two adjacent branch points of a cover of the line around each other changes its branch
-tuple by a *Hurwitz move*. The `i`-th positive move replaces the adjacent entries
-`(a, b) = (t i, t (i + 1))` by `(a * b * a⁻¹, a)` and leaves the other entries alone; its inverse
-replaces `(a, b)` by `(b, b⁻¹ * a * b)`. The moves satisfy the relations of the Artin braid group,
-so they define the Hurwitz action `TauCeti.BraidGroup r →* Equiv.Perm (BranchTuple r G)`, in which
-the elementary braid `σ i` acts by the `i`-th move.
+Moving two adjacent branch points of a cover of the line around each other changes its branch tuple
+by a _Hurwitz move_. The $`i`-th positive move replaces the adjacent entries
+$`(a, b) = (t(i), t(i + 1))` by $`(a \cdot b \cdot a^{-1}, a)` and leaves the other entries alone;
+its inverse replaces $`(a, b)` by $`(b, b^{-1} \cdot a \cdot b)`. The moves satisfy the relations of
+the Artin braid group, so they define the Hurwitz action
+{forward_lean (ns := TauCeti)}`TauCeti.BraidGroup r →* Equiv.Perm (BranchTuple r G)`, in which the
+elementary braid $`\sigma i` acts by the $`i`-th move.
 
-The Hurwitz action preserves the ordered product exactly (not merely up to conjugacy), the
-generated subgroup exactly, and the multiset of conjugacy classes of the entries. More precisely,
-a braid `b` moves the class of the entry at position `j` to position `permHom r b j`, so the
-ordered list of classes is preserved by pure braids but permuted by the elementary braids. The
-moves commute with homomorphisms applied entrywise, so the action descends to Nielsen classes
-relative to any group of automorphisms.
+The Hurwitz action preserves the ordered product exactly (not merely up to conjugacy), the generated
+subgroup exactly, and the multiset of conjugacy classes of the entries. More precisely, a braid $`b`
+moves the class of the entry at position $`j` to position $`\operatorname{permHom}(r, b, j)`, so the
+ordered list of classes is preserved by pure braids but permuted by the elementary braids. The moves
+commute with homomorphisms applied entrywise, so the action descends to Nielsen classes relative to
+any group of automorphisms.
 
 ## Main definitions
 
-* `TauCeti.BranchTuple.hurwitzMove i`: the `i`-th positive Hurwitz move, as a permutation of
-  branch tuples.
-* `TauCeti.BranchTuple.hurwitzAction`: the Hurwitz action of the braid group on branch tuples.
-* `TauCeti.NielsenClass.hurwitzAction`: the induced action on Nielsen classes.
+* {forward}`TauCeti.BranchTuple.hurwitzMove` $`i`: the $`i`-th positive Hurwitz move, as a
+  permutation of branch tuples.
+* {forward}`TauCeti.BranchTuple.hurwitzAction`: the Hurwitz action of the braid group on branch
+  tuples.
+* {forward}`TauCeti.NielsenClass.hurwitzAction`: the induced action on Nielsen classes.
 
 ## Main results
 
-* `TauCeti.BranchTuple.hurwitzMove_eq_update`: a Hurwitz move as two updates of the tuple.
-* `TauCeti.BranchTuple.hurwitzMove_mul_hurwitzMove_comm` and
-  `TauCeti.BranchTuple.hurwitzMove_braid`: the moves satisfy the braid relations.
-* `TauCeti.BranchTuple.hurwitzAction_sigma`: `σ i` acts by the `i`-th move.
-* `TauCeti.BranchTuple.apply_hurwitzAction_of_apply_hurwitzMove` and
-  `TauCeti.BranchTuple.apply_hurwitzAction_eq_of_invariant`: to show that a map out of branch
-  tuples is equivariant for, or invariant under, the Hurwitz action, it suffices to check single
-  Hurwitz moves.
-* `TauCeti.BranchTuple.product_hurwitzAction`, `TauCeti.BranchTuple.generated_hurwitzAction` and
-  `TauCeti.BranchTuple.classMultiset_hurwitzAction`: the invariants of the action.
-* `TauCeti.BranchTuple.isConj_hurwitzAction_apply`: the entry of `b • t` at position `k` is
-  conjugate to the entry of `t` at position `(permHom r b)⁻¹ k`; in particular pure braids
-  preserve ordered class conditions
-  (`TauCeti.BranchTuple.isConj_hurwitzAction_apply_of_mem_pureSubgroup`).
-* `TauCeti.BranchTuple.hurwitzAction_apply_mem`: the action preserves tuples with entries in a
-  conjugation-invariant set.
-* `TauCeti.BranchTuple.ofFn_hurwitzMove`: the list of entries of a Hurwitz move.
-* `TauCeti.BranchTuple.forall_hurwitzAction_apply_mem_carrier_iff`: the action preserves the
-  condition that every entry lies in a given conjugacy class.
-* `TauCeti.BranchTuple.hurwitzAction_comp`: the action commutes with homomorphisms applied
+* {forward}`TauCeti.BranchTuple.hurwitzMove_eq_update`: a Hurwitz move as two updates of the tuple.
+* {forward}`TauCeti.BranchTuple.hurwitzMove_mul_hurwitzMove_comm` and
+  {forward}`TauCeti.BranchTuple.hurwitzMove_braid`: the moves satisfy the braid relations.
+* {forward}`TauCeti.BranchTuple.hurwitzAction_sigma`: $`\sigma i` acts by the $`i`-th move.
+* {forward}`TauCeti.BranchTuple.apply_hurwitzAction_of_apply_hurwitzMove` and
+  {forward}`TauCeti.BranchTuple.apply_hurwitzAction_eq_of_invariant`: to show that a map out of
+  branch tuples is equivariant for, or invariant under, the Hurwitz action, it suffices to check
+  single Hurwitz moves.
+* {forward}`TauCeti.BranchTuple.product_hurwitzAction`,
+  {forward}`TauCeti.BranchTuple.generated_hurwitzAction` and
+  {forward}`TauCeti.BranchTuple.classMultiset_hurwitzAction`: the invariants of the action.
+* {forward}`TauCeti.BranchTuple.isConj_hurwitzAction_apply`: the entry of $`b \cdot t` at position
+  $`k` is conjugate to the entry of $`t` at position
+  {forward_lean (ns := TauCeti.BraidGroup)}`(permHom r b)⁻¹ k`; in particular pure braids preserve
+  ordered class conditions
+  ({forward}`TauCeti.BranchTuple.isConj_hurwitzAction_apply_of_mem_pureSubgroup`).
+* {forward}`TauCeti.BranchTuple.hurwitzAction_apply_mem`: the action preserves tuples with entries
+  in a conjugation-invariant set.
+* {forward}`TauCeti.BranchTuple.ofFn_hurwitzMove`: the list of entries of a Hurwitz move.
+* {forward}`TauCeti.BranchTuple.forall_hurwitzAction_apply_mem_carrier_iff`: the action preserves
+  the condition that every entry lies in a given conjugacy class.
+* {forward}`TauCeti.BranchTuple.hurwitzAction_comp`: the action commutes with homomorphisms applied
   entrywise, and in particular with simultaneous conjugation
-  (`TauCeti.BranchTuple.hurwitzAction_conjAct_smul`).
+  ({forward}`TauCeti.BranchTuple.hurwitzAction_conjAct_smul`).
 
 ## References
 
-* M. M. Wood, *An algebraic lifting invariant of Ellenberg, Venkatesh, and Westerland*, Res.
+* M. M. Wood, _An algebraic lifting invariant of Ellenberg, Venkatesh, and Westerland_, Res.
   Math. Sci. 8 (2021), §3.
 * J. S. Ellenberg, A. Venkatesh, C. Westerland, *Homological stability for Hurwitz spaces and the
   Cohen-Lenstra conjecture over function fields*, Ann. of Math. 183 (2016), §§2.1–2.2.
-* H. Völklein, *Groups as Galois groups*, Cambridge Stud. Adv. Math. 53 (1996), Chapter 9.
+* H. Völklein, _Groups as Galois groups_, Cambridge Stud. Adv. Math. 53 (1996), Chapter 9.
 -/
 
 public section
@@ -82,9 +89,9 @@ variable {G H : Type*} [Group G] [Group H] {r : ℕ}
 
 /-! ### Hurwitz moves -/
 
-/-- The `i`-th positive Hurwitz move: the adjacent entries `(a, b)` at positions `i` and `i + 1`
-are replaced by `(a * b * a⁻¹, a)`, the other entries are unchanged. The inverse replaces `(a, b)`
-by `(b, b⁻¹ * a * b)`. -/
+/-- The {lean}`i`-th positive Hurwitz move: the adjacent entries $`(a, b)` at positions {lean}`i`
+and $`i + 1` are replaced by $`(a \cdot b \cdot a^{-1}, a)`, the other entries are unchanged. The
+inverse replaces $`(a, b)` by $`(b, b^{-1} \cdot a \cdot b)`. -/
 def hurwitzMove (i : Fin (r - 1)) : Equiv.Perm (BranchTuple r G) where
   toFun t := update (update t (strand i) (t (strand i) * t (strandSucc i) * (t (strand i))⁻¹))
     (strandSucc i) (t (strand i))
@@ -101,7 +108,7 @@ def hurwitzMove (i : Fin (r - 1)) : Equiv.Perm (BranchTuple r G) where
     simp only [update_apply, hne, ↓reduceIte]
     split_ifs with h₁ h₂ <;> subst_vars <;> group
 
-/-- A Hurwitz move updates the adjacent entries at `strand i` and `strandSucc i`. -/
+/-- A Hurwitz move updates the adjacent entries at {lean}`strand i` and {lean}`strandSucc i`. -/
 theorem hurwitzMove_eq_update (i : Fin (r - 1)) (t : BranchTuple r G) :
     hurwitzMove i t = Function.update
       (Function.update t (strand i) (t (strand i) * t (strandSucc i) * (t (strand i))⁻¹))
@@ -239,19 +246,19 @@ theorem hurwitzMove_braid {i j : Fin (r - 1)} (h : (i : ℕ) + 1 = j ∨ (j : �
 
 /-! ### The Hurwitz action -/
 
-/-- The Hurwitz action of the braid group on branch tuples of length `r`, a left action in which
-the elementary braid `σ i` acts by the `i`-th positive Hurwitz move. -/
+/-- The Hurwitz action of the braid group on branch tuples of length {lean}`r`, a left action in
+which the elementary braid $`\sigma i` acts by the $`i`-th positive Hurwitz move. -/
 def hurwitzAction : BraidGroup r →* Equiv.Perm (BranchTuple r G) :=
   BraidGroup.lift hurwitzMove hurwitzMove_mul_hurwitzMove_comm hurwitzMove_braid
 
-/-- The elementary braid `σ i` acts by the `i`-th positive Hurwitz move. -/
+/-- The elementary braid $`\sigma i` acts by the {lean}`i`-th positive Hurwitz move. -/
 @[simp]
 theorem hurwitzAction_sigma (i : Fin (r - 1)) :
     hurwitzAction (sigma i) = hurwitzMove (G := G) i := by
   rw [hurwitzAction, lift_sigma]
 
 /-- A map out of branch tuples intertwining each Hurwitz move with the action of the corresponding
-elementary braid through `ρ` intertwines the whole Hurwitz action with `ρ`. -/
+elementary braid through {lean}`ρ` intertwines the whole Hurwitz action with {lean}`ρ`. -/
 theorem apply_hurwitzAction_of_apply_hurwitzMove {X : Type*} (ρ : BraidGroup r →* Equiv.Perm X)
     {F : BranchTuple r G → X} (h : ∀ i t, F (hurwitzMove i t) = ρ (sigma i) (F t))
     (b : BraidGroup r) (t : BranchTuple r G) : F (hurwitzAction b t) = ρ b (F t) := by
@@ -286,9 +293,9 @@ private theorem drop_ofFn_hurwitzMove (i : Fin (r - 1)) (t : BranchTuple r G) :
   simp only [List.getElem_drop, List.getElem_ofFn]
   exact hurwitzMove_apply_of_ne i t (by simp [Fin.ext_iff]; omega) (by simp [Fin.ext_iff]; omega)
 
-/-- The list of entries of a Hurwitz move: the entries before position `strand i` and after
-position `strandSucc i` are unchanged, and the adjacent pair `(a, b)` between them becomes
-`(a * b * a⁻¹, a)`. -/
+/-- The list of entries of a Hurwitz move: the entries before position {lean}`strand i` and after
+position {lean}`strandSucc i` are unchanged, and the adjacent pair $`(a, b)` between them becomes
+$`(a \cdot b \cdot a^{-1}, a)`. -/
 theorem ofFn_hurwitzMove (i : Fin (r - 1)) (t : BranchTuple r G) :
     List.ofFn (hurwitzMove i t) = (List.ofFn t).take (strand i) ++
       t (strand i) * t (strandSucc i) * (t (strand i))⁻¹ :: t (strand i) ::
@@ -332,8 +339,8 @@ theorem generated_hurwitzMove (i : Fin (r - 1)) (t : BranchTuple r G) :
     · exact apply_mem_generated u _
     · exact apply_mem_generated u _
 
-/-- The entry of a Hurwitz move at position `k` is conjugate to the entry of the original tuple at
-the position exchanged with `k` by the underlying transposition. -/
+/-- The entry of a Hurwitz move at position {lean}`k` is conjugate to the entry of the original
+tuple at the position exchanged with {lean}`k` by the underlying transposition. -/
 theorem isConj_hurwitzMove_apply (i : Fin (r - 1)) (t : BranchTuple r G) (k : Fin r) :
     IsConj (t (transposition i k)) (hurwitzMove i t k) := by
   by_cases h₁ : k = strandSucc i
@@ -358,9 +365,9 @@ theorem generated_hurwitzAction (b : BraidGroup r) (t : BranchTuple r G) :
     generated (hurwitzAction b t) = generated t :=
   apply_hurwitzAction_eq_of_invariant generated_hurwitzMove b t
 
-/-- Under the Hurwitz action of a braid `b`, the entry at position `k` is conjugate to the entry of
-the original tuple at position `(permHom r b)⁻¹ k`: the conjugacy classes of the entries travel
-with the strands of `b`. -/
+/-- Under the Hurwitz action of a braid {lean}`b`, the entry at position {lean}`k` is conjugate to
+the entry of the original tuple at position {lean}`(permHom r b)⁻¹ k`: the conjugacy classes of the
+entries travel with the strands of {lean}`b`. -/
 theorem isConj_hurwitzAction_apply (b : BraidGroup r) (t : BranchTuple r G) (k : Fin r) :
     IsConj (t ((permHom r b)⁻¹ k)) (hurwitzAction b t k) := by
   induction b using sigma_induction_on generalizing t k with
@@ -380,8 +387,8 @@ theorem isConj_hurwitzAction_apply (b : BraidGroup r) (t : BranchTuple r G) (k :
     rw [map_inv, map_inv, inv_inv, Equiv.Perm.inv_def]
     exact h.symm
 
-/-- The Hurwitz action preserves every conjugation-invariant set of entries: if every entry of `t`
-lies in `c`, so does every entry of `b • t`. -/
+/-- The Hurwitz action preserves every conjugation-invariant set of entries: if every entry of
+{lean}`t` lies in {lean}`c`, so does every entry of $`b \cdot t`. -/
 theorem hurwitzAction_apply_mem {c : Set G} (hc : ∀ g : G, ∀ x ∈ c, g * x * g⁻¹ ∈ c)
     {t : BranchTuple r G} (ht : ∀ i, t i ∈ c) (b : BraidGroup r) (k : Fin r) :
     hurwitzAction b t k ∈ c := by
@@ -401,7 +408,8 @@ theorem classMultiset_hurwitzAction (b : BraidGroup r) (t : BranchTuple r G) :
     classMultiset (hurwitzAction b t) = classMultiset t :=
   classMultiset_eq_of_isConj (permHom r b)⁻¹ (isConj_hurwitzAction_apply b t)
 
-/-- All entries of `b • t` lie in a conjugacy class `c` exactly when all entries of `t` do. -/
+/-- All entries of $`b \cdot t` lie in a conjugacy class {lean}`c` exactly when all entries of
+{lean}`t` do. -/
 theorem forall_hurwitzAction_apply_mem_carrier_iff {c : ConjClasses G} (b : BraidGroup r)
     (t : BranchTuple r G) :
     (∀ k, hurwitzAction b t k ∈ c.carrier) ↔ ∀ k, t k ∈ c.carrier := by
@@ -441,7 +449,7 @@ namespace NielsenClass
 
 variable {G : Type*} [Group G] {A : Subgroup (MulAut G)} {r : ℕ}
 
-/-- The Hurwitz action of the braid group on Nielsen classes relative to a group `A` of
+/-- The Hurwitz action of the braid group on Nielsen classes relative to a group {lean}`A` of
 automorphisms, induced by the action on branch tuples. -/
 def hurwitzAction : BraidGroup r →* Equiv.Perm (NielsenClass A r) where
   toFun b := MulAction.orbitRelQuotientCongr (MulEquiv.refl A) (BranchTuple.hurwitzAction b)

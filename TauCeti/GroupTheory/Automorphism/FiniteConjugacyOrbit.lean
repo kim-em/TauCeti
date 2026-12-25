@@ -13,6 +13,9 @@ import TauCeti.GroupTheory.Finiteness
 import TauCeti.GroupTheory.GroupAction.ConjugacyClassHom
 import TauCeti.GroupTheory.GroupAction.Orbit.Basic
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite orbits of conjugacy classes of homomorphisms
@@ -24,18 +27,20 @@ Inner automorphisms act trivially, so the action factors through the outer autom
 
 ## Main declarations
 
-* `TauCeti.HasFiniteConjugacyOrbitUnder`: finiteness of the orbit of a class under pullback.
-* `TauCeti.hasFiniteConjugacyOrbitUnder_iff_finiteIndex`: the orbit-stabilizer criterion.
-* `TauCeti.hasFiniteConjugacyOrbitUnder_iff_outer`: the equivalent condition on the outer orbit.
-* `TauCeti.hasFiniteConjugacyOrbitUnder_comap_map_iff`: for `f : M →* Out(G)` and `Γ ≤ M`,
-  finiteness for the automorphisms representing `f(Γ)` is finiteness of the orbit under `Γ`
-  acting through `f`.
-* `TauCeti.HasFiniteConjugacyOrbitUnder.exists_pow_smul_conjugacyClass_eq`: some positive power of
-  each automorphism of the subgroup fixes the class.
+* {forward}`TauCeti.HasFiniteConjugacyOrbitUnder`: finiteness of the orbit of a class under
+  pullback.
+* {forward}`TauCeti.hasFiniteConjugacyOrbitUnder_iff_finiteIndex`: the orbit-stabilizer criterion.
+* {forward}`TauCeti.hasFiniteConjugacyOrbitUnder_iff_outer`: the equivalent condition on the outer
+  orbit.
+* {forward}`TauCeti.hasFiniteConjugacyOrbitUnder_comap_map_iff`: for a monoid homomorphism $`f` from
+  $`M` to $`\operatorname{Out}(G)` and $`\Gamma \le M`, finiteness for the automorphisms
+  representing $`f(\Gamma)` is finiteness of the orbit under $`\Gamma` acting through $`f`.
+* {forward}`TauCeti.HasFiniteConjugacyOrbitUnder.exists_pow_smul_conjugacyClass_eq`: some positive
+  power of each automorphism of the subgroup fixes the class.
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), Definition 1.1.1. The finite orbit condition on representations of a surface
   group is formulated here for arbitrary source and target groups and a subgroup of source
   automorphisms.
@@ -51,7 +56,7 @@ section MonoidSource
 
 variable {G G' K K' : Type*} [Monoid G] [Monoid G'] [Group K] [Group K']
 
-/-- The conjugacy class of `ρ` has finite orbit under the pullback action of `H`. -/
+/-- The conjugacy class of {lean}`ρ` has finite orbit under the pullback action of {lean}`H`. -/
 def HasFiniteConjugacyOrbitUnder (H : Subgroup (MulAut G)) (ρ : G →* K) : Prop :=
   (orbit H ρ.conjugacyClass).Finite
 
@@ -128,7 +133,8 @@ theorem transport (h : HasFiniteConjugacyOrbitUnder H ρ) (e : G ≃* G') :
   ext x
   simpa using DFunLike.congr_fun hk (e.symm x)
 
-/-- Some positive power of an automorphism in `H` fixes a conjugacy class with finite orbit. -/
+/-- Some positive power of an automorphism in {lean}`H` fixes a conjugacy class with finite orbit.
+-/
 theorem exists_pow_smul_conjugacyClass_eq (h : HasFiniteConjugacyOrbitUnder H ρ) {φ : MulAut G}
     (hφ : φ ∈ H) : ∃ n, 0 < n ∧ (φ ^ n) • ρ.conjugacyClass = ρ.conjugacyClass := by
   rw [hasFiniteConjugacyOrbitUnder_iff_finiteIndex] at h
@@ -136,8 +142,8 @@ theorem exists_pow_smul_conjugacyClass_eq (h : HasFiniteConjugacyOrbitUnder H ρ
     Subgroup.exists_pow_mem_of_index_ne_zero h.index_ne_zero (⟨φ, hφ⟩ : H)
   exact ⟨n, hn, mem_stabilizer_iff.1 hmem⟩
 
-/-- For a commutative target, some positive power of an automorphism in `H` fixes a homomorphism
-with finite orbit. -/
+/-- For a commutative target, some positive power of an automorphism in {lean}`H` fixes a
+homomorphism with finite orbit. -/
 theorem exists_pow_comp_eq [IsMulCommutative K] (h : HasFiniteConjugacyOrbitUnder H ρ)
     {φ : MulAut G} (hφ : φ ∈ H) : ∃ n, 0 < n ∧ ρ.comp (φ ^ n).toMonoidHom = ρ := by
   obtain ⟨n, hn, hfix⟩ := h.exists_pow_smul_conjugacyClass_eq hφ
@@ -237,9 +243,10 @@ theorem hasFiniteConjugacyOrbitUnder_iff_outer :
       exact ConjugacyClass.outerAut_coe_smul _ _
   rw [horbit, HasFiniteConjugacyOrbitUnder]
 
-/-- **Finite orbits under a group of outer automorphisms.** A homomorphism has finite conjugacy
-orbit under the automorphisms whose outer classes come from `Γ` exactly when its class has finite
-orbit under `Γ` acting through `f : M →* Out(G)`. -/
+/-- *Finite orbits under a group of outer automorphisms.* A homomorphism has finite conjugacy orbit
+under the automorphisms whose outer classes come from {lean}`Γ` exactly when its class has finite
+orbit under {lean}`Γ` acting through a monoid homomorphism $`f` from $`M` to
+$`\operatorname{Out}(G)`. -/
 theorem hasFiniteConjugacyOrbitUnder_comap_map_iff {M : Type*} [Group M] (f : M →* OuterAut G)
     (Γ : Subgroup M) (ρ : G →* K) :
     HasFiniteConjugacyOrbitUnder ((Γ.map f).comap (OuterAut.mk (G := G))) ρ ↔

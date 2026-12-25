@@ -10,52 +10,61 @@ public import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.Data.ZMod.ChineseRemainder
 import TauCeti.Data.ZMod.Torsion
 import Mathlib.Algebra.Order.BigOperators.GroupWithZero.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant factors of a finite abelian group
 
-A finite abelian group `A` is isomorphic to `ZMod d₁ × ⋯ × ZMod dₖ` for exactly one list
-`d₁ ∣ d₂ ∣ ⋯ ∣ dₖ` of integers `> 1`, its *invariant factors*; the list is empty exactly for the
-trivial group. Mathlib's structure theorem `AddCommGroup.equiv_directSum_zmod_of_finite` gives the
-decomposition into prime-power cyclic groups, which is unique only up to reordering; the
-divisibility-chain form is a canonical list, and it is the form in which group databases display
-a finite abelian group.
+A finite abelian group $`A` is isomorphic to {forward_lean}`ZMod d₁ × ⋯ × ZMod dₖ` for exactly one
+list $`d_1 \mid d_2 \mid \cdots \mid d_k` of integers $`> 1`, its _invariant factors_; the list is
+empty exactly for the trivial group. Mathlib's structure theorem
+{name}`AddCommGroup.equiv_directSum_zmod_of_finite` gives the decomposition into prime-power cyclic
+groups, which is unique only up to reordering; the divisibility-chain form is a canonical list, and
+it is the form in which group databases display a finite abelian group.
 
-The product over a list `l` is written `(i : Fin l.length) → ZMod l[i]`, indexed by the positions
-of `l`.
+The product over a list $`l` is written
+$`(i : \operatorname{Fin}(\operatorname{length}(l))) \to \operatorname{ZMod}(l[i])`, indexed by the
+positions of $`l`.
 
 ## Main results
 
-* `TauCeti.AddCommGroup.existsUnique_invariantFactors`: existence and uniqueness of the
+* {forward}`TauCeti.AddCommGroup.existsUnique_invariantFactors`: existence and uniqueness of the
   divisibility chain.
-* `TauCeti.AddCommGroup.invariantFactors`: the chain itself, characterized by
-  `invariantFactors_eq_iff`.
-* `TauCeti.AddCommGroup.nonempty_addEquiv_iff_invariantFactors_eq`: two finite abelian groups are
-  isomorphic exactly when they have the same invariant factors.
-* `TauCeti.AddCommGroup.card_torsionBy_eq_prod_map_gcd`: the number of elements killed by `m` is
-  `∏ gcd m dᵢ`.
-* `TauCeti.AddCommGroup.nonempty_addEquiv_iff_card_torsionBy_eq`: the numbers of elements
+* {forward}`TauCeti.AddCommGroup.invariantFactors`: the chain itself, characterized by
+  {forward (full := TauCeti.AddCommGroup.invariantFactors_eq_iff)}`invariantFactors_eq_iff`.
+* {forward}`TauCeti.AddCommGroup.nonempty_addEquiv_iff_invariantFactors_eq`: two finite abelian
+  groups are isomorphic exactly when they have the same invariant factors.
+* {forward}`TauCeti.AddCommGroup.card_torsionBy_eq_prod_map_gcd`: the number of elements killed by
+  $`m` is $`\prod_i \gcd(m, d_i)`.
+* {forward}`TauCeti.AddCommGroup.nonempty_addEquiv_iff_card_torsionBy_eq`: the numbers of elements
   killed by each integer determine the group up to isomorphism.
-* `TauCeti.AddCommGroup.nonempty_torsionBy_addEquiv_pi_zmod_iff`: counts for the divisors of
-  `n` characterize when the `n`-torsion is a product of `r` copies of `ZMod n`.
-* `TauCeti.AddCommGroup.prod_invariantFactors` and `getLast_invariantFactors`: the invariant
-  factors multiply to the order, and the last one is the exponent.
-* `TauCeti.AddCommGroup.invariantFactors_zmod`, `invariantFactors_zmod_prod`: the invariant factors
-  of `ZMod n` and of `ZMod a × ZMod b` with `a ∣ b`.
+* {forward}`TauCeti.AddCommGroup.nonempty_torsionBy_addEquiv_pi_zmod_iff`: counts for the divisors
+  of $`n` characterize when the $`n`-torsion is a product of $`r` copies of {forward_lean}`ZMod n`.
+* {forward}`TauCeti.AddCommGroup.prod_invariantFactors` and
+  {forward (full := TauCeti.AddCommGroup.getLast_invariantFactors)}`getLast_invariantFactors`: the
+  invariant factors multiply to the order, and the last one is the exponent.
+* {forward}`TauCeti.AddCommGroup.invariantFactors_zmod`,
+  {forward (full := TauCeti.AddCommGroup.invariantFactors_zmod_prod)}`invariantFactors_zmod_prod`:
+  the invariant factors of {forward_lean}`ZMod n` and of {forward_lean}`ZMod a × ZMod b` with
+  $`a \mid b`.
 
 ## Proof
 
 Existence: starting from the prime-power decomposition, the cyclic factors are inserted one at a
-time into a divisibility chain, merging `ZMod a × ZMod c` into `ZMod (gcd a c) × ZMod (lcm a c)`
-(`ZMod.nonempty_ringEquiv_gcd_lcm`) down the chain; factors `ZMod 1` are dropped at the end.
-Uniqueness: in `∏ ZMod dᵢ` exactly `∏ gcd m dᵢ` elements are killed by `m`
-(`ZMod.card_torsionBy`), so isomorphic products have the same gcd profile `m ↦ ∏ gcd m dᵢ`. For a
-divisibility chain, evaluating the profile at the largest entry recovers that entry, and
-cancelling its factor `gcd m dₖ` leaves the profile of the rest of the chain.
+time into a divisibility chain, merging {forward_lean}`ZMod a × ZMod c` into
+{forward_lean}`ZMod (gcd a c) × ZMod (lcm a c)` ({name}`ZMod.nonempty_ringEquiv_gcd_lcm`) down the
+chain; factors {lean}`ZMod 1` are dropped at the end. Uniqueness: in
+$`\prod_i \operatorname{ZMod}(d_i)` exactly $`\prod_i \gcd(m, d_i)` elements are killed by $`m`
+({name}`ZMod.card_torsionBy`), so isomorphic products have the same gcd profile
+$`m \mapsto \prod_i \gcd(m, d_i)`. For a divisibility chain, evaluating the profile at the largest
+entry recovers that entry, and cancelling its factor $`\gcd m d_k` leaves the profile of the rest of
+the chain.
 
 ## References
 
-* D. S. Dummit and R. M. Foote, *Abstract Algebra*, third edition, Wiley (2004), §5.2, the
+* D. S. Dummit and R. M. Foote, _Abstract Algebra_, third edition, Wiley (2004), §5.2, the
   Fundamental Theorem of Finitely Generated Abelian Groups in its invariant-factor form.
 -/
 
@@ -63,31 +72,35 @@ public section
 
 namespace TauCeti.AddCommGroup
 
-/-- The product `∏ ZMod dᵢ` over the entries of a list `l`, indexed by the positions of `l`. -/
+/-- The product $`\prod_i \operatorname{ZMod}(d_i)` over the entries of a list {lean}`l`, indexed by
+the positions of {lean}`l`. -/
 private abbrev ZModPi (l : List ℕ) : Type := (i : Fin l.length) → ZMod l[i]
 
-/-- Splitting off the first factor of `ZModPi (d :: l)`. Both `(d :: l)[0]` and
-`(d :: l)[i.succ]` reduce to `d` and `l[i]`, so `Fin.consLinearEquiv` applies directly. -/
+/-- Splitting off the first factor of {lean}`ZModPi (d :: l)`. Both $`(d :: l)[0]` and
+{lean}`fun i : Fin l.length ↦ (d :: l)[i.succ]` reduce to {lean}`d` and $`l[i]`, so
+{name}`Fin.consLinearEquiv` applies directly.
+-/
 private def consAddEquiv (d : ℕ) (l : List ℕ) : ZModPi (d :: l) ≃+ ZMod d × ZModPi l :=
   (Fin.consLinearEquiv ℤ fun i : Fin (l.length + 1) ↦ ZMod (d :: l)[i]).toAddEquiv.symm
 
-/-- The empty product `ZModPi []` is trivial: `[].length` reduces to `0`, so it is indexed by
-`Fin 0`. -/
+/-- The empty product {lean}`ZModPi []` is trivial: {lean}`[].length` reduces to $`0`, so it is
+indexed by {lean}`Fin 0`. -/
 private instance : Unique (ZModPi []) :=
   have : IsEmpty (Fin ([] : List ℕ).length) := inferInstanceAs (IsEmpty (Fin 0))
   Pi.uniqueOfIsEmpty _
 
-/-- `ZModPi [n]` is `ZMod n`. -/
+/-- {lean}`ZModPi [n]` is {lean}`ZMod n`. -/
 private def singletonAddEquiv (n : ℕ) : ZMod n ≃+ ZModPi [n] :=
   AddEquiv.prodUnique.symm.trans (consAddEquiv n []).symm
 
-/-- Insert `a` into a divisibility chain: replace the head `c` by `gcd a c` and insert
-`lcm a c` into the tail. -/
+/-- Insert {lean}`a` into a divisibility chain: replace the head $`c` by $`\gcd(a, c)` and insert
+$`\operatorname{lcm}(a, c)` into the tail. -/
 private def insertChain (a : ℕ) : List ℕ → List ℕ
   | [] => [a]
   | c :: t => a.gcd c :: insertChain (a.lcm c) t
 
-/-- A common divisor of `a` and of the entries of `t` divides every entry of `insertChain a t`. -/
+/-- A common divisor of {lean}`a` and of the entries of {lean}`t` divides every entry of
+{lean}`insertChain a t`. -/
 private theorem dvd_of_mem_insertChain {x a : ℕ} {t : List ℕ} (ha : x ∣ a) (ht : ∀ y ∈ t, x ∣ y) :
     ∀ z ∈ insertChain a t, x ∣ z := by
   induction t generalizing a with
@@ -116,7 +129,7 @@ private theorem ne_zero_of_mem_insertChain {a : ℕ} {t : List ℕ} (ha : a ≠ 
     simp only [insertChain, List.mem_cons, forall_eq_or_imp] at ht ⊢
     exact ⟨Nat.gcd_ne_zero_left ha, ih (Nat.lcm_ne_zero ha ht.1) ht.2⟩
 
-/-- Inserting `a` into `t` multiplies the product of cyclic groups by `ZMod a`. -/
+/-- Inserting {lean}`a` into {lean}`t` multiplies the product of cyclic groups by {lean}`ZMod a`. -/
 private theorem nonempty_addEquiv_insertChain (a : ℕ) (t : List ℕ) :
     Nonempty (ZMod a × ZModPi t ≃+ ZModPi (insertChain a t)) := by
   induction t generalizing a with
@@ -129,7 +142,7 @@ private theorem nonempty_addEquiv_insertChain (a : ℕ) (t : List ℕ) :
       AddEquiv.prodAssoc.trans <| ((AddEquiv.refl _).prodCongr f).trans
       (consAddEquiv _ _).symm⟩
 
-/-- Factors `ZMod 1` are trivial, so they can be dropped. -/
+/-- Factors {lean}`ZMod 1` are trivial, so they can be dropped. -/
 private theorem nonempty_addEquiv_filter (l : List ℕ) :
     Nonempty (ZModPi l ≃+ ZModPi (l.filter (· ≠ 1))) := by
   induction l with
@@ -163,8 +176,8 @@ private theorem exists_pairwise_dvd_addEquiv_pi (ι : Type) [Finite ι] (n : ι 
       ne_zero_of_mem_insertChain (hn none) hl0,
       ⟨RingEquiv.piOptionEquivProd.toAddEquiv.trans (((AddEquiv.refl _).prodCongr f).trans g)⟩⟩
 
-/-- Existence of invariant factors: a finite abelian group is `∏ ZMod dᵢ` for a divisibility
-chain `d₁ ∣ d₂ ∣ ⋯` of integers `> 1`. -/
+/-- Existence of invariant factors: a finite abelian group is $`\prod_i \operatorname{ZMod}(d_i)`
+for a divisibility chain $`d_1 \mid d_2 \mid \cdots` of integers $`> 1`. -/
 private theorem exists_invariantFactors (A : Type*) [AddCommGroup A] [Finite A] :
     ∃ l : List ℕ, l.Pairwise (· ∣ ·) ∧ (∀ d ∈ l, 1 < d) ∧
       Nonempty (A ≃+ ((i : Fin l.length) → ZMod l[i])) := by
@@ -177,12 +190,13 @@ private theorem exists_invariantFactors (A : Type*) [AddCommGroup A] [Finite A] 
   have := hl0 d hd.1
   omega
 
-/-- The gcd profile at `0` is the product of the entries. -/
+/-- The gcd profile at $`0` is the product of the entries. -/
 private theorem prod_map_gcd_zero (l : List ℕ) : (l.map (Nat.gcd 0)).prod = l.prod := by
   rw [show Nat.gcd 0 = id from funext Nat.gcd_zero_left, List.map_id]
 
-/-- If `D :: t` is a chain listed from its largest entry down and `D' :: t'` is a list of
-integers `> 1` with the same gcd profile `m ↦ ∏ gcd m dᵢ`, then `D'` divides `D`. -/
+/-- If $`D :: t` is a chain listed from its largest entry down and $`D' :: t'` is a list of integers
+$`> 1` with the same gcd profile $`m \mapsto \prod_i \gcd(m, d_i)`, then {lean}`D'` divides
+{lean}`D`. -/
 private theorem dvd_of_prod_map_gcd_eq {D D' : ℕ} {t t' : List ℕ}
     (hl : (D :: t).Pairwise (fun a b ↦ b ∣ a)) (h1' : ∀ d ∈ D' :: t', 1 < d)
     (h : ∀ m : ℕ, ((D :: t).map m.gcd).prod = ((D' :: t').map m.gcd).prod) : D' ∣ D := by
@@ -210,8 +224,8 @@ private theorem dvd_of_prod_map_gcd_eq {D D' : ℕ} {t t' : List ℕ}
     omega
   exact hgD ▸ Nat.gcd_dvd_left D D'
 
-/-- The gcd profile `m ↦ ∏ gcd m dᵢ` determines a chain `d₁ ∣ d₂ ∣ ⋯`, listed here from its
-largest entry down, of integers `> 1`. -/
+/-- The gcd profile $`m \mapsto \prod_i \gcd(m, d_i)` determines a chain
+$`d_1 \mid d_2 \mid \cdots`, listed here from its largest entry down, of integers $`> 1`. -/
 private theorem eq_of_prod_map_gcd_eq_of_pairwise_dvd_swap {l l' : List ℕ}
     (hl : l.Pairwise (fun a b ↦ b ∣ a)) (hl' : l'.Pairwise (fun a b ↦ b ∣ a))
     (h1 : ∀ d ∈ l, 1 < d) (h1' : ∀ d ∈ l', 1 < d)
@@ -240,8 +254,8 @@ private theorem eq_of_prod_map_gcd_eq_of_pairwise_dvd_swap {l l' : List ℕ}
           (zero_lt_one.trans (h1 D List.mem_cons_self))) ?_)
       simpa only [List.map_cons, List.prod_cons] using h m
 
-/-- Two divisibility chains `d₁ ∣ d₂ ∣ ⋯` of integers `> 1` with the same gcd profile
-`m ↦ ∏ gcd m dᵢ` are equal. -/
+/-- Two divisibility chains $`d_1 \mid d_2 \mid \cdots` of integers $`> 1` with the same gcd profile
+$`m \mapsto \prod_i \gcd(m, d_i)` are equal. -/
 private theorem eq_of_prod_map_gcd_eq {l l' : List ℕ} (hl : l.Pairwise (· ∣ ·))
     (hl' : l'.Pairwise (· ∣ ·)) (h1 : ∀ d ∈ l, 1 < d) (h1' : ∀ d ∈ l', 1 < d)
     (h : ∀ m : ℕ, (l.map m.gcd).prod = (l'.map m.gcd).prod) : l = l' := by
@@ -250,7 +264,8 @@ private theorem eq_of_prod_map_gcd_eq {l l' : List ℕ} (hl : l.Pairwise (· ∣
     (by simpa using h1') fun m ↦ ?_
   simpa [List.map_reverse, List.prod_reverse] using h m
 
-/-- In `∏ ZMod dᵢ` with all `dᵢ ≠ 0`, the elements killed by `m` number `∏ gcd m dᵢ`. -/
+/-- In $`\prod_i \operatorname{ZMod}(d_i)` with all $`d_i \ne 0`, the elements killed by {lean}`m`
+number $`\prod_i \gcd(m, d_i)`. -/
 private theorem card_torsionBy_zmodPi (l : List ℕ) (hl : ∀ d ∈ l, d ≠ 0) (m : ℕ) :
     Nat.card (AddSubgroup.torsionBy (ZModPi l) (m : ℤ)) = (l.map m.gcd).prod := by
   rw [Nat.card_congr (AddSubgroup.torsionByPiEquiv _ _).toEquiv, Nat.card_pi,
@@ -259,8 +274,9 @@ private theorem card_torsionBy_zmodPi (l : List ℕ) (hl : ∀ d ∈ l, d ≠ 0)
   have : NeZero l[i] := ⟨hl _ (List.getElem_mem _)⟩
   exact ZMod.card_torsionBy m _
 
-/-- **Invariant factors.** A finite abelian group is `∏ ZMod dᵢ` for exactly one divisibility
-chain `d₁ ∣ d₂ ∣ ⋯` of integers `> 1`; the chain is empty for the trivial group. -/
+/-- *Invariant factors.* A finite abelian group is $`\prod_i \operatorname{ZMod}(d_i)` for exactly
+one divisibility chain $`d_1 \mid d_2 \mid \cdots` of integers $`> 1`; the chain is empty for the
+trivial group. -/
 theorem existsUnique_invariantFactors (A : Type*) [AddCommGroup A] [Finite A] :
     ∃! l : List ℕ, l.Pairwise (· ∣ ·) ∧ (∀ d ∈ l, 1 < d) ∧
       Nonempty (A ≃+ ((i : Fin l.length) → ZMod l[i])) := by
@@ -272,15 +288,16 @@ theorem existsUnique_invariantFactors (A : Type*) [AddCommGroup A] [Finite A] :
     ← card_torsionBy_zmodPi l (fun d hd ↦ (h1 d hd).ne_bot) m]
   exact Nat.card_congr (AddEquiv.torsionByCongr (e'.symm.trans e) m).toEquiv
 
-/-- The **invariant factors** of a finite abelian group `A`: the unique divisibility chain
-`d₁ ∣ d₂ ∣ ⋯` of integers `> 1` with `A ≃+ ∏ ZMod dᵢ` (`existsUnique_invariantFactors`). -/
+/-- The *invariant factors* of a finite abelian group {lean}`A`: the unique divisibility chain
+$`d_1 \mid d_2 \mid \cdots` of integers $`> 1` with $`A \simeq_{+} \prod_i \operatorname{ZMod}(d_i)`
+({name}`existsUnique_invariantFactors`). -/
 noncomputable def invariantFactors (A : Type*) [AddCommGroup A] [Finite A] : List ℕ :=
   (existsUnique_invariantFactors A).exists.choose
 
 variable {A B : Type*} [AddCommGroup A] [Finite A] [AddCommGroup B] [Finite B]
 
-/-- The invariant factors are characterized as the divisibility chain of integers `> 1` whose
-cyclic factors multiply to `A`. -/
+/-- The invariant factors are characterized as the divisibility chain of integers $`> 1` whose
+cyclic factors multiply to {lean}`A`. -/
 theorem invariantFactors_eq_iff {l : List ℕ} :
     invariantFactors A = l ↔ l.Pairwise (· ∣ ·) ∧ (∀ d ∈ l, 1 < d) ∧
       Nonempty (A ≃+ ((i : Fin l.length) → ZMod l[i])) :=
@@ -292,7 +309,7 @@ theorem invariantFactors_eq_iff {l : List ℕ} :
 theorem pairwise_dvd_invariantFactors : (invariantFactors A).Pairwise (· ∣ ·) :=
   (invariantFactors_eq_iff.1 rfl).1
 
-/-- Every invariant factor is greater than `1`. -/
+/-- Every invariant factor is greater than $`1`. -/
 theorem one_lt_of_mem_invariantFactors {d : ℕ} (hd : d ∈ invariantFactors A) : 1 < d :=
   (invariantFactors_eq_iff.1 rfl).2.1 d hd
 
@@ -307,7 +324,7 @@ theorem invariantFactors_congr (e : A ≃+ B) : invariantFactors A = invariantFa
   exact invariantFactors_eq_iff.2 ⟨pairwise_dvd_invariantFactors,
     fun _ ↦ one_lt_of_mem_invariantFactors, ⟨e.trans f⟩⟩
 
-/-- **The invariant factors are a complete invariant**: two finite abelian groups are isomorphic
+/-- *The invariant factors are a complete invariant*: two finite abelian groups are isomorphic
 exactly when they have the same invariant factors. -/
 theorem nonempty_addEquiv_iff_invariantFactors_eq :
     Nonempty (A ≃+ B) ↔ invariantFactors A = invariantFactors B := by
@@ -316,7 +333,8 @@ theorem nonempty_addEquiv_iff_invariantFactors_eq :
   obtain ⟨-, -, ⟨f⟩⟩ := invariantFactors_eq_iff.1 h.symm
   exact ⟨e.trans f.symm⟩
 
-/-- The number of elements of `A` killed by `m` is `∏ gcd m dᵢ` over the invariant factors. -/
+/-- The number of elements of {lean}`A` killed by {lean}`m` is $`\prod_i \gcd(m, d_i)` over the
+invariant factors. -/
 theorem card_torsionBy_eq_prod_map_gcd (m : ℕ) :
     Nat.card (AddSubgroup.torsionBy A (m : ℤ)) = ((invariantFactors A).map m.gcd).prod := by
   obtain ⟨e⟩ := nonempty_addEquiv_invariantFactors A
@@ -344,9 +362,9 @@ section TorsionRank
 
 variable {G : Type*} [AddCommGroup G]
 
-/-- For a nonzero natural number `n`, the subgroup killed by `n` is a product of `r` cyclic
-groups of order `n` exactly when every divisor `d` of `n` kills exactly `d ^ r` elements.
-The ambient group can be infinite. -/
+/-- For a nonzero natural number {lean}`n`, the subgroup killed by {lean}`n` is a product of
+{lean}`r` cyclic groups of order {lean}`n` exactly when every divisor $`d` of {lean}`n` kills
+exactly $`d^r` elements. The ambient group can be infinite. -/
 theorem nonempty_torsionBy_addEquiv_pi_zmod_iff {n r : ℕ} (hn : n ≠ 0) :
     Nonempty (AddSubgroup.torsionBy G (n : ℤ) ≃+ (Fin r → ZMod n)) ↔
       ∀ d : ℕ, d ∣ n → Nat.card (AddSubgroup.torsionBy G (d : ℤ)) = d ^ r := by
@@ -402,14 +420,15 @@ theorem getLast_invariantFactors (h : invariantFactors A ≠ []) :
   · exact List.pairwise_iff_getElem.1 pairwise_dvd_invariantFactors _ _ i.isLt hlen hi
   · simp [hi]
 
-/-- A cyclic group `ZMod n` with `n > 1` has the single invariant factor `n`. -/
+/-- A cyclic group {lean}`ZMod n` with $`n > 1` has the single invariant factor {lean}`n`. -/
 @[simp]
 theorem invariantFactors_zmod {n : ℕ} [NeZero n] (hn : n ≠ 1) :
     invariantFactors (ZMod n) = [n] :=
   invariantFactors_eq_iff.2 ⟨List.pairwise_singleton _ _,
     by simpa [Nat.one_lt_iff_ne_zero_and_ne_one] using ⟨NeZero.ne n, hn⟩, ⟨singletonAddEquiv n⟩⟩
 
-/-- For `a ∣ b` with `a > 1`, the group `ZMod a × ZMod b` has invariant factors `[a, b]`. -/
+/-- For $`a \mid b` with $`a > 1`, the group {lean}`ZMod a × ZMod b` has invariant factors
+$`[a, b]`. -/
 @[simp]
 theorem invariantFactors_zmod_prod {a b : ℕ} [NeZero a] [NeZero b] (ha : a ≠ 1) (hab : a ∣ b) :
     invariantFactors (ZMod a × ZMod b) = [a, b] := by

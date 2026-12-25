@@ -7,30 +7,33 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.KazhdanLusztig.Inversion
 public import TauCeti.Algebra.Polynomial.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of Kazhdan–Lusztig polynomials
 
-`TauCeti.PConditions` records the reciprocal characterization of the Kazhdan–Lusztig
+{forward}`TauCeti.PConditions` records the reciprocal characterization of the Kazhdan–Lusztig
 polynomials over the integers, using the native Bruhat order and the constructed
-`CoxeterSystem.rPolynomial`. It requires support on comparable pairs, diagonal one,
+{name}`CoxeterSystem.rPolynomial`. It requires support on comparable pairs, diagonal one,
 the strict half-degree bound, and the reciprocal identity on each finite Bruhat interval.
-The bounded reciprocal is `Polynomial.reflect`, so no negative powers are used.
+The bounded reciprocal is {name}`Polynomial.reflect`, so no negative powers are used.
 
-`TauCeti.PConditions.eq` proves uniqueness by induction on the length difference of the
+{forward}`TauCeti.PConditions.eq` proves uniqueness by induction on the length difference of the
 endpoints. After removing the lower endpoint from the reciprocal sum, all remaining
 entries have smaller length difference. Below half the interval length, the difference
 between a polynomial and its reciprocal determines the polynomial.
 
-The low-degree coefficient recursion `TauCeti.PConditions.coeff_eq_neg_sum` expresses each
+The low-degree coefficient recursion {forward}`TauCeti.PConditions.coeff_eq_neg_sum` expresses each
 coefficient below half the length difference as minus a sum over entries with a strictly larger
 lower endpoint. Together with the Eulerian identity of Bruhat intervals it forces the constant
-coefficient to be one (`TauCeti.PConditions.coeff_zero`). This file does not establish existence
-or consistency of the reciprocal identities.
+coefficient to be one ({forward}`TauCeti.PConditions.coeff_zero`). This file does not establish
+existence or consistency of the reciprocal identities.
 
 ## References
 
-A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
 Theorem 5.1.4.
 -/
 
@@ -43,7 +46,7 @@ namespace TauCeti
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 
 /-- The support, diagonal, degree and reciprocal conditions characterizing the
-Kazhdan–Lusztig polynomial family. The indeterminate `X` is customarily denoted by `q`.
+Kazhdan–Lusztig polynomial family. The indeterminate {name}`X` is customarily denoted by $`q`.
 The degree bound is imposed only for distinct comparable endpoints, so diagonal entries
 are allowed to be one. -/
 structure PConditions (P : W → W → ℤ[X]) : Prop where
@@ -122,7 +125,7 @@ theorem coeff_zero {u v : W} (huv : cs.BruhatLE u v) : (P u v).coeff 0 = 1 := by
     rw [Finset.sum_congr rfl hterm]
     rw [cs.sum_neg_one_pow_length_sub_erase_eq_neg_one huv hne, neg_neg]
 
-/-- The support, diagonal, strict degree and reciprocal conditions in `PConditions` determine
+/-- The support, diagonal, strict degree and reciprocal conditions in {name}`PConditions` determine
 at most one family on an arbitrary Coxeter group. In particular, no finiteness assumption on the
 group is needed. -/
 theorem eq (hQ : PConditions cs Q) : P = Q := by

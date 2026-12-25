@@ -8,13 +8,15 @@ module
 public import TauCeti.GroupTheory.FixedPointCandidate
 public import TauCeti.GroupTheory.FixedSubgroup.FiniteKernel
 
+set_option doc.verso true
+
 /-!
 # Fixed-point candidates through a finite kernel
 
 The fixed-subgroup isomorphism induced by an equivariant surjection with finite, fixed-point-free
 kernel transports the derived subgroup modulo its own centre. This extends the existing
-`TauCeti.FixedPointCandidate.congr` to homomorphisms that need not be injective. It asserts neither
-finiteness nor simplicity of the candidates.
+{name}`TauCeti.FixedPointCandidate.congr` to homomorphisms that need not be injective. It asserts
+neither finiteness nor simplicity of the candidates.
 -/
 
 public section

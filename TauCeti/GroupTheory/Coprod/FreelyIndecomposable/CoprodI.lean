@@ -9,45 +9,48 @@ public import Mathlib.GroupTheory.FreeGroup.Reduce
 public import TauCeti.GroupTheory.Coprod.Basic
 public import TauCeti.GroupTheory.Coprod.FreelyIndecomposable.Basic
 public import TauCeti.GroupTheory.CoprodI.Split
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freely indecomposable groups as free products of many factors
 
-A freely indecomposable group which is a free product `∗ᵢ Mᵢ` of a family of groups is one of the
-`Mᵢ`, provided the family is nonempty or that group is nontrivial. The free group on `X` is freely
-indecomposable exactly when `X` has at most one element, so a freely indecomposable free group
-which is not infinite cyclic is trivial. Hence a freely indecomposable group which is not infinite
-cyclic has no free part in a free product decomposition `P ∗ F` with `F` free, and if it is a free
-product `(∗ᵢ Mᵢ) ∗ F` with `F` free, it is one of the `Mᵢ`, again provided the family is nonempty
-or that group is nontrivial. This is the form in which free indecomposability meets the Kurosh
-decomposition of a group acting on a tree with trivial edge stabilizers, whose factors are vertex
-stabilizers and a free group.
+A freely indecomposable group which is a free product $`\mathop{\ast}_i M_i` of a family of groups
+is one of the $`M_i`, provided the family is nonempty or that group is nontrivial. The free group on
+$`X` is freely indecomposable exactly when $`X` has at most one element, so a freely indecomposable
+free group which is not infinite cyclic is trivial. Hence a freely indecomposable group which is not
+infinite cyclic has no free part in a free product decomposition $`P * F` with $`F` free, and if it
+is a free product $`(\mathop{\ast}_i M_i) * F` with $`F` free, it is one of the $`M_i`, again
+provided the family is nonempty or that group is nontrivial. This is the form in which free
+indecomposability meets the Kurosh decomposition of a group acting on a tree with trivial edge
+stabilizers, whose factors are vertex stabilizers and a free group.
 
 ## Main results
 
-* `TauCeti.IsFreelyIndecomposable.exists_surjective_of_coprodI`,
-  `TauCeti.IsFreelyIndecomposable.exists_surjective_of_coprodI_of_nontrivial`: a freely
-  indecomposable group `G` which is a free product `∗ᵢ Mᵢ` is the image of one of the `Mᵢ`, when
-  the index type is nonempty, respectively when `G` is nontrivial.
-* `TauCeti.isFreelyIndecomposable_freeGroup_iff`: the free group on `X` is freely indecomposable
-  if and only if `X` has at most one element.
-* `TauCeti.IsFreelyIndecomposable.subsingleton_of_isFreeGroup`: a freely indecomposable free group
-  which is not infinite cyclic is trivial.
-* `TauCeti.IsFreelyIndecomposable.subsingleton_of_coprod_of_isFreeGroup`,
-  `TauCeti.IsFreelyIndecomposable.isEmpty_of_coprod_freeGroup`: a freely indecomposable group
-  which is not infinite cyclic has no free part in a free product decomposition `P ∗ F` with `F`
-  free, respectively `P ∗ F(X)`.
-* `TauCeti.IsFreelyIndecomposable.exists_surjective_of_coprodI_coprod_of_isFreeGroup`,
-  `TauCeti.IsFreelyIndecomposable.exists_surjective_of_coprodI_coprod_of_isFreeGroup_of_nontrivial`:
-  a freely indecomposable group `G`, not infinite cyclic, which is a free product `(∗ᵢ Mᵢ) ∗ F`
-  with `F` free is the image of one of the `Mᵢ`, when the index type is nonempty, respectively
-  when `G` is nontrivial.
+* {forward}`TauCeti.IsFreelyIndecomposable.exists_surjective_of_coprodI`,
+  {forward}`TauCeti.IsFreelyIndecomposable.exists_surjective_of_coprodI_of_nontrivial`: a freely
+  indecomposable group $`G` which is a free product $`\mathop{\ast}_i M_i` is the image of one of
+  the $`M_i`, when the index type is nonempty, respectively when $`G` is nontrivial.
+* {forward}`TauCeti.isFreelyIndecomposable_freeGroup_iff`: the free group on $`X` is freely
+  indecomposable if and only if $`X` has at most one element.
+* {forward}`TauCeti.IsFreelyIndecomposable.subsingleton_of_isFreeGroup`: a freely indecomposable
+  free group which is not infinite cyclic is trivial.
+* {forward}`TauCeti.IsFreelyIndecomposable.subsingleton_of_coprod_of_isFreeGroup`,
+  {forward}`TauCeti.IsFreelyIndecomposable.isEmpty_of_coprod_freeGroup`: a freely indecomposable
+  group which is not infinite cyclic has no free part in a free product decomposition $`P * F` with
+  $`F` free, respectively $`P * F(X)`.
+* {forward}`TauCeti.IsFreelyIndecomposable.exists_surjective_of_coprodI_coprod_of_isFreeGroup`,
+  {forward}`TauCeti.IsFreelyIndecomposable.exists_surjective_of_coprodI_coprod_of_isFreeGroup_of_nontrivial`:
+  a freely indecomposable group $`G`, not infinite cyclic, which is a free product
+  $`(\mathop{\ast}_i M_i) * F` with $`F` free is the image of one of the $`M_i`, when the index type
+  is nonempty, respectively when $`G` is nontrivial.
 
 ## References
 
-* V. Guirardel, G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), Introduction
-  (freely indecomposable groups and Grushko decompositions, pp. 1 and 3) and §3.2 (`ℤ` as a
-  freely decomposable group, p. 30).
+* V. Guirardel, G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), Introduction
+  (freely indecomposable groups and Grushko decompositions, pp. 1 and 3) and §3.2 ($`\mathbb{Z}` as
+  a freely decomposable group, p. 30).
 -/
 
 public section
@@ -85,7 +88,8 @@ theorem exists_surjective_of_coprodI_of_nontrivial [Nontrivial G] (hG : IsFreely
 
 end IsFreelyIndecomposable
 
-/-- The free group on `X` is freely indecomposable if and only if `X` has at most one element. -/
+/-- The free group on {lean}`X` is freely indecomposable if and only if {lean}`X` has at most one
+element. -/
 @[simp]
 theorem isFreelyIndecomposable_freeGroup_iff {X : Type*} :
     IsFreelyIndecomposable (FreeGroup X) ↔ Subsingleton X := by
@@ -112,7 +116,7 @@ theorem subsingleton_of_isFreeGroup [IsFreeGroup G] (hG : IsFreelyIndecomposable
   · exact hZ.elim (e.trans FreeGroup.mulEquivIntOfUnique)
 
 /-- If a freely indecomposable group which is not infinite cyclic is the free product of a group
-and of a free group `F`, then `F` is trivial. -/
+and of a free group {lean}`F`, then {lean}`F` is trivial. -/
 theorem subsingleton_of_coprod_of_isFreeGroup {P F : Type*} [Group P] [Group F] [IsFreeGroup F]
     (hG : IsFreelyIndecomposable G) (hZ : IsEmpty (G ≃* Multiplicative ℤ))
     {f : P ∗ F →* G} (hf : Bijective f) : Subsingleton F := by
@@ -125,7 +129,7 @@ theorem subsingleton_of_coprod_of_isFreeGroup {P F : Type*} [Group P] [Group F] 
   · exact hF
 
 /-- If a freely indecomposable group which is not infinite cyclic is the free product of a group
-and of the free group on `X`, then `X` is empty. -/
+and of the free group on {lean}`X`, then {lean}`X` is empty. -/
 theorem isEmpty_of_coprod_freeGroup {P : Type*} [Group P] {X : Type*}
     (hG : IsFreelyIndecomposable G) (hZ : IsEmpty (G ≃* Multiplicative ℤ))
     {f : P ∗ FreeGroup X →* G} (hf : Bijective f) : IsEmpty X :=

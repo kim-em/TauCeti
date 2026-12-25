@@ -9,6 +9,8 @@ public import TauCeti.Computability.Primrec.List
 public import TauCeti.GroupTheory.FreeGroup.Computability
 public import TauCeti.GroupTheory.FreeGroup.Conjugacy.Basic
 
+set_option doc.verso true
+
 /-!
 # Primitive-recursive conjugacy of free-group words
 
@@ -16,13 +18,13 @@ Cyclic reduction and conjugacy testing are primitive recursive over every primit
 encodable alphabet. Inputs may be unreduced: free reduction is followed by cyclic reduction,
 and conjugacy is tested by cyclic permutation. No encoding of free-group elements is needed.
 
-Cyclic reduction is Mathlib's `FreeGroup.reduceCyclically`. Its primitive recursiveness
+Cyclic reduction is Mathlib's {name}`FreeGroup.reduceCyclically`. Its primitive recursiveness
 follows by bounding the number of cancellations at the two ends by the input length.
-The conjugacy criterion is `FreeGroup.isConj_iff_isRotated_reduceCyclically`.
+The conjugacy criterion is {name}`FreeGroup.isConj_iff_isRotated_reduceCyclically`.
 
 ## References
 
-* R. C. Lyndon and P. E. Schupp, *Combinatorial Group Theory*, Chapter I, §1
+* R. C. Lyndon and P. E. Schupp, _Combinatorial Group Theory_, Chapter I, §1
   (cyclic reduction and conjugacy of words).
 -/
 

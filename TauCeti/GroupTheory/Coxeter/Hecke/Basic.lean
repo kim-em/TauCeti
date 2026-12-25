@@ -10,73 +10,84 @@ public import Mathlib.Algebra.RingQuot
 public import Mathlib.RingTheory.Adjoin.Basic
 public import TauCeti.GroupTheory.Coxeter.Matsumoto
 import TauCeti.Algebra.Algebra.Subalgebra.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Iwahori–Hecke algebra of a Coxeter matrix
 
-For a Coxeter matrix `M` on an index type `B`, a commutative semiring `R` and a parameter `c : R`,
-the Iwahori–Hecke algebra `M.HeckeAlgebra c` is the associative unital `R`-algebra on generators
-`T i`, `i : B`, subject to
+For a Coxeter matrix $`M` on an index type $`B`, a commutative semiring $`R` and a parameter
+$`c : R`, the Iwahori–Hecke algebra {forward}`CoxeterMatrix.HeckeAlgebra` of $`M` with parameter
+$`c` is the associative unital $`R`-algebra on generators $`T(i)`, $`i : B`, subject to
 
-* the quadratic relation `T i * T i = c • T i + 1`, and
-* the braid relations: for all `i` and `j`, the two alternating words in `T i` and `T j` of length
-  `M i j` have the same product (no relation when `M i j = 0`, read as `∞`).
+* the quadratic relation $`T(i) \cdot T(i) = c \cdot T(i) + 1`, and
+* the braid relations: for all $`i` and $`j`, the two alternating words in $`T(i)` and $`T(j)` of
+  length {forward_lean (ns := CoxeterMatrix.HeckeAlgebra.Rel)}`M i j` have the same product (no
+  relation when {forward_lean (ns := CoxeterMatrix.HeckeAlgebra.Rel)}`M i j = 0`, read as
+  $`\infty`).
 
-It is built as the quotient of `FreeAlgebra R B` by these relations, which makes the universal
-property `CoxeterMatrix.HeckeAlgebra.lift` available. When `c = v - v⁻¹` for a unit `v`, the
-quadratic relation is `(T i - v) * (T i + v⁻¹) = 0`
-(`CoxeterMatrix.HeckeAlgebra.T_sub_algebraMap_mul_T_add_algebraMap_eq_zero`): this is the
-equal-parameter Hecke algebra over `ℤ[v, v⁻¹]` in the normalisation of Kazhdan and Lusztig. At
-`c = 0` the defining relations are the Coxeter relations of the simple reflections.
+It is built as the quotient of the free algebra {name}`FreeAlgebra` over $`R` on $`B` by these
+relations, which makes the universal property {forward}`CoxeterMatrix.HeckeAlgebra.lift` available.
+When $`c = v - v^{-1}` for a unit $`v`, the quadratic relation is
+$`(T(i) - v) \cdot (T(i) + v^{-1}) = 0`
+({forward}`CoxeterMatrix.HeckeAlgebra.T_sub_algebraMap_mul_T_add_algebraMap_eq_zero`): this is the
+equal-parameter Hecke algebra over $`\mathbb{Z}[v, v^{-1}]` in the normalisation of Kazhdan and
+Lusztig. At $`c = 0` the defining relations are the Coxeter relations of the simple reflections.
 
-Let `cs : CoxeterSystem M W` be a Coxeter system with Coxeter matrix `M`. For `w : W` the element
-`CoxeterMatrix.HeckeAlgebra.Tw c cs w`, usually written `T_w`, is the product
-`T i₁ * ⋯ * T iₖ` along any reduced expression `w = s i₁ ⋯ s iₖ`; by Matsumoto's theorem
-(`TauCeti.existsUnique_reducedWordLift`) it does not depend on the reduced expression. The
-elements `T_w` multiply by the length rule: `T_v * T_w = T_(v * w)` when lengths add, and
+Let $`cs`, of type {name}`CoxeterSystem` for $`M` and $`W`, be a Coxeter system with Coxeter matrix
+$`M`. For $`w : W` the element {forward}`CoxeterMatrix.HeckeAlgebra.Tw` applied to $`c`, $`cs` and
+$`w`, usually written $`T_w`, is the product $`T(i_1) \cdots T(i_k)` along any reduced expression
+$`w = s i_1 \cdots s i_k`; by Matsumoto's theorem ({name}`TauCeti.existsUnique_reducedWordLift`) it
+does not depend on the reduced expression. The elements $`T_w` multiply by the length rule:
+$`T_v \cdot T_w = T_{v \cdot w}` when lengths add, and
 
-* `T i * T_w = T_(s i * w)` if `ℓ (s i * w) = ℓ w + 1`, and
-* `T i * T_w = c • T_w + T_(s i * w)` if `ℓ (s i * w) < ℓ w`,
+* $`T(i) \cdot T_w = T_{s(i) \cdot w}` if $`\mathcal{l}(s(i) \cdot w) = \mathcal{l}(w) + 1`, and
+* $`T(i) \cdot T_w = c \cdot T_w + T_{s(i) \cdot w}` if
+  $`\mathcal{l}(s(i) \cdot w) < \mathcal{l}(w)`,
 
-with the mirror statements on the right. Consequently the elements `T_w` span the Hecke algebra as
-an `R`-module. That they are linearly independent, so form a basis, is proved in
-`TauCeti.GroupTheory.Coxeter.Hecke.Basis`.
+with the mirror statements on the right. Consequently the elements $`T_w` span the Hecke algebra as
+an $`R`-module. That they are linearly independent, so form a basis, is proved in
+{module -checked}`TauCeti.GroupTheory.Coxeter.Hecke.Basis`.
 
 ## Main definitions
 
-* `CoxeterMatrix.HeckeAlgebra.Rel`: the defining relations on the free algebra.
-* `CoxeterMatrix.HeckeAlgebra`: the Iwahori–Hecke algebra of `M` with parameter `c`.
-* `CoxeterMatrix.HeckeAlgebra.T`: the generators.
-* `CoxeterMatrix.HeckeAlgebra.lift`: the universal property.
-* `CoxeterMatrix.HeckeAlgebra.unitT`: over a commutative ring, the generators as units.
-* `CoxeterMatrix.HeckeAlgebra.Tw`: the element `T_w` attached to an element `w` of a Coxeter
-  system.
+* {forward}`CoxeterMatrix.HeckeAlgebra.Rel`: the defining relations on the free algebra.
+* {forward}`CoxeterMatrix.HeckeAlgebra`: the Iwahori–Hecke algebra of $`M` with parameter $`c`.
+* {forward}`CoxeterMatrix.HeckeAlgebra.T`: the generators.
+* {forward}`CoxeterMatrix.HeckeAlgebra.lift`: the universal property.
+* {forward}`CoxeterMatrix.HeckeAlgebra.unitT`: over a commutative ring, the generators as units.
+* {forward}`CoxeterMatrix.HeckeAlgebra.Tw`: the element $`T_w` attached to an element $`w` of a
+  Coxeter system.
 
 ## Main results
 
-* `CoxeterMatrix.HeckeAlgebra.T_mul_self` and `CoxeterMatrix.HeckeAlgebra.prod_map_T_braidWord`:
-  the defining relations.
-* `CoxeterMatrix.HeckeAlgebra.lift_T` and `CoxeterMatrix.HeckeAlgebra.hom_ext`: the universal
-  property.
-* `CoxeterMatrix.HeckeAlgebra.Tw_wordProd`: `T_w` is the product of the generators along any
-  reduced expression of `w`.
-* `CoxeterMatrix.HeckeAlgebra.Tw_mul_Tw`: `T_v * T_w = T_(v * w)` when `ℓ (v * w) = ℓ v + ℓ w`.
-* `CoxeterMatrix.HeckeAlgebra.T_mul_Tw_of_isLeftDescent` and its three companions: multiplication
-  of `T_w` by a generator.
-* `CoxeterMatrix.HeckeAlgebra.mul_mem_span_image_Tw`: the subalgebra generated by the `T i`,
-  `i ∈ J`, preserves the span of the `T_w`, `w ∈ S`, when `S` is stable under the `s i`, `i ∈ J`.
-* `CoxeterMatrix.HeckeAlgebra.span_range_Tw`: the elements `T_w` span the Hecke algebra.
-* `CoxeterMatrix.HeckeAlgebra.inverse_Tw_inv_of_isRightDescent`: over a commutative ring, the
-  inverse of `T_(w⁻¹)` in terms of that of `T_((w * s i)⁻¹)`.
+* {forward}`CoxeterMatrix.HeckeAlgebra.T_mul_self` and
+  {forward}`CoxeterMatrix.HeckeAlgebra.prod_map_T_braidWord`: the defining relations.
+* {forward}`CoxeterMatrix.HeckeAlgebra.lift_T` and {forward}`CoxeterMatrix.HeckeAlgebra.hom_ext`:
+  the universal property.
+* {forward}`CoxeterMatrix.HeckeAlgebra.Tw_wordProd`: $`T_w` is the product of the generators along
+  any reduced expression of $`w`.
+* {forward}`CoxeterMatrix.HeckeAlgebra.Tw_mul_Tw`: $`T_v \cdot T_w = T_{v \cdot w}` when
+  $`\mathcal{l}(v \cdot w) = \mathcal{l}(v) + \mathcal{l}(w)`.
+* {forward}`CoxeterMatrix.HeckeAlgebra.T_mul_Tw_of_isLeftDescent` and its three companions:
+  multiplication of $`T_w` by a generator.
+* {forward}`CoxeterMatrix.HeckeAlgebra.mul_mem_span_image_Tw`: the subalgebra generated by the
+  $`T(i)`, $`i \in J`, preserves the span of the $`T_w`, $`w \in S`, when $`S` is stable under the
+  $`s(i)`, $`i \in J`.
+* {forward}`CoxeterMatrix.HeckeAlgebra.span_range_Tw`: the elements $`T_w` span the Hecke algebra.
+* {forward}`CoxeterMatrix.HeckeAlgebra.inverse_Tw_inv_of_isRightDescent`: over a commutative ring,
+  the inverse of $`T_{w^{-1}}` in terms of that of $`T_{(w \cdot s(i))^{-1}}`.
 
 ## References
 
-* N. Iwahori, *On the structure of a Hecke ring of a Chevalley group over a finite field*,
+* N. Iwahori, _On the structure of a Hecke ring of a Chevalley group over a finite field_,
   J. Fac. Sci. Univ. Tokyo Sect. I 10 (1964), 215–236.
-* D. Kazhdan and G. Lusztig, *Representations of Coxeter groups and Hecke algebras*,
+* D. Kazhdan and G. Lusztig, _Representations of Coxeter groups and Hecke algebras_,
   Invent. Math. 53 (1979), 165–184.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 7.1.
-* The quotient presentation and universal-property API follow `TauCeti.TypeAHeckeAlgebra`, the
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 7.1.
+* The quotient presentation and universal-property API follow
+  {name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Finite")}`TauCeti.TypeAHeckeAlgebra`, the
   type-A case of this construction.
 -/
 
@@ -90,10 +101,10 @@ variable {B : Type*} (M : CoxeterMatrix B) {R : Type*} [CommSemiring R] (c : R)
 
 namespace HeckeAlgebra
 
-/-- The defining relations of the Iwahori–Hecke algebra of the Coxeter matrix `M` with parameter
-`c`, as a relation on the free algebra over `B`: the quadratic relation `T i * T i = c • T i + 1`,
-and the braid relation equating the products of the two alternating words of length `M i j` in
-`T i` and `T j`. -/
+/-- The defining relations of the Iwahori–Hecke algebra of the Coxeter matrix {name}`M` with
+parameter {lean}`c`, as a relation on the free algebra over {lean}`B`: the quadratic relation
+$`T(i) \cdot T(i) = c \cdot T(i) + 1`, and the braid relation equating the products of the two
+alternating words of length {forward_lean}`M i j` in $`T(i)` and $`T(j)`. -/
 inductive Rel : FreeAlgebra R B → FreeAlgebra R B → Prop
   | mul_self (i : B) :
       Rel (FreeAlgebra.ι R i * FreeAlgebra.ι R i) (c • FreeAlgebra.ι R i + 1)
@@ -103,8 +114,9 @@ inductive Rel : FreeAlgebra R B → FreeAlgebra R B → Prop
 
 end HeckeAlgebra
 
-/-- The Iwahori–Hecke algebra of the Coxeter matrix `M` over `R` with quadratic parameter `c`:
-the free `R`-algebra on `B` modulo `CoxeterMatrix.HeckeAlgebra.Rel`. -/
+/-- The Iwahori–Hecke algebra of the Coxeter matrix {name}`M` over {lean}`R` with quadratic
+parameter {lean}`c`: the free {lean}`R`-algebra on {lean}`B` modulo
+{name}`CoxeterMatrix.HeckeAlgebra.Rel`. -/
 @[expose] def HeckeAlgebra : Type _ := RingQuot (HeckeAlgebra.Rel M c)
 
 instance : Semiring (M.HeckeAlgebra c) :=
@@ -113,7 +125,8 @@ instance : Semiring (M.HeckeAlgebra c) :=
 instance {R : Type*} [CommRing R] (c : R) : Ring (M.HeckeAlgebra c) :=
   inferInstanceAs (Ring (RingQuot (HeckeAlgebra.Rel M c)))
 
-/-- The Hecke algebra over `R` is an algebra over every ring that `R` is an algebra over. -/
+/-- The Hecke algebra over {lean}`R` is an algebra over every ring that {lean}`R` is an algebra
+over. -/
 instance (priority := 900) HeckeAlgebra.instAlgebra' {S : Type*} [CommSemiring S]
     [Algebra S R] : Algebra S (M.HeckeAlgebra c) :=
   inferInstanceAs (Algebra S (RingQuot (HeckeAlgebra.Rel M c)))
@@ -130,7 +143,7 @@ namespace HeckeAlgebra
 def mkAlgHom : FreeAlgebra R B →ₐ[R] M.HeckeAlgebra c :=
   RingQuot.mkAlgHom R (Rel M c)
 
-/-- The generator `T i` of the Hecke algebra, attached to the simple reflection `s i`. -/
+/-- The generator $`T(i)` of the Hecke algebra, attached to the simple reflection $`s(i)`. -/
 def T (i : B) : M.HeckeAlgebra c :=
   mkAlgHom M c (FreeAlgebra.ι R i)
 
@@ -154,8 +167,8 @@ theorem T_mul_self (i : B) : T M c i * T M c i = c • T M c i + 1 := by
   simpa only [map_mul, map_add, map_smul, map_one, mkAlgHom_ι] using
     mkAlgHom_rel (Rel.mul_self (M := M) (c := c) i)
 
-/-- **The braid relations**: the two alternating words of length `M i j` in the generators `T i`
-and `T j` have the same product. -/
+/-- *The braid relations*: the two alternating words of length {lean}`M i j` in the generators
+$`T(i)` and $`T(j)` have the same product. -/
 theorem prod_map_T_braidWord (i j : B) :
     ((braidWord M i j).map (T M c)).prod = ((braidWord M j i).map (T M c)).prod := by
   have h := mkAlgHom_rel (Rel.braid (M := M) (c := c) i j)
@@ -165,9 +178,9 @@ section Lift
 
 variable {M c} {A : Type*} [Semiring A] [Algebra R A]
 
-/-- The universal property of the Hecke presentation: a family in an `R`-algebra indexed by `B`
-satisfying the quadratic relation and the braid relations of `M` extends to an algebra map out of
-`M.HeckeAlgebra c`. -/
+/-- The universal property of the Hecke presentation: a family in an {lean}`R`-algebra indexed by
+{lean}`B` satisfying the quadratic relation and the braid relations of {name}`M` extends to an
+algebra map out of {lean}`M.HeckeAlgebra c`. -/
 def lift (f : B → A) (hself : ∀ i, f i * f i = c • f i + 1)
     (hbraid : ∀ i j, ((braidWord M i j).map f).prod = ((braidWord M j i).map f).prod) :
     M.HeckeAlgebra c →ₐ[R] A :=
@@ -177,7 +190,7 @@ def lift (f : B → A) (hself : ∀ i, f i * f i = c • f i + 1)
     · simpa only [map_list_prod, List.map_map, Function.comp_def, FreeAlgebra.lift_ι_apply]
         using hbraid i j⟩
 
-/-- The algebra map built by `CoxeterMatrix.HeckeAlgebra.lift` takes each generator to its
+/-- The algebra map built by {name}`CoxeterMatrix.HeckeAlgebra.lift` takes each generator to its
 prescribed value. -/
 @[simp]
 theorem lift_T (f : B → A) (hself) (hbraid) (i : B) : lift f hself hbraid (T M c i) = f i :=
@@ -191,7 +204,7 @@ theorem hom_ext {F G : M.HeckeAlgebra c →ₐ[R] A} (h : ∀ i, F (T M c i) = G
 
 end Lift
 
-/-- The generators generate the Hecke algebra as an `R`-algebra. -/
+/-- The generators generate the Hecke algebra as an {lean}`R`-algebra. -/
 theorem adjoin_range_T : Algebra.adjoin R (Set.range (T M c)) = ⊤ := by
   have hrange : Set.range (T M c) = mkAlgHom M c '' Set.range (FreeAlgebra.ι R (X := B)) := by
     simp only [← Set.range_comp, Function.comp_def, mkAlgHom_ι]
@@ -202,7 +215,7 @@ section Ring
 
 variable {R : Type*} [CommRing R] (c : R)
 
-/-- The generator `T i` as a unit. Its inverse is `T i - c`, by the quadratic relation. -/
+/-- The generator $`T(i)` as a unit. Its inverse is $`T(i) - c`, by the quadratic relation. -/
 def unitT (i : B) : (M.HeckeAlgebra c)ˣ where
   val := T M c i
   inv := T M c i - algebraMap R _ c
@@ -211,20 +224,20 @@ def unitT (i : B) : (M.HeckeAlgebra c)ˣ where
   inv_val := by
     rw [sub_mul, ← Algebra.smul_def, T_mul_self, add_sub_cancel_left]
 
-/-- The underlying element of `unitT M c i` is the generator `T M c i`. -/
+/-- The underlying element of {lean}`unitT M c i` is the generator {lean}`T M c i`. -/
 @[simp]
 theorem val_unitT (i : B) : (unitT M c i : M.HeckeAlgebra c) = T M c i := (rfl)
 
-/-- The inverse of the generator `T i` is `T i - c`. -/
+/-- The inverse of the generator $`T(i)` is $`T(i) - c`. -/
 @[simp]
 theorem val_inv_unitT (i : B) :
     ↑(unitT M c i)⁻¹ = T M c i - algebraMap R (M.HeckeAlgebra c) c := (rfl)
 
-/-- Each generator `T i` is invertible. -/
+/-- Each generator $`T(i)` is invertible. -/
 theorem isUnit_T (i : B) : IsUnit (T M c i) := (unitT M c i).isUnit
 
-/-- With the normalised parameter `c = v - v⁻¹`, the quadratic relation reads
-`(T i - v) * (T i + v⁻¹) = 0`. -/
+/-- With the normalised parameter $`c = v - v^{-1}`, the quadratic relation reads
+$`(T(i) - v) \cdot (T(i) + v^{-1}) = 0`. -/
 theorem T_sub_algebraMap_mul_T_add_algebraMap_eq_zero (v : Rˣ) (i : B) :
     (T M ((v : R) - ↑v⁻¹) i - algebraMap R _ (v : R)) *
         (T M ((v : R) - ↑v⁻¹) i + algebraMap R _ (↑v⁻¹ : R)) = 0 := by
@@ -241,16 +254,17 @@ section Tw
 
 variable {M} {W : Type*} [Group W] (cs : CoxeterSystem M W)
 
-/-- The element `T_w` of the Hecke algebra attached to an element `w` of a Coxeter system with
-Coxeter matrix `M`: the product of the generators `T i` along a reduced expression of `w`. It is
-the reduced-word lift of Matsumoto's theorem (`TauCeti.existsUnique_reducedWordLift`), so it does
-not depend on the reduced expression (`CoxeterMatrix.HeckeAlgebra.Tw_wordProd`). -/
+/-- The element $`T_w` of the Hecke algebra attached to an element {lean}`w` of a Coxeter system
+with Coxeter matrix {name}`M`: the product of the generators $`T(i)` along a reduced expression of
+{lean}`w`. It is the reduced-word lift of Matsumoto's theorem
+({name}`TauCeti.existsUnique_reducedWordLift`), so it does not depend on the reduced expression
+({forward}`CoxeterMatrix.HeckeAlgebra.Tw_wordProd`). -/
 noncomputable def Tw (w : W) : M.HeckeAlgebra c :=
   (TauCeti.existsUnique_reducedWordLift cs (T M c) (prod_map_T_braidWord M c)).exists.choose w
 
 variable {c cs}
 
-/-- `T_w` is the product of the generators along any reduced expression of `w`. -/
+/-- $`T_w` is the product of the generators along any reduced expression of $`w`. -/
 theorem Tw_wordProd {ω : List B} (hω : cs.IsReduced ω) :
     Tw c cs (cs.wordProd ω) = (ω.map (T M c)).prod :=
   (TauCeti.existsUnique_reducedWordLift cs (T M c)
@@ -258,19 +272,20 @@ theorem Tw_wordProd {ω : List B} (hω : cs.IsReduced ω) :
 
 variable (c cs)
 
-/-- The element `T_w` attached to the identity is `1`. -/
+/-- The element $`T_w` attached to the identity is $`1`. -/
 @[simp]
 theorem Tw_one : Tw c cs (1 : W) = 1 := by
   simpa using Tw_wordProd (c := c) (cs := cs) (ω := []) (by simp [CoxeterSystem.IsReduced])
 
-/-- The element `T_w` attached to a simple reflection is the corresponding generator. -/
+/-- The element $`T_w` attached to a simple reflection is the corresponding generator. -/
 @[simp]
 theorem Tw_simple (i : B) : Tw c cs (cs.simple i) = T M c i := by
   simpa using Tw_wordProd (c := c) (cs := cs) (ω := [i]) (by simp [CoxeterSystem.IsReduced])
 
 variable {c cs}
 
-/-- **Length additivity.** If `ℓ (v * w) = ℓ v + ℓ w`, then `T_v * T_w = T_(v * w)`. -/
+/-- *Length additivity.* If $`\mathcal{l}(v \cdot w) = \mathcal{l}(v) + \mathcal{l}(w)`, then
+$`T_v \cdot T_w = T_{v \cdot w}`. -/
 theorem Tw_mul_Tw {v w : W} (h : cs.length (v * w) = cs.length v + cs.length w) :
     Tw c cs v * Tw c cs w = Tw c cs (v * w) := by
   obtain ⟨ω, hω, rfl⟩ := cs.exists_isReduced v
@@ -280,22 +295,22 @@ theorem Tw_mul_Tw {v w : W} (h : cs.length (v * w) = cs.length v + cs.length w) 
   rw [← wordProd_append, Tw_wordProd hω, Tw_wordProd hω', Tw_wordProd hred, List.map_append,
     List.prod_append]
 
-/-- **Left multiplication, length increase.** If `s i * w` is longer than `w`, then
-`T i * T_w = T_(s i * w)`. -/
+/-- *Left multiplication, length increase.* If $`s(i) \cdot w` is longer than {lean}`w`, then
+$`T(i) \cdot T_w = T_{s(i) \cdot w}`. -/
 theorem T_mul_Tw_of_not_isLeftDescent {w : W} {i : B} (h : ¬cs.IsLeftDescent w i) :
     T M c i * Tw c cs w = Tw c cs (cs.simple i * w) := by
   rw [← Tw_simple c cs, Tw_mul_Tw]
   rw [cs.not_isLeftDescent_iff.mp h, length_simple, add_comm]
 
-/-- **Right multiplication, length increase.** If `w * s i` is longer than `w`, then
-`T_w * T i = T_(w * s i)`. -/
+/-- *Right multiplication, length increase.* If $`w \cdot s(i)` is longer than {lean}`w`, then
+$`T_w \cdot T(i) = T_{w \cdot s(i)}`. -/
 theorem Tw_mul_T_of_not_isRightDescent {w : W} {i : B} (h : ¬cs.IsRightDescent w i) :
     Tw c cs w * T M c i = Tw c cs (w * cs.simple i) := by
   rw [← Tw_simple c cs, Tw_mul_Tw]
   rw [cs.not_isRightDescent_iff.mp h, length_simple]
 
-/-- **Left multiplication, length decrease.** If `s i * w` is shorter than `w`, then
-`T i * T_w = c • T_w + T_(s i * w)`. -/
+/-- *Left multiplication, length decrease.* If $`s(i) \cdot w` is shorter than {lean}`w`, then
+$`T(i) \cdot T_w = c \cdot T_w + T_{s(i) \cdot w}`. -/
 theorem T_mul_Tw_of_isLeftDescent {w : W} {i : B} (h : cs.IsLeftDescent w i) :
     T M c i * Tw c cs w = c • Tw c cs w + Tw c cs (cs.simple i * w) := by
   have hw : Tw c cs w = T M c i * Tw c cs (cs.simple i * w) := by
@@ -304,8 +319,8 @@ theorem T_mul_Tw_of_isLeftDescent {w : W} {i : B} (h : cs.IsLeftDescent w i) :
   conv_lhs => rw [hw]
   rw [← mul_assoc, T_mul_self, add_mul, one_mul, smul_mul_assoc, ← hw]
 
-/-- **Right multiplication, length decrease.** If `w * s i` is shorter than `w`, then
-`T_w * T i = c • T_w + T_(w * s i)`. -/
+/-- *Right multiplication, length decrease.* If $`w \cdot s(i)` is shorter than {lean}`w`, then
+$`T_w \cdot T(i) = c \cdot T_w + T_{w \cdot s(i)}`. -/
 theorem Tw_mul_T_of_isRightDescent {w : W} {i : B} (h : cs.IsRightDescent w i) :
     Tw c cs w * T M c i = c • Tw c cs w + Tw c cs (w * cs.simple i) := by
   have hw : Tw c cs w = Tw c cs (w * cs.simple i) * T M c i := by
@@ -326,8 +341,8 @@ theorem T_mul_Tw_eq_Tw_mul_T {w : W} {i j : B}
   · rw [T_mul_Tw_of_not_isLeftDescent hi,
       Tw_mul_T_of_not_isRightDescent (fun hj ↦ hi (hd.mpr hj)), h]
 
-/-- Left multiplication by a generator `T i` preserves the span of the elements `T_w` for `w` in a
-set `S` that is closed under left multiplication by the simple reflection `s i`. -/
+/-- Left multiplication by a generator $`T(i)` preserves the span of the elements $`T_w` for $`w` in
+a set {lean}`S` that is closed under left multiplication by the simple reflection $`s(i)`. -/
 theorem T_mul_mem_span_image_Tw {S : Set W} {i : B} (hS : ∀ w ∈ S, cs.simple i * w ∈ S)
     {x : M.HeckeAlgebra c} (hx : x ∈ Submodule.span R (Tw c cs '' S)) :
     T M c i * x ∈ Submodule.span R (Tw c cs '' S) := by
@@ -344,9 +359,9 @@ theorem T_mul_mem_span_image_Tw {S : Set W} {i : B} (hS : ∀ w ∈ S, cs.simple
   | add _ _ _ _ hy hz => simpa only [mul_add] using add_mem hy hz
   | smul r _ _ hy => simpa only [mul_smul_comm] using Submodule.smul_mem _ r hy
 
-/-- Let `S ⊆ W` be closed under left multiplication by the simple reflections `s i`, `i ∈ J`. Then
-the subalgebra generated by the generators `T i`, `i ∈ J`, multiplies the span of the elements
-`T_w`, `w ∈ S`, into itself. -/
+/-- Let $`S \subseteq W` be closed under left multiplication by the simple reflections $`s(i)`,
+$`i \in J`. Then the subalgebra generated by the generators $`T(i)`, $`i \in J`, multiplies the span
+of the elements $`T_w`, $`w \in S`, into itself. -/
 theorem mul_mem_span_image_Tw {J : Set B} {S : Set W} (hS : ∀ i ∈ J, ∀ w ∈ S, cs.simple i * w ∈ S)
     {x y : M.HeckeAlgebra c} (hx : x ∈ Algebra.adjoin R (T M c '' J))
     (hy : y ∈ Submodule.span R (Tw c cs '' S)) :
@@ -359,7 +374,7 @@ theorem mul_mem_span_image_Tw {J : Set B} {S : Set W} (hS : ∀ i ∈ J, ∀ w �
 
 variable (c cs)
 
-/-- The elements `T_w` span the Hecke algebra as an `R`-module. -/
+/-- The elements $`T_w` span the Hecke algebra as an {lean}`R`-module. -/
 theorem span_range_Tw : Submodule.span R (Set.range (Tw c cs)) = ⊤ := by
   refine eq_top_iff.mpr fun x _ ↦ ?_
   have hx : x ∈ Algebra.adjoin R (T M c '' Set.univ) := by
@@ -374,7 +389,7 @@ section Ring
 
 variable {M} {R : Type*} [CommRing R] (c : R) {W : Type*} [Group W] (cs : CoxeterSystem M W)
 
-/-- Over a commutative ring, each element `T_w` is invertible. -/
+/-- Over a commutative ring, each element $`T_w` is invertible. -/
 theorem isUnit_Tw (w : W) : IsUnit (Tw c cs w) := by
   obtain ⟨ω, hω, rfl⟩ := cs.exists_isReduced w
   rw [Tw_wordProd hω]
@@ -383,8 +398,8 @@ theorem isUnit_Tw (w : W) : IsUnit (Tw c cs w) := by
     exact isUnit_T M c i
 
 variable {c cs} in
-/-- At a right descent `s` of `w`, the inverse of `T_(w⁻¹)` is that of `T_((ws)⁻¹)` times
-`T_s⁻¹ = T_s - c`. -/
+/-- At a right descent $`s` of {lean}`w`, the inverse of $`T_{w^{-1}}` is that of $`T_{(ws)^{-1}}`
+times $`T_s^{-1} = T_s - c`. -/
 theorem inverse_Tw_inv_of_isRightDescent {w : W} {i : B} (h : cs.IsRightDescent w i) :
     Ring.inverse (Tw c cs w⁻¹) =
       Ring.inverse (Tw c cs (w * cs.simple i)⁻¹) * (T M c i - algebraMap R _ c) := by

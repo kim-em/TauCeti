@@ -8,24 +8,27 @@ module
 public import TauCeti.GroupTheory.BruhatTits.Apartment
 public import Mathlib.LinearAlgebra.RootSystem.Reduced
 
+set_option doc.verso true
+
 /-!
 # Affine roots of a valued root datum
 
-An affine root on the apartment of a valuation `φ` has the form `x ↦ a (x - φ) + k`.
-Its constant `k` must occur as the greatest value of `φ a` on a coset `u U (2a)`.
-When `2a` is absent, `U (2a)` is trivial and every real value of `φ a` supplies an affine root.
+An affine root on the apartment of a valuation $`\varphi` has the form
+$`x \mapsto a (x - \varphi) + k`. Its constant $`k` must occur as the greatest value of $`\varphi a`
+on a coset $`u\, U(2a)`. When $`2a` is absent, $`U(2a)` is trivial and every real value of
+$`\varphi a` supplies an affine root.
 
-The strict filtration at `k` is the union of the filtration subgroups at depths greater than
-`k`. It detects affine-root constants by testing whether a coset meeting the filtration at
-`k` also meets the strict filtration. The affine root `a + k` has subgroup `U (a, k)`.
-Its closed half-apartment consists of the points whose depth-zero filtration at `a` contains
-`U (a, k)`. These descriptions give the signs and groups used in the facet decomposition.
+The strict filtration at $`k` is the union of the filtration subgroups at depths greater than
+$`k`. It detects affine-root constants by testing whether a coset meeting the filtration at
+$`k` also meets the strict filtration. The affine root $`a + k` has subgroup $`U(a, k)`.
+Its closed half-apartment consists of the points whose depth-zero filtration at $`a` contains
+$`U(a, k)`. These descriptions give the signs and groups used in the facet decomposition.
 
 ## References
 
-* F. Bruhat, J. Tits, *Groupes réductifs sur un corps local. I*, Publ. Math. IHÉS 41 (1972),
+* F. Bruhat, J. Tits, _Groupes réductifs sur un corps local. I_, Publ. Math. IHÉS 41 (1972),
   6.2.2–6.2.6, pp. 117–120.
-* F. Bruhat, J. Tits, *Groupes réductifs sur un corps local. II*, Publ. Math. IHÉS 60 (1984),
+* F. Bruhat, J. Tits, _Groupes réductifs sur un corps local. II_, Publ. Math. IHÉS 60 (1984),
   4.2.20–4.2.23, pp. 97–99.
 -/
 
@@ -46,8 +49,8 @@ namespace Valuation
 
 variable (φ : Valuation D) {i : ι}
 
-/-- The value set `Γ'_a` consists of the finite values attained as maxima on cosets
-`u U (2a)` in `U a`. -/
+/-- The value set $`\Gamma'_a` consists of the finite values attained as maxima on cosets
+$`u\, U(2a)` in $`U(a)`. -/
 def primedValueSet (i : ι) : Set ℝ :=
   {k | ∃ u : D.U i, φ i u = k ∧ ∀ v : D.doubleRootSubgroup i,
     φ i (u * Subgroup.inclusion (D.doubleRootSubgroup_le i) v) ≤ k}
@@ -84,7 +87,7 @@ theorem primedValueSet_eq_valueSet [CharZero R] [P.IsReduced] (i : ι) :
     P.nsmul_notMem_range_root (n := 2) ⟨j, hj.trans (ofNat_smul_eq_nsmul R 2 _)⟩
 
 /-- A depth is an affine-root constant precisely when there is an element of the filtration
-whose coset `g U (2a)` misses the strict filtration. -/
+whose coset $`g\, U(2a)` misses the strict filtration. -/
 theorem mem_primedValueSet_iff_exists_notMem_mul {k : ℝ} :
     k ∈ φ.primedValueSet i ↔ ∃ g ∈ φ.filtration i k,
       g ∉ (φ.filtrationGT i k : Set G) * (D.doubleRootSubgroup i : Set G) := by
@@ -118,7 +121,8 @@ namespace Valuation
 
 variable (φ : Valuation D)
 
-/-- A change of valuation by displacement `v` shifts the primed constants at `a` by `a(v)`. -/
+/-- A change of valuation by displacement {lean}`v` shifts the primed constants at $`a` by $`a(v)`.
+-/
 @[simp]
 theorem primedValueSet_shift (i : ι) (v : N) :
     (φ.shift v).primedValueSet i = (· + P.root' i v) '' φ.primedValueSet i := by
@@ -138,8 +142,8 @@ theorem primedValueSet_shift (i : ι) (v : N) :
 
 end Valuation
 
-/-- An affine root of the apartment of `φ` consists of a root `a` and a constant `k ∈ Γ'_a`.
-Its value at `x` is `a (x - φ) + k`. -/
+/-- An affine root of the apartment of {lean}`φ` consists of a root $`a` and a constant
+$`k \in \Gamma'_a`. Its value at $`x` is $`a (x - \varphi) + k`. -/
 @[ext]
 structure AffineRoot (φ : Valuation D) where
   /-- The index of the gradient root. -/
@@ -153,7 +157,7 @@ namespace AffineRoot
 
 variable {φ : Valuation D}
 
-/-- The affine map `x ↦ a (x - φ) + k` of an affine root `a + k`. -/
+/-- The affine map $`x \mapsto a (x - \varphi) + k` of an affine root $`a + k`. -/
 def toAffineMap (α : AffineRoot φ) : Apartment φ →ᵃ[ℝ] ℝ :=
   AffineMap.mk' (fun x ↦ P.root' α.gradient x.displacement + α.constant)
     (P.root' α.gradient) (Apartment.base φ) (fun x ↦ by simp)
@@ -242,7 +246,7 @@ theorem mem_halfApartment_iff {α : AffineRoot φ} {x : Apartment φ} :
     x ∈ α.halfApartment ↔ 0 ≤ α.eval x :=
   Iff.rfl
 
-/-- The subgroup of the affine root `a + k` is the filtration subgroup `U (a, k)`. -/
+/-- The subgroup of the affine root $`a + k` is the filtration subgroup $`U(a, k)`. -/
 noncomputable def rootSubgroup (α : AffineRoot φ) : Subgroup G :=
   φ.filtration α.gradient α.constant
 
@@ -268,8 +272,8 @@ theorem rootSubgroup_ne_bot (α : AffineRoot φ) : α.rootSubgroup ≠ ⊥ := by
   have h1 : u = 1 := Subtype.ext (Subgroup.mem_bot.mp (h ▸ hm))
   simp [h1] at hu
 
-/-- The subgroup of an affine root is contained in the filtration at `x` and depth `r`
-exactly when the value of the root at `x` is at least `r`. -/
+/-- The subgroup of an affine root is contained in the filtration at {lean}`x` and depth {lean}`r`
+exactly when the value of the root at {lean}`x` is at least {lean}`r`. -/
 theorem rootSubgroup_le_filtration_iff (α : AffineRoot φ) (x : Apartment φ) (r : ℝ) :
     α.rootSubgroup ≤ x.val.filtration α.gradient r ↔ r ≤ α.eval x := by
   rw [x.filtration_val, α.eval_def]
@@ -291,8 +295,8 @@ theorem rootSubgroup_le_rootSubgroup_iff {α β : AffineRoot φ} (hgrad : α.gra
   simp only [eval_def, hgrad]
   exact add_le_add_right hconst _
 
-/-- The subgroup of an affine root lies in the strict filtration at `x` and depth `r`
-exactly when the root takes a value strictly above `r` there. -/
+/-- The subgroup of an affine root lies in the strict filtration at {lean}`x` and depth {lean}`r`
+exactly when the root takes a value strictly above {lean}`r` there. -/
 theorem rootSubgroup_le_filtrationGT_iff (α : AffineRoot φ) (x : Apartment φ) (r : ℝ) :
     α.rootSubgroup ≤ x.val.filtrationGT α.gradient r ↔ r < α.eval x := by
   rw [x.filtrationGT_val, α.eval_def]
@@ -329,8 +333,8 @@ theorem range_constant (i : ι) :
   exact ⟨fun ⟨⟨α, hi⟩, hk⟩ ↦ hi ▸ hk ▸ α.constant_mem,
     fun hk ↦ ⟨⟨⟨i, k, hk⟩, rfl⟩, rfl⟩⟩
 
-/-- Changing the base point to `b` preserves the gradient and uses the value at `b` as the new
-constant. -/
+/-- Changing the base point to {lean}`b` preserves the gradient and uses the value at {lean}`b` as
+the new constant. -/
 def transport (α : AffineRoot φ) (b : Apartment φ) : AffineRoot b.val where
   gradient := α.gradient
   constant := α.eval b

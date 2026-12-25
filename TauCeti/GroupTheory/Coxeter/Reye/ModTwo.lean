@@ -9,72 +9,81 @@ public import Mathlib.GroupTheory.GroupAction.FixingSubgroup
 public import TauCeti.GroupTheory.Coxeter.Geometric.Integral
 public import TauCeti.GroupTheory.Presentation.Coxeter
 public import TauCeti.LinearAlgebra.QuadraticForm.OrthogonalGroup.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The T246 reflection group modulo two
 
-The **T246 diagram** has ten nodes `0, …, 9`: a chain `1 - 2 - ⋯ - 9` together with an edge
-`0 - 4`. Its Coxeter group `W` (`TauCeti.reyeDiagram`) is the reflection group of the Reye lattice
-`R` of a general nodal Enriques surface: `R` has a basis of ten roots `β₀, …, β₉` of square `-2`
-whose intersection numbers `βᵢ · βⱼ` are `1` on the edges of the diagram and `0` off them, and
-`W` acts on `R` by the reflections `x ↦ x + (x · βᵢ) βᵢ`. In these coordinates the action is
-the integral realization of the Coxeter system `CoxeterSystem.reflectionRepresentation`, whose
-`i`-th generator is `x ↦ x - (∑ⱼ xⱼ Aᵢⱼ) eᵢ` for the integral Gram matrix
-`A = reyeDiagram.integralGramMatrix`, with `2` on the diagonal and `-1` on the edges.
+The *T246 diagram* has ten nodes $`0, \ldots, 9`: a chain $`1 - 2 - \cdots - 9` together with an
+edge $`0 - 4`. Its Coxeter group $`W` ({forward}`TauCeti.reyeDiagram`) is the reflection group of
+the Reye lattice $`R` of a general nodal Enriques surface: $`R` has a basis of ten roots
+$`\beta_0, \ldots, \beta_9` of square $`-2` whose intersection numbers $`\beta_i \cdot \beta_j` are
+$`1` on the edges of the diagram and $`0` off them, and $`W` acts on $`R` by the reflections
+$`x \mapsto x + (x \cdot \beta_i) \beta_i`. In these coordinates the action is the integral
+realization of the Coxeter system {name}`CoxeterSystem.reflectionRepresentation`, whose $`i`-th
+generator is $`x \mapsto x - \left(\sum_j x_j A_{ij}\right) e_i` for the integral Gram matrix
+{forward_lean (ns := TauCeti)}`A = reyeDiagram.integralGramMatrix`, with $`2` on the diagonal and
+$`-1` on the edges.
 
-This file studies the reduction of that action modulo `2`, on `H = R / 2R = F₂¹⁰`
-(`TauCeti.ReyeReduction`). Half the norm of the lattice reduces to the quadratic form
+This file studies the reduction of that action modulo $`2`, on $`H = R / 2R = F_2^{10}`
+({forward}`TauCeti.ReyeReduction`). Half the norm of the lattice reduces to the quadratic form
 
-`q(x) = ∑ᵢ xᵢ + ∑_{edges {i, j}} xᵢ xⱼ`
+$`q(x) = \sum_i x_i + \sum_{\text{edges } \{i, j\}} x_i x_j`
 
-over `F₂` (`TauCeti.reyeQuadratic`), each edge counted once. Its polar form
-`b(x, y) = ∑_{edges {i, j}} (xᵢ yⱼ + xⱼ yᵢ)` is alternating, and:
+over $`F_2` ({forward}`TauCeti.reyeQuadratic`), each edge counted once. Its polar form
+$`b(x, y) = \sum_{\text{edges } \{i, j\}} (x_i y_j + x_j y_i)` is alternating, and:
 
-* the radical of `b` is the plane spanned by `u = e₀ + e₅ + e₇ + e₉` and
-  `z = e₁ + e₃ + e₅ + e₇ + e₉` (`TauCeti.ker_polarBilin_reyeQuadratic`), and `q(a u + b z) = b`
-  (`TauCeti.reyeQuadratic_smul_add_smul`), so `q` does not descend to the eight-dimensional
-  symplectic quotient by the radical;
-* each simple generator acts on `H` by the orthogonal reflection `x ↦ x + b(x, eᵢ) eᵢ` of `q` in
-  the vector `eᵢ` of norm one, which in characteristic two is a transvection. These satisfy the
-  Coxeter relations of T246, which gives the action `TauCeti.reyeReductionAction` of `W` on `H`
-  by isometries of `q`; it is the reduction modulo `2` of the integral action on `R`
-  (`TauCeti.reyeReductionAction_apply_intCast`);
-* every element of `W` fixes the radical of `b` pointwise, so `W` acts through the subgroup
-  `TauCeti.reyeRadicalFixingSubgroup` of isometries of `q` fixing that radical
-  (`TauCeti.range_reyeReductionAction_le_reyeRadicalFixingSubgroup`).
+* the radical of $`b` is the plane spanned by $`u = e_0 + e_5 + e_7 + e_9` and
+  $`z = e_1 + e_3 + e_5 + e_7 + e_9` ({forward}`TauCeti.ker_polarBilin_reyeQuadratic`), and
+  $`q(a u + b z) = b` ({forward}`TauCeti.reyeQuadratic_smul_add_smul`), so $`q` does not descend to
+  the eight-dimensional symplectic quotient by the radical;
+* each simple generator acts on $`H` by the orthogonal reflection $`x \mapsto x + b(x, e_i) e_i` of
+  $`q` in the vector $`e_i` of norm one, which in characteristic two is a transvection. These
+  satisfy the Coxeter relations of T246, which gives the action
+  {forward}`TauCeti.reyeReductionAction` of $`W` on $`H` by isometries of $`q`; it is the reduction
+  modulo $`2` of the integral action on $`R` ({forward}`TauCeti.reyeReductionAction_apply_intCast`);
+* every element of $`W` fixes the radical of $`b` pointwise, so $`W` acts through the subgroup
+  {forward}`TauCeti.reyeRadicalFixingSubgroup` of isometries of $`q` fixing that radical
+  ({forward}`TauCeti.range_reyeReductionAction_le_reyeRadicalFixingSubgroup`).
 
 The Coxeter relations are not checked by hand: they are transported from the integral realization
-of the Coxeter system through `CoxeterMatrix.isLiftable_preReflection_map`.
+of the Coxeter system through {name}`CoxeterMatrix.isLiftable_preReflection_map`.
 
 ## Main definitions
 
-* `TauCeti.reyeDiagram`: the Coxeter matrix of the T246 diagram.
-* `TauCeti.reyeQuadratic`: the quadratic form `q` on `TauCeti.ReyeReduction = Fin 10 → ZMod 2`.
-* `TauCeti.reyeRadicalU`, `TauCeti.reyeRadicalZ`: the vectors `u` and `z` spanning the polar
-  radical.
-* `TauCeti.reyeRadicalFixingSubgroup`: the isometries of `q` fixing the polar radical pointwise.
-* `TauCeti.reyeReductionAction`: the action of the T246 Coxeter group on `F₂¹⁰` by isometries of
-  `q`, and `TauCeti.reyeRadicalFixingAction`: the same action as a homomorphism to
-  `TauCeti.reyeRadicalFixingSubgroup`.
+* {forward}`TauCeti.reyeDiagram`: the Coxeter matrix of the T246 diagram.
+* {forward}`TauCeti.reyeQuadratic`: the quadratic form $`q` on
+  {lean}`TauCeti.ReyeReduction = Fin 10 → ZMod 2`.
+* {forward}`TauCeti.reyeRadicalU`, {forward}`TauCeti.reyeRadicalZ`: the vectors $`u` and $`z`
+  spanning the polar radical.
+* {forward}`TauCeti.reyeRadicalFixingSubgroup`: the isometries of $`q` fixing the polar radical
+  pointwise.
+* {forward}`TauCeti.reyeReductionAction`: the action of the T246 Coxeter group on $`F_2^{10}` by
+  isometries of $`q`, and {forward}`TauCeti.reyeRadicalFixingAction`: the same action as a
+  homomorphism to {forward}`TauCeti.reyeRadicalFixingSubgroup`.
 
 ## Main results
 
-* `TauCeti.ker_polarBilin_reyeQuadratic`: the radical of the polar form is `⟨u, z⟩`, and
-  `TauCeti.finrank_ker_polarBilin_reyeQuadratic`: it is two-dimensional.
-* `TauCeti.reyeQuadratic_smul_add_smul`: `q(a u + b z) = b`; in particular `q(u) = 0` and
-  `q(z) = 1` (`TauCeti.reyeQuadratic_reyeRadicalU`, `TauCeti.reyeQuadratic_reyeRadicalZ`).
-* `TauCeti.reyeReductionAction_simple_apply`: the simple generator `sᵢ` acts by
-  `x ↦ x + b(x, eᵢ) eᵢ`.
-* `TauCeti.reyeReductionAction_apply_intCast`: the action is the reduction modulo `2` of the
-  integral reflection representation.
-* `TauCeti.range_reyeReductionAction_le_reyeRadicalFixingSubgroup`: the image consists of
-  isometries of `q` fixing the polar radical pointwise.
+* {forward}`TauCeti.ker_polarBilin_reyeQuadratic`: the radical of the polar form is
+  $`\langle u, z\rangle`, and {forward}`TauCeti.finrank_ker_polarBilin_reyeQuadratic`: it is
+  two-dimensional.
+* {forward}`TauCeti.reyeQuadratic_smul_add_smul`: $`q(a u + b z) = b`; in particular $`q(u) = 0` and
+  $`q(z) = 1` ({forward}`TauCeti.reyeQuadratic_reyeRadicalU`,
+  {forward}`TauCeti.reyeQuadratic_reyeRadicalZ`).
+* {forward}`TauCeti.reyeReductionAction_simple_apply`: the simple generator $`s_i` acts by
+  $`x \mapsto x + b(x, e_i) e_i`.
+* {forward}`TauCeti.reyeReductionAction_apply_intCast`: the action is the reduction modulo $`2` of
+  the integral reflection representation.
+* {forward}`TauCeti.range_reyeReductionAction_le_reyeRadicalFixingSubgroup`: the image consists of
+  isometries of $`q` fixing the polar radical pointwise.
 
 ## References
 
-* F. Cossec, I. Dolgachev, *On automorphisms of nodal Enriques surfaces*, Bull. Amer. Math. Soc.
+* F. Cossec, I. Dolgachev, _On automorphisms of nodal Enriques surfaces_, Bull. Amer. Math. Soc.
   12 (1985), 247–249, §2 and Proposition 1.
-* C. Peters, H. Sterk, *On K3 double planes covering Enriques surfaces*, Math. Ann. 376 (2020),
+* C. Peters, H. Sterk, _On K3 double planes covering Enriques surfaces_, Math. Ann. 376 (2020),
   1599–1628, Appendix A.2, Lemma A.5.
 -/
 
@@ -88,69 +97,71 @@ namespace TauCeti
 
 /-! ### The T246 diagram -/
 
-/-- The nine edges of the T246 diagram, each listed once: the chain `1 - 2 - ⋯ - 9` and the edge
-`0 - 4`. -/
+/-- The nine edges of the T246 diagram, each listed once: the chain $`1 - 2 - \cdots - 9` and the
+edge $`0 - 4`. -/
 @[expose]
 def reyeEdges : List (Fin 10 × Fin 10) :=
   [(0, 4), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 7), (7, 8), (8, 9)]
 
-/-- The Coxeter matrix of the T246 diagram: entry `1` on the diagonal, `3` on the edges
-`reyeEdges` and `2` elsewhere. -/
+/-- The Coxeter matrix of the T246 diagram: entry $`1` on the diagonal, $`3` on the edges
+{name}`reyeEdges` and $`2` elsewhere. -/
 @[expose]
 def reyeDiagram : CoxeterMatrix (Fin 10) :=
   coxeterMatrixOfEdges reyeEdges
 
-/-- Entrywise formula for `reyeDiagram`. -/
+/-- Entrywise formula for {name}`reyeDiagram`. -/
 theorem reyeDiagram_apply (i j : Fin 10) :
     reyeDiagram i j =
       if i = j then 1 else if (i, j) ∈ reyeEdges ∨ (j, i) ∈ reyeEdges then 3 else 2 :=
   coxeterMatrixOfEdges_apply reyeEdges i j
 
-/-- The T246 diagram is simply laced: every entry of its Coxeter matrix is at most `3`. -/
+/-- The T246 diagram is simply laced: every entry of its Coxeter matrix is at most $`3`. -/
 theorem reyeDiagram_le_three (i j : Fin 10) : reyeDiagram i j ≤ 3 := by
   rw [reyeDiagram_apply]
   split_ifs <;> decide
 
-/-- The integral Gram matrix of the T246 diagram is twice its canonical form: its entries are `2`
-on the diagonal, `-1` on the edges and `0` elsewhere, and `-2 cos (π / 3) = -1`. -/
+/-- The integral Gram matrix of the T246 diagram is twice its canonical form: its entries are $`2`
+on the diagonal, $`-1` on the edges and $`0` elsewhere, and $`-2 \cos (\pi / 3) = -1`. -/
 theorem algebraMap_integralGramMatrix_reyeDiagram (i j : Fin 10) :
     algebraMap ℤ ℝ (reyeDiagram.integralGramMatrix i j) =
       2 * reyeDiagram.geometricForm (Finsupp.single i 1) (Finsupp.single j 1) :=
   reyeDiagram.algebraMap_integralGramMatrix_eq_two_mul_geometricForm_of_le_three
     (reyeDiagram_le_three i j)
 
-/-! ### The quadratic form on `F₂¹⁰` -/
+/-! ### The quadratic form on $`F_2^{10}` -/
 
-/-- The reduction `R / 2R` of the Reye lattice, in the coordinates of its basis of simple roots. -/
+/-- The reduction $`R / 2R` of the Reye lattice, in the coordinates of its basis of simple roots. -/
 abbrev ReyeReduction := Fin 10 → ZMod 2
 
-/-- The quadratic form `q(x) = ∑ᵢ xᵢ + ∑_{edges {i, j}} xᵢ xⱼ` on `F₂¹⁰`, the reduction modulo `2`
-of half the norm of the Reye lattice. Since `xᵢ² = xᵢ` over `F₂`, it is written as
-`∑ᵢ xᵢ² + ∑_{edges} xᵢ xⱼ` (see `TauCeti.reyeQuadratic_apply`). -/
+/-- The quadratic form $`q(x) = \sum_i x_i + \sum_{\text{edges } \{i, j\}} x_i x_j` on $`F_2^{10}`,
+the reduction modulo $`2` of half the norm of the Reye lattice. Since $`x_i^2 = x_i` over $`F_2`, it
+is written as $`\sum_i x_i^2 + \sum_{\text{edges}} x_i x_j` (see
+{forward}`TauCeti.reyeQuadratic_apply`). -/
 noncomputable def reyeQuadratic : QuadraticForm (ZMod 2) ReyeReduction :=
   ∑ i, QuadraticMap.proj i i + (reyeEdges.map fun e ↦ QuadraticMap.proj e.1 e.2).sum
 
-/-- The defining formula `q(x) = ∑ᵢ xᵢ + ∑_{edges {i, j}} xᵢ xⱼ`. -/
+/-- The defining formula $`q(x) = \sum_i x_i + \sum_{\text{edges } \{i, j\}} x_i x_j`. -/
 theorem reyeQuadratic_apply (x : ReyeReduction) :
     reyeQuadratic x = ∑ i, x i + (reyeEdges.map fun e ↦ x e.1 * x e.2).sum := by
   have hsq (a : ZMod 2) : a * a = a := by fin_cases a <;> rfl
   simp [reyeQuadratic, reyeEdges, QuadraticMap.proj_apply, hsq]
 
-/-- The polar form of `reyeQuadratic` is `b(x, y) = ∑_{edges {i, j}} (xᵢ yⱼ + yᵢ xⱼ)`. -/
+/-- The polar form of {name}`reyeQuadratic` is
+$`b(x, y) = \sum_{\text{edges } \{i, j\}} (x_i y_j + y_i x_j)`. -/
 theorem polar_reyeQuadratic (x y : ReyeReduction) :
     polar reyeQuadratic x y = (reyeEdges.map fun e ↦ x e.1 * y e.2 + y e.1 * x e.2).sum := by
   simp only [polar, reyeQuadratic_apply, reyeEdges]
   simp [Fin.sum_univ_succ]
   ring
 
-/-- Every simple root has norm one: `q(eᵢ) = 1`. -/
+/-- Every simple root has norm one: $`q(e_i) = 1`. -/
 @[simp]
 theorem reyeQuadratic_single (i : Fin 10) : reyeQuadratic (Pi.single i 1) = 1 := by
   rw [reyeQuadratic_apply]
   revert i
   decide
 
-/-- The polar form of `reyeQuadratic` on the simple roots is the reduction modulo `2` of the
+/-- The polar form of {name}`reyeQuadratic` on the simple roots is the reduction modulo $`2` of the
 integral Gram matrix of the T246 diagram. -/
 theorem polar_reyeQuadratic_single_single (i j : Fin 10) :
     polar reyeQuadratic (Pi.single i 1) (Pi.single j 1) =
@@ -161,11 +172,11 @@ theorem polar_reyeQuadratic_single_single (i j : Fin 10) :
 
 /-! ### The radical of the polar form -/
 
-/-- The vector `u = e₀ + e₅ + e₇ + e₉` of the polar radical, with `q(u) = 0`. -/
+/-- The vector $`u = e_0 + e_5 + e_7 + e_9` of the polar radical, with $`q(u) = 0`. -/
 @[expose]
 def reyeRadicalU : ReyeReduction := ![1, 0, 0, 0, 0, 1, 0, 1, 0, 1]
 
-/-- The vector `z = e₁ + e₃ + e₅ + e₇ + e₉` of the polar radical, with `q(z) = 1`. -/
+/-- The vector $`z = e_1 + e_3 + e_5 + e_7 + e_9` of the polar radical, with $`q(z) = 1`. -/
 @[expose]
 def reyeRadicalZ : ReyeReduction := ![0, 1, 0, 1, 0, 1, 0, 1, 0, 1]
 
@@ -176,7 +187,7 @@ private theorem polarBilin_reyeRadicalU_and_reyeRadicalZ :
       polar_reyeQuadratic, LinearMap.zero_apply] <;>
     revert i <;> decide
 
-/-- A vector orthogonal to every simple root is the combination `(x₅ + x₁) u + x₁ z`. -/
+/-- A vector orthogonal to every simple root is the combination $`(x_5 + x_1) u + x_1 z`. -/
 private theorem smul_reyeRadicalU_add_smul_reyeRadicalZ_of_polarBilin_eq_zero
     {x : ReyeReduction} (hx : polarBilin reyeQuadratic x = 0) :
     (x 5 + x 1) • reyeRadicalU + x 1 • reyeRadicalZ = x := by
@@ -188,8 +199,8 @@ private theorem smul_reyeRadicalU_add_smul_reyeRadicalZ_of_polarBilin_eq_zero
   funext k
   fin_cases k <;> simp [reyeRadicalU, reyeRadicalZ] <;> grind
 
-/-- **The radical of the polar form** of `reyeQuadratic` is the plane spanned by
-`u = e₀ + e₅ + e₇ + e₉` and `z = e₁ + e₃ + e₅ + e₇ + e₉`. -/
+/-- *The radical of the polar form* of {name}`reyeQuadratic` is the plane spanned by
+$`u = e_0 + e_5 + e_7 + e_9` and $`z = e_1 + e_3 + e_5 + e_7 + e_9`. -/
 theorem ker_polarBilin_reyeQuadratic :
     LinearMap.ker (polarBilin reyeQuadratic) =
       Submodule.span (ZMod 2) {reyeRadicalU, reyeRadicalZ} := by
@@ -199,66 +210,66 @@ theorem ker_polarBilin_reyeQuadratic :
   rintro ⟨a, b, rfl⟩
   simp [polarBilin_reyeRadicalU_and_reyeRadicalZ]
 
-/-- The vectors `u` and `z` are linearly independent, so the polar radical is a plane. -/
+/-- The vectors $`u` and $`z` are linearly independent, so the polar radical is a plane. -/
 theorem linearIndependent_reyeRadicalU_reyeRadicalZ :
     LinearIndependent (ZMod 2) ![reyeRadicalU, reyeRadicalZ] := by
   rw [LinearIndependent.pair_iff]
   intro s t hst
   simpa [reyeRadicalU, reyeRadicalZ] using And.intro (congr_fun hst 0) (congr_fun hst 1)
 
-/-- The radical of the polar form of `reyeQuadratic` is two-dimensional, so the polar form induces
-a nondegenerate alternating form on an eight-dimensional quotient. -/
+/-- The radical of the polar form of {name}`reyeQuadratic` is two-dimensional, so the polar form
+induces a nondegenerate alternating form on an eight-dimensional quotient. -/
 theorem finrank_ker_polarBilin_reyeQuadratic :
     Module.finrank (ZMod 2) (LinearMap.ker (polarBilin reyeQuadratic)) = 2 := by
   rw [ker_polarBilin_reyeQuadratic, ← Matrix.range_cons_cons_empty _ _ ![],
     finrank_span_eq_card linearIndependent_reyeRadicalU_reyeRadicalZ, Fintype.card_fin]
 
-/-- **`q` is not constant on the cosets of the polar radical**: `q(a u + b z) = b`. -/
+/-- *$`q` is not constant on the cosets of the polar radical*: $`q(a u + b z) = b`. -/
 theorem reyeQuadratic_smul_add_smul (a b : ZMod 2) :
     reyeQuadratic (a • reyeRadicalU + b • reyeRadicalZ) = b := by
   rw [reyeQuadratic_apply]
   revert a b
   decide
 
-/-- The vector `u` lies in the radical of the polar form. -/
+/-- The vector $`u` lies in the radical of the polar form. -/
 theorem reyeRadicalU_mem_ker_polarBilin :
     reyeRadicalU ∈ LinearMap.ker (polarBilin reyeQuadratic) := by
   rw [ker_polarBilin_reyeQuadratic]
   exact Submodule.subset_span (Set.mem_insert _ _)
 
-/-- The vector `z` lies in the radical of the polar form. -/
+/-- The vector $`z` lies in the radical of the polar form. -/
 theorem reyeRadicalZ_mem_ker_polarBilin :
     reyeRadicalZ ∈ LinearMap.ker (polarBilin reyeQuadratic) := by
   rw [ker_polarBilin_reyeQuadratic]
   exact Submodule.subset_span (Set.mem_insert_of_mem _ rfl)
 
-/-- The radical vector `u` is isotropic: `q(u) = 0`. -/
+/-- The radical vector $`u` is isotropic: $`q(u) = 0`. -/
 @[simp]
 theorem reyeQuadratic_reyeRadicalU : reyeQuadratic reyeRadicalU = 0 := by
   simpa using reyeQuadratic_smul_add_smul 1 0
 
-/-- The radical vector `z` has norm one: `q(z) = 1`. -/
+/-- The radical vector $`z` has norm one: $`q(z) = 1`. -/
 @[simp]
 theorem reyeQuadratic_reyeRadicalZ : reyeQuadratic reyeRadicalZ = 1 := by
   simpa using reyeQuadratic_smul_add_smul 0 1
 
 /-! ### The isometries fixing the polar radical -/
 
-/-- The isometries of `reyeQuadratic` fixing the radical of its polar form pointwise. The reflection
-group of the Reye lattice acts on `F₂¹⁰` through this subgroup
-(`TauCeti.range_reyeReductionAction_le_reyeRadicalFixingSubgroup`). -/
+/-- The isometries of {name}`reyeQuadratic` fixing the radical of its polar form pointwise. The
+reflection group of the Reye lattice acts on $`F_2^{10}` through this subgroup
+({forward}`TauCeti.range_reyeReductionAction_le_reyeRadicalFixingSubgroup`). -/
 noncomputable def reyeRadicalFixingSubgroup : Subgroup (orthogonalGroup reyeQuadratic) :=
   fixingSubgroup (orthogonalGroup reyeQuadratic)
     (LinearMap.ker (polarBilin reyeQuadratic) : Set ReyeReduction)
 
-/-- Membership in `reyeRadicalFixingSubgroup`: fixing every vector of the polar radical. -/
+/-- Membership in {name}`reyeRadicalFixingSubgroup`: fixing every vector of the polar radical. -/
 theorem mem_reyeRadicalFixingSubgroup_iff {g : orthogonalGroup reyeQuadratic} :
     g ∈ reyeRadicalFixingSubgroup ↔
       ∀ x ∈ LinearMap.ker (polarBilin reyeQuadratic),
         (g : ReyeReduction ≃ₗ[ZMod 2] ReyeReduction) x = x :=
   mem_fixingSubgroup_iff _
 
-/-- An element of `reyeRadicalFixingSubgroup` fixes every vector of the polar radical. -/
+/-- An element of {name}`reyeRadicalFixingSubgroup` fixes every vector of the polar radical. -/
 theorem reyeRadicalFixingSubgroup_apply_of_mem_ker (g : reyeRadicalFixingSubgroup)
     {x : ReyeReduction} (hx : x ∈ LinearMap.ker (polarBilin reyeQuadratic)) :
     ((g : orthogonalGroup reyeQuadratic) : ReyeReduction ≃ₗ[ZMod 2] ReyeReduction) x = x :=
@@ -266,29 +277,29 @@ theorem reyeRadicalFixingSubgroup_apply_of_mem_ker (g : reyeRadicalFixingSubgrou
 
 /-! ### The action of the T246 Coxeter group -/
 
-/-- The norm `q(eᵢ) = 1` of a simple root is invertible, so that the orthogonal reflection of
-`reyeQuadratic` in `eᵢ` is defined. -/
+/-- The norm $`q(e_i) = 1` of a simple root is invertible, so that the orthogonal reflection of
+{name}`reyeQuadratic` in $`e_i` is defined. -/
 instance invertibleReyeQuadraticSingle (i : Fin 10) :
     Invertible (reyeQuadratic (Pi.single i 1)) where
   invOf := 1
   invOf_mul_self := by rw [reyeQuadratic_single, mul_one]
   mul_invOf_self := by rw [reyeQuadratic_single, mul_one]
 
-/-- The inverse of the norm `q(eᵢ) = 1` of a simple root is `1`. -/
+/-- The inverse of the norm $`q(e_i) = 1` of a simple root is $`1`. -/
 @[simp]
 theorem invOf_reyeQuadratic_single (i : Fin 10) : ⅟(reyeQuadratic (Pi.single i 1)) = 1 :=
   rfl
 
-/-- The orthogonal reflection of `reyeQuadratic` in the simple root `eᵢ` is the transvection
-`x ↦ x + b(x, eᵢ) eᵢ`. -/
+/-- The orthogonal reflection of {name}`reyeQuadratic` in the simple root $`e_i` is the transvection
+$`x \mapsto x + b(x, e_i) e_i`. -/
 @[simp]
 theorem reflection_reyeQuadratic_single_apply (i : Fin 10) (x : ReyeReduction) :
     reflection reyeQuadratic (Pi.single i 1) x =
       x + polar reyeQuadratic x (Pi.single i 1) • Pi.single i 1 := by
   rw [reflection_apply_of_charTwo, invOf_reyeQuadratic_single, one_mul, polar_comm]
 
-/-- In the coordinates `Fin 10 →₀ ZMod 2`, the reflection of `reyeQuadratic` in `eᵢ` is the
-`i`-th reflection of the integral Gram matrix of T246 reduced modulo `2`. -/
+/-- In the coordinates {lean}`Fin 10 →₀ ZMod 2`, the reflection of {name}`reyeQuadratic` in $`e_i`
+is the {lean}`i`-th reflection of the integral Gram matrix of T246 reduced modulo $`2`. -/
 private theorem reflection_reyeQuadratic_single_coe (i : Fin 10) (y : Fin 10 →₀ ZMod 2) :
     reflection reyeQuadratic (Pi.single i 1) y =
       Module.preReflection (Finsupp.single i 1)
@@ -305,9 +316,9 @@ private theorem reflection_reyeQuadratic_single_coe (i : Fin 10) (y : Fin 10 →
         ← Pi.single_neg, ← Pi.single_smul', ZMod.neg_eq_self_mod_two]
   exact LinearMap.congr_fun h y
 
-/-- The orthogonal reflections of `reyeQuadratic` in the simple roots satisfy the Coxeter relations
-of the T246 diagram. They are inherited from the integral realization of the Coxeter system through
-the injective conjugation by `Finsupp.linearEquivFunOnFinite`. -/
+/-- The orthogonal reflections of {name}`reyeQuadratic` in the simple roots satisfy the Coxeter
+relations of the T246 diagram. They are inherited from the integral realization of the Coxeter
+system through the injective conjugation by {name}`Finsupp.linearEquivFunOnFinite`. -/
 theorem isLiftable_reflectionOrthogonal_reyeQuadratic :
     reyeDiagram.IsLiftable fun i ↦ reflectionOrthogonal reyeQuadratic (Pi.single i 1) := by
   have hP := CoxeterMatrix.isLiftable_preReflection_map
@@ -337,15 +348,16 @@ theorem isLiftable_reflectionOrthogonal_reyeQuadratic :
   rw [map_pow, map_mul, map_one, hψi, hψi]
   exact hP i j
 
-/-- **The T246 Coxeter group acting on `F₂¹⁰`** by isometries of `reyeQuadratic`: the simple
-generator `sᵢ` acts by the orthogonal reflection of `reyeQuadratic` in `eᵢ`, which is the
-transvection `x ↦ x + b(x, eᵢ) eᵢ` (`TauCeti.reyeReductionAction_simple_apply`). It is the action
-of the reflection group of the Reye lattice `R` on `R / 2R`
-(`TauCeti.reyeReductionAction_apply_intCast`). -/
+/-- *The T246 Coxeter group acting on $`F_2^{10}`* by isometries of {name}`reyeQuadratic`: the
+simple generator $`s_i` acts by the orthogonal reflection of {name}`reyeQuadratic` in $`e_i`, which
+is the transvection $`x \mapsto x + b(x, e_i) e_i`
+({forward}`TauCeti.reyeReductionAction_simple_apply`). It is the action of the reflection group of
+the Reye lattice $`R` on $`R / 2R` ({forward}`TauCeti.reyeReductionAction_apply_intCast`). -/
 noncomputable def reyeReductionAction : reyeDiagram.Group →* orthogonalGroup reyeQuadratic :=
   reyeDiagram.toCoxeterSystem.lift ⟨_, isLiftable_reflectionOrthogonal_reyeQuadratic⟩
 
-/-- The simple generator `sᵢ` acts by the orthogonal reflection of `reyeQuadratic` in `eᵢ`. -/
+/-- The simple generator $`s_i` acts by the orthogonal reflection of {name}`reyeQuadratic` in
+$`e_i`. -/
 @[simp]
 theorem reyeReductionAction_simple (i : Fin 10) :
     reyeReductionAction (reyeDiagram.simple i) =
@@ -354,15 +366,15 @@ theorem reyeReductionAction_simple (i : Fin 10) :
   exact reyeDiagram.toCoxeterSystem.lift_apply_simple
     isLiftable_reflectionOrthogonal_reyeQuadratic i
 
-/-- **The generator formula**: `sᵢ` acts on `F₂¹⁰` by `x ↦ x + b(x, eᵢ) eᵢ`. -/
+/-- *The generator formula*: $`s_i` acts on $`F_2^{10}` by $`x \mapsto x + b(x, e_i) e_i`. -/
 theorem reyeReductionAction_simple_apply (i : Fin 10) (x : ReyeReduction) :
     (reyeReductionAction (reyeDiagram.simple i) : ReyeReduction ≃ₗ[ZMod 2] ReyeReduction) x =
       x + polar reyeQuadratic x (Pi.single i 1) • Pi.single i 1 := by
   rw [reyeReductionAction_simple, coe_reflectionOrthogonal,
     reflection_reyeQuadratic_single_apply]
 
-/-- In the coordinates `Fin 10 →₀ ZMod 2`, the action is the reflection representation of the
-integral Gram matrix of T246 reduced modulo `2`. -/
+/-- In the coordinates {lean}`Fin 10 →₀ ZMod 2`, the action is the reflection representation of the
+integral Gram matrix of T246 reduced modulo $`2`. -/
 private theorem reyeReductionAction_apply_coe (w : reyeDiagram.Group) (y : Fin 10 →₀ ZMod 2) :
     (reyeReductionAction w : ReyeReduction ≃ₗ[ZMod 2] ReyeReduction) y =
       reyeDiagram.toCoxeterSystem.mapReflectionRepresentation (algebraMap ℤ ℝ).injective_int
@@ -376,9 +388,9 @@ private theorem reyeReductionAction_apply_coe (w : reyeDiagram.Group) (y : Fin 1
   | mul w₁ w₂ hw₁ hw₂ =>
     simp only [map_mul, Subgroup.coe_mul, mul_apply_eq_comp, hw₂, hw₁]
 
-/-- **The action on `F₂¹⁰` is the reduction modulo `2` of the integral action** of the T246
-Coxeter group on `ℤ¹⁰`, the reflection representation of its integral Gram matrix, which is the
-action on the Reye lattice in the coordinates of its simple roots. -/
+/-- *The action on $`F_2^{10}` is the reduction modulo $`2` of the integral action* of the T246
+Coxeter group on $`\mathbb{Z}^{10}`, the reflection representation of its integral Gram matrix,
+which is the action on the Reye lattice in the coordinates of its simple roots. -/
 theorem reyeReductionAction_apply_intCast (w : reyeDiagram.Group) (x : Fin 10 →₀ ℤ) :
     (reyeReductionAction w : ReyeReduction ≃ₗ[ZMod 2] ReyeReduction) (fun k ↦ (x k : ZMod 2)) =
       fun k ↦ (reyeDiagram.toCoxeterSystem.reflectionRepresentation
@@ -404,26 +416,28 @@ theorem reyeReductionAction_apply_of_mem_ker (w : reyeDiagram.Group) {x : ReyeRe
   | mul w₁ w₂ hw₁ hw₂ =>
     simp only [map_mul, Subgroup.coe_mul, mul_apply_eq_comp, hw₂, hw₁]
 
-/-- **The image of the T246 Coxeter group in the orthogonal group of `q`** consists of isometries
-fixing the radical `⟨u, z⟩` of the polar form pointwise. -/
+/-- *The image of the T246 Coxeter group in the orthogonal group of $`q`* consists of isometries
+fixing the radical $`\langle u, z\rangle` of the polar form pointwise. -/
 theorem range_reyeReductionAction_le_reyeRadicalFixingSubgroup :
     reyeReductionAction.range ≤ reyeRadicalFixingSubgroup := by
   rintro _ ⟨w, rfl⟩
   exact mem_reyeRadicalFixingSubgroup_iff.mpr fun x hx ↦ reyeReductionAction_apply_of_mem_ker w hx
 
-/-- **The action of the T246 Coxeter group on `F₂¹⁰`** (`TauCeti.reyeReductionAction`), as a
-homomorphism to the group of isometries of `reyeQuadratic` fixing the polar radical pointwise. -/
+/-- *The action of the T246 Coxeter group on $`F_2^{10}`* ({name}`TauCeti.reyeReductionAction`), as
+a homomorphism to the group of isometries of {name}`reyeQuadratic` fixing the polar radical
+pointwise. -/
 noncomputable def reyeRadicalFixingAction : reyeDiagram.Group →* reyeRadicalFixingSubgroup :=
   reyeReductionAction.codRestrict _ fun w ↦
     range_reyeReductionAction_le_reyeRadicalFixingSubgroup ⟨w, rfl⟩
 
-/-- `reyeRadicalFixingAction w` is `reyeReductionAction w`. -/
+/-- {lean}`reyeRadicalFixingAction w` is {lean}`reyeReductionAction w`. -/
 @[simp]
 theorem coe_reyeRadicalFixingAction (w : reyeDiagram.Group) :
     (reyeRadicalFixingAction w : orthogonalGroup reyeQuadratic) = reyeReductionAction w :=
   (rfl)
 
-/-- The kernel of `reyeRadicalFixingAction` is the kernel `W(2)` of the action on `F₂¹⁰`. -/
+/-- The kernel of {name}`reyeRadicalFixingAction` is the kernel $`W(2)` of the action on
+$`F_2^{10}`. -/
 @[simp]
 theorem ker_reyeRadicalFixingAction : reyeRadicalFixingAction.ker = reyeReductionAction.ker :=
   MonoidHom.ker_codRestrict _ _ _

@@ -7,27 +7,30 @@ module
 
 public import TauCeti.Algebra.AddCircle
 public import TauCeti.GroupTheory.Divisible.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prüfer groups in the rational circle
 
-For any natural `p`, `TauCeti.ratCirclePrimaryComponent p` is the `p`-primary component
-of `ℚ/ℤ`.
-When `p` is prime this is the Prüfer `p`-group. It is divisible for every `p`.
-For nonzero `p`, `ZMod.toRatCirclePrimaryComponent p` identifies `ZMod p` with its `p`-torsion.
-At `p = 0`, the map is zero.
+For any natural $`p`, {forward_lean}`TauCeti.ratCirclePrimaryComponent p` is the $`p`-primary
+component of $`\mathbb{Q}/\mathbb{Z}`. When $`p` is prime this is the Prüfer $`p`-group. It is
+divisible for every $`p`. For nonzero $`p`, {forward_lean}`ZMod.toRatCirclePrimaryComponent p`
+identifies {forward_lean}`ZMod p` with its $`p`-torsion. At $`p = 0`, the map is zero.
 
 ## Main definitions
 
-* `TauCeti.ratCirclePrimaryComponent`: the `p`-primary component of the rational circle.
-* `ZMod.toRatCirclePrimaryComponent`: the canonical cyclic map into that component.
+* {forward}`TauCeti.ratCirclePrimaryComponent`: the $`p`-primary component of the rational circle.
+* {forward}`ZMod.toRatCirclePrimaryComponent`: the canonical cyclic map into that component.
 
 ## Main results
 
-* `TauCeti.isDivisible_ratCirclePrimaryComponent`: every primary component of the rational
+* {forward}`TauCeti.isDivisible_ratCirclePrimaryComponent`: every primary component of the rational
   circle is divisible.
-* `ZMod.toRatCirclePrimaryComponent_injective`, `ZMod.toRatCirclePrimaryComponent_range`:
-  for nonzero `p`, the cyclic map is injective with image the `p`-torsion.
+* {forward}`ZMod.toRatCirclePrimaryComponent_injective`,
+  {forward}`ZMod.toRatCirclePrimaryComponent_range`: for nonzero $`p`, the cyclic map is injective
+  with image the $`p`-torsion.
 -/
 
 public section
@@ -36,7 +39,8 @@ namespace TauCeti
 
 open AddSubgroup
 
-/-- The `p`-primary component of `ℚ/ℤ`; for prime `p`, this is the Prüfer `p`-group. -/
+/-- The {lean}`p`-primary component of $`\mathbb{Q}/\mathbb{Z}`; for prime {lean}`p`, this is the
+Prüfer {lean}`p`-group. -/
 abbrev ratCirclePrimaryComponent (p : ℕ) := AddCommGroup.primaryComponent (AddCircle (1 : ℚ)) p
 
 /-- Every primary component of the rational circle is divisible. -/
@@ -50,8 +54,9 @@ namespace ZMod
 
 open TauCeti AddSubgroup
 
-/-- The canonical map from `ZMod p` to the `p`-primary component of `ℚ/ℤ`. For nonzero `p`,
-it embeds the order-`p` cyclic group. At `p = 0`, it is the zero map. -/
+/-- The canonical map from {lean}`ZMod p` to the {lean}`p`-primary component of
+$`\mathbb{Q}/\mathbb{Z}`. For nonzero {lean}`p`, it embeds the order-{lean}`p` cyclic group. At
+$`p = 0`, it is the zero map. -/
 def toRatCirclePrimaryComponent (p : ℕ) : ZMod p →+ ratCirclePrimaryComponent p where
   toFun x := ⟨ZMod.toRatAddCircle p x, 1, by
     have hx : p • ZMod.toRatAddCircle p x = 0 := by rw [← map_nsmul]; simp
@@ -76,7 +81,7 @@ theorem toRatCirclePrimaryComponent_eq_zero (p : ℕ) [NeZero p] {a : ZMod p} :
     toRatCirclePrimaryComponent p a = 0 ↔ a = 0 :=
   (toRatCirclePrimaryComponent_injective p).eq_iff' (map_zero _)
 
-/-- The image of the canonical cyclic embedding is exactly the `p`-torsion. -/
+/-- The image of the canonical cyclic embedding is exactly the {lean}`p`-torsion. -/
 theorem toRatCirclePrimaryComponent_range (p : ℕ) [NeZero p] :
     (toRatCirclePrimaryComponent p).range = (ratCirclePrimaryComponent p)[p] := by
   ext x

@@ -10,27 +10,31 @@ public import Mathlib.GroupTheory.GroupAction.SubMulAction
 public import TauCeti.GroupTheory.FixedSubgroup.Coset
 import TauCeti.Algebra.Group.Subgroup.Pointwise
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deligne–Lusztig points
 
-For an endomorphism `F` and a subgroup `U`, the cosets `gU` with `g⁻¹ F(g) ∈ U F(U)` form a
-`G^F`-set. Each has a representative in the smaller Lang preimage `g⁻¹ F(g) ∈ F(U)`.
-The fibre over `gU` through such a representative is exactly `g (U ∩ F(U))`.
+For an endomorphism $`F` and a subgroup $`U`, the cosets $`gU` with $`g^{-1} F(g) \in U F(U)` form a
+$`G^F`-set. Each has a representative in the smaller Lang preimage $`g^{-1} F(g) \in F(U)`.
+The fibre over $`gU` through such a representative is exactly $`g (U \cap F(U))`.
 
-For a Borel subgroup `B = T U` with rational maximal torus `T`, these two point sets for
-`U` and `B` are the sets of geometric points of the varieties usually denoted by `Y_U` and
-`X_B`. We work with abstract groups throughout, allowing `F` to move `U`.
-Lang surjectivity on a stable normalizing subgroup `T` gives surjectivity of the projection
-(`surjOn_deligneLusztigPoints`). If only the identity of `T` lies in `U F(U)`, its fixed
-subgroup acts simply transitively on each nonempty fibre
-(`quotientMapOfLE_eq_iff_existsUnique_fixed_smul`). Right multiplication uses Mathlib’s
-action of the opposite normalizer on left cosets.
+For a Borel subgroup $`B = T U` with rational maximal torus $`T`, these two point sets for $`U` and
+$`B` are the sets of geometric points of the varieties usually denoted by $`Y_U` and $`X_B`. We work
+with abstract groups throughout, allowing $`F` to move $`U`. Lang surjectivity on a stable
+normalizing subgroup $`T` gives surjectivity of the projection
+({forward (full := MonoidHom.surjOn_deligneLusztigPoints)}`surjOn_deligneLusztigPoints`). If only
+the identity of $`T` lies in $`U F(U)`, its fixed subgroup acts simply transitively on each nonempty
+fibre
+({forward (full := MonoidHom.quotientMapOfLE_eq_iff_existsUnique_fixed_smul)}`quotientMapOfLE_eq_iff_existsUnique_fixed_smul`).
+Right multiplication uses Mathlib’s action of the opposite normalizer on left cosets.
 
 ## References
 
-* P. Deligne and G. Lusztig, *Representations of reductive groups over finite fields*, §1.
-* O. Dudas and J. Michel, *Lectures on finite reductive groups and their representations*
+* P. Deligne and G. Lusztig, _Representations of reductive groups over finite fields_, §1.
+* O. Dudas and J. Michel, _Lectures on finite reductive groups and their representations_
   (2015), Definition 14.2 and the models following it, pp. 61–62.
 -/
 
@@ -43,9 +47,9 @@ namespace MonoidHom
 
 variable {G : Type*} [Group G] (F : G →* G) (U : Subgroup G)
 
-/-- The Deligne–Lusztig locus of cosets `gU` satisfying `g⁻¹ F(g) ∈ U F(U)`, with the action
-of `G^F`. Its carrier is the image of the smaller Lang preimage `{g | g⁻¹ F(g) ∈ F(U)}`.
-Use `mk_mem_deligneLusztigPoints_iff` to test an arbitrary representative. -/
+/-- The Deligne–Lusztig locus of cosets $`gU` satisfying $`g^{-1} F(g) \in U F(U)`, with the action
+of $`G^F`. Its carrier is the image of the smaller Lang preimage $`\{g \mid g^{-1} F(g) \in F(U)\}`.
+Use {forward}`mk_mem_deligneLusztigPoints_iff` to test an arbitrary representative. -/
 def deligneLusztigPoints : SubMulAction (fixedSubgroup F) (G ⧸ U) where
   carrier := QuotientGroup.mk '' {g | g⁻¹ * F g ∈ U.map F}
   smul_mem' a _ := by
@@ -54,13 +58,13 @@ def deligneLusztigPoints : SubMulAction (fixedSubgroup F) (G ⧸ U) where
     · simpa [map_mul, mem_fixedSubgroup.mp a.property, mul_assoc] using hg
     · rw [Subgroup.smul_def, MulAction.Quotient.smul_mk, smul_eq_mul]
 
-/-- Every point has a representative in the Lang preimage of `F(U)`. Use this form to
-choose a lift, and `mk_mem_deligneLusztigPoints_iff` to test a given representative. -/
+/-- Every point has a representative in the Lang preimage of $`F(U)`. Use this form to
+choose a lift, and {forward}`mk_mem_deligneLusztigPoints_iff` to test a given representative. -/
 theorem mem_deligneLusztigPoints_iff {q : G ⧸ U} :
     q ∈ F.deligneLusztigPoints U ↔ ∃ g : G, g⁻¹ * F g ∈ U.map F ∧ (g : G ⧸ U) = q :=
   Iff.rfl
 
-/-- The Lang condition on any representative, including when `F(U) ≠ U`. -/
+/-- The Lang condition on any representative, including when $`F(U) \ne U`. -/
 @[simp]
 theorem mk_mem_deligneLusztigPoints_iff (g : G) :
     (g : G ⧸ U) ∈ F.deligneLusztigPoints U ↔ g⁻¹ * F g ∈ (U : Set G) * (U.map F : Set G) := by
@@ -81,7 +85,7 @@ theorem mk_mem_deligneLusztigPoints_iff (g : G) :
     exact (U.map F).mul_mem hv (mem_map_of_mem F hu)
 
 /-- The fibres of the map from the smaller Lang preimage to the point locus are precisely
-the left cosets of `U ∩ F(U)`. -/
+the left cosets of $`U \cap F(U)`. -/
 theorem inv_mul_map_mem_and_mk_eq_iff {g : G} (hg : g⁻¹ * F g ∈ U.map F) (x : G) :
     x⁻¹ * F x ∈ U.map F ∧ (g : G ⧸ U) = x ↔ g⁻¹ * x ∈ U ⊓ U.map F := by
   rw [QuotientGroup.eq, mem_inf, and_comm]
@@ -94,7 +98,7 @@ theorem inv_mul_map_mem_and_mk_eq_iff {g : G} (hg : g⁻¹ * F g ∈ U.map F) (x
     fun hx ↦ ((U.map F).mul_mem_cancel_left hx).mp h⟩
 
 /-- For a stable subgroup the locus is the fixed coset set. In particular,
-`fixedSubgroupQuotientEquivFixedPoints` applies when the Lang map covers `U`. -/
+{name}`fixedSubgroupQuotientEquivFixedPoints` applies when the Lang map covers {lean}`U`. -/
 theorem coe_deligneLusztigPoints_eq_fixedPoints (hU : U ≤ U.comap F) :
     (F.deligneLusztigPoints U : Set (G ⧸ U)) = Function.fixedPoints (F.cosetMap hU) := by
   ext q
@@ -114,8 +118,8 @@ theorem mapsTo_deligneLusztigPoints {B : Subgroup G} (h : U ≤ B) :
   exact (F.mem_deligneLusztigPoints_iff B).mpr
     ⟨g, map_mono h hg, (quotientMapOfLE_apply_mk h g).symm⟩
 
-/-- If the Lang map covers the stable subgroup `T` normalizing `U`, every point for
-`T ⊔ U` lifts to a point for `U`. No uniqueness of torus coordinates is needed here. -/
+/-- If the Lang map covers the stable subgroup {lean}`T` normalizing {lean}`U`, every point for
+$`T \sqcup U` lifts to a point for {lean}`U`. No uniqueness of torus coordinates is needed here. -/
 theorem surjOn_deligneLusztigPoints {T : Subgroup G} (hn : T ≤ normalizer U)
     (hF : T ≤ T.comap F) (hLang : Set.SurjOn (fun t ↦ t⁻¹ * F t) (T : Set G) T) :
     Set.SurjOn (quotientMapOfLE (le_sup_right : U ≤ T ⊔ U))
@@ -173,8 +177,8 @@ theorem mapsTo_op_smul_deligneLusztigPoints
   rw [hf, inv_mul_cancel]
   exact Set.subset_mul_left (U : Set G) (U.map F).one_mem U.one_mem
 
-/-- Simple transitivity on each nonempty fibre of the projection to the locus for `T ⊔ U`.
-The separation hypothesis says that the only torus element in `U F(U)` is the identity.
+/-- Simple transitivity on each nonempty fibre of the projection to the locus for $`T \sqcup U`.
+The separation hypothesis says that the only torus element in $`U F(U)` is the identity.
 Surjectivity of the Lang map is unnecessary for this part. -/
 theorem quotientMapOfLE_eq_iff_existsUnique_fixed_smul {T : Subgroup G} (hn : T ≤ normalizer U)
     (hF : T ≤ T.comap F)

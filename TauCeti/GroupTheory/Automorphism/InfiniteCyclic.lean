@@ -6,27 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.ArchimedeanDensely
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of an infinite cyclic group
 
-Every automorphism of a group isomorphic to `Multiplicative ℤ` is the identity or the
-inversion. This transports Mathlib's classification of the automorphisms of `ℤ`
-(`Int.addEquiv_eq_refl_or_neg`) along the isomorphism with `MulAut.congr`, passing between `ℤ`
-and `Multiplicative ℤ` with `AddEquiv.toMultiplicative`.
+Every automorphism of a group isomorphic to {lean}`Multiplicative ℤ` is the identity or the
+inversion. This transports Mathlib's classification of the automorphisms of $`\mathbb{Z}`
+({name}`Int.addEquiv_eq_refl_or_neg`) along the isomorphism with {name}`MulAut.congr`, passing
+between $`\mathbb{Z}` and {lean}`Multiplicative ℤ` with {name}`AddEquiv.toMultiplicative`.
 
 ## Main results
 
-* `MulAut.eq_one_or_apply_eq_inv_of_mulEquiv_int`: every automorphism of a group isomorphic to
-  `Multiplicative ℤ` is the identity or the inversion.
+* {forward}`MulAut.eq_one_or_apply_eq_inv_of_mulEquiv_int`: every automorphism of a group isomorphic
+  to {lean}`Multiplicative ℤ` is the identity or the inversion.
 -/
 
 public section
 
 namespace MulAut
 
-/-- **Automorphisms of an infinite cyclic group.** Every automorphism of a group isomorphic to
-`Multiplicative ℤ` is the identity or the inversion. -/
+/-- *Automorphisms of an infinite cyclic group.* Every automorphism of a group isomorphic to
+{lean}`Multiplicative ℤ` is the identity or the inversion. -/
 theorem eq_one_or_apply_eq_inv_of_mulEquiv_int {G : Type*} [Group G]
     (e : G ≃* Multiplicative ℤ) (φ : MulAut G) : φ = 1 ∨ ∀ y, φ y = y⁻¹ := by
   let ψ := AddEquiv.toMultiplicative.symm (MulAut.congr e φ)

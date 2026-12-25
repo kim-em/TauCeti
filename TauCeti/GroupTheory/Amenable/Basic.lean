@@ -24,8 +24,8 @@ $`A` on {name}`TauCeti.AddUCB` $`A` for a topological additive group $`A`;
 {forward}`TauCeti.AddAmenable` $`A` is defined via {forward}`TauCeti.Amenable` of
 {name}`Multiplicative` $`A`.
 
-A mean $`m` on {name}`TauCeti.UCB` $`G` pushes forward along a continuous homomorphism `φ : G →ₜ* H`
-to the mean $`f \mapsto m (f \circ \varphi)` on {name}`TauCeti.UCB` $`H`. Since
+A mean $`m` on {name}`TauCeti.UCB` $`G` pushes forward along a continuous homomorphism
+$`\varphi : G \to H` to the mean $`f \mapsto m (f \circ \varphi)` on {name}`TauCeti.UCB` $`H`. Since
 $`(L_{\varphi g} f) \circ \varphi = L_g (f \circ \varphi)`, the pushforward of a left-invariant mean
 is invariant under translation by the range of $`\varphi`, and, by continuity of
 $`k \mapsto m ((L_k f) \circ \varphi)`, by its closure. So the pushforward along a homomorphism with
@@ -37,11 +37,12 @@ and is invariant under isomorphisms of topological groups.
 
 * {forward}`TauCeti.Mean.IsLeftInvariant`, {forward}`TauCeti.AddMean.IsLeftInvariant`:
   $`m(L_g(f)) = m(f)` for all $`g` and $`f`.
-* `TauCeti.Mean.map φ`, `TauCeti.AddMean.map φ`: the pushforward of means along a continuous
-  homomorphism $`\varphi`.
-* {forward}`TauCeti.AddMean.equivMultiplicative`: the bijection
-  `AddMean A ≃ Mean (Multiplicative A)`.
-* {forward}`TauCeti.Mean.equivAdditive`: the bijection `Mean G ≃ AddMean (Additive G)`.
+* {forward}`TauCeti.Mean.map` $`\varphi`, {forward}`TauCeti.AddMean.map` $`\varphi`: the pushforward
+  of means along a continuous homomorphism $`\varphi`.
+* {forward}`TauCeti.AddMean.equivMultiplicative`: the bijection between
+  {name}`TauCeti.AddMean` $`A` and {name}`TauCeti.Mean` ({name}`Multiplicative` $`A`).
+* {forward}`TauCeti.Mean.equivAdditive`: the bijection between {name}`TauCeti.Mean` $`G` and
+  {name}`TauCeti.AddMean` ({name}`Additive` $`G`).
 * {forward}`TauCeti.Amenable` $`G`: {name}`TauCeti.UCB` $`G` carries a left-invariant mean.
 * {forward}`TauCeti.AddAmenable` $`A`: $`A` is an amenable additive topological group, defined via
   {forward}`TauCeti.Amenable` of {name}`Multiplicative` $`A` and paired with

@@ -10,47 +10,56 @@ public import TauCeti.LinearAlgebra.BilinearForm.Isometry.Transvection.Basic
 import Mathlib.Algebra.Field.ZMod
 import Mathlib.GroupTheory.GroupAction.SubMulAction.Combination
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.Symplectic.Generation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The T246 reflection group maps onto the symplectic group `Sp₈(F₂)`
+# The T246 reflection group maps onto the symplectic group $`\operatorname{Sp}_8(F_2)`
 
-The T246 Coxeter group `W` (`TauCeti.reyeDiagram`) acts on the eight-dimensional symplectic
-quotient `V = H / rad(b)` of `H = R / 2R = F₂¹⁰` (`TauCeti.reyeSymplecticAction`), the simple
-generator `sᵢ` acting as the symplectic transvection `T_{[eᵢ]}` along the class of the simple root
-`eᵢ`. This file proves that this action is onto the isometry group `Sp(V)` of the induced
-alternating form `b` (`TauCeti.reyeSymplecticAction_surjective`).
+The T246 Coxeter group $`W` ({name}`TauCeti.reyeDiagram`) acts on the eight-dimensional symplectic
+quotient $`V = H / \operatorname{rad}(b)` of $`H = R / 2R = F_2^{10}`
+({name}`TauCeti.reyeSymplecticAction`), the simple generator $`s_i` acting as the symplectic
+transvection $`T_{[e_i]}` along the class of the simple root $`e_i`. This file proves that this
+action is onto the isometry group $`\operatorname{Sp}(V)` of the induced alternating form $`b`
+({forward}`TauCeti.reyeSymplecticAction_surjective`).
 
-Since the symplectic transvections generate `Sp(V)`
-(`LinearMap.BilinForm.IsAlt.eq_top_of_symplecticTransvection_mem`), it suffices that every
-transvection `T_v` is the action of an element of `W`
-(`TauCeti.symplecticTransvection_mem_range_reyeSymplecticAction`). The vectors `v` with this
-property form a set `T` containing the `[eᵢ]` and stable under every `T_t` with `t ∈ T`, because
-`g T_v g⁻¹ = T_{g v}`; in particular `t + v ∈ T` whenever `t, v ∈ T` and `b(t, v) = 1`.
+Since the symplectic transvections generate $`\operatorname{Sp}(V)`
+({name}`LinearMap.BilinForm.IsAlt.eq_top_of_symplecticTransvection_mem`), it suffices that every
+transvection $`T_v` is the action of an element of $`W`
+({forward}`TauCeti.symplecticTransvection_mem_range_reyeSymplecticAction`). The vectors $`v` with
+this property form a set $`T` containing the $`[e_i]` and stable under every $`T_t` with $`t \in T`,
+because $`g T_v g^{-1} = T_{g v}`; in particular $`t + v \in T` whenever $`t, v \in T` and
+$`b(t, v) = 1`.
 
-To see that `T` is everything we use the permutation model of `V`. The nodes `1, …, 8` of T246
-form a chain of type `A₈`, whose classes `[e₁], …, [e₈]` are a basis of `V`. For `a = 0, …, 8` put
-`gₐ = ∑_{1 ≤ j ≤ a, j odd} eⱼ + ∑_{a < j ≤ 8, j even} eⱼ`, so that `gₐ₋₁ + gₐ = eₐ`, the sum of all
-nine `gₐ` vanishes, and the reflection `s_{a+1}` exchanges `gₐ` and `gₐ₊₁` and fixes the others.
-Thus `V` is the quotient of the permutation module `F₂⁹` of the symmetric group `S₉ = W(A₈)` by the
-all-ones vector, a subset `S` of `{0, …, 8}` giving the class `g_S = [∑_{a ∈ S} gₐ]`. As the
-adjacent transpositions generate `S₉`, the subsets `S` with `g_S ∈ T` are stable under all
-permutations, so membership depends only on `|S|`, and `g_S = g_{Sᶜ}`. The remaining two simple
-roots supply the missing sizes: `[e₀] = g_{0,1,2,3}` and `[e₉] = g_{8}`. The subsets of size six
-follow from `g_{0,1,2,4,5,6} = g_{0,1,2,3} + g_{3,4,5,6}`, with `b(g_{0,1,2,3}, g_{3,4,5,6}) = 1`.
+To see that $`T` is everything we use the permutation model of $`V`. The nodes $`1, \ldots, 8` of
+T246 form a chain of type $`A_8`, whose classes $`[e_1], \ldots, [e_8]` are a basis of $`V`. For
+$`a = 0, \ldots, 8` put
+$`g_a = \sum_{1 \le j \le a,\ j \text{ odd}} e_j + \sum_{a < j \le 8,\ j \text{ even}} e_j`, so that
+$`g_{a-1} + g_a = e_a`, the sum of all nine $`g_a` vanishes, and the reflection $`s_{a+1}` exchanges
+$`g_a` and $`g_{a+1}` and fixes the others. Thus $`V` is the quotient of the permutation module
+$`F_2^9` of the symmetric group $`S_9 = W(A_8)` by the all-ones vector, a subset $`S` of
+$`\{0, \ldots, 8\}` giving the class $`g_S = [\sum_{a \in S} g_a]`. As the adjacent transpositions
+generate $`S_9`, the subsets $`S` with $`g_S \in T` are stable under all permutations, so membership
+depends only on $`|S|`, and $`g_S = g_{S^c}`. The remaining two simple roots supply the missing
+sizes: $`[e_0] = g_{0,1,2,3}` and $`[e_9] = g_8`. The subsets of size six follow from
+$`g_{0,1,2,4,5,6} = g_{0,1,2,3} + g_{3,4,5,6}`, with $`b(g_{0,1,2,3}, g_{3,4,5,6}) = 1`.
 
 ## Main results
 
-* `TauCeti.reyeSymplecticAction_simple`: the simple generator `sᵢ` acts on `V` as the symplectic
-  transvection `T_{[eᵢ]}`.
-* `TauCeti.symplecticTransvection_mem_range_reyeSymplecticAction`: every symplectic transvection of
-  `V` is the action of an element of `W`.
-* `TauCeti.reyeSymplecticAction_surjective`: `W` maps onto `Sp(V) ≅ Sp₈(F₂)`.
-* `TauCeti.reyeSymplecticQuotientEquiv`: the isomorphism `W / Wbar(2) ≃ Sp(V)`, where `Wbar(2)`
-  is the kernel of the action on `V`.
+* {forward}`TauCeti.reyeSymplecticAction_simple`: the simple generator $`s_i` acts on $`V` as the
+  symplectic transvection $`T_{[e_i]}`.
+* {forward}`TauCeti.symplecticTransvection_mem_range_reyeSymplecticAction`: every symplectic
+  transvection of $`V` is the action of an element of $`W`.
+* {forward}`TauCeti.reyeSymplecticAction_surjective`: $`W` maps onto
+  $`\operatorname{Sp}(V) \cong \operatorname{Sp}_8(F_2)`.
+* {forward}`TauCeti.reyeSymplecticQuotientEquiv`: the isomorphism
+  $`W / \bar{W}(2) \simeq \operatorname{Sp}(V)`, where $`\bar{W}(2)` is the kernel of the action on
+  $`V`.
 
 ## References
 
-* F. Cossec, I. Dolgachev, *On automorphisms of nodal Enriques surfaces*, Bull. Amer. Math. Soc.
+* F. Cossec, I. Dolgachev, _On automorphisms of nodal Enriques surfaces_, Bull. Amer. Math. Soc.
   12 (1985), 247–249, §2 and Proposition 1.
 -/
 
@@ -61,17 +70,17 @@ open scoped Pointwise
 
 namespace TauCeti
 
-/-- The polar form induced on `H / rad(b)` is an alternating bilinear form. This is
-`QuadraticMap.isAlt_polarQuotientBilin`, stated for `LinearMap.BilinForm.IsAlt` so that the
-symplectic transvections `LinearMap.BilinForm.IsAlt.symplecticTransvection` of this form can be
-named. -/
+/-- The polar form induced on $`H / \operatorname{rad}(b)` is an alternating bilinear form. This is
+{name}`QuadraticMap.isAlt_polarQuotientBilin`, stated for {name}`LinearMap.BilinForm.IsAlt` so that
+the symplectic transvections {name}`LinearMap.BilinForm.IsAlt.symplecticTransvection` of this form
+can be named. -/
 theorem isAlt_polarQuotientBilin_reyeQuadratic :
     LinearMap.BilinForm.IsAlt (polarQuotientBilin reyeQuadratic) :=
   isAlt_polarQuotientBilin reyeQuadratic
 
-/-- **The simple generators act on the symplectic quotient as symplectic transvections**: `sᵢ`
-acts on `H / rad(b)` as the transvection `T_{[eᵢ]} : y ↦ y + b([eᵢ], y) [eᵢ]` of the induced
-alternating form `b`. -/
+/-- *The simple generators act on the symplectic quotient as symplectic transvections*: $`s_i` acts
+on $`H / \operatorname{rad}(b)` as the transvection $`T_{[e_i]} : y \mapsto y + b([e_i], y) [e_i]`
+of the induced alternating form $`b`. -/
 theorem reyeSymplecticAction_simple (i : Fin 10) :
     reyeSymplecticAction (reyeDiagram.simple i) =
       LinearMap.BilinForm.IsAlt.symplecticTransvection isAlt_polarQuotientBilin_reyeQuadratic
@@ -83,8 +92,8 @@ theorem reyeSymplecticAction_simple (i : Fin 10) :
 
 /-! ### The transvections in the image -/
 
-/-- The vectors `v` of `H / rad(b)` whose symplectic transvection `T_v` is the action of an element
-of `W`. -/
+/-- The vectors $`v` of $`H / \operatorname{rad}(b)` whose symplectic transvection $`T_v` is the
+action of an element of $`W`. -/
 private def transvectionSet : Set ReyeSymplecticQuotient :=
   {v | LinearMap.BilinForm.IsAlt.symplecticTransvection isAlt_polarQuotientBilin_reyeQuadratic v 1 ∈
     reyeSymplecticAction.range}
@@ -98,7 +107,7 @@ private theorem mk_single_mem_transvectionSet (i : Fin 10) :
     Submodule.Quotient.mk (Pi.single i 1) ∈ transvectionSet :=
   ⟨reyeDiagram.simple i, reyeSymplecticAction_simple i⟩
 
-/-- `T` is stable under `T_t` for `t ∈ T`, since `T_t T_v T_t⁻¹ = T_{T_t v}`. -/
+/-- $`T` is stable under $`T_t` for $`t \in T`, since $`T_t T_v T_t^{-1} = T_{T_t v}`. -/
 private theorem symplecticTransvection_apply_mem_transvectionSet {t v : ReyeSymplecticQuotient}
     (ht : t ∈ transvectionSet) (hv : v ∈ transvectionSet) :
     (LinearMap.BilinForm.IsAlt.symplecticTransvection isAlt_polarQuotientBilin_reyeQuadratic t 1 :
@@ -107,7 +116,7 @@ private theorem symplecticTransvection_apply_mem_transvectionSet {t v : ReyeSymp
     ← LinearMap.BilinForm.IsAlt.mul_symplecticTransvection_mul_inv]
   exact mul_mem (mul_mem ht hv) (inv_mem ht)
 
-/-- If `t, v ∈ T` and `b(t, v) = 1` then `t + v ∈ T`. -/
+/-- If $`t, v \in T` and $`b(t, v) = 1` then $`t + v \in T`. -/
 private theorem add_mem_transvectionSet {t v : ReyeSymplecticQuotient}
     (ht : t ∈ transvectionSet) (hv : v ∈ transvectionSet)
     (htv : polarQuotientBilin reyeQuadratic t v = 1) : t + v ∈ transvectionSet := by
@@ -117,12 +126,13 @@ private theorem add_mem_transvectionSet {t v : ReyeSymplecticQuotient}
 
 /-! ### The permutation model -/
 
-/-- The vector `gₐ = ∑_{1 ≤ j ≤ a, j odd} eⱼ + ∑_{a < j ≤ 8, j even} eⱼ` of `F₂¹⁰`, for
-`a = 0, …, 8`. -/
+/-- The vector
+$`g_a = \sum_{1 \le j \le a,\ j \text{ odd}} e_j + \sum_{a < j \le 8,\ j \text{ even}} e_j` of
+$`F_2^{10}`, for $`a = 0, \ldots, 8`. -/
 private def modelVector (a : Fin 9) : ReyeReduction := fun j ↦
   if j = 0 ∨ j = 9 then 0 else if (j.val ≤ a.val ↔ j.val % 2 = 1) then 1 else 0
 
-/-- The reflection `s_{i+1}` exchanges `gᵢ` and `gᵢ₊₁` and fixes the other `gₐ`. -/
+/-- The reflection $`s_{i+1}` exchanges $`g_i` and $`g_{i+1}` and fixes the other $`g_a`. -/
 private theorem modelVector_add_polar_smul (i : Fin 8) (a : Fin 9) :
     modelVector a + polar reyeQuadratic (Pi.single i.succ.castSucc 1) (modelVector a) •
         Pi.single i.succ.castSucc 1 =
@@ -131,21 +141,22 @@ private theorem modelVector_add_polar_smul (i : Fin 8) (a : Fin 9) :
   revert i a
   decide
 
-/-- The sum of the nine vectors `gₐ` vanishes. -/
+/-- The sum of the nine vectors $`g_a` vanishes. -/
 private theorem sum_modelVector : ∑ a, modelVector a = 0 := by
   decide
 
-/-- The class `g_S = [∑_{a ∈ S} gₐ]` of a subset `S` of `{0, …, 8}`. -/
+/-- The class $`g_S = [\sum_{a \in S} g_a]` of a subset $`S` of $`\{0, \ldots, 8\}`. -/
 private noncomputable def modelClass (s : Finset (Fin 9)) : ReyeSymplecticQuotient :=
   (LinearMap.ker (polarBilin reyeQuadratic)).mkQ (∑ a ∈ s, modelVector a)
 
-/-- A subset and its complement have the same class, since the sum of all `gₐ` vanishes. -/
+/-- A subset and its complement have the same class, since the sum of all $`g_a` vanishes. -/
 private theorem modelClass_compl (s : Finset (Fin 9)) : modelClass sᶜ = modelClass s := by
   have h := Finset.sum_compl_add_sum s modelVector
   rw [sum_modelVector, add_eq_zero_iff_eq_neg, ZModModule.neg_eq_self] at h
   rw [modelClass, h, modelClass]
 
-/-- The adjacent transposition `(i, i + 1)` acts on classes as the transvection `T_{[e_{i+1}]}`. -/
+/-- The adjacent transposition $`(i, i + 1)` acts on classes as the transvection $`T_{[e_{i+1}]}`.
+-/
 private theorem modelClass_swap_smul (i : Fin 8) (s : Finset (Fin 9)) :
     modelClass (Equiv.swap i.castSucc i.succ • s) =
       (LinearMap.BilinForm.IsAlt.symplecticTransvection isAlt_polarQuotientBilin_reyeQuadratic
@@ -160,7 +171,8 @@ private theorem modelClass_swap_smul (i : Fin 8) (s : Finset (Fin 9)) :
     LinearMap.BilinForm.IsAlt.symplecticTransvection_apply, one_mul, polarQuotientBilin_mk,
     ← Submodule.Quotient.mk_smul, ← Submodule.Quotient.mk_add, modelVector_add_polar_smul]
 
-/-- The subsets whose class lies in `T` are stable under every permutation of `{0, …, 8}`. -/
+/-- The subsets whose class lies in $`T` are stable under every permutation of $`\{0, \ldots, 8\}`.
+-/
 private theorem modelClass_smul_mem_transvectionSet (σ : Equiv.Perm (Fin 9))
     {s : Finset (Fin 9)} (hs : modelClass s ∈ transvectionSet) :
     modelClass (σ • s) ∈ transvectionSet := by
@@ -175,7 +187,7 @@ private theorem modelClass_smul_mem_transvectionSet (σ : Equiv.Perm (Fin 9))
   | one => rwa [one_smul]
   | mul σ τ _ _ hσ hτ => rw [mul_smul]; exact hσ (hτ hs)
 
-/-- Membership of `g_S` in `T` depends only on the size of `S`. -/
+/-- Membership of $`g_S` in $`T` depends only on the size of $`S`. -/
 private theorem modelClass_mem_transvectionSet_of_card_eq {s t : Finset (Fin 9)}
     (hst : t.card = s.card) (ht : modelClass t ∈ transvectionSet) :
     modelClass s ∈ transvectionSet := by
@@ -188,16 +200,16 @@ private theorem modelClass_mem_transvectionSet_of_card_eq {s t : Finset (Fin 9)}
   rw [← h]
   exact modelClass_smul_mem_transvectionSet σ ht
 
-/-- Two vectors of `F₂¹⁰` differing by `a u + b z` have the same class. -/
+/-- Two vectors of $`F_2^{10}` differing by $`a u + b z` have the same class. -/
 private theorem mk_eq_mk_of_sub_eq {x y : ReyeReduction} (a b : ZMod 2)
     (h : x - y = a • reyeRadicalU + b • reyeRadicalZ) :
     (Submodule.Quotient.mk x : ReyeSymplecticQuotient) = Submodule.Quotient.mk y := by
   rw [Submodule.Quotient.eq, h, ker_polarBilin_reyeQuadratic, Submodule.mem_span_pair]
   exact ⟨a, b, rfl⟩
 
-/-- **Every subset has its class in `T`**: the classes of the subsets of sizes `0`, `1`, `2` and `4`
-are `0`, `[e₉]`, `[e₁]` and `[e₀]`, those of size `6` follow by addition, and the others by
-complementation. -/
+/-- *Every subset has its class in $`T`*: the classes of the subsets of sizes $`0`, $`1`, $`2` and
+$`4` are $`0`, $`[e_9]`, $`[e_1]` and $`[e_0]`, those of size $`6` follow by addition, and the
+others by complementation. -/
 private theorem modelClass_mem_transvectionSet (s : Finset (Fin 9)) :
     modelClass s ∈ transvectionSet := by
   have h0 : modelClass ∅ ∈ transvectionSet := by
@@ -238,7 +250,7 @@ private theorem modelClass_mem_transvectionSet (s : Finset (Fin 9)) :
   · rw [← modelClass_compl]
     exact hsmall hs
 
-/-- Every class of `H / rad(b)` is the class `g_S` of a subset `S`. -/
+/-- Every class of $`H / \operatorname{rad}(b)` is the class $`g_S` of a subset $`S`. -/
 private theorem exists_modelClass_eq (v : ReyeSymplecticQuotient) : ∃ s, modelClass s = v := by
   -- The classes `g_S` are the values of the linear map `y ↦ [∑ₐ yₐ gₐ]` on `F₂⁹`.
   let L := (LinearMap.ker (polarBilin reyeQuadratic)).mkQ ∘ₗ
@@ -280,9 +292,9 @@ private theorem exists_modelClass_eq (v : ReyeSymplecticQuotient) : ∃ s, model
 
 /-! ### The image is the symplectic group -/
 
-/-- **Every symplectic transvection of `H / rad(b)` is the action of an element of the T246 Coxeter
-group**: for every vector `v` and scalar `r`, the transvection `y ↦ y + r b(v, y) v` of the induced
-alternating form `b` lies in the image of `W`. -/
+/-- *Every symplectic transvection of $`H / \operatorname{rad}(b)` is the action of an element of
+the T246 Coxeter group*: for every vector {lean}`v` and scalar {lean}`r`, the transvection
+$`y \mapsto y + r b(v, y) v` of the induced alternating form $`b` lies in the image of $`W`. -/
 theorem symplecticTransvection_mem_range_reyeSymplecticAction (v : ReyeSymplecticQuotient)
     (r : ZMod 2) :
     LinearMap.BilinForm.IsAlt.symplecticTransvection isAlt_polarQuotientBilin_reyeQuadratic v r ∈
@@ -293,23 +305,25 @@ theorem symplecticTransvection_mem_range_reyeSymplecticAction (v : ReyeSymplecti
   · obtain ⟨s, rfl⟩ := exists_modelClass_eq v
     exact modelClass_mem_transvectionSet s
 
-/-- **The T246 Coxeter group maps onto the symplectic group `Sp₈(F₂)`**: every isometry of the
-nondegenerate alternating form induced by the polar form on `H / rad(b)` is the action of an
-element of `W`. -/
+/-- *The T246 Coxeter group maps onto the symplectic group $`\operatorname{Sp}_8(F_2)`*: every
+isometry of the nondegenerate alternating form induced by the polar form on
+$`H / \operatorname{rad}(b)` is the action of an element of $`W`. -/
 theorem reyeSymplecticAction_surjective : Function.Surjective reyeSymplecticAction :=
   MonoidHom.range_eq_top.mp <|
     isAlt_polarQuotientBilin_reyeQuadratic.eq_top_of_symplecticTransvection_mem
       (nondegenerate_polarQuotientBilin reyeQuadratic)
       symplecticTransvection_mem_range_reyeSymplecticAction
 
-/-- **`W / Wbar(2) ≃ Sp(V)`**: the quotient of the T246 Coxeter group by the kernel `Wbar(2)` of its
-action on `H / rad(b)` is isomorphic to the symplectic group of the induced alternating form. -/
+/-- *$`W / \bar{W}(2) \simeq \operatorname{Sp}(V)`*: the quotient of the T246 Coxeter group by the
+kernel $`\bar{W}(2)` of its action on $`H / \operatorname{rad}(b)` is isomorphic to the symplectic
+group of the induced alternating form. -/
 noncomputable def reyeSymplecticQuotientEquiv :
     reyeDiagram.Group ⧸ reyeSymplecticAction.ker ≃*
       (polarQuotientBilin reyeQuadratic).isometryGroup :=
   QuotientGroup.quotientKerEquivOfSurjective _ reyeSymplecticAction_surjective
 
-/-- The class of `w` in `W / Wbar(2)` corresponds to the action of `w` on `H / rad(b)`. -/
+/-- The class of {lean}`w` in $`W / \bar{W}(2)` corresponds to the action of {lean}`w` on
+$`H / \operatorname{rad}(b)`. -/
 @[simp]
 theorem reyeSymplecticQuotientEquiv_mk (w : reyeDiagram.Group) :
     reyeSymplecticQuotientEquiv (w : reyeDiagram.Group ⧸ reyeSymplecticAction.ker) =

@@ -11,31 +11,34 @@ import TauCeti.Algebra.Group.Subgroup.Pointwise
 import TauCeti.GroupTheory.Complement.Conjugacy
 import TauCeti.GroupTheory.Complement.Local
 import TauCeti.GroupTheory.Index.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements of a normal Hall subgroup inside a supplement
 
-Let `N` be a normal subgroup of a group `G` whose order is coprime to its index. A subgroup
-`M` is a *supplement* of `N` when `N ⊔ M = ⊤`, that is, `N M = G`. Then `N ⊓ M` is a normal
-subgroup of `M` of the same index as `N`, so the Schur–Zassenhaus theorem applied inside `M`
-produces a complement of `N` contained in `M`. If moreover `N` or `G ⧸ N` is solvable, two
-complements of `N` contained in any subgroup `M` are conjugate by an element of `N ⊓ M`, by the
-conjugacy of coprime complements applied inside `M`.
+Let $`N` be a normal subgroup of a group $`G` whose order is coprime to its index. A subgroup $`M`
+is a _supplement_ of $`N` when $`N \sqcup M = \top`, that is, $`N M = G`. Then $`N \sqcap M` is a
+normal subgroup of $`M` of the same index as $`N`, so the Schur–Zassenhaus theorem applied inside
+$`M` produces a complement of $`N` contained in $`M`. If moreover $`N` or $`G / N` is solvable, two
+complements of $`N` contained in any subgroup $`M` are conjugate by an element of $`N \sqcap M`, by
+the conjugacy of coprime complements applied inside $`M`.
 
-These are the two group-theoretic inputs of Glauberman's lemma on coprime actions, where `M` is the
+These are the two group-theoretic inputs of Glauberman's lemma on coprime actions, where $`M` is the
 stabilizer of a point.
 
 ## Main results
 
-* `Subgroup.exists_isComplement'_le_of_sup_eq_top`: a supplement of a normal subgroup of coprime
-  order and index contains a complement of it.
-* `Subgroup.IsComplement'.exists_mem_inf_conj_smul_eq_of_le`: two complements of such a subgroup
-  contained in a common subgroup `M` are conjugate by an element of `N ⊓ M`, if `N` or `G ⧸ N` is
-  solvable.
+* {forward}`Subgroup.exists_isComplement'_le_of_sup_eq_top`: a supplement of a normal subgroup of
+  coprime order and index contains a complement of it.
+* {forward}`Subgroup.IsComplement'.exists_mem_inf_conj_smul_eq_of_le`: two complements of such a
+  subgroup contained in a common subgroup $`M` are conjugate by an element of $`N \sqcap M`, if $`N`
+  or $`G / N` is solvable.
 
 ## References
 
-* I. M. Isaacs, *Finite Group Theory*, Graduate Studies in Mathematics 92, American Mathematical
+* I. M. Isaacs, _Finite Group Theory_, Graduate Studies in Mathematics 92, American Mathematical
   Society, 2008, Chapter 3.
 -/
 
@@ -47,8 +50,9 @@ namespace Subgroup
 
 variable {G : Type*} [Group G] {N M K₁ K₂ : Subgroup G}
 
-/-- **A supplement of a normal Hall subgroup contains a complement.** If the order of the normal
-subgroup `N` is coprime to its index and `N ⊔ M = ⊤`, then some complement of `N` lies in `M`. -/
+/-- *A supplement of a normal Hall subgroup contains a complement.* If the order of the normal
+subgroup {lean}`N` is coprime to its index and $`N \sqcup M = \top`, then some complement of
+{lean}`N` lies in {lean}`M`. -/
 theorem exists_isComplement'_le_of_sup_eq_top [N.Normal]
     (hcop : Nat.Coprime (Nat.card N) N.index) (h : N ⊔ M = ⊤) :
     ∃ K ≤ M, N.IsComplement' K := by
@@ -66,9 +70,9 @@ theorem exists_isComplement'_le_of_sup_eq_top [N.Normal]
   refine Set.mem_mul.2 ⟨x * n, N.mul_mem hx n.property, k, ⟨k, k.property, rfl⟩, ?_⟩
   simpa [mul_assoc] using congrArg (x * ·) (congrArg Subtype.val hnk)
 
-/-- **Complements inside a common subgroup are conjugate inside it.** Let `N` be a normal subgroup
-whose order is coprime to its index, with `N` or `G ⧸ N` solvable. Two complements of `N`
-contained in a subgroup `M` are conjugate by an element of `N ⊓ M`. -/
+/-- *Complements inside a common subgroup are conjugate inside it.* Let {lean}`N` be a normal
+subgroup whose order is coprime to its index, with {lean}`N` or $`G / N` solvable. Two complements
+of {lean}`N` contained in a subgroup {lean}`M` are conjugate by an element of $`N \sqcap M`. -/
 theorem IsComplement'.exists_mem_inf_conj_smul_eq_of_le [N.Normal]
     (hsolv : Group.IsSolvable N ∨ Group.IsSolvable (G ⧸ N))
     (hcop : Nat.Coprime (Nat.card N) N.index) (hK₁ : N.IsComplement' K₁)

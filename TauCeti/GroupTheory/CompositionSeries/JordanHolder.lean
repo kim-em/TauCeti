@@ -10,60 +10,65 @@ public import Mathlib.Order.JordanHolder
 public import TauCeti.Algebra.Category.Grp.FiniteGrp
 public import TauCeti.GroupTheory.CompositionSeries.Diamond
 import TauCeti.Data.Fintype.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Jordan–Hölder theorem for composition series of groups
 
 Any two composition series of a group have the same successive quotients, up to isomorphism and
-counted with multiplicity. This is Mathlib's `CompositionSeries.jordan_holder` for the
-Jordan–Hölder lattice structure `Subgroup.isCompositionStepJordanHolderLattice` on `Subgroup G`,
-whose maximality relation is `Subgroup.IsCompositionStep`, combined with Noether's second
-isomorphism theorem, which realizes the elementary isomorphisms of intervals
-`[x, x ⊔ y] ≅ [x ⊓ y, y]` of that structure as group isomorphisms
-`(x ⊔ y) ⧸ x ≃* y ⧸ (x ⊓ y)`.
+counted with multiplicity. This is Mathlib's {name}`CompositionSeries.jordan_holder` for the
+Jordan–Hölder lattice structure {forward}`Subgroup.isCompositionStepJordanHolderLattice` on
+$`\operatorname{Subgroup}(G)`, whose maximality relation is {name}`Subgroup.IsCompositionStep`,
+combined with Noether's second isomorphism theorem, which realizes the elementary isomorphisms of
+intervals $`[x, x \sqcup y] \cong [x \sqcap y, y]` of that structure as group isomorphisms
+$`(x \sqcup y) / x \simeq_{*} y / (x \sqcap y)`.
 
-For a finite group `G`, `TauCeti.GroupCompositionSeries.factors s` is the multiset of the
-isomorphism classes, in `TauCeti.IsoClass`, of the simple successive quotients of a composition
-series `s`. By Jordan–Hölder it is the same for every composition series: these are the
-composition factors `TauCeti.compositionFactors G`, and their number is the composition length
-`TauCeti.compositionLength G`. A composition series of a normal subgroup `N`, pushed into `G`,
-followed by the preimages of the terms of a composition series of `G ⧸ N`, is a composition
-series of `G`; hence the composition factors of `G` are those of `N` together with those of
-`G ⧸ N`, and composition length is additive.
+For a finite group $`G`, {forward}`TauCeti.GroupCompositionSeries.factors` of $`s` is the multiset
+of the isomorphism classes, in {name}`TauCeti.IsoClass`, of the simple successive quotients of a
+composition series $`s`. By Jordan–Hölder it is the same for every composition series: these are the
+composition factors {forward}`TauCeti.compositionFactors` of $`G`, and their number is the
+composition length {forward}`TauCeti.compositionLength` of $`G`. A composition series of a normal
+subgroup $`N`, pushed into $`G`, followed by the preimages of the terms of a composition series of
+$`G / N`, is a composition series of $`G`; hence the composition factors of $`G` are those of $`N`
+together with those of $`G / N`, and composition length is additive.
 
 ## Main definitions
 
-* `Subgroup.isCompositionStepJordanHolderLattice`: the Jordan–Hölder lattice structure on
-  `Subgroup G` given by composition steps.
-* `TauCeti.GroupCompositionSeries.extension`: a composition series of a normal subgroup `N`,
-  pushed into `G`, followed by the preimages of a composition series of `G ⧸ N`.
-* `TauCeti.GroupCompositionSeries.factors`: the multiset of factors of a composition series of a
-  finite group.
-* `TauCeti.compositionFactors G`, `TauCeti.compositionLength G`: the composition factors and the
-  composition length of a finite group.
+* {forward}`Subgroup.isCompositionStepJordanHolderLattice`: the Jordan–Hölder lattice structure on
+  $`\operatorname{Subgroup}(G)` given by composition steps.
+* {forward}`TauCeti.GroupCompositionSeries.extension`: a composition series of a normal subgroup
+  $`N`, pushed into $`G`, followed by the preimages of a composition series of $`G / N`.
+* {forward}`TauCeti.GroupCompositionSeries.factors`: the multiset of factors of a composition series
+  of a finite group.
+* {forward}`TauCeti.compositionFactors` of $`G`, {forward}`TauCeti.compositionLength` of $`G`: the
+  composition factors and the composition length of a finite group.
 
 ## Main results
 
-* `TauCeti.GroupCompositionSeries.jordan_holder`: **Jordan–Hölder** for an arbitrary group: two
-  composition series have the same length, and their factors correspond bijectively up to
+* {forward}`TauCeti.GroupCompositionSeries.jordan_holder`: *Jordan–Hölder* for an arbitrary group:
+  two composition series have the same length, and their factors correspond bijectively up to
   isomorphism.
-* `TauCeti.GroupCompositionSeries.factors_eq`: two composition series of a finite group have the
-  same multiset of factors.
-* `TauCeti.GroupCompositionSeries.factors_extension`: the factors of the extension are those of
-  the two series.
-* `TauCeti.GroupCompositionSeries.factors_add`: the factors of composition series of `G ⧸ N` and
-  of `N` add up to the factors of a composition series of `G`.
-* `TauCeti.compositionLength_quotient_add`: `ℓ(G ⧸ N) + ℓ(N) = ℓ(G)`.
-* `TauCeti.compositionFactors_quotient_subgroupOf_add`: the same additivity for a subgroup `A`
-  normal in a larger subgroup `B`.
-* `TauCeti.compositionFactors_congr`, `TauCeti.compositionLength_congr`: composition factors and
-  composition length are isomorphism invariants.
-* `TauCeti.compositionLength_eq_zero_iff`, `TauCeti.compositionLength_eq_one_iff`: a finite group
-  has composition length `0` exactly when it is trivial, and `1` exactly when it is simple.
+* {forward}`TauCeti.GroupCompositionSeries.factors_eq`: two composition series of a finite group
+  have the same multiset of factors.
+* {forward}`TauCeti.GroupCompositionSeries.factors_extension`: the factors of the extension are
+  those of the two series.
+* {forward}`TauCeti.GroupCompositionSeries.factors_add`: the factors of composition series of
+  $`G / N` and of $`N` add up to the factors of a composition series of $`G`.
+* {forward}`TauCeti.compositionLength_quotient_add`:
+  $`\mathcal{l}(G / N) + \mathcal{l}(N) = \mathcal{l}(G)`.
+* {forward}`TauCeti.compositionFactors_quotient_subgroupOf_add`: the same additivity for a subgroup
+  $`A` normal in a larger subgroup $`B`.
+* {forward}`TauCeti.compositionFactors_congr`, {forward}`TauCeti.compositionLength_congr`:
+  composition factors and composition length are isomorphism invariants.
+* {forward}`TauCeti.compositionLength_eq_zero_iff`, {forward}`TauCeti.compositionLength_eq_one_iff`:
+  a finite group has composition length $`0` exactly when it is trivial, and $`1` exactly when it is
+  simple.
 
 ## References
 
-* [J. S. Milne, *Group Theory*, version 4.01][milne2025gt], Theorem 6.2.
+* {cite "milne2025gt"}[J. S. Milne, _Group Theory_, version 4.01], Theorem 6.2.
 -/
 
 public section
@@ -74,11 +79,11 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- The Jordan–Hölder lattice structure on `Subgroup G` in which `H` is maximal in `K` when `H`
-gives a composition step to `K`, that is, when `H` is a maximal normal subgroup of `K`.
+/-- The Jordan–Hölder lattice structure on {lean}`Subgroup G` in which $`H` is maximal in $`K` when
+$`H` gives a composition step to $`K`, that is, when $`H` is a maximal normal subgroup of $`K`.
 
-This is not an instance: for a commutative group `G`, `Subgroup G` is a modular lattice, and
-Mathlib's instance for modular lattices already gives a Jordan–Hölder lattice structure, by the
+This is not an instance: for a commutative group {lean}`G`, {lean}`Subgroup G` is a modular lattice,
+and Mathlib's instance for modular lattices already gives a Jordan–Hölder lattice structure, by the
 covering relation. -/
 abbrev isCompositionStepJordanHolderLattice : JordanHolderLattice (Subgroup G) where
   IsMaximal := IsCompositionStep
@@ -93,8 +98,8 @@ private def QuotientRel (p q : Subgroup G × Subgroup G) : Prop :=
     Nonempty ((p.2 ⧸ p.1.subgroupOf p.2) ≃* (q.2 ⧸ q.1.subgroupOf q.2))
 
 /-- Isomorphic intervals for the Jordan–Hölder lattice structure of composition steps are equal or
-have isomorphic quotients: the generating isomorphisms `[x, x ⊔ y] ≅ [x ⊓ y, y]` are Noether's
-second isomorphism theorem. -/
+have isomorphic quotients: the generating isomorphisms $`[x, x \sqcup y] \cong [x \sqcap y, y]` are
+Noether's second isomorphism theorem. -/
 private theorem quotientRel_of_iso {p q : Subgroup G × Subgroup G}
     (h : @JordanHolderLattice.Iso _ _ isCompositionStepJordanHolderLattice p q) :
     QuotientRel p q := by
@@ -124,9 +129,9 @@ variable {G : Type*} [Group G]
 
 namespace GroupCompositionSeries
 
-/-- **The Jordan–Hölder theorem** for composition series of a group: two composition series of `G`
-have the same length, and there is a bijection between their steps matching each factor of the
-first series with an isomorphic factor of the second. -/
+/-- *The Jordan–Hölder theorem* for composition series of a group: two composition series of
+{lean}`G` have the same length, and there is a bijection between their steps matching each factor of
+the first series with an isomorphic factor of the second. -/
 theorem jordan_holder (s t : GroupCompositionSeries G) :
     ∃ e : Fin s.length ≃ Fin t.length, ∀ i,
       Nonempty ((s i.succ ⧸ (s i.castSucc).subgroupOf (s i.succ)) ≃*
@@ -147,7 +152,8 @@ theorem length_eq (s t : GroupCompositionSeries G) : s.length = t.length := by
   obtain ⟨e, -⟩ := s.jordan_holder t
   simpa using Fintype.card_congr e
 
-/-- The only step of a composition series of length one goes from `⊥` to `⊤`. -/
+/-- The only step of a composition series of length one goes from {lean}`(⊥ : Subgroup G)` to
+{lean}`(⊤ : Subgroup G)`. -/
 private theorem eq_bot_and_eq_top_of_length_eq_one
     (s : GroupCompositionSeries G) (h : s.length = 1) (i : Fin s.length) :
     s i.castSucc = ⊥ ∧ s i.succ = ⊤ := by
@@ -158,8 +164,8 @@ private theorem eq_bot_and_eq_top_of_length_eq_one
 
 variable [Finite G]
 
-/-- The **factors** of a composition series `s` of a finite group: the multiset of the isomorphism
-classes of its simple successive quotients `s (i + 1) ⧸ s i`. -/
+/-- The *factors* of a composition series {lean}`s` of a finite group: the multiset of the
+isomorphism classes of its simple successive quotients $`s (i + 1) / s i`. -/
 noncomputable def factors (s : GroupCompositionSeries G) : Multiset IsoClass :=
   Finset.univ.val.map fun i : Fin s.length ↦
     IsoClass.mk (s i.succ ⧸ (s i.castSucc).subgroupOf (s i.succ))
@@ -181,7 +187,7 @@ theorem mem_factors {s : GroupCompositionSeries G} {c : IsoClass} :
 theorem card_factors (s : GroupCompositionSeries G) : Multiset.card s.factors = s.length := by
   simp [factors_def]
 
-/-- **Jordan–Hölder for composition series**: two composition series of a finite group have the
+/-- *Jordan–Hölder for composition series*: two composition series of a finite group have the
 same multiset of factors. -/
 theorem factors_eq (s t : GroupCompositionSeries G) : s.factors = t.factors := by
   obtain ⟨e, he⟩ := s.jordan_holder t
@@ -204,13 +210,13 @@ variable {N : Subgroup G} [N.Normal]
 
 namespace GroupCompositionSeries
 
-/-- Pushing subgroups of `N` into `G` preserves composition steps. -/
+/-- Pushing subgroups of {lean}`N` into {lean}`G` preserves composition steps. -/
 def mapSubtypeHom (N : Subgroup G) :
     SetRel.Hom {p : Subgroup N × Subgroup N | p.1.IsCompositionStep p.2}
       {p : Subgroup G × Subgroup G | p.1.IsCompositionStep p.2} :=
   ⟨fun H ↦ H.map N.subtype, fun {_ _} h ↦ h.map_subtype⟩
 
-/-- `mapSubtypeHom N` sends a subgroup of `N` to its image in `G`. -/
+/-- {lean}`mapSubtypeHom N` sends a subgroup of {lean}`N` to its image in {lean}`G`. -/
 @[simp]
 theorem mapSubtypeHom_apply (N : Subgroup G) (H : Subgroup N) :
     mapSubtypeHom N H = H.map N.subtype :=
@@ -222,34 +228,35 @@ def comapHom {Q : Type*} [Group Q] (f : G →* Q) (hf : Function.Surjective f) :
       {p : Subgroup G × Subgroup G | p.1.IsCompositionStep p.2} :=
   ⟨fun H ↦ H.comap f, fun {_ _} h ↦ h.comap _ hf⟩
 
-/-- `comapHom f hf` sends a subgroup to its preimage under `f`. -/
+/-- {lean}`comapHom f hf` sends a subgroup to its preimage under {lean}`f`. -/
 @[simp]
 theorem comapHom_apply {Q : Type*} [Group Q] (f : G →* Q) (hf : Function.Surjective f)
     (H : Subgroup Q) : comapHom f hf H = H.comap f :=
   (rfl)
 
-/-- Pulling subgroups of `G ⧸ N` back to `G` preserves composition steps. -/
+/-- Pulling subgroups of $`G / N` back to {lean}`G` preserves composition steps. -/
 def comapMkHom (N : Subgroup G) [N.Normal] :
     SetRel.Hom {p : Subgroup (G ⧸ N) × Subgroup (G ⧸ N) | p.1.IsCompositionStep p.2}
       {p : Subgroup G × Subgroup G | p.1.IsCompositionStep p.2} :=
   comapHom (mk' N) (mk'_surjective N)
 
-/-- `comapMkHom N` sends a subgroup of `G ⧸ N` to its preimage in `G`. -/
+/-- {lean}`comapMkHom N` sends a subgroup of $`G / N` to its preimage in {lean}`G`. -/
 @[simp]
 theorem comapMkHom_apply (N : Subgroup G) [N.Normal] (H : Subgroup (G ⧸ N)) :
     comapMkHom N H = H.comap (mk' N) :=
   (rfl)
 
-/-- The pushed composition series of `N` ends where the pulled-back composition series of `G ⧸ N`
-starts, at `N`. -/
+/-- The pushed composition series of {lean}`N` ends where the pulled-back composition series of
+$`G / N` starts, at {lean}`N`. -/
 theorem last_map_mapSubtypeHom_eq_head (t : GroupCompositionSeries N)
     (s : GroupCompositionSeries (G ⧸ N)) :
     (t.toRelSeries.map (mapSubtypeHom N)).last = (s.toRelSeries.map (comapMkHom N)).head := by
   simp [mapSubtypeHom, comapMkHom, t.last_eq_top, s.head_eq_bot, Subgroup.map_top,
     Subgroup.range_subtype]
 
-/-- A composition series of a normal subgroup `N`, pushed into `G`, followed by the preimages of
-the terms of a composition series of `G ⧸ N`: a composition series of `G` passing through `N`. -/
+/-- A composition series of a normal subgroup {lean}`N`, pushed into {lean}`G`, followed by the
+preimages of the terms of a composition series of $`G / N`: a composition series of {lean}`G`
+passing through {lean}`N`. -/
 @[expose] def extension (t : GroupCompositionSeries N)
     (s : GroupCompositionSeries (G ⧸ N)) : GroupCompositionSeries G where
   toRelSeries := (t.toRelSeries.map (mapSubtypeHom N)).smash (s.toRelSeries.map (comapMkHom N))
@@ -263,31 +270,35 @@ theorem length_extension (t : GroupCompositionSeries N) (s : GroupCompositionSer
     (t.extension s).length = t.length + s.length :=
   (rfl)
 
-/-- The first `t.length` steps of the extension start at the terms of `t`, pushed into `G`. -/
+/-- The first {lean}`t.length` steps of the extension start at the terms of {lean}`t`, pushed into
+{lean}`G`. -/
 theorem extension_castAdd (t : GroupCompositionSeries N) (s : GroupCompositionSeries (G ⧸ N))
     (i : Fin t.length) :
     t.extension s (i.castAdd s.length).castSucc = (t i.castSucc).map N.subtype :=
   RelSeries.smash_castAdd (last_map_mapSubtypeHom_eq_head t s) i
 
-/-- The first `t.length` steps of the extension end at the terms of `t`, pushed into `G`. -/
+/-- The first {lean}`t.length` steps of the extension end at the terms of {lean}`t`, pushed into
+{lean}`G`. -/
 theorem extension_succ_castAdd (t : GroupCompositionSeries N) (s : GroupCompositionSeries (G ⧸ N))
     (i : Fin t.length) :
     t.extension s (i.castAdd s.length).succ = (t i.succ).map N.subtype :=
   RelSeries.smash_succ_castAdd (last_map_mapSubtypeHom_eq_head t s) i
 
-/-- The last `s.length` steps of the extension start at the preimages of the terms of `s`. -/
+/-- The last {lean}`s.length` steps of the extension start at the preimages of the terms of
+{lean}`s`. -/
 theorem extension_natAdd (t : GroupCompositionSeries N) (s : GroupCompositionSeries (G ⧸ N))
     (i : Fin s.length) :
     t.extension s (i.natAdd t.length).castSucc = (s i.castSucc).comap (mk' N) :=
   RelSeries.smash_natAdd (last_map_mapSubtypeHom_eq_head t s) i
 
-/-- The last `s.length` steps of the extension end at the preimages of the terms of `s`. -/
+/-- The last {lean}`s.length` steps of the extension end at the preimages of the terms of {lean}`s`.
+-/
 theorem extension_succ_natAdd (t : GroupCompositionSeries N) (s : GroupCompositionSeries (G ⧸ N))
     (i : Fin s.length) :
     t.extension s (i.natAdd t.length).succ = (s i.succ).comap (mk' N) :=
   RelSeries.smash_succ_natAdd (last_map_mapSubtypeHom_eq_head t s) i
 
-/-- The extension passes through `N`, as its term of index `t.length`. -/
+/-- The extension passes through {lean}`N`, as its term of index {lean}`t.length`. -/
 theorem extension_mk_length (t : GroupCompositionSeries N) (s : GroupCompositionSeries (G ⧸ N)) :
     t.extension s ⟨t.length, by simp⟩ = N := by
   refine (RelSeries.smash_castLE (last_map_mapSubtypeHom_eq_head t s) (Fin.last _)).trans ?_
@@ -302,8 +313,9 @@ private theorem mk_comap_quotient {Q : Type*} [Group Q] [Finite Q] (f : G →* Q
       IsoClass.mk (H ⧸ K.subgroupOf H) :=
   IsoClass.mk_eq_mk_of_mulEquiv (f.comapSubquotientEquivOfSurjective hf K H)
 
-/-- The factors of the extension of a composition series of `G ⧸ N` by one of `N` are the factors
-of the two series: pushing into `G` and pulling back along `G → G ⧸ N` preserve factors. -/
+/-- The factors of the extension of a composition series of $`G / N` by one of {lean}`N` are the
+factors of the two series: pushing into {lean}`G` and pulling back along $`G \to G / N` preserve
+factors. -/
 theorem factors_extension [Finite G] (t : GroupCompositionSeries N)
     (s : GroupCompositionSeries (G ⧸ N)) : (t.extension s).factors = t.factors + s.factors := by
   rw [factors_def, factors_def, factors_def]
@@ -324,9 +336,9 @@ end GroupCompositionSeries
 
 variable [Finite G]
 
-/-- **Composition factors are additive**: for a normal subgroup `N` of a finite group `G`, the
-factors of a composition series of `G ⧸ N` together with those of a composition series of `N` are
-the factors of any composition series of `G`. -/
+/-- *Composition factors are additive*: for a normal subgroup {lean}`N` of a finite group {lean}`G`,
+the factors of a composition series of $`G / N` together with those of a composition series of
+{lean}`N` are the factors of any composition series of {lean}`G`. -/
 theorem GroupCompositionSeries.factors_add (N : Subgroup G) [N.Normal]
     (s : GroupCompositionSeries (G ⧸ N)) (t : GroupCompositionSeries N)
     (u : GroupCompositionSeries G) : s.factors + t.factors = u.factors := by
@@ -340,14 +352,14 @@ section CompositionLength
 variable [Finite G]
 
 variable (G) in
-/-- The **composition factors** of a finite group: the factors of any of its composition series,
-well defined by `TauCeti.GroupCompositionSeries.factors_eq`. -/
+/-- The *composition factors* of a finite group: the factors of any of its composition series,
+well defined by {name}`TauCeti.GroupCompositionSeries.factors_eq`. -/
 noncomputable def compositionFactors : Multiset IsoClass :=
   (nonempty_groupCompositionSeries (G := G)).some.factors
 
 variable (G) in
-/-- The **composition length** `ℓ(G)` of a finite group: the number of its composition factors,
-which is the length of any of its composition series. -/
+/-- The *composition length* $`\mathcal{l}(G)` of a finite group: the number of its composition
+factors, which is the length of any of its composition series. -/
 noncomputable def compositionLength : ℕ :=
   Multiset.card (compositionFactors G)
 
@@ -368,21 +380,21 @@ theorem GroupCompositionSeries.length_eq_compositionLength (s : GroupComposition
     s.length = compositionLength G := by
   rw [← card_compositionFactors, ← s.factors_eq_compositionFactors, card_factors]
 
-/-- The composition factors of a finite group `G` are those of a normal subgroup `N` together with
-those of `G ⧸ N`. -/
+/-- The composition factors of a finite group {lean}`G` are those of a normal subgroup {lean}`N`
+together with those of $`G / N`. -/
 theorem compositionFactors_quotient_add (N : Subgroup G) [N.Normal] :
     compositionFactors (G ⧸ N) + compositionFactors N = compositionFactors G :=
   GroupCompositionSeries.factors_add N _ _ _
 
-/-- The composition length is additive: `ℓ(G ⧸ N) + ℓ(N) = ℓ(G)` for a normal subgroup `N` of a
-finite group `G`. -/
+/-- The composition length is additive: $`\mathcal{l}(G / N) + \mathcal{l}(N) = \mathcal{l}(G)` for
+a normal subgroup {lean}`N` of a finite group {lean}`G`. -/
 theorem compositionLength_quotient_add (N : Subgroup G) [N.Normal] :
     compositionLength (G ⧸ N) + compositionLength N = compositionLength G := by
   rw [← card_compositionFactors, ← card_compositionFactors, ← card_compositionFactors,
     ← Multiset.card_add, compositionFactors_quotient_add]
 
-/-- The composition series of `G` whose terms are the preimages of the terms of a composition
-series of `H` under an isomorphism `e : G ≃* H`. -/
+/-- The composition series of {lean}`G` whose terms are the preimages of the terms of a composition
+series of {lean}`H` under an isomorphism {lean}`e : G ≃* H`. -/
 private def GroupCompositionSeries.comapMulEquiv {H : Type*} [Group H] (e : G ≃* H)
     (s : GroupCompositionSeries H) : GroupCompositionSeries G where
   toRelSeries := s.toRelSeries.map (comapHom (e : G →* H) e.surjective)
@@ -414,14 +426,14 @@ theorem compositionLength_congr {H : Type*} [Group H] [Finite H] (e : G ≃* H) 
     compositionLength G = compositionLength H := by
   rw [← card_compositionFactors, compositionFactors_congr e, card_compositionFactors]
 
-/-- For subgroups `A ≤ B` of a finite group with `A` normal in `B`, the composition factors of `B`
-are those of `A` together with those of `B ⧸ A`. -/
+/-- For subgroups $`A \le B` of a finite group with {lean}`A` normal in {lean}`B`, the composition
+factors of {lean}`B` are those of {lean}`A` together with those of $`B / A`. -/
 theorem compositionFactors_quotient_subgroupOf_add {A B : Subgroup G} (h : A ≤ B)
     [(A.subgroupOf B).Normal] :
     compositionFactors (B ⧸ A.subgroupOf B) + compositionFactors A = compositionFactors B := by
   rw [← compositionFactors_congr (Subgroup.subgroupOfEquivOfLe h), compositionFactors_quotient_add]
 
-/-- A finite group has composition length `0` exactly when it is trivial. -/
+/-- A finite group has composition length $`0` exactly when it is trivial. -/
 theorem compositionLength_eq_zero_iff : compositionLength G = 0 ↔ Subsingleton G := by
   obtain ⟨s⟩ := nonempty_groupCompositionSeries (G := G)
   rw [← s.length_eq_compositionLength, ← Subgroup.subsingleton_iff]
@@ -454,7 +466,7 @@ theorem compositionFactors_of_isSimpleGroup [IsSimpleGroup G] :
   rw [← s.factors_eq_compositionFactors]
   exact s.factors_eq_singleton_of_length_eq_one (by simp [s])
 
-/-- A finite group has composition length `1` exactly when it is simple. -/
+/-- A finite group has composition length $`1` exactly when it is simple. -/
 theorem compositionLength_eq_one_iff : compositionLength G = 1 ↔ IsSimpleGroup G := by
   refine ⟨fun h ↦ ?_, fun _ ↦ by
     rw [← card_compositionFactors, compositionFactors_of_isSimpleGroup, Multiset.card_singleton]⟩

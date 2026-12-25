@@ -8,27 +8,30 @@ module
 public import Mathlib.GroupTheory.Divisible
 
 import Mathlib.Algebra.Group.Commute.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rootability of the unit group from roots in the monoid
 
-If every unit of a monoid `M` has an `n`-th root in `M` for each `n ≠ 0`, then that root is
-itself a unit, so the unit group `Mˣ` is `ℕ`-rootable. This is the common step behind the
-rootability of the units of an algebraically closed field and of an absolutely integrally closed
-ring, which supply the roots in `M`.
+If every unit of a monoid $`M` has an $`n`-th root in $`M` for each $`n \ne 0`, then that root is
+itself a unit, so the unit group $`M^x` is $`\mathbb{N}`-rootable. This is the common step behind
+the rootability of the units of an algebraically closed field and of an absolutely integrally closed
+ring, which supply the roots in $`M`.
 
 ## Main results
 
-* `TauCeti.isRootableBy_units_nat_of_exists_pow`: `IsRootableBy Mˣ ℕ` from `n`-th roots in `M`
-  of the units.
+* {forward}`TauCeti.isRootableBy_units_nat_of_exists_pow`:
+  $`\operatorname{IsRootableBy}(M^\times, \mathbb{N})` from $`n`-th roots in $`M` of the units.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The unit group of a monoid `M` is `ℕ`-rootable as soon as every unit has an `n`-th root in
-`M` for each `n ≠ 0`: such a root `z` is a unit, since `z ^ n` is. -/
+/-- The unit group of a monoid {lean}`M` is $`\mathbb{N}`-rootable as soon as every unit has an
+$`n`-th root in {lean}`M` for each $`n \ne 0`: such a root $`z` is a unit, since $`z^n` is. -/
 theorem isRootableBy_units_nat_of_exists_pow {M : Type*} [Monoid M]
     (h : ∀ n : ℕ, n ≠ 0 → ∀ u : Mˣ, ∃ z : M, z ^ n = u) : IsRootableBy Mˣ ℕ :=
   (isRootableBy_iff_pow_surjective Mˣ ℕ).2 fun {n} hn u ↦ by

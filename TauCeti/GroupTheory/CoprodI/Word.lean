@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.CoprodI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of reduced words of a free product
 
-Let `f i : M i →* N i` be a family of monoid homomorphisms and `w` a reduced word of the free
-product `CoprodI M` none of whose letters is sent to `1`. Replacing every letter `m : M i` of `w`
-by `f i m` gives a reduced word of `CoprodI N`, whose product is the image of the product of `w`
-under the homomorphism `CoprodI M →* CoprodI N` induced by the `f i`. In particular that image is
-`1` only if `w` is empty, since an element of a free product is the product of exactly one reduced
-word. Likewise, injective homomorphisms of the factors induce an injective homomorphism of free
-products.
+Let $`f(i)`, monoid homomorphisms from $`M(i)` to $`N(i)`, be a family of monoid homomorphisms and
+$`w` a reduced word of the free product {name}`Monoid.CoprodI` of $`M` none of whose letters is sent
+to $`1`. Replacing every letter $`m : M(i)` of $`w` by $`f(i, m)` gives a reduced word of
+$`\operatorname{CoprodI}(N)`, whose product is the image of the product of $`w` under the
+homomorphism from $`\operatorname{CoprodI}(M)` to $`\operatorname{CoprodI}(N)` induced by the
+$`f(i)`. In particular that image is $`1` only if $`w` is empty, since an element of a free product
+is the product of exactly one reduced word. Likewise, injective homomorphisms of the factors induce
+an injective homomorphism of free products.
 
 ## Main definitions
 
-* `Monoid.CoprodI.Word.map`: the image of a reduced word under the `f i`.
+* {forward}`Monoid.CoprodI.Word.map`: the image of a reduced word under the $`f(i)`.
 
 ## Main results
 
-* `Monoid.CoprodI.Word.prod_injective`, `Monoid.CoprodI.Word.prod_surjective`: every element of
-  the free product is the product of exactly one reduced word.
-* `Monoid.CoprodI.Word.prod_map`: the product of the image is the image of the product.
-* `Monoid.CoprodI.Word.eq_empty_of_lift_prod_eq_one`: a reduced word whose product the
-  homomorphism induced by the `f i` sends to `1` is empty.
-* `Monoid.CoprodI.lift_of_comp_injective`: injective homomorphisms of the factors induce an
+* {forward}`Monoid.CoprodI.Word.prod_injective`, {forward}`Monoid.CoprodI.Word.prod_surjective`:
+  every element of the free product is the product of exactly one reduced word.
+* {forward}`Monoid.CoprodI.Word.prod_map`: the product of the image is the image of the product.
+* {forward}`Monoid.CoprodI.Word.eq_empty_of_lift_prod_eq_one`: a reduced word whose product the
+  homomorphism induced by the $`f(i)` sends to $`1` is empty.
+* {forward}`Monoid.CoprodI.lift_of_comp_injective`: injective homomorphisms of the factors induce an
   injective homomorphism of free products.
 -/
 
@@ -67,9 +71,9 @@ theorem prod_surjective : Function.Surjective (prod : Word M → CoprodI M) := b
   classical
   exact Function.RightInverse.surjective prod_equiv
 
-/-- The image of a reduced word `w` of the free product `CoprodI M` under homomorphisms
-`f i : M i →* N i` of the factors that send no letter of `w` to `1`: each letter `m : M i` is
-replaced by `f i m`. -/
+/-- The image of a reduced word {lean}`w` of the free product {lean}`CoprodI M` under a family
+$`f` of homomorphisms {lean}`∀ i, M i →* N i` of the factors that send no letter of {lean}`w` to
+$`1`: each letter $`m : M(i)` is replaced by $`f(i, m)`. -/
 def map (f : ∀ i, M i →* N i) (w : Word M) (hf : ∀ l ∈ w.toList, f l.1 l.2 ≠ 1) : Word N where
   toList := w.toList.map fun l => ⟨l.1, f l.1 l.2⟩
   ne_one := by
@@ -94,13 +98,14 @@ theorem map_eq_empty_iff : w.map f hf = empty ↔ w = empty := by
   simp [Word.ext_iff, empty]
 
 /-- The product of the image of a reduced word is the image of its product under the
-homomorphism of free products induced by the `f i`. -/
+homomorphism of free products induced by the $`f(i)`. -/
 @[simp]
 theorem prod_map : (w.map f hf).prod = lift (fun i => of.comp (f i)) w.prod := by
   simp [prod, map_list_prod, Function.comp_def]
 
-/-- A reduced word of `CoprodI M` none of whose letters the `f i : M i →* N i` send to `1` is empty
-if the homomorphism `CoprodI M →* CoprodI N` induced by the `f i` sends its product to `1`. -/
+/-- A reduced word of {lean}`CoprodI M` none of whose letters the {lean}`f`, of type
+{lean}`∀ i, M i →* N i`, send to $`1` is empty if the homomorphism {lean}`CoprodI M →* CoprodI N`
+induced by the $`f(i)` sends its product to $`1`. -/
 theorem eq_empty_of_lift_prod_eq_one (hf : ∀ l ∈ w.toList, f l.1 l.2 ≠ 1)
     (h : lift (fun i => of.comp (f i)) w.prod = 1) : w = empty := by
   rw [← map_eq_empty_iff f hf]
@@ -112,8 +117,8 @@ namespace Monoid.CoprodI
 
 variable {ι : Type*} {M N : ι → Type*} [∀ i, Monoid (M i)] [∀ i, Monoid (N i)]
 
-/-- Injective homomorphisms `f i : M i →* N i` of the factors induce an injective homomorphism
-`CoprodI M →* CoprodI N` of free products. -/
+/-- A family of injective homomorphisms {lean}`∀ i, M i →* N i` of the factors induces an
+injective homomorphism {lean}`CoprodI M →* CoprodI N` of free products. -/
 theorem lift_of_comp_injective {f : ∀ i, M i →* N i} (hf : ∀ i, Function.Injective (f i)) :
     Function.Injective (lift fun i => of.comp (f i)) := by
   have hf₁ (w : Word M) : ∀ l ∈ w.toList, f l.1 l.2 ≠ 1 := fun l hl =>

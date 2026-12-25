@@ -9,20 +9,25 @@ public import Mathlib.Data.Fintype.Option
 public import TauCeti.GroupTheory.Amenable.Finite
 public import TauCeti.Topology.Algebra.Group.UCB.Prod
 import TauCeti.Algebra.Group.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of amenable groups
 
-For means `m` on `TauCeti.UCB G` and `n` on `TauCeti.UCB H`, the *iterated mean*
+For means $`m` on {name}`TauCeti.UCB` $`G` and $`n` on {name}`TauCeti.UCB` $`H`, the _iterated mean_
 
-```text
+```
 (m.prod n) f = m (x ↦ n (y ↦ f (x, y)))
 ```
 
-is a mean on `UCB (G × H)`; the inner function lies in `UCB G` by
-`TauCeti.UCB.applyRight`. Its marginals are `m` and `n`. If `m` and `n` are left invariant, so is
-`m.prod n`: translating `f` by `(g, h)` translates the slice `f (x, ·)` by `h`, which `n` does not
-see, and then translates the function `x ↦ n (f (x, ·))` by `g`, which `m` does not see.
+is a mean on {name (full := TauCeti.UCB)}`UCB` $`(G \times H)`; the inner function lies in
+{name (full := TauCeti.UCB)}`UCB` $`G` by {name}`TauCeti.UCB.applyRight`. Its marginals are $`m` and
+$`n`. If $`m` and $`n` are left invariant, so is {name (full := TauCeti.Mean.prod)}`prod` of $`m`
+and $`n`: translating $`f` by $`(g, h)` translates the slice $`f (x, \cdot)` by $`h`, which $`n`
+does not see, and then translates the function $`x \mapsto n (f (x, \cdot))` by $`g`, which $`m`
+does not see.
 
 Hence the product of two amenable topological groups is amenable, and conversely each factor of an
 amenable product is amenable, as an image under a projection. By induction on the index type, the
@@ -35,26 +40,28 @@ products of discrete groups.
 
 ## Main definitions
 
-* `TauCeti.Mean.prod m n`: the iterated mean `f ↦ m (x ↦ n (f (x, ·)))` on `UCB (G × H)`.
+* {name}`TauCeti.Mean.prod` $`m` $`n`: the iterated mean $`f \mapsto m (x \mapsto n (f (x, \cdot)))`
+  on {name (full := TauCeti.UCB)}`UCB` $`(G \times H)`.
 
 ## Main results
 
-* `TauCeti.Mean.map_fst_prod`, `TauCeti.Mean.map_snd_prod`: the marginals of `m.prod n` are `m` and
-  `n`.
-* `TauCeti.Mean.IsLeftInvariant.prod`: the iterated mean of left-invariant means is left invariant.
-* `TauCeti.Amenable.prod`, `TauCeti.AddAmenable.prod`: the product of two amenable topological
-  groups is amenable.
-* `TauCeti.amenable_prod_iff`, `TauCeti.addAmenable_prod_iff`: a product of two topological groups
-  is amenable exactly when both factors are.
-* `TauCeti.Amenable.pi`, `TauCeti.AddAmenable.pi`: the product of a finite family of amenable
+* {forward}`TauCeti.Mean.map_fst_prod`, {forward}`TauCeti.Mean.map_snd_prod`: the marginals of
+  {name (full := TauCeti.Mean.prod)}`prod` of $`m` and $`n` are $`m` and $`n`.
+* {forward}`TauCeti.Mean.IsLeftInvariant.prod`: the iterated mean of left-invariant means is left
+  invariant.
+* {forward}`TauCeti.Amenable.prod`, {forward}`TauCeti.AddAmenable.prod`: the product of two amenable
   topological groups is amenable.
-* `TauCeti.amenable_pi_iff`, `TauCeti.addAmenable_pi_iff`: a finite product of topological groups
-  is amenable exactly when every factor is.
+* {forward}`TauCeti.amenable_prod_iff`, {forward}`TauCeti.addAmenable_prod_iff`: a product of two
+  topological groups is amenable exactly when both factors are.
+* {forward}`TauCeti.Amenable.pi`, {forward}`TauCeti.AddAmenable.pi`: the product of a finite family
+  of amenable topological groups is amenable.
+* {forward}`TauCeti.amenable_pi_iff`, {forward}`TauCeti.addAmenable_pi_iff`: a finite product of
+  topological groups is amenable exactly when every factor is.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Proposition G.2.2.
-* A. Garrido, *An introduction to amenable groups*, Proposition 2.2.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Proposition G.2.2.
+* A. Garrido, _An introduction to amenable groups_, Proposition 2.2.
 -/
 
 public section
@@ -72,8 +79,8 @@ variable {G H : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 namespace Mean
 
-/-- The iterated mean `f ↦ m (x ↦ n (f (x, ·)))` on `UCB (G × H)` of means `m` on `UCB G` and `n`
-on `UCB H`. -/
+/-- The iterated mean $`f \mapsto m (x \mapsto n (f (x, \cdot)))` on {lean}`UCB (G × H)` of means
+{lean}`m` on {lean}`UCB G` and {lean}`n` on {lean}`UCB H`. -/
 def prod (m : Mean G) (n : Mean H) : Mean (G × H) :=
   mk₀ (m.toPositiveLinearMap.toLinearMap ∘ₗ
       (UCB.applyRight (G := G) n.toContinuousLinearMap).toLinearMap)
@@ -81,19 +88,19 @@ def prod (m : Mean G) (n : Mean H) : Mean (G × H) :=
       simpa using map_nonneg n (by simpa using UCB.monotone_compProdMk x hf))
     (by simp)
 
-/-- The iterated mean formula: `(m.prod n) f = m (x ↦ n (f (x, ·)))`. -/
+/-- The iterated mean formula: {lean}`(m.prod n) f` $`= m(x \mapsto n(f(x, \cdot)))`. -/
 @[simp]
 theorem prod_apply (m : Mean G) (n : Mean H) (f : UCB (G × H)) :
     m.prod n f = m (UCB.applyRight n.toContinuousLinearMap f) :=
   mk₀_apply _ _ _ f
 
-/-- The first marginal of `m.prod n` is `m`. -/
+/-- The first marginal of {lean}`m.prod n` is {lean}`m`. -/
 @[simp]
 theorem map_fst_prod (m : Mean G) (n : Mean H) :
     (m.prod n).map (ContinuousMonoidHom.fst G H) = m :=
   ext fun f => by simp
 
-/-- The second marginal of `m.prod n` is `n`. -/
+/-- The second marginal of {lean}`m.prod n` is {lean}`n`. -/
 @[simp]
 theorem map_snd_prod (m : Mean G) (n : Mean H) :
     (m.prod n).map (ContinuousMonoidHom.snd G H) = n :=

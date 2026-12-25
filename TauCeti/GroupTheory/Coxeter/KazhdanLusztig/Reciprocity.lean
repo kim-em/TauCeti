@@ -7,21 +7,23 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.KazhdanLusztig.RPolynomial
 
+set_option doc.verso true
+
 /-!
 # Reciprocal symmetry of R-polynomials
 
-On a Bruhat interval of length difference `d`, the bounded reciprocal of an R-polynomial
-is its product with `(-1)^d`. Thus its coefficients in complementary degrees differ by
-this sign. The bounded reciprocal is Mathlib's `Polynomial.reflect`; the degree theorem
-ensures that it represents `q^d R(1/q)` without negative powers.
+On a Bruhat interval of length difference $`d`, the bounded reciprocal of an R-polynomial
+is its product with $`(-1)^d`. Thus its coefficients in complementary degrees differ by
+this sign. The bounded reciprocal is Mathlib's {name}`Polynomial.reflect`; the degree theorem
+ensures that it represents $`q^d R(1/q)` without negative powers.
 
-The result is proved for every family satisfying `TauCeti.RConditions`, then specialized
-to `CoxeterSystem.rPolynomial`. This symmetry is used when converting identities in the
+The result is proved for every family satisfying {name}`TauCeti.RConditions`, then specialized
+to {name}`CoxeterSystem.rPolynomial`. This symmetry is used when converting identities in the
 Laurent-polynomial Hecke algebra into polynomial convolution identities.
 
 ## References
 
-A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
 Proposition 5.1.3.
 -/
 
@@ -78,8 +80,8 @@ private theorem reflect_ascent_second {u v : W} {i : B}
   rw [pow_add, pow_one]
   ring
 
-/-- On a Bruhat interval, `q^d R(1/q) = (-1)^d R(q)`, where `d` is the length difference.
-The degree bound makes `Polynomial.reflect` the bounded polynomial reciprocal.
+/-- On a Bruhat interval, $`q^d R(1/q) = (-1)^d R(q)`, where $`d` is the length difference.
+The degree bound makes {name}`Polynomial.reflect` the bounded polynomial reciprocal.
 The identity also holds outside Bruhat order, where the R-polynomial vanishes. -/
 theorem reflect {u v : W} :
     Polynomial.reflect (cs.length v - cs.length u) (R u v) =

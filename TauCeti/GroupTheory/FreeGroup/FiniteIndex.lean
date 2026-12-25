@@ -8,13 +8,15 @@ module
 public import TauCeti.GroupTheory.FreeGroup.Reduce
 public import Mathlib.GroupTheory.Index
 
+set_option doc.verso true
+
 /-!
 # Reduced words and subgroups of finite index
 
 Every reduced word is an initial segment of a reduced word representing an element of a given
-finite index subgroup of a free group. Indeed, some positive power of the conjugate `u y u⁻¹`
-lies in the subgroup, and if `u` is reduced and its last letter is neither `y` nor `y⁻¹`, then
-the words `u yⁿ u⁻¹` with `n > 0` are reduced.
+finite index subgroup of a free group. Indeed, some positive power of the conjugate $`u y u^{-1}`
+lies in the subgroup, and if $`u` is reduced and its last letter is neither $`y` nor $`y^{-1}`, then
+the words $`u y^n u^{-1}` with $`n > 0` are reduced.
 
 In the language of Stallings graphs this says that in the coset graph of a finite index
 subgroup every reduced path starting at the base vertex extends to a reduced closed path. So
@@ -23,7 +25,7 @@ outgoing edge with every label at every vertex.
 
 ## References
 
-* I. Kapovich and A. Myasnikov, *Stallings foldings and subgroups of free groups*,
+* I. Kapovich and A. Myasnikov, _Stallings foldings and subgroups of free groups_,
   Section 8, Proposition 8.3.
 -/
 
@@ -35,8 +37,9 @@ variable {α : Type*}
 
 variable (H : Subgroup (FreeGroup α)) [H.FiniteIndex]
 
-/-- If the word `u` does not end with the letter `y` and `u y ⋯ y` is reduced, then this word
-is an initial segment of a reduced word `u y ⋯ y u⁻¹` in the finite index subgroup `H`. -/
+/-- If the word {lean}`u` does not end with the letter {lean}`y` and $`u y \cdots y` is reduced,
+then this word is an initial segment of a reduced word $`u y \cdots y u^{-1}` in the finite index
+subgroup {lean}`H`. -/
 private theorem exists_isReduced_append_replicate_append_mem {u : List (α × Bool)} {y : α × Bool}
     (k : ℕ) (hy : ∀ a ∈ u.getLast?, a ≠ y) (hu : IsReduced (u ++ List.replicate (k + 1) y)) :
     ∃ w, IsReduced (u ++ List.replicate (k + 1) y ++ w) ∧
@@ -62,8 +65,8 @@ private theorem exists_isReduced_append_replicate_append_mem {u : List (α × Bo
   · rw [hw, ← mul_mk, ← mul_mk, ← inv_mk, mk_replicate, ← conj_pow, pow_mul]
     exact H.pow_mem hmem _
 
-/-- A reduced word followed by copies of a letter `y` is an initial segment of a reduced word in
-the finite index subgroup `H`, whether or not the word itself ends with `y`. -/
+/-- A reduced word followed by copies of a letter {lean}`y` is an initial segment of a reduced word
+in the finite index subgroup {lean}`H`, whether or not the word itself ends with {lean}`y`. -/
 private theorem exists_isReduced_append_replicate_append_mem' (u : List (α × Bool)) (y : α × Bool)
     (k : ℕ) (hu : IsReduced (u ++ List.replicate (k + 1) y)) :
     ∃ w, IsReduced (u ++ List.replicate (k + 1) y ++ w) ∧

@@ -8,6 +8,8 @@ module
 public import TauCeti.GroupTheory.FiniteAbelian.CosetLaw
 import Mathlib.Analysis.Normed.Ring.Finite
 
+set_option doc.verso true
+
 /-!
 # Weighted character sums with prescribed fibre counts
 
@@ -17,8 +19,8 @@ lower bound one can keep this approximation for selected characters and pay only
 for the rest. This separates the variation in the weights from the error in the fibre counts.
 
 The application to Riesz remainders at nearby scales is the thick-place comparison in Levent
-Alpöge's `Deduction.CharacterBalanceMoves.core` and `Deduction.CharacterBalanceMoves.one_char`
-(`Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean`).
+Alpöge's Deduction.CharacterBalanceMoves.core and the source's one-character variant
+(Development/AutomorphicArithmetic/DedekindLFunctions/LandauTheorems/ChCore.lean).
 -/
 
 public section
@@ -52,11 +54,11 @@ end MonoidHom
 
 namespace Finset
 
-/-- Lower-bound the real part of a sum of weighted character sums. For the selected indices `K`,
-keep the Fourier coefficient of the prescribed profile at the constant weight `z`. For the other
-indices, subtract the norms of their constant weights. Every index pays its weight variation
-`D`; only the selected indices pay the fibre-count discrepancy. The factors `c` allow phases
-such as character values at a translating element. -/
+/-- Lower-bound the real part of a sum of weighted character sums. For the selected indices
+{lean}`K`, keep the Fourier coefficient of the prescribed profile at the constant weight {lean}`z`.
+For the other indices, subtract the norms of their constant weights. Every index pays its weight
+variation {lean}`D`; only the selected indices pay the fibre-count discrepancy. The factors
+{lean}`c` allow phases such as character values at a translating element. -/
 theorem card_mul_le_sum_re_weighted_characters_of_fiber_counts
     {α Q ι : Type*} [Group Q] [Fintype Q] [DecidableEq Q] [DecidableEq ι]
     (S : Finset α) (p : α → Q) (ν : Q → ℝ) (I K : Finset ι) (hKI : K ⊆ I)

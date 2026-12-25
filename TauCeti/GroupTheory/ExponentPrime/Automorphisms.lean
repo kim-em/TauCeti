@@ -10,37 +10,42 @@ public import TauCeti.GroupTheory.GroupAction.SubMulAction
 import TauCeti.GroupTheory.GroupAction.MultipleTransitivity
 import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 import TauCeti.GroupTheory.PGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Groups whose automorphisms are transitive on the nonidentity elements
 
 If the automorphisms of a finite group act transitively on its nonidentity elements, then all
-nonidentity elements have the same order, which is a prime `p`; the centre of a nontrivial finite
-`p`-group is nontrivial and characteristic, so the group is commutative. Hence the group is
-elementary abelian: `TauCeti.exists_prime_pow_eq_one_of_forall_exists_mulAut`.
+nonidentity elements have the same order, which is a prime $`p`; the centre of a nontrivial finite
+$`p`-group is nontrivial and characteristic, so the group is commutative. Hence the group is
+elementary abelian: {forward}`TauCeti.exists_prime_pow_eq_one_of_forall_exists_mulAut`.
 
-Now let `H` be a group of automorphisms of a group `N` with at least four elements, acting on the
-nonidentity elements of `N`, which form `SubMulAction.complFixedPoint H (1 : N) smul_one`. No
-finiteness is assumed.
+Now let $`H` be a group of automorphisms of a group $`N` with at least four elements, acting on the
+nonidentity elements of $`N`, which form the sub-action {name}`SubMulAction.complFixedPoint` of
+the fixed point $`1` (fixed by {name}`smul_one`). No finiteness is assumed.
 
-* If `H` is primitive, then every element of `N` has square one, since `{n, n⁻¹}` is a block
-  (`MulAction.isBlock_pair_inv`): `TauCeti.sq_eq_one_of_isPreprimitive_mulAut`. This holds in
-  particular if `H` is doubly transitive: `TauCeti.sq_eq_one_of_two_pretransitive_mulAut`.
-* If `H` is triply transitive, then `N` has exactly four elements, since an automorphism fixing
-  `x` and `y` fixes `x * y`: `TauCeti.natCard_eq_four_of_three_pretransitive_mulAut`.
+* If $`H` is primitive, then every element of $`N` has square one, since $`\{n, n^{-1}\}` is a block
+  ({name}`MulAction.isBlock_pair_inv`): {forward}`TauCeti.sq_eq_one_of_isPreprimitive_mulAut`. This
+  holds in particular if $`H` is doubly transitive:
+  {forward}`TauCeti.sq_eq_one_of_two_pretransitive_mulAut`.
+* If $`H` is triply transitive, then $`N` has exactly four elements, since an automorphism fixing
+  $`x` and $`y` fixes $`x \cdot y`:
+  {forward}`TauCeti.natCard_eq_four_of_three_pretransitive_mulAut`.
 
-Transitivity and primitivity are Mathlib's `MulAction.IsMultiplyPretransitive` and
-`MulAction.IsPreprimitive`, which ask for no minimum number of points.
+Transitivity and primitivity are Mathlib's {name}`MulAction.IsMultiplyPretransitive` and
+{name}`MulAction.IsPreprimitive`, which ask for no minimum number of points.
 
-These are the facts about a regular normal subgroup `N` of a multiply transitive permutation group
-that do not mention the permutation group: a point stabilizer acts on `N` by conjugation, as
-transitively and as primitively on the nonidentity elements of `N` as on the remaining points.
+These are the facts about a regular normal subgroup $`N` of a multiply transitive permutation group
+that do not mention the permutation group: a point stabilizer acts on $`N` by conjugation, as
+transitively and as primitively on the nonidentity elements of $`N` as on the remaining points.
 
 ## References
 
-* P. J. Cameron, *Permutation Groups*, London Mathematical Society Student Texts 45, Cambridge
+* P. J. Cameron, _Permutation Groups_, London Mathematical Society Student Texts 45, Cambridge
   University Press (1999), Theorem 1.6.
-* J. D. Dixon, B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer
+* J. D. Dixon, B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer
   (1996), Exercise 7.2.3 and Theorem 7.2A.
 -/
 
@@ -76,8 +81,9 @@ theorem exists_prime_pow_eq_one_of_forall_exists_mulAut {N : Type*} [Group N] [F
         exact characteristic_iff_le_comap.mp centerCharacteristic g hz
     exact ⟨center_eq_top_iff.mp ((Subgroup.eq_top_iff' _).mpr hcenter), p, hp, hpN⟩
 
-/-- Let `H` be a group of automorphisms of a group `N` with at least four elements. If `H` is
-primitive on the nonidentity elements of `N`, then every element of `N` has square one. -/
+/-- Let {lean}`H` be a group of automorphisms of a group {lean}`N` with at least four elements. If
+{lean}`H` is primitive on the nonidentity elements of {lean}`N`, then every element of {lean}`N` has
+square one. -/
 theorem sq_eq_one_of_isPreprimitive_mulAut {N : Type*} [Group N] {H : Subgroup (MulAut N)}
     (hH : IsPreprimitive H (SubMulAction.complFixedPoint H (1 : N) smul_one))
     (hN : 4 ≤ ENat.card N) (n : N) : n ^ 2 = 1 := by
@@ -98,17 +104,18 @@ theorem sq_eq_one_of_isPreprimitive_mulAut {N : Type*} [Group N] {H : Subgroup (
     · exact (hz.2.1 hzn).elim
     · exact (hz.2.2 hzn).elim
 
-/-- Let `H` be a group of automorphisms of a group `N` with at least four elements. If `H` is
-doubly transitive on the nonidentity elements of `N`, then every element of `N` has square
-one. -/
+/-- Let {lean}`H` be a group of automorphisms of a group {lean}`N` with at least four elements. If
+{lean}`H` is doubly transitive on the nonidentity elements of {lean}`N`, then every element of
+{lean}`N` has square one. -/
 theorem sq_eq_one_of_two_pretransitive_mulAut {N : Type*} [Group N]
     {H : Subgroup (MulAut N)}
     (h2 : IsMultiplyPretransitive H (SubMulAction.complFixedPoint H (1 : N) smul_one) 2)
     (hN : 4 ≤ ENat.card N) (n : N) : n ^ 2 = 1 :=
   sq_eq_one_of_isPreprimitive_mulAut (isPreprimitive_of_is_two_pretransitive h2) hN n
 
-/-- Let `H` be a group of automorphisms of a group `N` with at least four elements. If `H` is
-triply transitive on the nonidentity elements of `N`, then `N` has exactly four elements. -/
+/-- Let {lean}`H` be a group of automorphisms of a group {lean}`N` with at least four elements. If
+{lean}`H` is triply transitive on the nonidentity elements of {lean}`N`, then {lean}`N` has exactly
+four elements. -/
 theorem natCard_eq_four_of_three_pretransitive_mulAut {N : Type*} [Group N]
     {H : Subgroup (MulAut N)}
     (h3 : IsMultiplyPretransitive H (SubMulAction.complFixedPoint H (1 : N) smul_one) 3)

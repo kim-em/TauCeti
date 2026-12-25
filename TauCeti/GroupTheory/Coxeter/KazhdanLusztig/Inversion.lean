@@ -12,50 +12,56 @@ public import TauCeti.Algebra.Polynomial.Laurent.Basic
 import TauCeti.Algebra.Polynomial.Laurent.Polynomial
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inversion formula for R-polynomials
 
-Over `ℤ[v, v⁻¹]` with `c = v - v⁻¹`, the inversion `v ↦ v⁻¹` sends `c` to `-c`, so it defines
-the bar involution `CoxeterMatrix.HeckeAlgebra.bar` of the Hecke algebra. It sends `T_w` to
-`T_(w⁻¹)⁻¹`, whose coordinates are signed Laurent monomial multiples of the R-polynomials evaluated
-at `v ^ 2` (`CoxeterSystem.basisTw_repr_bar_Tw`):
+Over $`\mathbb{Z}[v, v^{-1}]` with $`c = v - v^{-1}`, the inversion $`v \mapsto v^{-1}` sends $`c`
+to $`-c`, so it defines the bar involution {name}`CoxeterMatrix.HeckeAlgebra.bar` of the Hecke
+algebra. It sends $`T_w` to $`T_{w^{-1}}^{-1}`, whose coordinates are signed Laurent monomial
+multiples of the R-polynomials evaluated at $`v^2` ({forward}`CoxeterSystem.basisTw_repr_bar_Tw`):
 
-`bar (T_w) = Σ_u (-1) ^ (ℓ(u) + ℓ(w)) v ^ (ℓ(u) - ℓ(w)) R(u, w)(v ^ 2) T_u`.
+$`\operatorname{bar}(T_w) = \sum_u (-1)^{\ell(u) + \ell(w)} v^{\ell(u) - \ell(w)} R(u, w)(v^2) T_u`.
 
-Applying the bar map twice gives back `T_w`. Comparing coordinates, and using the reciprocal
-symmetry `q ^ d R(1/q) = (-1) ^ d R(q)` to remove the inverted powers of `v`, gives the inversion
-formula `Σ_(u ≤ a ≤ v) (-1) ^ (ℓ(a) - ℓ(u)) R(u, a) R(a, v) = δ(u, v)`
-(`CoxeterSystem.sum_rPolynomial_mul_rPolynomial`).
+Applying the bar map twice gives back $`T_w`. Comparing coordinates, and using the reciprocal
+symmetry $`q^d R(1/q) = (-1)^d R(q)` to remove the inverted powers of $`v`, gives the inversion
+formula
+$`\Sigma_{u \le a \le v} (-1)^{\mathcal{l}(a) - \mathcal{l}(u)} R(u, a) R(a, v) = \delta(u, v)`
+({forward}`CoxeterSystem.sum_rPolynomial_mul_rPolynomial`).
 
-At `q = 0` every R-polynomial on a Bruhat interval has constant coefficient
-`(-1) ^ (ℓ(v) - ℓ(u))`, so the inversion formula becomes the Eulerian identity
-`Σ_(u ≤ a ≤ v) (-1) ^ ℓ(a) = 0` for `u ≠ v` (`CoxeterSystem.sum_neg_one_pow_length_eq_zero`).
-For `ℓ(v) = ℓ(u) + 2` it says that exactly two elements lie strictly between `u` and `v`
-(`CoxeterSystem.BruhatLE.ncard_middle_eq_two`).
-The recursion defining the Möbius function of a locally finite order then shows that the Möbius
-function of Bruhat order is `μ(u, v) = (-1) ^ (ℓ(v) - ℓ(u))` for `u ≤ v`
-(`CoxeterSystem.mu_eq_neg_one_pow`).
+At $`q = 0` every R-polynomial on a Bruhat interval has constant coefficient
+$`(-1)^{\mathcal{l}(v) - \mathcal{l}(u)}`, so the inversion formula becomes the Eulerian identity
+$`\Sigma_{u \le a \le v} (-1)^{\mathcal{l}}(a) = 0` for $`u \ne v`
+({forward}`CoxeterSystem.sum_neg_one_pow_length_eq_zero`). For
+$`\mathcal{l}(v) = \mathcal{l}(u) + 2` it says that exactly two elements lie strictly between $`u`
+and $`v` ({forward}`CoxeterSystem.BruhatLE.ncard_middle_eq_two`). The recursion defining the Möbius
+function of a locally finite order then shows that the Möbius function of Bruhat order is
+$`\mu(u, v) = (-1)^{\mathcal{l}(v) - \mathcal{l}(u)}` for $`u \le v`
+({forward}`CoxeterSystem.mu_eq_neg_one_pow`).
 
 ## Main results
 
-* `CoxeterSystem.basisTw_repr_bar_Tw`: the coordinates of `bar (T_w)` are signed Laurent monomial
-  multiples of R-polynomials evaluated at `v ^ 2`.
-* `CoxeterSystem.basisTw_repr_bar`: the coordinates of the bar image of an arbitrary element.
-* `CoxeterSystem.sum_rPolynomial_mul_rPolynomial`: the inversion formula for R-polynomials.
-* `CoxeterSystem.sum_neg_one_pow_length_eq_zero`: nontrivial Bruhat intervals are Eulerian.
-* `CoxeterSystem.BruhatLE.ncard_middle_eq_two` and
-  `CoxeterSystem.BruhatLE.eq_or_eq_of_length_eq_add_one`: Bruhat intervals of length two are
-  diamonds, that is, they have two middle elements and no third one.
-* `CoxeterSystem.mu_eq_neg_one_pow`: the Möbius function of Bruhat order.
+* {forward}`CoxeterSystem.basisTw_repr_bar_Tw`: the coordinates of $`\operatorname{bar}(T_w)` are
+  signed Laurent monomial multiples of R-polynomials evaluated at $`v^2`.
+* {forward}`CoxeterSystem.basisTw_repr_bar`: the coordinates of the bar image of an arbitrary
+  element.
+* {forward}`CoxeterSystem.sum_rPolynomial_mul_rPolynomial`: the inversion formula for R-polynomials.
+* {forward}`CoxeterSystem.sum_neg_one_pow_length_eq_zero`: nontrivial Bruhat intervals are Eulerian.
+* {forward}`CoxeterSystem.BruhatLE.ncard_middle_eq_two` and
+  {forward}`CoxeterSystem.BruhatLE.eq_or_eq_of_length_eq_add_one`: Bruhat intervals of length two
+  are diamonds, that is, they have two middle elements and no third one.
+* {forward}`CoxeterSystem.mu_eq_neg_one_pow`: the Möbius function of Bruhat order.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005), §5.1
-  for the R-polynomials and their inversion formula, Lemma 2.7.3 for the intervals of length two,
-  and Corollaries 2.7.10 (with `J = ∅`) and 2.7.11 for the Eulerian property and the Möbius function
-  of Bruhat order.
-* D. Kazhdan and G. Lusztig, *Representations of Coxeter groups and Hecke algebras*,
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005), §5.1 for the
+  R-polynomials and their inversion formula, Lemma 2.7.3 for the intervals of length two, and
+  Corollaries 2.7.10 (with $`J = \emptyset`) and 2.7.11 for the Eulerian property and the Möbius
+  function of Bruhat order.
+* D. Kazhdan and G. Lusztig, _Representations of Coxeter groups and Hecke algebras_,
   Invent. Math. 53 (1979), 165–184, §2, for the derivation from the bar involution.
 -/
 
@@ -69,8 +75,9 @@ open CoxeterMatrix.HeckeAlgebra LaurentPolynomial
 
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
 
-/-- **The bar involution in R-polynomials.** Over `ℤ[v, v⁻¹]` with parameter `v - v⁻¹`, the
-coefficient of `T_u` in `bar (T_w)` is `(-1) ^ (ℓ(u) + ℓ(w)) v ^ (ℓ(u) - ℓ(w)) R(u, w)(v ^ 2)`. -/
+/-- *The bar involution in R-polynomials.* Over $`\mathbb{Z}[v, v^{-1}]` with parameter
+$`v - v^{-1}`, the coefficient of $`T_u` in $`\operatorname{bar}(T_w)` is
+$`(-1)^{\mathcal{l}(u) + \mathcal{l}(w)} v^{\mathcal{l}(u) - \mathcal{l}(w)} R(u, w)(v^2)`. -/
 theorem basisTw_repr_bar_Tw (u w : W) :
     (basisTw (T 1 - T (-1)) cs).repr
         (bar (invert (R := ℤ) : ℤ[T;T⁻¹] →+* ℤ[T;T⁻¹]) invert_T_one_sub_T_neg_one
@@ -80,14 +87,14 @@ theorem basisTw_repr_bar_Tw (u w : W) :
   rw [bar_Tw, basisTw_repr_inverse_Tw_inv]
 
 variable (cs) in
-/-- The coefficient of `T_x` in `bar (T_y)`, namely
-`(-1) ^ (ℓ(x) + ℓ(y)) v ^ (ℓ(x) - ℓ(y)) R(x, y)(v ^ 2)`. -/
+/-- The coefficient of $`T_x` in $`\operatorname{bar}(T_y)`, namely
+$`(-1)^{\mathcal{l}(x) + \mathcal{l}(y)} v^{\mathcal{l}(x) - \mathcal{l}(y)} R(x, y)(v^2)`. -/
 private noncomputable def barCoeff (x y : W) : ℤ[T;T⁻¹] :=
   (-1) ^ (cs.length x + cs.length y) * T ((cs.length x : ℤ) - cs.length y) *
     toLaurent (expand ℤ 2 (rPolynomial cs x y))
 
-/-- Inverting `v` in the coordinate of `T_a` in `bar (T_v)` removes its sign and preserves its
-Laurent monomial factor, by reciprocal symmetry of the R-polynomial. -/
+/-- Inverting {lean}`v` in the coordinate of $`T_a` in $`\operatorname{bar}(T_v)` removes its sign
+and preserves its Laurent monomial factor, by reciprocal symmetry of the R-polynomial. -/
 private theorem invert_barCoeff {a v : W} (h : cs.BruhatLE a v) :
     invert (barCoeff cs a v) =
       T ((cs.length a : ℤ) - cs.length v) * toLaurent (expand ℤ 2 (rPolynomial cs a v)) := by
@@ -108,9 +115,11 @@ private theorem invert_barCoeff {a v : W} (h : cs.BruhatLE a v) :
         toLaurent (expand ℤ 2 (rPolynomial cs a v)) := by ring
     _ = _ := by rw [hsign, hT, one_mul]
 
-/-- **The bar map in coordinates.** Over `ℤ[v, v⁻¹]` with parameter `v - v⁻¹`, the coefficient of
-`T_u` in `bar x` is `Σ_a inv(x_a) (-1) ^ (ℓ(u) + ℓ(a)) v ^ (ℓ(u) - ℓ(a)) R(u, a)(v ^ 2)`, where
-`x_a` is the coefficient of `T_a` in `x` and `inv` is the inversion `v ↦ v⁻¹`. -/
+/-- *The bar map in coordinates.* Over $`\mathbb{Z}[v, v^{-1}]` with parameter $`v - v^{-1}`, the
+coefficient of $`T_u` in $`\operatorname{bar}(x)` is
+$`\sum_a \operatorname{inv}(x_a) (-1)^{\ell(u) + \ell(a)} v^{\ell(u) - \ell(a)} R(u, a)(v^2)`, where
+$`x_a` is the coefficient of $`T_a` in {lean}`x` and $`\operatorname{inv}` is the inversion
+$`v \mapsto v^{-1}`. -/
 theorem basisTw_repr_bar (x : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])) (u : W) :
     (basisTw (T 1 - T (-1)) cs).repr
         (bar (invert (R := ℤ) : ℤ[T;T⁻¹] →+* ℤ[T;T⁻¹]) invert_T_one_sub_T_neg_one x) u =
@@ -121,7 +130,8 @@ theorem basisTw_repr_bar (x : M.HeckeAlgebra (T 1 - T (-1) : ℤ[T;T⁻¹])) (u 
   rw [Finsupp.linearCombination_apply, map_finsuppSum, map_finsuppSum, Finsupp.sum_apply]
   simp [Finsupp.sum, coe_basisTw, basisTw_repr_bar_Tw]
 
-/-- The coordinate of `T_u` in `bar (bar (T_v)) = T_v`, as a sum over the Bruhat interval. -/
+/-- The coordinate of $`T_u` in $`\operatorname{bar}(\operatorname{bar}(T_v)) = T_v`, as a sum over
+the Bruhat interval. -/
 private theorem sum_invert_barCoeff_mul [DecidableEq W] (u v : W) :
     ∑ a ∈ (cs.interval_finite u v).toFinset, invert (barCoeff cs a v) * barCoeff cs u a =
       if v = u then 1 else 0 := by
@@ -141,9 +151,9 @@ private theorem sum_invert_barCoeff_mul [DecidableEq W] (u v : W) :
   · simp only [basisTw_repr_bar_Tw, barCoeff]
 
 variable [DecidableEq W] in
-/-- **The inversion formula for R-polynomials**:
-`Σ_(u ≤ a ≤ v) (-1) ^ (ℓ(a) - ℓ(u)) R(u, a) R(a, v) = δ(u, v)`. It is the coefficient form of the
-involutivity of the bar map of the Hecke algebra. -/
+/-- *The inversion formula for R-polynomials*:
+$`\Sigma_{u \le a \le v} (-1)^{\mathcal{l}(a) - \mathcal{l}(u)} R(u, a) R(a, v) = \delta(u, v)`. It
+is the coefficient form of the involutivity of the bar map of the Hecke algebra. -/
 theorem sum_rPolynomial_mul_rPolynomial (u v : W) :
     ∑ a ∈ (cs.interval_finite u v).toFinset,
         (-1 : ℤ[X]) ^ (cs.length a - cs.length u) * rPolynomial cs u a * rPolynomial cs a v =
@@ -170,7 +180,7 @@ theorem sum_rPolynomial_mul_rPolynomial (u v : W) :
   · simp only [Ne.symm huv, ↓reduceIte] at h
     simpa [huv] using (LaurentPolynomial.isUnit_T _).mul_right_eq_zero.mp h
 
-/-- **Bruhat intervals are Eulerian**: on a Bruhat interval with distinct endpoints there are as
+/-- *Bruhat intervals are Eulerian*: on a Bruhat interval with distinct endpoints there are as
 many elements of even length as of odd length. -/
 theorem sum_neg_one_pow_length_eq_zero {u v : W} (huv : u ≠ v) :
     ∑ a ∈ (cs.interval_finite u v).toFinset, (-1 : ℤ) ^ cs.length a = 0 := by
@@ -212,8 +222,9 @@ theorem sum_neg_one_pow_length_sub_erase_eq_neg_one {u v : W}
   rw [Finset.sum_erase_eq_sub (cs.left_mem_interval_toFinset huv),
     cs.sum_neg_one_pow_length_sub_eq_zero hne, Nat.sub_self, pow_zero, zero_sub]
 
-/-- **Bruhat intervals of length two are diamonds.** If `u ≤ w` and `ℓ(w) = ℓ(u) + 2`, then exactly
-two elements `v` with `u ≤ v ≤ w` have length `ℓ(u) + 1`. -/
+/-- *Bruhat intervals of length two are diamonds.* If $`u \le w` and
+$`\mathcal{l}(w) = \mathcal{l}(u) + 2`, then exactly two elements $`v` with $`u \le v \le w` have
+length $`\mathcal{l}(u) + 1`. -/
 theorem BruhatLE.ncard_middle_eq_two {u w : W} (h : cs.BruhatLE u w)
     (hlen : cs.length w = cs.length u + 2) :
     {v | cs.BruhatLE u v ∧ cs.BruhatLE v w ∧ cs.length v = cs.length u + 1}.ncard = 2 := by
@@ -245,9 +256,10 @@ theorem BruhatLE.ncard_middle_eq_two {u w : W} (h : cs.BruhatLE u w)
   rw [hset, Set.ncard_coe_finset]
   omega
 
-/-- **A Bruhat interval of length two has no third middle element.** Suppose that
-`ℓ(w) = ℓ(u) + 2`, and that `a ≠ b` lie between `u` and `w` and have length `ℓ(u) + 1`. Then every
-`c` between `u` and `w` of length `ℓ(u) + 1` is equal to `a` or to `b`. -/
+/-- *A Bruhat interval of length two has no third middle element.* Suppose that
+$`\mathcal{l}(w) = \mathcal{l}(u) + 2`, and that $`a \ne b` lie between {lean}`u` and {lean}`w` and
+have length $`\mathcal{l}(u) + 1`. Then every {lean}`c` between {lean}`u` and {lean}`w` of length
+$`\mathcal{l}(u) + 1` is equal to {lean}`a` or to {lean}`b`. -/
 theorem BruhatLE.eq_or_eq_of_length_eq_add_one {u w a b c : W} (hua : cs.BruhatLE u a)
     (haw : cs.BruhatLE a w) (ha : cs.length a = cs.length u + 1) (hub : cs.BruhatLE u b)
     (hbw : cs.BruhatLE b w) (hb : cs.length b = cs.length u + 1) (huc : cs.BruhatLE u c)
@@ -286,8 +298,8 @@ private theorem mu_int_eq_neg_one_pow {u v : W} (huv : cs.BruhatLE u v) :
       rw [mul_neg, neg_neg, ← pow_add, TauCeti.neg_one_pow_add_eq_sub huv.length_le]
 
 variable [DecidableEq W] in
-/-- **The Möbius function of Bruhat order**: `μ(u, v) = (-1) ^ (ℓ(v) - ℓ(u))` for `u ≤ v`, with
-coefficients in any ring. -/
+/-- *The Möbius function of Bruhat order*: $`\mu(u, v) = (-1)^{\mathcal{l}(v) - \mathcal{l}(u)}` for
+$`u \le v`, with coefficients in any ring. -/
 theorem mu_eq_neg_one_pow {R : Type*} [Ring R] {u v : W} (huv : cs.BruhatLE u v) :
     letI := cs.bruhatPartialOrder
     letI := cs.bruhatLocallyFiniteOrder

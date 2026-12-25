@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.Grp.Limits
 public import Mathlib.CategoryTheory.Limits.Types.Images
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Completed groups of towers
 
@@ -16,14 +18,15 @@ The completed group of a tower of groups consists of compatible families, indexe
 numbers. Its projections exhibit it as the inverse limit. Their kernels give a decreasing,
 separated filtration, with the whole group at degree zero.
 
-The carrier is the preimage of Mathlib's `GrpCat.sectionsSubgroup` under reindexing from
+The carrier is the preimage of Mathlib's {name}`GrpCat.sectionsSubgroup` under reindexing from
 natural numbers to their opposite category. The categorical comparison uses
-`GrpCat.limitConeIsLimit`. If every successive transition is surjective, every projection is
-surjective, and quotienting by the degree-`k+1` filtration term recovers the order-`k` group.
+{name}`GrpCat.limitConeIsLimit`. If every successive transition is surjective, every projection is
+surjective, and quotienting by the degree-$`k+1` filtration term recovers the order-$`k` group.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`,
-`Mei/GroupTheory/CompletedGroup/Basic.lean` (Apache 2.0).
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+7f1e4c7714fb020473694755ad8748c8f15d0e7f,
+[Mei/GroupTheory/CompletedGroup/Basic.lean](https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/GroupTheory/CompletedGroup/Basic.lean)
+(Apache 2.0).
 -/
 
 public section
@@ -108,7 +111,8 @@ theorem lift_unique (f : ∀ k : ℕ, H →* F.obj (op k))
 
 variable (F)
 
-/-- Reindexing identifies the completed group with Mathlib's compatible sections over `ℕᵒᵖ`. -/
+/-- Reindexing identifies the completed group with Mathlib's compatible sections over
+$`\mathbb{N}^{\mathrm{op}}`. -/
 def sectionsSubgroupEquiv : completedGroup F ≃* GrpCat.sectionsSubgroup F where
   toFun x := ⟨fun j => x.val j.unop, fun {l k} f =>
     (mem_completedGroup_iff F x.val).mp x.property k.unop l.unop (leOfHom f.unop)⟩
@@ -170,8 +174,8 @@ theorem limitConeIso_hom_π (k : ℕ) :
       GrpCat.ofHom (projection (F := F) k) :=
   IsLimit.conePointUniqueUpToIso_hom_comp _ _ _
 
-/-- The degree filtration: degree zero is the whole group; degree `k+1` is the kernel of
-projection to order `k`. -/
+/-- The degree filtration: degree zero is the whole group; degree $`k+1` is the kernel of
+projection to order $`k`. -/
 def degreeFiltration : ℕ → Subgroup (completedGroup F)
   | 0 => ⊤
   | k + 1 => (projection k).ker
@@ -242,7 +246,7 @@ theorem projection_surjective
       _ = _ := by rw [hx m n h]
   exact ⟨⟨y, hy⟩, (hx 0 k (Nat.zero_le k)).trans hs⟩
 
-/-- For an onto tower, quotienting by the order-`k` projection kernel recovers that order. -/
+/-- For an onto tower, quotienting by the order-{lean}`k` projection kernel recovers that order. -/
 noncomputable def quotientEquiv
     (hF : ∀ n, Function.Surjective (F.map (homOfLE (Nat.le_succ n)).op)) (k : ℕ) :
     completedGroup F ⧸ degreeFiltration F (k + 1) ≃* F.obj (op k) :=

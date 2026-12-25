@@ -7,24 +7,26 @@ module
 
 public import TauCeti.GroupTheory.Complement.Invariant.Basic
 
+set_option doc.verso true
+
 /-!
 # Invariant complements inside a subgroup
 
-Suppose `W` and `A` are finite subgroups of an arbitrary group, with `A` normalizing `W`.
-An abelian normal `p`-subgroup `N` of `W`, normalized by the `q`-group `A` for `p ≠ q`,
-has an `A`-normalized local complement in `W` whenever it has a local complement in a Sylow
-`p`-subgroup of `W`. Neither `W` nor `N` need be normal in the ambient group, and the orders
-of `A` and `W` need not be coprime.
+Suppose $`W` and $`A` are finite subgroups of an arbitrary group, with $`A` normalizing $`W`.
+An abelian normal $`p`-subgroup $`N` of $`W`, normalized by the $`q`-group $`A` for $`p \ne q`,
+has an $`A`-normalized local complement in $`W` whenever it has a local complement in a Sylow
+$`p`-subgroup of $`W`. Neither $`W` nor $`N` need be normal in the ambient group, and the orders
+of $`A` and $`W` need not be coprime.
 
-The conjugation action on `W` is Mathlib's `Subgroup.normalizerMonoidHom` restricted to `A`.
-The result applies `Subgroup.exists_invariant_complement` to this action and transports the
-complement back along the inclusion of `W`.
+The conjugation action on $`W` is Mathlib's {name}`Subgroup.normalizerMonoidHom` restricted to $`A`.
+The result applies {name}`Subgroup.exists_invariant_complement` to this action and transports the
+complement back along the inclusion of $`W`.
 
 ## References
 
-* W. Gaschütz, *Zur Erweiterungstheorie der endlichen Gruppen*, J. reine angew. Math.
+* W. Gaschütz, _Zur Erweiterungstheorie der endlichen Gruppen_, J. reine angew. Math.
   190 (1952), 93–107.
-* B. Sambale, *On the converse of Gaschütz' complement theorem*, arXiv:2303.00254, Section 1.
+* B. Sambale, _On the converse of Gaschütz' complement theorem_, arXiv:2303.00254, Section 1.
 -/
 
 public section
@@ -37,11 +39,13 @@ variable {G : Type*} [Group G] (W : Subgroup G) {N A : Subgroup G}
   [Finite W] [Finite A] [(N.subgroupOf W).Normal] [IsMulCommutative N]
   {p q : ℕ} [Fact p.Prime] [Fact q.Prime]
 
-/-- An abelian normal `p`-subgroup of a finite subgroup `W` has a local complement normalized
-by a finite `q`-subgroup `A` when `p ≠ q`, provided `A` normalizes both `W` and `N` and a local
-complement exists in a Sylow `p`-subgroup of `W`.
+/-- An abelian normal {lean}`p`-subgroup of a finite subgroup {lean}`W` has a local complement
+normalized by a finite {lean}`q`-subgroup {lean}`A` when $`p \ne q`, provided {lean}`A` normalizes
+both {lean}`W` and {lean}`N` and a local complement exists in a Sylow {lean}`p`-subgroup of
+{lean}`W`.
 
-Only `W` and `A` are assumed finite; normality of `N` is required inside `W`, not in `G`. -/
+Only {lean}`W` and {lean}`A` are assumed finite; normality of {lean}`N` is required inside
+{lean}`W`, not in {lean}`G`. -/
 theorem exists_invariant_local_complement (hNW : N ≤ W)
     (hAW : A ≤ normalizer W) (hAN : A ≤ normalizer N)
     (hN : IsPGroup p N) (hA : IsPGroup q A) (hpq : p ≠ q) (P : Sylow p W)

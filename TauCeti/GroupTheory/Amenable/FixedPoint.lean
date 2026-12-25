@@ -9,49 +9,55 @@ public import Mathlib.Algebra.Group.Action.TransferInstance
 public import Mathlib.Analysis.LocallyConvex.WeakDual
 public import TauCeti.GroupTheory.Amenable.WeakStar
 
+set_option doc.verso true
+
 /-!
 # The action of a group on its means, and Day's fixed point criterion
 
-A topological group `G` acts on the means on `TauCeti.UCB G` by `(g • m) f = m (L_(g⁻¹) f)`, where
-`(L_g f)(x) = f (g⁻¹ * x)` is left translation. Since `L_g L_h = L_(g * h)`, this is a left action,
-and its fixed points are exactly the left-invariant means. So `G` is amenable exactly when its
-action on its means has a fixed point.
+A topological group $`G` acts on the means on $`\operatorname{UCB}(G)` by
+$`(g \cdot m) f = m (L_{g^{-1}} f)`, where $`(L_g f)(x) = f(g^{-1} x)` is left translation. Since
+$`L_g L_h = L_{g h}`, this is a left action, and its fixed points are exactly the left-invariant
+means. So $`G` is amenable exactly when its action on its means has a fixed point.
 
-For the weak-* topology on means the action map `G × Mean G → Mean G` is jointly continuous: means
-are `1`-Lipschitz, so evaluation is jointly continuous (`TauCeti.Mean.instContinuousEval`), and
-`g ↦ L_g f` is norm-continuous. Through `TauCeti.Mean.toWeakDual` the means form a nonempty compact
-convex subset of the weak-* dual `WeakDual ℝ (UCB G)`, a Hausdorff locally convex real space, and
-each `g` acts on this subset by the restriction of the transpose of `L_(g⁻¹)`, a linear map, so
-affinely. This is the action through which fixed point theorems for affine actions on compact
-convex sets produce invariant means.
+For the weak-\* topology on means the action map
+$`G \times \operatorname{Mean}(G) \to \operatorname{Mean}(G)` is jointly continuous: means are
+$`1`-Lipschitz, so evaluation is jointly continuous ({name}`TauCeti.Mean.instContinuousEval`), and
+$`g \mapsto L_g f` is norm-continuous. Through {name}`TauCeti.Mean.toWeakDual` the means form a
+nonempty compact convex subset of the weak-\* dual
+$`\operatorname{WeakDual}_{\mathbb{R}}(\operatorname{UCB}(G))`, a Hausdorff locally convex real
+space, and each $`g` acts on this subset by the restriction of the transpose of $`L_{g^{-1}}`, a
+linear map, so affinely. This is the action through which fixed point theorems for affine actions on
+compact convex sets produce invariant means.
 
 In particular we obtain one half of Day's fixed point theorem: if every jointly continuous affine
-action of `G` on a nonempty compact convex subset of a Hausdorff locally convex real space has a
-fixed point, then `G` is amenable. The spaces only need to range over the universe of `G`, which
-contains `WeakDual ℝ (UCB G)`.
+action of $`G` on a nonempty compact convex subset of a Hausdorff locally convex real space has a
+fixed point, then $`G` is amenable. The spaces only need to range over the universe of $`G`, which
+contains $`\operatorname{WeakDual}_{\mathbb{R}}(\operatorname{UCB}(G))`.
 
 ## Main definitions
 
-* `TauCeti.Mean.instMulAction`: the action `(g • m) f = m (L_(g⁻¹) f)` of `G` on its means.
-* `TauCeti.Mean.instMulActionRangeToWeakDual`: the same action on the set of means in the weak-*
-  dual of `UCB G`.
+* {forward}`TauCeti.Mean.instMulAction`: the action $`(g \cdot m) f = m (L_{g^{-1}} f)` of $`G` on
+  its means.
+* {forward}`TauCeti.Mean.instMulActionRangeToWeakDual`: the same action on the set of means in the
+  weak-\* dual of $`\operatorname{UCB}(G)`.
 
 ## Main results
 
-* `TauCeti.Mean.isLeftInvariant_iff_forall_smul_eq`: the fixed points of the action are the
-  left-invariant means.
-* `TauCeti.Mean.instContinuousSMul`, `TauCeti.Mean.instContinuousSMulRangeToWeakDual`: the action
-  map is jointly continuous.
-* `TauCeti.Mean.coe_smul_add_smul`: each `g` acts affinely on the means in the weak-* dual.
-* `TauCeti.amenable_iff_exists_forall_smul_eq`: `G` is amenable exactly when its action on the
-  means in the weak-* dual has a fixed point.
-* `TauCeti.Amenable.of_forall_exists_smul_eq`: the reverse implication of Day's fixed point
-  theorem.
+* {forward}`TauCeti.Mean.isLeftInvariant_iff_forall_smul_eq`: the fixed points of the action are
+  the left-invariant means.
+* {forward}`TauCeti.Mean.instContinuousSMul`,
+  {forward}`TauCeti.Mean.instContinuousSMulRangeToWeakDual`: the action map is jointly continuous.
+* {forward}`TauCeti.Mean.coe_smul_add_smul`: each $`g` acts affinely on the means in the weak-\*
+  dual.
+* {forward}`TauCeti.amenable_iff_exists_forall_smul_eq`: $`G` is amenable exactly when its action
+  on the means in the weak-\* dual has a fixed point.
+* {forward}`TauCeti.Amenable.of_forall_exists_smul_eq`: the reverse implication of Day's fixed
+  point theorem.
 
 ## References
 
-* M. M. Day, *Fixed-point theorems for compact convex sets*, Illinois J. Math. 5 (1961).
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix G.1.
+* M. M. Day, _Fixed-point theorems for compact convex sets_, Illinois J. Math. 5 (1961).
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix G.1.
 -/
 
 public section
@@ -64,9 +70,9 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 namespace Mean
 
-/-! ### The action on means -/
+/-! # The action on means -/
 
-/-- A topological group `G` acts on its means by `(g • m) f = m (L_(g⁻¹) f)`. -/
+/-- A topological group {lean}`G` acts on its means by $`(g \cdot m) f = m (L_{g^{-1}} f)`. -/
 instance instSMul : SMul G (Mean G) where
   smul g m := mk₀
     { toFun f := m (UCB.leftTranslation g⁻¹ f)
@@ -76,26 +82,29 @@ instance instSMul : SMul G (Mean G) where
       simpa only [map_zero] using UCB.leftTranslation_le_leftTranslation_iff (g := g⁻¹).2 hf)
     (by simp only [LinearMap.coe_mk, AddHom.coe_mk, UCB.leftTranslation_apply_one, map_one])
 
-/-- The defining formula `(g • m) f = m (L_(g⁻¹) f)` of the action of `G` on its means. -/
+/-- The defining formula $`(g \cdot m) f = m (L_{g^{-1}} f)` of the action of {lean}`G` on its
+means. -/
 @[simp]
 theorem smul_apply (g : G) (m : Mean G) (f : UCB G) :
     (g • m) f = m (UCB.leftTranslation g⁻¹ f) :=
   mk₀_apply _ _ _ f
 
-/-- The action `(g • m) f = m (L_(g⁻¹) f)` of `G` on its means is a left action. -/
+/-- The action $`(g \cdot m) f = m (L_{g^{-1}} f)` of {lean}`G` on its means is a left action. -/
 instance instMulAction : MulAction G (Mean G) where
   toSMul := instSMul
   one_smul m := ext fun f => by simp
   mul_smul g h m := ext fun f => by simp
 
-/-- A mean is left invariant exactly when it is a fixed point of the action of `G` on its means. -/
+/-- A mean is left invariant exactly when it is a fixed point of the action of {lean}`G` on its
+means. -/
 theorem isLeftInvariant_iff_forall_smul_eq {m : Mean G} :
     m.IsLeftInvariant ↔ ∀ g : G, g • m = m := by
   refine ⟨fun hm g => ext fun f => ?_, fun h => isLeftInvariant_iff.2 fun g f => ?_⟩
   · simpa using hm.apply_leftTranslation g⁻¹ f
   · simpa using congr($(h g⁻¹) f)
 
-/-- The action map `G × Mean G → Mean G` is jointly continuous for the weak-* topology on means. -/
+/-- The action map {lean}`G × Mean G → Mean G` is jointly continuous for the weak-\* topology on
+means. -/
 instance instContinuousSMul : ContinuousSMul G (Mean G) where
   continuous_smul := by
     refine isEmbedding_toWeakDual.isInducing.continuous_iff.2 <|
@@ -104,15 +113,15 @@ instance instContinuousSMul : ContinuousSMul G (Mean G) where
     exact continuous_snd.eval ((UCB.continuous_leftTranslation_apply f).comp
       (continuous_fst (X := G) (Y := Mean G)).inv)
 
-/-! ### The action on the means in the weak-* dual -/
+/-! # The action on the means in the weak-\* dual -/
 
-/-- The action of `G` on the set of means in the weak-* dual of `UCB G`, transported from the
-action on `Mean G` along `TauCeti.Mean.toWeakDual`. -/
+/-- The action of {lean}`G` on the set of means in the weak-\* dual of {lean}`UCB G`, transported
+from the action on {lean}`Mean G` along {name}`TauCeti.Mean.toWeakDual`. -/
 instance instMulActionRangeToWeakDual :
     MulAction G (Set.range (toWeakDual : Mean G → WeakDual ℝ (UCB G))) :=
   isEmbedding_toWeakDual.toHomeomorph.symm.toEquiv.mulAction G
 
-/-- The action of `g` on the means in the weak-* dual is induced by the action on means. -/
+/-- The action of {lean}`g` on the means in the weak-\* dual is induced by the action on means. -/
 @[simp]
 theorem coe_smul_mk_toWeakDual (g : G) (m : Mean G) :
     ((g • (⟨m.toWeakDual, m, rfl⟩ : Set.range (toWeakDual : Mean G → WeakDual ℝ (UCB G))) :
@@ -121,7 +130,8 @@ theorem coe_smul_mk_toWeakDual (g : G) (m : Mean G) :
   rw [Equiv.smul_def]
   simp
 
-/-- The element `g` acts on the means in the weak-* dual by the transpose of `L_(g⁻¹)`. -/
+/-- The element {lean}`g` acts on the means in the weak-\* dual by the transpose of $`L_{g^{-1}}`.
+-/
 @[simp]
 theorem coe_smul_apply (g : G) (x : Set.range (toWeakDual : Mean G → WeakDual ℝ (UCB G)))
     (f : UCB G) :
@@ -130,7 +140,7 @@ theorem coe_smul_apply (g : G) (x : Set.range (toWeakDual : Mean G → WeakDual 
   obtain ⟨_, m, rfl⟩ := x
   simp
 
-/-- Each element of `G` acts affinely on the means in the weak-* dual: it preserves convex
+/-- Each element of {lean}`G` acts affinely on the means in the weak-\* dual: it preserves convex
 combinations of two points. -/
 theorem coe_smul_add_smul (g : G) (x y : Set.range (toWeakDual : Mean G → WeakDual ℝ (UCB G)))
     {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1) :
@@ -147,7 +157,7 @@ theorem coe_smul_add_smul (g : G) (x y : Set.range (toWeakDual : Mean G → Weak
   rw [coe_smul_apply, ← WeakDual.toStrongDual_apply, ← WeakDual.toStrongDual_apply (_ + _)]
   simp
 
-/-- The action map of `G` on the means in the weak-* dual is jointly continuous. -/
+/-- The action map of {lean}`G` on the means in the weak-\* dual is jointly continuous. -/
 instance instContinuousSMulRangeToWeakDual :
     ContinuousSMul G (Set.range (toWeakDual : Mean G → WeakDual ℝ (UCB G))) where
   continuous_smul := by
@@ -158,8 +168,8 @@ instance instContinuousSMulRangeToWeakDual :
 
 end Mean
 
-/-- A topological group is amenable exactly when its action on the means in the weak-* dual of
-`UCB G` has a fixed point. -/
+/-- A topological group is amenable exactly when its action on the means in the weak-\* dual of
+{lean}`UCB G` has a fixed point. -/
 theorem amenable_iff_exists_forall_smul_eq :
     Amenable G ↔
       ∃ x : Set.range (Mean.toWeakDual : Mean G → WeakDual ℝ (UCB G)), ∀ g : G, g • x = x := by
@@ -171,11 +181,11 @@ theorem amenable_iff_exists_forall_smul_eq :
 
 universe u
 
-/-- **Day's fixed point theorem, reverse implication.** A topological group `G` is amenable if
-every action of `G` by affine maps on a nonempty compact convex subset `K` of a Hausdorff locally
-convex real space, with jointly continuous action map `G × K → K`, has a fixed point. The spaces
-only range over the universe of `G`: the hypothesis is applied to the means in the weak-* dual of
-`UCB G`. -/
+/-- *Day's fixed point theorem, reverse implication.* A topological group {lean}`G` is amenable if
+every action of {lean}`G` by affine maps on a nonempty compact convex subset $`K` of a Hausdorff
+locally convex real space, with jointly continuous action map $`G \times K \to K`, has a fixed
+point. The spaces only range over the universe of {lean}`G`: the hypothesis is applied to the means
+in the weak-\* dual of {lean}`UCB G`. -/
 theorem Amenable.of_forall_exists_smul_eq {G : Type u} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G]
     (h : ∀ (E : Type u) [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]

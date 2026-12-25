@@ -8,37 +8,42 @@ module
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Basic
 import TauCeti.GroupTheory.GroupAlgGeom.Linear
 import TauCeti.GroupTheory.GroupAlgGeom.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper quotients of coordinate groups of generalised equations
 
-The coordinate group of a generalised equation `Ω'` over `F = F(A)` is a *proper quotient* of that
-of `Ω` when there is a surjective, non-injective `F`-homomorphism `F_{R(Ω)} → F_{R(Ω')}`. There is
-no infinite descending chain of proper quotients. The coordinate groups of such a chain are
-quotients of the first one, which is generated over `F` by the finitely many items of its
-generalised equation; they are separated by `F`, and `F` is equationally Noetherian, of any rank,
-so the descending chain condition for separated groups applies. In particular no coordinate group
-is a proper quotient of itself. This is what makes the Makanin–Razborov process stop: each branch
-of its solution tree ends at a proper quotient, and the construction is repeated below it.
+The coordinate group of a generalised equation $`\Omega'` over $`F = F(A)` is a _proper quotient_ of
+that of $`\Omega` when there is a surjective, non-injective $`F`-homomorphism
+$`F_{R(\Omega)} \to F_{R(\Omega')}`. There is no infinite descending chain of proper quotients. The
+coordinate groups of such a chain are quotients of the first one, which is generated over $`F` by
+the finitely many items of its generalised equation; they are separated by $`F`, and $`F` is
+equationally Noetherian, of any rank, so the descending chain condition for separated groups
+applies. In particular no coordinate group is a proper quotient of itself. This is what makes the
+Makanin–Razborov process stop: each branch of its solution tree ends at a proper quotient, and the
+construction is repeated below it.
 
 ## Main definitions
 
-* `TauCeti.GenEq.IsProperQuotient`: the coordinate group of `Ω'` is a proper quotient of that of
-  `Ω`.
+* {forward}`TauCeti.GenEq.IsProperQuotient`: the coordinate group of $`\Omega'` is a proper quotient
+  of that of $`\Omega`.
 
 ## Main results
 
-* `TauCeti.GenEq.wellFounded_isProperQuotient`: there is no infinite descending chain of proper
-  quotients of coordinate groups of generalised equations.
-* `TauCeti.GenEq.isProperQuotient_irrefl`: no coordinate group is a proper quotient of itself.
-* `TauCeti.GenEq.IsProperQuotient.trans`: a proper quotient of a proper quotient is a proper
-  quotient.
+* {forward}`TauCeti.GenEq.wellFounded_isProperQuotient`: there is no infinite descending chain of
+  proper quotients of coordinate groups of generalised equations.
+* {forward}`TauCeti.GenEq.isProperQuotient_irrefl`: no coordinate group is a proper quotient of
+  itself.
+* {forward}`TauCeti.GenEq.IsProperQuotient.trans`: a proper quotient of a proper quotient is a
+  proper quotient.
 
 ## References
 
-* [IFT] O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra
+* \[IFT\] O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra
   290 (2005), §5.6 (finiteness of the solution tree).
-* [VAR-II] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
+* \[VAR-II\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. II:
   Systems in triangular quasi-quadratic form and description of residually free groups*,
   J. Algebra 200 (1998), §2, Lemma 3.
 -/
@@ -51,22 +56,22 @@ namespace TauCeti.GenEq
 
 variable {A : Type*}
 
-/-- The coordinate group of `Ω'` is a *proper quotient* of that of `Ω`: there is a surjective,
-non-injective `F(A)`-homomorphism `F_{R(Ω)} → F_{R(Ω')}`. -/
+/-- The coordinate group of {lean}`Ω'` is a _proper quotient_ of that of {lean}`Ω`: there is a
+surjective, non-injective $`F(A)`-homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}`. -/
 def IsProperQuotient (Ω' Ω : GenEq A) : Prop :=
   ∃ φ : GHom (CoordGroup.coeff (.id (FreeGroup A)) Ω.toSystem)
       (CoordGroup.coeff (.id (FreeGroup A)) Ω'.toSystem),
     Function.Surjective φ ∧ ¬ Function.Injective φ
 
-/-- The coordinate group of `Ω'` is a proper quotient of that of `Ω` exactly when there is a
-surjective, non-injective `F(A)`-homomorphism `F_{R(Ω)} → F_{R(Ω')}`. -/
+/-- The coordinate group of {lean}`Ω'` is a proper quotient of that of {lean}`Ω` exactly when there
+is a surjective, non-injective $`F(A)`-homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}`. -/
 theorem isProperQuotient_iff {Ω' Ω : GenEq A} : IsProperQuotient Ω' Ω ↔
     ∃ φ : GHom (CoordGroup.coeff (.id (FreeGroup A)) Ω.toSystem)
       (CoordGroup.coeff (.id (FreeGroup A)) Ω'.toSystem),
       Function.Surjective φ ∧ ¬ Function.Injective φ := Iff.rfl
 
 /-- There is no infinite descending chain of proper quotients of coordinate groups of generalised
-equations over a free group `F(A)`, whatever the rank of `F(A)`. -/
+equations over a free group $`F(A)`, whatever the rank of $`F(A)`. -/
 theorem wellFounded_isProperQuotient : WellFounded (IsProperQuotient (A := A)) := by
   refine wellFounded_iff_isEmpty_descending_chain.2 ⟨fun ⟨Ω, hΩ⟩ ↦ ?_⟩
   choose φ hsurj hinj using hΩ
@@ -85,8 +90,8 @@ theorem wellFounded_isProperQuotient : WellFounded (IsProperQuotient (A := A)) :
 theorem isProperQuotient_irrefl (Ω : GenEq A) : ¬ IsProperQuotient Ω Ω :=
   wellFounded_isProperQuotient.irrefl.irrefl Ω
 
-/-- A proper quotient of a proper quotient of the coordinate group of `Ω₃` is a proper quotient
-of it. -/
+/-- A proper quotient of a proper quotient of the coordinate group of {lean}`Ω₃` is a proper
+quotient of it. -/
 theorem IsProperQuotient.trans {Ω₁ Ω₂ Ω₃ : GenEq A} (h₁₂ : IsProperQuotient Ω₁ Ω₂)
     (h₂₃ : IsProperQuotient Ω₂ Ω₃) : IsProperQuotient Ω₁ Ω₃ := by
   obtain ⟨φ, hφ, -⟩ := h₁₂
@@ -95,7 +100,8 @@ theorem IsProperQuotient.trans {Ω₁ Ω₂ Ω₃ : GenEq A} (h₁₂ : IsProper
 
 /-! ### Example -/
 
-/-- The generalised equation with one item `h₀`, no variable bases and the constant bases `C`. -/
+/-- The generalised equation with one item $`h_0`, no variable bases and the constant bases
+{lean}`C`. -/
 private abbrev oneItem (C : Finset (Fin 1 × (A × Bool))) : GenEq A where
   numItems := 1
   numBases := 0

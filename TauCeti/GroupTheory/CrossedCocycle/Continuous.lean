@@ -10,6 +10,8 @@ public import Mathlib.Topology.Algebra.OpenSubgroup
 public import TauCeti.GroupTheory.CrossedCocycle.Basic
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuity of crossed cocycles
 
@@ -44,7 +46,7 @@ section Gauge
 
 variable [IsTopologicalGroup H]
 
-/-- Gauge by `h` preserves continuity when the action orbit map of `h` is continuous. -/
+/-- Gauge by {lean}`h` preserves continuity when the action orbit map of {lean}`h` is continuous. -/
 theorem continuous_smul {h : H} (hc : Continuous c) (hh : Continuous fun γ ↦ α γ h) :
     Continuous (h • c) := by
   rw [funext (smul_apply h c)]
@@ -68,8 +70,8 @@ section OpenSubgroup
 variable {W K Q : Type*} [Group W] [TopologicalSpace W] [Group K] [Monoid Q] [TopologicalSpace Q]
   [DiscreteTopology Q] {β : Q →* MulAut K}
 
-/-- Let `W` act on `K` through a continuous homomorphism to a discrete monoid. If a crossed cocycle
-is trivial on an open subgroup, then so is each of its gauge transforms. -/
+/-- Let {lean}`W` act on {lean}`K` through a continuous homomorphism to a discrete monoid. If a
+crossed cocycle is trivial on an open subgroup, then so is each of its gauge transforms. -/
 theorem exists_openSubgroup_smul {η : W →ₜ* Q} (h : K) {c : CrossedCocycle (β.comp η.toMonoidHom)}
     (hc : ∃ U : OpenSubgroup W, ∀ w ∈ U, c w = 1) :
     ∃ U : OpenSubgroup W, ∀ w ∈ U, (h • c) w = 1 := by

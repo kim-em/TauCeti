@@ -8,57 +8,63 @@ module
 public import TauCeti.Algebra.Group.Equiv.Semiconj
 public import TauCeti.Algebra.Group.Subgroup.Map
 public import Mathlib.Dynamics.FixedPoints.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fixed points of an endomorphism
 
-Let `F` be an endomorphism of a group `G`. This file studies the subgroup
+Let $`F` be an endomorphism of a group $`G`. This file studies the subgroup
+$`\operatorname{fixedSubgroup}(F)` of points of $`G` fixed by $`F`, the equalizer of $`F` and the
+identity:
 
-```text
-fixedSubgroup F = F.eqLocus (MonoidHom.id G)
-```
+{forward_lean (ns := TauCeti)}`∀ {G : Type*} [Group G] (F : G →* G), fixedSubgroup F = F.eqLocus (MonoidHom.id G)`
 
-of points of `G` fixed by `F`: when it is everything, how it grows along the powers of `F`, and how
-it transports along homomorphisms of the ambient group.
+It asks when this subgroup is everything, how it grows along the powers of $`F`, and how it
+transports along homomorphisms of the ambient group.
 
-An isomorphism `ψ : G ≃* G'` *intertwines* `F` with an endomorphism `F'` of `G'` when
-`ψ ∘ F = F' ∘ ψ`. Such a `ψ` carries `fixedSubgroup F` onto `fixedSubgroup F'`, so the pair
-`(G, F)` determines its fixed subgroup up to isomorphism and not merely up to inclusion. The
-one-sided statement for a homomorphism is `TauCeti.map_fixedSubgroup_le`. For an injective
-homomorphism, `MonoidHom.map_fixedSubgroup_of_injective` identifies the image with the intersection
-of its range and the target fixed subgroup, and `MonoidHom.fixedSubgroupCongrOfInjective` is the
-isomorphism of fixed subgroups it induces when that range contains the target fixed points. The
-isomorphism statements are
-`TauCeti.map_fixedSubgroup_eq` and `TauCeti.fixedSubgroupCongr`.
+An isomorphism $`\psi : G \simeq_{*} G'` _intertwines_ $`F` with an endomorphism $`F'` of $`G'` when
+$`\psi \circ F = F' \circ \psi`. Such a $`\psi` carries $`\operatorname{fixedSubgroup}(F)` onto
+$`\operatorname{fixedSubgroup}(F')`, so the pair $`(G, F)` determines its fixed subgroup up to
+isomorphism and not merely up to inclusion. The one-sided statement for a homomorphism is
+{forward}`TauCeti.map_fixedSubgroup_le`. For an injective homomorphism,
+{forward}`MonoidHom.map_fixedSubgroup_of_injective` identifies the image with the intersection of
+its range and the target fixed subgroup, and {forward}`MonoidHom.fixedSubgroupCongrOfInjective` is
+the isomorphism of fixed subgroups it induces when that range contains the target fixed points. The
+isomorphism statements are {forward}`TauCeti.map_fixedSubgroup_eq` and
+{forward}`TauCeti.fixedSubgroupCongr`.
 
 ## Main definitions and results
 
-* `TauCeti.fixedSubgroup`: the subgroup of points fixed by an endomorphism.
-* `TauCeti.fixedSubgroup_eq_top_iff`: only the identity fixes every point.
-* `TauCeti.fixedSubgroup_le_fixedSubgroup_pow`: a point fixed by an endomorphism is fixed by each of
-  its powers.
-* `Monoid.End.fixedSubgroupPowEnd`: the endomorphism induced by `F` on the fixed subgroup of `F^n`.
-* `TauCeti.fixedSubgroup_inf_fixedSubgroup_le_fixedSubgroup_comp`: a point fixed by each of two
-  endomorphisms is fixed by their composite.
-* `TauCeti.map_fixedSubgroup_le`: a homomorphism intertwining two endomorphisms carries the points
-  fixed by the one to the points fixed by the other.
-* `MonoidHom.map_fixedSubgroup_of_injective`: an injective intertwiner reflects fixedness, so its
-  image on fixed points is its range intersected with the target fixed subgroup.
-* `MonoidHom.map_fixedSubgroup_eq_of_injective` and `MonoidHom.fixedSubgroupCongrOfInjective`: an
-  injective intertwiner whose range contains the target fixed points restricts to an isomorphism
-  of fixed subgroups.
-* `MonoidHom.fixedSubgroupMap`: the restriction of an intertwining homomorphism to fixed subgroups,
-  with its kernel `MonoidHom.ker_fixedSubgroupMap` and, for an injective homomorphism, its range
-  `MonoidHom.range_fixedSubgroupMap_of_injective`.
-* `TauCeti.map_subtype_fixedSubgroup_of_coe_eq`: the fixed points of an endomorphism of a subgroup,
-  read in the ambient group.
-* `TauCeti.map_fixedSubgroup_eq`: an isomorphism intertwining them carries the one *onto* the other.
-* `TauCeti.fixedSubgroupCongr`: the resulting isomorphism of fixed subgroups.
+* {forward}`TauCeti.fixedSubgroup`: the subgroup of points fixed by an endomorphism.
+* {forward}`TauCeti.fixedSubgroup_eq_top_iff`: only the identity fixes every point.
+* {forward}`TauCeti.fixedSubgroup_le_fixedSubgroup_pow`: a point fixed by an endomorphism is fixed
+  by each of its powers.
+* {forward}`Monoid.End.fixedSubgroupPowEnd`: the endomorphism induced by $`F` on the fixed subgroup
+  of $`F^n`.
+* {forward}`TauCeti.fixedSubgroup_inf_fixedSubgroup_le_fixedSubgroup_comp`: a point fixed by each of
+  two endomorphisms is fixed by their composite.
+* {forward}`TauCeti.map_fixedSubgroup_le`: a homomorphism intertwining two endomorphisms carries the
+  points fixed by the one to the points fixed by the other.
+* {forward}`MonoidHom.map_fixedSubgroup_of_injective`: an injective intertwiner reflects fixedness,
+  so its image on fixed points is its range intersected with the target fixed subgroup.
+* {forward}`MonoidHom.map_fixedSubgroup_eq_of_injective` and
+  {forward}`MonoidHom.fixedSubgroupCongrOfInjective`: an injective intertwiner whose range contains
+  the target fixed points restricts to an isomorphism of fixed subgroups.
+* {forward}`MonoidHom.fixedSubgroupMap`: the restriction of an intertwining homomorphism to fixed
+  subgroups, with its kernel {forward}`MonoidHom.ker_fixedSubgroupMap` and, for an injective
+  homomorphism, its range {forward}`MonoidHom.range_fixedSubgroupMap_of_injective`.
+* {forward}`TauCeti.map_subtype_fixedSubgroup_of_coe_eq`: the fixed points of an endomorphism of a
+  subgroup, read in the ambient group.
+* {forward}`TauCeti.map_fixedSubgroup_eq`: an isomorphism intertwining them carries the one _onto_
+  the other.
+* {forward}`TauCeti.fixedSubgroupCongr`: the resulting isomorphism of fixed subgroups.
 
 ## References
 
 The fixed subgroup of a Steinberg endomorphism of a connected reductive group is a finite group of
-Lie type; see R. W. Carter, *Simple Groups of Lie Type*.
+Lie type; see R. W. Carter, _Simple Groups of Lie Type_.
 -/
 
 public section
@@ -67,10 +73,11 @@ namespace TauCeti
 
 variable {G : Type*} [Group G]
 
-/-- The subgroup of points fixed by an endomorphism of a group, `F.eqLocus (MonoidHom.id G)`. -/
+/-- The subgroup of points fixed by an endomorphism of a group, {lean}`F.eqLocus (MonoidHom.id G)`.
+-/
 abbrev fixedSubgroup (F : G →* G) : Subgroup G := F.eqLocus (MonoidHom.id G)
 
-/-- A point lies in the fixed subgroup of `F` exactly when `F` fixes it. -/
+/-- A point lies in the fixed subgroup of {lean}`F` exactly when {lean}`F` fixes it. -/
 @[simp↓]
 theorem mem_fixedSubgroup {F : G →* G} {x : G} : x ∈ fixedSubgroup F ↔ F x = x := Iff.rfl
 
@@ -93,7 +100,7 @@ theorem fixedSubgroup_le_fixedSubgroup_pow (F : Monoid.End G) (n : ℕ) :
 The converse fails in general: a Steinberg endomorphism is a composite of a Frobenius with a
 diagram automorphism, and its fixed points are not in general fixed by either factor.
 
-This is the subgroup-packaged form of `Function.inter_subset_fixedPoints_comp`. -/
+This is the subgroup-packaged form of {name}`Function.inter_subset_fixedPoints_comp`. -/
 theorem fixedSubgroup_inf_fixedSubgroup_le_fixedSubgroup_comp (F F' : G →* G) :
     fixedSubgroup F ⊓ fixedSubgroup F' ≤ fixedSubgroup (F'.comp F) := fun x hx => by
   obtain ⟨hF, hF'⟩ := Subgroup.mem_inf.mp hx
@@ -119,17 +126,18 @@ open TauCeti
 
 variable {G : Type*} [Group G] (F : Monoid.End G) (n : ℕ)
 
-/-- The endomorphism of the `F^n`-fixed subgroup induced by `F`. -/
+/-- The endomorphism of the $`F^n`-fixed subgroup induced by {lean}`F`. -/
 def fixedSubgroupPowEnd : Monoid.End (fixedSubgroup (F ^ n)) :=
   let H := fixedSubgroup (F ^ n)
   (F : G →* G).restrict (M' := H.toSubmonoid) (N' := H.toSubmonoid) fun _ hx ↦
     map_fixedSubgroup_le F (Commute.self_pow F n).eq (Subgroup.mem_map_of_mem F hx)
 
-/-- The restricted endomorphism acts by `F` in the ambient group. -/
+/-- The restricted endomorphism acts by {lean}`F` in the ambient group. -/
 @[simp] theorem coe_fixedSubgroupPowEnd_apply (a : fixedSubgroup (F ^ n)) :
     (F.fixedSubgroupPowEnd n a : G) = F a := (rfl)
 
-/-- The `n`-th power of the restriction of `F` to the `F^n`-fixed subgroup is the identity. -/
+/-- The {lean}`n`-th power of the restriction of {lean}`F` to the $`F^n`-fixed subgroup is the
+identity. -/
 @[simp] theorem fixedSubgroupPowEnd_pow : (F.fixedSubgroupPowEnd n) ^ n = 1 := by
   have h (k : ℕ) (a : fixedSubgroup (F ^ n)) :
       (((F.fixedSubgroupPowEnd n) ^ k) a : G) = (F ^ k) (a : G) := by
@@ -157,7 +165,7 @@ theorem map_fixedSubgroup_of_injective (ψ : G →* G') {F : G →* G} {F' : G' 
   rintro y ⟨⟨x, rfl⟩, hx⟩
   exact ⟨x, hinj ((DFunLike.congr_fun hψ x).trans hx), rfl⟩
 
-/-- An injective homomorphism intertwining two endomorphisms carries the fixed subgroup *onto*
+/-- An injective homomorphism intertwining two endomorphisms carries the fixed subgroup _onto_
 the target fixed subgroup, when every fixed point of the target lies in its range. -/
 theorem map_fixedSubgroup_eq_of_injective (ψ : G →* G') {F : G →* G} {F' : G' →* G'}
     (hψ : ψ.comp F = F'.comp ψ) (hinj : Function.Injective ψ)
@@ -247,9 +255,9 @@ namespace TauCeti
 
 variable {G G' : Type*} [Group G] [Group G']
 
-/-- **Fixed points of an endomorphism of a subgroup, read in the ambient group.** If an
-endomorphism `F` of `S ≤ G` is the restriction of an endomorphism `f` of `G`, then the image of
-its fixed subgroup in `G` is `S ⊓ fixedSubgroup f`. -/
+/-- *Fixed points of an endomorphism of a subgroup, read in the ambient group.* If an endomorphism
+{lean}`F` of $`S \le G` is the restriction of an endomorphism {lean}`f` of {lean}`G`, then the image
+of its fixed subgroup in {lean}`G` is {lean}`S ⊓ fixedSubgroup f`. -/
 theorem map_subtype_fixedSubgroup_of_coe_eq {S : Subgroup G} (F : S →* S) (f : G →* G)
     (hF : ∀ g : S, (F g : G) = f g) :
     (fixedSubgroup F).map S.subtype = S ⊓ fixedSubgroup f := by
@@ -260,7 +268,7 @@ theorem map_subtype_fixedSubgroup_of_coe_eq {S : Subgroup G} (F : S →* S) (f :
 
 variable {F : G →* G} {F' : G' →* G'} {G'' : Type*} [Group G''] {F'' : G'' →* G''}
 
-/-- An isomorphism intertwining two endomorphisms carries the points fixed by the one *onto* the
+/-- An isomorphism intertwining two endomorphisms carries the points fixed by the one _onto_ the
 points fixed by the other. -/
 theorem map_fixedSubgroup_eq (ψ : G ≃* G')
     (hψ : (ψ : G →* G').comp F = F'.comp (ψ : G →* G')) :

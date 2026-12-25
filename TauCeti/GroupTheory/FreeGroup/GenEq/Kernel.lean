@@ -9,84 +9,92 @@ public import TauCeti.GroupTheory.FreeGroup.GenEq.Section
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Surgery
 import Mathlib.Data.Fin.VecNotation
 import TauCeti.GroupTheory.GroupAlgGeom.RelatorElimination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elimination of a base of a generalised equation
 
-Let `Ω` be a generalised equation without boundary connections. A variable base `μ` is
-*eliminable* (Kharlampovich–Myasnikov, §5.2, D4) when `Δ(μ) ≠ μ` and
+Let $`\Omega` be a generalised equation without boundary connections. A variable base $`\mu` is
+_eliminable_ (Kharlampovich–Myasnikov, §5.2, D4) when $`\Delta(\mu) \ne \mu` and
 
-* (a) `μ` contains an item `hₖ` of degree one, that is an item belonging to no other base; or
-* (b) an end-point `i` of `μ`, different from the first and the last boundary, touches no other
+* (a) $`\mu` contains an item $`h_k` of degree one, that is an item belonging to no other base; or
+* (b) an end-point $`i` of $`\mu`, different from the first and the last boundary, touches no other
   base, variable or constant.
 
-Eliminating `μ` removes the pair `μ, Δ(μ)` (`TauCeti.GenEq.removePair`); the items and the
-boundaries are kept. On the groups presented by the systems `Ω*`, the basic equation of an
-eliminable base is, after a change of variables, a member of a free basis of `F(A)[h]` over `F(A)`
-in which the other equations do not involve it: in case (a) it can be solved for `hₖ`, and in case
-(b), after replacing the two items `h_{i-1}, hᵢ` next to `i` by the item of `μ` among them and the
-product `h_{i-1} hᵢ`, it can be solved for the item of `μ`. Hence, writing `Ω₁ = Ω.removePair μ`,
-`F[h]/ncl(Ω₁*) ≅ (F[h]/ncl(Ω*)) ∗ ⟨z⟩`: the group presented by `Ω₁*` is the free product of the
-group presented by `Ω*` with an infinite cyclic group.
+Eliminating $`\mu` removes the pair $`\mu, \Delta(\mu)` ({name}`TauCeti.GenEq.removePair`); the
+items and the boundaries are kept. On the groups presented by the systems $`\Omega^*`, the basic
+equation of an eliminable base is, after a change of variables, a member of a free basis of
+$`F(A)[h]` over $`F(A)` in which the other equations do not involve it: in case (a) it can be solved
+for $`h_k`, and in case (b), after replacing the two items $`h_{i-1}, h_i` next to $`i` by the item
+of $`\mu` among them and the product $`h_{i-1} h_i`, it can be solved for the item of $`\mu`. Hence,
+writing $`\Omega_1` for {name}`TauCeti.GenEq.removePair` applied to $`\Omega` and $`\mu`,
+$`F[h]/\operatorname{ncl}(\Omega_1^*) \cong (F[h]/\operatorname{ncl}(\Omega^*)) * \langle z\rangle`:
+the group presented by $`\Omega_1^*` is the free product of the group presented by $`\Omega^*` with
+an infinite cyclic group.
 
-Let `W` be the subgroup of `F(A)[h]` of the words in which `hₖ` does not occur in case (a), and of
-the words in the items other than `h_{i-1}, hᵢ` and in the product `h_{i-1} hᵢ` in case (b). The
-isomorphism sends the class of a word of `W` to its class in the first factor, the basic equation
-of `μ` to `z`, and each item not in `W` (`hₖ`, respectively `h_{i-1}` and `hᵢ`) to `u z^{±1} v` for
-the classes `u, v` of two words of `W`
-(`TauCeti.GenEq.exists_mulEquiv_removePair_of_degree_eq_one`,
-`TauCeti.GenEq.exists_mulEquiv_removePair_of_touches`). Sending `z` to `1` after it gives the
-homomorphism induced by the identity on the items, so in the group presented by `Ω*` each item not
-in `W` is the class of a word of `W`. In case (a) boundary connections through bases other than
-`μ, Δ(μ)` are allowed.
+Let $`W` be the subgroup of $`F(A)[h]` of the words in which $`h_k` does not occur in case (a), and
+of the words in the items other than $`h_{i-1}, h_i` and in the product $`h_{i-1} h_i` in case (b).
+The isomorphism sends the class of a word of $`W` to its class in the first factor, the basic
+equation of $`\mu` to $`z`, and each item not in $`W` ($`h_k`, respectively $`h_{i-1}` and $`h_i`)
+to $`u z^{\pm1} v` for the classes $`u, v` of two words of $`W`
+({forward}`TauCeti.GenEq.exists_mulEquiv_removePair_of_degree_eq_one`,
+{forward}`TauCeti.GenEq.exists_mulEquiv_removePair_of_touches`). Sending $`z` to $`1` after it gives
+the homomorphism induced by the identity on the items, so in the group presented by $`\Omega^*` each
+item not in $`W` is the class of a word of $`W`. In case (a) boundary connections through bases
+other than $`\mu, \Delta(\mu)` are allowed.
 
-The source states this step through the generalised equation `Ω′` obtained from `Ω₁` by deleting
-the item `hₖ` in case (a), and by deleting the boundary `i`, which merges `h_{i-1}` and `hᵢ` into
-one item, in case (b); the items of `Ω′` correspond to the generators of `W` over `F(A)`. On
-presented groups its two isomorphisms read `F[h]/ncl(Ω*) ≅ F[h′]/ncl(Ω′*)` and
-`F[h]/ncl(Ω₁*) ≅ (F[h′]/ncl(Ω′*)) ∗ ⟨z⟩`, and both follow from the isomorphism above and its
-values. The source writes them for the coordinate groups `F_{R(·)}`. The first passes to coordinate
-groups, an `F(A)`-isomorphism of presented groups inducing one of their coordinate groups; the
-second does not in general: if the solution set of `Ω′*` is reducible, the `F(A)`-homomorphisms to
-`F(A)` do not separate the elements of `F_{R(Ω′)} ∗ ⟨z⟩`, while they separate those of the
-coordinate group of `Ω₁*`.
+The source states this step through the generalised equation $`\Omega'` obtained from $`\Omega_1` by
+deleting the item $`h_k` in case (a), and by deleting the boundary $`i`, which merges $`h_{i-1}` and
+$`h_i` into one item, in case (b); the items of $`\Omega'` correspond to the generators of $`W` over
+$`F(A)`. On presented groups its two isomorphisms read
+$`F[h]/\operatorname{ncl}(\Omega^*) \cong F[h']/\operatorname{ncl}(\Omega'^*)` and
+$`F[h]/\operatorname{ncl}(\Omega_1^*) \cong (F[h']/\operatorname{ncl}(\Omega'^*)) * \langle z\rangle`,
+and both follow from the isomorphism above and its values. The source writes them for the coordinate
+groups $`F_{R(\cdot)}`. The first passes to coordinate groups, an $`F(A)`-isomorphism of presented
+groups inducing one of their coordinate groups; the second does not in general: if the solution set
+of $`\Omega'^*` is reducible, the $`F(A)`-homomorphisms to $`F(A)` do not separate the elements of
+$`F_{R(\Omega')} * \langle z\rangle`, while they separate those of the coordinate group of
+$`\Omega_1^*`.
 
-In case (a) the item `hₖ` is free in `Ω₁`
-(`TauCeti.GenEq.isFreeItem_removePair_of_degree_eq_one`), so `Ω′` is also obtained from `Ω₁` by
-deleting free items. In case (b) it need not be: `h_{i-1}` and `hᵢ` still belong to the bases of
-`Ω₁` crossing the boundary `i`, if there are any. The kernel `Ker Ω` of the source is the
-generalised equation left when eliminable bases are eliminated one after the other until none is
-left; its Lemma 16 decomposes `F_{R(Ω)}` as `F_{R(Ker Ω)} ∗ F(Z)`, the free items of the kernel
-being deleted. It is to be read on presented groups, with the boundary `i` deleted at each
-elimination by rule (b): on coordinate groups a free product with `F(Z)`, `Z` nonempty, fails in
-general for the same reason. The surgery producing `Ω′` is not part of this file.
+In case (a) the item $`h_k` is free in $`\Omega_1`
+({forward}`TauCeti.GenEq.isFreeItem_removePair_of_degree_eq_one`), so $`\Omega'` is also obtained
+from $`\Omega_1` by deleting free items. In case (b) it need not be: $`h_{i-1}` and $`h_i` still
+belong to the bases of $`\Omega_1` crossing the boundary $`i`, if there are any. The kernel
+$`\operatorname{Ker} \Omega` of the source is the generalised equation left when eliminable bases
+are eliminated one after the other until none is left; its Lemma 16 decomposes $`F_{R(\Omega)}` as
+$`F_{R(\operatorname{Ker} \Omega)} * F(Z)`, the free items of the kernel being deleted. It is to be
+read on presented groups, with the boundary $`i` deleted at each elimination by rule (b): on
+coordinate groups a free product with $`F(Z)`, $`Z` nonempty, fails in general for the same reason.
+The surgery producing $`\Omega'` is not part of this file.
 
 For a parametric generalised equation the source eliminates active bases only; that restriction
-is not part of `TauCeti.GenEq.IsEliminable` and is to be imposed where it is used.
+is not part of {forward}`TauCeti.GenEq.IsEliminable` and is to be imposed where it is used.
 
-We require `Δ(μ) ≠ μ` of an eliminable base: the basic equation of a base which is its own dual
-is trivial, and removing it frees no generator.
+We require $`\Delta(\mu) \ne \mu` of an eliminable base: the basic equation of a base which is its
+own dual is trivial, and removing it frees no generator.
 
 ## Main definitions
 
-* `TauCeti.GenEq.IsEliminable`: a variable base is eliminable.
+* {forward}`TauCeti.GenEq.IsEliminable`: a variable base is eliminable.
 
 ## Main results
 
-* `TauCeti.GenEq.exists_mulEquiv_removePair_of_degree_eq_one`,
-  `TauCeti.GenEq.exists_mulEquiv_removePair_of_touches`: the isomorphism
-  `F[h]/ncl(Ω₁*) ≅ (F[h]/ncl(Ω*)) ∗ ⟨z⟩` for an elimination by rule (a) and by rule (b), with its
-  values on the words of `W`, on the basic equation of the eliminated base and on the items not in
-  `W`.
-* `TauCeti.GenEq.exists_bijective_gHom_systemGroup_removePair`: removing an eliminable base from a
-  generalised equation without boundary connections adds a free factor `⟨z⟩` to the presented
-  group, by an `F(A)`-isomorphism sending the basic equation of the base to `z`.
-* `TauCeti.GenEq.isFreeItem_removePair_of_degree_eq_one`: an item of degree one of a base is free
-  once the base is removed.
+* {forward}`TauCeti.GenEq.exists_mulEquiv_removePair_of_degree_eq_one`,
+  {forward}`TauCeti.GenEq.exists_mulEquiv_removePair_of_touches`: the isomorphism
+  $`F[h]/\operatorname{ncl}(\Omega_1^*) \cong (F[h]/\operatorname{ncl}(\Omega^*)) * \langle z\rangle`
+  for an elimination by rule (a) and by rule (b), with its values on the words of $`W`, on the basic
+  equation of the eliminated base and on the items not in $`W`.
+* {forward}`TauCeti.GenEq.exists_bijective_gHom_systemGroup_removePair`: removing an eliminable base
+  from a generalised equation without boundary connections adds a free factor $`\langle z\rangle` to
+  the presented group, by an $`F(A)`-isomorphism sending the basic equation of the base to $`z`.
+* {forward}`TauCeti.GenEq.isFreeItem_removePair_of_degree_eq_one`: an item of degree one of a base
+  is free once the base is removed.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.2, D4 and Lemma 16.
 -/
 
@@ -101,7 +109,7 @@ open scoped Finset
 
 variable {A : Type*} (Ω : GenEq A)
 
-/-- A variable base `μ` is eliminable (D4): it is not its own dual, and either (a) it contains
+/-- A variable base {lean}`μ` is eliminable (D4): it is not its own dual, and either (a) it contains
 an item of degree one, or (b) one of its end-points, different from the first and the last
 boundary, is an end-point of no other variable base and of no constant base. -/
 def IsEliminable (μ : Fin Ω.numBases) : Prop :=
@@ -162,9 +170,9 @@ theorem isFreeItem_removePair_of_degree_eq_one {μ : Fin Ω.numBases} {k : Fin �
 
 /-! ### Separating an item of an eliminable base -/
 
-/-- Let `χ` send the words avoiding `h_p` and `h_{p+1}` and the word `h_p h_{p+1}` to words
-avoiding `hₖ`. Then it sends the word of every base which does not have `p + 1` as an end-point
-to a word avoiding `hₖ`: such a base contains both `h_p` and `h_{p+1}`, adjacent, or neither. -/
+/-- Let {lean}`χ` send the words avoiding $`h_p` and $`h_{p+1}` and the word $`h_p h_{p+1}` to words
+avoiding $`h_k`. Then it sends the word of every base which does not have $`p + 1` as an end-point
+to a word avoiding $`h_k`: such a base contains both $`h_p` and $`h_{p+1}`, adjacent, or neither. -/
 private theorem mem_avoiding_of_not_touches {χ : MulAut (GX (FreeGroup A) (Fin Ω.numItems))}
     {k : Fin Ω.numItems} {p : ℕ} (hp : p + 1 < Ω.numItems)
     (hfix : ∀ c, c ∈ GX.avoiding (⟨p, by omega⟩ : Fin Ω.numItems) →
@@ -182,10 +190,10 @@ private theorem mem_avoiding_of_not_touches {χ : MulAut (GX (FreeGroup A) (Fin 
     refine mul_mem (mul_mem (hfix _ ?_ ?_) hpair) (hfix _ ?_ ?_) <;>
       exact Ω.toGX_segment_mem_avoiding _ (by simp only; omega)
 
-/-- After the coefficient-fixing automorphism `χ` of `F(A)[h]`, the item `hₖ` of `μ` and the word
-`h[α(μ), β(μ)]` are unchanged, while `hₖ` occurs neither in the image of the word of another base,
-nor in the image of a constant item, nor in the images of the two sides of the boundary equation of
-a connection through a base other than `μ, Δ(μ)`. -/
+/-- After the coefficient-fixing automorphism {lean}`χ` of $`F(A)[h]`, the item $`h_k` of {lean}`μ`
+and the word $`h[\alpha(\mu), \beta(\mu)]` are unchanged, while $`h_k` occurs neither in the image
+of the word of another base, nor in the image of a constant item, nor in the images of the two sides
+of the boundary equation of a connection through a base other than $`\mu, \Delta(\mu)`. -/
 private structure Separates (μ : Fin Ω.numBases) (χ : MulAut (GX (FreeGroup A) (Fin Ω.numItems)))
     (k : Fin Ω.numItems) : Prop where
   map_inl (g : FreeGroup A) : χ (inl g) = inl g
@@ -208,7 +216,7 @@ private structure Separates (μ : Fin Ω.numBases) (χ : MulAut (GX (FreeGroup A
 
 variable {Ω}
 
-/-- Case (a): an item of degree one of `μ` occurs in no other base. -/
+/-- Case (a): an item of degree one of {lean}`μ` occurs in no other base. -/
 private theorem separates_of_degree_eq_one {μ : Fin Ω.numBases} {k : Fin Ω.numItems}
     (hk : k ∈ Ω.baseItems μ) (hdeg : Ω.degree k = 1) : Ω.Separates μ 1 k where
   map_inl _ := MulAut.one_apply _ _
@@ -239,9 +247,9 @@ private theorem separates_of_degree_eq_one {μ : Fin Ω.numBases} {k : Fin Ω.nu
     · rw [Ω.boundaryEquation_snd_of_sign_ne hs]
       exact Ω.toGX_segment_mem_avoiding _ (by omega)
 
-/-- A shear `χ` fixing the words avoiding `h_{k'}` and sending `h_p h_{p+1}` to `h_{k'}`, where
-`hₖ, h_{k'}` are the items `h_p, h_{p+1}` in some order, sends the words avoiding both items, and
-the word `h_p h_{p+1}`, to words avoiding `hₖ`. -/
+/-- A shear {lean}`χ` fixing the words avoiding $`h_{k'}` and sending $`h_p h_{p+1}` to $`h_{k'}`,
+where $`h_k, h_{k'}` are the items $`h_p, h_{p+1}` in some order, sends the words avoiding both
+items, and the word $`h_p h_{p+1}`, to words avoiding $`h_k`. -/
 private theorem mem_avoiding_of_shear {p : ℕ} (hp : p + 1 < Ω.numItems) {k k' : Fin Ω.numItems}
     (hkk' : (k : ℕ) = p ∧ (k' : ℕ) = p + 1 ∨ (k : ℕ) = p + 1 ∧ (k' : ℕ) = p)
     {χ : MulAut (GX (FreeGroup A) (Fin Ω.numItems))} (hχ : ∀ c ∈ GX.avoiding k', χ c = c)
@@ -259,8 +267,8 @@ private theorem mem_avoiding_of_shear {p : ℕ} (hp : p + 1 < Ω.numItems) {k k'
   · rw [hpair]
     exact GX.inr_of_mem_avoiding (by rw [ne_eq, Fin.ext_iff]; omega)
 
-/-- For such a shear `χ`, the words whose image avoids `hₖ` are the words in the items other than
-`h_p, h_{p+1}` and in the product `h_p h_{p+1}`. -/
+/-- For such a shear {lean}`χ`, the words whose image avoids $`h_k` are the words in the items other
+than $`h_p, h_{p+1}` and in the product $`h_p h_{p+1}`. -/
 private theorem mem_avoiding_iff_of_shear {p : ℕ} (hp : p + 1 < Ω.numItems)
     {k k' : Fin Ω.numItems} (hkk' : (k : ℕ) = p ∧ (k' : ℕ) = p + 1 ∨ (k : ℕ) = p + 1 ∧ (k' : ℕ) = p)
     {χ : MulAut (GX (FreeGroup A) (Fin Ω.numItems))} (hχ : ∀ c ∈ GX.avoiding k', χ c = c)
@@ -311,9 +319,9 @@ private theorem mem_avoiding_iff_of_shear {p : ℕ} (hp : p + 1 < Ω.numItems)
     rw [map_mul, map_mul]
     exact mul_mem hx hy
 
-/-- Case (b), after the choice of the shear: the item `hₖ` of `μ` next to the boundary `p + 1` and
-the other item `h_{k'}` next to it, and an automorphism `χ` fixing the words avoiding `h_{k'}` and
-sending `h_p h_{p+1}` to `h_{k'}`. -/
+/-- Case (b), after the choice of the shear: the item $`h_k` of {lean}`μ` next to the boundary
+$`p + 1` and the other item $`h_{k'}` next to it, and an automorphism {lean}`χ` fixing the words
+avoiding $`h_{k'}` and sending $`h_p h_{p+1}` to $`h_{k'}`. -/
 private theorem separates_of_shear {μ : Fin Ω.numBases} {p : ℕ} (hp : p + 1 < Ω.numItems)
     {k k' : Fin Ω.numItems} (hkk' : (k : ℕ) = p ∧ (k' : ℕ) = p + 1 ∨ (k : ℕ) = p + 1 ∧ (k' : ℕ) = p)
     (hk : k ∈ Ω.baseItems μ) (hk' : (k' : ℕ) < Ω.left μ ∨ Ω.right μ ≤ (k' : ℕ))
@@ -336,10 +344,10 @@ private theorem separates_of_shear {μ : Fin Ω.numBases} {p : ℕ} (hp : p + 1 
     exact GX.inr_of_mem_avoiding (by rw [ne_eq, Fin.ext_iff]; omega)
   mem_avoiding_connection c hc' := absurd hc' (by simp [hc])
 
-/-- Case (b): an end-point `i ≠ 0, ρ` of `μ` touches no other base. After the shear sending
-`h_{i-1} hᵢ` to the item next to `i` outside `μ`, the item next to `i` in `μ` is separated, and
-the words whose image avoids it are the words in the items other than `h_{i-1}, hᵢ` and in
-`h_{i-1} hᵢ`. -/
+/-- Case (b): an end-point $`i \ne 0, \rho` of {lean}`μ` touches no other base. After the shear
+sending $`h_{i-1} h_i` to the item next to {lean}`i` outside {lean}`μ`, the item next to {lean}`i`
+in {lean}`μ` is separated, and the words whose image avoids it are the words in the items other than
+$`h_{i-1}, h_i` and in $`h_{i-1} h_i`. -/
 private theorem exists_separates_of_touches {μ : Fin Ω.numBases} {i : Fin (Ω.numItems + 1)}
     (hi : Ω.Touches i μ) (h0 : i ≠ 0) (hlast : i ≠ Fin.last Ω.numItems)
     (hν : ∀ ν, ν ≠ μ → ¬ Ω.Touches i ν)
@@ -396,7 +404,7 @@ private theorem exists_separates_of_touches {μ : Fin Ω.numBases} {i : Fin (Ω.
       (by rw [mem_baseItems]; simp only; omega) (Or.inr (by simp only; omega)) hχ hpair hν' hb' hc,
       .inl rfl, mem_avoiding_iff_of_shear hpn (Or.inl ⟨rfl, rfl⟩) hχ hpair⟩
 
-/-- The word of a base other than `μ`, with either sign, avoids the separated item. -/
+/-- The word of a base other than {lean}`μ`, with either sign, avoids the separated item. -/
 private theorem Separates.mem_avoiding_segment' {μ : Fin Ω.numBases}
     {χ : MulAut (GX (FreeGroup A) (Fin Ω.numItems))} {k : Fin Ω.numItems} (h : Ω.Separates μ χ k)
     {ν : Fin Ω.numBases} (hν : ν ≠ μ) (s : Bool) :
@@ -407,7 +415,8 @@ private theorem Separates.mem_avoiding_segment' {μ : Fin Ω.numBases}
     exact inv_mem (h.mem_avoiding_segment ν hν)
   · exact h.mem_avoiding_segment ν hν
 
-/-- After `χ`, the separated item occurs in no equation of `Ω` with `μ, Δ(μ)` removed. -/
+/-- After {lean}`χ`, the separated item occurs in no equation of {lean}`Ω` with $`\mu, \Delta(\mu)`
+removed. -/
 private theorem Separates.mem_avoiding_toSystem {μ : Fin Ω.numBases}
     {χ : MulAut (GX (FreeGroup A) (Fin Ω.numItems))} {k : Fin Ω.numItems} (h : Ω.Separates μ χ k)
     {t : GX (FreeGroup A) (Fin Ω.numItems)} (ht : t ∈ (Ω.removePair μ).toSystem) :
@@ -431,8 +440,9 @@ private theorem Separates.mem_avoiding_toSystem {μ : Fin Ω.numBases}
   rw [map_mul, map_inv, map_mul, map_inv]
   exact mul_mem (key e he).1 (inv_mem (key e he).2)
 
-/-- After `χ`, the basic equation of `μ` if `ε(μ) = 1`, and that of `Δ(μ)` if `ε(μ) = -1`, is
-`u hₖ v` with `hₖ` occurring neither in `u` nor in `v`. -/
+/-- After {lean}`χ`, the basic equation of {lean}`μ` if $`\varepsilon(\mu) = 1`, and that of
+$`\Delta(\mu)` if $`\varepsilon(\mu) = -1`, is $`u h_k v` with $`h_k` occurring neither in $`u` nor
+in $`v`. -/
 private theorem Separates.exists_eq_mul {μ : Fin Ω.numBases}
     {χ : MulAut (GX (FreeGroup A) (Fin Ω.numItems))} {k : Fin Ω.numItems} (h : Ω.Separates μ χ k)
     (hd : Ω.dual μ ≠ μ) {ν : Fin Ω.numBases}
@@ -460,10 +470,11 @@ private theorem Separates.exists_eq_mul {μ : Fin Ω.numBases}
       toGX_segment_false, inv_inv, map_mul χ, h.map_segment, hL]
     simp only [mul_assoc]
 
-/-- If the item `hₖ` is separated in `μ` by `χ`, the group presented by the system of `Ω` with
-`μ, Δ(μ)` removed is the free product of the group presented by `Ω*` with `⟨z⟩`, by an isomorphism
-sending the class of a word whose image under `χ` avoids `hₖ` to its class, the basic equation of
-`μ` to `z`, and `hₖ` to `u z^{±1} v` for the classes `u, v` of two such words. -/
+/-- If the item $`h_k` is separated in {lean}`μ` by {lean}`χ`, the group presented by the system of
+{lean}`Ω` with $`\mu, \Delta(\mu)` removed is the free product of the group presented by $`\Omega^*`
+with $`\langle z\rangle`, by an isomorphism sending the class of a word whose image under {lean}`χ`
+avoids $`h_k` to its class, the basic equation of {lean}`μ` to $`z`, and $`h_k` to $`u z^{\pm1} v`
+for the classes $`u, v` of two such words. -/
 private theorem Separates.exists_mulEquiv {μ : Fin Ω.numBases}
     {χ : MulAut (GX (FreeGroup A) (Fin Ω.numItems))} {k : Fin Ω.numItems} (h : Ω.Separates μ χ k)
     (hc : ∀ c ∈ Ω.connections, c.2.1 ≠ μ) (hd : Ω.dual μ ≠ μ) :
@@ -515,13 +526,14 @@ private theorem Separates.exists_mulEquiv {μ : Fin Ω.numBases}
     rw [← hk, SystemGroup.elimEquiv_mk_symm_inr_of]
     simp
 
-/-- **Elimination of a base by rule (a).** Let `hₖ` be an item of degree one of a base `μ` which
-is not its own dual and through which no boundary connection passes. The group presented by the
-system of `Ω` with the pair `μ, Δ(μ)` removed is the free product of the group presented by `Ω*`
-with an infinite cyclic group `⟨z⟩`, by an isomorphism which sends the class of a word in which
-`hₖ` does not occur to its class, the basic equation of `μ` to `z`, and `hₖ` to `u z^{±1} v` for
-the classes `u, v` of two such words, and after which sending `z` to `1` is the homomorphism
-induced by the identity on the items. In particular `hₖ = u v` in the group presented by `Ω*`. -/
+/-- *Elimination of a base by rule (a).* Let $`h_k` be an item of degree one of a base {lean}`μ`
+which is not its own dual and through which no boundary connection passes. The group presented by
+the system of {lean}`Ω` with the pair $`\mu, \Delta(\mu)` removed is the free product of the group
+presented by $`\Omega^*` with an infinite cyclic group $`\langle z\rangle`, by an isomorphism which
+sends the class of a word in which $`h_k` does not occur to its class, the basic equation of
+{lean}`μ` to $`z`, and $`h_k` to $`u z^{\pm1} v` for the classes $`u, v` of two such words, and
+after which sending $`z` to $`1` is the homomorphism induced by the identity on the items. In
+particular $`h_k = u v` in the group presented by $`\Omega^*`. -/
 theorem exists_mulEquiv_removePair_of_degree_eq_one {μ : Fin Ω.numBases}
     (hc : ∀ c ∈ Ω.connections, c.2.1 ≠ μ) (hd : Ω.dual μ ≠ μ) {k : Fin Ω.numItems}
     (hk : k ∈ Ω.baseItems μ) (hdeg : Ω.degree k = 1) :
@@ -544,16 +556,18 @@ theorem exists_mulEquiv_removePair_of_degree_eq_one {μ : Fin Ω.numBases}
           (w : SystemGroup (FreeGroup A) Ω.toSystem) := by
   simpa only [MulAut.one_apply] using (separates_of_degree_eq_one hk hdeg).exists_mulEquiv hc hd
 
-/-- **Elimination of a base by rule (b).** Let `Ω` have no boundary connections and let `i`,
-different from the first and the last boundary, be an end-point of a base `μ` which is not its own
-dual, and of no other base. Let `W` be the subgroup of the words in the items other than
-`h_{i-1}, hᵢ` and in the product `h_{i-1} hᵢ`. The group presented by the system of `Ω` with the
-pair `μ, Δ(μ)` removed is the free product of the group presented by `Ω*` with an infinite cyclic
-group `⟨z⟩`, by an isomorphism which sends the class of a word of `W` to its class, the basic
-equation of `μ` to `z`, and each of `h_{i-1}, hᵢ` to `u z^{±1} v` for the classes `u, v` of two
-words of `W`, and after which sending `z` to `1` is the homomorphism induced by the identity on the
-items. In particular `h_{i-1}` and `hᵢ` are products `u v` of two words of `W` in the group
-presented by `Ω*`. -/
+/-- *Elimination of a base by rule (b).* Let {lean}`Ω` have no boundary connections and let
+{lean}`i`, different from the first and the last boundary, be an end-point of a base {lean}`μ` which
+is not its own dual, and of no other base. Let $`W` be the subgroup of the words in the items other
+than $`h_{i-1}, h_i` and in the product $`h_{i-1} h_i`. The group presented by the system of
+{lean}`Ω` with the pair $`\mu, \Delta(\mu)` removed is the free product of the group presented by
+$`\Omega^*` with an infinite cyclic group $`\langle z\rangle`, by an isomorphism which sends the
+class of a word of $`W` to its class, the basic equation of {lean}`μ` to $`z`, and each of
+$`h_{i-1}, h_i` to $`u z^{\pm1} v` for the classes $`u, v` of two words of $`W`, and after which
+sending $`z` to $`1` is the homomorphism induced by the identity on the items. In particular
+$`h_{i-1}` and $`h_i` are products $`u v` of two words of $`W` in the group presented by
+$`\Omega^*`.
+-/
 theorem exists_mulEquiv_removePair_of_touches (hc : Ω.connections = ∅) {μ : Fin Ω.numBases}
     (hd : Ω.dual μ ≠ μ) {i : Fin (Ω.numItems + 1)} (hi : Ω.Touches i μ) (h0 : i ≠ 0)
     (hlast : i ≠ Fin.last Ω.numItems) (hν : ∀ ν, ν ≠ μ → ¬ Ω.Touches i ν)
@@ -604,11 +618,12 @@ theorem exists_mulEquiv_removePair_of_touches (hc : Ω.connections = ∅) {μ : 
     simp [mul_assoc]
   · exact ⟨u, v, hu, hv, n, hek⟩
 
-/-- **Elimination of a base on presented groups.** If `Ω` has no boundary connections and `μ` is
-eliminable, the group presented by the system of `Ω` with the pair `μ, Δ(μ)` removed is
-`F(A)`-isomorphic to the free product of the group presented by `Ω*` with an infinite cyclic group
-`⟨z⟩`, by an isomorphism sending the basic equation of `μ` to `z`; sending `z` to `1` gives back
-the homomorphism induced by the identity on the items. -/
+/-- *Elimination of a base on presented groups.* If {lean}`Ω` has no boundary connections and
+{lean}`μ` is eliminable, the group presented by the system of {lean}`Ω` with the pair
+$`\mu, \Delta(\mu)` removed is $`F(A)`-isomorphic to the free product of the group presented by
+$`\Omega^*` with an infinite cyclic group $`\langle z\rangle`, by an isomorphism sending the basic
+equation of {lean}`μ` to $`z`; sending $`z` to $`1` gives back the homomorphism induced by the
+identity on the items. -/
 theorem exists_bijective_gHom_systemGroup_removePair (hc : Ω.connections = ∅) {μ : Fin Ω.numBases}
     (hμ : Ω.IsEliminable μ) :
     ∃ e : GHom (SystemGroup.coeff (Ω.removePair μ).toSystem)
@@ -636,7 +651,7 @@ theorem exists_bijective_gHom_systemGroup_removePair (hc : Ω.connections = ∅)
 
 /-! ### Examples -/
 
-/-- The generalised equation with the single basic equation `h₀h₁ = h₂`. -/
+/-- The generalised equation with the single basic equation $`h_0h_1 = h_2`. -/
 private abbrev productExample : GenEq (Fin 2) where
   numItems := 3
   numBases := 2
@@ -656,8 +671,9 @@ by rule (a). -/
 example : productExample.IsEliminable 0 := by
   decide
 
-/-- The generalised equation with the basic equations `h₀h₁ = h₂h₃` (twice) and
-`h₁h₂h₃ = h₀h₁h₂`, given by the pairs `[0, 2] ∼ [2, 4]`, `[0, 2] ∼ [2, 4]` and `[1, 4] ∼ [0, 3]`.
+/-- The generalised equation with the basic equations $`h_0h_1 = h_2h_3` (twice) and
+$`h_1h_2h_3 = h_0h_1h_2`, given by the pairs $`[0, 2] \sim [2, 4]`, $`[0, 2] \sim [2, 4]` and
+$`[1, 4] \sim [0, 3]`.
 -/
 private abbrev ruleBExample : GenEq (Fin 2) where
   numItems := 4

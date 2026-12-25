@@ -8,28 +8,33 @@ module
 public import Mathlib.GroupTheory.DoubleCoset
 
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps between double-coset quotients
 
-Enlarging either subgroup coarsens the double-coset relation.  This file packages the resulting
+Enlarging either subgroup coarsens the double-coset relation. This file packages the resulting
 surjections, records their values on representatives, and proves their identity and composition
-laws.  It also maps double-coset spaces along a group homomorphism (`DoubleCoset.quotientMap`,
-with its identity and composition laws, criteria for injectivity and surjectivity, and the maps
-above as the case of the identity homomorphism), transports them along an isomorphism, identifies
-the quotients by conjugate right subgroups by right translation, identifies `H \ G / K` with `G ⧸ K`
-when `H` lies in the normal core of `K` (`DoubleCoset.quotientEquivOfLENormalCore`), and carries
-a single double coset along a multiplicative map: `DoubleCoset.image_doubleCoset` computes the
-image, `DoubleCoset.map_mem_doubleCoset` transports membership when the left and right factors
-map into target sets,
-`DoubleCoset.mem_doubleCoset_image_iff` transports membership along an injective multiplicative
-map, and `DoubleCoset.image_doubleCoset_subgroupOf` and `DoubleCoset.mem_doubleCoset_subgroupOf_iff`
-specialize these to double cosets of restricted subgroups `H.subgroupOf E` and `K.subgroupOf E`.
-`Subgroup.mem_doubleCoset_subgroupOf_iff` compares double cosets in a subgroup `P` with
+laws. It also maps double-coset spaces along a group homomorphism
+({forward}`DoubleCoset.quotientMap`, with its identity and composition laws, criteria for
+injectivity and surjectivity, and the maps above as the case of the identity homomorphism),
+transports them along an isomorphism, identifies the quotients by conjugate right subgroups by right
+translation, identifies $`H \backslash G / K` with $`G / K` when $`H` lies in the normal core of
+$`K` ({forward}`DoubleCoset.quotientEquivOfLENormalCore`), and carries a single double coset along a
+multiplicative map: {forward}`DoubleCoset.image_doubleCoset` computes the image,
+{forward}`DoubleCoset.map_mem_doubleCoset` transports membership when the left and right factors map
+into target sets, {forward}`DoubleCoset.mem_doubleCoset_image_iff` transports membership along an
+injective multiplicative map, and {forward}`DoubleCoset.image_doubleCoset_subgroupOf` and
+{forward}`DoubleCoset.mem_doubleCoset_subgroupOf_iff` specialize these to double cosets of
+restricted subgroups {name}`Subgroup.subgroupOf` of $`H` in $`E` (written H.subgroupOf E) and
+{name}`Subgroup.subgroupOf` of $`K` in $`E` (written K.subgroupOf E).
+{forward}`Subgroup.mem_doubleCoset_subgroupOf_iff` compares double cosets in a subgroup $`P` with
 double cosets in the ambient group.
 
-These are the double-coset analogues of `Subgroup.quotientMapOfLE`, `QuotientGroup.map` and
-`QuotientGroup.congr` for ordinary coset spaces.
+These are the double-coset analogues of {name}`Subgroup.quotientMapOfLE`, {name}`QuotientGroup.map`
+and {name}`QuotientGroup.congr` for ordinary coset spaces.
 -/
 
 public section
@@ -38,7 +43,7 @@ namespace DoubleCoset
 
 variable {G : Type*} [Group G]
 
-/-- The map `H \ G / K → H' \ G / K` induced by an inclusion `H ≤ H'`. -/
+/-- The map $`H \backslash G / K \to H' \backslash G / K` induced by an inclusion $`H \le H'`. -/
 def quotientMapOfLELeft {H H' : Subgroup G} (h : H ≤ H') (K : Subgroup G) :
     Quotient (H : Set G) K → Quotient (H' : Set G) K :=
   Quotient.map' id fun _ _ hab ↦ by
@@ -46,7 +51,8 @@ def quotientMapOfLELeft {H H' : Subgroup G} (h : H ≤ H') (K : Subgroup G) :
     obtain ⟨a, ha, b, hb, hab⟩ := hab
     exact ⟨a, h ha, b, hb, hab⟩
 
-/-- The map induced by `H ≤ H'` sends the double coset of `g` to the double coset of `g`. -/
+/-- The map induced by $`H \le H'` sends the double coset of {lean}`g` to the double coset of
+{lean}`g`. -/
 @[simp]
 theorem quotientMapOfLELeft_apply_mk {H H' : Subgroup G} (h : H ≤ H')
     (K : Subgroup G) (g : G) :
@@ -71,7 +77,7 @@ theorem quotientMapOfLELeft_surjective {H H' : Subgroup G} (h : H ≤ H') (K : S
     Function.Surjective (quotientMapOfLELeft h K) :=
   fun q ↦ q.inductionOn fun g ↦ ⟨mk H K g, rfl⟩
 
-/-- The map `H \ G / K → H \ G / K'` induced by an inclusion `K ≤ K'`. -/
+/-- The map $`H \backslash G / K \to H \backslash G / K'` induced by an inclusion $`K \le K'`. -/
 def quotientMapOfLERight (H : Subgroup G) {K K' : Subgroup G} (h : K ≤ K') :
     Quotient (H : Set G) K → Quotient (H : Set G) K' :=
   Quotient.map' id fun _ _ hab ↦ by
@@ -79,7 +85,8 @@ def quotientMapOfLERight (H : Subgroup G) {K K' : Subgroup G} (h : K ≤ K') :
     obtain ⟨a, ha, b, hb, hab⟩ := hab
     exact ⟨a, ha, b, h hb, hab⟩
 
-/-- The map induced by `K ≤ K'` sends the double coset of `g` to the double coset of `g`. -/
+/-- The map induced by $`K \le K'` sends the double coset of {lean}`g` to the double coset of
+{lean}`g`. -/
 @[simp]
 theorem quotientMapOfLERight_apply_mk (H : Subgroup G) {K K' : Subgroup G} (h : K ≤ K')
     (g : G) : quotientMapOfLERight H h (mk H K g) = mk H K' g :=
@@ -103,7 +110,9 @@ theorem quotientMapOfLERight_surjective (H : Subgroup G) {K K' : Subgroup G} (h 
     Function.Surjective (quotientMapOfLERight H h) :=
   fun q ↦ q.inductionOn fun g ↦ ⟨mk H K g, rfl⟩
 
-/-- Right translation by `g` identifies quotients by `K` and by the conjugate `g⁻¹Kg`. -/
+/-- Right translation by {lean}`g` identifies quotients by {lean}`K` and by the conjugate
+$`g^{-1} K g`.
+-/
 def quotientConjRight (H K : Subgroup G) (g : G) :
     Quotient (H : Set G) K ≃
       Quotient (H : Set G)
@@ -122,25 +131,27 @@ def quotientConjRight (H K : Subgroup G) (g : G) :
       rw [← mul_left_inj g, hxy]
       group
 
-/-- Right translation sends the double coset of `x` to the double coset of `x * g`.
+/-- Right translation sends the double coset of {lean}`x` to the double coset of $`x \cdot g`.
 
-Not a `simp` lemma: the codomain contains a coerced mapped subgroup, which `simp` rewrites to a
-set image in the dependent type. -/
+Not a {tactic}`simp` lemma: the codomain contains a coerced mapped subgroup, which {tactic}`simp`
+rewrites to a set image in the dependent type. -/
 theorem quotientConjRight_apply_mk (H K : Subgroup G) (g x : G) :
     quotientConjRight H K g (mk H K x) =
       mk H (K.map (MulAut.conj g).symm) (x * g) :=
   (rfl)
 
-/-- The inverse conjugation equivalence sends the double coset of `y` to that of `y * g⁻¹`.
+/-- The inverse conjugation equivalence sends the double coset of {lean}`y` to that of
+$`y \cdot g^{-1}`.
 
-Not a `simp` lemma, for the same dependent-type reason as `quotientConjRight_apply_mk`. -/
+Not a {tactic}`simp` lemma, for the same dependent-type reason as
+{name}`quotientConjRight_apply_mk`. -/
 theorem quotientConjRight_symm_apply_mk (H K : Subgroup G) (g y : G) :
     (quotientConjRight H K g).symm
         (mk H (K.map (MulAut.conj g).symm) y) = mk H K (y * g⁻¹) :=
   (rfl)
 
-/-- If `H` lies in the normal core of `K`, the double cosets `H g K` are the left cosets `g K`,
-so `H \ G / K` is `G ⧸ K`. -/
+/-- If {lean}`H` lies in the normal core of {lean}`K`, the double cosets $`H g K` are the left
+cosets $`g K`, so $`H \backslash G / K` is $`G / K`. -/
 def quotientEquivOfLENormalCore {H K : Subgroup G} (hH : H ≤ K.normalCore) :
     Quotient (H : Set G) K ≃ G ⧸ K :=
   Quotient.congrRight fun a b ↦ by
@@ -150,13 +161,13 @@ def quotientEquivOfLENormalCore {H K : Subgroup G} (hH : H ≤ K.normalCore) :
       simpa [mul_assoc] using K.mul_mem (hH hc a⁻¹) hd
     · exact fun hab ↦ ⟨1, H.one_mem, a⁻¹ * b, hab, by group⟩
 
-/-- The double coset of `g` corresponds to the left coset `g K`. -/
+/-- The double coset of {lean}`g` corresponds to the left coset $`g K`. -/
 @[simp]
 theorem quotientEquivOfLENormalCore_apply_mk {H K : Subgroup G} (hH : H ≤ K.normalCore)
     (g : G) : quotientEquivOfLENormalCore hH (mk H K g) = (g : G ⧸ K) :=
   (rfl)
 
-/-- The left coset `g K` corresponds to the double coset of `g`. -/
+/-- The left coset $`g K` corresponds to the double coset of {lean}`g`. -/
 @[simp]
 theorem quotientEquivOfLENormalCore_symm_apply_mk {H K : Subgroup G} (hH : H ≤ K.normalCore)
     (g : G) : (quotientEquivOfLENormalCore hH).symm (g : G ⧸ K) = mk H K g :=
@@ -164,8 +175,9 @@ theorem quotientEquivOfLENormalCore_symm_apply_mk {H K : Subgroup G} (hH : H ≤
 
 variable {G' : Type*} [Group G']
 
-/-- Transport of a double-coset space along a group isomorphism `e : G ≃* G'`: the equivalence
-`H \ G / K ≃ H' \ G' / K'` when `H'` and `K'` are the images of `H` and `K` under `e`. -/
+/-- Transport of a double-coset space along a group isomorphism {lean}`e : G ≃* G'`: the equivalence
+$`H \backslash G / K \simeq H' \backslash G' / K'` when {lean}`H'` and {lean}`K'` are the images of
+{lean}`H` and {lean}`K` under {lean}`e`. -/
 def quotientCongr (H K : Subgroup G) {H' K' : Subgroup G'} (e : G ≃* G')
     (hH : H.map e = H') (hK : K.map e = K') :
     Quotient (H : Set G) K ≃ Quotient (H' : Set G') K' :=
@@ -180,15 +192,16 @@ def quotientCongr (H K : Subgroup G) {H' K' : Subgroup G'} (e : G ≃* G')
       obtain ⟨k, hk, rfl⟩ := Subgroup.mem_map.mp hk'
       exact ⟨h, hh, k, hk, e.injective (by simpa using hb)⟩
 
-/-- The transported double-coset space sends the double coset of `g` to that of `e g`. -/
+/-- The transported double-coset space sends the double coset of {lean}`g` to that of {lean}`e g`.
+-/
 @[simp]
 theorem quotientCongr_apply_mk (H K : Subgroup G) {H' K' : Subgroup G'} (e : G ≃* G')
     (hH : H.map e = H') (hK : K.map e = K') (g : G) :
     quotientCongr H K e hH hK (mk H K g) = mk H' K' (e g) :=
   (rfl)
 
-/-- The inverse of the transported double-coset space sends the double coset of `g` to that of
-`e.symm g`. -/
+/-- The inverse of the transported double-coset space sends the double coset of {lean}`g` to that of
+{lean}`e.symm g`. -/
 @[simp]
 theorem quotientCongr_symm_apply_mk (H K : Subgroup G) {H' K' : Subgroup G'} (e : G ≃* G')
     (hH : H.map e = H') (hK : K.map e = K') (g : G') :
@@ -199,8 +212,8 @@ section QuotientMap
 
 variable {H K : Subgroup G} {H' K' : Subgroup G'} {φ : G →* G'}
 
-/-- The map `H \ G / K → H' \ G' / K'` induced by a homomorphism `φ : G →* G'` that carries `H`
-into `H'` and `K` into `K'`. -/
+/-- The map $`H \backslash G / K \to H' \backslash G' / K'` induced by a homomorphism
+{lean}`φ : G →* G'` that carries {lean}`H` into {lean}`H'` and {lean}`K` into {lean}`K'`. -/
 def quotientMap (φ : G →* G') (hH : H ≤ H'.comap φ) (hK : K ≤ K'.comap φ) :
     Quotient (H : Set G) K → Quotient (H' : Set G') K' :=
   Quotient.map' φ fun _ _ hab ↦ by
@@ -208,7 +221,8 @@ def quotientMap (φ : G →* G') (hH : H ≤ H'.comap φ) (hK : K ≤ K'.comap �
     obtain ⟨a, ha, b, hb, rfl⟩ := hab
     exact ⟨φ a, hH ha, φ b, hK hb, by simp⟩
 
-/-- The map induced by `φ` sends the double coset of `g` to the double coset of `φ g`. -/
+/-- The map induced by {lean}`φ` sends the double coset of {lean}`g` to the double coset of
+{lean}`φ g`. -/
 @[simp]
 theorem quotientMap_apply_mk (hH : H ≤ H'.comap φ) (hK : K ≤ K'.comap φ) (g : G) :
     quotientMap φ hH hK (mk H K g) = mk H' K' (φ g) :=
@@ -222,7 +236,8 @@ theorem quotientMap_id (hH : H ≤ H.comap (MonoidHom.id G) := (Subgroup.comap_i
     quotientMap (MonoidHom.id G) hH hK = id :=
   funext fun q ↦ q.inductionOn fun _ ↦ rfl
 
-/-- The map induced by `ψ.comp φ` is the map induced by `φ` followed by the one induced by `ψ`. -/
+/-- The map induced by {lean}`ψ.comp φ` is the map induced by {lean}`φ` followed by the one induced
+by {lean}`ψ`. -/
 theorem quotientMap_comp {G'' : Type*} [Group G''] {H'' K'' : Subgroup G''} {ψ : G' →* G''}
     (hH : H ≤ H'.comap φ) (hK : K ≤ K'.comap φ) (hH' : H' ≤ H''.comap ψ)
     (hK' : K' ≤ K''.comap ψ)
@@ -233,8 +248,8 @@ theorem quotientMap_comp {G'' : Type*} [Group G''] {H'' K'' : Subgroup G''} {ψ 
     quotientMap (ψ.comp φ) hH'' hK'' = quotientMap ψ hH' hK' ∘ quotientMap φ hH hK :=
   funext fun q ↦ q.inductionOn fun _ ↦ rfl
 
-/-- The map induced by `φ` is injective when `H` is the preimage of `H'` and `K'` is the image of
-`K`. -/
+/-- The map induced by {lean}`φ` is injective when {lean}`H` is the preimage of {lean}`H'` and
+{lean}`K'` is the image of {lean}`K`. -/
 theorem quotientMap_injective (hH : H'.comap φ = H) (hK : K.map φ = K') :
     Function.Injective (quotientMap φ hH.ge (Subgroup.map_le_iff_le_comap.1 hK.le)) := fun p q ↦
   p.inductionOn₂ q fun x y h ↦ by
@@ -246,7 +261,7 @@ theorem quotientMap_injective (hH : H'.comap φ = H) (hK : K.map φ = K') :
     simpa [mul_assoc] using ha
 
 open scoped Pointwise in
-/-- The map induced by `φ` is surjective exactly when `G' = H' φ(G) K'`. -/
+/-- The map induced by {lean}`φ` is surjective exactly when $`G' = H' \varphi(G) K'`. -/
 theorem quotientMap_surjective_iff (hH : H ≤ H'.comap φ) (hK : K ≤ K'.comap φ) :
     Function.Surjective (quotientMap φ hH hK) ↔
       (H' : Set G') * (φ.range : Set G') * (K' : Set G') = Set.univ := by
@@ -260,7 +275,7 @@ theorem quotientMap_surjective_iff (hH : H ≤ H'.comap φ) (hK : K ≤ K'.comap
 
 end QuotientMap
 
-/-- The map induced by an inclusion `H ≤ H'` of left subgroups is the map induced by the identity
+/-- The map induced by an inclusion $`H \le H'` of left subgroups is the map induced by the identity
 homomorphism. -/
 theorem quotientMapOfLELeft_eq_quotientMap {H H' : Subgroup G} (h : H ≤ H') (K : Subgroup G)
     (hH : H ≤ H'.comap (MonoidHom.id G) := h.trans (Subgroup.comap_id H').ge)
@@ -268,8 +283,8 @@ theorem quotientMapOfLELeft_eq_quotientMap {H H' : Subgroup G} (h : H ≤ H') (K
     quotientMapOfLELeft h K = quotientMap (MonoidHom.id G) hH hK :=
   funext fun q ↦ q.inductionOn fun _ ↦ rfl
 
-/-- The map induced by an inclusion `K ≤ K'` of right subgroups is the map induced by the identity
-homomorphism. -/
+/-- The map induced by an inclusion $`K \le K'` of right subgroups is the map induced by the
+identity homomorphism. -/
 theorem quotientMapOfLERight_eq_quotientMap (H : Subgroup G) {K K' : Subgroup G} (h : K ≤ K')
     (hH : H ≤ H.comap (MonoidHom.id G) := (Subgroup.comap_id H).ge)
     (hK : K ≤ K'.comap (MonoidHom.id G) := h.trans (Subgroup.comap_id K').ge) :
@@ -278,14 +293,14 @@ theorem quotientMapOfLERight_eq_quotientMap (H : Subgroup G) {K K' : Subgroup G}
 
 variable {α β F : Type*} [Mul α] [Mul β] [FunLike F α β] [MulHomClass F α β]
 
-/-- A multiplicative map sends the double coset of `a` by `s` and `t` onto the double coset of
-`f a` by the images of `s` and `t`. -/
+/-- A multiplicative map sends the double coset of {lean}`a` by {lean}`s` and {lean}`t` onto the
+double coset of {lean}`f a` by the images of {lean}`s` and {lean}`t`. -/
 theorem image_doubleCoset (f : F) (a : α) (s t : Set α) :
     f '' doubleCoset a s t = doubleCoset (f a) (f '' s) (f '' t) := by
   simp only [doubleCoset, Set.image_mul, Set.image_singleton]
 
-/-- A multiplicative map sending `s` into `s'` and `t` into `t'` maps the double coset `s a t`
-into `s' (f a) t'`. -/
+/-- A multiplicative map sending {lean}`s` into {lean}`s'` and {lean}`t` into {lean}`t'` maps the
+double coset $`s a t` into $`s' f(a) t'`. -/
 theorem map_mem_doubleCoset (f : F) {s t : Set α} {s' t' : Set β} {a b : α}
     (hs : ∀ x ∈ s, f x ∈ s') (ht : ∀ y ∈ t, f y ∈ t') (hb : b ∈ doubleCoset a s t) :
     f b ∈ doubleCoset (f a) s' t' := by
@@ -300,8 +315,9 @@ theorem mem_doubleCoset_image_iff {f : F} (hf : Function.Injective f) (a : α) (
     f x ∈ doubleCoset (f a) (f '' s) (f '' t) ↔ x ∈ doubleCoset a s t := by
   rw [← image_doubleCoset, hf.mem_set_image]
 
-/-- Pushing a double coset of restricted subgroups `H.subgroupOf E` and `K.subgroupOf E` forward
-along `Subtype.val : E → G` recovers the ambient double coset of `H ⊓ E` and `K ⊓ E`. -/
+/-- Pushing a double coset of restricted subgroups {lean}`H.subgroupOf E` and {lean}`K.subgroupOf E`
+forward along {lean}`Subtype.val : E → G` recovers the ambient double coset of $`H \sqcap E` and
+$`K \sqcap E`. -/
 theorem image_doubleCoset_subgroupOf {E H K : Subgroup G} (x : E) :
     Subtype.val '' doubleCoset x (H.subgroupOf E : Set E) (K.subgroupOf E : Set E) =
       doubleCoset (x : G) ((H ⊓ E : Subgroup G) : Set G) ((K ⊓ E : Subgroup G) : Set G) := by
@@ -311,8 +327,9 @@ theorem image_doubleCoset_subgroupOf {E H K : Subgroup G} (x : E) :
   simpa only [Subgroup.coe_subtype, himg] using
     image_doubleCoset E.subtype x (H.subgroupOf E : Set E) (K.subgroupOf E : Set E)
 
-/-- Membership in a double coset of restricted subgroups `H.subgroupOf E` and `K.subgroupOf E`
-is equivalent to ambient membership in the double coset of `H ⊓ E` and `K ⊓ E`. -/
+/-- Membership in a double coset of restricted subgroups {lean}`H.subgroupOf E` and
+{lean}`K.subgroupOf E` is equivalent to ambient membership in the double coset of $`H \sqcap E` and
+$`K \sqcap E`. -/
 theorem mem_doubleCoset_subgroupOf_iff {E H K : Subgroup G} (a x : E) :
     x ∈ doubleCoset a (H.subgroupOf E : Set E) (K.subgroupOf E : Set E) ↔
       (x : G) ∈ doubleCoset (a : G) ((H ⊓ E : Subgroup G) : Set G)
@@ -325,8 +342,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- For `T ≤ P` and `x, y ∈ P`, the double coset `T x Q` of `G` contains `y` exactly when the
-double coset `(T ∩ P) x (Q ∩ P)` of `P` does. -/
+/-- For $`T \le P` and $`x, y \in P`, the double coset $`T x Q` of {lean}`G` contains {lean}`y`
+exactly when the double coset $`(T \cap P) x (Q \cap P)` of {lean}`P` does. -/
 theorem mem_doubleCoset_subgroupOf_iff {T Q P : Subgroup G} (hTP : T ≤ P) {x y : P} :
     y ∈ DoubleCoset.doubleCoset x (T.subgroupOf P) (Q.subgroupOf P) ↔
       (y : G) ∈ DoubleCoset.doubleCoset (x : G) T Q := by

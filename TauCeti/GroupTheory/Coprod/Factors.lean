@@ -8,24 +8,28 @@ module
 public import Mathlib.Algebra.Group.ULift
 public import TauCeti.GroupTheory.CoprodI
 import TauCeti.Algebra.Group.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free product of two monoids as a free product of a family
 
-Mathlib builds the free product `M ∗ N` of two monoids independently of the free product
-`Monoid.CoprodI` of an indexed family. The free product of two monoids, possibly in different
-universes, is the free product of the family of their `ULift`s indexed by `Bool`, by the
+Mathlib builds the free product $`M * N` of two monoids independently of the free product
+{name}`Monoid.CoprodI` of an indexed family. The free product of two monoids, possibly in different
+universes, is the free product of the family of their {name}`ULift`s indexed by {name}`Bool`, by the
 isomorphism matching the canonical inclusions. Through it, results about free products of families
 apply to free products of two monoids. The same family indexes the two factors of an amalgamated
-product `Monoid.PushoutI` of two monoids.
+product {name (scope := "Mathlib.GroupTheory.PushoutI")}`Monoid.PushoutI` of two monoids.
 
 ## Main definitions
 
-* `Monoid.Coprod.Factors M N`: the family indexed by `Bool` with `ULift M` at `false` and
-  `ULift N` at `true`, with its monoid structure, and its group structure when `M` and `N` are
-  groups.
-* `Monoid.Coprod.equivCoprodI`: the isomorphism `M ∗ N ≃* CoprodI (Factors M N)`, with simp
-  lemmas for it and its inverse on generators and on the factor inclusions.
+* {forward_lean}`Monoid.Coprod.Factors M N`: the family indexed by {name}`Bool` with
+  {forward_lean}`ULift M` at {name}`false` and {forward_lean}`ULift N` at {name}`true`, with its
+  monoid structure, and its group structure when $`M` and $`N` are groups.
+* {forward}`Monoid.Coprod.equivCoprodI`: the isomorphism
+  {forward_lean (ns := Monoid.Coprod)}`∀ (M N : Type) [Monoid M] [Monoid N], M ∗ N ≃* Monoid.CoprodI (Factors M N)`,
+  with simp lemmas for it and its inverse on generators and on the factor inclusions.
 -/
 
 public section
@@ -36,15 +40,16 @@ namespace Monoid.Coprod
 
 variable (M : Type u) (N : Type v)
 
-/-- The factors of `M ∗ N`, or of an amalgamated product of `M` and `N`, as a family indexed by
-`Bool`, lifted to a common universe: `false` gives `M` and `true` gives `N`. -/
+/-- The factors of $`M * N`, or of an amalgamated product of {lean}`M` and {lean}`N`, as a family
+indexed by {name}`Bool`, lifted to a common universe: {name}`false` gives {lean}`M` and {name}`true`
+gives {lean}`N`. -/
 abbrev Factors : Bool → Type max u v
   | false => ULift.{v} M
   | true => ULift.{u} N
 
 variable {M N}
 
-/-- The monoid structures of `ULift M` and `ULift N` on the factors of `M ∗ N`. -/
+/-- The monoid structures of {lean}`ULift M` and {lean}`ULift N` on the factors of $`M * N`. -/
 instance instMonoidFactors [Monoid M] [Monoid N] : ∀ b, Monoid (Factors M N b)
   | false => inferInstanceAs (Monoid (ULift M))
   | true => inferInstanceAs (Monoid (ULift N))
@@ -52,8 +57,8 @@ instance instMonoidFactors [Monoid M] [Monoid N] : ∀ b, Monoid (Factors M N b)
 -- The monoid structure is the one of `instMonoidFactors`, so that free products of the family
 -- built from the monoid and from the group structure agree; the other operations are those of
 -- `ULift M` and `ULift N`, so that at `false` and `true` this is their group structure.
-/-- The group structures of `ULift M` and `ULift N` on the factors of the free product of two
-groups. -/
+/-- The group structures of {lean}`ULift M` and {lean}`ULift N` on the factors of the free product
+of two groups. -/
 instance instGroupFactors [Group M] [Group N] (b : Bool) : Group (Factors M N b) where
   toMonoid := instMonoidFactors b
   inv := Bool.rec (motive := fun b => Factors M N b → Factors M N b)
@@ -70,9 +75,9 @@ instance instGroupFactors [Group M] [Group N] (b : Bool) : Group (Factors M N b)
 
 variable [Monoid M] [Monoid N]
 
-/-- The free product of two monoids is the free product of the family `Factors M N`: the inclusion
-of `M` corresponds to that of `ULift M` at `false`, and the inclusion of `N` to that of `ULift N`
-at `true`. -/
+/-- The free product of two monoids is the free product of the family {lean}`Factors M N`: the
+inclusion of {lean}`M` corresponds to that of {lean}`ULift M` at {name}`false`, and the inclusion of
+{lean}`N` to that of {lean}`ULift N` at {name}`true`. -/
 def equivCoprodI : M ∗ N ≃* CoprodI (Factors M N) :=
   (MulEquiv.coprodCongr MulEquiv.ulift.symm MulEquiv.ulift.symm).trans
     (CoprodI.boolEquivCoprod (Factors M N)).symm
@@ -99,14 +104,16 @@ theorem equivCoprodI_symm_of_true (x : ULift.{u} N) :
     equivCoprodI.symm (no_index (CoprodI.of (M := Factors M N) (i := true) x)) = inr x.down := by
   simp [equivCoprodI]
 
-/-- On the factor `M`, `equivCoprodI` is the inclusion of `ULift M` at `false`. -/
+/-- On the factor {lean}`M`, {name}`equivCoprodI` is the inclusion of {lean}`ULift M` at
+{name}`false`. -/
 @[simp]
 theorem equivCoprodI_comp_inl :
     (MonoidHom.ofClass (equivCoprodI : M ∗ N ≃* _)).comp inl =
       (CoprodI.of (M := Factors M N) (i := false)).comp MulEquiv.ulift.symm.toMonoidHom := by
   ext; simp
 
-/-- On the factor `N`, `equivCoprodI` is the inclusion of `ULift N` at `true`. -/
+/-- On the factor {lean}`N`, {name}`equivCoprodI` is the inclusion of {lean}`ULift N` at
+{name}`true`. -/
 @[simp]
 theorem equivCoprodI_comp_inr :
     (MonoidHom.ofClass (equivCoprodI : M ∗ N ≃* _)).comp inr =
@@ -115,7 +122,8 @@ theorem equivCoprodI_comp_inr :
 
 -- The domain `Factors M N b` of the composite is `no_index`: the discrimination tree would store
 -- it unreduced, and the lemma would never fire.
-/-- On the factor at `false`, the inverse of `equivCoprodI` is the inclusion of `M`. -/
+/-- On the factor at {name}`false`, the inverse of {name}`equivCoprodI` is the inclusion of
+{lean}`M`. -/
 @[simp]
 theorem equivCoprodI_symm_comp_of_false :
     (MonoidHom.ofClass (equivCoprodI : M ∗ N ≃* _).symm).comp (M := no_index (Factors M N false))
@@ -123,7 +131,8 @@ theorem equivCoprodI_symm_comp_of_false :
       (inl : M →* M ∗ N).comp MulEquiv.ulift.toMonoidHom := by
   ext; simp
 
-/-- On the factor at `true`, the inverse of `equivCoprodI` is the inclusion of `N`. -/
+/-- On the factor at {name}`true`, the inverse of {name}`equivCoprodI` is the inclusion of
+{lean}`N`. -/
 @[simp]
 theorem equivCoprodI_symm_comp_of_true :
     (MonoidHom.ofClass (equivCoprodI : M ∗ N ≃* _).symm).comp (M := no_index (Factors M N true))

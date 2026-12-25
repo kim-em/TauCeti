@@ -8,15 +8,17 @@ module
 public import TauCeti.GroupTheory.Coset.Table
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 
+set_option doc.verso true
+
 /-!
 # Conjugacy tests from certified coset tables
 
-A certified coset table whose subgroup words commute with `x` covers the cosets of the
-actual centralizer of `x`. Consequently every conjugate of `x` is obtained by conjugating
-by one of the table's representative words. Testing those words decides whether `x` and `y`
+A certified coset table whose subgroup words commute with $`x` covers the cosets of the
+actual centralizer of $`x`. Consequently every conjugate of $`x` is obtained by conjugating
+by one of the table's representative words. Testing those words decides whether $`x` and $`y`
 are conjugate, including a sound negative answer.
 
-The subgroup words need only centralize `x`: they need not generate its full centralizer,
+The subgroup words need only centralize $`x`: they need not generate its full centralizer,
 and the table may repeat cosets. Neither finiteness of the ambient group nor its order is
 required. All word equalities and comparisons concern the actual group. A failed search
 among the representatives without certified coverage does not establish nonconjugacy.
@@ -28,7 +30,7 @@ ambient-group equality.
 
 ## References
 
-* D. F. Holt, B. Eick, E. A. O'Brien, *Handbook of Computational Group Theory*,
+* D. F. Holt, B. Eick, E. A. O'Brien, _Handbook of Computational Group Theory_,
   Chapman & Hall/CRC, 2005, Chapter 5 (coset enumeration).
 -/
 
@@ -38,7 +40,7 @@ namespace TauCeti.CosetTable
 
 variable {m k : ℕ} (T : CosetTable m k) {G : Type*} [Group G] (g : Fin m → G)
 
-/-- Test whether some representative word of the table conjugates `x` to `y`.
+/-- Test whether some representative word of the table conjugates {lean}`x` to {lean}`y`.
 Without a coverage certificate, a negative answer need not imply nonconjugacy.
 The body is exposed so that importing modules can compute the finite test. -/
 @[expose]
@@ -55,8 +57,8 @@ theorem checkConjugacy_eq_true [DecidableEq G] (x y : G) :
 variable {T g} {rels stab : List (List (Fin m))}
   {cert : List (Fin k × List (Fin m))}
 
-/-- A certified table with subgroup words centralizing `x` contains a conjugator for every
-conjugate of `x`. The subgroup words need not generate the entire centralizer. -/
+/-- A certified table with subgroup words centralizing {lean}`x` contains a conjugator for every
+conjugate of {lean}`x`. The subgroup words need not generate the entire centralizer. -/
 theorem isConj_iff_exists_of_check (hg : Subgroup.closure (Set.range g) = ⊤)
     (hT : T.check rels stab cert = true) (hrels : ∀ r ∈ rels, (r.map g).prod = 1)
     {x y : G} (hstab : ∀ r ∈ stab, (r.map g).prod * x = x * (r.map g).prod) :

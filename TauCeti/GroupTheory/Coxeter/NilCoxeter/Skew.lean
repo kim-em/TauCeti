@@ -13,12 +13,14 @@ public import TauCeti.GroupTheory.Coxeter.Length
 public import Mathlib.Algebra.Algebra.Tower
 public import Mathlib.LinearAlgebra.Finsupp.LSum
 
+set_option doc.verso true
+
 /-!
 # NilCoxeter algebras with moving coefficients
 
-For a Coxeter group acting on a commutative algebra `A`, the skew nilCoxeter algebra has
-an `A`-basis `T_w` and multiplication
-`(a T_u)(b T_v) = a u(b) T_(uv)` when lengths add, and zero otherwise.
+For a Coxeter group acting on a commutative algebra $`A`, the skew nilCoxeter algebra has
+an $`A`-basis $`T_w` and multiplication
+$`(a T_u)(b T_v) = a u(b) T_{uv}` when lengths add, and zero otherwise.
 In particular, its coefficient ring is generally not central. This is the algebraic model
 for the crossing filtration of quiver Hecke algebras: permutations move both polynomial
 variables and colour idempotents.
@@ -30,13 +32,15 @@ Unlike a skew group algebra, a product is zero whenever Coxeter lengths fail to 
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3, for the
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3, for the
   polynomial–nilCoxeter algebra in the PBW theorem.
-* N. Iwahori, *On the structure of a Hecke ring of a Chevalley group over a finite field*,
-  J. Fac. Sci. Univ. Tokyo Sect. I 10 (1964), 215–236. Evaluation at `single 1 1` follows
-  the independence and coordinate arguments in `CoxeterMatrix.HeckeAlgebra.linearIndependent_Tw`
-  and `CoxeterMatrix.HeckeAlgebra.basisTw_repr_apply` in
-  `TauCeti.GroupTheory.Coxeter.Hecke.Basis`.
+* N. Iwahori, _On the structure of a Hecke ring of a Chevalley group over a finite field_, J. Fac.
+  Sci. Univ. Tokyo Sect. I 10 (1964), 215–236. Evaluation at {lean}`Finsupp.single 1 1` follows the
+  independence and coordinate arguments in
+  {name (scope := "TauCeti.GroupTheory.Coxeter.Hecke.Basis")}`CoxeterMatrix.HeckeAlgebra.linearIndependent_Tw`
+  and
+  {name (scope := "TauCeti.GroupTheory.Coxeter.Hecke.Basis")}`CoxeterMatrix.HeckeAlgebra.basisTw_repr_apply`
+  in {module -checked}`TauCeti.GroupTheory.Coxeter.Hecke.Basis`.
 -/
 
 public section
@@ -189,7 +193,7 @@ instance : IsScalarTower A (cs.skewNilCoxeterAlgebra ρ) (cs.skewNilCoxeterAlgeb
 theorem coe_smul_skewNilCoxeterAlgebra (a : A) (x : cs.skewNilCoxeterAlgebra ρ) :
     (↑(a • x) : Module.End R (W →₀ A)) = a • (x : Module.End R (W →₀ A)) := (rfl)
 
-/-- The standard skew nilCoxeter element indexed by `w`. -/
+/-- The standard skew nilCoxeter element indexed by {lean}`w`. -/
 def skewNilCoxeterT (w : W) : cs.skewNilCoxeterAlgebra ρ :=
   ⟨cs.skewNilCoxeterOperator ρ w, Submodule.subset_span ⟨w, rfl⟩⟩
 
@@ -375,7 +379,7 @@ private theorem skewLiftLinear_mul
         simp [skewLiftLinear_smul_skewNilCoxeterT, h, h_mul, hlen, map_mul]
 
 /-- The universal property: compatible coefficient and nilCoxeter assignments extend to
-an algebra map. Compatibility means `T_w f(a) = f(w(a)) T_w`. -/
+an algebra map. Compatibility means $`T_w f(a) = f(w(a)) T_w`. -/
 def skewNilCoxeterLift (h_one : T 1 = 1)
     (h_mul : ∀ u v, T u * T v =
       if cs.length (u * v) = cs.length u + cs.length v then T (u * v) else 0)

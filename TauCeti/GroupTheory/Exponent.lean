@@ -7,6 +7,8 @@ module
 
 public import Mathlib.GroupTheory.Exponent
 
+set_option doc.verso true
+
 /-!
 # Exponent of the range of a homomorphism
 

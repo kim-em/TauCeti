@@ -13,98 +13,103 @@ import Mathlib.Data.List.GetD
 import Mathlib.Data.List.Sublists
 import Mathlib.Tactic.Group
 import TauCeti.GroupTheory.Coxeter.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bruhat order on a Coxeter group
 
-Let `cs : CoxeterSystem M W` be a Coxeter system. The **Bruhat graph** of `cs` has an edge from `u`
-to `w` whenever `w = t * u` for a reflection `t` and `w` is the longer of the two; the **Bruhat
-order** `cs.BruhatLE` is the reachability relation of that graph, the reflexive transitive closure
-of the edge relation.
+Let $`cs` of type {name}`CoxeterSystem` $`M` $`W` be a Coxeter system. The *Bruhat graph* of $`cs`
+has an edge from $`u` to $`w` whenever $`w = t \cdot u` for a reflection $`t` and $`w` is the longer
+of the two; the *Bruhat order* {forward}`CoxeterSystem.BruhatLE` of $`cs` is the reachability
+relation of that graph, the reflexive transitive closure of the edge relation.
 
-Two things make this a well-behaved order rather than a bare relation. It is a **partial order**:
-an edge strictly increases the length, so a cycle would have to be constant, and
-`cs.bruhatPartialOrder` packages the three order axioms as data. And it satisfies the **necessary
-direction of the subword property**: if `u ≤ w` then `u` is spelled by a sublist of *every* word
-spelling `w`, reduced or not (`CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq`). Since a
-reduced word for `w` is in
-particular a word for `w`, this says that *every* reduced word for `w`, not merely some one of
-them, has a subword spelling `u`.
+Two things make this a well-behaved order rather than a bare relation. It is a *partial order*: an
+edge strictly increases the length, so a cycle would have to be constant, and
+{forward}`CoxeterSystem.bruhatPartialOrder` of $`cs` packages the three order axioms as data. And it
+satisfies the *necessary direction of the subword property*: if $`u \le w` then $`u` is spelled by a
+sublist of _every_ word spelling $`w`, reduced or not
+({forward}`CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq`). Since a reduced word for $`w` is in
+particular a word for $`w`, this says that _every_ reduced word for $`w`, not merely some one of
+them, has a subword spelling $`u`.
 
-The **subword property** identifies this graph-theoretic order with the classical reduced-word
-description: `u ≤ w` exactly when a reduced word for `w` has a subword spelling `u`. The converse
-direction follows from the right-multiplication lifting property, which controls how Bruhat
+The *subword property* identifies this graph-theoretic order with the classical reduced-word
+description: $`u \le w` exactly when a reduced word for $`w` has a subword spelling $`u`. The
+converse direction follows from the right-multiplication lifting property, which controls how Bruhat
 comparisons change when both endpoints are multiplied by the same simple reflection.
 
 ## Main definitions
 
-* `CoxeterSystem.BruhatStep`: the edge relation of the Bruhat graph, `w = t * u` for a reflection
-  `t` with `ℓ u < ℓ w`.
-* `CoxeterSystem.BruhatLE`: the Bruhat order, the reflexive transitive closure of `BruhatStep`.
-* `CoxeterSystem.bruhatPartialOrder`: the Bruhat order as a `PartialOrder` on `W`.
-* `CoxeterSystem.MinimalCosetRepCovBy`: the covering relation of the Bruhat order of a parabolic
-  quotient `W / W_J`, on minimal coset representatives.
-* `CoxeterSystem.MinimalCosetRepChain`: the saturated chains of `W / W_J`, descending through
-  covers, as Mathlib `RelSeries`.
+* {forward}`CoxeterSystem.BruhatStep`: the edge relation of the Bruhat graph, $`w = t \cdot u` for a
+  reflection $`t` with $`\mathcal{l} u < \mathcal{l} w`.
+* {forward}`CoxeterSystem.BruhatLE`: the Bruhat order, the reflexive transitive closure of
+  {forward (full := CoxeterSystem.BruhatStep)}`BruhatStep`.
+* {forward}`CoxeterSystem.bruhatPartialOrder`: the Bruhat order as a {name}`PartialOrder` on $`W`.
+* {forward}`CoxeterSystem.MinimalCosetRepCovBy`: the covering relation of the Bruhat order of a
+  parabolic quotient $`W / W_J`, on minimal coset representatives.
+* {forward}`CoxeterSystem.MinimalCosetRepChain`: the saturated chains of $`W / W_J`, descending
+  through covers, as Mathlib {name}`RelSeries`.
 
 ## Main results
 
-* `CoxeterSystem.BruhatLE.length_le` and `CoxeterSystem.BruhatLE.length_lt_of_ne`: the length is
-  monotone along the order, and strictly monotone below the top.
-* `CoxeterSystem.BruhatLE.antisymm`: **the Bruhat order is antisymmetric**, so together with
+* {forward}`CoxeterSystem.BruhatLE.length_le` and {forward}`CoxeterSystem.BruhatLE.length_lt_of_ne`:
+  the length is monotone along the order, and strictly monotone below the top.
+* {forward}`CoxeterSystem.BruhatLE.antisymm`: *the Bruhat order is antisymmetric*, so together with
   reflexivity and transitivity it is a partial order.
-* `CoxeterSystem.one_bruhatLE` and `CoxeterSystem.bruhatLE_one_iff`: the identity is the least
-  element.
-* `CoxeterSystem.bruhatLE_inv_iff`: the order is invariant under inversion.
-* `CoxeterSystem.bruhatLE_iff_bruhatStep_of_length_eq_add_one`: below an element one longer, the
-  Bruhat order is a single edge of the Bruhat graph.
-* `CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq` and
-  `CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq_length_eq`: **an element below `w` is spelled
-  by a sublist of every word spelling `w`**, and by a *reduced* such sublist. This is the
+* {forward}`CoxeterSystem.one_bruhatLE` and {forward}`CoxeterSystem.bruhatLE_one_iff`: the identity
+  is the least element.
+* {forward}`CoxeterSystem.bruhatLE_inv_iff`: the order is invariant under inversion.
+* {forward}`CoxeterSystem.bruhatLE_iff_bruhatStep_of_length_eq_add_one`: below an element one
+  longer, the Bruhat order is a single edge of the Bruhat graph.
+* {forward}`CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq` and
+  {forward}`CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq_length_eq`: *an element below $`w` is
+  spelled by a sublist of every word spelling $`w`*, and by a _reduced_ such sublist. This is the
   necessary direction of the subword property.
-* `CoxeterSystem.bruhatLE_wordProd_eraseIdx`: deleting one letter of a reduced word moves down the
-  order.
-* `CoxeterSystem.bruhatLE_wordProd_of_sublist`: every subword of a reduced word spells an element
-  below the product of the whole word.
-* `CoxeterSystem.bruhatLE_iff_exists_sublist_wordProd_eq`: the full subword characterization of
-  Bruhat order.
-* `CoxeterSystem.bruhatLE_map_iff`: a group isomorphism carries the Bruhat order of a Coxeter system
-  to that of the transported system.
-* `CoxeterSystem.finite_setOf_bruhatLE` and `CoxeterSystem.interval_finite`: principal lower sets
-  and intervals are finite, even for infinite groups and infinite sets of simple reflections.
-  `CoxeterSystem.bruhatLocallyFiniteOrder` makes finite interval sums available for the Bruhat
-  partial order.
-* `CoxeterSystem.BruhatLE.bruhatLE_mul_simple`: the lifting property in the form `u ≤ w * s` when
-  `u ≤ w` and `s` lengthens `u`.
-* `CoxeterSystem.BruhatLE.mul_simple_mul_simple_of_isRightDescent`: if `u ≤ w` and `s` shortens
-  `u` on the right, then `u * s ≤ w * s`.
-* `CoxeterSystem.BruhatLE.simple_mul_of_isLeftDescent`,
-  `CoxeterSystem.BruhatLE.simple_mul_of_not_isLeftDescent`,
-  `CoxeterSystem.BruhatLE.simple_mul_simple_mul_of_isLeftDescent` and
-  `CoxeterSystem.BruhatLE.bruhatLE_simple_mul`: the left-multiplication forms of the lifting
-  property.
-* `CoxeterSystem.IsMinimalCosetRep.bruhatLE_mul` and
-  `CoxeterSystem.isMinimalCosetRep_iff_forall_bruhatLE_mul`: a minimal representative of a left
-  coset of a standard parabolic subgroup is the Bruhat-least element of that coset.
-* `CoxeterSystem.IsMinimalCosetRep.bruhatLE_of_bruhatLE_mul` and
-  `CoxeterSystem.BruhatLE.minimalCosetRep`: the projection to minimal coset representatives is
-  monotone; `CoxeterSystem.minimalCosetRep_bruhatLE` says that it moves down.
-* `CoxeterSystem.MinimalCosetRepChain.bruhatLE_of_le`: a saturated chain of `W / W_J` descends in
-  the Bruhat order.
-* `CoxeterSystem.MinimalCosetRepCovBy.exists_isReflection`: a cover of a parabolic quotient is the
-  projection of a Bruhat edge `t * x < x`; `CoxeterSystem.minimalCosetRepCovBy_one_simple` is the
-  cover of the identity by a simple reflection.
+* {forward}`CoxeterSystem.bruhatLE_wordProd_eraseIdx`: deleting one letter of a reduced word moves
+  down the order.
+* {forward}`CoxeterSystem.bruhatLE_wordProd_of_sublist`: every subword of a reduced word spells an
+  element below the product of the whole word.
+* {forward}`CoxeterSystem.bruhatLE_iff_exists_sublist_wordProd_eq`: the full subword
+  characterization of Bruhat order.
+* {forward}`CoxeterSystem.bruhatLE_map_iff`: a group isomorphism carries the Bruhat order of a
+  Coxeter system to that of the transported system.
+* {forward}`CoxeterSystem.finite_setOf_bruhatLE` and {forward}`CoxeterSystem.interval_finite`:
+  principal lower sets and intervals are finite, even for infinite groups and infinite sets of
+  simple reflections. {forward}`CoxeterSystem.bruhatLocallyFiniteOrder` makes finite interval sums
+  available for the Bruhat partial order.
+* {forward}`CoxeterSystem.BruhatLE.bruhatLE_mul_simple`: the lifting property in the form
+  $`u \le w \cdot s` when $`u \le w` and $`s` lengthens $`u`.
+* {forward}`CoxeterSystem.BruhatLE.mul_simple_mul_simple_of_isRightDescent`: if $`u \le w` and $`s`
+  shortens $`u` on the right, then $`u \cdot s \le w \cdot s`.
+* {forward}`CoxeterSystem.BruhatLE.simple_mul_of_isLeftDescent`,
+  {forward}`CoxeterSystem.BruhatLE.simple_mul_of_not_isLeftDescent`,
+  {forward}`CoxeterSystem.BruhatLE.simple_mul_simple_mul_of_isLeftDescent` and
+  {forward}`CoxeterSystem.BruhatLE.bruhatLE_simple_mul`: the left-multiplication forms of the
+  lifting property.
+* {forward}`CoxeterSystem.IsMinimalCosetRep.bruhatLE_mul` and
+  {forward}`CoxeterSystem.isMinimalCosetRep_iff_forall_bruhatLE_mul`: a minimal representative of a
+  left coset of a standard parabolic subgroup is the Bruhat-least element of that coset.
+* {forward}`CoxeterSystem.IsMinimalCosetRep.bruhatLE_of_bruhatLE_mul` and
+  {forward}`CoxeterSystem.BruhatLE.minimalCosetRep`: the projection to minimal coset representatives
+  is monotone; {forward}`CoxeterSystem.minimalCosetRep_bruhatLE` says that it moves down.
+* {forward}`CoxeterSystem.MinimalCosetRepChain.bruhatLE_of_le`: a saturated chain of $`W / W_J`
+  descends in the Bruhat order.
+* {forward}`CoxeterSystem.MinimalCosetRepCovBy.exists_isReflection`: a cover of a parabolic quotient
+  is the projection of a Bruhat edge $`t \cdot x < x`;
+  {forward}`CoxeterSystem.minimalCosetRepCovBy_one_simple` is the cover of the identity by a simple
+  reflection.
 
 ## References
 
-The Coxeter-system input is `CoxeterSystem.strongExchange` of
-`TauCeti/GroupTheory/Coxeter/StrongExchange.lean`, together with Mathlib's length, reflection and
-inversion-sequence API for `CoxeterSystem`.
+The Coxeter-system input is {name}`CoxeterSystem.strongExchange` of
+{module}`TauCeti.GroupTheory.Coxeter.StrongExchange`, together with Mathlib's length, reflection and
+inversion-sequence API for {name}`CoxeterSystem`.
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Sections 2.1, 2.2 and 2.5.
-* N. Bourbaki, *Groupes et algèbres de Lie*, Chapitres IV-VI, Ch. IV, §1, Exercise 3.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 5.9.
+* N. Bourbaki, _Groupes et algèbres de Lie_, Chapitres IV-VI, Ch. IV, §1, Exercise 3.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 5.9.
 -/
 
 public section
@@ -119,8 +124,9 @@ local prefix:100 "lis " => cs.leftInvSeq
 
 /-! ### The Bruhat graph -/
 
-/-- One step up in the Bruhat order: `w` is obtained from `u` by multiplying by a reflection, and
-is the longer of the two. This is the edge relation of the Bruhat graph of `cs`. -/
+/-- One step up in the Bruhat order: {lean}`w` is obtained from {lean}`u` by multiplying by a
+reflection, and is the longer of the two. This is the edge relation of the Bruhat graph of
+{lean}`cs`. -/
 def BruhatStep (u w : W) : Prop := ∃ t : W, cs.IsReflection t ∧ w = t * u ∧ ℓ u < ℓ w
 
 theorem bruhatStep_iff :
@@ -139,8 +145,8 @@ theorem BruhatStep.length_lt (h : cs.BruhatStep u w) : ℓ u < ℓ w := by
   obtain ⟨-, -, -, h⟩ := h
   exact h
 
-/-- The Bruhat graph is invariant under inversion: conjugating the reflection of an edge by `u`
-turns an edge `u → w` into an edge `u⁻¹ → w⁻¹`. -/
+/-- The Bruhat graph is invariant under inversion: conjugating the reflection of an edge by
+{lean}`u` turns an edge $`u \to w` into an edge $`u^{-1} \to w^{-1}`. -/
 theorem BruhatStep.inv (h : cs.BruhatStep u w) : cs.BruhatStep u⁻¹ w⁻¹ := by
   obtain ⟨t, ht, rfl, hlt⟩ := h
   refine ⟨u⁻¹ * t * u, by simpa using ht.conj u⁻¹, ?_, ?_⟩
@@ -165,7 +171,7 @@ theorem bruhatStep_or_bruhatStep_mul_left {t : W} (ht : cs.IsReflection t) (u : 
   · exact Or.inr ⟨t, ht, by rw [← mul_assoc, ht.mul_self, one_mul], h⟩
 
 /-- Appending a simple reflection on the right is an edge of the Bruhat graph whenever it
-lengthens: the conjugate `w * s i * w⁻¹` is the reflection realizing it. -/
+lengthens: the conjugate $`w \cdot s(i) \cdot w^{-1}` is the reflection realizing it. -/
 theorem bruhatStep_mul_simple (i : B) (h : ℓ w < ℓ (w * cs.simple i)) :
     cs.BruhatStep w (w * cs.simple i) := by
   refine ⟨w * cs.simple i * w⁻¹, (cs.isReflection_simple i).conj w, ?_, h⟩
@@ -194,9 +200,9 @@ theorem bruhatStep_wordProd_eraseIdx {ω : List B} {j : ℕ}
 
 /-! ### The Bruhat order -/
 
-/-- **The Bruhat order** on a Coxeter group: `u ≤ w` when `w` is reachable from `u` in the Bruhat
-graph, that is, when a chain of reflections leads from `u` up to `w` with the length increasing at
-each step. -/
+/-- *The Bruhat order* on a Coxeter group: $`u \le w` when {lean}`w` is reachable from {lean}`u` in
+the Bruhat graph, that is, when a chain of reflections leads from {lean}`u` up to {lean}`w` with the
+length increasing at each step. -/
 def BruhatLE (u w : W) : Prop := Relation.ReflTransGen cs.BruhatStep u w
 
 theorem bruhatLE_iff_reflTransGen :
@@ -220,19 +226,19 @@ theorem BruhatLE.trans (h₁ : cs.BruhatLE u v) (h₂ : cs.BruhatLE v w) : cs.Br
 theorem BruhatLE.tail (h : cs.BruhatLE u v) (hs : cs.BruhatStep v w) : cs.BruhatLE u w :=
   Relation.ReflTransGen.tail h hs
 
-/-- **The length is monotone along the Bruhat order**, each edge increasing it. -/
+/-- *The length is monotone along the Bruhat order*, each edge increasing it. -/
 theorem BruhatLE.length_le (h : cs.BruhatLE u w) : ℓ u ≤ ℓ w := by
   induction h with
   | refl => exact le_rfl
   | tail _ hs ih => exact ih.trans hs.length_lt.le
 
-/-- Below the top, the length increases **strictly**: a nontrivial chain has at least one edge. -/
+/-- Below the top, the length increases *strictly*: a nontrivial chain has at least one edge. -/
 theorem BruhatLE.length_lt_of_ne (h : cs.BruhatLE u w) (hne : u ≠ w) : ℓ u < ℓ w := by
   obtain rfl | ⟨v, hs, hv⟩ := Relation.ReflTransGen.cases_head h
   · exact absurd rfl hne
   · exact hs.length_lt.trans_le (BruhatLE.length_le hv)
 
-/-- **The Bruhat order is antisymmetric**: a two-way chain cannot increase the length. -/
+/-- *The Bruhat order is antisymmetric*: a two-way chain cannot increase the length. -/
 theorem BruhatLE.antisymm (h₁ : cs.BruhatLE u w) (h₂ : cs.BruhatLE w u) : u = w := by
   by_contra hne
   exact absurd ((h₁.length_lt_of_ne hne).trans (h₂.length_lt_of_ne (Ne.symm hne))) (lt_irrefl _)
@@ -243,14 +249,14 @@ theorem BruhatLE.inv (h : cs.BruhatLE u w) : cs.BruhatLE u⁻¹ w⁻¹ :=
 
 end
 
-/-- **The Bruhat order is invariant under inversion**: `u⁻¹ ≤ w⁻¹` exactly when `u ≤ w`, since
-inverting a chain of edges term by term is an involution on chains. -/
+/-- *The Bruhat order is invariant under inversion*: $`u^{-1} \le w^{-1}` exactly when $`u \le w`,
+since inverting a chain of edges term by term is an involution on chains. -/
 @[simp]
 theorem bruhatLE_inv_iff : cs.BruhatLE u⁻¹ w⁻¹ ↔ cs.BruhatLE u w :=
   ⟨fun h => by simpa using h.inv, BruhatLE.inv⟩
 
-/-- **The identity is the least element** of the Bruhat order: every element of a Coxeter group
-lies above `1`. -/
+/-- *The identity is the least element* of the Bruhat order: every element of a Coxeter group
+lies above $`1`. -/
 @[simp]
 theorem one_bruhatLE (w : W) : cs.BruhatLE 1 w := by
   suffices H : ∀ n : ℕ, ∀ w : W, ℓ w ≤ n → cs.BruhatLE 1 w from H (ℓ w) w le_rfl
@@ -271,7 +277,7 @@ theorem one_bruhatLE (w : W) : cs.BruhatLE 1 w := by
       rw [← mul_assoc, cs.simple_mul_simple_self, one_mul]
     exact (ih (cs.simple i * w) (by omega)).tail hstep
 
-/-- **The only element below the identity is the identity itself**, since `1` is the least element
+/-- *The only element below the identity is the identity itself*, since $`1` is the least element
 of the Bruhat order and the order is antisymmetric. -/
 @[simp]
 theorem bruhatLE_one_iff : cs.BruhatLE w 1 ↔ w = 1 :=
@@ -290,7 +296,7 @@ theorem bruhatLE_iff_bruhatStep_of_length_eq_add_one {u w : W} (h : ℓ w = ℓ 
     omega
   exact hvw
 
-/-- **The Bruhat order as a partial order** on the Coxeter group. It is stated as data rather than
+/-- *The Bruhat order as a partial order* on the Coxeter group. It is stated as data rather than
 as an instance: a Coxeter group carries no order of its own, and a second Coxeter system on the
 same group need not give the same one. -/
 @[instance_reducible]
@@ -300,12 +306,12 @@ def bruhatPartialOrder : PartialOrder W where
   le_trans _ _ _ := BruhatLE.trans
   le_antisymm _ _ := BruhatLE.antisymm
 
-/-- The `≤` of `CoxeterSystem.bruhatPartialOrder` is `CoxeterSystem.BruhatLE`. -/
+/-- The $`\le` of {name}`CoxeterSystem.bruhatPartialOrder` is {name}`CoxeterSystem.BruhatLE`. -/
 @[simp]
 theorem bruhatPartialOrder_le : cs.bruhatPartialOrder.le = cs.BruhatLE := (rfl)
 
-/-- The `<` of `CoxeterSystem.bruhatPartialOrder` is `CoxeterSystem.BruhatLE` away from the
-diagonal. -/
+/-- The $`<` of {name}`CoxeterSystem.bruhatPartialOrder` is {name}`CoxeterSystem.BruhatLE` away from
+the diagonal. -/
 @[simp]
 theorem bruhatPartialOrder_lt : cs.bruhatPartialOrder.lt u w ↔ cs.BruhatLE u w ∧ u ≠ w :=
   @lt_iff_le_and_ne W cs.bruhatPartialOrder u w
@@ -324,10 +330,10 @@ section
 
 variable {cs}
 
-/-- **An element below `w` is spelled by a sublist of every word spelling `w`.** The word need not
-be reduced, so in particular *every* reduced word for `w`, not merely some one of them, has a
-subword spelling `u`. This is the necessary direction of the subword property; the converse is not
-proved here. -/
+/-- *An element below {lean}`w` is spelled by a sublist of every word spelling {lean}`w`.* The word
+need not be reduced, so in particular _every_ reduced word for {lean}`w`, not merely some one of
+them, has a subword spelling {lean}`u`. This is the necessary direction of the subword property; the
+converse is not proved here. -/
 theorem BruhatLE.exists_sublist_wordProd_eq {u w : W} (h : cs.BruhatLE u w) :
     ∀ ω : List B, π ω = w → ∃ σ : List B, σ.Sublist ω ∧ π σ = u := by
   induction h with
@@ -345,9 +351,10 @@ theorem BruhatLE.exists_sublist_wordProd_eq {u w : W} (h : cs.BruhatLE u w) :
     obtain ⟨σ, hσ, hσprod⟩ := ih (ω.eraseIdx j) hv
     exact ⟨σ, hσ.trans (List.eraseIdx_sublist ω j), hσprod⟩
 
-/-- **An element below `w` is spelled by a reduced sublist of every word spelling `w`**, whose
-length is therefore its own Coxeter length. This refines
-`CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq` by shrinking the sublist to a reduced one. -/
+/-- *An element below {lean}`w` is spelled by a reduced sublist of every word spelling {lean}`w`*,
+whose length is therefore its own Coxeter length. This refines
+{name}`CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq` by shrinking the sublist to a reduced one.
+-/
 theorem BruhatLE.exists_sublist_wordProd_eq_length_eq {u w : W} (h : cs.BruhatLE u w)
     (ω : List B) (hω : π ω = w) :
     ∃ σ : List B, σ.Sublist ω ∧ π σ = u ∧ σ.length = ℓ u := by
@@ -357,9 +364,9 @@ theorem BruhatLE.exists_sublist_wordProd_eq_length_eq {u w : W} (h : cs.BruhatLE
 
 end
 
-/-- **Deleting one letter of a reduced word moves down the Bruhat order.** This is the one-letter
-case of the converse of `CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq`; the general case,
-which would identify `cs.BruhatLE` with the classical reduced-word definition, is not proved
+/-- *Deleting one letter of a reduced word moves down the Bruhat order.* This is the one-letter
+case of the converse of {name}`CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq`; the general case,
+which would identify {lean}`cs.BruhatLE` with the classical reduced-word definition, is not proved
 here. -/
 theorem bruhatLE_wordProd_eraseIdx {ω : List B} (hω : cs.IsReduced ω) {j : ℕ}
     (hj : j < ω.length) : cs.BruhatLE (π (ω.eraseIdx j)) (π ω) := by
@@ -482,9 +489,9 @@ theorem BruhatLE.mul_simple_of_not_isRightDescent (h : cs.BruhatLE u w) (i : B)
 
 end
 
-/-- **Every subword of a reduced word spells an element below the product of that word.** The
+/-- *Every subword of a reduced word spells an element below the product of that word.* The
 subword itself need not be reduced. This is the converse of
-`CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq`. -/
+{name}`CoxeterSystem.BruhatLE.exists_sublist_wordProd_eq`. -/
 theorem bruhatLE_wordProd_of_sublist {σ ω : List B} (hω : cs.IsReduced ω)
     (hσω : σ.Sublist ω) : cs.BruhatLE (π σ) (π ω) := by
   induction ω using List.reverseRecOn generalizing σ with
@@ -508,8 +515,8 @@ theorem bruhatLE_wordProd_of_sublist {σ ω : List B} (hω : cs.IsReduced ω)
       · simpa only [cs.wordProd_append, cs.wordProd_singleton] using
           (ih hωred hσ₁).mul_simple_of_not_isRightDescent i htop
 
-/-- **The subword characterization of Bruhat order for a fixed reduced word.** An element is below
-the product of `ω` exactly when some subword of `ω` spells it. -/
+/-- *The subword characterization of Bruhat order for a fixed reduced word.* An element is below
+the product of {lean}`ω` exactly when some subword of {lean}`ω` spells it. -/
 theorem bruhatLE_iff_exists_sublist_wordProd_eq {u : W} {ω : List B} (hω : cs.IsReduced ω) :
     cs.BruhatLE u (π ω) ↔ ∃ σ : List B, σ.Sublist ω ∧ π σ = u := by
   constructor
@@ -573,9 +580,9 @@ theorem bruhatLE_and_length_sub_lt_of_mem_interval_erase {u v a : W}
   exact ⟨ha.1, ha.2, by omega⟩
 
 /-- The locally finite order structure for the Bruhat partial order. Install it locally with
-`letI := cs.bruhatPartialOrder` and `letI := cs.bruhatLocallyFiniteOrder` to use finite intervals
-and incidence algebras. Like `bruhatPartialOrder`, this is data rather than a global instance,
-since a group may carry more than one Coxeter system or order. -/
+{tactic}`letI := cs.bruhatPartialOrder` and {tactic}`letI := cs.bruhatLocallyFiniteOrder` to use
+finite intervals and incidence algebras. Like {name}`bruhatPartialOrder`, this is data rather than a
+global instance, since a group may carry more than one Coxeter system or order. -/
 @[instance_reducible]
 noncomputable def bruhatLocallyFiniteOrder :
     letI := cs.bruhatPartialOrder
@@ -598,9 +605,9 @@ section
 
 variable {cs}
 
-/-- **Lifting property, lower form.** If `u ≤ w` and the simple reflection `s i` lengthens `u`,
-then `u ≤ w * s i`. This is the substantial case of the lifting property when `s i` shortens `w`;
-when it lengthens `w`, already `w ≤ w * s i`. -/
+/-- *Lifting property, lower form.* If $`u \le w` and the simple reflection $`s(i)` lengthens
+{lean}`u`, then $`u \le w \cdot s(i)`. This is the substantial case of the lifting property when
+$`s(i)` shortens {lean}`w`; when it lengthens {lean}`w`, already $`w \le w \cdot s(i)`. -/
 theorem BruhatLE.bruhatLE_mul_simple (h : cs.BruhatLE u w) {i : B}
     (hu : ¬cs.IsRightDescent u i) : cs.BruhatLE u (w * cs.simple i) := by
   obtain ⟨α, hαred, hαprod⟩ := cs.exists_isReduced (w * cs.simple i)
@@ -640,8 +647,8 @@ theorem BruhatLE.simple_mul_of_not_isLeftDescent (h : cs.BruhatLE u w) (i : B)
     (h.inv.mul_simple_of_not_isRightDescent i
       (cs.isRightDescent_inv_iff.not.mpr hw)).inv
 
-/-- **Lifting property, lower left form.** If `u ≤ w` and the simple reflection `s i` lengthens
-`u` on the left, then `u ≤ s i * w`. -/
+/-- *Lifting property, lower left form.* If $`u \le w` and the simple reflection $`s(i)` lengthens
+{lean}`u` on the left, then $`u \le s(i) \cdot w`. -/
 theorem BruhatLE.bruhatLE_simple_mul (h : cs.BruhatLE u w) {i : B}
     (hu : ¬cs.IsLeftDescent u i) : cs.BruhatLE u (cs.simple i * w) := by
   simpa only [mul_inv_rev, cs.inv_simple, inv_inv] using
@@ -667,10 +674,10 @@ end
 
 /-! ### Minimal coset representatives -/
 
-/-- **A minimal coset representative lies below every element of its coset.** If `u` has minimal
-length in `u · cs.parabolic J` and `v ∈ cs.parabolic J`, then `u ≤ u * v`: lengths add, so a
-reduced word for `u` followed by one for `v` is a reduced word for `u * v` containing the first as
-a subword. -/
+/-- *A minimal coset representative lies below every element of its coset.* If {lean}`u` has minimal
+length in {lean}`u` · {lean}`cs.parabolic J` and {lean}`v ∈ cs.parabolic J`, then
+$`u \le u \cdot v`: lengths add, so a reduced word for {lean}`u` followed by one for {lean}`v` is a
+reduced word for $`u \cdot v` containing the first as a subword. -/
 theorem IsMinimalCosetRep.bruhatLE_mul {J : Set B} {u : W} (hu : cs.IsMinimalCosetRep J u)
     {v : W} (hv : v ∈ cs.parabolic J) : cs.BruhatLE u (u * v) := by
   have hlen := cs.length_mul_of_isMinimalCosetRep hu hv
@@ -680,14 +687,14 @@ theorem IsMinimalCosetRep.bruhatLE_mul {J : Set B} {u : W} (hu : cs.IsMinimalCos
   rw [← cs.wordProd_append]
   exact cs.bruhatLE_wordProd_of_sublist hαω (List.sublist_append_left α ω)
 
-/-- **Minimal coset representatives are the Bruhat-least elements of their cosets.** -/
+/-- *Minimal coset representatives are the Bruhat-least elements of their cosets.* -/
 theorem isMinimalCosetRep_iff_forall_bruhatLE_mul {J : Set B} {u : W} :
     cs.IsMinimalCosetRep J u ↔ ∀ v ∈ cs.parabolic J, cs.BruhatLE u (u * v) :=
   ⟨fun hu _ hv ↦ hu.bruhatLE_mul cs hv, fun h ↦ cs.isMinimalCosetRep_iff.mpr fun i hi hdesc ↦
     (h _ (cs.simple_mem_parabolic hi)).length_le.not_gt (by rwa [IsRightDescent] at hdesc)⟩
 
-/-- **Projection to minimal coset representatives is monotone.** If a minimal coset representative
-`y` lies below an element `v * p` of the coset of `v`, then `y ≤ v`. -/
+/-- *Projection to minimal coset representatives is monotone.* If a minimal coset representative
+{lean}`y` lies below an element $`v \cdot p` of the coset of {lean}`v`, then $`y \le v`. -/
 theorem IsMinimalCosetRep.bruhatLE_of_bruhatLE_mul {J : Set B} {y v p : W}
     (hy : cs.IsMinimalCosetRep J y) (hp : p ∈ cs.parabolic J)
     (h : cs.BruhatLE y (v * p)) : cs.BruhatLE y v := by
@@ -706,22 +713,22 @@ theorem IsMinimalCosetRep.bruhatLE_of_bruhatLE_mul {J : Set B} {y v p : W}
     rw [mul_assoc] at hlen
     exact ih _ (by omega) (mul_mem hp (cs.simple_mem_parabolic hi)) h' rfl
 
-/-- The minimal coset representative of `w` lies below `w` in the Bruhat order. -/
+/-- The minimal coset representative of {lean}`w` lies below {lean}`w` in the Bruhat order. -/
 theorem minimalCosetRep_bruhatLE (J : Set B) (w : W) : cs.BruhatLE (cs.minimalCosetRep J w) w := by
   simpa using (cs.isMinimalCosetRep_minimalCosetRep J w).bruhatLE_mul cs
     (inv_mem (cs.inv_mul_minimalCosetRep_mem J w))
 
 variable {cs} in
-/-- **Projection to minimal coset representatives is monotone** for the Bruhat order. -/
+/-- *Projection to minimal coset representatives is monotone* for the Bruhat order. -/
 theorem BruhatLE.minimalCosetRep (J : Set B) (h : cs.BruhatLE v w) :
     cs.BruhatLE (cs.minimalCosetRep J v) (cs.minimalCosetRep J w) :=
   (cs.isMinimalCosetRep_minimalCosetRep J v).bruhatLE_of_bruhatLE_mul cs
     (inv_mem (cs.inv_mul_minimalCosetRep_mem J w))
     (by simpa using (cs.minimalCosetRep_bruhatLE J v).trans h)
 
-/-- `y` is **covered by** `x` in the Bruhat order of the parabolic quotient `W / W_J`, modelled on
-the minimal coset representatives: both are minimal coset representatives, `y < x`, and no minimal
-coset representative lies strictly between them. -/
+/-- {lean}`y` is *covered by* {lean}`x` in the Bruhat order of the parabolic quotient $`W / W_J`,
+modelled on the minimal coset representatives: both are minimal coset representatives, $`y < x`, and
+no minimal coset representative lies strictly between them. -/
 structure MinimalCosetRepCovBy (J : Set B) (y x : W) : Prop where
   /-- The lower element is a minimal coset representative. -/
   isMinimalCosetRep_left : cs.IsMinimalCosetRep J y
@@ -734,7 +741,7 @@ structure MinimalCosetRepCovBy (J : Set B) (y x : W) : Prop where
   /-- No minimal coset representative lies strictly between them. -/
   eq_or_eq : ∀ z, cs.IsMinimalCosetRep J z → cs.BruhatLE y z → cs.BruhatLE z x → z = y ∨ z = x
 
-/-- **A simple reflection outside a standard parabolic subgroup covers the identity** in the Bruhat
+/-- *A simple reflection outside a standard parabolic subgroup covers the identity* in the Bruhat
 order of the parabolic quotient. -/
 theorem minimalCosetRepCovBy_one_simple {J : Set B} {i : B} (hi : cs.simple i ∉ cs.parabolic J) :
     cs.MinimalCosetRepCovBy J 1 (cs.simple i) where
@@ -754,9 +761,10 @@ theorem minimalCosetRepCovBy_one_simple {J : Set B} {i : B} (hi : cs.simple i �
     · exact Or.inl cs.wordProd_nil
     · exact Or.inr (cs.wordProd_singleton i)
 
-/-- **A cover in the parabolic quotient comes from a reflection.** If `y` is covered by `x` among
-the minimal coset representatives for `J`, then there is a reflection `t` with `t * x < x` in the
-Bruhat graph such that `y` is the minimal representative of the coset of `t * x`. -/
+/-- *A cover in the parabolic quotient comes from a reflection.* If {lean}`y` is covered by
+{lean}`x` among the minimal coset representatives for {lean}`J`, then there is a reflection $`t`
+with $`t \cdot x < x` in the Bruhat graph such that {lean}`y` is the minimal representative of the
+coset of $`t \cdot x`. -/
 theorem MinimalCosetRepCovBy.exists_isReflection {J : Set B} {y x : W}
     (h : cs.MinimalCosetRepCovBy J y x) :
     ∃ t, cs.IsReflection t ∧ cs.BruhatStep (t * x) x ∧ y⁻¹ * (t * x) ∈ cs.parabolic J := by
@@ -779,23 +787,23 @@ theorem MinimalCosetRepCovBy.exists_isReflection {J : Set B} {y x : W}
   · rw [htc, ← hvy, mul_inv_rev, inv_mul_cancel_right]
     exact inv_mem hp
 
-/-- A **saturated chain** of the parabolic quotient `W / W_J`, descending through covers: a
-`RelSeries` `x₀, x₁, …, x_l` of minimal coset representatives, as elements of the subtype
-`{w // cs.IsMinimalCosetRep J w}`, in which each `x_{i+1}` is covered by `x_i`
-(`CoxeterSystem.MinimalCosetRepChain.minimalCosetRepCovBy`). Its length `l` is the number of
-covers, and the chain of length `0` at `x` is `RelSeries.singleton _ x`. -/
+/-- A *saturated chain* of the parabolic quotient $`W / W_J`, descending through covers: a
+{name}`RelSeries` $`x_0, x_1, \ldots, x_l` of minimal coset representatives, as elements of the
+subtype {lean}`{w // cs.IsMinimalCosetRep J w}`, in which each $`x_{i+1}` is covered by $`x_i`
+({forward}`CoxeterSystem.MinimalCosetRepChain.minimalCosetRepCovBy`). Its length $`l` is the number
+of covers, and the chain of length $`0` at $`x` is {forward_lean}`RelSeries.singleton _ x`. -/
 abbrev MinimalCosetRepChain (J : Set B) : Type _ :=
   RelSeries {p : {w : W // cs.IsMinimalCosetRep J w} × {w : W // cs.IsMinimalCosetRep J w} |
     cs.MinimalCosetRepCovBy J p.2 p.1}
 
-/-- Each step `x_{i+1} ⋖ x_i` of a saturated chain of `W / W_J` is a cover. -/
+/-- Each step $`x_{i+1} \lessdot x_i` of a saturated chain of $`W / W_J` is a cover. -/
 theorem MinimalCosetRepChain.minimalCosetRepCovBy {cs : CoxeterSystem M W} {J : Set B}
     (C : cs.MinimalCosetRepChain J) (i : Fin C.length) :
     cs.MinimalCosetRepCovBy J (C i.succ) (C i.castSucc) :=
   C.step i
 
-/-- In a saturated chain `x₀ ⋗ x₁ ⋗ ⋯ ⋗ x_l` of `W / W_J`, a later element lies below an earlier
-one in the Bruhat order. -/
+/-- In a saturated chain $`x_0 \gtrdot x_1 \gtrdot \cdots \gtrdot x_l` of $`W / W_J`, a later
+element lies below an earlier one in the Bruhat order. -/
 theorem MinimalCosetRepChain.bruhatLE_of_le {cs : CoxeterSystem M W} {J : Set B}
     (C : cs.MinimalCosetRepChain J) {i j : Fin (C.length + 1)} (hij : i ≤ j) :
     cs.BruhatLE (C j) (C i) := by
@@ -806,7 +814,7 @@ theorem MinimalCosetRepChain.bruhatLE_of_le {cs : CoxeterSystem M W} {J : Set B}
     · exact (C.minimalCosetRepCovBy j).bruhatLE.trans (ih (Fin.le_castSucc_iff.mpr hij))
     · exact cs.bruhatLE_refl _
 
-/-- The last element of a saturated chain of `W / W_J` lies below its first element in the Bruhat
+/-- The last element of a saturated chain of $`W / W_J` lies below its first element in the Bruhat
 order. -/
 theorem MinimalCosetRepChain.bruhatLE_last_head {cs : CoxeterSystem M W} {J : Set B}
     (C : cs.MinimalCosetRepChain J) : cs.BruhatLE C.last C.head :=

@@ -11,29 +11,34 @@ public import TauCeti.GroupTheory.Divisible.MaxDivisible
 
 import TauCeti.GroupTheory.Divisible.RatModule
 import TauCeti.RingTheory.Regular.IsSMulRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Divisibility of modules over `ℤ_(p)`
+# Divisibility of modules over $`\mathbb{Z}_p`
 
-Let `p` be a prime and `R` a `ℤ_(p)`-algebra, that is a ring in which the integers prime to `p`
-are units. Every `R`-module on which `p` acts bijectively is uniquely divisible, i.e. a `ℚ`-vector
-space (`TauCeti.bijective_nsmul_of_bijective_smul_prime`). If `p` is regular on an `R`-module `M`,
-the maximal divisible subgroup `Div(M)` of `M` is `⋂ₙ pⁿ M`
-(`TauCeti.AddCommGroup.maxDivisible_eq_toAddSubgroup_iInf_pow_smul_top`), the kernel of the map to
-the `(p)`-adic completion (`AdicCompletion.ker_of_span_singleton`).
+Let $`p` be a prime and $`R` a $`\mathbb{Z}_p`-algebra, that is a ring in which the integers prime
+to $`p` are units. Every $`R`-module on which $`p` acts bijectively is uniquely divisible, i.e. a
+$`\mathbb{Q}`-vector space ({forward}`TauCeti.bijective_nsmul_of_bijective_smul_prime`). If $`p` is
+regular on an $`R`-module $`M`, the maximal divisible subgroup $`\operatorname{Div}(M)` of $`M` is
+$`\bigcap_n p^n M`
+({forward}`TauCeti.AddCommGroup.maxDivisible_eq_toAddSubgroup_iInf_pow_smul_top`), the kernel of the
+map to the $`(p)`-adic completion
+({name (scope := "TauCeti.RingTheory.AdicCompletion.Basic")}`AdicCompletion.ker_of_span_singleton`).
 
 ## Main results
 
-* `TauCeti.bijective_nsmul_of_bijective_smul_prime`: over a `ℤ_(p)`-algebra, a module on which `p`
-  acts bijectively is uniquely divisible.
-* `TauCeti.AddCommGroup.maxDivisible_eq_toAddSubgroup_iInf_pow_smul_top`: over a `ℤ_(p)`-algebra,
-  `Div(M) = ⋂ₙ pⁿ M` for `p`-torsion-free `M`.
+* {forward}`TauCeti.bijective_nsmul_of_bijective_smul_prime`: over a $`\mathbb{Z}_p`-algebra, a
+  module on which $`p` acts bijectively is uniquely divisible.
+* {forward}`TauCeti.AddCommGroup.maxDivisible_eq_toAddSubgroup_iInf_pow_smul_top`: over a
+  $`\mathbb{Z}_p`-algebra, $`\operatorname{Div}(M) = \bigcap_n p^n M` for $`p`-torsion-free $`M`.
 
 ## References
 
-* C. Weibel, *The K-book: an introduction to algebraic K-theory*, proof of Proposition VI.7.3 and
+* C. Weibel, _The K-book: an introduction to algebraic K-theory_, proof of Proposition VI.7.3 and
   Warning VI.7.5.
-* C. Weibel, *Algebraic K-theory of rings of integers in local and global fields*, Handbook of
+* C. Weibel, _Algebraic K-theory of rings of integers in local and global fields_, Handbook of
   K-theory, Corollary 63.
 -/
 
@@ -45,10 +50,10 @@ variable {R : Type*} [CommRing R] {M : Type*} [AddCommGroup M] [Module R M] {p :
 
 namespace TauCeti
 
-/-- **Unique divisibility over `ℤ_(p)`.** Let `R` be a ring in which the integers prime to the
-prime `p` are units, and `Q` an `R`-module on which multiplication by `p` is bijective. Then
-multiplication by every nonzero integer is bijective on `Q`: `Q` is uniquely divisible, i.e. a
-`ℚ`-vector space. -/
+/-- *Unique divisibility over $`\mathbb{Z}_p`.* Let {lean}`R` be a ring in which the integers prime
+to the prime {lean}`p` are units, and {lean}`Q` an {lean}`R`-module on which multiplication by
+{lean}`p` is bijective. Then multiplication by every nonzero integer is bijective on {lean}`Q`:
+{lean}`Q` is uniquely divisible, i.e. a $`\mathbb{Q}`-vector space. -/
 theorem bijective_nsmul_of_bijective_smul_prime (hp : p.Prime)
     (hR : ∀ n : ℕ, n.Coprime p → IsUnit (n : R)) {Q : Type*} [AddCommGroup Q] [Module R Q]
     (hQ : Bijective fun x : Q ↦ (p : R) • x) {n : ℕ} (hn : n ≠ 0) :
@@ -61,8 +66,8 @@ theorem bijective_nsmul_of_bijective_smul_prime (hp : p.Prime)
   ext x
   simp [← Nat.cast_smul_eq_nsmul R, mul_smul]
 
-/-- For a module over a `ℤ_(p)`-algebra, bijectivity of multiplication by `p` gives a rational
-vector-space structure. -/
+/-- For a module over a $`\mathbb{Z}_p`-algebra, bijectivity of multiplication by {lean}`p` gives a
+rational vector-space structure. -/
 theorem nonempty_ratModule_of_bijective_smul_prime (hp : p.Prime)
     (hR : ∀ n : ℕ, n.Coprime p → IsUnit (n : R))
     (hM : Bijective fun x : M ↦ (p : R) • x) :
@@ -76,9 +81,10 @@ end TauCeti
 
 namespace TauCeti.AddCommGroup
 
-/-- **The maximal divisible subgroup over `ℤ_(p)`.** Let `R` be a ring in which the integers
-prime to the prime `p` are units, and `M` an `R`-module on which `p` is regular. Then the maximal
-divisible subgroup of `M` is `⋂ₙ pⁿ M`, the kernel of the map to the `(p)`-adic completion. -/
+/-- *The maximal divisible subgroup over $`\mathbb{Z}_p`.* Let {lean}`R` be a ring in which the
+integers prime to the prime {lean}`p` are units, and {lean}`M` an {lean}`R`-module on which
+{lean}`p` is regular. Then the maximal divisible subgroup of {lean}`M` is $`\bigcap_n p^n M`, the
+kernel of the map to the $`(p)`-adic completion. -/
 theorem maxDivisible_eq_toAddSubgroup_iInf_pow_smul_top (hp : p.Prime)
     (hR : ∀ n : ℕ, n.Coprime p → IsUnit (n : R)) (hM : IsSMulRegular M (p : R)) :
     maxDivisible M = (⨅ n : ℕ, ((p : R) ^ n • ⊤ : Submodule R M)).toAddSubgroup := by

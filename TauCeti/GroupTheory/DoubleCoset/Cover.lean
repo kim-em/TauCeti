@@ -10,31 +10,34 @@ public import Mathlib.GroupTheory.Index
 import Mathlib.Tactic.Group
 import TauCeti.Algebra.Group.Subgroup.Pointwise
 import TauCeti.GroupTheory.DoubleCoset.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double-coset covers certified by generator transitions
 
 A finite list of double cosets does not by itself bound a subgroup's index: the list must
 cover the actual ambient group. Here coverage follows from an identity cell and transitions
-under generators and their inverses. Transitions are checked on `h * w` for `h ∈ H`, so a
+under generators and their inverses. Transitions are checked on $`h \cdot w` for $`h \in H`, so a
 transition proof may use subgroup normal forms instead of listing all ambient elements.
-The counting map allows any chosen representatives of `H ⧸ (w H w⁻¹).subgroupOf H`.
+The counting map allows any chosen representatives of $`H / (w H w^{-1} \cap H)`.
 
 The resulting index bound is the sum of these intersection indices. Neither the ambient
 group nor the subgroup is assumed finite, and double-coset representatives may repeat.
 Applied to a presented group, the transition equations must hold in that presented group;
 checking them only in a finite image does not certify an upper bound.
 
-An exact count needs representatives without repeats. When the representatives `xᵢ ∈ P` of
-`T \ P / Q` meet each double coset exactly once, the map `(i, t) ↦ t xᵢ` from the cosets of
-`T ∩ xᵢQxᵢ⁻¹` in `T` to `P ⧸ (Q ∩ P)` is a bijection
-(`Subgroup.bijective_sigma_quotient_mul_of_existsUnique_doubleCoset`); the chosen
-representatives of the double coset quotient `T \ P / Q` are such a family
-(`Subgroup.existsUnique_mem_doubleCoset_out`).
+An exact count needs representatives without repeats. When the representatives $`x_i \in P` of
+$`T \backslash P / Q` meet each double coset exactly once, the map $`(i, t) \mapsto t x_i` from the
+cosets of $`T \cap x_i Q x_i^{-1}` in $`T` to $`P / (Q \cap P)` is a bijection
+({forward}`Subgroup.bijective_sigma_quotient_mul_of_existsUnique_doubleCoset`); the chosen
+representatives of the double coset quotient $`T \backslash P / Q` are such a family
+({forward}`Subgroup.existsUnique_mem_doubleCoset_out`).
 
 ## References
 
-* D. F. Holt, B. Eick, E. A. O'Brien, *Handbook of Computational Group Theory*, Chapter 5,
+* D. F. Holt, B. Eick, E. A. O'Brien, _Handbook of Computational Group Theory_, Chapter 5,
   for coset enumeration and subgroup-based enumeration methods.
 -/
 
@@ -47,8 +50,8 @@ namespace Subgroup
 variable {G ι : Type*} [Group G] (H : Subgroup G) (w : ι → G)
 
 /-- Generator transitions on the cosets within the proposed double cosets imply coverage.
-The signed generator set is `S ∪ S⁻¹`; no finiteness assumption is needed for this step.
-Transitions are stated for all `h : H`, independently of any choice of quotient representatives. -/
+The signed generator set is $`S \cup S^{-1}`; no finiteness assumption is needed for this step.
+Transitions are stated for all $`h : H`, independently of any choice of quotient representatives. -/
 theorem exists_mem_doubleCoset_of_generator_transitions (S : Set G)
     (hS : closure S = ⊤) (h1 : ∃ i, (1 : G) ∈ DoubleCoset.doubleCoset (w i) H H)
     (hstep : ∀ s ∈ S ∪ S⁻¹, ∀ i, ∀ h : H,
@@ -70,7 +73,8 @@ theorem exists_mem_doubleCoset_of_generator_transitions (S : Set G)
     (hS ▸ mem_top g)
 
 /-- A double-coset cover gives a surjection onto the coset space, indexed by the cosets of
-`H ∩ w H w⁻¹` in `H`. The sections `r` may be any user-supplied quotient representatives. -/
+$`H \cap w H w^{-1}` in {lean}`H`. The sections {lean}`r` may be any user-supplied quotient
+representatives. -/
 theorem surjective_sigma_quotient_mul_of_doubleCoset_cover
     (r : ∀ i, H ⧸ (ConjAct.toConjAct (w i) • H).subgroupOf H → H)
     (hr : ∀ i q, (r i q : H ⧸ (ConjAct.toConjAct (w i) • H).subgroupOf H) = q)
@@ -90,10 +94,10 @@ theorem surjective_sigma_quotient_mul_of_doubleCoset_cover
   rw [← QuotientGroup.out_eq' q, QuotientGroup.eq, hab]
   simpa [mul_assoc] using H.mul_mem hm hb
 
-/-- **A transversal adapted to the double cosets `T \ P / Q`.** For subgroups `T ≤ P` and `Q`,
-and elements `xᵢ ∈ P` meeting each double coset `T x Q` in `P` exactly once, the elements `t xᵢ`,
-for `t` running over the chosen representatives of `T ⧸ (T ∩ xᵢQxᵢ⁻¹)`, enumerate `P ⧸ (Q ∩ P)`
-bijectively. -/
+/-- *A transversal adapted to the double cosets $`T \backslash P / Q`.* For subgroups $`T \le P` and
+{lean}`Q`, and elements $`x_i \in P` meeting each double coset $`T x Q` in {lean}`P` exactly once,
+the elements $`t x_i`, for $`t` running over the chosen representatives of
+$`T / (T \cap x_i Q x_i^{-1})`, enumerate $`P / (Q \cap P)` bijectively. -/
 theorem bijective_sigma_quotient_mul_of_existsUnique_doubleCoset {T Q P : Subgroup G}
     (hTP : T ≤ P) (x : ι → P) (hx : ∀ y ∈ P, ∃! i, y ∈ DoubleCoset.doubleCoset (x i : G) T Q) :
     Function.Bijective (fun p : Σ i, T ⧸ (MulAut.conj (x i : G) • Q).subgroupOf T ↦
@@ -124,9 +128,9 @@ theorem bijective_sigma_quotient_mul_of_existsUnique_doubleCoset {T Q P : Subgro
     convert Q.mul_mem hj hq using 1
     group
 
-/-- For `T ≤ P`, the chosen representatives of the double cosets `T \ P / Q` meet each double
-coset `T y Q` with `y ∈ P` exactly once, as required by
-`Subgroup.bijective_sigma_quotient_mul_of_existsUnique_doubleCoset`. -/
+/-- For $`T \le P`, the chosen representatives of the double cosets $`T \backslash P / Q` meet each
+double coset $`T y Q` with $`y \in P` exactly once, as required by
+{name}`Subgroup.bijective_sigma_quotient_mul_of_existsUnique_doubleCoset`. -/
 theorem existsUnique_mem_doubleCoset_out {T Q P : Subgroup G} (hTP : T ≤ P) {y : G}
     (hy : y ∈ P) : ∃! q : DoubleCoset.Quotient (T.subgroupOf P : Set P) (Q.subgroupOf P),
       y ∈ DoubleCoset.doubleCoset (q.out : G) T Q := by

@@ -10,19 +10,23 @@ public import TauCeti.GroupTheory.BranchTuple.ComponentRing.Stability
 public import TauCeti.GroupTheory.BranchTuple.Hurwitz.Orbits
 public import TauCeti.GroupTheory.BranchTuple.Hurwitz.Stabilization
 public import TauCeti.RepresentationTheory.Homological.GroupHomology.Orbits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The component ring as zeroth braid-group homology
 
-For the marked fibre of all tuples in a conjugacy class `c`, the orbits of the Hurwitz action
-index both the point classes in zeroth homology and the homogeneous basis of the component
-ring. The equivalence `TauCeti.ComponentRing.H0Equiv` identifies these two descriptions,
-including the empty tuple. The direct sum comparison `directSumH0Equiv` preserves length,
-boundary product and simultaneous conjugation. Its multiplicativity is expressed on
-homogeneous inputs by `coe_H0Equiv_H0Mul`, with gluing defined from the maps on group
-homology induced by prepending tuples.
-Consequently the sum of the constant-block maps acts by the stabilization sum, so stability
-of the component ring gives stability of the induced map on zeroth homology.
+For the marked fibre of all tuples in a conjugacy class $`c`, the orbits of the Hurwitz action index
+both the point classes in zeroth homology and the homogeneous basis of the component ring. The
+equivalence {forward}`TauCeti.ComponentRing.H0Equiv` identifies these two descriptions, including
+the empty tuple. The direct sum comparison
+{forward (full := TauCeti.ComponentRing.directSumH0Equiv)}`directSumH0Equiv` preserves length,
+boundary product and simultaneous conjugation. Its multiplicativity is expressed on homogeneous
+inputs by {forward (full := TauCeti.ComponentRing.coe_H0Equiv_H0Mul)}`coe_H0Equiv_H0Mul`, with
+gluing defined from the maps on group homology induced by prepending tuples. Consequently the sum of
+the constant-block maps acts by the stabilization sum, so stability of the component ring gives
+stability of the induced map on zeroth homology.
 
 ## References
 
@@ -193,14 +197,14 @@ def directSumH0Equiv (c : ConjClasses G) :
   DirectSum.congrLinearEquiv (H0Equiv k c) ≪≫ₗ
     (DirectSum.decomposeLinearEquiv (lengthGrade k c.carrier)).symm
 
-/-- The summand of length `n` maps into the component ring by its homogeneous comparison. -/
+/-- The summand of length {lean}`n` maps into the component ring by its homogeneous comparison. -/
 @[simp]
 theorem directSumH0Equiv_lof
     (z : groupHomology (Rep.ofMulAction k (BraidGroup n) (HurwitzFiber c false n)) 0) :
     directSumH0Equiv k c (DirectSum.lof k ℕ _ n z) = (H0Equiv k c n z).val := by
   simp [directSumH0Equiv, DirectSum.coe_congrLinearEquiv]
 
-/-- The inverse comparison puts a word of length `n` in the length-`n` summand,
+/-- The inverse comparison puts a word of length {lean}`n` in the length-{lean}`n` summand,
 represented by the corresponding tuple. -/
 @[simp]
 theorem directSumH0Equiv_symm_single_ofTuple (t : Fin n → c.carrier) (r : k) :
@@ -233,7 +237,7 @@ end ComponentRing
 
 open ComponentRing
 
-/-- **Marked stability in homological degree zero.** For a nonsplitting class the actual
+/-- *Marked stability in homological degree zero.* For a nonsplitting class the actual
 braid-group homology maps of the marked stabilization operators are eventually bijective.
 One threshold works for every positive block length divisible by the orders of the entries
 and every commutative coefficient ring in which the group order is a unit. -/

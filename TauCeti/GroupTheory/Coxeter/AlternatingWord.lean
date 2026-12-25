@@ -8,11 +8,13 @@ module
 public import TauCeti.Data.Bool.Alternating
 public import TauCeti.GroupTheory.Coxeter.Basic
 
+set_option doc.verso true
+
 /-!
 # Products of Boolean-indexed alternating words
 
 An alternating word in two monoid elements indexed by Booleans can be read using the parity API
-for `Bool.altBool`. Its factors are multiplied in descending step order, so a new step acts on
+for {name}`Bool.altBool`. Its factors are multiplied in descending step order, so a new step acts on
 the left.
 -/
 
@@ -37,7 +39,8 @@ lemma reverse_alternatingWord_altBool (x : Bool) (n : ℕ) :
 
 variable {G : Type*}
 
-/-- The product of `n` alternating factors selected by `f`, starting with `f x` on the right. -/
+/-- The product of {lean}`n` alternating factors selected by {lean}`f`, starting with {lean}`f x` on
+the right. -/
 def alternatingWordProd [Monoid G] (f : Bool → G) (x : Bool) (n : ℕ) : G :=
   ((alternatingWord (!x) x n).map f).prod
 
@@ -50,7 +53,7 @@ lemma alternatingWordProd_eq_prod [Monoid G] (f : Bool → G) (x : Bool) (n : �
   simp [alternatingWordProd, alternatingWord]
 
 /-- Extending an alternating word by one factor multiplies its product on the left by the
-factor at the next colour, `altBool x n`. -/
+factor at the next colour, {lean}`altBool x n`. -/
 lemma alternatingWordProd_succ [Monoid G] (f : Bool → G) (x : Bool) (n : ℕ) :
     alternatingWordProd f x (n + 1) = f (altBool x n) * alternatingWordProd f x n := by
   simp only [alternatingWordProd, alternatingWord_succ', List.map_cons, List.prod_cons]

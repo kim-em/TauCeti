@@ -21,86 +21,95 @@ import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.List.NodupEquivFin
 import Mathlib.Data.Set.Card
 import Mathlib.Data.Set.Finite.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partition tables and the cancellation family of a system of equations
 
-Let `S` be a finite system of equations over the free group `F(A)`, the `i`-th equation written
-as a word `r_{i1} ⋯ r_{il_i}` in the letters of `X^{±1} ∪ A^{±1}` (variables `X`, constants
-`A`). Following Makanin, Kharlampovich and Myasnikov associate with `S` a finite family of
-generalised equations describing its solutions. A *partition table* assigns to each occurrence
-`r_{ij}` a reduced word `V_{ij}` over `Z^{±1} ∪ A^{±1}`, for an alphabet `Z` of new letters, such
-that
+Let $`S` be a finite system of equations over the free group $`F(A)`, the $`i`-th equation written
+as a word $`r_{i_1} \cdots r_{il_i}` in the letters of $`X^{\pm1} \cup A^{\pm1}` (variables $`X`,
+constants $`A`). Following Makanin, Kharlampovich and Myasnikov associate with $`S` a finite family
+of generalised equations describing its solutions. A _partition table_ assigns to each occurrence
+$`r_{ij}` a reduced word $`V_{ij}` over $`Z^{\pm1} \cup A^{\pm1}`, for an alphabet $`Z` of new
+letters, such that
 
-1. `V_{i1} ⋯ V_{il_i} = 1` in the free group `F(Z ∪ A)`;
-2. `|V_{ij}| ≤ l_i - 1`;
-3. `V_{ij} = a` whenever `r_{ij} = a ∈ A^{±1}`.
+1. $`V_{i_1} \cdots V_{il_i} = 1` in the free group $`F(Z \cup A)`;
+2. $`|V_{ij}| \le l_i - 1`;
+3. $`V_{ij} = a` whenever $`r_{ij} = a \in A^{\pm1}`.
 
-It records how the words of a solution cancel when they are substituted into `S`. At most
-`|S| = ∑ (l_i - 1) l_i` letters of `Z` occur in a table, so `Z` has `|S|` letters.
+It records how the words of a solution cancel when they are substituted into $`S`. At most
+$`|S| = \sum (l_i - 1) l_i` letters of $`Z` occur in a table, so $`Z` has $`|S|` letters.
 
-The generalised equation `Ω_T` of a table has one item for each letter of the word
-`V = V_{11} ⋯ V_{m l_m}`. Any two distinct occurrences of a letter `z ∈ Z` in `V` are joined by a
-pair of dual bases of length one, any two distinct occurrences of a variable `x` in `S` are joined
-by a pair of dual bases spanning their words `V_{ij}` in `V`, and the letters of `A^{±1}` in `V`
-are constant bases. The *word map* `P_x` of a variable is the word `h[α, β] ^ ε` of the items
-spanned by `V_{ij}` at an occurrence `r_{ij} = x ^ ε`.
+The generalised equation $`\Omega_T` of a table has one item for each letter of the word
+$`V = V_{11} \cdots V_{m l_m}`. Any two distinct occurrences of a letter $`z \in Z` in $`V` are
+joined by a pair of dual bases of length one, any two distinct occurrences of a variable $`x` in
+$`S` are joined by a pair of dual bases spanning their words $`V_{ij}` in $`V`, and the letters of
+$`A^{\pm1}` in $`V` are constant bases. The _word map_ $`P_x` of a variable is the word
+$`h[\alpha, \beta]^{\varepsilon}` of the items spanned by $`V_{ij}` at an occurrence
+$`r_{ij} = x^{\varepsilon}`.
 
 ## Main definitions
 
-* `TauCeti.GenEq.ofEntries`: the generalised equation of a list of entries `(r_{ij}, V_{ij})`,
-  with its equations described by `TauCeti.GenEq.forall_mem_equations_ofEntries`.
-* `TauCeti.GenEq.wordMap`: the word maps `P_x`.
-* `TauCeti.GenEq.IsPartitionTable`: partition tables of a system of words.
-* `TauCeti.GenEq.cancellationFamily`: the finite set of partition tables with `|S|` letters in
-  `Z`.
-* `TauCeti.GenEq.Solution.ofLetterWords`: the solution of `Ω_T` obtained by giving words to the
-  letters of `Z`, the items carrying the words of their letters.
+* {forward}`TauCeti.GenEq.ofEntries`: the generalised equation of a list of entries
+  $`(r_{ij}, V_{ij})`, with its equations described by
+  {forward}`TauCeti.GenEq.forall_mem_equations_ofEntries`.
+* {forward}`TauCeti.GenEq.wordMap`: the word maps $`P_x`.
+* {forward}`TauCeti.GenEq.IsPartitionTable`: partition tables of a system of words.
+* {forward}`TauCeti.GenEq.cancellationFamily`: the finite set of partition tables with $`|S|`
+  letters in $`Z`.
+* {forward}`TauCeti.GenEq.Solution.ofLetterWords`: the solution of $`\Omega_T` obtained by giving
+  words to the letters of $`Z`, the items carrying the words of their letters.
 
 ## Main results
 
-* `TauCeti.GenEq.finite_setOf_isPartitionTable`, `TauCeti.GenEq.card_cancellationFamily_le`:
-  there are finitely many partition tables, at most `(2 (|S| + |A|) + 1) ^ |S|` with `|S|`
-  letters in `Z` (Lemma 13(1)).
-* `TauCeti.GenEq.systemSize_le`: a system of words of total length `N` has size
-  `|S| ≤ (N - 1) N`.
-* `TauCeti.GenEq.IsPartitionTable.exists_injOn_fin`: at most `|S|` letters of `Z` occur in a
-  partition table, so for `|S| > 0` they can be renamed into `Fin |S|`.
-* `TauCeti.GenEq.length_wordMap_le`: the word maps have length at most the number of items
-  (Lemma 14(2)), which is at most `|S|` for a partition table
-  (`TauCeti.GenEq.IsPartitionTable.numItems_ofEntries_le`).
-* `TauCeti.GenEq.Solution.substituteVars_segment_entryStart_eq_wordMap`: in a solution of `Ω_T`,
-  the value `P_x(U)` does not depend on the occurrence of `x` at which it is read, when the words
-  of the entries of `x` are empty together.
-* `TauCeti.GenEq.IsPartitionTable.isReduced_substituteVars_wordMap`: in a solution of `Ω_T`, the
-  word `P_x(U)` of a variable occurring at least twice in `S` is reduced as written.
-* `TauCeti.GenEq.IsPartitionTable.eval_eq_one_of_mem_V`: if `v` is a solution of the system
-  `Ω_T*` in a group over `F(A)`, then `x ↦ P_x(v)` is a solution of `S` there (Lemma 14(4)).
-* `TauCeti.GenEq.IsPartitionTable.eval_substituteVars_eq_one`: a solution of `Ω_T` gives the
-  solution `x ↦ P_x(U)` of `S` in `F(A)`.
+* {forward}`TauCeti.GenEq.finite_setOf_isPartitionTable`,
+  {forward}`TauCeti.GenEq.card_cancellationFamily_le`: there are finitely many partition tables, at
+  most $`(2 (|S| + |A|) + 1)^{|S|}` with $`|S|` letters in $`Z` (Lemma 13(1)).
+* {forward}`TauCeti.GenEq.systemSize_le`: a system of words of total length $`N` has size
+  $`|S| \le (N - 1) N`.
+* {forward}`TauCeti.GenEq.IsPartitionTable.exists_injOn_fin`: at most $`|S|` letters of $`Z` occur
+  in a partition table, so for $`|S| > 0` they can be renamed into $`\operatorname{Fin}(|S|)`.
+* {forward}`TauCeti.GenEq.length_wordMap_le`: the word maps have length at most the number of items
+  (Lemma 14(2)), which is at most $`|S|` for a partition table
+  ({forward}`TauCeti.GenEq.IsPartitionTable.numItems_ofEntries_le`).
+* {forward}`TauCeti.GenEq.Solution.substituteVars_segment_entryStart_eq_wordMap`: in a solution of
+  $`\Omega_T`, the value $`P_x(U)` does not depend on the occurrence of $`x` at which it is read,
+  when the words of the entries of $`x` are empty together.
+* {forward}`TauCeti.GenEq.IsPartitionTable.isReduced_substituteVars_wordMap`: in a solution of
+  $`\Omega_T`, the word $`P_x(U)` of a variable occurring at least twice in $`S` is reduced as
+  written.
+* {forward}`TauCeti.GenEq.IsPartitionTable.eval_eq_one_of_mem_V`: if $`v` is a solution of the
+  system $`\Omega_T^*` in a group over $`F(A)`, then $`x \mapsto P_x(v)` is a solution of $`S` there
+  (Lemma 14(4)).
+* {forward}`TauCeti.GenEq.IsPartitionTable.eval_substituteVars_eq_one`: a solution of $`\Omega_T`
+  gives the solution $`x \mapsto P_x(U)` of $`S` in $`F(A)`.
 
 ## Implementation notes
 
-Two points of the construction are made precise. The source puts constant bases only on the
-words `V_{ij} = a` of constant occurrences; the letter `a⁻¹` cancelling such an occurrence lies
+Two points of the construction are made precise. The source puts constant bases only on the words
+$`V_{ij} = a` of constant occurrences; the letter $`a^{-1}` cancelling such an occurrence lies
 inside the word of a variable occurrence and must be a constant base as well for a solution of
-`Ω_T` to give a solution of `S`. So every letter of `A^{±1}` in `V` is a constant base. A variable
-sent to `1` has empty words `V_{ij}`, while a base spans at least one item: dual bases join
-only occurrences with nonempty words, and a partition table requires the words of all
-occurrences of one letter to be empty together. A variable that does not occur in the system
-has the empty word map.
+$`\Omega_T` to give a solution of $`S`. So every letter of $`A^{\pm1}` in $`V` is a constant base. A
+variable sent to $`1` has empty words $`V_{ij}`, while a base spans at least one item: dual bases
+join only occurrences with nonempty words, and a partition table requires the words of all
+occurrences of one letter to be empty together. A variable that does not occur in the system has the
+empty word map.
 
-Bases are indexed by ordered pairs of distinct occurrences, the dual of `(i, j)` being `(j, i)`.
-The generalised equation `ofEntries E` is reducible, so that its items are, up to reducible
-unfolding, the positions `Fin (E.flatMap Prod.snd).length` of the concatenated word.
+Bases are indexed by ordered pairs of distinct occurrences, the dual of $`(i, j)` being $`(j, i)`.
+The generalised equation {forward_lean (ns := TauCeti.GenEq.IsLetterPair)}`ofEntries E` is
+reducible, so that its items are, up to reducible unfolding, the positions
+{forward_lean (ns := TauCeti.GenEq)}`Fin ((E : List (((X ⊕ A) × Bool) × List ((Z ⊕ A) × Bool))).flatMap Prod.snd).length`
+of the concatenated word.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §4.2, Lemmas 13 and 14.
-* O. Kharlampovich, A. Myasnikov, *Effective JSJ decompositions*, Contemp. Math. 378 (2005),
+* O. Kharlampovich, A. Myasnikov, _Effective JSJ decompositions_, Contemp. Math. 378 (2005),
   §4.2, Lemmas 4.6 and 4.7.
-* G. S. Makanin, *Equations in a free group*, Izv. Akad. Nauk SSSR Ser. Mat. 46 (1982).
+* G. S. Makanin, _Equations in a free group_, Izv. Akad. Nauk SSSR Ser. Mat. 46 (1982).
 -/
 
 public section
@@ -118,8 +127,8 @@ section Entries
 
 variable {X Z A : Type*} (E : List (((X ⊕ A) × Bool) × List ((Z ⊕ A) × Bool)))
 
-/-- The boundary at which the word of the `k`-th entry begins in the concatenation of the words
-of all entries: the total length of the words of the earlier entries. -/
+/-- The boundary at which the word of the {lean}`k`-th entry begins in the concatenation of the
+words of all entries: the total length of the words of the earlier entries. -/
 def entryStart (k : ℕ) : ℕ :=
   ((E.take k).flatMap Prod.snd).length
 
@@ -134,15 +143,15 @@ theorem entryStart_le (k : ℕ) : entryStart E k ≤ (E.flatMap Prod.snd).length
   rw [entryStart]
   lia
 
-/-- The word of the `k`-th entry ends where the word of the next entry starts. -/
+/-- The word of the {lean}`k`-th entry ends where the word of the next entry starts. -/
 theorem entryStart_succ {k : ℕ} (hk : k < E.length) :
     entryStart E (k + 1) = entryStart E k + E[k].2.length := by
   rw [entryStart, entryStart, List.take_add_one, List.getElem?_eq_getElem hk]
   simp only [Option.toList_some, List.flatMap_append, List.flatMap_cons, List.flatMap_nil,
     List.append_nil, List.length_append]
 
-/-- The word of the `k`-th entry occupies the positions from `entryStart k` to
-`entryStart (k + 1)` of the concatenation of the words of all entries. -/
+/-- The word of the {lean}`k`-th entry occupies the positions from {forward_lean}`entryStart k` to
+{lean}`entryStart E (k + 1)` of the concatenation of the words of all entries. -/
 theorem drop_take_entryStart {k : ℕ} (hk : k < E.length) :
     ((E.flatMap Prod.snd).take (entryStart E (k + 1))).drop (entryStart E k) = E[k].2 := by
   have := List.drop_take_succ_flatten_eq_getElem (E.map Prod.snd) k (by simpa using hk)
@@ -172,13 +181,13 @@ theorem IsVarPair.swap {p : Fin E.length × Fin E.length} (h : IsVarPair E p) :
   dsimp only [Prod.swap_prod_mk] at h₂ h₃ ⊢
   rwa [← h₃]
 
-/-- Two distinct positions of the concatenated word carrying the same letter of `Z`. These
-ordered pairs index the dual bases joining the occurrences of a letter of `Z`. -/
+/-- Two distinct positions of the concatenated word carrying the same letter of {lean}`Z`. These
+ordered pairs index the dual bases joining the occurrences of a letter of {lean}`Z`. -/
 def IsLetterPair (q : Fin (E.flatMap Prod.snd).length × Fin (E.flatMap Prod.snd).length) : Prop :=
   q.1 ≠ q.2 ∧ (E.flatMap Prod.snd)[q.1].1.isLeft ∧
     (E.flatMap Prod.snd)[q.1].1 = (E.flatMap Prod.snd)[q.2].1
 
-/-- The defining conditions of a pair of positions carrying the same letter of `Z`. -/
+/-- The defining conditions of a pair of positions carrying the same letter of {lean}`Z`. -/
 theorem isLetterPair_iff {q : Fin (E.flatMap Prod.snd).length × Fin (E.flatMap Prod.snd).length} :
     IsLetterPair E q ↔ q.1 ≠ q.2 ∧ (E.flatMap Prod.snd)[q.1].1.isLeft ∧
       (E.flatMap Prod.snd)[q.1].1 = (E.flatMap Prod.snd)[q.2].1 :=
@@ -188,7 +197,7 @@ instance [DecidableEq Z] [DecidableEq A] : DecidablePred (IsLetterPair E) :=
   fun _ => decidable_of_iff _ (isLetterPair_iff E).symm
 
 variable {E} in
-/-- Pairs of positions carrying the same letter of `Z` are symmetric. -/
+/-- Pairs of positions carrying the same letter of {lean}`Z` are symmetric. -/
 theorem IsLetterPair.swap {q : Fin (E.flatMap Prod.snd).length × Fin (E.flatMap Prod.snd).length}
     (h : IsLetterPair E q) : IsLetterPair E q.swap := by
   obtain ⟨a, b⟩ := q
@@ -197,13 +206,13 @@ theorem IsLetterPair.swap {q : Fin (E.flatMap Prod.snd).length × Fin (E.flatMap
   dsimp only [Prod.swap_prod_mk] at h₂ h₃ ⊢
   rwa [← h₃]
 
-/-- The generalised equation `Ω_T` of a list of entries `(r, V_r)`: an occurrence `r` of a letter
-of `X^{±1} ∪ A^{±1}` together with a word `V_r` over `Z^{±1} ∪ A^{±1}`. Its items are the letters
-of the concatenation `V` of the words `V_r`. Any two distinct entries of the same variable with
-nonempty words are joined by a pair of dual bases spanning their words, with the signs of the
-occurrences; any two distinct positions of `V` carrying the same letter of `Z` are joined by a
-pair of dual bases of length one, with the signs of the letters; and every position of `V`
-carrying a letter of `A^{±1}` is a constant base with that letter. -/
+/-- The generalised equation $`\Omega_T` of a list of entries $`(r, V_r)`: an occurrence $`r` of a
+letter of $`X^{\pm1} \cup A^{\pm1}` together with a word $`V_r` over $`Z^{\pm1} \cup A^{\pm1}`. Its
+items are the letters of the concatenation {name}`V` of the words $`V_r`. Any two distinct entries
+of the same variable with nonempty words are joined by a pair of dual bases spanning their words,
+with the signs of the occurrences; any two distinct positions of {name}`V` carrying the same letter
+of {lean}`Z` are joined by a pair of dual bases of length one, with the signs of the letters; and
+every position of {name}`V` carrying a letter of $`A^{\pm1}` is a constant base with that letter. -/
 @[reducible] noncomputable def ofEntries : GenEq A :=
   ofBases (β := {p // IsVarPair E p} ⊕ {q // IsLetterPair E q}) (E.flatMap Prod.snd).length
     (Sum.elim (fun p => ⟨entryStart E p.val.1, Nat.lt_succ_of_le (entryStart_le E _)⟩)
@@ -230,11 +239,11 @@ carrying a letter of `A^{±1}` is a constant base with that letter. -/
         obtain ⟨a', -, h⟩ := hb'
         exact (congrArg Prod.fst h).symm))
 
-/-- The items of `ofEntries E` are the positions of the concatenated word. -/
+/-- The items of {lean}`ofEntries E` are the positions of the concatenated word. -/
 theorem numItems_ofEntries : (ofEntries E).numItems = (E.flatMap Prod.snd).length :=
   (rfl)
 
-/-- The letter of the concatenated word at the position of an item of `ofEntries E`. -/
+/-- The letter of the concatenated word at the position of an item of {lean}`ofEntries E`. -/
 def itemLetter (c : Fin (ofEntries E).numItems) : (Z ⊕ A) × Bool :=
   (E.flatMap Prod.snd)[(c : ℕ)]'c.isLt
 
@@ -259,8 +268,8 @@ theorem length_segment_entryStart {k : ℕ} (hk : k < E.length) (s : Bool) :
   rw [length_segment, min_eq_left (entryStart_le E _), entryStart_succ E hk]
   lia
 
-/-- The constant bases of `ofEntries E` are the items carrying a letter of `A^{±1}`, with that
-letter. -/
+/-- The constant bases of {lean}`ofEntries E` are the items carrying a letter of $`A^{\pm1}`, with
+that letter. -/
 theorem mem_constBases_ofEntries {c : Fin (ofEntries E).numItems} {a : A} {s : Bool} :
     (c, (a, s)) ∈ (ofEntries E).constBases ↔ itemLetter E c = (Sum.inr a, s) := by
   rw [Finset.mem_filterMap]
@@ -275,8 +284,8 @@ theorem mem_constBases_ofEntries {c : Fin (ofEntries E).numItems} {a : A} {s : B
     · exact congrArg Prod.snd h
 
 /-- Two distinct entries of the same variable with nonempty words give the basic equation
-`h[α, β] ^ ε = h[α', β'] ^ ε'` between the items spanned by their words, with the signs of the
-occurrences. -/
+$`h[\alpha, \beta]^{\varepsilon} = h[\alpha', \beta']^{\varepsilon'}` between the items spanned by
+their words, with the signs of the occurrences. -/
 theorem mem_equations_ofEntries_of_isVarPair {p : Fin E.length × Fin E.length}
     (hp : IsVarPair E p) :
     ((ofEntries E).segment (entryStart E p.1) (entryStart E ((p.1 : ℕ) + 1)) E[p.1].1.2,
@@ -284,8 +293,8 @@ theorem mem_equations_ofEntries_of_isVarPair {p : Fin E.length × Fin E.length}
       (ofEntries E).equations :=
   (mem_equations_ofBases_iff ..).2 (Or.inl ⟨Sum.inl ⟨p, hp⟩, rfl⟩)
 
-/-- Two distinct items carrying the same letter `z` of `Z`, with signs `s` and `s'`, give the
-basic equation `h_c ^ s = h_{c'} ^ s'`. -/
+/-- Two distinct items carrying the same letter {lean}`z` of {lean}`Z`, with signs {lean}`s` and
+{lean}`s'`, give the basic equation $`h_c^{s} = h_{c'}^{s'}`. -/
 theorem mem_equations_ofEntries_of_itemLetter {c c' : Fin (ofEntries E).numItems} (h : c ≠ c')
     {z : Z} {s s' : Bool} (hc : itemLetter E c = (Sum.inl z, s))
     (hc' : itemLetter E c' = (Sum.inl z, s')) :
@@ -298,9 +307,9 @@ theorem mem_equations_ofEntries_of_itemLetter {c c' : Fin (ofEntries E).numItems
     Fin.getElem_fin, hc, hc'] at this
   rwa [segment_succ, segment_succ] at this
 
-/-- The equations of `ofEntries E`: the basic equations of the pairs of distinct entries of a
-variable with nonempty words and of the pairs of distinct items carrying the same letter of `Z`,
-and the coefficient equations of the items carrying a letter of `A^{±1}`. -/
+/-- The equations of {lean}`ofEntries E`: the basic equations of the pairs of distinct entries of a
+variable with nonempty words and of the pairs of distinct items carrying the same letter of
+{lean}`Z`, and the coefficient equations of the items carrying a letter of $`A^{\pm1}`. -/
 theorem forall_mem_equations_ofEntries {P : List ((Fin (ofEntries E).numItems ⊕ A) × Bool) ×
       List ((Fin (ofEntries E).numItems ⊕ A) × Bool) → Prop} :
     (∀ e ∈ (ofEntries E).equations, P e) ↔
@@ -329,9 +338,9 @@ theorem forall_mem_equations_ofEntries {P : List ((Fin (ofEntries E).numItems �
     exact Prod.ext (coeffEquation_fst _ _) (coeffEquation_snd _ _)
 
 open Classical in
-/-- The word map `P_x`: the word `h[α, β] ^ ε` of the items spanned by the word of the first
-entry carrying the variable `x`, with the sign `ε` of that occurrence; the empty word if `x` does
-not occur. -/
+/-- The word map $`P_x`: the word $`h[\alpha, \beta]^{\varepsilon}` of the items spanned by the word
+of the first entry carrying the variable {lean}`x`, with the sign $`\varepsilon` of that occurrence;
+the empty word if {lean}`x` does not occur. -/
 noncomputable def wordMap (x : X) : List ((Fin (ofEntries E).numItems ⊕ A) × Bool) :=
   match (List.finRange E.length).find? fun k => E[k].1.1 = Sum.inl x with
   | some k => (ofEntries E).segment (entryStart E k) (entryStart E ((k : ℕ) + 1)) E[k].1.2
@@ -368,7 +377,7 @@ theorem wordMap_eq_nil {x : X} (h : ∀ k : Fin E.length, E[k].1.1 ≠ Sum.inl x
   unfold wordMap
   rw [List.find?_eq_none.2 (by simpa using h)]
 
-/-- **Kharlampovich–Myasnikov, Lemma 14(2).** The word map of a variable has length at most the
+/-- *Kharlampovich–Myasnikov, Lemma 14(2).* The word map of a variable has length at most the
 number of items. -/
 theorem length_wordMap_le (x : X) : (wordMap E x).length ≤ (ofEntries E).numItems := by
   unfold wordMap
@@ -378,9 +387,10 @@ theorem length_wordMap_le (x : X) : (wordMap E x).length ≤ (ofEntries E).numIt
   · exact Nat.zero_le _
 
 variable {E} in
-/-- In a solution of `ofEntries E`, the items spanned by the word of an entry of a variable `x`
-spell the same word as the word map of `x`, letter by letter, when the words of the entries of `x`
-are empty together: the value of `x` does not depend on the occurrence at which it is read. -/
+/-- In a solution of {lean}`ofEntries E`, the items spanned by the word of an entry of a variable
+{lean}`x` spell the same word as the word map of {lean}`x`, letter by letter, when the words of the
+entries of {lean}`x` are empty together: the value of {lean}`x` does not depend on the occurrence at
+which it is read. -/
 theorem Solution.substituteVars_segment_entryStart_eq_wordMap (U : (ofEntries E).Solution)
     {x : X} (he : ∀ e ∈ E, ∀ e' ∈ E, e.1.1 = Sum.inl x → e'.1.1 = Sum.inl x →
       (e.2 = [] ↔ e'.2 = []))
@@ -404,7 +414,7 @@ theorem Solution.substituteVars_segment_entryStart_eq_wordMap (U : (ofEntries E)
 
 end Entries
 
-/-! ### Solutions of `Ω_T` give solutions of the system -/
+/-! ### Solutions of $`\Omega_T` give solutions of the system -/
 
 section Soundness
 
@@ -413,9 +423,9 @@ variable {X Z A H : Type*} [Group H]
 variable {E : List (((X ⊕ A) × Bool) × List ((Z ⊕ A) × Bool))} {ι : FreeGroup A →* H}
   {v : Fin (ofEntries E).numItems → H}
 
-/-- A point of `Ω_T*` determines values of the letters of `Z` under which every letter of the
-concatenated word evaluates to its item: the letters of `Z` by the basic equations of length one,
-the letters of `A^{±1}` by the coefficient equations. -/
+/-- A point of $`\Omega_T^*` determines values of the letters of {lean}`Z` under which every letter
+of the concatenated word evaluates to its item: the letters of {lean}`Z` by the basic equations of
+length one, the letters of $`A^{\pm1}` by the coefficient equations. -/
 private theorem exists_lift_mk_itemLetter (hv : v ∈ V ι (ofEntries E).toSystem) :
     ∃ ζ : Z → H, ∀ c, FreeGroup.lift (Sum.elim ζ (ι ∘ FreeGroup.of))
       (FreeGroup.mk [itemLetter E c]) = v c := by
@@ -442,7 +452,7 @@ private theorem exists_lift_mk_itemLetter (hv : v ∈ V ι (ofEntries E).toSyste
       Sum.elim_inr, Function.comp_apply, Bool.cond_true] at this
     simp [this]
 
-/-- Evaluating `h[i, j]` at the point is evaluating the corresponding subword of the concatenated
+/-- Evaluating $`h[i, j]` at the point is evaluating the corresponding subword of the concatenated
 word at the values of the letters. -/
 private theorem lift_mk_segment_true {ζ : Z → H}
     (hζ : ∀ c, FreeGroup.lift (Sum.elim ζ (ι ∘ FreeGroup.of)) (FreeGroup.mk [itemLetter E c]) =
@@ -457,7 +467,7 @@ private theorem lift_mk_segment_true {ζ : Z → H}
   simp [← hζ c]
 
 /-- Two entries of the same variable with nonempty words have the same value at a point of
-`Ω_T*`. -/
+$`\Omega_T^*`. -/
 private theorem lift_mk_segment_eq (hv : v ∈ V ι (ofEntries E).toSystem) {k k' : Fin E.length}
     (hk : E[k].1.1.isLeft) (heq : E[k].1.1 = E[k'].1.1) (hne : E[k].2 ≠ []) (hne' : E[k'].2 ≠ []) :
     FreeGroup.lift (Sum.elim v (ι ∘ FreeGroup.of)) (FreeGroup.mk
@@ -528,31 +538,33 @@ section Tables
 
 variable {X Z A : Type*}
 
-/-- The occurrences of letters in a system of words `r`: the pairs `(i, j)` with `j < |r i|`. -/
+/-- The occurrences of letters in a system of words {lean}`r`: the pairs $`(i, j)` with
+$`j < |r(i)|`.
+-/
 abbrev Occurrence {α : Type*} (r : List (List α)) : Type :=
   Σ i : Fin r.length, Fin r[i].length
 
-/-- The size `|S| = ∑ (l_i - 1) l_i` of a system of words of lengths `l_i`: it bounds the total
+/-- The size $`|S| = \sum (l_i - 1) l_i` of a system of words of lengths $`l_i`: it bounds the total
 length of the words of a partition table. -/
 def systemSize {α : Type*} (r : List (List α)) : ℕ :=
   (r.map fun w => (w.length - 1) * w.length).sum
 
-/-- The size of a system of words is `∑ (l_i - 1) l_i`, for the lengths `l_i` of its words. -/
+/-- The size of a system of words is $`\sum (l_i - 1) l_i`, for the lengths $`l_i` of its words. -/
 theorem systemSize_def {α : Type*} (r : List (List α)) :
     systemSize r = (r.map fun w => (w.length - 1) * w.length).sum := (rfl)
 
-/-- The empty system of words has size `0`. -/
+/-- The empty system of words has size $`0`. -/
 @[simp]
 theorem systemSize_nil {α : Type*} : systemSize ([] : List (List α)) = 0 := (rfl)
 
-/-- A system of words of total length `N` has size at most `(N - 1) N`. -/
+/-- A system of words of total length $`N` has size at most $`(N - 1) N`. -/
 theorem systemSize_le {α : Type*} (r : List (List α)) :
     systemSize r ≤ ((r.map List.length).sum - 1) * (r.map List.length).sum := by
   rw [systemSize_def, ← List.sum_map_mul_left]
   exact List.sum_le_sum fun w hw => Nat.mul_le_mul_right _
     (Nat.sub_le_sub_right (List.le_sum_of_mem (List.mem_map_of_mem hw)) 1)
 
-/-- Summing `l_i - 1` over the occurrences of a system of words gives its size. -/
+/-- Summing $`l_i - 1` over the occurrences of a system of words gives its size. -/
 theorem sum_occurrence_length_sub_one {α : Type*} (r : List (List α)) :
     ∑ o : Occurrence r, (r[o.1].length - 1) = systemSize r := by
   rw [systemSize, ← Fin.sum_univ_fun_getElem, Fintype.sum_sigma]
@@ -566,20 +578,20 @@ theorem exists_occurrence_of_mem {α : Type*} {r : List (List α)} {w : List α}
   obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hw
   exact ⟨⟨⟨i, hi⟩, ⟨j, hj⟩⟩, rfl⟩
 
-/-- A partition table (Kharlampovich–Myasnikov, §4.2) of a system of equations written as the
-words `r`: a reduced word `T o = V_{ij}` over `Z^{±1} ∪ A^{±1}` for each occurrence `o = (i, j)`,
-such that the product `V_{i1} ⋯ V_{il_i}` of each equation is trivial in `F(Z ∪ A)`, each
-`V_{ij}` has length at most `l_i - 1`, and `V_{ij} = a` for a constant occurrence `r_{ij} = a`.
-Moreover the words of two occurrences of the same letter are empty together, so that a variable
-sent to `1` has empty words at all its occurrences. -/
+/-- A partition table (Kharlampovich–Myasnikov, §4.2) of a system of equations written as the words
+{lean}`r`: a reduced word $`T o = V_{ij}` over $`Z^{\pm1} \cup A^{\pm1}` for each occurrence
+$`o = (i, j)`, such that the product $`V_{i_1} \cdots V_{il_i}` of each equation is trivial in
+$`F(Z \cup A)`, each $`V_{ij}` has length at most $`l_i - 1`, and $`V_{ij} = a` for a constant
+occurrence $`r_{ij} = a`. Moreover the words of two occurrences of the same letter are empty
+together, so that a variable sent to $`1` has empty words at all its occurrences. -/
 structure IsPartitionTable (r : List (List ((X ⊕ A) × Bool)))
     (T : Occurrence r → List ((Z ⊕ A) × Bool)) : Prop where
   /-- The word of each occurrence is reduced. -/
   isReduced (o : Occurrence r) : FreeGroup.IsReduced (T o)
-  /-- The product of the words of each equation is trivial in `F(Z ∪ A)`. -/
+  /-- The product of the words of each equation is trivial in $`F(Z \cup A)`. -/
   mk_flatMap_eq_one (i : Fin r.length) :
     FreeGroup.mk ((List.finRange r[i].length).flatMap fun j => T ⟨i, j⟩) = 1
-  /-- The word of an occurrence in an equation of length `l` has length at most `l - 1`. -/
+  /-- The word of an occurrence in an equation of length $`l` has length at most $`l - 1`. -/
   length_le (o : Occurrence r) : (T o).length ≤ r[o.1].length - 1
   /-- The word of a constant occurrence is that constant. -/
   eq_of_eq_inr (o : Occurrence r) {a : A} (h : r[o.1][o.2].1 = Sum.inr a) :
@@ -588,7 +600,7 @@ structure IsPartitionTable (r : List (List ((X ⊕ A) × Bool)))
   eq_nil_iff (o o' : Occurrence r) (h : r[o.1][o.2].1 = r[o'.1][o'.2].1) :
     T o = [] ↔ T o' = []
 
-/-- The entries `(r_{ij}, V_{ij})` of a table, equation by equation. -/
+/-- The entries $`(r_{ij}, V_{ij})` of a table, equation by equation. -/
 def tableEntries (r : List (List ((X ⊕ A) × Bool))) (T : Occurrence r → List ((Z ⊕ A) × Bool)) :
     List (((X ⊕ A) × Bool) × List ((Z ⊕ A) × Bool)) :=
   (List.finRange r.length).flatMap fun i =>
@@ -677,8 +689,8 @@ theorem length_flatMap_tableEntries :
   simp [tableEntries, List.flatMap_assoc, List.flatMap_map, List.length_flatMap,
     Fin.sum_univ_def]
 
-/-- Renaming the letters of `Z` in a partition table gives a partition table, provided the renamed
-words are reduced. -/
+/-- Renaming the letters of {lean}`Z` in a partition table gives a partition table, provided the
+renamed words are reduced. -/
 theorem IsPartitionTable.map {Z' : Type*} (hT : IsPartitionTable r T) (f : Z → Z')
     (hf : ∀ o, FreeGroup.IsReduced ((T o).map (Prod.map (Sum.map f id) id))) :
     IsPartitionTable r fun o => (T o).map (Prod.map (Sum.map f id) id) where
@@ -700,7 +712,7 @@ theorem IsPartitionTable.nil (h : ∀ (o : Occurrence r) (a : A), r[o.1][o.2].1 
   eq_of_eq_inr o a ha := (h o a ha).elim
   eq_nil_iff _ _ _ := Iff.rfl
 
-/-- The words of a partition table of a system of size `0` are empty. -/
+/-- The words of a partition table of a system of size $`0` are empty. -/
 theorem IsPartitionTable.eq_nil_of_systemSize_eq_zero (hT : IsPartitionTable r T)
     (h : systemSize r = 0) (o : Occurrence r) : T o = [] := by
   rw [← List.length_eq_zero_iff, ← Nat.le_zero, ← h, ← sum_occurrence_length_sub_one]
@@ -708,7 +720,7 @@ theorem IsPartitionTable.eq_nil_of_systemSize_eq_zero (hT : IsPartitionTable r T
     (Finset.single_le_sum (f := fun o : Occurrence r => r[o.1].length - 1)
       (fun _ _ => Nat.zero_le _) (Finset.mem_univ o))
 
-/-- In a partition table, the letter `y` of a one-letter word `[y]` of the system has an
+/-- In a partition table, the letter {lean}`y` of a one-letter word $`[y]` of the system has an
 occurrence with the empty word. -/
 theorem IsPartitionTable.exists_occurrence_with_word_eq_nil_of_singleton_mem
     (hT : IsPartitionTable r T) {y : (X ⊕ A) × Bool} (hy : [y] ∈ r) :
@@ -718,9 +730,9 @@ theorem IsPartitionTable.exists_occurrence_with_word_eq_nil_of_singleton_mem
   refine ⟨⟨⟨i, hi⟩, ⟨0, h⟩⟩, by simp [hw], List.eq_nil_of_length_eq_zero ?_⟩
   simpa [hw] using hT.length_le ⟨⟨i, hi⟩, ⟨0, h⟩⟩
 
-/-- **Kharlampovich–Myasnikov, §4.2.** At most `|S|` letters of `Z` occur in a partition table of
-a system of size `|S|`, so for `|S| > 0` they can be renamed injectively by elements of
-`Fin |S|`. -/
+/-- *Kharlampovich–Myasnikov, §4.2.* At most $`|S|` letters of {lean}`Z` occur in a partition table
+of a system of size $`|S|`, so for $`|S| > 0` they can be renamed injectively by elements of
+$`\operatorname{Fin}(|S|)`. -/
 theorem IsPartitionTable.exists_injOn_fin (hT : IsPartitionTable r T) (hn : 0 < systemSize r) :
     ∃ f : Z → Fin (systemSize r), Set.InjOn f {z | ∃ o b, (Sum.inl z, b) ∈ T o} := by
   classical
@@ -742,7 +754,7 @@ theorem IsPartitionTable.exists_injOn_fin (hT : IsPartitionTable r T) (hn : 0 < 
 /-! ### The cancellation family -/
 
 variable (r) in
-/-- **Kharlampovich–Myasnikov, Lemma 13(1).** A system of words over finite alphabets has finitely
+/-- *Kharlampovich–Myasnikov, Lemma 13(1).* A system of words over finite alphabets has finitely
 many partition tables: their words have bounded length. -/
 theorem finite_setOf_isPartitionTable [Finite Z] [Finite A] :
     {T : Occurrence r → List ((Z ⊕ A) × Bool) | IsPartitionTable r T}.Finite :=
@@ -750,9 +762,10 @@ theorem finite_setOf_isPartitionTable [Finite Z] [Finite A] :
     fun T (hT : IsPartitionTable r T) o => hT.length_le o
 
 variable (r) in
-/-- The cancellation family of a system of equations written as the words `r`: the finite set of
-its partition tables with letters `Z = {0, …, |S| - 1}`. Each member `T` gives the generalised
-equation `ofEntries (tableEntries r T)` and the word maps `wordMap (tableEntries r T)`. -/
+/-- The cancellation family of a system of equations written as the words {lean}`r`: the finite set
+of its partition tables with letters $`Z = \{0, \dots, |S| - 1\}`. Each member $`T` gives the
+generalised equation {forward_lean}`ofEntries (tableEntries r T)` and the word maps
+{forward_lean}`wordMap (tableEntries r T)`. -/
 noncomputable def cancellationFamily [Finite A] :
     Finset (Occurrence r → List ((Fin (systemSize r) ⊕ A) × Bool)) :=
   (finite_setOf_isPartitionTable r).toFinset
@@ -766,8 +779,8 @@ theorem mem_cancellationFamily [Finite A]
   rfl
 
 variable (r) in
-/-- **Kharlampovich–Myasnikov, Lemma 13(1).** A system of size `|S|` over an alphabet `A` has at
-most `(2 (|S| + |A|) + 1) ^ |S|` partition tables. -/
+/-- *Kharlampovich–Myasnikov, Lemma 13(1).* A system of size $`|S|` over an alphabet {lean}`A` has
+at most $`(2 (|S| + |A|) + 1)^{|S|}` partition tables. -/
 theorem card_cancellationFamily_le [Finite A] :
     (cancellationFamily r).card ≤ (2 * (systemSize r + Nat.card A) + 1) ^ systemSize r := by
   classical
@@ -792,13 +805,13 @@ theorem card_cancellationFamily_le [Finite A] :
   refine Finset.prod_congr rfl fun o _ => ?_
   simp [mul_comm]
 
-/-- The generalised equation of a partition table has at most `|S|` items. -/
+/-- The generalised equation of a partition table has at most $`|S|` items. -/
 theorem IsPartitionTable.numItems_ofEntries_le (hT : IsPartitionTable r T) :
     (ofEntries (tableEntries r T)).numItems ≤ systemSize r := by
   rw [← sum_occurrence_length_sub_one]
   exact length_flatMap_tableEntries.trans_le (Finset.sum_le_sum fun o _ => hT.length_le o)
 
-/-- The word maps of a partition table have length at most `|S|`. -/
+/-- The word maps of a partition table have length at most $`|S|`. -/
 theorem IsPartitionTable.length_wordMap_le (hT : IsPartitionTable r T) (x : X) :
     (wordMap (tableEntries r T) x).length ≤ systemSize r :=
   (GenEq.length_wordMap_le _ x).trans hT.numItems_ofEntries_le
@@ -818,9 +831,10 @@ theorem IsPartitionTable.length_wordMap_le_sum (hT : IsPartitionTable r T) (x : 
   · rw [wordMap_eq_nil _ (by simpa using h)]
     exact Nat.zero_le _
 
-/-- **Kharlampovich–Myasnikov, Lemma 14(4).** If `v` is a solution of the system `Ω_T*` of the
-generalised equation of a partition table `T` in a group `H` over `F(A)`, then the word maps give
-the solution `x ↦ P_x(v)` of the system of equations `r` in `H`. -/
+/-- *Kharlampovich–Myasnikov, Lemma 14(4).* If {lean}`v` is a solution of the system $`\Omega_T^*`
+of the generalised equation of a partition table {lean}`T` in a group {lean}`H` over $`F(A)`, then
+the word maps give the solution $`x \mapsto P_x(v)` of the system of equations {lean}`r` in
+{lean}`H`. -/
 theorem IsPartitionTable.eval_eq_one_of_mem_V (hT : IsPartitionTable r T) {H : Type*} [Group H]
     {ι : FreeGroup A →* H} {v : Fin (ofEntries (tableEntries r T)).numItems → H}
     (hv : v ∈ V ι (ofEntries (tableEntries r T)).toSystem) {w : List ((X ⊕ A) × Bool)}
@@ -846,8 +860,8 @@ theorem IsPartitionTable.eval_eq_one_of_mem_V (hT : IsPartitionTable r T) {H : T
   rw [hfst, hsnd, map_one] at this
   simpa [EqIneqSystem.eval_eq_lift] using this
 
-/-- A solution `U` of the generalised equation of a partition table gives, through the word maps,
-the solution `x ↦ P_x(U)` of the system of equations `r` in `F(A)`. -/
+/-- A solution {lean}`U` of the generalised equation of a partition table gives, through the word
+maps, the solution $`x \mapsto P_x(U)` of the system of equations {lean}`r` in $`F(A)`. -/
 theorem IsPartitionTable.eval_substituteVars_eq_one (hT : IsPartitionTable r T)
     (U : (ofEntries (tableEntries r T)).Solution) {w : List ((X ⊕ A) × Bool)} (hw : w ∈ r) :
     EqIneqSystem.eval (fun x => FreeGroup.mk (substituteVars U.word (wordMap (tableEntries r T) x)))
@@ -857,7 +871,7 @@ theorem IsPartitionTable.eval_substituteVars_eq_one (hT : IsPartitionTable r T)
 
 end Tables
 
-/-! ### Solutions from words for the letters of `Z` -/
+/-! ### Solutions from words for the letters of $`Z` -/
 
 section LetterWords
 
@@ -865,30 +879,32 @@ variable {X Z A : Type*}
 
 variable (E : List (((X ⊕ A) × Bool) × List ((Z ⊕ A) × Bool))) (w : Z → List (A × Bool))
 
-/-- The word of an item of `ofEntries E` when each letter `z` of `Z` is given the word `w z`: an
-item carrying `z ^ ±1` gets `(w z) ^ ±1`, and an item carrying a letter of `A^{±1}` gets that
-letter. -/
+/-- The word of an item of {lean}`ofEntries E` when each letter $`z` of {lean}`Z` is given the word
+$`w(z)`: an item carrying $`z^{\pm 1}` gets $`w(z)^{\pm 1}`, and an item carrying a letter of
+$`A^{\pm1}` gets that letter. -/
 def itemWord (c : Fin (ofEntries E).numItems) : List (A × Bool) :=
   substituteVars w [itemLetter E c]
 
-/-- The word of an item is its letter with the words `w z` substituted for the letters of `Z`. -/
+/-- The word of an item is its letter with the words $`w(z)` substituted for the letters of
+{lean}`Z`.
+-/
 theorem itemWord_def (c : Fin (ofEntries E).numItems) :
     itemWord E w c = substituteVars w [itemLetter E c] :=
   (rfl)
 
-/-- An item carrying the letter `z ^ s` of `Z^{±1}` gets the word `(w z) ^ s`. -/
+/-- An item carrying the letter $`z^s` of $`Z^{\pm1}` gets the word $`(w z)^s`. -/
 theorem itemWord_of_itemLetter_eq_inl {c : Fin (ofEntries E).numItems} {z : Z} {s : Bool}
     (hc : itemLetter E c = (Sum.inl z, s)) :
     itemWord E w c = cond s (w z) (FreeGroup.invRev (w z)) := by
   cases s <;> simp [itemWord_def, hc]
 
-/-- An item carrying the letter `a ^ s` of `A^{±1}` gets the one-letter word `a ^ s`. -/
+/-- An item carrying the letter $`a^s` of $`A^{\pm1}` gets the one-letter word $`a^s`. -/
 theorem itemWord_of_itemLetter_eq_inr {c : Fin (ofEntries E).numItems} {a : A} {s : Bool}
     (hc : itemLetter E c = (Sum.inr a, s)) : itemWord E w c = [(a, s)] := by
   simp [itemWord_def, hc]
 
 /-- The words of the items between two boundaries spell the corresponding subword of the
-concatenated word, with the letters of `Z` replaced by their words. -/
+concatenated word, with the letters of {lean}`Z` replaced by their words. -/
 theorem substituteVars_itemWord_segment (i j : ℕ) :
     substituteVars (itemWord E w) ((ofEntries E).segment i j true) =
       substituteVars w (((E.flatMap Prod.snd).take j).drop i) := by
@@ -898,8 +914,8 @@ theorem substituteVars_itemWord_segment (i j : ℕ) :
   funext c
   simp [itemWord_def, FreeGroup.substituteVars]
 
-/-- The items spanned by the word of an entry carrying a letter with sign `s` spell the substituted
-word of the entry, raised to `s`. -/
+/-- The items spanned by the word of an entry carrying a letter with sign {lean}`s` spell the
+substituted word of the entry, raised to {lean}`s`. -/
 theorem substituteVars_itemWord_entry {k : ℕ} (hk : k < E.length) (s : Bool) :
     substituteVars (itemWord E w)
         ((ofEntries E).segment (entryStart E k) (entryStart E (k + 1)) s) =
@@ -914,10 +930,10 @@ private theorem substituteVars_itemWord_singleton {c : Fin (ofEntries E).numItem
     substituteVars (itemWord E w) [(Sum.inl c, s)] = w z := by
   cases s <;> simp [itemWord_of_itemLetter_eq_inl E w hc, FreeGroup.invRev_invRev]
 
-/-- The solution of `ofEntries E` given by words `w z` for the letters of `Z` that are nonempty
-and reduced for every letter `z` occurring in the concatenated word, provided that the substituted
-words of the entries of each variable with nonempty words are reduced and agree, raised to the
-signs of the occurrences. -/
+/-- The solution of {lean}`ofEntries E` given by words $`w(z)` for the letters of {lean}`Z` that are
+nonempty and reduced for every letter $`z` occurring in the concatenated word, provided that the
+substituted words of the entries of each variable with nonempty words are reduced and agree, raised
+to the signs of the occurrences. -/
 def Solution.ofLetterWords
     (hw : ∀ c z s, itemLetter E c = (Sum.inl z, s) → FreeGroup.IsReduced (w z))
     (hw₀ : ∀ c z s, itemLetter E c = (Sum.inl z, s) → w z ≠ [])
@@ -954,7 +970,7 @@ def Solution.ofLetterWords
       rw [substituteVars_itemWord_singleton E w hc, substituteVars_itemWord_singleton E w hc'],
     fun c a s hc => by simp [itemWord_of_itemLetter_eq_inr E w hc]⟩
 
-/-- The words of the items of `Solution.ofLetterWords` are given by `itemWord`. -/
+/-- The words of the items of {name}`Solution.ofLetterWords` are given by {name}`itemWord`. -/
 @[simp]
 theorem Solution.word_ofLetterWords (hw hw₀ hred heq) :
     (Solution.ofLetterWords E w hw hw₀ hred heq).word = itemWord E w :=
@@ -983,11 +999,11 @@ theorem ofEntries_tableEntries_nil {X Z A : Type*}
     ofEntries (tableEntries [] T) = empty :=
   eq_empty_of_numItems_eq_zero rfl
 
-/-- The equation `x a⁻¹ = 1` over `F(a, b)`, with `x = 0` and `a = 0`. -/
+/-- The equation $`x a^{-1} = 1` over $`F(a, b)`, with $`x = 0` and $`a = 0`. -/
 private abbrev xEqA : List (List ((Fin 2 ⊕ Fin 2) × Bool)) :=
   [[(Sum.inl 0, true), (Sum.inr 0, false)]]
 
-/-- The partition table `(a, a⁻¹)` of `x a⁻¹ = 1`. -/
+/-- The partition table $`(a, a^{-1})` of $`x a^{-1} = 1`. -/
 private def xEqATable (o : Occurrence xEqA) : List ((Fin (systemSize xEqA) ⊕ Fin 2) × Bool) :=
   [(Sum.inr 0, decide (o.2.val = 0))]
 

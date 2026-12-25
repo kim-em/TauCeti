@@ -7,16 +7,20 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.Coxeter.DynkinType
 import TauCeti.GroupTheory.Coxeter.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Coxeter types
 
-Valid names in `TauCeti.FiniteCoxeterType` index the connected diagrams in Davis,
-*The Geometry and Topology of Coxeter Groups*, Table 6.1, omitting low-rank coincidences.
-For valid `I m` the parameter is the edge label, two more than Mathlib's parameter.
+Valid names in {forward}`TauCeti.FiniteCoxeterType` index the connected diagrams in Davis, _The
+Geometry and Topology of Coxeter Groups_, Table 6.1, omitting low-rank coincidences. For valid
+{forward_lean (ns := TauCeti.FiniteCoxeterType)}`I m` the parameter is the edge label, two more than
+Mathlib's parameter.
 
-`TauCeti.DynkinType.toFiniteCoxeterType` forgets the orientation of multiple edges.
-It preserves the entries of `TauCeti.DynkinType.coxeterMatrix`, including the native
+{forward}`TauCeti.DynkinType.toFiniteCoxeterType` forgets the orientation of multiple edges.
+It preserves the entries of {name}`TauCeti.DynkinType.coxeterMatrix`, including the native
 numbering of D with short arms at nodes 0 and 1 in ranks at least four.
 Both B and C map to B, and G₂ maps to I 6. The valid types outside the image
 of valid Dynkin types are H₃, H₄ and the valid dihedral types other than I 6.
@@ -29,18 +33,19 @@ public section
 namespace TauCeti
 
 /-- Names for irreducible finite Coxeter systems, with parameter bounds given by
-`FiniteCoxeterType.Valid`. -/
+{forward}`FiniteCoxeterType.Valid`. -/
 inductive FiniteCoxeterType where
   | A (n : ℕ) | B (n : ℕ) | D (n : ℕ)
   | E6 | E7 | E8 | F4 | H3 | H4
-  /-- The dihedral type with edge label `m`, valid for `5 ≤ m`.
-  Its matrix is `CoxeterMatrix.I (m - 2)`. -/
+  /-- The dihedral type with edge label {lean}`m`, valid for $`5 \le m`.
+  Its matrix is {lean}`CoxeterMatrix.I (m - 2)`. -/
   | I (m : ℕ)
   deriving DecidableEq
 
 namespace FiniteCoxeterType
 
-/-- The number of generators. Exposed so the index of a standard matrix reduces to `Fin n`. -/
+/-- The number of generators. Exposed so the index of a standard matrix reduces to
+{forward_lean}`Fin n`. -/
 @[expose] def rank : FiniteCoxeterType → ℕ
   | A n | B n => n
   | D n => (DynkinType.D n).rank
@@ -60,7 +65,7 @@ namespace FiniteCoxeterType
 @[simp] lemma rank_I (m : ℕ) : (I m).rank = 2 := rfl
 
 /-- Parameter ranges for distinct irreducible types. In rank two, labels 3 and 4
-are represented by `A 2` and `B 2`. -/
+are represented by {lean}`A 2` and {lean}`B 2`. -/
 def Valid : FiniteCoxeterType → Prop
   | A n => 1 ≤ n
   | B n => 2 ≤ n
@@ -91,8 +96,8 @@ lemma rank_pos {t : FiniteCoxeterType} (ht : t.Valid) : 0 < t.rank := by
   cases t <;> simp_all <;> omega
 
 /-- The standard matrix in Mathlib's numbering except for D, where the native
-Dynkin numbering places the fork at 2 for ranks at least four. For `I m`,
-Mathlib's parameter is `m - 2`, with subtraction truncated at zero. -/
+Dynkin numbering places the fork at 2 for ranks at least four. For {forward_lean}`I m`,
+Mathlib's parameter is $`m - 2`, with subtraction truncated at zero. -/
 def coxeterMatrix : (t : FiniteCoxeterType) → CoxeterMatrix (Fin t.rank)
   | A n => CoxeterMatrix.A n
   | B n => CoxeterMatrix.B n

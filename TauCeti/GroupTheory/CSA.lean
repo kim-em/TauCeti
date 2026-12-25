@@ -9,6 +9,8 @@ public import Mathlib.GroupTheory.Commutator.Basic
 public import TauCeti.Algebra.Group.Subgroup.Centralizer
 public import TauCeti.GroupTheory.TrivialIntersection
 
+set_option doc.verso true
+
 /-!
 # CSA groups
 
@@ -16,43 +18,42 @@ A group is CSA if its maximal abelian subgroups are malnormal. The centralizer o
 element in such a group is its unique maximal abelian subgroup containing that element. In
 particular, commutation is transitive through a nonidentity element: the centralizer of a
 nonidentity element is abelian, every subset of it containing a nonidentity element has the same
-centralizer, and every entry of a list of nonidentity elements in which
-consecutive entries commute commutes with the product of the list. Also, if `a`, `x`, `y`, `b`
-commute in a chain but `a` and `b` do not commute, then `x = 1` or `y = 1`. In a torsion-free
-commutative-transitive group roots are unique, no nonidentity element is conjugate to its
-inverse, and in the nonabelian case every nonidentity conjugacy class is infinite. In a
-torsion-free CSA group, conjugates of nontrivial powers of `u ≠ 1` by elements of different
-cosets of the centralizer of `u` do not commute, and on any finite index set powers `c x` of an
-element outside that centralizer can be chosen so that `(c x)⁻¹ * h * c x'` avoids the
-centralizer for distinct indices when `h = 1` and for all indices when `h` is a prescribed
-nonidentity element of a finite set. A group is CSA exactly when it is commutative transitive
-and every nonidentity element commuting with one of its conjugates `g * x * g⁻¹` commutes with
-`g`. Consequently, given two noncommuting elements `a` and `b`, the
-disjunction `x = 1 ∨ y = 1` is equivalent to `x` commuting with `y`, `a * y * a⁻¹` and
-`b * y * b⁻¹`. A failure of either condition is witnessed by a nonidentity element together with a
-nontrivial commutator, so both conditions pass to any group in which every pair of nonidentity
-elements survives under one homomorphism to a CSA group. This is how fully residually free groups
-inherit the CSA property from free groups. These properties are useful for the centralizers and
-equations of free groups and limit groups.
+centralizer, and every entry of a list of nonidentity elements in which consecutive entries commute
+commutes with the product of the list. Also, if $`a`, $`x`, $`y`, $`b` commute in a chain but $`a`
+and $`b` do not commute, then $`x = 1` or $`y = 1`. In a torsion-free commutative-transitive group
+roots are unique, no nonidentity element is conjugate to its inverse, and in the nonabelian case
+every nonidentity conjugacy class is infinite. In a torsion-free CSA group, conjugates of nontrivial
+powers of $`u \ne 1` by elements of different cosets of the centralizer of $`u` do not commute, and
+on any finite index set powers $`c(x)` of an element outside that centralizer can be chosen so that
+$`c(x)^{-1} \cdot h \cdot c(x')` avoids the centralizer for distinct indices when $`h = 1` and for
+all indices when $`h` is a prescribed nonidentity element of a finite set. A group is CSA exactly
+when it is commutative transitive and every nonidentity element commuting with one of its conjugates
+$`g \cdot x \cdot g^{-1}` commutes with $`g`. Consequently, given two noncommuting elements $`a` and
+$`b`, the disjunction $`x = 1 \lor y = 1` is equivalent to $`x` commuting with $`y`,
+$`a \cdot y \cdot a^{-1}` and $`b \cdot y \cdot b^{-1}`. A failure of either condition is witnessed
+by a nonidentity element together with a nontrivial commutator, so both conditions pass to any group
+in which every pair of nonidentity elements survives under one homomorphism to a CSA group. This is
+how fully residually free groups inherit the CSA property from free groups. These properties are
+useful for the centralizers and equations of free groups and limit groups.
 
-A nonabelian CSA group has no element of order two ([MR], §6, Remark 7), and in it every
+A nonabelian CSA group has no element of order two (\[MR\], §6, Remark 7), and in it every
 nonidentity element has a conjugate that does not commute with a given nonidentity element. A list
 of nonidentity elements of a CSA group in which some two consecutive entries do not commute can be
 conjugated entry by entry, keeping its product, into a list in which no two consecutive entries
-commute ([VAR-I], Proposition 3 and Lemma 10); this is how solutions of quadratic equations are
-moved into general position. Where [VAR-I] conjugates two consecutive entries by a large power of
+commute (\[VAR-I\], Proposition 3 and Lemma 10); this is how solutions of quadratic equations are
+moved into general position. Where \[VAR-I\] conjugates two consecutive entries by a large power of
 their product, the first or the second power suffices here, so no big-powers property is needed;
 the absence of involutions makes the second power nontrivial.
 
-The definition follows Baumslag, Myasnikov and Remeslennikov, *Algebraic geometry over groups I*,
+The definition follows Baumslag, Myasnikov and Remeslennikov, _Algebraic geometry over groups I_,
 §§1–2.
 
 ## References
 
-* [MR] A. G. Myasnikov, V. N. Remeslennikov, *Exponential groups. II. Extensions of centralizers and
-  tensor completion of CSA-groups*, Internat. J. Algebra Comput. 6 (1996); §6, Remark 7 of the
+* \[MR\] A. G. Myasnikov, V. N. Remeslennikov, *Exponential groups. II. Extensions of centralizers
+  and tensor completion of CSA-groups*, Internat. J. Algebra Comput. 6 (1996); §6, Remark 7 of the
   preprint arXiv:math/9507203.
-* [VAR-I] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
+* \[VAR-I\] O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I:
   Irreducibility of quadratic equations and Nullstellensatz*, J. Algebra 200 (1998), §2,
   Proposition 3 and Lemma 10.
 -/
@@ -150,7 +151,7 @@ theorem isCommTransitive_iff_centralizer_isMulCommutative :
     exact (commute_iff_eq _ _).mpr
       ((isMulCommutative_iff_of_setLike.mp (h y hy)) x hx z hz)
 
-/-- In a commutative-transitive group, elements of the centralizer of `d ≠ 1` commute with each
+/-- In a commutative-transitive group, elements of the centralizer of $`d \ne 1` commute with each
 other. -/
 theorem IsCommTransitive.commute_of_mem_centralizer_singleton (hG : IsCommTransitive G)
     {d g h : G} (hd : d ≠ 1) (hg : g ∈ Subgroup.centralizer {d})
@@ -158,8 +159,8 @@ theorem IsCommTransitive.commute_of_mem_centralizer_singleton (hG : IsCommTransi
   have := isCommTransitive_iff_centralizer_isMulCommutative.1 hG d hd
   setLike_mul_comm hg hh
 
-/-- In a commutative-transitive group, a subset of the centralizer of `d ≠ 1` that contains a
-nonidentity element has the same centralizer as `d`. -/
+/-- In a commutative-transitive group, a subset of the centralizer of $`d \ne 1` that contains a
+nonidentity element has the same centralizer as {lean}`d`. -/
 theorem IsCommTransitive.centralizer_eq_centralizer_singleton (hG : IsCommTransitive G)
     {d g : G} {S : Set G} (hd : d ≠ 1) (hS : S ⊆ Subgroup.centralizer {d}) (hgS : g ∈ S)
     (hg : g ≠ 1) : Subgroup.centralizer S = Subgroup.centralizer {d} := by
@@ -169,8 +170,8 @@ theorem IsCommTransitive.centralizer_eq_centralizer_singleton (hG : IsCommTransi
   exact (isCommTransitive_iff G).1 hG _ _ _ hg (Subgroup.mem_centralizer_iff.1 hh g hgS).symm
     (Subgroup.mem_centralizer_singleton_iff.1 (hS hgS))
 
-/-- In a commutative-transitive group, every entry of a `Commute`-chain of nonidentity elements
-commutes with the product of the chain. -/
+/-- In a commutative-transitive group, every entry of a {name}`Commute`-chain of nonidentity
+elements commutes with the product of the chain. -/
 theorem IsCommTransitive.commute_list_prod_of_isChain (hG : IsCommTransitive G) {l : List G}
     (hl : l.IsChain Commute) (h1 : ∀ g ∈ l, g ≠ 1) {g : G} (hg : g ∈ l) : Commute g l.prod := by
   -- Commutation between nonidentity elements is transitive.
@@ -187,9 +188,9 @@ theorem IsCSA.isCommTransitive (hG : IsCSA G) : IsCommTransitive G :=
   isCommTransitive_iff_centralizer_isMulCommutative.mpr
     (fun _ hy => hG.centralizer_isMulCommutative hy)
 
-/-- **Elementwise characterization of CSA groups.** A group is CSA exactly when commutation is
-transitive through nonidentity elements and every nonidentity element `x` commuting with a
-conjugate `g * x * g⁻¹` commutes with `g`. -/
+/-- *Elementwise characterization of CSA groups.* A group is CSA exactly when commutation is
+transitive through nonidentity elements and every nonidentity element $`x` commuting with a
+conjugate $`g \cdot x \cdot g^{-1}` commutes with $`g`. -/
 theorem isCSA_iff_isCommTransitive_and_commute_conj :
     IsCSA G ↔ IsCommTransitive G ∧
       ∀ x g : G, x ≠ 1 → Commute x (g * x * g⁻¹) → Commute x g := by
@@ -214,9 +215,9 @@ theorem isCSA_iff_isCommTransitive_and_commute_conj :
     rw [hMC, Subgroup.mem_centralizer_singleton_iff]
     exact (hconj x g hx ((commute_iff_eq _ _).2 (setLike_mul_comm hxM hgxM))).eq.symm
 
-/-- In a CSA group, if a nonidentity element `x` of the centralizer of `u` commutes with a
-conjugate `g * y * g⁻¹` of another nonidentity element `y` of that centralizer, then `g`
-centralizes `u`. -/
+/-- In a CSA group, if a nonidentity element {lean}`x` of the centralizer of {lean}`u` commutes with
+a conjugate $`g \cdot y \cdot g^{-1}` of another nonidentity element {lean}`y` of that centralizer,
+then {lean}`g` centralizes {lean}`u`. -/
 theorem IsCSA.mem_centralizer_of_commute_conj (hG : IsCSA G) {u x y g : G}
     (hx : x ∈ Subgroup.centralizer {u}) (hx1 : x ≠ 1) (hy : y ∈ Subgroup.centralizer {u})
     (hy1 : y ≠ 1) (h : Commute x (g * y * g⁻¹)) : g ∈ Subgroup.centralizer {u} := by
@@ -233,8 +234,8 @@ theorem IsCSA.mem_centralizer_of_commute_conj (hG : IsCSA G) {u x y g : G}
       (Subgroup.mem_centralizer_singleton_iff.2 h.eq.symm)
   exact (hT g x u hx1 (Subgroup.mem_centralizer_singleton_iff.1 hg) hx).eq
 
-/-- In a CSA group, an element conjugating `u` into its own centralizer centralizes `u`: if
-`g⁻¹ * u * g` commutes with `u`, then so does `g`. -/
+/-- In a CSA group, an element conjugating {lean}`u` into its own centralizer centralizes {lean}`u`:
+if $`g^{-1} \cdot u \cdot g` commutes with {lean}`u`, then so does {lean}`g`. -/
 theorem IsCSA.mem_centralizer_of_conj_mem_centralizer (hG : IsCSA G) {u g : G}
     (h : g⁻¹ * u * g ∈ Subgroup.centralizer {u}) : g ∈ Subgroup.centralizer {u} := by
   rcases eq_or_ne u 1 with rfl | hu
@@ -244,8 +245,8 @@ theorem IsCSA.mem_centralizer_of_conj_mem_centralizer (hG : IsCSA G) {u g : G}
   rw [inv_inv, commute_iff_eq]
   exact (Subgroup.mem_centralizer_singleton_iff.1 h).symm
 
-/-- In a torsion-free CSA group, conjugates of nonzero powers of `u` by `y` and `y'` do not
-commute unless `y⁻¹ * y'` centralizes `u`. -/
+/-- In a torsion-free CSA group, conjugates of nonzero powers of {lean}`u` by {lean}`y` and
+{lean}`y'` do not commute unless $`y^{-1} \cdot y'` centralizes {lean}`u`. -/
 theorem IsCSA.not_commute_conj_zpow (hG : IsCSA G) [IsMulTorsionFree G] {u y y' : G}
     {e e' : ℤ} (he : e ≠ 0) (he' : e' ≠ 0)
     (hy : y⁻¹ * y' ∉ Subgroup.centralizer {u}) :
@@ -261,9 +262,9 @@ theorem IsCSA.not_commute_conj_zpow (hG : IsCSA G) [IsMulTorsionFree G] {u y y' 
   convert h using 1
   group
 
-/-- In a CSA group, if some element lies outside the centralizer `C_G(u)` of `u ≠ 1`, then `G` is
-not covered by two left cosets `a * C_G(u)` and `b * C_G(u)`; this uses malnormality of
-`C_G(u)`. -/
+/-- In a CSA group, if some element lies outside the centralizer $`C_G(u)` of $`u \ne 1`, then
+{lean}`G` is not covered by two left cosets $`a \cdot C_G(u)` and $`b \cdot C_G(u)`; this uses
+malnormality of $`C_G(u)`. -/
 theorem IsCSA.exists_inv_mul_notMem_centralizer (hG : IsCSA G) {u g : G} (hu : u ≠ 1)
     (hg : g ∉ Subgroup.centralizer {u}) (a b : G) :
     ∃ W, a⁻¹ * W ∉ Subgroup.centralizer {u} ∧ b⁻¹ * W ∉ Subgroup.centralizer {u} := by
@@ -278,10 +279,10 @@ theorem IsCSA.exists_inv_mul_notMem_centralizer (hG : IsCSA G) {u g : G} (hu : u
     · exact (hG.centralizer_isTISubgroup u).conj_notMem (g := (a⁻¹ * b)⁻¹)
         (fun h' => hd (by simpa using inv_mem h')) hu' hu (by simpa [mul_assoc] using h)
 
-/-- In a torsion-free CSA group, given `v` outside `C_G(u)`, one can choose powers of `v` whose
-mixed products `(v ^ n x)⁻¹ * h * v ^ n x'` avoid `C_G(u)` for distinct indices in the finite set
-`s` when `h = 1`, and for all indices in `s` when `h` is a prescribed nonidentity element of the
-finite set `T`. -/
+/-- In a torsion-free CSA group, given {lean}`v` outside $`C_G(u)`, one can choose powers of
+{lean}`v` whose mixed products $`(v^{n(x)})^{-1} \cdot h \cdot v^{n(x')}` avoid $`C_G(u)` for
+distinct indices in the finite set {lean}`s` when $`h = 1`, and for all indices in {lean}`s` when
+$`h` is a prescribed nonidentity element of the finite set {lean}`T`. -/
 theorem IsCSA.exists_inv_pow_mul_mul_pow_notMem_centralizer (hG : IsCSA G) [IsMulTorsionFree G]
     {ι : Type*} {u v : G} (hv : v ∉ Subgroup.centralizer {u}) (s : Finset ι)
     (T : Set G) (hT : T.Finite) :
@@ -291,9 +292,10 @@ theorem IsCSA.exists_inv_pow_mul_mul_pow_notMem_centralizer (hG : IsCSA G) [IsMu
   exact (hG.centralizer_isTISubgroup u).exists_inv_pow_mul_mul_pow_notMem hv
     (not_isOfFinOrder_of_isMulTorsionFree hv1) s T hT
 
-/-- In a CSA group with two noncommuting elements `a` and `b`, an element `x` is trivial or `y`
-is trivial exactly when `x` commutes with `y`, `a * y * a⁻¹` and `b * y * b⁻¹`. This expresses
-the disjunction `x = 1 ∨ y = 1` by three equations. -/
+/-- In a CSA group with two noncommuting elements {lean}`a` and {lean}`b`, an element {lean}`x` is
+trivial or {lean}`y` is trivial exactly when {lean}`x` commutes with {lean}`y`,
+$`a \cdot y \cdot a^{-1}` and $`b \cdot y \cdot b^{-1}`. This expresses the disjunction
+$`x = 1 \lor y = 1` by three equations. -/
 theorem IsCSA.eq_one_or_eq_one_iff_commute_conj (hG : IsCSA G) {a b x y : G}
     (hab : ¬Commute a b) :
     x = 1 ∨ y = 1 ↔ Commute x y ∧ Commute x (a * y * a⁻¹) ∧ Commute x (b * y * b⁻¹) := by
@@ -307,8 +309,9 @@ theorem IsCSA.eq_one_or_eq_one_iff_commute_conj (hG : IsCSA G) {a b x y : G}
   have hyb : Commute y b := hconj y b hy (hT y x _ hx hxy.symm hxb)
   exact hab (hT a y b hy hya.symm hyb)
 
-/-- In a commutative-transitive group, if `a` commutes with `x`, `x` with `y` and `y` with `b`,
-but `a` and `b` do not commute, then `x = 1` or `y = 1`. -/
+/-- In a commutative-transitive group, if {lean}`a` commutes with {lean}`x`, {lean}`x` with
+{lean}`y` and {lean}`y` with {lean}`b`, but {lean}`a` and {lean}`b` do not commute, then $`x = 1` or
+$`y = 1`. -/
 theorem IsCommTransitive.eq_one_or_eq_one_of_not_commute (hG : IsCommTransitive G)
     {a b x y : G} (hab : ¬Commute a b) (hax : Commute a x) (hxy : Commute x y)
     (hyb : Commute y b) : x = 1 ∨ y = 1 := by
@@ -340,8 +343,8 @@ theorem IsCommTransitive.not_isConj_inv [IsMulTorsionFree G] (hG : IsCommTransit
   rw [hgx.eq, mul_inv_cancel_right] at hg
   exact hxx (mul_eq_one_iff_eq_inv.2 hg)
 
-/-- A torsion-free commutative-transitive group has unique roots: for all `x` and `y`, if
-`x ^ n = y ^ n` with `n ≠ 0`, then `x = y`. -/
+/-- A torsion-free commutative-transitive group has unique roots: for all $`x` and $`y`, if
+$`x^n = y^n` with $`n \ne 0`, then $`x = y`. -/
 theorem IsCommTransitive.hasUniqueRoots [IsMulTorsionFree G] (hG : IsCommTransitive G) :
     HasUniqueRoots G where
   pow_left_injective n hn x y hxy := by
@@ -405,8 +408,8 @@ theorem IsCSA.of_injective {H : Type*} [Group H] (hG : IsCSA G)
     rw [hM_eq]
     exact (hG C hC).comap f hf
 
-/-- Commutation transitivity passes from `H` to `G` when any two nonidentity elements of `G`
-survive together under some homomorphism `G →* H`. -/
+/-- Commutation transitivity passes from {lean}`H` to {lean}`G` when any two nonidentity elements of
+{lean}`G` survive together under some homomorphism {lean}`G →* H`. -/
 theorem IsCommTransitive.of_forall_exists_monoidHom {H : Type*} [Group H]
     (hH : IsCommTransitive H)
     (h : ∀ a b : G, a ≠ 1 → b ≠ 1 → ∃ φ : G →* H, φ a ≠ 1 ∧ φ b ≠ 1) :
@@ -421,8 +424,9 @@ theorem IsCommTransitive.of_forall_exists_monoidHom {H : Type*} [Group H]
   rw [map_commutatorElement, commutatorElement_eq_one_iff_commute]
   exact hH _ _ _ hφy (hxy.map φ) (hyz.map φ)
 
-/-- Being CSA passes from `H` to `G` when any two nonidentity elements of `G` survive together
-under some homomorphism `G →* H`. In particular a group discriminated by a CSA group is CSA. -/
+/-- Being CSA passes from {lean}`H` to {lean}`G` when any two nonidentity elements of {lean}`G`
+survive together under some homomorphism {lean}`G →* H`. In particular a group discriminated by a
+CSA group is CSA. -/
 theorem IsCSA.of_forall_exists_monoidHom {H : Type*} [Group H] (hH : IsCSA H)
     (h : ∀ a b : G, a ≠ 1 → b ≠ 1 → ∃ φ : G →* H, φ a ≠ 1 ∧ φ b ≠ 1) : IsCSA G := by
   refine isCSA_iff_isCommTransitive_and_commute_conj.2
@@ -436,7 +440,8 @@ theorem IsCSA.of_forall_exists_monoidHom {H : Type*} [Group H] (hH : IsCSA H)
   rw [map_commutatorElement, commutatorElement_eq_one_iff_commute]
   exact (isCSA_iff_isCommTransitive_and_commute_conj.1 hH).2 _ _ hφx (by simpa using hxg.map φ)
 
-/-- If `G` is nonabelian and `C` is nontrivial, then `G × C` is not commutative transitive. -/
+/-- If {lean}`G` is nonabelian and {lean}`C` is nontrivial, then $`G \times C` is not commutative
+transitive. -/
 theorem not_isCommTransitive_prod_of_nontrivial {C : Type*} [Group C]
     [Nontrivial C] (hG : ¬ IsMulCommutative G) :
     ¬ IsCommTransitive (G × C) := by
@@ -454,7 +459,7 @@ theorem not_isCommTransitive_prod_of_nontrivial {C : Type*} [Group C]
     hprod _ _ _ (by simpa using hc) hxy hyz
   exact hab (congrArg Prod.fst hpair.eq)
 
-/-- If `G` is nonabelian and `C` is nontrivial, then `G × C` is not CSA. -/
+/-- If {lean}`G` is nonabelian and {lean}`C` is nontrivial, then $`G \times C` is not CSA. -/
 theorem not_isCSA_prod_of_nontrivial {C : Type*} [Group C]
     [Nontrivial C] (hG : ¬ IsMulCommutative G) :
     ¬ IsCSA (G × C) :=
@@ -462,7 +467,7 @@ theorem not_isCSA_prod_of_nontrivial {C : Type*} [Group C]
 
 /-! ### Moving a list of elements into general position by conjugations -/
 
-/-- A nonabelian CSA group has no element of order two ([MR], §6, Remark 7). -/
+/-- A nonabelian CSA group has no element of order two (\[MR\], §6, Remark 7). -/
 theorem IsCSA.eq_one_of_sq_eq_one (hG : IsCSA G) (h : ¬IsMulCommutative G) {s : G}
     (hs : s ^ 2 = 1) : s = 1 := by
   have hs' : s * s = 1 := by rw [← sq, hs]
@@ -495,15 +500,16 @@ theorem IsCSA.exists_not_commute_conj (hG : IsCSA G) (h : ¬IsMulCommutative G) 
   exact Subgroup.mem_centralizer_singleton_iff.1 (hG.mem_centralizer_of_conj_mem_centralizer
     (Subgroup.mem_centralizer_singleton_iff.2 (hG.isCommTransitive _ w u hw (hf f) huw.symm).eq))
 
-/-- In a CSA group, if `x` commutes with `y ≠ 1` but not with `t`, then the conjugate
-`t⁻¹ * x * t` does not commute with `y`. -/
+/-- In a CSA group, if {lean}`x` commutes with $`y \ne 1` but not with {lean}`t`, then the conjugate
+$`t^{-1} \cdot x \cdot t` does not commute with {lean}`y`. -/
 private theorem IsCSA.not_commute_conj_of_commute (hG : IsCSA G) {x y t : G} (hy : y ≠ 1)
     (hxy : Commute x y) (htx : ¬Commute t x) : ¬Commute (t⁻¹ * x * t) y := fun h =>
   htx (Subgroup.mem_centralizer_singleton_iff.1 (hG.mem_centralizer_of_conj_mem_centralizer
     (Subgroup.mem_centralizer_singleton_iff.2 (hG.isCommTransitive _ y x hy h hxy.symm).eq)))
 
-/-- In a CSA group, if `b` does not commute with `c`, then for every `d ≠ 1` some nonidentity `t`
-commuting with `b * c` makes the conjugate `t⁻¹ * c * t` not commute with `d`. -/
+/-- In a CSA group, if {lean}`b` does not commute with {lean}`c`, then for every $`d \ne 1` some
+nonidentity $`t` commuting with $`b \cdot c` makes the conjugate $`t^{-1} \cdot c \cdot t` not
+commute with {lean}`d`. -/
 private theorem IsCSA.exists_conj_not_commute_conj (hG : IsCSA G) {b c d : G} (hd : d ≠ 1)
     (hbc : ¬Commute b c) : ∃ t, t ≠ 1 ∧ Commute t (b * c) ∧ ¬Commute (t⁻¹ * c * t) d := by
   have hsc : ¬Commute (b * c) c := fun h =>
@@ -521,9 +527,9 @@ private theorem IsCSA.exists_conj_not_commute_conj (hG : IsCSA G) {b c d : G} (h
   have := hG.not_commute_conj_of_commute hd h hsc'
   simpa only [sq, mul_inv_rev, mul_assoc] using this
 
-/-- [VAR-I], Lemma 10, case (5): in a CSA group, if no two consecutive entries of `b :: c :: r`
-commute and `a ≠ 1`, then `b` and `c` have conjugates `b'` and `c'` with `b' * c' = b * c` such
-that no two consecutive entries of `a :: b' :: c' :: r` commute. -/
+/-- \[VAR-I\], Lemma 10, case (5): in a CSA group, if no two consecutive entries of $`b :: c :: r`
+commute and $`a \ne 1`, then {lean}`b` and {lean}`c` have conjugates $`b'` and $`c'` with
+$`b' \cdot c' = b \cdot c` such that no two consecutive entries of $`a :: b' :: c' :: r` commute. -/
 private theorem IsCSA.exists_isConj_isChain_cons (hG : IsCSA G) {a b c : G} {r : List G}
     (ha : a ≠ 1) (h : (b :: c :: r).IsChain fun x y => ¬Commute x y) : ∃ b' c', IsConj b b' ∧
       IsConj c c' ∧ b' * c' = b * c ∧ (a :: b' :: c' :: r).IsChain fun x y => ¬Commute x y := by
@@ -554,9 +560,9 @@ private theorem IsCSA.exists_isConj_isChain_cons (hG : IsCSA G) {a b c : G} {r :
       (fun htb => hsb (hG.isCommTransitive _ t b ht hts.symm htb)) h.symm,
     fun h => hbc ((Commute.conj_iff t⁻¹).1 (by simpa using h)), htr, hr⟩
 
-/-- In a CSA group, if `a` does not commute with `b` and `b` commutes with `c ≠ 1`, then `a` and
-`b` have conjugates `a'` and `b'` with `a' * b' = a * b` such that `b'` does not commute with
-`c`. -/
+/-- In a CSA group, if {lean}`a` does not commute with {lean}`b` and {lean}`b` commutes with
+$`c \ne 1`, then {lean}`a` and {lean}`b` have conjugates $`a'` and $`b'` with
+$`a' \cdot b' = a \cdot b` such that $`b'` does not commute with {lean}`c`. -/
 private theorem IsCSA.exists_isConj_mul_eq_not_commute (hG : IsCSA G) {a b c : G} (hc : c ≠ 1)
     (hab : ¬Commute a b) (hbc : Commute b c) : ∃ a' b', IsConj a a' ∧ IsConj b b' ∧
       a' * b' = a * b ∧ ¬Commute b' c :=
@@ -565,9 +571,9 @@ private theorem IsCSA.exists_isConj_mul_eq_not_commute (hG : IsCSA G) {a b c : G
     hG.not_commute_conj_of_commute hc hbc
       fun h => hab ((IsRightRegular.all b).commute_mul_right_iff.1 h).symm⟩
 
-/-- The inductive step of [VAR-I], Proposition 3: in a CSA group, if a list `m` that is not a
-commuting chain has entrywise conjugates `m'` with the same product and no two consecutive entries
-commuting, then so has `a :: m` for every `a ≠ 1`. -/
+/-- The inductive step of \[VAR-I\], Proposition 3: in a CSA group, if a list {lean}`m` that is not
+a commuting chain has entrywise conjugates {lean}`m'` with the same product and no two consecutive
+entries commuting, then so has $`a :: m` for every $`a \ne 1`. -/
 private theorem IsCSA.exists_conj_cons (hG : IsCSA G) {a : G} {m m' : List G} (ha : a ≠ 1)
     (hmc : ¬m.IsChain Commute) (hmm' : List.Forall₂ IsConj m m') (hprod : m'.prod = m.prod)
     (hgp : m'.IsChain fun x y => ¬Commute x y) : ∃ l' : List G, List.Forall₂ IsConj (a :: m) l' ∧
@@ -583,7 +589,7 @@ private theorem IsCSA.exists_conj_cons (hG : IsCSA G) {a : G} {m m' : List G} (h
   simp only [List.prod_cons] at hprod ⊢
   rw [← mul_assoc b', hbc', mul_assoc, hprod]
 
-/-- **Moving into general position.** In a CSA group, a list of nonidentity elements in which
+/-- *Moving into general position.* In a CSA group, a list of nonidentity elements in which
 some two consecutive entries do not commute can be replaced, entry by entry, by conjugates with
 the same product in which no two consecutive entries commute. -/
 theorem IsCSA.exists_conj_isChain_not_commute (hG : IsCSA G) {l : List G} (hl : ∀ a ∈ l, a ≠ 1)

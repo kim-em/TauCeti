@@ -7,60 +7,72 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 public import TauCeti.GroupTheory.Coxeter.Matsumoto
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Demazure product of a word
 
-Let `cs : CoxeterSystem M W` be a Coxeter system. The **Demazure product** `δ(ω)` of a word
-`ω = i₁ ⋯ iᵣ` in the simple reflections is the product of its letters in the *0-Hecke monoid*,
-where a simple reflection that would shorten the element is absorbed instead of multiplied:
+Let $`cs`, of type {name}`CoxeterSystem` over $`M` and $`W`, be a Coxeter system. The *Demazure
+product* $`\delta(\omega)` of a word $`\omega = i_1 \cdots i_r` in the simple reflections is the
+product of its letters in the _0-Hecke monoid_, where a simple reflection that would shorten the
+element is absorbed instead of multiplied:
 
-`δ([]) = 1`, and `δ(i :: ω) = δ(ω)` if `sᵢ` is a left descent of `δ(ω)`, `sᵢ δ(ω)` otherwise.
+$`\delta([]) = 1`, and $`\delta(i :: \omega) = \delta(\omega)` if $`s_i` is a left descent of
+$`\delta(\omega)`, $`s_i \delta(\omega)` otherwise.
 
-For a reduced word it is the ordinary product `s_{i₁} ⋯ s_{iᵣ}`. For an arbitrary word, reduced
-or not, Demazure showed that the Bott–Samelson variety of the word maps onto the Schubert variety
-of `δ(ω)`, and that the composite of the Demazure operators of the letters is the Demazure operator
-of `δ(ω)`. This file proves the combinatorial side of both statements; no variety is constructed
-here.
+For a reduced word it is the ordinary product $`s_{i_1} \cdots s_{i_r}`. For an arbitrary word,
+reduced or not, Demazure showed that the Bott–Samelson variety of the word maps onto the Schubert
+variety of $`\delta(\omega)`, and that the composite of the Demazure operators of the letters is the
+Demazure operator of $`\delta(\omega)`. This file proves the combinatorial side of both statements;
+no variety is constructed here.
 
-The combinatorial content of the first statement is the **subword characterization**: `δ(ω)` is
-the greatest element, in the Bruhat order, among the products `π σ` of the subwords `σ` of `ω`,
-and the Bruhat interval below `δ(ω)` consists exactly of those products
-(`CoxeterSystem.bruhatLE_demazureProd_iff_exists_sublist_wordProd_eq`). For a reduced word this is
-the subword property `CoxeterSystem.bruhatLE_iff_exists_sublist_wordProd_eq`. The second
-statement is the universal property of the 0-Hecke monoid: generators of any monoid satisfying
-the braid relations and `f i * f i = f i` have the same product along `ω` as along any reduced
-word for `δ(ω)` (`CoxeterSystem.prod_map_eq_of_wordProd_eq_demazureProd`). It extends
-Matsumoto's theorem `TauCeti.matsumoto` from reduced words to all words.
+The combinatorial content of the first statement is the *subword characterization*:
+$`\delta(\omega)` is the greatest element, in the Bruhat order, among the products $`\pi \sigma` of
+the subwords $`\sigma` of $`\omega`, and the Bruhat interval below $`\delta(\omega)` consists
+exactly of those products
+({forward}`CoxeterSystem.bruhatLE_demazureProd_iff_exists_sublist_wordProd_eq`). For a reduced word
+this is the subword property {name}`CoxeterSystem.bruhatLE_iff_exists_sublist_wordProd_eq`. The
+second statement is the universal property of the 0-Hecke monoid: generators of any monoid
+satisfying the braid relations and $`f(i) \cdot f(i) = f(i)` have the same product along $`\omega`
+as along any reduced word for $`\delta(\omega)`
+({forward}`CoxeterSystem.prod_map_eq_of_wordProd_eq_demazureProd`). It extends Matsumoto's theorem
+{name}`TauCeti.matsumoto` from reduced words to all words.
 
 ## Main definitions
 
-* `CoxeterSystem.demazureProd`: the Demazure product `δ(ω)` of a word `ω`.
+* {forward}`CoxeterSystem.demazureProd`: the Demazure product $`\delta(\omega)` of a word $`\omega`.
 
 ## Main results
 
-* `CoxeterSystem.demazureProd_cons_of_isLeftDescent`,
-  `CoxeterSystem.demazureProd_cons_of_not_isLeftDescent` and their right-hand counterparts
-  `CoxeterSystem.demazureProd_append_singleton_of_isRightDescent`,
-  `CoxeterSystem.demazureProd_append_singleton_of_not_isRightDescent`: the recursion on either end.
-* `CoxeterSystem.demazureProd_eq_wordProd_of_isReduced`: on a reduced word, `δ(ω) = π ω`.
-* `CoxeterSystem.exists_sublist_isReduced_wordProd_eq_demazureProd`: `δ(ω)` is spelled by a
-  reduced subword of `ω`; hence `CoxeterSystem.length_demazureProd_le`, and
-  `CoxeterSystem.length_demazureProd_eq_length_iff`: `ℓ(δ(ω)) = |ω|` exactly when `ω` is reduced.
-* `CoxeterSystem.bruhatLE_demazureProd_of_sublist`: `δ` is monotone for the sublist order.
-* `CoxeterSystem.bruhatLE_demazureProd_iff_exists_sublist_wordProd_eq`: **the subword
-  characterization**, `u ≤ δ(ω)` exactly when some subword of `ω` spells `u`.
-* `CoxeterSystem.demazureProd_reverse`: `δ(ω.reverse) = δ(ω)⁻¹`.
-* `CoxeterSystem.mul_prod_map_eq_of_isLeftDescent`: a 0-Hecke generator `f i` is absorbed into
-  the product along a reduced word whose element has `sᵢ` as a left descent.
-* `CoxeterSystem.prod_map_eq_of_wordProd_eq_demazureProd`: **the universal property of the
-  0-Hecke monoid**.
+* {forward}`CoxeterSystem.demazureProd_cons_of_isLeftDescent`,
+  {forward}`CoxeterSystem.demazureProd_cons_of_not_isLeftDescent` and their right-hand counterparts
+  {forward}`CoxeterSystem.demazureProd_append_singleton_of_isRightDescent`,
+  {forward}`CoxeterSystem.demazureProd_append_singleton_of_not_isRightDescent`: the recursion on
+  either end.
+* {forward}`CoxeterSystem.demazureProd_eq_wordProd_of_isReduced`: on a reduced word,
+  $`\delta(\omega) = \pi \omega`.
+* {forward}`CoxeterSystem.exists_sublist_isReduced_wordProd_eq_demazureProd`: $`\delta(\omega)` is
+  spelled by a reduced subword of $`\omega`; hence {forward}`CoxeterSystem.length_demazureProd_le`,
+  and {forward}`CoxeterSystem.length_demazureProd_eq_length_iff`:
+  $`\mathcal{l}(\delta(\omega)) = |\omega|` exactly when $`\omega` is reduced.
+* {forward}`CoxeterSystem.bruhatLE_demazureProd_of_sublist`: $`\delta` is monotone for the sublist
+  order.
+* {forward}`CoxeterSystem.bruhatLE_demazureProd_iff_exists_sublist_wordProd_eq`: *the subword
+  characterization*, $`u \le \delta(\omega)` exactly when some subword of $`\omega` spells $`u`.
+* {forward}`CoxeterSystem.demazureProd_reverse`:
+  $`\delta(\operatorname{reverse}(\omega)) = \delta(\omega)^{-1}`.
+* {forward}`CoxeterSystem.mul_prod_map_eq_of_isLeftDescent`: a 0-Hecke generator $`f(i)` is absorbed
+  into the product along a reduced word whose element has $`s_i` as a left descent.
+* {forward}`CoxeterSystem.prod_map_eq_of_wordProd_eq_demazureProd`: *the universal property of the
+  0-Hecke monoid*.
 
 ## References
 
-* M. Demazure, *Désingularisation des variétés de Schubert généralisées*, Ann. Sci. École
+* M. Demazure, _Désingularisation des variétés de Schubert généralisées_, Ann. Sci. École
   Norm. Sup. (4) 7 (1974).
-* A. Knutson, E. Miller, *Subword complexes in Coxeter groups*, Adv. Math. 184 (2004), 161–176,
+* A. Knutson, E. Miller, _Subword complexes in Coxeter groups_, Adv. Math. 184 (2004), 161–176,
   Section 3.
 -/
 
@@ -74,10 +86,10 @@ local prefix:100 "ℓ " => cs.length
 local prefix:100 "π " => cs.wordProd
 
 open scoped Classical in
-/-- The **Demazure product** of a word `ω` in the simple reflections: the product of its letters
-in the 0-Hecke monoid. Reading the word from the right, a letter `i` multiplies the product `w`
-of the letters after it on the left by `sᵢ`, unless `sᵢ` is a left descent of `w`, in which case
-`w` is kept. -/
+/-- The *Demazure product* of a word {lean}`ω` in the simple reflections: the product of its letters
+in the 0-Hecke monoid. Reading the word from the right, a letter $`i` multiplies the product $`w` of
+the letters after it on the left by $`s_i`, unless $`s_i` is a left descent of $`w`, in which case
+$`w` is kept. -/
 noncomputable def demazureProd (ω : List B) : W :=
   ω.foldr (fun i w ↦ if cs.IsLeftDescent w i then w else cs.simple i * w) 1
 
@@ -85,7 +97,8 @@ noncomputable def demazureProd (ω : List B) : W :=
 theorem demazureProd_nil : cs.demazureProd [] = 1 :=
   (rfl)
 
-/-- A letter `i` is absorbed when `sᵢ` is a left descent of the Demazure product of the rest. -/
+/-- A letter {lean}`i` is absorbed when $`s_i` is a left descent of the Demazure product of the
+rest. -/
 @[simp]
 theorem demazureProd_cons_of_isLeftDescent {i : B} {ω : List B}
     (h : cs.IsLeftDescent (cs.demazureProd ω) i) :
@@ -94,8 +107,8 @@ theorem demazureProd_cons_of_isLeftDescent {i : B} {ω : List B}
   simp only [demazureProd, List.foldr_cons] at h ⊢
   simp [h]
 
-/-- A letter `i` multiplies on the left when `sᵢ` is not a left descent of the Demazure product of
-the rest. -/
+/-- A letter {lean}`i` multiplies on the left when $`s_i` is not a left descent of the Demazure
+product of the rest. -/
 @[simp]
 theorem demazureProd_cons_of_not_isLeftDescent {i : B} {ω : List B}
     (h : ¬cs.IsLeftDescent (cs.demazureProd ω) i) :
@@ -117,13 +130,13 @@ theorem isLeftDescent_demazureProd_cons (i : B) (ω : List B) :
   · rwa [cs.demazureProd_cons_of_not_isLeftDescent h, cs.isLeftDescent_iff_not_isLeftDescent_mul,
       cs.simple_mul_simple_cancel_left]
 
-/-- A repeated letter is absorbed: `δ(i i ω) = δ(i ω)`. -/
+/-- A repeated letter is absorbed: $`\delta(i i \omega) = \delta(i \omega)`. -/
 @[simp]
 theorem demazureProd_cons_cons_self (i : B) (ω : List B) :
     cs.demazureProd (i :: i :: ω) = cs.demazureProd (i :: ω) :=
   cs.demazureProd_cons_of_isLeftDescent (cs.isLeftDescent_demazureProd_cons i ω)
 
-/-- **The Demazure product of a reduced word is its product.** -/
+/-- *The Demazure product of a reduced word is its product.* -/
 theorem demazureProd_eq_wordProd_of_isReduced {ω : List B} (hω : cs.IsReduced ω) :
     cs.demazureProd ω = π ω := by
   induction ω with
@@ -134,7 +147,7 @@ theorem demazureProd_eq_wordProd_of_isReduced {ω : List B} (hω : cs.IsReduced 
       rw [ih hω', cs.not_isLeftDescent_iff, ← cs.wordProd_cons, hω.eq, hω'.eq, List.length_cons]
     rw [cs.demazureProd_cons_of_not_isLeftDescent h, ih hω', cs.wordProd_cons]
 
-/-- **The Demazure product is spelled by a reduced subword.** -/
+/-- *The Demazure product is spelled by a reduced subword.* -/
 theorem exists_sublist_isReduced_wordProd_eq_demazureProd (ω : List B) :
     ∃ σ : List B, σ.Sublist ω ∧ cs.IsReduced σ ∧ π σ = cs.demazureProd ω := by
   induction ω with
@@ -172,7 +185,7 @@ theorem bruhatLE_demazureProd_cons (i : B) (ω : List B) :
   · rw [cs.demazureProd_cons_of_not_isLeftDescent h]
     exact (cs.bruhatStep_simple_mul i (by simp [cs.not_isLeftDescent_iff.mp h])).bruhatLE
 
-/-- **The Demazure product is monotone for the sublist order.** -/
+/-- *The Demazure product is monotone for the sublist order.* -/
 theorem bruhatLE_demazureProd_of_sublist {σ ω : List B} (h : σ.Sublist ω) :
     cs.BruhatLE (cs.demazureProd σ) (cs.demazureProd ω) := by
   induction h with
@@ -199,10 +212,10 @@ theorem bruhatLE_wordProd_demazureProd (ω : List B) :
     · rw [cs.demazureProd_cons_of_not_isLeftDescent h]
       exact ih.simple_mul_of_not_isLeftDescent i h
 
-/-- **The subword characterization of the Demazure product.** An element lies below `δ(ω)` in the
-Bruhat order exactly when some subword of `ω`, reduced or not, spells it. Together with
-`CoxeterSystem.exists_sublist_isReduced_wordProd_eq_demazureProd` this says that `δ(ω)` is the
-greatest of the products of the subwords of `ω`. -/
+/-- *The subword characterization of the Demazure product.* An element lies below $`\delta(\omega)`
+in the Bruhat order exactly when some subword of {lean}`ω`, reduced or not, spells it. Together with
+{name}`CoxeterSystem.exists_sublist_isReduced_wordProd_eq_demazureProd` this says that
+$`\delta(\omega)` is the greatest of the products of the subwords of {lean}`ω`. -/
 theorem bruhatLE_demazureProd_iff_exists_sublist_wordProd_eq {u : W} {ω : List B} :
     cs.BruhatLE u (cs.demazureProd ω) ↔ ∃ σ : List B, σ.Sublist ω ∧ π σ = u := by
   constructor
@@ -213,7 +226,7 @@ theorem bruhatLE_demazureProd_iff_exists_sublist_wordProd_eq {u : W} {ω : List 
   · rintro ⟨σ, hσω, rfl⟩
     exact (cs.bruhatLE_wordProd_demazureProd σ).trans (cs.bruhatLE_demazureProd_of_sublist hσω)
 
-/-- **The Demazure product of the reversed word is the inverse.** -/
+/-- *The Demazure product of the reversed word is the inverse.* -/
 @[simp]
 theorem demazureProd_reverse (ω : List B) :
     cs.demazureProd ω.reverse = (cs.demazureProd ω)⁻¹ := by
@@ -235,8 +248,8 @@ private theorem demazureProd_append_singleton_eq_inv (ω : List B) (i : B) :
   rw [← demazureProd_reverse]
   simp
 
-/-- A last letter `i` is absorbed when `sᵢ` is a right descent of the Demazure product of the
-rest. -/
+/-- A last letter {lean}`i` is absorbed when $`s_i` is a right descent of the Demazure product of
+the rest. -/
 @[simp]
 theorem demazureProd_append_singleton_of_isRightDescent {i : B} {ω : List B}
     (h : cs.IsRightDescent (cs.demazureProd ω) i) :
@@ -245,8 +258,8 @@ theorem demazureProd_append_singleton_of_isRightDescent {i : B} {ω : List B}
   rw [demazureProd_append_singleton_eq_inv, cs.demazureProd_cons_of_isLeftDescent h]
   simp
 
-/-- A last letter `i` multiplies on the right when `sᵢ` is not a right descent of the Demazure
-product of the rest. -/
+/-- A last letter {lean}`i` multiplies on the right when $`s_i` is not a right descent of the
+Demazure product of the rest. -/
 @[simp]
 theorem demazureProd_append_singleton_of_not_isRightDescent {i : B} {ω : List B}
     (h : ¬cs.IsRightDescent (cs.demazureProd ω) i) :
@@ -257,10 +270,11 @@ theorem demazureProd_append_singleton_of_not_isRightDescent {i : B} {ω : List B
 
 /-! ### The universal property of the 0-Hecke monoid -/
 
-/-- **A 0-Hecke generator absorbs into a product along a word it can start.** Let `f` assign to
+/-- *A 0-Hecke generator absorbs into a product along a word it can start.* Let {lean}`f` assign to
 each simple reflection an element of a monoid, satisfying the braid relations, and let
-`f i * f i = f i`. If `ω` is a reduced word and `sᵢ` is a left descent of `π ω`, then
-`f i * f(ω) = f(ω)`: some reduced word for `π ω` starts with `i`. -/
+{lean}`f i * f i = f i`. If {lean}`ω` is a reduced word and $`s_i` is a left descent of
+$`\pi \omega`, then $`f(i) \cdot f(\omega) = f(\omega)`: some reduced word for $`\pi \omega` starts
+with {lean}`i`. -/
 theorem mul_prod_map_eq_of_isLeftDescent {G : Type*} [Monoid G] (f : B → G)
     (hbraid : ∀ i j, ((braidWord M i j).map f).prod = ((braidWord M j i).map f).prod)
     {i : B} (hidem : f i * f i = f i) {ω : List B} (hω : cs.IsReduced ω)
@@ -268,10 +282,11 @@ theorem mul_prod_map_eq_of_isLeftDescent {G : Type*} [Monoid G] (f : B → G)
   obtain ⟨σ, _, h⟩ := cs.exists_isReduced_prod_map_eq_mul_of_isLeftDescent f hbraid hω hi
   rw [h, ← mul_assoc, hidem]
 
-/-- **The universal property of the 0-Hecke monoid.** Let `f` assign to each simple reflection
-an element of a monoid, satisfying the braid relations and `f i * f i = f i`. Then the product of
-`f` along an arbitrary word `ω` equals its product along any reduced word `σ` for the Demazure
-product `δ(ω)`. For reduced `ω` this is Matsumoto's theorem `TauCeti.matsumoto`. -/
+/-- *The universal property of the 0-Hecke monoid.* Let {lean}`f` assign to each simple reflection
+an element of a monoid, satisfying the braid relations and $`f(i) \cdot f(i) = f(i)`. Then the
+product of {lean}`f` along an arbitrary word {lean}`ω` equals its product along any reduced word
+{lean}`σ` for the Demazure product $`\delta(\omega)`. For reduced {lean}`ω` this is Matsumoto's
+theorem {name}`TauCeti.matsumoto`. -/
 theorem prod_map_eq_of_wordProd_eq_demazureProd {G : Type*} [Monoid G] (f : B → G)
     (hbraid : ∀ i j, ((braidWord M i j).map f).prod = ((braidWord M j i).map f).prod)
     (hidem : ∀ i, f i * f i = f i) {ω σ : List B} (hσ : cs.IsReduced σ)

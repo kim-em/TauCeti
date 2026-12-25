@@ -9,33 +9,36 @@ public import Mathlib.GroupTheory.Divisible
 import Mathlib.Algebra.Category.Grp.Injective
 import TauCeti.GroupTheory.Divisible.Basic
 import TauCeti.GroupTheory.MonoidLocalization.GrothendieckGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending homomorphisms into divisible groups
 
-A homomorphism into a divisible abelian group extends along a map into an abelian group
-if and only if it kills the kernel of that map. This is Baer's criterion
-(`Module.Baer.of_isDivisibleBy`), applied after descent to the image
-(`AddMonoidHom.exists_comp_eq_iff_ker_le_ker_of_isDivisibleBy`), and its multiplicative form
-(`MonoidHom.exists_comp_eq_iff_ker_le_ker_of_isRootableBy`).
-Consequently, a homomorphism `ψ` from a commutative group into a divisible commutative group that
-is trivial on `R ⊓ U` agrees on `U` with a homomorphism trivial on `R`
-(`MonoidHom.exists_le_ker_and_eqOn_of_inf_le_ker`).
+A homomorphism into a divisible abelian group extends along a map into an abelian group if and only
+if it kills the kernel of that map. This is Baer's criterion ({name}`Module.Baer.of_isDivisibleBy`),
+applied after descent to the image
+({forward}`AddMonoidHom.exists_comp_eq_iff_ker_le_ker_of_isDivisibleBy`), and its multiplicative
+form ({forward}`MonoidHom.exists_comp_eq_iff_ker_le_ker_of_isRootableBy`). Consequently, a
+homomorphism $`\psi` from a commutative group into a divisible commutative group that is trivial on
+$`R \sqcap U` agrees on $`U` with a homomorphism trivial on $`R`
+({forward}`MonoidHom.exists_le_ker_and_eqOn_of_inf_le_ker`).
 
 The domain of an injective map need not be a group: a homomorphism from a commutative monoid into a
 divisible commutative group extends along every injective homomorphism into a cancellative
-commutative monoid (`AddMonoidHom.exists_comp_eq_of_injective_of_isDivisibleBy` and
-`MonoidHom.exists_comp_eq_of_injective_of_isRootableBy`). Both monoids are replaced by their
-Grothendieck groups, between which the induced map is again injective.
+commutative monoid ({forward}`AddMonoidHom.exists_comp_eq_of_injective_of_isDivisibleBy` and
+{forward}`MonoidHom.exists_comp_eq_of_injective_of_isRootableBy`). Both monoids are replaced by
+their Grothendieck groups, between which the induced map is again injective.
 -/
 
 public section
 
 namespace AddMonoidHom
 
-/-- A homomorphism `χ` into a divisible additive commutative group factors through a map `f` into
-an additive commutative group if and only if it vanishes on the kernel of `f`. The domain need not
-be commutative. -/
+/-- A homomorphism {lean}`χ` into a divisible additive commutative group factors through a map
+{lean}`f` into an additive commutative group if and only if it vanishes on the kernel of {lean}`f`.
+The domain need not be commutative. -/
 theorem exists_comp_eq_iff_ker_le_ker_of_isDivisibleBy {H G A : Type*} [AddGroup H]
     [AddCommGroup G] [AddCommGroup A] [IsDivisibleBy A ℤ] (f : H →+ G) (χ : H →+ A) :
     (∃ ψ : G →+ A, ψ.comp f = χ) ↔ f.ker ≤ χ.ker := by
@@ -51,8 +54,8 @@ theorem exists_comp_eq_iff_ker_le_ker_of_isDivisibleBy {H G A : Type*} [AddGroup
   simpa using DFunLike.congr_fun hF (f.rangeRestrict x)
 
 open Algebra GrothendieckAddGroup in
-/-- A homomorphism `χ` from a commutative monoid into a divisible additive commutative group
-extends along every injective homomorphism `f` into a cancellative commutative monoid. -/
+/-- A homomorphism {lean}`χ` from a commutative monoid into a divisible additive commutative group
+extends along every injective homomorphism {lean}`f` into a cancellative commutative monoid. -/
 theorem exists_comp_eq_of_injective_of_isDivisibleBy {M N A : Type*} [AddCommMonoid M]
     [AddCommMonoid N] [IsCancelAdd N] [AddCommGroup A] [IsDivisibleBy A ℤ] {f : M →+ N}
     (hf : Function.Injective f) (χ : M →+ A) : ∃ ψ : N →+ A, ψ.comp f = χ := by
@@ -72,8 +75,9 @@ end AddMonoidHom
 
 namespace MonoidHom
 
-/-- A homomorphism `χ` into a divisible commutative group factors through a map `f` into an
-abelian group if and only if it is trivial on the kernel of `f`. The domain need not be abelian. -/
+/-- A homomorphism {lean}`χ` into a divisible commutative group factors through a map {lean}`f` into
+an abelian group if and only if it is trivial on the kernel of {lean}`f`. The domain need not be
+abelian. -/
 theorem exists_comp_eq_iff_ker_le_ker_of_isRootableBy {H G A : Type*} [Group H] [CommGroup G]
     [CommGroup A] [IsRootableBy A ℕ] (f : H →* G) (χ : H →* A) :
     (∃ ψ : G →* A, ψ.comp f = χ) ↔ f.ker ≤ χ.ker := by
@@ -85,8 +89,8 @@ theorem exists_comp_eq_iff_ker_le_ker_of_isRootableBy {H G A : Type*} [Group H] 
   exact ⟨MonoidHom.toAdditive.symm F, MonoidHom.ext fun x ↦
     congrArg Additive.toMul (DFunLike.congr_fun hF (Additive.ofMul x))⟩
 
-/-- A homomorphism `ψ` from a commutative group into a divisible commutative group that is trivial
-on `R ⊓ U` agrees on `U` with a homomorphism trivial on `R`. -/
+/-- A homomorphism {lean}`ψ` from a commutative group into a divisible commutative group that is
+trivial on $`R \sqcap U` agrees on {lean}`U` with a homomorphism trivial on {lean}`R`. -/
 theorem exists_le_ker_and_eqOn_of_inf_le_ker {G A : Type*} [CommGroup G] [CommGroup A]
     [IsRootableBy A ℕ] {R U : Subgroup G} (ψ : G →* A) (hψ : R ⊓ U ≤ ψ.ker) :
     ∃ θ : G →* A, R ≤ θ.ker ∧ Set.EqOn θ ψ U := by
@@ -103,8 +107,8 @@ theorem exists_le_ker_and_eqOn_of_inf_le_ker {G A : Type*} [CommGroup G] [CommGr
   · simpa only [MonoidHom.comp_apply, Subgroup.coe_subtype, QuotientGroup.mk'_apply] using
       DFunLike.congr_fun he ⟨a, ha⟩
 
-/-- A homomorphism `χ` from a commutative monoid into a divisible commutative group extends along
-every injective homomorphism `f` into a cancellative commutative monoid. -/
+/-- A homomorphism {lean}`χ` from a commutative monoid into a divisible commutative group extends
+along every injective homomorphism {lean}`f` into a cancellative commutative monoid. -/
 theorem exists_comp_eq_of_injective_of_isRootableBy {M N A : Type*} [CommMonoid M] [CommMonoid N]
     [IsCancelMul N] [CommGroup A] [IsRootableBy A ℕ] {f : M →* N} (hf : Function.Injective f)
     (χ : M →* A) : ∃ ψ : N →* A, ψ.comp f = χ := by

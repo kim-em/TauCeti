@@ -10,49 +10,56 @@ public import TauCeti.GroupTheory.ExponentialGroup.FreeCompletion
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.GroupTheory.FreeGroup.Reduce
 
+set_option doc.verso true
+
 /-!
 # Lyndon's completion
 
-*Lyndon's completion* `G^{ℤ[t]}` of a group `G` is its tensor completion over the ring `ℤ[t]` of
-integer polynomials: a group with exponents in `ℤ[t]`, with a homomorphism from `G` through which
-every homomorphism from `G` to such a group factors uniquely by a homomorphism commuting with
-exponentiation. For a free group `F` it is Lyndon's free `ℤ[t]`-group `F^{ℤ[t]}`.
+_Lyndon's completion_ $`G^{\mathbb{Z}[t]}` of a group $`G` is its tensor completion over the ring
+$`\mathbb{Z}[t]` of integer polynomials: a group with exponents in $`\mathbb{Z}[t]`, with a
+homomorphism from $`G` through which every homomorphism from $`G` to such a group factors uniquely
+by a homomorphism commuting with exponentiation. For a free group $`F` it is Lyndon's free
+$`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`.
 
 ## Main definitions
 
-* `TauCeti.ExponentialGroup.LyndonCompletion G`: the tensor completion of `G` over `ℤ[t]`, with
-  its exponentiation by `ℤ[t]` as a global instance.
+* {forward}`TauCeti.ExponentialGroup.LyndonCompletion` applied to $`G`: the tensor completion of
+  $`G` over $`\mathbb{Z}[t]`, with its exponentiation by $`\mathbb{Z}[t]` as a global instance.
 
 ## Implementation notes
 
-`LyndonCompletion G` is an abbreviation of `TauCeti.ExponentialGroup.Completion ℤ[X] G`, so the
-API of the tensor completion applies to it at `A = ℤ[t]`:
-* the coefficient homomorphism `G →* G^{ℤ[t]}` is
-  `TauCeti.ExponentialGroup.Completion.of (A := ℤ[X])`;
-* the universal property is `TauCeti.ExponentialGroup.Completion.isCompletion_of`;
+{forward}`TauCeti.ExponentialGroup.LyndonCompletion` applied to $`G` is an abbreviation of
+{lean}`TauCeti.ExponentialGroup.Completion (Polynomial ℤ)` applied to $`G`, so the API of the
+tensor completion applies to it at $`A = \mathbb{Z}[t]`:
+* the coefficient homomorphism from $`G` to $`G^{\mathbb{Z}[t]}` is
+  {name}`TauCeti.ExponentialGroup.Completion.of` at $`A = \mathbb{Z}[t]`;
+* the universal property is {name}`TauCeti.ExponentialGroup.Completion.isCompletion_of`;
 * every group embeds in its Lyndon completion:
-  `TauCeti.ExponentialGroup.Completion.of_injective (Polynomial.evalRingHom 1)`; the evaluation
-  `Polynomial.evalRingHom` needs `import Mathlib.Algebra.Polynomial.Eval.Defs`, which this file
-  does not re-export;
-* generation by the image of `G` under exponentiation is
-  `TauCeti.ExponentialGroup.Completion.eq_top_of_range_le`;
-* Lyndon's completion of the infinite cyclic group is the additive group of `ℤ[t]`, by the
-  comparison isomorphism `isCompletion_of.mulEquiv (IsExponentialGroup.isCompletion_intCast ℤ[X])`
-  onto `Multiplicative ℤ[X]`. Its statement uses the exponentiation of `Multiplicative ℤ[X]` by
-  `ℤ[X]`, a scoped instance activated by
-  `open scoped TauCeti.IsExponentialGroup.MultiplicativePow`.
+  {name}`TauCeti.ExponentialGroup.Completion.of_injective` applied to {name}`Polynomial.evalRingHom`
+  at $`1`; the evaluation {name}`Polynomial.evalRingHom` needs an import of
+  {module}`Mathlib.Algebra.Polynomial.Eval.Defs`, which this file does not re-export;
+* generation by the image of $`G` under exponentiation is
+  {name}`TauCeti.ExponentialGroup.Completion.eq_top_of_range_le`;
+* Lyndon's completion of the infinite cyclic group is the additive group of $`\mathbb{Z}[t]`, by the
+  comparison isomorphism {name}`TauCeti.IsExponentialGroup.IsCompletion.mulEquiv` of
+  {name}`TauCeti.ExponentialGroup.Completion.isCompletion_of` and
+  {name}`TauCeti.IsExponentialGroup.isCompletion_intCast` at $`\mathbb{Z}[X]`, from
+  $`G = \operatorname{Multiplicative}(\mathbb{Z})`
+  onto $`\operatorname{Multiplicative}(\mathbb{Z}[X])`. Its statement uses the exponentiation of
+  {lean}`Multiplicative (Polynomial ℤ)` by $`\mathbb{Z}[X]`, a scoped instance activated by
+  {lit}`open scoped TauCeti.IsExponentialGroup.MultiplicativePow`.
 
-The exponentiation of the tensor completion is a scoped instance, since for the exponents `ℕ` and
-`ℤ` it would compete with the usual powers of a group; the exponents `ℤ[t]` compete with nothing,
-so here it is a global instance.
+The exponentiation of the tensor completion is a scoped instance, since for the exponents
+$`\mathbb{N}` and $`\mathbb{Z}` it would compete with the usual powers of a group; the exponents
+$`\mathbb{Z}[t]` compete with nothing, so here it is a global instance.
 
 ## References
 
 * A. G. Myasnikov, V. N. Remeslennikov, D. E. Serbin, *Regular free length functions on Lyndon's
-  free `ℤ[t]`-group `F^{ℤ[t]}`*, §2.1.
-* O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I*, J. Algebra
+  free $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, §2.1.
+* O. Kharlampovich, A. Myasnikov, _Irreducible affine varieties over a free group. I_, J. Algebra
   200 (1998), §1, Definitions 6–7.
-* R. C. Lyndon, *Groups with parametric exponents*, Trans. Amer. Math. Soc. 96 (1960).
+* R. C. Lyndon, _Groups with parametric exponents_, Trans. Amer. Math. Soc. 96 (1960).
 -/
 
 public section
@@ -63,8 +70,9 @@ universe u
 
 namespace TauCeti.ExponentialGroup
 
-/-- Lyndon's completion `G^{ℤ[t]}` of a group `G`: its tensor completion over the ring `ℤ[t]` of
-integer polynomials. For a free group it is Lyndon's free `ℤ[t]`-group. -/
+/-- Lyndon's completion $`G^{\mathbb{Z}[t]}` of a group {lean}`G`: its tensor completion over the
+ring $`\mathbb{Z}[t]` of integer polynomials. For a free group it is Lyndon's free
+$`\mathbb{Z}[t]`-group. -/
 abbrev LyndonCompletion (G : Type u) [Group G] : Type u :=
   Completion ℤ[X] G
 
@@ -76,11 +84,12 @@ variable {G : Type u} [Group G]
 noncomputable instance : Pow (LyndonCompletion G) ℤ[X] :=
   Completion.instPow
 
-/-- Lyndon's completion is a `ℤ[t]`-group. -/
+/-- Lyndon's completion is a $`\mathbb{Z}[t]`-group. -/
 instance : IsExponentialGroup ℤ[X] (LyndonCompletion G) :=
   Completion.instIsExponentialGroup
 
-/-! ### Examples: the universal property, the laws of a `ℤ[t]`-group, the infinite cyclic group -/
+/-! # Examples: the universal property, the laws of a $`\mathbb{Z}[t]`-group, the infinite cyclic
+group -/
 
 open Completion
 

@@ -8,54 +8,62 @@ module
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import TauCeti.GroupTheory.Coprod.Commute
 public import TauCeti.GroupTheory.CoprodI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freely indecomposable groups and Grushko decompositions
 
-A group `G` is *freely indecomposable* when it is not the free product of two nontrivial
-subgroups: whenever the homomorphism `A ∗ B →* G` induced by the inclusions of two subgroups
-`A`, `B` is bijective, one of `A`, `B` is trivial. Commutative groups are freely indecomposable,
-and a free product of two nontrivial groups is not.
+A group $`G` is _freely indecomposable_ when it is not the free product of two nontrivial subgroups:
+whenever the homomorphism from $`A * B` to $`G` induced by the inclusions of two subgroups $`A`,
+$`B` is bijective, one of $`A`, $`B` is trivial. Commutative groups are freely indecomposable, and a
+free product of two nontrivial groups is not.
 
-A *Grushko decomposition* of `G` is an internal free product decomposition
-`G = G₁ ∗ ⋯ ∗ G_p ∗ F_q` into finitely many subgroups `G_i`, each nontrivial, freely
-indecomposable and not infinite cyclic, and a free group `F_q` of finite rank `q`. These are the
-objects of Grushko's theorem: every finitely generated group has a Grushko decomposition, the rank
-`q` is determined by the group and the factors `G_i` are determined up to conjugacy and
-permutation.
+A _Grushko decomposition_ of $`G` is an internal free product decomposition
+$`G = G_1 * \cdots * G_p * F_q` into finitely many subgroups $`G_i`, each nontrivial, freely
+indecomposable and not infinite cyclic, and a free group $`F_q` of finite rank
+{forward (full := TauCeti.GrushkoDecomposition.q)}`q`. These are the objects of Grushko's theorem:
+every finitely generated group has a Grushko decomposition, the rank
+{forward (full := TauCeti.GrushkoDecomposition.q)}`q` is determined by the group and the factors
+$`G_i` are determined up to conjugacy and permutation.
 
 ## Main definitions
 
-* `TauCeti.IsFreelyIndecomposable G`: `G` is not an internal free product of two nontrivial
-  subgroups.
-* `TauCeti.GrushkoDecomposition G`: a Grushko decomposition `G = G₁ ∗ ⋯ ∗ G_p ∗ F_q`.
-* `TauCeti.GrushkoDecomposition.mulEquiv`: the isomorphism `G₁ ∗ ⋯ ∗ G_p ∗ F_q ≃* G` from the
-  external free product.
-* `TauCeti.GrushkoDecomposition.map`: the transport of a Grushko decomposition along an
+* {forward}`TauCeti.IsFreelyIndecomposable` $`G`: $`G` is not an internal free product of two
+  nontrivial subgroups.
+* {forward}`TauCeti.GrushkoDecomposition` $`G`: a Grushko decomposition
+  $`G = G_1 * \cdots * G_p * F_q`.
+* {forward}`TauCeti.GrushkoDecomposition.mulEquiv`: the isomorphism
+  $`G_1 * \cdots * G_p * F_q \simeq_{*} G` from the external free product.
+* {forward}`TauCeti.GrushkoDecomposition.map`: the transport of a Grushko decomposition along an
   isomorphism.
-* `TauCeti.GrushkoDecomposition.freeGroup`: the free group `F_n` is a Grushko decomposition with
-  `p = 0` and `q = n`.
-* `TauCeti.GrushkoDecomposition.ofIsFreelyIndecomposable`: a nontrivial freely indecomposable
-  group which is not infinite cyclic is a Grushko decomposition with `p = 1` and `q = 0`.
-* `TauCeti.GrushkoDecomposition.coprodFreeGroup`: if `H` is nontrivial, freely indecomposable and
-  not infinite cyclic, then `H ∗ F_n` is a Grushko decomposition with `p = 1` and `q = n`.
+* {forward}`TauCeti.GrushkoDecomposition.freeGroup`: the free group $`F_n` is a Grushko
+  decomposition with $`p = 0` and $`q = n`.
+* {forward}`TauCeti.GrushkoDecomposition.ofIsFreelyIndecomposable`: a nontrivial freely
+  indecomposable group which is not infinite cyclic is a Grushko decomposition with $`p = 1` and
+  $`q = 0`.
+* {forward}`TauCeti.GrushkoDecomposition.coprodFreeGroup`: if $`H` is nontrivial, freely
+  indecomposable and not infinite cyclic, then $`H * F_n` is a Grushko decomposition with $`p = 1`
+  and $`q = n`.
 
 ## Main results
 
-* `Monoid.Coprod.lift_subtype_range_bijective_iff`: for injective `f : A →* G`, `g : B →* G`, the
-  group `G` is the internal free product of the images of `f` and `g` exactly when `f` and `g`
-  exhibit `G` as `A ∗ B`.
-* `MulEquiv.isFreelyIndecomposable_iff`: free indecomposability is invariant under isomorphism.
-* `TauCeti.IsFreelyIndecomposable.subsingleton_or_subsingleton`: if a freely indecomposable group
-  is isomorphic to `A ∗ B`, then `A` or `B` is trivial.
-* `TauCeti.isFreelyIndecomposable_of_isMulCommutative`: commutative groups are freely
+* {forward}`Monoid.Coprod.lift_subtype_range_bijective_iff`: for injective homomorphisms $`f` from
+  $`A` to $`G`, $`g` from $`B` to $`G`, the group $`G` is the internal free product of the images of
+  $`f` and $`g` exactly when $`f` and $`g` exhibit $`G` as $`A * B`.
+* {forward}`MulEquiv.isFreelyIndecomposable_iff`: free indecomposability is invariant under
+  isomorphism.
+* {forward}`TauCeti.IsFreelyIndecomposable.subsingleton_or_subsingleton`: if a freely indecomposable
+  group is isomorphic to $`A * B`, then $`A` or $`B` is trivial.
+* {forward}`TauCeti.isFreelyIndecomposable_of_isMulCommutative`: commutative groups are freely
   indecomposable.
-* `TauCeti.not_isFreelyIndecomposable_coprod`: `A ∗ B` is not freely indecomposable for
-  nontrivial `A`, `B`.
+* {forward}`TauCeti.not_isFreelyIndecomposable_coprod`: $`A * B` is not freely indecomposable for
+  nontrivial $`A`, $`B`.
 
 ## References
 
-* V. Guirardel, G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), Introduction
+* V. Guirardel, G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), Introduction
   (definition of a Grushko decomposition, p. 1) and §3.2 (p. 30).
 -/
 
@@ -68,8 +76,9 @@ namespace Monoid.Coprod
 
 variable {A B G : Type*} [Group A] [Group B] [Group G]
 
-/-- For injective homomorphisms `f : A →* G` and `g : B →* G`, the group `G` is the free product
-of the images of `f` and `g` exactly when it is the free product of `A` and `B` via `f` and `g`. -/
+/-- For injective homomorphisms {lean}`f : A →* G` and {lean}`g : B →* G`, the group {lean}`G` is
+the free product of the images of {lean}`f` and {lean}`g` exactly when it is the free product of
+{lean}`A` and {lean}`B` via {lean}`f` and {lean}`g`. -/
 theorem lift_subtype_range_bijective_iff {f : A →* G} {g : B →* G} (hf : Function.Injective f)
     (hg : Function.Injective g) :
     Function.Bijective (lift f.range.subtype g.range.subtype) ↔ Function.Bijective (lift f g) := by
@@ -84,17 +93,17 @@ end Monoid.Coprod
 namespace TauCeti
 
 /-- A group is freely indecomposable when it is not the internal free product of two nontrivial
-subgroups: if the homomorphism `A ∗ B →* G` induced by the inclusions of two subgroups is
+subgroups: if the homomorphism from $`A * B` to $`G` induced by the inclusions of two subgroups is
 bijective, then one of them is trivial.
 
-This is the convention of the introduction of Guirardel–Levitt: the trivial group and `ℤ` are
-freely indecomposable. Since `ℤ` splits as an HNN extension over the trivial group, the
-tree-theoretic notion of their §1.3 and §3.2 counts `ℤ` as freely decomposable; a Grushko
-decomposition therefore excludes infinite cyclic factors separately. -/
+This is the convention of the introduction of Guirardel–Levitt: the trivial group and $`\mathbb{Z}`
+are freely indecomposable. Since $`\mathbb{Z}` splits as an HNN extension over the trivial group,
+the tree-theoretic notion of their §1.3 and §3.2 counts $`\mathbb{Z}` as freely decomposable; a
+Grushko decomposition therefore excludes infinite cyclic factors separately. -/
 def IsFreelyIndecomposable (G : Type*) [Group G] : Prop :=
   ∀ A B : Subgroup G, Function.Bijective (Coprod.lift A.subtype B.subtype) → A = ⊥ ∨ B = ⊥
 
-/-- Unfolding `IsFreelyIndecomposable`. -/
+/-- Unfolding {name}`IsFreelyIndecomposable`. -/
 theorem isFreelyIndecomposable_iff {G : Type*} [Group G] :
     IsFreelyIndecomposable G ↔ ∀ A B : Subgroup G,
       Function.Bijective (Coprod.lift A.subtype B.subtype) → A = ⊥ ∨ B = ⊥ :=
@@ -122,8 +131,8 @@ theorem of_mulEquiv (h : IsFreelyIndecomposable G) (e : G ≃* H) : IsFreelyInde
   exact (h.eq_bot_or_eq_bot key).imp (Subgroup.map_eq_bot_iff_of_injective _ e.symm.injective).1
     (Subgroup.map_eq_bot_iff_of_injective _ e.symm.injective).1
 
-/-- If a freely indecomposable group is isomorphic to a free product `A ∗ B`, then one of `A`,
-`B` is trivial. -/
+/-- If a freely indecomposable group is isomorphic to a free product $`A * B`, then one of
+{lean}`A`, {lean}`B` is trivial. -/
 theorem subsingleton_or_subsingleton {A B : Type*} [Group A] [Group B]
     (h : IsFreelyIndecomposable G) (e : A ∗ B ≃* G) : Subsingleton A ∨ Subsingleton B := by
   -- the images of the two factors form an internal free product decomposition of `A ∗ B`
@@ -190,9 +199,9 @@ attribute [instance] nontrivial isEmpty_mulEquiv_int
 
 variable {G : Type*} [Group G]
 
-/-- Two Grushko decompositions are equal when they have the same number `p` of factors, the same
-rank `q` of free factor, the same factors, and free factors agreeing on the generators, up to the
-reindexing along the equalities of `p` and of `q`. -/
+/-- Two Grushko decompositions are equal when they have the same number {name}`p` of factors, the
+same rank {name}`q` of free factor, the same factors, and free factors agreeing on the generators,
+up to the reindexing along the equalities of {name}`p` and of {name}`q`. -/
 @[ext (iff := false)]
 theorem ext {D₁ D₂ : GrushkoDecomposition G} (hp : D₁.p = D₂.p) (hq : D₁.q = D₂.q)
     (hfactor : ∀ i, D₁.factor i = D₂.factor (i.cast hp))
@@ -212,8 +221,8 @@ variable (D : GrushkoDecomposition G)
 theorem factor_ne_bot (i : Fin D.p) : D.factor i ≠ ⊥ :=
   (Subgroup.nontrivial_iff_ne_bot _).1 (D.nontrivial i)
 
-/-- The isomorphism onto `G` from the external free product `G₁ ∗ ⋯ ∗ G_p ∗ F_q` of the factors
-and the free group of rank `q`. -/
+/-- The isomorphism onto {lean}`G` from the external free product $`G_1 * \cdots * G_p * F_q` of the
+factors and the free group of rank {name}`q`. -/
 noncomputable def mulEquiv : (CoprodI fun i => D.factor i) ∗ FreeGroup (Fin D.q) ≃* G :=
   MulEquiv.ofBijective _ D.bijective
 
@@ -240,13 +249,13 @@ theorem mulEquiv_symm_apply_free (w : FreeGroup (Fin D.q)) :
     D.mulEquiv.symm (D.free w) = Coprod.inr w :=
   D.mulEquiv.symm_apply_eq.2 (D.mulEquiv_apply_inr w).symm
 
-/-- The homomorphism from the free group of rank `q` onto the free factor is injective: the free
-factor of a Grushko decomposition is free of rank `q`. -/
+/-- The homomorphism from the free group of rank {name}`q` onto the free factor is injective: the
+free factor of a Grushko decomposition is free of rank {name}`q`. -/
 theorem free_injective : Function.Injective D.free := fun x y hxy =>
   Coprod.inr_injective <| D.mulEquiv.injective <| by simpa using hxy
 
-/-- The Grushko decomposition of `H` obtained by transporting one of `G` along an isomorphism
-`G ≃* H`. -/
+/-- The Grushko decomposition of {lean}`H` obtained by transporting one of {lean}`G` along an
+isomorphism {lean}`G ≃* H`. -/
 @[expose, simps p q factor free]
 def map {H : Type*} [Group H] (e : G ≃* H) : GrushkoDecomposition H where
   p := D.p
@@ -278,7 +287,7 @@ theorem map_trans {H K : Type*} [Group H] [Group K] (e₁ : G ≃* H) (e₂ : H 
     (D.map e₁).map e₂ = D.map (e₁.trans e₂) :=
   ext rfl rfl (fun _ => Subgroup.map_map _ _ _) fun _ => rfl
 
-/-- The Grushko decomposition of the free group of rank `n`, with no freely indecomposable
+/-- The Grushko decomposition of the free group of rank {lean}`n`, with no freely indecomposable
 factor and the whole group as free factor. -/
 @[expose, simps p q free]
 def freeGroup (n : ℕ) : GrushkoDecomposition (FreeGroup (Fin n)) where
@@ -299,7 +308,7 @@ def freeGroup (n : ℕ) : GrushkoDecomposition (FreeGroup (Fin n)) where
     exact this ▸ Ψ.bijective
 
 /-- A nontrivial freely indecomposable group which is not infinite cyclic is its own Grushko
-decomposition, with the single factor `⊤` and a free factor of rank `0`. -/
+decomposition, with the single factor {lean}`(⊤ : Subgroup G)` and a free factor of rank $`0`. -/
 @[expose, simps p q factor free]
 def ofIsFreelyIndecomposable [Nontrivial G] (hG : IsFreelyIndecomposable G)
     (hZ : IsEmpty (G ≃* Multiplicative ℤ)) : GrushkoDecomposition G where
@@ -321,9 +330,9 @@ def ofIsFreelyIndecomposable [Nontrivial G] (hG : IsFreelyIndecomposable G)
         (Subsingleton.elim _ _)
     exact this ▸ Ψ.bijective
 
-/-- The Grushko decomposition of `H ∗ F_n` with one freely indecomposable factor, the image of
-`H`, and the free factor `F_n`, for a nontrivial freely indecomposable group `H` which is not
-infinite cyclic. -/
+/-- The Grushko decomposition of $`H * F_n` with one freely indecomposable factor, the image of
+{lean}`H`, and the free factor $`F_n`, for a nontrivial freely indecomposable group {lean}`H` which
+is not infinite cyclic. -/
 @[expose, simps p q factor free]
 def coprodFreeGroup {H : Type*} [Group H] [Nontrivial H] (hH : IsFreelyIndecomposable H)
     (hZ : IsEmpty (H ≃* Multiplicative ℤ)) (n : ℕ) :

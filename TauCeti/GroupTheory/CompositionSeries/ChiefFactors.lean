@@ -7,23 +7,27 @@ module
 
 public import TauCeti.GroupTheory.CompositionSeries.Prod
 public import TauCeti.GroupTheory.NormalSubgroup.ChiefSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition factors through chief factors
 
 The composition factors of a finite group are the composition factors of its chief factors, taken
-together: composition factors are additive along each step `s i ≤ s (i + 1)` of a chief series
-from `⊥` to `⊤`. Every chief factor is a power `S^k` of a simple group `S`
-(`TauCeti.ChiefSeries.exists_mulEquiv_pi`), whose composition length is `k`. Hence the composition
-length `ℓ(G)` is the sum of the exponents `k` of the chief factors `S^k`. For instance `S₄` has the
-chief factors `V₄ = C₂²`, `C₃` and `C₂`, so `ℓ(S₄) = 2 + 1 + 1 = 4`.
+together: composition factors are additive along each step $`s i \le s (i + 1)` of a chief series
+from $`\bot` to $`\top`. Every chief factor is a power $`S^k` of a simple group $`S`
+({name}`TauCeti.ChiefSeries.exists_mulEquiv_pi`), whose composition length is $`k`. Hence the
+composition length $`\mathcal{l}(G)` is the sum of the exponents $`k` of the chief factors $`S^k`.
+For instance $`S_4` has the chief factors $`V_4 = C_2^2`, $`C_3` and $`C_2`, so
+$`\mathcal{l}(S_4) = 2 + 1 + 1 = 4`.
 
 ## Main results
 
-* `TauCeti.ChiefSeries.compositionFactors_eq_sum`: the composition factors of `G` are the sum of
-  those of the chief factors of a chief series from `⊥` to `⊤`.
-* `TauCeti.ChiefSeries.compositionLength_eq_sum`: if the chief factors are the powers
-  `S i ^ k i` of simple groups, then `ℓ(G) = ∑ i, k i`.
+* {forward}`TauCeti.ChiefSeries.compositionFactors_eq_sum`: the composition factors of $`G` are the
+  sum of those of the chief factors of a chief series from $`\bot` to $`\top`.
+* {forward}`TauCeti.ChiefSeries.compositionLength_eq_sum`: if the chief factors are the powers
+  $`S i^k i` of simple groups, then $`\ell(G) = \sum_i k(i)`.
 -/
 
 public section
@@ -53,7 +57,7 @@ private theorem compositionFactors_last_eq_add_sum :
 namespace ChiefSeries
 
 /-- The composition factors of a finite group are those of the chief factors
-`s (i + 1) ⧸ s i` of a chief series `s` from `⊥` to `⊤`, taken together. -/
+$`s (i + 1) / s i` of a chief series {lean}`s` from $`\bot` to $`\top`, taken together. -/
 theorem compositionFactors_eq_sum (s : ChiefSeries G) (h₀ : s.head = ⊥) (h₁ : s.last = ⊤) :
     compositionFactors G = ∑ i : Fin s.length, compositionFactors
       ((s i.succ : Subgroup G) ⧸ (s i.castSucc : Subgroup G).subgroupOf (s i.succ)) := by
@@ -67,9 +71,9 @@ theorem compositionFactors_eq_sum (s : ChiefSeries G) (h₀ : s.head = ⊥) (h�
     compositionFactors_eq_zero_iff (G := (⊥ : Subgroup G)).2 inferInstance, zero_add] at h
 
 /-- The composition length of a finite group is the sum of the exponents of its chief factors:
-if the chief factors `s (i + 1) ⧸ s i` of a chief series from `⊥` to `⊤` are the powers
-`S i ^ k i` of simple groups, then `ℓ(G) = ∑ i, k i`. Such powers exist by
-`TauCeti.ChiefSeries.exists_mulEquiv_pi`. -/
+if the chief factors $`s (i + 1) / s i` of a chief series from $`\bot` to $`\top` are the powers
+$`S i^k i` of simple groups, then $`\ell(G) = \sum_i k(i)`. Such powers exist by
+{name}`TauCeti.ChiefSeries.exists_mulEquiv_pi`. -/
 theorem compositionLength_eq_sum (s : ChiefSeries G) (h₀ : s.head = ⊥) (h₁ : s.last = ⊤)
     {S : Fin s.length → Type*} [∀ i, Group (S i)] [∀ i, IsSimpleGroup (S i)]
     {k : Fin s.length → ℕ}

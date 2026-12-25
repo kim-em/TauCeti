@@ -7,68 +7,77 @@ module
 
 public import TauCeti.GroupTheory.FreeGroup.GenEq.SplitItem
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Introduction of a boundary
 
 The elementary transformation ET5 of Makanin's process (Kharlampovich–Myasnikov, §5.1) ties a
-boundary `p` inside a variable base `μ` of a generalised equation `Ω` to the dual base `Δ(μ)`.
+boundary $`p` inside a variable base $`\mu` of a generalised equation $`\Omega` to the dual base
+$`\Delta(\mu)`.
 
-Its first kind adds, for a boundary `q` inside `Δ(μ)`, the boundary connection `(p, μ, q)`
-together with its dual `(q, Δ(μ), p)`. Writing `Ω_q` for the result
-(`TauCeti.GenEq.addConnection`):
+Its first kind adds, for a boundary $`q` inside $`\Delta(\mu)`, the boundary connection
+$`(p, \mu, q)` together with its dual $`(q, \Delta(\mu), p)`. Writing $`\Omega_q` for the result
+({forward}`TauCeti.GenEq.addConnection`):
 
-* `Ω_q` has the same items as `Ω`, and its equations are those of `Ω` together with the boundary
-  equations of the two new connections (`TauCeti.GenEq.equations_addConnection`);
-* so every point of `Ω_q*` is a point of `Ω*` (`TauCeti.GenEq.V_toSystem_addConnection_subset`),
-  and the identity on the items induces a surjective `F(A)`-homomorphism
-  `F_{R(Ω)} → F_{R(Ω_q)}` of coordinate groups (`TauCeti.GenEq.addConnectionHom`,
-  `TauCeti.GenEq.addConnectionHom_surjective`); it need not be injective, as the example at the
-  end of the file shows;
-* every solution of `Ω_q` is a solution of `Ω` with the same words
-  (`TauCeti.GenEq.Solution.ofAddConnection`), and its homomorphism composed with
-  `F_{R(Ω)} → F_{R(Ω_q)}` is the homomorphism of that solution of `Ω`
-  (`TauCeti.GenEq.toHom_comp_addConnectionHom`);
-* a solution `U` of `Ω` is a solution of `Ω_q` exactly when `p` and `q` lie at the same position
-  in the words `U[α(μ), β(μ)]` and `U[α(Δμ), β(Δμ)]`, counted from the left end of both when
-  `ε(μ) = ε(Δμ)` and from the right end of `Δ(μ)` otherwise
-  (`TauCeti.GenEq.exists_solution_addConnection_iff`; Kharlampovich–Myasnikov–Serbin, ET5(a)).
+* $`\Omega_q` has the same items as $`\Omega`, and its equations are those of $`\Omega` together
+  with the boundary equations of the two new connections
+  ({forward}`TauCeti.GenEq.equations_addConnection`);
+* so every point of $`\Omega_q^*` is a point of $`\Omega^*`
+  ({forward}`TauCeti.GenEq.V_toSystem_addConnection_subset`), and the identity on the items induces
+  a surjective $`F(A)`-homomorphism $`F_{R(\Omega)} \to F_{R(\Omega_q)}` of coordinate groups
+  ({forward}`TauCeti.GenEq.addConnectionHom`, {forward}`TauCeti.GenEq.addConnectionHom_surjective`);
+  it need not be injective, as the example at the end of the file shows;
+* every solution of $`\Omega_q` is a solution of $`\Omega` with the same words
+  ({forward}`TauCeti.GenEq.Solution.ofAddConnection`), and its homomorphism composed with
+  $`F_{R(\Omega)} \to F_{R(\Omega_q)}` is the homomorphism of that solution of $`\Omega`
+  ({forward}`TauCeti.GenEq.toHom_comp_addConnectionHom`);
+* a solution $`U` of $`\Omega` is a solution of $`\Omega_q` exactly when $`p` and $`q` lie at the
+  same position in the words $`U[\alpha(\mu), \beta(\mu)]` and
+  $`U[\alpha(\Delta\mu), \beta(\Delta\mu)]`, counted from the left end of both when
+  $`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and from the right end of $`\Delta(\mu)` otherwise
+  ({forward}`TauCeti.GenEq.exists_solution_addConnection_iff`; Kharlampovich–Myasnikov–Serbin,
+  ET5(a)).
 
-Its second kind ties `p` to a new boundary: for an item `h_k` of `Δ(μ)`, split `h_k` into
-`h′_k h′_{k+1}` by a new boundary (`TauCeti.GenEq.splitItem`) and add the boundary connection from
-`p` to it. Writing `Ω′` for the result (`TauCeti.GenEq.tieNew`), and when `h_k` carries no
-constant base:
+Its second kind ties $`p` to a new boundary: for an item $`h_k` of $`\Delta(\mu)`, split $`h_k` into
+$`h'_k h'_{k+1}` by a new boundary ({name}`TauCeti.GenEq.splitItem`) and add the boundary connection
+from $`p` to it. Writing $`\Omega'` for the result ({forward}`TauCeti.GenEq.tieNew`), and when
+$`h_k` carries no constant base:
 
-* the substitution `h_k ↦ h′_k h′_{k+1}` maps the points of `Ω′*` bijectively onto the points of
-  `Ω*`, in every `F(A)`-group (`TauCeti.GenEq.bijOn_wordMap_tieNew`): the new boundary equation
-  determines `h′_k` from the image, and the equation of the dual connection follows from it and
-  the basic equation of `μ`;
-* so the substitution induces an `F(A)`-isomorphism `F_{R(Ω)} → F_{R(Ω′)}`
-  (`TauCeti.GenEq.tieNewHom`, `TauCeti.GenEq.tieNewHom_bijective`);
-* every solution of `Ω′` gives a solution of `Ω`, the word of `h_k` being the concatenation of
-  the words of `h′_k` and `h′_{k+1}` (`TauCeti.GenEq.Solution.ofTieNew`), and its homomorphism
-  composed with `F_{R(Ω)} → F_{R(Ω′)}` is the homomorphism of that solution of `Ω`
-  (`TauCeti.GenEq.toHom_comp_tieNewHom`); the boundaries of `Ω` keep their positions in the words
-  (`TauCeti.GenEq.Solution.prefixLength_ofTieNew`);
-* a solution `U` of `Ω` comes from a solution of `Ω′` exactly when the position of `p` in the
-  word of `μ`, read in the word of `Δ(μ)` from its left end when `ε(μ) = ε(Δμ)` and from its right
-  end otherwise, lies strictly inside the word of `h_k`
-  (`TauCeti.GenEq.exists_solution_tieNew_iff`; Kharlampovich–Myasnikov–Serbin, ET5(b)).
+* the substitution $`h_k \mapsto h'_k h'_{k+1}` maps the points of $`\Omega'^*` bijectively onto the
+  points of $`\Omega^*`, in every $`F(A)`-group ({forward}`TauCeti.GenEq.bijOn_wordMap_tieNew`): the
+  new boundary equation determines $`h'_k` from the image, and the equation of the dual connection
+  follows from it and the basic equation of $`\mu`;
+* so the substitution induces an $`F(A)`-isomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}`
+  ({forward}`TauCeti.GenEq.tieNewHom`, {forward}`TauCeti.GenEq.tieNewHom_bijective`);
+* every solution of $`\Omega'` gives a solution of $`\Omega`, the word of $`h_k` being the
+  concatenation of the words of $`h'_k` and $`h'_{k+1}`
+  ({forward}`TauCeti.GenEq.Solution.ofTieNew`), and its homomorphism composed with
+  $`F_{R(\Omega)} \to F_{R(\Omega')}` is the homomorphism of that solution of $`\Omega`
+  ({forward}`TauCeti.GenEq.toHom_comp_tieNewHom`); the boundaries of $`\Omega` keep their positions
+  in the words ({forward}`TauCeti.GenEq.Solution.prefixLength_ofTieNew`);
+* a solution $`U` of $`\Omega` comes from a solution of $`\Omega'` exactly when the position of $`p`
+  in the word of $`\mu`, read in the word of $`\Delta(\mu)` from its left end when
+  $`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and from its right end otherwise, lies strictly
+  inside the word of $`h_k` ({forward}`TauCeti.GenEq.exists_solution_tieNew_iff`;
+  Kharlampovich–Myasnikov–Serbin, ET5(b)).
 
-The source does not restrict the split item; here it must carry no constant base. A constant
-base spans one item, so the substitution `h_k ↦ h′_k h′_{k+1}` does not respect its coefficient
+The source does not restrict the split item; here it must carry no constant base. A constant base
+spans one item, so the substitution $`h_k \mapsto h'_k h'_{k+1}` does not respect its coefficient
 equation; and no solution is lost, since the one-letter word of a constant item has no interior
 position.
 
-The source applies ET5 to a boundary `p` that is not yet tied through `μ`, and keeps a result
+The source applies ET5 to a boundary $`p` that is not yet tied through $`\mu`, and keeps a result
 only when it is formally consistent. Both conditions concern which results are kept as
-successors of `Ω`; neither is needed for the statements here, and neither is imposed.
+successors of $`\Omega`; neither is needed for the statements here, and neither is imposed.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.1, ET5.
-* O. Kharlampovich, A. Myasnikov, *Effective JSJ decompositions*, Contemp. Math. 378 (2005),
+* O. Kharlampovich, A. Myasnikov, _Effective JSJ decompositions_, Contemp. Math. 378 (2005),
   §5.1, ET5.
 * O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-archimedean
   words*, Internat. J. Algebra Comput. 23 (2013), §11.3, ET5.
@@ -87,8 +96,8 @@ section AddConnection
 
 variable {A : Type*} (Ω : GenEq A)
 
-/-- Add the boundary connection `(p, μ, q)` and its dual `(q, Δ(μ), p)`, for a boundary `p`
-inside `μ` and a boundary `q` inside `Δ(μ)`. -/
+/-- Add the boundary connection $`(p, \mu, q)` and its dual $`(q, \Delta(\mu), p)`, for a boundary
+{lean}`p` inside {lean}`μ` and a boundary {lean}`q` inside $`\Delta(\mu)`. -/
 abbrev addConnection (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (q : Fin (Ω.numItems + 1))
     (hp : Ω.Crosses p μ) (hq : Ω.Crosses q (Ω.dual μ)) : GenEq A :=
   { Ω with
@@ -111,15 +120,15 @@ abbrev addConnection (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (q : Fin
 variable {Ω} {p : Fin (Ω.numItems + 1)} {μ : Fin Ω.numBases} {q : Fin (Ω.numItems + 1)}
   (hp : Ω.Crosses p μ) (hq : Ω.Crosses q (Ω.dual μ))
 
-/-- The boundary connections of `Ω` with `(p, μ, q)` added are those of `Ω`, `(p, μ, q)` and
-its dual `(q, Δ(μ), p)`. -/
+/-- The boundary connections of {lean}`Ω` with $`(p, \mu, q)` added are those of {lean}`Ω`,
+$`(p, \mu, q)` and its dual $`(q, \Delta(\mu), p)`. -/
 theorem mem_connections_addConnection
     {c : Fin (Ω.numItems + 1) × Fin Ω.numBases × Fin (Ω.numItems + 1)} :
     c ∈ (Ω.addConnection p μ q hp hq).connections ↔
       c ∈ Ω.connections ∨ c = (p, μ, q) ∨ c = (q, Ω.dual μ, p) := by
   simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton]
 
-/-- The segments `h[i, j] ^ ±1` only depend on the items, which adding a boundary connection
+/-- The segments $`h[i, j]^{\pm 1}` only depend on the items, which adding a boundary connection
 keeps. -/
 @[simp]
 theorem segment_addConnection (i j : ℕ) (s : Bool) :
@@ -147,8 +156,9 @@ theorem boundaryEquation_addConnection
   by_cases h : Ω.sign c.2.1 = Ω.sign (Ω.dual c.2.1) <;>
     simp [boundaryEquation_snd_of_sign_eq, boundaryEquation_snd_of_sign_ne, h]
 
-/-- The equations of `Ω` with the boundary connection `(p, μ, q)` added are those of `Ω`
-together with the boundary equations of `(p, μ, q)` and of its dual `(q, Δ(μ), p)`. -/
+/-- The equations of {lean}`Ω` with the boundary connection $`(p, \mu, q)` added are those of
+{lean}`Ω` together with the boundary equations of $`(p, \mu, q)` and of its dual
+$`(q, \Delta(\mu), p)`. -/
 theorem equations_addConnection : (Ω.addConnection p μ q hp hq).equations =
     Ω.equations ∪ {Ω.boundaryEquation (p, μ, q), Ω.boundaryEquation (q, Ω.dual μ, p)} := by
   ext e
@@ -157,25 +167,27 @@ theorem equations_addConnection : (Ω.addConnection p μ q hp hq).equations =
     Set.mem_union, Set.mem_insert_iff, Set.mem_singleton_iff]
   grind
 
-/-- The equations of `Ω` are equations of `Ω` with a boundary connection added. -/
+/-- The equations of {lean}`Ω` are equations of {lean}`Ω` with a boundary connection added. -/
 theorem equations_subset_addConnection : Ω.equations ⊆ (Ω.addConnection p μ q hp hq).equations :=
   (equations_addConnection hp hq).symm ▸ Set.subset_union_left
 
-/-- **ET5, first kind, on group solutions.** Every point of the system of `Ω` with a boundary
-connection added is a point of `Ω*`, in every group `H` receiving `F(A)` through `ι`. -/
+/-- *ET5, first kind, on group solutions.* Every point of the system of {lean}`Ω` with a boundary
+connection added is a point of $`\Omega^*`, in every group {lean}`H` receiving $`F(A)` through
+{lean}`ι`. -/
 theorem V_toSystem_addConnection_subset {H : Type*} [Group H] (ι : FreeGroup A →* H) :
     V ι (Ω.addConnection p μ q hp hq).toSystem ⊆ V ι Ω.toSystem :=
   V_antitone ι fun _ hw => by
     obtain ⟨e, he, rfl⟩ := (mem_toSystem_iff _).1 hw
     exact (mem_toSystem_iff _).2 ⟨e, equations_subset_addConnection hp hq he, rfl⟩
 
-/-- **ET5, first kind.** The `F(A)`-homomorphism `F_{R(Ω)} → F_{R(Ω_q)}` induced by the identity
-on the items, where `Ω_q` is `Ω` with the boundary connection `(p, μ, q)` added. -/
+/-- *ET5, first kind.* The $`F(A)`-homomorphism $`F_{R(\Omega)} \to F_{R(\Omega_q)}` induced by the
+identity on the items, where $`\Omega_q` is {lean}`Ω` with the boundary connection $`(p, \mu, q)`
+added. -/
 def addConnectionHom : GHom (CoordGroup.coeff (.id (FreeGroup A)) Ω.toSystem)
     (CoordGroup.coeff (.id (FreeGroup A)) (Ω.addConnection p μ q hp hq).toSystem) :=
   CoordGroup.homOfVSubset (V_toSystem_addConnection_subset hp hq _)
 
-/-- The homomorphism `F_{R(Ω)} → F_{R(Ω_q)}` of ET5 is the identity on the words in the
+/-- The homomorphism $`F_{R(\Omega)} \to F_{R(\Omega_q)}` of ET5 is the identity on the words in the
 items. -/
 -- Not `@[simp]`: the reducible `addConnection` in the codomain keeps `simp` from indexing this
 -- lemma uninstantiated, so it is used through `rw`.
@@ -183,14 +195,14 @@ theorem addConnectionHom_mk (w : GX (FreeGroup A) (Fin Ω.numItems)) :
     addConnectionHom hp hq (w : Ω.coordGroup) = (w : (Ω.addConnection p μ q hp hq).coordGroup) :=
   CoordGroup.homOfVSubset_mk _ w
 
-/-- **ET5, first kind.** The homomorphism `F_{R(Ω)} → F_{R(Ω_q)}` is surjective. -/
+/-- *ET5, first kind.* The homomorphism $`F_{R(\Omega)} \to F_{R(\Omega_q)}` is surjective. -/
 theorem addConnectionHom_surjective : Function.Surjective (addConnectionHom hp hq) :=
   CoordGroup.homOfVSubset_surjective _
 
 namespace Solution
 
-/-- A solution of `Ω` with a boundary connection added is a solution of `Ω`, with the same
-words. -/
+/-- A solution of {lean}`Ω` with a boundary connection added is a solution of {lean}`Ω`, with the
+same words. -/
 def ofAddConnection (U : (Ω.addConnection p μ q hp hq).Solution) : Ω.Solution where
   word := U.word
   isReduced_word := U.isReduced_word
@@ -198,7 +210,8 @@ def ofAddConnection (U : (Ω.addConnection p μ q hp hq).Solution) : Ω.Solution
   isReduced_subst e he := U.isReduced_subst e (equations_subset_addConnection hp hq he)
   subst_eq e he := U.subst_eq e (equations_subset_addConnection hp hq he)
 
-/-- A solution of `Ω` with a boundary connection added keeps its words as a solution of `Ω`. -/
+/-- A solution of {lean}`Ω` with a boundary connection added keeps its words as a solution of
+{lean}`Ω`. -/
 @[simp]
 theorem ofAddConnection_word (U : (Ω.addConnection p μ q hp hq).Solution) :
     (U.ofAddConnection hp hq).word = U.word :=
@@ -206,8 +219,8 @@ theorem ofAddConnection_word (U : (Ω.addConnection p μ q hp hq).Solution) :
 
 end Solution
 
-/-- The homomorphism of a solution of `Ω_q` composed with `F_{R(Ω)} → F_{R(Ω_q)}` is the
-homomorphism of the same solution of `Ω`. -/
+/-- The homomorphism of a solution of $`\Omega_q` composed with $`F_{R(\Omega)} \to F_{R(\Omega_q)}`
+is the homomorphism of the same solution of {lean}`Ω`. -/
 theorem toHom_comp_addConnectionHom (U : (Ω.addConnection p μ q hp hq).Solution) :
     U.toHom.comp (addConnectionHom hp hq) = (U.ofAddConnection hp hq).toHom := by
   ext k
@@ -217,8 +230,8 @@ theorem toHom_comp_addConnectionHom (U : (Ω.addConnection p μ q hp hq).Solutio
 namespace Solution
 
 include hp hq in
-/-- A solution of `Ω` which satisfies the boundary equation of `(p, μ, q)` satisfies every
-equation of `Ω` with the boundary connection `(p, μ, q)` added, with both sides reduced as
+/-- A solution of {lean}`Ω` which satisfies the boundary equation of $`(p, \mu, q)` satisfies every
+equation of {lean}`Ω` with the boundary connection $`(p, \mu, q)` added, with both sides reduced as
 written. -/
 private theorem isReduced_and_eq_of_mem_equations_addConnection (U : Ω.Solution)
     (h : substituteVars U.word (Ω.boundaryEquation (p, μ, q)).1 =
@@ -242,9 +255,10 @@ private theorem isReduced_and_eq_of_mem_equations_addConnection (U : Ω.Solution
 
 end Solution
 
-/-- A solution of `Ω` is a solution of `Ω` with the boundary connection `(p, μ, q)` added
-exactly when the boundaries `p` of `μ` and `q` of `Δ(μ)` lie at the same position of the word of
-`μ`: `|U[α(μ), p]| = |U[α(Δμ), q]|` when `ε(μ) = ε(Δμ)`, and `|U[α(μ), p]| = |U[q, β(Δμ)]|`
+/-- A solution of {lean}`Ω` is a solution of {lean}`Ω` with the boundary connection $`(p, \mu, q)`
+added exactly when the boundaries {lean}`p` of {lean}`μ` and {lean}`q` of $`\Delta(\mu)` lie at the
+same position of the word of {lean}`μ`: $`|U[\alpha(\mu), p]| = |U[\alpha(\Delta\mu), q]|` when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and $`|U[\alpha(\mu), p]| = |U[q, \beta(\Delta\mu)]|`
 otherwise. -/
 theorem exists_solution_addConnection_iff (U : Ω.Solution) :
     (∃ U' : (Ω.addConnection p μ q hp hq).Solution, U'.word = U.word) ↔
@@ -270,8 +284,8 @@ variable {A : Type*} {Ω : GenEq A} {k : Fin Ω.numItems}
 /-! ### Introducing a boundary -/
 
 variable (Ω) in
-/-- Tie the boundary `p` inside `μ` to a new boundary splitting the item `h_k` of `Δ(μ)` (ET5,
-second kind). -/
+/-- Tie the boundary {lean}`p` inside {lean}`μ` to a new boundary splitting the item $`h_k` of
+$`\Delta(\mu)` (ET5, second kind). -/
 abbrev tieNew (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (k : Fin Ω.numItems)
     (hp : Ω.Crosses p μ) (hk : k ∈ Ω.baseItems (Ω.dual μ)) : GenEq A :=
   (Ω.splitItem k).addConnection (k.succ.castSucc.succAbove p) μ k.succ.castSucc
@@ -281,8 +295,9 @@ variable {p : Fin (Ω.numItems + 1)} {μ : Fin Ω.numBases} (hp : Ω.Crosses p �
   (hk : k ∈ Ω.baseItems (Ω.dual μ)) (hk' : ¬ Ω.IsConstantItem k)
 
 variable (Ω) in
-/-- The word in the old items to which the new boundary connection of `Ω.tieNew p μ k hp hk`
-equates `h′_k`: `h[α(Δμ), k]⁻¹ h[α(μ), p]` when `ε(μ) = ε(Δμ)`, and `h[k, β(Δμ)] h[α(μ), p]`
+/-- The word in the old items to which the new boundary connection of {lean}`Ω.tieNew p μ k` equates
+$`h'_k`: $`h[\alpha(\Delta\mu), k]^{-1} h[\alpha(\mu), p]` when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and $`h[k, \beta(\Delta\mu)] h[\alpha(\mu), p]`
 otherwise. -/
 private def tieList (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (k : Fin Ω.numItems) :
     List ((Fin Ω.numItems ⊕ A) × Bool) :=
@@ -291,9 +306,9 @@ private def tieList (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (k : Fin 
   else Ω.segment k (Ω.right (Ω.dual μ)) true ++ Ω.segment (Ω.left μ) p true
 
 include hk in
-/-- The boundary equation of the new connection of `Ω.tieNew p μ k hp hk` holds at a tuple
-exactly when the value of `h′_k` is the value of `tieList` at the image of the tuple under
-`h_k ↦ h′_k h′_{k+1}`. -/
+/-- The boundary equation of the new connection of {lean}`Ω.tieNew p μ k` holds at a tuple
+exactly when the value of $`h'_k` is the value of {name}`tieList` at the image of the tuple under
+$`h_k \mapsto h'_k h'_{k+1}`. -/
 private theorem lift_mk_boundaryEquation_tieNew_iff {H : Type*} [Group H] (ι : FreeGroup A →* H)
     (v : Fin (Ω.numItems + 1) → H) :
     FreeGroup.lift (Sum.elim v (ι ∘ FreeGroup.of)) (FreeGroup.mk ((Ω.splitItem k).boundaryEquation
@@ -335,9 +350,9 @@ private theorem lift_mk_boundaryEquation_tieNew_iff {H : Type*} [Group H] (ι : 
   exact eq_inv_mul_iff_mul_eq.trans eq_comm
 
 include hp hk hk' in
-/-- A tuple is a point of the system of `Ω.tieNew p μ k hp hk` exactly when its image under
-`h_k ↦ h′_k h′_{k+1}` is a point of `Ω*` and its value at `h′_k` is the value of `tieList` at
-that image. -/
+/-- A tuple is a point of the system of {lean}`Ω.tieNew p μ k` exactly when its image under
+$`h_k \mapsto h'_k h'_{k+1}` is a point of $`\Omega^*` and its value at $`h'_k` is the value of
+{name}`tieList` at that image. -/
 private theorem mem_V_tieNew_iff {H : Type*} [Group H] (ι : FreeGroup A →* H)
     {v : Fin (Ω.numItems + 1) → H} :
     v ∈ V ι (Ω.tieNew p μ k hp hk).toSystem ↔ wordMap ι (Ω.splitWord k) v ∈ V ι Ω.toSystem ∧
@@ -354,9 +369,10 @@ private theorem mem_V_tieNew_iff {H : Type*} [Group H] (ι : FreeGroup A →* H)
     (h.1 _ ((Ω.splitItem k).basicEquation_mem_equations μ))).2 h.2
 
 variable (Ω) in
-/-- The inverse of the substitution `h_k ↦ h′_k h′_{k+1}` on the points of
-`Ω.tieNew p μ k hp hk`, as a tuple of words in the old items: `h′_k ↦ tieList`,
-`h′_{k+1} ↦ tieList⁻¹ h_k`, and every other item to the item with its old number. -/
+/-- The inverse of the substitution $`h_k \mapsto h'_k h'_{k+1}` on the points of
+{lean}`Ω.tieNew p μ k`, as a tuple of words in the old items: $`h'_k \mapsto {}` {name}`tieList`,
+$`h'_{k+1} \mapsto {}` {name}`tieList`$`{}^{-1} h_k`, and every other item to the item with its old
+number. -/
 private def tieWord (p : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) (k : Fin Ω.numItems) :
     Fin (Ω.numItems + 1) → GX (FreeGroup A) (Fin Ω.numItems) :=
   Fin.insertNth (α := fun _ => GX (FreeGroup A) (Fin Ω.numItems)) k.castSucc
@@ -378,7 +394,7 @@ private theorem tieWord_succAbove {j : Fin Ω.numItems} (hj : j ≠ k) :
     Ω.tieWord p μ k (k.castSucc.succAbove j) = inr (FreeGroup.of j) := by
   rw [tieWord, Fin.insertNth_apply_succAbove, Function.update_of_ne hj]
 
-/-- Substituting `tieWord` into `h_k ↦ h′_k h′_{k+1}` gives back every item. -/
+/-- Substituting {name}`tieWord` into $`h_k \mapsto h'_k h'_{k+1}` gives back every item. -/
 private theorem eval_tieWord_splitWord (j : Fin Ω.numItems) :
     eval inl (Ω.tieWord p μ k) (Ω.splitWord k j) = inr (FreeGroup.of j) := by
   rw [eval_splitWord]
@@ -388,14 +404,15 @@ private theorem eval_tieWord_splitWord (j : Fin Ω.numItems) :
   · rw [Fin.contractNth_apply_of_ne k.castSucc _ _ j (Fin.val_ne_of_ne h).symm,
       tieWord_succAbove h]
 
-/-- The substitution `h_k ↦ h′_k h′_{k+1}` undoes `tieWord` on every tuple. -/
+/-- The substitution $`h_k \mapsto h'_k h'_{k+1}` undoes {name}`tieWord` on every tuple. -/
 private theorem wordMap_splitWord_wordMap_tieWord {H : Type*} [Group H] (ι : FreeGroup A →* H)
     (v : Fin Ω.numItems → H) :
     wordMap ι (Ω.splitWord k) (wordMap ι (Ω.tieWord p μ k) v) = v := by
   simp only [wordMap_wordMap, eval_tieWord_splitWord, wordMap_id]
 
 include hp hk hk' in
-/-- `tieWord` maps the points of `Ω*` to points of the system of `Ω.tieNew p μ k hp hk`. -/
+/-- {name}`tieWord` maps the points of $`\Omega^*` to points of the system of
+{lean}`Ω.tieNew p μ k hp hk`. -/
 private theorem mapsTo_wordMap_tieWord {H : Type*} [Group H] (ι : FreeGroup A →* H) :
     Set.MapsTo (wordMap ι (Ω.tieWord p μ k)) (V ι Ω.toSystem)
       (V ι (Ω.tieNew p μ k hp hk).toSystem) := fun v hv => by
@@ -404,8 +421,8 @@ private theorem mapsTo_wordMap_tieWord {H : Type*} [Group H] (ι : FreeGroup A �
     EqIneqSystem.eval_toGX, EqIneqSystem.eval_eq_lift]
 
 include hp hk hk' in
-/-- On the points of the system of `Ω.tieNew p μ k hp hk`, `tieWord` undoes the substitution
-`h_k ↦ h′_k h′_{k+1}`: the new boundary connection determines `h′_k`. -/
+/-- On the points of the system of {lean}`Ω.tieNew p μ k hp hk`, {name}`tieWord` undoes the
+substitution $`h_k \mapsto h'_k h'_{k+1}`: the new boundary connection determines $`h'_k`. -/
 private theorem wordMap_tieWord_wordMap_splitWord {H : Type*} [Group H] (ι : FreeGroup A →* H)
     {v : Fin (Ω.numItems + 1) → H} (hv : v ∈ V ι (Ω.tieNew p μ k hp hk).toSystem) :
     wordMap ι (Ω.tieWord p μ k) (wordMap ι (Ω.splitWord k) v) = v := by
@@ -425,17 +442,18 @@ private theorem wordMap_tieWord_wordMap_splitWord {H : Type*} [Group H] (ι : Fr
         Fin.contractNth_apply_of_ne k.castSucc _ _ j (Fin.val_ne_of_ne hj).symm]
 
 include hk' in
-/-- **ET5, second kind, on group solutions.** The substitution `h_k ↦ h′_k h′_{k+1}` maps the
-points of the system of `Ω.tieNew p μ k hp hk` to points of `Ω*` in every `F(A)`-group. -/
+/-- *ET5, second kind, on group solutions.* The substitution $`h_k \mapsto h'_k h'_{k+1}` maps the
+points of the system of {lean}`Ω.tieNew p μ k hp hk` to points of $`\Omega^*` in every
+$`F(A)`-group. -/
 theorem mapsTo_wordMap_tieNew {H : Type*} [Group H] (ι : FreeGroup A →* H) :
     Set.MapsTo (wordMap ι (Ω.splitWord k)) (V ι (Ω.tieNew p μ k hp hk).toSystem)
       (V ι Ω.toSystem) := fun _ hv =>
   ((mem_V_tieNew_iff hp hk hk' ι).1 hv).1
 
 include hk' in
-/-- **ET5, second kind, on group solutions.** Every point of `Ω*` in an `F(A)`-group is the
-image under `h_k ↦ h′_k h′_{k+1}` of exactly one point of the system of `Ω.tieNew p μ k hp hk`:
-the new boundary connection determines `h′_k`. -/
+/-- *ET5, second kind, on group solutions.* Every point of $`\Omega^*` in an $`F(A)`-group is the
+image under $`h_k \mapsto h'_k h'_{k+1}` of exactly one point of the system of
+{lean}`Ω.tieNew p μ k hp hk`: the new boundary connection determines $`h'_k`. -/
 theorem bijOn_wordMap_tieNew {H : Type*} [Group H] (ι : FreeGroup A →* H) :
     Set.BijOn (wordMap ι (Ω.splitWord k)) (V ι (Ω.tieNew p μ k hp hk).toSystem)
       (V ι Ω.toSystem) :=
@@ -443,20 +461,20 @@ theorem bijOn_wordMap_tieNew {H : Type*} [Group H] (ι : FreeGroup A →* H) :
     fun v _ => wordMap_splitWord_wordMap_tieWord ι v⟩ (mapsTo_wordMap_tieNew hp hk hk' ι)
     (mapsTo_wordMap_tieWord hp hk hk' ι)
 
-/-- **ET5, second kind.** The `F(A)`-homomorphism `F_{R(Ω)} → F_{R(Ω′)}` induced by
-`h_k ↦ h′_k h′_{k+1}`, where `Ω′ = Ω.tieNew p μ k hp hk`. -/
+/-- *ET5, second kind.* The $`F(A)`-homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` induced by
+$`h_k \mapsto h'_k h'_{k+1}`, where $`\Omega'` = {lean}`Ω.tieNew p μ k hp hk`. -/
 def tieNewHom : GHom (CoordGroup.coeff (.id (FreeGroup A)) Ω.toSystem)
     (CoordGroup.coeff (.id (FreeGroup A)) (Ω.tieNew p μ k hp hk).toSystem) :=
   CoordGroup.homOfMapsToWordMap _ _ _ _ (mapsTo_wordMap_tieNew hp hk hk' _)
 
-/-- The homomorphism `F_{R(Ω)} → F_{R(Ω′)}` of ET5 sends the item `h_j` to the image of `h_j`
-under `h_k ↦ h′_k h′_{k+1}`. -/
+/-- The homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` of ET5 sends the item $`h_j` to the image
+of $`h_j` under $`h_k \mapsto h'_k h'_{k+1}`. -/
 theorem tieNewHom_inr_of (j : Fin Ω.numItems) :
     tieNewHom hp hk hk' ((inr (FreeGroup.of j) : GX (FreeGroup A) (Fin Ω.numItems)) :
       Ω.coordGroup) = (Ω.splitWord k j : (Ω.tieNew p μ k hp hk).coordGroup) := by
   rw [tieNewHom, CoordGroup.homOfMapsToWordMap_mk, eval_inr_of]
 
-/-- **ET5, second kind.** The homomorphism `F_{R(Ω)} → F_{R(Ω′)}` is an isomorphism. -/
+/-- *ET5, second kind.* The homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` is an isomorphism. -/
 theorem tieNewHom_bijective : Function.Bijective (tieNewHom hp hk hk') := by
   -- The inverse is induced by `tieWord`.
   let ψ : GHom (CoordGroup.coeff (.id (FreeGroup A)) (Ω.tieNew p μ k hp hk).toSystem)
@@ -478,15 +496,15 @@ theorem tieNewHom_bijective : Function.Bijective (tieNewHom hp hk hk') := by
     fun x => by simpa using DFunLike.congr_fun h₂ x⟩
 
 include hk' in
-/-- The image under `h_k ↦ h′_k h′_{k+1}` of an equation of `Ω` is an equation of
-`Ω.tieNew p μ k hp hk`. -/
+/-- The image under $`h_k \mapsto h'_k h'_{k+1}` of an equation of {lean}`Ω` is an equation of
+{lean}`Ω.tieNew p μ k hp hk`. -/
 private theorem map_mem_equations_tieNew
     {e : List ((Fin Ω.numItems ⊕ A) × Bool) × List ((Fin Ω.numItems ⊕ A) × Bool)}
     (he : e ∈ Ω.equations) :
     Prod.map (Ω.splitList k) (Ω.splitList k) e ∈ (Ω.tieNew p μ k hp hk).equations :=
   equations_subset_addConnection _ _ (by rw [equations_splitItem hk']; exact ⟨e, he, rfl⟩)
 
-/-- Under a solution of `Ω.tieNew p μ k hp hk`, the two new items spell `h′_k h′_{k+1}`. -/
+/-- Under a solution of {lean}`Ω.tieNew p μ k hp hk`, the two new items spell $`h'_k h'_{k+1}`. -/
 private theorem substituteVars_segment_tieNew (U : (Ω.tieNew p μ k hp hk).Solution) :
     substituteVars U.word ((Ω.tieNew p μ k hp hk).segment k (k + 2) true) =
       U.word k.castSucc ++ U.word k.succ := by
@@ -499,8 +517,8 @@ private theorem substituteVars_segment_tieNew (U : (Ω.tieNew p μ k hp hk).Solu
 
 namespace Solution
 
-/-- A solution of `Ω.tieNew p μ k hp hk`, for an item `h_k` without constant base, gives a
-solution of `Ω`: the item `h_k` gets the concatenation of the words of the two new items, and
+/-- A solution of {lean}`Ω.tieNew p μ k hp hk`, for an item $`h_k` without constant base, gives a
+solution of {lean}`Ω`: the item $`h_k` gets the concatenation of the words of the two new items, and
 every other item keeps its word. -/
 def ofTieNew (U : (Ω.tieNew p μ k hp hk).Solution) : Ω.Solution where
   word := Fin.contractNth k.castSucc (· ++ ·) U.word
@@ -528,16 +546,17 @@ def ofTieNew (U : (Ω.tieNew p μ k hp hk).Solution) : Ω.Solution where
     have h := U.subst_eq _ (map_mem_equations_tieNew hp hk hk' he)
     rwa [Prod.map_fst, Prod.map_snd, substituteVars_splitList, substituteVars_splitList] at h
 
-/-- The solution of `Ω` given by a solution of `Ω.tieNew p μ k hp hk` assigns to `h_k` the
-concatenation of the words of `h′_k` and `h′_{k+1}`, and to every other item the word of the item
-with its new number. -/
+/-- The solution of {lean}`Ω` given by a solution of {lean}`Ω.tieNew p μ k hp hk` assigns to $`h_k`
+the concatenation of the words of $`h'_k` and $`h'_{k+1}`, and to every other item the word of the
+item with its new number. -/
 @[simp]
 theorem ofTieNew_word (U : (Ω.tieNew p μ k hp hk).Solution) (j : Fin Ω.numItems) :
     (U.ofTieNew hp hk hk').word j = Fin.contractNth k.castSucc (· ++ ·) U.word j :=
   (rfl)
 
-/-- A boundary of `Ω` sits in the words of the solution given by a solution `U` of
-`Ω.tieNew p μ k hp hk` at the position of its renumbered boundary in the words of `U`. -/
+/-- A boundary of {lean}`Ω` sits in the words of the solution given by a solution {lean}`U` of
+{lean}`Ω.tieNew p μ k hp hk` at the position of its renumbered boundary in the words of {lean}`U`.
+-/
 theorem prefixLength_ofTieNew (U : (Ω.tieNew p μ k hp hk).Solution) (i : Fin (Ω.numItems + 1)) :
     (U.ofTieNew hp hk hk').prefixLength i = U.prefixLength (k.succ.castSucc.succAbove i) := by
   -- `U` read as a solution of `Ω.splitItem k` has the same words, hence the same prefix lengths.
@@ -546,8 +565,8 @@ theorem prefixLength_ofTieNew (U : (Ω.tieNew p μ k hp hk).Solution) (i : Fin (
 
 end Solution
 
-/-- The solution of `Ω` given by a solution of `Ω.tieNew p μ k hp hk` is its composite with
-`F_{R(Ω)} → F_{R(Ω′)}`. -/
+/-- The solution of {lean}`Ω` given by a solution of {lean}`Ω.tieNew p μ k hp hk` is its composite
+with $`F_{R(\Omega)} \to F_{R(\Omega')}`. -/
 theorem toHom_comp_tieNewHom (U : (Ω.tieNew p μ k hp hk).Solution) :
     U.toHom.comp (tieNewHom hp hk hk') = (U.ofTieNew hp hk hk').toHom := by
   refine CoordGroup.gHom_ext fun j => ?_
@@ -558,8 +577,9 @@ theorem toHom_comp_tieNewHom (U : (Ω.tieNew p μ k hp hk).Solution) :
     (· ++ ·) (· * ·) (fun _ _ => FreeGroup.mul_mk.symm) k.castSucc U.word) j).symm
 
 include hp hk hk' in
-/-- A solution of `Ω` whose word of `h_k` has its `d`-th letter at the position of `p` in `μ`,
-read in `Δ(μ)`, comes from a solution of `Ω.tieNew p μ k hp hk`. -/
+/-- A solution of {lean}`Ω` whose word of $`h_k` has its {lean}`d`-th letter at the position of
+{lean}`p` in {lean}`μ`, read in $`\Delta(\mu)`, comes from a solution of
+{lean}`Ω.tieNew p μ k hp hk`. -/
 private theorem exists_solution_tieNew_of_eq (U : Ω.Solution) {d : ℕ} (hd₀ : 0 < d)
     (hd : d < (U.word k).length) (h : U.prefixLength p - U.prefixLength (Ω.left μ) =
       if Ω.sign μ = Ω.sign (Ω.dual μ) then
@@ -582,24 +602,24 @@ private theorem exists_solution_tieNew_of_eq (U : Ω.Solution) {d : ℕ} (hd₀ 
   rw [Solution.ofTieNew_word, hU']
   exact congrFun (U.contractNth_splitItem_word hd₀ hd) j
 
-/-- Under a solution of `Ω.tieNew p μ k hp hk`, the new boundary sits strictly after the
-boundary `k` of the corresponding solution of `Ω`. -/
+/-- Under a solution of {lean}`Ω.tieNew p μ k hp hk`, the new boundary sits strictly after the
+boundary {lean}`k` of the corresponding solution of {lean}`Ω`. -/
 private theorem prefixLength_ofTieNew_lt (U : (Ω.tieNew p μ k hp hk).Solution) :
     (U.ofTieNew hp hk hk').prefixLength k < U.prefixLength (k + 1) := by
   have e := Solution.prefixLength_ofTieNew hp hk hk' U k.castSucc
   rw [(by simp : (k.succ.castSucc.succAbove k.castSucc : ℕ) = k), Fin.val_castSucc] at e
   exact e ▸ U.prefixLength_lt (Nat.lt_add_one _) (by simp)
 
-/-- Under a solution of `Ω.tieNew p μ k hp hk`, the new boundary sits strictly before the
-boundary `k + 1` of the corresponding solution of `Ω`. -/
+/-- Under a solution of {lean}`Ω.tieNew p μ k hp hk`, the new boundary sits strictly before the
+boundary $`k + 1` of the corresponding solution of {lean}`Ω`. -/
 private theorem lt_prefixLength_ofTieNew (U : (Ω.tieNew p μ k hp hk).Solution) :
     U.prefixLength (k + 1) < (U.ofTieNew hp hk hk').prefixLength (k + 1) := by
   have e := Solution.prefixLength_ofTieNew hp hk hk' U k.succ
   simp only [Fin.succAbove_castSucc_self, Fin.val_succ] at e
   exact e ▸ U.prefixLength_lt (Nat.lt_add_one _) (by simp; lia)
 
-/-- The boundary equation of the new connection, under a solution of `Ω.tieNew p μ k hp hk`, as
-an identity between prefix lengths of the corresponding solution of `Ω` and of the new
+/-- The boundary equation of the new connection, under a solution of {lean}`Ω.tieNew p μ k hp hk`,
+as an identity between prefix lengths of the corresponding solution of {lean}`Ω` and of the new
 boundary. -/
 private theorem prefixLength_ofTieNew_boundary (U : (Ω.tieNew p μ k hp hk).Solution) :
     if Ω.sign μ = Ω.sign (Ω.dual μ) then
@@ -612,10 +632,10 @@ private theorem prefixLength_ofTieNew_boundary (U : (Ω.tieNew p μ k hp hk).Sol
   simp only [Solution.prefixLength_ofTieNew]
   exact U.prefixLength_boundary ((mem_connections_addConnection _ _).2 (Or.inr (Or.inl rfl)))
 
-/-- A solution of `Ω` comes from a solution of `Ω.tieNew p μ k hp hk` exactly when the position
-of the boundary `p` in the word of `μ` lies strictly inside the word of the item `h_k` of
-`Δ(μ)`, counted from the left end of `Δ(μ)` when `ε(μ) = ε(Δμ)` and from its right end
-otherwise. -/
+/-- A solution of {lean}`Ω` comes from a solution of {lean}`Ω.tieNew p μ k hp hk` exactly when the
+position of the boundary {lean}`p` in the word of {lean}`μ` lies strictly inside the word of the
+item $`h_k` of $`\Delta(\mu)`, counted from the left end of $`\Delta(\mu)` when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and from its right end otherwise. -/
 theorem exists_solution_tieNew_iff (U : Ω.Solution) :
     (∃ U' : (Ω.tieNew p μ k hp hk).Solution, U'.ofTieNew hp hk hk' = U) ↔
       if Ω.sign μ = Ω.sign (Ω.dual μ) then
@@ -656,8 +676,8 @@ end TieNew
 
 /-! ### Example -/
 
-/-- The generalised equation `h₀h₁ = h₂h₃`: four items and the dual bases `[0, 2]`, `[2, 4]`,
-both of sign `+1`. -/
+/-- The generalised equation $`h_0h_1 = h_2h_3`: four items and the dual bases $`[0, 2]`, $`[2, 4]`,
+both of sign $`+1`. -/
 private abbrev pairExample : GenEq (Fin 2) where
   numItems := 4
   numBases := 2
@@ -704,8 +724,8 @@ example : ¬ Function.Injective
   have := congrArg (CoordGroup.evalGHom _ hv) h₀₂
   simp at this
 
-/-- A solution of `h₀h₁ = h₂h₃`: `h₀ = ab`, `h₁ = a`, `h₂ = a`, `h₃ = ba`, with `a = 0` and
-`b = 1`. Both sides become the reduced word `aba`. -/
+/-- A solution of $`h_0h_1 = h_2h_3`: $`h_0 = ab`, $`h_1 = a`, $`h_2 = a`, $`h_3 = ba`, with
+$`a = 0` and $`b = 1`. Both sides become the reduced word $`aba`. -/
 private def pairSolution : pairExample.Solution where
   word := ![[(0, true), (1, true)], [(0, true)], [(0, true)], [(1, true), (0, true)]]
   isReduced_word := by unfold FreeGroup.IsReduced; decide
@@ -720,7 +740,7 @@ private def pairSolution : pairExample.Solution where
     decide, fun _ hb => absurd hb (Finset.notMem_empty _),
     fun _ hc => absurd hc (Finset.notMem_empty _)⟩
 
-/-- No item of `h₀h₁ = h₂h₃` carries a constant base. -/
+/-- No item of $`h_0h_1 = h_2h_3` carries a constant base. -/
 private theorem pairExample_not_isConstantItem (k : Fin 4) : ¬ pairExample.IsConstantItem k :=
   fun h => by
     obtain ⟨b, hb, -⟩ := pairExample.isConstantItem_iff.1 h

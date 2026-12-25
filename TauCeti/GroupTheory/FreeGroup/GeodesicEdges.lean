@@ -7,6 +7,9 @@ module
 
 public import TauCeti.GroupTheory.FreeGroup.Reduce
 public import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geodesic edges in the Cayley tree of a free group
@@ -47,9 +50,9 @@ the reduced word of `g` is positive definite, and in particular so is `g ↦ r ^
 
 ## References
 
-* U. Haagerup, *An example of a non nuclear C*-algebra, which has the metric approximation
+* U. Haagerup, _An example of a non nuclear C_-algebra, which has the metric approximation
   property*, Invent. Math. 50 (1979), 279–293.
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, Examples 16.1.2.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Examples 16.1.2.
 -/
 
 public section
@@ -61,13 +64,13 @@ namespace FreeGroup
 
 variable {α : Type*}
 
-/-- The edge of the Cayley tree traversed by reading the letter `x` at the vertex `y`: it joins
-`y` and `y * mk [x]`. -/
+/-- The edge of the Cayley tree traversed by reading the letter {lean}`x` at the vertex {lean}`y`:
+it joins {lean}`y` and {lean}`y * mk [x]`. -/
 private def letterEdge (y : FreeGroup α) (x : α × Bool) : FreeGroup α × α :=
   (if x.2 then y else y * mk [x], x.1)
 
-/-- The edges, in order, of the path in the Cayley tree that starts at `y` and reads the word
-`w` letter by letter. -/
+/-- The edges, in order, of the path in the Cayley tree that starts at $`y` and reads the word
+$`w` letter by letter. -/
 private def edgesFrom : FreeGroup α → List (α × Bool) → List (FreeGroup α × α)
   | _, [] => []
   | y, x :: w => letterEdge y x :: edgesFrom (y * mk [x]) w
@@ -78,7 +81,8 @@ private theorem edgesFrom_append (y : FreeGroup α) (u v : List (α × Bool)) :
   | nil => simp [edgesFrom, ← one_eq_mk]
   | cons x u ih => simp [edgesFrom, ih, mul_assoc, mul_mk]
 
-/-- The endpoints of `letterEdge y x` are `y` and `y * mk [x]`, in one order or the other. -/
+/-- The endpoints of {lean}`letterEdge y x` are {lean}`y` and {lean}`y * mk [x]`, in one order or
+the other. -/
 private theorem letterEdge_endpoints (y : FreeGroup α) (x : α × Bool) :
     ((letterEdge y x).1 = y ∧ (letterEdge y x).1 * of (letterEdge y x).2 = y * mk [x]) ∨
       ((letterEdge y x).1 = y * mk [x] ∧ (letterEdge y x).1 * of (letterEdge y x).2 = y) := by
@@ -87,8 +91,8 @@ private theorem letterEdge_endpoints (y : FreeGroup α) (x : α × Bool) :
     simp [letterEdge, this]
   · simp [letterEdge, of]
 
-/-- Both endpoints of an edge on the path from `y` reading `w` lie within distance `w.length`
-of `y`. -/
+/-- Both endpoints of an edge on the path from {lean}`y` reading {lean}`w` lie within distance
+{lean}`w.length` of {lean}`y`. -/
 private theorem norm_of_mem_edgesFrom {y : FreeGroup α} {w : List (α × Bool)}
     {e : FreeGroup α × α} (he : e ∈ edgesFrom y w) [DecidableEq α] :
     norm (y⁻¹ * e.1) ≤ w.length ∧ norm (y⁻¹ * (e.1 * of e.2)) ≤ w.length := by
@@ -108,9 +112,9 @@ private theorem norm_of_mem_edgesFrom {y : FreeGroup α} {w : List (α × Bool)}
 
 variable [DecidableEq α]
 
-/-- The edges of the geodesic from `1` to `g` in the Cayley tree of the free group. The pair
-`(y, a)` stands for the edge joining `y` and `y * of a`; reading the reduced word of `g` letter by
-letter traverses these edges in order. -/
+/-- The edges of the geodesic from $`1` to {lean}`g` in the Cayley tree of the free group. The pair
+$`(y, a)` stands for the edge joining $`y` and {forward_lean}`y * of a`; reading the reduced word of
+{lean}`g` letter by letter traverses these edges in order. -/
 def geodesicEdges (g : FreeGroup α) : Finset (FreeGroup α × α) :=
   (edgesFrom 1 g.toWord).toFinset
 
@@ -139,7 +143,8 @@ theorem geodesicEdges_one : geodesicEdges (1 : FreeGroup α) = ∅ := by
 theorem geodesicEdges_of (a : α) : geodesicEdges (of a) = {((1 : FreeGroup α), a)} := by
   simp [geodesicEdges, edgesFrom, letterEdge]
 
-/-- Multiplying by a generator on the right toggles the edge joining `g` and `g * of a`. -/
+/-- Multiplying by a generator on the right toggles the edge joining {lean}`g` and {lean}`g * of a`.
+-/
 theorem geodesicEdges_mul_of (g : FreeGroup α) (a : α) :
     geodesicEdges (g * of a) = symmDiff (geodesicEdges g) {(g, a)} := by
   by_cases hlast : g.toWord.getLast? = some (a, false)
@@ -166,8 +171,8 @@ theorem geodesicEdges_mul_of (g : FreeGroup α) (a : α) :
     ext e
     by_cases e = (g, a) <;> simp_all [Finset.mem_symmDiff]
 
-/-- Multiplying by an inverse generator on the right toggles the edge joining `g * (of a)⁻¹`
-and `g`. -/
+/-- Multiplying by an inverse generator on the right toggles the edge joining {lean}`g * (of a)⁻¹`
+and {lean}`g`. -/
 theorem geodesicEdges_mul_inv_of (g : FreeGroup α) (a : α) :
     geodesicEdges (g * (of a)⁻¹) = symmDiff (geodesicEdges g) {(g * (of a)⁻¹, a)} := by
   have h := geodesicEdges_mul_of (g * (of a)⁻¹) a
@@ -180,8 +185,8 @@ theorem geodesicEdges_inv_of (a : α) :
   rw [← one_mul (of a)⁻¹, geodesicEdges_mul_inv_of, geodesicEdges_one, ← bot_eq_empty,
     bot_symmDiff]
 
-/-- **Haagerup's cocycle identity.** The geodesic to `g * h` is the symmetric difference of the
-geodesic to `g` and the translate by `g` of the geodesic to `h`. -/
+/-- *Haagerup's cocycle identity.* The geodesic to $`g \cdot h` is the symmetric difference of the
+geodesic to {lean}`g` and the translate by {lean}`g` of the geodesic to {lean}`h`. -/
 theorem geodesicEdges_mul (g h : FreeGroup α) :
     geodesicEdges (g * h) =
       symmDiff (geodesicEdges g) ((geodesicEdges h).image (Prod.map (g * ·) id)) := by
@@ -202,16 +207,17 @@ theorem geodesicEdges_inv (g : FreeGroup α) :
   rw [inv_mul_cancel, geodesicEdges_one, ← bot_eq_empty, eq_comm, symmDiff_eq_bot] at h
   exact h
 
-/-- The geodesic from `g` to `h`, translated to start at `1`, is the geodesic to `g⁻¹ * h`: its
-edges are those lying on exactly one of the geodesics from `1` to `g` and to `h`. -/
+/-- The geodesic from {lean}`g` to {lean}`h`, translated to start at $`1`, is the geodesic to
+$`g^{-1} \cdot h`: its edges are those lying on exactly one of the geodesics from $`1` to {lean}`g`
+and to {lean}`h`. -/
 theorem geodesicEdges_inv_mul (g h : FreeGroup α) :
     geodesicEdges (g⁻¹ * h) =
       (symmDiff (geodesicEdges g) (geodesicEdges h)).image (Prod.map (g⁻¹ * ·) id) := by
   rw [geodesicEdges_mul, geodesicEdges_inv,
     image_symmDiff _ _ ((mul_right_injective g⁻¹).prodMap Function.injective_id)]
 
-/-- A product over the geodesic edges of `g`, weighted by the generator labelling each edge, is
-the corresponding product over the letters of the reduced word of `g`. -/
+/-- A product over the geodesic edges of {lean}`g`, weighted by the generator labelling each edge,
+is the corresponding product over the letters of the reduced word of {lean}`g`. -/
 theorem prod_geodesicEdges {M : Type*} [CommMonoid M] (f : α → M) (g : FreeGroup α) :
     ∏ e ∈ geodesicEdges g, f e.2 = (g.toWord.map fun x => f x.1).prod := by
   induction g using induction_on_reduced with
@@ -221,7 +227,7 @@ theorem prod_geodesicEdges {M : Type*} [CommMonoid M] (f : α → M) (g : FreeGr
     rw [hins, prod_insert hnot, ih, hw, List.map_append, List.prod_append]
     simp [letterEdge, mul_comm]
 
-/-- The geodesic from `1` to `g` has `norm g` edges. -/
+/-- The geodesic from $`1` to {lean}`g` has {lean}`norm g` edges. -/
 @[simp]
 theorem card_geodesicEdges (g : FreeGroup α) : #(geodesicEdges g) = norm g := by
   induction g using induction_on_reduced with
@@ -237,8 +243,8 @@ theorem card_symmDiff_geodesicEdges (g h : FreeGroup α) :
   rw [← card_geodesicEdges, geodesicEdges_inv_mul,
     card_image_of_injective _ ((mul_right_injective g⁻¹).prodMap Function.injective_id)]
 
-/-- The geodesic from `1` to `y` is contained in the geodesic from `1` to `g` exactly when `y`
-lies on the latter, that is, when `norm y + norm (y⁻¹ * g) = norm g`. -/
+/-- The geodesic from $`1` to {lean}`y` is contained in the geodesic from $`1` to {lean}`g` exactly
+when {lean}`y` lies on the latter, that is, when {lean}`norm y + norm (y⁻¹ * g) = norm g`. -/
 theorem geodesicEdges_subset_iff {y g : FreeGroup α} :
     geodesicEdges y ⊆ geodesicEdges g ↔ norm y + norm (y⁻¹ * g) = norm g := by
   rw [← card_symmDiff_geodesicEdges, ← card_geodesicEdges y, ← card_geodesicEdges g,
@@ -249,7 +255,7 @@ theorem geodesicEdges_subset_iff {y g : FreeGroup α} :
   rw [inter_comm] at h₂
   omega
 
-/-- Both endpoints of an edge on the geodesic to `g` lie on that geodesic. -/
+/-- Both endpoints of an edge on the geodesic to {lean}`g` lie on that geodesic. -/
 private theorem geodesicEdges_subset_of_mem {g : FreeGroup α} {e : FreeGroup α × α}
     (he : e ∈ geodesicEdges g) :
     geodesicEdges e.1 ⊆ geodesicEdges g ∧ geodesicEdges (e.1 * of e.2) ⊆ geodesicEdges g := by
@@ -267,8 +273,8 @@ private theorem geodesicEdges_subset_of_mem {g : FreeGroup α} {e : FreeGroup α
       · exact ⟨h₂, h₁⟩
     · exact (ih he).imp (·.trans (subset_insert _ _)) (·.trans (subset_insert _ _))
 
-/-- An edge of the Cayley tree lies on the geodesic from `1` to `g` exactly when both of its
-endpoints `y` and `y * of a` lie on that geodesic, as measured by the word metric. -/
+/-- An edge of the Cayley tree lies on the geodesic from $`1` to {lean}`g` exactly when both of its
+endpoints {lean}`y` and {lean}`y * of a` lie on that geodesic, as measured by the word metric. -/
 theorem mem_geodesicEdges_iff {g y : FreeGroup α} {a : α} :
     (y, a) ∈ geodesicEdges g ↔ norm y + norm (y⁻¹ * g) = norm g ∧
       norm (y * of a) + norm ((y * of a)⁻¹ * g) = norm g := by
@@ -279,9 +285,10 @@ theorem mem_geodesicEdges_iff {g y : FreeGroup α} {a : α} :
   · exact h₁ h
   · exact h₂ (mem_symmDiff.2 (Or.inr ⟨mem_singleton_self _, h⟩))
 
-/-- **Haagerup's positive-definite functions on free groups.** For real weights `ρ a ∈ [-1, 1]`
-on the generators, the function sending `g` to the product of `ρ` over the letters of the reduced
-word of `g` is positive definite: the kernel `(g, h) ↦ φ (g⁻¹ * h)` is positive semidefinite. -/
+/-- *Haagerup's positive-definite functions on free groups.* For real weights $`\rho a \in [-1, 1]`
+on the generators, the function sending $`g` to the product of {lean}`ρ` over the letters of the
+reduced word of $`g` is positive definite: the kernel $`(g, h) \mapsto \varphi(g^{-1} h)` is
+positive semidefinite. -/
 theorem posSemidef_prod_map_toWord_inv_mul {𝕜 : Type*} [RCLike 𝕜] (ρ : α → ℝ)
     (hρ : ∀ a, |ρ a| ≤ 1) :
     Matrix.PosSemidef (fun g h : FreeGroup α =>
@@ -294,8 +301,9 @@ theorem posSemidef_prod_map_toWord_inv_mul {𝕜 : Type*} [RCLike 𝕜] (ρ : α
   simp_rw [key]
   exact TauCeti.posSemidef_prod_symmDiff geodesicEdges fun e => hρ e.2
 
-/-- **Haagerup's lemma.** For `|r| ≤ 1`, the function `g ↦ r ^ norm g` on a free group is positive
-definite: the kernel `(g, h) ↦ r ^ norm (g⁻¹ * h)` is positive semidefinite. -/
+/-- *Haagerup's lemma.* For $`|r| \le 1`, the function {lean}`fun g : FreeGroup α => r ^ norm g` on
+a free group is positive definite: the kernel {lean}`fun g h : FreeGroup α => r ^ norm (g⁻¹ * h)` is
+positive semidefinite. -/
 theorem posSemidef_pow_norm_inv_mul {𝕜 : Type*} [RCLike 𝕜] {r : ℝ} (hr : |r| ≤ 1) :
     Matrix.PosSemidef (fun g h : FreeGroup α => ((r ^ norm (g⁻¹ * h) : ℝ) : 𝕜)) := by
   simpa [norm] using posSemidef_prod_map_toWord_inv_mul (𝕜 := 𝕜) (fun _ : α => r) fun _ => hr

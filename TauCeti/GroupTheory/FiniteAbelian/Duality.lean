@@ -8,27 +8,30 @@ module
 public import Mathlib.GroupTheory.Abelianization.Finite
 public import Mathlib.GroupTheory.FiniteAbelian.Duality
 import TauCeti.GroupTheory.Coset.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The character group of a finite group is the dual of its abelianization
 
-A linear character of a group `G`, a homomorphism `G →* Mˣ` into the units of a commutative
-monoid, kills every commutator, so it factors uniquely through the abelianization. Mathlib's
-`Group.Abelianization.lift` is that bijection, and Mathlib's
-`CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity` counts the characters of a finite *commutative*
-group. Composing the two counts the characters of an arbitrary finite group:
+A linear character of a group $`G`, a monoid homomorphism $`G \to M^\times` into the units of
+a commutative monoid, kills every commutator, so it factors uniquely through the abelianization.
+Mathlib's {name}`Group.Abelianization.lift` is that bijection, and Mathlib's
+{name}`CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity` counts the characters of a finite
+_commutative_ group. Composing the two counts the characters of an arbitrary finite group:
 
-`Nat.card (G →* Mˣ) = Nat.card (Group.Abelianization G)`.
+$`\#\operatorname{Hom}(G, M^\times) = \#\operatorname{Abelianization}(G)`.
 
 The hypothesis is the one Mathlib's counting theorem carries, asked of the abelianization rather
-than of `G`: writing `n` for `Monoid.exponent (Group.Abelianization G)`, `HasEnoughRootsOfUnity M n`
-asks
-that `M` contain a primitive `n`-th root of unity and that the `n`-th roots of unity in `M` form a
-cyclic group. An algebraically closed field of characteristic zero satisfies it for every `n`. It is
-a sufficient condition, not one shown here to be necessary, but some hypothesis on `M` is needed:
-a character group can collapse for want of roots of unity — over `ℝ` the group `ZMod 3` has only the
-trivial character, while its abelianization is itself — and it can also grow, since over `ℝ × ℝ`
-the group `ZMod 2` has four characters rather than two.
+than of $`G`: writing $`n` for $`\operatorname{exponent}(\operatorname{Abelianization}(G))`,
+{name}`HasEnoughRootsOfUnity` $`M` $`n` asks that $`M` contain a primitive $`n`-th root of unity and
+that the $`n`-th roots of unity in $`M` form a cyclic group. An algebraically closed field of
+characteristic zero satisfies it for every $`n`. It is a sufficient condition, not one shown here to
+be necessary, but some hypothesis on $`M` is needed: a character group can collapse for want of
+roots of unity — over $`\mathbb{R}` the group {lean}`ZMod 3` has only the trivial character, while
+its abelianization is itself — and it can also grow, since over $`\mathbb{R} \times \mathbb{R}` the
+group {lean}`ZMod 2` has four characters rather than two.
 
 In particular a finite group has a nontrivial linear character exactly when it is not perfect, and
 a perfect group has none at all; the count is what turns a computation of the abelianization into a
@@ -36,35 +39,34 @@ complete list of linear characters.
 
 ## Main statements
 
-* `TauCeti.card_monoidHom_eq_card_abelianization`: **the linear characters of a finite group are
-  counted by its abelianization.**
-* `CommGroup.card_monoidHom_le_ker`, `CommGroup.card_monoidHom_not_le_ker`: for a finite
-  commutative group `G` and a subgroup `H`, the characters of `G` that are trivial on `H` are
-  `#(G ⧸ H)` in number, since they are the characters of `G ⧸ H` (Mathlib's
-  `CommGroup.card_domRestrictHom_ker`), and those nontrivial on `H` are `#G - #(G ⧸ H)`.
-* `CommGroup.finsum_domRestrictHom`: for a subgroup `H` of a finite commutative group `G`, a
-  function of the restriction to `H`, summed over the characters of `G`, is `#(G ⧸ H)` times its
-  sum over the characters of `H`.
-* `MonoidHom.exists_comp_eq_iff_ker_le_ker`: a character extends along a homomorphism into a
-  finite commutative group exactly when it kills the kernel of that homomorphism. This is
-  Mathlib's `MonoidHom.domRestrict_surjective` applied to the range of the homomorphism.
-* `MonoidHom.dual_ker_eq_zpowers`: the characters of a finite commutative group trivial on
-  `ker ψ` are exactly the powers of `ψ`.
+* {forward}`TauCeti.card_monoidHom_eq_card_abelianization`: *the linear characters of a finite group
+  are counted by its abelianization.*
+* {forward}`CommGroup.card_monoidHom_le_ker`, {forward}`CommGroup.card_monoidHom_not_le_ker`: for a
+  finite commutative group $`G` and a subgroup $`H`, the characters of $`G` that are trivial on $`H`
+  are $`\#(G / H)` in number, since they are the characters of $`G / H` (Mathlib's
+  {name}`CommGroup.card_domRestrictHom_ker`), and those nontrivial on $`H` are $`\#G - \#(G / H)`.
+* {forward}`CommGroup.finsum_domRestrictHom`: for a subgroup $`H` of a finite commutative group
+  $`G`, a function of the restriction to $`H`, summed over the characters of $`G`, is $`\#(G / H)`
+  times its sum over the characters of $`H`.
+* {forward}`MonoidHom.exists_comp_eq_iff_ker_le_ker`: a character extends along a homomorphism into
+  a finite commutative group exactly when it kills the kernel of that homomorphism. This is
+  Mathlib's {name}`MonoidHom.domRestrict_surjective` applied to the range of the homomorphism.
+* {forward}`MonoidHom.dual_ker_eq_zpowers`: the characters of a finite commutative group trivial on
+  $`\ker \psi` are exactly the powers of $`\psi`.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, AMS Chelsea (1976), Chapter 2, where the
-  linear characters of `G` are identified with the characters of `G / G'`.
+* I. M. Isaacs, _Character Theory of Finite Groups_, AMS Chelsea (1976), Chapter 2, where the
+  linear characters of $`G` are identified with the characters of $`G / G'`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **The linear characters of a finite group are counted by its abelianization.** Every
-homomorphism `G →* Mˣ` factors uniquely through `Group.Abelianization G`, and the characters of a
-finite
-commutative group with enough roots of unity in `M` are as many as its elements. -/
+/-- *The linear characters of a finite group are counted by its abelianization.* Every homomorphism
+{lean}`G →* Mˣ` factors uniquely through {lean}`Group.Abelianization G`, and the characters of a
+finite commutative group with enough roots of unity in {lean}`M` are as many as its elements. -/
 theorem card_monoidHom_eq_card_abelianization (G M : Type*) [Group G] [Finite G] [CommMonoid M]
     [HasEnoughRootsOfUnity M (Monoid.exponent (Group.Abelianization G))] :
     Nat.card (G →* Mˣ) = Nat.card (Group.Abelianization G) := by
@@ -78,17 +80,19 @@ namespace CommGroup
 variable {G : Type*} (M : Type*) [CommGroup G] [Finite G] [CommMonoid M]
   [HasEnoughRootsOfUnity M (Monoid.exponent G)]
 
-/-- **The characters trivial on a subgroup.** If `M` has enough roots of unity, the
-homomorphisms `G →* Mˣ` of a finite commutative group that are trivial on a subgroup `H` are
-`#(G ⧸ H)` in number: they are the kernel of restriction to `H`. -/
+/-- *The characters trivial on a subgroup.* If {lean}`M` has enough roots of unity, the
+homomorphisms {lean}`G →* Mˣ` of a finite commutative group that are trivial on a subgroup {lean}`H`
+are $`\#(G / H)` in number: they are the kernel of restriction to {lean}`H`. -/
 theorem card_monoidHom_le_ker (H : Subgroup G) :
     Nat.card {φ : G →* Mˣ // H ≤ φ.ker} = Nat.card (G ⧸ H) := by
   rw [← card_domRestrictHom_ker M H]
   exact Nat.card_congr (Equiv.subtypeEquivRight fun φ ↦ by simp [IsMemLE.le_iff_mem_imp_mem])
 
-/-- **The characters nontrivial on a subgroup.** If `M` has enough roots of unity, the
-homomorphisms `G →* Mˣ` of a finite commutative group that are not trivial on a subgroup `H` are
-`#G - #(G ⧸ H)` in number: those trivial on `H` are the characters of `G ⧸ H`. -/
+/-- *The characters nontrivial on a subgroup.* If {lean}`M` has enough roots of unity, the
+homomorphisms {lean}`G →* Mˣ` of a finite commutative group that are not trivial on a subgroup
+{lean}`H` are $`\#G - \#(G / H)` in number: those trivial on {lean}`H` are the characters of
+$`G / H`.
+-/
 theorem card_monoidHom_not_le_ker (H : Subgroup G) :
     Nat.card {φ : G →* Mˣ // ¬H ≤ φ.ker} = Nat.card G - Nat.card (G ⧸ H) := by
   classical
@@ -97,10 +101,11 @@ theorem card_monoidHom_not_le_ker (H : Subgroup G) :
     Nat.card_eq_fintype_card,
     Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, Fintype.card_subtype_compl]
 
-/-- **Summing over characters through a restriction.** If `M` has enough roots of unity, every
-character of a subgroup `H` of a finite commutative group `G` extends to exactly `#(G ⧸ H)`
-characters of `G`. So a function `g` of the restriction to `H`, summed over the characters of `G`,
-is `#(G ⧸ H)` times its sum over the characters of `H`. -/
+/-- *Summing over characters through a restriction.* If {lean}`M` has enough roots of unity, every
+character of a subgroup {lean}`H` of a finite commutative group {lean}`G` extends to exactly
+$`\#(G / H)` characters of {lean}`G`. So a function {lean}`g` of the restriction to {lean}`H`,
+summed over the characters of {lean}`G`, is $`\#(G / H)` times its sum over the characters of
+{lean}`H`. -/
 theorem finsum_domRestrictHom {N : Type*} [AddCommMonoid N] (H : Subgroup G)
     (g : (H →* Mˣ) → N) :
     ∑ᶠ χ : G →* Mˣ, g (MonoidHom.domRestrictHom H Mˣ χ) =

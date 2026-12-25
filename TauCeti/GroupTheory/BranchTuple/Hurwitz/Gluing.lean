@@ -8,19 +8,24 @@ module
 public import TauCeti.GroupTheory.BranchTuple.Hurwitz.Fiber
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Block
 import TauCeti.Data.Fin.Tuple.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic gluing of Hurwitz fibres
 
-Concatenating branch tuples models gluing marked covers. Independent braids act on the two
-blocks through `BraidGroup.blockSum`. A fixed prefix gives an equivariant map along
-`BraidGroup.shiftHom`, which supplies the gluing maps used for stabilization; for a constant
-block this equivariant map is `TauCeti.HurwitzFiber.glueHom`. Concatenation
-preserves the class condition, and a full-monodromy suffix still generates the group after
-any prefix is added. `TauCeti.HurwitzFiber.product_glue` computes the ordered boundary product
-after a constant block is added. The underlying concatenation identities for ordered products
-and generated subgroups, `TauCeti.BranchTuple.product_append` and
-`TauCeti.BranchTuple.generated_append`, are in `TauCeti.GroupTheory.BranchTuple.Basic`.
+Concatenating branch tuples models gluing marked covers. Independent braids act on the two blocks
+through {name (full := TauCeti.BraidGroup.blockSum)}`BraidGroup.blockSum`. A fixed prefix gives an
+equivariant map along {name (full := TauCeti.BraidGroup.shiftHom)}`BraidGroup.shiftHom`, which
+supplies the gluing maps used for stabilization; for a constant block this equivariant map is
+{forward}`TauCeti.HurwitzFiber.glueHom`. Concatenation preserves the class condition, and a
+full-monodromy suffix still generates the group after any prefix is added.
+{forward}`TauCeti.HurwitzFiber.product_glue` computes the ordered boundary product after a constant
+block is added. The underlying concatenation identities for ordered products and generated
+subgroups, {name}`TauCeti.BranchTuple.product_append` and
+{name}`TauCeti.BranchTuple.generated_append`, are in
+{module}`TauCeti.GroupTheory.BranchTuple.Basic`.
 
 ## References
 
@@ -145,7 +150,7 @@ theorem equivFunCarrier_prepend (t : HurwitzFiber c false m) (s : HurwitzFiber c
   simpa only [Function.comp_def, coe_equivFunCarrier_apply, prepend_tuple] using
     (Fin.comp_append Subtype.val (equivFunCarrier t) (equivFunCarrier s)).symm
 
-/-- Prepend a constant block of `m` elements of the conjugacy class. -/
+/-- Prepend a constant block of {lean}`m` elements of the conjugacy class. -/
 def glue (m : ℕ) (g : c.carrier) (s : HurwitzFiber c full n) : HurwitzFiber c full (m + n) :=
   prepend ⟨fun _ ↦ g, fun _ ↦ g.property, Bool.false_ne_true.elim⟩ s
 
@@ -168,14 +173,14 @@ theorem glue_smul (g : c.carrier) (s : HurwitzFiber c full n) (b : BraidGroup n)
     glue m g (b • s) = shiftHom m n b • glue m g s := by
   exact prepend_smul _ s b
 
-/-- Gluing the constant block `(g, …, g)` of length `m` on the left, as a map of fibres
-equivariant along the block inclusion `TauCeti.BraidGroup.shiftHom m n`. -/
+/-- Gluing the constant block $`(g, \ldots, g)` of length {lean}`m` on the left, as a map of fibres
+equivariant along the block inclusion {lean}`TauCeti.BraidGroup.shiftHom m n`. -/
 def glueHom (m : ℕ) (g : c.carrier) :
     HurwitzFiber c full n →ₑ[shiftHom m n] HurwitzFiber c full (m + n) where
   toFun := glue m g
   map_smul' b s := glue_smul g s b
 
-/-- The equivariant gluing map is `TauCeti.HurwitzFiber.glue`. -/
+/-- The equivariant gluing map is {name}`TauCeti.HurwitzFiber.glue`. -/
 @[simp]
 theorem glueHom_apply (g : c.carrier) (s : HurwitzFiber c full n) :
     glueHom m g s = glue m g s :=

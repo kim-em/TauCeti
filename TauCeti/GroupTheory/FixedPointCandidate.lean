@@ -7,14 +7,18 @@ module
 
 public import TauCeti.GroupTheory.DerivedCentralQuotient
 public import TauCeti.GroupTheory.FixedSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The candidate simple group attached to an endomorphism
 
-For an endomorphism `F` of a group `G` this file composes the two constructions of
-`TauCeti.GroupTheory.FixedSubgroup` and `TauCeti.GroupTheory.DerivedCentralQuotient` into
+For an endomorphism $`F` of a group $`G` this file composes the two constructions of
+{module}`TauCeti.GroupTheory.FixedSubgroup` and {module}`TauCeti.GroupTheory.DerivedCentralQuotient`
+into
 
-```text
+```
 FixedPointCandidate F = [H, H] / Z([H, H]),  where  H = fixedSubgroup F,
 ```
 
@@ -24,21 +28,22 @@ and no ambient group is involved: the composite is carrier-independent, and the 
 of Lie type apply it to their own Steinberg endomorphisms.
 
 Both steps of the recipe transport along an isomorphism, so the composite does too:
-`TauCeti.FixedPointCandidate.congr` turns an isomorphism `ψ : G ≃* G'` intertwining `F` with an
-endomorphism `F'` of `G'` into an isomorphism of the two candidates. The candidate therefore
-depends only on the isomorphism class of the *pair* `(G, F)`, which is what lets a construction of
-`(G, F)` be replaced by another realization of it without changing the group named.
+{forward}`TauCeti.FixedPointCandidate.congr` turns an isomorphism $`\psi : G \simeq_{*} G'`
+intertwining $`F` with an endomorphism $`F'` of $`G'` into an isomorphism of the two candidates. The
+candidate therefore depends only on the isomorphism class of the _pair_ $`(G, F)`, which is what
+lets a construction of $`(G, F)` be replaced by another realization of it without changing the group
+named.
 
 ## Main definitions
 
-* `TauCeti.FixedPointCandidate`: the derived central quotient of a fixed subgroup.
-* `TauCeti.FixedPointCandidate.congr`: its transport along an isomorphism intertwining the two
-  endomorphisms.
+* {forward}`TauCeti.FixedPointCandidate`: the derived central quotient of a fixed subgroup.
+* {forward}`TauCeti.FixedPointCandidate.congr`: its transport along an isomorphism intertwining the
+  two endomorphisms.
 
 ## References
 
-The construction is standard; see R. W. Carter, *Simple Groups of Lie Type*, and D. Gorenstein,
-R. Lyons and R. Solomon, *The Classification of the Finite Simple Groups*.
+The construction is standard; see R. W. Carter, _Simple Groups of Lie Type_, and D. Gorenstein,
+R. Lyons and R. Solomon, _The Classification of the Finite Simple Groups_.
 -/
 
 public section
@@ -47,13 +52,14 @@ namespace TauCeti
 
 variable {G : Type*} [Group G]
 
-/-- The candidate simple group attached to an endomorphism `F` of a group: the derived subgroup of
-the fixed points of `F`, modulo the centre of that derived subgroup.
+/-- The candidate simple group attached to an endomorphism {lean}`F` of a group: the derived
+subgroup of the fixed points of {lean}`F`, modulo the centre of that derived subgroup.
 
-For a Steinberg endomorphism of a pinned algebraic group, this is the corresponding finite group
-of Lie type outside the small parameters excluded by `LieTypeIndex.InStandardRange`; at those
-parameters it can be trivial, nonsimple, a duplicate, or the separately indexed Tits group. None of
-these properties is asserted here. -/
+For a Steinberg endomorphism of a pinned algebraic group, this is the corresponding finite group of
+Lie type outside the small parameters excluded by
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Index")}`TauCeti.LieTypeIndex.InStandardRange`;
+at those parameters it can be trivial, nonsimple, a duplicate, or the separately indexed Tits group.
+None of these properties is asserted here. -/
 abbrev FixedPointCandidate (F : G →* G) : Type _ :=
   DerivedCentralQuotient ↥(fixedSubgroup F)
 
@@ -75,7 +81,7 @@ endomorphisms.
 
 The isomorphism carries the fixed subgroup of the one onto the fixed subgroup of the other, and the
 derived central quotient of isomorphic groups are isomorphic, so the candidate depends only on the
-isomorphism class of the pair `(G, F)`. -/
+isomorphism class of the pair $`(G, F)`. -/
 def congr (ψ : G ≃* G') (hψ : (ψ : G →* G').comp F = F'.comp (ψ : G →* G')) :
     FixedPointCandidate F ≃* FixedPointCandidate F' :=
   DerivedCentralQuotient.congr (fixedSubgroupCongr ψ hψ)

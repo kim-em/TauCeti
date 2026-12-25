@@ -8,23 +8,27 @@ module
 public import TauCeti.GroupTheory.FreeGroup.Centralizer
 public import TauCeti.GroupTheory.FreeGroup.EqIneqSystem.Basic
 import TauCeti.GroupTheory.FreeGroup.ProperPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Obstructions to solvability over a free group
 
-Two small systems of equations and inequations over a free group `F(A)` have no solution, for
-reasons that come from the structure of `F(A)` rather than from the shape of the system. An
-element of `F(A)` commuting with two distinct basis letters is trivial, because the centralizer
-of a nontrivial element of a free group is cyclic; so the system `[x, a] = 1`, `[x, b] = 1`,
-`x ≠ 1` is unsolvable. A basis letter is neither trivial nor a proper power; so the equation
-`x ^ n = a` with a natural-number exponent `n ≠ 1` is unsolvable.
+Two small systems of equations and inequations over a free group $`F(A)` have no solution, for
+reasons that come from the structure of $`F(A)` rather than from the shape of the system. An
+element of $`F(A)` commuting with two distinct basis letters is trivial, because the centralizer
+of a nontrivial element of a free group is cyclic; so the system $`[x, a] = 1`, $`[x, b] = 1`,
+$`x \ne 1` is unsolvable. A basis letter is neither trivial nor a proper power; so the equation
+$`x^n = a` with a natural-number exponent $`n \ne 1` is unsolvable.
 
 ## Main results
 
-* `TauCeti.EqIneqSystem.not_isSolution_commutator_commutator_ineq_of`: over a free group, the
-  system `[x, a] = 1`, `[x, b] = 1`, `x ≠ 1` has no solution for distinct basis letters `a`, `b`.
-* `TauCeti.EqIneqSystem.not_isSolution_pow_eq_of`: over a free group, the equation `x ^ n = a`
-  with a natural-number exponent `n ≠ 1` has no solution for a basis letter `a`.
+* {forward}`TauCeti.EqIneqSystem.not_isSolution_commutator_commutator_ineq_of`: over a free group,
+  the system $`[x, a] = 1`, $`[x, b] = 1`, $`x \ne 1` has no solution for distinct basis letters
+  $`a`, $`b`.
+* {forward}`TauCeti.EqIneqSystem.not_isSolution_pow_eq_of`: over a free group, the equation
+  $`x^n = a` with a natural-number exponent $`n \ne 1` has no solution for a basis letter $`a`.
 
 ## References
 
@@ -44,8 +48,8 @@ open scoped commutatorElement
 
 variable {X A : Type*}
 
-/-- Over a free group, the system `[x, a] = 1`, `[x, b] = 1`, `x ≠ 1` has no solution when `a`
-and `b` are distinct basis letters: an element commuting with both is trivial. -/
+/-- Over a free group, the system $`[x, a] = 1`, $`[x, b] = 1`, $`x \ne 1` has no solution when
+{lean}`a` and {lean}`b` are distinct basis letters: an element commuting with both is trivial. -/
 theorem not_isSolution_commutator_commutator_ineq_of {a b : A} (hab : a ≠ b) (x : X)
     (v : X → FreeGroup A) :
     ¬ (⟨[⁅(of (Sum.inl x) : FreeGroup (X ⊕ A)), of (Sum.inr a)⁆,
@@ -56,8 +60,8 @@ theorem not_isSolution_commutator_commutator_ineq_of {a b : A} (hab : a ≠ b) (
   rintro ⟨⟨ha, hb, -⟩, hx, -⟩
   exact hx (FreeGroup.eq_one_of_commute_of_of_commute_of hab ha hb)
 
-/-- Over a free group, the equation `x ^ n = a` with a natural-number exponent `n ≠ 1` has no
-solution when `a` is a basis letter: a basis letter is neither trivial nor a proper power. -/
+/-- Over a free group, the equation $`x^n = a` with a natural-number exponent $`n \ne 1` has no
+solution when {lean}`a` is a basis letter: a basis letter is neither trivial nor a proper power. -/
 theorem not_isSolution_pow_eq_of {n : ℕ} (hn : n ≠ 1) (x : X) (a : A) (v : X → FreeGroup A) :
     ¬ (⟨[of (Sum.inl x) ^ n * (of (Sum.inr a))⁻¹], []⟩ : EqIneqSystem X A).IsSolution v of := by
   intro h

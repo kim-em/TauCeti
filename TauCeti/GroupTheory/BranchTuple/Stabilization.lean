@@ -11,54 +11,60 @@ public import TauCeti.GroupTheory.Nonsplitting
 import Mathlib.Combinatorics.Pigeonhole
 import Mathlib.Order.OrderIsoNat
 import TauCeti.Algebra.Group.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stabilization of braid orbits with a fixed generated subgroup
 
-Let `c` be a nonsplitting conjugacy class of a finite group `G` and `S = ⊔ₙ c^n / B_n` its
-braid-orbit monoid, whose elements of length `n` are the connected components of the Hurwitz space
-`Hur_n` of `G`-covers of the disc with `n` branch points and monodromy in `c`. For a subgroup `H`
-of `G`, the *exact-image stratum* `S_n(H)` (`TauCeti.BraidOrbitMonoid.stratum H n`) consists of the
-braid orbits of length `n` whose entries generate exactly `H`. These strata partition the elements
-of each length.
+Let $`c` be a nonsplitting conjugacy class of a finite group $`G` and $`S = \bigsqcup_n c^n / B_n`
+its braid-orbit monoid, whose elements of length $`n` are the connected components of the Hurwitz
+space $`\operatorname{Hur}_n` of $`G`-covers of the disc with $`n` branch points and monodromy in
+$`c`. For a subgroup $`H` of $`G`, the _exact-image stratum_ $`S_n(H)`
+({forward}`TauCeti.BraidOrbitMonoid.stratum` applied to $`H` and $`n`) consists of the braid orbits
+of length $`n` whose entries generate exactly $`H`. These strata partition the elements of each
+length.
 
-Left multiplication by the generator `[g]` of a member `g` of `c` lying in `H`, that is gluing a
-branch point with monodromy `g` on the left, maps `S_n(H)` into `S_(n+1)(H)`. This file proves that
-these maps stabilize:
+Left multiplication by the generator $`[g]` of a member $`g` of $`c` lying in $`H`, that is gluing a
+branch point with monodromy $`g` on the left, maps $`S_n(H)` into $`S_{n+1}(H)`. This file proves
+that these maps stabilize:
 
-* they are onto once `n ≥ d · |c|`, `d` being the order of the members of `c`: a long tuple can
-  be braided to start with any member of `c` lying in the subgroup its entries generate, keeping
-  the generated subgroup of the rest;
-* consequently the finite cardinalities `|S_n(H)|` are eventually constant, and there is one
-  threshold `N`, depending only on `(G, c)`, beyond which every power `[g]^m` maps `S_n(H)`
-  bijectively onto `S_(n+m)(H)`, for every `H` and every member `g` of `c` in `H`;
-* for `g, g'` in `c ∩ H` and `g ^ m = 1`, the blocks `[g]^m` and `[g']^m` act identically on
-  `S_n(H)`, for every `n`.
+* they are onto once $`n \ge d \cdot |c|`, $`d` being the order of the members of $`c`: a long tuple
+  can be braided to start with any member of $`c` lying in the subgroup its entries generate,
+  keeping the generated subgroup of the rest;
+* consequently the finite cardinalities $`|S_n(H)|` are eventually constant, and there is one
+  threshold $`N`, depending only on $`(G, c)`, beyond which every power $`[g]^m` maps $`S_n(H)`
+  bijectively onto $`S_{n+m}(H)`, for every $`H` and every member $`g` of $`c` in $`H`;
+* for $`g, g'` in $`c \cap H` and $`g^m = 1`, the blocks $`[g]^m` and $`[g']^m` act identically on
+  $`S_n(H)`, for every $`n`.
 
-The constant blocks `[g]^d` have ordered product one and are central; their sum over `g ∈ c` is
-the stabilization element `U` of the component ring of Ellenberg, Venkatesh and Westerland. The
-last two facts say that on the stratum of exact image `H` the part of `U` that keeps the stratum is
-`|c ∩ H|` times one bijection `S_n(H) → S_(n+d)(H)` for large `n`, which is what makes `U` an
-isomorphism on components in high degree when `|G|` is invertible.
+The constant blocks $`[g]^d` have ordered product one and are central; their sum over $`g \in c` is
+the stabilization element $`U` of the component ring of Ellenberg, Venkatesh and Westerland. The
+last two facts say that on the stratum of exact image $`H` the part of $`U` that keeps the stratum
+is $`|c \cap H|` times one bijection $`S_n(H) \to S_{n+d}(H)` for large $`n`, which is what makes
+$`U` an isomorphism on components in high degree when $`|G|` is invertible.
 
 ## Main definitions
 
-* `TauCeti.BraidOrbitMonoid.stratum H n`: the elements of length `n` generating exactly `H`;
-  `TauCeti.BraidOrbitMonoid.mem_stratum_self`: every element lies in one stratum.
+* {forward}`TauCeti.BraidOrbitMonoid.stratum` applied to $`H` and $`n`: the elements of length $`n`
+  generating exactly $`H`; {forward}`TauCeti.BraidOrbitMonoid.mem_stratum_self`: every element lies
+  in one stratum.
 
 ## Main results
 
-* `TauCeti.BraidOrbitMonoid.of_pow_mul_eq_of_pow_mul`: for a nonsplitting class, constant blocks
-  `[g]^m` and `[g']^m` of product one agree in front of any `y` whose entries generate a subgroup
-  containing `g` and `g'`.
-* `TauCeti.BraidOrbitMonoid.exists_eq_of_mul` and `TauCeti.BraidOrbitMonoid.exists_eq_of_pow_mul`:
-  an element of length `n + m`, `n ≥ d · |c|`, is `[g]^m y` for any member `g` of `c` lying in the
-  subgroup it generates, with `y` generating the same subgroup.
-* `TauCeti.BraidOrbitMonoid.mapsTo_of_pow_mul_stratum` and
-  `TauCeti.BraidOrbitMonoid.surjOn_of_pow_mul_stratum`: `[g]^m` maps `S_n(H)` into, and for
-  `n ≥ d · |c|` onto, `S_(n+m)(H)`.
-* `TauCeti.BraidOrbitMonoid.exists_bijOn_of_pow_mul_stratum`: beyond a threshold depending only on
-  `(G, c)`, these maps are bijections.
+* {forward}`TauCeti.BraidOrbitMonoid.of_pow_mul_eq_of_pow_mul`: for a nonsplitting class, constant
+  blocks $`[g]^m` and $`[g']^m` of product one agree in front of any $`y` whose entries generate a
+  subgroup containing $`g` and $`g'`.
+* {forward}`TauCeti.BraidOrbitMonoid.exists_eq_of_mul` and
+  {forward}`TauCeti.BraidOrbitMonoid.exists_eq_of_pow_mul`: an element of length $`n + m`,
+  $`n \ge d \cdot |c|`, is $`[g]^m y` for any member $`g` of $`c` lying in the subgroup it
+  generates, with $`y` generating the same subgroup.
+* {forward}`TauCeti.BraidOrbitMonoid.mapsTo_of_pow_mul_stratum` and
+  {forward}`TauCeti.BraidOrbitMonoid.surjOn_of_pow_mul_stratum`: $`[g]^m` maps $`S_n(H)` into, and
+  for $`n \ge d \cdot |c|` onto, $`S_{n+m}(H)`.
+* {forward}`TauCeti.BraidOrbitMonoid.exists_bijOn_of_pow_mul_stratum`: beyond a threshold depending
+  only on $`(G, c)`, these maps are bijections.
 
 ## References
 
@@ -83,9 +89,9 @@ section Stratum
 
 variable {c : Set G}
 
-/-- The exact-image stratum `S_n(H)` of the braid-orbit monoid: the elements of length `n` whose
-entries generate exactly the subgroup `H`. For a conjugation-invariant `c` these are the braid
-orbits of `c`-valued tuples of length `n` generating `H`. -/
+/-- The exact-image stratum $`S_n(H)` of the braid-orbit monoid: the elements of length {lean}`n`
+whose entries generate exactly the subgroup {lean}`H`. For a conjugation-invariant {lean}`c` these
+are the braid orbits of {lean}`c`-valued tuples of length {lean}`n` generating {lean}`H`. -/
 def stratum (H : Subgroup G) (n : ℕ) : Set (BraidOrbitMonoid c) :=
   {x | length x = n ∧ generated x = H}
 
@@ -95,17 +101,17 @@ theorem mem_stratum {H : Subgroup G} {n : ℕ} {x : BraidOrbitMonoid c} :
   Iff.rfl
 
 /-- Every element lies in the stratum of its length and generated subgroup, so the strata of
-length `n` cover, and being disjoint partition, the elements of length `n`. -/
+length $`n` cover, and being disjoint partition, the elements of length $`n`. -/
 theorem mem_stratum_self (x : BraidOrbitMonoid c) : x ∈ stratum (generated x) (length x) :=
   ⟨rfl, rfl⟩
 
-/-- For finite `c` every stratum is finite. -/
+/-- For finite {lean}`c` every stratum is finite. -/
 theorem finite_stratum [Finite c] (H : Subgroup G) (n : ℕ) :
     (stratum H n : Set (BraidOrbitMonoid c)).Finite :=
   (finite_setOf_length_eq n).subset fun _ hx ↦ hx.1
 
-/-- Prepending `m` copies of an entry `a` lying in `H` maps the stratum `S_n(H)` into
-`S_(n+m)(H)`. -/
+/-- Prepending {lean}`m` copies of an entry {lean}`a` lying in {lean}`H` maps the stratum $`S_n(H)`
+into $`S_{n+m}(H)`. -/
 theorem mapsTo_of_pow_mul_stratum {H : Subgroup G} {a : c} (ha : (a : G) ∈ H) (n m : ℕ) :
     Set.MapsTo (PresentedMonoid.of (HurwitzRel c) a ^ m * ·) (stratum H n) (stratum H (n + m)) :=
   fun y ⟨hy, hyH⟩ ↦ by
@@ -119,10 +125,10 @@ end Stratum
 
 variable {c : ConjClasses G}
 
-/-- **Constant blocks agree on a stratum.** Let `c` be a nonsplitting class, let `g, g' ∈ c` lie in
-the subgroup generated by the entries of `y`, and let `g ^ m = 1`. Then `[g]^m y = [g']^m y`:
-nonsplitting makes `g` and `g'` conjugate in that subgroup, and the block `[g]^m` of product one
-absorbs such a conjugation. -/
+/-- *Constant blocks agree on a stratum.* Let {lean}`c` be a nonsplitting class, let $`g, g' \in c`
+lie in the subgroup generated by the entries of {lean}`y`, and let $`g^m = 1`. Then
+$`[g]^m y = [g']^m y`: nonsplitting makes {lean}`g` and {lean}`g'` conjugate in that subgroup, and
+the block $`[g]^m` of product one absorbs such a conjugation. -/
 theorem of_pow_mul_eq_of_pow_mul (hc : c.IsNonsplitting) {g g' : c.carrier} {m : ℕ}
     (hm : (g : G) ^ m = 1) {y : BraidOrbitMonoid c.carrier} (hg : (g : G) ∈ generated y)
     (hg' : (g' : G) ∈ generated y) :
@@ -134,10 +140,11 @@ theorem of_pow_mul_eq_of_pow_mul (hc : c.IsNonsplitting) {g g' : c.carrier} {m :
   rwa [map_pow, conj_of, show (⟨h * g * h⁻¹, _⟩ : c.carrier) = g' from Subtype.ext hgg',
     eq_comm] at this
 
-/-- **Extracting a member of a nonsplitting class.** Let `c` be a nonsplitting class of a finite
-group, and let `x` have length `n + 1` with `n ≥ d · |c|`, `d` the order of the members of `c`.
-Every member `g` of `c` lying in the subgroup generated by the entries of `x` can be moved to the
-front: `x = [g] y`, where `y` has length `n` and generates the same subgroup as `x`. -/
+/-- *Extracting a member of a nonsplitting class.* Let {lean}`c` be a nonsplitting class of a finite
+group, and let {lean}`x` have length $`n + 1` with $`n \ge d \cdot |c|`, $`d` the order of the
+members of {lean}`c`. Every member {lean}`g` of {lean}`c` lying in the subgroup generated by the
+entries of {lean}`x` can be moved to the front: $`x = [g]\, y`, where $`y` has length {lean}`n` and
+generates the same subgroup as {lean}`x`. -/
 theorem exists_eq_of_mul [Finite G] (hc : c.IsNonsplitting) {n : ℕ}
     {x : BraidOrbitMonoid c.carrier} (hx : length x = n + 1) {g : c.carrier}
     (hg : (g : G) ∈ generated x) (hn : orderOf (g : G) * Nat.card c.carrier ≤ n) :
@@ -180,10 +187,11 @@ theorem exists_eq_of_mul [Finite G] (hc : c.IsNonsplitting) {n : ℕ}
     refine (generated_pow_le _ _).trans ?_
     rwa [generated_of, Subgroup.closure_le, Set.singleton_subset_iff]
 
-/-- **Extracting a constant block.** Let `c` be a nonsplitting class of a finite group, and let `x`
-have length `n + m` with `n ≥ d · |c|`, `d` the order of the members of `c`. For every member `g`
-of `c` lying in the subgroup generated by the entries of `x`, `x = [g]^m y`, where `y` has length
-`n` and generates the same subgroup as `x`. -/
+/-- *Extracting a constant block.* Let {lean}`c` be a nonsplitting class of a finite group, and let
+{lean}`x` have length $`n + m` with $`n \ge d \cdot |c|`, $`d` the order of the members of
+{lean}`c`. For every member {lean}`g` of {lean}`c` lying in the subgroup generated by the entries of
+{lean}`x`, $`x = [g]^m y`, where $`y` has length {lean}`n` and generates the same subgroup as
+{lean}`x`. -/
 theorem exists_eq_of_pow_mul [Finite G] (hc : c.IsNonsplitting) {n : ℕ} {g : c.carrier}
     (hn : orderOf (g : G) * Nat.card c.carrier ≤ n) :
     ∀ (m : ℕ) {x : BraidOrbitMonoid c.carrier}, length x = n + m → (g : G) ∈ generated x →
@@ -196,9 +204,9 @@ theorem exists_eq_of_pow_mul [Finite G] (hc : c.IsNonsplitting) {n : ℕ} {g : c
     obtain ⟨y, hy, hyx, rfl⟩ := exists_eq_of_pow_mul hc hn m hx' (hx'x ▸ hg)
     exact ⟨y, hy, hyx.trans hx'x, by rw [pow_succ', mul_assoc]⟩
 
-/-- Let `c` be a nonsplitting class of a finite group and `g` a member of `c` lying in `H`. For
-`n ≥ d · |c|`, `d` the order of `g`, prepending `[g]^m` maps the stratum `S_n(H)` onto
-`S_(n+m)(H)`. -/
+/-- Let {lean}`c` be a nonsplitting class of a finite group and {lean}`g` a member of {lean}`c`
+lying in {lean}`H`. For $`n \ge d \cdot |c|`, $`d` the order of {lean}`g`, prepending $`[g]^m` maps
+the stratum $`S_n(H)` onto $`S_{n+m}(H)`. -/
 theorem surjOn_of_pow_mul_stratum [Finite G] (hc : c.IsNonsplitting) {H : Subgroup G}
     {g : c.carrier} (hg : (g : G) ∈ H) {n : ℕ} (hn : orderOf (g : G) * Nat.card c.carrier ≤ n)
     (m : ℕ) :
@@ -207,10 +215,10 @@ theorem surjOn_of_pow_mul_stratum [Finite G] (hc : c.IsNonsplitting) {H : Subgro
   obtain ⟨y, hy, hyx, rfl⟩ := exists_eq_of_pow_mul hc hn m hx (hxH ▸ hg)
   exact ⟨y, ⟨hy, hyx.trans hxH⟩, rfl⟩
 
-/-- **Stability of the exact-image strata.** For a nonsplitting class `c` of a finite group there
-is a threshold `N`, depending only on `(G, c)`, such that for every `n ≥ N`, every subgroup `H`,
-every member `g` of `c` lying in `H` and every `m`, prepending `[g]^m` is a bijection from the
-stratum `S_n(H)` onto `S_(n+m)(H)`. -/
+/-- *Stability of the exact-image strata.* For a nonsplitting class {lean}`c` of a finite group
+there is a threshold $`N`, depending only on $`(G, c)`, such that for every $`n \ge N`, every
+subgroup $`H`, every member $`g` of {lean}`c` lying in $`H` and every $`m`, prepending $`[g]^m` is a
+bijection from the stratum $`S_n(H)` onto $`S_{n+m}(H)`. -/
 theorem exists_bijOn_of_pow_mul_stratum [Finite G] (hc : c.IsNonsplitting) :
     ∃ N, ∀ n ≥ N, ∀ (H : Subgroup G) (g : c.carrier), (g : G) ∈ H → ∀ m,
       Set.BijOn (PresentedMonoid.of (HurwitzRel c.carrier) g ^ m * ·) (stratum H n)

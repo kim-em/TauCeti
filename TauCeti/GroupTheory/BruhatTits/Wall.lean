@@ -10,23 +10,31 @@ public import Mathlib.Topology.LocallyFinite
 public import TauCeti.GroupTheory.BruhatTits.AffineRoot
 import Mathlib.Analysis.Convex.Segment
 import Mathlib.Data.Set.Finite.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local finiteness of Bruhat–Tits apartment walls
 
-Using `AffineRoot.eval_def` and `Valuation.primedValueSet_subset_valueSet`, we show in
-`AffineRoot.finite_wall_inter_of_bounded` that only finitely many walls meet a set on which
-the finitely many root coordinates stay in bounded intervals. In particular
-`AffineRoot.finite_wall_inter_segment` applies to every closed line segment, and
-`AffineRoot.locallyFinite_wall` gives local finiteness when the root coordinates are continuous.
-The latter allows Mathlib's `LocallyFinite.isClosed_iUnion` to be used for the wall arrangement.
+Using {name (full := TauCeti.BruhatTits.AffineRoot.eval_def)}`AffineRoot.eval_def` and
+{name (full := TauCeti.BruhatTits.Valuation.primedValueSet_subset_valueSet)}`Valuation.primedValueSet_subset_valueSet`,
+we show in
+{forward (full := TauCeti.BruhatTits.AffineRoot.finite_wall_inter_of_bounded)}`AffineRoot.finite_wall_inter_of_bounded`
+that only finitely many walls meet a set on which the finitely many root coordinates stay in bounded
+intervals. In particular
+{forward (full := TauCeti.BruhatTits.AffineRoot.finite_wall_inter_segment)}`AffineRoot.finite_wall_inter_segment`
+applies to every closed line segment, and
+{forward (full := TauCeti.BruhatTits.AffineRoot.locallyFinite_wall)}`AffineRoot.locallyFinite_wall`
+gives local finiteness when the root coordinates are continuous. The latter allows Mathlib's
+{name}`LocallyFinite.isClosed_iUnion` to be used for the wall arrangement.
 
-See [Bruhat–Tits I], §1.3.2, p. 20 and §7.2.5, p. 162, for discrete wall arrangements
+See \[Bruhat–Tits I\], §1.3.2, p. 20 and §7.2.5, p. 162, for discrete wall arrangements
 and their role in defining facets.
 
 ## References
 
-* F. Bruhat, J. Tits, *Groupes réductifs sur un corps local. I*, Publ. Math. IHÉS 41 (1972).
+* F. Bruhat, J. Tits, _Groupes réductifs sur un corps local. I_, Publ. Math. IHÉS 41 (1972).
 -/
 
 public section

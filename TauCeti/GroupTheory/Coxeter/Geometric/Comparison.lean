@@ -7,15 +7,18 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.Geometric.Gram
 import TauCeti.LinearAlgebra.Matrix.ZMatrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison of Coxeter forms
 
 Positive definiteness passes to subdiagrams with smaller labels, with zero counted as
-infinity (Davis, *The Geometry and Topology of Coxeter Groups*, Lemma C.3.1, weak form).
-The equal-label case `CoxeterMatrix.geometricForm_posDef_of_eq` covers restrictions
+infinity (Davis, _The Geometry and Topology of Coxeter Groups_, Lemma C.3.1, weak form).
+The equal-label case {forward}`CoxeterMatrix.geometricForm_posDef_of_eq` covers restrictions
 and relabellings without a separate injectivity assumption.
-The comparison uses `Matrix.abs_dotProduct_mulVec_abs_le` on finite principal submatrices.
+The comparison uses {name}`Matrix.abs_dotProduct_mulVec_abs_le` on finite principal submatrices.
 -/
 
 public section
@@ -26,8 +29,8 @@ namespace CoxeterMatrix
 
 variable {ι κ : Type*} (M : CoxeterMatrix ι)
 
-/-- **Comparison of Coxeter forms.** If the labels of `M` are bounded above by the
-corresponding labels of `N`, positive definiteness descends from `N` to `M`.
+/-- *Comparison of Coxeter forms.* If the labels of {name}`M` are bounded above by the
+corresponding labels of {lean}`N`, positive definiteness descends from {lean}`N` to {name}`M`.
 The bounds already imply that the vertex map is injective. -/
 theorem geometricForm_posDef_of_le {N : CoxeterMatrix κ} {f : ι → κ}
     (hle : ∀ i j, N (f i) (f j) ≠ 0 → 0 < M i j ∧ M i j ≤ N (f i) (f j))

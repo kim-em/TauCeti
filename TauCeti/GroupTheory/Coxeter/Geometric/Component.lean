@@ -10,48 +10,53 @@ public import Mathlib.LinearAlgebra.QuadraticForm.Basic
 public import TauCeti.GroupTheory.Coxeter.Graph
 public import TauCeti.GroupTheory.Coxeter.Geometric.Basic
 import TauCeti.Data.Finsupp.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical form over the components of the Coxeter graph
 
-Let `M` be a Coxeter matrix on an arbitrary index type `B`, and let `B(x, y)` be its canonical
-bilinear form on `B →₀ ℝ` (`CoxeterMatrix.geometricForm`), with `B(αᵢ, αⱼ) = -cos (π / M i j)`.
-Two distinct indices that are not adjacent in the Coxeter graph (`CoxeterMatrix.graph`) have
-`M i j = 2`, so their simple roots are orthogonal, `-cos (π / 2) = 0`. Hence the form splits over
-the connected components of the Coxeter graph: writing `M_K` for the restriction of `M` to a
-component `K` (`CoxeterMatrix.restrict`), `B_K` for its canonical form and `x_K` for the
-restriction of `x` to `K`,
+Let $`M` be a Coxeter matrix on an arbitrary index type $`B`, and let $`B(x, y)` be its canonical
+bilinear form on {forward_lean}`B →₀ ℝ` ({name}`CoxeterMatrix.geometricForm`), with
+$`B(\alpha_i, \alpha_j) = -\cos(\pi / M(i, j))`. Two distinct indices that are not adjacent in the
+Coxeter graph ({name}`CoxeterMatrix.graph`) have {forward_lean (ns := CoxeterMatrix)}`M i j = 2`, so
+their simple roots are orthogonal, $`-\cos (\pi / 2) = 0`. Hence the form splits over the connected
+components of the Coxeter graph: writing $`M_K` for the restriction of $`M` to a component $`K`
+({name}`CoxeterMatrix.restrict`), $`B_K` for its canonical form and $`x_K` for the restriction of
+$`x` to $`K`,
 
-`B(x, y) = ∑_K B_K(x_K, y_K)`,
+$`B(x, y) = \sum_K B_K(x_K, y_K)`,
 
-a finite sum over any finite set of components containing those that meet the support of `x`
-(`CoxeterMatrix.geometricForm_eq_sum_connectedComponent`). Consequently `B` is positive definite
-if and only if every `B_K` is (`CoxeterMatrix.geometricForm_posDef_iff_forall_connectedComponent`).
-Both statements hold more generally for any map `c : B → ι` whose distinct fibres are joined only
-by entries `2`, with the fibres of `c` in place of the components. The Coxeter graph of `M_K` is
-the induced graph on `K` (`CoxeterMatrix.graph_restrict`), and is connected
-(`CoxeterMatrix.connected_graph_restrict_supp`). The decomposition
-rests on the orthogonality `CoxeterMatrix.geometricForm_eq_zero_of_eq_two` and on the description
-`CoxeterMatrix.geometricForm_restrict` of the canonical form of a restriction.
+a finite sum over any finite set of components containing those that meet the support of $`x`
+({forward}`CoxeterMatrix.geometricForm_eq_sum_connectedComponent`). Consequently $`B` is positive
+definite if and only if every $`B_K` is
+({forward}`CoxeterMatrix.geometricForm_posDef_iff_forall_connectedComponent`). Both statements hold
+more generally for any map $`c : B \to \iota` whose distinct fibres are joined only by entries $`2`,
+with the fibres of $`c` in place of the components. The Coxeter graph of $`M_K` is the induced graph
+on $`K` ({name}`CoxeterMatrix.graph_restrict`), and is connected
+({name}`CoxeterMatrix.connected_graph_restrict_supp`). The decomposition rests on the orthogonality
+{name}`CoxeterMatrix.geometricForm_eq_zero_of_eq_two` and on the description
+{name}`CoxeterMatrix.geometricForm_restrict` of the canonical form of a restriction.
 
-For a finite index type `B`, the Coxeter group is finite if and only if its canonical form is
+For a finite index type $`B`, the Coxeter group is finite if and only if its canonical form is
 positive definite. Together with this criterion, the results here reduce the classification of
 finite Coxeter groups of finite rank to Coxeter matrices with connected Coxeter graph. Without
-finiteness of `B` positive definiteness does not imply finiteness of the group, for instance for
+finiteness of $`B` positive definiteness does not imply finiteness of the group, for instance for
 infinitely many pairwise commuting generators.
 
 ## Main results
 
-* `CoxeterMatrix.geometricForm_eq_sum_restrict` and
-  `CoxeterMatrix.geometricForm_eq_sum_connectedComponent`: the canonical form is the sum of the
-  canonical forms of the restrictions to the fibres, in particular to the connected components.
-* `CoxeterMatrix.geometricForm_posDef_iff_of_eq_two` and
-  `CoxeterMatrix.geometricForm_posDef_iff_forall_connectedComponent`: the canonical form is
+* {forward}`CoxeterMatrix.geometricForm_eq_sum_restrict` and
+  {forward}`CoxeterMatrix.geometricForm_eq_sum_connectedComponent`: the canonical form is the sum of
+  the canonical forms of the restrictions to the fibres, in particular to the connected components.
+* {forward}`CoxeterMatrix.geometricForm_posDef_iff_of_eq_two` and
+  {forward}`CoxeterMatrix.geometricForm_posDef_iff_forall_connectedComponent`: the canonical form is
   positive definite if and only if it is on every fibre, in particular on every component.
 
 ## References
 
-* M. W. Davis, *The Geometry and Topology of Coxeter Groups*, London Mathematical Society
+* M. W. Davis, _The Geometry and Topology of Coxeter Groups_, London Mathematical Society
   Monographs 32, Princeton University Press (2008), Definition 3.5.1 and §C.1.
 -/
 
@@ -63,8 +68,8 @@ namespace CoxeterMatrix
 
 variable {B : Type*} (M : CoxeterMatrix B)
 
-/-- The canonical form of the restriction to `J`, evaluated on restrictions, is the canonical form
-of the parts supported on `J`. -/
+/-- The canonical form of the restriction to {lean}`J`, evaluated on restrictions, is the canonical
+form of the parts supported on {lean}`J`. -/
 private theorem geometricForm_restrict_subtypeDomain (J : Set B) [DecidablePred (· ∈ J)]
     (x y : B →₀ ℝ) :
     (M.restrict J).geometricForm (x.subtypeDomain (· ∈ J)) (y.subtypeDomain (· ∈ J)) =
@@ -74,8 +79,8 @@ private theorem geometricForm_restrict_subtypeDomain (J : Set B) [DecidablePred 
 
 /-! ### The decomposition of the form -/
 
-/-- For `c : B → ι` whose distinct fibres are joined only by entries `2`, the canonical form is the
-sum of the canonical forms of the parts supported on the fibres. -/
+/-- For $`c : B \to \iota` whose distinct fibres are joined only by entries $`2`, the canonical form
+is the sum of the canonical forms of the parts supported on the fibres. -/
 private theorem geometricForm_eq_sum_filter {ι : Type*} [DecidableEq ι] (c : B → ι)
     (hc : ∀ i j, c i ≠ c j → M i j = 2) {s : Finset ι} {x : B →₀ ℝ}
     (hs : ∀ i ∈ x.support, c i ∈ s) (y : B →₀ ℝ) :
@@ -99,10 +104,10 @@ private theorem geometricForm_eq_sum_filter {ι : Type*} [DecidableEq ι] (c : B
   rw [Finsupp.support_filter, Finset.mem_filter] at hi hj
   exact hc i j (hi.2.trans_ne fun h ↦ hj.2 h.symm)
 
-/-- **The canonical form splits over the fibres of a map** `c : B → ι` whose distinct fibres are
-joined only by entries `2`: `B(x, y)` is the sum over `k ∈ s` of the canonical forms of the
-restrictions of `M`, `x` and `y` to the fibre over `k`, for any finite set `s` containing the
-images under `c` of the support of `x`. -/
+/-- *The canonical form splits over the fibres of a map* $`c : B \to \iota` whose distinct fibres
+are joined only by entries $`2`: $`B(x, y)` is the sum over $`k \in s` of the canonical forms of the
+restrictions of {name}`M`, {lean}`x` and {lean}`y` to the fibre over $`k`, for any finite set
+{lean}`s` containing the images under {lean}`c` of the support of {lean}`x`. -/
 theorem geometricForm_eq_sum_restrict {ι : Type*} (c : B → ι)
     (hc : ∀ i j, c i ≠ c j → M i j = 2) {s : Finset ι} {x : B →₀ ℝ}
     (hs : ∀ i ∈ x.support, c i ∈ s) (y : B →₀ ℝ) :
@@ -117,11 +122,12 @@ theorem geometricForm_eq_sum_restrict {ι : Type*} (c : B → ι)
   -- `Iff.rfl`), so the two filters agree.
   rfl
 
-/-- **The canonical form splits over the connected components of the Coxeter graph**:
-`B(x, y) = ∑_K B_K(x_K, y_K)`, where `B_K` is the canonical form of the restriction of `M` to the
-component `K` and `x_K`, `y_K` are the restrictions of `x`, `y` to `K`. The sum runs over any finite
-set of components containing every component that meets the support of `x`, for instance their
-image `x.support.image M.graph.connectedComponentMk`. -/
+/-- *The canonical form splits over the connected components of the Coxeter graph*:
+$`B(x, y) = \sum_K B_K(x_K, y_K)`, where $`B_K` is the canonical form of the restriction of
+{name}`M` to the component $`K` and $`x_K`, $`y_K` are the restrictions of {lean}`x`, {lean}`y` to
+$`K`. The sum runs over any finite set of components containing every component that meets the
+support of {lean}`x`, for instance the image of {lean}`x.support` under
+{lean}`M.graph.connectedComponentMk`. -/
 theorem geometricForm_eq_sum_connectedComponent {s : Finset M.graph.ConnectedComponent}
     {x : B →₀ ℝ} (hs : ∀ i ∈ x.support, M.graph.connectedComponentMk i ∈ s) (y : B →₀ ℝ) :
     M.geometricForm x y =
@@ -131,8 +137,8 @@ theorem geometricForm_eq_sum_connectedComponent {s : Finset M.graph.ConnectedCom
 
 /-! ### Positive definiteness -/
 
-/-- **The canonical form is positive definite if and only if it is on every fibre** of a map
-`c : B → ι` whose distinct fibres are joined only by entries `2`. -/
+/-- *The canonical form is positive definite if and only if it is on every fibre* of a map
+$`c : B \to \iota` whose distinct fibres are joined only by entries $`2`. -/
 theorem geometricForm_posDef_iff_of_eq_two {ι : Type*} (c : B → ι)
     (hc : ∀ i j, c i ≠ c j → M i j = 2) :
     M.geometricForm.toQuadraticMap.PosDef ↔
@@ -153,9 +159,9 @@ theorem geometricForm_posDef_iff_of_eq_two {ι : Type*} (c : B → ι)
     refine hB (c i) _ fun h ↦ Finsupp.mem_support_iff.mp hi ?_
     simpa using DFunLike.congr_fun h ⟨i, rfl⟩
 
-/-- **The canonical form is positive definite if and only if it is on every connected component
-of the Coxeter graph**: `B` is positive definite exactly when, for every component `K`, the
-canonical form of the restriction of `M` to `K` is. -/
+/-- *The canonical form is positive definite if and only if it is on every connected component
+of the Coxeter graph*: {lean}`B` is positive definite exactly when, for every component $`K`, the
+canonical form of the restriction of {name}`M` to $`K` is. -/
 theorem geometricForm_posDef_iff_forall_connectedComponent :
     M.geometricForm.toQuadraticMap.PosDef ↔
       ∀ K : M.graph.ConnectedComponent, (M.restrict K.supp).geometricForm.toQuadraticMap.PosDef :=

@@ -10,14 +10,17 @@ public import TauCeti.RepresentationTheory.InversePullback
 import TauCeti.GroupTheory.GroupAction.Orbit.Basic
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
 
+set_option doc.verso true
+
 /-!
 # Stabilizers of quotient homomorphisms and their character actions
 
-For any group homomorphism `φ`, `φ.conjClassStabilizer` consists of automorphisms preserving `φ`
-up to target conjugacy. It acts on the kernel and, by inverse pullback, on kernel characters.
-Inner automorphisms give the conjugation action; its descent along a surjective `φ` is normalized
-by the stabilizer. The surface-group specialization supplies the algebraic higher Prym actions
-of Landesman–Litt, Notation 7.1.1 and §7.2.
+For any group homomorphism $`\varphi`, {forward_lean}`MonoidHom.conjClassStabilizer (φ : G →* H)`
+(written $`\varphi.\operatorname{conjClassStabilizer}`) consists of automorphisms preserving
+$`\varphi` up to target conjugacy. It acts on the kernel and, by inverse pullback, on kernel
+characters. Inner automorphisms give the conjugation action; its descent along a surjective
+$`\varphi` is normalized by the stabilizer. The surface-group specialization supplies the algebraic
+higher Prym actions of Landesman–Litt, Notation 7.1.1 and §7.2.
 -/
 
 public section
@@ -28,7 +31,7 @@ open TauCeti
 
 variable {G H : Type*} [Group G] [Group H]
 
-/-- The automorphisms preserving `φ` up to conjugacy in its target. -/
+/-- The automorphisms preserving {lean}`φ` up to conjugacy in its target. -/
 def conjClassStabilizer (φ : G →* H) : Subgroup (MulAut G) :=
   MulAction.stabilizer (MulAut G) φ.conjugacyClass
 
@@ -101,7 +104,8 @@ theorem conj_mem_conjClassStabilizer (x : G) : MulAut.conj x ∈ φ.conjClassSta
 def conjClassStabilizerInner : G →* φ.conjClassStabilizer :=
   MulAut.conj.codRestrict φ.conjClassStabilizer (φ.conj_mem_conjClassStabilizer)
 
-/-- The underlying automorphism of `φ.conjClassStabilizerInner x` is conjugation by `x`. -/
+/-- The underlying automorphism of {lean}`φ.conjClassStabilizerInner x` is conjugation by {lean}`x`.
+-/
 @[simp]
 theorem coe_conjClassStabilizerInner_apply (x : G) :
     (φ.conjClassStabilizerInner x : MulAut G) = MulAut.conj x := (rfl)
@@ -148,7 +152,7 @@ theorem characterConjugationRepresentation_eq_comp_conjClassStabilizerInner :
     conjClassStabilizerRepresentation_apply, ← map_inv (conjClassStabilizerInner φ),
     conjClassStabilizerKerAut_conjClassStabilizerInner]
 
-/-- The stabilizer transports conjugation by `x` to conjugation by `γ x`. -/
+/-- The stabilizer transports conjugation by {lean}`x` to conjugation by $`\gamma x`. -/
 theorem conjClassStabilizerRepresentation_mul_characterConjugationRepresentation
     (γ : conjClassStabilizer φ) (x : G) :
     conjClassStabilizerRepresentation φ R M γ * φ.ker.characterConjugationRepresentation R M x =
@@ -167,7 +171,8 @@ theorem conjClassStabilizerRepresentation_mul_characterConjugationRepresentation
   simp only [map_mul, map_inv, Subgroup.coe_inv, MulAut.inv_apply,
     MulEquiv.symm_apply_apply]
 
-/-- If `φ ∘ γ = conj h ∘ φ`, the stabilizer normalizes deck transformations by `h`. -/
+/-- If $`\varphi \circ \gamma = \operatorname{conj}(h) \circ \varphi`, the stabilizer normalizes
+deck transformations by {lean}`h`. -/
 theorem conjClassStabilizerRepresentation_mul_kerCharacterConjugationRepresentation
     (hφ : Function.Surjective φ)
     (γ : conjClassStabilizer φ) (h : H)

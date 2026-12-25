@@ -8,16 +8,19 @@ module
 public import TauCeti.Algebra.Group.Equiv.Pi
 public import TauCeti.GroupTheory.FixedSubgroup.Lang
 public import TauCeti.FieldTheory.IsAlgClosed.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lang maps on Frobenius-twisted tori
 
-On a split torus `(ι → Kˣ)` over an algebraically closed field, an endomorphism with an
-iterate equal to a power map of exponent greater than one has surjective Lang map.
-This includes a power map composed with any finite-order torus automorphism, not just
-an automorphism permuting coordinates; the case of a permutation of the coordinates is
-`MonoidHom.surjective_commutatorMap_powMonoidHom_comp_arrowCongr`. No characteristic assumption
-is needed for this statement about points.
+On a split torus $`(\iota \to K^x)` over an algebraically closed field, an endomorphism with an
+iterate equal to a power map of exponent greater than one has surjective Lang map. This includes a
+power map composed with any finite-order torus automorphism, not just an automorphism permuting
+coordinates; the case of a permutation of the coordinates is
+{forward}`MonoidHom.surjective_commutatorMap_powMonoidHom_comp_arrowCongr`. No characteristic
+assumption is needed for this statement about points.
 
 Consequently, if an equivariant surjection has this torus as its kernel, every fixed
 point in the target has a fixed lift. For a torus normalizer mapping to its Weyl group,
@@ -26,7 +29,7 @@ Frobenius/twist formula, and check that the desired Weyl element is fixed.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11, Theorem 33.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11, Theorem 33.
 -/
 
 public section

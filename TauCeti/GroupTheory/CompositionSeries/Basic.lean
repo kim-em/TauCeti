@@ -11,6 +11,9 @@ public import Mathlib.GroupTheory.IsSubnormal
 public import Mathlib.Order.RelSeries
 public import TauCeti.GroupTheory.QuotientGroup.Subquotient
 import TauCeti.Algebra.Group.Subgroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition series of groups
@@ -18,15 +21,16 @@ import TauCeti.Algebra.Group.Subgroup.Map
 A group composition series is a finite strictly increasing chain from the trivial subgroup to
 the whole group, with each term normal in the next and each successive quotient simple.
 
-`exists_relSeries_isCompositionStep_between` refines any normal inclusion whose upper subgroup
-satisfies both chain conditions on subgroups. In particular, every finite group has a composition
-series. The terminal step uses `TauCeti.NormalSubgroup.isCoatom_iff_isSimpleGroup` to characterize
-simple quotients. Every term of a composition series is subnormal in the ambient group.
+{forward (full := TauCeti.exists_relSeries_isCompositionStep_between)}`exists_relSeries_isCompositionStep_between`
+refines any normal inclusion whose upper subgroup satisfies both chain conditions on subgroups. In
+particular, every finite group has a composition series. The terminal step uses
+{name}`TauCeti.NormalSubgroup.isCoatom_iff_isSimpleGroup` to characterize simple quotients. Every
+term of a composition series is subnormal in the ambient group.
 
-Composition steps between subgroups of a subgroup `M` stay composition steps after mapping into the
-ambient group (`Subgroup.IsCompositionStep.map_subtype`), and composition steps pull back along
-surjective homomorphisms (`Subgroup.IsCompositionStep.comap`); in both cases the factor is
-unchanged up to isomorphism.
+Composition steps between subgroups of a subgroup $`M` stay composition steps after mapping into the
+ambient group ({forward}`Subgroup.IsCompositionStep.map_subtype`), and composition steps pull back
+along surjective homomorphisms ({forward}`Subgroup.IsCompositionStep.comap`); in both cases the
+factor is unchanged up to isomorphism.
 -/
 
 public section
@@ -54,8 +58,9 @@ theorem isCompositionStep_iff_isCoatom {H K : Subgroup G} (hHK : H ≤ K)
       TauCeti.NormalSubgroup.isCoatom_iff_isSimpleGroup.mp h⟩⟩
   exact lt_of_le_of_ne hHK fun he ↦ h.1 (Subtype.ext (by simp [he]))
 
-/-- A composition step between subgroups of a subgroup `M` stays a composition step after mapping
-into the ambient group; the factor is unchanged, by `Subgroup.mapSubtypeSubquotientEquiv`. -/
+/-- A composition step between subgroups of a subgroup {lean}`M` stays a composition step after
+mapping into the ambient group; the factor is unchanged, by
+{name}`Subgroup.mapSubtypeSubquotientEquiv`. -/
 theorem IsCompositionStep.map_subtype {M : Subgroup G} {H K : Subgroup M}
     (h : H.IsCompositionStep K) : (H.map M.subtype).IsCompositionStep (K.map M.subtype) := by
   have := h.normal
@@ -64,7 +69,7 @@ theorem IsCompositionStep.map_subtype {M : Subgroup G} {H K : Subgroup M}
     (mapSubtypeSubquotientEquiv H K).symm.isSimpleGroup⟩
 
 /-- A composition step pulls back to a composition step along a surjective homomorphism; the factor
-is unchanged, by `MonoidHom.comapSubquotientEquivOfSurjective`. -/
+is unchanged, by {name}`MonoidHom.comapSubquotientEquivOfSurjective`. -/
 theorem IsCompositionStep.comap {G' : Type*} [Group G'] {H K : Subgroup G'} (f : G →* G')
     (hf : Function.Surjective f) (h : H.IsCompositionStep K) :
     (H.comap f).IsCompositionStep (K.comap f) := by
@@ -195,7 +200,7 @@ theorem strictMono (s : GroupCompositionSeries G) : StrictMono s :=
   LTSeries.strictMono (s.toRelSeries.ofLE fun _ h ↦ h.lt)
 
 /-- Each term of a composition series is normal in its successor, so the successive quotients
-`s (i + 1) ⧸ s i` are groups. -/
+$`s (i + 1) / s i` are groups. -/
 instance normal_subgroupOf_succ (s : GroupCompositionSeries G) (i : Fin s.length) :
     ((s i.castSucc).subgroupOf (s i.succ)).Normal :=
   (s.step i).normal

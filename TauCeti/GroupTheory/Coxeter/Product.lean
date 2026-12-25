@@ -10,49 +10,56 @@ public import TauCeti.GroupTheory.Coxeter.Parabolic.Basic
 public import Mathlib.GroupTheory.Complement
 public import Mathlib.GroupTheory.NoncommCoprod
 public import Mathlib.GroupTheory.NoncommPiCoprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coxeter groups of decomposable Coxeter matrices
 
-Let `cs : CoxeterSystem M W` be a Coxeter system with simple reflections indexed by `B`, and let
-`J ⊆ B` be a set of indices such that `M i j = 2` whenever `i ∈ J` and `j ∉ J`; that is, no edge of
-the Coxeter graph `M.graph` joins `J` to its complement. Then `W` is the internal direct product of
-the standard parabolic subgroups of `J` and of `Jᶜ`: every element of the first commutes with every
-element of the second, and every `w : W` is a product `u * v` of an element `u` of the first and an
-element `v` of the second for exactly one pair `(u, v)`.
+Let $`cs` (a term of {name}`CoxeterSystem` $`M` $`W`) be a Coxeter system with simple reflections
+indexed by $`B`, and let $`J \subseteq B` be a set of indices such that $`M(i, j) = 2` whenever
+$`i \in J` and $`j \notin J`; that is, no edge of the Coxeter graph
+{name (scope := "TauCeti.GroupTheory.Coxeter.Graph")}`CoxeterMatrix.graph` of $`M` joins $`J` to its
+complement. Then $`W` is the internal direct product of the standard parabolic subgroups of $`J` and
+of $`J^c`: every element of the first commutes with every element of the second, and every $`w : W`
+is a product $`u \cdot v` of an element $`u` of the first and an element $`v` of the second for
+exactly one pair $`(u, v)`.
 
-More generally, a map `c : B → ι` to a finite type with `M i j = 2` whenever `c i ≠ c j` splits `W`
-as the product of the standard parabolic subgroups of the fibres of `c`. Taking for `c` the map to
-the connected components of the Coxeter graph shows that a Coxeter group with finitely many
-components is the product of the parabolic subgroups of its components, and that its order is the
-product of their orders. By `CoxeterSystem.parabolicHom_injective` and
-`CoxeterSystem.range_parabolicHom` each factor is itself the Coxeter group of the restriction of
-`M` to the corresponding set of indices.
+More generally, a map $`c : B \to \iota` to a finite type with $`M(i, j) = 2` whenever
+$`c i \ne c j` splits $`W` as the product of the standard parabolic subgroups of the fibres of $`c`.
+Taking for $`c` the map to the connected components of the Coxeter graph shows that a Coxeter group
+with finitely many components is the product of the parabolic subgroups of its components, and that
+its order is the product of their orders. By
+{name (scope := "TauCeti.GroupTheory.Coxeter.Restriction")}`CoxeterSystem.parabolicHom_injective`
+and {name (scope := "TauCeti.GroupTheory.Coxeter.Restriction")}`CoxeterSystem.range_parabolicHom`
+each factor is itself the Coxeter group of the restriction of $`M` to the corresponding set of
+indices.
 
 The inverse of multiplication is not built from the intersection theorem for parabolic subgroups.
-Instead, the Coxeter relations show that sending `s i` to itself for `i ∈ J` and to `1` otherwise
-defines a retraction of `W` onto the standard parabolic subgroup of `J`; the retractions onto the
-factors together invert multiplication.
+Instead, the Coxeter relations show that sending $`s(i)` to itself for $`i \in J` and to $`1`
+otherwise defines a retraction of $`W` onto the standard parabolic subgroup of $`J`; the retractions
+onto the factors together invert multiplication.
 
 ## Main definitions
 
-* `CoxeterSystem.parabolicProdComplMulEquiv`: multiplication identifies the product of the
-  standard parabolic subgroups of `J` and of `Jᶜ` with `W`.
-* `CoxeterSystem.piParabolicMulEquiv`: multiplication identifies the product of the standard
-  parabolic subgroups of the fibres of `c : B → ι` with `W`.
+* {forward}`CoxeterSystem.parabolicProdComplMulEquiv`: multiplication identifies the product of the
+  standard parabolic subgroups of $`J` and of $`J^c` with $`W`.
+* {forward}`CoxeterSystem.piParabolicMulEquiv`: multiplication identifies the product of the
+  standard parabolic subgroups of the fibres of $`c : B \to \iota` with $`W`.
 
 ## Main results
 
-* `CoxeterSystem.commute_of_mem_parabolic_of_mem_parabolic_compl`: the two standard parabolic
-  subgroups commute elementwise.
-* `CoxeterSystem.isComplement'_parabolic_compl`: they are complements of each other.
-* `CoxeterSystem.card_eq_prod_card_parabolic_supp`: the order of `W` is the product of the orders
-  of the standard parabolic subgroups of the connected components of the Coxeter graph.
+* {forward}`CoxeterSystem.commute_of_mem_parabolic_of_mem_parabolic_compl`: the two standard
+  parabolic subgroups commute elementwise.
+* {forward}`CoxeterSystem.isComplement'_parabolic_compl`: they are complements of each other.
+* {forward}`CoxeterSystem.card_eq_prod_card_parabolic_supp`: the order of $`W` is the product of the
+  orders of the standard parabolic subgroups of the connected components of the Coxeter graph.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter IV, §1, no. 9.
-* M. W. Davis, *The Geometry and Topology of Coxeter Groups*, Princeton University Press (2008),
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter IV, §1, no. 9.
+* M. W. Davis, _The Geometry and Topology of Coxeter Groups_, Princeton University Press (2008),
   Proposition 4.1.7.
 -/
 
@@ -62,9 +69,9 @@ namespace CoxeterSystem
 
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 
-/-- **Standard parabolic subgroups on either side of a cut of the Coxeter graph commute.** If
-`M i j = 2` whenever `i ∈ J` and `j ∉ J`, every element of the standard parabolic subgroup of `J`
-commutes with every element of the standard parabolic subgroup of `Jᶜ`. -/
+/-- *Standard parabolic subgroups on either side of a cut of the Coxeter graph commute.* If
+$`M(i, j) = 2` whenever $`i \in J` and $`j \notin J`, every element of the standard parabolic
+subgroup of {lean}`J` commutes with every element of the standard parabolic subgroup of $`J^c`. -/
 theorem commute_of_mem_parabolic_of_mem_parabolic_compl {J : Set B}
     (hJ : ∀ i ∈ J, ∀ j ∉ J, M i j = 2) {u v : W} (hu : u ∈ cs.parabolic J)
     (hv : v ∈ cs.parabolic Jᶜ) : Commute u v :=
@@ -75,7 +82,7 @@ variable {J : Set B}
 
 open Classical in
 /-- The images of the simple reflections under the retraction onto the standard parabolic subgroup
-of `J`: `s i` itself for `i ∈ J`, and `1` otherwise. -/
+of {lean}`J`: $`s(i)` itself for $`i \in J`, and $`1` otherwise. -/
 private noncomputable def retractionFun (J : Set B) (i : B) : cs.parabolic J :=
   if hi : i ∈ J then ⟨cs.simple i, cs.simple_mem_parabolic hi⟩ else 1
 
@@ -86,8 +93,8 @@ private theorem retractionFun_of_mem {i : B} (hi : i ∈ J) :
 private theorem retractionFun_of_notMem {i : B} (hi : i ∉ J) : cs.retractionFun J i = 1 := by
   simp [retractionFun, hi]
 
-/-- The Coxeter relations between `J` and its complement hold in the retraction because the
-corresponding entries of `M` are `2`. -/
+/-- The Coxeter relations between {lean}`J` and its complement hold in the retraction because the
+corresponding entries of {lean}`M` are $`2`. -/
 private theorem isLiftable_retractionFun (hJ : ∀ i ∈ J, ∀ j ∉ J, M i j = 2) :
     M.IsLiftable (cs.retractionFun J) := by
   intro i j
@@ -101,8 +108,8 @@ private theorem isLiftable_retractionFun (hJ : ∀ i ∈ J, ∀ j ∉ J, M i j =
     exact Subtype.ext (by simp)
   · simp [retractionFun_of_notMem cs hi, retractionFun_of_notMem cs hj]
 
-/-- The retraction of `W` onto the standard parabolic subgroup of `J` that fixes `s i` for `i ∈ J`
-and kills `s j` for `j ∉ J`. -/
+/-- The retraction of {lean}`W` onto the standard parabolic subgroup of {lean}`J` that fixes $`s(i)`
+for $`i \in J` and kills $`s(j)` for $`j \notin J`. -/
 private noncomputable def parabolicRetraction (hJ : ∀ i ∈ J, ∀ j ∉ J, M i j = 2) :
     W →* cs.parabolic J :=
   cs.lift ⟨cs.retractionFun J, cs.isLiftable_retractionFun hJ⟩
@@ -116,12 +123,12 @@ private theorem parabolicRetraction_simple_of_notMem (hJ : ∀ i ∈ J, ∀ j �
     (hi : i ∉ J) : cs.parabolicRetraction hJ (cs.simple i) = 1 := by
   rw [parabolicRetraction, lift_apply_simple, retractionFun_of_notMem cs hi]
 
-/-- The retraction fixes the standard parabolic subgroup of `J`. -/
+/-- The retraction fixes the standard parabolic subgroup of {lean}`J`. -/
 private theorem parabolicRetraction_comp_subtype (hJ : ∀ i ∈ J, ∀ j ∉ J, M i j = 2) :
     (cs.parabolicRetraction hJ).comp (cs.parabolic J).subtype = MonoidHom.id _ :=
   cs.parabolic_hom_ext fun _ hi ↦ cs.parabolicRetraction_simple_of_mem hJ hi
 
-/-- The retraction kills the standard parabolic subgroup of any set disjoint from `J`. -/
+/-- The retraction kills the standard parabolic subgroup of any set disjoint from {lean}`J`. -/
 private theorem parabolicRetraction_comp_subtype_of_subset_compl
     (hJ : ∀ i ∈ J, ∀ j ∉ J, M i j = 2) {K : Set B} (hK : K ⊆ Jᶜ) :
     (cs.parabolicRetraction hJ).comp (cs.parabolic K).subtype = 1 :=
@@ -140,14 +147,14 @@ private theorem parabolicRetraction_apply_of_subset_compl (hJ : ∀ i ∈ J, ∀
 variable (hJ : ∀ i ∈ J, ∀ j ∉ J, M i j = 2)
 
 include hJ in
-/-- The hypothesis on `J` holds for `Jᶜ`, by symmetry of the Coxeter matrix. -/
+/-- The hypothesis on {lean}`J` holds for $`J^c`, by symmetry of the Coxeter matrix. -/
 private theorem compl_eq_two : ∀ i ∈ Jᶜ, ∀ j ∉ Jᶜ, M i j = 2 := fun i hi j hj ↦ by
   rw [M.symmetric]
   exact hJ j (not_not.mp hj) i hi
 
-/-- **A cut of the Coxeter graph splits a Coxeter group.** If `M i j = 2` whenever `i ∈ J` and
-`j ∉ J`, multiplication `(u, v) ↦ u * v` is an isomorphism from the product of the standard
-parabolic subgroups of `J` and of `Jᶜ` onto `W`. -/
+/-- *A cut of the Coxeter graph splits a Coxeter group.* If $`M(i, j) = 2` whenever $`i \in J` and
+$`j \notin J`, multiplication $`(u, v) \mapsto u \cdot v` is an isomorphism from the product of the
+standard parabolic subgroups of {lean}`J` and of $`J^c` onto {lean}`W`. -/
 noncomputable def parabolicProdComplMulEquiv : cs.parabolic J × cs.parabolic Jᶜ ≃* W :=
   MonoidHom.toMulEquiv
     ((cs.parabolic J).subtype.noncommCoprod (cs.parabolic Jᶜ).subtype
@@ -167,15 +174,15 @@ noncomputable def parabolicProdComplMulEquiv : cs.parabolic J × cs.parabolic J�
       · simp [cs.parabolicRetraction_simple_of_notMem hJ hi,
           cs.parabolicRetraction_simple_of_mem (compl_eq_two hJ) hi])
 
-/-- `CoxeterSystem.parabolicProdComplMulEquiv` multiplies the two factors. -/
+/-- {name}`CoxeterSystem.parabolicProdComplMulEquiv` multiplies the two factors. -/
 @[simp]
 theorem parabolicProdComplMulEquiv_apply (x : cs.parabolic J × cs.parabolic Jᶜ) :
     cs.parabolicProdComplMulEquiv hJ x = x.1 * x.2 := by
   rw [parabolicProdComplMulEquiv, MonoidHom.toMulEquiv_apply, MonoidHom.noncommCoprod_apply,
     Subgroup.coe_subtype, Subgroup.coe_subtype]
 
-/-- The inverse of `CoxeterSystem.parabolicProdComplMulEquiv` sends `s i` with `i ∈ J` into the
-first factor. -/
+/-- The inverse of {name}`CoxeterSystem.parabolicProdComplMulEquiv` sends $`s(i)` with $`i \in J`
+into the first factor. -/
 @[simp]
 theorem parabolicProdComplMulEquiv_symm_simple_of_mem {i : B} (hi : i ∈ J) :
     (cs.parabolicProdComplMulEquiv hJ).symm (cs.simple i) =
@@ -183,8 +190,8 @@ theorem parabolicProdComplMulEquiv_symm_simple_of_mem {i : B} (hi : i ∈ J) :
   rw [MulEquiv.symm_apply_eq]
   simp
 
-/-- The inverse of `CoxeterSystem.parabolicProdComplMulEquiv` sends `s i` with `i ∉ J` into the
-second factor. -/
+/-- The inverse of {name}`CoxeterSystem.parabolicProdComplMulEquiv` sends $`s(i)` with $`i \notin J`
+into the second factor. -/
 @[simp]
 theorem parabolicProdComplMulEquiv_symm_simple_of_notMem {i : B} (hi : i ∉ J) :
     (cs.parabolicProdComplMulEquiv hJ).symm (cs.simple i) =
@@ -193,10 +200,10 @@ theorem parabolicProdComplMulEquiv_symm_simple_of_notMem {i : B} (hi : i ∉ J) 
   simp
 
 include hJ in
-/-- **The standard parabolic subgroups on either side of a cut of the Coxeter graph are
-complements.** If `M i j = 2` whenever `i ∈ J` and `j ∉ J`, every element of `W` is a product
-`u * v` of an element `u` of the standard parabolic subgroup of `J` and an element `v` of that of
-`Jᶜ`, for exactly one such pair. -/
+/-- *The standard parabolic subgroups on either side of a cut of the Coxeter graph are complements.*
+If $`M(i, j) = 2` whenever $`i \in J` and $`j \notin J`, every element of {lean}`W` is a product
+$`u \cdot v` of an element $`u` of the standard parabolic subgroup of {lean}`J` and an element $`v`
+of that of $`J^c`, for exactly one such pair. -/
 theorem isComplement'_parabolic_compl : (cs.parabolic J).IsComplement' (cs.parabolic Jᶜ) :=
   (cs.parabolicProdComplMulEquiv hJ).bijective
 
@@ -205,13 +212,13 @@ theorem isComplement'_parabolic_compl : (cs.parabolic J).IsComplement' (cs.parab
 variable {ι : Type*} (c : B → ι) (hc : ∀ i j, c i ≠ c j → M i j = 2)
 
 include hc in
-/-- The hypothesis of the cut splitting holds for every fibre of `c`. -/
+/-- The hypothesis of the cut splitting holds for every fibre of {lean}`c`. -/
 private theorem preimage_singleton_eq_two (k : ι) :
     ∀ i ∈ c ⁻¹' {k}, ∀ j ∉ c ⁻¹' {k}, M i j = 2 := fun i hi j hj ↦
   hc i j fun h ↦ hj (by simpa [← h] using hi)
 
 include hc in
-/-- Standard parabolic subgroups of distinct fibres of `c` commute elementwise. -/
+/-- Standard parabolic subgroups of distinct fibres of {lean}`c` commute elementwise. -/
 theorem commute_of_mem_parabolic_preimage_singleton {k l : ι} (hkl : k ≠ l) {u v : W}
     (hu : u ∈ cs.parabolic (c ⁻¹' {k})) (hv : v ∈ cs.parabolic (c ⁻¹' {l})) : Commute u v :=
   have hsub : c ⁻¹' {l} ⊆ (c ⁻¹' {k})ᶜ := fun _ hi hi' ↦ hkl (by simp_all)
@@ -224,7 +231,8 @@ private theorem pairwise_commute_parabolic_preimage_singleton :
       Commute u v :=
   fun _ _ hkl _ _ ↦ cs.commute_of_mem_parabolic_preimage_singleton c hc hkl
 
-/-- The product of the retractions onto the fibres of `c` sends `s i` into the factor of `c i`. -/
+/-- The product of the retractions onto the fibres of {lean}`c` sends $`s(i)` into the factor of
+{lean}`c i`. -/
 private theorem pi_parabolicRetraction_simple [DecidableEq ι] (i : B) :
     MonoidHom.pi (fun k ↦ cs.parabolicRetraction (preimage_singleton_eq_two c hc k))
       (cs.simple i) = Pi.mulSingle (c i)
@@ -236,12 +244,12 @@ private theorem pi_parabolicRetraction_simple [DecidableEq ι] (i : B) :
     rw [Pi.mulSingle_eq_same, parabolicRetraction_simple_of_mem _ _ rfl]
   · rw [Pi.mulSingle_eq_of_ne' hk, parabolicRetraction_simple_of_notMem _ _ hk]
 
-/-- **A partition of the indices with no edges between its parts splits a Coxeter group.** If
-`c : B → ι` maps to a finite type and `M i j = 2` whenever `c i ≠ c j`, multiplication is an
-isomorphism from the product of the standard parabolic subgroups of the fibres of `c` onto `W`.
-Applied to the connected components of the Coxeter graph
-(`CoxeterMatrix.eq_two_of_connectedComponentMk_ne`), this splits `W` as the product of the
-standard parabolic subgroups of the components. -/
+/-- *A partition of the indices with no edges between its parts splits a Coxeter group.* If
+$`c : B \to \iota` maps to a finite type and $`M(i, j) = 2` whenever $`c i \ne c j`, multiplication
+is an isomorphism from the product of the standard parabolic subgroups of the fibres of {lean}`c`
+onto {lean}`W`. Applied to the connected components of the Coxeter graph
+({name}`CoxeterMatrix.eq_two_of_connectedComponentMk_ne`), this splits {lean}`W` as the product of
+the standard parabolic subgroups of the components. -/
 noncomputable def piParabolicMulEquiv [Fintype ι] :
     (∀ k, cs.parabolic (c ⁻¹' {k})) ≃* W := by
   classical
@@ -260,23 +268,24 @@ noncomputable def piParabolicMulEquiv [Fintype ι] :
       rw [MonoidHom.comp_apply, cs.pi_parabolicRetraction_simple c hc,
         Subgroup.noncommPiCoprod_mulSingle, MonoidHom.id_apply])
 
-/-- `CoxeterSystem.piParabolicMulEquiv` is the inclusion on each factor. -/
+/-- {name}`CoxeterSystem.piParabolicMulEquiv` is the inclusion on each factor. -/
 @[simp]
 theorem piParabolicMulEquiv_mulSingle [Fintype ι] [DecidableEq ι] (k : ι)
     (u : cs.parabolic (c ⁻¹' {k})) : cs.piParabolicMulEquiv c hc (Pi.mulSingle k u) = u := by
   rw [piParabolicMulEquiv, MonoidHom.toMulEquiv_apply]
   exact Subgroup.noncommPiCoprod_mulSingle (H := fun k ↦ cs.parabolic (c ⁻¹' {k})) k u
 
-/-- The inverse of `CoxeterSystem.piParabolicMulEquiv` sends `s i` into the factor of `c i`. -/
+/-- The inverse of {name}`CoxeterSystem.piParabolicMulEquiv` sends $`s(i)` into the factor of
+{lean}`c i`. -/
 @[simp]
 theorem piParabolicMulEquiv_symm_simple [Fintype ι] [DecidableEq ι] (i : B) :
     (cs.piParabolicMulEquiv c hc).symm (cs.simple i) = Pi.mulSingle (c i)
       ⟨cs.simple i, cs.simple_mem_parabolic (Set.mem_preimage.mpr (Set.mem_singleton _))⟩ := by
   rw [MulEquiv.symm_apply_eq, piParabolicMulEquiv_mulSingle]
 
-/-- **The order of a Coxeter group is the product of the orders of its components.** If the
-Coxeter graph has finitely many connected components, the order of `W` is the product of the
-orders of the standard parabolic subgroups of the components. Both sides are `0` when `W` is
+/-- *The order of a Coxeter group is the product of the orders of its components.* If the
+Coxeter graph has finitely many connected components, the order of {lean}`W` is the product of the
+orders of the standard parabolic subgroups of the components. Both sides are $`0` when {lean}`W` is
 infinite. -/
 theorem card_eq_prod_card_parabolic_supp [Fintype M.graph.ConnectedComponent] :
     Nat.card W = ∏ K : M.graph.ConnectedComponent, Nat.card (cs.parabolic K.supp) := by

@@ -7,48 +7,52 @@ module
 
 public import TauCeti.GroupTheory.Complement.CrossedProjection
 public import TauCeti.GroupTheory.Transfer.Crossed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaschütz's splitting theorem
 
-Let `N` be an abelian normal subgroup of a group `G` and `H` a subgroup containing `N` whose
-index is prime to `|N|`. **Gaschütz's theorem** says that if `N` has a complement in `H`, then it
-has a complement in `G`. Unlike the Schur–Zassenhaus theorem
-(`Subgroup.exists_right_complement'_of_coprime`), no coprimality of `|N|` and `[G : N]` is
-assumed, so the theorem detects complements of `N` from a subgroup such as a Sylow subgroup.
+Let $`N` be an abelian normal subgroup of a group $`G` and $`H` a subgroup containing $`N` whose
+index is prime to $`|N|`. *Gaschütz's theorem* says that if $`N` has a complement in $`H`, then it
+has a complement in $`G`. Unlike the Schur–Zassenhaus theorem
+({name (scope := "Mathlib.GroupTheory.SchurZassenhaus")}`Subgroup.exists_right_complement'_of_coprime`),
+no coprimality of $`|N|` and $`[G : N]` is assumed, so the theorem detects complements of $`N` from
+a subgroup such as a Sylow subgroup.
 
-The proof follows Gaschütz. The projection along the local complement is a crossed map on `H`
-which is the identity on `N`. Its crossed transfer to `G`, raised to an inverse of `[G : H]`
-modulo `|N|`, is a crossed map on `G` which is still the identity on `N`
-(`TauCeti.crossedTransfer_pow_inv_index_apply_of_mem`), and the zero locus of such a map is a
-complement of `N` (`Subgroup.isComplement'_zeroLocus`). This zero locus is
-`Subgroup.IsLocalComplement.gaschutzComplement`; it is the zero locus of the crossed transfer
-itself. Changing the transversal multiplies the crossed transfer by a principal crossed map, so
-the complements obtained from two transversals are conjugate by an element of `N`
-(`Subgroup.IsLocalComplement.gaschutzComplement_changeTransversal`). Every complement `D` of `N`
-containing `K` arises in this way: along a transversal of `H` with values in `D`, the crossed
-transfer of the projection along `K` is the `[G : H]`-th power of the crossed projection along `D`
-(`Subgroup.IsLocalComplement.crossedTransfer_leftProjection_apply`), normalizing by the modular
-inverse of `[G : H]` recovers that crossed projection
-(`Subgroup.IsLocalComplement.crossedTransfer_leftProjection_pow_inv_index_eq_crossedProjection`),
-and the Gaschütz complement is `D`
-(`Subgroup.IsLocalComplement.gaschutzComplement_eq_of_forall_mem`).
-For `H = N` and the local complement `⊥`, the projection is the identity of `N`
-(`Subgroup.IsComplement'.crossedTransfer_id_apply`), and when `[G : N]` is prime to `|N|` every
-complement of `N` is a Gaschütz complement.
+The proof follows Gaschütz. The projection along the local complement is a crossed map on $`H` which
+is the identity on $`N`. Its crossed transfer to $`G`, raised to an inverse of $`[G : H]` modulo
+$`|N|`, is a crossed map on $`G` which is still the identity on $`N`
+({name}`TauCeti.crossedTransfer_pow_inv_index_apply_of_mem`), and the zero locus of such a map is a
+complement of $`N` ({name}`Subgroup.isComplement'_zeroLocus`). This zero locus is
+{forward}`Subgroup.IsLocalComplement.gaschutzComplement`; it is the zero locus of the crossed
+transfer itself. Changing the transversal multiplies the crossed transfer by a principal crossed
+map, so the complements obtained from two transversals are conjugate by an element of $`N`
+({forward}`Subgroup.IsLocalComplement.gaschutzComplement_changeTransversal`). Every complement $`D`
+of $`N` containing $`K` arises in this way: along a transversal of $`H` with values in $`D`, the
+crossed transfer of the projection along $`K` is the $`[G : H]`-th power of the crossed projection
+along $`D` ({forward}`Subgroup.IsLocalComplement.crossedTransfer_leftProjection_apply`), normalizing
+by the modular inverse of $`[G : H]` recovers that crossed projection
+({forward}`Subgroup.IsLocalComplement.crossedTransfer_leftProjection_pow_inv_index_eq_crossedProjection`),
+and the Gaschütz complement is $`D`
+({forward}`Subgroup.IsLocalComplement.gaschutzComplement_eq_of_forall_mem`). For $`H = N` and the
+local complement $`\bot`, the projection is the identity of $`N`
+({forward}`Subgroup.IsComplement'.crossedTransfer_id_apply`), and when $`[G : N]` is prime to $`|N|`
+every complement of $`N` is a Gaschütz complement.
 
-The theorem fails for non-abelian `N`: in the central product of `SL(2, 3)` and a cyclic group
-of order `4`, the quaternion group `Q₈` has a complement in a Sylow `2`-subgroup, of index `3`,
-but none in the whole group (Sambale, Section 1).
+The theorem fails for non-abelian $`N`: in the central product of $`\operatorname{SL}(2, 3)` and a
+cyclic group of order $`4`, the quaternion group $`Q_8` has a complement in a Sylow $`2`-subgroup,
+of index $`3`, but none in the whole group (Sambale, Section 1).
 
-This file is unrelated to `TauCeti.GroupTheory.Gaschutz`, which lifts generating sets along
-surjections of finite groups.
+This file is unrelated to {module -checked}`TauCeti.GroupTheory.Gaschutz`, which lifts generating
+sets along surjections of finite groups.
 
 ## References
 
-* W. Gaschütz, *Zur Erweiterungstheorie der endlichen Gruppen*, J. reine angew. Math. 190
+* W. Gaschütz, _Zur Erweiterungstheorie der endlichen Gruppen_, J. reine angew. Math. 190
   (1952), 93–107, Satz 1.
-* B. Sambale, *On the converse of Gaschütz' complement theorem*, arXiv:2303.00254, Theorem 1.
+* B. Sambale, _On the converse of Gaschütz' complement theorem_, arXiv:2303.00254, Theorem 1.
 -/
 
 public section
@@ -69,9 +73,10 @@ variable (h : N.IsLocalComplement K H)
 variable [H.FiniteIndex] (t : G ⧸ H → G)
   (ht : ∀ u : G ⧸ H, (QuotientGroup.mk (t u) : G ⧸ H) = u)
 
-/-- **The crossed transfer along a complement.** Let `D` be a complement of `N` containing `K`, and
-`t` a transversal of `H` with values in `D`. The crossed transfer of the projection along `K` is
-the `[G : H]`-th power of the crossed projection along `D`. -/
+/-- *The crossed transfer along a complement.* Let {lean}`D` be a complement of {lean}`N` containing
+{lean}`K`, and {lean}`t` a transversal of {lean}`H` with values in {lean}`D`. The crossed transfer
+of the projection along {lean}`K` is the $`[G : H]`-th power of the crossed projection along
+{lean}`D`. -/
 theorem crossedTransfer_leftProjection_apply {D : Subgroup G} (hD : N.IsComplement' D)
     (hKD : K ≤ D) (htD : ∀ u, t u ∈ D) (g : G) :
     crossedTransfer H t ht h.leftProjection g = hD.crossedProjection g ^ H.index := by
@@ -80,8 +85,8 @@ theorem crossedTransfer_leftProjection_apply {D : Subgroup G} (hD : N.IsCompleme
   rw [hc, crossedTransfer_restrict H t ht hD.isMulCocycle₁_crossedProjection]
   simp [fun u => hD.crossedProjection_coe_right ⟨t u, htD u⟩]
 
-/-- The normalized crossed transfer of the left projection, read in `Additive N`, is a
-`1`-cocycle. -/
+/-- The normalized crossed transfer of the left projection, read in {lean}`Additive N`, is a
+$`1`-cocycle. -/
 private theorem isCocycle₁_crossedTransfer_leftProjection_pow :
     IsCocycle₁ fun g => Additive.ofMul
       (crossedTransfer H t ht h.leftProjection g ^ ((H.index : ZMod (Nat.card N))⁻¹).val) := by
@@ -90,13 +95,14 @@ private theorem isCocycle₁_crossedTransfer_leftProjection_pow :
   exact congrArg Additive.ofMul
     ((isMulCocycle₁_crossedTransfer H t ht h.isMulCocycle₁_leftProjection).pow _ g k)
 
-/-- **The Gaschütz complement** of a local complement `K` of `N` in `H`, along a transversal `t`
-of `H`: the zero locus of the crossed transfer `T_t c` of the projection `c` along `K`, raised
-to an inverse `e` of `[G : H]` modulo `|N|`. When `[G : H]` is prime to `|N|` it is the zero
-locus of `T_t c` itself (`Subgroup.IsLocalComplement.mem_gaschutzComplement`) and a complement
-of `N` in `G` (`Subgroup.IsLocalComplement.isComplement'_gaschutzComplement`); another
-transversal gives a conjugate of it by an element of `N`
-(`Subgroup.IsLocalComplement.gaschutzComplement_changeTransversal`). -/
+/-- *The Gaschütz complement* of a local complement {lean}`K` of {lean}`N` in {lean}`H`, along a
+transversal {lean}`t` of {lean}`H`: the zero locus of the crossed transfer $`T_t c` of the
+projection $`c` along {lean}`K`, raised to an inverse $`e` of $`[G : H]` modulo $`|N|`. When
+$`[G : H]` is prime to $`|N|` it is the zero locus of $`T_t c` itself
+({forward}`Subgroup.IsLocalComplement.mem_gaschutzComplement`) and a complement of {lean}`N` in
+{lean}`G` ({forward}`Subgroup.IsLocalComplement.isComplement'_gaschutzComplement`); another
+transversal gives a conjugate of it by an element of {lean}`N`
+({forward}`Subgroup.IsLocalComplement.gaschutzComplement_changeTransversal`). -/
 noncomputable def gaschutzComplement : Subgroup G :=
   zeroLocus (h.isCocycle₁_crossedTransfer_leftProjection_pow t ht)
 
@@ -108,39 +114,42 @@ theorem mem_gaschutzComplement_iff_pow_eq_one {g : G} :
       crossedTransfer H t ht h.leftProjection g ^ ((H.index : ZMod (Nat.card N))⁻¹).val = 1 := by
   rw [gaschutzComplement, mem_zeroLocus, ofMul_eq_zero]
 
-/-- When `[G : H]` is prime to `|N|`, the Gaschütz complement consists of the elements at which
-the crossed transfer of the projection along `K` is trivial. -/
+/-- When $`[G : H]` is prime to $`|N|`, the Gaschütz complement consists of the elements at which
+the crossed transfer of the projection along {lean}`K` is trivial. -/
 theorem mem_gaschutzComplement (hcop : Nat.Coprime H.index (Nat.card N)) {g : G} :
     g ∈ h.gaschutzComplement t ht ↔ crossedTransfer H t ht h.leftProjection g = 1 := by
   rw [h.mem_gaschutzComplement_iff_pow_eq_one]
   refine ⟨fun hg => ?_, fun hg => by rw [hg, one_pow]⟩
   rw [← pow_zmod_val_inv_pow hcop.symm (crossedTransfer H t ht h.leftProjection g), hg, one_pow]
 
-/-- The normalized crossed transfer of the left projection is the identity on `N`. -/
+/-- The normalized crossed transfer of the left projection is the identity on {lean}`N`. -/
 private theorem crossedTransfer_leftProjection_pow_apply_coe
     (hcop : Nat.Coprime H.index (Nat.card N)) (n : N) :
     crossedTransfer H t ht h.leftProjection n ^ ((H.index : ZMod (Nat.card N))⁻¹).val = n :=
   (crossedTransfer_pow_inv_index_apply_of_mem H t ht hcop h.left_le
     h.smul_leftProjection_of_mem n.property).trans (h.leftProjection_left n)
 
-/-- When `[G : H]` is prime to `|N|`, the Gaschütz complement is a complement of `N` in `G`. -/
+/-- When $`[G : H]` is prime to $`|N|`, the Gaschütz complement is a complement of {lean}`N` in
+{lean}`G`. -/
 theorem isComplement'_gaschutzComplement (hcop : Nat.Coprime H.index (Nat.card N)) :
     N.IsComplement' (h.gaschutzComplement t ht) :=
   isComplement'_zeroLocus _ fun n =>
     congrArg Additive.ofMul (h.crossedTransfer_leftProjection_pow_apply_coe t ht hcop n)
 
 /-- The crossed projection along the Gaschütz complement is the crossed transfer of the
-projection along `K`, raised to the inverse of `[G : H]` modulo `|N|`. -/
+projection along {lean}`K`, raised to the inverse of $`[G : H]` modulo $`|N|`. -/
 theorem crossedProjection_gaschutzComplement (hcop : Nat.Coprime H.index (Nat.card N)) (g : G) :
     (h.isComplement'_gaschutzComplement t ht hcop).crossedProjection g =
       crossedTransfer H t ht h.leftProjection g ^ ((H.index : ZMod (Nat.card N))⁻¹).val :=
   crossedProjection_zeroLocus _ (fun n =>
     congrArg Additive.ofMul (h.crossedTransfer_leftProjection_pow_apply_coe t ht hcop n)) g
 
-/-- **Change of transversal.** The Gaschütz complements along two transversals `t` and `t'` are
-conjugate by `a ^ e ∈ N`, where `a = ∏ v, t v • c ((t v)⁻¹ * t' v)` is the element of
-`TauCeti.crossedTransfer_changeTransversal` for the projection `c` along `K`, and `e` is the
-inverse of `[G : H]` modulo `|N|`. In general they are not conjugate by `a` itself. -/
+/-- *Change of transversal.* The Gaschütz complements along two transversals {lean}`t` and
+{lean}`t'` are conjugate by $`a^e \in N`, where
+$`a = \prod_{v} t(v) \bullet c(t(v)^{-1} \cdot t'(v))` is the element of
+{name}`TauCeti.crossedTransfer_changeTransversal` for the projection $`c` along {lean}`K`, and $`e`
+is the inverse of $`[G : H]` modulo $`|N|`. In general they are not conjugate by $`a` itself.
+-/
 theorem gaschutzComplement_changeTransversal (hcop : Nat.Coprime H.index (Nat.card N))
     (t' : G ⧸ H → G) (ht' : ∀ u : G ⧸ H, (QuotientGroup.mk (t' u) : G ⧸ H) = u) :
     h.gaschutzComplement t' ht' = MulAut.conj (((∏ v : G ⧸ H, t v • h.leftProjection
@@ -154,9 +163,10 @@ theorem gaschutzComplement_changeTransversal (hcop : Nat.Coprime H.index (Nat.ca
     crossedTransfer_changeTransversal H t ht t' ht' h.isMulCocycle₁_leftProjection, mul_pow,
     div_pow, smul_pow']
 
-/-- When `[G : H]` is coprime to `|N|`, `K ≤ D` for a global complement `D` of `N`, and `t` takes
-values in `D`, normalizing the crossed transfer of `h.leftProjection` by the modular inverse of
-`[G : H]` recovers `hD.crossedProjection`. -/
+/-- When $`[G : H]` is coprime to $`|N|`, $`K \le D` for a global complement {lean}`D` of {lean}`N`,
+and {lean}`t` takes values in {lean}`D`, normalizing the crossed transfer of
+{lean}`h.leftProjection` by the modular inverse of $`[G : H]` recovers {lean}`hD.crossedProjection`.
+-/
 theorem crossedTransfer_leftProjection_pow_inv_index_eq_crossedProjection
     (hcop : Nat.Coprime H.index (Nat.card N)) {D : Subgroup G}
     (hD : N.IsComplement' D) (hKD : K ≤ D) (htD : ∀ u : G ⧸ H, t u ∈ D) (g : G) :
@@ -165,9 +175,10 @@ theorem crossedTransfer_leftProjection_pow_inv_index_eq_crossedProjection
   rw [h.crossedTransfer_leftProjection_apply t ht hD hKD htD,
     pow_pow_zmod_val_inv hcop.symm]
 
-/-- **Every complement containing `K` is a Gaschütz complement.** Let `D` be a complement of `N`
-containing `K`, and `t` a transversal of `H` with values in `D`. When `[G : H]` is prime to `|N|`,
-the Gaschütz complement along `t` is `D`. -/
+/-- *Every complement containing {lean}`K` is a Gaschütz complement.* Let {lean}`D` be a complement
+of {lean}`N` containing {lean}`K`, and {lean}`t` a transversal of {lean}`H` with values in
+{lean}`D`. When $`[G : H]` is prime to $`|N|`, the Gaschütz complement along {lean}`t` is {lean}`D`.
+-/
 theorem gaschutzComplement_eq_of_forall_mem (hcop : Nat.Coprime H.index (Nat.card N))
     {D : Subgroup G} (hD : N.IsComplement' D) (hKD : K ≤ D) (htD : ∀ u, t u ∈ D) :
     h.gaschutzComplement t ht = D := by
@@ -178,11 +189,11 @@ theorem gaschutzComplement_eq_of_forall_mem (hcop : Nat.Coprime H.index (Nat.car
 
 end IsLocalComplement
 
-/-- **The crossed transfer of the identity along a complement.** Let `D` be a complement of `N`
-and `t` a transversal of `N` with values in `D`. The crossed transfer of the identity of `N` along
-`t` is the `[G : N]`-th power of the crossed projection along `D`: this is
-`Subgroup.IsLocalComplement.crossedTransfer_leftProjection_apply` for the local complement `⊥` of
-`N` in itself. -/
+/-- *The crossed transfer of the identity along a complement.* Let {lean}`D` be a complement of
+{lean}`N` and {lean}`t` a transversal of {lean}`N` with values in {lean}`D`. The crossed transfer of
+the identity of {lean}`N` along {lean}`t` is the $`[G : N]`-th power of the crossed projection along
+{lean}`D`: this is {name}`Subgroup.IsLocalComplement.crossedTransfer_leftProjection_apply` for the
+local complement $`\bot` of {lean}`N` in itself. -/
 theorem IsComplement'.crossedTransfer_id_apply {D : Subgroup G} (hD : N.IsComplement' D)
     [N.FiniteIndex] (t : G ⧸ N → G) (ht : ∀ u : G ⧸ N, (QuotientGroup.mk (t u) : G ⧸ N) = u)
     (htD : ∀ u, t u ∈ D) (g : G) :
@@ -192,12 +203,13 @@ theorem IsComplement'.crossedTransfer_id_apply {D : Subgroup G} (hD : N.IsComple
   have hc : h.leftProjection = id := funext h.leftProjection_left
   rw [← hc, h.crossedTransfer_leftProjection_apply t ht hD bot_le htD]
 
-/-- **Gaschütz's splitting theorem.** Let `N` be an abelian normal subgroup of `G` with a local
-complement `K` in a subgroup `H`, and let `[G : H]` be prime to `|N|`. Then `N` has a complement
-in `G`.
+/-- *Gaschütz's splitting theorem.* Let {lean}`N` be an abelian normal subgroup of {lean}`G` with a
+local complement {lean}`K` in a subgroup {lean}`H`, and let $`[G : H]` be prime to $`|N|`. Then
+{lean}`N` has a complement in {lean}`G`.
 
-No finiteness of `G` is assumed. With the conventions of `Subgroup.index` and `Nat.card`, the
-coprimality forces `N = ⊥` when `[G : H]` is infinite, and `H = ⊤` when `N` is infinite. -/
+No finiteness of {lean}`G` is assumed. With the conventions of {name}`Subgroup.index` and
+{name}`Nat.card`, the coprimality forces $`N = \bot` when $`[G : H]` is infinite, and $`H = \top`
+when {lean}`N` is infinite. -/
 theorem IsLocalComplement.exists_isComplement'_of_coprime_index (h : N.IsLocalComplement K H)
     (hcop : Nat.Coprime H.index (Nat.card N)) : ∃ D : Subgroup G, N.IsComplement' D := by
   rcases eq_or_ne H.index 0 with hH | hH
@@ -207,9 +219,9 @@ theorem IsLocalComplement.exists_isComplement'_of_coprime_index (h : N.IsLocalCo
   have : H.FiniteIndex := ⟨hH⟩
   exact ⟨_, h.isComplement'_gaschutzComplement _ (fun u => u.out_eq') hcop⟩
 
-/-- **Gaschütz's splitting theorem**, as a criterion. If `N ≤ H` and `[G : H]` is prime to
-`|N|`, then the abelian normal subgroup `N` has a complement in `G` if and only if it has a local
-complement in `H`. -/
+/-- *Gaschütz's splitting theorem*, as a criterion. If $`N \le H` and $`[G : H]` is prime to $`|N|`,
+then the abelian normal subgroup {lean}`N` has a complement in {lean}`G` if and only if it has a
+local complement in {lean}`H`. -/
 theorem exists_isComplement'_iff_exists_isLocalComplement_of_coprime_index (hNH : N ≤ H)
     (hcop : Nat.Coprime H.index (Nat.card N)) :
     (∃ D : Subgroup G, N.IsComplement' D) ↔ ∃ K : Subgroup G, N.IsLocalComplement K H :=

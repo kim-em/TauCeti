@@ -9,51 +9,55 @@ public import TauCeti.GroupTheory.FreeGroup.GenEq.FreeItems
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Kernel
 import TauCeti.GroupTheory.FreeGroup.CSA
 import TauCeti.GroupTheory.GroupAlgGeom.SumVars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elimination processes and the kernel of a generalised equation
 
-Let `Ω` be a generalised equation without boundary connections. An *elimination process*
-(Kharlampovich–Myasnikov, §5.2, D4) removes eliminable bases (`TauCeti.GenEq.IsEliminable`), one
-pair `μ, Δ(μ)` at a time, until no eliminable base is left; the result is a *kernel* of `Ω`
-(`TauCeti.GenEq.IsKernelOf`). Every generalised equation has a kernel
-(`TauCeti.GenEq.exists_isKernelOf`).
+Let $`\Omega` be a generalised equation without boundary connections. An _elimination process_
+(Kharlampovich–Myasnikov, §5.2, D4) removes eliminable bases ({name}`TauCeti.GenEq.IsEliminable`),
+one pair $`\mu, \Delta(\mu)` at a time, until no eliminable base is left; the result is a _kernel_
+of $`\Omega` ({forward}`TauCeti.GenEq.IsKernelOf`). Every generalised equation has a kernel
+({forward}`TauCeti.GenEq.exists_isKernelOf`).
 
 Each elimination makes one generator of the presented group free
-(`TauCeti.GenEq.exists_bijective_gHom_systemGroup_removePair`). Hence, for an elimination process
-of `n` steps from `Ω` to `K`, the group presented by `K*` is the free product of the group
-presented by `Ω*` with a free group of rank `n`, `F[h]/ncl(K*) ≅ (F[h]/ncl(Ω*)) ∗ F(z₁, …, zₙ)`
-(`TauCeti.GenEq.EliminatesTo.exists_bijective_systemGroup`); sending `z₁, …, zₙ` to `1` gives
-back the homomorphism induced by the identity on the items. For coordinate groups this isomorphism
-induces a surjection `F_{R(Ω)} ∗ F(z₁, …, zₙ) → F_{R(K)}`
-(`TauCeti.GenEq.EliminatesTo.exists_surjective_coordGroup`), which need not be injective.
+({name}`TauCeti.GenEq.exists_bijective_gHom_systemGroup_removePair`). Hence, for an elimination
+process of $`n` steps from $`\Omega` to $`K`, the group presented by $`K^*` is the free product of
+the group presented by $`\Omega^*` with a free group of rank $`n`,
+$`F[h]/\operatorname{ncl}(K^*) \cong (F[h]/\operatorname{ncl}(\Omega^*)) * F(z_1, \ldots, z_n)`
+({forward}`TauCeti.GenEq.EliminatesTo.exists_bijective_systemGroup`); sending $`z_1, \ldots, z_n` to
+$`1` gives back the homomorphism induced by the identity on the items. For coordinate groups this
+isomorphism induces a surjection $`F_{R(\Omega)} * F(z_1, \ldots, z_n) \to F_{R(K)}`
+({forward}`TauCeti.GenEq.EliminatesTo.exists_surjective_coordGroup`), which need not be injective.
 
-The source (Lemma 16) states `F_{R(Ω)} ≃ F_{R(Ker Ω)} ∗ F(Z)`, with the free factor on the side
-of the kernel. For the kernel as the source defines it, and as it is defined here, by removing
-bases only, this can fail on the presented groups once rule (b) is used: the generator that becomes
-free need not be an item of the kernel. The proof of the source passes at each elimination to the
-generalised equation `Ω′` in which the item of degree one (rule (a)) or the boundary (rule (b)) is
-deleted (see `TauCeti.GenEq.IsEliminable`); this surgery is not formalised here. What its case
-analysis proves for the kernel defined here is the form above, for the groups presented by the
-systems. The source also asserts that the kernel does not depend on the elimination process; this
-is not formalised here.
+The source (Lemma 16) states $`F_{R(\Omega)} \simeq F_{R(\operatorname{Ker} \Omega)} \ast F(Z)`,
+with the free factor on the side of the kernel. For the kernel as the source defines it, and as it
+is defined here, by removing bases only, this can fail on the presented groups once rule (b) is
+used: the generator that becomes free need not be an item of the kernel. The proof of the source
+passes at each elimination to the generalised equation $`\Omega'` in which the item of degree one
+(rule (a)) or the boundary (rule (b)) is deleted (see {name}`TauCeti.GenEq.IsEliminable`); this
+surgery is not formalised here. What its case analysis proves for the kernel defined here is the
+form above, for the groups presented by the systems. The source also asserts that the kernel does
+not depend on the elimination process; this is not formalised here.
 
 ## Main definitions
 
-* `TauCeti.GenEq.EliminatesTo`: `K` is obtained from `Ω` by `n` eliminations.
-* `TauCeti.GenEq.IsKernelOf`: `K` is a kernel of `Ω`.
+* {forward}`TauCeti.GenEq.EliminatesTo`: $`K` is obtained from $`\Omega` by $`n` eliminations.
+* {forward}`TauCeti.GenEq.IsKernelOf`: $`K` is a kernel of $`\Omega`.
 
 ## Main results
 
-* `TauCeti.GenEq.exists_isKernelOf`: every generalised equation has a kernel.
-* `TauCeti.GenEq.EliminatesTo.exists_bijective_systemGroup`: the presented groups along an
+* {forward}`TauCeti.GenEq.exists_isKernelOf`: every generalised equation has a kernel.
+* {forward}`TauCeti.GenEq.EliminatesTo.exists_bijective_systemGroup`: the presented groups along an
   elimination process.
-* `TauCeti.GenEq.EliminatesTo.exists_surjective_coordGroup`: the coordinate groups along an
+* {forward}`TauCeti.GenEq.EliminatesTo.exists_surjective_coordGroup`: the coordinate groups along an
   elimination process.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.2, D4 and Lemma 16.
 -/
 
@@ -68,8 +72,8 @@ open scoped Finset
 
 variable {A : Type*}
 
-/-- `EliminatesTo Ω K n`: the generalised equation `K` is obtained from `Ω` by `n` successive
-removals of eliminable bases. -/
+/-- {forward_lean}`EliminatesTo Ω K n`: the generalised equation $`K` is obtained from $`\Omega` by
+$`n` successive removals of eliminable bases. -/
 inductive EliminatesTo : GenEq A → GenEq A → ℕ → Prop
   | refl (Ω : GenEq A) : EliminatesTo Ω Ω 0
   | step {Ω K : GenEq A} {n : ℕ} {μ : Fin Ω.numBases} (hμ : Ω.IsEliminable μ)
@@ -89,8 +93,8 @@ theorem EliminatesTo.numItems_eq {Ω K : GenEq A} {n : ℕ} (h : EliminatesTo Ω
   | refl => rfl
   | step _ _ ih => exact ih
 
-/-- `K` is a kernel of `Ω`: it is obtained from `Ω` by removing eliminable bases and has no
-eliminable base. -/
+/-- {lean}`K` is a kernel of {lean}`Ω`: it is obtained from {lean}`Ω` by removing eliminable bases
+and has no eliminable base. -/
 def IsKernelOf (K Ω : GenEq A) : Prop :=
   (∃ n, EliminatesTo Ω K n) ∧ ∀ μ, ¬ K.IsEliminable μ
 
@@ -110,8 +114,9 @@ theorem exists_isKernelOf (Ω : GenEq A) : ∃ K, IsKernelOf K Ω := by
     exact ⟨K, ⟨m + 1, .step hμ hK⟩, hK'⟩
   · exact ⟨Ω, ⟨0, .refl Ω⟩, not_exists.1 h⟩
 
-/-- One more elimination: an isomorphism `G(Ω₁) ≅ G(Ω) ∗ ⟨z⟩` extends to
-`G(Ω₁) ∗ F(n) ≅ G(Ω) ∗ F(n + 1)`, and sending the free generators to `1` commutes with it. -/
+/-- One more elimination: an isomorphism $`G(\Omega_1) \cong G(\Omega) * \langle z\rangle` extends
+to $`G(\Omega_1) * F(n) \cong G(\Omega) * F(n + 1)`, and sending the free generators to $`1`
+commutes with it. -/
 private theorem exists_bijective_succ {Ω : GenEq A} {μ : Fin Ω.numBases} (n : ℕ)
     {e₁ : GHom (SystemGroup.coeff (Ω.removePair μ).toSystem)
       ((inl : SystemGroup (FreeGroup A) Ω.toSystem →*
@@ -145,11 +150,11 @@ private theorem exists_bijective_succ {Ω : GenEq A} {μ : Fin Ω.numBases} (n :
     funext
     simp
 
-/-- **Elimination process on presented groups** (the form of Lemma 16 which holds). If `Ω` has
-no boundary connections and `K` is obtained from `Ω` by `n` removals of eliminable bases, the
-group presented by `K*` is the free product of the group presented by `Ω*` with a free group of
-rank `n`; sending the free generators to `1` gives back the homomorphism induced by the identity on
-the items (which `K` and `Ω` share). -/
+/-- *Elimination process on presented groups* (the form of Lemma 16 which holds). If {lean}`Ω` has
+no boundary connections and {lean}`K` is obtained from {lean}`Ω` by {lean}`n` removals of eliminable
+bases, the group presented by $`K^*` is the free product of the group presented by $`\Omega^*` with
+a free group of rank {lean}`n`; sending the free generators to $`1` gives back the homomorphism
+induced by the identity on the items (which {lean}`K` and {lean}`Ω` share). -/
 theorem EliminatesTo.exists_bijective_systemGroup {Ω K : GenEq A} {n : ℕ} (h : EliminatesTo Ω K n)
     (hc : Ω.connections = ∅) :
     ∃ e : GHom (SystemGroup.coeff K.toSystem)
@@ -173,13 +178,16 @@ theorem EliminatesTo.exists_bijective_systemGroup {Ω K : GenEq A} {n : ℕ} (h 
       exact hE.comp he
     · rw [GHom.coe_comp, Function.comp_apply, hEw, hew w, he₁w w]
 
-/-- **Elimination process on coordinate groups.** If `Ω` has no boundary connections and `K` is
-obtained from `Ω` by `n` removals of eliminable bases, an isomorphism `e` of the presented groups
-`F[h]/ncl(K*) ≅ (F[h]/ncl(Ω*)) ∗ F(z₁, …, zₙ)` induces a surjection
-`f : F_{R(Ω)} ∗ F(z₁, …, zₙ) → F_{R(K)}` of coordinate groups: `f` composed with the projections
-of presented groups onto coordinate groups is the projection composed with `e⁻¹`. Here `e` is an
-isomorphism of `exists_bijective_systemGroup`: sending the free generators to `1` after `e` gives
-back the homomorphism induced by the identity on the items. -/
+/-- *Elimination process on coordinate groups.* If {lean}`Ω` has no boundary connections and
+{lean}`K` is obtained from {lean}`Ω` by {lean}`n` removals of eliminable bases, an isomorphism $`e`
+of the presented groups
+$`F[h]/\operatorname{ncl}(K^*) \cong (F[h]/\operatorname{ncl}(\Omega^*)) * F(z_1, \ldots, z_n)`
+induces a surjection $`f : F_{R(\Omega)} * F(z_1, \ldots, z_n) \to F_{R(K)}` of coordinate groups:
+$`f` composed with the projections of presented groups onto coordinate groups is the projection
+composed with $`e^{-1}`. Here $`e` is an isomorphism of
+{name (full := TauCeti.GenEq.EliminatesTo.exists_bijective_systemGroup)}`exists_bijective_systemGroup`:
+sending the free generators to $`1` after $`e` gives back the homomorphism induced by the identity
+on the items. -/
 theorem EliminatesTo.exists_surjective_coordGroup {Ω K : GenEq A} {n : ℕ} (h : EliminatesTo Ω K n)
     (hc : Ω.connections = ∅) {H : Type*} [Group H] (ι : FreeGroup A →* H) :
     ∃ (e : GHom (SystemGroup.coeff K.toSystem)
@@ -205,11 +213,12 @@ theorem EliminatesTo.exists_surjective_coordGroup {Ω K : GenEq A} {n : ℕ} (h 
 
 /-! ### A kernel whose coordinate group with the free items is not a free product -/
 
-/-- The generalised equation over `F(a, b)` with thirteen items, all bases of sign `+1`, no
-boundary connections, the pairs of bases `[0, 2] ∼ [2, 4]`, `[4, 6] ∼ [6, 8]`, `[8, 10] ∼ [10, 12]`,
-`[0, 1] ∼ [3, 4]`, `[0, 1] ∼ [8, 9]`, `[0, 1] ∼ [11, 12]`, `[4, 5] ∼ [7, 8]`, `[4, 5] ∼ [9, 10]`,
-`[4, 5] ∼ [10, 11]`, the constant bases `h₁ = h₂ = a`, `h₅ = h₆ = b`, and the free item `h₁₂`. Its
-equations amount to `[h₀, a] = [h₄, b] = [h₀, h₄] = 1`. -/
+/-- The generalised equation over $`F(a, b)` with thirteen items, all bases of sign $`+1`, no
+boundary connections, the pairs of bases $`[0, 2] \sim [2, 4]`, $`[4, 6] \sim [6, 8]`,
+$`[8, 10] \sim [10, 12]`, $`[0, 1] \sim [3, 4]`, $`[0, 1] \sim [8, 9]`, $`[0, 1] \sim [11, 12]`,
+$`[4, 5] \sim [7, 8]`, $`[4, 5] \sim [9, 10]`, $`[4, 5] \sim [10, 11]`, the constant bases
+$`h_1 = h_2 = a`, $`h_5 = h_6 = b`, and the free item $`h_{12}`. Its equations amount to
+$`[h_0, a] = [h_4, b] = [h_0, h_4] = 1`. -/
 private abbrev kernelExample : GenEq (Fin 2) where
   numItems := 13
   numBases := 18
@@ -228,7 +237,7 @@ private abbrev kernelExample : GenEq (Fin 2) where
 example : IsKernelOf kernelExample kernelExample :=
   ⟨⟨0, .refl _⟩, by decide⟩
 
-/-- The only free item of the example is `h₁₂`. -/
+/-- The only free item of the example is $`h_{12}`. -/
 private theorem kernelExample_freeItems : kernelExample.freeItems = {12} := by
   ext k
   simp only [mem_freeItems (Ω := kernelExample), kernelExample.isFreeItem_iff,
@@ -239,7 +248,7 @@ private theorem kernelExample_card : #kernelExample.freeItemsᶜ = 12 := by
   rw [kernelExample_freeItems, Finset.card_compl]
   rfl
 
-/-- The remaining items `h₀, …, h₁₁` keep their numbers. -/
+/-- The remaining items $`h_0, \ldots, h_{11}` keep their numbers. -/
 private theorem kernelExample_orderEmbOfFin (k : Fin #kernelExample.freeItemsᶜ) :
     kernelExample.freeItemsᶜ.orderEmbOfFin rfl k = (Fin.cast kernelExample_card k).castSucc := by
   -- The finset also occurs in the type of `k`, so it is generalised rather than rewritten.
@@ -256,7 +265,7 @@ private theorem kernelExample_basicEquation {v : Fin 13 → FreeGroup (Fin 2)}
       FreeGroup.lift (Sum.elim v FreeGroup.of) (FreeGroup.mk (kernelExample.basicEquation μ).2) :=
   (mem_V_toSystem_iff _).1 hv _ (kernelExample.basicEquation_mem_equations μ)
 
-/-- The coefficient equation `hₖ = a` of a constant base of the example holds at a point. -/
+/-- The coefficient equation $`h_k = a` of a constant base of the example holds at a point. -/
 private theorem kernelExample_coeffEquation {v : Fin 13 → FreeGroup (Fin 2)}
     (hv : v ∈ V (MonoidHom.id (FreeGroup (Fin 2))) kernelExample.toSystem) {k : Fin 13}
     {a : Fin 2} (hb : (k, a, true) ∈ kernelExample.constBases) :
@@ -264,7 +273,7 @@ private theorem kernelExample_coeffEquation {v : Fin 13 → FreeGroup (Fin 2)}
   simpa using (mem_V_toSystem_iff _).1 hv _ (kernelExample.coeffEquation_mem_equations hb)
 
 /-- The basic equations of the example used below, evaluated at a point: those of the bases
-`[0, 2]`, `[4, 6]`, `[8, 10]`, `[0, 1]` (three times) and `[4, 5]` (three times). -/
+$`[0, 2]`, $`[4, 6]`, $`[8, 10]`, $`[0, 1]` (three times) and $`[4, 5]` (three times). -/
 private theorem kernelExample_basicEquations {v : Fin 13 → FreeGroup (Fin 2)}
     (hv : v ∈ V (MonoidHom.id (FreeGroup (Fin 2))) kernelExample.toSystem) :
     v 0 * v 1 = v 2 * v 3 ∧ v 4 * v 5 = v 6 * v 7 ∧ v 8 * v 9 = v 10 * v 11 ∧
@@ -284,7 +293,7 @@ private theorem kernelExample_basicEquations {v : Fin 13 → FreeGroup (Fin 2)}
     Sum.elim_inl] at h₀ h₂ h₄ h₆ h₈ h₁₀ h₁₂ h₁₄ h₁₆
   exact ⟨h₀, h₂, h₄, h₆, h₈, h₁₀, h₁₂, h₁₄, h₁₆⟩
 
-/-- `[h₀, a] = 1` at every point: `h₀ a = h₂ h₃`, `h₂ = a`, `h₃ = h₀`. -/
+/-- $`[h_0, a] = 1` at every point: $`h_0 a = h_2 h_3`, $`h_2 = a`, $`h_3 = h_0`. -/
 private theorem kernelExample_commute_zero {v : Fin 13 → FreeGroup (Fin 2)}
     (hv : v ∈ V (MonoidHom.id (FreeGroup (Fin 2))) kernelExample.toSystem) :
     Commute (v 0) (FreeGroup.of 0) := by
@@ -293,7 +302,7 @@ private theorem kernelExample_commute_zero {v : Fin 13 → FreeGroup (Fin 2)}
   have c₂ := kernelExample_coeffEquation (k := 2) (a := 0) hv (by decide)
   rw [Commute, SemiconjBy, ← c₁, h₀, c₁, ← c₂, h₆]
 
-/-- `[h₄, b] = 1` at every point: `h₄ b = h₆ h₇`, `h₆ = b`, `h₇ = h₄`. -/
+/-- $`[h_4, b] = 1` at every point: $`h_4 b = h_6 h_7`, $`h_6 = b`, $`h_7 = h_4`. -/
 private theorem kernelExample_commute_four {v : Fin 13 → FreeGroup (Fin 2)}
     (hv : v ∈ V (MonoidHom.id (FreeGroup (Fin 2))) kernelExample.toSystem) :
     Commute (v 4) (FreeGroup.of 1) := by
@@ -302,7 +311,8 @@ private theorem kernelExample_commute_four {v : Fin 13 → FreeGroup (Fin 2)}
   have c₆ := kernelExample_coeffEquation (k := 6) (a := 1) hv (by decide)
   rw [Commute, SemiconjBy, ← c₅, h₂, c₅, ← c₆, h₁₂]
 
-/-- `[h₀, h₄] = 1` at every point: `h₈ h₉ = h₁₀ h₁₁` with `h₈ = h₁₁ = h₀` and `h₉ = h₁₀ = h₄`. -/
+/-- $`[h_0, h_4] = 1` at every point: $`h_8 h_9 = h_{10} h_{11}` with $`h_8 = h_{11} = h_0` and
+$`h_9 = h_{10} = h_4`. -/
 private theorem kernelExample_commute_zero_four {v : Fin 13 → FreeGroup (Fin 2)}
     (hv : v ∈ V (MonoidHom.id (FreeGroup (Fin 2))) kernelExample.toSystem) :
     Commute (v 0) (v 4) := by
@@ -311,8 +321,8 @@ private theorem kernelExample_commute_zero_four {v : Fin 13 → FreeGroup (Fin 2
     _ = v 10 * v 11 := h₄
     _ = v 4 * v 0 := by rw [h₁₆, h₁₀]
 
-/-- Every point of the example in `F(a, b)` has `h₀ = 1` or `h₄ = 1`: commutation is transitive on
-the nontrivial elements of a free group, and `a`, `b` do not commute. -/
+/-- Every point of the example in $`F(a, b)` has $`h_0 = 1` or $`h_4 = 1`: commutation is transitive
+on the nontrivial elements of a free group, and $`a`, $`b` do not commute. -/
 private theorem kernelExample_eq_one_or_eq_one {v : Fin 13 → FreeGroup (Fin 2)}
     (hv : v ∈ V (MonoidHom.id (FreeGroup (Fin 2))) kernelExample.toSystem) :
     v 0 = 1 ∨ v 4 = 1 :=
@@ -320,7 +330,7 @@ private theorem kernelExample_eq_one_or_eq_one {v : Fin 13 → FreeGroup (Fin 2)
     (fun hab => absurd hab.eq (by decide)) (kernelExample_commute_zero hv).symm
     (kernelExample_commute_zero_four hv) (kernelExample_commute_four hv)
 
-/-- The point `(a, a, a, a, 1, b, b, 1, a, 1, 1, a, 1)` of the example. -/
+/-- The point $`(a, a, a, a, 1, b, b, 1, a, 1, 1, a, 1)` of the example. -/
 private theorem kernelExample_mem_V₁ :
     ![.of 0, .of 0, .of 0, .of 0, 1, .of 1, .of 1, 1, .of 0, 1, 1, .of 0, 1] ∈
       V (MonoidHom.id (FreeGroup (Fin 2))) kernelExample.toSystem :=
@@ -329,7 +339,7 @@ private theorem kernelExample_mem_V₁ :
       by simp only [coeffEquation_fst, coeffEquation_snd]; decide,
       fun _ hc => absurd hc (Finset.notMem_empty _)⟩)
 
-/-- The point `(1, a, a, 1, b, b, b, b, 1, b, b, 1, 1)` of the example. -/
+/-- The point $`(1, a, a, 1, b, b, b, b, 1, b, b, 1, 1)` of the example. -/
 private theorem kernelExample_mem_V₂ :
     ![1, .of 0, .of 0, 1, .of 1, .of 1, .of 1, .of 1, 1, .of 1, .of 1, 1, 1] ∈
       V (MonoidHom.id (FreeGroup (Fin 2))) kernelExample.toSystem :=
@@ -338,7 +348,7 @@ private theorem kernelExample_mem_V₂ :
       by simp only [coeffEquation_fst, coeffEquation_snd]; decide,
       fun _ hc => absurd hc (Finset.notMem_empty _)⟩)
 
-/-- The remaining items `h₀` and `h₄` of the example, as items of `\overline{Ω}`. -/
+/-- The remaining items $`h_0` and $`h_4` of the example, as items of $`\overline{\Omega}`. -/
 private abbrev kernelExampleItem (i : Fin 12) : Fin #kernelExample.freeItemsᶜ :=
   Fin.cast kernelExample_card.symm i
 
@@ -352,7 +362,9 @@ private theorem kernelExample_orderEmbOfFin_four :
   rw [kernelExample_orderEmbOfFin]
   decide
 
-/-- Every point of `\overline{Ω}` has `h₀ = 1` or `h₄ = 1`: it extends to a point of `Ω`. -/
+/-- Every point of $`\overline{\Omega}` has $`h_0 = 1` or $`h_4 = 1`: it extends to a point of
+$`\Omega`.
+-/
 private theorem kernelExample_deleteFreeItems_eq_one_or_eq_one
     {v : Fin kernelExample.deleteFreeItems.numItems → FreeGroup (Fin 2)}
     (hv : v ∈ V (.id _) kernelExample.deleteFreeItems.toSystem) :

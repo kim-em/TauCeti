@@ -8,37 +8,44 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.CategoryTheory.Types.Basic
 public import TauCeti.GroupTheory.CrossedCocycle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The functor of crossed cocycles with values in a group-valued functor
 
-Let `P` be a functor from a category `C` to groups, and let a monoid `Γ` act on each group `P(X)`
-by automorphisms `φ_X : Γ →* MulAut (P X)`, compatibly with the maps of `P`:
-`P(f) (φ_X γ n) = φ_Y γ (P(f) n)` for `f : X ⟶ Y`. Then `X ↦ CrossedCocycle (φ_X)` is a functor
-from `C` to types, acting on a morphism `f` by change of coefficients along `P(f)`. For `C` a
-category of algebras and `P` the points of an affine group, this is the functor of points of the
-scheme of crossed cocycles.
+Let $`P` be a functor from a category $`C` to groups, and let a monoid $`\Gamma` act on each group
+$`P(X)` by automorphisms $`\varphi_X`, a monoid homomorphism from $`\Gamma` to {name}`MulAut` of
+$`P(X)`, compatibly with the maps of $`P`: $`P(f) (\varphi_X \gamma n) = \varphi_Y \gamma (P(f) n)`
+for $`f : X \longrightarrow Y`. Then $`X \mapsto \operatorname{CrossedCocycle}(\varphi_X)` is a
+functor from $`C` to types, acting on a morphism $`f` by change of coefficients along $`P(f)`. For
+$`C` a category of algebras and $`P` the points of an affine group, this is the functor of points of
+the scheme of crossed cocycles.
 
-Restriction along a monoid homomorphism `η : Δ →* Γ` is a natural transformation to the functor of
-crossed cocycles for the pulled-back actions `φ_X ∘ η`, with its value on a cocycle as a simp lemma.
+Restriction along a monoid homomorphism $`\eta` from $`\Delta` to $`\Gamma` is a natural
+transformation to the functor of crossed cocycles for the pulled-back actions
+$`\varphi_X \circ \eta`, with its value on a cocycle as a simp lemma.
 
 ## Main definitions
 
-* `TauCeti.crossedCocycleFunctor P φ hφ`: the functor `X ↦ CrossedCocycle (φ X)`.
-* `TauCeti.crossedCocycleFunctorComap P φ hφ η`: restriction along `η : Δ →* Γ`, as a natural
-  transformation.
+* {forward}`TauCeti.crossedCocycleFunctor`: the functor
+  $`X \mapsto \operatorname{CrossedCocycle}(\varphi X)`.
+* {forward}`TauCeti.crossedCocycleFunctorComap`: restriction along $`\eta` from $`\Delta` to
+  $`\Gamma`, as a natural transformation.
 
 ## Main results
 
-* `TauCeti.crossedCocycleFunctor_obj`: the value of the functor at `X` is the type of crossed
-  cocycles for `φ X`.
-* `TauCeti.crossedCocycleFunctor_map_eq_map`: a morphism `f` acts by the change of coefficients
-  along `P f`.
-* `TauCeti.crossedCocycleFunctorComap_app_apply`: the restriction at `X` sends `c` to `c.comap η`.
+* {forward}`TauCeti.crossedCocycleFunctor_obj`: the value of the functor at $`X` is the type of
+  crossed cocycles for $`\varphi X`.
+* {forward}`TauCeti.crossedCocycleFunctor_map_eq_map`: a morphism $`f` acts by the change of
+  coefficients along $`P(f)`.
+* {forward}`TauCeti.crossedCocycleFunctorComap_app_apply`: the restriction at $`X` sends $`c` to
+  the restriction of $`c` along $`\eta`.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   arXiv:2102.13459 (2021), §VIII.1 and §VIII.3.
 -/
 
@@ -55,9 +62,9 @@ variable {C : Type u} [Category.{v} C] {Γ : Type w} [Monoid Γ] (P : C ⥤ _roo
   (hφ : ∀ ⦃X Y : C⦄ (f : X ⟶ Y) (γ : Γ) (n : P.obj X),
     P.map f (φ X γ n) = φ Y γ (P.map f n))
 
-/-- The functor `X ↦ CrossedCocycle (φ X)` of crossed cocycles with values in `P`, for actions
-`φ X` of `Γ` compatible with the maps of `P`. A morphism `f` acts by change of coefficients along
-`P f`. -/
+/-- The functor $`X \mapsto \operatorname{CrossedCocycle}(\varphi X)` of crossed cocycles with
+values in {lean}`P`, for actions $`\varphi X` of {lean}`Γ` compatible with the maps of {lean}`P`. A
+morphism $`f` acts by change of coefficients along $`P(f)`. -/
 -- The objects must unfold, so that they are seen as types of crossed cocycles.
 @[expose] def crossedCocycleFunctor : C ⥤ Type (max w u₁) where
   obj X := CrossedCocycle (φ X)
@@ -77,13 +84,13 @@ variable {C : Type u} [Category.{v} C] {Γ : Type w} [Monoid Γ] (P : C ⥤ _roo
         simp [P.map_comp]
       exact h
 
-/-- The value of the functor of crossed cocycles at `X` is the type of crossed cocycles for
-`φ X`. -/
+/-- The value of the functor of crossed cocycles at {lean}`X` is the type of crossed cocycles for
+{lean}`φ X`. -/
 lemma crossedCocycleFunctor_obj (X : C) :
     (crossedCocycleFunctor P φ hφ).obj X = CrossedCocycle (φ X) :=
   (rfl)
 
-/-- A morphism `f` acts on crossed cocycles by change of coefficients along `P f`. -/
+/-- A morphism {lean}`f` acts on crossed cocycles by change of coefficients along $`P(f)`. -/
 @[simp]
 lemma crossedCocycleFunctor_map_eq_map {X Y : C} (f : X ⟶ Y) (c : CrossedCocycle (φ X)) :
     (crossedCocycleFunctor P φ hφ).map f c = c.map (P.map f).hom (hφ f) :=
@@ -93,8 +100,8 @@ section Comap
 
 variable {Δ : Type w} [Monoid Δ] (η : Δ →* Γ)
 
-/-- Restriction of crossed cocycles along `η : Δ →* Γ`, as a natural transformation from the
-functor for `φ` to the functor for the pulled-back actions `φ X ∘ η`. -/
+/-- Restriction of crossed cocycles along {lean}`η : Δ →* Γ`, as a natural transformation from the
+functor for {lean}`φ` to the functor for the pulled-back actions $`\varphi X \circ \eta`. -/
 def crossedCocycleFunctorComap :
     crossedCocycleFunctor P φ hφ ⟶
       crossedCocycleFunctor P (fun X ↦ (φ X).comp η) (fun ⦃_ _⦄ f δ n ↦ hφ f (η δ) n) where
@@ -103,7 +110,7 @@ def crossedCocycleFunctorComap :
   naturality X _ f := ConcreteCategory.hom_ext _ _ fun (c : CrossedCocycle (φ X)) ↦
     CrossedCocycle.comap_map c η (P.map f).hom (hφ f)
 
-/-- Restriction along `η` sends `c` to `c.comap η`. -/
+/-- Restriction along {lean}`η` sends {lean}`c` to {lean}`c.comap η`. -/
 @[simp]
 lemma crossedCocycleFunctorComap_app_apply (X : C) (c : CrossedCocycle (φ X)) :
     (crossedCocycleFunctorComap P φ hφ η).app X c = c.comap η :=

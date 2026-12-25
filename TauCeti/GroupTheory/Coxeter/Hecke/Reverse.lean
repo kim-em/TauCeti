@@ -10,44 +10,51 @@ public import TauCeti.GroupTheory.Coxeter.Hecke.Basis
 import Mathlib.Algebra.BigOperators.Group.List.Lemmas
 import TauCeti.GroupTheory.Coxeter.Basic
 import TauCeti.LinearAlgebra.Basis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reversal anti-involution of an Iwahori–Hecke algebra
 
-The defining relations of the Iwahori–Hecke algebra `M.HeckeAlgebra c` of a Coxeter matrix `M`
-are invariant under reading words backwards: the quadratic relation involves a single generator,
-and reversing an alternating word of length `M i j` in `i` and `j` gives an alternating word of
-the same length, so the reversed braid relation is again a braid relation. Hence there is an
-`R`-linear anti-automorphism `CoxeterMatrix.HeckeAlgebra.reverse` fixing every generator `T i`
-and reversing the order of products. It is an involution, and for a Coxeter system `cs` with
-Coxeter matrix `M` it sends `T_w` to `T_(w⁻¹)`, since a reduced expression of `w` read backwards
-is a reduced expression of `w⁻¹`.
+The defining relations of the Iwahori–Hecke algebra $`\operatorname{HeckeAlgebra}(M, c)` of a
+Coxeter matrix $`M` are invariant under reading words backwards: the quadratic relation involves a
+single generator, and reversing an alternating word of length
+{forward_lean (ns := CoxeterMatrix.HeckeAlgebra)}`M i j` in $`i` and $`j` gives an alternating word
+of the same length, so the reversed braid relation is again a braid relation. Hence there is an
+$`R`-linear anti-automorphism {forward}`CoxeterMatrix.HeckeAlgebra.reverse` fixing every generator
+$`T(i)` and reversing the order of products. It is an involution, and for a Coxeter system $`cs`
+with Coxeter matrix $`M` it sends $`T_w` to $`T_{w^{-1}}`, since a reduced expression of $`w` read
+backwards is a reduced expression of $`w^{-1}`.
 
-This is the anti-involution `*` of the cellular structures on Hecke algebras: for instance
+This is the anti-involution $`*` of the cellular structures on Hecke algebras: for instance
 Murphy's basis of the type-A Hecke algebra is transposed by it.
 
 ## Main definitions
 
-* `CoxeterMatrix.HeckeAlgebra.reverseOp`: the reversal as an algebra homomorphism to the opposite
-  algebra.
-* `CoxeterMatrix.HeckeAlgebra.reverse`: the reversal as a linear map.
-* `CoxeterMatrix.HeckeAlgebra.reverseOpEquiv`: the reversal as an algebra isomorphism with the
+* {forward}`CoxeterMatrix.HeckeAlgebra.reverseOp`: the reversal as an algebra homomorphism to the
   opposite algebra.
+* {forward}`CoxeterMatrix.HeckeAlgebra.reverse`: the reversal as a linear map.
+* {forward}`CoxeterMatrix.HeckeAlgebra.reverseOpEquiv`: the reversal as an algebra isomorphism with
+  the opposite algebra.
 
 ## Main results
 
-* `CoxeterMatrix.HeckeAlgebra.reverse_T` and `CoxeterMatrix.HeckeAlgebra.reverse_mul`: the
-  reversal fixes the generators and reverses products.
-* `CoxeterMatrix.HeckeAlgebra.reverse_reverse`: the reversal is an involution.
-* `CoxeterMatrix.HeckeAlgebra.reverse_Tw`: the reversal sends `T_w` to `T_(w⁻¹)`.
+* {forward}`CoxeterMatrix.HeckeAlgebra.reverse_T` and
+  {forward}`CoxeterMatrix.HeckeAlgebra.reverse_mul`: the reversal fixes the generators and reverses
+  products.
+* {forward}`CoxeterMatrix.HeckeAlgebra.reverse_reverse`: the reversal is an involution.
+* {forward}`CoxeterMatrix.HeckeAlgebra.reverse_Tw`: the reversal sends $`T_w` to $`T_{w^{-1}}`.
 
 ## References
 
-* M. Geck and G. Pfeiffer, *Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras*,
-  OUP (2000), Chapter 4, for the anti-involution `T_w ↦ T_(w⁻¹)`.
-* The bundling through the opposite algebra follows `CliffordAlgebra.reverseOp` and
-  `CliffordAlgebra.reverse` in `Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation`, as does
-  `TauCeti.InfiniteTypeAHeckeAlgebra.reverse`.
+* M. Geck and G. Pfeiffer, _Characters of Finite Coxeter Groups and Iwahori-Hecke Algebras_,
+  OUP (2000), Chapter 4, for the anti-involution $`T_w \mapsto T_{w^{-1}}`.
+* The bundling through the opposite algebra follows
+  {name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation")}`CliffordAlgebra.reverseOp`
+  and {name (scope := "Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation")}`CliffordAlgebra.reverse`
+  in {module -checked}`Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation`, as does
+  {name (scope := "TauCeti.Algebra.TypeAHeckeAlgebra.Reverse")}`TauCeti.InfiniteTypeAHeckeAlgebra.reverse`.
 -/
 
 public section
@@ -72,7 +79,7 @@ theorem prod_map_T_reverse_braidWord (i j : B) :
   · exact h.symm
 
 /-- The reversal, as an algebra homomorphism to the opposite algebra: it sends each generator
-`T i` to `op (T i)`. -/
+$`T(i)` to $`\operatorname{op}(T(i))`. -/
 def reverseOp : M.HeckeAlgebra c →ₐ[R] (M.HeckeAlgebra c)ᵐᵒᵖ :=
   lift (fun i ↦ op (T M c i))
     (fun i ↦ unop_injective <| by simp [T_mul_self])
@@ -84,8 +91,8 @@ def reverseOp : M.HeckeAlgebra c →ₐ[R] (M.HeckeAlgebra c)ᵐᵒᵖ :=
 theorem reverseOp_T (i : B) : reverseOp M c (T M c i) = op (T M c i) :=
   lift_T ..
 
-/-- The reversal anti-automorphism of the Hecke algebra: the `R`-linear map fixing every
-generator `T i` and reversing the order of products. -/
+/-- The reversal anti-automorphism of the Hecke algebra: the {lean}`R`-linear map fixing every
+generator $`T(i)` and reversing the order of products. -/
 def reverse : M.HeckeAlgebra c →ₗ[R] M.HeckeAlgebra c :=
   (opLinearEquiv R).symm.toLinearMap ∘ₗ (reverseOp M c).toLinearMap
 
@@ -154,14 +161,14 @@ theorem reverseOpEquiv_apply (x : M.HeckeAlgebra c) :
     reverseOpEquiv M c x = reverseOp M c x :=
   (rfl)
 
-/-- The inverse of `reverseOpEquiv` is the reversal read in the opposite algebra. -/
+/-- The inverse of {name}`reverseOpEquiv` is the reversal read in the opposite algebra. -/
 @[simp]
 theorem reverseOpEquiv_symm_apply (x : (M.HeckeAlgebra c)ᵐᵒᵖ) :
     (reverseOpEquiv M c).symm x = reverse M c (unop x) :=
   (rfl)
 
-/-- The reversal sends `T_w` to `T_(w⁻¹)`: a reduced expression of `w` read backwards is a
-reduced expression of `w⁻¹`. -/
+/-- The reversal sends $`T_w` to $`T_{w^{-1}}`: a reduced expression of {lean}`w` read backwards is
+a reduced expression of $`w^{-1}`. -/
 @[simp]
 theorem reverse_Tw {W : Type*} [Group W] (cs : CoxeterSystem M W) (w : W) :
     reverse M c (Tw c cs w) = Tw c cs w⁻¹ := by

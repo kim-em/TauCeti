@@ -6,27 +6,31 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.DoubleCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double cosets of product subgroups
 
-Let `Γ i` and `K i` be subgroups of groups `G i`, and let `∏ Γ i` and `∏ K i` be the product
-subgroups `Subgroup.pi Set.univ Γ` and `Subgroup.pi Set.univ K` of `∀ i, G i`. Two tuples lie in
-one double coset `(∏ Γ i) g (∏ K i)` exactly when their coordinates lie in one double coset
-`Γ i g_i K i` for every `i`, so the double cosets of the product subgroups are the tuples of
+Let $`\Gamma i` and $`K i` be subgroups of groups $`G i`, and let $`\prod \Gamma i` and $`\prod K i`
+be the product subgroups {name}`Subgroup.pi` {name}`Set.univ` Γ and {name}`Subgroup.pi`
+{name}`Set.univ` K of $`\forall i, G i`. Two tuples lie in one double coset
+$`(\prod \Gamma i)\, g\, (\prod K i)` exactly when their coordinates lie in one double coset
+$`\Gamma i g_i K i` for every $`i`, so the double cosets of the product subgroups are the tuples of
 double cosets of the coordinates.
 
 ## Main definitions and results
 
-* `DoubleCoset.quotientPiEquiv`: the double cosets of the product subgroups are the tuples of
-  coordinate double cosets, with `DoubleCoset.quotientPiEquiv_mk` and
-  `DoubleCoset.quotientPiEquiv_symm_apply_mk`.
+* {forward}`DoubleCoset.quotientPiEquiv`: the double cosets of the product subgroups are the tuples
+  of coordinate double cosets, with {forward}`DoubleCoset.quotientPiEquiv_mk` and
+  {forward}`DoubleCoset.quotientPiEquiv_symm_apply_mk`.
 
 ## Provenance
 
 These are the product steps of the denominator-free evaluation
-`New.IsJointlyInvariant.sum_chain_eq_sum_kernelProduct` in
-[`New/UpperBound/Objects/LiftChains.lean` of lsernau/grh-lean][short-proof] (Apache 2.0,
+(the source's lemma equating the sum over chains with the sum of kernel products) in
+[New/UpperBound/Objects/LiftChains.lean of lsernau/grh-lean][short-proof] (Apache 2.0,
 Copyright 2026 Anthropic, PBC), where the sum over tuples of classes is built one stage at a
 time. The formalization is adapted from TauCetiProject/TauCeti#49177 by sqrt-of-2.
 
@@ -39,8 +43,9 @@ namespace DoubleCoset
 
 variable {ι : Type*} {G : ι → Type*} [∀ i, Group (G i)]
 
-/-- Two tuples lie in one double coset of the product subgroups `∏ Γ i` and `∏ K i` exactly when,
-for every `i`, their coordinates lie in one double coset of `Γ i` and `K i`. -/
+/-- Two tuples lie in one double coset of the product subgroups $`\prod \Gamma i` and $`\prod K i`
+exactly when, for every $`i`, their coordinates lie in one double coset of $`\Gamma i` and $`K i`.
+-/
 theorem mk_pi_eq_mk_pi_iff (Γ K : ∀ i, Subgroup (G i)) (g g' : ∀ i, G i) :
     mk (Subgroup.pi Set.univ Γ) (Subgroup.pi Set.univ K) g =
         mk (Subgroup.pi Set.univ Γ) (Subgroup.pi Set.univ K) g' ↔
@@ -54,9 +59,9 @@ theorem mk_pi_eq_mk_pi_iff (Γ K : ∀ i, Subgroup (G i)) (g g' : ∀ i, G i) :
     choose a ha b hb hab using h
     exact ⟨a, ha, b, hb, funext hab⟩
 
-/-- The double cosets of the product subgroups `∏ Γ i` and `∏ K i` of `∀ i, G i` are the tuples
-of double cosets of `Γ i` and `K i`: the class of `g` corresponds to the classes of its
-coordinates `g i`. -/
+/-- The double cosets of the product subgroups $`\prod \Gamma i` and $`\prod K i` of
+{lean}`∀ i, G i` are the tuples of double cosets of $`\Gamma i` and $`K i`: the class of $`g`
+corresponds to the classes of its coordinates $`g i`. -/
 noncomputable def quotientPiEquiv (Γ K : ∀ i, Subgroup (G i)) :
     Quotient (Subgroup.pi Set.univ Γ : Set (∀ i, G i)) (Subgroup.pi Set.univ K) ≃
       (∀ i, Quotient (Γ i : Set (G i)) (K i)) :=

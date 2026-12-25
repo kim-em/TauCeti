@@ -11,47 +11,54 @@ public import Mathlib.GroupTheory.Divisible
 import Mathlib.Algebra.Category.Grp.Injective
 import Mathlib.Data.Nat.GCD.Basic
 import TauCeti.GroupTheory.Divisible.FactorialRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Divisible subgroups and compatible root families
 
-`AddSubgroup.IsDivisible` expresses divisibility of a subgroup without choosing division
+{forward}`AddSubgroup.IsDivisible` expresses divisibility of a subgroup without choosing division
 operations.
 
-An `ℕ`-rootable monoid `G` becomes an `ℕ`-divisible additive monoid under `Additive G`:
-`Additive.instIsDivisibleByNat` transfers `IsRootableBy G ℕ` to `IsDivisibleBy (Additive G) ℕ`.
-Conversely, `Multiplicative.instIsRootableByNat` makes `Multiplicative A` `ℕ`-rootable for an
-`ℕ`-divisible additive monoid `A`.
+An $`\mathbb{N}`-rootable monoid $`G` becomes an $`\mathbb{N}`-divisible additive monoid under
+{forward_lean}`Additive G`: {forward}`Additive.instIsDivisibleByNat` transfers
+{forward_lean}`IsRootableBy G ℕ` to {forward_lean}`IsDivisibleBy (Additive G) ℕ`. Conversely,
+{forward}`Multiplicative.instIsRootableByNat` makes {forward_lean}`Multiplicative A`
+$`\mathbb{N}`-rootable for an $`\mathbb{N}`-divisible additive monoid $`A`.
 
-In an `ℕ`-rootable monoid `G`, the successive roots `TauCeti.factorialRoots` of `x` yield a
-compatible family `y : ℕ+ → G` with `y 1 = x` and `y (n * d) ^ d = y n` for all `n d : ℕ+`.
-Passing to `Multiplicative` gives the additive counterpart for `ℕ`-divisible additive monoids, and
-handling zero separately extends this to groups with zero `M₀` whose unit group `M₀ˣ`
-is `ℕ`-rootable. For a `ℤ`-divisible additive commutative group `A` and an element
-`d` of an additive commutative group `L` with no nonzero integer multiple in an additive subgroup
-`S`, Baer's criterion extends `1 ↦ c` along `ℤ ↪ L ⧸ S` to an additive homomorphism `L →+ A`
-vanishing on `S` and sending `d` to `c`.
+In an $`\mathbb{N}`-rootable monoid $`G`, the successive roots {name}`TauCeti.factorialRoots` of
+$`x` yield a compatible family $`y : \mathbb{N}+ \to G` with $`y(1) = x` and
+$`y(n \cdot d)^{d} = y(n)` for all $`n d : \mathbb{N}+`. Passing to {name}`Multiplicative` gives the
+additive counterpart for $`\mathbb{N}`-divisible additive monoids, and handling zero separately
+extends this to groups with zero $`M_0` whose unit group $`M_0^x` is $`\mathbb{N}`-rootable. For a
+$`\mathbb{Z}`-divisible additive commutative group $`A` and an element $`d` of an additive
+commutative group $`L` with no nonzero integer multiple in an additive subgroup $`S`, Baer's
+criterion extends $`1 \mapsto c` along $`\mathbb{Z} \hookrightarrow L / S` to an additive
+homomorphism $`L \to A` (an {name}`AddMonoidHom`) vanishing on $`S` and sending $`d` to $`c`.
 
 ## Main definitions
 
-* `AddSubgroup.IsDivisible`: a subgroup in which multiplication by every `n ≠ 0` is surjective.
-* `Additive.instIsDivisibleByNat`: transfers `IsRootableBy G ℕ` on a monoid `G` to
-  `IsDivisibleBy (Additive G) ℕ`.
-* `Multiplicative.instIsRootableByNat`: transfers `IsDivisibleBy A ℕ` on an additive monoid `A` to
-  `IsRootableBy (Multiplicative A) ℕ`.
+* {forward}`AddSubgroup.IsDivisible`: a subgroup in which multiplication by every $`n \ne 0` is
+  surjective.
+* {forward}`Additive.instIsDivisibleByNat`: transfers {forward_lean}`IsRootableBy G ℕ` on a monoid
+  $`G` to {forward_lean}`IsDivisibleBy (Additive G) ℕ`.
+* {forward}`Multiplicative.instIsRootableByNat`: transfers {forward_lean}`IsDivisibleBy A ℕ` on an
+  additive monoid $`A` to {forward_lean}`IsRootableBy (Multiplicative A) ℕ`.
 
 ## Main results
 
-* `AddSubgroup.exists_addMonoidHom_eq_zero_and_apply_eq`,
-  `TauCeti.exists_addMonoidHom_apply_eq_zero_and_apply_eq`: additive homomorphisms `L →+ A` into a
-  `ℤ`-divisible group vanishing on a subgroup `S` (or on `a`) and taking a prescribed value at an
-  element `d` with no nonzero integer multiple in `S` (or in `ℤ • a`).
-* `TauCeti.exists_apply_one_eq_and_forall_nsmul_eq`: compatible `ℕ+`-indexed multiples in an
-  `ℕ`-divisible additive monoid.
-* `TauCeti.exists_apply_one_eq_and_forall_pow_eq`: compatible `ℕ+`-indexed roots in an `ℕ`-rootable
-  monoid.
-* `TauCeti.exists_apply_one_eq_and_forall_pow_eq_of_isRootableBy_units`: compatible `ℕ+`-indexed
-  roots in a group with zero whose unit group is `ℕ`-rootable.
+* {forward}`AddSubgroup.exists_addMonoidHom_eq_zero_and_apply_eq`,
+  {forward}`TauCeti.exists_addMonoidHom_apply_eq_zero_and_apply_eq`: additive homomorphisms
+  $`L \to A` (an {name}`AddMonoidHom`) into a $`\mathbb{Z}`-divisible group vanishing on a subgroup
+  $`S` (or on $`a`) and taking a prescribed value at an element $`d` with no nonzero integer
+  multiple in $`S` (or in $`\mathbb{Z} \cdot a`).
+* {forward}`TauCeti.exists_apply_one_eq_and_forall_nsmul_eq`: compatible $`\mathbb{N}+`-indexed
+  multiples in an $`\mathbb{N}`-divisible additive monoid.
+* {forward}`TauCeti.exists_apply_one_eq_and_forall_pow_eq`: compatible $`\mathbb{N}+`-indexed roots
+  in an $`\mathbb{N}`-rootable monoid.
+* {forward}`TauCeti.exists_apply_one_eq_and_forall_pow_eq_of_isRootableBy_units`: compatible
+  $`\mathbb{N}+`-indexed roots in a group with zero whose unit group is $`\mathbb{N}`-rootable.
 -/
 
 public section
@@ -64,8 +71,8 @@ section AddGroup
 
 variable {A B : Type*} [AddGroup A] [AddGroup B]
 
-/-- An additive subgroup `D` is **divisible** if every element of `D` is an `n`-fold multiple of
-an element of `D` for every `n ≠ 0`. -/
+/-- An additive subgroup {lean}`D` is *divisible* if every element of {lean}`D` is an $`n`-fold
+multiple of an element of {lean}`D` for every $`n \ne 0`. -/
 def IsDivisible (D : AddSubgroup A) : Prop :=
   ∀ n : ℕ, n ≠ 0 → ∀ x ∈ D, ∃ y ∈ D, n • y = x
 
@@ -73,7 +80,7 @@ theorem isDivisible_def {D : AddSubgroup A} :
     D.IsDivisible ↔ ∀ n : ℕ, n ≠ 0 → ∀ x ∈ D, ∃ y ∈ D, n • y = x :=
   Iff.rfl
 
-/-- A subgroup is divisible exactly when multiplication by every `n ≠ 0` is surjective on it. -/
+/-- A subgroup is divisible exactly when multiplication by every $`n \ne 0` is surjective on it. -/
 theorem isDivisible_iff_surjective_nsmul {D : AddSubgroup A} :
     D.IsDivisible ↔ ∀ n : ℕ, n ≠ 0 → Surjective fun y : D ↦ n • y := by
   refine ⟨fun hD n hn x ↦ ?_, fun hD n hn x hx ↦ ?_⟩
@@ -82,13 +89,13 @@ theorem isDivisible_iff_surjective_nsmul {D : AddSubgroup A} :
   · obtain ⟨y, hy⟩ := hD n hn ⟨x, hx⟩
     exact ⟨y, y.property, congrArg Subtype.val hy⟩
 
-/-- A subgroup is divisible exactly when it is `ℕ`-divisible in the sense of Mathlib's
-`IsDivisibleBy`. -/
+/-- A subgroup is divisible exactly when it is $`\mathbb{N}`-divisible in the sense of Mathlib's
+{name}`IsDivisibleBy`. -/
 theorem isDivisible_iff_isDivisibleBy {D : AddSubgroup A} :
     D.IsDivisible ↔ IsDivisibleBy D ℕ := by
   rw [isDivisible_iff_surjective_nsmul, isDivisibleBy_iff_smul_surjective]
 
-/-- The whole group is divisible exactly when multiplication by every `n ≠ 0` is surjective. -/
+/-- The whole group is divisible exactly when multiplication by every $`n \ne 0` is surjective. -/
 theorem isDivisible_top_iff :
     (⊤ : AddSubgroup A).IsDivisible ↔ ∀ n : ℕ, n ≠ 0 → Surjective fun x : A ↦ n • x :=
   ⟨fun h n hn x ↦ (h n hn x trivial).imp fun _ hy ↦ hy.2,
@@ -114,7 +121,8 @@ end AddSubgroup
 
 namespace Additive
 
-/-- An `ℕ`-rootable monoid becomes `ℕ`-divisible when viewed additively via `Additive`. -/
+/-- An $`\mathbb{N}`-rootable monoid becomes $`\mathbb{N}`-divisible when viewed additively via
+{name}`Additive`. -/
 instance instIsDivisibleByNat {G : Type*} [Monoid G] [IsRootableBy G ℕ] :
     IsDivisibleBy (Additive G) ℕ where
   exists_div a _ hn :=
@@ -124,8 +132,9 @@ end Additive
 
 namespace Multiplicative
 
-/-- An `ℕ`-divisible additive monoid becomes `ℕ`-rootable when viewed multiplicatively via
-`Multiplicative`: an `n`-th root of `ofAdd a` is `ofAdd m` for any `m` with `n • m = a`. -/
+/-- An $`\mathbb{N}`-divisible additive monoid becomes $`\mathbb{N}`-rootable when viewed
+multiplicatively via {name}`Multiplicative`: an $`n`-th root of {forward_lean}`ofAdd a` is
+{forward_lean}`ofAdd m` for any $`m` with $`n \cdot m = a`. -/
 instance instIsRootableByNat {A : Type*} [AddMonoid A] [IsDivisibleBy A ℕ] :
     IsRootableBy (Multiplicative A) ℕ where
   exists_root a _ hn :=
@@ -135,9 +144,10 @@ end Multiplicative
 
 namespace AddSubgroup
 
-/-- If no nonzero integer multiple of `d` lies in the additive subgroup `S`, then any element `c`
-of a `ℤ`-divisible additive commutative group `A` is the value at `d` of an additive homomorphism
-`L →+ A` vanishing on `S` (constructed via Baer's criterion on `L ⧸ S`). -/
+/-- If no nonzero integer multiple of {lean}`d` lies in the additive subgroup {lean}`S`, then any
+element {lean}`c` of a $`\mathbb{Z}`-divisible additive commutative group {lean}`A` is the value at
+{lean}`d` of an additive homomorphism {lean}`L →+ A` vanishing on {lean}`S` (constructed via Baer's
+criterion on $`L / S`). -/
 theorem exists_addMonoidHom_eq_zero_and_apply_eq {L A : Type*} [AddCommGroup L] [AddCommGroup A]
     [IsDivisibleBy A ℤ] (S : AddSubgroup L) {d : L} (hd : ∀ n : ℤ, n ≠ 0 → n • d ∉ S) (c : A) :
     ∃ w : L →+ A, (∀ s ∈ S, w s = 0) ∧ w d = c := by
@@ -157,9 +167,9 @@ end AddSubgroup
 
 namespace TauCeti
 
-/-- If no nonzero integer multiple of `d` lies in `ℤ • a`, then any element `c` of a `ℤ`-divisible
-additive commutative group `A` is the value at `d` of an additive homomorphism `L →+ A` sending `a`
-to `0`. -/
+/-- If no nonzero integer multiple of {lean}`d` lies in $`\mathbb{Z} \cdot a`, then any element
+{lean}`c` of a $`\mathbb{Z}`-divisible additive commutative group {lean}`A` is the value at
+{lean}`d` of an additive homomorphism {lean}`L →+ A` sending {lean}`a` to $`0`. -/
 theorem exists_addMonoidHom_apply_eq_zero_and_apply_eq {L A : Type*} [AddCommGroup L]
     [AddCommGroup A] [IsDivisibleBy A ℤ] {a d : L}
     (hd : ∀ (n k : ℤ), n ≠ 0 → n • d ≠ k • a) (c : A) :
@@ -170,8 +180,8 @@ theorem exists_addMonoidHom_apply_eq_zero_and_apply_eq {L A : Type*} [AddCommGro
       exact hd n k hn hk.symm) c
   exact ⟨w, hwS a (AddSubgroup.mem_zmultiples a), hwd⟩
 
-/-- Every element of an `ℕ`-rootable monoid admits a compatible `ℕ+`-indexed family of
-roots: `y 1 = x` and `y (n * d) ^ (d : ℕ) = y n` for all `n d : ℕ+`. -/
+/-- Every element of an $`\mathbb{N}`-rootable monoid admits a compatible $`\mathbb{N}+`-indexed
+family of roots: $`y(1) = x` and $`y(n \cdot d)^{d} = y(n)` for all $`n d : \mathbb{N}+`. -/
 theorem exists_apply_one_eq_and_forall_pow_eq {G : Type*} [Monoid G] [IsRootableBy G ℕ] (x : G) :
     ∃ y : ℕ+ → G, y 1 = x ∧ ∀ n d : ℕ+, y (n * d) ^ (d : ℕ) = y n := by
   -- `y n = z n ^ (n! / n)` for the factorial roots `z` of `x`: an `n`-th root of `z 0 = x`.
@@ -190,8 +200,9 @@ theorem exists_apply_one_eq_and_forall_pow_eq {G : Type*} [Monoid G] [IsRootable
   rw [PNat.mul_coe, ← pow_factorial_div_factorial_eq (factorialRoots_succ_pow x) hle, ← pow_mul,
     ← pow_mul, hexp]
 
-/-- Every element of an `ℕ`-divisible additive monoid admits a compatible `ℕ+`-indexed
-family of divisions: `y 1 = x` and `d • y (n * d) = y n` for all `n d : ℕ+`. -/
+/-- Every element of an $`\mathbb{N}`-divisible additive monoid admits a compatible
+$`\mathbb{N}+`-indexed family of divisions: $`y(1) = x` and $`d \cdot y(n \cdot d) = y(n)` for all
+$`n d : \mathbb{N}+`. -/
 theorem exists_apply_one_eq_and_forall_nsmul_eq {A : Type*} [AddMonoid A] [IsDivisibleBy A ℕ]
     (x : A) :
     ∃ y : ℕ+ → A, y 1 = x ∧ ∀ n d : ℕ+, (d : ℕ) • y (n * d) = y n := by
@@ -200,8 +211,9 @@ theorem exists_apply_one_eq_and_forall_nsmul_eq {A : Type*} [AddMonoid A] [IsDiv
   exact ⟨fun n ↦ (y n).toAdd, congrArg Multiplicative.toAdd hy1,
     fun n d ↦ by simpa only [toAdd_pow] using congrArg Multiplicative.toAdd (hyd n d)⟩
 
-/-- Every element of a group with zero whose unit group is `ℕ`-rootable admits a compatible
-`ℕ+`-indexed family of roots: `y 1 = x` and `y (n * d) ^ (d : ℕ) = y n` for all `n d : ℕ+`. -/
+/-- Every element of a group with zero whose unit group is $`\mathbb{N}`-rootable admits a
+compatible $`\mathbb{N}+`-indexed family of roots: $`y(1) = x` and $`y(n \cdot d)^{d} = y(n)` for
+all $`n d : \mathbb{N}+`. -/
 theorem exists_apply_one_eq_and_forall_pow_eq_of_isRootableBy_units {M₀ : Type*}
     [GroupWithZero M₀] [IsRootableBy M₀ˣ ℕ] (x : M₀) :
     ∃ y : ℕ+ → M₀, y 1 = x ∧ ∀ n d : ℕ+, y (n * d) ^ (d : ℕ) = y n := by

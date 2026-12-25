@@ -9,20 +9,25 @@ public import TauCeti.GroupTheory.Divisible.Basic
 public import Mathlib.GroupTheory.Torsion
 
 import Mathlib.Data.Nat.Factorization.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion subgroups of divisible abelian groups
 
-The torsion subgroup of a divisible abelian group is divisible. For the `p`-primary component,
-it suffices that multiplication by each prime divisor of `p` is surjective on the ambient
+The torsion subgroup of a divisible abelian group is divisible. For the $`p`-primary component,
+it suffices that multiplication by each prime divisor of $`p` is surjective on the ambient
 group. This allows all natural indices, including zero and composite indices.
 
 ## Main results
 
-* `TauCeti.AddCommGroup.isDivisible_torsion`: the torsion subgroup is divisible.
-* `TauCeti.AddCommGroup.isDivisible_primaryComponent_of_surjective_prime_nsmul`: surjectivity
-  at the prime divisors of `p` suffices for divisibility of the `p`-primary component.
-* `TauCeti.AddCommGroup.isDivisible_primaryComponent`: every primary component is divisible.
+* {forward}`TauCeti.AddCommGroup.isDivisible_torsion`: the torsion subgroup is divisible.
+* {forward}`TauCeti.AddCommGroup.isDivisible_primaryComponent_of_surjective_prime_nsmul`:
+  surjectivity at the prime divisors of $`p` suffices for divisibility of the $`p`-primary
+  component.
+* {forward}`TauCeti.AddCommGroup.isDivisible_primaryComponent`: every primary component is
+  divisible.
 -/
 
 public section
@@ -43,8 +48,8 @@ theorem isDivisible_torsion {A : Type*} [AddCommGroup A] [IsDivisibleBy A ℕ] :
     exact (mem_torsion x).mp hx
   exact hyfin.of_nsmul hn
 
-/-- The `p`-primary component is divisible if multiplication by every prime divisor of `p`
-is surjective on the ambient group. -/
+/-- The {lean}`p`-primary component is divisible if multiplication by every prime divisor of
+{lean}`p` is surjective on the ambient group. -/
 theorem isDivisible_primaryComponent_of_surjective_prime_nsmul {A : Type*} [AddCommGroup A]
     (p : ℕ) (h : ∀ q : ℕ, q.Prime → q ∣ p → Function.Surjective (fun x : A ↦ q • x)) :
     (primaryComponent A p).IsDivisible := by

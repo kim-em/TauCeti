@@ -7,33 +7,36 @@ module
 
 public import TauCeti.GroupTheory.CompositionSeries.Basic
 public import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diamonds of composition steps
 
-If `B` gives a composition step to `A ⊔ B`, then `A ⊓ B` gives a composition step to `A`, by
-Noether's second isomorphism theorem. In particular, if a subgroup `A` and a normal subgroup `B`
-with simple quotient generate the group, then `A ⊓ B` gives a composition step to `A`, with factor
-identified with `G ⧸ B` by `Subgroup.quotientSubgroupOfMulEquivOfSupEqTop`. Two distinct
-composition steps to the same subgroup generate it, and therefore meet in a subgroup giving a
-composition step to each.
+If $`B` gives a composition step to $`A \sqcup B`, then $`A \sqcap B` gives a composition step to
+$`A`, by Noether's second isomorphism theorem. In particular, if a subgroup $`A` and a normal
+subgroup $`B` with simple quotient generate the group, then $`A \sqcap B` gives a composition step
+to $`A`, with factor identified with $`G / B` by
+{name}`Subgroup.quotientSubgroupOfMulEquivOfSupEqTop`. Two distinct composition steps to the same
+subgroup generate it, and therefore meet in a subgroup giving a composition step to each.
 
 The intersection step is used in the proof of Glauberman independence of the series.
 
 ## Main results
 
-* `Subgroup.isCompositionStep_inf_of_isCompositionStep_sup`: the composition step from `A ⊓ B` to
-  `A` when `B` gives a composition step to `A ⊔ B`.
-* `Subgroup.isCompositionStep_inf_of_sup_eq_top`: the composition step from `A ⊓ B` to `A` when
-  `A ⊔ B = ⊤`.
-* `Subgroup.sup_eq_of_isCompositionStep_of_ne`: two distinct composition steps to the same
+* {forward}`Subgroup.isCompositionStep_inf_of_isCompositionStep_sup`: the composition step from
+  $`A \sqcap B` to $`A` when $`B` gives a composition step to $`A \sqcup B`.
+* {forward}`Subgroup.isCompositionStep_inf_of_sup_eq_top`: the composition step from $`A \sqcap B`
+  to $`A` when $`A \sqcup B = \top`.
+* {forward}`Subgroup.sup_eq_of_isCompositionStep_of_ne`: two distinct composition steps to the same
   subgroup generate it.
-* `Subgroup.isCompositionStep_inf_of_ne`: the composition steps from the intersection of two
-  distinct composition steps to the same subgroup to each of them.
+* {forward}`Subgroup.isCompositionStep_inf_of_ne`: the composition steps from the intersection of
+  two distinct composition steps to the same subgroup to each of them.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canadian Journal of Mathematics 20 (1968), proof of Theorem 4(c), p. 1479.
 -/
 
@@ -45,8 +48,9 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- If `B` gives a composition step to `A ⊔ B`, then `A ⊓ B` gives a composition step to `A`; the
-factor `A / (A ⊓ B)` is isomorphic to `(A ⊔ B) / B` by Noether's second isomorphism theorem. -/
+/-- If {lean}`B` gives a composition step to $`A \sqcup B`, then $`A \sqcap B` gives a composition
+step to {lean}`A`; the factor $`A / (A \sqcap B)` is isomorphic to $`(A \sqcup B) / B` by Noether's
+second isomorphism theorem. -/
 theorem isCompositionStep_inf_of_isCompositionStep_sup (A B : Subgroup G)
     (hB : B.IsCompositionStep (A ⊔ B)) : (A ⊓ B).IsCompositionStep A := by
   have hle : A ≤ normalizer B :=
@@ -61,8 +65,8 @@ theorem isCompositionStep_inf_of_isCompositionStep_sup (A B : Subgroup G)
   exact (isCompositionStep_iff_isCoatom inf_le_left hN).2
     (TauCeti.NormalSubgroup.isCoatom_iff_isSimpleGroup.2 hsimple)
 
-/-- If a subgroup `A` and a normal subgroup `B` with simple quotient generate `G`, then `A ⊓ B`
-gives a composition step to `A`. -/
+/-- If a subgroup {lean}`A` and a normal subgroup {lean}`B` with simple quotient generate {lean}`G`,
+then $`A \sqcap B` gives a composition step to {lean}`A`. -/
 theorem isCompositionStep_inf_of_sup_eq_top (A B : Subgroup G) [B.Normal]
     [IsSimpleGroup (G ⧸ B)] (h : A ⊔ B = ⊤) : (A ⊓ B).IsCompositionStep A := by
   refine isCompositionStep_inf_of_isCompositionStep_sup A B (h ▸ ⟨?_, inferInstance, ?_⟩)
@@ -70,7 +74,7 @@ theorem isCompositionStep_inf_of_sup_eq_top (A B : Subgroup G) [B.Normal]
   · exact (quotientSubgroupOfMulEquivOfSupEqTop ⊤ B (top_sup_eq B)).isSimpleGroup
 
 open TauCeti in
-/-- Two distinct composition steps to the same subgroup `K` generate `K`. -/
+/-- Two distinct composition steps to the same subgroup {lean}`K` generate {lean}`K`. -/
 theorem sup_eq_of_isCompositionStep_of_ne {U V K : Subgroup G} (hU : U.IsCompositionStep K)
     (hV : V.IsCompositionStep K) (hne : U ≠ V) : U ⊔ V = K := by
   have hU' := (isCompositionStep_iff_isCoatom hU.lt.le hU.normal).1 hU
@@ -83,7 +87,7 @@ theorem sup_eq_of_isCompositionStep_of_ne {U V K : Subgroup G} (hU : U.IsComposi
   exact le_antisymm (sup_le hU.lt.le hV.lt.le) <|
     subgroupOf_eq_top.1 (by rw [subgroupOf_sup hU.lt.le hV.lt.le, hsup])
 
-/-- Two distinct composition steps to the same subgroup `K` meet in a subgroup giving a
+/-- Two distinct composition steps to the same subgroup {lean}`K` meet in a subgroup giving a
 composition step to each of them. -/
 theorem isCompositionStep_inf_of_ne {U V K : Subgroup G} (hU : U.IsCompositionStep K)
     (hV : V.IsCompositionStep K) (hne : U ≠ V) :

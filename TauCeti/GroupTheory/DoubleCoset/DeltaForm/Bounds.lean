@@ -8,32 +8,37 @@ module
 public import Mathlib.LinearAlgebra.Span.Defs
 public import TauCeti.GroupTheory.DoubleCoset.DeltaForm
 import TauCeti.LinearAlgebra.Span.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise conditions and spanning by delta forms
 
-For a free double coset, a pointwise condition on a delta form reduces to the same condition on
-its coefficient at the base point (`TauCeti.forall_deltaForm_mem_iff`). A family of admissible
-coefficient sets can encode both local integral conditions and archimedean norm bounds (such as
-the seminorm bounds of `DeltaForm/Norm.lean`): it must contain zero
-and be preserved by transport on the double coset. At a finite free level, spanning by admissible
-coefficients at each representative then gives spanning by forms satisfying the pointwise
-conditions everywhere (`TauCeti.mem_span_setOf_forall_apply_mem_of_forall_mem_span`).
-The delta forms lift the one-coordinate families in
-`LinearMap.mem_span_of_forall_apply_mem_span`.
+For a free double coset, a pointwise condition on a delta form reduces to the same condition on its
+coefficient at the base point ({forward}`TauCeti.forall_deltaForm_mem_iff`). A family of admissible
+coefficient sets can encode both local integral conditions and archimedean norm bounds (such as the
+seminorm bounds of {module -checked}`TauCeti.GroupTheory.DoubleCoset.DeltaForm.Norm`): it must
+contain zero and be preserved by transport on the double coset. At a finite free level, spanning by
+admissible coefficients at each representative then gives spanning by forms satisfying the pointwise
+conditions everywhere ({forward}`TauCeti.mem_span_setOf_forall_apply_mem_of_forall_mem_span`). The
+delta forms lift the one-coordinate families in {name}`LinearMap.mem_span_of_forall_apply_mem_span`.
 
-This is the delta-form step of `New.isShort_deltaForm` and `New.span_isShort_eq_top` in
-`New/UpperBound/Size/ShortColumns.lean` of
+This is the delta-form step of the source's lemma New.isShort_deltaForm and the source's lemma
+New.span_isShort_eq_top in [New/UpperBound/Size/ShortColumns.lean][ShortColumns] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean)
 (Apache 2.0, Copyright 2026 Anthropic, PBC). Adapted from Tau Ceti PR #50373 by sqrt-of-2.
 
 ## Main results
 
-* `TauCeti.forall_deltaForm_mem_iff`: for a free base point, a transport-compatible pointwise
-  condition holds for the delta form everywhere if and only if it holds for its coefficient.
-* `TauCeti.mem_span_setOf_forall_apply_mem_of_forall_mem_span`: at a finite free level, a form
-  whose values at the representatives lie in the spans of the admissible sets is in the span of
+* {forward}`TauCeti.forall_deltaForm_mem_iff`: for a free base point, a transport-compatible
+  pointwise condition holds for the delta form everywhere if and only if it holds for its
+  coefficient.
+* {forward}`TauCeti.mem_span_setOf_forall_apply_mem_of_forall_mem_span`: at a finite free level, a
+  form whose values at the representatives lie in the spans of the admissible sets is in the span of
   the forms with admissible values everywhere.
+
+[ShortColumns]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Size/ShortColumns.lean
 -/
 
 public section
@@ -58,10 +63,10 @@ theorem forall_deltaForm_mem_iff [Monoid M] [MulAction M W] [MulAction Γ W] (χ
   · simpa only [deltaForm_eq_zero_of_mk_ne χ v hg] using hzero g hg
 
 /-- The level laws turn a span of admissible coefficients at each representative into a span
-of admissible level forms: `f` lies in the span of the functions `u` satisfying the level law
-with `u g ∈ S g` for every `g`. The pointwise restrictions can be different at different
-points; they do not have to be closed under linear combinations, and `0` is only required at
-the representatives. Only the class set, not `G`, needs to be finite. -/
+of admissible level forms: {lean}`f` lies in the span of the functions $`u` satisfying the level law
+with $`u g \in S g` for every $`g`. The pointwise restrictions can be different at different
+points; they do not have to be closed under linear combinations, and $`0` is only required at
+the representatives. Only the class set, not {lean}`G`, needs to be finite. -/
 theorem mem_span_setOf_forall_apply_mem_of_forall_mem_span {R : Type*} [Semiring R]
     [Module R W] [Monoid M] [DistribMulAction M W] [DistribMulAction Γ W]
     [SMulCommClass M Γ W] [SMulCommClass R M W] [SMulCommClass R Γ W]

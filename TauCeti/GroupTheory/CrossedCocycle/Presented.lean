@@ -8,31 +8,35 @@ module
 public import Mathlib.GroupTheory.PresentedGroup
 public import TauCeti.GroupTheory.CrossedCocycle.FreeGroup
 import TauCeti.GroupTheory.CrossedCocycle.Inflation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed cocycles on a presented group
 
-Let `Γ` be the group with generators indexed by `I` and a set of relators, and let `Γ` act on a
-group `H`. A crossed cocycle on the free group on `I` is a family of elements of `H`, its values at
-the generators. This file proves that a crossed cocycle on `Γ` is such a family with the property
-that the cocycle on the free group has the value one at each relator. So the crossed cocycles on `Γ`
-are the solutions of one equation in `H` for each relator. This is the statement for points of the
-presentation of the scheme of crossed cocycles.
+Let $`\Gamma` be the group with generators indexed by $`I` and a set of relators, and let $`\Gamma`
+act on a group $`H`. A crossed cocycle on the free group on $`I` is a family of elements of $`H`,
+its values at the generators. This file proves that a crossed cocycle on $`\Gamma` is such a family
+with the property that the cocycle on the free group has the value one at each relator. So the
+crossed cocycles on $`\Gamma` are the solutions of one equation in $`H` for each relator. This is
+the statement for points of the presentation of the scheme of crossed cocycles.
 
 The main point is that a crossed cocycle with the value one at a set of elements that act trivially
-on `H` has the value one on the normal subgroup that they generate
-(`TauCeti.CrossedCocycle.forall_mem_normalClosure_iff`).
+on $`H` has the value one on the normal subgroup that they generate
+({name}`TauCeti.CrossedCocycle.forall_mem_normalClosure_iff`).
 
-The case of the discrete tame group is in `TauCeti.GroupTheory.CrossedCocycle.Tame`.
+The case of the discrete tame group is in
+{module -checked}`TauCeti.GroupTheory.CrossedCocycle.Tame`.
 
 ## Main declarations
 
-* `TauCeti.CrossedCocycle.presentedGroupEquiv`: crossed cocycles on a presented group.
+* {forward}`TauCeti.CrossedCocycle.presentedGroupEquiv`: crossed cocycles on a presented group.
 
 ## References
 
-* J.-F. Dat, D. Helm, R. Kurinczuk and G. Moss, *Moduli of Langlands parameters*, §1.
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*, §VIII.1.
+* J.-F. Dat, D. Helm, R. Kurinczuk and G. Moss, _Moduli of Langlands parameters_, §1.
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_, §VIII.1.
 -/
 
 public section
@@ -41,8 +45,8 @@ namespace TauCeti.CrossedCocycle
 
 variable {H : Type*} [Group H] {I : Type*} {rels : Set (FreeGroup I)}
 
-/-- **Crossed cocycles on a presented group.** They are the families of elements of `H` such that
-the corresponding cocycle on the free group has the value one at each relator. -/
+/-- *Crossed cocycles on a presented group.* They are the families of elements of {lean}`H` such
+that the corresponding cocycle on the free group has the value one at each relator. -/
 noncomputable def presentedGroupEquiv {α : PresentedGroup rels →* MulAut H} :
     CrossedCocycle α ≃ {x : I → H // ∀ r ∈ rels,
       (ofFreeGroup x : CrossedCocycle (α.comp (PresentedGroup.mk rels))) r = 1} :=

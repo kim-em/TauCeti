@@ -7,39 +7,44 @@ module
 
 public import TauCeti.GroupTheory.CrossedCocycle.Inflation
 public import TauCeti.GroupTheory.CrossedCocycle.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifts and deformations of crossed cocycles
 
-Let a monoid `Γ` act on a group `H`, and let `c` be a crossed cocycle. Division by `c` on the right,
-`c' ↦ (γ ↦ c' γ * (c γ)⁻¹)`, is a bijection from the crossed cocycles for the original action onto
-the crossed cocycles for the action twisted by `c` (`TauCeti.CrossedCocycle.divEquiv`). So the
-crossed cocycles near `c` are described by the twisted action.
+Let a monoid $`\Gamma` act on a group $`H`, and let $`c` be a crossed cocycle. Division by $`c` on
+the right, $`c' \mapsto (\gamma \mapsto c'(\gamma) \cdot c(\gamma)^{-1})`, is a bijection from the
+crossed cocycles for the original action onto the crossed cocycles for the action twisted by $`c`
+({name}`TauCeti.CrossedCocycle.divEquiv`). So the crossed cocycles near $`c` are described by the
+twisted action.
 
-Let `f : H → H'` be an equivariant homomorphism. The crossed cocycles with the same image as `c`
-correspond to the crossed cocycles for the twisted action with values in the kernel of `f`. When `f`
-is the reduction modulo an ideal of square zero, the kernel is the Lie algebra with the adjoint
+Let $`f : H \to H'` be an equivariant homomorphism. The crossed cocycles with the same image as $`c`
+correspond to the crossed cocycles for the twisted action with values in the kernel of $`f`. When
+$`f` is the reduction modulo an ideal of square zero, the kernel is the Lie algebra with the adjoint
 action of the parameter, and this is the description of the first order deformations of a parameter
 by one-cocycles.
 
-Finally let `Γ` be a group, let `P` be a normal subgroup of `Γ` that acts trivially, and let `d` be
-a crossed cocycle on `Γ ⧸ P` with values in `H'`. Suppose that a crossed cocycle `c` on `Γ` with
-values in `H` is a lift of the inflation of `d`. Then `d` lifts to a crossed cocycle on `Γ ⧸ P`
-exactly when there is a crossed cocycle for the twisted action with values in the kernel that is
-equal to the inverse of `c` on `P`. When `Γ` is a free group and `f` is surjective, such a `c`
-always exists: choose lifts of the values at the generators. Then the condition on `P` is the
-obstruction.
+Finally let $`\Gamma` be a group, let $`P` be a normal subgroup of $`\Gamma` that acts trivially,
+and let $`d` be a crossed cocycle on $`\Gamma / P` with values in $`H'`. Suppose that a crossed
+cocycle $`c` on $`\Gamma` with values in $`H` is a lift of the inflation of $`d`. Then $`d` lifts to
+a crossed cocycle on $`\Gamma / P` exactly when there is a crossed cocycle for the twisted action
+with values in the kernel that is equal to the inverse of $`c` on $`P`. When $`\Gamma` is a free
+group and $`f` is surjective, such a $`c` always exists: choose lifts of the values at the
+generators. Then the condition on $`P` is the obstruction.
 
 ## Main declarations
 
-* `TauCeti.CrossedCocycle.map_eq_map_iff_divEquiv_mem_ker`: equality of two images.
-* `TauCeti.CrossedCocycle.liftEquiv`: the crossed cocycles with a given image.
-* `TauCeti.CrossedCocycle.exists_map_eq_iff`: the obstruction to a lift on a quotient group.
+* {forward}`TauCeti.CrossedCocycle.map_eq_map_iff_divEquiv_mem_ker`: equality of two images.
+* {forward}`TauCeti.CrossedCocycle.liftEquiv`: the crossed cocycles with a given image.
+* {forward}`TauCeti.CrossedCocycle.exists_map_eq_iff`: the obstruction to a lift on a quotient
+  group.
 
 ## References
 
-* J.-P. Serre, *Galois Cohomology*, Springer, 1997, I.5.3 and I.5.4.
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*, proof of
+* J.-P. Serre, _Galois Cohomology_, Springer, 1997, I.5.3 and I.5.4.
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_, proof of
   Theorem VIII.1.3 and Proposition VIII.2.1.
 -/
 
@@ -61,8 +66,8 @@ theorem map_eq_map_iff_divEquiv_mem_ker (f : H →* H') (hf : ∀ γ x, f (α γ
   exact ⟨fun h γ ↦ by simpa using congrArg (fun d : CrossedCocycle α' ↦ d γ) h,
     fun h ↦ ext fun γ ↦ by simpa using h γ⟩
 
-/-- **Lifts of a crossed cocycle.** The crossed cocycles with the same image as `c` under an
-equivariant homomorphism correspond to the crossed cocycles for the action twisted by `c` with
+/-- *Lifts of a crossed cocycle.* The crossed cocycles with the same image as {lean}`c` under an
+equivariant homomorphism correspond to the crossed cocycles for the action twisted by {lean}`c` with
 values in the kernel. -/
 def liftEquiv (f : H →* H') (hf : ∀ γ x, f (α γ x) = α' γ (f x)) (c : CrossedCocycle α) :
     {c' : CrossedCocycle α // c'.map f hf = c.map f hf} ≃
@@ -88,10 +93,11 @@ section Obstruction
 variable {Γ H H' : Type*} [Group Γ] [Group H] [Group H'] {α : Γ →* MulAut H} {α' : Γ →* MulAut H'}
 variable {P : Subgroup Γ} [P.Normal] {β : Γ ⧸ P →* MulAut H} {β' : Γ ⧸ P →* MulAut H'}
 
-/-- **The obstruction to a lift.** Let `d` be a crossed cocycle on `Γ ⧸ P` with values in `H'`, and
-let `c` be a crossed cocycle on `Γ` whose image in `H'` is the inflation of `d`. Then `d` has a lift
-on `Γ ⧸ P` exactly when there is a crossed cocycle for the action twisted by `c` with values in the
-kernel that is the inverse of `c` on `P`. -/
+/-- *The obstruction to a lift.* Let {lean}`d` be a crossed cocycle on $`\Gamma / P` with values in
+{lean}`H'`, and let {lean}`c` be a crossed cocycle on {lean}`Γ` whose image in {lean}`H'` is the
+inflation of {lean}`d`. Then {lean}`d` has a lift on $`\Gamma / P` exactly when there is a crossed
+cocycle for the action twisted by {lean}`c` with values in the kernel that is the inverse of
+{lean}`c` on {lean}`P`. -/
 theorem exists_map_eq_iff (f : H →* H') (hf : ∀ γ x, f (α γ x) = α' γ (f x))
     (hfβ : ∀ γ x, f (β γ x) = β' γ (f x)) (hα : ∀ γ : Γ, β γ = α γ) (hα' : ∀ γ : Γ, β' γ = α' γ)
     (d : CrossedCocycle β') (c : CrossedCocycle α) (hc : c.map f hf = d.inflate hα') :

@@ -23,34 +23,39 @@ import TauCeti.Algebra.Module.Torsion.Subgroup
 import Mathlib.Algebra.Category.Grp.Injective
 import Mathlib.Algebra.Module.LinearMap.Rat
 import Mathlib.LinearAlgebra.Dimension.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classification of divisible abelian groups
 
-For prime `p`, `TauCeti.ratCirclePrimaryComponent p` is the Prüfer group, realized as the
-`p`-primary component of `ℚ/ℤ`. The supplied bases label the summands in the classification
-of divisible abelian groups. The returned equivalences specify their rational coordinate and
-their inverse on the canonical cyclic subgroups, so the relation to the bases is explicit.
+For prime $`p`, {forward_lean}`TauCeti.ratCirclePrimaryComponent p` is the Prüfer group, realized as
+the $`p`-primary component of $`\mathbb{Q}/\mathbb{Z}`. The supplied bases label the summands in the
+classification of divisible abelian groups. The returned equivalences specify their rational
+coordinate and their inverse on the canonical cyclic subgroups, so the relation to the bases is
+explicit.
 
-`nonempty_ratModule_quotient_torsion` supplies a rational structure on the torsion-free
-quotient. Callers supply that structure, the `ZMod p` structures and all bases.
+{name (full := TauCeti.nonempty_ratModule_quotient_torsion)}`nonempty_ratModule_quotient_torsion`
+supplies a rational structure on the torsion-free quotient. Callers supply that structure, the
+{forward_lean}`ZMod p` structures and all bases.
 
 ## Main results
 
-* `Module.Basis.exists_injective_addMonoidHom_ratCirclePrimarySum`: a divisible subgroup
-  containing the `p`-torsion suffices to embed the sum into the ambient group, along the prescribed
+* {forward}`Module.Basis.exists_injective_addMonoidHom_ratCirclePrimarySum`: a divisible subgroup
+  containing the $`p`-torsion suffices to embed the sum into the ambient group, along the prescribed
   basis lines, even for a nonprime nonzero modulus.
-* `IsAddPGroup.exists_addEquiv_ratCirclePrimarySum`: classification of divisible `p`-primary
-  groups for nonzero `p`, given a `ZMod p` basis of their `p`-torsion.
-* `IsAddTorsion.exists_addEquiv_pruferSum`: classification of divisible torsion groups.
-* `Module.Basis.exists_addEquiv_rat_pruferSum`: classification of divisible abelian groups.
-* `AddEquiv.lift_rank_quotient_torsion_eq_lift_mk` and
-  `AddEquiv.lift_rank_torsionBy_eq_lift_mk`: recover multiplicities from any decomposition.
+* {forward}`IsAddPGroup.exists_addEquiv_ratCirclePrimarySum`: classification of divisible
+  $`p`-primary groups for nonzero $`p`, given a {forward_lean}`ZMod p` basis of their $`p`-torsion.
+* {forward}`IsAddTorsion.exists_addEquiv_pruferSum`: classification of divisible torsion groups.
+* {forward}`Module.Basis.exists_addEquiv_rat_pruferSum`: classification of divisible abelian groups.
+* {forward}`AddEquiv.lift_rank_quotient_torsion_eq_lift_mk` and
+  {forward}`AddEquiv.lift_rank_torsionBy_eq_lift_mk`: recover multiplicities from any decomposition.
 
 ## References
 
-* L. Fuchs, *Abelian Groups* (2015), Chapter 4, Theorem 3.1, pp. 140–141.
-* C. Weibel, *The K-book*, proof of Lemma VI.1.6 and Proposition VI.7.3.
+* L. Fuchs, _Abelian Groups_ (2015), Chapter 4, Theorem 3.1, pp. 140–141.
+* C. Weibel, _The K-book_, proof of Lemma VI.1.6 and Proposition VI.7.3.
 -/
 
 public section
@@ -86,10 +91,10 @@ private theorem exists_ratCirclePrimaryComponent_hom [NeZero p]
     (ZMod.toRatCirclePrimaryComponent p) (ZMod.toRatCirclePrimaryComponent_injective p) g
   exact ⟨D.subtype.comp f, fun a ↦ congrArg Subtype.val (DFunLike.congr_fun hf a)⟩
 
-/-- If a divisible subgroup contains the `p`-torsion of `A`, a basis of that torsion extends
-to an injective additive map into `A` from a sum of copies of the `p`-primary component of
-`ℚ/ℤ`, sending their cyclic subgroups to the prescribed basis lines. For prime `p`, the summands
-are Prüfer groups. -/
+/-- If a divisible subgroup contains the {lean}`p`-torsion of {lean}`A`, a basis of that torsion
+extends to an injective additive map into {lean}`A` from a sum of copies of the {lean}`p`-primary
+component of $`\mathbb{Q}/\mathbb{Z}`, sending their cyclic subgroups to the prescribed basis lines.
+For prime {lean}`p`, the summands are Prüfer groups. -/
 theorem _root_.Module.Basis.exists_injective_addMonoidHom_ratCirclePrimarySum [NeZero p]
     (b : Module.Basis ι (ZMod p) A[p]) (D : AddSubgroup A) (hD : D.IsDivisible)
     (hle : A[p] ≤ D) :
@@ -113,9 +118,9 @@ theorem _root_.Module.Basis.exists_injective_addMonoidHom_ratCirclePrimarySum [N
     have ha0 : a = 0 := b.repr.symm.injective (ha.trans b.repr.symm.map_zero.symm)
     simp [ha0]
 
-/-- A divisible `p`-primary group with a basis of its `p`-torsion is a sum of copies of the
-`p`-primary component of `ℚ/ℤ`. The inverse sends each canonical cyclic generator to the
-specified basis line. For prime `p`, the summands are Prüfer groups. -/
+/-- A divisible {lean}`p`-primary group with a basis of its {lean}`p`-torsion is a sum of copies of
+the {lean}`p`-primary component of $`\mathbb{Q}/\mathbb{Z}`. The inverse sends each canonical cyclic
+generator to the specified basis line. For prime {lean}`p`, the summands are Prüfer groups. -/
 theorem _root_.IsAddPGroup.exists_addEquiv_ratCirclePrimarySum [NeZero p] [IsDivisibleBy A ℕ]
     (hA : IsAddPGroup p A) (b : Module.Basis ι (ZMod p) A[p]) :
     ∃ e : A ≃+ (ι →₀ ratCirclePrimaryComponent p), ∀ (i : ι) (a : ZMod p),
@@ -164,7 +169,7 @@ open scoped DirectSum
 attribute [local instance] AddSubgroup.torsionBy.zmodModule
 
 /-- A divisible torsion abelian group is a sum of Prüfer groups indexed by bases of its
-`p`-torsion. The inverse sends canonical cyclic generators to the specified basis lines. -/
+$`p`-torsion. The inverse sends canonical cyclic generators to the specified basis lines. -/
 theorem _root_.IsAddTorsion.exists_addEquiv_pruferSum {A : Type*} [AddCommGroup A]
     [IsDivisibleBy A ℕ] (hA : IsAddTorsion A) {ι : Nat.Primes → Type*}
     [∀ p : Nat.Primes, Module (ZMod p) A[(p : ℤ)]]
@@ -213,11 +218,11 @@ open scoped DirectSum
 
 attribute [local instance] AddSubgroup.torsionBy.zmodModule
 
-/-- **Classification of divisible abelian groups.** The rational coordinate is the supplied
+/-- *Classification of divisible abelian groups.* The rational coordinate is the supplied
 basis representation of the torsion-free quotient. The inverse sends cyclic generators in the
-Prüfer summands to the supplied `p`-torsion basis lines. The caller chooses both scalar
-structures and bases. In the `i`th Prüfer summand at `p`, the inverse sends
-`ZMod.toRatCirclePrimaryComponent p a` to `a • b p i`. -/
+Prüfer summands to the supplied $`p`-torsion basis lines. The caller chooses both scalar
+structures and bases. In the $`i`th Prüfer summand at $`p`, the inverse sends
+{forward_lean}`ZMod.toRatCirclePrimaryComponent p a` to $`a \cdot b p i`. -/
 theorem _root_.Module.Basis.exists_addEquiv_rat_pruferSum {A ι₀ : Type*} [AddCommGroup A]
     [IsDivisibleBy A ℕ] [Module ℚ (A ⧸ AddCommGroup.torsion A)]
     {ι : Nat.Primes → Type*} [∀ p : Nat.Primes, Module (ZMod p) A[(p : ℤ)]]
@@ -351,8 +356,8 @@ private noncomputable def pruferSumTorsionByAddEquiv (ι₀ : Type v)
     · rw [DirectSum.of_eq_of_ne _ _ _ heq,
         eq_zero_of_pruferSum_component_nsmul_eq_zero heq (hq q)]
 
-/-- In any Prüfer decomposition, the number of copies at `p` is the dimension of the
-`p`-torsion of the original group. -/
+/-- In any Prüfer decomposition, the number of copies at {lean}`p` is the dimension of the
+{lean}`p`-torsion of the original group. -/
 theorem _root_.AddEquiv.lift_rank_torsionBy_eq_lift_mk
     {A : Type u} {ι₀ : Type v} {ι : Nat.Primes → Type w} [AddCommGroup A]
     (e : A ≃+ (ι₀ →₀ ℚ) × (⨁ q : Nat.Primes, (ι q →₀ ratCirclePrimaryComponent q)))

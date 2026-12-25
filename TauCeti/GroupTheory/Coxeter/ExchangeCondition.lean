@@ -7,72 +7,78 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.Dihedral
 public import TauCeti.GroupTheory.Coxeter.Length
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exchange condition characterizes Coxeter systems
 
-Let `cs : CoxeterSystem M W` be a Coxeter system and `φ : W →* G` a homomorphism of groups, so
-that the images `φ (s i)` of the simple reflections are involutions satisfying the braid
-relations of `M`. For `g` in the image of `φ`, let `ℓ g` be the least number of letters of a word
-whose image is `g`. Suppose that
+Let $`\mathrm{cs}` a {name}`CoxeterSystem` for $`M` and $`W` be a Coxeter system and
+$`\varphi \colon W \to G` a homomorphism of groups, so that the images $`\varphi(s(i))` of the
+simple reflections are involutions satisfying the braid relations of $`M`. For $`g` in the image of
+$`\varphi`, let $`\mathcal{l} g` be the least number of letters of a word whose image is $`g`.
+Suppose that
 
-* each product `φ (s i) * φ (s i')` has order exactly `M i i'`, and
-* the images satisfy the **exchange condition**: if a word `ω` of least length spells `g` and
-  `ℓ (g * φ (s i)) ≤ ℓ g`, then `g * φ (s i)` is spelled by `ω` with one of its letters deleted.
+* each product $`\varphi(s(i)) \cdot \varphi(s(i'))` has order exactly $`M(i, i')`, and
+* the images satisfy the *exchange condition*: if a word $`\omega` of least length spells $`g` and
+  $`\mathcal{l}(g \cdot \varphi(s(i))) \le \mathcal{l}(g)`, then $`g \cdot \varphi(s(i))` is spelled
+  by $`\omega` with one of its letters deleted.
 
-Then `φ` is injective (`CoxeterSystem.injective_of_exchange`) and preserves lengths
-(`CoxeterSystem.length_eq_of_exchange`). These conclusions require no assumption on `ℓ` outside
-the image of `φ`. If every element of `G` is spelled by a word, then `G` is the Coxeter group of
-`M`, with the images of the simple reflections as generators; `CoxeterSystem.ofExchange` is that
-Coxeter system on `G`. This is the characterization of Coxeter systems by the exchange condition
-(Bourbaki, Chapter IV, §1, no. 6, Theorem 1).
+Then $`\varphi` is injective ({forward}`CoxeterSystem.injective_of_exchange`) and preserves lengths
+({forward}`CoxeterSystem.length_eq_of_exchange`). These conclusions require no assumption on
+$`\mathcal{l}` outside the image of $`\varphi`. If every element of $`G` is spelled by a word, then
+$`G` is the Coxeter group of $`M`, with the images of the simple reflections as generators;
+{forward}`CoxeterSystem.ofExchange` is that Coxeter system on $`G`. This is the characterization of
+Coxeter systems by the exchange condition (Bourbaki, Chapter IV, §1, no. 6, Theorem 1).
 
-The exchange condition is stated with `≤` as in Bourbaki: no parity of lengths in `G` is assumed,
-so the hypothesis covers multiplications that do not change the length, and the conclusion rules
-them out. Where lengths change by exactly one under multiplication by a generator, as for the Weyl
-group of a root system, the two forms agree.
+The exchange condition is stated with $`\le` as in Bourbaki: no parity of lengths in $`G` is
+assumed, so the hypothesis covers multiplications that do not change the length, and the conclusion
+rules them out. Where lengths change by exactly one under multiplication by a generator, as for the
+Weyl group of a root system, the two forms agree.
 
 ## The argument
 
-Call a word *minimal* if it has least length among the words with the same image in `G`. The core
+Call a word _minimal_ if it has least length among the words with the same image in $`G`. The core
 statement is that two minimal words of the same length with the same image have the same product
-in `W`. It is proved by induction on the length, following Humphreys.
+in $`W`. It is proved by induction on the length, following Humphreys.
 
-Write the final letters of the two words as `p` and `q`. The exchange condition applied to the
-first word `x` and the letter `q` deletes one letter of `x`.
-Unless the deleted letter is the first one, the result followed by `q` shares its first letter
-with `x` and its last letter with the second word, and induction concludes. If the first letter is
-deleted, `x` may be replaced by `x.tail ++ [q]`, which ends with the alternating pair `p q`;
-repeating with the roles of `p` and `q` exchanged, the suffix alternating between them lengthens
-until the two words are the two alternating words of their common length `m`. Their images agree,
-so `(φ (s q) * φ (s p)) ^ m = 1` by `CoxeterSystem.wordProd_alternatingWord_eq_mul_pow`, and
-`M q p` divides `m`, while reducedness of the alternating word
-bounds `m` by `M q p`. Hence `m = M q p`, and the two words have the same product in `W` by the
-braid relation.
+Write the final letters of the two words as $`p` and $`q`. The exchange condition applied to the
+first word $`x` and the letter $`q` deletes one letter of $`x`. Unless the deleted letter is the
+first one, the result followed by $`q` shares its first letter with $`x` and its last letter with
+the second word, and induction concludes. If the first letter is deleted, $`x` may be replaced by
+the tail of $`x` with $`q` appended, which ends with the alternating pair $`p\,q`; repeating with
+the roles of $`p` and $`q` exchanged, the suffix alternating between them lengthens until the two
+words are the two alternating words of their common length $`m`. Their images agree, so
+$`(\varphi(s(q)) \cdot \varphi(s(p)))^m = 1` by
+{name}`CoxeterSystem.wordProd_alternatingWord_eq_mul_pow`, and $`M(q, p)` divides $`m`, while
+reducedness of the alternating word bounds $`m` by $`M(q, p)`. Hence $`m = M(q, p)`, and the two
+words have the same product in $`W` by the braid relation.
 
-The core statement then shows that a word reduced in `W` is minimal: at the first letter where a
+The core statement then shows that a word reduced in $`W` is minimal: at the first letter where a
 prefix stops being minimal, the exchange condition would produce a shorter word with the same
-product. In particular a word reduced in `W` whose image is `1` is empty, so `φ` is injective.
+product. In particular a word reduced in $`W` whose image is $`1` is empty, so $`\varphi` is
+injective.
 
 ## Main definitions
 
-* `CoxeterSystem.ofExchange`: the Coxeter system on a group whose generators satisfy the exchange
-  condition.
+* {forward}`CoxeterSystem.ofExchange`: the Coxeter system on a group whose generators satisfy the
+  exchange condition.
 
 ## Main results
 
-* `CoxeterSystem.length_eq_of_exchange`: a homomorphism satisfying the exchange condition
+* {forward}`CoxeterSystem.length_eq_of_exchange`: a homomorphism satisfying the exchange condition
   preserves lengths.
-* `CoxeterSystem.injective_of_exchange`: a homomorphism satisfying the exchange condition is
-  injective.
-* `CoxeterSystem.ofExchange_simple`, `CoxeterSystem.ofExchange_wordProd` and
-  `CoxeterSystem.length_ofExchange`: the simple reflections, the products of words, and the length
-  function of `CoxeterSystem.ofExchange`.
+* {forward}`CoxeterSystem.injective_of_exchange`: a homomorphism satisfying the exchange condition
+  is injective.
+* {forward}`CoxeterSystem.ofExchange_simple`, {forward}`CoxeterSystem.ofExchange_wordProd` and
+  {forward}`CoxeterSystem.length_ofExchange`: the simple reflections, the products of words, and the
+  length function of {forward}`CoxeterSystem.ofExchange`.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter IV, §1, nos. 5--6.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge Studies in Advanced
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter IV, §1, nos. 5--6.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge Studies in Advanced
   Mathematics 29 (1990), Section 1.9.
 -/
 
@@ -89,7 +95,8 @@ section Exchange
 
 variable {cs} (φ : W →* G) (ℓ : G → ℕ)
 
-/-- If `φ` identifies `a` with `b * s i`, it identifies `a * s i` with `b`. -/
+/-- If {lean}`φ` identifies {lean}`a` with $`b \cdot s(i)`, it identifies $`a \cdot s(i)` with
+{lean}`b`. -/
 private theorem map_mul_simple_eq {a b : W} {i : B} (h : φ a = φ (b * s i)) :
     φ (a * s i) = φ b := by
   rw [map_mul, h, ← map_mul, simple_mul_simple_cancel_right]
@@ -122,7 +129,7 @@ private theorem minimal_right
   simp only [List.length_append] at hle
   exact le_antisymm (length_le φ ℓ hℓ ω₂) (by omega)
 
-/-- A minimal word is reduced in `W`. -/
+/-- A minimal word is reduced in {lean}`W`. -/
 private theorem isReduced_of_minimal
     (hℓ : ∀ w, IsLeast {n | ∃ ω : List B, φ (π ω) = φ w ∧ ω.length = n} (ℓ (φ w)))
     {ω : List B} (h : ℓ (φ (π ω)) = ω.length) : cs.IsReduced ω := by
@@ -135,8 +142,8 @@ private theorem isReduced_of_minimal
   rw [IsReduced]
   omega
 
-/-- The statement proved by induction on `r`: minimal words of length `r` with the same image have
-the same product. -/
+/-- The statement proved by induction on {lean}`r`: minimal words of length {lean}`r` with the same
+image have the same product. -/
 private def WordsAgree (r : ℕ) : Prop :=
   ∀ x y : List B, x.length = r → y.length = r → ℓ (φ (π x)) = r → φ (π x) = φ (π y) →
     π x = π y
@@ -171,9 +178,9 @@ private theorem wordsAgree_cons
       (by rw [List.singleton_append, List.length_cons, hx]; exact hmin)
   rw [cs.wordProd_cons, cs.wordProd_cons, ih x y hx hy hmin' heq']
 
-/-- **The exchange step.** For minimal words `x` and `y ++ [q]` of length `r + 1` with the same
-image, either they have the same product, or `x.tail ++ [q]` is a word with the same image as `x`
-and the same product as `y ++ [q]`. -/
+/-- *The exchange step.* For minimal words {lean}`x` and $`y ++ [q]` of length $`r + 1` with the
+same image, either they have the same product, or {lean}`x.tail ++ [q]` is a word with the same
+image as {lean}`x` and the same product as $`y ++ [q]`. -/
 private theorem exchange_step
     (hℓ : ∀ w, IsLeast {n | ∃ ω : List B, φ (π ω) = φ w ∧ ω.length = n} (ℓ (φ w)))
     (hexch : ∀ (ω : List B) (i : B), ℓ (φ (π ω)) = ω.length →
@@ -211,7 +218,7 @@ private theorem exchange_step
     rw [← hcy, List.eraseIdx_cons_succ, List.cons_append]
     exact wordsAgree_cons φ ℓ hℓ ih hx' hlen' hmin (by simpa using hc.symm)
 
-/-- **The alternating case.** Two alternating words of the same positive length with the same
+/-- *The alternating case.* Two alternating words of the same positive length with the same
 image, one of them minimal, have the same product: their common length is the order of the
 rotation, so they are the two sides of a braid relation. -/
 private theorem wordProd_alternatingWord_eq_of_minimal
@@ -239,10 +246,10 @@ private theorem wordProd_alternatingWord_eq_of_minimal
   simp only [braidWord] at h
   rwa [M.symmetric p q, ← hmM] at h
 
-/-- **The alternating induction.** A minimal word `u ++ alternatingWord q p (r + 1 - n)` with
-`n = u.length` has the same product as any word `y ++ [q]` of the same length with the same
-image. The induction is on `n`: the exchange step either concludes or lengthens the alternating
-suffix by one letter, with the roles of `p` and `q` exchanged. -/
+/-- *The alternating induction.* A minimal word {lean}`u ++ alternatingWord q p (r + 1 - n)` with
+{lean}`n = u.length` has the same product as any word $`y ++ [q]` of the same length with the same
+image. The induction is on {lean}`n`: the exchange step either concludes or lengthens the
+alternating suffix by one letter, with the roles of {lean}`p` and {lean}`q` exchanged. -/
 private theorem alternating_induction
     (horder : ∀ i i', orderOf (φ (s i) * φ (s i')) = M i i')
     (hℓ : ∀ w, IsLeast {n | ∃ ω : List B, φ (π ω) = φ w ∧ ω.length = n} (ℓ (φ w)))
@@ -296,7 +303,7 @@ private theorem alternating_induction
         (hφ.trans (congrArg (fun z ↦ φ (π z)) hlast))
       rw [← hπ, h, ← hlast]
 
-/-- **Minimal words of the same length with the same image have the same product.** -/
+/-- *Minimal words of the same length with the same image have the same product.* -/
 private theorem wordsAgree
     (horder : ∀ i i', orderOf (φ (s i) * φ (s i')) = M i i')
     (hℓ : ∀ w, IsLeast {n | ∃ ω : List B, φ (π ω) = φ w ∧ ω.length = n} (ℓ (φ w)))
@@ -319,8 +326,8 @@ private theorem wordsAgree
     rw [Nat.add_sub_cancel_left] at h
     exact h hmin heq
 
-/-- **A word reduced in `W` is minimal.** At the first letter where a prefix stops being minimal,
-the exchange condition would produce a shorter word with the same product in `W`. -/
+/-- *A word reduced in {lean}`W` is minimal.* At the first letter where a prefix stops being
+minimal, the exchange condition would produce a shorter word with the same product in {lean}`W`. -/
 private theorem minimal_of_isReduced
     (horder : ∀ i i', orderOf (φ (s i) * φ (s i')) = M i i')
     (hℓ : ∀ w, IsLeast {n | ∃ ω : List B, φ (π ω) = φ w ∧ ω.length = n} (ℓ (φ w)))
@@ -354,13 +361,14 @@ private theorem minimal_of_isReduced
       List.length_singleton] at hle
     omega
 
-/-- **A homomorphism satisfying the exchange condition preserves lengths.** Let `φ : W →* G` be a
-homomorphism out of a Coxeter group such that each `φ (s i) * φ (s i')` has order `M i i'`, let
-`ℓ g` be the least length of a word whose image is `g` for each `g` in the image of `φ`, and
-suppose that the images of the simple reflections satisfy the exchange condition: whenever a word
-`ω` of least length spells `g` and
-`ℓ (g * φ (s i)) ≤ ℓ g`, deleting some letter of `ω` spells `g * φ (s i)`. Then
-`ℓ (φ w) = cs.length w`. No assumption is made on `ℓ` outside the image of `φ`. -/
+/-- *A homomorphism satisfying the exchange condition preserves lengths.* Let {lean}`φ : W →* G` be
+a homomorphism out of a Coxeter group such that each $`\varphi(s(i)) \cdot \varphi(s(i'))` has order
+$`M(i, i')`, let $`\mathcal{l} g` be the least length of a word whose image is $`g` for each $`g` in
+the image of {lean}`φ`, and suppose that the images of the simple reflections satisfy the exchange
+condition: whenever a word $`\omega` of least length spells $`g` and
+$`\mathcal{l}(g \cdot \varphi(s(i))) \le \mathcal{l}(g)`, deleting some letter of $`\omega` spells
+$`g \cdot \varphi(s(i))`. Then {lean}`ℓ (φ w) = cs.length w`. No assumption is made on {lean}`ℓ`
+outside the image of {lean}`φ`. -/
 theorem length_eq_of_exchange
     (horder : ∀ i i', orderOf (φ (s i) * φ (s i')) = M i i')
     (hℓ : ∀ w, IsLeast {n | ∃ ω : List B, φ (π ω) = φ w ∧ ω.length = n} (ℓ (φ w)))
@@ -370,9 +378,10 @@ theorem length_eq_of_exchange
   obtain ⟨ω, hω, rfl⟩ := cs.exists_isReduced w
   rw [minimal_of_isReduced φ ℓ horder hℓ hexch hω, hω.eq]
 
-/-- **A homomorphism satisfying the exchange condition is injective.** This is the statement that
-the braid relations are the only relations among the generators `φ (s i)`: under the hypotheses of
-`CoxeterSystem.length_eq_of_exchange`, an element of `W` with trivial image has length `0`. -/
+/-- *A homomorphism satisfying the exchange condition is injective.* This is the statement that the
+braid relations are the only relations among the generators $`\varphi(s(i))`: under the hypotheses
+of {name}`CoxeterSystem.length_eq_of_exchange`, an element of {lean}`W` with trivial image has
+length $`0`. -/
 theorem injective_of_exchange
     (horder : ∀ i i', orderOf (φ (s i) * φ (s i')) = M i i')
     (hℓ : ∀ w, IsLeast {n | ∃ ω : List B, φ (π ω) = φ w ∧ ω.length = n} (ℓ (φ w)))
@@ -386,12 +395,12 @@ theorem injective_of_exchange
   exact hlen
 
 variable (cs) in
-/-- **The Coxeter system defined by the exchange condition.** Under the hypotheses of
-`CoxeterSystem.length_eq_of_exchange`, with least word lengths given for every element of `G`,
-the homomorphism `φ : W →* G` is an isomorphism. Transporting `cs` along it makes `G` a Coxeter
-group whose simple reflections are the images
-`φ (s i)` (`CoxeterSystem.ofExchange_simple`) and whose length function is `ℓ`
-(`CoxeterSystem.length_ofExchange`). -/
+/-- *The Coxeter system defined by the exchange condition.* Under the hypotheses of
+{name}`CoxeterSystem.length_eq_of_exchange`, with least word lengths given for every element of
+{lean}`G`, the homomorphism {lean}`φ : W →* G` is an isomorphism. Transporting {lean}`cs` along it
+makes {lean}`G` a Coxeter group whose simple reflections are the images $`\varphi(s(i))`
+({forward}`CoxeterSystem.ofExchange_simple`) and whose length function is {lean}`ℓ`
+({forward}`CoxeterSystem.length_ofExchange`). -/
 noncomputable def ofExchange
     (horder : ∀ i i', orderOf (φ (s i) * φ (s i')) = M i i')
     (hℓ : ∀ g, IsLeast {n | ∃ ω : List B, φ (π ω) = g ∧ ω.length = n} (ℓ g))
@@ -403,7 +412,8 @@ noncomputable def ofExchange
       obtain ⟨ω, hω, -⟩ := (hℓ g).1
       exact ⟨π ω, hω⟩⟩)
 
-/-- The simple reflections of `CoxeterSystem.ofExchange` are the images of those of `cs`. -/
+/-- The simple reflections of {name}`CoxeterSystem.ofExchange` are the images of those of
+{lean}`cs`. -/
 @[simp]
 theorem ofExchange_simple
     (horder : ∀ i i', orderOf (φ (s i) * φ (s i')) = M i i')
@@ -414,7 +424,7 @@ theorem ofExchange_simple
   rw [ofExchange, map_simple]
   exact MulEquiv.ofBijective_apply _ _ _
 
-/-- A word for `CoxeterSystem.ofExchange` spells the image of the word for `cs`. -/
+/-- A word for {name}`CoxeterSystem.ofExchange` spells the image of the word for {lean}`cs`. -/
 @[simp]
 theorem ofExchange_wordProd
     (horder : ∀ i i', orderOf (φ (s i) * φ (s i')) = M i i')
@@ -425,7 +435,7 @@ theorem ofExchange_wordProd
   rw [ofExchange, wordProd_map]
   exact MulEquiv.ofBijective_apply _ _ _
 
-/-- The length function of `CoxeterSystem.ofExchange` is `ℓ`. -/
+/-- The length function of {name}`CoxeterSystem.ofExchange` is {lean}`ℓ`. -/
 @[simp]
 theorem length_ofExchange
     (horder : ∀ i i', orderOf (φ (s i) * φ (s i')) = M i i')

@@ -8,6 +8,9 @@ module
 public import TauCeti.GroupTheory.NormalSubgroup.ChiefSeries
 public import TauCeti.GroupTheory.CompositionSeries.Basic
 import TauCeti.Algebra.Group.Subgroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Refining normal-inclusion chains to group composition series
@@ -16,15 +19,18 @@ A chain of normal inclusions refines to a series of composition steps when the s
 of its last term satisfies both chain conditions. Concatenating composition series for the normal
 intervals preserves every term of the original chain. Chief series are a special case.
 
-The concatenation argument follows Mathlib's `LTSeries.exists_relSeries_covBy`, replacing
+The concatenation argument follows Mathlib's {name}`LTSeries.exists_relSeries_covBy`, replacing
 order covers with composition steps in the relevant subgroup intervals.
 
 ## Main results
 
-* `RelSeries.exists_relSeries_isCompositionStep_refinement`: refinement of a normal-inclusion chain.
-* `TauCeti.ChiefSeries.exists_relSeries_isCompositionStep_refinement`: refinement of a chief series.
-* `TauCeti.ChiefSeries.exists_groupCompositionSeries_refinement`: refinement from `⊥` to `⊤` when
-  the ambient group's subgroup lattice has no infinite ascending or descending chain.
+* {forward}`RelSeries.exists_relSeries_isCompositionStep_refinement`: refinement of a
+  normal-inclusion chain.
+* {forward}`TauCeti.ChiefSeries.exists_relSeries_isCompositionStep_refinement`: refinement of a
+  chief series.
+* {forward}`TauCeti.ChiefSeries.exists_groupCompositionSeries_refinement`: refinement from $`\bot`
+  to $`\top` when the ambient group's subgroup lattice has no infinite ascending or descending
+  chain.
 -/
 
 public section

@@ -7,45 +7,49 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.KazhdanLusztig.RPolynomial
 import TauCeti.Algebra.Polynomial.Laurent.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive normalization of R-polynomials
 
-For a Coxeter system, `TauCeti.RtConditions` prescribes the Bruhat support and diagonal
-of `TauCeti.RConditions` together with a subtraction-free right-descent recursion.
-The unique family `CoxeterSystem.rtPolynomial` has natural coefficients. On a Bruhat
+For a Coxeter system, {forward}`TauCeti.RtConditions` prescribes the Bruhat support and diagonal
+of {name}`TauCeti.RConditions` together with a subtraction-free right-descent recursion.
+The unique family {forward}`CoxeterSystem.rtPolynomial` has natural coefficients. On a Bruhat
 interval it is monic of degree the length difference, and every exponent in its support
 has the parity of that difference. Its constant coefficient is one precisely on the diagonal
 and zero elsewhere.
 
-Writing `Rt` for the tilde-R family and `v` for a fresh Laurent indeterminate, we have
-`R(u,w)(v²) = v^(ℓ(w) - ℓ(u)) Rt(u,w)(v - v⁻¹)`. The integer exponent makes sense even
-off Bruhat order, where both sides vanish. As in the construction of
-`CoxeterSystem.rPolynomial`, descent gives existence and injectivity of substitution
-gives consistency for every choice of descent. Here the substitution uses
-`LaurentPolynomial.eval₂_C_T_add_C_mul_T_neg_add_C_injective` after extending coefficients
-to the integers. The uniqueness and degree arguments adapt `TauCeti.RConditions.eq`
-and `TauCeti.RConditions.isMonicOfDegree` to the positive recursion.
+Writing $`\operatorname{Rt}` for the tilde-R family and $`v` for a fresh Laurent indeterminate, we
+have $`R(u,w)(v^2) = v^{\ell(w) - \ell(u)} \operatorname{Rt}(u,w)(v - v^{-1})`. The integer exponent
+makes sense even off Bruhat order, where both sides vanish. As in the construction of
+{name}`CoxeterSystem.rPolynomial`, descent gives existence and injectivity of substitution gives
+consistency for every choice of descent. Here the substitution uses
+{name}`LaurentPolynomial.eval₂_C_T_add_C_mul_T_neg_add_C_injective` after extending coefficients to
+the integers. The uniqueness and degree arguments adapt {name}`TauCeti.RConditions.eq` and
+{name}`TauCeti.RConditions.isMonicOfDegree` to the positive recursion.
 
 ## Main results
 
-* `CoxeterSystem.existsUnique_rtConditions` gives existence and uniqueness.
-* `CoxeterSystem.rtPolynomial_one` gives the values at upper endpoint one.
-  `CoxeterSystem.rtPolynomial_eq_of_isRightDescent` and
-  `CoxeterSystem.rtPolynomial_eq_of_not_isRightDescent` give the two recursion rules.
-* `CoxeterSystem.toLaurent_expand_rPolynomial_eq` gives the change of variables, under which
-  `CoxeterSystem.rtConditions_iff_rConditions` identifies the two characterizations.
-* `TauCeti.RtConditions.isMonicOfDegree` and `TauCeti.RtConditions.coeff_eq_zero_of_mod_two_ne`
-  give degree and parity for every solution.
-* `CoxeterSystem.rtPolynomial_one_simple_mul_simple_mul_simple` computes the polynomial
-  from the identity to a reduced word of the form `s t s`.
+* {forward}`CoxeterSystem.existsUnique_rtConditions` gives existence and uniqueness.
+* {forward}`CoxeterSystem.rtPolynomial_one` gives the values at upper endpoint one.
+  {forward}`CoxeterSystem.rtPolynomial_eq_of_isRightDescent` and
+  {forward}`CoxeterSystem.rtPolynomial_eq_of_not_isRightDescent` give the two recursion rules.
+* {forward}`CoxeterSystem.toLaurent_expand_rPolynomial_eq` gives the change of variables, under
+  which {forward}`CoxeterSystem.rtConditions_iff_rConditions` identifies the two characterizations.
+* {forward}`TauCeti.RtConditions.isMonicOfDegree` and
+  {forward}`TauCeti.RtConditions.coeff_eq_zero_of_mod_two_ne` give degree and parity for every
+  solution.
+* {forward}`CoxeterSystem.rtPolynomial_one_simple_mul_simple_mul_simple` computes the polynomial
+  from the identity to a reduced word of the form $`s t s`.
 
 ## References
 
-A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
 Propositions 5.3.1–5.3.2, pp. 140–141, for the tilde-R normalization.
 For the original R-polynomials see D. Kazhdan and G. Lusztig,
-*Representations of Coxeter groups and Hecke algebras*, Invent. Math. 53 (1979), 165–184.
+_Representations of Coxeter groups and Hecke algebras_, Invent. Math. 53 (1979), 165–184.
 -/
 
 public section
@@ -57,7 +61,7 @@ variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 namespace TauCeti
 
 /-- Bruhat support, diagonal normalization and right-descent recursion of the
-tilde-R polynomials, with `X` standing for `q`. -/
+tilde-R polynomials, with {name}`X` standing for $`q`. -/
 structure RtConditions (Rt : W → W → ℕ[X]) : Prop where
   /-- The family vanishes outside Bruhat order. -/
   zero_of_not_bruhatLE : ∀ u w, ¬cs.BruhatLE u w → Rt u w = 0
@@ -85,7 +89,7 @@ open TauCeti
 
 variable {cs}
 
-/-- Rescaling the ordinary R-polynomial at `v²` removes the length factor. -/
+/-- Rescaling the ordinary R-polynomial at $`v^2` removes the length factor. -/
 private noncomputable def rtLaurent (cs : CoxeterSystem M W) (u w : W) : ℤ[T;T⁻¹] :=
   T ((cs.length u : ℤ) - cs.length w) * toLaurent (expand ℤ 2 (cs.rPolynomial u w))
 
@@ -135,8 +139,8 @@ private theorem exists_eval₂_eq_rtLaurent (u w : W) :
 variable (cs)
 
 /-- The tilde-R polynomial, characterized by the positive descent recursion
-(`CoxeterSystem.rtConditions_rtPolynomial`) or by Laurent substitution
-(`CoxeterSystem.rtPolynomial_eq_iff`). -/
+({forward}`CoxeterSystem.rtConditions_rtPolynomial`) or by Laurent substitution
+({forward}`CoxeterSystem.rtPolynomial_eq_iff`). -/
 noncomputable def rtPolynomial (u w : W) : ℕ[X] :=
   (exists_eval₂_eq_rtLaurent (cs := cs) u w).choose
 
@@ -158,13 +162,14 @@ private theorem rtPolynomial_eq_iff_eval₂ {u w : W} {p : ℕ[X]} :
     sub_eq_add_neg] using e
 
 /-- A natural polynomial is the tilde-R polynomial exactly when the Laurent normalization
-recovers the ordinary R-polynomial at `v²`. -/
+recovers the ordinary R-polynomial at $`v^2`. -/
 theorem rtPolynomial_eq_iff {u w : W} {p : ℕ[X]} :
     cs.rtPolynomial u w = p ↔ toLaurent (expand ℤ 2 (cs.rPolynomial u w)) =
       T ((cs.length w : ℤ) - cs.length u) * p.eval₂ (Nat.castRingHom ℤ[T;T⁻¹]) (T 1 - T (-1)) := by
   rw [rtPolynomial_eq_iff_eval₂, rtLaurent, mul_left_eq_iff_eq_invOf_mul, invOf_T, neg_sub]
 
-/-- The Laurent-polynomial identity relating R and tilde-R, with `T 1` the variable `v`. -/
+/-- The Laurent-polynomial identity relating R and tilde-R, with {lean}`(T 1 : ℤ[T;T⁻¹])` the
+variable $`v`. -/
 theorem toLaurent_expand_rPolynomial_eq (cs : CoxeterSystem M W) (u w : W) :
     toLaurent (expand ℤ 2 (cs.rPolynomial u w)) = T ((cs.length w : ℤ) - cs.length u) *
       (cs.rtPolynomial u w).eval₂ (Nat.castRingHom ℤ[T;T⁻¹]) (T 1 - T (-1)) :=
@@ -343,7 +348,7 @@ theorem rtConditions_iff_rConditions {Rt : W → W → ℕ[X]} {R : W → W → 
   rw [cs.rConditions_rPolynomial.eval_one] at he
   exact_mod_cast he
 
-/-- On a Bruhat interval of length one the tilde-R polynomial is `q`. -/
+/-- On a Bruhat interval of length one the tilde-R polynomial is $`q`. -/
 theorem BruhatLE.rtPolynomial_eq_X {u w : W} (h : cs.BruhatLE u w)
     (hlen : cs.length w - cs.length u = 1) : cs.rtPolynomial u w = X := by
   have hmon := cs.rtConditions_rtPolynomial.isMonicOfDegree h
@@ -352,11 +357,11 @@ theorem BruhatLE.rtPolynomial_eq_X {u w : W} (h : cs.BruhatLE u w)
   simpa only [hzero, Polynomial.C_0, add_zero] using
     hmon.monic.eq_X_add_C (hmon.natDegree_eq.trans hlen)
 
-/-- The tilde-R polynomial from the identity to a simple reflection is `q`. -/
+/-- The tilde-R polynomial from the identity to a simple reflection is $`q`. -/
 @[simp↓] theorem rtPolynomial_one_simple (i : B) : cs.rtPolynomial 1 (cs.simple i) = X :=
   (cs.one_bruhatLE _).rtPolynomial_eq_X (by simp)
 
-/-- A reduced word of the form `s t s` contributes the two terms `q³ + q` from the identity. -/
+/-- A reduced word of the form $`s t s` contributes the two terms $`q^3 + q` from the identity. -/
 theorem rtPolynomial_one_simple_mul_simple_mul_simple {i j : B}
     (hlen : cs.length (cs.simple i * cs.simple j * cs.simple i) = 3) :
     cs.rtPolynomial 1 (cs.simple i * cs.simple j * cs.simple i) = X ^ 3 + X := by

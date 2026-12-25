@@ -6,34 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.DoubleCoset.Orbits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of maps between orbit spaces
 
-For any subgroup `K` of `H`, `Subgroup.exists_orbit_eq_iUnion_orbit_map` writes each
-`H`-orbit as a union of orbits under `K.map H.subtype`. It selects one point of the
-original orbit for each coset in `H ⧸ K`.
+For any subgroup $`K` of $`H`, {forward}`Subgroup.exists_orbit_eq_iUnion_orbit_map` writes each
+$`H`-orbit as a union of orbits under {name}`Subgroup.map` of $`K` along {name}`Subgroup.subtype` of
+$`H`. It selects one point of the original orbit for each coset in $`H / K`.
 
-If `H` has finite index in `K`, every fibre of the map from `H`-orbits to `K`-orbits
-is finite. The cosets of `H` in `K` cover each fibre by translating a representative of
+If $`H` has finite index in $`K`, every fibre of the map from $`H`-orbits to $`K`-orbits
+is finite. The cosets of $`H` in $`K` cover each fibre by translating a representative of
 the larger orbit. This applies even when the ambient action has nontrivial stabilizers.
-So there are finitely many `H`-orbits when there are finitely many `K`-orbits, and the number
-of `H`-orbits is at most the number of `K`-orbits times the relative index.
+So there are finitely many $`H`-orbits when there are finitely many $`K`-orbits, and the number
+of $`H`-orbits is at most the number of $`K`-orbits times the relative index.
 
-When the stabilizer of the representative acts trivially on the coset space, distinct
-cosets give distinct `H`-orbits. The resulting equivalence counts the fibre by the
-subgroup index, with no finite-index assumption. For an infinite index, both `Nat.card`
-and the index are zero. In particular, for an action with trivial stabilizers every `K`-orbit
-consists of exactly `[K : H]` orbits of `H` (`TauCeti.natCard_preimage_map_of_le_orbitRel`). When
-the stabilizers act trivially at every point, the number of `H`-orbits is the number of
-`K`-orbits times the relative index (`TauCeti.natCard_orbitRelQuotient_eq_relIndex_mul`).
+When the stabilizer of the representative acts trivially on the coset space, distinct cosets give
+distinct $`H`-orbits. The resulting equivalence counts the fibre by the subgroup index, with no
+finite-index assumption. For an infinite index, both {name}`Nat.card` and the index are zero. In
+particular, for an action with trivial stabilizers every $`K`-orbit consists of exactly $`[K : H]`
+orbits of $`H` ({forward}`TauCeti.natCard_preimage_map_of_le_orbitRel`). When the stabilizers act
+trivially at every point, the number of $`H`-orbits is the number of $`K`-orbits times the relative
+index ({forward}`TauCeti.natCard_orbitRelQuotient_eq_relIndex_mul`).
 
 In general, the stabilizer of the representative acts on the coset space, and its orbit
 space is exactly the fibre of the map between orbit spaces. Thus two cosets give the same
 point of the fibre precisely when they lie in the same stabilizer orbit. In geometric
 applications satisfying the relevant hypotheses, these identifications can describe
-ramification. Summing over the `K`-orbits counts the `H`-orbits
-(`TauCeti.natCard_orbitRelQuotient_eq_finsum`).
+ramification. Summing over the $`K`-orbits counts the $`H`-orbits
+({forward}`TauCeti.natCard_orbitRelQuotient_eq_finsum`).
 -/
 
 public noncomputable section
@@ -44,7 +47,7 @@ namespace TauCeti
 
 variable {G X : Type*} [Group G] [MulAction G X]
 
-/-- A coset determines a point in the fibre over the orbit of `x`. -/
+/-- A coset determines a point in the fibre over the orbit of {lean}`x`. -/
 noncomputable def cosetToOrbitRelMapFiber {H K : Subgroup G} (h : H ≤ K) (x : X) :
     K ⧸ H.subgroupOf K →
       {q : orbitRel.Quotient H X //
@@ -87,8 +90,9 @@ theorem cosetToOrbitRelMapFiber_surjective {H K : Subgroup G} (h : H ≤ K) (x :
       Quotient.mk'' y := by simpa [Subgroup.smul_def] using heq
   simpa only [Subgroup.coe_inv, inv_inv] using heq'.trans (Quotient.out_eq q.val)
 
-/-- The fibre over the orbit of `x` of the map from `H`-orbits to `K`-orbits is the set of
-`H`-orbits of the translates `k⁻¹ • x`, `k ∈ K`, indexed by the cosets of `H` in `K`. -/
+/-- The fibre over the orbit of {lean}`x` of the map from {lean}`H`-orbits to {lean}`K`-orbits is
+the set of {lean}`H`-orbits of the translates $`k^{-1} \cdot x`, $`k \in K`, indexed by the cosets
+of {lean}`H` in {lean}`K`. -/
 theorem preimage_map_of_le_mk_eq_range_orbitOfCosetTranslate {H K : Subgroup G} (h : H ≤ K)
     (x : X) :
     Setoid.map_of_le (TauCeti.MulAction.orbitRel_le_of_subgroup_le (X := X) h) ⁻¹'
@@ -132,8 +136,8 @@ theorem finite_orbitRelQuotient_of_le {H K : Subgroup G} (h : H ≤ K) [H.IsFini
   Finite.of_equiv _ (Equiv.sigmaFiberEquiv
     (Setoid.map_of_le (TauCeti.MulAction.orbitRel_le_of_subgroup_le (X := X) h)))
 
-/-- Restricting the action from `K` to `J` increases the orbit count by at most a factor
-of `[K : J]`. The inequality uses the convention `Nat.card = 0` for infinite types. -/
+/-- Restricting the action from {lean}`K` to {lean}`J` increases the orbit count by at most a factor
+of $`[K : J]`. The inequality uses the convention {lean}`Nat.card = 0` for infinite types. -/
 theorem natCard_orbitRelQuotient_le_mul_relIndex {J K : Subgroup G} (hJK : J ≤ K)
     [J.IsFiniteRelIndex K] :
     Nat.card (orbitRel.Quotient J X) ≤ Nat.card (orbitRel.Quotient K X) * J.relIndex K := by
@@ -161,8 +165,8 @@ theorem natCard_orbitRelQuotient_le_mul_relIndex {J K : Subgroup G} (hJK : J ≤
     have := not_finite_iff_infinite.mp hfin'
     simp [Nat.card_eq_zero_of_infinite]
 
-/-- The fibre over the orbit of `x` is the orbit space for the action of the stabilizer of
-`x` on the cosets of the smaller subgroup.
+/-- The fibre over the orbit of {lean}`x` is the orbit space for the action of the stabilizer of
+{lean}`x` on the cosets of the smaller subgroup.
 
 The stabilizer acts by left translation. Two cosets determine the same smaller-subgroup
 orbit precisely when they lie in the same stabilizer orbit. -/
@@ -245,9 +249,9 @@ theorem card_fiber_orbitRel_map_of_stabilizer_le_normalCore {H K : Subgroup G} (
   rw [← Nat.card_congr (cosetsEquivOrbitRelMapFiber h x hx)]
   exact (H.subgroupOf K).index_eq_card.symm
 
-/-- **Each `K`-orbit consists of `[K : H]` orbits of `H`.** For an action with trivial
-stabilizers and `H ≤ K`, the fibres of the map from `H`-orbits to `K`-orbits have `[K : H]`
-elements: the stabilizers are trivial, so they lie in the normal core. -/
+/-- *Each {lean}`K`-orbit consists of $`[K : H]` orbits of {lean}`H`.* For an action with trivial
+stabilizers and $`H \le K`, the fibres of the map from {lean}`H`-orbits to {lean}`K`-orbits have
+$`[K : H]` elements: the stabilizers are trivial, so they lie in the normal core. -/
 theorem natCard_preimage_map_of_le_orbitRel [IsCancelSMul G X] {H K : Subgroup G} (h : H ≤ K)
     (ω : orbitRel.Quotient K X) :
     Nat.card (Setoid.map_of_le (TauCeti.MulAction.orbitRel_le_of_subgroup_le (X := X) h) ⁻¹'
@@ -261,10 +265,11 @@ theorem natCard_preimage_map_of_le_orbitRel [IsCancelSMul G X] {H K : Subgroup G
       Set.mem_preimage.trans Set.mem_singleton_iff)).trans
         (card_fiber_orbitRel_map_of_stabilizer_le_normalCore h x hx)
 
-/-- **Counting orbits through the fibres.** If `H ≤ K` has finite index, then for any
-representatives `c q` of the `K`-orbits `q`, the number of `H`-orbits is the sum over `q` of the
-number of orbits of the stabilizer of `c q` in `K` on `K ⧸ H`. With the convention
-`Nat.card = 0` for infinite types, both sides vanish when there are infinitely many `K`-orbits. -/
+/-- *Counting orbits through the fibres.* If $`H \le K` has finite index, then for any
+representatives $`c(q)` of the {lean}`K`-orbits $`q`, the number of {lean}`H`-orbits is the sum over
+$`q` of the number of orbits of the stabilizer of $`c(q)` in {lean}`K` on $`K / H`. With the
+convention {lean}`Nat.card = 0` for infinite types, both sides vanish when there are infinitely many
+{lean}`K`-orbits. -/
 theorem natCard_orbitRelQuotient_eq_finsum {H K : Subgroup G} (h : H ≤ K) [H.IsFiniteRelIndex K]
     (c : orbitRel.Quotient K X → X) (hc : ∀ q, Quotient.mk'' (c q) = q) :
     Nat.card (orbitRel.Quotient H X) =
@@ -283,10 +288,10 @@ theorem natCard_orbitRelQuotient_eq_finsum {H K : Subgroup G} (h : H ≤ K) [H.I
     rw [Nat.card_eq_zero_of_infinite, finsum_of_infinite_support]
     exact Set.infinite_univ.mono fun q _ ↦ Nat.card_pos.ne'
 
-/-- **Counting orbits when the stabilizers act trivially.** If every stabilizer in `K` lies in
-the normal core of `H` in `K`, the number of `H`-orbits is `[K : H]` times the number of
-`K`-orbits. No finiteness is assumed: with the convention `Nat.card = 0` for infinite types, both
-sides vanish when either factor on the right is infinite. -/
+/-- *Counting orbits when the stabilizers act trivially.* If every stabilizer in {lean}`K` lies in
+the normal core of {lean}`H` in {lean}`K`, the number of {lean}`H`-orbits is $`[K : H]` times the
+number of {lean}`K`-orbits. No finiteness is assumed: with the convention {lean}`Nat.card = 0` for
+infinite types, both sides vanish when either factor on the right is infinite. -/
 theorem natCard_orbitRelQuotient_eq_relIndex_mul {H K : Subgroup G} (h : H ≤ K)
     (hx : ∀ x : X, stabilizer K x ≤ (H.subgroupOf K).normalCore) :
     Nat.card (orbitRel.Quotient H X) = H.relIndex K * Nat.card (orbitRel.Quotient K X) := by
@@ -300,8 +305,8 @@ theorem natCard_orbitRelQuotient_eq_relIndex_mul {H K : Subgroup G} (h : H ≤ K
 end TauCeti
 
 open Set in
-/-- For a subgroup `K` of `H`, an `H`-orbit is the union of the smaller orbits
-based at points of that orbit, indexed by the cosets of `K` in `H`. -/
+/-- For a subgroup {lean}`K` of {lean}`H`, an {lean}`H`-orbit is the union of the smaller orbits
+based at points of that orbit, indexed by the cosets of {lean}`K` in {lean}`H`. -/
 theorem Subgroup.exists_orbit_eq_iUnion_orbit_map {G X : Type*} [Group G] [MulAction G X]
     (H : Subgroup G) (K : Subgroup H) (y : X) :
     ∃ x : H ⧸ K → X, (∀ c, x c ∈ orbit H y) ∧

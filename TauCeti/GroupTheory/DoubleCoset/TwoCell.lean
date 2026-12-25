@@ -8,24 +8,28 @@ module
 public import Mathlib.GroupTheory.DoubleCoset
 
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of double cosets in a two-cell decomposition
 
-Suppose the group `G` is the union of a subgroup `B` and a single double coset `B n B` with
-`n² ∈ B`, as happens for the Bruhat decomposition of a group of Lie rank one. Then left
-multiplication by the big cell `B n B` sends a double coset `B w B`, with `w ∈ B` or `w ∈ n B`,
-into the union of `B (n w) B` and `B w B`. This is the multiplication axiom of a Tits system of
-rank one.
+Suppose the group $`G` is the union of a subgroup $`B` and a single double coset $`B n B` with
+$`n^2 \in B`, as happens for the Bruhat decomposition of a group of Lie rank one. Then left
+multiplication by the big cell $`B n B` sends a double coset $`B w B`, with $`w \in B` or
+$`w \in n B`, into the union of $`B (n w) B` and $`B w B`. This is the multiplication axiom of a
+Tits system of rank one.
 
 ## Main statements
 
-* `Subgroup.doubleCoset_mul_doubleCoset_subset_union`: in a two-cell decomposition
-  `G = B ∪ B n B` with `n² ∈ B`, the product `(B n B) (B w B)` lies in `B (n w) B ∪ B w B`.
+* {forward}`Subgroup.doubleCoset_mul_doubleCoset_subset_union`: in a two-cell decomposition
+  $`G = B \cup B n B` with $`n^2 \in B`, the product $`(B n B) (B w B)` lies in
+  $`B (n w) B \cup B w B`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Section 29.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Section 29.1.
 -/
 
 public section
@@ -38,9 +42,9 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- In the presence of a two-cell decomposition `G = B ∪ B n B` with `n² ∈ B`, left
-multiplication of a cell `B w B`, where `w ∈ B` or `w ∈ n B`, by `B n B` produces at most
-`B (n w) B` and `B w B`. -/
+/-- In the presence of a two-cell decomposition $`G = B \cup B n B` with $`n^2 \in B`, left
+multiplication of a cell $`B w B`, where $`w \in B` or $`w \in n B`, by $`B n B` produces at most
+$`B (n w) B` and $`B w B`. -/
 theorem doubleCoset_mul_doubleCoset_subset_union (B : Subgroup G) {n w : G} (hn : n * n ∈ B)
     (hw : w ∈ B ∨ n⁻¹ * w ∈ B) (hbruhat : ∀ g : G, g ∈ B ∨ g ∈ doubleCoset n B B) :
     doubleCoset n B B * doubleCoset w B B ⊆ doubleCoset (n * w) B B ∪ doubleCoset w B B := by

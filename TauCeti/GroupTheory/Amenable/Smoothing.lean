@@ -7,25 +7,30 @@ module
 
 public import TauCeti.GroupTheory.Amenable.Linfty
 public import TauCeti.GroupTheory.Amenable.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Smoothed extensions of invariant means to Haar `L∞`
+# Smoothed extensions of invariant means to Haar $`L^\infty`
 
-For a mean `m` on `UCB G` and an integrable kernel `h`, `m.smoothing h` is the continuous
-functional `φ ↦ m (h ⋆ φ)` on Haar `L∞`. It is positive when `h` is nonnegative and normalized
-when `h` has integral one. If `m` is left invariant, its value on the class of a `UCB` function
-`f` is `(∫ h) * m f`. Thus every nonnegative integral-one kernel gives a norm-one positive
-extension of `m` to `L∞`.
+For a mean $`m` on $`\operatorname{UCB}(G)` and an integrable kernel $`h`,
+{forward}`TauCeti.Mean.smoothing` applied to $`m` and $`h` is the continuous functional
+$`\varphi \mapsto m(h \star \varphi)` on Haar $`L^\infty`. It is positive when $`h` is nonnegative
+and normalized when $`h` has integral one. If $`m` is left invariant, its value on the class of a
+{forward_lean (ns := TauCeti.Mean.IsLeftInvariant)}`UCB` function $`f` is
+$`\left(\int h\right) \cdot m(f)`. Thus every nonnegative integral-one kernel gives a norm-one
+positive extension of $`m` to $`L^\infty`.
 
 These are extensions as linear functionals: this file does not assert that they are invariant
-on all of `L∞`, or that they are independent of the kernel. The restriction identity is the
+on all of $`L^\infty`, or that they are independent of the kernel. The restriction identity is the
 starting point for comparing those smoothed functionals.
 
 No σ-finiteness, countability, or separation hypothesis is imposed on the locally compact group.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix G, proof of
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix G, proof of
   Theorem G.3.1.
 -/
 
@@ -42,9 +47,9 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   [LocallyCompactSpace G] [MeasurableSpace G] [BorelSpace G] {μ : Measure G}
   [μ.IsHaarMeasure] [μ.Regular]
 
-/-- The continuous functional on Haar `L∞` obtained by smoothing with `h` and applying `m`.
-For a nonnegative integral-one kernel and an invariant `m`, it is a positive normalized
-extension of `m`; invariance on `L∞` is not part of this definition. -/
+/-- The continuous functional on Haar $`L^\infty` obtained by smoothing with {lean}`h` and applying
+{lean}`m`. For a nonnegative integral-one kernel and an invariant {lean}`m`, it is a positive
+normalized extension of {lean}`m`; invariance on $`L^\infty` is not part of this definition. -/
 def smoothing (m : Mean G) (h : Lp ℝ 1 μ) : Lp ℝ ∞ μ →L[ℝ] ℝ :=
   m.toContinuousLinearMap.comp (Lp.convolutionUCB h)
 
@@ -53,14 +58,14 @@ theorem smoothing_apply (m : Mean G) (h : Lp ℝ 1 μ) (φ : Lp ℝ ∞ μ) :
     m.smoothing h φ = m (Lp.convolutionUCB h φ) := by
   simp [smoothing]
 
-/-- The norm of the smoothed functional is at most the `L¹` norm of the kernel. -/
+/-- The norm of the smoothed functional is at most the $`L^1` norm of the kernel. -/
 theorem norm_smoothing_le (m : Mean G) (h : Lp ℝ 1 μ) : ‖m.smoothing h‖ ≤ ‖h‖ := by
   calc
     ‖m.smoothing h‖ ≤ ‖m.toContinuousLinearMap‖ * ‖Lp.convolutionUCB h‖ :=
       ContinuousLinearMap.opNorm_comp_le _ _
     _ ≤ ‖h‖ := by simpa using Lp.norm_convolutionUCB_le h
 
-/-- The smoothed functional depends continuously on its kernel in the `L¹` norm. -/
+/-- The smoothed functional depends continuously on its kernel in the $`L^1` norm. -/
 theorem continuous_smoothing (m : Mean G) :
     Continuous (smoothing m : Lp ℝ 1 μ → Lp ℝ ∞ μ →L[ℝ] ℝ) := by
   exact ((ContinuousLinearMap.compL ℝ (Lp ℝ ∞ μ) (UCB G) ℝ)
@@ -72,7 +77,7 @@ theorem smoothing_nonneg (m : Mean G) {h : Lp ℝ 1 μ} (hh : 0 ≤ h)
   simpa using m.toPositiveLinearMap.map_nonneg (Lp.convolutionUCB_nonneg hh hφ)
 
 /-- The positive linear functional obtained by smoothing with a nonnegative kernel and
-applying `m`. Normalization of the kernel is not required. -/
+applying {lean}`m`. Normalization of the kernel is not required. -/
 def smoothingPositive (m : Mean G) {h : Lp ℝ 1 μ} (hh : 0 ≤ h) :
     Lp ℝ ∞ μ →ₚ[ℝ] ℝ :=
   PositiveLinearMap.mk₀ (m.smoothing h).toLinearMap (fun _ hφ => m.smoothing_nonneg hh hφ)
@@ -89,7 +94,7 @@ theorem smoothing_one (m : Mean G) (h : Lp ℝ 1 μ) :
     m.smoothing h 1 = ∫ y, h y ∂μ := by
   simp [map_smul]
 
-/-- An invariant mean applied after smoothing a `UCB` function gives its original value,
+/-- An invariant mean applied after smoothing a {name}`UCB` function gives its original value,
 multiplied by the integral of the kernel. The kernel need not be nonnegative. -/
 theorem IsLeftInvariant.smoothing_toLpTop {m : Mean G} (hm : m.IsLeftInvariant)
     (h : Lp ℝ 1 μ) (f : UCB G) :
@@ -114,8 +119,8 @@ theorem norm_smoothing (m : Mean G) {h : Lp ℝ 1 μ} (hh : 0 ≤ h)
     _ ≤ ‖m.smoothing h‖ := mul_le_of_le_one_right (norm_nonneg _) hu
 
 /-- For an invariant mean, restriction of the normalized positive smoothed functional back to
-`UCB` recovers the original mean. This is an extension statement, not an invariance statement
-on all of `L∞`. -/
+{name}`UCB` recovers the original mean. This is an extension statement, not an invariance statement
+on all of $`L^\infty`. -/
 theorem IsLeftInvariant.ofLpTop_smoothing {m : Mean G} (hm : m.IsLeftInvariant)
     {h : Lp ℝ 1 μ} (hh : 0 ≤ h) (h₁ : ∫ y, h y ∂μ = 1) :
     Mean.ofLpTop (m.smoothingPositive hh)

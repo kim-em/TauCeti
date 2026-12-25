@@ -16,88 +16,104 @@ import Mathlib.Algebra.BigOperators.Field
 -- Proof-only: `Set.Finite.preimage'`, for the kernel of a composite.
 import Mathlib.Data.Set.Finite.Lattice
 import TauCeti.Algebra.BigOperators.Finset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A nonempty fiber of a group homomorphism is a copy of the kernel
 
-A nonempty fiber of `f` is a coset of `ker f`. Mathlib's `AddMonoidHom.fiberEquivKer` says this in
-the set-preimage form `f ⁻¹' {f a}`, with the attained value written as a value of `f`, and over an
-additive *group*. A caller usually meets the fiber as the subtype `{a // f a = b}` instead and
-holds `f a = b` separately, and a kernel asks only `AddZeroClass` of the codomain, so
-`subtypeFiberEquivKer` is built here at that generality: `x ↦ -a + x`, with `a + ·` back. Six
-consequences follow from it: a nonempty fiber is counted, every fiber is counted by whether its
-value is in the range, every fiber is made finite, and a sum over a nonempty fiber is reindexed as
-a sum over the kernel; summing `g ∘ f` along a surjective `f` counts each value of `g` as often as
-the kernel has elements; and the preimage of a set under a surjective `f` is counted as the set
-times the kernel.
+A nonempty fiber of $`f` is a coset of $`\ker f`. Mathlib's
+{name (scope := "Mathlib.GroupTheory.Coset.Basic")}`AddMonoidHom.fiberEquivKer` says this in the
+set-preimage form {forward_lean}`f ⁻¹' {f a}`, with the attained value written as a value of $`f`,
+and over an additive _group_. A caller usually meets the fiber as the subtype $`\{a \mid f(a) = b\}`
+instead and holds $`f(a) = b` separately, and a kernel asks only {name}`AddZeroClass` of the
+codomain, so {forward}`AddMonoidHom.subtypeFiberEquivKer` is built here at that generality:
+$`x \mapsto -a + x`, with $`a + \cdot` back. Six consequences follow from it: a nonempty fiber is
+counted, every fiber is counted by whether its value is in the range, every fiber is made finite,
+and a sum over a nonempty fiber is reindexed as a sum over the kernel; summing $`g \circ f` along a
+surjective $`f` counts each value of $`g` as often as the kernel has elements; and the preimage of a
+set under a surjective $`f` is counted as the set times the kernel.
 
 Finiteness and the count by range membership need no preimage: an empty fiber is finite as well,
-and its count is `0`, so these statements are available before any point of the fiber is known,
-which is what a caller quantifying over all values of `f` wants.
+and its count is $`0`, so these statements are available before any point of the fiber is known,
+which is what a caller quantifying over all values of $`f` wants.
 
-The multiplication map `n • ·` of an additive commutative group is the case the counting arguments
-for isogenies use: each of its nonempty fibers has as many elements as the `n`-torsion. Emptiness
-is not excluded by fiat — `n • ·` need not be surjective. The other cardinality results
-and the reindexing results therefore take a point in the fiber as an argument.
+The multiplication map $`n \cdot \cdot` of an additive commutative group is the case the counting
+arguments for isogenies use: each of its nonempty fibers has as many elements as the $`n`-torsion.
+Emptiness is not excluded by fiat — $`n \cdot \cdot` need not be surjective. The other cardinality
+results and the reindexing results therefore take a point in the fiber as an argument.
 
 ## Main results
 
-* `AddMonoidHom.subtypeFiberEquivKer` (and `MonoidHom.subtypeFiberEquivKer`): the fiber over an
-  attained value, as a subtype, is equivalent to the kernel, translating by `-a` and its inverse
-  by `a`.
-* `AddMonoidHom.apply_eq_apply_iff_exists_vadd_eq` (and
-  `MonoidHom.apply_eq_apply_iff_exists_smul_eq`): the fibers are the orbits of the kernel, acting
-  by translation.
-* `AddMonoidHom.existsUnique_preimage_iff_ker_eq_bot` (and its multiplicative form):
+* {forward}`AddMonoidHom.subtypeFiberEquivKer` (and {forward}`MonoidHom.subtypeFiberEquivKer`): the
+  fiber over an attained value, as a subtype, is equivalent to the kernel, translating by $`-a` and
+  its inverse by $`a`.
+* {forward}`AddMonoidHom.apply_eq_apply_iff_exists_vadd_eq` (and
+  {forward}`MonoidHom.apply_eq_apply_iff_exists_smul_eq`): the fibers are the orbits of the kernel,
+  acting by translation.
+* {forward}`AddMonoidHom.existsUnique_preimage_iff_ker_eq_bot` (and its multiplicative form):
   an inhabited fiber is unique exactly when the kernel is trivial.
-* `AddMonoidHom.card_fiber_eq_card_ker` (and `MonoidHom.card_fiber_eq_card_ker`): a nonempty
-  fiber has as many elements as the kernel.
-* `AddMonoidHom.natCard_fiber_eq_ite` (and `MonoidHom.natCard_fiber_eq_ite`): the fiber over `b`
-  has as many elements as the kernel if `b` is in the range, and none otherwise.
-* `AddMonoidHom.finite_fiber` (and `MonoidHom.finite_fiber`): every fiber is finite when the
-  kernel is.
-* `AddMonoidHom.finite_ker_comp` (and `MonoidHom.finite_ker_comp`): the kernel of a composite is
-  finite when both kernels are.
-* `AddMonoidHom.sum_fiber_eq_sum_ker_add_left` (and
-  `MonoidHom.prod_fiber_eq_prod_ker_mul_left`): summing an arbitrary function over a nonempty fiber
-  is summing its values on `a + t` over the kernel.
-* `AddMonoidHom.sum_comp_of_surjective` (and `MonoidHom.prod_comp_of_surjective`): summing
-  `g ∘ f` along a surjective homomorphism counts each value of `g` as often as the kernel.
-* `AddMonoidHom.natCard_preimage_of_surjective` (and `MonoidHom.natCard_preimage_of_surjective`):
-  the preimage of a set under a surjective homomorphism has as many elements as the set times the
+* {forward}`AddMonoidHom.card_fiber_eq_card_ker` (and {forward}`MonoidHom.card_fiber_eq_card_ker`):
+  a nonempty fiber has as many elements as the kernel.
+* {forward}`AddMonoidHom.natCard_fiber_eq_ite` (and {forward}`MonoidHom.natCard_fiber_eq_ite`): the
+  fiber over $`b` has as many elements as the kernel if $`b` is in the range, and none otherwise.
+* {forward}`AddMonoidHom.finite_fiber` (and {forward}`MonoidHom.finite_fiber`): every fiber is
+  finite when the kernel is.
+* {forward}`AddMonoidHom.finite_ker_comp` (and {forward}`MonoidHom.finite_ker_comp`): the kernel of
+  a composite is finite when both kernels are.
+* {forward}`AddMonoidHom.sum_fiber_eq_sum_ker_add_left` (and
+  {forward}`MonoidHom.prod_fiber_eq_prod_ker_mul_left`): summing an arbitrary function over a
+  nonempty fiber is summing its values on $`a + t` over the kernel.
+* {forward}`AddMonoidHom.sum_comp_of_surjective` (and {forward}`MonoidHom.prod_comp_of_surjective`):
+  summing $`g \circ f` along a surjective homomorphism counts each value of $`g` as often as the
   kernel.
-* `MonoidHom.card_filter_ker_mul_mem` and `MonoidHom.sum_ite_mul_mem_over_ker`: count and sum
-  the contributions from a finite subset of a fiber along a left translate of the kernel.
-* `TauCeti.card_zsmul_fiber_eq_card_zsmul_eq_zero`: the same for `n • ·` on an additive commutative
-  group, with the kernel written as the `n`-torsion.
-* `AddMonoidHom.expect_comp_of_surjective`: the mean of `φ ∘ f` along a surjective homomorphism
-  of finite groups is the mean of `φ`.
+* {forward}`AddMonoidHom.natCard_preimage_of_surjective` (and
+  {forward}`MonoidHom.natCard_preimage_of_surjective`): the preimage of a set under a surjective
+  homomorphism has as many elements as the set times the kernel.
+* {forward}`MonoidHom.card_filter_ker_mul_mem` and {forward}`MonoidHom.sum_ite_mul_mem_over_ker`:
+  count and sum the contributions from a finite subset of a fiber along a left translate of the
+  kernel.
+* {forward}`TauCeti.card_zsmul_fiber_eq_card_zsmul_eq_zero`: the same for $`n \cdot \cdot` on an
+  additive commutative group, with the kernel written as the $`n`-torsion.
+* {forward}`AddMonoidHom.expect_comp_of_surjective`: the mean of $`\varphi \circ f` along a
+  surjective homomorphism of finite groups is the mean of $`\varphi`.
 
 ## Provenance
 
-Generalized from the AINTLIB `HasseWeil` project (`github.com/CBirkbeck/AINTLIB`, Apache-2.0)
-pinned at `a302aeacd86053f9d5f991fbbf664e1cc1051d08`: `HasseWeil/HasseBound/WeilPairing/Fiber.lean`,
-declarations `fiberEquivKer`, `fiber_finite` and `fiber_card_eq_ker_card`, and
-`HasseWeil/HasseBound/WeilPairing/SigmaBridge.lean`, declaration `fiber_sum_eq_ker_sum`. There they
-are stated for an endomorphism of the point group of an elliptic curve; here they hold of any
-homomorphism of groups, the commutative hypothesis appearing only where an unordered product is
-taken. Like the source, the equivalence is built directly: Mathlib's `fiberEquivKer` requires a
-group codomain, while this version only needs `MulOneClass` (additively, `AddZeroClass`). On the
-overlap the two equivalences use the same translations.
+Generalized from the AINTLIB HasseWeil project ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0)
+pinned at [a302aeacd86053f9d5f991fbbf664e1cc1051d08][AINTLIB-a302aea]:
+[HasseWeil/HasseBound/WeilPairing/Fiber.lean][Fiber], declarations
+{name (scope := "Mathlib.GroupTheory.Coset.Basic")}`MonoidHom.fiberEquivKer`, the source's fiber
+finiteness lemma and the source's lemma equating the fiber's cardinality with the kernel's, and
+[HasseWeil/HasseBound/WeilPairing/SigmaBridge.lean][SigmaBridge], declaration the source's lemma
+rewriting a fiber sum as a kernel sum. There they are stated for an endomorphism of the point group
+of an elliptic curve; here they hold of any homomorphism of groups, the commutative hypothesis
+appearing only where an unordered product is taken. Like the source, the equivalence is built
+directly: Mathlib's {name (scope := "Mathlib.GroupTheory.Coset.Basic")}`MonoidHom.fiberEquivKer`
+requires a group codomain, while this version only needs {name}`MulOneClass` (additively,
+{name}`AddZeroClass`). On the overlap the two equivalences use the same translations.
 
-`AddMonoidHom.expect_comp_of_surjective` is the `Finset.expect` form of
-`New.finMean_comp_surjective` of `src/Lib/General/Groups/CharacterTheory.lean` in grh-lean
+{forward}`AddMonoidHom.expect_comp_of_surjective` is the {name}`Finset.expect` form of the
+source's lemma that a mean is unchanged by precomposing with a surjective homomorphism, in the file
+src/Lib/General/Groups/CharacterTheory.lean in grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC).
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-a302aea]: https://github.com/CBirkbeck/AINTLIB/tree/a302aeacd86053f9d5f991fbbf664e1cc1051d08
+[Fiber]: https://github.com/CBirkbeck/AINTLIB/blob/a302aeacd86053f9d5f991fbbf664e1cc1051d08/projects/HasseWeil/HasseWeil/HasseBound/WeilPairing/Fiber.lean
+[SigmaBridge]: https://github.com/CBirkbeck/AINTLIB/blob/a302aeacd86053f9d5f991fbbf664e1cc1051d08/projects/HasseWeil/HasseWeil/HasseBound/WeilPairing/SigmaBridge.lean
 -/
 
 public section
 
-/-- **A nonempty fiber is a copy of the kernel**, in the subtype form: given `ha : f a = b`, the
-fiber over `b` is `a` times the kernel. Mathlib's `MonoidHom.fiberEquivKer` is the same map at
-`[Group H]`, stated on the set preimage `f ⁻¹' {f a}`; the codomain of a kernel needs only
-`MulOneClass`, which is where this is built. -/
+/-- *A nonempty fiber is a copy of the kernel*, in the subtype form: given {lean}`ha : f a = b`, the
+fiber over {lean}`b` is {lean}`a` times the kernel. Mathlib's
+{name (scope := "Mathlib.GroupTheory.Coset.Basic")}`MonoidHom.fiberEquivKer` is the same map at
+{lean}`[Group H]`, stated on the set preimage {lean}`f ⁻¹' {f a}`; the codomain of a kernel needs
+only {name}`MulOneClass`, which is where this is built. -/
 @[to_additive
-/-- **A nonempty fiber is a copy of the kernel**, in the subtype form: given `ha : f a = b`, the
+/-- *A nonempty fiber is a copy of the kernel*, in the subtype form: given `ha : f a = b`, the
 fiber over `b` is `a` plus the kernel. Mathlib's `AddMonoidHom.fiberEquivKer` is the same map at
 `[AddGroup H]`, stated on the set preimage `f ⁻¹' {f a}`; the codomain of a kernel needs only
 `AddZeroClass`, which is where this is built. -/]
@@ -109,17 +125,17 @@ def MonoidHom.subtypeFiberEquivKer {G H : Type*} [Group G] [MulOneClass H] (f : 
   left_inv _ := Subtype.ext (mul_inv_cancel_left a _)
   right_inv _ := Subtype.ext (inv_mul_cancel_left a _)
 
-/-- **The equivalence translates by `a⁻¹`.** -/
+/-- *The equivalence translates by $`a^{-1}`.* -/
 @[to_additive (attr := simp)
-/-- **The equivalence translates by `-a`.** -/]
+/-- *The equivalence translates by `-a`.* -/]
 theorem MonoidHom.subtypeFiberEquivKer_apply {G H : Type*} [Group G] [MulOneClass H]
     (f : G →* H) {b : H} {a : G} (ha : f a = b) (x : {x : G // f x = b}) :
     ((f.subtypeFiberEquivKer ha x : f.ker) : G) = a⁻¹ * (x : G) := by
   simp [MonoidHom.subtypeFiberEquivKer]
 
-/-- **Its inverse translates by `a`.** -/
+/-- *Its inverse translates by {lean}`a`.* -/
 @[to_additive (attr := simp)
-/-- **Its inverse translates by `a`.** -/]
+/-- *Its inverse translates by `a`.* -/]
 theorem MonoidHom.subtypeFiberEquivKer_symm_apply {G H : Type*} [Group G] [MulOneClass H]
     (f : G →* H) {b : H} {a : G} (ha : f a = b) (t : f.ker) :
     (((f.subtypeFiberEquivKer ha).symm t : {x : G // f x = b}) : G) = a * (t : G) := by
@@ -160,10 +176,10 @@ theorem existsUnique_preimage_iff_mem_range_and_ker_eq_bot
 
 end MonoidHom
 
-/-- **The fibers are the orbits of the kernel**, acting by left multiplication: `f x = f y`
-exactly when `y = k * x` for some `k` in the kernel. -/
+/-- *The fibers are the orbits of the kernel*, acting by left multiplication: {lean}`f x = f y`
+exactly when $`y = k \cdot x` for some $`k` in the kernel. -/
 @[to_additive
-/-- **The fibers are the orbits of the kernel**, acting by left translation: `f x = f y`
+/-- *The fibers are the orbits of the kernel*, acting by left translation: `f x = f y`
 exactly when `y = k + x` for some `k` in the kernel. -/]
 theorem MonoidHom.apply_eq_apply_iff_exists_smul_eq {G H : Type*} [Group G] [MulOneClass H]
     (f : G →* H) (x y : G) : f x = f y ↔ ∃ k : f.ker, k • x = y := by
@@ -172,18 +188,18 @@ theorem MonoidHom.apply_eq_apply_iff_exists_smul_eq {G H : Type*} [Group G] [Mul
   · rw [Subgroup.mk_smul, smul_eq_mul, inv_mul_cancel_right]
   · rw [← hk, Subgroup.smul_def, smul_eq_mul, map_mul, MonoidHom.mem_ker.1 k.property, one_mul]
 
-/-- **A nonempty fiber has as many elements as the kernel.** -/
+/-- *A nonempty fiber has as many elements as the kernel.* -/
 @[to_additive
-/-- **A nonempty fiber has as many elements as the kernel.** -/]
+/-- *A nonempty fiber has as many elements as the kernel.* -/]
 theorem MonoidHom.card_fiber_eq_card_ker {G H : Type*} [Group G] [MulOneClass H] (f : G →* H)
     {b : H} {a : G} (ha : f a = b) :
     Nat.card {x : G // f x = b} = Nat.card f.ker :=
   Nat.card_congr (f.subtypeFiberEquivKer ha)
 
-/-- **The size of a fiber.** The fiber over `b` has as many elements as the kernel if `b` is in
-the range, and it is empty otherwise. -/
+/-- *The size of a fiber.* The fiber over {lean}`b` has as many elements as the kernel if {lean}`b`
+is in the range, and it is empty otherwise. -/
 @[to_additive
-/-- **The size of a fiber.** The fiber over `b` has as many elements as the kernel if `b` is in
+/-- *The size of a fiber.* The fiber over `b` has as many elements as the kernel if `b` is in
 the range, and it is empty otherwise. -/]
 theorem MonoidHom.natCard_fiber_eq_ite {G H : Type*} [Group G] [MulOneClass H] (f : G →* H)
     (b : H) [Decidable (b ∈ Set.range f)] :
@@ -194,10 +210,10 @@ theorem MonoidHom.natCard_fiber_eq_ite {G H : Type*} [Group G] [MulOneClass H] (
   · have : IsEmpty {x : G // f x = b} := ⟨fun x ↦ hb ⟨x, x.property⟩⟩
     exact Nat.card_of_isEmpty
 
-/-- **Every fiber is finite when the kernel is.** The empty fiber is covered too, so no preimage
+/-- *Every fiber is finite when the kernel is.* The empty fiber is covered too, so no preimage
 has to be produced first. -/
 @[to_additive
-/-- **Every fiber is finite when the kernel is.** The empty fiber is covered too, so no preimage
+/-- *Every fiber is finite when the kernel is.* The empty fiber is covered too, so no preimage
 has to be produced first. -/]
 theorem MonoidHom.finite_fiber {G H : Type*} [Group G] [MulOneClass H] (f : G →* H) [Finite f.ker]
     (b : H) : Finite {x : G // f x = b} := by
@@ -205,10 +221,10 @@ theorem MonoidHom.finite_fiber {G H : Type*} [Group G] [MulOneClass H] (f : G �
   · infer_instance
   · exact Finite.of_equiv _ (f.subtypeFiberEquivKer ha).symm
 
-/-- **The kernel of a composite is finite when both kernels are.** It is the preimage under `f`
-of the kernel of `g`, and every fiber of `f` is finite. -/
+/-- *The kernel of a composite is finite when both kernels are.* It is the preimage under {lean}`f`
+of the kernel of {lean}`g`, and every fiber of {lean}`f` is finite. -/
 @[to_additive
-/-- **The kernel of a composite is finite when both kernels are.** It is the preimage under `f`
+/-- *The kernel of a composite is finite when both kernels are.* It is the preimage under `f`
 of the kernel of `g`, and every fiber of `f` is finite. -/]
 theorem MonoidHom.finite_ker_comp {G H K : Type*} [Group G] [Group H] [MulOneClass K]
     (g : H →* K) (f : G →* H) (hg : (g.ker : Set H).Finite) (hf : (f.ker : Set G).Finite) :
@@ -216,11 +232,12 @@ theorem MonoidHom.finite_ker_comp {G H K : Type*} [Group G] [Group H] [MulOneCla
   have := hf.to_subtype
   exact hg.preimage' fun b _ ↦ Set.finite_coe_iff.1 (f.finite_fiber b)
 
-/-- **A product over a nonempty fiber is a product over the kernel translated on the left.** For
-a chosen point `a` in the fiber over `b`, the product of `g` over the fiber equals the product of
-`g (a * t)` over the kernel. Both `Fintype` instances are supplied by the caller. -/
+/-- *A product over a nonempty fiber is a product over the kernel translated on the left.* For a
+chosen point {lean}`a` in the fiber over {lean}`b`, the product of {lean}`g` over the fiber equals
+the product of $`g(a \cdot t)` over the kernel. Both {name}`Fintype` instances are supplied by the
+caller. -/
 @[to_additive
-/-- **A sum over a nonempty fiber is a sum over the kernel translated on the left.** For a chosen
+/-- *A sum over a nonempty fiber is a sum over the kernel translated on the left.* For a chosen
 point `a` in the fiber over `b`, the sum of `g` over the fiber equals the sum of `g (a + t)` over
 the kernel. Both `Fintype` instances are supplied by the caller. -/]
 theorem MonoidHom.prod_fiber_eq_prod_ker_mul_left {G H M : Type*} [Group G] [MulOneClass H]
@@ -229,11 +246,11 @@ theorem MonoidHom.prod_fiber_eq_prod_ker_mul_left {G H M : Type*} [Group G] [Mul
     (∏ x : {x : G // f x = b}, g x) = ∏ t : f.ker, g (a * t) :=
   Fintype.prod_equiv (f.subtypeFiberEquivKer ha) _ _ fun _ ↦ by simp
 
-/-- **A product along a surjective homomorphism.** Every fiber of a surjective `f` is a copy of
-its kernel, so the product of `g ∘ f` over `G` is the product of `g` over `H`, raised to the
-order of the kernel. -/
+/-- *A product along a surjective homomorphism.* Every fiber of a surjective {lean}`f` is a copy of
+its kernel, so the product of $`g \circ f` over {lean}`G` is the product of {lean}`g` over
+{lean}`H`, raised to the order of the kernel. -/
 @[to_additive
-/-- **A sum along a surjective homomorphism.** Every fiber of a surjective `f` is a copy of its
+/-- *A sum along a surjective homomorphism.* Every fiber of a surjective `f` is a copy of its
 kernel, so the sum of `g ∘ f` over `G` is the order of the kernel times the sum of `g` over
 `H`. -/]
 theorem MonoidHom.prod_comp_of_surjective {G H M : Type*} [Group G] [MulOneClass H]
@@ -247,11 +264,11 @@ theorem MonoidHom.prod_comp_of_surjective {G H M : Type*} [Group G] [MulOneClass
     ← Finset.prod_const]
   exact Finset.prod_congr rfl fun x _ ↦ by rw [x.property]
 
-/-- **The preimage of a set under a surjective homomorphism** is as large as the set times the
-kernel: over each point of `t` the fiber is a copy of the kernel. As an identity of `Nat.card`s
-this holds for every `t`; when both sides are finite it counts the preimage. -/
+/-- *The preimage of a set under a surjective homomorphism* is as large as the set times the kernel:
+over each point of {lean}`t` the fiber is a copy of the kernel. As an identity of {name}`Nat.card`s
+this holds for every {lean}`t`; when both sides are finite it counts the preimage. -/
 @[to_additive
-/-- **The preimage of a set under a surjective homomorphism** is as large as the set times the
+/-- *The preimage of a set under a surjective homomorphism* is as large as the set times the
 kernel: over each point of `t` the fiber is a copy of the kernel. As an identity of `Nat.card`s
 this holds for every `t`; when both sides are finite it counts the preimage. -/]
 theorem MonoidHom.natCard_preimage_of_surjective {G H : Type*} [Group G] [MulOneClass H]
@@ -269,8 +286,9 @@ open Finset
 
 variable {G H : Type*} [Group G] [MulOneClass H] [Fintype G] [DecidableEq G] [DecidableEq H]
 
-/-- If `B` is contained in the fiber of `π` over `c`, then left multiplication by `g` maps
-exactly `B.card` kernel elements into `B` when `π g = c`, and none otherwise. -/
+/-- If {lean}`B` is contained in the fiber of {lean}`π` over {lean}`c`, then left multiplication by
+{lean}`g` maps exactly {lean}`B.card` kernel elements into {lean}`B` when {lean}`π g = c`, and none
+otherwise. -/
 theorem card_filter_ker_mul_mem (π : G →* H) (B : Finset G) {c : H}
     (hB : ∀ b ∈ B, π b = c) (g : G) :
     ((univ.filter fun t ↦ π t = 1).filter fun t ↦ g * t ∈ B).card =
@@ -291,8 +309,9 @@ theorem card_filter_ker_mul_mem (π : G →* H) (B : Finset G) {c : H}
     exact he (by simpa [ht1] using hB _ htB)
 
 /-- Sum a two-valued function over a left translate of the kernel. Each element contributes
-`v` by default, with an extra `u - v` when its translate lies in `B`. If `B` lies in the fiber
-over `c`, the correction occurs `B.card` times when `π g = c` and never otherwise. -/
+{lean}`v` by default, with an extra $`u - v` when its translate lies in {lean}`B`. If {lean}`B` lies
+in the fiber over {lean}`c`, the correction occurs {lean}`B.card` times when {lean}`π g = c` and
+never otherwise. -/
 theorem sum_ite_mul_mem_over_ker {M : Type*} [AddCommGroup M] (π : G →* H) (B : Finset G)
     {c : H} (hB : ∀ b ∈ B, π b = c) (g : G) (u v : M) :
     let A := univ.filter fun t ↦ π t = 1
@@ -304,8 +323,9 @@ theorem sum_ite_mul_mem_over_ker {M : Type*} [AddCommGroup M] (π : G →* H) (B
 end MonoidHom
 
 open scoped BigOperators in
-/-- **A mean along a surjective homomorphism.** Every fiber of a surjective `f : G →+ H` of finite
-groups is a copy of its kernel, so the mean of `φ ∘ f` over `G` is the mean of `φ` over `H`. -/
+/-- *A mean along a surjective homomorphism.* Every fiber of a surjective {lean}`f : G →+ H` of
+finite groups is a copy of its kernel, so the mean of $`\varphi \circ f` over {lean}`G` is the mean
+of {lean}`φ` over {lean}`H`. -/
 theorem AddMonoidHom.expect_comp_of_surjective {G H M : Type*} [AddGroup G] [AddZeroClass H]
     [Fintype G] [Fintype H] [AddCommMonoid M] [Module ℚ≥0 M] (f : G →+ H)
     (hf : Function.Surjective f) (φ : H → M) : 𝔼 x, φ (f x) = 𝔼 y, φ y := by
@@ -330,7 +350,7 @@ theorem AddMonoidHom.sum_fiber_one_div_card_of_surjective {G H : Type*} [AddGrou
 
 namespace TauCeti
 
-/-- **A nonempty fiber of `n • ·` has as many elements as the `n`-torsion.** -/
+/-- *A nonempty fiber of $`n \cdot \cdot` has as many elements as the {lean}`n`-torsion.* -/
 theorem card_zsmul_fiber_eq_card_zsmul_eq_zero {G : Type*} [AddCommGroup G] {n : ℤ} {T P₀ : G}
     (hP₀ : n • P₀ = T) :
     Nat.card {P : G // n • P = T} = Nat.card {P : G // n • P = 0} :=

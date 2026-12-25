@@ -8,59 +8,68 @@ module
 public import TauCeti.GroupTheory.Amenable.Discrete
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.QuotientKerEquiv
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients and images of amenable groups
 
-The target of a continuous homomorphism `φ : G →ₜ* H` with dense range out of an amenable
-topological group is amenable (`TauCeti.Amenable.of_denseRange`): the pushforward
-`f ↦ m (f ∘ φ)` of a left-invariant mean `m` on `UCB G` is a left-invariant mean on `UCB H`. This
-file applies that principle to quotients and to ranges.
+The target of a continuous homomorphism $`\varphi` from $`G` to $`H` with dense range out of an
+amenable topological group is amenable ({name}`TauCeti.Amenable.of_denseRange`): the pushforward
+$`f \mapsto m (f \circ \varphi)` of a left-invariant mean $`m` on $`\operatorname{UCB}(G)` is a
+left-invariant mean on $`\operatorname{UCB}(H)`. This file applies that principle to quotients and
+to ranges.
 
-The quotient `G ⧸ N` of an amenable topological group by a normal subgroup `N`, with the quotient
-topology, is amenable. The subgroup `N` need not be closed, so `G ⧸ N` need not be Hausdorff. The
+The quotient $`G / N` of an amenable topological group by a normal subgroup $`N`, with the quotient
+topology, is amenable. The subgroup $`N` need not be closed, so $`G / N` need not be Hausdorff. The
 range of a continuous homomorphism out of an amenable topological group, with the subspace
 topology, is amenable. Every homomorphism out of a discrete group is continuous, so the range of
 any homomorphism out of an amenable discrete group is amenable.
 
-The range of a continuous homomorphism `φ` is also the image of `G ⧸ φ.ker` under the continuous
-surjective homomorphism `QuotientGroup.rangeKerLift φ`, so amenability of `G ⧸ φ.ker` alone implies
-amenability of `φ.range`, with no amenability assumption on `G`. The quotient carries the quotient
-topology and the range the subspace topology, so the first isomorphism theorem
-`QuotientGroup.quotientKerEquivRange φ` need not be a homeomorphism. It is one exactly when `φ` is a
-strict map (Mathlib's `Topology.IsStrictMap`), and then the two groups are amenable together.
+The range of a continuous homomorphism $`\varphi` is also the image of $`G / \ker \varphi` under the
+continuous surjective homomorphism $`\operatorname{rangeKerLift}(\varphi)`, so amenability of
+$`G / \ker \varphi` alone implies amenability of $`\operatorname{range}(\varphi)`, with no
+amenability assumption on $`G`. The quotient carries the quotient topology and the range the
+subspace topology, so the first isomorphism theorem $`\operatorname{quotientKerEquivRange}(\varphi)`
+need not be a homeomorphism. It is one exactly when $`\varphi` is a strict map (Mathlib's
+{name}`Topology.IsStrictMap`), and then the two groups are amenable together.
 
-For a homomorphism `φ : G →* H` of discrete groups, the first isomorphism theorem
-`QuotientGroup.quotientKerEquivRange` is an isomorphism of discrete groups. Hence `G ⧸ φ.ker` is
-amenable exactly when the image `φ.range` is, and, for surjective `φ`, exactly when `H` is. These
-statements make no amenability assumption on `G`.
+For a homomorphism $`\varphi` from $`G` to $`H` of discrete groups, the first isomorphism theorem
+{name}`QuotientGroup.quotientKerEquivRange` is an isomorphism of discrete groups. Hence
+$`G / \ker \varphi` is amenable exactly when the image $`\operatorname{range}(\varphi)` is, and, for
+surjective $`\varphi`, exactly when $`H` is. These statements make no amenability assumption on
+$`G`.
 
 ## Main results
 
-* `TauCeti.Amenable.quotient`, `TauCeti.AddAmenable.quotient`: a quotient of an amenable
-  topological group is amenable.
-* `TauCeti.Amenable.range`, `TauCeti.AddAmenable.range`: the range of a continuous homomorphism
-  out of an amenable topological group is amenable.
-* `TauCeti.Amenable.range_of_quotient_ker`, `TauCeti.AddAmenable.range_of_quotient_ker`: if `φ` is
-  continuous and `G ⧸ φ.ker` is amenable, then `φ.range` is amenable.
-* `TauCeti.amenable_quotient_ker_iff_range_of_isStrictMap`,
-  `TauCeti.addAmenable_quotient_ker_iff_range_of_isStrictMap`: for a strict homomorphism `φ`, the
-  groups `G ⧸ φ.ker` and `φ.range` are amenable together.
-* `TauCeti.Amenable.range_of_discreteTopology`,
-  `TauCeti.AddAmenable.range_of_discreteTopology`: the range of a homomorphism out of an amenable
-  discrete group is amenable, for every group topology on the target.
-* `TauCeti.Mean.mapOfDiscrete_quotientKerEquivRange`,
-  `TauCeti.AddMean.mapOfDiscrete_quotientKerEquivRange`: pushing forward a discrete mean along the
-  quotient-by-kernel isomorphism agrees with pushing forward directly to the range.
-* `TauCeti.amenable_quotient_ker_iff_range`, `TauCeti.amenable_quotient_ker_iff_of_surjective`,
-  `TauCeti.addAmenable_quotient_ker_iff_range`, and
-  `TauCeti.addAmenable_quotient_ker_iff_of_surjective`: for homomorphisms of discrete groups,
-  amenability of the quotient by the kernel is amenability of the image.
+* {forward}`TauCeti.Amenable.quotient`, {forward}`TauCeti.AddAmenable.quotient`: a quotient of an
+  amenable topological group is amenable.
+* {forward}`TauCeti.Amenable.range`, {forward}`TauCeti.AddAmenable.range`: the range of a continuous
+  homomorphism out of an amenable topological group is amenable.
+* {forward}`TauCeti.Amenable.range_of_quotient_ker`,
+  {forward}`TauCeti.AddAmenable.range_of_quotient_ker`: if $`\varphi` is continuous and
+  $`G / \ker \varphi` is amenable, then $`\operatorname{range}(\varphi)` is amenable.
+* {forward}`TauCeti.amenable_quotient_ker_iff_range_of_isStrictMap`,
+  {forward}`TauCeti.addAmenable_quotient_ker_iff_range_of_isStrictMap`: for a strict homomorphism
+  $`\varphi`, the groups $`G / \ker \varphi` and $`\operatorname{range}(\varphi)` are amenable
+  together.
+* {forward}`TauCeti.Amenable.range_of_discreteTopology`,
+  {forward}`TauCeti.AddAmenable.range_of_discreteTopology`: the range of a homomorphism out of an
+  amenable discrete group is amenable, for every group topology on the target.
+* {forward}`TauCeti.Mean.mapOfDiscrete_quotientKerEquivRange`,
+  {forward}`TauCeti.AddMean.mapOfDiscrete_quotientKerEquivRange`: pushing forward a discrete mean
+  along the quotient-by-kernel isomorphism agrees with pushing forward directly to the range.
+* {forward}`TauCeti.amenable_quotient_ker_iff_range`,
+  {forward}`TauCeti.amenable_quotient_ker_iff_of_surjective`,
+  {forward}`TauCeti.addAmenable_quotient_ker_iff_range`, and
+  {forward}`TauCeti.addAmenable_quotient_ker_iff_of_surjective`: for homomorphisms of discrete
+  groups, amenability of the quotient by the kernel is amenability of the image.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Proposition G.2.2.
-* A. Garrido, *An introduction to amenable groups*, Proposition 2.2.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Proposition G.2.2.
+* A. Garrido, _An introduction to amenable groups_, Proposition 2.2.
 -/
 
 public section
@@ -84,15 +93,15 @@ theorem Amenable.range [Amenable G] (φ : G →ₜ* H) : Amenable φ.range :=
   .of_denseRange ⟨φ.rangeRestrict, φ.continuous.subtype_mk _⟩
     φ.rangeRestrict_surjective.denseRange
 
-/-- If `φ : G →* H` is continuous and the quotient `G ⧸ φ.ker` is amenable, then the range of `φ`
-is amenable for the subspace topology. -/
+/-- If {lean}`φ : G →* H` is continuous and the quotient {lean}`G ⧸ φ.ker` is amenable, then the
+range of {lean}`φ` is amenable for the subspace topology. -/
 theorem Amenable.range_of_quotient_ker {φ : G →* H} (hφ : Continuous φ) [Amenable (G ⧸ φ.ker)] :
     Amenable φ.range :=
   .of_denseRange ⟨QuotientGroup.rangeKerLift φ, QuotientGroup.continuous_rangeKerLift hφ⟩
     (QuotientGroup.rangeKerLift_surjective φ).denseRange
 
-/-- For a strict homomorphism `φ : G →* H`, the quotient `G ⧸ φ.ker` with the quotient topology is
-amenable exactly when the range of `φ` with the subspace topology is. -/
+/-- For a strict homomorphism {lean}`φ : G →* H`, the quotient {lean}`G ⧸ φ.ker` with the quotient
+topology is amenable exactly when the range of {lean}`φ` with the subspace topology is. -/
 theorem amenable_quotient_ker_iff_range_of_isStrictMap {φ : G →* H} (hφ : IsStrictMap φ) :
     Amenable (G ⧸ φ.ker) ↔ Amenable φ.range :=
   (ContinuousMulEquiv.quotientKerEquivRange hφ).amenable_iff
@@ -121,15 +130,15 @@ theorem Mean.mapOfDiscrete_quotientKerEquivRange (φ : G →* H) (m : Mean G) :
   exact congrArg (m.mapOfDiscrete ·)
     (funext (TauCeti.QuotientGroup.quotientKerEquivRange_apply_mk φ))
 
-/-- For a homomorphism `φ` of discrete groups, the quotient `G ⧸ φ.ker` is amenable exactly when
-the image `φ.range` is. -/
+/-- For a homomorphism {lean}`φ` of discrete groups, the quotient {lean}`G ⧸ φ.ker` is amenable
+exactly when the image {lean}`φ.range` is. -/
 theorem amenable_quotient_ker_iff_range [DiscreteTopology H] (φ : G →* H) :
     Amenable (G ⧸ φ.ker) ↔ Amenable φ.range := by
   have := QuotientGroup.discreteTopology (isOpen_discrete (φ.ker : Set G))
   exact (QuotientGroup.quotientKerEquivRange φ).amenable_iff_of_discreteTopology
 
-/-- For a surjective homomorphism `φ : G →* H` of discrete groups, the quotient `G ⧸ φ.ker` is
-amenable exactly when `H` is. -/
+/-- For a surjective homomorphism {lean}`φ : G →* H` of discrete groups, the quotient
+{lean}`G ⧸ φ.ker` is amenable exactly when {lean}`H` is. -/
 theorem amenable_quotient_ker_iff_of_surjective [DiscreteTopology H] {φ : G →* H}
     (hφ : Function.Surjective φ) : Amenable (G ⧸ φ.ker) ↔ Amenable H := by
   have := QuotientGroup.discreteTopology (isOpen_discrete (φ.ker : Set G))
@@ -159,8 +168,8 @@ theorem AddAmenable.range [AddAmenable A] (φ : A →ₜ+ B) : AddAmenable φ.ra
 
 attribute [to_additive existing] Amenable.range
 
-/-- If `φ : A →+ B` is continuous and the quotient `A ⧸ φ.ker` is amenable, then the range of `φ`
-is amenable for the subspace topology. -/
+/-- If {lean}`φ : A →+ B` is continuous and the quotient {lean}`A ⧸ φ.ker` is amenable, then the
+range of {lean}`φ` is amenable for the subspace topology. -/
 theorem AddAmenable.range_of_quotient_ker {φ : A →+ B} (hφ : Continuous φ)
     [AddAmenable (A ⧸ φ.ker)] : AddAmenable φ.range :=
   .of_denseRange ⟨QuotientAddGroup.rangeKerLift φ, QuotientAddGroup.continuous_rangeKerLift hφ⟩
@@ -168,8 +177,8 @@ theorem AddAmenable.range_of_quotient_ker {φ : A →+ B} (hφ : Continuous φ)
 
 attribute [to_additive existing] Amenable.range_of_quotient_ker
 
-/-- For a strict additive homomorphism `φ : A →+ B`, the quotient `A ⧸ φ.ker` with the quotient
-topology is amenable exactly when the range of `φ` with the subspace topology is. -/
+/-- For a strict additive homomorphism {lean}`φ : A →+ B`, the quotient {lean}`A ⧸ φ.ker` with the
+quotient topology is amenable exactly when the range of {lean}`φ` with the subspace topology is. -/
 theorem addAmenable_quotient_ker_iff_range_of_isStrictMap {φ : A →+ B} (hφ : IsStrictMap φ) :
     AddAmenable (A ⧸ φ.ker) ↔ AddAmenable φ.range :=
   (ContinuousAddEquiv.quotientKerEquivRange hφ).addAmenable_iff
@@ -189,8 +198,8 @@ instance AddAmenable.range_of_discreteTopology [AddAmenable A] (φ : A →+ B) :
 
 attribute [to_additive existing] Amenable.range_of_discreteTopology
 
-/-- For an additive homomorphism `φ` of discrete additive groups, the quotient `A ⧸ φ.ker` is
-amenable exactly when the image `φ.range` is. -/
+/-- For an additive homomorphism {lean}`φ` of discrete additive groups, the quotient
+{lean}`A ⧸ φ.ker` is amenable exactly when the image {lean}`φ.range` is. -/
 theorem addAmenable_quotient_ker_iff_range [DiscreteTopology B] (φ : A →+ B) :
     AddAmenable (A ⧸ φ.ker) ↔ AddAmenable φ.range := by
   have := QuotientAddGroup.discreteTopology (isOpen_discrete (φ.ker : Set A))
@@ -199,8 +208,8 @@ theorem addAmenable_quotient_ker_iff_range [DiscreteTopology B] (φ : A →+ B) 
 attribute [to_additive existing addAmenable_quotient_ker_iff_range]
   amenable_quotient_ker_iff_range
 
-/-- For a surjective additive homomorphism `φ : A →+ B` of discrete additive groups, the quotient
-`A ⧸ φ.ker` is amenable exactly when `B` is. -/
+/-- For a surjective additive homomorphism {lean}`φ : A →+ B` of discrete additive groups, the
+quotient {lean}`A ⧸ φ.ker` is amenable exactly when {lean}`B` is. -/
 theorem addAmenable_quotient_ker_iff_of_surjective [DiscreteTopology B] {φ : A →+ B}
     (hφ : Function.Surjective φ) : AddAmenable (A ⧸ φ.ker) ↔ AddAmenable B := by
   have := QuotientAddGroup.discreteTopology (isOpen_discrete (φ.ker : Set A))

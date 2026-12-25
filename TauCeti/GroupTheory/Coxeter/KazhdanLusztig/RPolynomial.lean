@@ -9,49 +9,54 @@ public import TauCeti.GroupTheory.Coxeter.KazhdanLusztig.Degree
 public import TauCeti.GroupTheory.Coxeter.Hecke.Basis
 public import Mathlib.Algebra.Polynomial.Expand
 public import Mathlib.Algebra.Polynomial.Laurent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of the R-polynomials
 
-The R-polynomials of a Coxeter system are read off from the inverses of the standard basis
-elements of its Iwahori–Hecke algebra. Over `ℤ[v, v⁻¹]`, with the normalized quadratic relation
-`T_s ^ 2 = (v - v⁻¹) T_s + 1`, write
-`T_(w⁻¹)⁻¹ = Σ_u a(u, w) T_u`. Peeling a right descent `s` of `w` off
-`T_(w⁻¹) = T_s T_((ws)⁻¹)` and using `T_s⁻¹ = T_s - (v - v⁻¹)` gives a recursion for the
-coefficients `a(u, w)` which holds for *every* right descent of `w`
-(`CoxeterMatrix.HeckeAlgebra.basisTw_repr_inverse_Tw_inv_of_isRightDescent`). After the
-rescaling `(-1) ^ (ℓ(u) + ℓ(w)) v ^ (ℓ(w) - ℓ(u)) a(u, w)` it becomes the defining
-recursion of the R-polynomials at `q = v ^ 2`. Since the coefficients are intrinsic to the
-algebra, consistency between different descent choices is automatic: Matsumoto's theorem makes
-each `T_w` independent of the chosen reduced expression, and the Hecke basis theorem makes the
-coefficients `a(u, w)` intrinsic.
+The R-polynomials of a Coxeter system are read off from the inverses of the standard basis elements
+of its Iwahori–Hecke algebra. Over $`\mathbb{Z}[v, v^{-1}]`, with the normalized quadratic relation
+$`T_s^2 = (v - v^{-1}) T_s + 1`, write $`T_{w^{-1}}^{-1} = \Sigma_u a(u, w) T_u`. Peeling a right
+descent $`s` of $`w` off $`T_{w^{-1}} = T_s T_{(ws)^{-1}}` and using
+$`T_s^{-1} = T_s - (v - v^{-1})` gives a recursion for the coefficients $`a(u, w)` which holds for
+_every_ right descent of $`w`
+({name}`CoxeterMatrix.HeckeAlgebra.basisTw_repr_inverse_Tw_inv_of_isRightDescent`). After the
+rescaling $`(-1)^{\mathcal{l}(u) + \mathcal{l}(w)} v^{\mathcal{l}(w) - \mathcal{l}(u)} a(u, w)` it
+becomes the defining recursion of the R-polynomials at $`q = v^2`. Since the coefficients are
+intrinsic to the algebra, consistency between different descent choices is automatic: Matsumoto's
+theorem makes each $`T_w` independent of the chosen reduced expression, and the Hecke basis theorem
+makes the coefficients $`a(u, w)` intrinsic.
 
-Induction on the length shows that each rescaled coefficient is the image of a polynomial in
-`q` under the injective substitution `q ↦ v ^ 2`. This defines `CoxeterSystem.rPolynomial`,
-which satisfies `TauCeti.RConditions` (`CoxeterSystem.rConditions_rPolynomial`); with the
-uniqueness already established this gives `CoxeterSystem.existsUnique_rConditions`.
+Induction on the length shows that each rescaled coefficient is the image of a polynomial in $`q`
+under the injective substitution $`q \mapsto v^2`. This defines
+{forward}`CoxeterSystem.rPolynomial`, which satisfies {name}`TauCeti.RConditions`
+({forward}`CoxeterSystem.rConditions_rPolynomial`); with the uniqueness already established this
+gives {forward}`CoxeterSystem.existsUnique_rConditions`.
 
 ## Main definitions
 
-* `CoxeterSystem.rPolynomial`: the R-polynomials of a Coxeter system.
+* {forward}`CoxeterSystem.rPolynomial`: the R-polynomials of a Coxeter system.
 
 ## Main results
 
-* `CoxeterSystem.basisTw_repr_inverse_Tw_inv`: the coefficients of `T_(w⁻¹)⁻¹` are the
-  R-polynomials, with their sign and power of `v`.
-* `CoxeterSystem.rConditions_rPolynomial`: the R-polynomials satisfy the defining conditions.
-* `CoxeterSystem.existsUnique_rConditions`: exactly one family satisfies them.
-* `TauCeti.RConditions.eq_rPolynomial`: every family satisfying them is
-  `CoxeterSystem.rPolynomial`.
+* {forward}`CoxeterSystem.basisTw_repr_inverse_Tw_inv`: the coefficients of $`T_{w^{-1}}^{-1}` are
+  the R-polynomials, with their sign and power of $`v`.
+* {forward}`CoxeterSystem.rConditions_rPolynomial`: the R-polynomials satisfy the defining
+  conditions.
+* {forward}`CoxeterSystem.existsUnique_rConditions`: exactly one family satisfies them.
+* {forward}`TauCeti.RConditions.eq_rPolynomial`: every family satisfying them is
+  {forward}`CoxeterSystem.rPolynomial`.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Theorem 5.1.1, for the statement.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge Stud. Adv. Math. 29 (1990),
-  §§7.4–7.5, for the construction from the inverses `T_(w⁻¹)⁻¹` and their coefficient
-  recursion (`CoxeterMatrix.HeckeAlgebra.inverse_Tw_inv_of_isRightDescent`,
-  `CoxeterMatrix.HeckeAlgebra.basisTw_repr_inverse_Tw_inv_of_isRightDescent`).
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge Stud. Adv. Math. 29 (1990),
+  §§7.4–7.5, for the construction from the inverses $`T_{w^{-1}}^{-1}` and their coefficient
+  recursion ({name}`CoxeterMatrix.HeckeAlgebra.inverse_Tw_inv_of_isRightDescent`,
+  {name}`CoxeterMatrix.HeckeAlgebra.basisTw_repr_inverse_Tw_inv_of_isRightDescent`).
 -/
 
 public section
@@ -64,13 +69,14 @@ open CoxeterMatrix.HeckeAlgebra LaurentPolynomial TauCeti
 
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 
-/-- The coefficient `a(u, w)` of `T_u` in `T_(w⁻¹)⁻¹`, over `ℤ[v, v⁻¹]` with the normalized
-parameter `v - v⁻¹`. -/
+/-- The coefficient $`a(u, w)` of $`T_u` in $`T_{w^{-1}}^{-1}`, over $`\mathbb{Z}[v, v^{-1}]` with
+the normalized parameter $`v - v^{-1}`. -/
 private noncomputable def invCoeff (u w : W) : ℤ[T;T⁻¹] :=
   (basisTw (T 1 - T (-1)) cs).repr (Ring.inverse (Tw (T 1 - T (-1)) cs w⁻¹)) u
 
-/-- The rescaled coefficient `(-1) ^ (ℓ(u) + ℓ(w)) v ^ (ℓ(w) - ℓ(u)) a(u, w)` of `T_u` in
-`T_(w⁻¹)⁻¹`. -/
+/-- The rescaled coefficient
+$`(-1)^{\mathcal{l}(u) + \mathcal{l}(w)} v^{\mathcal{l}(w) - \mathcal{l}(u)} a(u, w)` of $`T_u` in
+$`T_{w^{-1}}^{-1}`. -/
 private noncomputable def rCoeff (u w : W) : ℤ[T;T⁻¹] :=
   (-1) ^ (cs.length u + cs.length w) * T ((cs.length w : ℤ) - cs.length u) * invCoeff cs u w
 
@@ -145,11 +151,12 @@ private theorem exists_toLaurent_expand_eq_rCoeff (u w : W) :
 
 variable (cs)
 
-/-- **The R-polynomials** of a Coxeter system. They are defined through the Iwahori–Hecke algebra
-over `ℤ[v, v⁻¹]` with parameter `v - v⁻¹`: the coefficient of `T_u` in `T_(w⁻¹)⁻¹` is
-`(-1) ^ (ℓ(u) + ℓ(w)) v ^ (ℓ(u) - ℓ(w)) R(u, w)(v ^ 2)`
-(`CoxeterSystem.basisTw_repr_inverse_Tw_inv`). They are characterized by `TauCeti.RConditions`
-(`TauCeti.RConditions.eq_rPolynomial`). -/
+/-- *The R-polynomials* of a Coxeter system. They are defined through the Iwahori–Hecke algebra over
+$`\mathbb{Z}[v, v^{-1}]` with parameter $`v - v^{-1}`: the coefficient of $`T_u` in
+$`T_{w^{-1}}^{-1}` is
+$`(-1)^{\mathcal{l}(u) + \mathcal{l}(w)} v^{\mathcal{l}(u) - \mathcal{l}(w)} R(u, w)(v^2)`
+({forward}`CoxeterSystem.basisTw_repr_inverse_Tw_inv`). They are characterized by
+{name}`TauCeti.RConditions` ({forward}`TauCeti.RConditions.eq_rPolynomial`). -/
 noncomputable def rPolynomial (u w : W) : ℤ[X] :=
   (exists_toLaurent_expand_eq_rCoeff (cs := cs) u w).choose
 
@@ -159,7 +166,8 @@ private theorem toLaurent_expand_rPolynomial (u w : W) :
     toLaurent (expand ℤ 2 (rPolynomial cs u w)) = rCoeff cs u w :=
   (exists_toLaurent_expand_eq_rCoeff u w).choose_spec
 
-/-- An R-polynomial is determined by its rescaled coefficient, since `q ↦ v ^ 2` is injective. -/
+/-- An R-polynomial is determined by its rescaled coefficient, since $`q \mapsto v^2` is injective.
+-/
 private theorem rPolynomial_eq_iff {u w : W} {p : ℤ[X]} :
     rPolynomial cs u w = p ↔ rCoeff cs u w = toLaurent (expand ℤ 2 p) := by
   rw [← toLaurent_expand_rPolynomial]
@@ -167,9 +175,9 @@ private theorem rPolynomial_eq_iff {u w : W} {p : ℤ[X]} :
 
 variable (cs)
 
-/-- **The R-polynomials in the Hecke algebra.** Over `ℤ[v, v⁻¹]`, with quadratic relation
-`T_s ^ 2 = (v - v⁻¹) T_s + 1`, the coefficient of `T_u` in `T_(w⁻¹)⁻¹` is
-`(-1) ^ (ℓ(u) + ℓ(w)) v ^ (ℓ(u) - ℓ(w)) R(u, w)(v ^ 2)`. -/
+/-- *The R-polynomials in the Hecke algebra.* Over $`\mathbb{Z}[v, v^{-1}]`, with quadratic relation
+$`T_s^2 = (v - v^{-1}) T_s + 1`, the coefficient of $`T_u` in $`T_{w^{-1}}^{-1}` is
+$`(-1)^{\mathcal{l}(u) + \mathcal{l}(w)} v^{\mathcal{l}(u) - \mathcal{l}(w)} R(u, w)(v^2)`. -/
 theorem basisTw_repr_inverse_Tw_inv (u w : W) :
     (basisTw (T 1 - T (-1)) cs).repr (Ring.inverse (Tw (T 1 - T (-1)) cs w⁻¹)) u =
       (-1) ^ (cs.length u + cs.length w) * T ((cs.length u : ℤ) - cs.length w) *
@@ -187,8 +195,8 @@ theorem basisTw_repr_inverse_Tw_inv (u w : W) :
         rw [← pow_add, hsign, hT, one_mul, one_mul]
     _ = _ := by ring
 
-/-- **Existence of the R-polynomials**: `CoxeterSystem.rPolynomial` satisfies the defining support,
-normalization and right-descent conditions, for every choice of right descent. -/
+/-- *Existence of the R-polynomials*: {name}`CoxeterSystem.rPolynomial` satisfies the defining
+support, normalization and right-descent conditions, for every choice of right descent. -/
 theorem rConditions_rPolynomial : RConditions cs (rPolynomial cs) := by
   classical
   have hdesc : ∀ u w i, cs.IsRightDescent w i → cs.IsRightDescent u i →
@@ -224,8 +232,8 @@ theorem rConditions_rPolynomial : RConditions cs (rPolynomial cs) := by
     | one => simp [hone]
     | step w i hi ih => rw [hdesc w w i hi hi, ih]
 
-/-- **Existence and uniqueness of the R-polynomials**: exactly one family of integer polynomials
-satisfies the support, normalization and right-descent conditions `TauCeti.RConditions`. -/
+/-- *Existence and uniqueness of the R-polynomials*: exactly one family of integer polynomials
+satisfies the support, normalization and right-descent conditions {name}`TauCeti.RConditions`. -/
 theorem existsUnique_rConditions : ∃! R : W → W → ℤ[X], RConditions cs R :=
   ⟨rPolynomial cs, rConditions_rPolynomial cs, fun _ hR ↦ hR.eq (rConditions_rPolynomial cs)⟩
 
@@ -241,7 +249,7 @@ theorem rPolynomial_self (w : W) : rPolynomial cs w w = 1 :=
 theorem rPolynomial_eq_zero_iff {u w : W} : rPolynomial cs u w = 0 ↔ ¬cs.BruhatLE u w :=
   (rConditions_rPolynomial cs).eq_zero_iff u w
 
-/-- The R-polynomial from the identity to a simple reflection is `q - 1`. -/
+/-- The R-polynomial from the identity to a simple reflection is $`q - 1`. -/
 @[simp]
 theorem rPolynomial_one_simple (i : B) : rPolynomial cs 1 (cs.simple i) = X - 1 :=
   (rConditions_rPolynomial cs).one_simple i
@@ -270,7 +278,7 @@ namespace TauCeti
 
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W}
 
-/-- Any family satisfying `TauCeti.RConditions` is the family of R-polynomials. -/
+/-- Any family satisfying {name}`TauCeti.RConditions` is the family of R-polynomials. -/
 theorem RConditions.eq_rPolynomial {R : W → W → ℤ[X]} (hR : RConditions cs R) :
     R = cs.rPolynomial :=
   hR.eq cs.rConditions_rPolynomial

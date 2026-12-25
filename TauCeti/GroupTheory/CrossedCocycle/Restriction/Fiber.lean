@@ -8,38 +8,44 @@ module
 public import TauCeti.Algebra.Group.End
 public import TauCeti.GroupTheory.CrossedCocycle.Inflation
 public import TauCeti.GroupTheory.CrossedCocycle.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed cocycles with a given restriction to a normal subgroup
 
-Let `N` be a normal subgroup of `Γ`, let `Γ` act on a group `H`, and let `c` be a crossed cocycle of
-`Γ` with values in `H`. This file describes all crossed cocycles of `Γ` that have the same
-restriction to `N` as `c`.
+Let $`N` be a normal subgroup of $`\Gamma`, let $`\Gamma` act on a group $`H`, and let $`c` be a
+crossed cocycle of $`\Gamma` with values in $`H`. This file describes all crossed cocycles of
+$`\Gamma` that have the same restriction to $`N` as $`c`.
 
-Let `C` be the subgroup of the elements of `H` that are fixed by `N` for the action twisted by `c`.
-It is the stabilizer of the restriction of `c` to `N` for the gauge action. The twisted action of
-`Γ` preserves `C`, and it factors through `Γ ⧸ N` there. Multiplication by `c` is a bijection from
-the crossed cocycles of `Γ ⧸ N` with values in `C` onto the crossed cocycles of `Γ` with the same
-restriction to `N` as `c`. This bijection respects gauge equivalence.
+Let $`C` be the subgroup of the elements of $`H` that are fixed by $`N` for the action twisted by
+$`c`. It is the stabilizer of the restriction of $`c` to $`N` for the gauge action. The twisted
+action of $`\Gamma` preserves $`C`, and it factors through $`\Gamma / N` there. Multiplication by
+$`c` is a bijection from the crossed cocycles of $`\Gamma / N` with values in $`C` onto the crossed
+cocycles of $`\Gamma` with the same restriction to $`N` as $`c`. This bijection respects gauge
+equivalence.
 
-For Langlands parameters, `N` is wild inertia. The bijection reduces the parameters with a fixed
+For Langlands parameters, $`N` is wild inertia. The bijection reduces the parameters with a fixed
 wild part to tame parameters with values in the centralizer of the wild part.
 
 ## Main definitions and results
 
-* `TauCeti.CrossedCocycle.restrictionCentralizer`: the centralizer `C` of the restriction of `c`.
-* `TauCeti.CrossedCocycle.centralizerAction`: the action of `Γ ⧸ N` on `C`.
-* `TauCeti.CrossedCocycle.restrictionFiberEquiv`: the crossed cocycles of `Γ ⧸ N` with values in `C`
-  are the crossed cocycles of `Γ` with the same restriction to `N` as `c`.
-* `TauCeti.CrossedCocycle.exists_smul_restrictionFiberEquiv_iff`: two such crossed cocycles of `Γ`
-  are gauge equivalent by `H` exactly when the crossed cocycles of `Γ ⧸ N` are gauge equivalent
-  by `C`.
+* {forward}`TauCeti.CrossedCocycle.restrictionCentralizer`: the centralizer $`C` of the restriction
+  of $`c`.
+* {forward}`TauCeti.CrossedCocycle.centralizerAction`: the action of $`\Gamma / N` on $`C`.
+* {forward}`TauCeti.CrossedCocycle.restrictionFiberEquiv`: the crossed cocycles of $`\Gamma / N`
+  with values in $`C` are the crossed cocycles of $`\Gamma` with the same restriction to $`N` as
+  $`c`.
+* {forward}`TauCeti.CrossedCocycle.exists_smul_restrictionFiberEquiv_iff`: two such crossed cocycles
+  of $`\Gamma` are gauge equivalent by $`H` exactly when the crossed cocycles of $`\Gamma / N` are
+  gauge equivalent by $`C`.
 
 ## References
 
-* J.-F. Dat, D. Helm, R. Kurinczuk, G. Moss, *Finiteness for Hecke algebras of p-adic groups*,
+* J.-F. Dat, D. Helm, R. Kurinczuk, G. Moss, _Finiteness for Hecke algebras of p-adic groups_,
   proof of Theorem 2.3, Step 1.
-* J.-P. Serre, *Galois Cohomology*, Chapter I, §5.8.
+* J.-P. Serre, _Galois Cohomology_, Chapter I, §5.8.
 -/
 
 public section
@@ -48,9 +54,10 @@ namespace TauCeti.CrossedCocycle
 
 variable {Γ H : Type*} [Group Γ] [Group H] {α : Γ →* MulAut H}
 
-/-- The centralizer of the restriction of the crossed cocycle `c` to the subgroup `N`: the
-stabilizer of this restriction for the gauge action. By `mem_restrictionCentralizer`, its elements
-are the elements of `H` that are fixed by `N` for the action twisted by `c`. -/
+/-- The centralizer of the restriction of the crossed cocycle {lean}`c` to the subgroup {lean}`N`:
+the stabilizer of this restriction for the gauge action. By {forward}`mem_restrictionCentralizer`,
+its elements are the elements of {lean}`H` that are fixed by {lean}`N` for the action twisted by
+{lean}`c`. -/
 def restrictionCentralizer (c : CrossedCocycle α) (N : Subgroup Γ) : Subgroup H :=
   MulAction.stabilizer H (c.comap N.subtype)
 
@@ -65,7 +72,8 @@ section Normal
 
 variable (c : CrossedCocycle α) (N : Subgroup Γ) [N.Normal]
 
-/-- The twisted action of `Γ` preserves the centralizer of the restriction to a normal subgroup. -/
+/-- The twisted action of {lean}`Γ` preserves the centralizer of the restriction to a normal
+subgroup. -/
 theorem twistAction_mem_restrictionCentralizer (γ : Γ) {h : H}
     (hh : h ∈ c.restrictionCentralizer N) : c.twistAction γ h ∈ c.restrictionCentralizer N := by
   refine mem_restrictionCentralizer.mpr fun n hn ↦ ?_
@@ -73,8 +81,8 @@ theorem twistAction_mem_restrictionCentralizer (γ : Γ) {h : H}
   rw [← MulAut.mul_apply, ← map_mul, show n * γ = γ * (γ⁻¹ * n * γ) by simp [mul_assoc], map_mul,
     MulAut.mul_apply, h']
 
-/-- The action of `Γ` on the centralizer of the restriction of `c` to `N`, by restriction of the
-twisted action. -/
+/-- The action of {lean}`Γ` on the centralizer of the restriction of {lean}`c` to {lean}`N`, by
+restriction of the twisted action. -/
 private def stableAction : Γ →* MulAut (c.restrictionCentralizer N) :=
   c.twistAction.restrictMulAut (c.restrictionCentralizer N) fun γ _ hx ↦
     c.twistAction_mem_restrictionCentralizer N γ hx
@@ -83,8 +91,8 @@ private theorem coe_stableAction_apply (γ : Γ) (h : c.restrictionCentralizer N
     (c.stableAction N γ h : H) = c.twistAction γ h :=
   c.twistAction.restrictMulAut_apply_coe _ _ γ h
 
-/-- The action of `Γ ⧸ N` on the centralizer of the restriction of `c` to `N`. It is induced by the
-action of `Γ` twisted by `c`. -/
+/-- The action of $`\Gamma / N` on the centralizer of the restriction of {lean}`c` to {lean}`N`. It
+is induced by the action of {lean}`Γ` twisted by {lean}`c`. -/
 def centralizerAction : Γ ⧸ N →* MulAut (c.restrictionCentralizer N) :=
   QuotientGroup.lift N (c.stableAction N) fun n hn ↦ by
     ext h
@@ -99,8 +107,8 @@ theorem coe_centralizerAction_apply (γ : Γ) (h : c.restrictionCentralizer N) :
     (c.centralizerAction N γ h : H) = c.twistAction γ h := by
   rw [centralizerAction_mk, coe_stableAction_apply]
 
-/-- A crossed cocycle of `Γ ⧸ N` with values in the centralizer, as a crossed cocycle of `Γ` with
-values in `H` for the twisted action. -/
+/-- A crossed cocycle of $`\Gamma / N` with values in the centralizer, as a crossed cocycle of
+{lean}`Γ` with values in {lean}`H` for the twisted action. -/
 private def inflateToTwist (d : CrossedCocycle (c.centralizerAction N)) :
     CrossedCocycle c.twistAction :=
   (d.inflate (c.centralizerAction_mk N)).map (c.restrictionCentralizer N).subtype
@@ -110,7 +118,7 @@ private theorem inflateToTwist_apply (d : CrossedCocycle (c.centralizerAction N)
     c.inflateToTwist N d γ = d γ := by
   rw [inflateToTwist, map_apply, inflate_apply, Subgroup.subtype_apply]
 
-/-- The quotient of two crossed cocycles with the same restriction to `N` has values in the
+/-- The quotient of two crossed cocycles with the same restriction to {lean}`N` has values in the
 centralizer of this restriction. -/
 theorem mul_inv_mem_restrictionCentralizer {N : Subgroup Γ} [N.Normal] {c c' : CrossedCocycle α}
     (h : ∀ n ∈ N, c' n = c n) (γ : Γ) : c' γ * (c γ)⁻¹ ∈ c.restrictionCentralizer N := by
@@ -119,8 +127,9 @@ theorem mul_inv_mem_restrictionCentralizer {N : Subgroup Γ} [N.Normal] {c c' : 
   exact map_apply_of_mem_normal (fun m hm ↦ by rw [twistEquiv_symm_apply, h m hm, mul_inv_cancel])
     γ hn
 
-/-- The quotient `γ ↦ c' γ * (c γ)⁻¹` of two crossed cocycles with the same restriction to `N`, as a
-crossed cocycle with values in the centralizer of this restriction. -/
+/-- The quotient {lean}`fun γ ↦ c'.val γ * (c γ)⁻¹` of two crossed cocycles with the same
+restriction to {lean}`N`, as a crossed cocycle with values in the centralizer of this restriction.
+-/
 private def toStable (c' : {c' : CrossedCocycle α // ∀ n ∈ N, c' n = c n}) :
     CrossedCocycle (c.stableAction N) where
   toFun γ := ⟨c.twistEquiv.symm c'.val γ, by
@@ -134,9 +143,10 @@ private theorem coe_toStable_apply (c' : {c' : CrossedCocycle α // ∀ n ∈ N,
     (c.toStable N c' γ : H) = c'.val γ * (c γ)⁻¹ := by
   simp only [toStable, coe_mk, twistEquiv_symm_apply]
 
-/-- **Crossed cocycles with a given restriction to a normal subgroup.** The crossed cocycles `d` of
-`Γ ⧸ N` with values in the centralizer of the restriction of `c` correspond to the crossed cocycles
-of `Γ` with the same restriction to `N` as `c`. The bijection sends `d` to `γ ↦ d γ * c γ`. -/
+/-- *Crossed cocycles with a given restriction to a normal subgroup.* The crossed cocycles $`d` of
+$`\Gamma / N` with values in the centralizer of the restriction of {lean}`c` correspond to the
+crossed cocycles of {lean}`Γ` with the same restriction to {lean}`N` as {lean}`c`. The bijection
+sends $`d` to $`\gamma \mapsto d(\gamma) \, c(\gamma)`. -/
 def restrictionFiberEquiv :
     CrossedCocycle (c.centralizerAction N) ≃ {c' : CrossedCocycle α // ∀ n ∈ N, c' n = c n} where
   toFun d :=
@@ -167,7 +177,7 @@ theorem coe_restrictionFiberEquiv_symm_apply
   (congrArg Subtype.val (descend_apply (c.centralizerAction_mk N) (c.toStable N c') _ γ)).trans
     (c.coe_toStable_apply N c' γ)
 
-/-- The unit crossed cocycle of `Γ ⧸ N` corresponds to `c`. -/
+/-- The unit crossed cocycle of $`\Gamma / N` corresponds to {lean}`c`. -/
 @[simp]
 theorem coe_restrictionFiberEquiv_one :
     (c.restrictionFiberEquiv N (1 : CrossedCocycle (c.centralizerAction N)) :
@@ -182,9 +192,9 @@ theorem coe_restrictionFiberEquiv_smul (h : c.restrictionCentralizer N)
       (h : H) • (c.restrictionFiberEquiv N d : CrossedCocycle α) :=
   ext fun γ ↦ by simp [mul_assoc]
 
-/-- Two crossed cocycles of `Γ` with the same restriction to `N` as `c` are gauge equivalent by `H`
-exactly when the corresponding crossed cocycles of `Γ ⧸ N` are gauge equivalent by the
-centralizer. -/
+/-- Two crossed cocycles of {lean}`Γ` with the same restriction to {lean}`N` as {lean}`c` are gauge
+equivalent by {lean}`H` exactly when the corresponding crossed cocycles of $`\Gamma / N` are gauge
+equivalent by the centralizer. -/
 theorem exists_smul_restrictionFiberEquiv_iff {d d' : CrossedCocycle (c.centralizerAction N)} :
     (∃ h : H, h • (c.restrictionFiberEquiv N d : CrossedCocycle α) = c.restrictionFiberEquiv N d') ↔
       ∃ h : c.restrictionCentralizer N, h • d = d' := by

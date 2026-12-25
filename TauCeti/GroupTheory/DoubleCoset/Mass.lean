@@ -11,74 +11,89 @@ public import Mathlib.Algebra.Order.Field.Rat
 public import TauCeti.GroupTheory.DoubleCoset.WeightedPairing
 public import TauCeti.RepresentationTheory.Induction.Mackey.Subgroup
 import TauCeti.GroupTheory.GroupAction.CardCommute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mass of an orbit space and of a class set
 
-Let a group `G` act on a type `α`. The **mass** of the orbit space is the rational number
+Let a group $`G` act on a type $`\alpha`. The *mass* of the orbit space is the rational number
 
-`mass(G, α) = ∑_{x ∈ G \ α} 1 / c(x)`,
+$`\operatorname{mass}(G, \alpha) = \sum_{x \in G \backslash \alpha} 1 / c(x)`,
 
-where `c(x)` is the order of the stabiliser of the orbit `x` (`TauCeti.cardStabilizerOnOrbit`).
-It is the stabiliser-weighted pairing `⟨1, 1⟩` of `TauCeti.stabilizerWeightedPairing`, and it is a
-function of the orbit space, so no choice of representatives enters its definition.
+where $`c(x)` is the order of the stabiliser of the orbit $`x`
+({name}`TauCeti.cardStabilizerOnOrbit`). It is the stabiliser-weighted pairing $`\langle1, 1\rangle`
+of {name}`TauCeti.stabilizerWeightedPairing`, and it is a function of the orbit space, so no choice
+of representatives enters its definition.
 
-For a subgroup `V` of finite index in `U`, the **index formula** `mass(V, α) = [U : V] mass(U, α)`
-holds with no further hypothesis. Above a `U`-orbit `p` with finite stabiliser, the `V`-orbits
-carry mass `[U : V] / c_U(p)`: this is the multiplicity count behind the adjunction
-`⟨f, tr h⟩_U = ⟨f|_V, h⟩_V` between pullback and the level trace, applied to the constant function
-`1`, whose trace is the constant `[U : V]`. Above an orbit with infinite stabiliser all the
-stabilisers are infinite and contribute nothing.
+For a subgroup $`V` of finite index in $`U`, the *index formula*
+$`\operatorname{mass}(V, \alpha) = [U : V] \operatorname{mass}(U, \alpha)` holds with no further
+hypothesis. Above a $`U`-orbit $`p` with finite stabiliser, the $`V`-orbits carry mass
+$`[U : V] / c_U(p)`: this is the multiplicity count behind the adjunction
+$`\langle f, tr h\rangle_U = \langle f|_V, h\rangle_V` between pullback and the level trace, applied
+to the constant function $`1`, whose trace is the constant $`[U : V]`. Above an orbit with infinite
+stabiliser all the stabilisers are infinite and contribute nothing.
 
-The main application is to the **class set** `Γ \ G / J` of a group `G` with subgroups `Γ` and `J`.
-The double coset `Γ g J` corresponds to the `J`-orbit of the coset `g⁻¹ Γ` in `G ⧸ Γ`
-(`TauCeti.doubleCosetQuotientEquivOrbitRelQuotient`), and the stabiliser of `g⁻¹ Γ` in `J` is
-`J ∩ g⁻¹ Γ g`, which conjugation by `g` identifies with `Γ_g = Γ ∩ g J g⁻¹`. So the mass of the
-orbit space of `J` acting on `G ⧸ Γ` is the mass of the class set,
+The main application is to the *class set* $`\Gamma \backslash G / J` of a group $`G` with subgroups
+$`\Gamma` and $`J`. The double coset $`\Gamma g J` corresponds to the $`J`-orbit of the coset
+$`g^{-1} \Gamma` in $`G / \Gamma` ({name}`TauCeti.doubleCosetQuotientEquivOrbitRelQuotient`), and
+the stabiliser of $`g^{-1} \Gamma` in $`J` is $`J \cap g^{-1} \Gamma g`, which conjugation by $`g`
+identifies with $`\Gamma_g = \Gamma \cap g J g^{-1}`. So the mass of the orbit space of $`J` acting
+on $`G / \Gamma` is the mass of the class set,
 
-`mass J = ∑_i 1 / |Γ_i|`, `Γ_i = Γ ∩ t_i J t_i⁻¹`,
+$`\operatorname{mass}(J) = \sum_i 1 / |\Gamma_i|`, $`\Gamma_i = \Gamma \cap t_i J t_i^{-1}`,
 
-for any representatives `t_i` of `Γ \ G / J` (`TauCeti.orbitMass_eq_finsum_doubleCoset`). For
-algebraic modular forms `G` is the group of finite-adelic points of a reductive group compact at
-infinity, `Γ` its rational points and `J` a compact open subgroup; the stabilisers `Γ_i` are then
-finite, and for `J' ≤ J` of finite index the index formula reads `mass J' = [J : J'] · mass J`.
+for any representatives $`t_i` of $`\Gamma \backslash G / J`
+({forward}`TauCeti.orbitMass_eq_finsum_doubleCoset`). For algebraic modular forms $`G` is the group
+of finite-adelic points of a reductive group compact at infinity, $`\Gamma` its rational points and
+$`J` a compact open subgroup; the stabilisers $`\Gamma_i` are then finite, and for $`J' \le J` of
+finite index the index formula reads
+$`\operatorname{mass}(J') = [J : J'] \cdot \operatorname{mass}(J)`.
 
 ## Main definitions
 
-* `TauCeti.orbitMass G α`: the mass `∑_x 1 / c(x)` of the orbit space of `G` acting on `α`.
-* `TauCeti.orbitSum G α F`: the weighted orbit sum `∑_x c(x)⁻¹ F(x)` of a function on the orbit
-  space with values in a `ℚ`-vector space; `TauCeti.orbitSum_one` identifies it with the mass for
-  `F = 1`.
+* {forward}`TauCeti.orbitMass`: the mass $`\sum_x 1 / c(x)` of the orbit space of $`G` acting on
+  $`\alpha`.
+* {forward}`TauCeti.orbitSum`: the weighted orbit sum $`\sum_x c(x)^{-1} F(x)` of a function
+  $`F` on the orbit space with values in a $`\mathbb{Q}`-vector space;
+  {forward}`TauCeti.orbitSum_one` identifies it with the mass for $`F = 1`.
 
 ## Main results
 
-* `TauCeti.orbitMass_eq_stabilizerWeightedPairing`: the mass is the pairing `⟨1, 1⟩`.
-* `TauCeti.orbitMass_eq_natCard_of_cardStabilizerOnOrbit_eq_one`: with trivial stabilisers the
-  mass counts the orbits.
-* `TauCeti.natCard_mul_orbitMass`: for a finite group, `|G| · mass = |α|`.
-* `TauCeti.finsum_mem_inv_cardStabilizerOnOrbit_preimage`: the orbits above one orbit carry
-  `[U : V]` times its mass.
-* `TauCeti.orbitSum_comp_map_of_le`: the index formula for weighted orbit sums,
-  `∑_{V \ α} c_V⁻¹ F = [U : V] ∑_{U \ α} c_U⁻¹ F` for `F` pulled back from the `U`-orbits.
-* `TauCeti.orbitMass_eq_relIndex_mul_of_le`: **the index formula**
-  `mass(V, α) = [U : V] mass(U, α)`.
-* `TauCeti.orbitMass_eq_natCard_of_mackeySubgroup_eq_bot`: with trivial stabilisers `Γ_i` the
-  mass counts the classes.
-* `TauCeti.orbitMass_eq_finsum_doubleCoset`: the mass of the class set as `∑_i 1 / |Γ_i|`, for
-  any representatives; `TauCeti.orbitMass_eq_finsum_doubleCoset_stabilizer` is the same sum with
-  the stabilisers `J ∩ t_i⁻¹ Γ t_i` of the cosets read inside `J`.
+* {forward}`TauCeti.orbitMass_eq_stabilizerWeightedPairing`: the mass is the pairing
+  $`\langle1, 1\rangle`.
+* {forward}`TauCeti.orbitMass_eq_natCard_of_cardStabilizerOnOrbit_eq_one`: with trivial stabilisers
+  the mass counts the orbits.
+* {forward}`TauCeti.natCard_mul_orbitMass`: for a finite group,
+  $`|G| \cdot \operatorname{mass} = |\alpha|`.
+* {forward}`TauCeti.finsum_mem_inv_cardStabilizerOnOrbit_preimage`: the orbits above one orbit carry
+  $`[U : V]` times its mass.
+* {forward}`TauCeti.orbitSum_comp_map_of_le`: the index formula for weighted orbit sums,
+  $`\sum_{V \backslash \alpha} c_V^{-1} F = [U : V] \sum_{U \backslash \alpha} c_U^{-1} F` for $`F`
+  pulled back from the $`U`-orbits.
+* {forward}`TauCeti.orbitMass_eq_relIndex_mul_of_le`: *the index formula*
+  $`\operatorname{mass}(V, \alpha) = [U : V] \operatorname{mass}(U, \alpha)`.
+* {forward}`TauCeti.orbitMass_eq_natCard_of_mackeySubgroup_eq_bot`: with trivial stabilisers
+  $`\Gamma_i` the mass counts the classes.
+* {forward}`TauCeti.orbitMass_eq_finsum_doubleCoset`: the mass of the class set as
+  $`\sum_i 1 / |\Gamma_i|`, for any representatives;
+  {forward}`TauCeti.orbitMass_eq_finsum_doubleCoset_stabilizer` is the same sum with the stabilisers
+  $`J \cap t_i^{-1} \Gamma t_i` of the cosets read inside $`J`.
 
 ## References
 
-* B. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), §§4–8.
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, ch. 3.
+* B. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), §§4–8.
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, ch. 3.
 
-The index formula and the independence of the class-set mass from the representatives are
-adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic, PBC), file `src/Lib/Adelic/Hecke/ClassSums.lean`, declarations
-`New.classSum_one_of_le` and `New.classSum_eq_relIndex_smul`, and file
-`src/Lib/Adelic/Hecke/Basic.lean`, declarations `New.classSum_eq_finsum_of_rep` and
-`New.card_classAut_mul_mul`.
+The index formula and the independence of the class-set mass from the representatives are adapted
+from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/Adelic/Hecke/ClassSums.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/Hecke/ClassSums.lean),
+declarations its class-sum lemma for the constant function one and its relative-index formula for
+class sums, and file
+[src/Lib/Adelic/Hecke/Basic.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/Adelic/Hecke/Basic.lean),
+declarations its lemma computing class sums from representatives and its lemma on the cardinality of
+the class automorphism groups.
 -/
 
 public section
@@ -91,10 +106,11 @@ section Orbit
 
 variable (G α : Type*) [Group G] [MulAction G α]
 
-/-- **The mass of an orbit space**: the sum `∑_x 1 / c(x)` over the orbits `x` of `G` acting on
-`α`, where `c(x)` is the order of the stabiliser of `x` (`cardStabilizerOnOrbit`). An orbit with
-infinite stabiliser contributes `0`, since `Nat.card` of an infinite type is `0` and `0⁻¹ = 0`;
-the sum is a `finsum`, so the mass is `0` when the summand has infinite support. -/
+/-- *The mass of an orbit space*: the sum $`\sum_x 1 / c(x)` over the orbits $`x` of {lean}`G`
+acting on {lean}`α`, where $`c(x)` is the order of the stabiliser of $`x`
+({name}`cardStabilizerOnOrbit`). An orbit with infinite stabiliser contributes $`0`, since
+{name}`Nat.card` of an infinite type is $`0` and $`0^{-1} = 0`; the sum is a {name}`finsum`, so the
+mass is $`0` when the summand has infinite support. -/
 noncomputable def orbitMass : ℚ :=
   ∑ᶠ x : orbitRel.Quotient G α, (cardStabilizerOnOrbit x : ℚ)⁻¹
 
@@ -104,7 +120,7 @@ theorem orbitMass_def :
 
 variable {G α}
 
-/-- The mass is the stabiliser-weighted pairing of the constant function `1` with itself. -/
+/-- The mass is the stabiliser-weighted pairing of the constant function $`1` with itself. -/
 theorem orbitMass_eq_stabilizerWeightedPairing :
     orbitMass G α = stabilizerWeightedPairing (1 : orbitRel.Quotient G α → ℚ) 1 := by
   simp [orbitMass_def, stabilizerWeightedPairing_def]
@@ -113,8 +129,8 @@ theorem orbitMass_eq_stabilizerWeightedPairing :
 theorem orbitMass_nonneg : 0 ≤ orbitMass G α :=
   finsum_nonneg fun _ ↦ inv_nonneg.mpr (Nat.cast_nonneg _)
 
-/-- **With trivial stabilisers, the mass counts the orbits.** When there are infinitely many
-orbits both sides are `0`. -/
+/-- *With trivial stabilisers, the mass counts the orbits.* When there are infinitely many
+orbits both sides are $`0`. -/
 theorem orbitMass_eq_natCard_of_cardStabilizerOnOrbit_eq_one
     (h : ∀ x : orbitRel.Quotient G α, cardStabilizerOnOrbit x = 1) :
     orbitMass G α = Nat.card (orbitRel.Quotient G α) := by
@@ -129,27 +145,28 @@ theorem orbitMass_eq_natCard_of_cardStabilizerOnOrbit_eq_one
       rw [Function.support_const one_ne_zero]
       exact Set.infinite_univ)
 
-/-- **The mass is invariant under an equivariant equivalence.** An equivalence `e : α ≃ β`
-carrying the action of `G` to that of `H` along `φ : G ≃* H` preserves the mass. -/
+/-- *The mass is invariant under an equivariant equivalence.* An equivalence
+$`e : \alpha \simeq \beta` carrying the action of {lean}`G` to that of {lean}`H` along
+{lean}`φ : G ≃* H` preserves the mass. -/
 theorem orbitMass_congr {H β : Type*} [Group H] [MulAction H β] (φ : G ≃* H) (e : α ≃ β)
     (he : ∀ (g : G) (a : α), e (g • a) = φ g • e a) :
     orbitMass G α = orbitMass H β := by
   rw [orbitMass_def, orbitMass_def, ← finsum_comp_equiv (MulAction.orbitRelQuotientCongr φ e he)]
   simp only [cardStabilizerOnOrbit_orbitRelQuotientCongr]
 
-/-- **The mass of a finite group action**: for a finite group `G` acting on `α`,
-`|G| · mass(G, α) = |α|`. This is the class formula `|α| = ∑_x |G| / c(x)`; when `α` is infinite
-both sides are `0`. -/
+/-- *The mass of a finite group action*: for a finite group {lean}`G` acting on {lean}`α`,
+$`|G| \cdot \operatorname{mass}(G, \alpha) = |\alpha|`. This is the class formula
+$`|\alpha| = \sum_x |G| / c(x)`; when {lean}`α` is infinite both sides are $`0`. -/
 theorem natCard_mul_orbitMass [Finite G] : (Nat.card G : ℚ) * orbitMass G α = Nat.card α := by
   rw [card_eq_finsum_card_group_div_cardStabilizerOnOrbit G α ℚ, orbitMass_def, mul_finsum]
   simp only [div_eq_mul_inv]
 
 variable (G α) in
-/-- **The weighted orbit sum** of a function `F` on the orbit space of `G` acting on `α`, with
-values in a `ℚ`-vector space: `∑_x c(x)⁻¹ F(x)`, where `c(x)` is the order of the stabiliser of
-the orbit `x` (`cardStabilizerOnOrbit`). An orbit with infinite stabiliser has weight `0`, and the
-sum is `0` when its summand has infinite support. For `F = 1` it is the mass
-(`TauCeti.orbitSum_one`). -/
+/-- *The weighted orbit sum* of a function {lean}`F` on the orbit space of {lean}`G` acting on
+{lean}`α`, with values in a $`\mathbb{Q}`-vector space: $`\sum_x c(x)^{-1} F(x)`, where $`c(x)` is
+the order of the stabiliser of the orbit $`x` ({name}`cardStabilizerOnOrbit`). An orbit with
+infinite stabiliser has weight $`0`, and the sum is $`0` when its summand has infinite support. For
+$`F = 1` it is the mass ({forward}`TauCeti.orbitSum_one`). -/
 noncomputable def orbitSum {W : Type*} [AddCommGroup W] [Module ℚ W]
     (F : orbitRel.Quotient G α → W) : W :=
   ∑ᶠ x, (cardStabilizerOnOrbit x : ℚ)⁻¹ • F x
@@ -159,13 +176,13 @@ theorem orbitSum_def {W : Type*} [AddCommGroup W] [Module ℚ W] (F : orbitRel.Q
     orbitSum G α F = ∑ᶠ x, (cardStabilizerOnOrbit x : ℚ)⁻¹ • F x :=
   (rfl)
 
-/-- The weighted orbit sum of the constant function `1` is the mass. -/
+/-- The weighted orbit sum of the constant function $`1` is the mass. -/
 theorem orbitSum_one : orbitSum G α (fun _ ↦ (1 : ℚ)) = orbitMass G α := by
   simp [orbitSum_def, orbitMass_def]
 
-/-- **The weighted orbit sum is invariant under an equivariant equivalence.** An equivalence
-`e : α ≃ β` carrying the action of `G` to that of `H` along `φ : G ≃* H` preserves weighted orbit
-sums. -/
+/-- *The weighted orbit sum is invariant under an equivariant equivalence.* An equivalence
+$`e : \alpha \simeq \beta` carrying the action of {lean}`G` to that of {lean}`H` along
+{lean}`φ : G ≃* H` preserves weighted orbit sums. -/
 theorem orbitSum_congr {H β W : Type*} [Group H] [MulAction H β] [AddCommGroup W] [Module ℚ W]
     (φ : G ≃* H) (e : α ≃ β) (he : ∀ (g : G) (a : α), e (g • a) = φ g • e a)
     (F : orbitRel.Quotient H β → W) :
@@ -179,9 +196,9 @@ section LevelTrace
 
 variable {G α : Type*} [Group G] [MulAction G α]
 
-/-- **The mass above one orbit.** For `V ≤ U` of finite index, the `V`-orbits lying over a
-`U`-orbit `p` carry mass `[U : V] / c_U(p)`. When the stabiliser of `p` is infinite both sides
-are `0`. -/
+/-- *The mass above one orbit.* For $`V \le U` of finite index, the {lean}`V`-orbits lying over a
+{lean}`U`-orbit {lean}`p` carry mass $`[U : V] / c_U(p)`. When the stabiliser of {lean}`p` is
+infinite both sides are $`0`. -/
 theorem finsum_mem_inv_cardStabilizerOnOrbit_preimage {V U : Subgroup G} (hle : V ≤ U)
     [V.IsFiniteRelIndex U] (p : orbitRel.Quotient U α) :
     ∑ᶠ q ∈ Setoid.map_of_le (MulAction.orbitRel_le_of_subgroup_le hle) ⁻¹' {p},
@@ -203,11 +220,12 @@ theorem finsum_mem_inv_cardStabilizerOnOrbit_preimage {V U : Subgroup G} (hle : 
     rw [levelTrace_one] at h
     simpa [mul_comm] using h.symm
 
-/-- **The index formula for weighted orbit sums.** For `V ≤ U` of finite index and a function `F`
-on the `U`-orbits with values in a `ℚ`-vector space, the weighted sum over the `V`-orbits of `F`
-pulled back is `[U : V]` times the weighted sum over the `U`-orbits:
-`∑_{y ∈ V \ α} c_V(y)⁻¹ F(U y) = [U : V] ∑_{x ∈ U \ α} c_U(x)⁻¹ F(x)`. No finiteness of the orbit
-spaces or of the stabilisers is assumed. -/
+/-- *The index formula for weighted orbit sums.* For $`V \le U` of finite index and a function
+{lean}`F` on the {lean}`U`-orbits with values in a $`\mathbb{Q}`-vector space, the weighted sum over
+the {lean}`V`-orbits of {lean}`F` pulled back is $`[U : V]` times the weighted sum over the
+{lean}`U`-orbits:
+$`\sum_{y \in V \backslash \alpha} c_V(y)^{-1} F(U y) = [U : V] \sum_{x \in U \backslash \alpha} c_U(x)^{-1} F(x)`.
+No finiteness of the orbit spaces or of the stabilisers is assumed. -/
 theorem orbitSum_comp_map_of_le {W : Type*} [AddCommGroup W] [Module ℚ W] {V U : Subgroup G}
     (hle : V ≤ U) [V.IsFiniteRelIndex U] (F : orbitRel.Quotient U α → W) :
     orbitSum V α (F ∘ Setoid.map_of_le (MulAction.orbitRel_le_of_subgroup_le hle)) =
@@ -252,9 +270,9 @@ theorem orbitSum_comp_map_of_le {W : Type*} [AddCommGroup W] [Module ℚ W] {V U
       exact h.image π)
     rw [finsum_of_infinite_support hinf, finsum_of_infinite_support hfin, smul_zero]
 
-/-- **The index formula for the mass.** For `V ≤ U` of finite index,
-`mass(V, α) = [U : V] · mass(U, α)`. No finiteness of the orbit spaces or of the stabilisers is
-assumed. -/
+/-- *The index formula for the mass.* For $`V \le U` of finite index,
+$`\operatorname{mass}(V, \alpha) = [U : V] \cdot \operatorname{mass}(U, \alpha)`. No finiteness of
+the orbit spaces or of the stabilisers is assumed. -/
 theorem orbitMass_eq_relIndex_mul_of_le {V U : Subgroup G} (hle : V ≤ U) [V.IsFiniteRelIndex U] :
     orbitMass V α = V.relIndex U * orbitMass U α := by
   simpa [orbitSum_one, nsmul_eq_mul, Function.comp_def] using
@@ -266,8 +284,9 @@ section ClassSet
 
 variable {G : Type*} [Group G] (Γ J : Subgroup G)
 
-/-- The stabiliser order of the orbit of `g⁻¹ Γ` is the order of `J ∩ g⁻¹ Γ g`, the stabiliser of
-the class `Γ g J` read inside `J` (`TauCeti.stabilizer_eq_mackeySubgroup_subgroupOf`). -/
+/-- The stabiliser order of the orbit of $`g^{-1} \Gamma` is the order of $`J \cap g^{-1} \Gamma g`,
+the stabiliser of the class $`\Gamma g J` read inside {lean}`J`
+({name}`TauCeti.stabilizer_eq_mackeySubgroup_subgroupOf`). -/
 theorem cardStabilizerOnOrbit_doubleCosetQuotientEquivOrbitRelQuotient_mk (g : G) :
     cardStabilizerOnOrbit (doubleCosetQuotientEquivOrbitRelQuotient Γ J (DoubleCoset.mk Γ J g)) =
       Nat.card ((mackeySubgroup g⁻¹ Γ J).subgroupOf J) := by
@@ -276,10 +295,12 @@ theorem cardStabilizerOnOrbit_doubleCosetQuotientEquivOrbitRelQuotient_mk (g : G
 
 variable {Γ J}
 
-/-- **The mass of the class set**, with the stabilisers read inside `J`: for any representatives
-`c q` of the double cosets `q ∈ Γ \ G / J`, the mass of `J` acting on `G ⧸ Γ` is
-`∑_q 1 / |J ∩ (c q)⁻¹ Γ (c q)|`. These are the stabilisers indexing the evaluation equivalence
-`Representation.levelFormsEquivPi` of level forms. -/
+/-- *The mass of the class set*, with the stabilisers read inside {lean}`J`: for any representatives
+$`c(q)` of the double cosets $`q \in \Gamma \backslash G / J`, the mass of {lean}`J` acting on
+$`G / \Gamma` is $`\sum_q 1 / |J \cap c(q)^{-1} \Gamma c(q)|`. These are the stabilisers indexing
+the evaluation equivalence
+{name (scope := "TauCeti.RepresentationTheory.LevelForms.Basic")}`TauCeti.Representation.levelFormsEquivPi`
+of level forms. -/
 theorem orbitMass_eq_finsum_doubleCoset_stabilizer (c : DoubleCoset.Quotient (Γ : Set G) J → G)
     (hc : ∀ q, DoubleCoset.mk Γ J (c q) = q) :
     orbitMass J (G ⧸ Γ) =
@@ -289,16 +310,18 @@ theorem orbitMass_eq_finsum_doubleCoset_stabilizer (c : DoubleCoset.Quotient (Γ
   conv_lhs => rw [← hc q]
   rw [cardStabilizerOnOrbit_doubleCosetQuotientEquivOrbitRelQuotient_mk]
 
-/-- **The mass of the class set** `mass J = ∑_i 1 / |Γ_i|`, `Γ_i = Γ ∩ t_i J t_i⁻¹`, for any
-representatives `t_i = c q` of the double cosets `q ∈ Γ \ G / J`. The left side does not mention
-the representatives, so neither does the sum. -/
+/-- *The mass of the class set* $`\operatorname{mass}(J) = \sum_i 1 / |\Gamma_i|`,
+$`\Gamma_i = \Gamma \cap t_i J t_i^{-1}`, for any representatives $`t_i = c q` of the double cosets
+$`q \in \Gamma \backslash G / J`. The left side does not mention the representatives, so neither
+does the sum. -/
 theorem orbitMass_eq_finsum_doubleCoset (c : DoubleCoset.Quotient (Γ : Set G) J → G)
     (hc : ∀ q, DoubleCoset.mk Γ J (c q) = q) :
     orbitMass J (G ⧸ Γ) = ∑ᶠ q, (Nat.card (mackeySubgroup (c q) J Γ) : ℚ)⁻¹ := by
   simp only [orbitMass_eq_finsum_doubleCoset_stabilizer c hc,
     natCard_mackeySubgroup_inv_subgroupOf]
 
-/-- Every orbit of `J` on `G ⧸ Γ` has the stabiliser order `|Γ ∩ g J g⁻¹|` of some `g`. -/
+/-- Every orbit of {lean}`J` on $`G / \Gamma` has the stabiliser order $`|\Gamma \cap g J g^{-1}|`
+of some $`g`. -/
 private theorem forall_cardStabilizerOnOrbit {P : ℕ → Prop}
     (h : ∀ g : G, P (Nat.card (mackeySubgroup g J Γ))) (p : orbitRel.Quotient J (G ⧸ Γ)) :
     P (cardStabilizerOnOrbit p) := by
@@ -307,15 +330,16 @@ private theorem forall_cardStabilizerOnOrbit {P : ℕ → Prop}
     natCard_mackeySubgroup_inv_subgroupOf]
   exact h _
 
-/-- If `Γ ∩ g J g⁻¹` is trivial for every `g`, every orbit of `J` on `G ⧸ Γ` has trivial
-stabiliser. -/
+/-- If $`\Gamma \cap g J g^{-1}` is trivial for every $`g`, every orbit of {lean}`J` on
+$`G / \Gamma` has trivial stabiliser. -/
 theorem cardStabilizerOnOrbit_eq_one_of_mackeySubgroup_eq_bot
     (h : ∀ g : G, mackeySubgroup g J Γ = ⊥) (p : orbitRel.Quotient J (G ⧸ Γ)) :
     cardStabilizerOnOrbit p = 1 :=
   forall_cardStabilizerOnOrbit (P := (· = 1)) (fun g ↦ by rw [h g, Subgroup.card_bot]) p
 
-/-- **The mass of a class set with trivial stabilisers** is the number of classes: if
-`Γ ∩ g J g⁻¹` is trivial for every `g`, then `mass J = #(Γ \ G / J)`. -/
+/-- *The mass of a class set with trivial stabilisers* is the number of classes: if
+$`\Gamma \cap g J g^{-1}` is trivial for every $`g`, then
+$`\operatorname{mass}(J) = \#(\Gamma \backslash G / J)`. -/
 theorem orbitMass_eq_natCard_of_mackeySubgroup_eq_bot (h : ∀ g : G, mackeySubgroup g J Γ = ⊥) :
     orbitMass J (G ⧸ Γ) = Nat.card (DoubleCoset.Quotient (Γ : Set G) J) := by
   rw [orbitMass_eq_natCard_of_cardStabilizerOnOrbit_eq_one

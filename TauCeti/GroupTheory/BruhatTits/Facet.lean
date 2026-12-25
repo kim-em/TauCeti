@@ -11,65 +11,76 @@ public import TauCeti.GroupTheory.BruhatTits.AffineRoot
 import Mathlib.Algebra.Module.Submodule.Union
 import TauCeti.LinearAlgebra.AffineSpace.Ordered
 import TauCeti.Order.Interval.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Walls, alcoves and facets of the apartment
 
-Let `φ` be a valuation of a root datum and `A(φ)` its apartment. Every affine root `α` is an
-affine function on `A(φ)`, with wall `{α = 0}`. Two points lie in the same *facet* if every
-affine root has the same sign (`-1`, `0` or `1`) at both of them; the facets partition the
-apartment. The common sign of `α` on a facet `F` is `F.sign α`.
+Let $`\varphi` be a valuation of a root datum and $`A(\varphi)` its apartment. Every affine root
+$`\alpha` is an affine function on $`A(\varphi)`, with wall $`\{\alpha = 0\}`. Two points lie in the
+same _facet_ if every affine root has the same sign ($`-1`, $`0` or $`1`) at both of them; the
+facets partition the apartment. The common sign of $`\alpha` on a facet $`F` is
+$`\operatorname{sign}_F(\alpha)`.
 
-* An *alcove* is a facet meeting no wall, equivalently one on which no affine root vanishes.
-* Facets are ordered by `F ≤ F'` if, for every affine root, its sign on `F` is `0` or its sign
-  on `F'`. This is the closure order: `F ≤ F'` exactly when, for `x ∈ F` and `y ∈ F'`, every
-  point `x + t (y - x)` with `0 < t ≤ 1` lies in `F'` (`Facet.le_iff_forall_lineMap_mem`).
-* A point is *special* if, for every root `a`, some wall through it has gradient a positive
-  multiple of `a`.
+* An _alcove_ is a facet meeting no wall, equivalently one on which no affine root vanishes.
+* Facets are ordered by $`F \le F'` if, for every affine root, its sign on $`F` is $`0` or its sign
+  on $`F'`. This is the closure order: $`F \le F'` exactly when, for $`x \in F` and $`y \in F'`,
+  every point $`x + t(y - x)` with $`0 < t \le 1` lies in $`F'`
+  ({forward (full := TauCeti.BruhatTits.Facet.le_iff_forall_lineMap_mem)}`Facet.le_iff_forall_lineMap_mem`).
+* A point is _special_ if, for every root $`a`, some wall through it has gradient a positive
+  multiple of $`a`.
 
 Facets are convex, and two points off the walls lie in the same alcove exactly when the segment
-joining them meets no wall (`Facet.facet_eq_facet_iff_of_notMem_wall`): alcoves are the
-connected pieces of the complement of the walls, in segment form.
+joining them meets no wall
+({forward (full := TauCeti.BruhatTits.Facet.facet_eq_facet_iff_of_notMem_wall)}`Facet.facet_eq_facet_iff_of_notMem_wall`):
+alcoves are the connected pieces of the complement of the walls, in segment form.
 
 For a discrete valuation with finitely many roots the walls are locally finite: a closed segment
 meets the walls of only finitely many affine roots
-(`AffineRoot.finite_setOf_exists_lineMap_mem_wall`). Consequently a segment leaving a point
-stays in one facet for a short time (`Facet.exists_forall_facet_lineMap_eq`), every facet lies
-in the closure of an alcove (`Facet.exists_isAlcove_le`), and the alcoves are exactly the
-maximal facets (`Facet.isAlcove_iff_isMax`).
+({forward (full := TauCeti.BruhatTits.AffineRoot.finite_setOf_exists_lineMap_mem_wall)}`AffineRoot.finite_setOf_exists_lineMap_mem_wall`).
+Consequently a segment leaving a point stays in one facet for a short time
+({forward (full := TauCeti.BruhatTits.Facet.exists_forall_facet_lineMap_eq)}`Facet.exists_forall_facet_lineMap_eq`),
+every facet lies in the closure of an alcove
+({forward (full := TauCeti.BruhatTits.Facet.exists_isAlcove_le)}`Facet.exists_isAlcove_le`), and the
+alcoves are exactly the maximal facets
+({forward (full := TauCeti.BruhatTits.Facet.isAlcove_iff_isMax)}`Facet.isAlcove_iff_isMax`).
 
 ## Main definitions
 
-* `TauCeti.BruhatTits.Facet`: the facets of the apartment, the sign classes of points.
-* `TauCeti.BruhatTits.Apartment.facet`: the facet of a point.
-* `TauCeti.BruhatTits.Facet.carrier`: the points of a facet.
-* `TauCeti.BruhatTits.Facet.sign`: the sign of an affine root on a facet.
-* `TauCeti.BruhatTits.Facet.wall`: the union of the walls of all affine roots.
-* `TauCeti.BruhatTits.Facet.IsAlcove`: a facet meeting no wall.
-* `TauCeti.BruhatTits.Facet.instPartialOrder`: the closure order on facets.
-* `TauCeti.BruhatTits.Apartment.IsSpecial`: special points.
+* {forward}`TauCeti.BruhatTits.Facet`: the facets of the apartment, the sign classes of points.
+* {forward}`TauCeti.BruhatTits.Apartment.facet`: the facet of a point.
+* {forward}`TauCeti.BruhatTits.Facet.carrier`: the points of a facet.
+* {forward}`TauCeti.BruhatTits.Facet.sign`: the sign of an affine root on a facet.
+* {forward}`TauCeti.BruhatTits.Facet.wall`: the union of the walls of all affine roots.
+* {forward}`TauCeti.BruhatTits.Facet.IsAlcove`: a facet meeting no wall.
+* {forward}`TauCeti.BruhatTits.Facet.instPartialOrder`: the closure order on facets.
+* {forward}`TauCeti.BruhatTits.Apartment.IsSpecial`: special points.
 
 ## Main results
 
-* `TauCeti.BruhatTits.Facet.existsUnique_mem_carrier`: every point lies in exactly one facet.
-* `TauCeti.BruhatTits.Facet.le_iff_forall_lineMap_mem`: the order is the closure order.
-* `TauCeti.BruhatTits.Facet.facet_eq_facet_iff_of_notMem_wall`: alcoves in segment form.
-* `TauCeti.BruhatTits.AffineRoot.finite_setOf_exists_lineMap_mem_wall`: local finiteness of
+* {forward}`TauCeti.BruhatTits.Facet.existsUnique_mem_carrier`: every point lies in exactly one
+  facet.
+* {forward}`TauCeti.BruhatTits.Facet.le_iff_forall_lineMap_mem`: the order is the closure order.
+* {forward}`TauCeti.BruhatTits.Facet.facet_eq_facet_iff_of_notMem_wall`: alcoves in segment form.
+* {forward}`TauCeti.BruhatTits.AffineRoot.finite_setOf_exists_lineMap_mem_wall`: local finiteness of
   walls.
-* `TauCeti.BruhatTits.Facet.exists_isAlcove_le` and `TauCeti.BruhatTits.Facet.isAlcove_iff_isMax`.
-* `TauCeti.BruhatTits.Apartment.IsSpecial.not_isAlcove`: a special point lies in no alcove.
+* {forward}`TauCeti.BruhatTits.Facet.exists_isAlcove_le` and
+  {forward}`TauCeti.BruhatTits.Facet.isAlcove_iff_isMax`.
+* {forward}`TauCeti.BruhatTits.Apartment.IsSpecial.not_isAlcove`: a special point lies in no alcove.
 
 ## Implementation notes
 
 Facets are defined by the sign pattern of the affine roots for every valuation. For a dense
-valuation the facets of [Bruhat–Tits I], 7.2.4, are germs of sets, which sign classes do not
+valuation the facets of \[Bruhat–Tits I\], 7.2.4, are germs of sets, which sign classes do not
 model; for a discrete valuation with finitely many roots they are the facets of
-[Bruhat–Tits I], 1.3.3. The order is stated with signs rather than with closed half-apartments,
+\[Bruhat–Tits I\], 1.3.3. The order is stated with signs rather than with closed half-apartments,
 so that it is the closure order without using that the affine roots are stable under negation.
 
 ## References
 
-* F. Bruhat, J. Tits, *Groupes réductifs sur un corps local. I*, Publ. Math. IHÉS 41 (1972),
+* F. Bruhat, J. Tits, _Groupes réductifs sur un corps local. I_, Publ. Math. IHÉS 41 (1972),
   1.3.1–1.3.7, pp. 19–22, and 7.2.1–7.2.7, pp. 161–163.
 -/
 
@@ -86,8 +97,9 @@ variable {ι M N : Type*} [AddCommGroup M] [Module ℝ M] [AddCommGroup N] [Modu
 
 namespace AffineRoot
 
-/-- On a segment from `x` to `y`, an affine root has the sign it has at `y` at every point other
-than `x`, provided its sign at `x` is `0` or its sign at `y`. -/
+/-- On a segment from {lean}`x` to {lean}`y`, an affine root has the sign it has at {lean}`y` at
+every point other than {lean}`x`, provided its sign at {lean}`x` is $`0` or its sign at {lean}`y`.
+-/
 theorem sign_eval_lineMap {α : AffineRoot φ} {x y : Apartment φ}
     (h : SignType.sign (α.eval x) = 0 ∨ SignType.sign (α.eval x) = SignType.sign (α.eval y))
     {t : ℝ} (ht : t ∈ Ioc 0 1) :
@@ -95,16 +107,16 @@ theorem sign_eval_lineMap {α : AffineRoot φ} {x y : Apartment φ}
   rw [eval_lineMap]
   exact sign_lineMap_eq_sign_right h ht
 
-/-- An affine root which vanishes nowhere on the part of a segment between the parameters `s`
-and `t` has the same sign at both ends. -/
+/-- An affine root which vanishes nowhere on the part of a segment between the parameters {lean}`s`
+and {lean}`t` has the same sign at both ends. -/
 theorem sign_eval_lineMap_eq_of_forall_ne_zero {α : AffineRoot φ} {x y : Apartment φ} {s t : ℝ}
     (hst : s ≤ t) (h : ∀ r ∈ Icc s t, α.eval (lineMap x y r) ≠ 0) :
     SignType.sign (α.eval (lineMap x y s)) = SignType.sign (α.eval (lineMap x y t)) := by
   simp only [eval_lineMap] at h ⊢
   exact sign_lineMap_eq_of_forall_ne_zero hst h
 
-/-- If an affine root has a constant sign `σ` on the points `x + t (y - x)` with `0 < t ≤ 1`,
-then its sign at `x` is `0` or `σ`. -/
+/-- If an affine root has a constant sign {lean}`σ` on the points $`x + t(y - x)` with
+$`0 < t \le 1`, then its sign at {lean}`x` is $`0` or {lean}`σ`. -/
 theorem sign_eval_eq_zero_or_of_forall_lineMap {α : AffineRoot φ} {x y : Apartment φ}
     {σ : SignType} (h : ∀ t ∈ Ioc (0 : ℝ) 1, SignType.sign (α.eval (lineMap x y t)) = σ) :
     SignType.sign (α.eval x) = 0 ∨ SignType.sign (α.eval x) = σ :=
@@ -118,7 +130,7 @@ section Discrete
 
 variable [Finite ι]
 
-/-- **Local finiteness of the walls.** For a discrete valuation with finitely many roots, a
+/-- *Local finiteness of the walls.* For a discrete valuation with finitely many roots, a
 closed segment meets the walls of only finitely many affine roots. -/
 theorem finite_setOf_exists_lineMap_mem_wall
     (hφ : φ.IsDiscrete) (x y : Apartment φ) :
@@ -164,8 +176,8 @@ private noncomputable def facetSetoid : Setoid (Apartment φ) :=
 end Apartment
 
 variable (φ) in
-/-- The facets of the apartment of `φ`: the classes of points at which every affine root has the
-same sign. -/
+/-- The facets of the apartment of {lean}`φ`: the classes of points at which every affine root has
+the same sign. -/
 def Facet : Type _ :=
   Quotient (Apartment.facetSetoid φ)
 
@@ -231,8 +243,8 @@ theorem mem_carrier_iff_sign {F : Facet φ} {x : Apartment φ} :
   induction F using Facet.ind with | h y => ?_
   simp [facet_eq_facet_iff]
 
-/-- The facet of `x` is the full class of points at which every affine root has its sign at
-`x`. -/
+/-- The facet of {lean}`x` is the full class of points at which every affine root has its sign at
+{lean}`x`. -/
 theorem mem_carrier_iff {x y : Apartment φ} :
     y ∈ x.facet.carrier ↔ ∀ α : AffineRoot φ, SignType.sign (α.eval y) = SignType.sign (α.eval x) :=
   facet_eq_facet_iff
@@ -289,9 +301,9 @@ theorem isAlcove_facet_iff {x : Apartment φ} : x.facet.IsAlcove ↔ x ∉ wall 
 
 /-! ### The closure order -/
 
-/-- Facets are ordered by `F ≤ F'` if every affine root has sign `0` on `F` or the same sign on
-`F` and on `F'`. This says that `F` lies in the closure of `F'`
-(`Facet.le_iff_forall_lineMap_mem`). -/
+/-- Facets are ordered by $`F \le F'` if every affine root has sign $`0` on $`F` or the same sign on
+$`F` and on $`F'`. This says that $`F` lies in the closure of $`F'`
+({forward}`Facet.le_iff_forall_lineMap_mem`). -/
 instance instPartialOrder : PartialOrder (Facet φ) where
   le F F' := SignSpecializes F.sign F'.sign
   le_refl _ := SignSpecializes.refl
@@ -301,7 +313,8 @@ instance instPartialOrder : PartialOrder (Facet φ) where
 theorem le_def {F F' : Facet φ} : F ≤ F' ↔ ∀ α, F.sign α = 0 ∨ F.sign α = F'.sign α :=
   signSpecializes_iff
 
-/-- If `F ≤ F'`, every affine root which is nonnegative on `F'` is nonnegative on `F`. -/
+/-- If $`F \le F'`, every affine root which is nonnegative on {lean}`F'` is nonnegative on
+{lean}`F`. -/
 theorem carrier_subset_halfApartment_of_le {F F' : Facet φ} (h : F ≤ F') {α : AffineRoot φ}
     (hα : F'.carrier ⊆ α.halfApartment) : F.carrier ⊆ α.halfApartment := by
   obtain ⟨y, hy⟩ := F'.carrier_nonempty
@@ -314,8 +327,8 @@ theorem carrier_subset_halfApartment_of_le {F F' : Facet φ} (h : F ≤ F') {α 
   · exact e.symm.le
   · exact e ▸ hy'
 
-/-- If `F ≤ F'`, `x ∈ F` and `y ∈ F'`, the points `x + t (y - x)` with `0 < t ≤ 1` lie
-in `F'`. -/
+/-- If $`F \le F'`, $`x \in F` and $`y \in F'`, the points $`x + t(y - x)` with $`0 < t \le 1` lie
+in {lean}`F'`. -/
 theorem lineMap_mem_carrier_of_le {F F' : Facet φ} (h : F ≤ F') {x y : Apartment φ}
     (hx : x ∈ F.carrier) (hy : y ∈ F'.carrier) {t : ℝ} (ht : t ∈ Ioc 0 1) :
     lineMap x y t ∈ F'.carrier := by
@@ -324,16 +337,16 @@ theorem lineMap_mem_carrier_of_le {F F' : Facet φ} (h : F ≤ F') {x y : Apartm
   rw [sign_eval_of_mem_carrier hx, sign_eval_of_mem_carrier hy]
   exact le_def.mp h α
 
-/-- If the points `x + t (y - x)` with `0 < t ≤ 1` lie in `F'`, the facet of `x` lies in the
-closure of `F'`. -/
+/-- If the points $`x + t(y - x)` with $`0 < t \le 1` lie in {lean}`F'`, the facet of {lean}`x` lies
+in the closure of {lean}`F'`. -/
 theorem le_of_forall_lineMap_mem {F F' : Facet φ} {x y : Apartment φ} (hx : x ∈ F.carrier)
     (h : ∀ t ∈ Ioc (0 : ℝ) 1, lineMap x y t ∈ F'.carrier) : F ≤ F' := le_def.mpr fun α ↦ by
   rw [← sign_eval_of_mem_carrier hx]
   exact AffineRoot.sign_eval_eq_zero_or_of_forall_lineMap fun t ht ↦
     sign_eval_of_mem_carrier (h t ht) α
 
-/-- The order on facets is the closure order: `F ≤ F'` if and only if, for all `x ∈ F` and
-`y ∈ F'`, the half-open segment from `x` to `y` without `x` lies in `F'`. -/
+/-- The order on facets is the closure order: $`F \le F'` if and only if, for all $`x \in F` and
+$`y \in F'`, the half-open segment from $`x` to $`y` without $`x` lies in {lean}`F'`. -/
 theorem le_iff_forall_lineMap_mem {F F' : Facet φ} :
     F ≤ F' ↔ ∀ x ∈ F.carrier, ∀ y ∈ F'.carrier, ∀ t ∈ Ioc (0 : ℝ) 1,
       lineMap x y t ∈ F'.carrier := by
@@ -377,8 +390,9 @@ section Discrete
 
 variable [Finite ι]
 
-/-- For a discrete valuation with finitely many roots, a segment leaving `x` towards `y` stays in
-one facet for a short time: the points `x + t (y - x)` with `0 < t ≤ ε` share their facet. -/
+/-- For a discrete valuation with finitely many roots, a segment leaving {lean}`x` towards {lean}`y`
+stays in one facet for a short time: the points $`x + t(y - x)` with $`0 < t \le \varepsilon` share
+their facet. -/
 theorem exists_forall_facet_lineMap_eq (hφ : φ.IsDiscrete) (x y : Apartment φ) :
     ∃ ε ∈ Ioc (0 : ℝ) 1, ∀ t ∈ Ioc 0 ε, (lineMap x y t).facet = (lineMap x y ε).facet := by
   let W := {α : AffineRoot φ | ∃ t ∈ Icc (0 : ℝ) 1, lineMap x y t ∈ α.wall}
@@ -461,8 +475,8 @@ end Facet
 
 namespace Apartment
 
-/-- A point `x` of the apartment is *special* if, for every root `a`, some wall through `x` has
-gradient a positive multiple of `a`. -/
+/-- A point {lean}`x` of the apartment is _special_ if, for every root $`a`, some wall through
+{lean}`x` has gradient a positive multiple of $`a`. -/
 def IsSpecial (x : Apartment φ) : Prop :=
   ∀ i, ∃ α : AffineRoot φ, x ∈ α.wall ∧ ∃ c : ℝ, 0 < c ∧ P.root α.gradient = c • P.root i
 

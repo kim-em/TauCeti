@@ -7,40 +7,48 @@ module
 
 public import Mathlib.GroupTheory.Complement
 import TauCeti.Algebra.Group.Subgroup.Normalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coset evaluation and product laws for complement decompositions
 
-Mathlib packages the unique product decomposition of a complement `Subgroup.IsComplement` as
-`Subgroup.IsComplement.equiv` and relates complements to coset spaces via
-`Subgroup.IsComplement.leftQuotientEquiv`, `Subgroup.IsComplement.rightQuotientEquiv` and, for
-subgroup complements `Subgroup.IsComplement'`, the quotient isomorphism
-`Subgroup.IsComplement'.QuotientMulEquiv`.
+Mathlib packages the unique product decomposition of a complement {name}`Subgroup.IsComplement` as
+{name}`Subgroup.IsComplement.equiv` and relates complements to coset spaces via
+{name}`Subgroup.IsComplement.leftQuotientEquiv`, {name}`Subgroup.IsComplement.rightQuotientEquiv`
+and, for subgroup complements {name}`Subgroup.IsComplement'`, the quotient isomorphism
+{name}`Subgroup.IsComplement'.QuotientMulEquiv`.
 
-This file evaluates those quotient maps on explicit cosets in terms of `Subgroup.IsComplement.equiv`
-and deduces the multiplicative and conjugation-twisted product laws for the two components of
-`Subgroup.IsComplement.equiv` when the left factor is normal.
+This file evaluates those quotient maps on explicit cosets in terms of
+{name}`Subgroup.IsComplement.equiv` and deduces the multiplicative and conjugation-twisted product
+laws for the two components of {name}`Subgroup.IsComplement.equiv` when the left factor is normal.
 
 ## Main results
 
-* `Subgroup.IsComplement'.normal_left_of_le_normalizer`: a subgroup complemented by a subgroup
-  normalizing it is normal in the ambient group.
-* `Subgroup.IsComplement'.le_normalizer_of_le`: a subgroup `Q` normalized by a complement of the
-  normal subgroup `N` is normalized by every subgroup containing `Q` and meeting `N` trivially.
-* `Subgroup.IsComplement'.eq_of_le`: a complement of `N` contained in a subgroup disjoint from
-  `N` is equal to it.
-* `Subgroup.IsComplement.leftQuotientEquiv_mk`: `leftQuotientEquiv` sends the coset of `g` to the
-  left component of `g` in `Subgroup.IsComplement.equiv`.
-* `Subgroup.IsComplement.rightQuotientEquiv_symm_apply`: the inverse of `rightQuotientEquiv` sends
-  an element of the transversal to its right coset.
-* `Subgroup.IsComplement'.quotientMulEquiv_mk`,
-  `Subgroup.IsComplement'.equiv_snd_eq_quotientMulEquiv`: `Subgroup.IsComplement'.QuotientMulEquiv`
-  evaluates on a coset to the corresponding complement component of `Subgroup.IsComplement.equiv`.
-* `Subgroup.IsComplement'.equiv_snd_mul`, `Subgroup.IsComplement'.equiv_fst_mul`: when `N` is
-  normal and `N.IsComplement' K`, the `K`-component of `Subgroup.IsComplement.equiv` is
-  multiplicative and the `N`-component satisfies the conjugation-twisted product law.
-* `Subgroup.isComplement'_zpowers_of_index_eq_two`: an element of order two outside a subgroup
-  of index two generates a complement of it.
+* {forward}`Subgroup.IsComplement'.normal_left_of_le_normalizer`: a subgroup complemented by a
+  subgroup normalizing it is normal in the ambient group.
+* {forward}`Subgroup.IsComplement'.le_normalizer_of_le`: a subgroup $`Q` normalized by a complement
+  of the normal subgroup $`N` is normalized by every subgroup containing $`Q` and meeting $`N`
+  trivially.
+* {forward}`Subgroup.IsComplement'.eq_of_le`: a complement of $`N` contained in a subgroup disjoint
+  from $`N` is equal to it.
+* {forward}`Subgroup.IsComplement.leftQuotientEquiv_mk`:
+  {name}`Subgroup.IsComplement.leftQuotientEquiv` sends the coset of $`g` to the left component of
+  $`g` in {name}`Subgroup.IsComplement.equiv`.
+* {forward}`Subgroup.IsComplement.rightQuotientEquiv_symm_apply`: the inverse of
+  {name}`Subgroup.IsComplement.rightQuotientEquiv` sends an element of the transversal to its right
+  coset.
+* {forward}`Subgroup.IsComplement'.quotientMulEquiv_mk`,
+  {forward}`Subgroup.IsComplement'.equiv_snd_eq_quotientMulEquiv`:
+  {name}`Subgroup.IsComplement'.QuotientMulEquiv` evaluates on a coset to the corresponding
+  complement component of {name}`Subgroup.IsComplement.equiv`.
+* {forward}`Subgroup.IsComplement'.equiv_snd_mul`, {forward}`Subgroup.IsComplement'.equiv_fst_mul`:
+  when $`N` is normal and {forward_lean}`Subgroup.IsComplement' N K`, the $`K`-component of
+  {name}`Subgroup.IsComplement.equiv` is multiplicative and the $`N`-component satisfies the
+  conjugation-twisted product law.
+* {forward}`Subgroup.isComplement'_zpowers_of_index_eq_two`: an element of order two outside a
+  subgroup of index two generates a complement of it.
 -/
 
 public section
@@ -54,8 +62,8 @@ theorem IsComplement'.normal_left_of_le_normalizer (h : N.IsComplement' K)
     (hLE : K ≤ normalizer (N : Set G)) : N.Normal :=
   normal_of_le_normalizer_of_sup_eq_top hLE h.sup_eq_top
 
-/-- If a complement `H` of the normal subgroup `N` normalizes `Q`, then every subgroup `K`
-containing `Q` and meeting `N` trivially normalizes `Q`. -/
+/-- If a complement {lean}`H` of the normal subgroup {lean}`N` normalizes {lean}`Q`, then every
+subgroup {lean}`K` containing {lean}`Q` and meeting {lean}`N` trivially normalizes {lean}`Q`. -/
 theorem IsComplement'.le_normalizer_of_le [N.Normal] {Q : Subgroup G}
     (hH : N.IsComplement' H) (hHQ : H ≤ normalizer (Q : Set G)) (hQK : Q ≤ K)
     (hNK : Disjoint N K) : K ≤ normalizer (Q : Set G) := by
@@ -76,7 +84,8 @@ theorem IsComplement'.le_normalizer_of_le [N.Normal] {Q : Subgroup G}
   refine mem_normalizer_iff.mpr fun q => ⟨key k hk q, fun hq => ?_⟩
   simpa [mul_assoc] using key k⁻¹ (K.inv_mem hk) _ hq
 
-/-- A complement of `N` contained in a subgroup disjoint from `N` is equal to that subgroup. -/
+/-- A complement of {lean}`N` contained in a subgroup disjoint from {lean}`N` is equal to that
+subgroup. -/
 theorem IsComplement'.eq_of_le (hK : N.IsComplement' K) (hH : Disjoint N H) (hKH : K ≤ H) :
     K = H := by
   refine le_antisymm hKH fun g hg => ?_
@@ -85,8 +94,8 @@ theorem IsComplement'.eq_of_le (hK : N.IsComplement' K) (hH : Disjoint N H) (hKH
     simpa using H.mul_mem hg (H.inv_mem (hKH k.property))
   simp [show (n : G) = 1 from hH.le_bot ⟨n.property, hn⟩]
 
-/-- Evaluating `Subgroup.IsComplement.leftQuotientEquiv` at the coset of `g` returns the left
-component of `g` in the complement decomposition. -/
+/-- Evaluating {name}`Subgroup.IsComplement.leftQuotientEquiv` at the coset of {lean}`g` returns the
+left component of {lean}`g` in the complement decomposition. -/
 @[simp]
 theorem IsComplement.leftQuotientEquiv_mk {S : Set G} (h : IsComplement S K) (g : G) :
     h.leftQuotientEquiv (g : G ⧸ K) = (h.equiv g).1 := by
@@ -96,22 +105,24 @@ theorem IsComplement.leftQuotientEquiv_mk {S : Set G} (h : IsComplement S K) (g 
   rw [eq_comm, QuotientGroup.eq, ← h.equiv_snd_eq_inv_mul g]
   exact (h.equiv g).2.property
 
-/-- The inverse of `Subgroup.IsComplement.rightQuotientEquiv` sends `s ∈ S` to its right coset. -/
-@[to_additive (attr := simp) /-- The inverse of `AddSubgroup.IsComplement.rightQuotientEquiv`
-sends `s ∈ S` to its right coset. -/]
+/-- The inverse of {name}`Subgroup.IsComplement.rightQuotientEquiv` sends $`s \in S` to its right
+coset. -/
+@[to_additive (attr := simp) /-- The inverse of {name}`AddSubgroup.IsComplement.rightQuotientEquiv`
+sends $`s \in S` to its right coset. -/]
 theorem IsComplement.rightQuotientEquiv_symm_apply {S : Set G} (hS : IsComplement (H : Set G) S)
     (s : S) : hS.rightQuotientEquiv.symm s = Quotient.mk'' (s : G) := by
   rw [← hS.mk''_rightQuotientEquiv (hS.rightQuotientEquiv.symm s), Equiv.apply_symm_apply]
 
-/-- For a complement `H` of a normal subgroup `K`, the isomorphism `G ⧸ K ≃* H` sends the coset
-of `g` to the `H`-component of `g`. -/
+/-- For a complement {lean}`H` of a normal subgroup {lean}`K`, the isomorphism {lean}`G ⧸ K ≃* H`
+sends the coset of {lean}`g` to the {lean}`H`-component of {lean}`g`. -/
 theorem IsComplement'.quotientMulEquiv_mk [K.Normal] (h : H.IsComplement' K) (g : G) :
     h.QuotientMulEquiv (g : G ⧸ K) = (h.equiv g).1 := by
   apply Subtype.ext
   rw [IsComplement'.QuotientMulEquiv_apply, h.leftQuotientEquiv_mk]
 
-/-- For a complement `D` of a normal subgroup `N`, the right component of the product decomposition
-of `g` is the image of the coset of `g` under `D`'s quotient isomorphism. -/
+/-- For a complement {lean}`D` of a normal subgroup {lean}`N`, the right component of the product
+decomposition of {lean}`g` is the image of the coset of {lean}`g` under {lean}`D`'s quotient
+isomorphism. -/
 theorem IsComplement'.equiv_snd_eq_quotientMulEquiv [N.Normal] {D : Subgroup G}
     (h : N.IsComplement' D) (g : G) :
     (h.equiv g).2 = h.symm.QuotientMulEquiv g := by
@@ -122,21 +133,23 @@ theorem IsComplement'.equiv_snd_eq_quotientMulEquiv [N.Normal] {D : Subgroup G}
   conv_rhs => rw [← h.equiv_fst_mul_equiv_snd g]
   rw [QuotientGroup.mk_mul, (QuotientGroup.eq_one_iff _).mpr (h.equiv g).1.property, one_mul]
 
-/-- When `N` is normal and `N.IsComplement' K`, the `K`-component of `g` in the reverse
-decomposition `K × N ≃ G` agrees with its `K`-component in `N × K ≃ G`. -/
+/-- When {lean}`N` is normal and {lean}`N.IsComplement' K`, the {lean}`K`-component of {lean}`g` in
+the reverse decomposition $`K \times N \simeq G` agrees with its {lean}`K`-component in
+$`N \times K \simeq G`. -/
 theorem IsComplement'.symm_equiv_fst [N.Normal] (h : N.IsComplement' K) (g : G) :
     (h.symm.equiv g).1 = (h.equiv g).2 :=
   (h.symm.quotientMulEquiv_mk g).symm.trans (h.equiv_snd_eq_quotientMulEquiv g).symm
 
-/-- When `N` is normal, the projection to a complementary subgroup `K` in
-`Subgroup.IsComplement.equiv` is multiplicative. -/
+/-- When {lean}`N` is normal, the projection to a complementary subgroup {lean}`K` in
+{name}`Subgroup.IsComplement.equiv` is multiplicative. -/
 theorem IsComplement'.equiv_snd_mul [N.Normal] (h : N.IsComplement' K) (g₁ g₂ : G) :
     (h.equiv (g₁ * g₂)).2 = (h.equiv g₁).2 * (h.equiv g₂).2 := by
   rw [h.equiv_snd_eq_quotientMulEquiv, QuotientGroup.mk_mul, map_mul,
     ← h.equiv_snd_eq_quotientMulEquiv, ← h.equiv_snd_eq_quotientMulEquiv]
 
-/-- When `N` is normal, the `N`-component of a product in `Subgroup.IsComplement.equiv` twists
-the second factor by conjugation by the `K`-component of the first. -/
+/-- When {lean}`N` is normal, the {lean}`N`-component of a product in
+{name}`Subgroup.IsComplement.equiv` twists the second factor by conjugation by the
+{lean}`K`-component of the first. -/
 theorem IsComplement'.equiv_fst_mul [N.Normal] (h : N.IsComplement' K) (g₁ g₂ : G) :
     (h.equiv (g₁ * g₂)).1 =
       (h.equiv g₁).1 * MulAut.conjNormal ((h.equiv g₁).2 : G) (h.equiv g₂).1 := by
@@ -152,10 +165,11 @@ theorem IsComplement'.equiv_fst_mul [N.Normal] (h : N.IsComplement' K) (g₁ g�
           rw [h.equiv_fst_mul_equiv_snd, h.equiv_fst_mul_equiv_snd]
   exact (congrArg Prod.fst ((h.equiv.apply_symm_apply _).symm.trans (congrArg h.equiv hmul))).symm
 
-/-- **An involution outside a subgroup of index two spans a complement.** If `H` has index two
-and `t ∉ H` satisfies `t ^ 2 = 1`, the subgroup `{1, t}` generated by `t` is a complement of `H`:
-every element is uniquely `h` or `h * t` with `h ∈ H`. So `G` is the semidirect product of `H` by
-the group of order two generated by `t` (`SemidirectProduct.mulEquivSubgroup`). -/
+/-- *An involution outside a subgroup of index two spans a complement.* If {lean}`H` has index two
+and $`t \notin H` satisfies $`t^2 = 1`, the subgroup $`\{1, t\}` generated by {lean}`t` is a
+complement of {lean}`H`: every element is uniquely $`h` or $`h \cdot t` with $`h \in H`. So
+{lean}`G` is the semidirect product of {lean}`H` by the group of order two generated by {lean}`t`
+({name (scope := "Mathlib.GroupTheory.SemidirectProduct")}`SemidirectProduct.mulEquivSubgroup`). -/
 theorem isComplement'_zpowers_of_index_eq_two (hH : H.index = 2) {t : G} (ht : t ∉ H)
     (ht2 : t ^ 2 = 1) : H.IsComplement' (zpowers t) := by
   refine isComplement'_of_disjoint_and_mul_eq_univ ?_ ?_

@@ -11,26 +11,30 @@ import TauCeti.Algebra.Group.ULift
 import TauCeti.Data.Nat.Cast.Basic
 import TauCeti.GroupTheory.Coprod.Factors
 import TauCeti.GroupTheory.CoprodI.Word
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free products of injective homomorphisms
 
-Injective homomorphisms `f : M →* M'` and `g : N →* N'` into monoids induce an injective
-homomorphism `Monoid.Coprod.map f g : M ∗ N →* M' ∗ N'` of free products. This is the case of two
-factors of `Monoid.CoprodI.lift_of_comp_injective`, which rests on the normal form of free products:
-every element is the product of exactly one reduced word, and injective homomorphisms send reduced
-words to reduced words. For instance, doubling on both factors of `ℤ ∗ ℤ` is injective, and the free
-monoid `ℕ ∗ ℕ` on two letters embeds in the free group `ℤ ∗ ℤ` on two letters.
+Injective homomorphisms $`f` from $`M` to $`M'` and $`g` from $`N` to $`N'` into monoids induce an
+injective homomorphism {name}`Monoid.Coprod.map` $`f` $`g` from $`M * N` to $`M' * N'` of free
+products. This is the case of two factors of {name}`Monoid.CoprodI.lift_of_comp_injective`, which
+rests on the normal form of free products: every element is the product of exactly one reduced word,
+and injective homomorphisms send reduced words to reduced words. For instance, doubling on both
+factors of $`\mathbb{Z} * \mathbb{Z}` is injective, and the free monoid $`\mathbb{N} * \mathbb{N}`
+on two letters embeds in the free group $`\mathbb{Z} * \mathbb{Z}` on two letters.
 
 ## Main results
 
-* `Monoid.Coprod.map_injective`: the free product of injective homomorphisms is injective.
+* {forward}`Monoid.Coprod.map_injective`: the free product of injective homomorphisms is injective.
 
 ## References
 
-* R. C. Lyndon, P. E. Schupp, *Combinatorial group theory*, Springer, 1977, Chapter IV, §1
+* R. C. Lyndon, P. E. Schupp, _Combinatorial group theory_, Springer, 1977, Chapter IV, §1
   (the normal form theorem for free products of groups).
-* J. M. Howie, *Fundamentals of semigroup theory*, Oxford University Press, 1995, §8.2 (the normal
+* J. M. Howie, _Fundamentals of semigroup theory_, Oxford University Press, 1995, §8.2 (the normal
   form for free products of monoids).
 -/
 
@@ -43,10 +47,12 @@ namespace Monoid.Coprod
 variable {M : Type u} {N : Type v} {M' : Type u'} {N' : Type v'} [MulOneClass M] [MulOneClass N]
   [Monoid M'] [Monoid N']
 
-/-- The free product `Monoid.Coprod.map f g : M ∗ N →* M' ∗ N'` of two injective homomorphisms
-into monoids, sending `inl x` to `inl (f x)` and `inr y` to `inr (g y)`, is injective. Only `M'` and
-`N'` are assumed associative: `M` and `N` then are too, since they embed in them. The version for an
-arbitrary family of factors is `Monoid.CoprodI.lift_of_comp_injective`. -/
+/-- The free product {lean}`Monoid.Coprod.map f g : M ∗ N →* M' ∗ N'` of two injective homomorphisms
+into monoids, sending {name (full := Monoid.Coprod.inl)}`inl` $`x` to
+{name (full := Monoid.Coprod.inl)}`inl` $`(f(x))` and {name (full := Monoid.Coprod.inr)}`inr` $`y`
+to {name (full := Monoid.Coprod.inr)}`inr` $`(g(y))`, is injective. Only {lean}`M'` and {lean}`N'`
+are assumed associative: {lean}`M` and {lean}`N` then are too, since they embed in them. The version
+for an arbitrary family of factors is {name}`Monoid.CoprodI.lift_of_comp_injective`. -/
 theorem map_injective {f : M →* M'} {g : N →* N'} (hf : Function.Injective f)
     (hg : Function.Injective g) : Function.Injective (map f g) := by
   -- `M` and `N` are monoids, since they embed in the monoids `M'` and `N'`.

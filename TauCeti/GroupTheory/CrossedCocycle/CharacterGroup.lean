@@ -10,48 +10,55 @@ public import TauCeti.Algebra.AlgebraicGroup.DiagonalizableGroup.Basic
 public import TauCeti.Algebra.Group.Action.End
 public import TauCeti.GroupTheory.CrossedCocycle.Basic
 public import TauCeti.GroupTheory.PresentedGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crossed cocycles with values in a diagonalizable group
 
-Let a monoid `Γ` act by automorphisms on a commutative group `M`, and let `D(M)` be the
-diagonalizable group with character group `M`, whose points in a commutative algebra `R` are the
-homomorphisms `M →* Rˣ`. (The construction uses only that `M` is a monoid.) The monoid `Γ` acts on
-these points by `(γ • χ)(m) = χ(γ⁻¹ • m)`, where `γ⁻¹ •` is the inverse of the automorphism `γ •`
-(`MonoidHom.dualAction`). This file shows that the functor of crossed cocycles of `Γ` with values in
-`D(M)` is corepresented by the group algebra `k[X]` of an explicit commutative group `X`. So its
-scheme is the underlying scheme of `D(X)`. The statement is a natural bijection of sets: this file
-defines no group structure on the crossed cocycles.
+Let a monoid $`\Gamma` act by automorphisms on a commutative group $`M`, and let $`D(M)` be the
+diagonalizable group with character group $`M`, whose points in a commutative algebra $`R` are the
+homomorphisms from $`M` to $`R^\times`. (The construction uses only that $`M` is a monoid.) The
+monoid $`\Gamma` acts on these points by $`(\gamma \cdot \chi)(m) = \chi(\gamma^{-1} \cdot m)`,
+where $`\gamma^{-1} \cdot` is the inverse of the automorphism $`\gamma \cdot`
+({name}`MonoidHom.dualAction`). This file shows that the functor of crossed cocycles of $`\Gamma`
+with values in $`D(M)` is corepresented by the group algebra $`k[X]` of an explicit commutative
+group $`X`. So its scheme is the underlying scheme of $`D(X)`. The statement is a natural bijection
+of sets: this file defines no group structure on the crossed cocycles.
 
-A crossed cocycle `c` is a family of values `c(γ)(m)` that is multiplicative in `m` and satisfies
-`c(γδ)(m) = c(γ)(m) * c(δ)(γ⁻¹ • m)`. These conditions are linear, so they present a commutative
-group `X` with generators `(γ, m)`. The crossed cocycles with values in `Hom(M, A)` are the
-homomorphisms `X →* A`, and the group algebra `k[X]` corepresents the crossed cocycles with values
-in `D(M)`.
+A crossed cocycle $`c` is a family of values $`c(\gamma)(m)` that is multiplicative in $`m` and
+satisfies $`c(\gamma\delta)(m) = c(\gamma)(m) \, c(\delta)(\gamma^{-1} \cdot m)`. These conditions
+are linear, so they present a commutative group $`X` with generators $`(\gamma, m)`. The crossed
+cocycles with values in $`\operatorname{Hom}(M, A)` are the homomorphisms from $`X` to $`A`, and the
+group algebra $`k[X]` corepresents the crossed cocycles with values in $`D(M)`.
 
-The group algebra `k[X]` is a free module over `k`, for every `k` and every `Γ`. Let `M` be the
-cocharacter group of a torus, so that `D(M)` is the dual torus, and let `Γ` be a discrete model of
-the Weil group: a discretization of the quotient by an open subgroup of the wild inertia. Then
-`k[X]` is the coordinate ring of the scheme of the crossed cocycles of this discrete group. The
-comparison with continuous `ℓ`-adic parameters is a separate statement with further hypotheses.
-After this comparison, `k[X]` describes only the piece of the parameters that are trivial on the
-chosen open subgroup, and not the full scheme of Langlands parameters. This file does not prove it.
+The group algebra $`k[X]` is a free module over $`k`, for every $`k` and every $`\Gamma`. Let $`M`
+be the cocharacter group of a torus, so that $`D(M)` is the dual torus, and let $`\Gamma` be a
+discrete model of the Weil group: a discretization of the quotient by an open subgroup of the wild
+inertia. Then $`k[X]` is the coordinate ring of the scheme of the crossed cocycles of this discrete
+group. The comparison with continuous $`\mathcal{l}`-adic parameters is a separate statement with
+further hypotheses. After this comparison, $`k[X]` describes only the piece of the parameters that
+are trivial on the chosen open subgroup, and not the full scheme of Langlands parameters. This file
+does not prove it.
 
-For a group `Γ` and the trivial action on `M = ℤ`, the group `X` is the abelianization of `Γ`.
+For a group $`\Gamma` and the trivial action on $`M = \mathbb{Z}`, the group $`X` is the
+abelianization of $`\Gamma`.
 
 ## Main declarations
 
-* `TauCeti.CrossedCocycle.CharacterGroup`: the character group `X`.
-* `TauCeti.CrossedCocycle.CharacterGroup.universal`: the universal crossed cocycle.
-* `TauCeti.CrossedCocycle.CharacterGroup.homEquiv`: the universal property of `X`.
-* `TauCeti.CrossedCocycle.CharacterGroup.algHomEquiv`: the group algebra of `X` corepresents the
-  crossed cocycles.
-* `TauCeti.CrossedCocycle.CharacterGroup.abelianizationEquiv`: the trivial action on `ℤ`.
+* {forward}`TauCeti.CrossedCocycle.CharacterGroup`: the character group $`X`.
+* {forward}`TauCeti.CrossedCocycle.CharacterGroup.universal`: the universal crossed cocycle.
+* {forward}`TauCeti.CrossedCocycle.CharacterGroup.homEquiv`: the universal property of $`X`.
+* {forward}`TauCeti.CrossedCocycle.CharacterGroup.algHomEquiv`: the group algebra of $`X`
+  corepresents the crossed cocycles.
+* {forward}`TauCeti.CrossedCocycle.CharacterGroup.abelianizationEquiv`: the trivial action on
+  $`\mathbb{Z}`.
 
 ## References
 
-* J.-F. Dat, D. Helm, R. Kurinczuk, G. Moss, *Moduli of Langlands parameters*, §1.
-* L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, Theorem VIII.1.3.
+* J.-F. Dat, D. Helm, R. Kurinczuk, G. Moss, _Moduli of Langlands parameters_, §1.
+* L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_, Theorem VIII.1.3.
 -/
 
 public section
@@ -62,17 +69,17 @@ variable {Γ M A B : Type*} [Monoid Γ] [MulOneClass M] [CommGroup A] [CommGroup
 
 variable (β : Γ →* MulAut M)
 
-/-- The relations between the symbols `(γ, m)` that say that they are multiplicative in `m` and
-satisfy the crossed cocycle identity in `γ`. -/
+/-- The relations between the symbols $`(\gamma, m)` that say that they are multiplicative in $`m`
+and satisfy the crossed cocycle identity in $`\gamma`. -/
 private inductive CharacterRel : FreeGroup (Γ × M) → Prop
   | mul (γ : Γ) (m n : M) : CharacterRel
       (FreeGroup.of (γ, m * n) * (FreeGroup.of (γ, m) * FreeGroup.of (γ, n))⁻¹)
   | cocycle (γ δ : Γ) (m : M) : CharacterRel
       (FreeGroup.of (γ * δ, m) * (FreeGroup.of (γ, m) * FreeGroup.of (δ, (β γ).symm m))⁻¹)
 
-/-- **The character group of the crossed cocycles with values in a diagonalizable group.** It is the
-commutative group with generators `(γ, m)`, which are multiplicative in `m` and satisfy the crossed
-cocycle identity in `γ`. -/
+/-- *The character group of the crossed cocycles with values in a diagonalizable group.* It is the
+commutative group with generators $`(\gamma, m)`, which are multiplicative in $`m` and satisfy the
+crossed cocycle identity in $`\gamma`. -/
 def CharacterGroup : Type _ :=
   Group.Abelianization (PresentedGroup {w | CharacterRel β w})
 
@@ -82,7 +89,7 @@ def CharacterGroup : Type _ :=
 namespace CharacterGroup
 
 /-- The projection from the presented group to its abelianization, with values in the type
-`CharacterGroup β`. -/
+{lean}`CharacterGroup β`. -/
 private def of : PresentedGroup {w | CharacterRel β w} →* CharacterGroup β :=
   Group.Abelianization.of
 
@@ -91,7 +98,7 @@ private theorem of_eq {x y : FreeGroup (Γ × M)} (h : CharacterRel β (x * y⁻
       of β (PresentedGroup.mk {w | CharacterRel β w} y) :=
   congrArg (of β) (PresentedGroup.mk_eq_mk_of_mul_inv_mem h)
 
-/-- The generators of the character group at an element of `Γ`. -/
+/-- The generators of the character group at an element of {lean}`Γ`. -/
 def mk (γ : Γ) : M →* CharacterGroup β :=
   MonoidHom.mk' (fun m ↦ of β (PresentedGroup.of (γ, m))) fun m n ↦
     (of_eq β (.mul γ m n)).trans <| by
@@ -125,7 +132,7 @@ def universal : CrossedCocycle (β.dualAction (CharacterGroup β)) where
 theorem universal_apply (γ : Γ) : universal β γ = mk β γ :=
   (rfl)
 
-/-- The generators at the identity of `Γ` are trivial. -/
+/-- The generators at the identity of {lean}`Γ` are trivial. -/
 @[simp]
 theorem mk_one : mk β 1 = 1 := by
   rw [← universal_apply, CrossedCocycle.apply_one]
@@ -153,8 +160,8 @@ theorem lift_mk (c : CrossedCocycle (β.dualAction A)) (γ : Γ) (m : M) :
   (Group.Abelianization.lift_apply_of _ _).trans (PresentedGroup.toGroup.of _)
 
 variable (A β) in
-/-- **The crossed cocycles with values in `Hom(M, A)` are the homomorphisms from the character group
-to `A`.** -/
+/-- *The crossed cocycles with values in $`\operatorname{Hom}(M, A)` are the homomorphisms from the
+character group to {lean}`A`.* -/
 def homEquiv : (CharacterGroup β →* A) ≃ CrossedCocycle (β.dualAction A) where
   toFun f := (universal β).map (MonoidHom.compHom f) fun _ _ ↦ by ext; simp
   invFun := lift
@@ -171,12 +178,12 @@ theorem homEquiv_symm_apply (c : CrossedCocycle (β.dualAction A)) :
     (homEquiv A β).symm c = lift c :=
   (rfl)
 
-/-- The crossed cocycle of the homomorphism that belongs to `c` is `c`. -/
+/-- The crossed cocycle of the homomorphism that belongs to {lean}`c` is {lean}`c`. -/
 @[simp]
 theorem homEquiv_lift (c : CrossedCocycle (β.dualAction A)) : homEquiv A β (lift c) = c :=
   (homEquiv A β).apply_symm_apply c
 
-/-- The homomorphism that belongs to the crossed cocycle of `f` is `f`. -/
+/-- The homomorphism that belongs to the crossed cocycle of {lean}`f` is {lean}`f`. -/
 @[simp]
 theorem lift_homEquiv (f : CharacterGroup β →* A) : lift (homEquiv A β f) = f :=
   (homEquiv A β).symm_apply_apply f
@@ -192,9 +199,10 @@ variable {k R S : Type*} [CommSemiring k] [CommSemiring R] [Algebra k R] [CommSe
   [Algebra k S]
 
 variable (k R β) in
-/-- **The group algebra of the character group corepresents the crossed cocycles with values in a
-diagonalizable group.** For a commutative group `M`, the homomorphisms `M →* Rˣ` are the points of
-the diagonalizable group with character group `M`. The bijection is a bijection of sets. -/
+/-- *The group algebra of the character group corepresents the crossed cocycles with values in a
+diagonalizable group.* For a commutative group {lean}`M`, the homomorphisms {lean}`M →* Rˣ` are the
+points of the diagonalizable group with character group {lean}`M`. The bijection is a bijection of
+sets. -/
 noncomputable def algHomEquiv :
     (MonoidAlgebra k (CharacterGroup β) →ₐ[k] R) ≃ CrossedCocycle (β.dualAction Rˣ) :=
   DiagonalizableGroup.pointEquiv.trans (homEquiv Rˣ β)
@@ -206,7 +214,8 @@ theorem algHomEquiv_apply_apply (f : MonoidAlgebra k (CharacterGroup β) →ₐ[
   rw [algHomEquiv, Equiv.trans_apply, homEquiv_apply]
   exact DiagonalizableGroup.charOfPoint_apply_coe f (mk β γ m)
 
-/-- The algebra map of a crossed cocycle `c` sends the generator at `(γ, m)` to `c γ m`. -/
+/-- The algebra map of a crossed cocycle {lean}`c` sends the generator at $`(\gamma, m)` to
+{lean}`c γ m`. -/
 @[simp]
 theorem algHomEquiv_symm_apply_single (c : CrossedCocycle (β.dualAction Rˣ)) (γ : Γ)
     (m : M) : (algHomEquiv β k R).symm c (MonoidAlgebra.single (mk β γ m) 1) = c γ m := by
@@ -224,8 +233,8 @@ section Trivial
 
 variable {Γ : Type*} [Group Γ]
 
-/-- For the trivial action on the character group `ℤ`, the crossed cocycles are the characters of
-`Γ`, and their character group is the abelianization of `Γ`. -/
+/-- For the trivial action on the character group $`\mathbb{Z}`, the crossed cocycles are the
+characters of {lean}`Γ`, and their character group is the abelianization of {lean}`Γ`. -/
 def abelianizationEquiv :
     Group.Abelianization Γ ≃* CharacterGroup (1 : Γ →* MulAut (Multiplicative ℤ)) :=
   MonoidHom.toMulEquiv

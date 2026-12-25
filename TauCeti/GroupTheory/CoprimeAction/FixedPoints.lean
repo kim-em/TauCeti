@@ -13,59 +13,65 @@ import TauCeti.Algebra.Group.Subgroup.Pointwise
 import TauCeti.GroupTheory.Complement.Conjugacy
 import TauCeti.GroupTheory.Complement.Supplement
 import TauCeti.GroupTheory.SemidirectProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of coprime actions
 
-Let a group `S` act by automorphisms on a group `X` through `φ : S →* MulAut X`, with
-`Nat.card S` and `Nat.card X` coprime (so both groups are finite unless one of them is trivial)
-and `S` or `X` solvable, and let `X ⋊[φ] S` act on a set `Ω`.
-**Glauberman's lemma** says that if the `X`-orbit of a point is `S`-invariant, it contains an
-`S`-fixed point, and that the `S`-fixed points of an `X`-orbit form a single orbit of the
-fixed-point subgroup `C_X(S)`. Writing the actions of `X` and `S` through `SemidirectProduct.inl`
-and `SemidirectProduct.inr` encodes the compatibility `s • (x • ω) = (φ s x) • (s • ω)` of the two
-actions.
+Let a group $`S` act by automorphisms on a group $`X` through a monoid homomorphism $`\varphi` from
+$`S` to $`\operatorname{MulAut}(X)`, with {forward_lean}`Nat.card S` and {forward_lean}`Nat.card X`
+coprime (so both groups are finite unless one of them is trivial) and $`S` or $`X` solvable, and let
+$`X \rtimes[\varphi] S` act on a set $`\Omega`. *Glauberman's lemma* says that if the $`X`-orbit of
+a point is $`S`-invariant, it contains an $`S`-fixed point, and that the $`S`-fixed points of an
+$`X`-orbit form a single orbit of the fixed-point subgroup $`C_X(S)`. Writing the actions of $`X`
+and $`S` through {name}`SemidirectProduct.inl` and {name}`SemidirectProduct.inr` encodes the
+compatibility $`s \cdot (x \cdot \omega) = (\varphi s x) \cdot (s \cdot \omega)` of the two actions.
 
-The proof works in `G = X ⋊ S`, where `X` is a normal subgroup of order coprime to its index with
-complement `S`. If the `X`-orbit of `ω` is `S`-invariant, the stabilizer of `ω` supplements `X`,
-so it contains a complement of `X`, which is conjugate to `S` by the conjugacy of coprime
-complements. If `S` fixes `ω` and `x • ω`, then `S` and its conjugate by `x⁻¹` are complements of
-`X` inside the stabilizer of `ω`, hence conjugate by an element `y` of `X` fixing `ω`; then `x y`
-normalizes `S`, which for an element of `X` means that it is fixed by `S`.
+The proof works in $`G = X \rtimes S`, where $`X` is a normal subgroup of order coprime to its index
+with complement $`S`. If the $`X`-orbit of $`\omega` is $`S`-invariant, the stabilizer of $`\omega`
+supplements $`X`, so it contains a complement of $`X`, which is conjugate to $`S` by the conjugacy
+of coprime complements. If $`S` fixes $`\omega` and $`x \cdot \omega`, then $`S` and its conjugate
+by $`x^{-1}` are complements of $`X` inside the stabilizer of $`\omega`, hence conjugate by an
+element $`y` of $`X` fixing $`\omega`; then $`x y` normalizes $`S`, which for an element of $`X`
+means that it is fixed by $`S`.
 
-Applied to `Γ ⋊ S` acting on `Γ`, with `Γ` acting by conjugation, this compares the conjugacy
-classes of `Γ` with those of `C = C_Γ(S)`: two elements of `C` conjugate in `Γ` are conjugate in
-`C`, and every `S`-invariant class of `Γ` meets `C`, so that `t ↦` (the class of `t` in `Γ`) is a
-bijection from the classes of `C` onto the `S`-invariant classes of `Γ`. Applied to `H ⋊ S`
-acting on `Γ`, for an `S`-invariant subgroup `H`, with `H` acting by right multiplication with the
-inverse, it shows that an `S`-invariant left coset `g H`, the `H`-orbit of `g`, meets `C`; this
-needs only `|H|` coprime to `|S|` and `S` or `H` solvable. Passing to the largest `S`-invariant
-subgroup of `H`, so does every coset `g H` of any subgroup `H` with `s • g ∈ g H` for all `s`.
-These counts are what compare the `S`-invariant characters of `Γ` with the characters of `C`.
+Applied to $`\Gamma \rtimes S` acting on $`\Gamma`, with $`\Gamma` acting by conjugation, this
+compares the conjugacy classes of $`\Gamma` with those of $`C = C_{\Gamma}(S)`: two elements of $`C`
+conjugate in $`\Gamma` are conjugate in $`C`, and every $`S`-invariant class of $`\Gamma` meets
+$`C`, so that $`t \mapsto` (the class of $`t` in $`\Gamma`) is a bijection from the classes of $`C`
+onto the $`S`-invariant classes of $`\Gamma`. Applied to $`H \rtimes S` acting on $`\Gamma`, for an
+$`S`-invariant subgroup $`H`, with $`H` acting by right multiplication with the inverse, it shows
+that an $`S`-invariant left coset $`g H`, the $`H`-orbit of $`g`, meets $`C`; this needs only $`|H|`
+coprime to $`|S|` and $`S` or $`H` solvable. Passing to the largest $`S`-invariant subgroup of $`H`,
+so does every coset $`g H` of any subgroup $`H` with $`s \cdot g \in g H` for all $`s`. These counts
+are what compare the $`S`-invariant characters of $`\Gamma` with the characters of $`C`.
 
 ## Main results
 
-* `TauCeti.exists_forall_inr_smul_inl_smul_eq_of_coprime`: an `S`-invariant `X`-orbit contains an
-  `S`-fixed point.
-* `TauCeti.exists_forall_apply_eq_and_inl_smul_eq_of_coprime`: the `S`-fixed points of an
-  `X`-orbit form one orbit of `C_X(S)`.
-* `TauCeti.isConj_coe_fixedPoints_subgroup_iff_of_coprime`: two elements of `C_Γ(S)` conjugate in
-  `Γ` are conjugate in `C_Γ(S)`.
-* `TauCeti.exists_mem_fixedPoints_subgroup_isConj_of_coprime`: an `S`-invariant conjugacy class
-  of `Γ` meets `C_Γ(S)`.
-* `TauCeti.exists_mem_fixedPoints_subgroup_inv_mul_mem_of_coprime`: a left coset `g H` of a
-  subgroup of order coprime to `|S|` with `s • g ∈ g H` for all `s` (for `S`-invariant `H`, an
-  `S`-invariant coset) meets `C_Γ(S)`.
-* `TauCeti.bijOn_conjClasses_map_subtype_fixedPoints_subgroup_of_coprime` and
-  `TauCeti.natCard_conjClasses_fixedPoints_subgroup_eq_natCard_invariant_conjClasses_of_coprime`:
-  the conjugacy classes of `C_Γ(S)` correspond to the `S`-invariant conjugacy classes of `Γ`.
+* {forward}`TauCeti.exists_forall_inr_smul_inl_smul_eq_of_coprime`: an $`S`-invariant $`X`-orbit
+  contains an $`S`-fixed point.
+* {forward}`TauCeti.exists_forall_apply_eq_and_inl_smul_eq_of_coprime`: the $`S`-fixed points of an
+  $`X`-orbit form one orbit of $`C_X(S)`.
+* {forward}`TauCeti.isConj_coe_fixedPoints_subgroup_iff_of_coprime`: two elements of
+  $`C_{\Gamma}(S)` conjugate in $`\Gamma` are conjugate in $`C_{\Gamma}(S)`.
+* {forward}`TauCeti.exists_mem_fixedPoints_subgroup_isConj_of_coprime`: an $`S`-invariant conjugacy
+  class of $`\Gamma` meets $`C_{\Gamma}(S)`.
+* {forward}`TauCeti.exists_mem_fixedPoints_subgroup_inv_mul_mem_of_coprime`: a left coset $`g H` of
+  a subgroup of order coprime to $`|S|` with $`s \cdot g \in g H` for all $`s` (for $`S`-invariant
+  $`H`, an $`S`-invariant coset) meets $`C_{\Gamma}(S)`.
+* {forward}`TauCeti.bijOn_conjClasses_map_subtype_fixedPoints_subgroup_of_coprime` and
+  {forward}`TauCeti.natCard_conjClasses_fixedPoints_subgroup_eq_natCard_invariant_conjClasses_of_coprime`:
+  the conjugacy classes of $`C_{\Gamma}(S)` correspond to the $`S`-invariant conjugacy classes of
+  $`\Gamma`.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*, Canad. J.
-  Math. **20** (1968), 1465–1488, Lemma 3.
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapter 13, Glauberman's lemma.
-* I. M. Isaacs, *Finite Group Theory*, Graduate Studies in Mathematics 92, American Mathematical
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_, Canad. J.
+  Math. *20* (1968), 1465–1488, Lemma 3.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapter 13, Glauberman's lemma.
+* I. M. Isaacs, _Finite Group Theory_, Graduate Studies in Mathematics 92, American Mathematical
   Society, 2008, Chapter 3.
 -/
 
@@ -81,9 +87,9 @@ section Glauberman
 
 variable {S X Ω : Type*} [Group S] [Group X] {φ : S →* MulAut X} [MulAction (X ⋊[φ] S) Ω]
 
-/-- **Glauberman's lemma, existence of fixed points.** Let a group `S` act on a group `X` of
-coprime order, with `S` or `X` solvable, and let `X ⋊ S` act on `Ω`. If the `X`-orbit of `ω`
-is `S`-invariant, it contains a point fixed by `S`. -/
+/-- *Glauberman's lemma, existence of fixed points.* Let a group {lean}`S` act on a group {lean}`X`
+of coprime order, with {lean}`S` or {lean}`X` solvable, and let $`X \rtimes S` act on {lean}`Ω`. If
+the {lean}`X`-orbit of {lean}`ω` is {lean}`S`-invariant, it contains a point fixed by {lean}`S`. -/
 theorem exists_forall_inr_smul_inl_smul_eq_of_coprime
     (hcop : Nat.Coprime (Nat.card S) (Nat.card X))
     (hsolv : Group.IsSolvable S ∨ Group.IsSolvable X) {ω : Ω}
@@ -114,9 +120,10 @@ theorem exists_forall_inr_smul_inl_smul_eq_of_coprime
     simp [mul_assoc]
   simpa [mul_smul] using congrArg ((inl z : X ⋊[φ] S)⁻¹ • ·) hfix
 
-/-- **Glauberman's lemma, fixed points form one orbit.** Let a group `S` act on a group `X` of
-coprime order, with `S` or `X` solvable, and let `X ⋊ S` act on `Ω`. If `S` fixes `ω` and
-`x • ω`, then `x • ω = c • ω` for some `c ∈ X` fixed by `S`. -/
+/-- *Glauberman's lemma, fixed points form one orbit.* Let a group {lean}`S` act on a group
+{lean}`X` of coprime order, with {lean}`S` or {lean}`X` solvable, and let $`X \rtimes S` act on
+{lean}`Ω`. If {lean}`S` fixes {lean}`ω` and $`x \cdot \omega`, then
+$`x \cdot \omega = c \cdot \omega` for some $`c \in X` fixed by {lean}`S`. -/
 theorem exists_forall_apply_eq_and_inl_smul_eq_of_coprime
     (hcop : Nat.Coprime (Nat.card S) (Nat.card X))
     (hsolv : Group.IsSolvable S ∨ Group.IsSolvable X) {ω : Ω}
@@ -160,13 +167,14 @@ variable {S Γ : Type*} [Group S] [Group Γ] [MulDistribMulAction S Γ]
 
 section Conjugation
 
-/-- `Γ ⋊ S` acts on `Γ` by automorphisms, `Γ` by conjugation and `S` through its action. -/
+/-- $`\Gamma \rtimes S` acts on {lean}`Γ` by automorphisms, {lean}`Γ` by conjugation and {lean}`S`
+through its action. -/
 private def conjMulAut : Γ ⋊[MulDistribMulAction.toMulAut S Γ] S →* MulAut Γ :=
   lift MulAut.conj (MulDistribMulAction.toMulAut S Γ) fun s => by
     ext x y
     simp [smul_mul', smul_inv']
 
-/-- The action of `Γ ⋊ S` on `Γ` through `conjMulAut`. -/
+/-- The action of $`\Gamma \rtimes S` on {lean}`Γ` through {name}`conjMulAut`. -/
 private abbrev conjAction : MulAction (Γ ⋊[MulDistribMulAction.toMulAut S Γ] S) Γ :=
   MulAction.compHom Γ conjMulAut
 
@@ -185,8 +193,8 @@ private theorem inr_smul_coe_fixedPoints (t : FixedPoints.subgroup S Γ) (s : S)
   rw [inr_smul_eq_smul]
   exact (FixedPoints.mem_subgroup S Γ _).1 t.property s
 
-/-- **Elements of `C_Γ(S)` conjugate in `Γ` are conjugate in `C_Γ(S)`**, for an action of `S` on `Γ`
-of coprime order with `S` or `Γ` solvable. -/
+/-- *Elements of $`C_{\Gamma}(S)` conjugate in {lean}`Γ` are conjugate in $`C_{\Gamma}(S)`*, for an
+action of {lean}`S` on {lean}`Γ` of coprime order with {lean}`S` or {lean}`Γ` solvable. -/
 theorem isConj_coe_fixedPoints_subgroup_iff_of_coprime
     (hcop : Nat.Coprime (Nat.card S) (Nat.card Γ))
     (hsolv : Group.IsSolvable S ∨ Group.IsSolvable Γ) {t t' : FixedPoints.subgroup S Γ} :
@@ -200,9 +208,10 @@ theorem isConj_coe_fixedPoints_subgroup_iff_of_coprime
   rw [inl_smul_eq_conj, inl_smul_eq_conj, hx] at hct
   simpa using hct
 
-/-- **An `S`-invariant conjugacy class of `Γ` meets `C_Γ(S)`**, for an action of `S` on `Γ` of
-coprime order with `S` or `Γ` solvable: if `s • g` is conjugate to `g` for every `s`, then `g` is
-conjugate to an element fixed by `S`. -/
+/-- *An {lean}`S`-invariant conjugacy class of {lean}`Γ` meets $`C_{\Gamma}(S)`*, for an action of
+{lean}`S` on {lean}`Γ` of coprime order with {lean}`S` or {lean}`Γ` solvable: if $`s \cdot g` is
+conjugate to {lean}`g` for every $`s`, then {lean}`g` is conjugate to an element fixed by {lean}`S`.
+-/
 theorem exists_mem_fixedPoints_subgroup_isConj_of_coprime
     (hcop : Nat.Coprime (Nat.card S) (Nat.card Γ))
     (hsolv : Group.IsSolvable S ∨ Group.IsSolvable Γ) {g : Γ} (hg : ∀ s : S, IsConj (s • g) g) :
@@ -215,9 +224,10 @@ theorem exists_mem_fixedPoints_subgroup_isConj_of_coprime
   rw [← inl_smul_eq_conj (S := S), ← inr_smul_eq_smul (Γ := Γ)]
   exact hx s
 
-/-- **The conjugacy classes of `C_Γ(S)` are the `S`-invariant conjugacy classes of `Γ`**: for an
-action of `S` on `Γ` of coprime order with `S` or `Γ` solvable, sending a class of `C_Γ(S)` to the
-class of `Γ` containing it is a bijection onto the classes fixed by `S`. -/
+/-- *The conjugacy classes of $`C_{\Gamma}(S)` are the {lean}`S`-invariant conjugacy classes of
+{lean}`Γ`*: for an action of {lean}`S` on {lean}`Γ` of coprime order with {lean}`S` or {lean}`Γ`
+solvable, sending a class of $`C_{\Gamma}(S)` to the class of {lean}`Γ` containing it is a bijection
+onto the classes fixed by {lean}`S`. -/
 theorem bijOn_conjClasses_map_subtype_fixedPoints_subgroup_of_coprime
     (hcop : Nat.Coprime (Nat.card S) (Nat.card Γ))
     (hsolv : Group.IsSolvable S ∨ Group.IsSolvable Γ) :
@@ -238,8 +248,9 @@ theorem bijOn_conjClasses_map_subtype_fixedPoints_subgroup_of_coprime
       rwa [MulAut.smul_conjClasses_mk, ConjClasses.mk_eq_mk_iff_isConj] at this
     exact ⟨ConjClasses.mk ⟨t, ht⟩, Set.mem_univ _, ConjClasses.mk_eq_mk_iff_isConj.2 htg⟩
 
-/-- **`C_Γ(S)` has as many conjugacy classes as there are `S`-invariant conjugacy classes of `Γ`**,
-for an action of `S` on `Γ` of coprime order with `S` or `Γ` solvable. -/
+/-- *$`C_{\Gamma}(S)` has as many conjugacy classes as there are {lean}`S`-invariant conjugacy
+classes of {lean}`Γ`*, for an action of {lean}`S` on {lean}`Γ` of coprime order with {lean}`S` or
+{lean}`Γ` solvable. -/
 theorem natCard_conjClasses_fixedPoints_subgroup_eq_natCard_invariant_conjClasses_of_coprime
     (hcop : Nat.Coprime (Nat.card S) (Nat.card Γ))
     (hsolv : Group.IsSolvable S ∨ Group.IsSolvable Γ) :
@@ -253,11 +264,12 @@ end Conjugation
 
 section Translation
 
-/-- The invariant case of `exists_mem_fixedPoints_subgroup_inv_mul_mem_of_coprime`: if `K` is an
-`S`-invariant subgroup of order coprime to `|S|`, with `S` or `K` solvable, and
-`g⁻¹ * (s • g) ∈ K` for every `s`, then `g K` contains an element fixed by `S`. This is Glauberman's
-lemma for `K ⋊ S` acting on `Γ`, `K` by right multiplication with the inverse and `S` through its
-action: the `K`-orbit of `g` is the coset `g K`. -/
+/-- The invariant case of {forward}`exists_mem_fixedPoints_subgroup_inv_mul_mem_of_coprime`: if
+{lean}`K` is an {lean}`S`-invariant subgroup of order coprime to $`|S|`, with {lean}`S` or {lean}`K`
+solvable, and $`g^{-1} \cdot (s \cdot g) \in K` for every $`s`, then $`g K` contains an element
+fixed by {lean}`S`. This is Glauberman's lemma for $`K \rtimes S` acting on {lean}`Γ`, {lean}`K` by
+right multiplication with the inverse and {lean}`S` through its action: the {lean}`K`-orbit of
+{lean}`g` is the coset $`g K`. -/
 private theorem exists_mem_fixedPoints_subgroup_inv_mul_mem_of_coprime_of_smul_mem
     {K : Subgroup Γ} (hK : ∀ s : S, ∀ h ∈ K, s • h ∈ K)
     (hcop : Nat.Coprime (Nat.card S) (Nat.card K))
@@ -285,12 +297,13 @@ private theorem exists_mem_fixedPoints_subgroup_inv_mul_mem_of_coprime_of_smul_m
   refine ⟨g * (x : Γ)⁻¹, (FixedPoints.mem_subgroup S Γ _).2 fun s => ?_, by simp⟩
   simpa [hinl, hinr] using hx s
 
-/-- **A coset `g H` with `s • g ∈ g H` for all `s` meets `C_Γ(S)`**, for an action of `S` on `Γ` and
-a subgroup `H` of order coprime to `|S|`, with `S` or `H` solvable: if `g⁻¹ * (s • g) ∈ H` for every
-`s`, then `g H` contains an element fixed by `S`. For `S`-invariant `H` the hypothesis says exactly
-that the coset `g H` is `S`-invariant; in general `H` need not be `S`-invariant, since the
-hypothesis passes to the largest `S`-invariant subgroup of `H`. Nothing is assumed about the order
-of `Γ`. -/
+/-- *A coset $`g H` with $`s \cdot g \in g H` for all $`s` meets $`C_{\Gamma}(S)`*, for an action of
+{lean}`S` on {lean}`Γ` and a subgroup {lean}`H` of order coprime to $`|S|`, with {lean}`S` or
+{lean}`H` solvable: if $`g^{-1} \cdot (s \cdot g) \in H` for every $`s`, then $`g H` contains an
+element fixed by {lean}`S`. For {lean}`S`-invariant {lean}`H` the hypothesis says exactly that the
+coset $`g H` is {lean}`S`-invariant; in general {lean}`H` need not be {lean}`S`-invariant, since the
+hypothesis passes to the largest {lean}`S`-invariant subgroup of {lean}`H`. Nothing is assumed about
+the order of {lean}`Γ`. -/
 theorem exists_mem_fixedPoints_subgroup_inv_mul_mem_of_coprime {H : Subgroup Γ}
     (hcop : Nat.Coprime (Nat.card S) (Nat.card H))
     (hsolv : Group.IsSolvable S ∨ Group.IsSolvable H)

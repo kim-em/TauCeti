@@ -9,27 +9,29 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 import Mathlib.GroupTheory.FiniteAbelian.Duality
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 
+set_option doc.verso true
+
 /-!
 # Cyclic quotients separating subgroups of abelian groups
 
-If `A` is a subgroup of finite index of an abelian group and `B` is a subgroup not contained in
-`A`, there is a cyclic quotient in which the image of `A` is trivial and the image of `B` is
+If $`A` is a subgroup of finite index of an abelian group and $`B` is a subgroup not contained in
+$`A`, there is a cyclic quotient in which the image of $`A` is trivial and the image of $`B` is
 nontrivial. Applied to two successive steps of a filtration of a finite abelian group, this
 detects a strict decrease in a cyclic quotient.
 
 The construction uses Mathlib's character-separation theorem
-`CommGroup.exists_apply_ne_one_of_hasEnoughRootsOfUnity` for the finite quotient by `A`: a
-character valued in the units of an algebraic closure of `ℚ` kills `A` but not an element of
-`B`. The quotient by its kernel is finite and embeds in the units of a field, so it is cyclic.
+{name}`CommGroup.exists_apply_ne_one_of_hasEnoughRootsOfUnity` for the finite quotient by $`A`: a
+character valued in the units of an algebraic closure of $`\mathbb{Q}` kills $`A` but not an element
+of $`B`. The quotient by its kernel is finite and embeds in the units of a field, so it is cyclic.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Non-containment of a subgroup of an abelian group in a subgroup of finite index is detected
-by a cyclic quotient: if `B` is not contained in the finite-index subgroup `A`, some subgroup `H`
-with cyclic quotient contains `A` but not `B`. -/
+/-- Non-containment of a subgroup of an abelian group in a subgroup of finite index is detected by a
+cyclic quotient: if {lean}`B` is not contained in the finite-index subgroup {lean}`A`, some subgroup
+$`H` with cyclic quotient contains {lean}`A` but not {lean}`B`. -/
 theorem exists_isCyclic_quotient_of_not_le {G : Type*} [CommGroup G]
     {A B : Subgroup G} [A.FiniteIndex] (h : ¬B ≤ A) :
     ∃ H : Subgroup G, A ≤ H ∧ ¬B ≤ H ∧ IsCyclic (G ⧸ H) := by

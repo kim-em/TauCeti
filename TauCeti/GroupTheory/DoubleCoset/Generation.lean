@@ -7,23 +7,26 @@ module
 
 public import Mathlib.GroupTheory.Solvable
 public import Mathlib.GroupTheory.DoubleCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generation from two double cosets
 
-If every element outside a subgroup `B` lies in one double coset `B w B`, then `B` and `w`
-generate the ambient group, so the only subgroups containing `B` are `B` itself and the whole
-group. When that group is nonsolvable, every solvable subgroup containing `B` is therefore equal
-to `B`.
+If every element outside a subgroup $`B` lies in one double coset $`B w B`, then $`B` and $`w`
+generate the ambient group, so the only subgroups containing $`B` are $`B` itself and the whole
+group. When that group is nonsolvable, every solvable subgroup containing $`B` is therefore equal
+to $`B`.
 
 ## Main statements
 
-* `Subgroup.closure_insert_eq_top_of_notMem_imp_mem_doubleCoset`: a subgroup and a representative
-  generate the ambient group when their two double cosets cover it.
-* `Subgroup.eq_or_eq_top_of_le_of_notMem_imp_mem_doubleCoset`: every subgroup containing that
-  subgroup is either equal to it or is the whole group.
-* `Subgroup.eq_of_isSolvable_of_not_isSolvable_of_notMem_imp_mem_doubleCoset`: in a nonsolvable
-  group, every solvable subgroup containing that subgroup is equal to it.
+* {forward}`Subgroup.closure_insert_eq_top_of_notMem_imp_mem_doubleCoset`: a subgroup and a
+  representative generate the ambient group when their two double cosets cover it.
+* {forward}`Subgroup.eq_or_eq_top_of_le_of_notMem_imp_mem_doubleCoset`: every subgroup containing
+  that subgroup is either equal to it or is the whole group.
+* {forward}`Subgroup.eq_of_isSolvable_of_not_isSolvable_of_notMem_imp_mem_doubleCoset`: in a
+  nonsolvable group, every solvable subgroup containing that subgroup is equal to it.
 -/
 
 public section
@@ -32,8 +35,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- If every element outside a subgroup `B` belongs to the double coset `B w B`, then `B` and
-`w` generate the ambient group. -/
+/-- If every element outside a subgroup {lean}`B` belongs to the double coset $`B w B`, then
+{lean}`B` and {lean}`w` generate the ambient group. -/
 theorem closure_insert_eq_top_of_notMem_imp_mem_doubleCoset (B : Subgroup G) (w : G)
     (hcell : ∀ {g : G}, g ∉ B →
       g ∈ DoubleCoset.doubleCoset w (B : Set G) (B : Set G)) :
@@ -45,8 +48,8 @@ theorem closure_insert_eq_top_of_notMem_imp_mem_doubleCoset (B : Subgroup G) (w 
   · obtain ⟨x, hx, y, hy, rfl⟩ := DoubleCoset.mem_doubleCoset.mp (hcell hg)
     exact mul_mem (mul_mem (hsub (.inr hx)) (hsub (.inl rfl))) (hsub (.inr hy))
 
-/-- If every element outside a subgroup `B` belongs to the double coset `B w B`, then every
-subgroup containing `B` is either `B` itself or the whole group. -/
+/-- If every element outside a subgroup {lean}`B` belongs to the double coset $`B w B`, then every
+subgroup containing {lean}`B` is either {lean}`B` itself or the whole group. -/
 theorem eq_or_eq_top_of_le_of_notMem_imp_mem_doubleCoset (B P : Subgroup G) (w : G)
     (hcell : ∀ {g : G}, g ∉ B →
       g ∈ DoubleCoset.doubleCoset w (B : Set G) (B : Set G))
@@ -60,8 +63,8 @@ theorem eq_or_eq_top_of_le_of_notMem_imp_mem_doubleCoset (B P : Subgroup G) (w :
   rw [eq_top_iff, ← closure_insert_eq_top_of_notMem_imp_mem_doubleCoset B w hcell]
   exact (closure_le P).mpr (Set.insert_subset hwP hBP)
 
-/-- Suppose every element outside `B` belongs to `B w B`. If the ambient group is not solvable,
-then every solvable subgroup containing `B` is equal to `B`. -/
+/-- Suppose every element outside {lean}`B` belongs to $`B w B`. If the ambient group is not
+solvable, then every solvable subgroup containing {lean}`B` is equal to {lean}`B`. -/
 theorem eq_of_isSolvable_of_not_isSolvable_of_notMem_imp_mem_doubleCoset
     (B P : Subgroup G) (w : G) [Group.IsSolvable P] (hG : ¬ Group.IsSolvable G)
     (hcell : ∀ {g : G}, g ∉ B →

@@ -11,65 +11,71 @@ import Mathlib.Basic.Finite.Sigma
 import Mathlib.Basic.Finite.Sum
 import Mathlib.Data.Set.Finite.List
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cut equation of a generalised equation
 
-To a generalised equation `Ω` Kharlampovich and Myasnikov attach a cut equation `Π_Ω` (Lemma 34):
-its parameters are the closed sections of `Ω`, its pieces are the items of `Ω` together with one
-base of each pair of dual variable bases, and its intervals are the partitions of the closed
-sections into items, variable bases and constant bases. The interval of a partition is labelled
-by its section and cut into the letters of the partition: an item `hₖ`, the representative of
-the pair `{μ, Δ(μ)}` with exponent `ε(μ)`, or the letter of a constant base.
+To a generalised equation $`\Omega` Kharlampovich and Myasnikov attach a cut equation
+$`\Pi_{\Omega}` (Lemma 34): its parameters are the closed sections of $`\Omega`, its pieces are the
+items of $`\Omega` together with one base of each pair of dual variable bases, and its intervals are
+the partitions of the closed sections into items, variable bases and constant bases. The interval of
+a partition is labelled by its section and cut into the letters of the partition: an item $`h_k`,
+the representative of the pair $`\{\mu, \Delta(\mu)\}` with exponent $`\varepsilon(\mu)`, or the
+letter of a constant base.
 
-A solution `U` of `Ω` gives a solution of `Π_Ω` with respect to the values of the sections
-(`TauCeti.GenEq.Solution.isSolution_cutEquation`): the items keep their words and the
-representative `μ` gets the common value `U[μ] ^ ε(μ)` of the two sides of its basic equation.
-Conversely, when `Ω` has no boundary connections, the items of a solution of `Π_Ω` form a solution
-of `Ω` (`TauCeti.GenEq.exists_solution_of_isSolution_cutEquation`), and the items of a group
-solution form a group solution of `Ω`
-(`TauCeti.GenEq.mem_V_toSystem_of_isGroupSolution_cutEquation`): two partitions of a section that
-differ in one place have the same value, which gives the basic and the coefficient equations.
-The boundary equations are not seen by `Π_Ω`, so the hypothesis on boundary connections cannot be
-dropped from these two statements
-(`TauCeti.GenEq.exists_isSolution_cutEquation_not_mem_V_toSystem`).
+A solution $`U` of $`\Omega` gives a solution of $`\Pi_{\Omega}` with respect to the values of the
+sections ({forward}`TauCeti.GenEq.Solution.isSolution_cutEquation`): the items keep their words and
+the representative $`\mu` gets the common value $`U[\mu]^{\varepsilon}(\mu)` of the two sides of its
+basic equation. Conversely, when $`\Omega` has no boundary connections, the items of a solution of
+$`\Pi_{\Omega}` form a solution of $`\Omega`
+({forward}`TauCeti.GenEq.exists_solution_of_isSolution_cutEquation`), and the items of a group
+solution form a group solution of $`\Omega`
+({forward}`TauCeti.GenEq.mem_V_toSystem_of_isGroupSolution_cutEquation`): two partitions of a
+section that differ in one place have the same value, which gives the basic and the coefficient
+equations. The boundary equations are not seen by $`\Pi_{\Omega}`, so the hypothesis on boundary
+connections cannot be dropped from these two statements
+({forward}`TauCeti.GenEq.exists_isSolution_cutEquation_not_mem_V_toSystem`).
 
-The intervals may be restricted to the partitions of a set `T` of closed sections; the converse
-statements then need the sections outside `T` to consist of free items. This is the form used for
+The intervals may be restricted to the partitions of a set $`T` of closed sections; the converse
+statements then need the sections outside $`T` to consist of free items. This is the form used for
 the finite covering of the solutions of a system by cut equations, where a section of free items
 need not carry a parameter.
 
-Partitions are read as ordered sequences: a partition of `[i, j]` lists its elements from left to
-right (`TauCeti.GenEq.IsTiling`), so that the label of its interval, evaluated at the pieces of a
-solution, is the word of the section letter by letter.
+Partitions are read as ordered sequences: a partition of $`[i, j]` lists its elements from left to
+right ({forward}`TauCeti.GenEq.IsTiling`), so that the label of its interval, evaluated at the
+pieces of a solution, is the word of the section letter by letter.
 
-This differs from the source in three places. The source assigns the word `U[μ]` to the
-representative, which is not a solution when `ε(μ) = -1`. It states (4) without hypotheses, which
-can fail for this construction in the presence of boundary connections. And it does not list
-constant bases among the elements of a partition, without which (4) loses the coefficient
-equations.
+This differs from the source in three places. The source assigns the word $`U[\mu]` to the
+representative, which is not a solution when $`\varepsilon(\mu) = -1`. It states (4) without
+hypotheses, which can fail for this construction in the presence of boundary connections. And it
+does not list constant bases among the elements of a partition, without which (4) loses the
+coefficient equations.
 
 ## Main definitions
 
-* `TauCeti.GenEq.CutPiece`: the items and the representatives of the pairs of dual bases.
-* `TauCeti.GenEq.IsTiling`: a list of items and bases covering a section without overlaps.
-* `TauCeti.GenEq.cutEquation`: the cut equation `Π_Ω` on a set of closed sections.
-* `TauCeti.GenEq.sectionValue`: the value of the word of a closed section at a point.
-* `TauCeti.GenEq.Solution.cutPieces`: the pieces of a solution.
+* {forward}`TauCeti.GenEq.CutPiece`: the items and the representatives of the pairs of dual bases.
+* {forward}`TauCeti.GenEq.IsTiling`: a list of items and bases covering a section without overlaps.
+* {forward}`TauCeti.GenEq.cutEquation`: the cut equation $`\Pi_{\Omega}` on a set of closed
+  sections.
+* {forward}`TauCeti.GenEq.sectionValue`: the value of the word of a closed section at a point.
+* {forward}`TauCeti.GenEq.Solution.cutPieces`: the pieces of a solution.
 
 ## Main results
 
-* `TauCeti.GenEq.Solution.isSolution_cutEquation`: Lemma 34 (3).
-* `TauCeti.GenEq.exists_solution_of_isSolution_cutEquation`: Lemma 34 (4).
-* `TauCeti.GenEq.mem_V_toSystem_of_isGroupSolution_cutEquation`: Lemma 34 (4) for group
+* {forward}`TauCeti.GenEq.Solution.isSolution_cutEquation`: Lemma 34 (3).
+* {forward}`TauCeti.GenEq.exists_solution_of_isSolution_cutEquation`: Lemma 34 (4).
+* {forward}`TauCeti.GenEq.mem_V_toSystem_of_isGroupSolution_cutEquation`: Lemma 34 (4) for group
   solutions.
-* `TauCeti.GenEq.exists_isSolution_cutEquation_not_mem_V_toSystem`: there is a generalised
-  equation with boundary connections for which the converse fails for `Π_Ω` (on all closed
+* {forward}`TauCeti.GenEq.exists_isSolution_cutEquation_not_mem_V_toSystem`: there is a generalised
+  equation with boundary connections for which the converse fails for $`\Pi_{\Omega}` (on all closed
   sections), for solutions and group solutions.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.7, Lemma 34.
 -/
 
@@ -89,7 +95,7 @@ variable {A : Type*} (Ω : GenEq A)
 /-- The representatives of the pairs of dual variable bases: the base of smaller index. -/
 abbrev BaseRep : Type := {μ : Fin Ω.numBases // μ ≤ Ω.dual μ}
 
-/-- The representative of the pair `{μ, Δ(μ)}`. -/
+/-- The representative of the pair $`\{\mu, \Delta(\mu)\}`. -/
 def baseRep (μ : Fin Ω.numBases) : Ω.BaseRep :=
   if h : μ ≤ Ω.dual μ then ⟨μ, h⟩ else
     ⟨Ω.dual μ, by rw [Ω.dual_involutive μ]; exact (not_le.1 h).le⟩
@@ -103,7 +109,7 @@ theorem baseRep_of_le {μ : Fin Ω.numBases} (h : μ ≤ Ω.dual μ) : Ω.baseRe
 theorem baseRep_coe (r : Ω.BaseRep) : Ω.baseRep r = r :=
   Ω.baseRep_of_le r.property
 
-/-- The representative of the pair `{μ, Δ(μ)}` is the smaller of the two bases. -/
+/-- The representative of the pair $`\{\mu, \Delta(\mu)\}` is the smaller of the two bases. -/
 theorem coe_baseRep (μ : Fin Ω.numBases) : (Ω.baseRep μ : Fin Ω.numBases) = min μ (Ω.dual μ) := by
   unfold baseRep
   rw [min_def]
@@ -114,7 +120,7 @@ theorem coe_baseRep (μ : Fin Ω.numBases) : (Ω.baseRep μ : Fin Ω.numBases) =
 theorem baseRep_dual (μ : Fin Ω.numBases) : Ω.baseRep (Ω.dual μ) = Ω.baseRep μ :=
   Subtype.ext <| by rw [coe_baseRep, coe_baseRep, Ω.dual_involutive μ, min_comm]
 
-/-- The pieces of the cut equation of `Ω`: the items and the representatives of the pairs of
+/-- The pieces of the cut equation of {lean}`Ω`: the items and the representatives of the pairs of
 dual variable bases. -/
 abbrev CutPiece : Type := Fin Ω.numItems ⊕ Ω.BaseRep
 
@@ -147,17 +153,18 @@ theorem endPt_le_numItems : ∀ e : Ω.PartElem, Ω.endPt e ≤ Ω.numItems
   | .inr (.inl μ) => Nat.lt_succ_iff.1 (Ω.right μ).isLt
   | .inr (.inr b) => b.val.1.isLt
 
-/-- The letter of a partition element in the label of its interval: the item `hₖ`; the
-representative of the pair of a variable base `μ`, with exponent `ε(μ)`; or the letter of a
-constant base. -/
+/-- The letter of a partition element in the label of its interval: the item $`h_k`; the
+representative of the pair of a variable base $`\mu`, with exponent $`\varepsilon(\mu)`; or the
+letter of a constant base. -/
 @[simp]
 def partLetter : Ω.PartElem → (Ω.CutPiece ⊕ A) × Bool
   | .inl k => (.inl (.inl k), true)
   | .inr (.inl μ) => (.inl (.inr (Ω.baseRep μ)), Ω.sign μ)
   | .inr (.inr b) => (.inr b.val.2.1, b.val.2.2)
 
-/-- `Ω.IsTiling i j l`: the elements of `l` cover the section `[i, j]` without overlaps, in order:
-the first starts at `i`, each one starts where the previous one ends, and the last ends at `j`. -/
+/-- {forward_lean}`IsTiling Ω i j l`: the elements of $`l` cover the section $`[i, j]` without
+overlaps, in order: the first starts at $`i`, each one starts where the previous one ends, and the
+last ends at $`j`. -/
 def IsTiling : ℕ → ℕ → List Ω.PartElem → Prop
   | i, j, [] => i = j
   | i, j, e :: l => Ω.startPt e = i ∧ IsTiling (Ω.endPt e) j l
@@ -173,7 +180,7 @@ theorem isTiling_cons {i j : ℕ} {e : Ω.PartElem} {l : List Ω.PartElem} :
     Ω.IsTiling i j (e :: l) ↔ Ω.startPt e = i ∧ Ω.IsTiling (Ω.endPt e) j l :=
   Iff.rfl
 
-/-- A tiling of `[i, j]` has at most `j - i` elements. -/
+/-- A tiling of $`[i, j]` has at most $`j - i` elements. -/
 theorem IsTiling.add_length_le {i j : ℕ} {l : List Ω.PartElem} (h : Ω.IsTiling i j l) :
     i + l.length ≤ j := by
   induction l generalizing i with
@@ -185,11 +192,11 @@ theorem IsTiling.add_length_le {i j : ℕ} {l : List Ω.PartElem} (h : Ω.IsTili
     simp only [List.length_cons]
     omega
 
-/-- A section with a tiling is nonempty or a single boundary: `i ≤ j`. -/
+/-- A section with a tiling is nonempty or a single boundary: $`i \le j`. -/
 theorem IsTiling.le {i j : ℕ} {l : List Ω.PartElem} (h : Ω.IsTiling i j l) : i ≤ j :=
   (Nat.le_add_right _ _).trans h.add_length_le
 
-/-- Tilings of adjacent sections `[i, j]` and `[j, k]` concatenate to a tiling of `[i, k]`. -/
+/-- Tilings of adjacent sections $`[i, j]` and $`[j, k]` concatenate to a tiling of $`[i, k]`. -/
 theorem IsTiling.append {i j k : ℕ} {l₁ l₂ : List Ω.PartElem} (h₁ : Ω.IsTiling i j l₁)
     (h₂ : Ω.IsTiling j k l₂) : Ω.IsTiling i k (l₁ ++ l₂) := by
   induction l₁ generalizing i with
@@ -205,11 +212,11 @@ theorem IsTiling.le_numItems {i j : ℕ} {l : List Ω.PartElem} (h : Ω.IsTiling
 
 variable (Ω)
 
-/-- The items `hᵢ, …, h_{j-1}`, as partition elements. -/
+/-- The items $`h_i, \ldots, h_{j-1}`, as partition elements. -/
 def itemTiling (i j : ℕ) : List Ω.PartElem :=
   (((List.finRange Ω.numItems).take j).drop i).map .inl
 
-/-- The items `hᵢ, …, h_{j-1}` tile `[i, j]`. -/
+/-- The items $`h_i, \ldots, h_{j-1}` tile $`[i, j]`. -/
 theorem isTiling_itemTiling {i j : ℕ} (hij : i ≤ j) (hj : j ≤ Ω.numItems) :
     Ω.IsTiling i j (Ω.itemTiling i j) := by
   induction h : j - i generalizing i with
@@ -226,8 +233,8 @@ theorem isTiling_itemTiling {i j : ℕ} (hij : i ≤ j) (hj : j ≤ Ω.numItems)
     simp only [endPt, hget]
     exact ih (by omega) (by omega)
 
-/-- The intervals of the cut equation of `Ω` on a set `T` of closed sections: the partitions of
-the sections of `T`. -/
+/-- The intervals of the cut equation of {lean}`Ω` on a set {lean}`T` of closed sections: the
+partitions of the sections of {lean}`T`. -/
 abbrev CutInterval (T : Set Ω.closedSections) : Type _ :=
   Σ s : T, {l : List Ω.PartElem // Ω.IsTiling s.val.val.1 s.val.val.2 l}
 
@@ -240,10 +247,10 @@ instance (T : Set Ω.closedSections) : Finite (Ω.CutInterval T) :=
         le_trans (Nat.le_add_left _ _) (IsTiling.add_length_le hl)
   inferInstance
 
-/-- The cut equation `Π_Ω` of a generalised equation on a set `T` of closed sections
+/-- The cut equation $`\Pi_{\Omega}` of a generalised equation on a set {lean}`T` of closed sections
 (Kharlampovich–Myasnikov, Lemma 34): the parameters are the closed sections, the pieces are the
-items and the representatives of the pairs of dual bases, and each partition of a section of `T`
-is an interval, labelled by its section and cut into the letters of the partition. -/
+items and the representatives of the pairs of dual bases, and each partition of a section of
+{lean}`T` is an interval, labelled by its section and cut into the letters of the partition. -/
 def cutEquation (T : Set Ω.closedSections) :
     CutEquation A (Ω.CutInterval T) Ω.closedSections Ω.CutPiece where
   paramLabel σ := inr (FreeGroup.of σ.1.val)
@@ -257,7 +264,7 @@ theorem cutEquation_paramLabel (T : Set Ω.closedSections) (σ : Ω.CutInterval 
 theorem cutEquation_pieceLabel (T : Set Ω.closedSections) (σ : Ω.CutInterval T) :
     (Ω.cutEquation T).pieceLabel σ = σ.2.val.map Ω.partLetter := (rfl)
 
-/-- The value at a point `h` of the word `h[i, j]` of a closed section `[i, j]`. -/
+/-- The value at a point {lean}`h` of the word $`h[i, j]` of a closed section $`[i, j]`. -/
 def sectionValue (h : Fin Ω.numItems → FreeGroup A) (s : Ω.closedSections) : FreeGroup A :=
   EqIneqSystem.eval h FreeGroup.of (FreeGroup.mk (Ω.segment s.val.1 s.val.2 true))
 
@@ -268,22 +275,23 @@ theorem sectionValue_def (h : Fin Ω.numItems → FreeGroup A) (s : Ω.closedSec
 
 /-! ### Labels of tilings -/
 
-/-- The label of the items `hᵢ, …, h_{j-1}` is the word `h[i, j]`, an item `hₖ` read as a piece. -/
+/-- The label of the items $`h_i, \ldots, h_{j-1}` is the word $`h[i, j]`, an item $`h_k` read as a
+piece. -/
 theorem map_partLetter_itemTiling (i j : ℕ) :
     (Ω.itemTiling i j).map Ω.partLetter =
       (Ω.segment i j true).map (Prod.map (Sum.map .inl id) id) := by
   simp [itemTiling, segment_true, Function.comp_def]
 
-/-- Substituted into the label of the items `hᵢ, …, h_{j-1}`, the pieces give the substituted
-word `h[i, j]`. -/
+/-- Substituted into the label of the items $`h_i, \ldots, h_{j-1}`, the pieces give the substituted
+word $`h[i, j]`. -/
 private theorem substituteVars_map_partLetter_itemTiling (α : Ω.CutPiece → List (A × Bool))
     (i j : ℕ) : substituteVars α ((Ω.itemTiling i j).map Ω.partLetter) =
       substituteVars (fun k => α (.inl k)) (Ω.segment i j true) := by
   rw [map_partLetter_itemTiling, FreeGroup.substituteVars_map]
   rfl
 
-/-- Evaluated at values of the pieces, the label of the items `hᵢ, …, h_{j-1}` is the value of
-`h[i, j]`. -/
+/-- Evaluated at values of the pieces, the label of the items $`h_i, \ldots, h_{j-1}` is the value
+of $`h[i, j]`. -/
 private theorem lift_mk_map_partLetter_itemTiling (α : Ω.CutPiece → FreeGroup A) (i j : ℕ) :
     FreeGroup.lift (Sum.elim α FreeGroup.of) (FreeGroup.mk ((Ω.itemTiling i j).map Ω.partLetter)) =
       FreeGroup.lift (Sum.elim (fun k => α (.inl k)) FreeGroup.of)
@@ -310,14 +318,15 @@ private theorem substituteVars_map_partLetter_of_isTiling {α : Ω.CutPiece → 
       ← FreeGroup.substituteVars_append,
       Ω.segment_append (Ω.startPt_lt_endPt e).le hl'.le]
 
-/-! ### Solutions of `Ω` give solutions of `Π_Ω` -/
+/-! ### Solutions of $`\Omega` give solutions of $`\Pi_{\Omega}` -/
 
 namespace Solution
 
 variable {Ω} (U : Ω.Solution)
 
-/-- The pieces of a solution `U` of `Ω`: an item gets its word, and the representative `μ` of a
-pair of dual bases gets the word `U[μ] ^ ε(μ)` of the sides of their basic equation. -/
+/-- The pieces of a solution {lean}`U` of {lean}`Ω`: an item gets its word, and the representative
+$`\mu` of a pair of dual bases gets the word $`U[\mu]^{\varepsilon}(\mu)` of the sides of their
+basic equation. -/
 def cutPieces : Ω.CutPiece → List (A × Bool)
   | .inl k => U.word k
   | .inr μ => substituteVars U.word (Ω.segment (Ω.left μ) (Ω.right μ) (Ω.sign μ))
@@ -330,7 +339,8 @@ theorem cutPieces_inr (μ : Ω.BaseRep) :
     U.cutPieces (.inr μ) = substituteVars U.word (Ω.segment (Ω.left μ) (Ω.right μ) (Ω.sign μ)) :=
   (rfl)
 
-/-- The representative of the pair of a base `μ` gets the word `U[μ] ^ ε(μ)`. -/
+/-- The representative of the pair of a base {lean}`μ` gets the word $`U[\mu]^{\varepsilon}(\mu)`.
+-/
 theorem cutPieces_baseRep (μ : Fin Ω.numBases) :
     U.cutPieces (.inr (Ω.baseRep μ)) =
       substituteVars U.word (Ω.segment (Ω.left μ) (Ω.right μ) (Ω.sign μ)) := by
@@ -362,17 +372,17 @@ private theorem substituteVars_cutPieces_partLetter (e : Ω.PartElem) :
       FreeGroup.substituteVars_singleton_inr] at this
     simp [this]
 
-/-- In a solution, the label of a tiling of `[i, j]` (for instance the label of an interval of
-`Π_Ω`), substituted, is the word `U[i, j]`, letter by letter. -/
+/-- In a solution, the label of a tiling of $`[i, j]` (for instance the label of an interval of
+$`\Pi_{\Omega}`), substituted, is the word $`U[i, j]`, letter by letter. -/
 theorem substituteVars_cutPieces_map_partLetter {i j : ℕ} {l : List Ω.PartElem}
     (hl : Ω.IsTiling i j l) :
     substituteVars U.cutPieces (l.map Ω.partLetter) =
       substituteVars U.word (Ω.segment i j true) :=
   substituteVars_map_partLetter_of_isTiling U.substituteVars_cutPieces_partLetter hl
 
-/-- **Kharlampovich–Myasnikov, Lemma 34 (3).** The pieces of a solution `U` of `Ω` are a solution
-of the cut equation `Π_Ω`, on any set of closed sections, with respect to the values of the
-sections at `U`. -/
+/-- *Kharlampovich–Myasnikov, Lemma 34 (3).* The pieces of a solution {lean}`U` of {lean}`Ω` are a
+solution of the cut equation $`\Pi_{\Omega}`, on any set of closed sections, with respect to the
+values of the sections at {lean}`U`. -/
 theorem isSolution_cutEquation (T : Set Ω.closedSections) :
     (Ω.cutEquation T).IsSolution (Ω.sectionValue U.point) U.cutPieces where
   ne_nil
@@ -395,12 +405,12 @@ theorem isSolution_cutEquation (T : Set Ω.closedSections) :
 
 end Solution
 
-/-! ### Solutions of `Π_Ω` give solutions of `Ω` -/
+/-! ### Solutions of $`\Pi_{\Omega}` give solutions of $`\Omega` -/
 
 variable {Ω} {T : Set Ω.closedSections}
 
-/-- If the closed sections outside `T` consist of free items, the closed section of a variable
-base belongs to `T`. -/
+/-- If the closed sections outside {lean}`T` consist of free items, the closed section of a variable
+base belongs to {lean}`T`. -/
 private theorem closedSectionOfBase_mem
     (hT : ∀ s ∉ T, ∀ k ∈ Ω.sectionItems s.val.1 s.val.2, Ω.IsFreeItem k) (μ : Fin Ω.numBases) :
     (⟨_, Ω.closedSectionOfBase_mem_closedSections μ⟩ : Ω.closedSections) ∈ T := by
@@ -408,8 +418,8 @@ private theorem closedSectionOfBase_mem
   exact (Ω.isFreeItem_iff.1 (hT _ hs _ (Ω.baseItems_subset_sectionItems_closedSectionOfBase μ
     (Ω.left_mem_baseItems μ)))).1 μ (Ω.left_mem_baseItems μ)
 
-/-- If the closed sections outside `T` consist of free items, the closed section of an item with a
-constant base belongs to `T`. -/
+/-- If the closed sections outside {lean}`T` consist of free items, the closed section of an item
+with a constant base belongs to {lean}`T`. -/
 private theorem closedSectionOfItem_mem
     (hT : ∀ s ∉ T, ∀ k ∈ Ω.sectionItems s.val.1 s.val.2, Ω.IsFreeItem k)
     {b : Fin Ω.numItems × (A × Bool)} (hb : b ∈ Ω.constBases) :
@@ -418,8 +428,8 @@ private theorem closedSectionOfItem_mem
   exact (Ω.isFreeItem_iff.1 (hT _ hs _ (Ω.mem_sectionItems_closedSectionOfItem b.1))).2
     (Ω.isConstantItem_iff.2 ⟨b, hb, rfl⟩)
 
-/-- Two partitions of a section of `T` which differ in one element, the element `e` against the
-items it spans, have the same value at a group solution of `Π_Ω`. -/
+/-- Two partitions of a section of {lean}`T` which differ in one element, the element {lean}`e`
+against the items it spans, have the same value at a group solution of $`\Pi_{\Omega}`. -/
 private theorem lift_mk_partLetter {β : Ω.closedSections → FreeGroup A}
     {α : Ω.CutPiece → FreeGroup A} (h : (Ω.cutEquation T).IsGroupSolution β α)
     {s : Ω.closedSections} (hs : s ∈ T) {e : Ω.PartElem} (h₁ : (s.val.1 : ℕ) ≤ Ω.startPt e)
@@ -441,8 +451,8 @@ private theorem lift_mk_partLetter {β : Ω.closedSections → FreeGroup A}
     ← FreeGroup.mul_mk, ← FreeGroup.mul_mk, map_mul, map_mul, ← h₃, mul_assoc] at h₄
   exact (mul_right_cancel (mul_left_cancel h₄)).symm
 
-/-- At a group solution of `Π_Ω` on `T`, a variable base `μ` whose closed section belongs to `T`
-has the value of the representative of its pair. -/
+/-- At a group solution of $`\Pi_{\Omega}` on {lean}`T`, a variable base {lean}`μ` whose closed
+section belongs to {lean}`T` has the value of the representative of its pair. -/
 private theorem lift_mk_segment_eq {β : Ω.closedSections → FreeGroup A}
     {α : Ω.CutPiece → FreeGroup A} (h : (Ω.cutEquation T).IsGroupSolution β α)
     (hT : ∀ s ∉ T, ∀ k ∈ Ω.sectionItems s.val.1 s.val.2, Ω.IsFreeItem k) (μ : Fin Ω.numBases) :
@@ -455,9 +465,9 @@ private theorem lift_mk_segment_eq {β : Ω.closedSections → FreeGroup A}
   rw [← this]
   cases hs : Ω.sign μ <;> simp [FreeGroup.lift_mk, hs]
 
-/-- Lemma 34 (4) for group solutions: if `Ω` has no boundary connections and every closed section
-outside `T` consists of free items, the items of a group solution of `Π_Ω` on `T` are a group
-solution of `Ω`. -/
+/-- Lemma 34 (4) for group solutions: if {lean}`Ω` has no boundary connections and every closed
+section outside {lean}`T` consists of free items, the items of a group solution of $`\Pi_{\Omega}`
+on {lean}`T` are a group solution of {lean}`Ω`. -/
 theorem mem_V_toSystem_of_isGroupSolution_cutEquation (hc : Ω.connections = ∅)
     (hT : ∀ s ∉ T, ∀ k ∈ Ω.sectionItems s.val.1 s.val.2, Ω.IsFreeItem k)
     {β : Ω.closedSections → FreeGroup A} {α : Ω.CutPiece → FreeGroup A}
@@ -476,8 +486,9 @@ theorem mem_V_toSystem_of_isGroupSolution_cutEquation (hc : Ω.connections = ∅
     simpa [FreeGroup.lift_mk] using this.symm
   · simp [hc] at hc'
 
-/-- At a solution of `Π_Ω` on `T`, the word `h[α(μ), β(μ)]` of a variable base whose closed section
-belongs to `T` is reduced as written: it lies in the partition of that section into items. -/
+/-- At a solution of $`\Pi_{\Omega}` on {lean}`T`, the word $`h[\alpha(\mu), \beta(\mu)]` of a
+variable base whose closed section belongs to {lean}`T` is reduced as written: it lies in the
+partition of that section into items. -/
 private theorem isReduced_substituteVars_segment_of_isSolution {β : Ω.closedSections → FreeGroup A}
     {α : Ω.CutPiece → List (A × Bool)} (h : (Ω.cutEquation T).IsSolution β α)
     (hT : ∀ s ∉ T, ∀ k ∈ Ω.sectionItems s.val.1 s.val.2, Ω.IsFreeItem k) (μ : Fin Ω.numBases) :
@@ -490,9 +501,9 @@ private theorem isReduced_substituteVars_segment_of_isSolution {β : Ω.closedSe
   rw [cutEquation_pieceLabel, substituteVars_map_partLetter_itemTiling] at h'
   exact Ω.isReduced_substituteVars_segment_of_le_of_le h' h₁ h₂
 
-/-- **Kharlampovich–Myasnikov, Lemma 34 (4).** If `Ω` has no boundary connections and every
-closed section outside `T` consists of free items, the items of a solution of `Π_Ω` on `T` form a
-solution of `Ω`. -/
+/-- *Kharlampovich–Myasnikov, Lemma 34 (4).* If {lean}`Ω` has no boundary connections and every
+closed section outside {lean}`T` consists of free items, the items of a solution of $`\Pi_{\Omega}`
+on {lean}`T` form a solution of {lean}`Ω`. -/
 theorem exists_solution_of_isSolution_cutEquation (hc : Ω.connections = ∅)
     (hT : ∀ s ∉ T, ∀ k ∈ Ω.sectionItems s.val.1 s.val.2, Ω.IsFreeItem k)
     {β : Ω.closedSections → FreeGroup A} {α : Ω.CutPiece → List (A × Bool)}
@@ -512,8 +523,8 @@ theorem exists_solution_of_isSolution_cutEquation (hc : Ω.connections = ∅)
 
 /-! ### Boundary connections -/
 
-/-- Over `F(a)`: four items, the dual bases `μ = [0, 2]` and `Δ(μ) = [2, 4]` with positive signs,
-and the boundary connection `(1, μ, 3)` with its dual. -/
+/-- Over $`F(a)`: four items, the dual bases $`\mu = [0, 2]` and $`\Delta(\mu) = [2, 4]` with
+positive signs, and the boundary connection $`(1, \mu, 3)` with its dual. -/
 private def boundaryExample : GenEq Unit where
   numItems := 4
   numBases := 2
@@ -528,12 +539,13 @@ private def boundaryExample : GenEq Unit where
   bounds_of_mem_connections := by decide
   dual_mem_connections := by decide
 
-/-- The pieces `(a, a², a², a)` of the items and `a³` of the representative of `{μ, Δ(μ)}`. -/
+/-- The pieces $`(a, a^2, a^2, a)` of the items and $`a^3` of the representative of
+$`\{\mu, \Delta(\mu)\}`. -/
 private def boundaryExamplePieces : boundaryExample.CutPiece → List (Unit × Bool)
   | .inl k => List.replicate (![0, 1, 1, 0] k + 1) ((), true)
   | .inr _ => List.replicate 3 ((), true)
 
-/-- The pieces of the example are positive powers of `a`. -/
+/-- The pieces of the example are positive powers of $`a`. -/
 private theorem mem_boundaryExamplePieces {m : boundaryExample.CutPiece} {x : Unit × Bool}
     (hx : x ∈ boundaryExamplePieces m) : x = ((), true) := by
   rcases m with k | r <;> exact List.eq_of_mem_replicate hx
@@ -548,13 +560,14 @@ private theorem substituteVars_boundaryExamplePieces_partLetter (e : boundaryExa
   · fin_cases μ <;> (rw [segment_true]; decide)
   · exact (Finset.notMem_empty b hb).elim
 
-/-- Property (4) of Lemma 34 can fail for the cut equation `Π_Ω` constructed here (the construction
-of the source's proof) when `Ω` has boundary connections, since `Π_Ω` does not see the boundary
-equations. For example, over `F(a)`, take four items, the dual bases `μ = [0, 2]` and
-`Δ(μ) = [2, 4]` with positive signs, and the boundary connection `(1, μ, 3)` with its dual. The
-items `(a, a², a², a)` and the piece `a³` of `μ` are a solution of `Π_Ω`, but the items are not
-even a group solution of `Ω`, since the boundary equation `h₀ = h₂` fails. In particular they are
-the words of no solution of `Ω` (`TauCeti.GenEq.Solution.point_mem_V`). -/
+/-- Property (4) of Lemma 34 can fail for the cut equation $`\Pi_{\Omega}` constructed here (the
+construction of the source's proof) when $`\Omega` has boundary connections, since $`\Pi_{\Omega}`
+does not see the boundary equations. For example, over $`F(a)`, take four items, the dual bases
+$`\mu = [0, 2]` and $`\Delta(\mu) = [2, 4]` with positive signs, and the boundary connection
+$`(1, \mu, 3)` with its dual. The items $`(a, a^2, a^2, a)` and the piece $`a^3` of $`\mu` are a
+solution of $`\Pi_{\Omega}`, but the items are not even a group solution of $`\Omega`, since the
+boundary equation $`h_0 = h_2` fails. In particular they are the words of no solution of $`\Omega`
+({name}`TauCeti.GenEq.Solution.point_mem_V`). -/
 theorem exists_isSolution_cutEquation_not_mem_V_toSystem :
     ∃ (Ω : GenEq Unit) (β : Ω.closedSections → FreeGroup Unit)
       (α : Ω.CutPiece → List (Unit × Bool)), (Ω.cutEquation Set.univ).IsSolution β α ∧

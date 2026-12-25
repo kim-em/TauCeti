@@ -10,23 +10,25 @@ public import TauCeti.GroupTheory.Complement.Containment
 public import TauCeti.GroupTheory.SemidirectProduct
 public import Mathlib.GroupTheory.Sylow
 
+set_option doc.verso true
+
 /-!
 # Invariant complements under prime-power actions
 
-Let a finite `q`-group act on a finite group `W`, preserving an abelian normal `p`-subgroup `N`,
-where `p ≠ q`. If `N` has a complement in a Sylow `p`-subgroup of `W`, then it has an invariant
-complement in `W`. The acting group's order need not be coprime to the order of `W`.
+Let a finite $`q`-group act on a finite group $`W`, preserving an abelian normal $`p`-subgroup $`N`,
+where $`p \ne q`. If $`N` has a complement in a Sylow $`p`-subgroup of $`W`, then it has an
+invariant complement in $`W`. The acting group's order need not be coprime to the order of $`W`.
 
 Gaschütz's theorem first supplies a complement in the semidirect product. A conjugate of this
 complement contains the acting group, by
-`Subgroup.IsComplement'.exists_isComplement'_and_le_of_not_dvd_card`. Pulling it back to `W`
+{name}`Subgroup.IsComplement'.exists_isComplement'_and_le_of_not_dvd_card`. Pulling it back to $`W`
 then gives an invariant complement.
 
 ## References
 
-* W. Gaschütz, *Zur Erweiterungstheorie der endlichen Gruppen*, J. reine angew. Math. 190
+* W. Gaschütz, _Zur Erweiterungstheorie der endlichen Gruppen_, J. reine angew. Math. 190
   (1952), 93–107.
-* B. Sambale, *On the converse of Gaschütz' complement theorem*, arXiv:2303.00254, Section 1.
+* B. Sambale, _On the converse of Gaschütz' complement theorem_, arXiv:2303.00254, Section 1.
 -/
 
 public section
@@ -39,8 +41,8 @@ open scoped IsMulCommutative
 variable {W A : Type*} [Group W] [Group A] [Finite W] [Finite A]
     [MulDistribMulAction A W] {p q : ℕ} [Fact p.Prime] [Fact q.Prime]
 
-/-- An abelian normal `p`-subgroup complemented in a Sylow `p`-subgroup has an invariant
-complement under every finite `q`-group action preserving it, provided `p ≠ q`.
+/-- An abelian normal {lean}`p`-subgroup complemented in a Sylow {lean}`p`-subgroup has an invariant
+complement under every finite {lean}`q`-group action preserving it, provided $`p \ne q`.
 No coprimality between the orders of the acting and ambient groups is required. -/
 theorem exists_invariant_complement (N : Subgroup W) [N.Normal] [IsMulCommutative N]
     (hN : IsPGroup p N) (hA : IsPGroup q A) (hpq : p ≠ q)

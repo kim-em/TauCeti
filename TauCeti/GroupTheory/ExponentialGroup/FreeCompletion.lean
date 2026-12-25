@@ -7,58 +7,74 @@ module
 
 public import TauCeti.GroupTheory.ExponentialGroup.Completion
 import TauCeti.Algebra.Group.Subgroup.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor completion of a group over a ring of exponents
 
-For a semiring `A` and a group `G`, the *tensor `A`-completion* of `G` is an `A`-group `G^A` with a
-homomorphism `G →* G^A` through which every homomorphism from `G` to an `A`-group factors by a
-unique homomorphism commuting with exponentiation (`IsExponentialGroup.IsCompletion`). For a free
-group `F` and `A = ℤ[t]` it is Lyndon's free `ℤ[t]`-group `F^{ℤ[t]}`. This file constructs it as
-a term model: the formal expressions built from the elements of `G` by products, inverses and
-exponents in `A`, modulo the least congruence containing the group laws, the multiplication of
-`G` and the axioms of an `A`-group.
+For a semiring $`A` and a group $`G`, the _tensor $`A`-completion_ of $`G` is an $`A`-group $`G^A`
+with a homomorphism $`G \to G^A` through which every homomorphism from $`G` to an $`A`-group factors
+by a unique homomorphism commuting with exponentiation
+({name (full := TauCeti.IsExponentialGroup.IsCompletion)}`IsExponentialGroup.IsCompletion`). For a
+free group $`F` and $`A = \mathbb{Z}[t]` it is Lyndon's free $`\mathbb{Z}[t]`-group
+$`F^{\mathbb{Z}[t]}`. This file constructs it as a term model: the formal expressions built from the
+elements of $`G` by products, inverses and exponents in $`A`, modulo the least congruence containing
+the group laws, the multiplication of $`G` and the axioms of an $`A`-group.
 
 ## Main definitions
 
-* `TauCeti.ExponentialGroup.Completion A G`: the tensor `A`-completion of `G`.
-* `TauCeti.ExponentialGroup.Completion.of`: the completion map `G →* Completion A G`.
-* `TauCeti.ExponentialGroup.Completion.instPow`: the exponentiation of `Completion A G` by `A`,
-  with which it is an `A`-group (`TauCeti.ExponentialGroup.Completion.instIsExponentialGroup`).
-  Both are scoped instances.
+* {forward}`TauCeti.ExponentialGroup.Completion` $`A` $`G`: the tensor $`A`-completion of $`G`.
+* {forward}`TauCeti.ExponentialGroup.Completion.of`: the completion map, a monoid homomorphism
+  from $`G` to {forward}`TauCeti.ExponentialGroup.Completion` $`A` $`G`.
+* {forward}`TauCeti.ExponentialGroup.Completion.instPow`: the exponentiation of
+  {forward}`TauCeti.ExponentialGroup.Completion` $`A` $`G` by $`A`, with which it is an $`A`-group
+  ({forward}`TauCeti.ExponentialGroup.Completion.instIsExponentialGroup`). Both are scoped
+  instances.
 
 ## Main results
 
-* `TauCeti.ExponentialGroup.Completion.isCompletion_of`: the universal property.
-* `TauCeti.ExponentialGroup.Completion.eq_top_of_range_le`: a subgroup containing the image of
-  `G` and closed under exponentiation is everything.
-* `TauCeti.ExponentialGroup.Completion.of_injective`: the completion map is injective when `A`
-  has a ring homomorphism to `ℤ`, for instance `ℤ[t] → ℤ`, `t ↦ 1`. More generally it is injective
-  as soon as `G` embeds in some `A`-group: apply
-  `TauCeti.IsExponentialGroup.IsCompletion.injective_of_injective` to `isCompletion_of`.
+* {forward}`TauCeti.ExponentialGroup.Completion.isCompletion_of`: the universal property.
+* {forward}`TauCeti.ExponentialGroup.Completion.eq_top_of_range_le`: a subgroup containing the image
+  of $`G` and closed under exponentiation is everything.
+* {forward}`TauCeti.ExponentialGroup.Completion.of_injective`: the completion map is injective when
+  $`A` has a ring homomorphism to $`\mathbb{Z}`, for instance $`\mathbb{Z}[t] \to \mathbb{Z}`,
+  $`t \mapsto 1`. More generally it is injective as soon as $`G` embeds in some $`A`-group: apply
+  {name}`TauCeti.IsExponentialGroup.IsCompletion.injective_of_injective` to
+  {forward (full := TauCeti.ExponentialGroup.Completion.isCompletion_of)}`isCompletion_of`.
 
 ## Implementation notes
 
-The last axiom of an `A`-group is conditional (`(g h)^a = g^a h^a` when `g` and `h` commute). Its
-rule in the defining congruence has the premise `s t ~ t s`, which refers to the congruence being
-defined, so the congruence is an inductive relation whose rules include reflexivity, symmetry,
-transitivity and compatibility with the operations, and two expressions are equal in `Completion`
-exactly when they are related. The formal expressions and the congruence are private, and neither
-`Completion` nor its group structure and exponentiation are exposed: the completion is used
-through `of`, `eq_top_of_range_le` and the universal property `isCompletion_of`.
+The last axiom of an $`A`-group is conditional ($`(g h)^a = g^a h^a` when $`g` and $`h` commute).
+Its rule in the defining congruence has the premise $`s t \sim t s`, which refers to the congruence
+being defined, so the congruence is an inductive relation whose rules include reflexivity, symmetry,
+transitivity and compatibility with the operations, and two expressions are equal in
+{forward (full := TauCeti.ExponentialGroup.Completion)}`Completion` exactly when they are related.
+The formal expressions and the congruence are private, and neither
+{forward (full := TauCeti.ExponentialGroup.Completion)}`Completion` nor its group structure and
+exponentiation are exposed: the completion is used through
+{forward (full := TauCeti.ExponentialGroup.Completion.of)}`of`,
+{forward (full := TauCeti.ExponentialGroup.Completion.eq_top_of_range_le)}`eq_top_of_range_le` and
+the universal property
+{forward (full := TauCeti.ExponentialGroup.Completion.isCompletion_of)}`isCompletion_of`.
 
-The exponentiation of `Completion A G` by `A` and the resulting `A`-group structure are not global
-instances: for `A = ℕ` and `A = ℤ` the exponentiation would compete with the usual powers of the
-group `Completion A G`, to which it is only propositionally equal. They are scoped instances,
-activated by `open scoped TauCeti.ExponentialGroup.Completion`; applying the `IsCompletion` API to
-`isCompletion_of` needs them in scope. A specialisation to a fixed ring such as `ℤ[t]` can declare
-them as global instances.
+The exponentiation of {forward}`TauCeti.ExponentialGroup.Completion` $`A` $`G` by $`A` and the
+resulting $`A`-group structure are not global instances: for $`A = \mathbb{N}` and $`A = \mathbb{Z}`
+the exponentiation would compete with the usual powers of the group
+{forward}`TauCeti.ExponentialGroup.Completion` $`A` $`G`, to which it is only propositionally equal.
+They are scoped instances, activated by
+{lit}`open scoped TauCeti.ExponentialGroup.Completion`; applying the
+{name (full := TauCeti.IsExponentialGroup.IsCompletion)}`IsCompletion` API to
+{forward (full := TauCeti.ExponentialGroup.Completion.isCompletion_of)}`isCompletion_of` needs them
+in scope. A specialisation to a fixed ring such as $`\mathbb{Z}[t]` can declare them as global
+instances.
 
 ## References
 
 * A. G. Myasnikov, V. N. Remeslennikov, D. E. Serbin, *Regular free length functions on Lyndon's
-  free `ℤ[t]`-group `F^{ℤ[t]}`*, §2.1.
-* O. Kharlampovich, A. Myasnikov, *Irreducible affine varieties over a free group. I*, §1,
+  free $`\mathbb{Z}[t]`-group $`F^{\mathbb{Z}[t]}`*, §2.1.
+* O. Kharlampovich, A. Myasnikov, _Irreducible affine varieties over a free group. I_, §1,
   Definition 7.
 * A. G. Myasnikov, V. N. Remeslennikov, *Exponential groups. II. Extensions of centralizers and
   tensor completion of CSA-groups*, Internat. J. Algebra Comput. 6 (1996).
@@ -74,10 +90,10 @@ variable {A : Type uA} {G : Type uG} [Semiring A] [Group G]
 
 namespace Completion
 
-/-- The formal expressions from which the tensor `A`-completion of `G` is built: elements of `G`,
-the identity, products, inverses, and exponents in `A`. -/
+/-- The formal expressions from which the tensor {lean}`A`-completion of {lean}`G` is built:
+elements of {lean}`G`, the identity, products, inverses, and exponents in {lean}`A`. -/
 private inductive Term (A : Type uA) (G : Type uG) : Type (max uA uG)
-  /-- An element of `G`. -/
+  /-- An element of {lean}`G`. -/
   | of (g : G)
   /-- The identity. -/
   | one
@@ -85,13 +101,13 @@ private inductive Term (A : Type uA) (G : Type uG) : Type (max uA uG)
   | mul (s t : Term A G)
   /-- An inverse. -/
   | inv (s : Term A G)
-  /-- A power with exponent in `A`. -/
+  /-- A power with exponent in {lean}`A`. -/
   | pow (s : Term A G) (a : A)
 
 open Term in
 /-- The least congruence on formal expressions containing the group laws, the multiplication of
-`G`, and the axioms of an `A`-group. The last rule, `(s t)^a ~ s^a t^a`, has the premise that
-`s t ~ t s`. -/
+{lean}`G`, and the axioms of an {lean}`A`-group. The last rule, $`(s t)^a \sim s^a t^a`, has the
+premise that $`s t \sim t s`. -/
 private inductive Rel : Term A G → Term A G → Prop
   | refl (s) : Rel s s
   | symm {s t} : Rel s t → Rel t s
@@ -114,9 +130,9 @@ private inductive Rel : Term A G → Term A G → Prop
 end Completion
 
 variable (A G) in
-/-- The tensor `A`-completion `G^A` of a group `G`: formal expressions in the elements of `G`,
-products, inverses and exponents in `A`, modulo the group laws, the multiplication of `G` and the
-axioms of an `A`-group. -/
+/-- The tensor {lean}`A`-completion $`G^A` of a group {lean}`G`: formal expressions in the elements
+of {lean}`G`, products, inverses and exponents in {lean}`A`, modulo the group laws, the
+multiplication of {lean}`G` and the axioms of an {lean}`A`-group. -/
 def Completion : Type (max uA uG) :=
   Quot (Completion.Rel (A := A) (G := G))
 
@@ -133,12 +149,12 @@ namespace Completion
   inv_mul_cancel := Quot.ind fun s => Quot.sound (.inv_mul_cancel s)
 
 /-- Exponentiation on the tensor completion. It is a scoped instance, activated by
-`open scoped TauCeti.ExponentialGroup.Completion`: for `A = ℕ` and `A = ℤ` it would compete with
-the usual powers of the group `Completion A G`. -/
+{lit}`open scoped TauCeti.ExponentialGroup.Completion`: for $`A = \mathbb{N}` and
+$`A = \mathbb{Z}` it would compete with the usual powers of the group {lean}`Completion A G`. -/
 @[no_expose] scoped instance instPow : Pow (Completion A G) A :=
   ⟨fun x a => Quot.map (Term.pow · a) (fun _ _ h => .pow_congr a h) x⟩
 
-/-- The tensor completion is an `A`-group. -/
+/-- The tensor completion is an {lean}`A`-group. -/
 scoped instance instIsExponentialGroup : IsExponentialGroup A (Completion A G) where
   pow_one := Quot.ind fun s => Quot.sound (.pow_one s)
   pow_add := Quot.ind fun s a b => Quot.sound (.pow_add s a b)
@@ -147,13 +163,14 @@ scoped instance instIsExponentialGroup : IsExponentialGroup A (Completion A G) w
   mul_pow {x y} := Quot.induction_on₂ x y fun _ _ hc a =>
     Quot.sound (.mul_pow a ((Equivalence.quot_mk_eq_iff ⟨.refl, .symm, .trans⟩ _ _).1 hc.eq))
 
-/-- The completion map `G →* G^A`. -/
+/-- The completion map $`G \to G^A`. -/
 def of : G →* Completion A G :=
   MonoidHom.mk' (fun g => Quot.mk _ (.of g)) fun g h => Quot.sound (.of_mul g h)
 
-/-- The tensor completion is generated, as a group with exponents in `A`, by the image of `G`: a
-subgroup containing the image of `G` and closed under exponentiation is everything. Myasnikov and
-Remeslennikov include this property in their definition of a tensor completion. -/
+/-- The tensor completion is generated, as a group with exponents in {lean}`A`, by the image of
+{lean}`G`: a subgroup containing the image of {lean}`G` and closed under exponentiation is
+everything. Myasnikov and Remeslennikov include this property in their definition of a tensor
+completion. -/
 theorem eq_top_of_range_le {S : Subgroup (Completion A G)} (hS : (of : G →* _).range ≤ S)
     (hpow : ∀ x ∈ S, ∀ a : A, x ^ a ∈ S) : S = ⊤ := by
   refine eq_top_iff.2 ?_
@@ -200,13 +217,14 @@ private theorem exponentialHom_ext {ψ ψ' : ExponentialHom A (Completion A G) H
 
 end Lift
 
-/-- **The universal property of the tensor completion.** Every homomorphism from `G` to an
-`A`-group factors through `G →* G^A` by a unique homomorphism commuting with exponentiation. -/
+/-- *The universal property of the tensor completion.* Every homomorphism from {lean}`G` to an
+{lean}`A`-group factors through $`G \to G^A` by a unique homomorphism commuting with exponentiation.
+-/
 theorem isCompletion_of : IsExponentialGroup.IsCompletion.{w} A (of : G →* Completion A G) :=
   ⟨fun _ _ _ _ φ => ⟨lift φ, rfl, fun _ hψ => exponentialHom_ext hψ⟩⟩
 
-/-- If the semiring `A` has a ring homomorphism to `ℤ`, every group embeds in its tensor
-`A`-completion. For `A = ℤ[t]`, take the evaluation at `1`. -/
+/-- If the semiring {lean}`A` has a ring homomorphism to $`\mathbb{Z}`, every group embeds in its
+tensor {lean}`A`-completion. For $`A = \mathbb{Z}[t]`, take the evaluation at $`1`. -/
 theorem of_injective (f : A →+* ℤ) : Function.Injective (of : G →* Completion A G) :=
   Function.LeftInverse.injective (isCompletion_of.retraction_apply f)
 

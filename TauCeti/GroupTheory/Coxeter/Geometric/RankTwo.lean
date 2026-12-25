@@ -8,33 +8,36 @@ module
 public import TauCeti.GroupTheory.Coxeter.Geometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive rank-two geometric roots
 
 The image of a simple root under an alternating word has two explicit coefficients.
-Writing `m = M i j`, these are consecutive terms of the sequence
-`S(n) = sin(n π / m) / sin(π / m)` when `m ≥ 2`, and `S(n) = n` when
-`m = 0` (an infinite Coxeter entry). Both coefficients are nonnegative before the
+Writing {forward_lean (ns := CoxeterMatrix)}`m = M i j`, these are consecutive terms of the sequence
+$`S(n) = \sin(n \pi / m) / \sin(\pi / m)` when $`m \ge 2`, and $`S(n) = n` when
+$`m = 0` (an infinite Coxeter entry). Both coefficients are nonnegative before the
 braid length. This is the rank-two input to the sign/length theorem for the
 geometric representation; no finiteness or nondegeneracy is assumed.
 
-We use Mathlib's Chebyshev polynomials `Polynomial.Chebyshev.U` to define the
+We use Mathlib's Chebyshev polynomials {name}`Polynomial.Chebyshev.U` to define the
 coefficients uniformly, including infinite entries, and consume their recurrence
-and trigonometric evaluation. The native `CoxeterSystem.alternatingWord i j k`
-ends in `j`: its image of the root at `i` has coefficients `(S(k+1), S(k))`
-for even `k`, and `(S(k), S(k+1))` for odd `k`.
+and trigonometric evaluation. The native {forward_lean}`CoxeterSystem.alternatingWord i j k`
+ends in $`j`: its image of the root at $`i` has coefficients $`(S(k+1), S(k))`
+for even $`k`, and $`(S(k), S(k+1))` for odd $`k`.
 
 ## Main results
 
-* `CoxeterMatrix.dihedralCoeff`: the coefficients in the rank-two root calculation.
-* `CoxeterSystem.geometricRepresentation_alternatingWord`: the exact root formula.
-* `CoxeterSystem.rankTwo_nonnegative`: below the braid length, that image is a
+* {forward}`CoxeterMatrix.dihedralCoeff`: the coefficients in the rank-two root calculation.
+* {forward}`CoxeterSystem.geometricRepresentation_alternatingWord`: the exact root formula.
+* {forward}`CoxeterSystem.rankTwo_nonnegative`: below the braid length, that image is a
   nonnegative combination of the two simple roots.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, §5.4, pp. 112–113.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, §5.4, pp. 112–113.
 -/
 
 public noncomputable section
@@ -45,8 +48,8 @@ namespace CoxeterMatrix
 
 variable {I : Type*} (M : CoxeterMatrix I)
 
-/-- The rank-two geometric coefficient `S(n)`, defined by evaluating the Chebyshev
-polynomial `U_(n-1)` at `cos(π / M i j)`. At an infinite entry it is `n`. -/
+/-- The rank-two geometric coefficient $`S(n)`, defined by evaluating the Chebyshev
+polynomial $`U_{n-1}` at $`\cos(\pi / M i j)`. At an infinite entry it is {lean}`n`. -/
 def dihedralCoeff (i j : I) (n : ℕ) : ℝ :=
   (U ℝ ((n : ℤ) - 1)).eval (cos (π / M i j))
 

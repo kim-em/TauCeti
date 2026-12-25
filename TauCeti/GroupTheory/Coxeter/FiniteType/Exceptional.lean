@@ -7,6 +7,8 @@ module
 
 public import TauCeti.GroupTheory.Coxeter.FiniteType.Cartan
 
+set_option doc.verso true
+
 /-!
 # Exceptional labels in positive definite Coxeter diagrams
 
@@ -14,7 +16,7 @@ For a connected positive definite diagram of finite rank, capping labels at four
 sends any edge with a larger original label to the
 double edge of B or F₄. The chains with labels 3,6 and 3,5,3 and 3,3,3,5 exclude
 all such increases except the dihedral types, H₃ and H₄. This gives existence
-in Davis, *The Geometry and Topology of Coxeter Groups*, Theorem C.1.2.
+in Davis, _The Geometry and Topology of Coxeter Groups_, Theorem C.1.2.
 -/
 
 public section

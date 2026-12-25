@@ -21,10 +21,9 @@ Let $`H` be a finite-index subgroup of a group $`G`. Mathlib's group-theoretic t
 {name}`MonoidHom.transfer` sends $`\operatorname{of} : H \to H^{\mathrm{ab}}` to a homomorphism
 $`G \to H^{\mathrm{ab}}`, which factors through the universal property of
 {name}`Group.Abelianization` $`G` to give the *transfer (Verlagerung)*
+{forward}`Group.Abelianization.transfer` $`H`, a monoid homomorphism
 
-```leanTerm
-Group.Abelianization.transfer H : Group.Abelianization G →* Group.Abelianization H.
-```
+$$`G^{\mathrm{ab}} \to H^{\mathrm{ab}}.`
 
 More generally, an injective homomorphism $`f : H \to G` whose range has finite index in $`G`
 induces {forward}`Group.Abelianization.transferOfInjective` $`hf`, a monoid homomorphism from
@@ -81,8 +80,9 @@ variable {G : Type*} [Group G]
 /-! ### Transfer to a finite-index subgroup -/
 
 /-- The *group-theoretic transfer (Verlagerung)* $`G^{\mathrm{ab}} \to H^{\mathrm{ab}}` to a
-finite-index subgroup $`H \le G`: Mathlib's {name}`MonoidHom.transfer` applied to {lean}`(of : H →* Group.Abelianization H)`,
-descended through {lean}`(of : G →* Group.Abelianization G)`.
+finite-index subgroup $`H \le G`: Mathlib's {name}`MonoidHom.transfer` applied to
+{lean}`(of : H →* Group.Abelianization H)`, descended through
+{lean}`(of : G →* Group.Abelianization G)`.
 -/
 def transfer (H : Subgroup G) [H.FiniteIndex] :
     Group.Abelianization G →* Group.Abelianization H :=
@@ -205,7 +205,8 @@ def transferOfInjective (hf : Function.Injective f) [f.range.FiniteIndex] :
   lift (MonoidHom.transfer (of.comp (MonoidHom.ofInjective hf).symm.toMonoidHom))
 
 /-- On the class of $`g \in G`, {lean}`transferOfInjective hf` is {name}`MonoidHom.transfer` of the
-inverse equivalence {lean}`f.range ≃* H` composed with {lean}`(of : H →* Group.Abelianization H)`. -/
+inverse equivalence {lean}`f.range ≃* H` composed with
+{lean}`(of : H →* Group.Abelianization H)`. -/
 theorem transferOfInjective_of (hf : Function.Injective f) [f.range.FiniteIndex] (g : G) :
     transferOfInjective hf (of g) =
       MonoidHom.transfer (of.comp (MonoidHom.ofInjective hf).symm.toMonoidHom) g :=

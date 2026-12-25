@@ -9,40 +9,46 @@ public import Mathlib.GroupTheory.Index
 public import TauCeti.GroupTheory.FreeGroup.Abelianization.Representation
 import TauCeti.Algebra.Group.Subgroup.Ker
 import TauCeti.GroupTheory.Index.DomRestrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Automorphisms of a free group preserving an index-two subgroup
 
-For `v : ι → ℤ/2` let `U_v` be the kernel of the homomorphism `F_ι →* ℤ/2` sending the generator
-`g_i` to `v i`. For `v ≠ 0` it is a subgroup of index two
-(`TauCeti.FreeGroup.index_ker_lift_zmod_two`), and distinct `v` give distinct subgroups
-(`TauCeti.FreeGroup.ker_lift_zmod_two_inj`).
+For $`v : \iota \to \mathbb{Z}/2` let $`U_v` be the kernel of the homomorphism from $`F_{\iota}` to
+$`\mathbb{Z}/2` sending the generator $`g_i` to $`v(i)`. For $`v \ne 0` it is a subgroup of index
+two ({forward}`TauCeti.FreeGroup.index_ker_lift_zmod_two`), and distinct $`v` give distinct
+subgroups ({forward}`TauCeti.FreeGroup.ker_lift_zmod_two_inj`).
 
-Whether an automorphism `γ` of `F_ι` maps `U_v` onto itself is decided by the abelianization
-representation `B` alone: it does iff `v ᵥ* B₂(γ) = v`, where `B₂(γ)` is the reduction of `B(γ)`
-modulo `2` (`TauCeti.FreeGroup.map_ker_lift_zmod_two_eq_iff`). Indeed `γ(U_v)` is the kernel of
-`ψ_v ∘ γ⁻¹`, and automorphisms act on such homomorphisms through row vectors on the right
-(`TauCeti.FreeGroup.lift_comp_mulAut`). This is the simplest case of computing the image under
-`B` of the stabilizer of a finite-index subgroup of `F_ι`.
+Whether an automorphism $`\gamma` of $`F_{\iota}` maps $`U_v` onto itself is decided by the
+abelianization representation $`B` alone: it does iff $`v \cdot B_2(\gamma) = v`, where
+$`B_2(\gamma)` is the reduction of $`B(\gamma)` modulo $`2`
+({forward}`TauCeti.FreeGroup.map_ker_lift_zmod_two_eq_iff`). Indeed $`\gamma(U_v)` is the kernel of
+$`\psi_v \circ \gamma^{-1}`, and automorphisms act on such homomorphisms through row vectors on the
+right ({name}`TauCeti.FreeGroup.lift_comp_mulAut`). This is the simplest case of computing the image
+under $`B` of the stabilizer of a finite-index subgroup of $`F_{\iota}`.
 
-For the transvection `g_a ↦ g_a g_b ^ n` the criterion reads `v b * n = 0`
-(`TauCeti.FreeGroup.map_ker_lift_zmod_two_nielsenMul_eq_iff`): for `ι = Fin 2` and `v = (1, 0)`,
-`g₀ ↦ g₀ g₁` maps `U_v` onto itself and `g₁ ↦ g₁ g₀` does not. The answers would be swapped if
-`B` recorded the images of the generators in its rows rather than its columns.
+For the transvection $`g_a \mapsto g_a g_b^n` the criterion reads $`v(b) \cdot n = 0`
+({forward}`TauCeti.FreeGroup.map_ker_lift_zmod_two_nielsenMul_eq_iff`): for
+{forward_lean}`ι = Fin 2` and $`v = (1, 0)`, $`g_0 \mapsto g_0 g_1` maps $`U_v` onto itself and
+$`g_1 \mapsto g_1 g_0` does not. The answers would be swapped if $`B` recorded the images of the
+generators in its rows rather than its columns.
 
 ## Main results
 
-* `TauCeti.FreeGroup.ker_lift_zmod_two_inj`: `U_u = U_v` iff `u = v`.
-* `TauCeti.FreeGroup.index_ker_lift_zmod_two`: `U_v` has index two for `v ≠ 0`.
-* `TauCeti.FreeGroup.map_ker_lift_zmod_two_eq_iff`: `γ(U_v) = U_v` iff `v ᵥ* B₂(γ) = v`.
-* `TauCeti.FreeGroup.map_ker_lift_zmod_two_nielsenMul_eq_iff`: the criterion for the
-  transvection `g_a ↦ g_a g_b ^ n`.
+* {forward}`TauCeti.FreeGroup.ker_lift_zmod_two_inj`: $`U_u = U_v` iff $`u = v`.
+* {forward}`TauCeti.FreeGroup.index_ker_lift_zmod_two`: $`U_v` has index two for $`v \ne 0`.
+* {forward}`TauCeti.FreeGroup.map_ker_lift_zmod_two_eq_iff`: $`\gamma(U_v) = U_v` iff
+  $`v \cdot B_2(\gamma) = v`.
+* {forward}`TauCeti.FreeGroup.map_ker_lift_zmod_two_nielsenMul_eq_iff`: the criterion for the
+  transvection $`g_a \mapsto g_a g_b^n`.
 
 ## References
 
-* J. Breitner, *Loop subgroups of `F_r` and the image of their stabilizer subgroups in
-  `GL_r(ℤ)`*, Israel J. Math. 191 (2012), 545–557, for the images under `B` of stabilizers of
-  finite-index subgroups.
+* J. Breitner, *Loop subgroups of $`F_r` and the image of their stabilizer subgroups in
+  $`\operatorname{GL}_r(\mathbb{Z})`*, Israel J. Math. 191 (2012), 545–557, for the images under
+  $`B` of stabilizers of finite-index subgroups.
 -/
 
 public section
@@ -55,7 +61,7 @@ open _root_.FreeGroup
 
 variable {ι : Type*}
 
-/-- The kernel of `g_i ↦ v i` in `ℤ/2` determines `v : ι → ℤ/2`. -/
+/-- The kernel of $`g_i \mapsto v i` in $`\mathbb{Z}/2` determines $`v : \iota \to \mathbb{Z}/2`. -/
 theorem ker_lift_zmod_two_inj {u v : ι → ZMod 2} :
     (lift fun i => Multiplicative.ofAdd (u i)).ker =
         (lift fun i => Multiplicative.ofAdd (v i)).ker ↔
@@ -68,7 +74,7 @@ theorem ker_lift_zmod_two_inj {u v : ι → ZMod 2} :
     (by rw [MonoidHom.ker_toAdditiveLeft, MonoidHom.ker_toAdditiveLeft, h])
   simpa using DFunLike.congr_fun this (Additive.ofMul (FreeGroup.of i))
 
-/-- For `v ≠ 0`, the kernel of `g_i ↦ v i` in `ℤ/2` has index two. -/
+/-- For $`v \ne 0`, the kernel of $`g_i \mapsto v i` in $`\mathbb{Z}/2` has index two. -/
 theorem index_ker_lift_zmod_two {v : ι → ZMod 2} (hv : v ≠ 0) :
     (lift fun i => Multiplicative.ofAdd (v i)).ker.index = 2 := by
   obtain ⟨i, hi⟩ := Function.ne_iff.mp hv
@@ -79,9 +85,9 @@ theorem index_ker_lift_zmod_two {v : ι → ZMod 2} (hv : v ≠ 0) :
   -- Its kernel is the kernel of `g_i ↦ v i`, viewed as an additive subgroup.
   rwa [MonoidHom.ker_toAdditiveLeft, Subgroup.index_toAddSubgroup] at h
 
-/-- **Automorphisms preserving an index-two subgroup.** An automorphism `γ` of `F_ι` maps the
-kernel of `g_i ↦ v i` in `ℤ/2` onto itself iff `v ᵥ* B₂(γ) = v`, where `B₂(γ)` is the
-abelianization matrix `autToGL γ` reduced modulo `2`. -/
+/-- *Automorphisms preserving an index-two subgroup.* An automorphism {lean}`γ` of $`F_{\iota}` maps
+the kernel of $`g_i \mapsto v i` in $`\mathbb{Z}/2` onto itself iff $`v \cdot B_2(\gamma) = v`,
+where $`B_2(\gamma)` is the abelianization matrix {lean}`autToGL γ` reduced modulo $`2`. -/
 theorem map_ker_lift_zmod_two_eq_iff [DecidableEq ι] [Fintype ι] (v : ι → ZMod 2)
     (γ : MulAut (_root_.FreeGroup ι)) :
     (lift fun i => Multiplicative.ofAdd (v i)).ker.map
@@ -112,8 +118,8 @@ theorem map_ker_lift_zmod_two_eq_iff [DecidableEq ι] [Fintype ι] (v : ι → Z
   rw [Subgroup.map_equiv_eq_comap_symm, hcomap γ.symm]
   exact ⟨hfix _ _ (inv_mul_cancel γ), hfix _ _ (mul_inv_cancel γ)⟩
 
-/-- The transvection `g_a ↦ g_a g_b ^ n` maps the kernel of `g_i ↦ v i` in `ℤ/2` onto itself iff
-`v b * n = 0`. -/
+/-- The transvection $`g_a \mapsto g_a g_b^n` maps the kernel of $`g_i \mapsto v i` in
+$`\mathbb{Z}/2` onto itself iff {lean}`v b * n = 0`. -/
 theorem map_ker_lift_zmod_two_nielsenMul_eq_iff [Finite ι] (v : ι → ZMod 2) {a b : ι}
     (hab : a ≠ b) (n : ℤ) :
     (lift fun i => Multiplicative.ofAdd (v i)).ker.map

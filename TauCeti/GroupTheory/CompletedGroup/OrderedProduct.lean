@@ -8,6 +8,9 @@ module
 public import TauCeti.GroupTheory.CompletedGroup.Map
 public import TauCeti.Data.Finset.Sort
 public import Mathlib.Algebra.Group.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered products in completed groups
@@ -18,18 +21,21 @@ without a countability or well-ordering assumption. The smallest index is the
 leftmost factor. The finite products are compatible even when their supports grow
 with the cutoff.
 
-The construction uses Mathlib's `Function.mulSupport`, `Finset.sort` and
-`List.prod` on the compatible-family carrier of `CompletedGroup`. Products can be
-computed using any finite set containing the support at the chosen order. This
-also proves uniqueness, deletion of identity factors, order-preserving reindexing,
-swapping adjacent commuting factors, and preservation by maps of reindexed towers.
-The reindexing proof uses Mathlib's `Finset.map_sort`. The predicate
-`HasFiniteSupport` records the support condition and is preserved by injective
-reindexing and maps of reindexed towers.
+The construction uses Mathlib's {name}`Function.mulSupport`, {name}`Finset.sort` and
+{name}`List.prod` on the compatible-family carrier {name}`TauCeti.completedGroup`. Products can
+be computed using any finite set containing the support at the chosen order. This also proves
+uniqueness, deletion of identity factors, order-preserving reindexing, swapping adjacent
+commuting factors, and preservation by maps of reindexed towers. The reindexing proof uses Mathlib's
+{name}`Finset.map_sort`. The predicate
+{forward (full := TauCeti.CompletedGroup.HasFiniteSupport)}`HasFiniteSupport` records the support
+condition and is preserved by injective reindexing and maps of reindexed towers.
 
-Adapted from `Mei/GroupTheory/CompletedGroup/OrderedProduct.lean` in
+Adapted from [Mei/GroupTheory/CompletedGroup/OrderedProduct.lean][OrderedProduct] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca` (Apache 2.0).
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8] (Apache 2.0).
+
+[OrderedProduct]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/GroupTheory/CompletedGroup/OrderedProduct.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section

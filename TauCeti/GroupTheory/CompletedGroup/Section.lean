@@ -8,23 +8,31 @@ module
 public import TauCeti.CategoryTheory.Grothendieck.SingleObj
 public import TauCeti.GroupTheory.CompletedGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Completed groups as section labels
 
-The completed group of a tower is the automorphism group of the identity-transport section of
-its one-object groupoids. Each component of a label is the corresponding finite-order
-projection, so these labels combine with `CompletedGroup.map_projection` and the projection
-rules for ordered products and reindexed maps.
+The completed group of a tower is the automorphism group of the identity-transport section of its
+one-object groupoids. Each component of a label is the corresponding finite-order projection, so
+these labels combine with
+{name (full := TauCeti.CompletedGroup.map_projection)}`CompletedGroup.map_projection` and the
+projection rules for ordered products and reindexed maps.
 
-The identification composes `CompletedGroup.sectionsSubgroupEquiv` with
-`Functor.singleObjSectionAutEquiv`.
+The identification composes
+{name (full := TauCeti.CompletedGroup.sectionsSubgroupEquiv)}`CompletedGroup.sectionsSubgroupEquiv`
+with
+{name (full := CategoryTheory.Functor.singleObjSectionAutEquiv)}`Functor.singleObjSectionAutEquiv`.
 
 ## Attribution
 
-Adapted from `Mei/GroupTheory/CompletedGroup/Section.lean` in
+Adapted from [Mei/GroupTheory/CompletedGroup/Section.lean][Section] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), at
-`9cf969cdee9748087aae45dbf4888a130890655c` (Apache 2.0).
+[9cf969cdee9748087aae45dbf4888a130890655c][Mei-9cf969c] (Apache 2.0).
 Original author credit is retained; the file uses the requested Tau Ceti copyright header.
+
+[Section]: https://github.com/yuma-mizuno-lean/Mei/blob/9cf969cdee9748087aae45dbf4888a130890655c/Mei/GroupTheory/CompletedGroup/Section.lean
+[Mei-9cf969c]: https://github.com/yuma-mizuno-lean/Mei/tree/9cf969cdee9748087aae45dbf4888a130890655c
 -/
 
 public section

@@ -9,56 +9,60 @@ public import TauCeti.GroupTheory.FreeGroup.GenEq.PartitionTable
 import TauCeti.GroupTheory.FreeGroup.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The partition table of a solution
 
-Let `r` be a finite system of equations over the free group `F(A)`, written as words in the
-letters of `X^{±1} ∪ A^{±1}`, and let `W : X → F(A)` be a solution. Substituting `W` turns the
-`i`-th equation into a product of reduced words `r_{i1}^W ⋯ r_{il_i}^W` which is trivial in
-`F(A)`. Fixing a process of free reductions, each `r_{ij}^W` is graphically a product of the
-maximal nonempty subwords that cancel against one other factor; naming these subwords by letters
-`z` of a new alphabet `Z` writes `r_{ij}^W` as a word `V_{ij}` over `Z^{±1} ∪ A^{±1}`, and the
-words `V_{ij}` form a partition table `T` of `r`. The subwords are a solution `U` of the
-generalised equation `Ω_T`, and the word maps recover the solution: `P_x(U) = W(x)` graphically
-for every variable `x` occurring in `r`.
+Let $`r` be a finite system of equations over the free group $`F(A)`, written as words in the
+letters of $`X^{\pm1} \cup A^{\pm1}`, and let $`W : X \to F(A)` be a solution. Substituting $`W`
+turns the $`i`-th equation into a product of reduced words $`r_{i_1}^W \cdots r_{il_i}^W` which is
+trivial in $`F(A)`. Fixing a process of free reductions, each $`r_{ij}^W` is graphically a product
+of the maximal nonempty subwords that cancel against one other factor; naming these subwords by
+letters $`z` of a new alphabet $`Z` writes $`r_{ij}^W` as a word $`V_{ij}` over
+$`Z^{\pm1} \cup A^{\pm1}`, and the words $`V_{ij}` form a partition table $`T` of $`r`. The subwords
+are a solution $`U` of the generalised equation $`\Omega_T`, and the word maps recover the solution:
+$`P_x(U) = W(x)` graphically for every variable $`x` occurring in $`r`.
 
-This file introduces the tables with words for their letters which spell an assignment `W` in this
+This file introduces the tables with words for their letters which spell an assignment $`W` in this
 way, whether or not they come from a process of free reductions, and shows that they give
 solutions of their generalised equations.
 
 ## Main definitions
 
-* `TauCeti.GenEq.IsSolutionTable r W T u`: the table `T`, with the words `u z` for its letters,
-  is a partition table of `r` spelling the assignment `W`.
-* `TauCeti.GenEq.IsSolutionTable.solution`: the solution `U` of `Ω_T` given by the words of the
-  letters of a table of `W`.
+* {forward_lean}`TauCeti.GenEq.IsSolutionTable r W T u`: the table $`T`, with the words $`u(z)` for
+  its letters, is a partition table of $`r` spelling the assignment $`W`.
+* {forward}`TauCeti.GenEq.IsSolutionTable.solution`: the solution $`U` of $`\Omega_T` given by the
+  words of the letters of a table of $`W`.
 
 ## Main results
 
-* `TauCeti.GenEq.IsSolutionTable.map`: renaming the letters of a table gives a table of the same
-  assignment.
-* `TauCeti.GenEq.IsSolutionTable.exists_fin_systemSize`: at most `|S|` letters occur in a table,
-  so the letters may be taken in `Fin |S|`.
-* `TauCeti.GenEq.IsSolutionTable.substituteVars_wordMap`: the word maps `P_x(U)` of the solution
-  spell the reduced word of `W x` for every variable `x` occurring in `r`.
-* `TauCeti.GenEq.IsSolutionTable.eval_eq_one`: an assignment with a table is a solution.
+* {forward}`TauCeti.GenEq.IsSolutionTable.map`: renaming the letters of a table gives a table of the
+  same assignment.
+* {forward}`TauCeti.GenEq.IsSolutionTable.exists_fin_systemSize`: at most $`|S|` letters occur in a
+  table, so the letters may be taken in $`\operatorname{Fin}(|S|)`.
+* {forward}`TauCeti.GenEq.IsSolutionTable.substituteVars_wordMap`: the word maps $`P_x(U)` of the
+  solution spell the reduced word of $`W(x)` for every variable $`x` occurring in $`r`.
+* {forward}`TauCeti.GenEq.IsSolutionTable.eval_eq_one`: an assignment with a table is a solution.
 
 ## Implementation notes
 
-A constant occurrence `r_{ij} = a` must have `V_{ij} = a`, so the subword cancelling against it,
-which lies in the word of another occurrence, is the letter `a⁻¹` of `A^{±1}` and not a letter of
-`Z`. A variable of the system that does not occur in `r` has the empty word map, so `P_x(U) = W(x)`
-is asserted for the occurring variables only. Only the letters of `Z` occurring in the table are
-required to have nonempty words: a variable sent to `1` has empty words, and the alphabet
-`Fin |S|` has unused letters. The solution of `Ω_T` exists for every table spelling `W`; that the
-table is a partition table is what makes `W` a solution of the system.
+A constant occurrence $`r_{ij} = a` must have $`V_{ij} = a`, so the subword cancelling against it,
+which lies in the word of another occurrence, is the letter $`a^{-1}` of $`A^{\pm1}` and not a
+letter of $`Z`. A variable of the system that does not occur in $`r` has the empty word map, so
+$`P_x(U) = W(x)` is asserted for the occurring variables only. Only the letters of $`Z` occurring in
+the table are required to have nonempty words: a variable sent to $`1` has empty words, and the
+alphabet $`\operatorname{Fin}(|S|)` has unused letters. The solution of $`\Omega_T` exists for every
+table spelling $`W`; that the table is a partition table is what makes $`W` a solution of the
+system.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §4.2, Lemma 14 and its proof.
-* G. S. Makanin, *Equations in a free group*, Izv. Akad. Nauk SSSR Ser. Mat. 46 (1982).
+* G. S. Makanin, _Equations in a free group_, Izv. Akad. Nauk SSSR Ser. Mat. 46 (1982).
 -/
 
 public section
@@ -71,11 +75,12 @@ open FreeGroup (substituteVars)
 
 variable {X Z Z' A : Type*}
 
-/-- The table `T`, with the words `u z` over `A^{±1}` for its letters `z`, is a *table of the
-assignment* `W` for the system of words `r` (Kharlampovich–Myasnikov, §4.2, proof of Lemma 14):
-`T` is a partition table of `r`, substituting the words `u z` into the word `T o` of an occurrence
-gives, letter by letter and without free reduction, a reduced word representing the value of that
-occurrence under `W`, and the letters occurring in `T` have nonempty words. -/
+/-- The table {lean}`T`, with the words $`u(z)` over $`A^{\pm1}` for its letters $`z`, is a *table
+of the assignment* {lean}`W` for the system of words {lean}`r` (Kharlampovich–Myasnikov, §4.2, proof
+of Lemma 14): {lean}`T` is a partition table of {lean}`r`, substituting the words $`u(z)` into the
+word $`T(o)` of an occurrence gives, letter by letter and without free reduction, a reduced word
+representing the value of that occurrence under {lean}`W`, and the letters occurring in {lean}`T`
+have nonempty words. -/
 @[mk_iff]
 structure IsSolutionTable (r : List (List ((X ⊕ A) × Bool))) (W : X → FreeGroup A)
     (T : Occurrence r → List ((Z ⊕ A) × Bool)) (u : Z → List (A × Bool)) : Prop where
@@ -97,9 +102,9 @@ theorem IsSolutionTable.isReduced_of_mem (h : IsSolutionTable r W T u) (o : Occu
     {b : Bool} (hz : (Sum.inl z, b) ∈ T o) : FreeGroup.IsReduced (u z) :=
   (h.isReduced_substituteVars o).of_substituteVars_of_mem hz
 
-/-- Renaming the letters of `Z` in a table of an assignment gives a table of the same assignment,
-for any words of the new letters which agree with the words of the letters occurring in the
-table. -/
+/-- Renaming the letters of {lean}`Z` in a table of an assignment gives a table of the same
+assignment, for any words of the new letters which agree with the words of the letters occurring in
+the table. -/
 theorem IsSolutionTable.map (h : IsSolutionTable r W T u) (f : Z → Z') {u' : Z' → List (A × Bool)}
     (hu : ∀ o z b, (Sum.inl z, b) ∈ T o → u' (f z) = u z) :
     IsSolutionTable r W (fun o => (T o).map (Prod.map (Sum.map f id) id)) u' := by
@@ -123,7 +128,7 @@ theorem IsSolutionTable.map (h : IsSolutionTable r W T u) (f : Z → Z') {u' : Z
   exact h.mk_substituteVars o
 
 /-- The table with empty words is a table of an assignment under which every letter of the system
-has the value `1`, with any words for the letters of `Z`. -/
+has the value $`1`, with any words for the letters of {lean}`Z`. -/
 theorem IsSolutionTable.nil
     (h : ∀ o : Occurrence r, EqIneqSystem.eval W FreeGroup.of (FreeGroup.mk [r[o.1][o.2]]) = 1) :
     IsSolutionTable r W (fun _ => []) u where
@@ -136,8 +141,8 @@ theorem IsSolutionTable.nil
   mk_substituteVars o := by rw [h o, FreeGroup.substituteVars_nil, FreeGroup.one_eq_mk]
   ne_nil_of_mem _ _ _ hz := by simp at hz
 
-/-- **Kharlampovich–Myasnikov, §4.2.** At most `|S|` letters occur in a partition table, so a table
-of an assignment may be taken with its letters in `Fin |S|`. -/
+/-- *Kharlampovich–Myasnikov, §4.2.* At most $`|S|` letters occur in a partition table, so a table
+of an assignment may be taken with its letters in $`\operatorname{Fin}(|S|)`. -/
 theorem IsSolutionTable.exists_fin_systemSize (h : IsSolutionTable r W T u) :
     ∃ (T' : Occurrence r → List ((Fin (systemSize r) ⊕ A) × Bool))
       (u' : Fin (systemSize r) → List (A × Bool)), IsSolutionTable r W T' u' := by
@@ -168,8 +173,8 @@ theorem isSolutionTable_iff_toWord [DecidableEq A] : IsSolutionTable r W T u ↔
     fun ⟨hT, hu, hne⟩ => ⟨hT, fun o => hu o ▸ FreeGroup.isReduced_toWord,
       fun o => by rw [hu o, FreeGroup.mk_toWord], hne⟩⟩
 
-/-- In a table of the assignment `W`, the word of an occurrence `x ^ s` of a variable, raised to
-the sign `s`, spells the reduced word of `W x`. -/
+/-- In a table of the assignment {lean}`W`, the word of an occurrence $`x^s` of a variable, raised
+to the sign {lean}`s`, spells the reduced word of {lean}`W x`. -/
 theorem IsSolutionTable.substituteVars_cond [DecidableEq A] (h : IsSolutionTable r W T u)
     {o : Occurrence r} {x : X} {s : Bool} (hx : r[o.1][o.2] = (Sum.inl x, s)) :
     substituteVars u (cond s (T o) (FreeGroup.invRev (T o))) = (W x).toWord := by
@@ -177,7 +182,7 @@ theorem IsSolutionTable.substituteVars_cond [DecidableEq A] (h : IsSolutionTable
   rw [hx, EqIneqSystem.eval_eq_lift, FreeGroup.lift_mk_singleton] at hw
   cases s <;> simp [FreeGroup.substituteVars_invRev, hw, FreeGroup.invRev_invRev]
 
-/-- `IsSolutionTable.substituteVars_cond` for an entry of the table. -/
+/-- {name}`IsSolutionTable.substituteVars_cond` for an entry of the table. -/
 private theorem IsSolutionTable.substituteVars_cond_of_mem [DecidableEq A]
     (h : IsSolutionTable r W T u) {e : ((X ⊕ A) × Bool) × List ((Z ⊕ A) × Bool)}
     (he : e ∈ tableEntries r T) {x : X} (hx : e.1.1 = Sum.inl x) :
@@ -185,10 +190,10 @@ private theorem IsSolutionTable.substituteVars_cond_of_mem [DecidableEq A]
   obtain ⟨o, rfl⟩ := mem_tableEntries.1 he
   exact h.substituteVars_cond (Prod.ext hx rfl)
 
-/-- **Kharlampovich–Myasnikov, §4.2, proof of Lemma 14.** The solution `U` of the generalised
-equation `Ω_T` of a table `T` of an assignment, given by the words of the letters of the table:
-an item carrying `z ^ ±1` gets `(u z) ^ ±1`, and an item carrying a letter of `A^{±1}` gets that
-letter. -/
+/-- *Kharlampovich–Myasnikov, §4.2, proof of Lemma 14.* The solution $`U` of the generalised
+equation $`\Omega_T` of a table {lean}`T` of an assignment, given by the words of the letters of the
+table: an item carrying $`z^{\pm1}` gets $`u(z)^{\pm1}`, and an item carrying a letter of
+$`A^{\pm1}` gets that letter. -/
 def IsSolutionTable.solution (h : IsSolutionTable r W T u) :
     (ofEntries (tableEntries r T)).Solution :=
   Solution.ofLetterWords (tableEntries r T) u
@@ -207,15 +212,15 @@ def IsSolutionTable.solution (h : IsSolutionTable r W T u) :
         h.substituteVars_cond_of_mem (List.getElem_mem p.2.isLt) (heq ▸ hx)])
 
 /-- The words of the items of the solution of a table of an assignment are given by
-`itemWord`. -/
+{name}`itemWord`. -/
 @[simp]
 theorem IsSolutionTable.word_solution (h : IsSolutionTable r W T u) :
     h.solution.word = itemWord (tableEntries r T) u :=
   Solution.word_ofLetterWords ..
 
-/-- **Kharlampovich–Myasnikov, §4.2, proof of Lemma 14.** The word maps send the solution of a
-table of the assignment `W` to `W`: `P_x(U)` is the reduced word of `W x` for every variable `x`
-occurring in the system. -/
+/-- *Kharlampovich–Myasnikov, §4.2, proof of Lemma 14.* The word maps send the solution of a table
+of the assignment {lean}`W` to {lean}`W`: $`P_x(U)` is the reduced word of {lean}`W x` for every
+variable {lean}`x` occurring in the system. -/
 theorem IsSolutionTable.substituteVars_wordMap [DecidableEq A] (h : IsSolutionTable r W T u)
     {o : Occurrence r} {x : X} (hx : r[o.1][o.2].1 = Sum.inl x) :
     substituteVars h.solution.word (wordMap (tableEntries r T) x) = (W x).toWord := by
@@ -236,8 +241,8 @@ theorem IsSolutionTable.isReduced_substituteVars_wordMap (h : IsSolutionTable r 
   rw [h.substituteVars_wordMap (o := o) ((congrArg (·.1.1) ho).trans hk)]
   exact FreeGroup.isReduced_toWord
 
-/-- Under the solution of a table of the assignment `W`, the word map of a variable `x` occurring
-in the system represents `W x`. -/
+/-- Under the solution of a table of the assignment {lean}`W`, the word map of a variable {lean}`x`
+occurring in the system represents {lean}`W x`. -/
 theorem IsSolutionTable.mk_substituteVars_wordMap (h : IsSolutionTable r W T u)
     {o : Occurrence r} {x : X} (hx : r[o.1][o.2].1 = Sum.inl x) :
     FreeGroup.mk (substituteVars h.solution.word (wordMap (tableEntries r T) x)) = W x := by
@@ -266,16 +271,17 @@ example {X A : Type*} (x : X) (W : X → FreeGroup A) (hW : W x = 1) :
     fin_cases j
     simp [EqIneqSystem.eval_eq_lift, hW]
 
-/-- The equation `x y b⁻¹ a⁻¹ = 1` over `F(a, b)`, with `x = 0`, `y = 1`, `a = 0` and `b = 1`. -/
+/-- The equation $`x y b^{-1} a^{-1} = 1` over $`F(a, b)`, with $`x = 0`, $`y = 1`, $`a = 0` and
+$`b = 1`. -/
 private abbrev xyEqAB : List (List ((Fin 2 ⊕ Fin 2) × Bool)) :=
   [[(Sum.inl 0, true), (Sum.inl 1, true), (Sum.inr 1, false), (Sum.inr 0, false)]]
 
-/-- The partition table `(a, b, b⁻¹, a⁻¹)` of `x y = a b`, without cancellation. -/
+/-- The partition table $`(a, b, b^{-1}, a^{-1})` of $`x y = a b`, without cancellation. -/
 private def xyTable (o : Occurrence xyEqAB) : List ((Fin (systemSize xyEqAB) ⊕ Fin 2) × Bool) :=
   [[(Sum.inr 0, true)], [(Sum.inr 1, true)], [(Sum.inr 1, false)], [(Sum.inr 0, false)]].getD
     o.2.val []
 
-/-- The solution `x = a`, `y = b` of `x y = a b` has the table without cancellation. -/
+/-- The solution $`x = a`, $`y = b` of $`x y = a b` has the table without cancellation. -/
 private theorem isSolutionTable_xyTable :
     IsSolutionTable xyEqAB ![FreeGroup.of 0, FreeGroup.of 1] xyTable fun _ => [] := by
   refine ⟨⟨by unfold FreeGroup.IsReduced; decide, by decide, by decide, by decide, by decide⟩,
@@ -297,20 +303,21 @@ example : xyTable ∈ cancellationFamily xyEqAB ∧
     by simpa using h.substituteVars_wordMap (o := ⟨0, 0, by decide⟩) (x := 0) rfl,
     by simpa using h.substituteVars_wordMap (o := ⟨0, 1, by decide⟩) (x := 1) rfl⟩
 
-/-- The letter `z` of the cancelling segment, the first of the `|S| = 12` letters of a table of
-`x y = a b`. -/
+/-- The letter $`z` of the cancelling segment, the first of the $`|S| = 12` letters of a table of
+$`x y = a b`. -/
 private def xyLetter : Fin (systemSize xyEqAB) :=
   ⟨0, by rw [← sum_occurrence_length_sub_one]; decide⟩
 
-/-- The partition table `(a z, z⁻¹ b, b⁻¹, a⁻¹)` of `x y = a b`, with a cancelling segment `z`. -/
+/-- The partition table $`(a z, z^{-1} b, b^{-1}, a^{-1})` of $`x y = a b`, with a cancelling
+segment $`z`. -/
 private def xyCancelTable (o : Occurrence xyEqAB) :
     List ((Fin (systemSize xyEqAB) ⊕ Fin 2) × Bool) :=
   [[(Sum.inr 0, true), (Sum.inl xyLetter, true)], [(Sum.inl xyLetter, false), (Sum.inr 1, true)],
     [(Sum.inr 1, false)], [(Sum.inr 0, false)]].getD o.2.val []
 
-/-- Every solution `x = a c`, `y = c⁻¹ b` of `x y = a b`, for a nonempty word `c` such that `a c`
-and `c⁻¹ b` are reduced, has the table `(a z, z⁻¹ b, b⁻¹, a⁻¹)` with the word `c` for the letter
-`z`. -/
+/-- Every solution $`x = a c`, $`y = c^{-1} b` of $`x y = a b`, for a nonempty word {lean}`c` such
+that $`a c` and $`c^{-1} b` are reduced, has the table $`(a z, z^{-1} b, b^{-1}, a^{-1})` with the
+word {lean}`c` for the letter $`z`. -/
 private theorem isSolutionTable_xyCancelTable (c : List (Fin 2 × Bool)) (hc₀ : c ≠ [])
     (hx : FreeGroup.IsReduced ((0, true) :: c))
     (hy : FreeGroup.IsReduced (FreeGroup.invRev c ++ [(1, true)])) :

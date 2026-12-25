@@ -3960,3 +3960,5 @@
 2026-12-24 23:37:45 pause: avail 29 GB, swap free 37 GB, load 349
 2026-12-24 23:38:22 pause: avail 26 GB, swap free 33 GB, load 356
 2026-12-24 23:38:40 pause: avail 27 GB, swap free 34 GB, load 349
+2026-12-25 00:12:18 chunk 157 done in 2324s: 500 files, chunk cost $35.59, escalated 102, errors 0; total 46051 files, $2970.42
+2026-12-25 00:12:20 chunk 158: 500 files from TauCeti/GroupTheory/DoubleCoset/DeltaForm/TwistedModel.lean to TauCeti/GroupTheory/Index/Two.lean

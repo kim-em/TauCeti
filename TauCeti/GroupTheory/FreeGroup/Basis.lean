@@ -8,27 +8,32 @@ module
 public import Mathlib.Algebra.Group.End
 public import Mathlib.GroupTheory.FreeGroup.IsFreeGroup
 import Mathlib.GroupTheory.FreeGroup.Reduce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic facts about free bases
 
-Elementary consequences of the universal property of a free basis `b : FreeGroupBasis ι H`.
+Elementary consequences of the universal property of a free basis $`b` of type
+{name}`FreeGroupBasis` indexed by $`\iota` with values in $`H`.
 
 ## Main definitions
 
-* `FreeGroupBasis.mulAutEquiv`: the automorphisms of `H` correspond to the free bases of `H`
-  indexed by `ι`, via `γ ↦ b.map γ`.
+* {forward}`FreeGroupBasis.mulAutEquiv`: the automorphisms of $`H` correspond to the free bases of
+  $`H` indexed by $`\iota`, via $`\gamma \mapsto` {name}`FreeGroupBasis.map` applied to $`b` and
+  $`\gamma`.
 
 ## Main results
 
-* `FreeGroupBasis.closure_range_eq_top`: a free basis generates the group.
-* `FreeGroupBasis.injective_lift_comp`: if `FreeGroup α` surjects onto `H`, a function on the
-  basis `ι` is determined by the values of its extension to `H` on the images of the elements
-  of `α`.
-* `FreeGroupBasis.nontrivial_of_not_commute`: a free basis of a group containing two
+* {forward}`FreeGroupBasis.closure_range_eq_top`: a free basis generates the group.
+* {forward}`FreeGroupBasis.injective_lift_comp`: if {forward_lean}`FreeGroup α` surjects onto $`H`,
+  a function on the basis $`\iota` is determined by the values of its extension to $`H` on the
+  images of the elements of $`\alpha`.
+* {forward}`FreeGroupBasis.nontrivial_of_not_commute`: a free basis of a group containing two
   noncommuting elements has at least two elements.
-* `FreeGroupBasis.exists_comp_eq_of_surjective`: a homomorphism out of a group with a free basis
-  lifts through every surjective homomorphism.
+* {forward}`FreeGroupBasis.exists_comp_eq_of_surjective`: a homomorphism out of a group with a free
+  basis lifts through every surjective homomorphism.
 -/
 
 public section
@@ -50,8 +55,9 @@ theorem closure_range_eq_top (b : FreeGroupBasis ι H) : Subgroup.closure (Set.r
   rw [← FreeGroup.lift_surjective_iff_closure_range_eq_top, this]
   exact b.repr.symm.surjective
 
-/-- If `f : FreeGroup α →* H` is surjective, a function on the basis `ι`, extended to a
-homomorphism on `H`, is determined by its values on the images of the elements of `α`. -/
+/-- If {lean}`f : FreeGroup α →* H` is surjective, a function on the basis {lean}`ι`, extended to a
+homomorphism on {lean}`H`, is determined by its values on the images of the elements of {lean}`α`.
+-/
 theorem injective_lift_comp {α : Type*} {f : FreeGroup α →* H} (b : FreeGroupBasis ι H)
     {M : Type*} [Group M] (hf : Function.Surjective f) :
     Function.Injective fun (v : ι → M) (a : α) => b.lift v (f (FreeGroup.of a)) := by
@@ -71,15 +77,16 @@ theorem nontrivial_of_not_commute (b : FreeGroupBasis ι H) {x y : H} (h : ¬Com
   have : IsMulCommutative H := b.repr.symm.surjective.isMulCommutative
   exact h (this.is_comm.comm x y)
 
-/-- **Free groups are projective**: a homomorphism `π` out of a group with a free basis lifts
-through every surjective homomorphism `p`, by lifting the image of each basis element. -/
+/-- *Free groups are projective*: a homomorphism {lean}`π` out of a group with a free basis lifts
+through every surjective homomorphism {lean}`p`, by lifting the image of each basis element. -/
 theorem exists_comp_eq_of_surjective (b : FreeGroupBasis ι H) {E G : Type*} [Group E] [Group G]
     {p : E →* G} (hp : Function.Surjective p) (π : H →* G) : ∃ ψ : H →* E, p.comp ψ = π :=
   ⟨b.lift fun i ↦ (hp (π (b i))).choose, b.ext_hom _ _ fun i ↦ by
     simpa using (hp (π (b i))).choose_spec⟩
 
-/-- The automorphisms of a group `H` with a free basis `b` correspond to the free bases of `H`
-indexed by the same type, through `γ ↦ b.map γ`. -/
+/-- The automorphisms of a group {lean}`H` with a free basis {lean}`b` correspond to the free bases
+of {lean}`H` indexed by the same type, through $`\gamma \mapsto` {name}`FreeGroupBasis.map` applied
+to $`b` and $`\gamma`. -/
 def mulAutEquiv (b : FreeGroupBasis ι H) : MulAut H ≃ FreeGroupBasis ι H where
   toFun γ := b.map γ
   invFun c := b.repr.trans c.repr.symm
@@ -90,23 +97,24 @@ def mulAutEquiv (b : FreeGroupBasis ι H) : MulAut H ≃ FreeGroupBasis ι H whe
   right_inv c := DFunLike.ext _ _ fun i => by
     simp [MulEquiv.symm_apply_eq]
 
-/-- The basis attached to an automorphism `γ` is `b.map γ`. -/
+/-- The basis attached to an automorphism {lean}`γ` is {lean}`b.map γ`. -/
 theorem mulAutEquiv_apply (b : FreeGroupBasis ι H) (γ : MulAut H) : b.mulAutEquiv γ = b.map γ :=
   (rfl)
 
-/-- The automorphism attached to a basis `c` is `b.repr.trans c.repr.symm`. -/
+/-- The automorphism attached to a basis {lean}`c` is {lean}`b.repr.trans c.repr.symm`. -/
 theorem mulAutEquiv_symm_apply (b c : FreeGroupBasis ι H) :
     b.mulAutEquiv.symm c = b.repr.trans c.repr.symm :=
   (rfl)
 
-/-- The basis attached to an automorphism `γ` sends `i` to `γ (b i)`; for the standard basis of a
-free group this is `i ↦ γ (FreeGroup.of i)`. -/
+/-- The basis attached to an automorphism {lean}`γ` sends {lean}`i` to {lean}`γ (b i)`; for the
+standard basis of a free group this is $`i \mapsto \gamma(\operatorname{of}(i))`, with
+{name}`FreeGroup.of`. -/
 @[simp]
 theorem mulAutEquiv_apply_apply (b : FreeGroupBasis ι H) (γ : MulAut H) (i : ι) :
     b.mulAutEquiv γ i = γ (b i) := by
   rw [mulAutEquiv_apply, map_apply]
 
-/-- The automorphism attached to a basis `c` sends `b i` to `c i`. -/
+/-- The automorphism attached to a basis {lean}`c` sends {lean}`b i` to {lean}`c i`. -/
 @[simp]
 theorem mulAutEquiv_symm_apply_apply (b c : FreeGroupBasis ι H) (i : ι) :
     b.mulAutEquiv.symm c (b i) = c i := by

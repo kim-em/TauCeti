@@ -11,21 +11,24 @@ public import Mathlib.GroupTheory.Torsion
 
 import TauCeti.Algebra.Module.LocalizedModule.Basic
 import Mathlib.RingTheory.Localization.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational module structures on divisible torsion-free groups
 
 A divisible torsion-free abelian group admits a rational module structure, unique by
-`subsingleton_rat_module`. In particular, this applies to the quotient of a divisible abelian
-group by its torsion subgroup. The existence statements leave the choice of structure local
-to callers.
+{name (scope := "Mathlib.Algebra.Module.Rat")}`subsingleton_rat_module`. In particular, this applies
+to the quotient of a divisible abelian group by its torsion subgroup. The existence statements leave
+the choice of structure local to callers.
 
 ## Main results
 
-* `TauCeti.nonempty_ratModule`: a divisible torsion-free abelian group admits a rational
+* {forward}`TauCeti.nonempty_ratModule`: a divisible torsion-free abelian group admits a rational
   module structure.
-* `TauCeti.nonempty_ratModule_quotient_torsion`: this applies to the quotient of a divisible
-  abelian group by its torsion subgroup.
+* {forward}`TauCeti.nonempty_ratModule_quotient_torsion`: this applies to the quotient of a
+  divisible abelian group by its torsion subgroup.
 -/
 
 public section
@@ -34,8 +37,9 @@ namespace TauCeti
 
 open scoped nonZeroDivisors
 
-/-- A divisible abelian group with injective multiplication by positive integers has a
-rational vector-space structure. It is unique by `subsingleton_rat_module`. -/
+/-- A divisible abelian group with injective multiplication by positive integers has a rational
+vector-space structure. It is unique by
+{name (scope := "Mathlib.Algebra.Module.Rat")}`subsingleton_rat_module`. -/
 theorem nonempty_ratModule (A : Type*) [AddCommGroup A] [IsDivisibleBy A ℕ] [HasUniqueDiv A] :
     Nonempty (Module ℚ A) := by
   let : IsLocalizedModule ℤ⁰ (LinearMap.id : A →ₗ[ℤ] A) :=

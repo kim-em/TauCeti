@@ -9,22 +9,24 @@ public import TauCeti.GroupTheory.Coxeter.NilCoxeter.Skew
 public import TauCeti.LinearAlgebra.DirectSum.Basis
 public import TauCeti.Algebra.DirectSum.RestrictScalars
 
+set_option doc.verso true
+
 /-!
 # The length grading of a skew nilCoxeter algebra
 
-The skew nilCoxeter algebra of an action on a commutative coefficient algebra is graded
-by Coxeter length. Coefficients have degree zero and `T_w` has degree `length w`.
-Each homogeneous piece is free over the coefficient algebra, with basis the elements
-of that length. The coefficient action need not be central: the grading is a graded
-ring and an internal decomposition of the left coefficient module. Restricting scalars
-to the central base semiring also gives a graded algebra.
+The skew nilCoxeter algebra of an action on a commutative coefficient algebra is graded by Coxeter
+length. Coefficients have degree zero and $`T_w` has degree {name}`CoxeterSystem.length` of $`w`.
+Each homogeneous piece is free over the coefficient algebra, with basis the elements of that length.
+The coefficient action need not be central: the grading is a graded ring and an internal
+decomposition of the left coefficient module. Restricting scalars to the central base semiring also
+gives a graded algebra.
 
 This is the grading on the polynomial–nilCoxeter model corresponding to the crossing
 filtration of quiver Hecke algebras.
 
 ## References
 
-* R. Rouquier, *Quiver Hecke algebras and 2-Lie algebras*, §3.2.2–3.2.3.
+* R. Rouquier, _Quiver Hecke algebras and 2-Lie algebras_, §3.2.2–3.2.3.
 -/
 
 public section
@@ -37,7 +39,7 @@ variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
   {R A : Type*} [CommSemiring R] [CommSemiring A] [Algebra R A]
   (ρ : W →* (A ≃ₐ[R] A))
 
-/-- The coefficient span of the standard elements of Coxeter length `d`. -/
+/-- The coefficient span of the standard elements of Coxeter length {lean}`d`. -/
 def skewNilCoxeterLengthPiece (d : ℕ) : Submodule A (cs.skewNilCoxeterAlgebra ρ) :=
   Submodule.span A (cs.skewNilCoxeterBasis ρ '' {w | cs.length w = d})
 
@@ -123,7 +125,7 @@ instance : GradedAlgebra
     (fun d => (cs.skewNilCoxeterLengthPiece ρ d).restrictScalars R) :=
   { DirectSum.Decomposition.restrictScalars (R := R) (cs.skewNilCoxeterLengthPiece ρ) with }
 
-/-- The standard elements of length `d` form a basis of the degree-`d` piece. -/
+/-- The standard elements of length {lean}`d` form a basis of the degree-{lean}`d` piece. -/
 def skewNilCoxeterLengthBasis (d : ℕ) :
     Module.Basis {w : W // cs.length w = d} A (cs.skewNilCoxeterLengthPiece ρ d) :=
   (cs.skewNilCoxeterBasis ρ).spanImageFiber cs.length d

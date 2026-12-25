@@ -9,13 +9,16 @@ public import TauCeti.GroupTheory.Coxeter.NilCoxeter.Skew
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 public import TauCeti.GroupTheory.Coxeter.Matsumoto
 
+set_option doc.verso true
+
 /-!
 # The nilCoxeter algebra
 
-For a Coxeter system `cs` on `W`, the nilCoxeter algebra has a basis `T_w` indexed by `W`,
-with `T_v * T_w = T_(v * w)` when Coxeter lengths add and zero otherwise.
+For a Coxeter system $`cs` on $`W`, the nilCoxeter algebra has a basis $`T_w` indexed by $`W`,
+with $`T_v \cdot T_w = T_{v \cdot w}` when Coxeter lengths add and zero otherwise.
 It is the trivial-action specialization of the skew nilCoxeter construction, realized as
-the span of the left regular operators on the free module `W →₀ R`.
+the span of the left regular operators on the free module $`W \to_0 R`
+of finitely supported functions.
 Evaluation at the basis vector of the identity proves linear independence over any
 commutative semiring, including rings with zero divisors.
 
@@ -24,17 +27,18 @@ provides the crossing part of the associated graded of a quiver Hecke algebra.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   §2.2, for the nilCoxeter multiplication and its role in the nilHecke algebra.
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, §3.3, for reduced expressions.
-* N. Iwahori, *On the structure of a Hecke ring of a Chevalley group over a finite field*,
-  J. Fac. Sci. Univ. Tokyo Sect. I 10 (1964), 215–236. The independence and coordinate proofs
-  by evaluating regular operators at `single 1 1` follow Iwahori's argument as formalized in
-  `CoxeterMatrix.HeckeAlgebra.linearIndependent_Tw` and
-  `CoxeterMatrix.HeckeAlgebra.basisTw_repr_apply` in
-  `TauCeti.GroupTheory.Coxeter.Hecke.Basis`.
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, §3.3, for reduced expressions.
+* N. Iwahori, _On the structure of a Hecke ring of a Chevalley group over a finite field_, J. Fac.
+  Sci. Univ. Tokyo Sect. I 10 (1964), 215–236. The independence and coordinate proofs by evaluating
+  regular operators at {name}`Finsupp.single` $`1` $`1` follow Iwahori's argument as formalized in
+  {name (scope := "TauCeti.GroupTheory.Coxeter.Hecke.Basis")}`CoxeterMatrix.HeckeAlgebra.linearIndependent_Tw`
+  and
+  {name (scope := "TauCeti.GroupTheory.Coxeter.Hecke.Basis")}`CoxeterMatrix.HeckeAlgebra.basisTw_repr_apply`
+  in {module -checked}`TauCeti.GroupTheory.Coxeter.Hecke.Basis`.
 * The extension of a basis assignment to an algebra map follows
-  `TauCeti.BrauerAlgebra.lift`.
+  {name (scope := "TauCeti.Algebra.BrauerAlgebra.Basic")}`TauCeti.BrauerAlgebra.lift`.
 -/
 
 public section
@@ -47,8 +51,8 @@ variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 variable (R : Type*) [CommSemiring R]
 
 open scoped Classical in
-/-- The regular nilCoxeter operator attached to `v`: it takes the basis vector of `w`
-to that of `v * w` if lengths add, and to zero otherwise. -/
+/-- The regular nilCoxeter operator attached to {lean}`v`: it takes the basis vector of $`w`
+to that of $`v \cdot w` if lengths add, and to zero otherwise. -/
 noncomputable def nilCoxeterOperator (v : W) : Module.End R (W →₀ R) :=
   cs.skewNilCoxeterOperator (1 : W →* (R ≃ₐ[R] R)) v
 
@@ -94,11 +98,11 @@ theorem mem_nilCoxeterAlgebra_iff {f : Module.End R (W →₀ R)} :
       f ∈ Submodule.span R (Set.range (cs.nilCoxeterOperator R)) := by
   simp only [nilCoxeterAlgebra, mem_skewNilCoxeterAlgebra_iff, Set.range, nilCoxeterOperator]
 
-/-- The standard element `T_w` of the nilCoxeter algebra. -/
+/-- The standard element $`T_w` of the nilCoxeter algebra. -/
 noncomputable def nilCoxeterT (w : W) : cs.nilCoxeterAlgebra R :=
   cs.skewNilCoxeterT (1 : W →* (R ≃ₐ[R] R)) w
 
-/-- The defining faithful representation takes `T_w` to its regular operator. -/
+/-- The defining faithful representation takes $`T_w` to its regular operator. -/
 @[simp]
 theorem coe_nilCoxeterT (w : W) :
     (cs.nilCoxeterT R w : Module.End R (W →₀ R)) = cs.nilCoxeterOperator R w :=
@@ -160,7 +164,7 @@ theorem nilCoxeterT_mul_simple (w : W) (i : B) :
 noncomputable def nilCoxeterBasis : Module.Basis W R (cs.nilCoxeterAlgebra R) :=
   cs.skewNilCoxeterBasis (1 : W →* (R ≃ₐ[R] R))
 
-/-- The basis vectors are the elements `T_w`. -/
+/-- The basis vectors are the elements $`T_w`. -/
 @[simp]
 theorem nilCoxeterBasis_apply (w : W) : cs.nilCoxeterBasis R w = cs.nilCoxeterT R w := by
   apply Subtype.ext
@@ -250,7 +254,7 @@ section Lift
 
 variable {A : Type*} [Semiring A] [Algebra R A]
 
-/-- The linear extension of a basis assignment has the prescribed value on `T_w`. -/
+/-- The linear extension of a basis assignment has the prescribed value on $`T_w`. -/
 @[simp]
 theorem nilCoxeterBasis_constr_nilCoxeterT (F : W → A) (w : W) :
     (cs.nilCoxeterBasis R).constr R F (cs.nilCoxeterT R w) = F w := by

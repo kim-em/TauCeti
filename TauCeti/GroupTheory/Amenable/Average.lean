@@ -17,54 +17,56 @@ set_option doc.verso true
 /-!
 # Averages over finite sets and amenability from Følner sets
 
-For a finite nonempty subset `F` of a topological group `G`, averaging over `F`,
+For a finite nonempty subset $`F` of a topological group $`G`, averaging over $`F`,
 
 ```
 m_F f = 𝔼 x ∈ F, f x = |F|⁻¹ ∑_{x ∈ F} f x,
 ```
 
-is a mean on `TauCeti.UCB G` (`TauCeti.Mean.average`). Left translation moves the set being
-averaged over: `m_F (L_g f) = m_{g⁻¹F} f`. Since `g⁻¹F` and `F` have the same cardinality, the
-two sums differ only on `g⁻¹F △ F`, which gives the estimate
+is a mean on $`\operatorname{UCB}(G)` ({name}`TauCeti.UCB`, {name}`TauCeti.Mean.average`). Left
+translation moves the set being averaged over: $`m_F(L_g f) = m_{g^{-1}F}(f)`. Since $`g^{-1}F` and
+$`F` have the same cardinality, the two sums differ only on $`g^{-1}F \mathbin{\triangle} F`, which
+gives the estimate
 
 ```
 |m_F (L_g f) - m_F f| ≤ ‖f‖ · |g⁻¹F △ F| / |F|.
 ```
 
 Hence, along a Følner family of finite nonempty sets, the averages are approximately left
-invariant means, and the cluster-point criterion `TauCeti.Amenable.of_tendsto` produces a
+invariant means, and the cluster-point criterion {name}`TauCeti.Amenable.of_tendsto` produces a
 left-invariant mean. In particular a group with Følner sets is amenable for every group topology:
 the averages only evaluate functions at finitely many points, so no compatibility between the
 topology and the Følner sets is needed.
 
-On a discrete group, a mean is determined by its finitely additive probability on all subsets.
-Along an ultrafilter `u`, the averages over a counting-measure Følner family `F` of finite nonempty
-sets converge weak-\* to the mean `TauCeti.Mean.ofIsFoelner` whose probability is the density-limit
-content `s ↦ lim_u |s ∩ F i| / |F i|` (`IsFoelner.addContent`). That content is left invariant, so
-this limit is a left-invariant mean, described explicitly by limits of densities rather than as an
-unspecified weak-\* cluster point.
+On a discrete group, a mean is determined by its finitely additive probability on all subsets. Along
+an ultrafilter $`u`, the averages over a counting-measure Følner family $`F` of finite nonempty sets
+converge weak-\* to the mean {forward}`TauCeti.Mean.ofIsFoelner` whose probability is the
+density-limit content $`s \mapsto \lim_u |s \cap F i| / |F i|` ({name}`IsFoelner.addContent`). That
+content is left invariant, so this limit is a left-invariant mean, described explicitly by limits of
+densities rather than as an unspecified weak-\* cluster point.
 
 ## Main definitions
 
-* `TauCeti.Mean.ofIsFoelner`: the mean on a discrete group whose finitely additive probability is
-  the density-limit content of a counting-measure Følner family along an ultrafilter.
+* {forward}`TauCeti.Mean.ofIsFoelner`: the mean on a discrete group whose finitely additive
+  probability is the density-limit content of a counting-measure Følner family along an ultrafilter.
 
 ## Main results
 
-* `TauCeti.Mean.average_leftTranslation`: `m_F (L_g f) = m_{g⁻¹F} f`.
-* `TauCeti.Mean.abs_average_leftTranslation_sub_le`: the estimate
-  `|m_F (L_g f) - m_F f| ≤ ‖f‖ · |g⁻¹F △ F| / |F|`.
-* `TauCeti.Amenable.of_tendsto_card_smul_symmDiff_div_card`,
-  `TauCeti.AddAmenable.of_tendsto_card_vadd_symmDiff_div_card`: a topological group with eventually
-  nonempty finite sets `F i` such that `|g F i △ F i| / |F i| → 0` for every `g`, along a
-  nontrivial filter, is amenable.
-* `TauCeti.Amenable.of_isFoelner`, `TauCeti.AddAmenable.of_isAddFoelner`: the same for a
-  counting-measure Følner family.
-* `TauCeti.Amenable.of_hasFoelnerSets`, `TauCeti.AddAmenable.of_hasAddFoelnerSets`: a group with
-  Følner sets is amenable for every group topology.
-* `TauCeti.Mean.isLeftInvariant_ofIsFoelner`: the density-limit mean is left invariant.
-* `TauCeti.Mean.tendsto_average_ofIsFoelner`: along an ultrafilter, the averages over a Følner
-  family converge weak-\* to its density-limit mean.
+* {forward}`TauCeti.Mean.average_leftTranslation`: $`m_F(L_g f) = m_{g^{-1}F}(f)`.
+* {forward}`TauCeti.Mean.abs_average_leftTranslation_sub_le`: the estimate
+  $`|m_F(L_g f) - m_F(f)| \le \|f\| \cdot |g^{-1}F \mathbin{\triangle} F| / |F|`.
+* {forward}`TauCeti.Amenable.of_tendsto_card_smul_symmDiff_div_card`,
+  {forward}`TauCeti.AddAmenable.of_tendsto_card_vadd_symmDiff_div_card`: a topological group with
+  eventually nonempty finite sets $`F i` such that $`|g F i \mathbin{\triangle} F i| / |F i| \to 0`
+  for every $`g`, along a nontrivial filter, is amenable.
+* {forward}`TauCeti.Amenable.of_isFoelner`, {forward}`TauCeti.AddAmenable.of_isAddFoelner`: the same
+  for a counting-measure Følner family.
+* {forward}`TauCeti.Amenable.of_hasFoelnerSets`,
+  {forward}`TauCeti.AddAmenable.of_hasAddFoelnerSets`: a group with Følner sets is amenable for
+  every group topology.
+* {forward}`TauCeti.Mean.isLeftInvariant_ofIsFoelner`: the density-limit mean is left invariant.
+* {forward}`TauCeti.Mean.tendsto_average_ofIsFoelner`: along an ultrafilter, the averages over a
+  Følner family converge weak-\* to its density-limit mean.
 
 ## References
 
@@ -150,9 +152,10 @@ private theorem average_indicator {F : Finset G} (hF : F.Nonempty) (s : Set G) :
     MeasureTheory.Measure.count_apply_finset, ENNReal.toReal_div]
   simp [UCB.coe_discreteAlgEquiv_symm, Set.indicator_apply, sum_boole]
 
-/-- *Averages over Følner sets converge to the density-limit mean.* Along an ultrafilter `u`, the
-averages over a counting-measure Følner family of finite nonempty sets converge weak-\* to the mean
-whose finitely additive probability is the density-limit content of the family along `u`. -/
+/-- *Averages over Følner sets converge to the density-limit mean.* Along an ultrafilter {lean}`u`,
+the averages over a counting-measure Følner family of finite nonempty sets converge weak-\* to the
+mean whose finitely additive probability is the density-limit content of the family along {lean}`u`.
+-/
 theorem tendsto_average_ofIsFoelner {F : ι → Finset G} (hne : ∀ i, (F i).Nonempty)
     (hF : IsFoelner G MeasureTheory.Measure.count u fun i => (F i : Set G)) :
     Tendsto (fun i => average (F i) (hne i)) u (𝓝 (ofIsFoelner hF)) := by

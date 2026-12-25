@@ -12,6 +12,9 @@ public import Mathlib.Algebra.Group.Conj
 import TauCeti.GroupTheory.FreeGroup.CyclicallyReduced
 import TauCeti.GroupTheory.FreeGroup.Reduce
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy and cyclic rotation in free groups
@@ -22,31 +25,31 @@ conjugacy of the original elements. A word representing a nontrivial element is 
 permutation of its formal inverse.
 
 Conversely, two cyclically reduced words represent conjugate elements only if they are
-rotations of each other. This gives the classical conjugacy criterion in free groups: `x` and
-`y` are conjugate exactly when the cyclic reductions of their reduced words are cyclic
+rotations of each other. This gives the classical conjugacy criterion in free groups: $`x` and
+$`y` are conjugate exactly when the cyclic reductions of their reduced words are cyclic
 rotations of each other.
 
 ## Main results
 
-* `FreeGroup.IsCyclicallyReduced.rotate`: rotations of cyclically reduced words are cyclically
-  reduced.
-* `FreeGroup.isConj_mk_iff_isRotated`: cyclically reduced words represent conjugate elements
-  exactly when they are rotations of each other.
-* `FreeGroup.not_isRotated_invRev_of_mk_ne_one`: a word representing a nontrivial element is not
-  a cyclic permutation of its formal inverse.
-* `FreeGroup.isConj_iff_isRotated_reduceCyclically`: the conjugacy criterion for elements of a
-  free group.
-* `FreeGroup.length_reduceCyclically_toWord_le_norm_of_isConj` and
-  `FreeGroup.norm_inv_mk_conjugator_mul_mul`: the cyclic reduction has the least length in the
-  conjugacy class.
+* {forward}`FreeGroup.IsCyclicallyReduced.rotate`: rotations of cyclically reduced words are
+  cyclically reduced.
+* {forward}`FreeGroup.isConj_mk_iff_isRotated`: cyclically reduced words represent conjugate
+  elements exactly when they are rotations of each other.
+* {forward}`FreeGroup.not_isRotated_invRev_of_mk_ne_one`: a word representing a nontrivial element
+  is not a cyclic permutation of its formal inverse.
+* {forward}`FreeGroup.isConj_iff_isRotated_reduceCyclically`: the conjugacy criterion for elements
+  of a free group.
+* {forward}`FreeGroup.length_reduceCyclically_toWord_le_norm_of_isConj` and
+  {forward}`FreeGroup.norm_inv_mk_conjugator_mul_mul`: the cyclic reduction has the least length in
+  the conjugacy class.
 
 The explicit cyclic-reduction conjugator uses Mathlib's
-`FreeGroup.reduceCyclically.conj_conjugator_reduceCyclically` from
-`Mathlib.GroupTheory.FreeGroup.CyclicallyReduced`.
+{name}`FreeGroup.reduceCyclically.conj_conjugator_reduceCyclically` from
+{module}`Mathlib.GroupTheory.FreeGroup.CyclicallyReduced`.
 
 ## References
 
-* R. C. Lyndon and P. E. Schupp, *Combinatorial Group Theory*, Springer, 1977, Chapter I.
+* R. C. Lyndon and P. E. Schupp, _Combinatorial Group Theory_, Springer, 1977, Chapter I.
 -/
 
 public section
@@ -166,8 +169,8 @@ theorem isConj_of_isRotated_reduceCyclically [DecidableEq α] {x y : FreeGroup �
     (isConj_mk_reduceCyclically x.toWord).trans <|
       (isConj_mk_of_isRotated h).trans (isConj_mk_reduceCyclically y.toWord).symm
 
-/-- A word of the form `w L w⁻¹` with `w` nonempty is not cyclically reduced: its first letter
-cancels against its last. -/
+/-- A word of the form $`w L w^{-1}` with {lean}`w` nonempty is not cyclically reduced: its first
+letter cancels against its last. -/
 theorem not_isCyclicallyReduced_append_append_invRev {w : List (α × Bool)} (hw : w ≠ [])
     (L : List (α × Bool)) : ¬IsCyclicallyReduced (w ++ L ++ invRev w) := by
   obtain ⟨f, w₁, rfl⟩ := List.exists_cons_of_ne_nil hw
@@ -177,8 +180,8 @@ theorem not_isCyclicallyReduced_append_append_invRev {w : List (α × Bool)} (hw
       show invRev [f] = [(f.1, !f.2)] by simp [invRev], List.getLast?_concat]
   simpa using h.2 _ hlast f (by simp)
 
-/-- Conjugating a word by a letter `l` whose inverse starts it, or which ends it, gives a word that
-is a rotation of the original. -/
+/-- Conjugating a word by a letter {lean}`l` whose inverse starts it, or which ends it, gives a word
+that is a rotation of the original. -/
 private theorem exists_isRotated_mk_mul_mk_mul_inv_singleton {u : List (α × Bool)} {l : α × Bool}
     (h : u.head? = some (l.1, !l.2) ∨ u.getLast? = some l) :
     ∃ u', u ~r u' ∧ mk [l] * mk u * (mk [l])⁻¹ = mk u' := by
@@ -200,9 +203,9 @@ private theorem exists_isRotated_mk_mul_mk_mul_inv_singleton {u : List (α × Bo
     rw [e, ← mul_mk]
     group
 
-/-- If conjugating the element of a cyclically reduced word `u` by the element of a reduced word
-`w` gives the element of a cyclically reduced word `v`, then `u` and `v` are rotations of each
-other. -/
+/-- If conjugating the element of a cyclically reduced word {lean}`u` by the element of a reduced
+word {lean}`w` gives the element of a cyclically reduced word {lean}`v`, then {lean}`u` and
+{lean}`v` are rotations of each other. -/
 private theorem isRotated_of_mk_mul_mk_mul_inv_eq {w u v : List (α × Bool)}
     (hw : IsReduced w) (hu : IsCyclicallyReduced u) (hv : IsCyclicallyReduced v)
     (h : mk w * mk u * (mk w)⁻¹ = mk v) : u ~r v := by
@@ -249,7 +252,7 @@ theorem isConj_mk_iff_isRotated {u v : List (α × Bool)}
   rw [← mk_toWord (x := g)] at hg
   exact isRotated_of_mk_mul_mk_mul_inv_eq isReduced_toWord hu hv hg
 
-/-- **Conjugacy criterion in free groups.** Two elements of a free group are conjugate exactly
+/-- *Conjugacy criterion in free groups.* Two elements of a free group are conjugate exactly
 when the cyclic reductions of their reduced words are cyclic rotations of each other. -/
 theorem isConj_iff_isRotated_reduceCyclically [DecidableEq α] {x y : FreeGroup α} :
     IsConj x y ↔ (reduceCyclically x.toWord).IsRotated (reduceCyclically y.toWord) := by
@@ -282,9 +285,10 @@ theorem norm_inv_mk_conjugator_mul_mul [DecidableEq α] (x : FreeGroup α) :
   rw [mul_assoc, ← eq_inv_mul_iff_mul_eq.mpr (mul_inv_eq_iff_eq_mul.mp h), norm, toWord_mk,
     (reduceCyclically.isCyclicallyReduced isReduced_toWord).isReduced.reduce_eq]
 
-/-- For any letters `a`, `b`, `c` and `d`, the elements `a b` and `c d⁻¹` of a free group are not
-conjugate: the homomorphism to `Multiplicative ℤ` sending every generator to `ofAdd 1` maps them
-to `ofAdd 2` and `ofAdd 0`. In particular `a b` and `a b⁻¹` are not conjugate. -/
+/-- For any letters {lean}`a`, {lean}`b`, {lean}`c` and {lean}`d`, the elements $`a b` and
+$`c d^{-1}` of a free group are not conjugate: the homomorphism to {lean}`Multiplicative ℤ` sending
+every generator to $`\operatorname{ofAdd}(1)` maps them to $`\operatorname{ofAdd}(2)` and
+$`\operatorname{ofAdd}(0)`. In particular $`a b` and $`a b^{-1}` are not conjugate. -/
 theorem not_isConj_of_mul_of_of_mul_inv_of (a b c d : α) :
     ¬IsConj (of a * of b) (of c * (of d)⁻¹) := by
   intro h

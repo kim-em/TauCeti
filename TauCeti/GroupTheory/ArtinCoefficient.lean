@@ -9,57 +9,62 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.Data.SetLike.Fintype
 import TauCeti.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Artin coefficients of a finite group, and Artin's identity for fixed points
 
-Attach to every subgroup `C` of a finite group `G` the integer
+Attach to every subgroup $`C` of a finite group $`G` the integer
 
-`C.artinCoeff = ∑_{D cyclic, C ≤ D} μ [D : C]`,
+$`\operatorname{artinCoeff}(C) = \sum_{D \text{ cyclic},\, C \le D} \mu [D : C]`,
 
 the Möbius function of arithmetic summed over the relative indices of the cyclic subgroups above
-`C`. It vanishes unless `C` is cyclic, because a subgroup of a cyclic group is cyclic. These are
-the coefficients of **Artin's identity**: for every `g : G`,
+$`C`. It vanishes unless $`C` is cyclic, because a subgroup of a cyclic group is cyclic. These are
+the coefficients of *Artin's identity*: for every $`g : G`,
 
-`∑_C C.artinCoeff * |C| * |(G ⧸ C)^g| = |G|`.
+$`\sum_C \operatorname{artinCoeff}(C) \cdot |C| \cdot |(G / C)^g| = |G|`.
 
-Two inputs carry the proof. The first is combinatorial: for a cyclic subgroup `D` and a subgroup
-`E ≤ D` the map `C ↦ [D : C]` is a bijection from the subgroups between `E` and `D` onto the
-divisors of `[D : E]`, so `∑_{E ≤ C ≤ D} μ [D : C]` is `∑_{d ∣ [D : E]} μ d`, which is `1` when
-`E = D` and `0` otherwise. When `E ≰ D` no subgroup lies between `E` and `D` at all, so that sum is
-empty, hence again `0`. Summing over the cyclic `D` leaves the single term `D = ⟨y⟩`, so the Artin
-coefficients of the subgroups containing a fixed element add up to `1`
-(`TauCeti.sum_artinCoeff_of_mem`). The second is a count, taken from
-`TauCeti.GroupTheory.QuotientGroup.Basic`: the preimage in `G` of the `g`-fixed points of `G ⧸ C`
-is the set of `x` with `x⁻¹ g x ∈ C`, and it is a union of cosets of `C`, so it has
-`|C| * |(G ⧸ C)^g|` elements (`Subgroup.natCard_mul_natCard_fixedBy`). Exchanging the two
-summations then replaces the inner sum by `1` for each of the `|G|` elements `x`.
+Two inputs carry the proof. The first is combinatorial: for a cyclic subgroup $`D` and a subgroup
+$`E \le D` the map $`C \mapsto [D : C]` is a bijection from the subgroups between $`E` and $`D` onto
+the divisors of $`[D : E]`, so $`\sum_{E \le C \le D} \mu [D : C]` is
+$`\sum_{d \mid [D : E]} \mu d`, which is $`1` when $`E = D` and $`0` otherwise. When $`E \not\le D`
+no subgroup lies between $`E` and $`D` at all, so that sum is empty, hence again $`0`. Summing over
+the cyclic $`D` leaves the single term $`D = \langle y\rangle`, so the Artin coefficients of the
+subgroups containing a fixed element add up to $`1` ({forward}`TauCeti.sum_artinCoeff_of_mem`). The
+second is a count, taken from {module}`TauCeti.GroupTheory.QuotientGroup.Basic`: the preimage in
+$`G` of the $`g`-fixed points of $`G / C` is the set of $`x` with $`x^{-1} g x \in C`, and it is a
+union of cosets of $`C`, so it has $`|C| \cdot |(G / C)^g|` elements
+({name}`Subgroup.natCard_mul_natCard_fixedBy`). Exchanging the two summations then replaces the
+inner sum by $`1` for each of the $`|G|` elements $`x`.
 
-The identity is stated over `ℤ` rather than in a coefficient field, so that it can be transferred
-to Grothendieck groups of modular representations, where the order of the group need not be
-invertible.
+The identity is stated over $`\mathbb{Z}` rather than in a coefficient field, so that it can be
+transferred to Grothendieck groups of modular representations, where the order of the group need not
+be invertible.
 
 Artin's induction theorem,
-`TauCeti.ClassFunction.natCard_nsmul_one_mem_indVirtualCharacters_isCyclic`
-(`TauCeti.RepresentationTheory.Induction.Artin.Basic`), is the in-repository consumer: it reads
-`TauCeti.sum_artinCoeff_of_mem` over the cyclic subgroups, the noncyclic ones contributing nothing
-by `Subgroup.artinCoeff_eq_zero_of_not_isCyclic`, and maps the coefficients into its field.
+{name (scope := "TauCeti.RepresentationTheory.Induction.Artin.Basic")}`TauCeti.ClassFunction.natCard_nsmul_one_mem_indVirtualCharacters_isCyclic`
+({module -checked}`TauCeti.RepresentationTheory.Induction.Artin.Basic`), is the in-repository
+consumer: it reads {forward}`TauCeti.sum_artinCoeff_of_mem` over the cyclic subgroups, the noncyclic
+ones contributing nothing by {forward}`Subgroup.artinCoeff_eq_zero_of_not_isCyclic`, and maps the
+coefficients into its field.
 
 ## Main declarations
 
-* `Subgroup.artinCoeff`: the Artin coefficient of a subgroup of a finite group, with
-  `Subgroup.artinCoeff_def`.
-* `Subgroup.sum_moebius_index`: the Möbius sum of the index over the subgroups of a finite cyclic
-  group above a fixed one.
-* `TauCeti.sum_moebius_relIndex`: the Möbius sum over an interval below a cyclic subgroup.
-* `TauCeti.sum_artinCoeff_of_mem`: the Artin coefficients of the subgroups containing an element
-  add up to one.
-* `TauCeti.sum_artinCoeff_mul_card_fixedBy`: **Artin's identity for fixed points**.
+* {forward}`Subgroup.artinCoeff`: the Artin coefficient of a subgroup of a finite group, with
+  {forward}`Subgroup.artinCoeff_def`.
+* {forward}`Subgroup.sum_moebius_index`: the Möbius sum of the index over the subgroups of a finite
+  cyclic group above a fixed one.
+* {forward}`TauCeti.sum_moebius_relIndex`: the Möbius sum over an interval below a cyclic subgroup.
+* {forward}`TauCeti.sum_artinCoeff_of_mem`: the Artin coefficients of the subgroups containing an
+  element add up to one.
+* {forward}`TauCeti.sum_artinCoeff_mul_card_fixedBy`: *Artin's identity for fixed points*.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), Section 9.2.
-* J. Neukirch, A. Schmidt, K. Wingberg, *Cohomology of Number Fields*, 2nd ed., Springer (2008),
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), Section 9.2.
+* J. Neukirch, A. Schmidt, K. Wingberg, _Cohomology of Number Fields_, 2nd ed., Springer (2008),
   Section VII.3.
 -/
 
@@ -73,8 +78,8 @@ namespace TauCeti
 
 open scoped Classical in
 /-- In a finite cyclic group the Möbius function of the index, summed over the subgroups above a
-fixed subgroup `F₀`, is `1` if `F₀` is everything and `0` otherwise: the subgroups above `F₀` are
-indexed by their indices, which run over the divisors of `[K : F₀]`. -/
+fixed subgroup {lean}`F₀`, is $`1` if {lean}`F₀` is everything and $`0` otherwise: the subgroups
+above {lean}`F₀` are indexed by their indices, which run over the divisors of $`[K : F_0]`. -/
 theorem _root_.Subgroup.sum_moebius_index {K : Type*} [Group K] [Finite K] [IsCyclic K]
     (F₀ : Subgroup K) :
     ∑ᶠ (F : Subgroup K) (_ : F₀ ≤ F), μ F.index = if F₀ = ⊤ then 1 else 0 := by
@@ -112,11 +117,12 @@ theorem _root_.Subgroup.sum_moebius_index {K : Type*} [Group K] [Finite K] [IsCy
   simp [Subgroup.index_eq_one]
 
 open scoped Classical in
-/-- The Möbius function of the relative index in a cyclic subgroup `D`, summed over the subgroups
-between `E` and `D`, is `1` if `E = D` and `0` otherwise. This is `Subgroup.sum_moebius_index` read
-through the correspondence, available when `E ≤ D`, between the subgroups of `G` lying between `E`
-and `D` and the subgroups of `D` above `E.subgroupOf D`; when `E ≰ D` the interval is empty and both
-sides vanish. Only `D` need be finite, since every contributing subgroup lies below it. -/
+/-- The Möbius function of the relative index in a cyclic subgroup {lean}`D`, summed over the
+subgroups between {lean}`E` and {lean}`D`, is $`1` if $`E = D` and $`0` otherwise. This is
+{name}`Subgroup.sum_moebius_index` read through the correspondence, available when $`E \le D`,
+between the subgroups of {lean}`G` lying between {lean}`E` and {lean}`D` and the subgroups of
+{lean}`D` above {lean}`E.subgroupOf D`; when $`E \not\le D` the interval is empty and both sides
+vanish. Only {lean}`D` need be finite, since every contributing subgroup lies below it. -/
 theorem sum_moebius_relIndex {G : Type*} [Group G] {E D : Subgroup G} [Finite D]
     (hD : IsCyclic D) :
     ∑ᶠ (C : Subgroup G) (_ : E ≤ C ∧ C ≤ D), μ (C.relIndex D) = if E = D then 1 else 0 := by
@@ -161,12 +167,12 @@ theorem sum_moebius_relIndex {G : Type*} [Group G] {E D : Subgroup G} [Finite D]
 
 /-! ### The Artin coefficients -/
 
-/-- **The Artin coefficient** of a subgroup `C` of a finite group, the sum of `μ [D : C]` over the
-cyclic subgroups `D` containing `C`. It vanishes unless `C` is cyclic.
+/-- *The Artin coefficient* of a subgroup {lean}`C` of a finite group, the sum of $`\mu [D : C]`
+over the cyclic subgroups $`D` containing {lean}`C`. It vanishes unless {lean}`C` is cyclic.
 
-The outer sum runs over all of `Subgroup G`, which is finite, while the inner one restricts to the
-cyclic subgroups above `C`; `Subgroup.artinCoeff_def` rewrites the pair as a single conditional
-`finsum`. -/
+The outer sum runs over all of {lean}`Subgroup G`, which is finite, while the inner one restricts to
+the cyclic subgroups above {lean}`C`; {forward}`Subgroup.artinCoeff_def` rewrites the pair as a
+single conditional {name}`finsum`. -/
 noncomputable def _root_.Subgroup.artinCoeff {G : Type*} [Group G] [Finite G] (C : Subgroup G) :
     ℤ :=
   letI := Fintype.ofFinite (Subgroup G)
@@ -174,8 +180,8 @@ noncomputable def _root_.Subgroup.artinCoeff {G : Type*} [Group G] [Finite G] (C
 
 variable {G : Type*} [Group G] [Finite G]
 
-/-- `Subgroup.artinCoeff` unfolded: the Möbius function of the relative index, summed over the
-cyclic subgroups above `C`. -/
+/-- {name}`Subgroup.artinCoeff` unfolded: the Möbius function of the relative index, summed over the
+cyclic subgroups above {lean}`C`. -/
 theorem _root_.Subgroup.artinCoeff_def (C : Subgroup G) :
     C.artinCoeff = ∑ᶠ (D : Subgroup G) (_ : IsCyclic D ∧ C ≤ D), μ (C.relIndex D) := by
   let _ := Fintype.ofFinite (Subgroup G)
@@ -194,7 +200,7 @@ theorem _root_.Subgroup.artinCoeff_eq_zero_of_not_isCyclic {C : Subgroup G} (hC 
   exact hC (Subgroup.isCyclic_of_le hle)
 
 open scoped Classical in
-/-- **The Artin coefficients of the subgroups containing an element add up to one.** This is the
+/-- *The Artin coefficients of the subgroups containing an element add up to one.* This is the
 combinatorial half of Artin's identity for fixed points. -/
 theorem sum_artinCoeff_of_mem (y : G) :
     ∑ᶠ (C : Subgroup G) (_ : y ∈ C), C.artinCoeff = 1 := by
@@ -232,8 +238,9 @@ theorem sum_artinCoeff_of_mem (y : G) :
 /-! ### Artin's identity for fixed points -/
 
 open scoped Classical in
-/-- **Artin's identity for fixed points**: weighting the permutation character of `G ⧸ C` by
-`C.artinCoeff * |C|` and summing over all subgroups gives `|G|`, at every `g : G`. -/
+/-- *Artin's identity for fixed points*: weighting the permutation character of $`G / C` by
+$`\operatorname{artinCoeff}(C) \cdot |C|` and summing over all subgroups gives $`|G|`, at every
+$`g : G`. -/
 theorem sum_artinCoeff_mul_card_fixedBy (g : G) :
     ∑ᶠ C : Subgroup G, C.artinCoeff * Nat.card C * Nat.card (MulAction.fixedBy (G ⧸ C) g) =
       (Nat.card G : ℤ) := by

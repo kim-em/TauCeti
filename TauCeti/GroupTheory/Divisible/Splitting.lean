@@ -9,6 +9,9 @@ public import TauCeti.GroupTheory.Divisible.Basic
 public import TauCeti.GroupTheory.Complement.Retraction
 
 import Mathlib.Algebra.Category.Grp.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting divisible subgroups of abelian groups
@@ -19,14 +22,14 @@ subgroup and its quotient. The kernel of any retraction supplies a complement.
 
 ## Main results
 
-* `AddSubgroup.IsDivisible.exists_retraction`: a divisible subgroup admits a retraction.
-* `AddSubgroup.IsDivisible.exists_isCompl`: a divisible subgroup has a complement.
-* `AddSubgroup.IsDivisible.exists_addEquiv_prod_quotient`: splitting as the product of a
+* {forward}`AddSubgroup.IsDivisible.exists_retraction`: a divisible subgroup admits a retraction.
+* {forward}`AddSubgroup.IsDivisible.exists_isCompl`: a divisible subgroup has a complement.
+* {forward}`AddSubgroup.IsDivisible.exists_addEquiv_prod_quotient`: splitting as the product of a
   divisible subgroup and its quotient, compatible with the inclusion and quotient maps.
 
 ## References
 
-* L. Fuchs, *Infinite abelian groups*, Vol. I, §§20–21.
+* L. Fuchs, _Infinite abelian groups_, Vol. I, §§20–21.
 -/
 
 public section
@@ -38,7 +41,7 @@ variable {A : Type*} [AddCommGroup A]
 namespace IsDivisible
 
 /-- A divisible subgroup of an abelian group admits a retraction: divisible abelian groups are
-injective `ℤ`-modules. -/
+injective $`\mathbb{Z}`-modules. -/
 theorem exists_retraction {D : AddSubgroup A} (hD : D.IsDivisible) :
     ∃ r : A →+ D, ∀ x : D, r x = x := by
   have := isDivisible_iff_isDivisibleBy.1 hD

@@ -11,86 +11,99 @@ public import TauCeti.GroupTheory.FreeGroup.GenEq.Tied
 import TauCeti.Algebra.Group.Basic
 import TauCeti.GroupTheory.FreeGroup.Basic
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removal of a lonely base
 
-In the removal of a *lonely* base `μ` of a generalised equation `Ω` (Kharlampovich–Myasnikov,
-§5.1, ET4), no other variable base contains an item of `μ` and every boundary inside `μ` is
-`μ`-tied. Write `b(i)` for the boundary chosen by `TauCeti.GenEq.tiedBoundary` for `i`. In a
-formally consistent `Ω`, the ties match the items of `μ` with consecutive nonempty segments of
-`Δ(μ)`. Without formal consistency two end-points can be tied to the same boundary, giving an
-empty segment. For an item carrying a constant base, `TauCeti.GenEq.IsLonely` requires the two
-tied boundaries to be adjacent, so the segment consists of one item.
+In the removal of a _lonely_ base $`\mu` of a generalised equation $`\Omega`
+(Kharlampovich–Myasnikov, §5.1, ET4), no other variable base contains an item of $`\mu` and every
+boundary inside $`\mu` is $`\mu`-tied. Write $`b(i)` for the boundary chosen by
+{name}`TauCeti.GenEq.tiedBoundary` for $`i`. In a formally consistent $`\Omega`, the ties match the
+items of $`\mu` with consecutive nonempty segments of $`\Delta(\mu)`. Without formal consistency two
+end-points can be tied to the same boundary, giving an empty segment. For an item carrying a
+constant base, {forward}`TauCeti.GenEq.IsLonely` requires the two tied boundaries to be adjacent, so
+the segment consists of one item.
 
-ET4 removes the bases `μ` and `Δ(μ)` together with the section `σ(μ)` and its items. It moves each
-constant base of an item of `μ` to the matching item of `Δ(μ)`, with the same letter when
-`ε(μ) = ε(Δμ)` and with the inverse letter otherwise.
+ET4 removes the bases $`\mu` and $`\Delta(\mu)` together with the section $`\sigma(\mu)` and its
+items. It moves each constant base of an item of $`\mu` to the matching item of $`\Delta(\mu)`, with
+the same letter when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and with the inverse letter
+otherwise.
 
-The *matched word* of an item `hₖ` of `μ` (`TauCeti.GenEq.tiedSegment`) is the word of the segment
-of `Δ(μ)` between the boundaries `b(k)` and `b(k + 1)`, taken from the smaller to the larger one
-and inverted when `ε(μ) ≠ ε(Δμ)`.
+The _matched word_ of an item $`h_k` of $`\mu` ({name}`TauCeti.GenEq.tiedSegment`) is the word of
+the segment of $`\Delta(\mu)` between the boundaries $`b(k)` and $`b(k + 1)`, taken from the smaller
+to the larger one and inverted when $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`.
 
-Suppose `Ω` is formally consistent. The equations of `μ` and `Δ(μ)` identify `hₖ` with its matched
-word, which is `h[b(k), b(k + 1)]` when `ε(μ) = ε(Δμ)` and the formal inverse `h[b(k + 1), b(k)]⁻¹`
-otherwise. Write `Ω′ = Ω.removeLonely μ h`. The substitution `π` sending each item of `μ` to its
-matched word and every other item to itself maps the points of `Ω′*` bijectively onto the points
-of `Ω*` in every `F(A)`-group (`TauCeti.GenEq.bijOn_wordMap_removeLonely`). Thus it induces an
-`F(A)`-isomorphism `F_{R(Ω)} → F_{R(Ω′)}` (`TauCeti.GenEq.removeLonelyHom`,
-`TauCeti.GenEq.removeLonelyHom_bijective`).
+Suppose $`\Omega` is formally consistent. The equations of $`\mu` and $`\Delta(\mu)` identify $`h_k`
+with its matched word, which is $`h[b(k), b(k + 1)]` when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and the formal inverse $`h[b(k + 1), b(k)]^{-1}`
+otherwise. Write $`\Omega'` for {name}`TauCeti.GenEq.removeLonely` applied to $`\Omega`, $`\mu` and
+$`h`. The substitution $`\pi` sending each item of $`\mu` to its matched word and every other item
+to itself maps the points of $`\Omega'^*` bijectively onto the points of $`\Omega^*` in every
+$`F(A)`-group ({forward}`TauCeti.GenEq.bijOn_wordMap_removeLonely`). Thus it induces an
+$`F(A)`-isomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` ({forward}`TauCeti.GenEq.removeLonelyHom`,
+{forward}`TauCeti.GenEq.removeLonelyHom_bijective`).
 
 Under a solution, the boundaries tied to the two end-points of a constant item are adjacent
-(`TauCeti.GenEq.Solution.adjacent_of_mem_constBases`). So the last condition of
-`TauCeti.GenEq.IsLonely`, which the source does not state, holds as soon as `Ω` has a solution
-(`TauCeti.GenEq.Solution.isLonely`).
+({name}`TauCeti.GenEq.Solution.adjacent_of_mem_constBases`). So the last condition of
+{forward}`TauCeti.GenEq.IsLonely`, which the source does not state, holds as soon as $`\Omega` has a
+solution ({forward}`TauCeti.GenEq.Solution.isLonely`).
 
-The source deletes "the boundaries `α(μ) + 1, …, β(μ) - 1`", which would leave one free item in
-place of `σ(μ)`, gives `π` only for the items after the first, with a misprinted last index and
-without the inverse, and keeps the letter of a moved constant base. With one item left, `π` is
-not surjective; the uses of ET4 in the source remove the whole section `σ(μ)`, as is done here.
-We also require `Δ(μ) ≠ μ`: a base which is its own dual has no segment of another base to which
-its items could be sent. Finally the source moves a constant base of an item of `μ` to the
-matching place of `Δ(μ)` without asking that this place be a single item; formal consistency
-guarantees it only for items strictly inside `μ`, so it is part of `TauCeti.GenEq.IsLonely`.
+The source deletes "the boundaries $`\alpha(\mu) + 1, \ldots, \beta(\mu) - 1`", which would leave
+one free item in place of $`\sigma(\mu)`, gives $`\pi` only for the items after the first, with a
+misprinted last index and without the inverse, and keeps the letter of a moved constant base. With
+one item left, $`\pi` is not surjective; the uses of ET4 in the source remove the whole section
+$`\sigma(\mu)`, as is done here. We also require $`\Delta(\mu) \ne \mu`: a base which is its own
+dual has no segment of another base to which its items could be sent. Finally the source moves a
+constant base of an item of $`\mu` to the matching place of $`\Delta(\mu)` without asking that this
+place be a single item; formal consistency guarantees it only for items strictly inside $`\mu`, so
+it is part of {forward}`TauCeti.GenEq.IsLonely`.
 
 The transfer of solutions along ET4 is developed in
-`TauCeti.GroupTheory.FreeGroup.GenEq.Elementary.Lonely.Solution`.
+{module -checked}`TauCeti.GroupTheory.FreeGroup.GenEq.Elementary.Lonely.Solution`.
 
 ## Main definitions
 
-* `TauCeti.GenEq.IsLonely`: a lonely base.
-* `TauCeti.GenEq.dualItem` selects the item starting at the minimum of the two assigned
-  boundaries (`TauCeti.GenEq.val_dualItem`). If both are the last boundary, it returns the
-  original item (`TauCeti.GenEq.dualItem_of_not_lt`).
-* `TauCeti.GenEq.moveConstBases` moves the constant bases of `μ` to the items selected this way.
-* `TauCeti.GenEq.removeLonely`: the generalised equation obtained by removing a lonely base.
-* `TauCeti.GenEq.removeLonelyWord`: the substitution `π` of the items.
-* `TauCeti.GenEq.removeLonelyHom`: the `F(A)`-homomorphism `F_{R(Ω)} → F_{R(Ω′)}` it induces.
+* {forward}`TauCeti.GenEq.IsLonely`: a lonely base.
+* {forward}`TauCeti.GenEq.dualItem` selects the item starting at the minimum of the two assigned
+  boundaries ({forward}`TauCeti.GenEq.val_dualItem`). If both are the last boundary, it returns the
+  original item ({forward}`TauCeti.GenEq.dualItem_of_not_lt`).
+* {forward}`TauCeti.GenEq.moveConstBases` moves the constant bases of $`\mu` to the items selected
+  this way.
+* {forward}`TauCeti.GenEq.removeLonely`: the generalised equation obtained by removing a lonely
+  base.
+* {forward}`TauCeti.GenEq.removeLonelyWord`: the substitution $`\pi` of the items.
+* {forward}`TauCeti.GenEq.removeLonelyHom`: the $`F(A)`-homomorphism
+  $`F_{R(\Omega)} \to F_{R(\Omega')}` it induces.
 
 ## Main results
 
-* `TauCeti.GenEq.Solution.isLonely`: if `Ω` has a solution, the source's conditions for ET4
-  together with `Δ(μ) ≠ μ` imply that `μ` is lonely.
-* `TauCeti.GenEq.equations_subset_union_moveConstBases`,
-  `TauCeti.GenEq.equations_moveConstBases_subset_union`: moving constant bases changes only the
-  coefficient equations of the moved bases.
-* `TauCeti.GenEq.mapsTo_wordMap_removeLonely`, `TauCeti.GenEq.bijOn_wordMap_removeLonely`: if `Ω`
-  is formally consistent, `π` maps the points of `Ω′*` bijectively onto the points of `Ω*`, in
-  every `F(A)`-group; the inverse restricts a point to the items outside `μ`
-  (`TauCeti.GenEq.mem_V_moveConstBases`, `TauCeti.GenEq.comp_mem_V_removeLonely`,
-  `TauCeti.GenEq.wordMap_removeLonelyWord_comp`).
-* `TauCeti.GenEq.removeLonelyHom_bijective`: if `Ω` is formally consistent, `π` induces an
-  `F(A)`-isomorphism of coordinate groups.
+* {forward}`TauCeti.GenEq.Solution.isLonely`: if $`\Omega` has a solution, the source's conditions
+  for ET4 together with $`\Delta(\mu) \ne \mu` imply that $`\mu` is lonely.
+* {forward}`TauCeti.GenEq.equations_subset_union_moveConstBases`,
+  {forward}`TauCeti.GenEq.equations_moveConstBases_subset_union`: moving constant bases changes only
+  the coefficient equations of the moved bases.
+* {forward}`TauCeti.GenEq.mapsTo_wordMap_removeLonely`,
+  {forward}`TauCeti.GenEq.bijOn_wordMap_removeLonely`: if $`\Omega` is formally consistent, $`\pi`
+  maps the points of $`\Omega'^*` bijectively onto the points of $`\Omega^*`, in every
+  $`F(A)`-group; the inverse restricts a point to the items outside $`\mu`
+  ({forward}`TauCeti.GenEq.mem_V_moveConstBases`, {forward}`TauCeti.GenEq.comp_mem_V_removeLonely`,
+  {forward}`TauCeti.GenEq.wordMap_removeLonelyWord_comp`).
+* {forward}`TauCeti.GenEq.removeLonelyHom_bijective`: if $`\Omega` is formally consistent, $`\pi`
+  induces an $`F(A)`-isomorphism of coordinate groups.
 
-The examples at the end of the file treat the equation `h₀ = h₁`: removing its lonely base leaves
+The examples at the end of the file treat the equation $`h_0 = h_1`: removing its lonely base leaves
 one item without equations, whose coordinate group is not that of a point. They also show that
-formal consistency does not imply the condition on constant items in `TauCeti.GenEq.IsLonely`.
+formal consistency does not imply the condition on constant items in
+{forward}`TauCeti.GenEq.IsLonely`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.1, ET4.
-* O. Kharlampovich, A. Myasnikov, *Effective JSJ decompositions*, Contemp. Math. 378 (2005),
+* O. Kharlampovich, A. Myasnikov, _Effective JSJ decompositions_, Contemp. Math. 378 (2005),
   §5.1, ET4.
 -/
 
@@ -104,11 +117,12 @@ open GroupAlgGeom
 
 variable {A : Type*} (Ω : GenEq A)
 
-/-- A variable base `μ` is lonely (ET4) when it is not its own dual, no other variable base
-contains an item of `μ`, every boundary inside `μ` is `μ`-tied, and the two end-points of every
-item of `μ` carrying a constant base are tied to adjacent boundaries, so that the item is matched
-with a single item of `Δ(μ)`. For an item strictly inside `μ` the last condition is part of formal
-consistency; for the first and the last item of `μ` it is not. -/
+/-- A variable base {lean}`μ` is lonely (ET4) when it is not its own dual, no other variable base
+contains an item of {lean}`μ`, every boundary inside {lean}`μ` is {lean}`μ`-tied, and the two
+end-points of every item of {lean}`μ` carrying a constant base are tied to adjacent boundaries, so
+that the item is matched with a single item of $`\Delta(\mu)`. For an item strictly inside {lean}`μ`
+the last condition is part of formal consistency; for the first and the last item of {lean}`μ` it is
+not. -/
 structure IsLonely (μ : Fin Ω.numBases) : Prop where
   dual_ne : Ω.dual μ ≠ μ
   disjoint : ∀ ν, ν ≠ μ → Disjoint (Ω.baseItems ν) (Ω.baseItems μ)
@@ -127,10 +141,10 @@ theorem isLonely_iff {μ : Fin Ω.numBases} : Ω.IsLonely μ ↔ Ω.dual μ ≠ 
   ⟨fun ⟨h₁, h₂, h₃, h₄⟩ => ⟨h₁, h₂, h₃, h₄⟩, fun ⟨h₁, h₂, h₃, h₄⟩ => ⟨h₁, h₂, h₃, h₄⟩⟩
 
 variable {Ω} in
-/-- If `Ω` has a solution, a base which is not its own dual, meets no other variable base and has
-all its inner boundaries tied is lonely: a constant item of it carries a word of one letter, so it
-is matched with a single item of the dual base
-(`TauCeti.GenEq.Solution.adjacent_of_mem_constBases`). -/
+/-- If {lean}`Ω` has a solution, a base which is not its own dual, meets no other variable base and
+has all its inner boundaries tied is lonely: a constant item of it carries a word of one letter, so
+it is matched with a single item of the dual base
+({name}`TauCeti.GenEq.Solution.adjacent_of_mem_constBases`). -/
 theorem Solution.isLonely (U : Ω.Solution) {μ : Fin Ω.numBases} (hd : Ω.dual μ ≠ μ)
     (hdisj : ∀ ν, ν ≠ μ → Disjoint (Ω.baseItems ν) (Ω.baseItems μ))
     (ht : ∀ p, Ω.Crosses p μ → ∃ q, (p, μ, q) ∈ Ω.connections) : Ω.IsLonely μ where
@@ -160,13 +174,13 @@ theorem IsLonely.isTiedTo_tiedBoundary {p : Fin (Ω.numItems + 1)} (h₁ : Ω.le
 
 variable {k : Fin Ω.numItems}
 
-/-- The left end-point of an item of a lonely base `μ` is tied. -/
+/-- The left end-point of an item of a lonely base {lean}`μ` is tied. -/
 theorem IsLonely.isTiedTo_castSucc (hk : k ∈ Ω.baseItems μ) :
     Ω.IsTiedTo μ k.castSucc (Ω.tiedBoundary μ k.castSucc) :=
   h.isTiedTo_tiedBoundary (left_le_castSucc_of_mem_baseItems hk)
     (k.castSucc_lt_succ.le.trans (succ_le_right_of_mem_baseItems hk))
 
-/-- The right end-point of an item of a lonely base `μ` is tied. -/
+/-- The right end-point of an item of a lonely base {lean}`μ` is tied. -/
 theorem IsLonely.isTiedTo_succ (hk : k ∈ Ω.baseItems μ) :
     Ω.IsTiedTo μ k.succ (Ω.tiedBoundary μ k.succ) :=
   h.isTiedTo_tiedBoundary ((left_le_castSucc_of_mem_baseItems hk).trans k.castSucc_lt_succ.le)
@@ -180,11 +194,11 @@ section MoveConstBases
 
 variable (μ : Fin Ω.numBases)
 
-/-- The item starting at the minimum of the boundaries assigned by `Ω.tiedBoundary μ` to the
-end-points of `k`. If that minimum is the last boundary, return `k` instead.
+/-- The item starting at the minimum of the boundaries assigned by {lean}`Ω.tiedBoundary μ` to the
+end-points of {lean}`k`. If that minimum is the last boundary, return {lean}`k` instead.
 
-When both end-points are tied, the minimum lies strictly before the end of `Δ(μ)`
-(`TauCeti.GenEq.min_tiedBoundary_lt_right_dual`). For a nonempty matched segment, this selects
+When both end-points are tied, the minimum lies strictly before the end of $`\Delta(\mu)`
+({name}`TauCeti.GenEq.min_tiedBoundary_lt_right_dual`). For a nonempty matched segment, this selects
 its first item in increasing boundary order. If the tied boundaries coincide, the segment is
 empty and this selects the item starting at their common boundary. -/
 def dualItem (k : Fin Ω.numItems) : Fin Ω.numItems :=
@@ -197,14 +211,14 @@ section DualItem
 variable {Ω μ} {k : Fin Ω.numItems}
 
 /-- When the minimum of the two assigned boundaries starts an item, it is the index of
-`Ω.dualItem μ k`. -/
+{lean}`Ω.dualItem μ k`. -/
 theorem val_dualItem
     (hlt : min (Ω.tiedBoundary μ k.castSucc : ℕ) (Ω.tiedBoundary μ k.succ) < Ω.numItems) :
     (Ω.dualItem μ k : ℕ) = min (Ω.tiedBoundary μ k.castSucc : ℕ) (Ω.tiedBoundary μ k.succ) := by
   rw [dualItem, dite_eq_left hlt]
 
 /-- If the minimum of the assigned boundaries is the last boundary, no item starts there and
-`Ω.dualItem μ k` returns `k`. -/
+{lean}`Ω.dualItem μ k` returns {lean}`k`. -/
 theorem dualItem_of_not_lt
     (h : ¬ min (Ω.tiedBoundary μ k.castSucc : ℕ) (Ω.tiedBoundary μ k.succ) < Ω.numItems) :
     Ω.dualItem μ k = k :=
@@ -215,8 +229,9 @@ end DualItem
 open Classical in
 -- Reducible, so that the items, bases and boundary connections of the result are reducibly those
 -- of `Ω`.
-/-- Move each constant base on an item `k` of `μ` to `Ω.dualItem μ k`, with the same letter when
-`ε(μ) = ε(Δμ)` and the inverse letter otherwise. -/
+/-- Move each constant base on an item $`k` of {lean}`μ` to {name}`TauCeti.GenEq.dualItem` of
+{lean}`Ω`, {lean}`μ` and $`k`, with the same letter when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and the inverse letter otherwise. -/
 noncomputable abbrev moveConstBases : GenEq A :=
   { Ω with
     constBases := Ω.constBases.image fun b =>
@@ -224,7 +239,7 @@ noncomputable abbrev moveConstBases : GenEq A :=
         (Ω.dualItem μ b.1, (b.2.1, if Ω.sign μ = Ω.sign (Ω.dual μ) then b.2.2 else !b.2.2))
       else b }
 
-/-- Moving constant bases keeps the words `h[i, j] ^ ±1`, which only depend on the items. -/
+/-- Moving constant bases keeps the words $`h[i, j]^{\pm 1}`, which only depend on the items. -/
 @[simp]
 theorem segment_moveConstBases (i j : ℕ) (s : Bool) :
     (Ω.moveConstBases μ).segment i j s = Ω.segment i j s := by
@@ -236,7 +251,7 @@ theorem basicEquation_moveConstBases (ν : Fin Ω.numBases) :
     (Ω.moveConstBases μ).basicEquation ν = Ω.basicEquation ν :=
   Prod.ext (by simp) (by simp)
 
-/-- Moving constant bases keeps the coefficient equation `hₖ = a` of a pair `(k, a)`, which only
+/-- Moving constant bases keeps the coefficient equation $`h_k = a` of a pair $`(k, a)`, which only
 depends on the pair. -/
 @[simp]
 theorem coeffEquation_moveConstBases (b : Fin Ω.numItems × (A × Bool)) :
@@ -252,9 +267,10 @@ theorem boundaryEquation_moveConstBases
   by_cases hs : Ω.sign c.2.1 = Ω.sign (Ω.dual c.2.1) <;>
     simp [boundaryEquation_snd_of_sign_eq, boundaryEquation_snd_of_sign_ne, hs]
 
-/-- The constant bases after moving those of `μ` are the constant bases of `Ω` on items outside
-`μ` and the constant bases on items `k` of `μ` moved to `Ω.dualItem μ k`, with their letter
-inverted when `ε(μ) ≠ ε(Δμ)`. -/
+/-- The constant bases after moving those of {lean}`μ` are the constant bases of {lean}`Ω` on items
+outside {lean}`μ` and the constant bases on items $`k` of {lean}`μ` moved to
+{name}`TauCeti.GenEq.dualItem` of {lean}`Ω`, {lean}`μ` and $`k`, with their letter inverted when
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`. -/
 theorem mem_constBases_moveConstBases {b : Fin Ω.numItems × (A × Bool)} :
     b ∈ (Ω.moveConstBases μ).constBases ↔ (b ∈ Ω.constBases ∧ b.1 ∉ Ω.baseItems μ) ∨
       ∃ b' ∈ Ω.constBases, b'.1 ∈ Ω.baseItems μ ∧ (Ω.dualItem μ b'.1,
@@ -262,21 +278,22 @@ theorem mem_constBases_moveConstBases {b : Fin Ω.numItems × (A × Bool)} :
   classical
   grind
 
-/-- A constant base of an item outside `μ` is not moved. -/
+/-- A constant base of an item outside {lean}`μ` is not moved. -/
 theorem mem_constBases_moveConstBases_of_notMem {b : Fin Ω.numItems × (A × Bool)}
     (hb : b ∈ Ω.constBases) (hk : b.1 ∉ Ω.baseItems μ) : b ∈ (Ω.moveConstBases μ).constBases :=
   (Ω.mem_constBases_moveConstBases μ).2 (.inl ⟨hb, hk⟩)
 
-/-- A constant base of an item `k` of `μ` is moved to the item `Ω.dualItem μ k`, with its letter
-inverted when `ε(μ) ≠ ε(Δμ)`. -/
+/-- A constant base of an item $`k` of {lean}`μ` is moved to the item {name}`TauCeti.GenEq.dualItem`
+of {lean}`Ω`, {lean}`μ` and $`k`, with its letter inverted when
+$`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`. -/
 theorem mem_constBases_moveConstBases_of_mem {b : Fin Ω.numItems × (A × Bool)}
     (hb : b ∈ Ω.constBases) (hk : b.1 ∈ Ω.baseItems μ) :
     (Ω.dualItem μ b.1, (b.2.1, if Ω.sign μ = Ω.sign (Ω.dual μ) then b.2.2 else !b.2.2)) ∈
       (Ω.moveConstBases μ).constBases :=
   (Ω.mem_constBases_moveConstBases μ).2 (.inr ⟨b, hb, hk, rfl⟩)
 
-/-- Every equation of `Ω` is an equation of `Ω` with the constant bases of `μ` moved, or the
-coefficient equation of a constant base of an item of `μ`. -/
+/-- Every equation of {lean}`Ω` is an equation of {lean}`Ω` with the constant bases of {lean}`μ`
+moved, or the coefficient equation of a constant base of an item of {lean}`μ`. -/
 theorem equations_subset_union_moveConstBases :
     Ω.equations ⊆ (Ω.moveConstBases μ).equations ∪
       Ω.coeffEquation '' {b | b ∈ Ω.constBases ∧ b.1 ∈ Ω.baseItems μ} := by
@@ -291,8 +308,8 @@ theorem equations_subset_union_moveConstBases :
   · exact Or.inl (boundaryEquation_moveConstBases Ω μ c ▸
       (Ω.moveConstBases μ).boundaryEquation_mem_equations hc)
 
-/-- Every equation of `Ω` with the constant bases of `μ` moved is an equation of `Ω`, or the
-coefficient equation of a moved constant base. -/
+/-- Every equation of {lean}`Ω` with the constant bases of {lean}`μ` moved is an equation of
+{lean}`Ω`, or the coefficient equation of a moved constant base. -/
 theorem equations_moveConstBases_subset_union :
     (Ω.moveConstBases μ).equations ⊆ Ω.equations ∪ Ω.coeffEquation ''
       ((fun b => (Ω.dualItem μ b.1,
@@ -312,8 +329,8 @@ variable {Ω μ} (h : Ω.IsLonely μ)
 
 include h
 
-/-- For an item of a lonely base `μ`, the item starting at the minimum of its tied boundaries
-lies in `Δ(μ)` and hence outside `μ`, even when the matched segment is empty. -/
+/-- For an item of a lonely base {lean}`μ`, the item starting at the minimum of its tied boundaries
+lies in $`\Delta(\mu)` and hence outside {lean}`μ`, even when the matched segment is empty. -/
 private theorem dualItem_notMem {k : Fin Ω.numItems} (hk : k ∈ Ω.baseItems μ) :
     Ω.dualItem μ k ∉ Ω.baseItems μ := by
   have h₁ := h.isTiedTo_castSucc hk
@@ -323,15 +340,17 @@ private theorem dualItem_notMem {k : Fin Ω.numItems} (hk : k ∈ Ω.baseItems �
   rw [val_dualItem (hlt.trans_le (Ω.right (Ω.dual μ)).is_le)]
   exact ⟨left_dual_le_min_tiedBoundary h₁ h₂, hlt⟩
 
-/-- After the constant bases of `μ` are moved, no constant base lies on an item of `μ`. -/
+/-- After the constant bases of {lean}`μ` are moved, no constant base lies on an item of {lean}`μ`.
+-/
 private theorem notMem_baseItems_of_mem_constBases {b : Fin Ω.numItems × (A × Bool)}
     (hb : b ∈ (Ω.moveConstBases μ).constBases) : b.1 ∉ Ω.baseItems μ := by
   rcases (Ω.mem_constBases_moveConstBases μ).1 hb with ⟨-, hk⟩ | ⟨b', -, hk, rfl⟩
   · exact hk
   · exact dualItem_notMem h hk
 
-/-- The two end-points of a constant item of `μ` are tied to the end-points of a single item: its
-matched word is the item `Ω.dualItem μ k`, formally inverted when `ε(μ) ≠ ε(Δμ)`. -/
+/-- The two end-points of a constant item of {lean}`μ` are tied to the end-points of a single item:
+its matched word is the item {name}`TauCeti.GenEq.dualItem` of {lean}`Ω`, {lean}`μ` and $`k`,
+formally inverted when $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`. -/
 private theorem tiedSegment_of_mem_constBases {b : Fin Ω.numItems × (A × Bool)}
     (hb : b ∈ Ω.constBases) (hk : b.1 ∈ Ω.baseItems μ) :
     Ω.tiedSegment μ b.1 =
@@ -354,8 +373,8 @@ section Removal
 
 variable {Ω} {μ : Fin Ω.numBases}
 
-/-- After the bases `μ, Δ(μ)` are removed, no variable base meets the items of a lonely base
-`μ`. -/
+/-- After the bases $`\mu, \Delta(\mu)` are removed, no variable base meets the items of a lonely
+base {lean}`μ`. -/
 theorem IsLonely.disjoint_baseItems_removePair (h : Ω.IsLonely μ)
     (ν : Fin ((Ω.moveConstBases μ).removePair μ).numBases) :
     Disjoint (((Ω.moveConstBases μ).removePair μ).baseItems ν) (Ω.baseItems μ) := by
@@ -368,15 +387,16 @@ theorem IsLonely.disjoint_baseItems_removePair (h : Ω.IsLonely μ)
 variable (Ω μ) (h : Ω.IsLonely μ)
 
 -- Reducible, so that the items of the result are reducibly those of `Ω` outside `μ`.
-/-- Remove a lonely base `μ` (ET4): move the constant bases of the items of `μ` to the matching
-items of `Δ(μ)`, remove the bases `μ` and `Δ(μ)` with the connections through them, and delete
-the items of `μ`. -/
+/-- Remove a lonely base {lean}`μ` (ET4): move the constant bases of the items of {lean}`μ` to the
+matching items of $`\Delta(\mu)`, remove the bases {lean}`μ` and $`\Delta(\mu)` with the connections
+through them, and delete the items of {lean}`μ`. -/
 noncomputable abbrev removeLonely : GenEq A :=
   ((Ω.moveConstBases μ).removePair μ).deleteItems (Ω.baseItems μ) h.disjoint_baseItems_removePair
 
-/-- The word in the items of `Ω.removeLonely μ h` to which ET4 sends the item `k` of `Ω`: the
-segment of `Δ(μ)` between the boundaries tied to the end-points of `k`, inverted when
-`ε(μ) ≠ ε(Δμ)`, if `k` is an item of `μ`; the item `k` itself otherwise. -/
+/-- The word in the items of {lean}`Ω.removeLonely μ h` to which ET4 sends the item {lean}`k` of
+{lean}`Ω`: the segment of $`\Delta(\mu)` between the boundaries tied to the end-points of {lean}`k`,
+inverted when $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`, if {lean}`k` is an item of {lean}`μ`;
+the item {lean}`k` itself otherwise. -/
 noncomputable def removeLonelyList (k : Fin Ω.numItems) :
     List ((Fin (Ω.removeLonely μ h).numItems ⊕ A) × Bool) :=
   if k ∈ Ω.baseItems μ then
@@ -390,22 +410,23 @@ noncomputable def removeLonelyList (k : Fin Ω.numItems) :
     (Ω.removeLonely μ h).segment ((Ω.baseItems μ).collapse k)
       ((Ω.baseItems μ).collapse k + 1) true
 
-/-- The substitution `π` of ET4, as a tuple of elements of `F(A)[h′]`. -/
+/-- The substitution $`\pi` of ET4, as a tuple of elements of $`F(A)[h']`. -/
 noncomputable def removeLonelyWord (k : Fin Ω.numItems) :
     GX (FreeGroup A) (Fin (Ω.removeLonely μ h).numItems) :=
   EqIneqSystem.toGX _ FreeGroup.of (FreeGroup.mk (Ω.removeLonelyList μ h k))
 
 variable {Ω μ}
 
-/-- An item outside a lonely base is sent by `π` to the corresponding item of the result. -/
+/-- An item outside a lonely base is sent by $`\pi` to the corresponding item of the result. -/
 theorem removeLonelyList_of_notMem {k : Fin (Ω.baseItems μ)ᶜ.card} :
     Ω.removeLonelyList μ h ((Ω.baseItems μ)ᶜ.orderEmbOfFin rfl k) = [(Sum.inl k, true)] := by
   rw [removeLonelyList, ite_eq_right (Finset.mem_compl.1 (Finset.orderEmbOfFin_mem _ rfl k)),
     Finset.collapse_orderEmbOfFin]
   exact (Ω.removeLonely μ h).segment_succ k true
 
-/-- A segment of the result between the renumbered boundaries `i` and `j` of `Δ(μ)`, read in the
-items of `Ω`, is the segment of `Ω` between `i` and `j`: `Δ(μ)` contains no item of `μ`. -/
+/-- A segment of the result between the renumbered boundaries {lean}`i` and {lean}`j` of
+$`\Delta(\mu)`, read in the items of {lean}`Ω`, is the segment of {lean}`Ω` between {lean}`i` and
+{lean}`j`: $`\Delta(\mu)` contains no item of {lean}`μ`. -/
 theorem restoreWord_segment_removeLonely {i j : ℕ} (hi : (Ω.left (Ω.dual μ) : ℕ) ≤ i)
     (hj : j ≤ Ω.right (Ω.dual μ)) (s : Bool) :
     restoreWord (Ω.baseItems μ) ((Ω.removeLonely μ h).segment ((Ω.baseItems μ).collapse i)
@@ -416,8 +437,8 @@ theorem restoreWord_segment_removeLonely {i j : ℕ} (hi : (Ω.left (Ω.dual μ)
   simpa only [segment_removeBases, segment_moveConstBases] using
     restoreWord_segment_deleteItems h.disjoint_baseItems_removePair hS s
 
-/-- The basic equation of a base `ν` of the result, read in the items of `Ω`, is the basic equation
-of the base of `Ω` that `ν` renumbers. -/
+/-- The basic equation of a base {lean}`ν` of the result, read in the items of {lean}`Ω`, is the
+basic equation of the base of {lean}`Ω` that {lean}`ν` renumbers. -/
 @[simp]
 theorem restoreEquation_basicEquation_removeLonely (ν : Fin (Ω.removeLonely μ h).numBases) :
     restoreEquation (Ω.baseItems μ) ((Ω.removeLonely μ h).basicEquation ν) =
@@ -426,9 +447,9 @@ theorem restoreEquation_basicEquation_removeLonely (ν : Fin (Ω.removeLonely μ
 
 variable {k : Fin Ω.numItems}
 
-/-- An item `k` of a lonely base `μ` is sent by `π` to the segment of the result that replaces the
-segment of `Δ(μ)` between the boundaries tied to the end-points of `k`, formally inverted when
-`ε(μ) ≠ ε(Δμ)`. -/
+/-- An item {lean}`k` of a lonely base {lean}`μ` is sent by $`\pi` to the segment of the result that
+replaces the segment of $`\Delta(\mu)` between the boundaries tied to the end-points of {lean}`k`,
+formally inverted when $`\varepsilon(\mu) \ne \varepsilon(\Delta\mu)`. -/
 theorem removeLonelyList_of_mem (hk : k ∈ Ω.baseItems μ) :
     Ω.removeLonelyList μ h k = (Ω.removeLonely μ h).segment
       ((Ω.baseItems μ).collapse (min (Ω.tiedBoundary μ k.castSucc : ℕ) (Ω.tiedBoundary μ k.succ)))
@@ -436,7 +457,8 @@ theorem removeLonelyList_of_mem (hk : k ∈ Ω.baseItems μ) :
       (decide (Ω.sign μ = Ω.sign (Ω.dual μ))) := by
   rw [removeLonelyList, ite_eq_left hk]
 
-/-- An item of a lonely base `μ` is sent by `π` to its matched word, read in the items of `Ω`. -/
+/-- An item of a lonely base {lean}`μ` is sent by $`\pi` to its matched word, read in the items of
+{lean}`Ω`. -/
 theorem restoreWord_removeLonelyList_of_mem (hk : k ∈ Ω.baseItems μ) :
     restoreWord (Ω.baseItems μ) (Ω.removeLonelyList μ h k) = Ω.tiedSegment μ k := by
   rw [removeLonelyList_of_mem h hk, tiedSegment_def]
@@ -454,8 +476,8 @@ section Eval
 
 variable {H : Type*} [Group H] (ι : FreeGroup A →* H)
 
-/-- The value of a word in the items `Fin n` and the letters of `A` at an assignment `v` of the
-items in an `F(A)`-group. -/
+/-- The value of a word in the items {lean}`Fin n` and the letters of {lean}`A` at an assignment
+{lean}`v` of the items in an $`F(A)`-group. -/
 private def evalWord {n : ℕ} (v : Fin n → H) (w : List ((Fin n ⊕ A) × Bool)) : H :=
   FreeGroup.lift (Sum.elim v (ι ∘ FreeGroup.of)) (FreeGroup.mk w)
 
@@ -466,7 +488,7 @@ private theorem evalWord_restoreWord {n : ℕ} (S : Finset (Fin n)) (v : Fin n �
     EqIneqSystem.eval_map_sumMap, EqIneqSystem.eval_eq_lift]
 
 variable (Ω) in
-/-- The value of the prefix `h[0, i]` at `v`. -/
+/-- The value of the prefix $`h[0, i]` at {lean}`v`. -/
 private def prefixVal (v : Fin Ω.numItems → H) (i : ℕ) : H :=
   evalWord ι v (Ω.segment 0 i true)
 
@@ -491,14 +513,14 @@ private theorem apply_eq_prefixVal (v : Fin Ω.numItems → H) (k : Fin Ω.numIt
 /-! ### The defect of a tie and the equations of the base pair -/
 
 variable (Ω μ) in
-/-- The defect of the tie at a boundary `p` of `μ`: the value of `h[0, p]` divided by the value
-of `h[0, b(p)]`. The equations of `μ` and `Δ(μ)` say that it is constant on the boundaries of
-`μ`. -/
+/-- The defect of the tie at a boundary {lean}`p` of {lean}`μ`: the value of $`h[0, p]` divided by
+the value of $`h[0, b(p)]`. The equations of {lean}`μ` and $`\Delta(\mu)` say that it is constant on
+the boundaries of {lean}`μ`. -/
 private def tiedDefect (v : Fin Ω.numItems → H) (p : Fin (Ω.numItems + 1)) : H :=
   prefixVal Ω ι v p * (prefixVal Ω ι v (Ω.tiedBoundary μ p))⁻¹
 
-/-- The basic equation of `μ` holds exactly when the defect of the tie is the same at the two
-end-points of `μ`. -/
+/-- The basic equation of {lean}`μ` holds exactly when the defect of the tie is the same at the two
+end-points of {lean}`μ`. -/
 private theorem basicEquation_iff (v : Fin Ω.numItems → H) :
     evalWord ι v (Ω.basicEquation μ).1 = evalWord ι v (Ω.basicEquation μ).2 ↔
       tiedDefect Ω μ ι v (Ω.right μ) = tiedDefect Ω μ ι v (Ω.left μ) := by
@@ -509,8 +531,8 @@ private theorem basicEquation_iff (v : Fin Ω.numItems → H) :
   cases Ω.sign μ <;> cases Ω.sign (Ω.dual μ) <;>
     simp [inv_mul_eq_inv_mul_iff_mul_inv_eq_mul_inv, eq_comm]
 
-/-- If the defect of the tie is constant on the boundaries of `μ`, the basic equations of `μ` and
-`Δ(μ)` hold. -/
+/-- If the defect of the tie is constant on the boundaries of {lean}`μ`, the basic equations of
+{lean}`μ` and $`\Delta(\mu)` hold. -/
 private theorem basicEquation_eq_of_tiedDefect (v : Fin Ω.numItems → H)
     (hC : ∀ p : Fin (Ω.numItems + 1), Ω.left μ ≤ p → p ≤ Ω.right μ →
       tiedDefect Ω μ ι v p = tiedDefect Ω μ ι v (Ω.left μ)) {ν : Fin Ω.numBases}
@@ -522,8 +544,8 @@ private theorem basicEquation_eq_of_tiedDefect (v : Fin Ω.numItems → H)
   · rw [Finset.mem_singleton.1 hν, basicEquation_dual]
     exact hr.symm
 
-/-- The boundary equation for the chosen tie at `p` holds exactly when the defect is the
-same at `p` and at the initial boundary of `μ`. -/
+/-- The boundary equation for the chosen tie at {lean}`p` holds exactly when the defect is the
+same at {lean}`p` and at the initial boundary of {lean}`μ`. -/
 private theorem boundaryEquation_iff (v : Fin Ω.numItems → H) {p q : Fin (Ω.numItems + 1)}
     (hc : (p, μ, q) ∈ Ω.connections) (hq : Ω.tiedBoundary μ p = q) :
     evalWord ι v (Ω.boundaryEquation (p, μ, q)).1 = evalWord ι v (Ω.boundaryEquation (p, μ, q)).2 ↔
@@ -538,7 +560,7 @@ private theorem boundaryEquation_iff (v : Fin Ω.numItems → H) {p q : Fin (Ω.
       evalWord_segment ι v (Fin.le_def.1 hq₂.le)]
     simp [tiedDefect, hq, hs, inv_mul_eq_inv_mul_iff_mul_inv_eq_mul_inv]
 
-/-- At a point of `Ω*` the defect of the tie is constant on the boundaries of `μ`. -/
+/-- At a point of $`\Omega^*` the defect of the tie is constant on the boundaries of {lean}`μ`. -/
 private theorem tiedDefect_eq_of_mem_V (h : Ω.IsLonely μ) {v : Fin Ω.numItems → H}
     (hv : v ∈ V ι Ω.toSystem)
     {p : Fin (Ω.numItems + 1)} (h₁ : Ω.left μ ≤ p) (h₂ : p ≤ Ω.right μ) :
@@ -556,8 +578,8 @@ variable (hΩ : Ω.IsFormallyConsistent)
 
 include hΩ
 
-/-- If the defect of the tie is constant on the boundaries of `μ`, the boundary equations of the
-connections through `μ` and `Δ(μ)` hold. -/
+/-- If the defect of the tie is constant on the boundaries of {lean}`μ`, the boundary equations of
+the connections through {lean}`μ` and $`\Delta(\mu)` hold. -/
 private theorem boundaryEquation_eq_of_tiedDefect (v : Fin Ω.numItems → H)
     (hC : ∀ p : Fin (Ω.numItems + 1), Ω.left μ ≤ p → p ≤ Ω.right μ →
       tiedDefect Ω μ ι v p = tiedDefect Ω μ ι v (Ω.left μ))
@@ -598,7 +620,7 @@ private theorem evalWord_tiedSegment (v : Fin Ω.numItems → H) {k : Fin Ω.num
       (Fin.lt_def.1 (hΩ.tiedBoundary_succ_lt_castSucc_of_sign_ne h₁ h₂ hs)).le]
     simp
 
-/-- An item of `μ` takes the value of its matched word exactly when the defect of the tie is
+/-- An item of {lean}`μ` takes the value of its matched word exactly when the defect of the tie is
 the same at its two end-points. -/
 private theorem eq_evalWord_tiedSegment_iff (v : Fin Ω.numItems → H) {k : Fin Ω.numItems}
     (hk : k ∈ Ω.baseItems μ) : v k = evalWord ι v (Ω.tiedSegment μ k) ↔
@@ -623,7 +645,7 @@ private theorem forall_eq_evalWord_tiedSegment_iff (v : Fin Ω.numItems → H) :
       (hC _ (h₁.trans k.castSucc_lt_succ.le) h₂).trans
         (hC _ h₁ (k.castSucc_lt_succ.le.trans h₂)).symm
 
-/-- At a point of `Ω*` every item of `μ` takes the value of its matched word. -/
+/-- At a point of $`\Omega^*` every item of {lean}`μ` takes the value of its matched word. -/
 private theorem eq_evalWord_tiedSegment_of_mem_V {v : Fin Ω.numItems → H}
     (hv : v ∈ V ι Ω.toSystem) {k : Fin Ω.numItems} (hk : k ∈ Ω.baseItems μ) :
     v k = evalWord ι v (Ω.tiedSegment μ k) :=
@@ -631,7 +653,7 @@ private theorem eq_evalWord_tiedSegment_of_mem_V {v : Fin Ω.numItems → H}
 
 end Eval
 
-/-! ### The substitution `π` -/
+/-! ### The substitution $`\pi` -/
 
 section Substitution
 
@@ -654,14 +676,14 @@ private theorem coeffEquation_eq_iff (v : Fin Ω.numItems → H)
     Sum.elim_inl]
   by_cases hs : Ω.sign μ = Ω.sign (Ω.dual μ) <;> cases b.2.2 <;> simp [hs, inv_eq_iff_eq_inv]
 
-/-- At an assignment `v` of the items of the result in an `F(A)`-group, `π` sends the item `k` of
-`Ω` to the value of the word `Ω.removeLonelyList μ h k` at `v`. -/
+/-- At an assignment {lean}`v` of the items of the result in an $`F(A)`-group, $`\pi` sends the item
+{lean}`k` of {lean}`Ω` to the value of the word {lean}`Ω.removeLonelyList μ h k` at {lean}`v`. -/
 theorem wordMap_removeLonelyWord_apply (v : Fin (Ω.removeLonely μ h).numItems → H)
     (k : Fin Ω.numItems) : wordMap ι (Ω.removeLonelyWord μ h) v k =
       FreeGroup.lift (Sum.elim v (ι ∘ FreeGroup.of)) (FreeGroup.mk (Ω.removeLonelyList μ h k)) := by
   rw [wordMap_apply, removeLonelyWord, EqIneqSystem.eval_toGX, EqIneqSystem.eval_eq_lift]
 
-/-- `π` sends an item outside `μ` to the corresponding item of the result. -/
+/-- $`\pi` sends an item outside {lean}`μ` to the corresponding item of the result. -/
 theorem wordMap_removeLonelyWord_orderEmbOfFin (v : Fin (Ω.removeLonely μ h).numItems → H)
     (j : Fin (Ω.baseItems μ)ᶜ.card) :
     wordMap ι (Ω.removeLonelyWord μ h) v ((Ω.baseItems μ)ᶜ.orderEmbOfFin rfl j) = v j := by
@@ -682,9 +704,9 @@ private theorem wordMap_removeLonelyWord_comp_of_notMem (v : Fin Ω.numItems →
     ⟨(Ω.baseItems μ).collapse k, Finset.collapse_lt_card hk⟩
   simpa only [Function.comp_apply, Finset.orderEmbOfFin_collapse hk] using this
 
-/-- Restricting an assignment of the items of `Ω` to the items outside `μ` gives a point of
-`Ω′*` exactly when the equations of `Ω` without `μ, Δ(μ)` and with the constant bases moved
-hold. -/
+/-- Restricting an assignment of the items of {lean}`Ω` to the items outside {lean}`μ` gives a point
+of $`\Omega'^*` exactly when the equations of {lean}`Ω` without $`\mu, \Delta(\mu)` and with the
+constant bases moved hold. -/
 private theorem comp_mem_V_iff (v : Fin Ω.numItems → H) :
     v ∘ (Ω.baseItems μ)ᶜ.orderEmbOfFin rfl ∈ V ι (Ω.removeLonely μ h).toSystem ↔
       ∀ e ∈ ((Ω.moveConstBases μ).removePair μ).equations,
@@ -713,8 +735,9 @@ variable {H : Type*} [Group H] (ι : FreeGroup A →* H)
 
 include h hΩ
 
-/-- **ET4 on group solutions.** If `Ω` is formally consistent, the substitution `π` maps the points
-of `Ω′*` to points of `Ω*` in every `F(A)`-group, where `Ω′` is `Ω` with a lonely base removed. -/
+/-- *ET4 on group solutions.* If {lean}`Ω` is formally consistent, the substitution $`\pi` maps the
+points of $`\Omega'^*` to points of $`\Omega^*` in every $`F(A)`-group, where $`\Omega'` is
+{lean}`Ω` with a lonely base removed. -/
 theorem mapsTo_wordMap_removeLonely :
     Set.MapsTo (wordMap ι (Ω.removeLonelyWord μ h)) (V ι (Ω.removeLonely μ h).toSystem)
       (V ι Ω.toSystem) := by
@@ -745,8 +768,9 @@ section Restrict
 
 variable {ι} {v : Fin Ω.numItems → H}
 
-/-- If `Ω` is formally consistent, a point of `Ω*` in an `F(A)`-group remains a point after the
-constant bases of the items of the lonely base `μ` are moved to the matching items of `Δ(μ)`. -/
+/-- If {lean}`Ω` is formally consistent, a point of $`\Omega^*` in an $`F(A)`-group remains a point
+after the constant bases of the items of the lonely base {lean}`μ` are moved to the matching items
+of $`\Delta(\mu)`. -/
 theorem mem_V_moveConstBases (hv : v ∈ V ι Ω.toSystem) :
     v ∈ V ι (Ω.moveConstBases μ).toSystem := by
   have hI := fun k (hk : k ∈ Ω.baseItems μ) => eq_evalWord_tiedSegment_of_mem_V ι hΩ h hv hk
@@ -756,15 +780,16 @@ theorem mem_V_moveConstBases (hv : v ∈ V ι Ω.toSystem) :
   · exact hv e he
   · exact (coeffEquation_eq_iff h ι v hb hk (hI _ hk)).1 (hv _ (Ω.coeffEquation_mem_equations hb))
 
-/-- If `Ω` is formally consistent, the restriction of a point of `Ω*` in an `F(A)`-group to the
-items outside `μ` is a point of `Ω′*`, where `Ω′` is `Ω` with a lonely base removed. -/
+/-- If {lean}`Ω` is formally consistent, the restriction of a point of $`\Omega^*` in an
+$`F(A)`-group to the items outside {lean}`μ` is a point of $`\Omega'^*`, where $`\Omega'` is
+{lean}`Ω` with a lonely base removed. -/
 theorem comp_mem_V_removeLonely (hv : v ∈ V ι Ω.toSystem) :
     v ∘ (Ω.baseItems μ)ᶜ.orderEmbOfFin rfl ∈ V ι (Ω.removeLonely μ h).toSystem :=
   (comp_mem_V_iff h ι v).2 fun e he => (mem_V_toSystem_iff _).1
     (V_toSystem_subset_removeBases _ ι (mem_V_moveConstBases h hΩ hv)) e he
 
-/-- If `Ω` is formally consistent, `π` sends the restriction of a point of `Ω*` in an
-`F(A)`-group to the items outside the lonely base `μ` back to the point. -/
+/-- If {lean}`Ω` is formally consistent, $`\pi` sends the restriction of a point of $`\Omega^*` in
+an $`F(A)`-group to the items outside the lonely base {lean}`μ` back to the point. -/
 theorem wordMap_removeLonelyWord_comp (hv : v ∈ V ι Ω.toSystem) :
     wordMap ι (Ω.removeLonelyWord μ h) (v ∘ (Ω.baseItems μ)ᶜ.orderEmbOfFin rfl) = v := by
   funext k
@@ -775,9 +800,9 @@ theorem wordMap_removeLonelyWord_comp (hv : v ∈ V ι Ω.toSystem) :
 
 end Restrict
 
-/-- **ET4 on group solutions.** If `Ω` is formally consistent, every point of `Ω*` in an
-`F(A)`-group is the image under `π` of exactly one point of `Ω′*`, where `Ω′` is `Ω` with a lonely
-base removed. -/
+/-- *ET4 on group solutions.* If {lean}`Ω` is formally consistent, every point of $`\Omega^*` in an
+$`F(A)`-group is the image under $`\pi` of exactly one point of $`\Omega'^*`, where $`\Omega'` is
+{lean}`Ω` with a lonely base removed. -/
 theorem bijOn_wordMap_removeLonely :
     Set.BijOn (wordMap ι (Ω.removeLonelyWord μ h)) (V ι (Ω.removeLonely μ h).toSystem)
       (V ι Ω.toSystem) := by
@@ -796,8 +821,8 @@ section CoordinateGroups
 
 variable (h : Ω.IsLonely μ) (hΩ : Ω.IsFormallyConsistent)
 
-/-- **ET4 on coordinate groups.** The `F(A)`-homomorphism `π : F_{R(Ω)} → F_{R(Ω′)}`, where `Ω′`
-is `Ω` with a lonely base removed. -/
+/-- *ET4 on coordinate groups.* The $`F(A)`-homomorphism $`\pi : F_{R(\Omega)} \to F_{R(\Omega')}`,
+where $`\Omega'` is {lean}`Ω` with a lonely base removed. -/
 noncomputable def removeLonelyHom : GHom (CoordGroup.coeff (.id (FreeGroup A)) Ω.toSystem)
     (CoordGroup.coeff (.id (FreeGroup A)) (Ω.removeLonely μ h).toSystem) :=
   CoordGroup.homOfMapsToWordMap _ _ _ _ (mapsTo_wordMap_removeLonely h hΩ _)
@@ -808,7 +833,7 @@ theorem removeLonelyHom_inr_of (k : Fin Ω.numItems) :
       Ω.coordGroup) = (Ω.removeLonelyWord μ h k : (Ω.removeLonely μ h).coordGroup) := by
   rw [removeLonelyHom, CoordGroup.homOfMapsToWordMap_mk, eval_inr_of]
 
-/-- **ET4 on coordinate groups.** The homomorphism `π : F_{R(Ω)} → F_{R(Ω′)}` is an
+/-- *ET4 on coordinate groups.* The homomorphism $`\pi : F_{R(\Omega)} \to F_{R(\Omega')}` is an
 isomorphism. -/
 theorem removeLonelyHom_bijective : Function.Bijective (removeLonelyHom h hΩ) := by
   refine ⟨(injective_iff_map_eq_one _).2 fun x hx => ?_, fun y => ?_⟩
@@ -836,8 +861,8 @@ end CoordinateGroups
 
 /-! ### Examples -/
 
-/-- The generalised equation `h₀ = h₁` over `F(a, b)`: two items and the dual bases `μ = [0, 1]`,
-`Δ(μ) = [1, 2]`. -/
+/-- The generalised equation $`h_0 = h_1` over $`F(a, b)`: two items and the dual bases
+$`\mu = [0, 1]`, $`\Delta(\mu) = [1, 2]`. -/
 private abbrev equalItems : GenEq (Fin 2) where
   numItems := 2
   numBases := 2
@@ -862,7 +887,7 @@ example : equalItems.dualItem 0 1 = 1 := by
   rw [hleft, hright, tiedBoundary_right, tiedBoundary_of_not_exists h₂]
   decide
 
-/-- The base `μ = [0, 1]` of `h₀ = h₁` is lonely. -/
+/-- The base $`\mu = [0, 1]` of $`h_0 = h_1` is lonely. -/
 private theorem isLonely_equalItems : equalItems.IsLonely 0 where
   dual_ne := by decide
   disjoint ν hν := Finset.disjoint_left.2 fun k hk hk' => by
@@ -872,14 +897,14 @@ private theorem isLonely_equalItems : equalItems.IsLonely 0 where
   tied p hp := absurd (equalItems.crosses_iff.1 hp) (by revert p; decide)
   adjacent_of_mem_constBases b hb := absurd hb (Finset.notMem_empty b)
 
-/-- The base `μ = [0, 1]` of `h₀ = h₁` consists of the item `h₀`. -/
+/-- The base $`\mu = [0, 1]` of $`h_0 = h_1` consists of the item $`h_0`. -/
 private theorem baseItems_equalItems : equalItems.baseItems 0 = {0} := by
   ext k
   rw [mem_baseItems, Finset.mem_singleton]
   revert k
   decide
 
-/-- Removing the lonely base `μ` of `h₀ = h₁` together with its item leaves one item. -/
+/-- Removing the lonely base $`\mu` of $`h_0 = h_1` together with its item leaves one item. -/
 private theorem numItems_removeLonely_equalItems :
     (equalItems.removeLonely 0 isLonely_equalItems).numItems = 1 := by
   simp [baseItems_equalItems, Finset.card_compl]
@@ -887,9 +912,10 @@ private theorem numItems_removeLonely_equalItems :
 /-- Removing the lonely base `μ` of `h₀ = h₁` leaves no variable base. -/
 example : (equalItems.removeLonely 0 isLonely_equalItems).numBases = 0 := by decide
 
-/-- Removing the lonely base of `h₀ = h₁` retains the free assignment of the remaining item: the
-result imposes no equation, so every assignment is a point, in every `F(a, b)`-group. By
-`TauCeti.GenEq.bijOn_wordMap_removeLonely` the points of `h₀ = h₁` are then the pairs `(x, x)`. -/
+/-- Removing the lonely base of $`h_0 = h_1` retains the free assignment of the remaining item: the
+result imposes no equation, so every assignment is a point, in every $`F(a, b)`-group. By
+{name}`TauCeti.GenEq.bijOn_wordMap_removeLonely` the points of $`h_0 = h_1` are then the pairs
+$`(x, x)`. -/
 private theorem V_removeLonely_equalItems {H : Type*} [Group H] (ι : FreeGroup (Fin 2) →* H) :
     V ι (equalItems.removeLonely 0 isLonely_equalItems).toSystem = Set.univ := by
   refine Set.eq_univ_of_forall fun v => (mem_V_toSystem_iff _).2 ?_
@@ -914,8 +940,8 @@ example (g : FreeGroup (Fin 2)) :
   simp only [CoordGroup.coeff_apply, CoordGroup.evalGHom_mk, eval_inr_of, eval_inl] at h₁ h₂
   exact FreeGroup.of_ne_one (0 : Fin 2) (h₂.trans h₁.symm)
 
-/-- The generalised equation `h₀ = h₁h₂`, `h₀ = a` over `F(a, b)`: the dual bases `μ = [0, 1]` and
-`Δ(μ) = [1, 3]` and a constant base on the item of `μ`. -/
+/-- The generalised equation $`h_0 = h_1h_2`, $`h_0 = a` over $`F(a, b)`: the dual bases
+$`\mu = [0, 1]` and $`\Delta(\mu) = [1, 3]` and a constant base on the item of $`\mu`. -/
 private abbrev constEndItem : GenEq (Fin 2) where
   numItems := 3
   numBases := 2

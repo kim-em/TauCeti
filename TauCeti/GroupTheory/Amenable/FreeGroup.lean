@@ -8,26 +8,29 @@ module
 public import TauCeti.GroupTheory.Amenable.Subgroup
 public import TauCeti.GroupTheory.Amenable.Tarski
 public import TauCeti.GroupTheory.FreeGroup.Paradoxical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free groups are not amenable
 
 A free group on at least two generators is paradoxical for its left regular action
-(`FreeGroup.paradoxical_univ`), while an amenable discrete group is not
-(`TauCeti.amenable_iff_not_paradoxical_univ`). Hence such a free group is not amenable as a
+({name}`FreeGroup.paradoxical_univ`), while an amenable discrete group is not
+({name}`TauCeti.amenable_iff_not_paradoxical_univ`). Hence such a free group is not amenable as a
 discrete group. Subgroups of amenable discrete groups are amenable, so no amenable discrete group
 contains such a free group.
 
 ## Main results
 
-* `TauCeti.not_amenable_freeGroup`: a free group on at least two generators is not amenable as a
-  discrete group.
-* `TauCeti.not_amenable_of_injective_freeGroup`: a discrete group containing a free group on at
-  least two generators is not amenable.
+* {forward}`TauCeti.not_amenable_freeGroup`: a free group on at least two generators is not amenable
+  as a discrete group.
+* {forward}`TauCeti.not_amenable_of_injective_freeGroup`: a discrete group containing a free group
+  on at least two generators is not amenable.
 
 ## References
 
-* A. Garrido, *An introduction to amenable groups*, Proposition 1.5 and Proposition 2.2.
+* A. Garrido, _An introduction to amenable groups_, Proposition 1.5 and Proposition 2.2.
 -/
 
 public section

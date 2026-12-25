@@ -11,18 +11,20 @@ import Mathlib.Tactic.Group
 import TauCeti.Algebra.BigOperators.Finset.Range
 import TauCeti.Algebra.Group.Basic
 
+set_option doc.verso true
+
 /-!
 # Surjective Lang maps and fixed lifts
 
-The Lang map is written in Mathlib's convention as `MonoidHom.commutatorMap F`, namely
-`t ↦ t / F t`. The right Lang map `x ↦ F x * x⁻¹` is surjective exactly when
-`MonoidHom.commutatorMap F` is surjective.
-The left defect `x⁻¹ * F x` translates fixedness of `x * y * x⁻¹` into a twisted conjugation
-equation for `y`. For fixed `y`, the right defect translates fixedness of
-`x⁻¹ * y * x` into a commutation condition. For commuting endomorphisms, fixedness of the right
-Lang defect for one is equivalent to fixedness of the left Lang defect for the other, with the
-roles of the endomorphisms exchanged. On a commutative group, surjectivity for an iterate of `F`
-implies surjectivity for `F`, by the telescoping product of the iterates. In particular, if an
+The Lang map is written in Mathlib's convention as {name}`MonoidHom.commutatorMap` applied to $`F`,
+namely $`t \mapsto t / F t`. The right Lang map $`x \mapsto F(x) \cdot x^{-1}` is surjective exactly
+when {name}`MonoidHom.commutatorMap` applied to $`F` is surjective. The left defect
+$`x^{-1} \cdot F(x)` translates fixedness of $`x \cdot y \cdot x^{-1}` into a twisted conjugation
+equation for $`y`. For fixed $`y`, the right defect translates fixedness of
+$`x^{-1} \cdot y \cdot x` into a commutation condition. For commuting endomorphisms, fixedness of
+the right Lang defect for one is equivalent to fixedness of the left Lang defect for the other, with
+the roles of the endomorphisms exchanged. On a commutative group, surjectivity for an iterate of
+$`F` implies surjectivity for $`F`, by the telescoping product of the iterates. In particular, if an
 iterate is a power map and the corresponding roots exist, the Lang map is surjective.
 
 A surjective Lang map on an invariant subgroup corrects an element whose Frobenius defect
@@ -31,8 +33,8 @@ fixed elements of a normalizer quotient; it does not require a finite kernel or 
 uniqueness of a fixed lift.
 
 The telescoping calculation follows the argument of
-`MonoidHom.FixedPointFree.prod_pow_eq_one` in Mathlib. The correction argument is the
-usual torus correction in Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
+{name}`MonoidHom.FixedPointFree.prod_pow_eq_one` in Mathlib. The correction argument is the
+usual torus correction in Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
 -/
 
 public section
@@ -54,8 +56,8 @@ theorem surjective_commutatorMap_of_iterate (F : T →* T) (m : ℕ)
   simpa only [commutatorMap_apply, inv_div] using
     congrArg Inv.inv (TauCeti.map_prod_iterate_div F m t)
 
-/-- If an iterate of `F` is the `Q`-th power map, and every element has a
-`(Q - 1)`-st root, then the Lang map of `F` is surjective. -/
+/-- If an iterate of {lean}`F` is the {lean}`Q`-th power map, and every element has a
+$`(Q - 1)`-st root, then the Lang map of {lean}`F` is surjective. -/
 theorem surjective_commutatorMap_of_iterate_eq_pow (F : T →* T) {m Q : ℕ}
     (hF : ∀ t, (⇑F)^[m] t = t ^ Q)
     (hroot : Function.Surjective (fun t : T ↦ t ^ (Q - 1))) :
@@ -87,8 +89,8 @@ theorem surjective_map_mul_inv_iff_surjective_commutatorMap (F : G →* G) :
   simp only [h]
   exact Function.Surjective.of_comp_iff' (Equiv.inv G).bijective (commutatorMap F)
 
-/-- Conjugation by `x` sends `y` to an `F`-fixed point exactly when the twist by `y`
-fixes the left Lang defect of `x`. -/
+/-- Conjugation by {lean}`x` sends {lean}`y` to an {lean}`F`-fixed point exactly when the twist by
+{lean}`y` fixes the left Lang defect of {lean}`x`. -/
 theorem map_conj_eq_self_iff (F : G →* G) {δ x : G} (hx : x⁻¹ * F x = δ) (y : G) :
     F (x * y * x⁻¹) = x * y * x⁻¹ ↔ y * δ * (F y)⁻¹ = δ := by
   have hFx : F x = x * δ := by rw [← hx]; group
@@ -103,8 +105,8 @@ theorem map_conj_eq_self_iff (F : G →* G) {δ x : G} (hx : x⁻¹ * F x = δ) 
       x * δ * F y * (x * δ)⁻¹ = x * (δ * F y) * (x * δ)⁻¹ := by group
       _ = x * y * x⁻¹ := by nth_rw 1 [← h]; group
 
-/-- Conjugating a fixed point `u` by `x⁻¹` preserves fixedness exactly when `u` commutes
-with the right Lang defect of `x`. -/
+/-- Conjugating a fixed point {lean}`u` by $`x^{-1}` preserves fixedness exactly when {lean}`u`
+commutes with the right Lang defect of {lean}`x`. -/
 theorem map_inv_conj_eq_self_iff_commute (F : G →* G) (x : G) {u : G} (hu : F u = u) :
     F (x⁻¹ * u * x) = x⁻¹ * u * x ↔ Commute u (F x * x⁻¹) := by
   have h : x⁻¹⁻¹ * F x⁻¹ = (F x * x⁻¹)⁻¹ := by
@@ -160,8 +162,9 @@ end MonoidHom
 
 namespace Monoid.End
 
-/-- For commuting endomorphisms `F` and `D`, the right Lang defect for `D` at `x` is fixed
-by `F` exactly when the left Lang defect for `F` at `x` is fixed by `D`. -/
+/-- For commuting endomorphisms {lean}`F` and {lean}`D`, the right Lang defect for {lean}`D` at
+{lean}`x` is fixed by {lean}`F` exactly when the left Lang defect for {lean}`F` at {lean}`x` is
+fixed by {lean}`D`. -/
 theorem map_mul_inv_eq_self_iff_map_inv_mul_eq_self {G : Type*} [Group G]
     (F D : Monoid.End G) (h : Commute F D) (x : G) :
     F (D x * x⁻¹) = D x * x⁻¹ ↔ D (x⁻¹ * F x) = x⁻¹ * F x := by
@@ -173,7 +176,7 @@ theorem map_mul_inv_eq_self_iff_map_inv_mul_eq_self {G : Type*} [Group G]
 end Monoid.End
 
 /-- Fixed points in the image of an equivariant additive homomorphism lift when the difference map
-`t ↦ f t - t` is surjective on a group parametrizing its kernel. -/
+$`t \mapsto f t - t` is surjective on a group parametrizing its kernel. -/
 theorem AddMonoidHom.exists_fixed_lift_of_surjective_sub_id {T G H : Type*}
     [AddGroup T] [AddGroup G] [AddGroup H] (ψ : G →+ H) (j : T →+ G)
     (hex : Function.Exact j ψ) (f : T →+ T) (F : G →+ G) (F' : H →+ H)

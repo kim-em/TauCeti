@@ -9,51 +9,56 @@ public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 public import TauCeti.GroupTheory.Coxeter.ExchangeCondition
 public import TauCeti.GroupTheory.Coxeter.Geometric.Basic
 import Mathlib.Data.Set.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard parabolic subgroups are Coxeter groups
 
-Let `cs : CoxeterSystem M W` and `cs' : CoxeterSystem M' W'` be Coxeter systems with simple
-reflections indexed by `B` and `B'`, and let `f : B → B'` be a map along which the Coxeter matrices
-agree, `M i j = M' (f i) (f j)`. Sending `s i` to `s' (f i)` respects the Coxeter relations of `M`,
-so it defines a homomorphism `CoxeterSystem.parabolicHom cs cs' hf : W →* W'` onto the standard
-parabolic subgroup `cs'.parabolic (Set.range f)`.
+Let $`cs` and $`cs'` be Coxeter systems (terms of {name}`CoxeterSystem`) for Coxeter matrices
+$`M` and $`M'` on groups $`W` and $`W'`, with simple reflections indexed by $`B` and $`B'`, and
+let $`f : B \to B'` be a map along which the Coxeter matrices agree, $`M(i, j) = M'(f(i), f(j))`.
+Sending $`s(i)` to $`s'(f(i))` respects the Coxeter relations of $`M`, so it defines a group
+homomorphism {name}`CoxeterSystem.parabolicHom` from $`W` to $`W'` onto the standard parabolic
+subgroup {name}`CoxeterSystem.parabolic` of $`cs'` for {name}`Set.range` of $`f`.
 
 The main theorem is that this homomorphism is injective and preserves lengths. In other words, the
-standard parabolic subgroup of `W'` attached to a set `J` of indices is the Coxeter group of the
-restriction of `M'` to `J`, and its length function is the restriction of the length function of
-`W'` (Bourbaki, Chapter IV, §1, no. 8, Theorem 2). For instance, the symmetric group on the first
-`n` letters sits inside the group of finitary permutations of `ℕ` with the same lengths.
+standard parabolic subgroup of $`W'` attached to a set $`J` of indices is the Coxeter group of the
+restriction of $`M'` to $`J`, and its length function is the restriction of the length function of
+$`W'` (Bourbaki, Chapter IV, §1, no. 8, Theorem 2). For instance, the symmetric group on the first
+$`n` letters sits inside the group of finitary permutations of $`\mathbb{N}` with the same lengths.
 
 The proof applies the characterization of Coxeter systems by the exchange condition
-(`CoxeterSystem.injective_of_exchange`): a reduced word in `W'` for an element of the parabolic
-subgroup has all of its letters in `Set.range f`
-(`CoxeterSystem.simple_mem_parabolic_of_isReduced` with `CoxeterSystem.simple_mem_parabolic_iff`),
-so the length in `W'` is computed by words in `B`, and the exchange condition of `W'` then gives the
-exchange condition for these words. The orders of the products of two generators are the entries
-of the Coxeter matrix (`CoxeterSystem.orderOf_simple_mul_simple`).
+({name}`CoxeterSystem.injective_of_exchange`): a reduced word in $`W'` for an element of the
+parabolic subgroup has all of its letters in {forward_lean}`Set.range f`
+({name}`CoxeterSystem.simple_mem_parabolic_of_isReduced` with
+{forward}`CoxeterSystem.simple_mem_parabolic_iff`), so the length in $`W'` is computed by words in
+$`B`, and the exchange condition of $`W'` then gives the exchange condition for these words. The
+orders of the products of two generators are the entries of the Coxeter matrix
+({name}`CoxeterSystem.orderOf_simple_mul_simple`).
 
-The homomorphism `CoxeterSystem.parabolicHom`, with its action on words and its functoriality, is
-defined in `TauCeti/GroupTheory/Coxeter/Basic.lean`.
+The homomorphism {name}`CoxeterSystem.parabolicHom`, with its action on words and its functoriality,
+is defined in {module}`TauCeti.GroupTheory.Coxeter.Basic`.
 
 ## Main results
 
-* `CoxeterSystem.simple_mem_parabolic_iff`: a simple reflection lies in the standard parabolic
-  subgroup of `J` exactly when its index lies in `J`.
-* `CoxeterSystem.range_parabolicHom`: the image of `CoxeterSystem.parabolicHom` is the standard
-  parabolic subgroup of `Set.range f`.
-* `CoxeterSystem.length_parabolicHom`: **it preserves lengths.**
-* `CoxeterSystem.parabolicHom_injective`: **it is injective.**
-* `CoxeterSystem.card_parabolic_range`: so the standard parabolic subgroup of `Set.range f` has the
-  order of `W`.
-* `CoxeterSystem.isReduced_map_iff`: a word is reduced exactly when its image is.
-* `CoxeterSystem.bruhatLE_parabolicHom_iff`: **it embeds the Bruhat order as an induced
-  suborder.**
+* {forward}`CoxeterSystem.simple_mem_parabolic_iff`: a simple reflection lies in the standard
+  parabolic subgroup of $`J` exactly when its index lies in $`J`.
+* {forward}`CoxeterSystem.range_parabolicHom`: the image of {name}`CoxeterSystem.parabolicHom` is
+  the standard parabolic subgroup of {forward_lean}`Set.range f`.
+* {forward}`CoxeterSystem.length_parabolicHom`: *it preserves lengths.*
+* {forward}`CoxeterSystem.parabolicHom_injective`: *it is injective.*
+* {forward}`CoxeterSystem.card_parabolic_range`: so the standard parabolic subgroup of
+  {forward_lean}`Set.range f` has the order of $`W`.
+* {forward}`CoxeterSystem.isReduced_map_iff`: a word is reduced exactly when its image is.
+* {forward}`CoxeterSystem.bruhatLE_parabolicHom_iff`: *it embeds the Bruhat order as an induced
+  suborder.*
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Chapter IV, §1, no. 8, Theorem 2.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge Studies in Advanced
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Chapter IV, §1, no. 8, Theorem 2.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge Studies in Advanced
   Mathematics 29 (1990), Section 5.5.
 -/
 
@@ -63,8 +68,8 @@ namespace CoxeterSystem
 
 variable {B B' W W' : Type*} [Group W] [Group W'] {M : CoxeterMatrix B} {M' : CoxeterMatrix B'}
 
-/-- **A simple reflection lies in a standard parabolic subgroup exactly when its index lies in the
-defining set.** -/
+/-- *A simple reflection lies in a standard parabolic subgroup exactly when its index lies in the
+defining set.* -/
 @[simp]
 theorem simple_mem_parabolic_iff (cs : CoxeterSystem M W) {J : Set B} {i : B} :
     cs.simple i ∈ cs.parabolic J ↔ i ∈ J := by
@@ -75,12 +80,12 @@ theorem simple_mem_parabolic_iff (cs : CoxeterSystem M W) {J : Set B} {i : B} :
   obtain rfl := hred.eq_singleton_of_wordProd_eq_simple hω
   exact hωJ i (List.mem_singleton_self i)
 
-/-- Every left descent of an element of `cs.parabolic J` has its index in `J`. -/
+/-- Every left descent of an element of {lean}`cs.parabolic J` has its index in {lean}`J`. -/
 theorem mem_of_isLeftDescent_of_mem_parabolic (cs : CoxeterSystem M W) {J : Set B} {w : W}
     (hw : w ∈ cs.parabolic J) {i : B} (hi : cs.IsLeftDescent w i) : i ∈ J :=
   cs.simple_mem_parabolic_iff.mp (cs.simple_mem_parabolic_of_isLeftDescent hw hi)
 
-/-- An element of `W_I` has minimal length in its coset modulo `W_J` when the two sets
+/-- An element of $`W_I` has minimal length in its coset modulo $`W_J` when the two sets
 of nodes are disjoint. -/
 theorem isMinimalCosetRep_of_mem_parabolic_of_disjoint (cs : CoxeterSystem M W) {I J : Set B}
     {u : W} (hu : u ∈ cs.parabolic I) (hIJ : Disjoint I J) : cs.IsMinimalCosetRep J u := by
@@ -91,8 +96,8 @@ variable (cs : CoxeterSystem M W) (cs' : CoxeterSystem M' W') {f : B → B'}
 
 variable {cs'} (hf : ∀ i j, M i j = M' (f i) (f j))
 
-/-- The image of `CoxeterSystem.parabolicHom` is the standard parabolic subgroup of
-`Set.range f`. -/
+/-- The image of {name}`CoxeterSystem.parabolicHom` is the standard parabolic subgroup of
+{lean}`Set.range f`. -/
 theorem range_parabolicHom :
     (cs.parabolicHom cs' hf).range = cs'.parabolic (Set.range f) := by
   ext w
@@ -107,8 +112,8 @@ theorem range_parabolicHom :
     obtain ⟨τ, rfl⟩ : ω ∈ Set.range (List.map f) := by rwa [Set.range_list_map]
     exact ⟨cs.wordProd τ, parabolicHom_wordProd cs hf τ⟩
 
-/-- The length in `W'` of the image of `w` is the least length of a word in `B` spelling it: a
-reduced word for it in `W'` has all of its letters in `Set.range f`. -/
+/-- The length in {lean}`W'` of the image of {lean}`w` is the least length of a word in {lean}`B`
+spelling it: a reduced word for it in {lean}`W'` has all of its letters in {lean}`Set.range f`. -/
 private theorem isLeast_length_parabolicHom (w : W) :
     IsLeast {n | ∃ ω : List B, cs.parabolicHom cs' hf (cs.wordProd ω) = cs.parabolicHom cs' hf w ∧
       ω.length = n} (cs'.length (cs.parabolicHom cs' hf w)) := by
@@ -127,8 +132,8 @@ private theorem isLeast_length_parabolicHom (w : W) :
     rw [← hω, parabolicHom_wordProd]
     exact (cs'.length_wordProd_le _).trans_eq (List.length_map _)
 
-/-- The exchange condition of `W'`, read on words in `B`: deleting a letter of a word in `B` that is
-reduced in `W'` realizes right multiplication by a right descent. -/
+/-- The exchange condition of {lean}`W'`, read on words in {lean}`B`: deleting a letter of a word in
+{lean}`B` that is reduced in {lean}`W'` realizes right multiplication by a right descent. -/
 private theorem exchange_parabolicHom (ω : List B) (i : B)
     (hlen : cs'.length (cs.parabolicHom cs' hf (cs.wordProd ω)) = ω.length)
     (hle : cs'.length (cs.parabolicHom cs' hf (cs.wordProd ω * cs.simple i)) ≤ ω.length) :
@@ -146,33 +151,35 @@ private theorem exchange_parabolicHom (ω : List B) (i : B)
   refine ⟨j, by simpa using hj, ?_⟩
   rw [parabolicHom_wordProd, hje, List.eraseIdx_map]
 
-/-- **The homomorphism `CoxeterSystem.parabolicHom` preserves lengths.** -/
+/-- *The homomorphism {name}`CoxeterSystem.parabolicHom` preserves lengths.* -/
 @[simp]
 theorem length_parabolicHom (w : W) : cs'.length (cs.parabolicHom cs' hf w) = cs.length w :=
   length_eq_of_exchange (cs := cs) _ cs'.length
     (fun i j ↦ by rw [parabolicHom_simple, parabolicHom_simple, orderOf_simple_mul_simple, hf])
     (isLeast_length_parabolicHom cs hf) (exchange_parabolicHom cs hf) w
 
-/-- **The homomorphism `CoxeterSystem.parabolicHom` is injective**: the Coxeter relations of `M`
-are the only relations among the simple reflections `s' (f i)` of `W'`. -/
+/-- *The homomorphism {name}`CoxeterSystem.parabolicHom` is injective*: the Coxeter relations of
+{lean}`M` are the only relations among the simple reflections $`s'(f(i))` of {lean}`W'`. -/
 theorem parabolicHom_injective : Function.Injective (cs.parabolicHom cs' hf) :=
   injective_of_exchange (cs := cs) _ cs'.length
     (fun i j ↦ by rw [parabolicHom_simple, parabolicHom_simple, orderOf_simple_mul_simple, hf])
     (isLeast_length_parabolicHom cs hf) (exchange_parabolicHom cs hf)
 
 include cs hf in
-/-- **The standard parabolic subgroup of `Set.range f` has the order of `W`**: it is the injective
-image of `CoxeterSystem.parabolicHom`. -/
+/-- *The standard parabolic subgroup of {lean}`Set.range f` has the order of {lean}`W`*: it is the
+injective image of {name}`CoxeterSystem.parabolicHom`. -/
 theorem card_parabolic_range : Nat.card (cs'.parabolic (Set.range f)) = Nat.card W := by
   rw [← range_parabolicHom cs hf]
   exact (Nat.card_congr (MonoidHom.ofInjective (parabolicHom_injective cs hf)).toEquiv).symm
 
 include hf in
-/-- A word in `B` is reduced exactly when its image under `f` is reduced in `W'`. -/
+/-- A word in {lean}`B` is reduced exactly when its image under {lean}`f` is reduced in {lean}`W'`.
+-/
 theorem isReduced_map_iff {ω : List B} : cs'.IsReduced (ω.map f) ↔ cs.IsReduced ω := by
   rw [IsReduced, IsReduced, ← parabolicHom_wordProd cs hf, length_parabolicHom, List.length_map]
 
-/-- **The homomorphism `CoxeterSystem.parabolicHom` preserves and reflects the Bruhat order.** -/
+/-- *The homomorphism {name}`CoxeterSystem.parabolicHom` preserves and reflects the Bruhat order.*
+-/
 @[simp]
 theorem bruhatLE_parabolicHom_iff {u w : W} :
     cs'.BruhatLE (cs.parabolicHom cs' hf u) (cs.parabolicHom cs' hf w) ↔ cs.BruhatLE u w := by

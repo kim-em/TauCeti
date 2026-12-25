@@ -11,12 +11,15 @@ import TauCeti.Algebra.Module.Torsion.Basic
 import TauCeti.Data.ZMod.Torsion
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.LinearAlgebra.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite abelian groups of prime-power exponent and given rank
 
-A finite abelian group killed by `p ^ k`, of order `p ^ (r * k)`, and with exactly `p ^ r`
-elements killed by `p` is the product of `r` cyclic groups of order `p ^ k`.  This is the
+A finite abelian group killed by $`p^k`, of order $`p^{r \cdot k}`, and with exactly $`p^r`
+elements killed by $`p` is the product of $`r` cyclic groups of order $`p^k`.  This is the
 homogeneous prime-power case of the structure theorem for finite abelian groups, and the
 rank-two case is recorded separately.
 
@@ -25,8 +28,9 @@ explicit generators.  It determines both the number of cyclic factors and their 
 
 ## Main result
 
-* `TauCeti.AddCommGroup.nonempty_addEquiv_pi_zmod_primePow`: the rank-`r` characterisation.
-* `TauCeti.AddCommGroup.nonempty_addEquiv_prod_zmod_primePow`: the rank-two case.
+* {forward}`TauCeti.AddCommGroup.nonempty_addEquiv_pi_zmod_primePow`: the rank-$`r`
+  characterisation.
+* {forward}`TauCeti.AddCommGroup.nonempty_addEquiv_prod_zmod_primePow`: the rank-two case.
 -/
 
 public section
@@ -37,9 +41,9 @@ open scoped DirectSum
 
 variable {G : Type*} [AddCommGroup G]
 
-/-- **Rank-`r` prime-power characterisation.** An abelian group killed by `p ^ k`, with
-order `p ^ (r * k)` and `p ^ r` elements killed by `p`, is additively equivalent to
-`Fin r → ZMod (p ^ k)`. -/
+/-- *Rank-{lean}`r` prime-power characterisation.* An abelian group killed by $`p^k`, with
+order $`p^{r \cdot k}` and $`p^r` elements killed by {lean}`p`, is additively equivalent to
+{lean}`Fin r → ZMod (p ^ k)`. -/
 theorem nonempty_addEquiv_pi_zmod_primePow {p k r : ℕ} (hp : p.Prime)
     (hpow : ∀ x : G, p ^ k • x = 0)
     (hcard : Nat.card G = p ^ (r * k))
@@ -105,9 +109,9 @@ theorem nonempty_addEquiv_pi_zmod_primePow {p k r : ℕ} (hp : p.Prime)
       (ZMod.ringEquivCongr (by rw [ha i, ha_eq i])).toAddEquiv) |>.trans
       (AddEquiv.arrowCongr e (AddEquiv.refl (ZMod (p ^ k))))⟩
 
-/-- **Rank-two prime-power characterisation.** An abelian group killed by `p ^ k`, with
-order `p ^ (2 * k)` and `p ^ 2` elements killed by `p`, is additively equivalent to
-`ZMod (p ^ k) × ZMod (p ^ k)`. -/
+/-- *Rank-two prime-power characterisation.* An abelian group killed by $`p^k`, with
+order $`p^{2 \cdot k}` and $`p^2` elements killed by {lean}`p`, is additively equivalent to
+{lean}`ZMod (p ^ k) × ZMod (p ^ k)`. -/
 theorem nonempty_addEquiv_prod_zmod_primePow {p k : ℕ} (hp : p.Prime)
     (hpow : ∀ x : G, p ^ k • x = 0)
     (hcard : Nat.card G = p ^ (2 * k))

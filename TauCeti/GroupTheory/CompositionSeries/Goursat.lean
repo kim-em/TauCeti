@@ -7,18 +7,21 @@ module
 
 public import TauCeti.GroupTheory.CompositionSeries.JordanHolder
 import Mathlib.GroupTheory.Goursat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdirect products and composition factors
 
-Let `G` and `H` be finite groups and let `I ≤ G × H` project onto both factors.
-Goursat's lemma (`Subgroup.goursat_surjective`) gives isomorphic quotients of `G` and `H`.
+Let $`G` and $`H` be finite groups and let $`I \le G \times H` project onto both factors.
+Goursat's lemma ({name}`Subgroup.goursat_surjective`) gives isomorphic quotients of $`G` and $`H`.
 Every composition factor of this common quotient occurs in both groups by
-`TauCeti.compositionFactors_quotient_add`.
+{name}`TauCeti.compositionFactors_quotient_add`.
 
-* `Subgroup.eq_top_of_mem_compositionFactors_quotient_left` proves `I = ⊤` if a fixed
-  isomorphism class occurs in every nontrivial quotient of `G` and is absent from `H`.
-* `Subgroup.eq_top_of_mem_compositionFactors_quotient_right` exchanges `G` and `H`.
+* {forward}`Subgroup.eq_top_of_mem_compositionFactors_quotient_left` proves $`I = \top` if a fixed
+  isomorphism class occurs in every nontrivial quotient of $`G` and is absent from $`H`.
+* {forward}`Subgroup.eq_top_of_mem_compositionFactors_quotient_right` exchanges $`G` and $`H`.
 
 Neither group needs to be perfect. In particular the criterion can apply to the joint
 image of two representations even when one image is solvable.
@@ -27,7 +30,7 @@ image of two representations even when one image is solvable.
 
 For the Goursat argument in residual monodromy, see the following proofs.
 
-* Qian, *Potential automorphy for GLₙ*, arXiv:2104.09761v1, Proposition 3.7.
+* Qian, _Potential automorphy for GLₙ_, arXiv:2104.09761v1, Proposition 3.7.
 * Boxer–Calegari–Gee–Newton–Thorne, *The Ramanujan and Sato–Tate conjectures for Bianchi
   modular forms*, arXiv:2309.15880v3, Proposition 4.4.2.
 * Barnet-Lamb–Geraghty–Harris–Taylor, *A family of Calabi–Yau varieties and potential
@@ -44,7 +47,8 @@ variable {G H : Type*} [Group G] [Group H] [Finite G] [Finite H]
   (I : Subgroup (G × H)) {c : IsoClass}
 
 /-- A subdirect product of finite groups is the full product if the same composition factor
-`c` occurs in every nontrivial quotient of the left group and is absent from the right group. -/
+{lean}`c` occurs in every nontrivial quotient of the left group and is absent from the right group.
+-/
 theorem eq_top_of_mem_compositionFactors_quotient_left
     (h₁ : Surjective (Prod.fst ∘ I.subtype)) (h₂ : Surjective (Prod.snd ∘ I.subtype))
     (hG : ∀ (N : Subgroup G) [N.Normal], Nontrivial (G ⧸ N) → c ∈ compositionFactors (G ⧸ N))
@@ -64,7 +68,8 @@ theorem eq_top_of_mem_compositionFactors_quotient_left
   exact top_unique hle
 
 /-- A subdirect product of finite groups is the full product if the same composition factor
-`c` occurs in every nontrivial quotient of the right group and is absent from the left group. -/
+{lean}`c` occurs in every nontrivial quotient of the right group and is absent from the left group.
+-/
 theorem eq_top_of_mem_compositionFactors_quotient_right
     (h₁ : Surjective (Prod.fst ∘ I.subtype)) (h₂ : Surjective (Prod.snd ∘ I.subtype))
     (hH : ∀ (N : Subgroup H) [N.Normal], Nontrivial (H ⧸ N) → c ∈ compositionFactors (H ⧸ N))

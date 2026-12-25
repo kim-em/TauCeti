@@ -7,35 +7,41 @@ module
 
 public import TauCeti.GroupTheory.CrossedCocycle.Basic
 public import TauCeti.RepresentationTheory.Homological.ContCohomology.Nonabelian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous crossed cocycles and nonabelian first cohomology
 
-Let a topological group `Γ` act on a topological group `H` through `α : Γ →* MulAut H`, and
-suppose this action is also recorded as a `MulDistribMulAction Γ H` agreeing with `α`. The
-cocycles of `TauCeti.NonabelianH1.Cocycle Γ H` are exactly the continuous crossed cocycles
-`TauCeti.CrossedCocycle α`, and under this identification the cohomology relation of
-`TauCeti.NonabelianH1` is gauge equivalence: `f ≈ f'` exactly when `f'` is the gauge of `f` by some
-`h : H`. The cohomologous cocycle `g ↦ a⁻¹ * f g * g • a` of `TauCeti.NonabelianH1` is the gauge
-by `a⁻¹`. Hence `TauCeti.NonabelianH1 Γ H` is the set of gauge orbits of continuous crossed
-cocycles.
+Let a topological group $`\Gamma` act on a topological group $`H` through a monoid homomorphism
+$`\alpha` from $`\Gamma` to {name}`MulAut` $`H`, and suppose this action is also recorded as a
+{name}`MulDistribMulAction` of $`\Gamma` on $`H` agreeing with $`\alpha`. The cocycles of
+{name}`TauCeti.NonabelianH1.Cocycle` for $`\Gamma` and $`H` are exactly the continuous crossed
+cocycles {name}`TauCeti.CrossedCocycle` of $`\alpha`, and under this identification the cohomology
+relation of {name}`TauCeti.NonabelianH1` is gauge equivalence: $`f \approx f'` exactly when $`f'`
+is the gauge of $`f` by some $`h : H`. The cohomologous cocycle
+$`g \mapsto a^{-1} \cdot f(g) \cdot (g \bullet a)` of {name}`TauCeti.NonabelianH1` is the gauge by
+$`a^{-1}`. Hence {name}`TauCeti.NonabelianH1` for $`\Gamma` and $`H` is the set of gauge orbits of
+continuous crossed cocycles.
 
-When `Γ` is discrete every crossed cocycle is continuous, whatever the topology on `H`, so all
-crossed cocycles are cocycles of `TauCeti.NonabelianH1`.
+When $`\Gamma` is discrete every crossed cocycle is continuous, whatever the topology on $`H`, so
+all crossed cocycles are cocycles of {name}`TauCeti.NonabelianH1`.
 
 ## Main definitions
 
-* `TauCeti.CrossedCocycle.continuousNonabelianCocycleEquiv`: continuous crossed cocycles are the
-  cocycles of `TauCeti.NonabelianH1`.
-* `TauCeti.CrossedCocycle.nonabelianCocycleEquiv`: crossed cocycles of a discrete group are the
-  cocycles of `TauCeti.NonabelianH1`.
+* {forward}`TauCeti.CrossedCocycle.continuousNonabelianCocycleEquiv`: continuous crossed cocycles
+  are the cocycles of {name}`TauCeti.NonabelianH1`.
+* {forward}`TauCeti.CrossedCocycle.nonabelianCocycleEquiv`: crossed cocycles of a discrete group are
+  the cocycles of {name}`TauCeti.NonabelianH1`.
 
 ## Main results
 
-* `TauCeti.CrossedCocycle.continuousNonabelianCocycleEquiv_equiv_iff` and
-  `TauCeti.CrossedCocycle.nonabelianCocycleEquiv_equiv_iff`: the cohomology relation corresponds
-  to gauge equivalence; with `TauCeti.NonabelianH1.mk_eq_mk_iff`, two crossed cocycles have the
-  same class in `TauCeti.NonabelianH1 Γ H` exactly when they are gauge equivalent.
+* {forward}`TauCeti.CrossedCocycle.continuousNonabelianCocycleEquiv_equiv_iff` and
+  {forward}`TauCeti.CrossedCocycle.nonabelianCocycleEquiv_equiv_iff`: the cohomology relation
+  corresponds to gauge equivalence; with {name}`TauCeti.NonabelianH1.mk_eq_mk_iff`, two crossed
+  cocycles have the same class in {name}`TauCeti.NonabelianH1` for $`\Gamma` and $`H` exactly when
+  they are gauge equivalent.
 -/
 
 public section
@@ -47,8 +53,8 @@ namespace CrossedCocycle
 variable {Γ H : Type*} [Group Γ] [Group H] [TopologicalSpace Γ] [TopologicalSpace H]
   [MulDistribMulAction Γ H] {α : Γ →* MulAut H} (hα : ∀ γ x, α γ x = γ • x)
 
-/-- Continuous crossed cocycles of `Γ` for `α` are the cocycles of `TauCeti.NonabelianH1` for an
-action `•` agreeing with `α`. -/
+/-- Continuous crossed cocycles of {lean}`Γ` for {lean}`α` are the cocycles of
+{name}`TauCeti.NonabelianH1` for an action {lean}`(· • · : Γ → H → H)` agreeing with {lean}`α`. -/
 def continuousNonabelianCocycleEquiv :
     {c : CrossedCocycle α // Continuous c} ≃ NonabelianH1.Cocycle Γ H where
   toFun c := ⟨c.val, c.property, fun γ δ ↦ by rw [c.val.apply_mul, hα]⟩
@@ -66,8 +72,8 @@ theorem coe_continuousNonabelianCocycleEquiv_symm_apply (f : NonabelianH1.Cocycl
     ((continuousNonabelianCocycleEquiv hα).symm f : CrossedCocycle α) = f.toCrossedCocycle hα :=
   (rfl)
 
-/-- The cohomology relation of `TauCeti.NonabelianH1` is gauge equivalence of continuous crossed
-cocycles. -/
+/-- The cohomology relation of {name}`TauCeti.NonabelianH1` is gauge equivalence of continuous
+crossed cocycles. -/
 theorem continuousNonabelianCocycleEquiv_equiv_iff
     {c c' : {c : CrossedCocycle α // Continuous c}} :
     continuousNonabelianCocycleEquiv hα c ≈ continuousNonabelianCocycleEquiv hα c' ↔
@@ -81,8 +87,9 @@ theorem continuousNonabelianCocycleEquiv_equiv_iff
 
 variable [DiscreteTopology Γ]
 
-/-- Crossed cocycles of a discrete group `Γ` for `α` are the cocycles of `TauCeti.NonabelianH1`
-for an action `•` agreeing with `α`: continuity is automatic. -/
+/-- Crossed cocycles of a discrete group {lean}`Γ` for {lean}`α` are the cocycles of
+{name}`TauCeti.NonabelianH1` for an action {lean}`(· • · : Γ → H → H)` agreeing with {lean}`α`:
+continuity is automatic. -/
 def nonabelianCocycleEquiv : CrossedCocycle α ≃ NonabelianH1.Cocycle Γ H :=
   (Equiv.subtypeUnivEquiv fun _ ↦ continuous_of_discreteTopology).symm.trans
     (continuousNonabelianCocycleEquiv hα)
@@ -97,7 +104,7 @@ theorem nonabelianCocycleEquiv_symm_apply (f : NonabelianH1.Cocycle Γ H) :
     (nonabelianCocycleEquiv hα).symm f = f.toCrossedCocycle hα :=
   (rfl)
 
-/-- The cohomology relation of `TauCeti.NonabelianH1` is gauge equivalence of crossed
+/-- The cohomology relation of {name}`TauCeti.NonabelianH1` is gauge equivalence of crossed
 cocycles. -/
 theorem nonabelianCocycleEquiv_equiv_iff {c c' : CrossedCocycle α} :
     nonabelianCocycleEquiv hα c ≈ nonabelianCocycleEquiv hα c' ↔ ∃ h : H, h • c = c' :=

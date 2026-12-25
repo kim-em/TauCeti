@@ -15,84 +15,105 @@ import TauCeti.GroupTheory.DoubleCoset.Finite
 public import TauCeti.Topology.Algebra.Group.LocallyConstant
 import TauCeti.Topology.Algebra.Group.OpenSubgroup.FiniteIndex
 import TauCeti.Topology.Algebra.Group.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted class sums and class integrals
 
-Let `G` be a group with subgroups `Γ` and `K`. For `f : G → W` with values in a `ℚ`-vector space,
-left invariant under `Γ` and right invariant under `K`, the **class sum** is
+Let $`G` be a group with subgroups $`\Gamma` and $`K`. For $`f : G \to W` with values in a
+$`\mathbb{Q}`-vector space, left invariant under $`\Gamma` and right invariant under $`K`, the
+*class sum* is
 
-`S_{Γ,K}(f) = ∑_{Γ g K} f(g) / #Γ_g`,  `Γ_g = Γ ∩ g K g⁻¹`,
+$`S_{\Gamma,K}(f) = \sum_{\Gamma g K} f(g) / \#\Gamma_g`,  $`\Gamma_g = \Gamma \cap g K g^{-1}`,
 
-the sum over the double cosets `Γ \ G / K` (`TauCeti.doubleCosetClassSum`). A class with infinite
-stabiliser has weight `0`. Through the bijection of `Γ \ G / K` with the orbits of `K` on `G ⧸ Γ`,
-it is the weighted orbit sum `TauCeti.orbitSum` of the induced function on the orbit space
-(`TauCeti.doubleCosetClassSum_eq_orbitSum`), and `S_{Γ,K}(1)` is the mass
-`TauCeti.orbitMass K (G ⧸ Γ)`.
+the sum over the double cosets $`\Gamma \backslash G / K` ({forward}`TauCeti.doubleCosetClassSum`).
+A class with infinite stabiliser has weight $`0`. Through the bijection of
+$`\Gamma \backslash G / K` with the orbits of $`K` on $`G / \Gamma`, it is the weighted orbit sum
+{name}`TauCeti.orbitSum` of the induced function on the orbit space
+({forward}`TauCeti.doubleCosetClassSum_eq_orbitSum`), and $`S_{\Gamma,K}(1)` is the mass
+$`\operatorname{orbitMass}(K, G / \Gamma)`.
 
-**Change of level** (`TauCeti.doubleCosetClassSum_comp_mul_right`): if `a⁻¹ K' a ⊂ K` has finite
-index, then `S_{Γ,K'}(g ↦ f(g a)) = [K : a⁻¹ K' a] · S_{Γ,K}(f)`. Above the class of `g a` the
-classes of `K'` are the orbits of `Γ_g` on `K / a⁻¹ K' a`, and the orbit-stabiliser count gives the
-index; this is the index formula `TauCeti.orbitSum_comp_map_of_le` transported along conjugation by
-`a`.
+*Change of level* ({forward}`TauCeti.doubleCosetClassSum_comp_mul_right`): if
+$`a^{-1} K' a \subset K` has finite index, then
+$`S_{\Gamma,K'}(g \mapsto f(g a)) = [K : a^{-1} K' a] \cdot S_{\Gamma,K}(f)`. Above the class of
+$`g a` the classes of $`K'` are the orbits of $`\Gamma_g` on $`K / a^{-1} K' a`, and the
+orbit-stabiliser count gives the index; this is the index formula
+{name}`TauCeti.orbitSum_comp_map_of_le` transported along conjugation by $`a`.
 
-**Positivity** (`TauCeti.doubleCosetClassSum_pos`, `TauCeti.classIntegral_pos`): with finitely
-many classes, a nonnegative function positive at a point with finite stabiliser has positive class
-sum and class integral.
+*Positivity* ({forward}`TauCeti.doubleCosetClassSum_pos`, {forward}`TauCeti.classIntegral_pos`):
+with finitely many classes, a nonnegative function positive at a point with finite stabiliser has
+positive class sum and class integral.
 
-**Integrality** (`AddSubmonoid.nsmul_doubleCosetClassSum_mem`): the stabiliser orders `#Γ_g` are
-the only denominators, so if `A` is a common multiple of all of them, then `A • S_{Γ,K}(f)` is a
-sum of natural multiples of values of `f` and lies in every additive submonoid containing those
-values. Classes with infinite stabiliser have weight `0`, so no finiteness assumption is needed.
+*Integrality* ({forward}`AddSubmonoid.nsmul_doubleCosetClassSum_mem`): the stabiliser orders
+$`\#\Gamma_g` are the only denominators, so if $`A` is a common multiple of all of them, then
+$`A \cdot S_{\Gamma,K}(f)` is a sum of natural multiples of values of $`f` and lies in every
+additive submonoid containing those values. Classes with infinite stabiliser have weight $`0`, so no
+finiteness assumption is needed.
 
-**Unfolding along an orbit** (`TauCeti.doubleCosetClassSum_ncard_orbit_inter`): if `G` acts on a
-type `X` and `ι : H →* G` embeds `H` onto `MulAction.stabilizer G e`, then the class sum for
-`(Γ, K)` of the intersection count `#(Γ • e ∩ g K • e)` equals the mass
-`orbitMass (K.comap ι) (H ⧸ Γ.comap ι)` of the preimage subgroups in `H` (with
-`TauCeti.doubleCosetClassSum_ncard_orbit_inter_stabilizer` for `H = stabilizer G e`), requiring
-only finiteness of the double cosets in `H` and of the Mackey subgroups at `ι h`.
+*Unfolding along an orbit* ({forward}`TauCeti.doubleCosetClassSum_ncard_orbit_inter`): if $`G` acts
+on a type $`X` and a monoid homomorphism $`\iota` from $`H` to $`G` embeds $`H` onto
+{name}`MulAction.stabilizer` of $`e` in $`G`, then the class sum for $`(\Gamma, K)` of the
+intersection count $`\#(\Gamma \cdot e \cap g K \cdot e)` equals the mass
+$`\operatorname{orbitMass}(\iota^{-1}(K), H / \iota^{-1}(\Gamma))` of the preimage subgroups in $`H`
+(with {forward}`TauCeti.doubleCosetClassSum_ncard_orbit_inter_stabilizer` for
+$`H = \operatorname{stabilizer}(G, e)`), requiring only finiteness of the double cosets in $`H` and
+of the Mackey subgroups at $`\iota h`.
 
-For a topological group, the pair `(Γ, K)` has **finite type**
-(`TauCeti.HasFiniteType Γ K`) if `K` is compact and open, `Γ \ G / K` is finite and every `Γ_g`
-is finite. For `f` left `Γ`-invariant and fixed on the right by an open subgroup, the **class
-integral** `I_{Γ,K}(f) = [K : J]⁻¹ S_{Γ,J}(f)` (`TauCeti.classIntegral`), computed at any open
-`J ⊂ K` fixing `f` (`TauCeti.classIntegral_eq_inv_relIndex_smul_doubleCosetClassSum`), is the
-integral of `f` over `Γ \ G` for the Haar measure with `vol K = 1`. It is additive, commutes with
-additive maps of the values, and is invariant under right translation
-(`TauCeti.classIntegral_comp_mul_right`).
+For a topological group, the pair $`(\Gamma, K)` has *finite type*
+({forward_lean}`TauCeti.HasFiniteType Γ K`) if $`K` is compact and open,
+$`\Gamma \backslash G / K` is finite and every $`\Gamma_g` is finite. For $`f` left
+$`\Gamma`-invariant and fixed on the right by an open subgroup, the *class integral*
+$`I_{\Gamma,K}(f) = [K : J]^{-1} S_{\Gamma,J}(f)` ({forward}`TauCeti.classIntegral`), computed at
+any open $`J \subset K` fixing $`f`
+({forward}`TauCeti.classIntegral_eq_inv_relIndex_smul_doubleCosetClassSum`), is the integral of $`f`
+over $`\Gamma \backslash G` for the Haar measure with $`\operatorname{vol} K = 1`. It is additive,
+commutes with additive maps of the values, and is invariant under right translation
+({forward}`TauCeti.classIntegral_comp_mul_right`).
 
 ## Main definitions
 
-* `TauCeti.doubleCosetClassSum Γ K f`: the weighted class sum `∑_{Γ g K} f(g) / #(Γ ∩ g K g⁻¹)`.
-* `TauCeti.HasFiniteType Γ K`: `(Γ, K)` has finite type.
-* `TauCeti.classIntegral Γ K f`: the class integral `[K : J]⁻¹ S_{Γ,J}(f)`,
-  `J = K ∩ rightTranslationStabilizer f`, where `TauCeti.rightTranslationStabilizer f` (from
-  `TauCeti.Topology.Algebra.Group.LocallyConstant`) is the subgroup of `k` with `f (g * k) = f g`
-  for all `g`.
+* {forward_lean}`TauCeti.doubleCosetClassSum Γ K f`: the weighted class sum
+  $`\sum_{\Gamma g K} f(g) / \#(\Gamma \cap g K g^{-1})`.
+* {forward_lean}`TauCeti.HasFiniteType Γ K`: $`(\Gamma, K)` has finite type.
+* {forward_lean}`TauCeti.classIntegral Γ K f`: the class integral $`[K : J]^{-1} S_{\Gamma,J}(f)`,
+  $`J = K \cap \operatorname{rightTranslationStabilizer}(f)`, where
+  {name}`TauCeti.rightTranslationStabilizer` of $`f` (from
+  {module}`TauCeti.Topology.Algebra.Group.LocallyConstant`) is the subgroup of $`k` with
+  $`f(g \cdot k) = f(g)` for all $`g`.
 
 ## References
 
-* G. Shimura, *Introduction to the arithmetic theory of automorphic functions*, Princeton
+* G. Shimura, _Introduction to the arithmetic theory of automorphic functions_, Princeton
   University Press, 1971, ch. 3.
-* B. Gross, *Algebraic modular forms*, Israel J. Math. 113 (1999), 61–93.
-* M. Greenberg and J. Voight, *Lattice methods for algebraic modular forms on classical groups*,
-  in *Computations with modular forms*, Springer, 2014.
+* B. Gross, _Algebraic modular forms_, Israel J. Math. 113 (1999), 61–93.
+* M. Greenberg and J. Voight, _Lattice methods for algebraic modular forms on classical groups_,
+  in _Computations with modular forms_, Springer, 2014.
 
 The definitions and the statements of change of level and of the properties of the class integral
-are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-Anthropic PBC), `src/Lib/Adelic/Hecke/Basic.lean` (`New.classSum`, `New.classAut`,
-`New.classSum_eq_finsum_of_rep`) and `src/Lib/Adelic/Hecke/ClassSums.lean` (`New.HasFiniteType`,
-`New.classIntegral`, `New.classSum_eq_relIndex_smul`,
-`New.classIntegral_eq_classSum_mul`, `New.classIntegral_sum`, `New.classIntegral_add`,
-`New.classIntegral_map_mul_right`, `New.classSum_pos`, `New.classSum_ite_card_classAut`,
-`New.classSum_card_orbit`);
-the proofs here go through the weighted orbit sums of `TauCeti/GroupTheory/DoubleCoset/Mass.lean`,
-and `TauCeti.doubleCosetClassSum_ncard_orbit_inter` is generalized here to purely algebraic `ℚ`
-class sums without topology or finiteness of `Γ \ G / K`.
-`AddSubmonoid.nsmul_doubleCosetClassSum_mem` is `New.smul_classSum_mem` in
-`src/Lib/Adelic/Hecke/ClassSums.lean` of leanprover-community/riemann-hypothesis at bc0e48a9c6
-(Apache 2.0; it descends from https://github.com/lsernau/grh-lean), used there for
-`New.Rows.weylGauge_classSum_le_one` in `src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean`.
+are adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
+PBC), the file src/Lib/Adelic/Hecke/Basic.lean (New.classSum, New.classAut, the source's lemma on
+representatives) and the file src/Lib/Adelic/Hecke/ClassSums.lean (New.HasFiniteType,
+New.classIntegral, the source's change-of-level lemma, the source's expression of the class integral
+through the class sum, [New.classIntegral\_sum][ClassSums-383],
+[New.classIntegral\_add][ClassSums-430], [New.classIntegral\_map\_mul\_right][ClassSums-440],
+[New.classSum\_pos][ClassSums-235], [New.classSum\_ite\_card\_classAut][ClassSums-483],
+[New.classSum\_card\_orbit][ClassSums-505]); the proofs here go through the weighted orbit sums of
+{module}`TauCeti.GroupTheory.DoubleCoset.Mass`, and
+{forward}`TauCeti.doubleCosetClassSum_ncard_orbit_inter` is generalized here to purely algebraic
+$`\mathbb{Q}` class sums without topology or finiteness of $`\Gamma \backslash G / K`.
+{forward}`AddSubmonoid.nsmul_doubleCosetClassSum_mem` is the source's integrality lemma in the file
+src/Lib/Adelic/Hecke/ClassSums.lean of leanprover-community/riemann-hypothesis at bc0e48a9c6 (Apache
+2.0; it descends from https://github.com/lsernau/grh-lean), used there for the source's Weyl gauge
+bound on class sums in the file src/Lib/Adelic/AutomorphicForms/PAdicGauge.lean.
+
+[ClassSums-235]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Hecke/ClassSums.lean#L235
+[ClassSums-383]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Hecke/ClassSums.lean#L383
+[ClassSums-430]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Hecke/ClassSums.lean#L430
+[ClassSums-440]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Hecke/ClassSums.lean#L440
+[ClassSums-483]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Hecke/ClassSums.lean#L483
+[ClassSums-505]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/Hecke/ClassSums.lean#L505
 -/
 
 public section
@@ -109,11 +130,12 @@ section ClassSum
 
 variable (Γ K : Subgroup G)
 
-/-- **The weighted class sum** `S_{Γ,K}(f) = ∑_{Γ g K} f(g) / #(Γ ∩ g K g⁻¹)` over the double
-cosets `Γ \ G / K`, evaluated at the chosen representatives. A class with infinite stabiliser has
-weight `0`, and the sum is `0` when its summand has infinite support. For `f` left invariant under
-`Γ` and right invariant under `K` any representatives serve
-(`TauCeti.doubleCosetClassSum_eq_finsum`). -/
+/-- *The weighted class sum*
+$`S_{\Gamma,K}(f) = \sum_{\Gamma g K} f(g) / \#(\Gamma \cap g K g^{-1})` over the double cosets
+$`\Gamma \backslash G / K`, evaluated at the chosen representatives. A class with infinite
+stabiliser has weight $`0`, and the sum is $`0` when its summand has infinite support. For {lean}`f`
+left invariant under {lean}`Γ` and right invariant under {lean}`K` any representatives serve
+({forward}`TauCeti.doubleCosetClassSum_eq_finsum`). -/
 noncomputable def doubleCosetClassSum (f : G → W) : W :=
   ∑ᶠ q : DoubleCoset.Quotient (Γ : Set G) K,
     (Nat.card (mackeySubgroup q.out K Γ) : ℚ)⁻¹ • f q.out
@@ -125,9 +147,10 @@ theorem doubleCosetClassSum_def (f : G → W) :
 
 variable {Γ K}
 
-/-- **Weighted sums over representatives are weighted orbit sums.** If `F` is a function on the
-orbits of `K` on `G ⧸ Γ` with `F (K g⁻¹ Γ) = f g` for every `g`, and `c q` represents the double
-coset `q`, then `∑_q f(c q) / #Γ_{c q} = ∑_x c(x)⁻¹ F(x)`. -/
+/-- *Weighted sums over representatives are weighted orbit sums.* If {lean}`F` is a function on the
+orbits of {lean}`K` on $`G / \Gamma` with $`F(K g^{-1} \Gamma) = f(g)` for every $`g`, and $`c(q)`
+represents the double coset $`q`, then $`\sum_q f(c(q)) / \#\Gamma_{c(q)} = \sum_x c(x)^{-1} F(x)`.
+-/
 theorem finsum_inv_natCard_mackeySubgroup_smul_eq_orbitSum {f : G → W}
     (F : orbitRel.Quotient K (G ⧸ Γ) → W)
     (hF : ∀ g : G, F (Quotient.mk'' ((g⁻¹ : G) : G ⧸ Γ)) = f g)
@@ -139,15 +162,17 @@ theorem finsum_inv_natCard_mackeySubgroup_smul_eq_orbitSum {f : G → W}
   rw [cardStabilizerOnOrbit_doubleCosetQuotientEquivOrbitRelQuotient_mk,
     natCard_mackeySubgroup_inv_subgroupOf, doubleCosetQuotientEquivOrbitRelQuotient_mk, hF]
 
-/-- **The class sum as a weighted orbit sum.** If `F` is a function on the orbits of `K` on
-`G ⧸ Γ` with `F (K g⁻¹ Γ) = f g` for every `g`, then `S_{Γ,K}(f) = ∑_x c(x)⁻¹ F(x)`. -/
+/-- *The class sum as a weighted orbit sum.* If {lean}`F` is a function on the orbits of {lean}`K`
+on $`G / \Gamma` with $`F(K g^{-1} \Gamma) = f(g)` for every $`g`, then
+$`S_{\Gamma,K}(f) = \sum_x c(x)^{-1} F(x)`. -/
 theorem doubleCosetClassSum_eq_orbitSum {f : G → W} (F : orbitRel.Quotient K (G ⧸ Γ) → W)
     (hF : ∀ g : G, F (Quotient.mk'' ((g⁻¹ : G) : G ⧸ Γ)) = f g) :
     doubleCosetClassSum Γ K f = orbitSum K (G ⧸ Γ) F :=
   finsum_inv_natCard_mackeySubgroup_smul_eq_orbitSum F hF (fun q ↦ q.out) DoubleCoset.out_eq'
 
-/-- A function that is left invariant under `Γ` and right invariant under `K` induces a function
-on the orbits of `K` on `G ⧸ Γ`, with value `f g` at the orbit of `g⁻¹ Γ`. -/
+/-- A function that is left invariant under {lean}`Γ` and right invariant under {lean}`K` induces a
+function on the orbits of {lean}`K` on $`G / \Gamma`, with value $`f(g)` at the orbit of
+$`g^{-1} \Gamma`. -/
 theorem exists_orbitRelQuotient_apply_eq {X : Type*} {f : G → X}
     (hl : ∀ γ ∈ Γ, ∀ g, f (γ * g) = f g)
     (hr : ∀ k ∈ K, ∀ g, f (g * k) = f g) :
@@ -159,8 +184,9 @@ theorem exists_orbitRelQuotient_apply_eq {X : Type*} {f : G → X}
   obtain ⟨γ, hγ, k, hk, h⟩ := DoubleCoset.mk_out_eq_mul Γ K g
   rw [h, hr k hk, hl γ hγ]
 
-/-- **Any representatives serve.** For `f` left invariant under `Γ` and right invariant under `K`,
-and any representatives `c q` of the double cosets, `S_{Γ,K}(f) = ∑_q f(c q) / #Γ_{c q}`. -/
+/-- *Any representatives serve.* For {lean}`f` left invariant under {lean}`Γ` and right invariant
+under {lean}`K`, and any representatives $`c(q)` of the double cosets,
+$`S_{\Gamma,K}(f) = \sum_q f(c(q)) / \#\Gamma_{c(q)}`. -/
 theorem doubleCosetClassSum_eq_finsum {f : G → W} (hl : ∀ γ ∈ Γ, ∀ g, f (γ * g) = f g)
     (hr : ∀ k ∈ K, ∀ g, f (g * k) = f g) (c : DoubleCoset.Quotient (Γ : Set G) K → G)
     (hc : ∀ q, DoubleCoset.mk Γ K (c q) = q) :
@@ -170,15 +196,15 @@ theorem doubleCosetClassSum_eq_finsum {f : G → W} (hl : ∀ γ ∈ Γ, ∀ g, 
   rw [doubleCosetClassSum_eq_orbitSum F hF,
     finsum_inv_natCard_mackeySubgroup_smul_eq_orbitSum F hF c hc]
 
-/-- The class sum of the constant `1` is the mass of the class set. -/
+/-- The class sum of the constant $`1` is the mass of the class set. -/
 theorem doubleCosetClassSum_one :
     doubleCosetClassSum Γ K (fun _ ↦ (1 : ℚ)) = orbitMass K (G ⧸ Γ) := by
   rw [orbitMass_eq_finsum_doubleCoset (fun q ↦ q.out) DoubleCoset.out_eq', doubleCosetClassSum_def]
   simp
 
-/-- **Change of level and of variable.** Let `f` be left invariant under `Γ` and right invariant
-under `K`, and let `a⁻¹ K' a ⊂ K` have finite index. Then
-`S_{Γ,K'}(g ↦ f (g a)) = [K : a⁻¹ K' a] · S_{Γ,K}(f)`. -/
+/-- *Change of level and of variable.* Let {lean}`f` be left invariant under {lean}`Γ` and right
+invariant under {lean}`K`, and let $`a^{-1} K' a \subset K` have finite index. Then
+$`S_{\Gamma,K'}(g \mapsto f(g a)) = [K : a^{-1} K' a] \cdot S_{\Gamma,K}(f)`. -/
 theorem doubleCosetClassSum_comp_mul_right {K' : Subgroup G} {f : G → W}
     (hl : ∀ γ ∈ Γ, ∀ g, f (γ * g) = f g) (hr : ∀ k ∈ K, ∀ g, f (g * k) = f g) (a : G)
     (hle : MulAut.conj a⁻¹ • K' ≤ K) [(MulAut.conj a⁻¹ • K').IsFiniteRelIndex K] :
@@ -199,8 +225,9 @@ theorem doubleCosetClassSum_comp_mul_right {K' : Subgroup G} {f : G → W}
   rw [Function.comp_apply, MulAction.orbitRelQuotientCongr_mk, Function.comp_apply, ← hF (g * a)]
   simp [e, π, mul_inv_rev]
 
-/-- **Change of level.** For `f` left invariant under `Γ` and right invariant under `K`, and
-`J ⊂ K` of finite index, `S_{Γ,J}(f) = [K : J] · S_{Γ,K}(f)`. -/
+/-- *Change of level.* For {lean}`f` left invariant under {lean}`Γ` and right invariant under
+{lean}`K`, and $`J \subset K` of finite index, $`S_{\Gamma,J}(f) = [K : J] \cdot S_{\Gamma,K}(f)`.
+-/
 theorem doubleCosetClassSum_eq_relIndex_smul_of_le {J : Subgroup G} {f : G → W}
     (hl : ∀ γ ∈ Γ, ∀ g, f (γ * g) = f g) (hr : ∀ k ∈ K, ∀ g, f (g * k) = f g) (hJK : J ≤ K)
     [J.IsFiniteRelIndex K] :
@@ -238,9 +265,9 @@ theorem map_doubleCosetClassSum [Finite (DoubleCoset.Quotient (Γ : Set G) K)] (
   simp only [doubleCosetClassSum_def, φ.map_finsum (Set.toFinite _), map_rat_smul,
     Function.comp_apply]
 
-/-- **Integrality of class sums.** If `A` is a common multiple of the orders of all stabilisers
-`Γ ∩ g K g⁻¹` and every value of `f` lies in an additive submonoid `S`, then `A` times the class
-sum of `f` lies in `S`. -/
+/-- *Integrality of class sums.* If {lean}`A` is a common multiple of the orders of all stabilisers
+$`\Gamma \cap g K g^{-1}` and every value of {lean}`f` lies in an additive submonoid {lean}`S`, then
+{lean}`A` times the class sum of {lean}`f` lies in {lean}`S`. -/
 theorem _root_.AddSubmonoid.nsmul_doubleCosetClassSum_mem (S : AddSubmonoid W) {f : G → W} {A : ℕ}
     (hA : ∀ g, Nat.card (mackeySubgroup g K Γ) ∣ A) (hf : ∀ g, f g ∈ S) :
     A • doubleCosetClassSum Γ K f ∈ S := by
@@ -258,10 +285,10 @@ theorem _root_.AddSubmonoid.nsmul_doubleCosetClassSum_mem (S : AddSubmonoid W) {
     rw [← Nat.cast_smul_eq_nsmul ℚ, smul_smul, hq, Nat.cast_smul_eq_nsmul]
     exact S.nsmul_mem (hf _) m
 
-/-- **The class sum is positive** on a nonnegative function with values in an ordered `ℚ`-module,
-left invariant under `Γ` and right invariant under `K`, that is positive somewhere, when there are
-finitely many classes and the stabiliser `Γ ∩ g₀ K g₀⁻¹` at a point `g₀` where it is positive is
-finite. -/
+/-- *The class sum is positive* on a nonnegative function with values in an ordered
+$`\mathbb{Q}`-module, left invariant under {lean}`Γ` and right invariant under {lean}`K`, that is
+positive somewhere, when there are finitely many classes and the stabiliser
+$`\Gamma \cap g_0 K g_0^{-1}` at a point {lean}`g₀` where it is positive is finite. -/
 theorem doubleCosetClassSum_pos [PartialOrder W] [IsOrderedAddMonoid W] [PosSMulStrictMono ℚ W]
     [Finite (DoubleCoset.Quotient (Γ : Set G) K)]
     {f : G → W} (hl : ∀ γ ∈ Γ, ∀ g, f (γ * g) = f g) (hr : ∀ g, ∀ k ∈ K, f (g * k) = f g)
@@ -309,8 +336,8 @@ private theorem exists_transporter_finset (Γ K : Subgroup G) (g h : G)
     simp only [Finset.notMem_empty, false_iff, not_and]
     exact fun hγ hK ↦ hemp.false ⟨⟨γ, hγ⟩, hK⟩
 
-/-- The class sum of the function equal to `#(Γ ∩ g K g⁻¹)` on the double coset `Γ g₀ K` and `0`
-elsewhere is `1`, provided `Γ ∩ g₀ K g₀⁻¹` is finite. -/
+/-- The class sum of the function equal to $`\#(\Gamma \cap g K g^{-1})` on the double coset
+$`\Gamma g_0 K` and $`0` elsewhere is $`1`, provided $`\Gamma \cap g_0 K g_0^{-1}` is finite. -/
 theorem doubleCosetClassSum_ite_natCard_mackeySubgroup (Γ K : Subgroup G) (g₀ : G)
     [DecidableEq (DoubleCoset.Quotient (Γ : Set G) K)] [Finite (mackeySubgroup g₀ K Γ)] :
     doubleCosetClassSum Γ K (fun g : G ↦
@@ -445,11 +472,13 @@ private theorem ncard_orbit_inter_eq_sum {H X : Type*} [Group H] [MulAction G X]
                 simp only [Finset.sum_ite_eq', hmem γ hγ, ↓reduceIte]
           _ = ((T d).card : ℚ) * comapWeight Γ K ι d := by rw [Finset.sum_const, nsmul_eq_mul]
 
-/-- **Unfolding a double-coset class sum along an orbit.** Let `G` act on `X`, let `ι : H →* G` be
-an injective homomorphism onto `MulAction.stabilizer G e`, and let `Γ, K ≤ G`. If the preimage
-subgroups `Γ.comap ι` and `K.comap ι` in `H` have finitely many double cosets and every Mackey
-subgroup `Γ ∩ (ι h) K (ι h)⁻¹` is finite, then the class sum for `(Γ, K)` of the intersection
-count `#(Γ • e ∩ g K • e)` equals the mass `orbitMass (K.comap ι) (H ⧸ Γ.comap ι)`. -/
+/-- *Unfolding a double-coset class sum along an orbit.* Let {lean}`G` act on {lean}`X`, let
+{lean}`ι : H →* G` be an injective homomorphism onto {lean}`MulAction.stabilizer G e`, and let
+$`\Gamma, K \le G`. If the preimage subgroups {lean}`Γ.comap ι` and {lean}`K.comap ι` in {lean}`H`
+have finitely many double cosets and every Mackey subgroup $`\Gamma \cap (\iota h) K (\iota h)^{-1}`
+is finite, then the class sum for $`(\Gamma, K)` of the intersection count
+$`\#(\Gamma \cdot e \cap g K \cdot e)` equals the mass
+{lean}`orbitMass (K.comap ι) (H ⧸ Γ.comap ι)`. -/
 theorem doubleCosetClassSum_ncard_orbit_inter {H X : Type*} [Group H] [MulAction G X]
     (Γ K : Subgroup G) (e : X) (ι : H →* G) (hι : Function.Injective ι)
     (he : MulAction.stabilizer G e = ι.range)
@@ -498,8 +527,8 @@ theorem doubleCosetClassSum_ncard_orbit_inter {H X : Type*} [Group H] [MulAction
           finsum_eq_sum_of_fintype]
         simp only [comapWeight]
 
-/-- Specialization of `TauCeti.doubleCosetClassSum_ncard_orbit_inter` to `H = stabilizer G e`
-with its subtype inclusion. -/
+/-- Specialization of {name}`TauCeti.doubleCosetClassSum_ncard_orbit_inter` to
+$`H = \operatorname{stabilizer}(G, e)` with its subtype inclusion. -/
 theorem doubleCosetClassSum_ncard_orbit_inter_stabilizer {X : Type*} [MulAction G X]
     (Γ K : Subgroup G) (e : X)
     [hfin : Finite (DoubleCoset.Quotient
@@ -523,18 +552,18 @@ section FiniteType
 
 variable [TopologicalSpace G]
 
-/-- **`(Γ, K)` has finite type**: `K` is compact and open, `Γ \ G / K` is finite, and every
-stabiliser `Γ ∩ g K g⁻¹` is finite. For `G` the finite adelic points of a reductive group compact at
-infinity, `Γ` its rational points and `K` a compact open subgroup, this holds by reduction
-theory. -/
+/-- *$`(\Gamma, K)` has finite type*: {lean}`K` is compact and open, $`\Gamma \backslash G / K` is
+finite, and every stabiliser $`\Gamma \cap g K g^{-1}` is finite. For {lean}`G` the finite adelic
+points of a reductive group compact at infinity, {lean}`Γ` its rational points and {lean}`K` a
+compact open subgroup, this holds by reduction theory. -/
 structure HasFiniteType (Γ K : Subgroup G) : Prop where
-  /-- `K` is open. -/
+  /-- {lean}`K` is open. -/
   isOpen : IsOpen (K : Set G)
-  /-- `K` is compact. -/
+  /-- {lean}`K` is compact. -/
   isCompact : IsCompact (K : Set G)
-  /-- There are finitely many classes `Γ g K`. -/
+  /-- There are finitely many classes $`\Gamma g K`. -/
   finite_doubleCoset : Finite (DoubleCoset.Quotient (Γ : Set G) K)
-  /-- Every stabiliser `Γ ∩ g K g⁻¹` is finite. -/
+  /-- Every stabiliser $`\Gamma \cap g K g^{-1}` is finite. -/
   finite_mackeySubgroup (g : G) : Finite (mackeySubgroup g K Γ)
 
 variable {Γ K J : Subgroup G}
@@ -557,11 +586,12 @@ section ClassIntegral
 
 variable (Γ K : Subgroup G)
 
-/-- **The class integral** `I_{Γ,K}(f) = [K : J]⁻¹ S_{Γ,J}(f)` with
-`J = K ∩ rightTranslationStabilizer f`.
-For `(Γ, K)` of finite type and `f` left `Γ`-invariant with open stabiliser it is the integral of
-`f` over `Γ \ G` for the Haar measure with `vol K = 1`, and any open `J ⊂ K` fixing `f` may be used
-(`TauCeti.classIntegral_eq_inv_relIndex_smul_doubleCosetClassSum`). -/
+/-- *The class integral* $`I_{\Gamma,K}(f) = [K : J]^{-1} S_{\Gamma,J}(f)` with
+$`J = K \cap \operatorname{rightTranslationStabilizer}(f)`. For $`(\Gamma, K)` of finite type and
+{lean}`f` left {lean}`Γ`-invariant with open stabiliser it is the integral of {lean}`f` over
+$`\Gamma \backslash G` for the Haar measure with $`\operatorname{vol} K = 1`, and any open
+$`J \subset K` fixing {lean}`f` may be used
+({forward}`TauCeti.classIntegral_eq_inv_relIndex_smul_doubleCosetClassSum`). -/
 noncomputable def classIntegral (f : G → W) : W :=
   ((rightTranslationStabilizer f ⊓ K).relIndex K : ℚ)⁻¹ •
     doubleCosetClassSum Γ (rightTranslationStabilizer f ⊓ K) f
@@ -574,8 +604,9 @@ theorem classIntegral_def (f : G → W) :
 
 variable {Γ K}
 
-/-- **The class integral at any level.** For `f` left invariant under `Γ` and `J ⊂ K` of finite
-index fixing `f`, `I_{Γ,K}(f) = [K : J]⁻¹ S_{Γ,J}(f)`. -/
+/-- *The class integral at any level.* For {lean}`f` left invariant under {lean}`Γ` and
+$`J \subset K` of finite index fixing {lean}`f`, $`I_{\Gamma,K}(f) = [K : J]^{-1} S_{\Gamma,J}(f)`.
+-/
 theorem classIntegral_eq_inv_relIndex_smul_doubleCosetClassSum {f : G → W}
     (hl : ∀ γ ∈ Γ, ∀ g, f (γ * g) = f g) {J : Subgroup G} (hJK : J ≤ K)
     (hJf : J ≤ rightTranslationStabilizer f) [J.IsFiniteRelIndex K] :
@@ -593,8 +624,9 @@ theorem classIntegral_eq_inv_relIndex_smul_doubleCosetClassSum {f : G → W}
   rw [h_sum, classIntegral_def, ← Subgroup.relIndex_mul_relIndex J S K hJS hSK,
     inv_natCast_mul_smul_nsmul Subgroup.relIndex_ne_zero]
 
-/-- At a finite-index level `J` fixing the left `Γ`-invariant function `f`, the index-scaled
-class integral of `c • f` is `c` times the weighted class sum at `J`. -/
+/-- At a finite-index level {lean}`J` fixing the left {lean}`Γ`-invariant function {lean}`f`, the
+index-scaled class integral of $`c \cdot f` is {lean}`c` times the weighted class sum at {lean}`J`.
+-/
 theorem relIndex_smul_classIntegral_smul {R : Type*} [Semiring R] [IsDomain R] [Module R W]
     [Module.IsTorsionFree R W] (c : R) {f : G → W} {J : Subgroup G}
     (hl : ∀ γ ∈ Γ, ∀ g, f (γ * g) = f g) (hJK : J ≤ K)
@@ -609,15 +641,15 @@ theorem relIndex_smul_classIntegral_smul {R : Type*} [Semiring R] [IsDomain R] [
     mul_inv_cancel₀ (Nat.cast_ne_zero.mpr Subgroup.relIndex_ne_zero), one_smul,
     doubleCosetClassSum_smul]
 
-/-- If `K` fixes `f`, the class integral is the class sum. -/
+/-- If {lean}`K` fixes {lean}`f`, the class integral is the class sum. -/
 theorem classIntegral_eq_doubleCosetClassSum {f : G → W} (hK : K ≤ rightTranslationStabilizer f) :
     classIntegral Γ K f = doubleCosetClassSum Γ K f := by
   simp [classIntegral_def, inf_eq_right.2 hK]
 
-/-- **The class integral is positive** on a nonnegative left `Γ`-invariant function with values in
-an ordered `ℚ`-module that is positive somewhere, when its level `J = Stab f ∩ K` has finite index
-in `K`, finitely many classes and a finite stabiliser `Γ ∩ g₀ J g₀⁻¹` at a point `g₀` where it
-is positive. -/
+/-- *The class integral is positive* on a nonnegative left {lean}`Γ`-invariant function with values
+in an ordered $`\mathbb{Q}`-module that is positive somewhere, when its level
+$`J = \operatorname{Stab} f \cap K` has finite index in {lean}`K`, finitely many classes and a
+finite stabiliser $`\Gamma \cap g_0 J g_0^{-1}` at a point {lean}`g₀` where it is positive. -/
 theorem classIntegral_pos_of_finite [PartialOrder W] [IsOrderedAddMonoid W]
     [PosSMulStrictMono ℚ W] {f : G → W} [(rightTranslationStabilizer f ⊓ K).IsFiniteRelIndex K]
     [Finite (DoubleCoset.Quotient (Γ : Set G) (rightTranslationStabilizer f ⊓ K))]
@@ -631,7 +663,7 @@ theorem classIntegral_pos_of_finite [PartialOrder W] [IsOrderedAddMonoid W]
       hfin)
 
 omit [Module ℚ W] in
-/-- A finite sum of left `Γ`-invariant functions is left `Γ`-invariant. -/
+/-- A finite sum of left {lean}`Γ`-invariant functions is left {lean}`Γ`-invariant. -/
 theorem finsetSum_apply_mul_left {α : Type*} {s : Finset α} {f : α → G → W}
     (hl : ∀ a ∈ s, ∀ γ ∈ Γ, ∀ g, f a (γ * g) = f a g) :
     ∀ γ ∈ Γ, ∀ g, (∑ a ∈ s, f a) (γ * g) = (∑ a ∈ s, f a) g := fun γ hγ g ↦ by
@@ -647,9 +679,9 @@ theorem le_rightTranslationStabilizer_finsetSum {α : Type*} {s : Finset α} {f 
     simp only [Finset.sum_apply]
     exact Finset.sum_congr rfl fun a ha ↦ mem_rightTranslationStabilizer.1 (hJ a ha hk) g
 
-/-- **The class integral commutes with finite sums.** Let `Γ \ G / K` be finite and let each `f a`,
-`a ∈ s`, be left invariant under `Γ` and fixed by right translation by a subgroup of finite index
-in `K`. The subgroups fixing the individual `f a` may differ. -/
+/-- *The class integral commutes with finite sums.* Let $`\Gamma \backslash G / K` be finite and let
+each $`f(a)`, $`a \in s`, be left invariant under {lean}`Γ` and fixed by right translation by a
+subgroup of finite index in {lean}`K`. The subgroups fixing the individual $`f(a)` may differ. -/
 theorem classIntegral_finsetSum [Finite (DoubleCoset.Quotient (Γ : Set G) K)] {α : Type*}
     (s : Finset α) {f : α → G → W} (hl : ∀ a ∈ s, ∀ γ ∈ Γ, ∀ g, f a (γ * g) = f a g)
     (hf : ∀ a ∈ s, (rightTranslationStabilizer (f a)).IsFiniteRelIndex K) :
@@ -669,12 +701,13 @@ theorem classIntegral_finsetSum [Finite (DoubleCoset.Quotient (Γ : Set G) K)] {
   exact Finset.sum_congr rfl fun a ha ↦
     (classIntegral_eq_inv_relIndex_smul_doubleCosetClassSum (hl a ha) hJK (hJf a ha)).symm
 
-/-- **Jointly invariant class integrals at a free level.** Let `Γ \ G / K` be finite and the level
-`K` free: every stabilizer `Γ ∩ g K g⁻¹` is trivial. Let each `f a`, `a ∈ s`, be left invariant
-under `Γ` and fixed by right translation by a subgroup of finite index in `K`, and let the sum
-`∑ a ∈ s, f a` be right invariant under `K`. Then the sum of the class integrals `I_{Γ, K}(f a)` is
-the unweighted sum, over the classes `q` in `Γ \ G / K`, of `∑ a ∈ s, f a` at the chosen
-representative `c q`. -/
+/-- *Jointly invariant class integrals at a free level.* Let $`\Gamma \backslash G / K` be finite
+and the level {lean}`K` free: every stabilizer $`\Gamma \cap g K g^{-1}` is trivial. Let each
+$`f(a)`, $`a \in s`, be left invariant under {lean}`Γ` and fixed by right translation by a subgroup
+of finite index in {lean}`K`, and let the sum {lean}`∑ a ∈ s, f a` be right invariant under
+{lean}`K`. Then the sum of the class integrals $`I_{\Gamma, K}(f a)` is the unweighted sum, over the
+classes $`q` in $`\Gamma \backslash G / K`, of {lean}`∑ a ∈ s, f a` at the chosen representative
+$`c(q)`. -/
 theorem sum_classIntegral_eq_finsum [Finite (DoubleCoset.Quotient (Γ : Set G) K)]
     (hfree : ∀ g, mackeySubgroup g K Γ = ⊥) {α : Type*}
     (s : Finset α) {f : α → G → W} (hl : ∀ a ∈ s, ∀ γ ∈ Γ, ∀ g, f a (γ * g) = f a g)
@@ -691,8 +724,8 @@ theorem sum_classIntegral_eq_finsum [Finite (DoubleCoset.Quotient (Γ : Set G) K
 
 variable [TopologicalSpace G] [SeparatelyContinuousMul G]
 
-/-- **The class integral is additive** on left `Γ`-invariant functions with open stabilisers, for
-`(Γ, K)` of finite type. -/
+/-- *The class integral is additive* on left {lean}`Γ`-invariant functions with open stabilisers,
+for $`(\Gamma, K)` of finite type. -/
 theorem classIntegral_add (hK : HasFiniteType Γ K) {f f' : G → W}
     (hl : ∀ γ ∈ Γ, ∀ g, f (γ * g) = f g) (hl' : ∀ γ ∈ Γ, ∀ g, f' (γ * g) = f' g)
     (hf : IsOpen (rightTranslationStabilizer f : Set G))
@@ -705,8 +738,8 @@ theorem classIntegral_add (hK : HasFiniteType Γ K) {f f' : G → W}
       fun _ ↦ Subgroup.isFiniteRelIndex_of_isOpen_of_isCompact hf' hK.isCompact⟩)
   simpa [Fin.sum_univ_two] using h
 
-/-- **Additive maps commute with the class integral**, for `(Γ, K)` of finite type and `f` with open
-stabiliser. -/
+/-- *Additive maps commute with the class integral*, for $`(\Gamma, K)` of finite type and {lean}`f`
+with open stabiliser. -/
 theorem map_classIntegral (hK : HasFiniteType Γ K) (φ : W →+ W') {f : G → W}
     (hl : ∀ γ ∈ Γ, ∀ g, f (γ * g) = f g) (hf : IsOpen (rightTranslationStabilizer f : Set G)) :
     φ (classIntegral Γ K f) = classIntegral Γ K (φ ∘ f) := by
@@ -720,9 +753,9 @@ theorem map_classIntegral (hK : HasFiniteType Γ K) (φ : W →+ W') {f : G → 
     classIntegral_def, map_rat_smul, map_doubleCosetClassSum]
 
 omit [SeparatelyContinuousMul G] in
-/-- For `(Γ, K)` of finite type and `M ⊂ K` with `b⁻¹ M b ⊂ K`, both of finite index,
-`[K : M] = [K : b⁻¹ M b]`: both indices are `S_{Γ,M}(1) / S_{Γ,K}(1)`, the class set of `K` having
-positive mass. -/
+/-- For $`(\Gamma, K)` of finite type and $`M \subset K` with $`b^{-1} M b \subset K`, both of
+finite index, $`[K : M] = [K : b^{-1} M b]`: both indices are $`S_{\Gamma,M}(1) / S_{\Gamma,K}(1)`,
+the class set of {lean}`K` having positive mass. -/
 private theorem relIndex_eq_relIndex_conj (hK : HasFiniteType Γ K) {M : Subgroup G} (b : G)
     (hMK : M ≤ K) (hbM : MulAut.conj b⁻¹ • M ≤ K) [M.IsFiniteRelIndex K]
     [(MulAut.conj b⁻¹ • M).IsFiniteRelIndex K] :
@@ -734,8 +767,9 @@ private theorem relIndex_eq_relIndex_conj (hK : HasFiniteType Γ K) {M : Subgrou
   rw [h₁, doubleCosetClassSum_one, nsmul_eq_mul, nsmul_eq_mul] at h₂
   exact_mod_cast mul_right_cancel₀ hK.orbitMass_pos.ne' h₂
 
-/-- **The class integral is invariant under right translation**: for `(Γ, K)` of finite type and
-`f` left `Γ`-invariant with open stabiliser, `I_{Γ,K}(g ↦ f (g b)) = I_{Γ,K}(f)`. -/
+/-- *The class integral is invariant under right translation*: for $`(\Gamma, K)` of finite type and
+{lean}`f` left {lean}`Γ`-invariant with open stabiliser,
+$`I_{\Gamma,K}(g \mapsto f(g b)) = I_{\Gamma,K}(f)`. -/
 theorem classIntegral_comp_mul_right (hK : HasFiniteType Γ K) {f : G → W}
     (hl : ∀ γ ∈ Γ, ∀ g, f (γ * g) = f g) (hf : IsOpen (rightTranslationStabilizer f : Set G))
     (b : G) :
@@ -780,9 +814,9 @@ theorem classIntegral_comp_mul_right (hK : HasFiniteType Γ K) {f : G → W}
     classIntegral_eq_inv_relIndex_smul_doubleCosetClassSum hl hJK inf_le_left, h_index,
     inv_natCast_mul_smul_nsmul Subgroup.relIndex_ne_zero]
 
-/-- **The class integral is positive** on a nonnegative function with values in an ordered
-`ℚ`-module, left invariant under `Γ` with open stabiliser, that is positive somewhere, for `(Γ, K)`
-of finite type. -/
+/-- *The class integral is positive* on a nonnegative function with values in an ordered
+$`\mathbb{Q}`-module, left invariant under {lean}`Γ` with open stabiliser, that is positive
+somewhere, for $`(\Gamma, K)` of finite type. -/
 theorem classIntegral_pos [PartialOrder W] [IsOrderedAddMonoid W] [PosSMulStrictMono ℚ W]
     (hK : HasFiniteType Γ K) {f : G → W}
     (hl : ∀ γ ∈ Γ, ∀ g, f (γ * g) = f g) (hf : IsOpen (rightTranslationStabilizer f : Set G))

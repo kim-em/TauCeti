@@ -7,31 +7,38 @@ module
 
 public import Mathlib.Data.Fintype.Prod
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Solution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of a generalised equation
 
-This file sets up the combinatorics of items, bases and boundaries of a generalised equation `Ω`
-(Kharlampovich–Myasnikov, §4.3). The source numbers the boundaries `1, …, ρ + 1` and the items
-`h₁, …, h_ρ`; as in `TauCeti.GenEq`, every index here is shifted down by one, so that the
-boundaries are `0, …, ρ` and item `hₖ` lies between the boundaries `k` and `k + 1`.
+This file sets up the combinatorics of items, bases and boundaries of a generalised equation
+$`\Omega` (Kharlampovich–Myasnikov, §4.3). The source numbers the boundaries $`1, \ldots, \rho + 1`
+and the items $`h_1, \ldots, h_{\rho}`; as in {name}`TauCeti.GenEq`, every index here is shifted
+down by one, so that the boundaries are $`0, \ldots, \rho` and item $`h_k` lies between the
+boundaries $`k` and $`k + 1`.
 
-* The *section* `[i, j]` is the set of items `hᵢ, …, h_{j-1}`. The section `σ(μ)` of a variable
-  base `μ` is `[α(μ), β(μ)]`; an item *belongs to* `μ` when it lies in `σ(μ)`, and `μ` is
-  *contained* in a base `ν` when `σ(μ) ⊆ σ(ν)`, that is `α(ν) ≤ α(μ) < β(μ) ≤ β(ν)`.
-* An item is *constant* when it belongs to a constant base and *free* when it belongs to no base
-  at all. Its *degree* `γ(hₖ)` is the number of bases containing it.
-* A boundary `i` *crosses* `μ` when `α(μ) < i < β(μ)` and *touches* `μ` when it is an end-point of
-  `μ`. It is *open* when it crosses some base and *closed* otherwise; the boundaries `0` and `ρ`
-  are closed.
-* A nonempty section `[i, j]` is *closed* when the boundaries `i` and `j` are closed and every
+* The _section_ $`[i, j]` is the set of items $`h_i, \ldots, h_{j-1}`. The section $`\sigma(\mu)` of
+  a variable base $`\mu` is $`[\alpha(\mu), \beta(\mu)]`; an item _belongs to_ $`\mu` when it lies
+  in $`\sigma(\mu)`, and $`\mu` is _contained_ in a base $`\nu` when
+  $`\sigma(\mu) \subseteq \sigma(\nu)`, that is
+  $`\alpha(\nu) \le \alpha(\mu) < \beta(\mu) \le \beta(\nu)`.
+* An item is _constant_ when it belongs to a constant base and _free_ when it belongs to no base
+  at all. Its _degree_ $`\gamma(h_k)` is the number of bases containing it.
+* A boundary $`i` _crosses_ $`\mu` when $`\alpha(\mu) < i < \beta(\mu)` and _touches_ $`\mu` when it
+  is an end-point of $`\mu`. It is _open_ when it crosses some base and _closed_ otherwise; the
+  boundaries $`0` and $`\rho` are closed.
+* A nonempty section $`[i, j]` is _closed_ when the boundaries $`i` and $`j` are closed and every
   boundary strictly between them is open.
 
-The source also writes `[i, j]` for the `j` items starting at `hᵢ`; we use throughout the
-end-point convention of `σ(μ) = [α(μ), β(μ)]` and of the standard form (Definition 12).
+The source also writes $`[i, j]` for the $`j` items starting at $`h_i`; we use throughout the
+end-point convention of $`\sigma(\mu) = [\alpha(\mu), \beta(\mu)]` and of the standard form
+(Definition 12).
 
-The closed sections partition the items: every item `hₖ` lies in exactly one closed section,
-which runs from the last closed boundary at or before `k` to the first closed boundary after `k`,
+The closed sections partition the items: every item $`h_k` lies in exactly one closed section,
+which runs from the last closed boundary at or before $`k` to the first closed boundary after $`k`,
 and two items lie in the same closed section exactly when every boundary between them is open.
 Since the boundaries crossing a base are open, every base lies in exactly one closed section.
 Closed sections are the units that the derived transformations of Makanin's process close and
@@ -40,35 +47,37 @@ active, non-active, parametric and constant sections.
 
 ## Main definitions
 
-* `TauCeti.GenEq.sectionItems`, `TauCeti.GenEq.baseItems`: the section `[i, j]` and the section
-  `σ(μ)` of a variable base, as sets of items.
-* `TauCeti.GenEq.IsConstantItem`, `TauCeti.GenEq.IsFreeItem`, `TauCeti.GenEq.degree`: constant and
-  free items, and the degree of an item.
-* `TauCeti.GenEq.Crosses`, `TauCeti.GenEq.Touches`: a boundary crossing or touching a base.
-* `TauCeti.GenEq.IsOpenBoundary`, `TauCeti.GenEq.IsClosedBoundary`: open and closed boundaries.
-* `TauCeti.GenEq.IsClosedSection`, `TauCeti.GenEq.closedSections`: closed sections and the set
-  `Σ_Ω` of all closed sections.
-* `TauCeti.GenEq.closedSectionOfItem`, `TauCeti.GenEq.closedSectionOfBase`: the closed section
-  containing an item or a variable base.
+* {forward}`TauCeti.GenEq.sectionItems`, {forward}`TauCeti.GenEq.baseItems`: the section $`[i, j]`
+  and the section $`\sigma(\mu)` of a variable base, as sets of items.
+* {forward}`TauCeti.GenEq.IsConstantItem`, {forward}`TauCeti.GenEq.IsFreeItem`,
+  {forward}`TauCeti.GenEq.degree`: constant and free items, and the degree of an item.
+* {forward}`TauCeti.GenEq.Crosses`, {forward}`TauCeti.GenEq.Touches`: a boundary crossing or
+  touching a base.
+* {forward}`TauCeti.GenEq.IsOpenBoundary`, {forward}`TauCeti.GenEq.IsClosedBoundary`: open and
+  closed boundaries.
+* {forward}`TauCeti.GenEq.IsClosedSection`, {forward}`TauCeti.GenEq.closedSections`: closed sections
+  and the set $`\Sigma_{\Omega}` of all closed sections.
+* {forward}`TauCeti.GenEq.closedSectionOfItem`, {forward}`TauCeti.GenEq.closedSectionOfBase`: the
+  closed section containing an item or a variable base.
 
 ## Main results
 
-* `TauCeti.GenEq.closedSectionOfItem_eq_iff`: the closed section of `hₖ` is the unique closed
-  section containing `hₖ`, so the closed sections partition the items.
-* `TauCeti.GenEq.closedSectionOfItem_eq_closedSectionOfItem_iff`: two items lie in the same
+* {forward}`TauCeti.GenEq.closedSectionOfItem_eq_iff`: the closed section of $`h_k` is the unique
+  closed section containing $`h_k`, so the closed sections partition the items.
+* {forward}`TauCeti.GenEq.closedSectionOfItem_eq_closedSectionOfItem_iff`: two items lie in the same
   closed section exactly when every boundary between them is open.
-* `TauCeti.GenEq.closedSectionOfBase_eq_iff`: every variable base lies in exactly one closed
-  section.
-* `TauCeti.GenEq.degree_eq_zero_iff`: an item is free exactly when its degree is zero.
-* `TauCeti.GenEq.Solution.isReduced_substituteVars_segment_of_forall_isOpenBoundary`: in a
+* {forward}`TauCeti.GenEq.closedSectionOfBase_eq_iff`: every variable base lies in exactly one
+  closed section.
+* {forward}`TauCeti.GenEq.degree_eq_zero_iff`: an item is free exactly when its degree is zero.
+* {forward}`TauCeti.GenEq.Solution.isReduced_substituteVars_segment_of_forall_isOpenBoundary`: in a
   solution, the word of a section whose inner boundaries are all open, for instance of a closed
   section, is reduced as written.
-* `TauCeti.GenEq.Solution.isReduced_substituteVars_segment_of_isOpenBoundary`: under a solution,
-  reduced substituted segments meeting at an open boundary glue without cancellation.
+* {forward}`TauCeti.GenEq.Solution.isReduced_substituteVars_segment_of_isOpenBoundary`: under a
+  solution, reduced substituted segments meeting at an open boundary glue without cancellation.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §4.3.
 -/
 
@@ -84,8 +93,8 @@ variable {A : Type*} (Ω : GenEq A)
 
 /-! ### Sections and the items of a base -/
 
-/-- The section `[i, j]` of `Ω`: the set of items `hᵢ, …, h_{j-1}` lying between the boundaries
-`i` and `j`. -/
+/-- The section $`[i, j]` of {lean}`Ω`: the set of items $`h_i, \ldots, h_{j-1}` lying between the
+boundaries {lean}`i` and {lean}`j`. -/
 def sectionItems (i j : ℕ) : Finset (Fin Ω.numItems) :=
   {k | i ≤ k ∧ (k : ℕ) < j}
 
@@ -94,8 +103,8 @@ theorem mem_sectionItems {i j : ℕ} {k : Fin Ω.numItems} :
     k ∈ Ω.sectionItems i j ↔ i ≤ k ∧ (k : ℕ) < j := by
   simp [sectionItems]
 
-/-- A nonempty section `[i, j]` lies in a section `[i', j']` exactly when `i' ≤ i` and
-`j ≤ j'`. -/
+/-- A nonempty section $`[i, j]` lies in a section $`[i', j']` exactly when $`i' \le i` and
+$`j \le j'`. -/
 theorem sectionItems_subset_sectionItems_iff {i j i' j' : ℕ} (hij : i < j) (hj : j ≤ Ω.numItems) :
     Ω.sectionItems i j ⊆ Ω.sectionItems i' j' ↔ i' ≤ i ∧ j ≤ j' := by
   refine ⟨fun h ↦ ?_, fun h k hk ↦ ?_⟩
@@ -107,12 +116,13 @@ theorem sectionItems_subset_sectionItems_iff {i j i' j' : ℕ} (hij : i < j) (hj
   · rw [mem_sectionItems] at hk ⊢
     omega
 
-/-- The initial boundary `α(μ)` of a variable base is the left end-point of an item. -/
+/-- The initial boundary $`\alpha(\mu)` of a variable base is the left end-point of an item. -/
 theorem left_lt_numItems (μ : Fin Ω.numBases) : (Ω.left μ : ℕ) < Ω.numItems :=
   lt_of_lt_of_le (Ω.left_lt_right μ) (Ω.right μ).is_le
 
-/-- The items of a variable base `μ`: the section `σ(μ) = [α(μ), β(μ)]`. An item `hₖ` belongs to
-`μ` (and `μ` contains `hₖ`) when `α(μ) ≤ k < β(μ)`. -/
+/-- The items of a variable base {lean}`μ`: the section $`\sigma(\mu) = [\alpha(\mu), \beta(\mu)]`.
+An item $`h_k` belongs to {lean}`μ` (and {lean}`μ` contains $`h_k`) when
+$`\alpha(\mu) \le k < \beta(\mu)`. -/
 def baseItems (μ : Fin Ω.numBases) : Finset (Fin Ω.numItems) :=
   Ω.sectionItems (Ω.left μ) (Ω.right μ)
 
@@ -125,24 +135,24 @@ theorem mem_baseItems {μ : Fin Ω.numBases} {k : Fin Ω.numItems} :
     k ∈ Ω.baseItems μ ↔ (Ω.left μ : ℕ) ≤ k ∧ (k : ℕ) < Ω.right μ :=
   Ω.mem_sectionItems
 
-/-- The first item `h_{α(μ)}` of a variable base belongs to it. -/
+/-- The first item $`h_{\alpha(\mu)}` of a variable base belongs to it. -/
 theorem left_mem_baseItems (μ : Fin Ω.numBases) :
     ⟨Ω.left μ, Ω.left_lt_numItems μ⟩ ∈ Ω.baseItems μ :=
   Ω.mem_baseItems.2 ⟨le_rfl, Ω.left_lt_right μ⟩
 
 variable {Ω} in
-/-- The left end-point of an item of a variable base `μ` is a boundary of `μ`. -/
+/-- The left end-point of an item of a variable base {lean}`μ` is a boundary of {lean}`μ`. -/
 theorem left_le_castSucc_of_mem_baseItems {μ : Fin Ω.numBases} {k : Fin Ω.numItems}
     (hk : k ∈ Ω.baseItems μ) : Ω.left μ ≤ k.castSucc :=
   Fin.le_def.2 (Ω.mem_baseItems.1 hk).1
 
 variable {Ω} in
-/-- The right end-point of an item of a variable base `μ` is a boundary of `μ`. -/
+/-- The right end-point of an item of a variable base {lean}`μ` is a boundary of {lean}`μ`. -/
 theorem succ_le_right_of_mem_baseItems {μ : Fin Ω.numBases} {k : Fin Ω.numItems}
     (hk : k ∈ Ω.baseItems μ) : k.succ ≤ Ω.right μ :=
   Fin.le_def.2 (Ω.mem_baseItems.1 hk).2
 
-/-- A section between two boundaries of a variable base `μ` consists of items of `μ`. -/
+/-- A section between two boundaries of a variable base {lean}`μ` consists of items of {lean}`μ`. -/
 theorem sectionItems_subset_baseItems {μ : Fin Ω.numBases} {i j : ℕ} (hi : (Ω.left μ : ℕ) ≤ i)
     (hj : j ≤ Ω.right μ) : Ω.sectionItems i j ⊆ Ω.baseItems μ := fun k hk => by
   rw [mem_sectionItems] at hk
@@ -150,9 +160,9 @@ theorem sectionItems_subset_baseItems {μ : Fin Ω.numBases} {i j : ℕ} (hi : (
   omega
 
 variable {Ω} in
-/-- Induction over the boundaries of a variable base `μ`: a property of the boundary `α(μ)` which
-passes from the left to the right end-point of every item of `μ` holds at every boundary `p` with
-`α(μ) ≤ p ≤ β(μ)`. -/
+/-- Induction over the boundaries of a variable base {lean}`μ`: a property of the boundary
+$`\alpha(\mu)` which passes from the left to the right end-point of every item of {lean}`μ` holds at
+every boundary {lean}`p` with $`\alpha(\mu) \le p \le \beta(\mu)`. -/
 @[elab_as_elim]
 theorem base_induction {μ : Fin Ω.numBases} {motive : Fin (Ω.numItems + 1) → Prop}
     (left : motive (Ω.left μ)) (succ : ∀ k ∈ Ω.baseItems μ, motive k.castSucc → motive k.succ)
@@ -164,8 +174,8 @@ theorem base_induction {μ : Fin Ω.numBases} {motive : Fin (Ω.numItems + 1) �
   | base => exact fun _ ↦ left
   | succ n hn ih => exact fun h ↦ succ ⟨n, by omega⟩ (Ω.mem_baseItems.2 ⟨hn, h⟩) (ih (by omega))
 
-/-- A base `μ` is contained in a base `ν`, that is `σ(μ) ⊆ σ(ν)`, exactly when
-`α(ν) ≤ α(μ) < β(μ) ≤ β(ν)`. -/
+/-- A base {lean}`μ` is contained in a base {lean}`ν`, that is $`\sigma(\mu) \subseteq \sigma(\nu)`,
+exactly when $`\alpha(\nu) \le \alpha(\mu) < \beta(\mu) \le \beta(\nu)`. -/
 theorem baseItems_subset_baseItems_iff {μ ν : Fin Ω.numBases} :
     Ω.baseItems μ ⊆ Ω.baseItems ν ↔ Ω.left ν ≤ Ω.left μ ∧ Ω.right μ ≤ Ω.right ν := by
   rw [baseItems_def, baseItems_def,
@@ -197,8 +207,8 @@ instance (k : Fin Ω.numItems) : Decidable (Ω.IsFreeItem k) :=
   decidable_of_iff ((∀ μ, ¬ ((Ω.left μ : ℕ) ≤ k ∧ (k : ℕ) < Ω.right μ)) ∧ ¬ Ω.IsConstantItem k)
     (by simp only [isFreeItem_iff, mem_baseItems])
 
-/-- The degree `γ(hₖ)` of an item: the number of bases containing it, that is the variable bases
-`μ` with `hₖ ∈ σ(μ)` together with the constant bases on `hₖ`. -/
+/-- The degree $`\gamma(h_k)` of an item: the number of bases containing it, that is the variable
+bases $`\mu` with $`h_k \in \sigma(\mu)` together with the constant bases on $`h_k`. -/
 def degree (k : Fin Ω.numItems) : ℕ :=
   #{μ | k ∈ Ω.baseItems μ} + #{b ∈ Ω.constBases | b.1 = k}
 
@@ -230,8 +240,8 @@ theorem not_isConstantItem_of_degree_eq_one {μ : Fin Ω.numBases} {k : Fin Ω.n
 
 /-! ### Open and closed boundaries -/
 
-/-- A boundary `i` crosses (or intersects) the variable base `μ` when `α(μ) < i < β(μ)`. A constant
-base spans a single item, so no boundary crosses it. -/
+/-- A boundary {lean}`i` crosses (or intersects) the variable base {lean}`μ` when
+$`\alpha(\mu) < i < \beta(\mu)`. A constant base spans a single item, so no boundary crosses it. -/
 def Crosses (i : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) : Prop :=
   Ω.left μ < i ∧ i < Ω.right μ
 
@@ -243,21 +253,22 @@ theorem crosses_iff {i : Fin (Ω.numItems + 1)} {μ : Fin Ω.numBases} :
 instance (i : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) : Decidable (Ω.Crosses i μ) :=
   decidable_of_iff _ Ω.crosses_iff.symm
 
-/-- The first boundary `p` of a boundary connection `(p, μ, q)` crosses `μ`. -/
+/-- The first boundary $`p` of a boundary connection $`(p, \mu, q)` crosses $`\mu`. -/
 theorem crosses_fst_of_mem_connections
     {c : Fin (Ω.numItems + 1) × Fin Ω.numBases × Fin (Ω.numItems + 1)} (hc : c ∈ Ω.connections) :
     Ω.Crosses c.1 c.2.1 :=
   ⟨(Ω.bounds_of_mem_connections c hc).1, (Ω.bounds_of_mem_connections c hc).2.1⟩
 
-/-- The last boundary `q` of a boundary connection `(p, μ, q)` crosses the dual base `Δ(μ)`. -/
+/-- The last boundary $`q` of a boundary connection $`(p, \mu, q)` crosses the dual base
+$`\Delta(\mu)`. -/
 theorem crosses_snd_snd_of_mem_connections
     {c : Fin (Ω.numItems + 1) × Fin Ω.numBases × Fin (Ω.numItems + 1)} (hc : c ∈ Ω.connections) :
     Ω.Crosses c.2.2 (Ω.dual c.2.1) :=
   ⟨(Ω.bounds_of_mem_connections c hc).2.2.1, (Ω.bounds_of_mem_connections c hc).2.2.2⟩
 
-/-- A boundary `i` touches the variable base `μ`, or is an end-point of `μ`, when `i = α(μ)` or
-`i = β(μ)`. The end-points of a constant base on the item `hₖ` are the boundaries `k` and
-`k + 1`. -/
+/-- A boundary {lean}`i` touches the variable base {lean}`μ`, or is an end-point of {lean}`μ`, when
+$`i = \alpha(\mu)` or $`i = \beta(\mu)`. The end-points of a constant base on the item $`h_k` are
+the boundaries $`k` and $`k + 1`. -/
 def Touches (i : Fin (Ω.numItems + 1)) (μ : Fin Ω.numBases) : Prop :=
   i = Ω.left μ ∨ i = Ω.right μ
 
@@ -276,7 +287,8 @@ theorem Crosses.not_touches {i : Fin (Ω.numItems + 1)} {μ : Fin Ω.numBases} (
   rintro (rfl | rfl)
   exacts [lt_irrefl _ h.1, lt_irrefl _ h.2]
 
-/-- The boundaries crossing or touching a base `μ` are those from `α(μ)` to `β(μ)`. -/
+/-- The boundaries crossing or touching a base {lean}`μ` are those from $`\alpha(\mu)` to
+$`\beta(\mu)`. -/
 theorem crosses_or_touches_iff {i : Fin (Ω.numItems + 1)} {μ : Fin Ω.numBases} :
     Ω.Crosses i μ ∨ Ω.Touches i μ ↔ Ω.left μ ≤ i ∧ i ≤ Ω.right μ := by
   grind [Ω.left_lt_right μ]
@@ -319,7 +331,8 @@ theorem Crosses.isOpenBoundary {i : Fin (Ω.numItems + 1)} {μ : Fin Ω.numBases
   ⟨μ, h⟩
 
 variable {Ω} in
-/-- A closed boundary `i` lies before or after every base `μ`: `i ≤ α(μ)` or `β(μ) ≤ i`. -/
+/-- A closed boundary {lean}`i` lies before or after every base {lean}`μ`: $`i \le \alpha(\mu)` or
+$`\beta(\mu) \le i`. -/
 theorem IsClosedBoundary.le_left_or_right_le {i : Fin (Ω.numItems + 1)}
     (hi : Ω.IsClosedBoundary i) (μ : Fin Ω.numBases) : i ≤ Ω.left μ ∨ Ω.right μ ≤ i := by
   simpa only [crosses_iff, not_and_or, not_lt] using Ω.isClosedBoundary_iff.1 hi μ
@@ -346,8 +359,8 @@ theorem not_isOpenBoundary_last : ¬ Ω.IsOpenBoundary (Fin.last Ω.numItems) :=
 
 /-! ### Closed sections -/
 
-/-- A section `[i, j]` with `i < j` is closed when the boundaries `i` and `j` are closed and every
-boundary strictly between them is open. -/
+/-- A section $`[i, j]` with $`i < j` is closed when the boundaries {lean}`i` and {lean}`j` are
+closed and every boundary strictly between them is open. -/
 structure IsClosedSection (i j : Fin (Ω.numItems + 1)) : Prop where
   /-- A closed section is nonempty. -/
   lt : i < j
@@ -372,7 +385,8 @@ theorem IsClosedSection.left_lt_numItems {i j : Fin (Ω.numItems + 1)} (h : Ω.I
     (i : ℕ) < Ω.numItems :=
   lt_of_lt_of_le h.lt j.is_le
 
-/-- The set `Σ_Ω` of all closed sections of `Ω`, each recorded by the pair of its end-points. -/
+/-- The set $`\Sigma_{\Omega}` of all closed sections of {lean}`Ω`, each recorded by the pair of its
+end-points. -/
 def closedSections : Finset (Fin (Ω.numItems + 1) × Fin (Ω.numItems + 1)) :=
   {s | Ω.IsClosedSection s.1 s.2}
 
@@ -381,8 +395,8 @@ theorem mem_closedSections {s : Fin (Ω.numItems + 1) × Fin (Ω.numItems + 1)} 
     s ∈ Ω.closedSections ↔ Ω.IsClosedSection s.1 s.2 := by
   simp [closedSections]
 
-/-- The closed section containing the item `hₖ`: from the last closed boundary at or before `k` to
-the first closed boundary at or after `k + 1`. -/
+/-- The closed section containing the item $`h_k`: from the last closed boundary at or before
+{lean}`k` to the first closed boundary at or after $`k + 1`. -/
 def closedSectionOfItem (k : Fin Ω.numItems) : Fin (Ω.numItems + 1) × Fin (Ω.numItems + 1) :=
   (({i | Ω.IsClosedBoundary i ∧ i ≤ k.castSucc} : Finset (Fin (Ω.numItems + 1))).max'
       ⟨0, by simp [Ω.isClosedBoundary_zero]⟩,
@@ -399,34 +413,34 @@ private theorem closedSectionOfItem_snd_mem (k : Fin Ω.numItems) :
   (mem_filter.1 (min'_mem ({j | Ω.IsClosedBoundary j ∧ k.succ ≤ j} : Finset _)
     ⟨Fin.last _, by simp [Fin.le_last]⟩)).2
 
-/-- The closed section of `hₖ` starts at a closed boundary. -/
+/-- The closed section of $`h_k` starts at a closed boundary. -/
 @[simp]
 theorem isClosedBoundary_closedSectionOfItem_fst (k : Fin Ω.numItems) :
     Ω.IsClosedBoundary (Ω.closedSectionOfItem k).1 :=
   (Ω.closedSectionOfItem_fst_mem k).1
 
-/-- The closed section of `hₖ` starts at or before the boundary `k`. -/
+/-- The closed section of $`h_k` starts at or before the boundary {lean}`k`. -/
 theorem closedSectionOfItem_fst_le (k : Fin Ω.numItems) :
     (Ω.closedSectionOfItem k).1 ≤ k.castSucc :=
   (Ω.closedSectionOfItem_fst_mem k).2
 
-/-- The closed section of `hₖ` starts at the last closed boundary at or before `k`. -/
+/-- The closed section of $`h_k` starts at the last closed boundary at or before {lean}`k`. -/
 theorem le_closedSectionOfItem_fst {k : Fin Ω.numItems} {i : Fin (Ω.numItems + 1)}
     (hi : Ω.IsClosedBoundary i) (hik : i ≤ k.castSucc) : i ≤ (Ω.closedSectionOfItem k).1 :=
   le_max' _ _ (by simp [hi, hik])
 
-/-- The closed section of `hₖ` ends at a closed boundary. -/
+/-- The closed section of $`h_k` ends at a closed boundary. -/
 @[simp]
 theorem isClosedBoundary_closedSectionOfItem_snd (k : Fin Ω.numItems) :
     Ω.IsClosedBoundary (Ω.closedSectionOfItem k).2 :=
   (Ω.closedSectionOfItem_snd_mem k).1
 
-/-- The closed section of `hₖ` ends at or after the boundary `k + 1`. -/
+/-- The closed section of $`h_k` ends at or after the boundary $`k + 1`. -/
 theorem succ_le_closedSectionOfItem_snd (k : Fin Ω.numItems) :
     k.succ ≤ (Ω.closedSectionOfItem k).2 :=
   (Ω.closedSectionOfItem_snd_mem k).2
 
-/-- The closed section of `hₖ` ends at the first closed boundary at or after `k + 1`. -/
+/-- The closed section of $`h_k` ends at the first closed boundary at or after $`k + 1`. -/
 theorem closedSectionOfItem_snd_le {k : Fin Ω.numItems} {j : Fin (Ω.numItems + 1)}
     (hj : Ω.IsClosedBoundary j) (hkj : k.succ ≤ j) : (Ω.closedSectionOfItem k).2 ≤ j :=
   min'_le _ _ (by simp [hj, hkj])
@@ -447,7 +461,7 @@ theorem isClosedSection_closedSectionOfItem (k : Fin Ω.numItems) :
   · exact absurd (Ω.closedSectionOfItem_snd_le hl (Fin.castSucc_lt_iff_succ_le.1 h))
       (not_le.2 hl₂)
 
-/-- The closed section of an item belongs to `Σ_Ω`. -/
+/-- The closed section of an item belongs to $`\Sigma_{\Omega}`. -/
 theorem closedSectionOfItem_mem_closedSections (k : Fin Ω.numItems) :
     Ω.closedSectionOfItem k ∈ Ω.closedSections :=
   Ω.mem_closedSections.2 (Ω.isClosedSection_closedSectionOfItem k)
@@ -477,7 +491,7 @@ theorem closedSectionOfItem_eq_of_mem {k : Fin Ω.numItems}
   · -- A closed boundary between `hₖ` and the right end-point of `s` would lie inside `s`.
     exact not_lt.1 fun h ↦ h₃ (hs.isOpenBoundary _ (by grind) h)
 
-/-- The closed section of `hₖ` is the unique closed section containing `hₖ`: the closed sections
+/-- The closed section of $`h_k` is the unique closed section containing $`h_k`: the closed sections
 partition the items. -/
 theorem closedSectionOfItem_eq_iff {k : Fin Ω.numItems}
     {s : Fin (Ω.numItems + 1) × Fin (Ω.numItems + 1)} :
@@ -490,8 +504,8 @@ theorem existsUnique_mem_closedSections_and_mem_sectionItems (k : Fin Ω.numItem
     ∃! s, s ∈ Ω.closedSections ∧ k ∈ Ω.sectionItems s.1 s.2 :=
   ⟨_, Ω.closedSectionOfItem_eq_iff.1 rfl, fun _ h ↦ (Ω.closedSectionOfItem_eq_iff.2 h).symm⟩
 
-/-- Two items `hₖ` and `h_{k'}` with `k ≤ k'` lie in the same closed section exactly when every
-boundary between them is open. -/
+/-- Two items $`h_k` and $`h_{k'}` with $`k \le k'` lie in the same closed section exactly when
+every boundary between them is open. -/
 theorem closedSectionOfItem_eq_closedSectionOfItem_iff {k k' : Fin Ω.numItems} (hkk' : k ≤ k') :
     Ω.closedSectionOfItem k = Ω.closedSectionOfItem k' ↔
       ∀ l, k.castSucc < l → l ≤ k'.castSucc → Ω.IsOpenBoundary l := by
@@ -509,8 +523,8 @@ theorem closedSectionOfItem_eq_closedSectionOfItem_iff {k k' : Fin Ω.numItems} 
 
 /-! ### The closed section of a base -/
 
-/-- The closed section containing the variable base `μ`: the closed section of its first item
-`h_{α(μ)}`. -/
+/-- The closed section containing the variable base {lean}`μ`: the closed section of its first item
+$`h_{\alpha(\mu)}`. -/
 def closedSectionOfBase (μ : Fin Ω.numBases) : Fin (Ω.numItems + 1) × Fin (Ω.numItems + 1) :=
   Ω.closedSectionOfItem ⟨Ω.left μ, Ω.left_lt_numItems μ⟩
 
@@ -527,7 +541,7 @@ theorem isClosedSection_closedSectionOfBase (μ : Fin Ω.numBases) :
     Ω.IsClosedSection (Ω.closedSectionOfBase μ).1 (Ω.closedSectionOfBase μ).2 :=
   Ω.isClosedSection_closedSectionOfItem _
 
-/-- The closed section of a variable base belongs to `Σ_Ω`. -/
+/-- The closed section of a variable base belongs to $`\Sigma_{\Omega}`. -/
 theorem closedSectionOfBase_mem_closedSections (μ : Fin Ω.numBases) :
     Ω.closedSectionOfBase μ ∈ Ω.closedSections :=
   Ω.closedSectionOfItem_mem_closedSections _
@@ -538,13 +552,13 @@ theorem baseItems_subset_sectionItems_closedSectionOfBase (μ : Fin Ω.numBases)
   fun k hk ↦ Ω.closedSectionOfItem_eq_closedSectionOfBase hk ▸
     Ω.mem_sectionItems_closedSectionOfItem k
 
-/-- The closed section of a variable base `μ` starts at or before `α(μ)`. -/
+/-- The closed section of a variable base {lean}`μ` starts at or before $`\alpha(\mu)`. -/
 theorem closedSectionOfBase_fst_le (μ : Fin Ω.numBases) :
     (Ω.closedSectionOfBase μ).1 ≤ Ω.left μ := by
   have := Ω.baseItems_subset_sectionItems_closedSectionOfBase μ
   grind [baseItems_def, sectionItems_subset_sectionItems_iff, left_lt_right]
 
-/-- The closed section of a variable base `μ` ends at or after `β(μ)`. -/
+/-- The closed section of a variable base {lean}`μ` ends at or after $`\beta(\mu)`. -/
 theorem right_le_closedSectionOfBase_snd (μ : Fin Ω.numBases) :
     Ω.right μ ≤ (Ω.closedSectionOfBase μ).2 := by
   have := Ω.baseItems_subset_sectionItems_closedSectionOfBase μ
@@ -562,14 +576,14 @@ theorem isClosedBoundary_closedSectionOfBase_snd (μ : Fin Ω.numBases) :
     Ω.IsClosedBoundary (Ω.closedSectionOfBase μ).2 :=
   Ω.isClosedBoundary_closedSectionOfItem_snd _
 
-/-- The closed section of a variable base `μ` starts at the last closed boundary at or before
-`α(μ)`. -/
+/-- The closed section of a variable base {lean}`μ` starts at the last closed boundary at or before
+$`\alpha(\mu)`. -/
 theorem le_closedSectionOfBase_fst {μ : Fin Ω.numBases} {i : Fin (Ω.numItems + 1)}
     (hi : Ω.IsClosedBoundary i) (hiμ : i ≤ Ω.left μ) : i ≤ (Ω.closedSectionOfBase μ).1 :=
   Ω.le_closedSectionOfItem_fst hi hiμ
 
-/-- The closed section of a variable base `μ` ends at the first closed boundary at or after
-`β(μ)`. -/
+/-- The closed section of a variable base {lean}`μ` ends at the first closed boundary at or after
+$`\beta(\mu)`. -/
 theorem closedSectionOfBase_snd_le {μ : Fin Ω.numBases} {j : Fin (Ω.numItems + 1)}
     (hj : Ω.IsClosedBoundary j) (hμj : Ω.right μ ≤ j) : (Ω.closedSectionOfBase μ).2 ≤ j :=
   Ω.closedSectionOfItem_snd_le hj ((Fin.castSucc_lt_iff_succ_le.1 (Ω.left_lt_right μ)).trans hμj)
@@ -595,8 +609,8 @@ open FreeGroup (IsReduced substituteVars)
 
 variable {Ω} (U : Ω.Solution)
 
-/-- In a solution, if `U[i, m]` is reduced as written and the boundary `m` crosses a base `μ`,
-then `U[i, m + 1]` is reduced as written: `U[m - 1, m + 1]` lies in `U[μ]`. -/
+/-- In a solution, if $`U[i, m]` is reduced as written and the boundary {lean}`m` crosses a base
+{lean}`μ`, then $`U[i, m + 1]` is reduced as written: $`U[m - 1, m + 1]` lies in $`U[\mu]`. -/
 private theorem isReduced_substituteVars_segment_succ {i m : ℕ} {μ : Fin Ω.numBases} (him : i < m)
     (hm : m < Ω.numItems) (hμ₁ : (Ω.left μ : ℕ) < m) (hμ₂ : m < Ω.right μ)
     (h : IsReduced (substituteVars U.word (Ω.segment i m true))) :
@@ -613,7 +627,7 @@ private theorem isReduced_substituteVars_segment_succ {i m : ℕ} {μ : Fin Ω.n
   exact h.append_overlap h' (U.substituteVars_word_ne_nil (List.ne_nil_of_length_pos
     (by simp; omega)))
 
-/-- In a solution, the word `U[i, j]` of a section whose inner boundaries are all open is reduced
+/-- In a solution, the word $`U[i, j]` of a section whose inner boundaries are all open is reduced
 as written: each inner boundary crosses a base, whose word is reduced. -/
 theorem isReduced_substituteVars_segment_of_forall_isOpenBoundary
     {i j : Fin (Ω.numItems + 1)} (h : ∀ l, i < l → l < j → Ω.IsOpenBoundary l) :
@@ -638,9 +652,10 @@ theorem isReduced_substituteVars_segment_of_forall_isOpenBoundary
         rw [← him, hseg, FreeGroup.substituteVars_singleton_inl]
         exact U.isReduced_word _
 
-/-- If a boundary `j` is open and the substituted segments `U[i, j] ^ ±1` and `U[j, k] ^ ±1`
-(with the same sign `s`) of a solution `U` are reduced, then `U[i, k] ^ ±1` is reduced: some
-variable base crosses `j`, preventing cancellation across the junction. -/
+/-- If a boundary {lean}`j` is open and the substituted segments $`U[i, j]^{\pm 1}` and
+$`U[j, k]^{\pm 1}` (with the same sign {lean}`s`) of a solution {lean}`U` are reduced, then
+$`U[i, k]^{\pm 1}` is reduced: some variable base crosses {lean}`j`, preventing cancellation across
+the junction. -/
 theorem isReduced_substituteVars_segment_of_isOpenBoundary {i k : ℕ}
     {j : Fin (Ω.numItems + 1)} {s : Bool} (hj : Ω.IsOpenBoundary j)
     (h₁ : IsReduced (substituteVars U.word (Ω.segment i j s)))

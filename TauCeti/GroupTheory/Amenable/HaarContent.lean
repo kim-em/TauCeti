@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.Amenable.LocallyCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amenability by finitely additive probabilities on Borel sets
 
-Let `μ` be a regular left Haar measure on a locally compact group `G`. Then `G` is amenable
+Let $`\mu` be a regular left Haar measure on a locally compact group $`G`. Then $`G` is amenable
 exactly when its Borel sets carry a left-invariant finitely additive probability annihilating
-`μ`-null sets. The probability is an `AddContent`, not a countably additive `Measure`.
-There is no countability, σ-compactness or separation assumption on `G`.
+$`\mu`-null sets. The probability is an {name (full := MeasureTheory.AddContent)}`AddContent`, not a
+countably additive {name (full := MeasureTheory.Measure)}`Measure`. There is no countability,
+σ-compactness or separation assumption on $`G`.
 
-The same criterion holds on the `μ`-null-measurable sets, that is, the measurable sets of the
-completion of `μ`. Extension across null sets and restriction to Borel sets preserve both
+The same criterion holds on the $`\mu`-null-measurable sets, that is, the measurable sets of the
+completion of $`\mu`. Extension across null sets and restriction to Borel sets preserve both
 normalization and invariance. The assertions impose no conditions on the values of a content
 outside its specified algebra of sets; such values do not affect the characterization.
 
-The Borel criterion combines the Haar `L∞` characterization
-`TauCeti.amenable_iff_exists_lpTop_invariant_of_regular` with the indicator/integration
+The Borel criterion combines the Haar $`L^\infty` characterization
+{name}`TauCeti.amenable_iff_exists_lpTop_invariant_of_regular` with the indicator/integration
 correspondence
-`MeasureTheory.exists_invariant_positiveLinearMap_lpTop_iff_exists_invariantContent`.
-Completion uses `MeasureTheory.AddContent.completion`.
+{name}`MeasureTheory.exists_invariant_positiveLinearMap_lpTop_iff_exists_invariantContent`.
+Completion uses {name}`MeasureTheory.AddContent.completion`.
 
 ## Main results
 
-* `TauCeti.amenable_iff_exists_invariantContent_of_regular`: the Borel criterion.
-* `TauCeti.amenable_iff_exists_invariantContent_completion_of_regular`: the completed criterion.
+* {forward}`TauCeti.amenable_iff_exists_invariantContent_of_regular`: the Borel criterion.
+* {forward}`TauCeti.amenable_iff_exists_invariantContent_completion_of_regular`: the completed
+  criterion.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Theorem G.3.1, for invariant
-  means on Haar `L∞` and finitely additive probabilities. Here `L∞` uses global
-  almost-everywhere equality, and nullity refers to `μ`, not local nullity.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Theorem G.3.1, for invariant
+  means on Haar $`L^\infty` and finitely additive probabilities. Here $`L^\infty` uses global
+  almost-everywhere equality, and nullity refers to $`\mu`, not local nullity.
 -/
 
 public section
@@ -50,7 +55,7 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
   (μ : Measure G) [μ.IsHaarMeasure] [μ.Regular]
 
 /-- A locally compact group is amenable exactly when its Borel sets carry a left-invariant
-finitely additive probability vanishing on null sets of a regular left Haar measure `μ`.
+finitely additive probability vanishing on null sets of a regular left Haar measure {lean}`μ`.
 Only Borel sets are tested; values of the content on other sets are irrelevant. -/
 theorem amenable_iff_exists_invariantContent_of_regular :
     Amenable G ↔
@@ -61,7 +66,7 @@ theorem amenable_iff_exists_invariantContent_of_regular :
     exists_invariant_positiveLinearMap_lpTop_iff_exists_invariantContent
 
 /-- The finitely additive probability criterion for amenability also holds on the measurable
-sets of the completion of a regular left Haar measure `μ`. Null annihilation is required even
+sets of the completion of a regular left Haar measure {lean}`μ`. Null annihilation is required even
 for non-Borel null sets. No values outside the null-measurable sets are tested. -/
 theorem amenable_iff_exists_invariantContent_completion_of_regular :
     Amenable G ↔

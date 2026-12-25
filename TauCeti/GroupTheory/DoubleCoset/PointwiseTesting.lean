@@ -7,29 +7,38 @@ module
 
 public import TauCeti.GroupTheory.DoubleCoset.DeltaForm
 public import Mathlib.Analysis.InnerProductSpace.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing class-sum pairings with delta forms in inner product spaces
 
-Pointwise information about a level form `f` of unimodular character `χ` can be read from its
-weighted class-sum pairings with delta forms. For an invariant inner product, the delta form of
-`v` with the character `χ` itself pairs with `f` to `⟪v, f x⟫`
-(`doubleCosetClassSum_inner_deltaForm`), the case `P = innerₛₗ 𝕜`, `σ = conj` of
-`doubleCosetClassSum_pairing_deltaForm`. Consequently the Riesz vector of any continuous
-functional `ℓ` recovers `ℓ (f x)`, in particular the coordinates of `f x` in any basis with
-continuous coordinate functionals (every basis in finite dimension), even at a nonfree level,
-and an orthonormal basis gives a Parseval formula for `‖f x‖²`. Invariance of the inner product
-is only needed on the pairs actually tested.
+Pointwise information about a level form $`f` of unimodular character $`\chi` can be read from its
+weighted class-sum pairings with delta forms. For an invariant inner product, the delta form of $`v`
+with the character $`\chi` itself pairs with $`f` to $`\langle v, f(x) \rangle`
+({forward (full := TauCeti.doubleCosetClassSum_inner_deltaForm)}`doubleCosetClassSum_inner_deltaForm`),
+the case $`P` = {name}`innerₛₗ` $`\Bbbk`, $`\sigma = \operatorname{conj}` of
+{name (full := TauCeti.doubleCosetClassSum_pairing_deltaForm)}`doubleCosetClassSum_pairing_deltaForm`.
+Consequently the Riesz vector of any continuous functional $`\mathcal{l}` recovers $`\ell(f(x))`, in
+particular the coordinates of $`f(x)` in any basis with continuous coordinate functionals (every
+basis in finite dimension), even at a nonfree level, and an orthonormal basis gives a Parseval
+formula for $`\|f(x)\|^2`. Invariance of the inner product is only needed on the pairs actually
+tested.
 
 ## Provenance
 
-* The delta-form pairing is the argument of `New.Data.integral_lastPathConjDelta_mul`, applied
-  downstream in `New.Data.exists_span_short_lifts_eq_top`, both in
-  `grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean` of `grh-lean`
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC).
+* The delta-form pairing is the argument of the source's lemma integrating the last-path conjugate
+  delta product, applied downstream in the source's lemma that the spans of short lifts are
+  everything, both in [grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean][SpanningForms] of
+  grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC).
 * Ports the approach of @sqrt-of-2,
   [Tau Ceti PR #49271](https://github.com/TauCetiProject/TauCeti/pull/49271).
+
+[SpanningForms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/AuxiliaryForms/SpanningForms.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -42,9 +51,9 @@ namespace TauCeti
 variable {G 𝕜 V : Type*} [Group G] {Γ K : Subgroup G} {x : G} {f : G → V}
   [RCLike 𝕜] [NormedAddCommGroup V] [InnerProductSpace 𝕜 V] [SMul Γ V] {χ : K →* 𝕜}
 
-/-- **Testing with an inner product.** For an inner product `Γ`-invariant on `(v, f x)` and a
-unimodular character `χ`, the weighted class sum of `⟪δ_{x,v}, f⟫` for the delta form with the
-character `χ` is `⟪v, f x⟫`. -/
+/-- *Testing with an inner product.* For an inner product {lean}`Γ`-invariant on {lean}`(v, f x)`
+and a unimodular character {lean}`χ`, the weighted class sum of $`\langle \delta_{x,v}, f \rangle`
+for the delta form with the character {lean}`χ` is $`\langle v, f(x) \rangle`. -/
 theorem doubleCosetClassSum_inner_deltaForm [Finite (mackeySubgroup x K Γ)] (v : V)
     (hΓ : ∀ γ : Γ, ⟪γ • v, γ • f x⟫_𝕜 = ⟪v, f x⟫_𝕜) (hχ : ∀ k, ‖χ k‖ = 1)
     (hf : ∀ (γ : Γ) (k : K), f (γ * x * k) = χ k • γ • f x) :
@@ -52,9 +61,10 @@ theorem doubleCosetClassSum_inner_deltaForm [Finite (mackeySubgroup x K Γ)] (v 
   doubleCosetClassSum_pairing_deltaForm (innerₛₗ 𝕜) v hΓ
     (fun k ↦ by simp [RCLike.conj_mul, hχ k]) hf
 
-/-- Recover the value of a continuous functional `ℓ` at `f x` by testing against the delta form
-of the Riesz vector of `ℓ`. For `ℓ` a continuous coordinate functional of a basis (every basis in
-finite dimension) this recovers the coordinates of `f x`; the basis need not be orthonormal. -/
+/-- Recover the value of a continuous functional {lean}`ℓ` at {lean}`f x` by testing against the
+delta form of the Riesz vector of {lean}`ℓ`. For {lean}`ℓ` a continuous coordinate functional of a
+basis (every basis in finite dimension) this recovers the coordinates of {lean}`f x`; the basis need
+not be orthonormal. -/
 theorem doubleCosetClassSum_inner_deltaForm_eq_apply [Finite (mackeySubgroup x K Γ)]
     [CompleteSpace V] (ℓ : StrongDual 𝕜 V)
     (hΓ : ∀ γ : Γ, ⟪γ • (InnerProductSpace.toDual 𝕜 V).symm ℓ, γ • f x⟫_𝕜 =
@@ -64,7 +74,7 @@ theorem doubleCosetClassSum_inner_deltaForm_eq_apply [Finite (mackeySubgroup x K
       ⟪deltaForm Γ χ x ((InnerProductSpace.toDual 𝕜 V).symm ℓ) g, f g⟫_𝕜) = ℓ (f x) := by
   rw [doubleCosetClassSum_inner_deltaForm _ hΓ hχ hf, InnerProductSpace.toDual_symm_apply]
 
-/-- **Parseval** for the weighted class-sum tests at `x`: the squared norm of the value is the
+/-- *Parseval* for the weighted class-sum tests at {lean}`x`: the squared norm of the value is the
 sum of the squared norms of its pairings with the delta forms of an orthonormal basis. -/
 theorem sum_sq_norm_doubleCosetClassSum_inner_deltaForm [Finite (mackeySubgroup x K Γ)]
     {ι : Type*} [Fintype ι] (b : OrthonormalBasis ι 𝕜 V)

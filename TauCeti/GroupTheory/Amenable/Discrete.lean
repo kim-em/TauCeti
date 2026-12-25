@@ -14,17 +14,18 @@ set_option doc.verso true
 /-!
 # Discrete invariant means
 
-On a discrete group, means on `TauCeti.UCB G` correspond bijectively to positive real linear
-functionals on all bounded functions which take the value one at the constant one. The
+On a discrete group, means on {name}`TauCeti.UCB` of $`G` correspond bijectively to positive real
+linear functionals on all bounded functions which take the value one at the constant one. The
 correspondence preserves left invariance. This gives a bounded-function characterization of
 amenability suitable for constructing finitely additive probabilities from indicator functions.
 Amenability with the discrete topology also implies amenability with any group topology.
 
 A mean on a discrete group $`G` also pushes forward along an arbitrary map $`r : G \to H`, by
 $`f \mapsto m (f \circ r)` ({forward}`TauCeti.Mean.mapOfDiscrete`). When
-$`r(\varphi(h) \cdot x) = h \cdot r(x)` for a homomorphism `φ : H →* G`, the pushforward of a
-left-invariant mean is left invariant. Both the bounded-function equivalence and discrete
-pushforwards have additive counterparts ({forward}`TauCeti.AddMean.boundedContinuousFunctionEquiv`,
+$`r(\varphi(h) \cdot x) = h \cdot r(x)` for a group homomorphism $`\varphi : H \to G`, the
+pushforward of a left-invariant mean is left invariant. Both the bounded-function equivalence and
+discrete pushforwards have additive counterparts
+({forward}`TauCeti.AddMean.boundedContinuousFunctionEquiv`,
 {forward}`TauCeti.AddMean.mapOfDiscrete`, and {name}`TauCeti.AddAmenable` permanence).
 
 The function-space identification is {name}`TauCeti.UCB.discreteAlgEquiv` (and
@@ -126,8 +127,8 @@ theorem mapOfDiscrete_coe (φ : G →ₜ* H) (m : Mean G) : m.mapOfDiscrete (φ 
 theorem mapOfDiscrete_id (m : Mean G) : m.mapOfDiscrete id = m :=
   (mapOfDiscrete_coe (ContinuousMonoidHom.id G) m).trans (map_id m)
 
-/-- If `r (φ b + x) = b + r x` for an additive homomorphism {lean}`φ : B →+ A`, then the pushforward
-of a left-invariant additive mean along {lean}`r` is left invariant. -/
+/-- If {lean}`∀ b x, r (φ b + x) = b + r x` for an additive homomorphism {lean}`φ : B →+ A`, then
+the pushforward of a left-invariant additive mean along {lean}`r` is left invariant. -/
 theorem _root_.TauCeti.AddMean.IsLeftInvariant.mapOfDiscrete {A : Type*} [AddGroup A]
     [TopologicalSpace A] [DiscreteTopology A] {B : Type*} [AddGroup B] [TopologicalSpace B]
     [IsTopologicalAddGroup B] {m : AddMean A} (hm : m.IsLeftInvariant) (φ : B →+ A) {r : A → B}

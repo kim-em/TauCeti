@@ -8,37 +8,43 @@ module
 public import Mathlib.Data.Fin.VecNotation
 public import Mathlib.GroupTheory.FreeGroup.Basic
 import Mathlib.GroupTheory.SemidirectProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugates of letters by the powers of another letter
 
-Let `c` be a letter of the free group `F(α)`. The conjugates `cⁿ x c⁻ⁿ` of the letters `x ≠ c`
-by the powers of `c`, for `n ∈ ℤ`, are pairwise distinct and freely generate a free subgroup of
-`F(α)`. For `α = {a, b}` and `c = b` this is the classical embedding of a free group of countable
-rank in the free group of rank two, sending the `i`-th generator to `bⁱ a b⁻ⁱ`. Transported along
-an injective homomorphism `FreeGroup (Fin 2) →* G`, the same holds for the conjugates `bⁿ a b⁻ⁿ`
-of any two elements `a` and `b` of a group `G` that freely generate a free subgroup.
+Let $`c` be a letter of the free group $`F(\alpha)`. The conjugates $`c^n x c^{-n}` of the letters
+$`x \ne c` by the powers of $`c`, for $`n \in \mathbb{Z}`, are pairwise distinct and freely generate
+a free subgroup of $`F(\alpha)`. For $`\alpha = \{a, b\}` and $`c = b` this is the classical
+embedding of a free group of countable rank in the free group of rank two, sending the $`i`-th
+generator to $`b^i a b^{-i}`. Transported along an injective homomorphism from
+{lean}`FreeGroup (Fin 2)` to $`G`, the same holds for the conjugates $`b^n a b^{-n}` of any two
+elements $`a` and $`b` of a group $`G` that freely generate a free subgroup.
 
 ## Main results
 
-* `FreeGroup.injective_lift_conj_zpow_iff`: for a family of letters `f : ι → α` avoiding `c` and
-  a family of exponents `k : ι → ℤ`, the homomorphism `FreeGroup ι →* FreeGroup α` sending `i` to
-  `cᵏ⁽ⁱ⁾ f(i) c⁻ᵏ⁽ⁱ⁾` is injective exactly when the pairs `(f i, k i)` are pairwise distinct.
-* `FreeGroup.injective_lift_conj_zpow_iff_of_ne`: for a letter `x ≠ c`, the family of conjugates
-  `cᵏ⁽ⁱ⁾ x c⁻ᵏ⁽ⁱ⁾` freely generates a free subgroup of `FreeGroup α` exactly when the exponents
-  `k i` are pairwise distinct.
-* `TauCeti.injective_freeGroup_lift_conj_zpow_iff`: if `a` and `b` freely generate a free
-  subgroup of a group `G`, then the family of conjugates `bᵏ⁽ⁱ⁾ a b⁻ᵏ⁽ⁱ⁾` freely generates a free
-  subgroup exactly when the exponents `k i` are pairwise distinct. With the ping-pong lemma this
-  finds free groups of every countable rank inside `SL(2, ℤ)`.
+* {forward}`FreeGroup.injective_lift_conj_zpow_iff`: for a family of letters $`f : \iota \to \alpha`
+  avoiding $`c` and a family of exponents $`k : \iota \to \mathbb{Z}`, the homomorphism
+  {forward_lean}`FreeGroup ι →* FreeGroup α` sending $`i` to $`c^{k(i)} f(i) c^{-k(i)}` is injective
+  exactly when the pairs $`(f(i), k(i))` are pairwise distinct.
+* {forward}`FreeGroup.injective_lift_conj_zpow_iff_of_ne`: for a letter $`x \ne c`, the family of
+  conjugates $`c^{k(i)} x c^{-k(i)}` freely generates a free subgroup of {forward_lean}`FreeGroup α`
+  exactly when the exponents $`k(i)` are pairwise distinct.
+* {forward}`TauCeti.injective_freeGroup_lift_conj_zpow_iff`: if $`a` and $`b` freely generate a free
+  subgroup of a group $`G`, then the family of conjugates $`b^{k(i)} a b^{-k(i)}` freely generates a
+  free subgroup exactly when the exponents $`k(i)` are pairwise distinct. With the ping-pong lemma
+  this finds free groups of every countable rank inside $`\operatorname{SL}(2, \mathbb{Z})`.
 
 ## Implementation notes
 
-The conjugates `cⁿ x c⁻ⁿ`, for `x ≠ c` and `n ∈ ℤ`, form the Reidemeister–Schreier basis of the
-kernel of the homomorphism `F(α) → ℤ` counting the exponent of `c`. Their freeness is made
-concrete by the homomorphism from `F(α)` to the semidirect product `F(α × ℤ) ⋊ ℤ`, with `ℤ`
-shifting the second coordinate of the letters, which sends `c` to the generator of `ℤ` and a
-letter `x ≠ c` to the letter `(x, 0)`, hence `cⁿ x c⁻ⁿ` to the letter `(x, n)`.
+The conjugates $`c^n x c^{-n}`, for $`x \ne c` and $`n \in \mathbb{Z}`, form the
+Reidemeister–Schreier basis of the kernel of the homomorphism $`F(\alpha) \to \mathbb{Z}` counting
+the exponent of $`c`. Their freeness is made concrete by the homomorphism from $`F(\alpha)` to the
+semidirect product $`F(\alpha \times \mathbb{Z}) \rtimes \mathbb{Z}`, with $`\mathbb{Z}` shifting
+the second coordinate of the letters, which sends $`c` to the generator of $`\mathbb{Z}` and a
+letter $`x \ne c` to the letter $`(x, 0)`, hence $`c^n x c^{-n}` to the letter $`(x, n)`.
 -/
 
 public section
@@ -48,8 +54,8 @@ namespace FreeGroup
 variable {α ι : Type*}
 
 variable (α) in
-/-- The action of `ℤ` on `FreeGroup (α × ℤ)` by automorphisms, the integer `n` adding `n` to the
-second coordinate of every letter. -/
+/-- The action of $`\mathbb{Z}` on {lean}`FreeGroup (α × ℤ)` by automorphisms, the integer $`n`
+adding $`n` to the second coordinate of every letter. -/
 private def shiftAction : Multiplicative ℤ →* MulAut (FreeGroup (α × ℤ)) where
   toFun n := freeGroupCongr ((Equiv.refl α).prodCongr (Equiv.addRight n.toAdd))
   map_one' := by
@@ -64,8 +70,9 @@ private theorem shiftAction_ofAdd_of (n : ℤ) (x : α) (m : ℤ) :
     shiftAction α (Multiplicative.ofAdd n) (of (x, m)) = of (x, m + n) := by
   simp [shiftAction]
 
-/-- The homomorphism from `FreeGroup α` to the semidirect product `F(α × ℤ) ⋊ ℤ` sending the
-letter `c` to the generator of `ℤ` and every other letter `x` to the letter `(x, 0)`. -/
+/-- The homomorphism from {lean}`FreeGroup α` to the semidirect product
+$`F(\alpha \times \mathbb{Z}) \rtimes \mathbb{Z}` sending the letter {lean}`c` to the generator of
+$`\mathbb{Z}` and every other letter $`x` to the letter $`(x, 0)`. -/
 private def toShiftSemidirect [DecidableEq α] (c : α) :
     FreeGroup α →* FreeGroup (α × ℤ) ⋊[shiftAction α] Multiplicative ℤ :=
   lift fun x => if x = c then SemidirectProduct.inr (Multiplicative.ofAdd 1)
@@ -87,10 +94,11 @@ private theorem toShiftSemidirect_comp_lift_conj_zpow [DecidableEq α] {c : α} 
       SemidirectProduct.inl.comp (map fun i => (f i, k i)) :=
   ext_hom _ _ fun i => by simp [toShiftSemidirect_conj_zpow (hc i)]
 
-/-- Let `c` be a letter of `α`, `f : ι → α` a family of letters different from `c`, and
-`k : ι → ℤ` a family of exponents. The homomorphism `FreeGroup ι →* FreeGroup α` sending `i` to
-the conjugate `cᵏ⁽ⁱ⁾ f(i) c⁻ᵏ⁽ⁱ⁾` is injective, that is, these conjugates freely generate a free
-subgroup of `FreeGroup α`, if and only if the pairs `(f i, k i)` are pairwise distinct. -/
+/-- Let {lean}`c` be a letter of {lean}`α`, $`f : \iota \to \alpha` a family of letters different
+from {lean}`c`, and $`k : \iota \to \mathbb{Z}` a family of exponents. The homomorphism
+{lean}`FreeGroup ι →* FreeGroup α` sending $`i` to the conjugate $`c^{k(i)} f(i) c^{-k(i)}` is
+injective, that is, these conjugates freely generate a free subgroup of {lean}`FreeGroup α`, if and
+only if the pairs $`(f(i), k(i))` are pairwise distinct. -/
 theorem injective_lift_conj_zpow_iff {c : α} {f : ι → α} {k : ι → ℤ} (hc : ∀ i, f i ≠ c) :
     Function.Injective (lift fun i => of c ^ k i * of (f i) * (of c ^ k i)⁻¹) ↔
       Function.Injective fun i => (f i, k i) := by
@@ -103,10 +111,11 @@ theorem injective_lift_conj_zpow_iff {c : α} {f : ι → α} {k : ι → ℤ} (
   rw [← MonoidHom.coe_comp, toShiftSemidirect_comp_lift_conj_zpow hc, MonoidHom.coe_comp]
   exact SemidirectProduct.inl_injective.comp (map_injective hfk)
 
-/-- Let `x ≠ c` be two letters of `α`. The family of conjugates `cᵏ⁽ⁱ⁾ x c⁻ᵏ⁽ⁱ⁾` freely generates
-a free subgroup of `FreeGroup α`, that is, its `lift` is injective, if and only if the exponents
-`k i` are pairwise distinct. For `α = {a, b}`, `c = b` and `x = a`, this embeds `FreeGroup (Fin n)`
-in `FreeGroup (Fin 2)` by sending the `i`-th generator to `bⁱ a b⁻ⁱ`. -/
+/-- Let $`x \ne c` be two letters of {lean}`α`. The family of conjugates $`c^{k(i)} x c^{-k(i)}`
+freely generates a free subgroup of {lean}`FreeGroup α`, that is, its {name}`lift` is injective, if
+and only if the exponents $`k(i)` are pairwise distinct. For $`\alpha = \{a, b\}`, $`c = b` and
+$`x = a`, this embeds {forward_lean}`FreeGroup (Fin n)` in {lean}`FreeGroup (Fin 2)` by sending the
+$`i`-th generator to $`b^i a b^{-i}`. -/
 theorem injective_lift_conj_zpow_iff_of_ne {c x : α} (hx : x ≠ c) {k : ι → ℤ} :
     Function.Injective (lift fun i => of c ^ k i * of x * (of c ^ k i)⁻¹) ↔
       Function.Injective k :=
@@ -119,12 +128,13 @@ namespace TauCeti
 
 variable {ι G : Type*} [Group G]
 
-/-- **Free subgroups from conjugates.** Let `a` and `b` freely generate a free subgroup of `G`:
-`FreeGroup.lift ![a, b]` is injective. For a family of exponents `k : ι → ℤ`, the indexed family
-of conjugates `i ↦ b ^ k i * a * (b ^ k i)⁻¹` freely generates a free subgroup, that is, its
-`FreeGroup.lift` is injective, if and only if `k` is injective. Indices with equal exponents give
-the same conjugate twice, which breaks injectivity of the lift, though not freeness of the set of
-conjugates. -/
+/-- *Free subgroups from conjugates.* Let {lean}`a` and {lean}`b` freely generate a free subgroup of
+{lean}`G`: {lean}`FreeGroup.lift ![a, b]` is injective. For a family of exponents
+$`k : \iota \to \mathbb{Z}`, the indexed family of conjugates
+{lean}`fun i ↦ b ^ k i * a * (b ^ k i)⁻¹` freely generates a free subgroup, that is, its
+{name}`FreeGroup.lift` is injective, if and only if {lean}`k` is injective. Indices with equal
+exponents give the same conjugate twice, which breaks injectivity of the lift, though not freeness
+of the set of conjugates. -/
 theorem injective_freeGroup_lift_conj_zpow_iff {a b : G}
     (h : Function.Injective (FreeGroup.lift ![a, b])) {k : ι → ℤ} :
     Function.Injective (FreeGroup.lift fun i => b ^ k i * a * (b ^ k i)⁻¹) ↔

@@ -9,50 +9,59 @@ public import Mathlib.Algebra.Group.Subgroup.Pointwise
 public import TauCeti.GroupTheory.Divisible.DivisibleSubgroup
 public import TauCeti.GroupTheory.Divisible.Splitting
 public import Mathlib.GroupTheory.Exponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal divisible subgroup of an abelian group
 
-A subgroup `D` of an additive group is *divisible* (`AddSubgroup.IsDivisible`) when every element
-of `D` is an `n`-fold multiple of an element of `D`, for every `n ≠ 0`. In an abelian group `A`
-the divisible subgroups are closed under arbitrary suprema, so their supremum
-`TauCeti.AddCommGroup.maxDivisible A`, often written `Div(A)`, is the largest divisible subgroup.
-The quotient `A ⧸ Div(A)` is *reduced*: it has no nonzero divisible subgroup. Since divisible
-abelian groups are injective `ℤ`-modules, every divisible subgroup is a direct summand, so
-`A ≃+ Div(A) × (A ⧸ Div(A))` noncanonically.
+A subgroup $`D` of an additive group is _divisible_ ({name}`AddSubgroup.IsDivisible`) when every
+element of $`D` is an $`n`-fold multiple of an element of $`D`, for every $`n \ne 0`. In an abelian
+group $`A` the divisible subgroups are closed under arbitrary suprema, so their supremum
+{forward}`TauCeti.AddCommGroup.maxDivisible` of $`A`, often written $`\operatorname{Div}(A)`, is the
+largest divisible subgroup. The quotient $`A / \operatorname{Div}(A)` is _reduced_: it has no
+nonzero divisible subgroup. Since divisible abelian groups are injective $`\mathbb{Z}`-modules,
+every divisible subgroup is a direct summand, so
+$`A \simeq_{+} \operatorname{Div}(A) \times (A / \operatorname{Div}(A))` noncanonically.
 
 The maximal divisible subgroup is the part of an abelian group that is invisible to finite
-coefficients and to completions: it lies in the subgroup `div A = ⋂_{m ≥ 1} m A`
-(`TauCeti.AddCommGroup.divisibleSubgroup`). The file isolates the criterion used to identify it in
-computations of algebraic K-groups: if `w ≠ 0` and `w A ≤ (w k) A` for every `k ≠ 0`, then
-`w A = Div(A) = div A`, and if moreover `A ⧸ w A` is cyclic of order `w` then
-`A ≃+ Div(A) × ℤ/w`.
+coefficients and to completions: it lies in the subgroup
+$`\operatorname{div}(A) = \bigcap_{m \ge 1} m A` ({name}`TauCeti.AddCommGroup.divisibleSubgroup`).
+The file isolates the criterion used to identify it in computations of algebraic K-groups: if
+$`w \ne 0` and $`w A \le (w k) A` for every $`k \ne 0`, then
+$`w(A) = \operatorname{Div}(A) = \operatorname{div}(A)`, and if moreover $`A / w A` is cyclic of
+order $`w` then $`A \simeq_{+} \operatorname{Div}(A) \times \mathbb{Z}/w`.
 
 ## Main definitions
 
-* `TauCeti.AddCommGroup.maxDivisible`: the supremum of the divisible subgroups.
+* {forward}`TauCeti.AddCommGroup.maxDivisible`: the supremum of the divisible subgroups.
 
 ## Main results
 
-* `AddSubgroup.IsDivisible.sSup`: a supremum of divisible subgroups is divisible.
-* `TauCeti.AddCommGroup.isGreatest_maxDivisible`: `Div(A)` is the greatest divisible subgroup.
-* `TauCeti.AddCommGroup.maxDivisible_quotient_eq_bot`: the quotient `A ⧸ Div(A)` is reduced.
-* `TauCeti.AddCommGroup.maxDivisible_prod`, `TauCeti.AddCommGroup.maxDivisible_pi`: compatibility
-  with products.
-* `TauCeti.AddCommGroup.map_maxDivisible_le`: functoriality under additive homomorphisms.
-* `TauCeti.AddCommGroup.maxDivisible_eq_bot_of_exponentExists`: a group of bounded exponent, in
-  particular a finite group, is reduced.
-* `TauCeti.AddCommGroup.maxDivisible_le_divisibleSubgroup`: `Div(A) ≤ div A = ⋂_{m ≥ 1} m A`.
-* `TauCeti.AddCommGroup.range_nsmul_eq_maxDivisible`,
-  `TauCeti.AddCommGroup.maxDivisible_eq_divisibleSubgroup`: the stabilization criterion.
-* `TauCeti.AddCommGroup.nonempty_addEquiv_maxDivisible_prod_zmod`: the splitting
-  `A ≃+ Div(A) × ℤ/w` under the stabilization criterion with cyclic quotient.
+* {forward}`AddSubgroup.IsDivisible.sSup`: a supremum of divisible subgroups is divisible.
+* {forward}`TauCeti.AddCommGroup.isGreatest_maxDivisible`: $`\operatorname{Div}(A)` is the greatest
+  divisible subgroup.
+* {forward}`TauCeti.AddCommGroup.maxDivisible_quotient_eq_bot`: the quotient
+  $`A / \operatorname{Div}(A)` is reduced.
+* {forward}`TauCeti.AddCommGroup.maxDivisible_prod`,
+  {forward}`TauCeti.AddCommGroup.maxDivisible_pi`: compatibility with products.
+* {forward}`TauCeti.AddCommGroup.map_maxDivisible_le`: functoriality under additive homomorphisms.
+* {forward}`TauCeti.AddCommGroup.maxDivisible_eq_bot_of_exponentExists`: a group of bounded
+  exponent, in particular a finite group, is reduced.
+* {forward}`TauCeti.AddCommGroup.maxDivisible_le_divisibleSubgroup`:
+  $`\operatorname{Div}(A) \le \operatorname{div}(A) = \bigcap_{m \ge 1} m A`.
+* {forward}`TauCeti.AddCommGroup.range_nsmul_eq_maxDivisible`,
+  {forward}`TauCeti.AddCommGroup.maxDivisible_eq_divisibleSubgroup`: the stabilization criterion.
+* {forward}`TauCeti.AddCommGroup.nonempty_addEquiv_maxDivisible_prod_zmod`: the splitting
+  $`A \simeq_{+} \operatorname{Div}(A) \times \mathbb{Z}/w` under the stabilization criterion with
+  cyclic quotient.
 
 ## References
 
-* C. Weibel, *The K-book: an introduction to algebraic K-theory*, proof of Lemma VI.1.6 and
+* C. Weibel, _The K-book: an introduction to algebraic K-theory_, proof of Lemma VI.1.6 and
   Proposition VI.7.3.
-* L. Fuchs, *Infinite abelian groups*, Vol. I, §§20–21.
+* L. Fuchs, _Infinite abelian groups_, Vol. I, §§20–21.
 -/
 
 public section
@@ -105,8 +114,9 @@ open AddSubgroup
 
 variable (A : Type*) [AddCommGroup A]
 
-/-- The **maximal divisible subgroup** `Div(A)` of an abelian group `A`: the supremum of its
-divisible subgroups. By `isGreatest_maxDivisible` it is the greatest divisible subgroup. -/
+/-- The *maximal divisible subgroup* $`\operatorname{Div}(A)` of an abelian group {lean}`A`: the
+supremum of its divisible subgroups. By {forward}`isGreatest_maxDivisible` it is the greatest
+divisible subgroup. -/
 def maxDivisible : AddSubgroup A :=
   sSup {D : AddSubgroup A | D.IsDivisible}
 
@@ -136,13 +146,14 @@ theorem mem_maxDivisible_iff {x : A} :
     x ∈ maxDivisible A ↔ ∃ D : AddSubgroup A, D.IsDivisible ∧ x ∈ D :=
   ⟨fun hx ↦ ⟨_, isDivisible_maxDivisible A, hx⟩, fun ⟨_, hD, hx⟩ ↦ hD.le_maxDivisible hx⟩
 
-/-- Elements of the maximal divisible subgroup are `n`-fold multiples of elements of it, for every
-`n ≠ 0`. -/
+/-- Elements of the maximal divisible subgroup are {lean}`n`-fold multiples of elements of it, for
+every $`n \ne 0`. -/
 theorem exists_mem_maxDivisible_nsmul_eq {x : A} (hx : x ∈ maxDivisible A) {n : ℕ} (hn : n ≠ 0) :
     ∃ y ∈ maxDivisible A, n • y = x :=
   isDivisible_def.mp (isDivisible_maxDivisible A) n hn x hx
 
-/-- The maximal divisible subgroup is contained in `div A = ⋂_{m ≥ 1} m A`. -/
+/-- The maximal divisible subgroup is contained in $`\operatorname{div}(A) = \bigcap_{m \ge 1} m A`.
+-/
 theorem maxDivisible_le_divisibleSubgroup : maxDivisible A ≤ divisibleSubgroup A :=
   le_divisibleSubgroup fun _ hx _ hn ↦ (exists_mem_maxDivisible_nsmul_eq hx hn).imp fun _ hy ↦ hy.2
 
@@ -188,7 +199,7 @@ end Functoriality
 
 section Quotient
 
-/-- The quotient by the maximal divisible subgroup is **reduced**: it has no nonzero divisible
+/-- The quotient by the maximal divisible subgroup is *reduced*: it has no nonzero divisible
 subgroup. -/
 @[simp]
 theorem maxDivisible_quotient_eq_bot : maxDivisible (A ⧸ maxDivisible A) = ⊥ := by
@@ -266,12 +277,12 @@ end Exponent
 
 section Multiples
 
-/-- The maximal divisible subgroup is contained in every subgroup `n A` with `n ≠ 0`. -/
+/-- The maximal divisible subgroup is contained in every subgroup $`n A` with $`n \ne 0`. -/
 theorem maxDivisible_le_range_nsmul {n : ℕ} (hn : n ≠ 0) :
     maxDivisible A ≤ (nsmulAddMonoidHom (α := A) n).range :=
   maxDivisible_le_divisibleSubgroup.trans (divisibleSubgroup_le_range_nsmul hn)
 
-/-- **Stabilization criterion.** If `w A ≤ (w k) A` for every `k ≠ 0`, then `w A` is
+/-- *Stabilization criterion.* If $`w A \le (w k) A` for every $`k \ne 0`, then $`w A` is
 divisible. -/
 theorem isDivisible_range_nsmul {w : ℕ}
     (h : ∀ k : ℕ, k ≠ 0 →
@@ -283,16 +294,16 @@ theorem isDivisible_range_nsmul {w : ℕ}
   refine ⟨w • b, ⟨b, rfl⟩, ?_⟩
   rw [nsmulAddMonoidHom_apply, smul_smul, mul_comm]
 
-/-- **Stabilization criterion.** If `w ≠ 0` and `w A ≤ (w k) A` for every `k ≠ 0`, then `w A` is
-the maximal divisible subgroup. -/
+/-- *Stabilization criterion.* If $`w \ne 0` and $`w A \le (w k) A` for every $`k \ne 0`, then
+$`w A` is the maximal divisible subgroup. -/
 theorem range_nsmul_eq_maxDivisible {w : ℕ} (hw : w ≠ 0)
     (h : ∀ k : ℕ, k ≠ 0 →
       (nsmulAddMonoidHom (α := A) w).range ≤ (nsmulAddMonoidHom (α := A) (w * k)).range) :
     (nsmulAddMonoidHom (α := A) w).range = maxDivisible A :=
   le_antisymm (isDivisible_range_nsmul h).le_maxDivisible (maxDivisible_le_range_nsmul hw)
 
-/-- **Stabilization criterion.** If `w ≠ 0` and `w A ≤ (w k) A` for every `k ≠ 0`, then the
-maximal divisible subgroup is `div A = ⋂_{m ≥ 1} m A`. -/
+/-- *Stabilization criterion.* If $`w \ne 0` and $`w A \le (w k) A` for every $`k \ne 0`, then the
+maximal divisible subgroup is $`\operatorname{div}(A) = \bigcap_{m \ge 1} m A`. -/
 theorem maxDivisible_eq_divisibleSubgroup {w : ℕ} (hw : w ≠ 0)
     (h : ∀ k : ℕ, k ≠ 0 →
       (nsmulAddMonoidHom (α := A) w).range ≤ (nsmulAddMonoidHom (α := A) (w * k)).range) :
@@ -301,8 +312,9 @@ theorem maxDivisible_eq_divisibleSubgroup {w : ℕ} (hw : w ≠ 0)
   rw [← range_nsmul_eq_maxDivisible hw h]
   exact divisibleSubgroup_le_range_nsmul hw
 
-/-- **Splitting off a cyclic quotient.** If `w ≠ 0`, `w A ≤ (w k) A` for every `k ≠ 0`, and
-`A ⧸ w A` is cyclic of order `w`, then `A ≃+ Div(A) × ℤ/w`, noncanonically. -/
+/-- *Splitting off a cyclic quotient.* If $`w \ne 0`, $`w A \le (w k) A` for every $`k \ne 0`, and
+$`A / w A` is cyclic of order {lean}`w`, then
+$`A \simeq_{+} \operatorname{Div}(A) \times \mathbb{Z}/w`, noncanonically. -/
 theorem nonempty_addEquiv_maxDivisible_prod_zmod {w : ℕ} (hw : w ≠ 0)
     (h : ∀ k : ℕ, k ≠ 0 →
       (nsmulAddMonoidHom (α := A) w).range ≤ (nsmulAddMonoidHom (α := A) (w * k)).range)
@@ -317,7 +329,7 @@ end Multiples
 
 section Examples
 
-/-- The integers are reduced: `Div(ℤ) = 0`. -/
+/-- The integers are reduced: $`\operatorname{Div}(\mathbb{Z}) = 0`. -/
 @[simp]
 theorem maxDivisible_int : maxDivisible ℤ = ⊥ :=
   eq_bot_iff.2 <| maxDivisible_le_divisibleSubgroup.trans divisibleSubgroup_int.le

@@ -9,77 +9,82 @@ public import TauCeti.Algebra.GroupAction.OrbitRelQuotient.Map
 public import TauCeti.GroupTheory.FixedSubgroup
 import Mathlib.GroupTheory.GroupAction.Transitive
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of the fixed subgroup on the fixed points of an equivariant map
 
-Let a group `H` act on a set `X`, let `σ` be an endomorphism of `H`, and let `φ : X → X` be
-`σ`-equivariant: `φ (h • x) = σ h • φ x`. The subgroup `H^σ` of elements fixed by `σ` then acts on
-the set `X^φ` of points fixed by `φ` (`MulActionHom.fixedPoints`), and `φ` permutes the `H`-orbits
-(`MulActionHom.orbitRelQuotientMap`). This file compares the orbits of `H^σ` on `X^φ` with the
-`H`-orbits fixed by `φ`, through the map
+Let a group $`H` act on a set $`X`, let $`\sigma` be an endomorphism of $`H`, and let
+$`\varphi : X \to X` be $`\sigma`-equivariant: $`\varphi (h \cdot x) = \sigma h \cdot \varphi x`.
+The subgroup $`H^{\sigma}` of elements fixed by $`\sigma` then acts on the set $`X^{\varphi}` of
+points fixed by $`\varphi` ({forward}`MulActionHom.fixedPoints`), and $`\varphi` permutes the
+$`H`-orbits ({name}`MulActionHom.orbitRelQuotientMap`). This file compares the orbits of
+$`H^{\sigma}` on $`X^{\varphi}` with the $`H`-orbits fixed by $`\varphi`, through the map
 
-```text
-H^σ \ X^φ → (H \ X)^φ
-```
+$$`H^{\sigma} \backslash X^{\varphi} \to (H \backslash X)^{\varphi}`
 
-sending the `H^σ`-orbit of a fixed point to its `H`-orbit. Everything is governed by the *Lang
-map* `g ↦ g⁻¹ * σ g` of `σ`.
+sending the $`H^{\sigma}`-orbit of a fixed point to its $`H`-orbit. Everything is governed by the
+*Lang map* $`g \mapsto g^{-1} \sigma(g)` of $`\sigma`.
 
-* A translate `g • x` is fixed by `φ` exactly when the Lang value `g⁻¹ * σ g` carries `φ x` back
-  to `x` (`MulActionHom.map_smul_eq_smul_iff`); for a fixed point `x` this says that
-  `g⁻¹ * σ g` lies in the stabilizer of `x`
-  (`MulActionHom.map_smul_eq_smul_iff_mem_stabilizer`).
-* If the Lang map is surjective on `H`, every orbit that `φ` maps to itself contains a fixed
-  point (`MulActionHom.exists_map_smul_eq_smul`), so the map above is surjective
-  (`MulActionHom.range_orbitRelQuotientMap_fixedPoints`). In particular a transitive action on
-  a nonempty set has a fixed point (`MulActionHom.nonempty_fixedPoints`).
-* Two translates `g • x` and `h • x` lie in one orbit of `H^σ` exactly when the Lang values of
-  `g` and `h` are `σ`-conjugate under the stabilizer of `x`, that is
-  `n⁻¹ * (h⁻¹ * σ h) * σ n = g⁻¹ * σ g` for some `n` fixing `x`
-  (`MonoidHom.exists_mem_fixedSubgroup_smul_smul_eq_iff`). So the fixed points in the `H`-orbit
-  of a fixed point `x` are classified, up to `H^σ`, by the `σ`-conjugacy classes under the
-  stabilizer of `x` of the Lang values that lie in this stabilizer; these are all its elements
-  when the Lang map is surjective on `H`.
-* Consequently, if the Lang map sends the stabilizer of a fixed point `x` onto itself, the fixed
-  points in the `H`-orbit of `x` form a single orbit of `H^σ`
-  (`MulActionHom.exists_mem_fixedSubgroup_smul_eq`). The map above is injective exactly when
-  every Lang value lying in the stabilizer of a fixed point is the Lang value of an element of
-  that stabilizer (`MulActionHom.orbitRelQuotientMap_fixedPoints_injective_iff`).
-* When the Lang map is surjective on `H` and sends the stabilizer of every fixed point onto
-  itself, the map above is a bijection (`MulActionHom.fixedPointsOrbitEquiv`).
+* A translate $`g \cdot x` is fixed by $`\varphi` exactly when the Lang value
+  $`g^{-1} \cdot \sigma(g)` carries $`\varphi x` back to $`x`
+  ({forward}`MulActionHom.map_smul_eq_smul_iff`); for a fixed point $`x` this says that
+  $`g^{-1} \cdot \sigma(g)` lies in the stabilizer of $`x`
+  ({forward}`MulActionHom.map_smul_eq_smul_iff_mem_stabilizer`).
+* If the Lang map is surjective on $`H`, every orbit that $`\varphi` maps to itself contains a fixed
+  point ({forward}`MulActionHom.exists_map_smul_eq_smul`), so the map above is surjective
+  ({forward}`MulActionHom.range_orbitRelQuotientMap_fixedPoints`). In particular a transitive action
+  on a nonempty set has a fixed point ({forward}`MulActionHom.nonempty_fixedPoints`).
+* Two translates $`g \cdot x` and $`h \cdot x` lie in one orbit of $`H^{\sigma}` exactly when the
+  Lang values of $`g` and $`h` are $`\sigma`-conjugate under the stabilizer of $`x`, that is
+  $`n^{-1} \cdot (h^{-1} \cdot \sigma(h)) \cdot \sigma(n) = g^{-1} \cdot \sigma(g)` for some $`n`
+  fixing $`x` ({forward}`MonoidHom.exists_mem_fixedSubgroup_smul_smul_eq_iff`). So the fixed points
+  in the $`H`-orbit of a fixed point $`x` are classified, up to $`H^{\sigma}`, by the
+  $`\sigma`-conjugacy classes under the stabilizer of $`x` of the Lang values that lie in this
+  stabilizer; these are all its elements when the Lang map is surjective on $`H`.
+* Consequently, if the Lang map sends the stabilizer of a fixed point $`x` onto itself, the fixed
+  points in the $`H`-orbit of $`x` form a single orbit of $`H^{\sigma}`
+  ({forward}`MulActionHom.exists_mem_fixedSubgroup_smul_eq`). The map above is injective exactly
+  when every Lang value lying in the stabilizer of a fixed point is the Lang value of an element of
+  that stabilizer ({forward}`MulActionHom.orbitRelQuotientMap_fixedPoints_injective_iff`).
+* When the Lang map is surjective on $`H` and sends the stabilizer of every fixed point onto
+  itself, the map above is a bijection ({forward}`MulActionHom.fixedPointsOrbitEquiv`).
 
-The hypothesis on the stabilizers cannot be dropped. Let `K` be an algebraic closure of a finite
-field with `q` elements, `q` odd, let `H = Kˣ` act on `X = Kˣ` by `h • x = h ^ 2 * x`, and let `σ`
-and `φ` both be the `q`-th power map. The action is transitive and the Lang map
-`g ↦ g ^ (q - 1)` is surjective on `H`, but it is trivial on the stabilizer `{1, -1}`. The fixed
-points are the nonzero elements of the field with `q` elements, on which the fixed subgroup acts
-through multiplication by squares, with two orbits: the squares and the non-squares.
+The hypothesis on the stabilizers cannot be dropped. Let $`K` be an algebraic closure of a finite
+field with $`q` elements, $`q` odd, let $`H = K^x` act on $`X = K^x` by $`h \cdot x = h^2 \cdot x`,
+and let $`\sigma` and $`\varphi` both be the $`q`-th power map. The action is transitive and the
+Lang map $`g \mapsto g^{q - 1}` is surjective on $`H`, but it is trivial on the stabilizer
+$`\{1, -1\}`. The fixed points are the nonzero elements of the field with $`q` elements, on which
+the fixed subgroup acts through multiplication by squares, with two orbits: the squares and the
+non-squares.
 
-The intended application has `H` the group of points of a connected algebraic group over an
-algebraic closure of a finite field, acting on the points of a variety, with `σ` and `φ` the
-Frobenius maps. The Lang map is then surjective on `H` by the Lang–Steinberg theorem, and on each
-connected stabilizer: a Frobenius-stable orbit contains a rational point, and the rational points
-of an orbit with connected stabilizers form a single orbit of the group of rational points. For
-`X` a coset space, the bijection with the cosets of fixed elements is
-`MonoidHom.fixedSubgroupQuotientEquivFixedPoints`.
+The intended application has $`H` the group of points of a connected algebraic group over an
+algebraic closure of a finite field, acting on the points of a variety, with $`\sigma` and
+$`\varphi` the Frobenius maps. The Lang map is then surjective on $`H` by the Lang–Steinberg
+theorem, and on each connected stabilizer: a Frobenius-stable orbit contains a rational point, and
+the rational points of an orbit with connected stabilizers form a single orbit of the group of
+rational points. For $`X` a coset space, the bijection with the cosets of fixed elements is
+{name (scope := "TauCeti.GroupTheory.FixedSubgroup.Coset")}`MonoidHom.fixedSubgroupQuotientEquivFixedPoints`.
 
 ## Main declarations
 
-* `MulActionHom.fixedPoints`: the fixed points of a `σ`-equivariant self-map, as a subset stable
-  under the fixed subgroup of `σ`.
-* `MulActionHom.exists_map_smul_eq_smul`, `MulActionHom.nonempty_fixedPoints`: existence of fixed
-  points when the Lang map is surjective.
-* `MonoidHom.exists_mem_fixedSubgroup_smul_smul_eq_iff`: translates of a point in one orbit of
-  the fixed subgroup.
-* `MulActionHom.exists_mem_fixedSubgroup_smul_eq`,
-  `MulActionHom.isPretransitive_fixedPoints`: transitivity of the fixed subgroup on the fixed
-  points of an orbit.
-* `MulActionHom.fixedPointsOrbitEquiv`: the bijection `H^σ \ X^φ ≃ (H \ X)^φ`.
+* {forward}`MulActionHom.fixedPoints`: the fixed points of a $`\sigma`-equivariant self-map, as a
+  subset stable under the fixed subgroup of $`\sigma`.
+* {forward}`MulActionHom.exists_map_smul_eq_smul`, {forward}`MulActionHom.nonempty_fixedPoints`:
+  existence of fixed points when the Lang map is surjective.
+* {forward}`MonoidHom.exists_mem_fixedSubgroup_smul_smul_eq_iff`: translates of a point in one orbit
+  of the fixed subgroup.
+* {forward}`MulActionHom.exists_mem_fixedSubgroup_smul_eq`,
+  {forward}`MulActionHom.isPretransitive_fixedPoints`: transitivity of the fixed subgroup on the
+  fixed points of an orbit.
+* {forward}`MulActionHom.fixedPointsOrbitEquiv`: the bijection
+  $`H^{\sigma} \backslash X^{\varphi} \simeq (H \backslash X)^{\varphi}`.
 
 ## References
 
-* O. Dudas and J. Michel, *Lectures on finite reductive groups and their representations*
+* O. Dudas and J. Michel, _Lectures on finite reductive groups and their representations_
   (2015), Propositions 7.5 and 7.7, pp. 25–26, of which the results here are the forms for
   abstract groups.
 -/
@@ -92,9 +97,9 @@ namespace MonoidHom
 
 variable {H X : Type*} [Group H] [MulAction H X] (σ : H →* H)
 
-/-- Two translates `g • x` and `h • x` of a point lie in one orbit of the subgroup of elements
-fixed by the endomorphism `σ` exactly when the Lang values `g⁻¹ * σ g` and `h⁻¹ * σ h` are
-`σ`-conjugate under the stabilizer of `x`. -/
+/-- Two translates $`g \cdot x` and $`h \cdot x` of a point lie in one orbit of the subgroup of
+elements fixed by the endomorphism {lean}`σ` exactly when the Lang values {lean}`g⁻¹ * σ g` and
+{lean}`h⁻¹ * σ h` are {lean}`σ`-conjugate under the stabilizer of {lean}`x`. -/
 theorem exists_mem_fixedSubgroup_smul_smul_eq_iff (x : X) (g h : H) :
     (∃ k ∈ fixedSubgroup σ, k • h • x = g • x) ↔
       ∃ n ∈ MulAction.stabilizer H x, n⁻¹ * (h⁻¹ * σ h) * σ n = g⁻¹ * σ g := by
@@ -112,9 +117,9 @@ theorem exists_mem_fixedSubgroup_smul_smul_eq_iff (x : X) (g h : H) :
     · rw [mul_smul, inv_smul_smul, mul_smul, MulAction.mem_stabilizer_iff.mp
         ((MulAction.stabilizer H x).inv_mem hn)]
 
-/-- A translate `g • x` of a point lies in the orbit of `x` under the subgroup of elements fixed
-by the endomorphism `σ` exactly when the Lang value `g⁻¹ * σ g` is the Lang value of an element
-of the stabilizer of `x`. -/
+/-- A translate $`g \cdot x` of a point lies in the orbit of {lean}`x` under the subgroup of
+elements fixed by the endomorphism {lean}`σ` exactly when the Lang value {lean}`g⁻¹ * σ g` is the
+Lang value of an element of the stabilizer of {lean}`x`. -/
 theorem exists_mem_fixedSubgroup_smul_eq_iff (x : X) (g : H) :
     (∃ k ∈ fixedSubgroup σ, k • x = g • x) ↔
       ∃ n ∈ MulAction.stabilizer H x, n⁻¹ * σ n = g⁻¹ * σ g := by
@@ -130,26 +135,28 @@ variable {H X : Type*} [Group H] [MulAction H X] {σ : H →* H} (φ : X →ₑ[
 
 /-! ### Fixed points in an orbit -/
 
-/-- For a `σ`-equivariant map `φ`, the translate `g • x` is fixed by `φ` exactly when the Lang
-value `g⁻¹ * σ g` carries `φ x` back to `x`. -/
+/-- For a {lean}`σ`-equivariant map {lean}`φ`, the translate $`g \cdot x` is fixed by {lean}`φ`
+exactly when the Lang value {lean}`g⁻¹ * σ g` carries {lean}`φ x` back to {lean}`x`. -/
 theorem map_smul_eq_smul_iff (g : H) (x : X) :
     φ (g • x) = g • x ↔ (g⁻¹ * σ g) • φ x = x := by
   rw [map_smulₛₗ, mul_smul, inv_smul_eq_iff]
 
-/-- For a `σ`-equivariant map `φ` and a point `x` with `φ x = h • x`, the translate `g • x` is
-fixed by `φ` exactly when `g⁻¹ * σ g * h` fixes `x`. -/
+/-- For a {lean}`σ`-equivariant map {lean}`φ` and a point {lean}`x` with {lean}`φ x = h • x`, the
+translate $`g \cdot x` is fixed by {lean}`φ` exactly when {lean}`g⁻¹ * σ g * h` fixes {lean}`x`. -/
 theorem map_smul_eq_smul_iff_of_map_eq_smul {x : X} {h : H} (hx : φ x = h • x) (g : H) :
     φ (g • x) = g • x ↔ g⁻¹ * σ g * h ∈ stabilizer H x := by
   rw [φ.map_smul_eq_smul_iff, hx, ← mul_smul, mem_stabilizer_iff]
 
-/-- For a `σ`-equivariant map `φ` and a point `x` fixed by `φ`, the translate `g • x` is fixed by
-`φ` exactly when the Lang value `g⁻¹ * σ g` fixes `x`. -/
+/-- For a {lean}`σ`-equivariant map {lean}`φ` and a point {lean}`x` fixed by {lean}`φ`, the
+translate $`g \cdot x` is fixed by {lean}`φ` exactly when the Lang value {lean}`g⁻¹ * σ g` fixes
+{lean}`x`. -/
 theorem map_smul_eq_smul_iff_mem_stabilizer {x : X} (hx : φ x = x) (g : H) :
     φ (g • x) = g • x ↔ g⁻¹ * σ g ∈ stabilizer H x := by
   rw [φ.map_smul_eq_smul_iff, hx, mem_stabilizer_iff]
 
-/-- **Fixed points in stable orbits.** If the Lang map `g ↦ g⁻¹ * σ g` is surjective, every orbit
-that a `σ`-equivariant map `φ` sends to itself contains a point fixed by `φ`. -/
+/-- *Fixed points in stable orbits.* If the Lang map $`g \mapsto g^{-1} \sigma(g)` is surjective,
+every orbit that a {lean}`σ`-equivariant map {lean}`φ` sends to itself contains a point fixed by
+{lean}`φ`. -/
 theorem exists_map_smul_eq_smul (hσ : Function.Surjective fun g : H ↦ g⁻¹ * σ g) {x : X}
     (hx : φ x ∈ orbit H x) : ∃ g : H, φ (g • x) = g • x := by
   obtain ⟨h, hh⟩ := mem_orbit_iff.mp hx
@@ -159,8 +166,8 @@ theorem exists_map_smul_eq_smul (hσ : Function.Surjective fun g : H ↦ g⁻¹ 
   rw [hg, inv_mul_cancel]
   exact one_mem _
 
-/-- If the Lang map `g ↦ g⁻¹ * σ g` is surjective, a `σ`-equivariant self-map of a nonempty set
-with a transitive action has a fixed point. -/
+/-- If the Lang map $`g \mapsto g^{-1} \sigma(g)` is surjective, a {lean}`σ`-equivariant self-map of
+a nonempty set with a transitive action has a fixed point. -/
 theorem nonempty_fixedPoints [IsPretransitive H X] [Nonempty X]
     (hσ : Function.Surjective fun g : H ↦ g⁻¹ * σ g) : (Function.fixedPoints φ).Nonempty := by
   obtain ⟨x⟩ := ‹Nonempty X›
@@ -169,9 +176,10 @@ theorem nonempty_fixedPoints [IsPretransitive H X] [Nonempty X]
 
 /-! ### Orbits of the fixed subgroup -/
 
-/-- **Fixed points in one orbit.** Let `x` and `y` be points of one orbit fixed by a
-`σ`-equivariant map `φ`. If the Lang map `s ↦ s⁻¹ * σ s` sends the stabilizer of `x` onto itself,
-some element fixed by `σ` carries `x` to `y`. -/
+/-- *Fixed points in one orbit.* Let {lean}`x` and {lean}`y` be points of one orbit fixed by a
+{lean}`σ`-equivariant map {lean}`φ`. If the Lang map {lean}`fun s : H ↦ s⁻¹ * σ s` sends the
+stabilizer of {lean}`x` onto itself, some element fixed by {lean}`σ` carries {lean}`x` to {lean}`y`.
+-/
 theorem exists_mem_fixedSubgroup_smul_eq {x y : X} (hx : φ x = x) (hy : φ y = y)
     (hxy : y ∈ orbit H x)
     (hLang : Set.SurjOn (fun s ↦ s⁻¹ * σ s) (stabilizer H x : Set H) (stabilizer H x)) :
@@ -180,27 +188,27 @@ theorem exists_mem_fixedSubgroup_smul_eq {x y : X} (hx : φ x = x) (hy : φ y = 
   exact (σ.exists_mem_fixedSubgroup_smul_eq_iff x g).mpr
     (hLang ((φ.map_smul_eq_smul_iff_mem_stabilizer hx g).mp hy))
 
-/-- The points fixed by a `σ`-equivariant self-map `φ` of `X`, as a subset of `X` stable under
-the subgroup of elements fixed by `σ`. -/
+/-- The points fixed by a {lean}`σ`-equivariant self-map {lean}`φ` of {lean}`X`, as a subset of
+{lean}`X` stable under the subgroup of elements fixed by {lean}`σ`. -/
 def fixedPoints : SubMulAction (fixedSubgroup σ) X where
   carrier := Function.fixedPoints φ
   smul_mem' k x hx := by
     rw [Function.mem_fixedPoints_iff] at hx ⊢
     rw [Subgroup.smul_def, map_smulₛₗ, hx, mem_fixedSubgroup.mp k.property]
 
-/-- A point lies in `φ.fixedPoints` exactly when `φ` fixes it. -/
+/-- A point lies in {lean}`φ.fixedPoints` exactly when {lean}`φ` fixes it. -/
 @[simp]
 theorem mem_fixedPoints {x : X} : x ∈ φ.fixedPoints ↔ φ x = x :=
   Iff.rfl
 
-/-- The underlying set of `φ.fixedPoints` is the set of fixed points of `φ`. -/
+/-- The underlying set of {lean}`φ.fixedPoints` is the set of fixed points of {lean}`φ`. -/
 @[simp]
 theorem coe_fixedPoints : (φ.fixedPoints : Set X) = Function.fixedPoints φ :=
   (rfl)
 
-/-- If the action is transitive and the Lang map `s ↦ s⁻¹ * σ s` sends the stabilizer of a point
-`x` fixed by `φ` onto itself, the subgroup of elements fixed by `σ` acts transitively on the
-points fixed by `φ`. -/
+/-- If the action is transitive and the Lang map {lean}`fun s : H ↦ s⁻¹ * σ s` sends the stabilizer
+of a point {lean}`x` fixed by {lean}`φ` onto itself, the subgroup of elements fixed by {lean}`σ`
+acts transitively on the points fixed by {lean}`φ`. -/
 theorem isPretransitive_fixedPoints [IsPretransitive H X] {x : X} (hx : φ x = x)
     (hLang : Set.SurjOn (fun s ↦ s⁻¹ * σ s) (stabilizer H x : Set H) (stabilizer H x)) :
     IsPretransitive (fixedSubgroup σ) φ.fixedPoints := by
@@ -211,15 +219,15 @@ theorem isPretransitive_fixedPoints [IsPretransitive H X] {x : X} (hx : φ x = x
 
 /-! ### Fixed orbits and orbits of fixed points -/
 
-/-- The orbit of `x` is fixed by the map that `φ` induces on orbits exactly when `φ x` lies in
-the orbit of `x`. -/
+/-- The orbit of {lean}`x` is fixed by the map that {lean}`φ` induces on orbits exactly when
+{lean}`φ x` lies in the orbit of {lean}`x`. -/
 theorem mk_mem_fixedPoints_orbitRelQuotientMap_iff {x : X} :
     Quotient.mk (orbitRel H X) x ∈ Function.fixedPoints φ.orbitRelQuotientMap ↔
       φ x ∈ orbit H x := by
   rw [Function.mem_fixedPoints_iff, orbitRelQuotientMap_mk, Quotient.eq, orbitRel_apply]
 
-/-- The orbit of `x` is the orbit of a point fixed by `φ` exactly when a translate of `x` is
-fixed by `φ`. -/
+/-- The orbit of {lean}`x` is the orbit of a point fixed by {lean}`φ` exactly when a translate of
+{lean}`x` is fixed by {lean}`φ`. -/
 theorem mk_mem_range_orbitRelQuotientMap_fixedPoints_iff {x : X} :
     Quotient.mk (orbitRel H X) x ∈ Set.range φ.fixedPoints.orbitRelQuotientMap ↔
       ∃ g : H, φ (g • x) = g • x := by
@@ -231,7 +239,7 @@ theorem mk_mem_range_orbitRelQuotientMap_fixedPoints_iff {x : X} :
   · rintro ⟨g, hg⟩
     exact ⟨g • x, hg, orbitRel.Quotient.quotient_smul_eq⟩
 
-/-- The orbit of a point fixed by `φ` is fixed by the map that `φ` induces on orbits. -/
+/-- The orbit of a point fixed by {lean}`φ` is fixed by the map that {lean}`φ` induces on orbits. -/
 theorem range_orbitRelQuotientMap_fixedPoints_subset :
     Set.range φ.fixedPoints.orbitRelQuotientMap ⊆ Function.fixedPoints φ.orbitRelQuotientMap := by
   rintro _ ⟨q, rfl⟩
@@ -241,8 +249,8 @@ theorem range_orbitRelQuotientMap_fixedPoints_subset :
       φ.mem_fixedPoints.mp x.property]
     exact mem_orbit_self _
 
-/-- If the Lang map `g ↦ g⁻¹ * σ g` is surjective, the orbits fixed by the map that `φ` induces
-on orbits are exactly the orbits of the points fixed by `φ`. -/
+/-- If the Lang map $`g \mapsto g^{-1} \sigma(g)` is surjective, the orbits fixed by the map that
+{lean}`φ` induces on orbits are exactly the orbits of the points fixed by {lean}`φ`. -/
 theorem range_orbitRelQuotientMap_fixedPoints
     (hσ : Function.Surjective fun g : H ↦ g⁻¹ * σ g) :
     Set.range φ.fixedPoints.orbitRelQuotientMap = Function.fixedPoints φ.orbitRelQuotientMap := by
@@ -252,9 +260,9 @@ theorem range_orbitRelQuotientMap_fixedPoints
     exact φ.mk_mem_range_orbitRelQuotientMap_fixedPoints_iff.mpr
       (φ.exists_map_smul_eq_smul hσ (φ.mk_mem_fixedPoints_orbitRelQuotientMap_iff.mp hq))
 
-/-- Sending an orbit of the fixed subgroup of `σ` on the points fixed by `φ` to the orbit
-containing it is injective exactly when, for every point `x` fixed by `φ`, each Lang value
-`g⁻¹ * σ g` fixing `x` is the Lang value of an element fixing `x`. -/
+/-- Sending an orbit of the fixed subgroup of {lean}`σ` on the points fixed by {lean}`φ` to the
+orbit containing it is injective exactly when, for every point $`x` fixed by {lean}`φ`, each Lang
+value $`g^{-1} \cdot \sigma(g)` fixing $`x` is the Lang value of an element fixing $`x`. -/
 theorem orbitRelQuotientMap_fixedPoints_injective_iff :
     Function.Injective φ.fixedPoints.orbitRelQuotientMap ↔
       ∀ x : X, φ x = x → ∀ g : H, g⁻¹ * σ g ∈ stabilizer H x →
@@ -281,18 +289,20 @@ theorem orbitRelQuotientMap_fixedPoints_injective_iff :
       (hstab x x.property g ((φ.map_smul_eq_smul_iff_mem_stabilizer x.property g).mp hgx))
     exact φ.fixedPoints.quotientMk_eq_quotientMk_iff_exists_mem_smul_eq.mpr ⟨k, hk, hkx.trans hg⟩
 
-/-- If the Lang map `s ↦ s⁻¹ * σ s` sends the stabilizer of every point fixed by `φ` onto itself,
-points fixed by `φ` that lie in one orbit lie in one orbit of the fixed subgroup of `σ`. -/
+/-- If the Lang map {lean}`fun s : H ↦ s⁻¹ * σ s` sends the stabilizer of every point fixed by
+{lean}`φ` onto itself, points fixed by {lean}`φ` that lie in one orbit lie in one orbit of the fixed
+subgroup of {lean}`σ`. -/
 theorem orbitRelQuotientMap_fixedPoints_injective
     (hstab : ∀ x : X, φ x = x →
       Set.SurjOn (fun s ↦ s⁻¹ * σ s) (stabilizer H x : Set H) (stabilizer H x)) :
     Function.Injective φ.fixedPoints.orbitRelQuotientMap :=
   φ.orbitRelQuotientMap_fixedPoints_injective_iff.mpr fun x hx _ hg ↦ hstab x hx hg
 
-/-- **Orbits of fixed points are fixed orbits.** Let `φ` be a `σ`-equivariant self-map of a set
-with an action of `H`. If the Lang map `g ↦ g⁻¹ * σ g` is surjective on `H` and sends the
-stabilizer of every point fixed by `φ` onto itself, the orbits of the fixed subgroup of `σ` on the
-points fixed by `φ` correspond to the orbits of `H` fixed by the map that `φ` induces on orbits. -/
+/-- *Orbits of fixed points are fixed orbits.* Let {lean}`φ` be a {lean}`σ`-equivariant self-map of
+a set with an action of {lean}`H`. If the Lang map $`g \mapsto g^{-1} \sigma(g)` is surjective on
+{lean}`H` and sends the stabilizer of every point fixed by {lean}`φ` onto itself, the orbits of the
+fixed subgroup of {lean}`σ` on the points fixed by {lean}`φ` correspond to the orbits of {lean}`H`
+fixed by the map that {lean}`φ` induces on orbits. -/
 noncomputable def fixedPointsOrbitEquiv (hσ : Function.Surjective fun g : H ↦ g⁻¹ * σ g)
     (hstab : ∀ x : X, φ x = x →
       Set.SurjOn (fun s ↦ s⁻¹ * σ s) (stabilizer H x : Set H) (stabilizer H x)) :
@@ -301,8 +311,8 @@ noncomputable def fixedPointsOrbitEquiv (hσ : Function.Surjective fun g : H ↦
   (Equiv.ofInjective _ (φ.orbitRelQuotientMap_fixedPoints_injective hstab)).trans
     (Set.equivOfEq (φ.range_orbitRelQuotientMap_fixedPoints hσ))
 
-/-- The bijection `φ.fixedPointsOrbitEquiv` sends an orbit of the fixed subgroup of `σ` to the
-orbit containing it. -/
+/-- The bijection {lean}`φ.fixedPointsOrbitEquiv` sends an orbit of the fixed subgroup of {lean}`σ`
+to the orbit containing it. -/
 @[simp]
 theorem coe_fixedPointsOrbitEquiv_apply (hσ : Function.Surjective fun g : H ↦ g⁻¹ * σ g)
     (hstab : ∀ x : X, φ x = x →
@@ -312,8 +322,8 @@ theorem coe_fixedPointsOrbitEquiv_apply (hσ : Function.Surjective fun g : H ↦
       φ.fixedPoints.orbitRelQuotientMap q :=
   (rfl)
 
-/-- The inverse of `φ.fixedPointsOrbitEquiv` sends an orbit fixed by the map that `φ` induces on
-orbits to an orbit of the fixed subgroup of `σ` contained in it. -/
+/-- The inverse of {lean}`φ.fixedPointsOrbitEquiv` sends an orbit fixed by the map that {lean}`φ`
+induces on orbits to an orbit of the fixed subgroup of {lean}`σ` contained in it. -/
 @[simp]
 theorem orbitRelQuotientMap_fixedPointsOrbitEquiv_symm_apply
     (hσ : Function.Surjective fun g : H ↦ g⁻¹ * σ g)

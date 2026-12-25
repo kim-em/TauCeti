@@ -12,20 +12,22 @@ import TauCeti.GroupTheory.Coxeter.Geometric.Finite
 import TauCeti.LinearAlgebra.RootSystem.Coxeter.Geometric
 import TauCeti.LinearAlgebra.RootSystem.FiniteType.Classification
 
+set_option doc.verso true
+
 /-!
 # Reduction of Coxeter diagrams to Dynkin diagrams
 
-For the classification in Davis, *The Geometry and Topology of Coxeter Groups*,
+For the classification in Davis, _The Geometry and Topology of Coxeter Groups_,
 Theorem C.1.2, lowering all edge labels to three on finite restrictions shows that
 a positive definite Coxeter diagram is acyclic, even in infinite rank.
 In finite rank, capping labels at four then retains the positions of all multiple edges.
 In both steps an integral Cartan matrix with positive definite symmetrization realizes
 the new labels. In the second step the signs of a vertex function tell which way to
 orient each double edge. The vertex colours from
-`SimpleGraph.IsAcyclic.exists_bool_eq_iff_of_adj` agree exactly on edges labelled three.
+{name}`SimpleGraph.IsAcyclic.exists_bool_eq_iff_of_adj` agree exactly on edges labelled three.
 Positive definiteness transfers to the symmetrization by
-`Matrix.IsGeneralizedCartan.posDef_symmetrization_iff_posDef_geometricGram`.
-Thus `TauCeti.IsFiniteType.existsUnique_dynkinType` classifies the capped diagram.
+{name}`Matrix.IsGeneralizedCartan.posDef_symmetrization_iff_posDef_geometricGram`.
+Thus {name}`TauCeti.IsFiniteType.existsUnique_dynkinType` classifies the capped diagram.
 -/
 
 public section

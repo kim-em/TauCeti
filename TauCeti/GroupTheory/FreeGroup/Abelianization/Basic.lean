@@ -11,43 +11,51 @@ public import TauCeti.Algebra.FreeAbelianGroup.Basic
 import TauCeti.GroupTheory.FreeGroup.GeneratorEquiv
 
 import TauCeti.GroupTheory.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The abelianization of a free group
 
 The abelianization of a group with a free basis is a free abelian group with basis the classes of
-the same elements (`FreeGroupBasis.abelianizationBasis`). In particular the abelianization of a
-free group, written additively, is a free `ℤ`-module.
+the same elements ({forward}`FreeGroupBasis.abelianizationBasis`). In particular the abelianization
+of a free group, written additively, is a free $`\mathbb{Z}`-module.
 
-The free abelian group `FreeAddCommGroup α` has unique division
-(`FreeAddCommGroup.instHasUniqueDiv`), and it is by definition the additive version of the
-abelianization of the free group `FreeGroup α`. Hence the abelianization of every free group has
-unique roots, and in particular is torsion-free: if `g ^ n` lies in the commutator subgroup of a
-free group for some `n ≠ 0`, then so does `g`.
+The free abelian group {forward_lean}`FreeAddCommGroup α` has unique division
+({name}`FreeAddCommGroup.instHasUniqueDiv`), and it is by definition the additive version of the
+abelianization of the free group {forward_lean}`FreeGroup α`. Hence the abelianization of every free
+group has unique roots, and in particular is torsion-free: if $`g^n` lies in the commutator subgroup
+of a free group for some $`n \ne 0`, then so does $`g`.
 
 ## Main results
 
-* `FreeGroupBasis.abelianizationBasis`: the classes of the elements of a free basis form a basis
-  of the abelianization as a `ℤ`-module.
-* `FreeGroup.expSum`: the exponent-sum homomorphism `F_ι →* ℤ^ι`, `g_i ↦ e_i`, which is the
-  coordinate map of that basis for the standard basis of `F_ι` (`FreeGroup.expSum_eq_repr`).
-* `FreeGroup.lift_apply_eq_prod_zpow`: a homomorphism from `F_ι` to a commutative group sends `w`
-  to the product of the images of the generators raised to their exponent sums in `w`.
-* `FreeGroup.ker_expSum`: the kernel of `expSum` is the commutator subgroup.
-* `FreeGroup.liftOfIsAbelianization`: pairwise commuting images of the generators descend along any
-  surjection out of `F_ι` with kernel the commutator subgroup, such as `expSum` for finite `ι`.
-* `FreeGroup.isAbelianization_expSum`: for finite `ι`, `expSum` exhibits `ℤ^ι` as the
-  abelianization of `F_ι`.
-* `FreeGroup.expSum_eq_toFinsupp`: exponent sums are the coefficients of the image of a word in
-  Mathlib's free abelian group `FreeAddCommGroup ι`.
-* `TauCeti.instModuleFreeAbelianization`: the abelianization of a free group is a free
-  `ℤ`-module.
-* `IsFreeGroup.instHasUniqueRootsAbelianization`: the abelianization of a free group has unique
-  roots.
+* {forward}`FreeGroupBasis.abelianizationBasis`: the classes of the elements of a free basis form a
+  basis of the abelianization as a $`\mathbb{Z}`-module.
+* {forward}`FreeGroup.expSum`: the exponent-sum homomorphism $`F_{\iota} \to \mathbb{Z}^{\iota}`,
+  $`g_i \mapsto e_i`, which is the coordinate map of that basis for the standard basis of
+  $`F_{\iota}` ({forward}`FreeGroup.expSum_eq_repr`).
+* {forward}`FreeGroup.lift_apply_eq_prod_zpow`: a homomorphism from $`F_{\iota}` to a commutative
+  group sends $`w` to the product of the images of the generators raised to their exponent sums in
+  $`w`.
+* {forward}`FreeGroup.ker_expSum`: the kernel of {forward (full := FreeGroup.expSum)}`expSum` is the
+  commutator subgroup.
+* {forward}`FreeGroup.liftOfIsAbelianization`: pairwise commuting images of the generators descend
+  along any surjection out of $`F_{\iota}` with kernel the commutator subgroup, such as
+  {forward (full := FreeGroup.expSum)}`expSum` for finite $`\iota`.
+* {forward}`FreeGroup.isAbelianization_expSum`: for finite $`\iota`,
+  {forward (full := FreeGroup.expSum)}`expSum` exhibits $`\mathbb{Z}^{\iota}` as the abelianization
+  of $`F_{\iota}`.
+* {forward}`FreeGroup.expSum_eq_toFinsupp`: exponent sums are the coefficients of the image of a
+  word in Mathlib's free abelian group {forward_lean}`FreeAddCommGroup ι`.
+* {forward}`TauCeti.instModuleFreeAbelianization`: the abelianization of a free group is a free
+  $`\mathbb{Z}`-module.
+* {forward}`IsFreeGroup.instHasUniqueRootsAbelianization`: the abelianization of a free group has
+  unique roots.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Cambridge University Press, 2002, Section 1.2, p. 42 (the abelianization of a free group is free
   abelian on the same basis).
 -/
@@ -56,8 +64,8 @@ public section
 
 namespace IsFreeGroup
 
-/-- The abelianization of a free group has unique roots: `a ^ n = b ^ n` with `n ≠ 0` forces
-`a = b`. In particular it is torsion-free. -/
+/-- The abelianization of a free group has unique roots: $`a^n = b^n` with $`n \ne 0` forces
+$`a = b`. In particular it is torsion-free. -/
 instance instHasUniqueRootsAbelianization {G : Type*} [Group G] [IsFreeGroup G] :
     HasUniqueRoots (Group.Abelianization G) :=
   -- `FreeCommGroup α` is defined as `Group.Abelianization (FreeGroup α)`.
@@ -71,9 +79,9 @@ namespace FreeGroupBasis
 
 variable {ι H : Type*} [Group H]
 
-/-- **The abelianization of a free group is free abelian on the same basis.** For a free basis `b`
-of `H`, the classes of the elements `b i` form a basis of the abelianization of `H`, written
-additively, as a `ℤ`-module. -/
+/-- *The abelianization of a free group is free abelian on the same basis.* For a free basis
+{lean}`b` of {lean}`H`, the classes of the elements $`b(i)` form a basis of the abelianization of
+{lean}`H`, written additively, as a $`\mathbb{Z}`-module. -/
 noncomputable def abelianizationBasis (b : FreeGroupBasis ι H) :
     Module.Basis ι ℤ (Additive (Group.Abelianization H)) :=
   -- `FreeCommGroup ι` is by definition `Group.Abelianization (FreeGroup ι)`.
@@ -99,7 +107,7 @@ end FreeGroupBasis
 
 namespace TauCeti
 
-/-- The abelianization of a free group is a free `ℤ`-module. -/
+/-- The abelianization of a free group is a free $`\mathbb{Z}`-module. -/
 instance instModuleFreeAbelianization {H : Type*} [Group H] [IsFreeGroup H] :
     Module.Free ℤ (Additive (Group.Abelianization H)) :=
   .of_basis (IsFreeGroup.basis H).abelianizationBasis
@@ -126,10 +134,10 @@ theorem commutator_le_ker_iff_commute {ι K : Type*} [Group K] (φ : FreeGroup �
     rw [FreeGroup.closure_range_of] at h
     exact h
 
-/-- Pairwise commuting elements `f i` of a group `K` define a homomorphism out of any quotient
-`q : FreeGroup ι →* G` by the commutator subgroup, sending `q (of i)` to `f i`. For pairwise
-commuting permutations `f i` of a type `X`, `MulAction.compHom X` turns it into an action of `G`
-on `X`. -/
+/-- Pairwise commuting elements $`f(i)` of a group {lean}`K` define a homomorphism out of any
+quotient {lean}`q : FreeGroup ι →* G` by the commutator subgroup, sending $`q(\operatorname{of}(i))`
+to $`f(i)`. For pairwise commuting permutations $`f(i)` of a type $`X`, {name}`MulAction.compHom`
+for $`X` turns it into an action of {lean}`G` on $`X`. -/
 noncomputable def liftOfIsAbelianization {ι G K : Type*} [Group G] [Group K]
     (q : FreeGroup ι →* G) (hq : Group.IsAbelianization q)
     (f : ι → K) (hf : ∀ i j, Commute (f i) (f j)) : G →* K :=
@@ -164,8 +172,9 @@ theorem liftOfIsAbelianization_unique {ι G K : Type*} [Group G] [Group K]
 
 variable {ι : Type*} [DecidableEq ι]
 
-/-- The **exponent-sum homomorphism** `F_ι →* ℤ^ι`, sending the generator `g_j` to the `j`-th
-standard basis vector. Its `i`-th coordinate is the exponent sum of `g_i`. -/
+/-- The *exponent-sum homomorphism* $`F_{\iota} \to \mathbb{Z}^{\iota}`, sending the generator
+$`g_j` to the $`j`-th standard basis vector. Its $`i`-th coordinate is the exponent sum of $`g_i`.
+-/
 def expSum : FreeGroup ι →* Multiplicative (ι → ℤ) :=
   FreeGroup.lift fun j => Multiplicative.ofAdd (Pi.single j 1)
 
@@ -173,8 +182,8 @@ def expSum : FreeGroup ι →* Multiplicative (ι → ℤ) :=
 theorem expSum_of (j : ι) : expSum (FreeGroup.of j) = Multiplicative.ofAdd (Pi.single j 1) := by
   simp [expSum]
 
-/-- A homomorphism from `F_ι` to a commutative group sends a word `w` to the product of the
-images of the generators raised to their exponent sums in `w`. -/
+/-- A homomorphism from $`F_{\iota}` to a commutative group sends a word {lean}`w` to the product of
+the images of the generators raised to their exponent sums in {lean}`w`. -/
 theorem lift_apply_eq_prod_zpow [Fintype ι] {G : Type*} [CommGroup G] (f : ι → G)
     (w : FreeGroup ι) : lift f w = ∏ i, f i ^ (expSum w).toAdd i := by
   induction w using FreeGroup.induction_on with
@@ -199,7 +208,8 @@ theorem expSum_eq_repr (w : FreeGroup ι) :
   | mul x y hx hy =>
     simp only [_root_.map_mul, toAdd_mul, hx, hy, ofMul_mul, _root_.map_add, FunLike.coe_add]
 
-/-- Every vector of `ℤ^ι`, for finite `ι`, is the exponent-sum vector of some word. -/
+/-- Every vector of $`\mathbb{Z}^{\iota}`, for finite {lean}`ι`, is the exponent-sum vector of some
+word. -/
 theorem expSum_surjective [Finite ι] : Function.Surjective (expSum (ι := ι)) := by
   intro v
   obtain ⟨x, hx⟩ := (FreeGroupBasis.ofFreeGroup ι).abelianizationBasis.equivFun.surjective v.toAdd
@@ -215,14 +225,16 @@ theorem ker_expSum : (expSum (ι := ι)).ker = commutator (FreeGroup ι) := by
   rw [MonoidHom.mem_ker, ← Group.Abelianization.ker_of, MonoidHom.mem_ker, ← toAdd_eq_zero,
     expSum_eq_repr, FunLike.coe_zero_iff, LinearEquiv.map_eq_zero_iff, ofMul_eq_zero]
 
-/-- **Exponent sums are the abelianization of a free group of finite rank.** The exponent-sum
-homomorphism is surjective onto `ℤ^ι` with kernel the commutator subgroup, so
-`isAbelianization_expSum.mulEquiv : Abelianization (FreeGroup ι) ≃* Multiplicative (ι → ℤ)`
-identifies the abelianization with `ℤ^ι`, sending the class of `w` to `expSum w`. -/
+/-- *Exponent sums are the abelianization of a free group of finite rank.* The exponent-sum
+homomorphism is surjective onto $`\mathbb{Z}^{\iota}` with kernel the commutator subgroup, so
+{lean}`(isAbelianization_expSum.mulEquiv : Group.Abelianization (FreeGroup ι) ≃* Multiplicative (ι → ℤ))`
+identifies the abelianization with $`\mathbb{Z}^{\iota}`, sending the class of $`w` to
+{name (full := FreeGroup.expSum)}`expSum` of $`w`.
+-/
 theorem isAbelianization_expSum [Finite ι] : Group.IsAbelianization (expSum (ι := ι)) :=
   ⟨expSum_surjective, ker_expSum⟩
 
-/-- The descended homomorphism sends the unit vector at `i` to the chosen generator image. -/
+/-- The descended homomorphism sends the unit vector at {lean}`i` to the chosen generator image. -/
 @[simp]
 theorem liftOfIsAbelianization_expSum_single [Finite ι] {K : Type*} [Group K] (f : ι → K)
     (hf : ∀ i j, Commute (f i) (f j)) (i : ι) :
@@ -230,10 +242,11 @@ theorem liftOfIsAbelianization_expSum_single [Finite ι] {K : Type*} [Group K] (
       (Multiplicative.ofAdd (Pi.single i 1)) = f i := by
   rw [← expSum_of, liftOfIsAbelianization_apply_of]
 
-/-- Exponent sums are the coefficients in Mathlib's free abelian group: the exponent sum of `g_i`
-in `w` is the coefficient of `i` in the image of the class of `w` under Mathlib's identification
-`FreeCommGroup.freeCommGroupEquivMultiplicative` of
-`FreeCommGroup ι = Abelianization (FreeGroup ι)` with `Multiplicative (FreeAddCommGroup ι)`. -/
+/-- Exponent sums are the coefficients in Mathlib's free abelian group: the exponent sum of $`g_i`
+in {lean}`w` is the coefficient of $`i` in the image of the class of {lean}`w` under Mathlib's
+identification {name}`FreeCommGroup.freeCommGroupEquivMultiplicative` of
+{lean}`FreeCommGroup ι = Group.Abelianization (FreeGroup ι)` with
+{lean}`Multiplicative (FreeAddCommGroup ι)`. -/
 theorem expSum_eq_toFinsupp (w : FreeGroup ι) :
     (expSum w).toAdd = ⇑(FreeAddCommGroup.toFinsupp
       (FreeCommGroup.freeCommGroupEquivMultiplicative (α := ι)

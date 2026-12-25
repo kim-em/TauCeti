@@ -8,42 +8,49 @@ module
 public import TauCeti.Data.Finset.Sort
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Section
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deleting items of a generalised equation
 
-The removal of a lonely base (Kharlampovich–Myasnikov, §5.1, ET4) and the passage from a
-generalised equation `Ω` to the equation without its free variables (§5.2, D4) delete items
-of a generalised equation. This file deletes a set `S` of items which meets no variable base
-(`TauCeti.GenEq.deleteItems`): the remaining items keep their order, a boundary `j` becomes the
-boundary numbered by the remaining items before `j` (`Finset.collapse`), so that the two
-end-points of a deleted item are identified, and the constant bases on deleted items are dropped.
+The removal of a lonely base (Kharlampovich–Myasnikov, §5.1, ET4) and the passage from a generalised
+equation $`\Omega` to the equation without its free variables (§5.2, D4) delete items of a
+generalised equation. This file deletes a set $`S` of items which meets no variable base
+({forward}`TauCeti.GenEq.deleteItems`): the remaining items keep their order, a boundary $`j`
+becomes the boundary numbered by the remaining items before $`j` ({name}`Finset.collapse`), so that
+the two end-points of a deleted item are identified, and the constant bases on deleted items are
+dropped.
 
 Since no variable base contains a deleted item, the equations of the result, read in the items of
-`Ω` (`TauCeti.GenEq.restoreEquation`), are the basic and boundary equations of `Ω` and the
-coefficient equations of the remaining items; hence a solution of `Ω` restricts to a solution of
-the result (`TauCeti.GenEq.Solution.deleteItems`).
+$`\Omega` ({forward}`TauCeti.GenEq.restoreEquation`), are the basic and boundary equations of
+$`\Omega` and the coefficient equations of the remaining items; hence a solution of $`\Omega`
+restricts to a solution of the result ({forward}`TauCeti.GenEq.Solution.deleteItems`).
 
 ## Main definitions
 
-* `TauCeti.GenEq.deleteItems`: delete a set of items meeting no variable base.
-* `TauCeti.GenEq.restoreWord`, `TauCeti.GenEq.restoreEquation`: a word or an equation in the
-  remaining items, read in all the items.
-* `TauCeti.GenEq.Solution.deleteItems`: the restriction of a solution to the remaining items.
+* {forward}`TauCeti.GenEq.deleteItems`: delete a set of items meeting no variable base.
+* {forward}`TauCeti.GenEq.restoreWord`, {forward}`TauCeti.GenEq.restoreEquation`: a word or an
+  equation in the remaining items, read in all the items.
+* {forward}`TauCeti.GenEq.Solution.deleteItems`: the restriction of a solution to the remaining
+  items.
 
 ## Main results
 
-* `TauCeti.GenEq.restoreWord_segment_deleteItems`: a segment of the result, read in the items of
-  `Ω`, is the segment of `Ω` between the corresponding boundaries, provided that no item between
-  these boundaries is deleted.
-* `TauCeti.GenEq.image_equations_deleteItems_subset`,
-  `TauCeti.GenEq.equations_subset_union_deleteItems`: the equations of the result, read in the
-  items of `Ω`, are the equations of `Ω` other than the coefficient equations of deleted items.
-* `TauCeti.GenEq.IsFormallyConsistent.deleteItems`: deleting items preserves formal consistency.
+* {forward}`TauCeti.GenEq.restoreWord_segment_deleteItems`: a segment of the result, read in the
+  items of $`\Omega`, is the segment of $`\Omega` between the corresponding boundaries, provided
+  that no item between these boundaries is deleted.
+* {forward}`TauCeti.GenEq.image_equations_deleteItems_subset`,
+  {forward}`TauCeti.GenEq.equations_subset_union_deleteItems`: the equations of the result, read in
+  the items of $`\Omega`, are the equations of $`\Omega` other than the coefficient equations of
+  deleted items.
+* {forward}`TauCeti.GenEq.IsFormallyConsistent.deleteItems`: deleting items preserves formal
+  consistency.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.1 (ET4) and §5.2 (D4).
 -/
 
@@ -72,10 +79,11 @@ theorem collapse_strictMonoOn {S : Finset (Fin Ω.numItems)} {μ : Fin Ω.numBas
 
 -- Reducible, so that the items of the result are reducibly `Fin Sᶜ.card`: the restricted
 -- solutions and the statements comparing `Ω` with the result use this numbering.
-/-- Delete a set `S` of items meeting no variable base. The remaining items keep their order,
-the item `k` of the result being the item `Sᶜ.orderEmbOfFin rfl k` of `Ω`; the boundary `j` of
-`Ω` becomes the boundary `S.collapse j`; the constant bases on the items of `S` are dropped.
-The variable bases, their signs and their duality are unchanged. -/
+/-- Delete a set {lean}`S` of items meeting no variable base. The remaining items keep their order,
+the item $`k` of the result being the item {lean}`Sᶜ.orderEmbOfFin rfl` applied to $`k` of
+{lean}`Ω`; the boundary $`j` of {lean}`Ω` becomes the boundary {lean}`S.collapse` applied to $`j`;
+the constant bases on the items of {lean}`S` are dropped. The variable bases, their signs and their
+duality are unchanged. -/
 abbrev deleteItems (S : Finset (Fin Ω.numItems)) (hS : ∀ μ, Disjoint (Ω.baseItems μ) S) :
     GenEq A where
   numItems := Sᶜ.card
@@ -124,12 +132,12 @@ section Restore
 
 variable {n : ℕ} (S : Finset (Fin n))
 
-/-- A word in the items left after deleting the items of `S`, read in all the items: the item `k`
-becomes the item `Sᶜ.orderEmbOfFin rfl k`. -/
+/-- A word in the items left after deleting the items of {lean}`S`, read in all the items: the item
+$`k` becomes the item {lean}`Sᶜ.orderEmbOfFin rfl` applied to $`k`. -/
 def restoreWord (w : List ((Fin Sᶜ.card ⊕ A) × Bool)) : List ((Fin n ⊕ A) × Bool) :=
   w.map (Prod.map (Sum.map (Sᶜ.orderEmbOfFin rfl) id) id)
 
-/-- An equation in the items left after deleting the items of `S`, read in all the items. -/
+/-- An equation in the items left after deleting the items of {lean}`S`, read in all the items. -/
 def restoreEquation (e : List ((Fin Sᶜ.card ⊕ A) × Bool) × List ((Fin Sᶜ.card ⊕ A) × Bool)) :
     List ((Fin n ⊕ A) × Bool) × List ((Fin n ⊕ A) × Bool) :=
   (restoreWord S e.1, restoreWord S e.2)
@@ -169,7 +177,7 @@ theorem substituteVars_restoreWord (U : Fin n → List (A × Bool))
   FreeGroup.substituteVars_map _ _ _
 
 /-- In the free group, a word read in all the items is the image of the word under the renaming
-`k ↦ Sᶜ.orderEmbOfFin rfl k` of the remaining items. -/
+{lean}`fun k : Fin Sᶜ.card => Sᶜ.orderEmbOfFin rfl k` of the remaining items. -/
 theorem mk_restoreWord (w : List ((Fin Sᶜ.card ⊕ A) × Bool)) :
     FreeGroup.mk (restoreWord S w) =
       FreeGroup.map (Sum.map (Sᶜ.orderEmbOfFin rfl) id) (FreeGroup.mk w) := by
@@ -192,7 +200,7 @@ end Restore
 
 variable {Ω} {S : Finset (Fin Ω.numItems)} (hS : ∀ μ, Disjoint (Ω.baseItems μ) S)
 
-/-- Deleting the items of `S` leaves `numItems - #S` items. -/
+/-- Deleting the items of {lean}`S` leaves {lean}`numItems - #S` items. -/
 theorem numItems_deleteItems : (Ω.deleteItems S hS).numItems = Ω.numItems - S.card := by
   simp [card_compl]
 
@@ -201,14 +209,14 @@ theorem numItems_deleteItems_lt (hne : S.Nonempty) :
     (Ω.deleteItems S hS).numItems < Ω.numItems := by
   simpa using (card_compl_lt_iff_nonempty S).2 hne
 
-/-- The boundary connections of the result are the renumbered boundary connections of `Ω`. -/
+/-- The boundary connections of the result are the renumbered boundary connections of {lean}`Ω`. -/
 theorem mem_connections_deleteItems
     {d : Fin (Sᶜ.card + 1) × Fin Ω.numBases × Fin (Sᶜ.card + 1)} :
     d ∈ (Ω.deleteItems S hS).connections ↔ ∃ c ∈ Ω.connections,
       c.2.1 = d.2.1 ∧ S.collapse c.1 = d.1 ∧ S.collapse c.2.2 = d.2.2 :=
   mem_filter.trans (and_iff_right (mem_univ d))
 
-/-- The constant bases of the result are the constant bases of `Ω` on the remaining items. -/
+/-- The constant bases of the result are the constant bases of {lean}`Ω` on the remaining items. -/
 theorem mem_constBases_deleteItems {b : Fin Sᶜ.card × (A × Bool)} :
     b ∈ (Ω.deleteItems S hS).constBases ↔ (Sᶜ.orderEmbOfFin rfl b.1, b.2) ∈ Ω.constBases := by
   simp only [mem_filterMap]
@@ -224,7 +232,7 @@ theorem mem_constBases_deleteItems {b : Fin Sᶜ.card × (A × Bool)} :
     simp only [hb', ↓reduceDIte]
     exact congrArg some (Prod.ext (Fin.ext (S.collapse_orderEmbOfFin b.1)) rfl)
 
-/-- A variable base contains a remaining item exactly when it contains it in `Ω`. -/
+/-- A variable base contains a remaining item exactly when it contains it in {lean}`Ω`. -/
 @[simp]
 theorem mem_baseItems_deleteItems {μ : Fin Ω.numBases} {k : Fin Sᶜ.card} :
     k ∈ (Ω.deleteItems S hS).baseItems μ ↔ Sᶜ.orderEmbOfFin rfl k ∈ Ω.baseItems μ := by
@@ -240,7 +248,7 @@ theorem mem_baseItems_deleteItems {μ : Fin Ω.numBases} {k : Fin Sᶜ.card} :
 
 /-! ### The equations after deleting items -/
 
-/-- The positive case of `restoreWord_segment_deleteItems`, by induction on the right
+/-- The positive case of {forward}`restoreWord_segment_deleteItems`, by induction on the right
 end-point. -/
 private theorem restoreWord_segment_deleteItems_true (i : ℕ) :
     ∀ j, Disjoint (Ω.sectionItems i j) S →
@@ -286,9 +294,9 @@ private theorem restoreWord_segment_deleteItems_true (i : ℕ) :
         omega
       rw [h₁, h₂, ih]
 
-/-- A segment of the result between the renumbered boundaries `i` and `j`, read in the items of
-`Ω`, is the segment of `Ω` between `i` and `j`, provided that no item between `i` and `j` is
-deleted. -/
+/-- A segment of the result between the renumbered boundaries {lean}`i` and {lean}`j`, read in the
+items of {lean}`Ω`, is the segment of {lean}`Ω` between {lean}`i` and {lean}`j`, provided that no
+item between {lean}`i` and {lean}`j` is deleted. -/
 theorem restoreWord_segment_deleteItems {i j : ℕ} (hij : Disjoint (Ω.sectionItems i j) S)
     (s : Bool) :
     restoreWord S ((Ω.deleteItems S hS).segment (S.collapse i) (S.collapse j) s) =
@@ -305,7 +313,8 @@ private theorem disjoint_sectionItems {μ : Fin Ω.numBases} {i j : ℕ} (hi : (
   (hS μ).mono_left (Ω.sectionItems_subset_baseItems hi hj)
 
 include hS in
-/-- A boundary `p` with `α(μ) ≤ p < β(μ)` is the left end-point of a remaining item. -/
+/-- A boundary {lean}`p` with $`\alpha(\mu) \le p < \beta(\mu)` is the left end-point of a remaining
+item. -/
 private theorem collapse_succ_of_mem_base {μ : Fin Ω.numBases} {p : ℕ}
     (h₁ : (Ω.left μ : ℕ) ≤ p) (h₂ : p < Ω.right μ) :
     S.collapse (p + 1) = S.collapse p + 1 :=
@@ -313,8 +322,8 @@ private theorem collapse_succ_of_mem_base {μ : Fin Ω.numBases} {p : ℕ}
     (disjoint_left.1 (hS μ) (Ω.mem_baseItems.2 ⟨h₁, h₂⟩))
 
 include hS in
-/-- A boundary `p` with `α(μ) ≤ p < β(μ)` with the number of a remaining item `k` is the left
-end-point of `k`. -/
+/-- A boundary {lean}`p` with $`\alpha(\mu) \le p < \beta(\mu)` with the number of a remaining item
+{lean}`k` is the left end-point of {lean}`k`. -/
 private theorem eq_of_collapse_eq {μ : Fin Ω.numBases} {p : ℕ} (h₁ : (Ω.left μ : ℕ) ≤ p)
     (h₂ : p < Ω.right μ) {k : Fin Ω.numItems} (hk : k ∉ S)
     (h : S.collapse p = S.collapse k) : p = k :=
@@ -322,8 +331,8 @@ private theorem eq_of_collapse_eq {μ : Fin Ω.numBases} {p : ℕ} (h₁ : (Ω.l
     (mem_coe.2 (mem_compl.2 (disjoint_left.1 (hS μ) (Ω.mem_baseItems.2 ⟨h₁, h₂⟩))))
     (mem_coe.2 (mem_compl.2 hk)) h)
 
-/-- The basic equation of a base of the result, read in the items of `Ω`, is its basic equation
-in `Ω`. -/
+/-- The basic equation of a base of the result, read in the items of {lean}`Ω`, is its basic
+equation in {lean}`Ω`. -/
 @[simp]
 theorem restoreEquation_basicEquation_deleteItems (μ : Fin Ω.numBases) :
     restoreEquation S ((Ω.deleteItems S hS).basicEquation μ) = Ω.basicEquation μ :=
@@ -331,16 +340,17 @@ theorem restoreEquation_basicEquation_deleteItems (μ : Fin Ω.numBases) :
     (by simpa using restoreWord_segment_deleteItems hS (disjoint_sectionItems hS le_rfl le_rfl) _)
     (by simpa using restoreWord_segment_deleteItems hS (disjoint_sectionItems hS le_rfl le_rfl) _)
 
-/-- The coefficient equation `h′ₖ = a` of the result, read in the items of `Ω`, is the coefficient
-equation `hₑ = a` of `Ω`, where `e = Sᶜ.orderEmbOfFin rfl k` is the item of `Ω` numbered `k`. -/
+/-- The coefficient equation $`h'_k = a` of the result, read in the items of {lean}`Ω`, is the
+coefficient equation $`h_e = a` of {lean}`Ω`, where $`e` = {lean}`Sᶜ.orderEmbOfFin rfl` applied to
+$`k` is the item of {lean}`Ω` numbered $`k`. -/
 @[simp]
 theorem restoreEquation_coeffEquation_deleteItems (b : Fin Sᶜ.card × (A × Bool)) :
     restoreEquation S ((Ω.deleteItems S hS).coeffEquation b) =
       Ω.coeffEquation (Sᶜ.orderEmbOfFin rfl b.1, b.2) :=
   Prod.ext (by simp) (by simp)
 
-/-- The boundary equation of a renumbered boundary connection, read in the items of `Ω`, is the
-boundary equation of the boundary connection of `Ω`. -/
+/-- The boundary equation of a renumbered boundary connection, read in the items of {lean}`Ω`, is
+the boundary equation of the boundary connection of {lean}`Ω`. -/
 theorem restoreEquation_boundaryEquation_deleteItems
     {c : Fin (Ω.numItems + 1) × Fin Ω.numBases × Fin (Ω.numItems + 1)} (hc : c ∈ Ω.connections)
     {d : Fin (Sᶜ.card + 1) × Fin Ω.numBases × Fin (Sᶜ.card + 1)} (h₁ : c.2.1 = d.2.1)
@@ -363,7 +373,7 @@ theorem restoreEquation_boundaryEquation_deleteItems
       boundaryEquation_snd_of_sign_ne (Ω.deleteItems S hS) hs, ← h₃]
     exact restoreWord_segment_deleteItems hS (disjoint_sectionItems hS hq₁.le le_rfl) false
 
-/-- The equations of the result, read in the items of `Ω`, are equations of `Ω`. -/
+/-- The equations of the result, read in the items of {lean}`Ω`, are equations of {lean}`Ω`. -/
 theorem image_equations_deleteItems_subset :
     restoreEquation S '' (Ω.deleteItems S hS).equations ⊆ Ω.equations := by
   rintro _ ⟨e, he, rfl⟩
@@ -376,7 +386,7 @@ theorem image_equations_deleteItems_subset :
     rw [restoreEquation_boundaryEquation_deleteItems hS hc h₁ h₂ h₃]
     exact Ω.boundaryEquation_mem_equations hc
 
-/-- Every equation of `Ω` is an equation of the result read in the items of `Ω`, or the
+/-- Every equation of {lean}`Ω` is an equation of the result read in the items of {lean}`Ω`, or the
 coefficient equation of a constant base on a deleted item. -/
 theorem equations_subset_union_deleteItems :
     Ω.equations ⊆ restoreEquation S '' (Ω.deleteItems S hS).equations ∪
@@ -404,7 +414,8 @@ theorem equations_subset_union_deleteItems :
 
 include hS in
 /-- Clause 5 of formal consistency for the result: boundary connections at the two ends of a
-constant item come from boundary connections of `Ω` at the two ends of the corresponding item. -/
+constant item come from boundary connections of {lean}`Ω` at the two ends of the corresponding item.
+-/
 private theorem IsFormallyConsistent.connections_adjacent_deleteItems
     (hΩ : Ω.IsFormallyConsistent) :
     ∀ b ∈ (Ω.deleteItems S hS).constBases, ∀ d ∈ (Ω.deleteItems S hS).connections,
@@ -476,8 +487,8 @@ theorem IsFormallyConsistent.deleteItems (hΩ : Ω.IsFormallyConsistent) :
 
 namespace Solution
 
-/-- A solution of `Ω` restricts to a solution of `Ω` with a set of items meeting no variable
-base deleted. -/
+/-- A solution of {lean}`Ω` restricts to a solution of {lean}`Ω` with a set of items meeting no
+variable base deleted. -/
 def deleteItems (U : Ω.Solution) : (Ω.deleteItems S hS).Solution where
   word := U.word ∘ Sᶜ.orderEmbOfFin rfl
   isReduced_word k := U.isReduced_word _
@@ -489,8 +500,8 @@ def deleteItems (U : Ω.Solution) : (Ω.deleteItems S hS).Solution where
     simpa only [restoreEquation_fst, restoreEquation_snd, substituteVars_restoreWord] using
       U.subst_eq _ (image_equations_deleteItems_subset hS ⟨e, he, rfl⟩)
 
-/-- The word of the item `k` of the restricted solution is the word of the item of `Ω` numbered
-`k`. -/
+/-- The word of the item {lean}`k` of the restricted solution is the word of the item of {lean}`Ω`
+numbered {lean}`k`. -/
 @[simp]
 theorem deleteItems_word (U : Ω.Solution) (k : Fin Sᶜ.card) :
     (U.deleteItems hS).word k = U.word (Sᶜ.orderEmbOfFin rfl k) :=
@@ -500,7 +511,7 @@ end Solution
 
 /-! ### Example -/
 
-/-- The generalised equation `h₀ = h₂` over `F(a, b)`, with the free item `h₁`. -/
+/-- The generalised equation $`h_0 = h_2` over $`F(a, b)`, with the free item $`h_1`. -/
 private abbrev freeItemExample : GenEq (Fin 2) where
   numItems := 3
   numBases := 2
@@ -515,7 +526,7 @@ private abbrev freeItemExample : GenEq (Fin 2) where
   bounds_of_mem_connections := fun _ hc => absurd hc (Finset.notMem_empty _)
   dual_mem_connections := fun _ hc => absurd hc (Finset.notMem_empty _)
 
-/-- No variable base of `h₀ = h₂` contains the free item `h₁`. -/
+/-- No variable base of $`h_0 = h_2` contains the free item $`h_1`. -/
 private theorem disjoint_baseItems_freeItemExample (μ : Fin 2) :
     Disjoint (freeItemExample.baseItems μ) {1} := by
   rw [disjoint_singleton_right, mem_baseItems]
@@ -530,7 +541,7 @@ example : (freeItemExample.deleteItems {1} disjoint_baseItems_freeItemExample).n
   refine ⟨by decide, ?_, ?_⟩ <;>
     simp only [funext_iff, Fin.forall_fin_two, Fin.ext_iff, collapse_def] <;> decide
 
-/-- The solution `h₀ = h₂ = a`, `h₁ = b` of `h₀ = h₂`, with `a = 0` and `b = 1`. -/
+/-- The solution $`h_0 = h_2 = a`, $`h_1 = b` of $`h_0 = h_2`, with $`a = 0` and $`b = 1`. -/
 private def freeItemSolution : freeItemExample.Solution where
   word := ![[(0, true)], [(1, true)], [(0, true)]]
   isReduced_word := by unfold FreeGroup.IsReduced; decide

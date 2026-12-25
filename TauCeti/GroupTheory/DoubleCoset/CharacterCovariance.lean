@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.Algebra.Module.Torsion.Free
 
+set_option doc.verso true
+
 /-!
 # Character agreement on a double coset
 
@@ -15,18 +17,20 @@ A function which transforms by characters on the left and the right can be nonze
 representative only if the two characters agree on its stabilizing pairs. In a Bessel amplitude
 this eliminates the non-agreeing reductions after unfolding establishes the transformation law.
 
-This cancellation is the algebraic step of `New.Filling.amplitudeSum_eq_zero_of_not_agrees` in
-[lsernau/grh-lean, `New/Spanning/Unfolding/AmplitudeSums.lean`][short-proof].
+This cancellation is the algebraic step of the source's
+[lemma that non-agreeing amplitude sums vanish][AmplitudeSums-869] in
+[lsernau/grh-lean, New/Spanning/Unfolding/AmplitudeSums.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/AmplitudeSums.lean
+[AmplitudeSums-869]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/AmplitudeSums.lean#L869
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The value of a bi-equivariant function vanishes at a point with a stabilizing pair on which
-its characters disagree. The stabilizing equation `u * s = s * v` corresponds to the action by
+/-- The value of a bi-equivariant function vanishes at a point with a stabilizing pair on which its
+characters disagree. The stabilizing equation $`u \cdot s = s \cdot v` corresponds to the action by
 left translation and right inverse translation. -/
 theorem eq_zero_of_mul_eq_mul_of_ne_characters {k G E : Type*} [Ring k] [IsCancelMulZero k]
     [Group G] [AddCommMonoid E] [Module k E] [Module.IsTorsionFree k E] {H K : Subgroup G}

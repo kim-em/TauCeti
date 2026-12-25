@@ -11,65 +11,71 @@ public import Mathlib.GroupTheory.Coset.Card
 public import Mathlib.GroupTheory.IsPerfect
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.GroupTheory.Subgroup.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derived subgroup modulo its centre
 
-Let `G` be a group. This file studies the group
+Let $`G` be a group. This file studies the group
 
-```text
+```
 [G, G] / Z([G, G]),
 ```
 
-the derived subgroup of `G` modulo the centre *of that derived subgroup*.
+the derived subgroup of $`G` modulo the centre _of that derived subgroup_.
 
 The construction is the last step of the standard recipe producing a finite group of Lie type: one
-takes the fixed points `H` of a Steinberg endomorphism of a pinned algebraic group, passes to
-`[H, H]`, and quotients by the centre of `[H, H]`. Taking the derived subgroup handles the
-parameters at which `H` fails to be perfect, and the central quotient is what turns a quasisimple
+takes the fixed points $`H` of a Steinberg endomorphism of a pinned algebraic group, passes to
+$`[H, H]`, and quotients by the centre of $`[H, H]`. Taking the derived subgroup handles the
+parameters at which $`H` fails to be perfect, and the central quotient is what turns a quasisimple
 group into a simple one. Everything in this file is carrier-independent: it needs only a group, so
 it is available before any particular ambient group has been constructed.
 
 Nothing here proves that the resulting group is finite or simple. What is proved is that the recipe
 does nothing once it has succeeded: on a perfect group with trivial centre — in particular on any
 nonabelian simple group — it returns the group itself, and by Grün's lemma its output is centreless
-as soon as `[G, G]` is perfect, so a second application changes nothing.
+as soon as $`[G, G]` is perfect, so a second application changes nothing.
 
 Transport says that isomorphic groups have isomorphic derived central quotients, so the output
-depends only on the isomorphism class of `G`.
+depends only on the isomorphism class of $`G`.
 
 ## Main definitions
 
-* `TauCeti.DerivedCentralQuotient`: the group `[G, G] / Z([G, G])`.
-* `TauCeti.DerivedCentralQuotient.lift`: the factorisation of a surjection onto a centreless group.
-* `TauCeti.DerivedCentralQuotient.congr`: transport of the derived central quotient along an
-  isomorphism of groups, built from the transport `MulEquiv.commutatorCongr` of the derived
+* {forward}`TauCeti.DerivedCentralQuotient`: the group $`[G, G] / Z([G, G])`.
+* {forward}`TauCeti.DerivedCentralQuotient.lift`: the factorisation of a surjection onto a
+  centreless group.
+* {forward}`TauCeti.DerivedCentralQuotient.congr`: transport of the derived central quotient along
+  an isomorphism of groups, built from the transport {name}`MulEquiv.commutatorCongr` of the derived
   subgroup.
-* `TauCeti.DerivedCentralQuotient.quotientCenterEquivOfPerfect`: a perfect group modulo its centre
-  is the derived central quotient of every isomorphic group.
-* `TauCeti.DerivedCentralQuotient.equivOfCommutatorEq`: if the derived subgroup `⁅H, H⁆` of a
-  subgroup `H` is `N`, then the derived central quotient of `H` is `N` modulo its centre. It is
-  built from the isomorphism `TauCeti.Subgroup.commutatorEquivOfEq` of the derived subgroup of the
-  group `↥H` with `N`.
+* {forward}`TauCeti.DerivedCentralQuotient.quotientCenterEquivOfPerfect`: a perfect group modulo its
+  centre is the derived central quotient of every isomorphic group.
+* {forward}`TauCeti.DerivedCentralQuotient.equivOfCommutatorEq`: if the derived subgroup $`[H, H]`
+  of a subgroup $`H` is $`N`, then the derived central quotient of $`H` is $`N` modulo its centre.
+  It is built from the isomorphism {name}`TauCeti.Subgroup.commutatorEquivOfEq` of the derived
+  subgroup of the group $`\uparrow H` with $`N`.
 
 ## Main results
 
-* `TauCeti.DerivedCentralQuotient.mulEquivQuotientCenter`: on a perfect group the output is the
-  quotient by the centre.
-* `TauCeti.DerivedCentralQuotient.mulEquivOfCenterEqBot`: a perfect group with trivial centre is its
-  own derived central quotient.
-* `TauCeti.DerivedCentralQuotient.mulEquivOfIsSimpleGroup`: so is a nonabelian simple group.
-* `TauCeti.DerivedCentralQuotient.center_eq_bot`: the output is centreless when `[G, G]` is perfect,
-  and `TauCeti.DerivedCentralQuotient.mulEquivSelf` then makes the construction idempotent.
-* `TauCeti.DerivedCentralQuotient.subsingleton_iff`: the output is trivial exactly when `[G, G]` is
-  commutative.
-* `TauCeti.Group.IsPerfect.nontrivial_quotient_center`: a nontrivial perfect group modulo its
-  centre is nontrivial, so the output is nontrivial when `[G, G]` is perfect and nontrivial.
+* {forward}`TauCeti.DerivedCentralQuotient.mulEquivQuotientCenter`: on a perfect group the output is
+  the quotient by the centre.
+* {forward}`TauCeti.DerivedCentralQuotient.mulEquivOfCenterEqBot`: a perfect group with trivial
+  centre is its own derived central quotient.
+* {forward}`TauCeti.DerivedCentralQuotient.mulEquivOfIsSimpleGroup`: so is a nonabelian simple
+  group.
+* {forward}`TauCeti.DerivedCentralQuotient.center_eq_bot`: the output is centreless when $`[G, G]`
+  is perfect, and {forward}`TauCeti.DerivedCentralQuotient.mulEquivSelf` then makes the construction
+  idempotent.
+* {forward}`TauCeti.DerivedCentralQuotient.subsingleton_iff`: the output is trivial exactly when
+  $`[G, G]` is commutative.
+* {forward}`TauCeti.Group.IsPerfect.nontrivial_quotient_center`: a nontrivial perfect group modulo
+  its centre is nontrivial, so the output is nontrivial when $`[G, G]` is perfect and nontrivial.
 
 ## References
 
-The construction is standard; see R. W. Carter, *Simple Groups of Lie Type*, and D. Gorenstein,
-R. Lyons and R. Solomon, *The Classification of the Finite Simple Groups*.
+The construction is standard; see R. W. Carter, _Simple Groups of Lie Type_, and D. Gorenstein,
+R. Lyons and R. Solomon, _The Classification of the Finite Simple Groups_.
 -/
 
 public section
@@ -100,7 +106,7 @@ end IsSimpleGroup
 namespace Group.IsPerfect
 
 /-- A nontrivial perfect group is not commutative, so its quotient by its centre is nontrivial.
-Applied to `[G, G]`, this makes the derived central quotient nontrivial whenever the derived
+Applied to $`[G, G]`, this makes the derived central quotient nontrivial whenever the derived
 subgroup is perfect and nontrivial. -/
 instance nontrivial_quotient_center [Group.IsPerfect G] [Nontrivial G] :
     Nontrivial (G ⧸ center G) :=
@@ -112,18 +118,20 @@ end Group.IsPerfect
 /-! ## The derived subgroup modulo its centre -/
 
 variable (G) in
-/-- The derived subgroup of `G` modulo the centre of that derived subgroup, `[G, G] / Z([G, G])`.
+/-- The derived subgroup of {lean}`G` modulo the centre of that derived subgroup,
+$`[G, G] / Z([G, G])`.
 
 This is the group-theoretic step turning the fixed points of a Steinberg endomorphism into a
 candidate simple group. No finiteness or simplicity is asserted: the construction is available for
-every group, and returns the trivial group whenever `[G, G]` is commutative. -/
+every group, and returns the trivial group whenever $`[G, G]` is commutative. -/
 abbrev DerivedCentralQuotient : Type _ :=
   ↥(commutator G) ⧸ center ↥(commutator G)
 
 namespace DerivedCentralQuotient
 
 /-- The derived central quotient is trivial exactly when the derived subgroup is commutative. In
-particular it is trivial for every commutative `G`, whose derived subgroup is itself trivial. -/
+particular it is trivial for every commutative {lean}`G`, whose derived subgroup is itself trivial.
+-/
 theorem subsingleton_iff :
     Subsingleton (DerivedCentralQuotient G) ↔ IsMulCommutative ↥(commutator G) := by
   rw [QuotientGroup.subsingleton_iff, center_eq_top_iff]
@@ -137,7 +145,7 @@ theorem card_dvd_card : Nat.card (DerivedCentralQuotient G) ∣ Nat.card G :=
 
 /-! ### The universal property -/
 
-/-- A surjection from `[G, G]` onto a group with trivial centre factors through the derived central
+/-- A surjection from $`[G, G]` onto a group with trivial centre factors through the derived central
 quotient. -/
 def lift {K : Type*} [Group K] (f : ↥(commutator G) →* K) (hf : Function.Surjective f)
     (hK : center K = ⊥) : DerivedCentralQuotient G →* K :=
@@ -158,7 +166,7 @@ theorem lift_unique {K : Type*} [Group K] (f : ↥(commutator G) →* K)
     simp only [MonoidHom.comp_apply, QuotientGroup.mk'_apply, hg, lift_mk]
 
 /-- The factorisation of a surjection through the derived central quotient is again surjective, so
-the quotient sits between `[G, G]` and the centreless group it was mapped onto. -/
+the quotient sits between $`[G, G]` and the centreless group it was mapped onto. -/
 theorem lift_surjective {K : Type*} [Group K] (f : ↥(commutator G) →* K)
     (hf : Function.Surjective f) (hK : center K = ⊥) : Function.Surjective (lift f hf hK) :=
   QuotientGroup.lift_surjective_of_surjective _ f hf
@@ -166,8 +174,8 @@ theorem lift_surjective {K : Type*} [Group K] (f : ↥(commutator G) →* K)
 
 /-! ### The recipe on groups it has already succeeded on -/
 
-/-- **On a perfect group the derived central quotient is the quotient by the centre.** Since
-`[G, G] = G`, the recipe only removes the centre; for instance it turns a perfect special linear
+/-- *On a perfect group the derived central quotient is the quotient by the centre.* Since
+$`[G, G] = G`, the recipe only removes the centre; for instance it turns a perfect special linear
 group into the projective special linear group. -/
 def mulEquivQuotientCenter [Group.IsPerfect G] : DerivedCentralQuotient G ≃* G ⧸ center G :=
   let e : ↥(commutator G) ≃* G :=
@@ -179,7 +187,7 @@ theorem mulEquivQuotientCenter_mk [Group.IsPerfect G] (x : ↥(commutator G)) :
     mulEquivQuotientCenter (x : DerivedCentralQuotient G) = ((x : G) : G ⧸ center G) := by
   simp [mulEquivQuotientCenter, QuotientGroup.congr_mk]
 
-/-- **A perfect group with trivial centre is its own derived central quotient.** -/
+/-- *A perfect group with trivial centre is its own derived central quotient.* -/
 def mulEquivOfCenterEqBot [Group.IsPerfect G] (h : center G = ⊥) :
     DerivedCentralQuotient G ≃* G :=
   let e : ↥(commutator G) ≃* G :=
@@ -199,10 +207,10 @@ theorem mulEquivOfCenterEqBot_mk [Group.IsPerfect G] (h : center G = ⊥)
     simpa only [QuotientGroup.quotientBot_symm_apply] using
       QuotientGroup.quotientBot.apply_symm_apply x)
 
-/-- **The recipe returns a nonabelian simple group unchanged.**
+/-- *The recipe returns a nonabelian simple group unchanged.*
 
 So the construction is the identity on every nonabelian entry of the classification list. The
-abelian cyclic entries instead collapse to the trivial group by `subsingleton_iff`. -/
+abelian cyclic entries instead collapse to the trivial group by {name}`subsingleton_iff`. -/
 def mulEquivOfIsSimpleGroup [IsSimpleGroup G] (h : ¬ IsMulCommutative G) :
     DerivedCentralQuotient G ≃* G :=
   letI := IsSimpleGroup.isPerfect_of_not_isMulCommutative h
@@ -215,7 +223,7 @@ theorem mulEquivOfIsSimpleGroup_mk [IsSimpleGroup G] (h : ¬ IsMulCommutative G)
   exact @mulEquivOfCenterEqBot_mk G _ (IsSimpleGroup.isPerfect_of_not_isMulCommutative h)
     (IsSimpleGroup.center_eq_bot_of_not_isMulCommutative h) x
 
-/-- **Grün's lemma for the recipe**: when the derived subgroup is perfect, the derived central
+/-- *Grün's lemma for the recipe*: when the derived subgroup is perfect, the derived central
 quotient has trivial centre.
 
 This is the reason the two steps compose in the stated order: the centre is removed once and for
@@ -224,7 +232,7 @@ theorem center_eq_bot [Group.IsPerfect ↥(commutator G)] :
     center (DerivedCentralQuotient G) = ⊥ :=
   Group.IsPerfect.center_quotient_center_eq_bot ↥(commutator G)
 
-/-- **The construction is idempotent on a group with perfect derived subgroup.** -/
+/-- *The construction is idempotent on a group with perfect derived subgroup.* -/
 def mulEquivSelf [Group.IsPerfect ↥(commutator G)] :
     DerivedCentralQuotient (DerivedCentralQuotient G) ≃* DerivedCentralQuotient G :=
   mulEquivOfCenterEqBot center_eq_bot
@@ -244,7 +252,7 @@ variable {G' G'' : Type*} [Group G'] [Group G'']
 
 Both steps of the recipe are transported: the isomorphism restricts to the derived subgroups, and
 that restriction carries the centre of the one onto the centre of the other. So the recipe depends
-only on the isomorphism class of `G`. -/
+only on the isomorphism class of {lean}`G`. -/
 def congr (ψ : G ≃* G') : DerivedCentralQuotient G ≃* DerivedCentralQuotient G' :=
   QuotientGroup.congr _ _ (MulEquiv.commutatorCongr ψ)
     (Subgroup.map_center_eq (MulEquiv.commutatorCongr ψ))
@@ -275,10 +283,10 @@ theorem congr_symm (ψ : G ≃* G') :
     simp only [DerivedCentralQuotient.congr, QuotientGroup.congr_symm, QuotientGroup.congr_mk,
       MulEquiv.commutatorCongr_symm]
 
-/-- **A perfect group modulo its centre is the derived central quotient of any isomorphic
-group.** This identifies the derived central quotient of the fixed points of a Steinberg
+/-- *A perfect group modulo its centre is the derived central quotient of any isomorphic
+group.* This identifies the derived central quotient of the fixed points of a Steinberg
 endomorphism with the central quotient of a perfect matrix group isomorphic to them, as for
-`PSL_n(𝔽_q)` and `PSp_{2n}(𝔽_q)`. -/
+$`\operatorname{PSL}_n(\mathbb{F}_q)` and $`\operatorname{PSp}_{2n}(\mathbb{F}_q)`. -/
 def quotientCenterEquivOfPerfect (h : commutator G = ⊤) (ψ : G ≃* G') :
     G ⧸ center G ≃* DerivedCentralQuotient G' :=
   letI : Group.IsPerfect G := ⟨h⟩
@@ -299,11 +307,11 @@ end DerivedCentralQuotient
 
 namespace DerivedCentralQuotient
 
-/-- **The derived central quotient of a subgroup whose derived subgroup is known.** If the
-derived subgroup `⁅H, H⁆` of a subgroup `H` of `G` is `N`, then the derived central quotient of
-`H` is `N` modulo its centre. This is how the recipe is evaluated on a group `H` lying between a
-perfect group `N` and a group in which `N` is the derived subgroup, such as a classical group
-between its elementary subgroup and the full isometry group. -/
+/-- *The derived central quotient of a subgroup whose derived subgroup is known.* If the derived
+subgroup {lean}`⁅H, H⁆` of a subgroup {lean}`H` of {lean}`G` is {lean}`N`, then the derived central
+quotient of {lean}`H` is {lean}`N` modulo its centre. This is how the recipe is evaluated on a group
+{lean}`H` lying between a perfect group {lean}`N` and a group in which {lean}`N` is the derived
+subgroup, such as a classical group between its elementary subgroup and the full isometry group. -/
 noncomputable def equivOfCommutatorEq {H N : Subgroup G} (h : ⁅H, H⁆ = N) :
     DerivedCentralQuotient ↥H ≃* ↥N ⧸ center ↥N :=
   QuotientGroup.congr _ _ (Subgroup.commutatorEquivOfEq h) (Subgroup.map_center_eq _)

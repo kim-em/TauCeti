@@ -10,44 +10,49 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.GroupTheory.FixedSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite fixed subgroups through matrix coordinates
 
-Let a group `G` embed in the square matrices `Matrix n n K` over an integral domain `K`, with `n`
-finite, and let `F` be an endomorphism of `G`. Suppose some iterate `F^[r]` acts on every matrix
-coordinate by the power map `x ↦ x ^ m` for an exponent `m > 1`. A point fixed by `F` is fixed by
-`F^[r]`, so each of its coordinates is a root of the nonzero polynomial `X ^ m - X`. There are
-finitely many such roots, and the embedding is injective, so the fixed subgroup of `F` is finite.
+Let a group $`G` embed in the square matrices {forward_lean}`Matrix n n K` over an integral domain
+$`K`, with $`n` finite, and let $`F` be an endomorphism of $`G`. Suppose some iterate $`F^r` acts on
+every matrix coordinate by the power map $`x \mapsto x^m` for an exponent $`m > 1`. A point fixed by
+$`F` is fixed by $`F^r`, so each of its coordinates is a root of the nonzero polynomial $`X^m - X`.
+There are finitely many such roots, and the embedding is injective, so the fixed subgroup of $`F` is
+finite.
 
 This is the finiteness mechanism for the fixed points of a Steinberg endomorphism of a linear
-algebraic group over the algebraic closure of `𝔽_p`. There `m` is a power of `p` and the iterate
-`F^[r]` is a power of the entrywise Frobenius, so the fixed coordinates lie in a finite field. The
-criterion needs neither the characteristic nor the finite field: it bounds the coordinates by the
-roots of `X ^ m - X` directly. Nor does it need `r > 0`: at `r = 0` its hypothesis already bounds
-the coordinates of every element of `G`.
+algebraic group over the algebraic closure of $`\mathbb{F}_p`. There $`m` is a power of $`p` and the
+iterate $`F^r` is a power of the entrywise Frobenius, so the fixed coordinates lie in a finite
+field. The criterion needs neither the characteristic nor the finite field: it bounds the
+coordinates by the roots of $`X^m - X` directly. Nor does it need $`r > 0`: at $`r = 0` its
+hypothesis already bounds the coordinates of every element of $`G`.
 
-The criterion is stated for an injective coordinate map `G → Matrix n n K`. It is packaged for an
-iterate that agrees with an iterate of a separate entrywise power map, as when a Steinberg
-endomorphism has a power that is a power of a Frobenius map, for subgroups of `GL n K`, and for a
-faithful representation on a module with a finite basis. A finite fixed subgroup transports along
-an isomorphism intertwining two endomorphisms by `TauCeti.fixedSubgroupCongr`, and passes to the
-derived central quotient by `TauCeti.finiteFixedPointCandidate`.
+The criterion is stated for an injective coordinate map {forward_lean}`G → Matrix n n K`. It is
+packaged for an iterate that agrees with an iterate of a separate entrywise power map, as when a
+Steinberg endomorphism has a power that is a power of a Frobenius map, for subgroups of
+$`\operatorname{GL}(n, K)`, and for a faithful representation on a module with a finite basis. A
+finite fixed subgroup transports along an isomorphism intertwining two endomorphisms by
+{name}`TauCeti.fixedSubgroupCongr`, and passes to the derived central quotient by
+{name (scope := "TauCeti.GroupTheory.FixedPointCandidate")}`TauCeti.finiteFixedPointCandidate`.
 
 ## Main results
 
-* `TauCeti.finite_fixedSubgroup_of_iterate_apply_eq_pow`: the criterion.
-* `TauCeti.finite_fixedSubgroup_of_iterate_eq_iterate`: the criterion when an iterate of `F` is a
-  nonzero iterate of an entrywise power map.
-* `Subgroup.finite_fixedSubgroup_of_iterate_eq_iterate`: the same for a subgroup of `GL n K` and its
-  matrix entries.
-* `Representation.finite_fixedSubgroup_of_iterate_apply_eq_pow`: the criterion for a faithful
-  representation, read in the coordinates of a finite basis.
+* {forward}`TauCeti.finite_fixedSubgroup_of_iterate_apply_eq_pow`: the criterion.
+* {forward}`TauCeti.finite_fixedSubgroup_of_iterate_eq_iterate`: the criterion when an iterate of
+  $`F` is a nonzero iterate of an entrywise power map.
+* {forward}`Subgroup.finite_fixedSubgroup_of_iterate_eq_iterate`: the same for a subgroup of
+  $`\operatorname{GL}(n, K)` and its matrix entries.
+* {forward}`Representation.finite_fixedSubgroup_of_iterate_apply_eq_pow`: the criterion for a
+  faithful representation, read in the coordinates of a finite basis.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §10.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §10.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 -/
 
 public section
@@ -58,10 +63,10 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] {n : Type*} [Finite n] {K : Type*} [CommRing K] [IsDomain K]
 
-/-- **The finite-coordinate fixed-point criterion.** Let `ρ` embed a group `G` in the square
-matrices over an integral domain, and let `F` be an endomorphism of `G`. If an iterate `F^[r]`
-raises every matrix coordinate to the power `m > 1`, then the fixed subgroup of `F` is finite: the
-coordinates of a fixed point are roots of `X ^ m - X`. -/
+/-- *The finite-coordinate fixed-point criterion.* Let {lean}`ρ` embed a group {lean}`G` in the
+square matrices over an integral domain, and let {lean}`F` be an endomorphism of {lean}`G`. If an
+iterate $`F^r` raises every matrix coordinate to the power $`m > 1`, then the fixed subgroup of
+{lean}`F` is finite: the coordinates of a fixed point are roots of $`X^m - X`. -/
 theorem finite_fixedSubgroup_of_iterate_apply_eq_pow (ρ : G → Matrix n n K)
     (hρ : Function.Injective ρ) (F : G →* G) (r : ℕ) {m : ℕ} (hm : 1 < m)
     (hF : ∀ g i j, ρ ((⇑F)^[r] g) i j = ρ g i j ^ m) : Finite (fixedSubgroup F) := by
@@ -77,10 +82,10 @@ theorem finite_fixedSubgroup_of_iterate_apply_eq_pow (ρ : G → Matrix n n K)
   refine Subtype.ext (hρ (Matrix.ext fun i j => ?_))
   exact congrArg Subtype.val (congrFun (congrFun h i) j)
 
-/-- **The finite-coordinate criterion through a power map.** Let `Φ` raise every matrix coordinate
-of `G` to the power `m > 1`. If an iterate of an endomorphism `F` agrees with a nonzero iterate of
-`Φ`, then the fixed subgroup of `F` is finite. This is the form in which a power of a Steinberg
-endomorphism is a power of a Frobenius map. -/
+/-- *The finite-coordinate criterion through a power map.* Let {lean}`Φ` raise every matrix
+coordinate of {lean}`G` to the power $`m > 1`. If an iterate of an endomorphism {lean}`F` agrees
+with a nonzero iterate of {lean}`Φ`, then the fixed subgroup of {lean}`F` is finite. This is the
+form in which a power of a Steinberg endomorphism is a power of a Frobenius map. -/
 theorem finite_fixedSubgroup_of_iterate_eq_iterate (ρ : G → Matrix n n K)
     (hρ : Function.Injective ρ) {F : G →* G} {Φ : G → G} {r k m : ℕ} (hm : 1 < m) (hk : k ≠ 0)
     (hΦ : ∀ g i j, ρ (Φ g) i j = ρ g i j ^ m) (hF : ∀ g, (⇑F)^[r] g = Φ^[k] g) :
@@ -102,9 +107,10 @@ open TauCeti
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {K : Type*} [CommRing K] [IsDomain K]
 
-/-- **The finite-coordinate criterion for a group of invertible matrices.** Let `Φ` raise every
-entry of a subgroup `S` of `GL n K` to the power `m > 1`. If an iterate of an endomorphism `F` of
-`S` agrees with a nonzero iterate of `Φ`, then the fixed subgroup of `F` is finite. -/
+/-- *The finite-coordinate criterion for a group of invertible matrices.* Let {lean}`Φ` raise every
+entry of a subgroup {lean}`S` of {lean}`GL n K` to the power $`m > 1`. If an iterate of an
+endomorphism {lean}`F` of {lean}`S` agrees with a nonzero iterate of {lean}`Φ`, then the fixed
+subgroup of {lean}`F` is finite. -/
 theorem finite_fixedSubgroup_of_iterate_eq_iterate (S : Subgroup (GL n K)) {F : S →* S}
     {Φ : S → S} {r k m : ℕ} (hm : 1 < m) (hk : k ≠ 0)
     (hΦ : ∀ g i j, ((Φ g : GL n K) : Matrix n n K) i j = ((g : GL n K) : Matrix n n K) i j ^ m)
@@ -121,10 +127,10 @@ open TauCeti
 variable {G : Type*} [Group G] {n : Type*} [Fintype n] [DecidableEq n]
   {K : Type*} [CommRing K] [IsDomain K] {V : Type*} [AddCommGroup V] [Module K V]
 
-/-- **The finite-coordinate criterion for a faithful representation.** Let `ρ` be a faithful
-representation of `G` on a module with a finite basis `b`, and let `F` be an endomorphism of `G`.
-If an iterate `F^[r]` raises every matrix coordinate in the basis `b` to the power `m > 1`, then
-the fixed subgroup of `F` is finite. -/
+/-- *The finite-coordinate criterion for a faithful representation.* Let {lean}`ρ` be a faithful
+representation of {lean}`G` on a module with a finite basis {lean}`b`, and let {lean}`F` be an
+endomorphism of {lean}`G`. If an iterate $`F^r` raises every matrix coordinate in the basis
+{lean}`b` to the power $`m > 1`, then the fixed subgroup of {lean}`F` is finite. -/
 theorem finite_fixedSubgroup_of_iterate_apply_eq_pow (ρ : Representation K G V)
     (hρ : Function.Injective ρ) (b : Module.Basis n K V) (F : G →* G) (r : ℕ) {m : ℕ}
     (hm : 1 < m)

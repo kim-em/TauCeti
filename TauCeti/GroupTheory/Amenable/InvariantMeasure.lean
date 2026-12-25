@@ -9,51 +9,56 @@ public import TauCeti.GroupTheory.Amenable.FixedPoint
 public import TauCeti.MeasureTheory.Measure.RadonProbability.Basic
 public import TauCeti.Topology.Algebra.Group.UCB.Orbit
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant probability measures for actions of amenable groups
 
-Let a topological group `G` act on a compact Hausdorff space `X`, with the action map
-`G × X → X` jointly continuous, and give `X` its Borel σ-algebra. For a mean `m` on `UCB G` and a
-point `x ∈ X`, the functional
+Let a topological group $`G` act on a compact Hausdorff space $`X`, with the action map
+$`G \times X \to X` jointly continuous, and give $`X` its Borel σ-algebra. For a mean $`m` on
+{name}`TauCeti.UCB` $`G` and a point $`x \in X`, the functional
 
-```text
+```
 h ↦ m (g ↦ h (g • x))
 ```
 
-on `C(X, ℝ)` is linear, nonnegative on nonnegative functions and takes the value `1` at `1`,
-because the orbit functions `g ↦ h (g • x)` lie in `UCB G` (`TauCeti.UCB.compOrbitAlgHom`). By the
-Riesz–Markov–Kakutani theorem it is integration against a regular Borel probability measure on `X`,
-the *orbit probability* `m.orbitRadonProbability x`: the push-forward of `m` along the orbit map
-`g ↦ g • x`. For the mean of evaluation at `g` it is the Dirac mass at `g • x`.
+on $`C(X, \mathbb{R})` is linear, nonnegative on nonnegative functions and takes the value $`1` at
+$`1`, because the orbit functions $`g \mapsto h (g \cdot x)` lie in {name}`TauCeti.UCB` $`G`
+({name}`TauCeti.UCB.compOrbitAlgHom`). By the Riesz–Markov–Kakutani theorem it is integration
+against a regular Borel probability measure on $`X`, the _orbit probability_
+{forward}`TauCeti.Mean.orbitRadonProbability` of $`m` at $`x`: the push-forward of $`m` along the
+orbit map $`g \mapsto g \cdot x`. For the mean of evaluation at $`g` it is the Dirac mass at
+$`g \cdot x`.
 
-Pushing the orbit probability forward along `g • ·` gives the orbit probability of `g • m`, where
-`G` acts on its means by `(g • m) f = m (L_(g⁻¹) f)`. A left-invariant mean is a fixed point of
-that action, so its orbit probability is invariant under `G`. Hence every jointly continuous action
-of an amenable topological group on a nonempty compact Hausdorff space preserves a regular Borel
-probability measure. No separation or countability hypothesis on `G` and no metrizability of `X`
-is needed.
+Pushing the orbit probability forward along $`g \cdot \cdot` gives the orbit probability of
+$`g \cdot m`, where $`G` acts on its means by $`(g \cdot m) f = m (L_{g^{-1}} f)`. A left-invariant
+mean is a fixed point of that action, so its orbit probability is invariant under $`G`. Hence every
+jointly continuous action of an amenable topological group on a nonempty compact Hausdorff space
+preserves a regular Borel probability measure. No separation or countability hypothesis on $`G` and
+no metrizability of $`X` is needed.
 
 ## Main definitions
 
-* `TauCeti.Mean.orbitRadonProbability m x`: the regular Borel probability on `X` integrating `h`
-  to `m (g ↦ h (g • x))`.
+* {forward}`TauCeti.Mean.orbitRadonProbability` $`m` $`x`: the regular Borel probability on $`X`
+  integrating $`h` to $`m (g \mapsto h (g \cdot x))`.
 
 ## Main results
 
-* `TauCeti.Mean.integral_orbitRadonProbability`: its integrals of continuous functions.
-* `TauCeti.Mean.map_smul_orbitRadonProbability`: pushing the orbit probability forward along
-  `g • ·` gives the orbit probability of `g • m`.
-* `TauCeti.Mean.IsLeftInvariant.smulInvariantMeasure_orbitRadonProbability`: the orbit
+* {forward}`TauCeti.Mean.integral_orbitRadonProbability`: its integrals of continuous functions.
+* {forward}`TauCeti.Mean.map_smul_orbitRadonProbability`: pushing the orbit probability forward
+  along $`g \cdot \cdot` gives the orbit probability of $`g \cdot m`.
+* {forward}`TauCeti.Mean.IsLeftInvariant.smulInvariantMeasure_orbitRadonProbability`: the orbit
   probability of a left-invariant mean is invariant.
-* `TauCeti.exists_regular_smulInvariantMeasure_of_amenable`: a jointly continuous action of an
-  amenable topological group on a nonempty compact Hausdorff space preserves a regular Borel
+* {forward}`TauCeti.exists_regular_smulInvariantMeasure_of_amenable`: a jointly continuous action of
+  an amenable topological group on a nonempty compact Hausdorff space preserves a regular Borel
   probability measure.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix G.1.
-* F. P. Greenleaf, *Invariant means on topological groups and their applications* (1969).
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix G.1.
+* F. P. Greenleaf, _Invariant means on topological groups and their applications_ (1969).
 -/
 
 public section
@@ -70,9 +75,10 @@ variable {G X : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 namespace Mean
 
-/-- The orbit probability of a mean `m` on `UCB G` at a point `x`: the regular Borel probability
-measure on `X` that integrates each continuous `h : X → ℝ` to `m (g ↦ h (g • x))`. It is the
-push-forward of `m` along the orbit map `g ↦ g • x`. -/
+/-- The orbit probability of a mean {lean}`m` on {lean}`UCB G` at a point {lean}`x`: the regular
+Borel probability measure on {lean}`X` that integrates each continuous $`h : X \to \mathbb{R}` to
+$`m (g \mapsto h (g \cdot x))`. It is the push-forward of {lean}`m` along the orbit map
+$`g \mapsto g \cdot x`. -/
 def orbitRadonProbability (m : Mean G) (x : X) : RadonProbability X :=
   RadonProbability.ofFunctional
     ((m.toContinuousLinearMap : UCB G →ₗ[ℝ] ℝ) ∘ₗ (UCB.compOrbitAlgHom x).toLinearMap)
@@ -82,20 +88,21 @@ def orbitRadonProbability (m : Mean G) (x : X) : RadonProbability X :=
         UCB.le_def.2 fun g ↦ by simpa using hh (g • x)
       simpa using map_nonneg m this
 
-/-- The orbit probability of `m` at `x` integrates `h` to `m (g ↦ h (g • x))`. -/
+/-- The orbit probability of {lean}`m` at {lean}`x` integrates {lean}`h` to
+$`m (g \mapsto h (g \cdot x))`. -/
 @[simp]
 theorem integral_orbitRadonProbability (m : Mean G) (x : X) (h : C(X, ℝ)) :
     ∫ y, h y ∂(m.orbitRadonProbability x).toMeasure = m (UCB.compOrbitAlgHom x h) := by
   simp [orbitRadonProbability]
 
-/-- The orbit probability of the evaluation mean at `g` is the Dirac mass at `g • x`. -/
+/-- The orbit probability of the evaluation mean at {lean}`g` is the Dirac mass at $`g \cdot x`. -/
 @[simp]
 theorem orbitRadonProbability_eval (g : G) (x : X) :
     (eval G g).orbitRadonProbability x = RadonProbability.dirac (g • x) :=
   RadonProbability.ext_of_integral_eq_on_continuousMap fun h ↦ by simp
 
-/-- **Equivariance.** Pushing the orbit probability of `m` forward along `g • ·` gives the orbit
-probability of `g • m`. -/
+/-- *Equivariance.* Pushing the orbit probability of {lean}`m` forward along $`g \cdot \cdot` gives
+the orbit probability of $`g \cdot m`. -/
 @[simp]
 theorem map_smul_orbitRadonProbability (g : G) (m : Mean G) (x : X) :
     RadonProbability.map ⟨(g • ·), continuous_const_smul g⟩ (m.orbitRadonProbability x) =
@@ -105,7 +112,7 @@ theorem map_smul_orbitRadonProbability (g : G) (m : Mean G) (x : X) :
       ← integral_orbitRadonProbability, RadonProbability.integral_map]
     simp
 
-/-- The orbit probability of a left-invariant mean is invariant under the action of `G`. -/
+/-- The orbit probability of a left-invariant mean is invariant under the action of {lean}`G`. -/
 theorem IsLeftInvariant.smulInvariantMeasure_orbitRadonProbability {m : Mean G}
     (hm : m.IsLeftInvariant) (x : X) :
     SMulInvariantMeasure G X (m.orbitRadonProbability x).toMeasure := by
@@ -119,7 +126,7 @@ theorem IsLeftInvariant.smulInvariantMeasure_orbitRadonProbability {m : Mean G}
 
 end Mean
 
-/-- **Invariant measures for amenable groups.** A jointly continuous action of an amenable
+/-- *Invariant measures for amenable groups.* A jointly continuous action of an amenable
 topological group on a nonempty compact Hausdorff space preserves a regular Borel probability
 measure. -/
 theorem exists_regular_smulInvariantMeasure_of_amenable [Amenable G] [Nonempty X] :

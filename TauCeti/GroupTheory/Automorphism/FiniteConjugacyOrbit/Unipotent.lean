@@ -9,39 +9,46 @@ public import Mathlib.Algebra.Module.Torsion.Field
 public import TauCeti.GroupTheory.Abelianization.TensorProduct
 public import TauCeti.GroupTheory.Automorphism.FiniteConjugacyOrbit
 public import TauCeti.RepresentationTheory.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Abelianization unipotent representations
 
-For a group `G` and a commutative ring `k`, the abelianization map `a : G → k ⊗ G^{ab}`,
-`γ ↦ 1 ⊗ [γ]` (`TauCeti.abelianizationToTensor`), gives the abelianization unipotent
-representation `TauCeti.abelianizationTransvectionLinearEquiv k G`: the transvection
-representation `MonoidHom.transvectionLinearEquiv k a`, `γ ↦ ((v, t) ↦ (v + t • a γ, t))`, on
-`(k ⊗ G^{ab}) × k`.
+For a group $`G` and a commutative ring $`k`, the abelianization map $`a : G \to k \otimes G^{ab}`,
+$`\gamma \mapsto 1 \otimes [\gamma]` ({name}`TauCeti.abelianizationToTensor`), gives the
+abelianization unipotent representation {forward}`TauCeti.abelianizationTransvectionLinearEquiv` of
+$`k` and $`G`: the transvection representation {name}`MonoidHom.transvectionLinearEquiv` of $`k` and
+$`a`, $`\gamma \mapsto ((v, t) \mapsto (v + t \cdot a \gamma, t))`, on
+$`(k \otimes G^{ab}) \times k`.
 
-Every automorphism `α` of `G` is matched by the induced linear automorphism `β` of `k ⊗ G^{ab}`
-(`TauCeti.abelianizationTensorAut`), with `a ∘ α = β ∘ a`, so conjugation by `β × 1` carries the
-representation to its twist by `α`. Hence the conjugacy class of the abelianization unipotent
-representation is fixed by every automorphism of `G`, and it has finite conjugacy orbit under
-every group of automorphisms. When `k ⊗ G^{ab} ≠ 0` it does not split, and if moreover `k` is a
-field of characteristic zero its image is infinite.
+Every automorphism $`\alpha` of $`G` is matched by the induced linear automorphism $`\beta` of
+$`k \otimes G^{ab}` ({name}`TauCeti.abelianizationTensorAut`), with
+$`a \circ \alpha = \beta \circ a`, so conjugation by $`\beta \times 1` carries the representation to
+its twist by $`\alpha`. Hence the conjugacy class of the abelianization unipotent representation is
+fixed by every automorphism of $`G`, and it has finite conjugacy orbit under every group of
+automorphisms. When $`k \otimes G^{ab} \ne 0` it does not split, and if moreover $`k` is a field of
+characteristic zero its image is infinite.
 
 ## Main definitions
 
-* `TauCeti.abelianizationTransvectionLinearEquiv`: the abelianization unipotent representation.
+* {forward}`TauCeti.abelianizationTransvectionLinearEquiv`: the abelianization unipotent
+  representation.
 
 ## Main results
 
-* `TauCeti.hasFiniteConjugacyOrbitUnder_abelianizationTransvectionLinearEquiv`: the class of the
-  abelianization unipotent representation is fixed by all automorphisms, so its orbit is finite.
-* `TauCeti.not_exists_abelianizationTransvectionLinearEquiv_fixed`: for `k ⊗ G^{ab} ≠ 0` it does
-  not split.
-* `TauCeti.infinite_range_abelianizationTransvectionLinearEquiv`: for `k ⊗ G^{ab} ≠ 0` and a field
-  `k` of characteristic zero its image is infinite.
+* {forward}`TauCeti.hasFiniteConjugacyOrbitUnder_abelianizationTransvectionLinearEquiv`: the class
+  of the abelianization unipotent representation is fixed by all automorphisms, so its orbit is
+  finite.
+* {forward}`TauCeti.not_exists_abelianizationTransvectionLinearEquiv_fixed`: for
+  $`k \otimes G^{ab} \ne 0` it does not split.
+* {forward}`TauCeti.infinite_range_abelianizationTransvectionLinearEquiv`: for
+  $`k \otimes G^{ab} \ne 0` and a field $`k` of characteristic zero its image is infinite.
 
 ## References
 
-* A. Landesman and D. Litt, *Canonical representations of surface groups*, Annals of Mathematics
+* A. Landesman and D. Litt, _Canonical representations of surface groups_, Annals of Mathematics
   199 (2024), Example 10.1.6(3) and Remark 10.2.7.
 -/
 
@@ -55,15 +62,15 @@ section Abelianization
 
 variable (k G : Type*) [CommRing k] [Group G]
 
-/-- **The abelianization unipotent representation** `U_G(γ)(v, t) = (v + t a(γ), t)` on
-`(k ⊗ G^{ab}) × k`, for the abelianization map `a`. -/
+/-- *The abelianization unipotent representation* $`U_G(\gamma)(v, t) = (v + t a(\gamma), t)` on
+$`(k \otimes G^{ab}) \times k`, for the abelianization map $`a`. -/
 noncomputable abbrev abelianizationTransvectionLinearEquiv :
     G →* (((k ⊗[ℤ] Additive (Group.Abelianization G)) × k) ≃ₗ[k]
       ((k ⊗[ℤ] Additive (Group.Abelianization G)) × k)) :=
   transvectionLinearEquiv k (abelianizationToTensor k G)
 
-/-- **The conjugacy class of the abelianization unipotent representation is fixed by every
-automorphism of `G`.** -/
+/-- *The conjugacy class of the abelianization unipotent representation is fixed by every
+automorphism of {lean}`G`.* -/
 theorem smul_conjugacyClass_abelianizationTransvectionLinearEquiv (α : MulAut G) :
     α • (abelianizationTransvectionLinearEquiv k G).conjugacyClass =
       (abelianizationTransvectionLinearEquiv k G).conjugacyClass := by
@@ -83,8 +90,8 @@ theorem hasFiniteConjugacyOrbitUnder_abelianizationTransvectionLinearEquiv
   rw [hasFiniteConjugacyOrbitUnder_iff_finiteIndex, htop]
   infer_instance
 
-/-- **The abelianization unipotent representation does not split** when `k ⊗ G^{ab} ≠ 0`: no
-vector `(v₀, 1)` is fixed. -/
+/-- *The abelianization unipotent representation does not split* when $`k \otimes G^{ab} \ne 0`: no
+vector $`(v_0, 1)` is fixed. -/
 theorem not_exists_abelianizationTransvectionLinearEquiv_fixed
     [Nontrivial (k ⊗[ℤ] Additive (Group.Abelianization G))] :
     ¬∃ v₀, ∀ γ, abelianizationTransvectionLinearEquiv k G γ (v₀, 1) = (v₀, 1) := by
@@ -93,8 +100,8 @@ theorem not_exists_abelianizationTransvectionLinearEquiv_fixed
 
 end Abelianization
 
-/-- **The abelianization unipotent representation has infinite image** when `k ⊗ G^{ab} ≠ 0`
-and `k` is a field of characteristic zero. -/
+/-- *The abelianization unipotent representation has infinite image* when $`k \otimes G^{ab} \ne 0`
+and {lean}`k` is a field of characteristic zero. -/
 theorem infinite_range_abelianizationTransvectionLinearEquiv (k G : Type*) [Field k]
     [CharZero k] [Group G] [Nontrivial (k ⊗[ℤ] Additive (Group.Abelianization G))] :
     (Set.range (abelianizationTransvectionLinearEquiv k G)).Infinite :=

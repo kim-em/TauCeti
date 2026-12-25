@@ -9,46 +9,54 @@ public import TauCeti.GroupTheory.DoubleCoset.Fiber
 public import TauCeti.GroupTheory.DoubleCoset.Map
 public import TauCeti.RepresentationTheory.Induction.Mackey.Subgroup
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibres of class-set refinement
 
-Let `Γ` and `U' ≤ U` be subgroups of a group `G`. Shrinking the level from `U` to `U'` refines
-the class set: the map `Γ \ G / U' → Γ \ G / U`, `Γ g U' ↦ Γ g U`, is
-`DoubleCoset.quotientMapOfLERight`, and it is surjective. This file describes its fibres.
+Let $`\Gamma` and $`U' \le U` be subgroups of a group $`G`. Shrinking the level from $`U` to $`U'`
+refines the class set: the map $`\Gamma \backslash G / U' \to \Gamma \backslash G / U`,
+$`\Gamma g U' \mapsto \Gamma g U`, is {name}`DoubleCoset.quotientMapOfLERight`, and it is
+surjective. This file describes its fibres.
 
-For `x : G` let `Γ_x = U ∩ x⁻¹ Γ x`, the subgroup `TauCeti.mackeySubgroup x⁻¹ Γ U`, read inside
-`U`. The fibre over `Γ x U` is in bijection with the double cosets `Γ_x \ U / U'`, through
-`Γ_x u U' ↦ Γ x u U'` (`DoubleCoset.quotientEquivFiberQuotientMapOfLERight`). No topology or
-finiteness enters. The fibres are finite when `U'` has finite index in `U`, and summing their
-sizes counts the refined class set:
+For $`x : G` let $`\Gamma_x = U \cap x^{-1} \Gamma x`, the subgroup
+{forward_lean}`TauCeti.mackeySubgroup x⁻¹ Γ U`, read inside $`U`. The fibre over $`\Gamma x U` is
+in bijection with the double cosets $`\Gamma_x \backslash U / U'`, through
+$`\Gamma_x u U' \mapsto \Gamma x u U'`
+({forward}`DoubleCoset.quotientEquivFiberQuotientMapOfLERight`). No topology or finiteness enters.
+The fibres are finite when $`U'` has finite index in $`U`, and summing their sizes counts the
+refined class set:
 
-`#(Γ \ G / U') = ∑_{[x] ∈ Γ \ G / U} #(Γ_x \ U / U')`.
+$`\#(\Gamma \backslash G / U') = \sum_{[x] \in \Gamma \backslash G / U} \#(\Gamma_x \backslash U / U')`.
 
-When every `Γ_x` lies in the normal core of `U'` in `U`, every fibre has `[U : U']` elements and
-`#(Γ \ G / U') = [U : U'] · #(Γ \ G / U)`.
+When every $`\Gamma_x` lies in the normal core of $`U'` in $`U`, every fibre has $`[U : U']`
+elements and $`\#(\Gamma \backslash G / U') = [U : U'] \cdot \#(\Gamma \backslash G / U)`.
 
-For quaternionic and other algebraic modular forms, `G` is the group of finite-adelic points, `Γ`
-the rational points and `U' ≤ U` compact open levels; then the formulas compute the class number
-at level `U'` from the classes at level `U` and their stabilisers `Γ_x`. The same fibres appear in
-orbit-space form in `TauCeti.GroupTheory.DoubleCoset.Fiber`, for the action of `U` on `G ⧸ Γ`;
-the two counting formulas are carried over from there along
-`TauCeti.doubleCosetQuotientEquivOrbitRelQuotient`.
+For quaternionic and other algebraic modular forms, $`G` is the group of finite-adelic points,
+$`\Gamma` the rational points and $`U' \le U` compact open levels; then the formulas compute the
+class number at level $`U'` from the classes at level $`U` and their stabilisers $`\Gamma_x`. The
+same fibres appear in orbit-space form in {module}`TauCeti.GroupTheory.DoubleCoset.Fiber`, for the
+action of $`U` on $`G / \Gamma`; the two counting formulas are carried over from there along
+{name}`TauCeti.doubleCosetQuotientEquivOrbitRelQuotient`.
 
 ## Main definitions
 
-* `DoubleCoset.quotientEquivFiberQuotientMapOfLERight`: the bijection
-  `Γ_x \ U / U' ≃ {q : Γ \ G / U' // q ↦ Γ x U}`.
+* {forward}`DoubleCoset.quotientEquivFiberQuotientMapOfLERight`: the bijection
+  $`\Gamma_x \backslash U / U' \simeq \{q \in \Gamma \backslash G / U' \mid q \mapsto \Gamma x U\}`.
 
 ## Main statements
 
-* `DoubleCoset.quotientMapOfLERight_eq_mk_iff`: the fibre over `Γ x U` consists of the classes
-  `Γ x u U'` with `u ∈ U`.
-* `DoubleCoset.finite_fiber_quotientMapOfLERight`: the fibres are finite when `[U : U']` is.
-* `DoubleCoset.natCard_quotient_eq_finsum`: the refined class number is the sum of the sizes of
-  the double-coset spaces `Γ_x \ U / U'` over representatives `x` of `Γ \ G / U`.
-* `DoubleCoset.natCard_quotient_eq_relIndex_mul`: if every `Γ_x` acts trivially on `U ⧸ U'`, the
-  refined class number is `[U : U']` times the class number.
+* {forward}`DoubleCoset.quotientMapOfLERight_eq_mk_iff`: the fibre over $`\Gamma x U` consists of
+  the classes $`\Gamma x u U'` with $`u \in U`.
+* {forward}`DoubleCoset.finite_fiber_quotientMapOfLERight`: the fibres are finite when $`[U : U']`
+  is.
+* {forward}`DoubleCoset.natCard_quotient_eq_finsum`: the refined class number is the sum of the
+  sizes of the double-coset spaces $`\Gamma_x \backslash U / U'` over representatives $`x` of
+  $`\Gamma \backslash G / U`.
+* {forward}`DoubleCoset.natCard_quotient_eq_relIndex_mul`: if every $`\Gamma_x` acts trivially on
+  $`U / U'`, the refined class number is $`[U : U']` times the class number.
 -/
 
 public section
@@ -59,8 +67,8 @@ namespace DoubleCoset
 
 variable {G : Type*} [Group G] (Γ : Subgroup G) {U' U : Subgroup G} (h : U' ≤ U)
 
-/-- The fibre of the refinement map over `Γ x U` consists of the classes `Γ x u U'` with
-`u ∈ U`. -/
+/-- The fibre of the refinement map over $`\Gamma x U` consists of the classes $`\Gamma x u U'` with
+$`u \in U`. -/
 theorem quotientMapOfLERight_eq_mk_iff {q : Quotient (Γ : Set G) U'} {x : G} :
     quotientMapOfLERight Γ h q = mk Γ U x ↔ ∃ u ∈ U, q = mk Γ U' (x * u) := by
   induction q using Quotient.inductionOn with | h g => ?_
@@ -73,8 +81,9 @@ theorem quotientMapOfLERight_eq_mk_iff {q : Quotient (Γ : Set G) U'} {x : G} :
     exact ⟨γ, hγ, v * u⁻¹, U.mul_mem (h hv) (U.inv_mem hu), by rw [← mul_assoc, ← hxu]; group⟩
 
 include h in
-/-- Two classes `Γ x u U'` and `Γ x v U'` with `u, v ∈ U` agree exactly when `u` and `v` lie in
-one double coset of `Γ_x = U ∩ x⁻¹ Γ x` and `U'` inside `U`. -/
+/-- Two classes $`\Gamma x u U'` and $`\Gamma x v U'` with $`u, v \in U` agree exactly when
+{lean}`u` and {lean}`v` lie in one double coset of $`\Gamma_x = U \cap x^{-1} \Gamma x` and
+{lean}`U'` inside {lean}`U`. -/
 theorem mk_mul_eq_mk_mul_iff (x : G) (u v : U) :
     mk Γ U' (x * u) = mk Γ U' (x * v) ↔
       mk ((mackeySubgroup x⁻¹ Γ U).subgroupOf U) (U'.subgroupOf U) u =
@@ -98,9 +107,10 @@ theorem mk_mul_eq_mk_mul_iff (x : G) (u v : U) :
     rw [Subgroup.coe_mul, Subgroup.coe_mul]
     group
 
-/-- **Fibres of class-set refinement.** For `U' ≤ U` and `x : G`, the fibre of
-`Γ \ G / U' → Γ \ G / U` over `Γ x U` is in bijection with the double cosets `Γ_x \ U / U'`,
-where `Γ_x = U ∩ x⁻¹ Γ x`, through `Γ_x u U' ↦ Γ x u U'`. -/
+/-- *Fibres of class-set refinement.* For $`U' \le U` and $`x : G`, the fibre of
+$`\Gamma \backslash G / U' \to \Gamma \backslash G / U` over $`\Gamma x U` is in bijection with the
+double cosets $`\Gamma_x \backslash U / U'`, where $`\Gamma_x = U \cap x^{-1} \Gamma x`, through
+$`\Gamma_x u U' \mapsto \Gamma x u U'`. -/
 noncomputable def quotientEquivFiberQuotientMapOfLERight (x : G) :
     Quotient ((mackeySubgroup x⁻¹ Γ U).subgroupOf U : Set U) (U'.subgroupOf U) ≃
       {q : Quotient (Γ : Set G) U' // quotientMapOfLERight Γ h q = mk Γ U x} :=
@@ -117,14 +127,14 @@ noncomputable def quotientEquivFiberQuotientMapOfLERight (x : G) :
       obtain ⟨u, hu, hq⟩ := (quotientMapOfLERight_eq_mk_iff Γ h).mp q.property
       exact ⟨mk _ _ ⟨u, hu⟩, Subtype.ext hq.symm⟩⟩
 
-/-- The fibre bijection sends `Γ_x u U'` to `Γ x u U'`. -/
+/-- The fibre bijection sends $`\Gamma_x u U'` to $`\Gamma x u U'`. -/
 @[simp]
 theorem quotientEquivFiberQuotientMapOfLERight_apply_mk (x : G) (u : U) :
     (quotientEquivFiberQuotientMapOfLERight Γ h x (mk _ _ u) : Quotient (Γ : Set G) U') =
       mk Γ U' (x * u) :=
   (rfl)
 
-/-- The inverse fibre bijection sends `Γ x u U'` to `Γ_x u U'`. -/
+/-- The inverse fibre bijection sends $`\Gamma x u U'` to $`\Gamma_x u U'`. -/
 @[simp]
 theorem quotientEquivFiberQuotientMapOfLERight_symm_apply_mk (x : G) (u : U)
     (hq : quotientMapOfLERight Γ h (mk Γ U' (x * u)) = mk Γ U x) :
@@ -132,8 +142,9 @@ theorem quotientEquivFiberQuotientMapOfLERight_symm_apply_mk (x : G) (u : U)
   rw [Equiv.symm_apply_eq]
   exact Subtype.ext (quotientEquivFiberQuotientMapOfLERight_apply_mk Γ h x u).symm
 
-/-- Changing the representative `x` of `Γ x U` to `γ x u`, with `γ ∈ Γ` and `u ∈ U`, changes the
-fibre bijection by left multiplication by `u` on `U ⧸ U'`. -/
+/-- Changing the representative {lean}`x` of $`\Gamma x U` to $`\gamma x u`, with
+$`\gamma \in \Gamma` and $`u \in U`, changes the fibre bijection by left multiplication by {lean}`u`
+on $`U / U'`. -/
 theorem quotientEquivFiberQuotientMapOfLERight_mul_mul_apply_mk {γ : G} (hγ : γ ∈ Γ) (x : G)
     (u v : U) :
     (quotientEquivFiberQuotientMapOfLERight Γ h (γ * x * u) (mk _ _ v) :
@@ -142,8 +153,9 @@ theorem quotientEquivFiberQuotientMapOfLERight_mul_mul_apply_mk {γ : G} (hγ : 
   simp only [quotientEquivFiberQuotientMapOfLERight_apply_mk, Subgroup.coe_mul]
   exact eq.mpr ⟨γ⁻¹, Γ.inv_mem hγ, 1, U'.one_mem, by group⟩
 
-/-- The fibre bijections are natural in the smaller level: for `U'' ≤ U' ≤ U`, refining
-`Γ_x \ U / U'' → Γ_x \ U / U'` corresponds to refining `Γ \ G / U'' → Γ \ G / U'`. -/
+/-- The fibre bijections are natural in the smaller level: for $`U'' \le U' \le U`, refining
+$`\Gamma_x \backslash U / U'' \to \Gamma_x \backslash U / U'` corresponds to refining
+$`\Gamma \backslash G / U'' \to \Gamma \backslash G / U'`. -/
 theorem quotientEquivFiberQuotientMapOfLERight_quotientMapOfLERight {U'' : Subgroup G}
     (h' : U'' ≤ U') (x : G)
     (p : Quotient ((mackeySubgroup x⁻¹ Γ U).subgroupOf U : Set U) (U''.subgroupOf U)) :
@@ -153,17 +165,18 @@ theorem quotientEquivFiberQuotientMapOfLERight_quotientMapOfLERight {U'' : Subgr
   induction p using Quotient.inductionOn with | h u => ?_
   simp only [quotientMapOfLERight_apply_mk, quotientEquivFiberQuotientMapOfLERight_apply_mk]
 
-/-- The fibres of class-set refinement are finite when `U'` has finite index in `U`. -/
+/-- The fibres of class-set refinement are finite when {lean}`U'` has finite index in {lean}`U`. -/
 theorem finite_fiber_quotientMapOfLERight [U'.IsFiniteRelIndex U] (q : Quotient (Γ : Set G) U) :
     Finite {p : Quotient (Γ : Set G) U' // quotientMapOfLERight Γ h p = q} := by
   induction q using Quotient.inductionOn with
   | h x => exact .of_equiv _ (quotientEquivFiberQuotientMapOfLERight Γ h x)
 
 include h in
-/-- **The refined class number.** If `U'` has finite index in `U`, then for any representatives
-`c q` of the classes `q ∈ Γ \ G / U`,
-`#(Γ \ G / U') = ∑_q #(Γ_{c q} \ U / U')`, where `Γ_x = U ∩ x⁻¹ Γ x`. With the convention
-`Nat.card = 0` for infinite types, both sides vanish when `Γ \ G / U` is infinite. -/
+/-- *The refined class number.* If {lean}`U'` has finite index in {lean}`U`, then for any
+representatives $`c(q)` of the classes $`q \in \Gamma \backslash G / U`,
+$`\#(\Gamma \backslash G / U') = \sum_q \#(\Gamma_{c(q)} \backslash U / U')`, where
+$`\Gamma_x = U \cap x^{-1} \Gamma x`. With the convention {lean}`Nat.card = 0` for infinite types,
+both sides vanish when $`\Gamma \backslash G / U` is infinite. -/
 theorem natCard_quotient_eq_finsum [U'.IsFiniteRelIndex U] (c : Quotient (Γ : Set G) U → G)
     (hc : ∀ q, mk Γ U (c q) = q) :
     Nat.card (Quotient (Γ : Set G) U') =
@@ -184,8 +197,9 @@ theorem natCard_quotient_eq_finsum [U'.IsFiniteRelIndex U] (c : Quotient (Γ : S
   rw [quotientMapOfLERight_apply_mk, doubleCosetQuotientEquivOrbitRelQuotient_mk,
     TauCeti.Setoid.map_of_le_mk, orbitRel_mk_inv_eq_iff_doubleCoset_mk_eq]
 
-/-- If `Γ_x = U ∩ x⁻¹ Γ x` lies in the normal core of `U'` in `U`, so that it acts trivially on
-`U ⧸ U'`, the fibre of class-set refinement over `Γ x U` has `[U : U']` elements. -/
+/-- If $`\Gamma_x = U \cap x^{-1} \Gamma x` lies in the normal core of {lean}`U'` in {lean}`U`, so
+that it acts trivially on $`U / U'`, the fibre of class-set refinement over $`\Gamma x U` has
+$`[U : U']` elements. -/
 theorem natCard_fiber_quotientMapOfLERight_of_le_normalCore (x : G)
     (hx : (mackeySubgroup x⁻¹ Γ U).subgroupOf U ≤ (U'.subgroupOf U).normalCore) :
     Nat.card {q : Quotient (Γ : Set G) U' // quotientMapOfLERight Γ h q = mk Γ U x} =
@@ -194,10 +208,11 @@ theorem natCard_fiber_quotientMapOfLERight_of_le_normalCore (x : G)
     Nat.card_congr (quotientEquivOfLENormalCore hx), Subgroup.relIndex, Subgroup.index_eq_card]
 
 include h in
-/-- **The refined class number at a level where the stabilisers act trivially.** If every
-`Γ_x = U ∩ x⁻¹ Γ x` lies in the normal core of `U'` in `U`, then
-`#(Γ \ G / U') = [U : U'] · #(Γ \ G / U)`. No finiteness is assumed: with the convention
-`Nat.card = 0` for infinite types, both sides vanish when `Γ \ G / U` or `U ⧸ U'` is infinite. -/
+/-- *The refined class number at a level where the stabilisers act trivially.* If every
+$`\Gamma_x = U \cap x^{-1} \Gamma x` lies in the normal core of {lean}`U'` in {lean}`U`, then
+$`\#(\Gamma \backslash G / U') = [U : U'] \cdot \#(\Gamma \backslash G / U)`. No finiteness is
+assumed: with the convention {lean}`Nat.card = 0` for infinite types, both sides vanish when
+$`\Gamma \backslash G / U` or $`U / U'` is infinite. -/
 theorem natCard_quotient_eq_relIndex_mul
     (hΓ : ∀ x, (mackeySubgroup x⁻¹ Γ U).subgroupOf U ≤ (U'.subgroupOf U).normalCore) :
     Nat.card (Quotient (Γ : Set G) U') = U'.relIndex U * Nat.card (Quotient (Γ : Set G) U) := by

@@ -7,40 +7,46 @@ module
 
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Surgery
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removal of a pair of matched bases
 
-Two dual variable bases `μ, Δ(μ)` of a generalised equation `Ω` form a *matched pair* when they
-start at the same boundary, `α(μ) = α(Δμ)` (Kharlampovich–Myasnikov, Definition 10(3)). The
-elementary transformation ET3 (§5.1) removes a matched pair together with the boundary connections
-through it. If `Ω` is formally consistent, the bases of a matched pair have the same sign and every
-connection through `μ` has the form `(p, μ, p)`; if the two bases also end at the same boundary,
-every removed equation has two identical sides. Consequently, writing `Ω′ = Ω.removePair μ`:
+Two dual variable bases $`\mu, \Delta(\mu)` of a generalised equation $`\Omega` form a _matched
+pair_ when they start at the same boundary, $`\alpha(\mu) = \alpha(\Delta\mu)`
+(Kharlampovich–Myasnikov, Definition 10(3)). The elementary transformation ET3 (§5.1) removes a
+matched pair together with the boundary connections through it. If $`\Omega` is formally consistent,
+the bases of a matched pair have the same sign and every connection through $`\mu` has the form
+$`(p, \mu, p)`; if the two bases also end at the same boundary, every removed equation has two
+identical sides. Consequently, writing $`\Omega'` for {name}`TauCeti.GenEq.removePair` applied to
+$`\Omega` and $`\mu`:
 
-* `Ω′` has the same items and is formally consistent
-  (`TauCeti.GenEq.IsFormallyConsistent.removeBases`), and `Ω*`, `Ω′*` have the same points in
-  every `F(A)`-group (`TauCeti.GenEq.V_toSystem_removePair`);
-* the identity on the items induces an `F(A)`-isomorphism `F_{R(Ω)} → F_{R(Ω′)}`
-  (`TauCeti.GenEq.removePairHom`, `TauCeti.GenEq.removePairHom_bijective`);
-* every solution `U` of `Ω` is a solution of `Ω′` with the same words, and it is the unique
-  solution of `Ω′` whose homomorphism composed with `F_{R(Ω)} → F_{R(Ω′)}` is the homomorphism of
-  `U` (`TauCeti.GenEq.toHom_comp_removePairHom_eq_iff`);
-* the solutions of `Ω` are exactly the solutions of `Ω′` for which the word `U[α(μ), β(μ)]` is
-  reduced as written (`TauCeti.GenEq.solutionEquivRemovePair`).
+* $`\Omega'` has the same items and is formally consistent
+  ({name}`TauCeti.GenEq.IsFormallyConsistent.removeBases`), and $`\Omega^*`, $`\Omega'^*` have the
+  same points in every $`F(A)`-group ({forward}`TauCeti.GenEq.V_toSystem_removePair`);
+* the identity on the items induces an $`F(A)`-isomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}`
+  ({forward}`TauCeti.GenEq.removePairHom`, {forward}`TauCeti.GenEq.removePairHom_bijective`);
+* every solution $`U` of $`\Omega` is a solution of $`\Omega'` with the same words, and it is the
+  unique solution of $`\Omega'` whose homomorphism composed with $`F_{R(\Omega)} \to F_{R(\Omega')}`
+  is the homomorphism of $`U` ({forward}`TauCeti.GenEq.toHom_comp_removePairHom_eq_iff`);
+* the solutions of $`\Omega` are exactly the solutions of $`\Omega'` for which the word
+  $`U[\alpha(\mu), \beta(\mu)]` is reduced as written
+  ({forward}`TauCeti.GenEq.solutionEquivRemovePair`).
 
-The source asserts that `β(μ) = β(Δμ)` follows from formal consistency and that `Ω` and `Ω′` have
-the same solutions; neither holds in general. Definition 10 does not constrain right end-points,
-so `β(μ) = β(Δμ)` is a hypothesis here. A solution of `Ω` must make `U[α(μ), β(μ)]` reduced as
-written, which `Ω′` does not require: the examples at the end of the file show a matched pair on
-one item, where the solutions do coincide, and a matched pair on two items, where `(a, a⁻¹)` solves
-`Ω′` but not `Ω`.
+The source asserts that $`\beta(\mu) = \beta(\Delta\mu)` follows from formal consistency and that
+$`\Omega` and $`\Omega'` have the same solutions; neither holds in general. Definition 10 does not
+constrain right end-points, so $`\beta(\mu) = \beta(\Delta\mu)` is a hypothesis here. A solution of
+$`\Omega` must make $`U[\alpha(\mu), \beta(\mu)]` reduced as written, which $`\Omega'` does not
+require: the examples at the end of the file show a matched pair on one item, where the solutions do
+coincide, and a matched pair on two items, where $`(a, a^{-1})` solves $`\Omega'` but not $`\Omega`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), Definition 10 and §5.1, ET3 and the remark after it.
-* O. Kharlampovich, A. Myasnikov, *Effective JSJ decompositions*, Contemp. Math. 378 (2005),
+* O. Kharlampovich, A. Myasnikov, _Effective JSJ decompositions_, Contemp. Math. 378 (2005),
   §5.1, ET3.
 -/
 
@@ -61,7 +67,7 @@ variable (hΩ : Ω.IsFormallyConsistent) (hl : Ω.left μ = Ω.left (Ω.dual μ)
   (hr : Ω.right μ = Ω.right (Ω.dual μ))
 
 include hl in
-/-- The two bases of a matched pair start at the same boundary as `μ`. -/
+/-- The two bases of a matched pair start at the same boundary as {lean}`μ`. -/
 private theorem left_eq_of_mem_pair {ν : Fin Ω.numBases}
     (hν : ν ∈ ({μ, Ω.dual μ} : Finset (Fin Ω.numBases))) : Ω.left ν = Ω.left μ := by
   rcases Finset.mem_insert.1 hν with rfl | hν
@@ -69,7 +75,7 @@ private theorem left_eq_of_mem_pair {ν : Fin Ω.numBases}
   · rw [Finset.mem_singleton.1 hν, hl]
 
 include hr in
-/-- The two bases of a matched pair end at the same boundary as `μ`. -/
+/-- The two bases of a matched pair end at the same boundary as {lean}`μ`. -/
 private theorem right_eq_of_mem_pair {ν : Fin Ω.numBases}
     (hν : ν ∈ ({μ, Ω.dual μ} : Finset (Fin Ω.numBases))) : Ω.right ν = Ω.right μ := by
   rcases Finset.mem_insert.1 hν with rfl | hν
@@ -94,7 +100,7 @@ private theorem basicEquation_fst_eq_snd {ν : Fin Ω.numBases}
 
 include hΩ hl in
 /-- The boundary equation of a connection through a base of a matched pair has two identical
-sides: it is `h[α(μ), p] = h[α(μ), p]`. -/
+sides: it is $`h[\alpha(\mu), p] = h[\alpha(\mu), p]`. -/
 private theorem boundaryEquation_fst_eq_snd
     {c : Fin (Ω.numItems + 1) × Fin Ω.numBases × Fin (Ω.numItems + 1)} (hc : c ∈ Ω.connections)
     (hν : c.2.1 ∈ ({μ, Ω.dual μ} : Finset (Fin Ω.numBases))) :
@@ -104,46 +110,49 @@ private theorem boundaryEquation_fst_eq_snd
     hleft, hΩ.eq_of_left_eq c hc hleft]
 
 include hΩ hl hr in
-/-- **ET3 on group solutions.** Removing a matched pair `μ, Δ(μ)` with `β(μ) = β(Δμ)` from a
-formally consistent generalised equation does not change the points of `Ω*` in any
-`F(A)`-group. -/
+/-- *ET3 on group solutions.* Removing a matched pair $`\mu, \Delta(\mu)` with
+$`\beta(\mu) = \beta(\Delta\mu)` from a formally consistent generalised equation does not change the
+points of $`\Omega^*` in any $`F(A)`-group. -/
 theorem V_toSystem_removePair {H : Type*} [Group H] (ι : FreeGroup A →* H) :
     V ι (Ω.removePair μ).toSystem = V ι Ω.toSystem :=
   (V_toSystem_removeBases_subset _ ι (fun _ hν => basicEquation_fst_eq_snd hΩ hl hr hν)
     fun _ hc hν => boundaryEquation_fst_eq_snd hΩ hl hc hν).antisymm
       (V_toSystem_subset_removeBases _ ι)
 
-/-- **ET3 on coordinate groups.** The `F(A)`-homomorphism `F_{R(Ω)} → F_{R(Ω′)}` induced by the
-identity on the items, where `Ω` is formally consistent and `Ω′` is `Ω` with a matched pair
-`μ, Δ(μ)` with `β(μ) = β(Δμ)` removed. -/
+/-- *ET3 on coordinate groups.* The $`F(A)`-homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` induced
+by the identity on the items, where {lean}`Ω` is formally consistent and $`\Omega'` is {lean}`Ω`
+with a matched pair $`\mu, \Delta(\mu)` with $`\beta(\mu) = \beta(\Delta\mu)` removed. -/
 def removePairHom : GHom (CoordGroup.coeff (.id (FreeGroup A)) Ω.toSystem)
     (CoordGroup.coeff (.id (FreeGroup A)) (Ω.removePair μ).toSystem) :=
   CoordGroup.homOfVSubset (V_toSystem_removePair hΩ hl hr _).le
 
-/-- The homomorphism `F_{R(Ω)} → F_{R(Ω′)}` of ET3 is the identity on the words in the items. -/
+/-- The homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` of ET3 is the identity on the words in the
+items. -/
 -- Not `@[simp]`: the reducible `removePair` in the codomain keeps `simp` from indexing this lemma
 -- uninstantiated, so it is used through `rw`.
 theorem removePairHom_mk (w : GX (FreeGroup A) (Fin Ω.numItems)) :
     removePairHom hΩ hl hr (w : Ω.coordGroup) = (w : (Ω.removePair μ).coordGroup) :=
   CoordGroup.homOfVSubset_mk _ w
 
-/-- **ET3 on coordinate groups.** If `Ω` is formally consistent, the identity on the items induces
-an `F(A)`-isomorphism of the coordinate groups of `Ω` and of `Ω` with a matched pair `μ, Δ(μ)` with
-`β(μ) = β(Δμ)` removed. -/
+/-- *ET3 on coordinate groups.* If {lean}`Ω` is formally consistent, the identity on the items
+induces an $`F(A)`-isomorphism of the coordinate groups of {lean}`Ω` and of {lean}`Ω` with a matched
+pair $`\mu, \Delta(\mu)` with $`\beta(\mu) = \beta(\Delta\mu)` removed. -/
 theorem removePairHom_bijective : Function.Bijective (removePairHom hΩ hl hr) :=
   ⟨CoordGroup.homOfVSubset_injective _ (V_toSystem_removePair hΩ hl hr _).ge,
     CoordGroup.homOfVSubset_surjective _⟩
 
-/-- The homomorphism `F_{R(Ω′)} → F(A)` of a solution `U` of `Ω`, viewed as a solution of `Ω′`,
-composed with `F_{R(Ω)} → F_{R(Ω′)}` is the homomorphism of `U`. -/
+/-- The homomorphism $`F_{R(\Omega')} \to F(A)` of a solution {lean}`U` of {lean}`Ω`, viewed as a
+solution of $`\Omega'`, composed with $`F_{R(\Omega)} \to F_{R(\Omega')}` is the homomorphism of
+{lean}`U`. -/
 theorem toHom_comp_removePairHom (U : Ω.Solution) :
     (U.removePair μ).toHom.comp (removePairHom hΩ hl hr) = U.toHom := by
   ext k
   rw [GHom.coe_comp, Function.comp_apply, removePairHom_mk]
   simp
 
-/-- **ET3 transfers solutions uniquely.** The solution of `Ω` with a matched pair removed that
-corresponds to a solution `U` of `Ω` through `F_{R(Ω)} → F_{R(Ω′)}` is `U` itself. -/
+/-- *ET3 transfers solutions uniquely.* The solution of {lean}`Ω` with a matched pair removed that
+corresponds to a solution {lean}`U` of {lean}`Ω` through $`F_{R(\Omega)} \to F_{R(\Omega')}` is
+{lean}`U` itself. -/
 theorem toHom_comp_removePairHom_eq_iff (U : Ω.Solution) (U' : (Ω.removePair μ).Solution) :
     U'.toHom.comp (removePairHom hΩ hl hr) = U.toHom ↔ U' = U.removePair μ := by
   refine ⟨fun h => Solution.point_injective (funext fun k => ?_), ?_⟩
@@ -157,8 +166,8 @@ theorem toHom_comp_removePairHom_eq_iff (U : Ω.Solution) (U' : (Ω.removePair �
 /-! ### Solutions -/
 
 include hΩ hl hr in
-/-- A solution of `Ω` with a matched pair removed for which `U[α(μ), β(μ)]` is reduced as written
-makes every equation of `Ω` reduced as written. -/
+/-- A solution of {lean}`Ω` with a matched pair removed for which $`U[\alpha(\mu), \beta(\mu)]` is
+reduced as written makes every equation of {lean}`Ω` reduced as written. -/
 private theorem isReduced_subst_of_removePair (U : (Ω.removePair μ).Solution)
     (h : FreeGroup.IsReduced (substituteVars U.word (Ω.segment (Ω.left μ) (Ω.right μ) true))) :
     ∀ e ∈ Ω.equations, FreeGroup.IsReduced (substituteVars U.word e.1) ∧
@@ -178,9 +187,10 @@ private theorem isReduced_subst_of_removePair (U : (Ω.removePair μ).Solution)
     exact h.infix (List.prefix_append _ _).isInfix
 
 include hΩ hl hr in
-/-- **ET3 on solutions.** If `Ω` is formally consistent and `μ, Δ(μ)` is a matched pair with
-`β(μ) = β(Δμ)`, the solutions of `Ω` are the solutions of `Ω` with that pair removed for which the
-word `U[α(μ), β(μ)]` is reduced as written. The words of the items are unchanged. -/
+/-- *ET3 on solutions.* If {lean}`Ω` is formally consistent and $`\mu, \Delta(\mu)` is a matched
+pair with $`\beta(\mu) = \beta(\Delta\mu)`, the solutions of {lean}`Ω` are the solutions of
+{lean}`Ω` with that pair removed for which the word $`U[\alpha(\mu), \beta(\mu)]` is reduced as
+written. The words of the items are unchanged. -/
 def solutionEquivRemovePair : Ω.Solution ≃ {U : (Ω.removePair μ).Solution //
     FreeGroup.IsReduced (substituteVars U.word (Ω.segment (Ω.left μ) (Ω.right μ) true))} where
   toFun U := ⟨U.removePair μ, by
@@ -193,7 +203,8 @@ def solutionEquivRemovePair : Ω.Solution ≃ {U : (Ω.removePair μ).Solution /
   right_inv U := Subtype.ext (Solution.ext ((Solution.removeBases_word _ _).trans
     (Solution.ofMemV_word ..)))
 
-/-- ET3 sends a solution `U` of `Ω` to `U` viewed as a solution of `Ω` with the pair removed. -/
+/-- ET3 sends a solution {lean}`U` of {lean}`Ω` to {lean}`U` viewed as a solution of {lean}`Ω` with
+the pair removed. -/
 @[simp]
 theorem solutionEquivRemovePair_apply_coe (U : Ω.Solution) :
     (solutionEquivRemovePair hΩ hl hr U : (Ω.removePair μ).Solution) = U.removePair μ :=
@@ -222,8 +233,9 @@ theorem solutionEquivRemovePair_symm_apply_prefixLength :
   ext
   simp [Solution.prefixLength_def]
 
-/-- The homomorphism `F_{R(Ω)} → F(A)` of the solution of `Ω` corresponding to a solution `U` of `Ω`
-with a matched pair removed is that of `U` composed with `F_{R(Ω)} → F_{R(Ω′)}`. -/
+/-- The homomorphism $`F_{R(\Omega)} \to F(A)` of the solution of {lean}`Ω` corresponding to a
+solution {lean}`U` of {lean}`Ω` with a matched pair removed is that of {lean}`U` composed with
+$`F_{R(\Omega)} \to F_{R(\Omega')}`. -/
 theorem solutionEquivRemovePair_symm_apply_toHom :
     ((solutionEquivRemovePair hΩ hl hr).symm U).toHom =
       U.val.toHom.comp (removePairHom hΩ hl hr) := by
@@ -234,8 +246,8 @@ end Matched
 
 /-! ### Examples -/
 
-/-- The generalised equation with `n` items covered by a matched pair of bases, both spanning
-`h₁ ⋯ hₙ`: its basic equations are `h₁ ⋯ hₙ = h₁ ⋯ hₙ`. -/
+/-- The generalised equation with {lean}`n` items covered by a matched pair of bases, both spanning
+$`h_1 \cdots h_n`: its basic equations are $`h_1 \cdots h_n = h_1 \cdots h_n`. -/
 private abbrev matched (n : ℕ) (hn : 0 < n) : GenEq (Fin 2) where
   numItems := n
   numBases := 2
@@ -250,7 +262,7 @@ private abbrev matched (n : ℕ) (hn : 0 < n) : GenEq (Fin 2) where
   bounds_of_mem_connections := fun _ hc => absurd hc (Finset.notMem_empty _)
   dual_mem_connections := fun _ hc => absurd hc (Finset.notMem_empty _)
 
-/-- Removing the matched pair of `matched n` leaves no variable bases. -/
+/-- Removing the matched pair of {lean}`matched n` leaves no variable bases. -/
 private theorem numBases_matched_removePair (n : ℕ) (hn : 0 < n) :
     ((matched n hn).removePair 0).numBases = 0 :=
   numBases_removePair (μ := 0) (by simp)

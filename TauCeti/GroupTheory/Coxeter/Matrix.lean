@@ -6,53 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.Coxeter.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary facts about Coxeter matrices
 
-This file defines the Coxeter matrix `TauCeti.coxeterMatrixAInfty` of type `A_∞` on `ℕ`, whose
-Coxeter group is the group of finitary permutations of `ℕ` and whose Hecke algebra is the infinite
-type-A Hecke algebra, and gives convenient equations for its entries. Mathlib's type-`A` Coxeter
-matrix on `Fin m` is its restriction to the first `m` indices
-(`TauCeti.coxeterMatrixA_eq_coxeterMatrixAInfty`), from which the corresponding equations for the
-entries of `CoxeterMatrix.A m` follow. For type B, `CoxeterMatrix.B_natAdd` describes terminal
-restrictions. In types B and F₄ any two edges labelled four coincide
-(`CoxeterMatrix.B_apply_eq_four_unique` and `CoxeterMatrix.F₄_apply_eq_four_unique`).
-Every vertex in F₄ is incident with an edge labelled three, whereas the last vertex of
-a nonempty B diagram has no such edge.
-For the dihedral matrices, `CoxeterMatrix.I_apply_of_ne`
-gives the off-diagonal entry and `CoxeterMatrix.G₂_eq_I` identifies G₂ with `CoxeterMatrix.I 4`.
+This file defines the Coxeter matrix {forward}`TauCeti.coxeterMatrixAInfty` of type $`A_{\infty}` on
+$`\mathbb{N}`, whose Coxeter group is the group of finitary permutations of $`\mathbb{N}` and whose
+Hecke algebra is the infinite type-A Hecke algebra, and gives convenient equations for its entries.
+Mathlib's type-$`A` Coxeter matrix on {forward_lean}`Fin m` is its restriction to the first $`m`
+indices ({forward}`TauCeti.coxeterMatrixA_eq_coxeterMatrixAInfty`), from which the corresponding
+equations for the entries of {forward_lean}`CoxeterMatrix.A m` follow. For type B,
+{forward}`CoxeterMatrix.B_natAdd` describes terminal restrictions. In types B and F₄ any two edges
+labelled four coincide ({forward}`CoxeterMatrix.B_apply_eq_four_unique` and
+{forward}`CoxeterMatrix.F₄_apply_eq_four_unique`). Every vertex in F₄ is incident with an edge
+labelled three, whereas the last vertex of a nonempty B diagram has no such edge. For the dihedral
+matrices, {forward}`CoxeterMatrix.I_apply_of_ne` gives the off-diagonal entry and
+{forward}`CoxeterMatrix.G₂_eq_I` identifies G₂ with {lean}`CoxeterMatrix.I 4`.
 
-The file also defines the restriction `CoxeterMatrix.restrict` of a Coxeter matrix to a set
-of indices and records functoriality of `CoxeterMatrix.reindex`
-(`CoxeterMatrix.reindex_refl`, `CoxeterMatrix.reindex_reindex`).
+The file also defines the restriction {forward}`CoxeterMatrix.restrict` of a Coxeter matrix to a set
+of indices and records functoriality of {name}`CoxeterMatrix.reindex`
+({forward}`CoxeterMatrix.reindex_refl`, {forward}`CoxeterMatrix.reindex_reindex`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The Coxeter matrix of type `A_∞` on `ℕ`: neighbouring indices carry the entry `3` and indices
-at distance at least two carry the entry `2`. Its Coxeter group is the group of finitary
-permutations of `ℕ`, with simple reflections the adjacent transpositions. -/
+/-- The Coxeter matrix of type $`A_{\infty}` on $`\mathbb{N}`: neighbouring indices carry the entry
+$`3` and indices at distance at least two carry the entry $`2`. Its Coxeter group is the group of
+finitary permutations of $`\mathbb{N}`, with simple reflections the adjacent transpositions. -/
 def coxeterMatrixAInfty : CoxeterMatrix ℕ where
   M := Matrix.of fun i j : ℕ ↦ if i = j then 1 else if j + 1 = i ∨ i + 1 = j then 3 else 2
   isSymm := Matrix.IsSymm.ext fun i j ↦ by grind [Matrix.of_apply]
   diagonal := by simp
   off_diagonal i j h := by grind [Matrix.of_apply]
 
-/-- The entries of the Coxeter matrix of type `A_∞`, unfolded. -/
+/-- The entries of the Coxeter matrix of type $`A_{\infty}`, unfolded. -/
 theorem coxeterMatrixAInfty_apply (i j : ℕ) :
     coxeterMatrixAInfty i j = if i = j then 1 else if j + 1 = i ∨ i + 1 = j then 3 else 2 :=
   (rfl)
 
-/-- Neighbouring indices of the Coxeter matrix of type `A_∞` carry the entry `3`. -/
+/-- Neighbouring indices of the Coxeter matrix of type $`A_{\infty}` carry the entry $`3`. -/
 theorem coxeterMatrixAInfty_eq_three {i j : ℕ} (h : i + 1 = j ∨ j + 1 = i) :
     coxeterMatrixAInfty i j = 3 := by
   rw [coxeterMatrixAInfty_apply]
   split_ifs <;> omega
 
-/-- Indices of the Coxeter matrix of type `A_∞` at distance at least two carry the entry `2`. -/
+/-- Indices of the Coxeter matrix of type $`A_{\infty}` at distance at least two carry the entry
+$`2`. -/
 theorem coxeterMatrixAInfty_eq_two {i j : ℕ} (h : i + 2 ≤ j ∨ j + 2 ≤ i) :
     coxeterMatrixAInfty i j = 2 := by
   rw [coxeterMatrixAInfty_apply]
@@ -60,24 +64,24 @@ theorem coxeterMatrixAInfty_eq_two {i j : ℕ} (h : i + 2 ≤ j ∨ j + 2 ≤ i)
 
 variable {m : ℕ} {i j : Fin m}
 
-/-- The entries of Mathlib's type-`A` Coxeter matrix, unfolded. -/
+/-- The entries of Mathlib's type-$`A` Coxeter matrix, unfolded. -/
 theorem coxeterMatrixA_apply (i j : Fin m) :
     CoxeterMatrix.A m i j =
       if i = j then 1 else if (j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j then 3 else 2 :=
   rfl
 
-/-- The type-`A` Coxeter matrix on `Fin m` is the restriction of the Coxeter matrix of type `A_∞`
-to the first `m` indices. -/
+/-- The type-$`A` Coxeter matrix on {lean}`Fin m` is the restriction of the Coxeter matrix of type
+$`A_{\infty}` to the first {lean}`m` indices. -/
 theorem coxeterMatrixA_eq_coxeterMatrixAInfty (i j : Fin m) :
     CoxeterMatrix.A m i j = coxeterMatrixAInfty i j := by
   simp only [coxeterMatrixA_apply, coxeterMatrixAInfty_apply, Fin.ext_iff]
 
-/-- Neighbouring indices of the type-`A` Coxeter matrix carry the entry `3`. -/
+/-- Neighbouring indices of the type-$`A` Coxeter matrix carry the entry $`3`. -/
 theorem coxeterMatrixA_eq_three (h : (i : ℕ) + 1 = j ∨ (j : ℕ) + 1 = i) :
     CoxeterMatrix.A m i j = 3 := by
   rw [coxeterMatrixA_eq_coxeterMatrixAInfty, coxeterMatrixAInfty_eq_three h]
 
-/-- Indices of the type-`A` Coxeter matrix at distance at least two carry the entry `2`. -/
+/-- Indices of the type-$`A` Coxeter matrix at distance at least two carry the entry $`2`. -/
 theorem coxeterMatrixA_eq_two (h : (i : ℕ) + 2 ≤ j ∨ (j : ℕ) + 2 ≤ i) :
     CoxeterMatrix.A m i j = 2 := by
   rw [coxeterMatrixA_eq_coxeterMatrixAInfty, coxeterMatrixAInfty_eq_two h]
@@ -86,7 +90,8 @@ end TauCeti
 
 namespace CoxeterMatrix
 
-/-- Restricting the type B matrix to its last `n` indices gives the type B matrix of rank `n`. -/
+/-- Restricting the type B matrix to its last {lean}`n` indices gives the type B matrix of rank
+{lean}`n`. -/
 @[simp] theorem B_natAdd {n : ℕ} (k : ℕ) (i j : Fin n) :
     CoxeterMatrix.B (k + n) (Fin.natAdd k i) (Fin.natAdd k j) = CoxeterMatrix.B n i j := by
   simp only [CoxeterMatrix.B, Matrix.of_apply, Fin.ext_iff, Fin.val_natAdd]
@@ -141,9 +146,10 @@ theorem reindex_reindex (e : B ≃ B') (e' : B' ≃ B'') :
   ext
   rfl
 
-/-- The **restriction** of a Coxeter matrix to a set `J` of indices: the Coxeter matrix on `J` with
-the same entries. Along the inclusion `Subtype.val`, `CoxeterSystem.parabolicHom` identifies its
-Coxeter group with the standard parabolic subgroup of `J`. -/
+/-- The *restriction* of a Coxeter matrix to a set {lean}`J` of indices: the Coxeter matrix on
+{lean}`J` with the same entries. Along the inclusion {name}`Subtype.val`,
+{name (scope := "TauCeti.GroupTheory.Coxeter.Basic")}`CoxeterSystem.parabolicHom` identifies its
+Coxeter group with the standard parabolic subgroup of {lean}`J`. -/
 def restrict (J : Set B) : CoxeterMatrix J where
   M := M.M.submatrix (↑) (↑)
   isSymm := M.isSymm.submatrix _

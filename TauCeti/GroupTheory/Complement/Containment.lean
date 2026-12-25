@@ -8,12 +8,14 @@ module
 public import TauCeti.GroupTheory.Complement.Local
 public import TauCeti.GroupTheory.PGroup.Coset
 
+set_option doc.verso true
+
 /-!
 # Complements containing a prescribed prime-power subgroup
 
-If a normal subgroup `N` has a complement and `p` does not divide `|N|`, every `p`-subgroup
-is contained in some complement of `N`. The complement is obtained by conjugating the given
-one, using the fixed-point theorem for the action on its cosets. No commutativity of `N`,
+If a normal subgroup $`N` has a complement and $`p` does not divide $`|N|`, every $`p`-subgroup
+is contained in some complement of $`N`. The complement is obtained by conjugating the given
+one, using the fixed-point theorem for the action on its cosets. No commutativity of $`N`,
 solvability, or finiteness of the ambient group is needed.
 
 In a semidirect product, this allows a complement to be chosen to contain the acting group;
@@ -21,7 +23,7 @@ its intersection with the normal factor is then an invariant complement.
 
 ## References
 
-* B. Sambale, *On the converse of Gaschütz' complement theorem*, arXiv:2303.00254,
+* B. Sambale, _On the converse of Gaschütz' complement theorem_, arXiv:2303.00254,
   Section 1, for the invariant-complement application.
 -/
 
@@ -31,7 +33,7 @@ namespace Subgroup.IsComplement'
 
 variable {G : Type*} [Group G] {N D A : Subgroup G} [N.Normal] {p : ℕ} [Fact p.Prime]
 
-/-- If `p` does not divide the order of a complemented normal subgroup, any `p`-subgroup
+/-- If {lean}`p` does not divide the order of a complemented normal subgroup, any {lean}`p`-subgroup
 is contained in a complement. -/
 theorem exists_isComplement'_and_le_of_not_dvd_card (h : N.IsComplement' D)
     (hA : IsPGroup p A) (hN : ¬ p ∣ Nat.card N) :

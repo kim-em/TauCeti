@@ -11,74 +11,100 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Kronecker
 public import TauCeti.Topology.UniformSpace.UniformConvergence.LinearMap
 
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted models of equivariant forms and density of weights
 
-Let `G` be a group with subgroups `Γ` and `K`, and let `ρ₁ : G →* GL ι₁ k` and
-`ρ₂ : G →* GL ι₂ k` be matrix representations over a field `k`. For a `Γ`-equivariant function
-`f : G → ι₁ × ι₂ → k` of the Kronecker product `ρ₁ ⊗ₖ ρ₂` and a coordinate matrix `M`, its
-**twisted model** is
-`MonoidHom.twistedModel ρ₁ ρ₂ M f (g, i) = (M *ᵥ ((ρ₁ g⁻¹ ⊗ₖ ρ₂ g⁻¹) *ᵥ f g)) i`.
+Let $`G` be a group with subgroups $`\Gamma` and $`K`, and let $`\rho_1` from $`G` to
+$`\operatorname{GL}(\iota_1, k)` and $`\rho_2` from $`G` to $`\operatorname{GL}(\iota_2, k)` be
+matrix representations over a field $`k`. For a $`\Gamma`-equivariant function
+$`f : G \to \iota_1 \times \iota_2 \to k` of the Kronecker product $`\rho_1 \otimes_k \rho_2` and a
+coordinate matrix $`M`, its *twisted model* is
+$`\operatorname{twistedModel}(\rho_1, \rho_2, M, f)(g, i) = \left(M \cdot \left((\rho_1(g^{-1}) \otimes_k \rho_2(g^{-1})) \cdot f(g)\right)\right)_i`.
 
-Fix a character `θ : K →* k`, a double coset representative `c : G`, and a coordinate
-`y : ι₁ × ι₂`. The **transporter operator** `Subgroup.transporterLinearMap Γ θ ρ₂ c y` sends a
-function `ψ : K → k` to the sum over `γ ∈ Γ` with `k_γ = c⁻¹ * γ * g ∈ K` of the off-factor twist
-`θ k_γ * (1 ⊗ₖ ρ₂ (c * k_γ)⁻¹) i y` times `ψ k_γ`. When `Γ \ G / K` is finite and every Mackey
-stabilizer `mackeySubgroup (c q) K Γ` is finite with order invertible in `k`, summing over double
-coset representatives expresses `ρ₁.twistedModel ρ₂ 1 f` as a finite stabilizer-weighted linear
-combination of values of `Γ.transporterLinearMap` on the first-factor transforms
-`u ↦ ((ρ₁ (c q * u)⁻¹ ⊗ₖ 1) *ᵥ (θ u⁻¹ • f (c q * u))) y`. When `k` is ultrametric and the
-off-factor twist is bounded on `K`, the operator is bounded for the uniform norm with no
-stabilizer-order factor, and it carries matrix coefficients pulled back along `u ↦ (c * u)⁻¹` of
-any representation `σ : G →* GL ι' k` to twisted models of delta forms of level `(K, θ)` and weight
-`σ ⊗ₖ ρ₂`. Consequently, if `D` is any set of functions `G × (ι₁ × ι₂) → k` whose linear span
-contains the twisted models of all `(K, θ)`-forms of weight `σ a ⊗ₖ ρ₂` through coordinate maps
-intertwining `ρ₁ ⊗ₖ ρ₂` and `σ a ⊗ₖ ρ₂` on `{g | ρ₁ g = 1 ∧ σ a g = 1}`, and on each double coset
-representative `c q` the off-factor twist is uniformly bounded on `K` and each coordinate of the
-first-factor transform of `θ u⁻¹ • f (c q * u)` lies in the uniform closure of the span of matrix
-coefficients of the `σ a` pulled back along `u ↦ (c q * u)⁻¹`, then `ρ₁.twistedModel ρ₂ 1 f` lies
-in the uniform closure of the linear span of `D`.
+Fix a character $`\theta` of $`K` with values in $`k`, a double coset representative $`c : G`, and a
+coordinate $`y : \iota_1 \times \iota_2`. The *transporter operator*
+$`\operatorname{transporterLinearMap}(\Gamma, \theta, \rho_2, c, y)` sends a function
+$`\psi : K \to k` to the sum over $`\gamma \in \Gamma` with
+$`k_{\gamma} = c^{-1} \cdot \gamma \cdot g \in K` of the off-factor twist
+$`\theta(k_{\gamma}) \cdot (1 \otimes_k \rho_2((c \cdot k_{\gamma})^{-1}))_{i, y}` times
+$`\psi k_{\gamma}`. When $`\Gamma \backslash G / K` is finite and every Mackey stabilizer
+$`\operatorname{mackeySubgroup}(c(q), K, \Gamma)` is finite with order invertible in $`k`, summing
+over double coset representatives expresses $`\operatorname{twistedModel}(\rho_1, \rho_2, 1, f)` as
+a finite stabilizer-weighted linear combination of values of
+{forward (full := Subgroup.transporterLinearMap)}`transporterLinearMap` for $`\Gamma` on the
+first-factor transforms
+$`u \mapsto \left((\rho_1((c(q) \cdot u)^{-1}) \otimes_k 1) \cdot (\theta(u^{-1}) \cdot f(c(q) \cdot u))\right)_y`.
+When $`k` is ultrametric and the off-factor twist is bounded on $`K`, the operator is bounded for
+the uniform norm with no stabilizer-order factor, and it carries matrix coefficients pulled back
+along $`u \mapsto (c \cdot u)^{-1}` of any representation $`\sigma` from $`G` to
+$`\operatorname{GL}(\iota', k)` to twisted models of delta forms of level $`(K, \theta)` and weight
+$`\sigma \otimes_k \rho_2`. Consequently, if $`D` is any set of functions
+$`G \times (\iota_1 \times \iota_2) \to k` whose linear span contains the twisted models of all
+$`(K, \theta)`-forms of weight $`\sigma(a) \otimes_k \rho_2` through coordinate maps intertwining
+$`\rho_1 \otimes_k \rho_2` and $`\sigma(a) \otimes_k \rho_2` on
+$`\{g \mid \rho_1(g) = 1 \land \sigma(a)(g) = 1\}`, and on each double coset representative $`c(q)`
+the off-factor twist is uniformly bounded on $`K` and each coordinate of the first-factor transform
+of $`\theta(u^{-1}) \cdot f(c(q) \cdot u)` lies in the uniform closure of the span of matrix
+coefficients of the $`\sigma a` pulled back along $`u \mapsto (c(q) \cdot u)^{-1}`, then
+$`\operatorname{twistedModel}(\rho_1, \rho_2, 1, f)` lies in the uniform closure of the linear span
+of $`D`.
 
 ## Main definitions
 
-* `MonoidHom.twistedModel`: the twisted model
-  `(g, i) ↦ (M *ᵥ ((σ g⁻¹ ⊗ₖ ρ₂ g⁻¹) *ᵥ f g)) i`.
-* `Subgroup.transporterLinearMap`: the linear operator sending `ψ : K → k` to
-  `(g, i) ↦ ∑ γ, θ k_γ * (1 ⊗ₖ ρ₂ (c * k_γ)⁻¹) i y * ψ k_γ` along the double-coset transporter
-  `{γ : Γ // c⁻¹ * γ * g ∈ K}`, where `k_γ = c⁻¹ * γ * g`.
+* {forward}`MonoidHom.twistedModel`: the twisted model
+  $`(g, i) \mapsto \left(M \cdot \left((\sigma(g^{-1}) \otimes_k \rho_2(g^{-1})) \cdot f(g)\right)\right)_i`.
+* {forward}`Subgroup.transporterLinearMap`: the linear operator sending $`\psi : K \to k` to
+  $`(g, i) \mapsto \sum_{\gamma} \theta(k_{\gamma}) \cdot (1 \otimes_k \rho_2((c \cdot k_{\gamma})^{-1}))_{i, y} \cdot \psi(k_{\gamma})`
+  along the double-coset transporter
+  $`\{\gamma \in \Gamma \mid c^{-1} \cdot \gamma \cdot g \in K\}`, where
+  $`k_{\gamma} = c^{-1} \cdot \gamma \cdot g`.
 
 ## Main results
 
-* `MonoidHom.twistedModel_mul_left`: left `Γ`-invariance of `twistedModel` on `Γ`-equivariant
-  inputs.
-* `Subgroup.transporterLinearMap_apply_eq_sum`: finite-sum evaluation of `transporterLinearMap`
-  given a `Fintype` instance on `{γ : Γ // c⁻¹ * γ * g ∈ K}`.
-* `Subgroup.twistedModel_eq_finsum_transporterLinearMap`: expresses `ρ₁.twistedModel ρ₂ 1 f` as a
-  stabilizer-weighted sum over finite double cosets and coordinates of `transporterLinearMap`.
-* `Subgroup.norm_transporterLinearMap_apply_le`: ultrametric uniform-norm bound on
-  `transporterLinearMap`.
-* `Subgroup.twistedModel_deltaForm_eq_transporterLinearMap`: `transporterLinearMap` sends a matrix
-  coefficient pulled back along `u ↦ (c * u)⁻¹` to the twisted model of a `deltaForm` of level
-  `(K, θ)` and weight `σ ⊗ₖ ρ₂` through the coordinate map `vecMulVec (Pi.single y.fst 1) β ⊗ₖ 1`.
-* `Subgroup.ofFun_twistedModel_mem_closure_span`: for a `Γ`-equivariant `f` over an ultrametric
-  field `k` with finite `Γ \ G / K` and Mackey stabilizers of order invertible in `k`, membership
-  of `ρ₁.twistedModel ρ₂ 1 f` in the uniform closure of the linear span of `D` when `D` contains
-  the twisted models of `(K, θ)`-forms of weights `σ a ⊗ₖ ρ₂` through intertwining coordinate maps
-  and the first-factor transforms of `θ u⁻¹ • f (c q * u)` lie in the uniform closure of the span
-  of matrix coefficients pulled back along `u ↦ (c q * u)⁻¹`.
+* {forward}`MonoidHom.twistedModel_mul_left`: left $`\Gamma`-invariance of
+  {forward (full := MonoidHom.twistedModel)}`twistedModel` on $`\Gamma`-equivariant inputs.
+* {forward}`Subgroup.transporterLinearMap_apply_eq_sum`: finite-sum evaluation of
+  {forward (full := Subgroup.transporterLinearMap)}`transporterLinearMap` given a {name}`Fintype`
+  instance on $`\{\gamma \in \Gamma \mid c^{-1} \cdot \gamma \cdot g \in K\}`.
+* {forward}`Subgroup.twistedModel_eq_finsum_transporterLinearMap`: expresses
+  $`\operatorname{twistedModel}(\rho_1, \rho_2, 1, f)` as a stabilizer-weighted sum over finite
+  double cosets and coordinates of
+  {forward (full := Subgroup.transporterLinearMap)}`transporterLinearMap`.
+* {forward}`Subgroup.norm_transporterLinearMap_apply_le`: ultrametric uniform-norm bound on
+  {forward (full := Subgroup.transporterLinearMap)}`transporterLinearMap`.
+* {forward}`Subgroup.twistedModel_deltaForm_eq_transporterLinearMap`:
+  {forward (full := Subgroup.transporterLinearMap)}`transporterLinearMap` sends a matrix coefficient
+  pulled back along $`u \mapsto (c \cdot u)^{-1}` to the twisted model of a
+  {name (full := TauCeti.deltaForm)}`deltaForm` of level $`(K, \theta)` and weight
+  $`\sigma \otimes_k \rho_2` through the coordinate map
+  $`\operatorname{vecMulVec}(\operatorname{Pi.single}(y_1, 1), \beta) \otimes_k 1`.
+* {forward}`Subgroup.ofFun_twistedModel_mem_closure_span`: for a $`\Gamma`-equivariant $`f` over an
+  ultrametric field $`k` with finite $`\Gamma \backslash G / K` and Mackey stabilizers of order
+  invertible in $`k`, membership of $`\operatorname{twistedModel}(\rho_1, \rho_2, 1, f)` in the
+  uniform closure of the linear span of $`D` when $`D` contains the twisted models of
+  $`(K, \theta)`-forms of weights $`\sigma(a) \otimes_k \rho_2` through intertwining coordinate maps
+  and the first-factor transforms of $`\theta(u^{-1}) \cdot f(c(q) \cdot u)` lie in the uniform
+  closure of the span of matrix coefficients pulled back along $`u \mapsto (c(q) \cdot u)^{-1}`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`New.transporterLinearMap`, `New.padicModel_eq_sum_transporterLinearMap`,
-`New.exists_padicModel_eq_transporterLinearMap_weylRep_coeff`, and
-`New.padicModel_mem_uniformClosure` in `src/Lib/GaloisRep/WeightCongruence.lean`.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), the source's transporter linear map, its decomposition of the p-adic model as a sum of
+transporter images, its lemma writing p-adic models as transporter images of Weyl-representation
+coefficients, and its uniform-closure membership lemma for p-adic models in
+[src/Lib/GaloisRep/WeightCongruence.lean][WeightCongruence].
 
 The density method follows M. Emerton and V. Paškūnas, *On the density of supercuspidal points of
 fixed regular weight* (2020), and J. Fintzen and S. W. Shin, *Congruences of algebraic automorphic
 forms and supercuspidal representations* (2021).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[WeightCongruence]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/WeightCongruence.lean
 -/
 
 public section
@@ -90,8 +116,9 @@ namespace MonoidHom
 
 variable {G k ι₁ ι₂ ι' : Type*} [Group G] [CommSemiring k] [Fintype ι₂] [DecidableEq ι₂]
 
-/-- The twisted model of a function `f : G → ι' × ι₂ → k` for a Kronecker-product representation
-`σ ⊗ₖ ρ₂` and a coordinate matrix `M : Matrix (ι₁ × ι₂) (ι' × ι₂) k`. -/
+/-- The twisted model of a function $`f : G \to \iota' \times \iota_2 \to k` for a Kronecker-product
+representation $`\sigma \otimes_k \rho_2` and a coordinate matrix
+{lean}`M : Matrix (ι₁ × ι₂) (ι' × ι₂) k`. -/
 def twistedModel [Fintype ι'] [DecidableEq ι'] (σ : G →* GL ι' k) (ρ₂ : G →* GL ι₂ k)
     (M : Matrix (ι₁ × ι₂) (ι' × ι₂) k) (f : G → ι' × ι₂ → k) :
     G × (ι₁ × ι₂) → k :=
@@ -104,8 +131,9 @@ theorem twistedModel_apply [Fintype ι'] [DecidableEq ι'] (σ : G →* GL ι' k
       (M *ᵥ (((σ g⁻¹).val ⊗ₖ (ρ₂ g⁻¹).val) *ᵥ f g)) i := by
   simp only [twistedModel]
 
-/-- For a `Γ`-equivariant function `f` of weight `σ ⊗ₖ ρ₂` and any coordinate matrix `M`, the
-twisted model `σ.twistedModel ρ₂ M f` is left-invariant under `Γ`. -/
+/-- For a {lean}`Γ`-equivariant function {lean}`f` of weight $`\sigma \otimes_k \rho_2` and any
+coordinate matrix {lean}`M`, the twisted model {lean}`σ.twistedModel ρ₂ M f` is left-invariant under
+{lean}`Γ`. -/
 theorem twistedModel_mul_left [Fintype ι'] [DecidableEq ι'] (σ : G →* GL ι' k)
     (ρ₂ : G →* GL ι₂ k) (M : Matrix (ι₁ × ι₂) (ι' × ι₂) k) (f : G → ι' × ι₂ → k)
     {Γ : Subgroup G}
@@ -119,14 +147,14 @@ end MonoidHom
 
 namespace Subgroup
 
-/-- The double-coset transporter `{γ : Γ // c⁻¹ * γ * g ∈ K}` is finite when the Mackey
+/-- The double-coset transporter {lean}`{γ : Γ // c⁻¹ * γ * g ∈ K}` is finite when the Mackey
 subgroup is. -/
 local instance {G : Type*} [Group G] {Γ K : Subgroup G} {c g : G}
     [Finite (mackeySubgroup c K Γ)] : Finite {γ : Γ // c⁻¹ * γ * g ∈ K} :=
   finite_inv_mul_mul_mem (s := c) (H := K) (K := Γ) g
 
-/-- The `Fintype` structure on the double-coset transporter `{γ : Γ // c⁻¹ * γ * g ∈ K}`,
-used to sum over it. -/
+/-- The {name}`Fintype` structure on the double-coset transporter
+{lean}`{γ : Γ // c⁻¹ * γ * g ∈ K}`, used to sum over it. -/
 noncomputable local instance {G : Type*} [Group G] {Γ K : Subgroup G} {c g : G}
     [Finite (mackeySubgroup c K Γ)] : Fintype {γ : Γ // c⁻¹ * γ * g ∈ K} :=
   Fintype.ofFinite _
@@ -135,9 +163,11 @@ section Algebra
 
 variable {G k ι₁ ι₂ ι' : Type*} [Group G] [CommSemiring k] [Fintype ι₂] [DecidableEq ι₂]
 
-/-- The linear operator sending `ψ : K → k` to
-`(g, i) ↦ ∑ γ, θ k_γ * (1 ⊗ₖ ρ₂ (c * k_γ)⁻¹) i y * ψ k_γ`, summed over the double-coset
-transporter `{γ : Γ // c⁻¹ * γ * g ∈ K}`, where `k_γ = c⁻¹ * γ * g`. -/
+/-- The linear operator sending $`\psi : K \to k` to
+$`(g, i) \mapsto \sum_{\gamma} \theta(k_{\gamma}) \cdot (1 \otimes_k \rho_2((c \cdot k_{\gamma})^{-1}))_{i, y} \cdot \psi(k_{\gamma})`,
+summed over the double-coset transporter
+$`\{\gamma \in \Gamma \mid c^{-1} \cdot \gamma \cdot g \in K\}`, where
+$`k_{\gamma} = c^{-1} \cdot \gamma \cdot g`. -/
 noncomputable def transporterLinearMap [DecidableEq ι₁] (Γ : Subgroup G) {K : Subgroup G}
     (θ : K →* k) (ρ₂ : G →* GL ι₂ k) (c : G) [Finite (mackeySubgroup c K Γ)] (y : ι₁ × ι₂) :
     (K → k) →ₗ[k] (G × (ι₁ × ι₂) → k) :=
@@ -159,8 +189,8 @@ theorem transporterLinearMap_apply [DecidableEq ι₁] (Γ : Subgroup G) {K : Su
   rw [transporterLinearMap, LinearMap.pi_apply, LinearMap.sum_apply, finsum_eq_sum_of_fintype]
   simp only [LinearMap.smul_apply, LinearMap.proj_apply, smul_eq_mul]
 
-/-- Finite-sum evaluation of `transporterLinearMap` given a `Fintype` instance on the double-coset
-transporter `{γ : Γ // c⁻¹ * γ * g ∈ K}`. -/
+/-- Finite-sum evaluation of {name}`transporterLinearMap` given a {name}`Fintype` instance on the
+double-coset transporter {lean}`{γ : Γ // c⁻¹ * γ * g ∈ K}`. -/
 theorem transporterLinearMap_apply_eq_sum [DecidableEq ι₁] (Γ : Subgroup G) {K : Subgroup G}
     (θ : K →* k) (ρ₂ : G →* GL ι₂ k) (c : G) [Finite (mackeySubgroup c K Γ)] (y : ι₁ × ι₂)
     (ψ : K → k) (g : G) (i : ι₁ × ι₂) [Fintype {γ : Γ // c⁻¹ * γ * g ∈ K}] :
@@ -171,10 +201,10 @@ theorem transporterLinearMap_apply_eq_sum [DecidableEq ι₁] (Γ : Subgroup G) 
         else 0) * ψ ⟨_, γ.property⟩ := by
   rw [transporterLinearMap_apply, finsum_eq_sum_of_fintype]
 
-/-- **Transporter image of a matrix coefficient.** Applying `transporterLinearMap` to a matrix
-coefficient pulled back along `u ↦ (c * u)⁻¹` produces the twisted model of a `deltaForm` of
-level `(K, θ)` and weight `σ ⊗ₖ ρ₂` through the coordinate map
-`vecMulVec (Pi.single y.fst 1) β ⊗ₖ 1`. -/
+/-- *Transporter image of a matrix coefficient.* Applying {name}`transporterLinearMap` to a matrix
+coefficient pulled back along $`u \mapsto (c \cdot u)^{-1}` produces the twisted model of a
+{name}`deltaForm` of level $`(K, \theta)` and weight $`\sigma \otimes_k \rho_2` through the
+coordinate map {lean}`vecMulVec (Pi.single y.fst 1) β ⊗ₖ (1 : Matrix ι₂ ι₂ k)`. -/
 theorem twistedModel_deltaForm_eq_transporterLinearMap [DecidableEq ι₁] [Fintype ι']
     [DecidableEq ι'] (Γ : Subgroup G) {K : Subgroup G}
     (θ : K →* k) (σ : G →* GL ι' k) (ρ₂ : G →* GL ι₂ k)
@@ -229,11 +259,13 @@ private lemma sum_transporter_term_eq_twistedModel {Γ K : Subgroup G}
   simp [MonoidHom.twistedModel_apply, hf γ g, mulVec_mulVec, ← mul_kronecker_mul,
     ← Units.val_mul, ← map_mul]
 
-/-- **Double-coset decomposition of a twisted model.** Suppose `Γ \ G / K` is finite and every
-Mackey stabilizer `mackeySubgroup (c q) K Γ` is finite with order invertible in `k`. For a
-`Γ`-equivariant function `f` of weight `ρ₁ ⊗ₖ ρ₂`, its twisted model `ρ₁.twistedModel ρ₂ 1 f` is
-the stabilizer-weighted sum over double cosets `Γ \ G / K` and coordinates `y` of
-`Γ.transporterLinearMap` applied to the first-factor transforms of `θ u⁻¹ • f (c q * u)`. -/
+/-- *Double-coset decomposition of a twisted model.* Suppose $`\Gamma \backslash G / K` is finite
+and every Mackey stabilizer $`\operatorname{mackeySubgroup}(c(q), K, \Gamma)` is finite with order
+invertible in {lean}`k`. For a {lean}`Γ`-equivariant function {lean}`f` of weight
+$`\rho_1 \otimes_k \rho_2`, its twisted model $`\operatorname{twistedModel}(\rho_1, \rho_2, 1, f)`
+is the stabilizer-weighted sum over double cosets $`\Gamma \backslash G / K` and coordinates $`y` of
+{name (full := Subgroup.transporterLinearMap)}`transporterLinearMap` for {lean}`Γ` applied to the
+first-factor transforms of $`\theta(u^{-1}) \cdot f(c(q) \cdot u)`. -/
 theorem twistedModel_eq_finsum_transporterLinearMap (Γ : Subgroup G) {K : Subgroup G}
     (θ : K →* k) (ρ₁ : G →* GL ι₁ k) (ρ₂ : G →* GL ι₂ k)
     [Finite (DoubleCoset.Quotient (Γ : Set G) K)]
@@ -269,10 +301,10 @@ section UltrametricDensity
 variable {G k ι₁ ι₂ : Type*} [Group G] [NormedField k] [IsUltrametricDist k]
   [Fintype ι₂] [DecidableEq ι₁] [DecidableEq ι₂]
 
-/-- **Ultrametric bound on `transporterLinearMap`.** If every entry
-`θ u * (ρ₂ (c * u)⁻¹) i₂ y.snd` in column `y.snd` of the off-factor twist has norm at most `B`
-for `u ∈ K`, then `transporterLinearMap` multiplies uniform bounds by at most `B`, with no
-stabilizer-order factor. -/
+/-- *Ultrametric bound on {name}`transporterLinearMap`.* If every entry
+$`\theta(u) \cdot (\rho_2((c \cdot u)^{-1}))_{i_2, y_2}` in column {lean}`y.snd` of the off-factor
+twist has norm at most {lean}`B` for $`u \in K`, then {name}`transporterLinearMap` multiplies
+uniform bounds by at most {lean}`B`, with no stabilizer-order factor. -/
 theorem norm_transporterLinearMap_apply_le (Γ : Subgroup G) {K : Subgroup G}
     (θ : K →* k) (ρ₂ : G →* GL ι₂ k) (c : G) [Finite (mackeySubgroup c K Γ)] (y : ι₁ × ι₂)
     {B : ℝ} (hbound : ∀ (u : K) (i₂ : ι₂), ‖θ u * (ρ₂ (c * u)⁻¹).val i₂ y.snd‖ ≤ B)
@@ -289,16 +321,19 @@ theorem norm_transporterLinearMap_apply_le (Γ : Subgroup G) {K : Subgroup G}
   · simp only [hi, ↓reduceIte, norm_zero, zero_mul]
     exact mul_nonneg hB hδ
 
-/-- **Ultrametric density of twisted models of character-level forms.** Let `k` be an ultrametric
-normed field, suppose `Γ \ G / K` is finite and each Mackey stabilizer `mackeySubgroup (c q) K Γ`
-has order invertible in `k` (hence is finite), and let `f` be a `Γ`-equivariant function of weight
-`ρ₁ ⊗ₖ ρ₂`. Let `D` be a set whose linear span contains the twisted models of all `(K, θ)`-forms of
-weight `σ a ⊗ₖ ρ₂` through a coordinate map intertwining `ρ₁ ⊗ₖ ρ₂` and `σ a ⊗ₖ ρ₂` on
-`{g | ρ₁ g = 1 ∧ σ a g = 1}`. If on each double coset representative `c q`, the off-factor twist is
-uniformly bounded on `K` and each coordinate of the first-factor transform of
-`θ u⁻¹ • f (c q * u)` lies in the uniform closure of the linear span of matrix coefficients of the
-`σ a` pulled back along `u ↦ (c q * u)⁻¹`, then `ρ₁.twistedModel ρ₂ 1 f` lies in the uniform closure
-of the linear span of `D`. -/
+/-- *Ultrametric density of twisted models of character-level forms.* Let {lean}`k` be an
+ultrametric normed field, suppose $`\Gamma \backslash G / K` is finite and each Mackey stabilizer
+$`\operatorname{mackeySubgroup}(c(q), K, \Gamma)` has order invertible in {lean}`k` (hence is
+finite), and let {lean}`f` be a {lean}`Γ`-equivariant function of weight $`\rho_1 \otimes_k \rho_2`.
+Let {lean}`D` be a set whose linear span contains the twisted models of all $`(K, \theta)`-forms of
+weight $`\sigma(a) \otimes_k \rho_2` through a coordinate map intertwining
+$`\rho_1 \otimes_k \rho_2` and $`\sigma(a) \otimes_k \rho_2` on
+$`\{g \mid \rho_1(g) = 1 \land \sigma(a)(g) = 1\}`. If on each double coset representative $`c(q)`,
+the off-factor twist is uniformly bounded on {lean}`K` and each coordinate of the first-factor
+transform of $`\theta(u^{-1}) \cdot f(c(q) \cdot u)` lies in the uniform closure of the linear span
+of matrix coefficients of the $`\sigma a` pulled back along $`u \mapsto (c(q) \cdot u)^{-1}`, then
+$`\operatorname{twistedModel}(\rho_1, \rho_2, 1, f)` lies in the uniform closure of the linear span
+of {lean}`D`. -/
 theorem ofFun_twistedModel_mem_closure_span [Fintype ι₁] (Γ : Subgroup G)
     {K : Subgroup G} (θ : K →* k) (ρ₁ : G →* GL ι₁ k) (ρ₂ : G →* GL ι₂ k)
     [Finite (DoubleCoset.Quotient (Γ : Set G) K)]

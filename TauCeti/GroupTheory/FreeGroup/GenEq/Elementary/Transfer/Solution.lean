@@ -8,57 +8,67 @@ module
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Elementary.Transfer.Basic
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Transformation
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions and coordinate groups under transferring a base
 
-When `Ω` is a formally consistent generalised equation and `ψ` is transferable along a carrier `μ`
-(`TauCeti.GenEq.IsTransferable`), the transferred equation `Ω′ = Ω.transferBase hΩ h` of
-elementary transformation ET2 keeps `μ` and `Δ(μ)` distinct from `ψ` and `Δ(ψ)`. Hence the basic
-equation of `μ` and all boundary equations through `μ` belong to both `Ω` and `Ω′`, identifying
-each segment between `μ`-tied boundaries with the corresponding segment of `Δ(μ)` (or its inverse).
-Consequently:
+When $`\Omega` is a formally consistent generalised equation and $`\psi` is transferable along a
+carrier $`\mu` ({name}`TauCeti.GenEq.IsTransferable`), the transferred equation
+$`\Omega' = \operatorname{transferBase}(\Omega, h_\Omega, h)` of elementary transformation ET2 keeps
+$`\mu` and $`\Delta(\mu)` distinct from $`\psi` and $`\Delta(\psi)`. Hence the basic equation of
+$`\mu` and all boundary equations through $`\mu` belong to both $`\Omega` and $`\Omega'`,
+identifying each segment between $`\mu`-tied boundaries with the corresponding segment of
+$`\Delta(\mu)` (or its inverse). Consequently:
 
-* `Ω*` and `Ω′*` have the same points in every `F(A)`-group
-  (`TauCeti.GenEq.V_toSystem_transferBase`), so the identity on the items induces an
-  `F(A)`-isomorphism `F_{R(Ω)} → F_{R(Ω′)}` (`TauCeti.GenEq.transferBaseHom`,
-  `TauCeti.GenEq.transferBaseHom_bijective`);
-* `Ω` and `Ω′` have the exact same graphical solutions, with the same words
-  (`TauCeti.GenEq.solutionEquivTransferBase`): unlike the removal of a matched pair (ET3), no
-  reducedness condition is lost because the covering bases `μ` and `Δ(μ)` remain in both equations;
-* if `Ω` has a solution then `Ω′` is formally consistent
-  (`TauCeti.GenEq.isFormallyConsistent_transferBase_of_nonempty_solution`); without a solution,
-  flipping the sign of `ψ` across an opposite-sign carrier can place `ψ` over `Δ(ψ)` with opposite
-  sign and break formal consistency, as shown in the examples at the end of the file;
-* keeping `Ω′` when it is formally consistent packages ET2 as a transformation of `Ω` that
-  transfers solutions uniquely (`TauCeti.GenEq.transferBaseTransformation`,
-  `TauCeti.GenEq.transfersUniquely_transferBaseTransformation`).
+* $`\Omega^*` and $`\Omega'^*` have the same points in every $`F(A)`-group
+  ({forward}`TauCeti.GenEq.V_toSystem_transferBase`), so the identity on the items induces an
+  $`F(A)`-isomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` ({forward}`TauCeti.GenEq.transferBaseHom`,
+  {forward}`TauCeti.GenEq.transferBaseHom_bijective`);
+* $`\Omega` and $`\Omega'` have the exact same graphical solutions, with the same words
+  ({forward}`TauCeti.GenEq.solutionEquivTransferBase`): unlike the removal of a matched pair (ET3),
+  no reducedness condition is lost because the covering bases $`\mu` and $`\Delta(\mu)` remain in
+  both equations;
+* if $`\Omega` has a solution then $`\Omega'` is formally consistent
+  ({forward}`TauCeti.GenEq.isFormallyConsistent_transferBase_of_nonempty_solution`); without a
+  solution, flipping the sign of $`\psi` across an opposite-sign carrier can place $`\psi` over
+  $`\Delta(\psi)` with opposite sign and break formal consistency, as shown in the examples at the
+  end of the file;
+* keeping $`\Omega'` when it is formally consistent packages ET2 as a transformation of $`\Omega`
+  that transfers solutions uniquely ({forward}`TauCeti.GenEq.transferBaseTransformation`,
+  {forward}`TauCeti.GenEq.transfersUniquely_transferBaseTransformation`).
 
 ## Main definitions
 
-* `TauCeti.GenEq.transferBaseHom`: the `F(A)`-homomorphism `F_{R(Ω)} → F_{R(Ω′)}` of coordinate
-  groups induced by the identity on the items.
-* `TauCeti.GenEq.solutionEquivTransferBase`: equivalence between the graphical solutions of `Ω`
-  and those of `Ω.transferBase hΩ h`.
-* `TauCeti.GenEq.transferBaseTransformation`: ET2 as a `TauCeti.GenEq.Transformation`.
+* {forward}`TauCeti.GenEq.transferBaseHom`: the $`F(A)`-homomorphism
+  $`F_{R(\Omega)} \to F_{R(\Omega')}` of coordinate groups induced by the identity on the items.
+* {forward}`TauCeti.GenEq.solutionEquivTransferBase`: equivalence between the graphical solutions of
+  $`\Omega` and those of $`\operatorname{transferBase}(\Omega, h_\Omega, h)`.
+* {forward}`TauCeti.GenEq.transferBaseTransformation`: ET2 as a
+  {name}`TauCeti.GenEq.Transformation`.
 
 ## Main results
 
-* `TauCeti.GenEq.V_toSystem_transferBase`: ET2 preserves the points of `Ω*` in every `F(A)`-group.
-* `TauCeti.GenEq.transferBaseHom_bijective`: `transferBaseHom` is an isomorphism of coordinate
+* {forward}`TauCeti.GenEq.V_toSystem_transferBase`: ET2 preserves the points of $`\Omega^*` in every
+  $`F(A)`-group.
+* {forward}`TauCeti.GenEq.transferBaseHom_bijective`:
+  {forward (full := TauCeti.GenEq.transferBaseHom)}`transferBaseHom` is an isomorphism of coordinate
   groups.
-* `TauCeti.GenEq.isFormallyConsistent_transferBase_of_nonempty_solution`: ET2 preserves formal
-  consistency whenever `Ω` has a solution.
-* `TauCeti.GenEq.toHom_comp_transferBaseHom_eq_iff`: ET2 transfers solutions uniquely along
-  `transferBaseHom`.
-* `TauCeti.GenEq.transfersUniquely_transferBaseTransformation`: `transferBaseTransformation`
-  transfers solutions uniquely.
+* {forward}`TauCeti.GenEq.isFormallyConsistent_transferBase_of_nonempty_solution`: ET2 preserves
+  formal consistency whenever $`\Omega` has a solution.
+* {forward}`TauCeti.GenEq.toHom_comp_transferBaseHom_eq_iff`: ET2 transfers solutions uniquely along
+  {forward (full := TauCeti.GenEq.transferBaseHom)}`transferBaseHom`.
+* {forward}`TauCeti.GenEq.transfersUniquely_transferBaseTransformation`:
+  {forward (full := TauCeti.GenEq.transferBaseTransformation)}`transferBaseTransformation` transfers
+  solutions uniquely.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.1, ET2.
-* O. Kharlampovich, A. Myasnikov, *Effective JSJ decompositions*, Contemp. Math. 378 (2005),
+* O. Kharlampovich, A. Myasnikov, _Effective JSJ decompositions_, Contemp. Math. 378 (2005),
   §5.1, ET2.
 * O. Kharlampovich, A. Myasnikov, D. Serbin, *Actions, length functions, and non-archimedean
   words*, Internat. J. Algebra Comput. 23 (2013), §11.3, ET2.
@@ -81,7 +91,7 @@ variable (hΩ : Ω.IsFormallyConsistent) (h : Ω.IsTransferable μ ψ)
 
 /-! ### Equations and group solutions -/
 
-/-- The segments `h[i, j] ^ ±1` only depend on the items, which `transferBase` keeps. -/
+/-- The segments $`h[i, j]^{\pm 1}` only depend on the items, which {name}`transferBase` keeps. -/
 @[simp]
 theorem segment_transferBase (i j : ℕ) (s : Bool) :
     (Ω.transferBase hΩ h).segment i j s = Ω.segment i j s := by
@@ -93,13 +103,15 @@ theorem coeffEquation_transferBase (b : Fin Ω.numItems × (A × Bool)) :
     (Ω.transferBase hΩ h).coeffEquation b = Ω.coeffEquation b :=
   Prod.ext (by simp) (by simp)
 
-/-- The basic equation of any base outside `{ψ, Δ(ψ)}` is unchanged by `transferBase`. -/
+/-- The basic equation of any base outside $`\{\psi, \Delta(\psi)\}` is unchanged by
+{name}`transferBase`. -/
 theorem basicEquation_transferBase_of_ne {ν : Fin Ω.numBases} (h₁ : ν ≠ ψ) (h₂ : ν ≠ Ω.dual ψ) :
     (Ω.transferBase hΩ h).basicEquation ν = Ω.basicEquation ν := by
   have hd : Ω.dual ν ≠ ψ := mt Ω.dual_involutive.eq_iff.1 h₂
   exact Prod.ext (by simp [h₁]) (by simp [hd])
 
-/-- The boundary equation of any triple outside `{ψ, Δ(ψ)}` is unchanged by `transferBase`. -/
+/-- The boundary equation of any triple outside $`\{\psi, \Delta(\psi)\}` is unchanged by
+{name}`transferBase`. -/
 theorem boundaryEquation_transferBase_of_ne
     {c : Fin (Ω.numItems + 1) × Fin Ω.numBases × Fin (Ω.numItems + 1)}
     (h₁ : c.2.1 ≠ ψ) (h₂ : c.2.1 ≠ Ω.dual ψ) :
@@ -109,8 +121,9 @@ theorem boundaryEquation_transferBase_of_ne
   by_cases hs : Ω.sign c.2.1 = Ω.sign (Ω.dual c.2.1) <;>
     simp [boundaryEquation_snd_of_sign_eq, boundaryEquation_snd_of_sign_ne, h₁, hd, hs]
 
-/-- Under any group assignment satisfying the basic and boundary equations of the carrier `μ`, the
-transferred segment of `ψ` evaluates to the same group element as the original segment of `ψ`. -/
+/-- Under any group assignment satisfying the basic and boundary equations of the carrier {lean}`μ`,
+the transferred segment of {lean}`ψ` evaluates to the same group element as the original segment of
+{lean}`ψ`. -/
 private theorem lift_mk_segment_transferBase_self {H : Type*} [Group H]
     (f : Fin Ω.numItems ⊕ A → H)
     (hb : FreeGroup.lift f (FreeGroup.mk (Ω.basicEquation μ).1) =
@@ -135,9 +148,9 @@ private theorem lift_mk_segment_transferBase_self {H : Type*} [Group H]
     cases Ω.sign ψ <;>
       simp only [Bool.not_false, Bool.not_true, Bool.cond_false, Bool.cond_true, inv_inv]
 
-/-- Under any group assignment satisfying the equations of `μ`, every basic equation of
-`Ω.transferBase hΩ h` has the exact same side values in the group as the corresponding basic
-equation of `Ω`. -/
+/-- Under any group assignment satisfying the equations of {lean}`μ`, every basic equation of
+{lean}`Ω.transferBase hΩ h` has the exact same side values in the group as the corresponding basic
+equation of {lean}`Ω`. -/
 private theorem lift_mk_basicEquation_transferBase_iff {H : Type*} [Group H]
     (f : Fin Ω.numItems ⊕ A → H)
     (hb : FreeGroup.lift f (FreeGroup.mk (Ω.basicEquation μ).1) =
@@ -163,9 +176,9 @@ private theorem lift_mk_basicEquation_transferBase_iff {H : Type*} [Group H]
   simp only [basicEquation_fst, basicEquation_snd]
   rw [hside ν, hside (Ω.dual ν)]
 
-/-- Under any group assignment satisfying the equations of `μ`, for `ψ ≠ Δ(ψ)`, the relocated dual
-connection `(p, Δψ, tiedBoundary μ r)` has the same right-hand side value in `Ω.transferBase hΩ h`
-as `(p, Δψ, r)` in `Ω`. -/
+/-- Under any group assignment satisfying the equations of {lean}`μ`, for $`\psi \ne \Delta(\psi)`,
+the relocated dual connection $`(p, \Delta\psi, \operatorname{tiedBoundary}(\mu, r))` has the same
+right-hand side value in {lean}`Ω.transferBase hΩ h` as $`(p, \Delta\psi, r)` in {lean}`Ω`. -/
 private theorem lift_mk_boundaryEquation_snd_transferConnection_dual {H : Type*} [Group H]
     (hself : ψ ≠ Ω.dual ψ) (f : Fin Ω.numItems ⊕ A → H)
     (hb : FreeGroup.lift f (FreeGroup.mk (Ω.basicEquation μ).1) =
@@ -214,9 +227,9 @@ private theorem lift_mk_boundaryEquation_snd_transferConnection_dual {H : Type*}
           h.isTiedTo_tiedBoundary_right hb (hc _ · rfl) (hc _ · rfl),
         inv_inv]
 
-/-- Under any group assignment satisfying the equations of `μ` and the basic equation of `ψ`, every
-relocated connection `transferConnection μ ψ c` holds in `Ω.transferBase hΩ h` if and only if `c`
-holds in `Ω`. -/
+/-- Under any group assignment satisfying the equations of {lean}`μ` and the basic equation of
+{lean}`ψ`, every relocated connection {forward_lean}`transferConnection μ ψ c` holds in
+{lean}`Ω.transferBase hΩ h` if and only if {lean}`c` holds in {lean}`Ω`. -/
 private theorem lift_mk_boundaryEquation_transferConnection_iff {H : Type*} [Group H]
     (f : Fin Ω.numItems ⊕ A → H)
     (hbμ : FreeGroup.lift f (FreeGroup.mk (Ω.basicEquation μ).1) =
@@ -277,8 +290,8 @@ private theorem lift_mk_boundaryEquation_transferConnection_iff {H : Type*} [Gro
       exact hdual (Ne.symm h₁) hc
     · rw [transferConnection_of_ne h₁ h₂, boundaryEquation_transferBase_of_ne hΩ h h₁ h₂]
 
-/-- **ET2 on group solutions.** Transferring a base `ψ` along a carrier `μ` in a formally
-consistent generalised equation preserves the points of `Ω*` in every `F(A)`-group. -/
+/-- *ET2 on group solutions.* Transferring a base {lean}`ψ` along a carrier {lean}`μ` in a formally
+consistent generalised equation preserves the points of $`\Omega^*` in every $`F(A)`-group. -/
 theorem V_toSystem_transferBase {H : Type*} [Group H] (ι : FreeGroup A →* H) :
     V ι (Ω.transferBase hΩ h).toSystem = V ι Ω.toSystem := by
   ext v
@@ -315,22 +328,24 @@ theorem V_toSystem_transferBase {H : Type*} [Group H] (ι : FreeGroup A →* H) 
     exact (lift_mk_boundaryEquation_transferConnection_iff hΩ h f (hb μ) hcμ (hb ψ) hc_mem).2
       (hc c hc_mem)
 
-/-- **ET2 on coordinate groups.** The `F(A)`-homomorphism `F_{R(Ω)} → F_{R(Ω′)}` induced by the
-identity on the items, where `Ω′ = Ω.transferBase hΩ h`. -/
+/-- *ET2 on coordinate groups.* The $`F(A)`-homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` induced
+by the identity on the items, where $`\Omega' = \operatorname{transferBase}(\Omega, h_\Omega, h)`.
+-/
 def transferBaseHom : GHom (CoordGroup.coeff (.id (FreeGroup A)) Ω.toSystem)
     (CoordGroup.coeff (.id (FreeGroup A)) (Ω.transferBase hΩ h).toSystem) :=
   CoordGroup.homOfVSubset (V_toSystem_transferBase hΩ h _).le
 
-/-- The homomorphism `F_{R(Ω)} → F_{R(Ω′)}` of ET2 is the identity on the words in the items. -/
+/-- The homomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}` of ET2 is the identity on the words in the
+items. -/
 -- Not `@[simp]`: the reducible `transferBase` in the codomain keeps `simp` from indexing this
 -- lemma uninstantiated, so it is used through `rw`.
 theorem transferBaseHom_mk (w : GX (FreeGroup A) (Fin Ω.numItems)) :
     transferBaseHom hΩ h (w : Ω.coordGroup) = (w : (Ω.transferBase hΩ h).coordGroup) :=
   CoordGroup.homOfVSubset_mk _ w
 
-/-- **ET2 on coordinate groups.** If `Ω` is formally consistent and `ψ` is transferable along `μ`,
-the identity on the items induces an `F(A)`-isomorphism of the coordinate groups of `Ω` and
-`Ω.transferBase hΩ h`. -/
+/-- *ET2 on coordinate groups.* If {lean}`Ω` is formally consistent and {lean}`ψ` is transferable
+along {lean}`μ`, the identity on the items induces an $`F(A)`-isomorphism of the coordinate groups
+of {lean}`Ω` and {lean}`Ω.transferBase hΩ h`. -/
 theorem transferBaseHom_bijective : Function.Bijective (transferBaseHom hΩ h) :=
   ⟨CoordGroup.homOfVSubset_injective _ (V_toSystem_transferBase hΩ h _).ge,
     CoordGroup.homOfVSubset_surjective _⟩
@@ -339,8 +354,10 @@ theorem transferBaseHom_bijective : Function.Bijective (transferBaseHom hΩ h) :
 
 namespace Solution
 
-/-- A solution of `Ω` as a solution of `Ω.transferBase hΩ h`, with the same words: the word of the
-transferred base `ψ` lies inside `U[α(Δμ), β(Δμ)]`, which is reduced as written. -/
+/-- A solution of {lean}`Ω` as a solution of {lean}`Ω.transferBase hΩ h`, with the same words: the
+word of the transferred base {lean}`ψ` lies inside $`U[\alpha(\Delta\mu), \beta(\Delta\mu)]`, which
+is reduced as written.
+-/
 def transferBase (U : Ω.Solution) : (Ω.transferBase hΩ h).Solution :=
   Solution.ofMemV U.word U.isReduced_word U.word_ne_nil
     (((Ω.transferBase hΩ h).forall_mem_equations_isReduced_iff U.isReduced_word).2 fun ν => by
@@ -371,9 +388,9 @@ theorem transferBase_prefixLength (U : Ω.Solution) :
   ext
   simp [prefixLength_def]
 
-/-- A solution of `Ω.transferBase hΩ h` as a solution of `Ω`, with the same words: `ψ` lies inside
-the carrier `μ`, which remains a base of `Ω.transferBase hΩ h`, so `U[α(ψ), β(ψ)]` is reduced as
-written. -/
+/-- A solution of {lean}`Ω.transferBase hΩ h` as a solution of {lean}`Ω`, with the same words:
+{lean}`ψ` lies inside the carrier {lean}`μ`, which remains a base of {lean}`Ω.transferBase hΩ h`, so
+$`U[\alpha(\psi), \beta(\psi)]` is reduced as written. -/
 def ofTransferBase (U : (Ω.transferBase hΩ h).Solution) : Ω.Solution :=
   Solution.ofMemV U.word U.isReduced_word U.word_ne_nil
     ((Ω.forall_mem_equations_isReduced_iff U.isReduced_word).2 fun ν => by
@@ -389,21 +406,23 @@ def ofTransferBase (U : (Ω.transferBase hΩ h).Solution) : Ω.Solution :=
           right_transferBase_of_ne hΩ h hν] at hseg)
     (funext U.point_apply ▸ (V_toSystem_transferBase hΩ h _).le U.point_mem_V)
 
-/-- Reading a solution of `Ω.transferBase hΩ h` back as a solution of `Ω` keeps its words. -/
+/-- Reading a solution of {lean}`Ω.transferBase hΩ h` back as a solution of {lean}`Ω` keeps its
+words. -/
 @[simp]
 theorem ofTransferBase_word (U : (Ω.transferBase hΩ h).Solution) :
     (U.ofTransferBase hΩ h).word = U.word :=
   Solution.ofMemV_word ..
 
-/-- Reading a solution of `Ω.transferBase hΩ h` back as a solution of `Ω` keeps its point. -/
+/-- Reading a solution of {lean}`Ω.transferBase hΩ h` back as a solution of {lean}`Ω` keeps its
+point. -/
 @[simp]
 theorem ofTransferBase_point (U : (Ω.transferBase hΩ h).Solution) :
     (U.ofTransferBase hΩ h).point = U.point := by
   ext
   simp
 
-/-- Reading a solution of `Ω.transferBase hΩ h` back as a solution of `Ω` keeps its boundary
-positions. -/
+/-- Reading a solution of {lean}`Ω.transferBase hΩ h` back as a solution of {lean}`Ω` keeps its
+boundary positions. -/
 @[simp]
 theorem ofTransferBase_prefixLength (U : (Ω.transferBase hΩ h).Solution) :
     (U.ofTransferBase hΩ h).prefixLength = U.prefixLength := by
@@ -416,14 +435,15 @@ theorem ofTransferBase_transferBase (U : Ω.Solution) :
     (U.transferBase hΩ h).ofTransferBase hΩ h = U :=
   Solution.ext (by simp)
 
-/-- Reading a solution of `Ω.transferBase hΩ h` back and transferring it recovers the solution. -/
+/-- Reading a solution of {lean}`Ω.transferBase hΩ h` back and transferring it recovers the
+solution. -/
 @[simp]
 theorem transferBase_ofTransferBase (U : (Ω.transferBase hΩ h).Solution) :
     (U.ofTransferBase hΩ h).transferBase hΩ h = U :=
   Solution.ext (by simp)
 
-/-- Reading a solution of `Ω.transferBase hΩ h` back as a solution of `Ω` composes its homomorphism
-with `transferBaseHom`. -/
+/-- Reading a solution of {lean}`Ω.transferBase hΩ h` back as a solution of {lean}`Ω` composes its
+homomorphism with {name}`transferBaseHom`. -/
 theorem ofTransferBase_toHom (U : (Ω.transferBase hΩ h).Solution) :
     (U.ofTransferBase hΩ h).toHom = U.toHom.comp (transferBaseHom hΩ h) := by
   ext k
@@ -432,84 +452,87 @@ theorem ofTransferBase_toHom (U : (Ω.transferBase hΩ h).Solution) :
 
 end Solution
 
-/-- **ET2 on solutions.** If `Ω` is formally consistent and `ψ` is transferable along `μ`, the
-graphical solutions of `Ω` and of `Ω.transferBase hΩ h` are in canonical bijection with identical
-item words. -/
+/-- *ET2 on solutions.* If {lean}`Ω` is formally consistent and {lean}`ψ` is transferable along
+{lean}`μ`, the graphical solutions of {lean}`Ω` and of {lean}`Ω.transferBase hΩ h` are in canonical
+bijection with identical item words. -/
 def solutionEquivTransferBase : Ω.Solution ≃ (Ω.transferBase hΩ h).Solution where
   toFun U := U.transferBase hΩ h
   invFun U := U.ofTransferBase hΩ h
   left_inv := Solution.ofTransferBase_transferBase hΩ h
   right_inv := Solution.transferBase_ofTransferBase hΩ h
 
-/-- `solutionEquivTransferBase` sends `U` to `U.transferBase hΩ h`. -/
+/-- {name}`solutionEquivTransferBase` sends {lean}`U` to {lean}`U.transferBase hΩ h`. -/
 @[simp]
 theorem solutionEquivTransferBase_apply (U : Ω.Solution) :
     solutionEquivTransferBase hΩ h U = U.transferBase hΩ h :=
   (rfl)
 
-/-- The inverse of `solutionEquivTransferBase` sends `U` to `U.ofTransferBase hΩ h`. -/
+/-- The inverse of {name}`solutionEquivTransferBase` sends {lean}`U` to
+{lean}`U.ofTransferBase hΩ h`. -/
 @[simp]
 theorem solutionEquivTransferBase_symm_apply (U : (Ω.transferBase hΩ h).Solution) :
     (solutionEquivTransferBase hΩ h).symm U = U.ofTransferBase hΩ h :=
   (rfl)
 
-/-- The homomorphism `F_{R(Ω′)} → F(A)` of `U.transferBase hΩ h` composed with `transferBaseHom`
-is the homomorphism of `U`. -/
+/-- The homomorphism $`F_{R(\Omega')} \to F(A)` of {lean}`U.transferBase hΩ h` composed with
+{name}`transferBaseHom` is the homomorphism of {lean}`U`. -/
 theorem toHom_comp_transferBaseHom (U : Ω.Solution) :
     (U.transferBase hΩ h).toHom.comp (transferBaseHom hΩ h) = U.toHom := by
   rw [← Solution.ofTransferBase_toHom, Solution.ofTransferBase_transferBase]
 
-/-- If `Ω` has a solution, `Ω.transferBase hΩ h` is formally consistent. -/
+/-- If {lean}`Ω` has a solution, {lean}`Ω.transferBase hΩ h` is formally consistent. -/
 theorem isFormallyConsistent_transferBase_of_nonempty_solution (hne : Nonempty Ω.Solution) :
     (Ω.transferBase hΩ h).IsFormallyConsistent :=
   let ⟨U⟩ := hne
   (U.transferBase hΩ h).isFormallyConsistent
 
 -- `@[expose]` so the index type `.ι` and dependent target family `.target` reduce publicly.
-/-- **ET2 as a transformation.** The transformation of `Ω` given by transferring `ψ` along `μ`,
-keeping `Ω.transferBase hΩ h` as a successor when it is formally consistent. -/
+/-- *ET2 as a transformation.* The transformation of {lean}`Ω` given by transferring {lean}`ψ` along
+{lean}`μ`, keeping {lean}`Ω.transferBase hΩ h` as a successor when it is formally consistent. -/
 @[expose] def transferBaseTransformation : Transformation Ω :=
   Transformation.ofFamily (κ := Unit) (fun _ => Ω.transferBase hΩ h)
     (fun _ => transferBaseHom hΩ h) (fun _ => (transferBaseHom_bijective hΩ h).2)
     (fun U => ⟨(), U.transferBase hΩ h⟩) (fun U => toHom_comp_transferBaseHom hΩ h U)
 
-/-- `transferBaseTransformation` has at most one successor. -/
+/-- {name}`transferBaseTransformation` has at most one successor. -/
 instance : Subsingleton (Ω.transferBaseTransformation hΩ h).ι :=
   inferInstanceAs (Subsingleton { _x : Unit // (Ω.transferBase hΩ h).IsFormallyConsistent })
 
-/-- Every successor of `transferBaseTransformation` is `Ω.transferBase hΩ h`. -/
+/-- Every successor of {name}`transferBaseTransformation` is {lean}`Ω.transferBase hΩ h`. -/
 @[simp]
 theorem transferBaseTransformation_target (i : (Ω.transferBaseTransformation hΩ h).ι) :
     (Ω.transferBaseTransformation hΩ h).target i = Ω.transferBase hΩ h :=
   (rfl)
 
-/-- Every homomorphism of `transferBaseTransformation` is `transferBaseHom hΩ h`. -/
+/-- Every homomorphism of {name}`transferBaseTransformation` is {lean}`transferBaseHom hΩ h`. -/
 @[simp]
 theorem transferBaseTransformation_hom (i : (Ω.transferBaseTransformation hΩ h).ι) :
     (Ω.transferBaseTransformation hΩ h).hom i = transferBaseHom hΩ h :=
   (rfl)
 
-/-- `transferBaseTransformation` transfers every solution `U` to `U.transferBase hΩ h`. -/
+/-- {name}`transferBaseTransformation` transfers every solution {lean}`U` to
+{lean}`U.transferBase hΩ h`. -/
 @[simp]
 theorem transferBaseTransformation_transfer_snd (U : Ω.Solution) :
     ((Ω.transferBaseTransformation hΩ h).transfer U).2 = U.transferBase hΩ h :=
   (rfl)
 
-/-- **ET2 transfers solutions uniquely.** The solution of `Ω.transferBase hΩ h` whose homomorphism
-composed with `transferBaseHom` equals `U.toHom` is `U.transferBase hΩ h`. -/
+/-- *ET2 transfers solutions uniquely.* The solution of {lean}`Ω.transferBase hΩ h` whose
+homomorphism composed with {name}`transferBaseHom` equals {lean}`U.toHom` is
+{lean}`U.transferBase hΩ h`. -/
 theorem toHom_comp_transferBaseHom_eq_iff (U : Ω.Solution) (U' : (Ω.transferBase hΩ h).Solution) :
     U'.toHom.comp (transferBaseHom hΩ h) = U.toHom ↔ U' = U.transferBase hΩ h :=
   ⟨fun heq => (Ω.transferBaseTransformation hΩ h).eq_of_toHom_comp_hom_eq
       ⟨(), U'.isFormallyConsistent⟩ (heq.trans (toHom_comp_transferBaseHom hΩ h U).symm),
     fun hU' => hU' ▸ toHom_comp_transferBaseHom hΩ h U⟩
 
-/-- `transferBaseTransformation` transfers every solution of `Ω` uniquely. -/
+/-- {name}`transferBaseTransformation` transfers every solution of {lean}`Ω` uniquely. -/
 theorem transfersUniquely_transferBaseTransformation :
     (Ω.transferBaseTransformation hΩ h).TransfersUniquely :=
   Transformation.transfersUniquely_of_subsingleton _
 
-/-- `transferBaseTransformation` has a successor if and only if `Ω.transferBase hΩ h` is formally
-consistent. -/
+/-- {name}`transferBaseTransformation` has a successor if and only if {lean}`Ω.transferBase hΩ h` is
+formally consistent. -/
 theorem nonempty_ι_transferBaseTransformation_iff :
     Nonempty (Ω.transferBaseTransformation hΩ h).ι ↔ (Ω.transferBase hΩ h).IsFormallyConsistent :=
   ⟨fun ⟨i⟩ => i.property, fun h' => ⟨⟨(), h'⟩⟩⟩
@@ -520,9 +543,9 @@ end Consistent
 
 section Examples
 
-/-- Six items `h₀, …, h₅`, equal-sign carrier `μ = [0, 3]` and `Δ(μ) = [3, 6]` with boundary
-connections `(1, μ, 4)` and `(2, μ, 5)`, and transfer base `ψ = [0, 2]` with `Δ(ψ) = [4, 6]` and
-interior boundary connection `(1, ψ, 5)`. -/
+/-- Six items $`h_0, \ldots, h_5`, equal-sign carrier $`\mu = [0, 3]` and $`\Delta(\mu) = [3, 6]`
+with boundary connections $`(1, \mu, 4)` and $`(2, \mu, 5)`, and transfer base $`\psi = [0, 2]` with
+$`\Delta(\psi) = [4, 6]` and interior boundary connection $`(1, \psi, 5)`. -/
 private abbrev equalSignExample : GenEq (Fin 2) where
   numItems := 6
   numBases := 4
@@ -566,9 +589,10 @@ example :
   · exact (mem_connections_transferBase hΩ h).2 ⟨(5, 3, 1), by decide,
       by rw [equalSignExample.transferConnection_of_eq_dual (ψ := 2) (by decide) (by decide), ht1]⟩
 
-/-- Five items `h₀, …, h₄`, opposite-sign carrier `μ = [0, 2]` (`+1`) and `Δ(μ) = [2, 4]` (`-1`)
-with boundary connection `(1, μ, 3)`, and transfer base `ψ = [0, 1]` (`+1`) with `Δ(ψ) = [4, 5]`
-(`+1`). Its equations are `h₀h₁ = (h₂h₃)⁻¹`, `h₀ = h₃⁻¹` and `h₀ = h₄`. -/
+/-- Five items $`h_0, \ldots, h_4`, opposite-sign carrier $`\mu = [0, 2]` ($`+1`) and
+$`\Delta(\mu) = [2, 4]` ($`-1`) with boundary connection $`(1, \mu, 3)`, and transfer base
+$`\psi = [0, 1]` ($`+1`) with $`\Delta(\psi) = [4, 5]` ($`+1`). Its equations are
+$`h_0h_1 = (h_2h_3)^{-1}`, $`h_0 = h_3^{-1}` and $`h_0 = h_4`. -/
 private abbrev oppSignExample : GenEq (Fin 2) where
   numItems := 5
   numBases := 4
@@ -583,7 +607,8 @@ private abbrev oppSignExample : GenEq (Fin 2) where
   bounds_of_mem_connections := by simp
   dual_mem_connections := by simp
 
-/-- The graphical solution `(a, b, b⁻¹, a⁻¹, a)` (with `a = 0` and `b = 1`) of `oppSignExample`. -/
+/-- The graphical solution $`(a, b, b^{-1}, a^{-1}, a)` (with $`a = 0` and $`b = 1`) of
+{name}`oppSignExample`. -/
 private def oppSignSolution : oppSignExample.Solution where
   word := ![[(0, true)], [(1, true)], [(1, false)], [(0, false)], [(0, true)]]
   isReduced_word := by unfold FreeGroup.IsReduced; decide
@@ -627,11 +652,12 @@ example :
     (oppSignSolution.transferBase hΩ h).isFormallyConsistent,
     oppSignSolution.transferBase hΩ h, Solution.transferBase_word hΩ h oppSignSolution⟩
 
-/-- Four items `h₀, …, h₃`, opposite-sign carrier `μ = [0, 2]` (`+1`) and `Δ(μ) = [2, 4]` (`-1`)
-with boundary connection `(1, μ, 3)` (`h₀ = h₃⁻¹`), and transfer base `ψ = [0, 1]` (`+1`) with
-`Δ(ψ) = [3, 4]` (`+1`) (`h₀ = h₃`). This equation is formally consistent, yet transferring `ψ`
-along `μ` places `ψ` at `[3, 4]` with sign `-1` on top of `Δ(ψ) = [3, 4]` (`+1`), breaking formal
-consistency and witnessing that `Ω` has no graphical solution. -/
+/-- Four items $`h_0, \ldots, h_3`, opposite-sign carrier $`\mu = [0, 2]` ($`+1`) and
+$`\Delta(\mu) = [2, 4]` ($`-1`) with boundary connection $`(1, \mu, 3)` ($`h_0 = h_3^{-1}`), and
+transfer base $`\psi = [0, 1]` ($`+1`) with $`\Delta(\psi) = [3, 4]` ($`+1`) ($`h_0 = h_3`). This
+equation is formally consistent, yet transferring $`\psi` along $`\mu` places $`\psi` at $`[3, 4]`
+with sign $`-1` on top of $`\Delta(\psi) = [3, 4]` ($`+1`), breaking formal consistency and
+witnessing that $`\Omega` has no graphical solution. -/
 private abbrev inconsistentAfterTransfer : GenEq (Fin 2) where
   numItems := 4
   numBases := 4

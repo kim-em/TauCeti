@@ -9,48 +9,55 @@ public import TauCeti.Combinatorics.SimpleGraph.Cohomology.Flag
 public import TauCeti.GroupTheory.ConedOffCayleyGraph
 public import TauCeti.GroupTheory.RelativelyFinitelyPresented
 import Mathlib.GroupTheory.RegularWreathProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The flag complex of the coned-off Cayley graph of a relative presentation
 
-Let `G` be finitely presented relative to a family `ℋ` of subgroups: for a finite family `Ω` of
-elements of `G`, the natural homomorphism `F(Ω) ∗ (∗_{H ∈ ℋ} H) → G` is onto and its kernel is
-the normal closure of a finite set `R` of relators. Guirardel and Levitt realise `G` as the
-fundamental group of a two-complex: complexes `Y_H` with fundamental group `H`, joined by an edge
-to a vertex `u`, a loop at `u` for each element of `Ω`, and a disc glued along each relator. In its
-universal cover the lifts of `Y_H` correspond to the left cosets `g H`.
+Let $`G` be finitely presented relative to a family $`\mathcal{H}` of subgroups: for a finite family
+$`\Omega` of elements of $`G`, the natural homomorphism
+$`F(\Omega) \ast \left(\ast_{H \in \mathcal{H}} H\right) \to G` is onto and its kernel is the normal
+closure of a finite set $`R` of relators. Guirardel and Levitt realise $`G` as the fundamental group
+of a two-complex: complexes $`Y_H` with fundamental group $`H`, joined by an edge to a vertex $`u`,
+a loop at $`u` for each element of $`\Omega`, and a disc glued along each relator. In its universal
+cover the lifts of $`Y_H` correspond to the left cosets $`g H`.
 
-The coned-off Cayley graph `TauCeti.Group.conedOffCayleyGraph A ℋ` replaces this universal cover
-in Dunwoody's track arguments: every lift of `Y_H` is coned off to the vertex `g H`, and every
-relator disc is triangulated by a fan of triangles. For this, `A` is taken to consist of the
-images of the generators in `Ω`, of the letters (generators, their inverses and elements of the
-subgroups in `ℋ`) and of all prefixes of words representing the relators. The main result is that
-for some finite `A` the graph is connected and the first cohomology of its flag complex vanishes,
-for every coefficient group: with coefficients `ℤ/2` this is the hypothesis `H¹(K; ℤ/2) = 0` of
-Dunwoody's almost finitely presented groups, under which every track separates.
+The coned-off Cayley graph {name}`TauCeti.Group.conedOffCayleyGraph` of A and ℋ replaces this
+universal cover in Dunwoody's track arguments: every lift of $`Y_H` is coned off to the vertex
+$`g H`, and every relator disc is triangulated by a fan of triangles. For this, $`A` is taken to
+consist of the images of the generators in $`\Omega`, of the letters (generators, their inverses and
+elements of the subgroups in $`\mathcal{H}`) and of all prefixes of words representing the relators.
+The main result is that for some finite $`A` the graph is connected and the first cohomology of its
+flag complex vanishes, for every coefficient group: with coefficients $`\mathbb{Z}/2` this is the
+hypothesis $`H^1(K; \mathbb{Z}/2) = 0` of Dunwoody's almost finitely presented groups, under which
+every track separates.
 
 ## Main results
 
-* `IsFinitelyPresentedRel.exists_finite_hasTrivialFlagFirstCohomology_conedOffCayleyGraph`:
-  if `G` is finitely presented relative to `ℋ`, then for some finite `A` the coned-off Cayley graph
-  is connected and the first cohomology of its flag complex vanishes with every coefficient group.
+* {forward (full := TauCeti.Group.IsFinitelyPresentedRel.exists_finite_hasTrivialFlagFirstCohomology_conedOffCayleyGraph)}`IsFinitelyPresentedRel.exists_finite_hasTrivialFlagFirstCohomology_conedOffCayleyGraph`:
+  if $`G` is finitely presented relative to $`\mathcal{H}`, then for some finite $`A` the coned-off
+  Cayley graph is connected and the first cohomology of its flag complex vanishes with every
+  coefficient group.
 
 ## Implementation notes
 
-A cocycle `z` with values in `M` is integrated along the words of `F(Ω) ∗ (∗_{H ∈ ℋ} H)`: reading
-a word from a vertex `g` adds up the values of `z` along the corresponding path, a letter of a
-subgroup `H` being read through the cone vertex `g H`. The values for all starting points and the
-image in `G` form a homomorphism to the regular wreath product `Multiplicative M ≀ᵣ G`. Along a word
-whose letters and prefixes have images in `A`, the integral from `g` is the value of `z` on the
-edge from `g` to the endpoint, by the cocycle relation on the triangles of the fan; so the
-homomorphism kills the relators, hence the kernel of the natural homomorphism, and the integral
-from `1` is a potential for `z`.
+A cocycle $`z` with values in $`M` is integrated along the words of
+$`F(\Omega) \ast \left(\ast_{H \in \mathcal{H}} H\right)`: reading a word from a vertex $`g` adds up
+the values of $`z` along the corresponding path, a letter of a subgroup $`H` being read through the
+cone vertex $`g H`. The values for all starting points and the image in $`G` form a homomorphism to
+the regular wreath product {forward_lean}`Multiplicative M ≀ᵣ G`. Along a word whose letters and
+prefixes have images in $`A`, the integral from $`g` is the value of $`z` on the edge from $`g` to
+the endpoint, by the cocycle relation on the triangles of the fan; so the homomorphism kills the
+relators, hence the kernel of the natural homomorphism, and the integral from $`1` is a potential
+for $`z`.
 
 ## References
 
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §2.5: the
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §2.5: the
   two-complex of a relative finite presentation, before the proof of Proposition 2.24.
-* M. J. Dunwoody, *The accessibility of finitely presented groups*, Invent. Math. 81 (1985),
+* M. J. Dunwoody, _The accessibility of finitely presented groups_, Invent. Math. 81 (1985),
   449–457, §1 (almost finitely presented groups).
 -/
 
@@ -387,9 +394,10 @@ private theorem exists_finite_isFan {n : ℕ} {φ : FreeGroup (Fin n) →* G}
 
 namespace IsFinitelyPresentedRel
 
-/-- **The two-complex of a relative finite presentation.** If `G` is finitely presented relative
-to `ℋ`, then there is a finite set `A` of elements of `G` for which the coned-off Cayley graph is
-connected and the first cohomology of its flag complex vanishes, with every coefficient group. -/
+/-- *The two-complex of a relative finite presentation.* If {lean}`G` is finitely presented relative
+to {lean}`ℋ`, then there is a finite set $`A` of elements of {lean}`G` for which the coned-off
+Cayley graph is connected and the first cohomology of its flag complex vanishes, with every
+coefficient group. -/
 theorem exists_finite_hasTrivialFlagFirstCohomology_conedOffCayleyGraph
     (h : IsFinitelyPresentedRel ℋ) :
     ∃ A : Set G, A.Finite ∧ (conedOffCayleyGraph A ℋ).Connected ∧ ∀ (M : Type*) [AddCommGroup M],

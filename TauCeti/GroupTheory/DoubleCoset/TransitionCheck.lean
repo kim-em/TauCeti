@@ -7,15 +7,17 @@ module
 
 public import TauCeti.GroupTheory.DoubleCoset.Cover
 
+set_option doc.verso true
+
 /-!
 # Checking double-coset transitions using subgroup normal forms
 
-A proposed double-coset cover `H wᵢ H` can be certified without enumerating the ambient group.
-Supply a finite normal form `a : κ → H` covering the subgroup, and, for each signed generator,
-normal form and cell, a target cell and two correction elements of `H`. The checker verifies
-` s a(t) wᵢ = l wⱼ r ` in the actual group and checks that the distinguished representative is
-one. Its soundness theorem proves coverage; the intersection-index bounds of
-`Subgroup.index_le_sum_of_doubleCoset_cover` then give the subgroup index.
+A proposed double-coset cover $`H w_i H` can be certified without enumerating the ambient group.
+Supply a finite normal form $`a : \kappa \to H` covering the subgroup, and, for each signed
+generator, normal form and cell, a target cell and two correction elements of $`H`. The checker
+verifies $`s a(t) w_i = l w_j r` in the actual group and checks that the distinguished
+representative is one. Its soundness theorem proves coverage; the intersection-index bounds of
+{name}`Subgroup.index_le_sum_of_doubleCoset_cover` then give the subgroup index.
 
 The normal form need not be injective. Its surjectivity must be proved independently, for example
 by collection in a power-conjugate presentation. Neither that surjectivity nor a transition
@@ -25,7 +27,7 @@ normal forms may be handled symbolically rather than by evaluating the Boolean c
 
 ## References
 
-* D. F. Holt, B. Eick, E. A. O'Brien, *Handbook of Computational Group Theory*, Chapter 5
+* D. F. Holt, B. Eick, E. A. O'Brien, _Handbook of Computational Group Theory_, Chapter 5
   (subgroup-based coset enumeration).
 -/
 
@@ -37,9 +39,10 @@ namespace Subgroup
 
 variable {G α ι κ : Type*} [Group G]
 
-/-- Check double-coset transitions on a finite subgroup normal form. The Boolean sign is `true`
-for a generator and `false` for its inverse. A correction triple `(l, j, r)` certifies membership
-in `H wⱼ H`, using Mathlib's multiplication order, including for permutation groups. -/
+/-- Check double-coset transitions on a finite subgroup normal form. The Boolean sign is
+{name}`true` for a generator and {name}`false` for its inverse. A correction triple $`(l, j, r)`
+certifies membership in $`H w_j H`, using Mathlib's multiplication order, including for permutation
+groups. -/
 @[expose] def checkDoubleCosetTransitions [Fintype α] [Fintype ι] [Fintype κ] [DecidableEq G]
     (H : Subgroup G) (g : α → G) (w : ι → G) (a : κ → H) (root : ι)
     (correction : α → Bool → κ → ι → H × ι × H) : Bool :=
@@ -89,8 +92,8 @@ theorem exists_mem_doubleCoset_of_normalForm_transitions (H : Subgroup G) (g : �
       have hu' : (g u)⁻¹ = s := by rw [hu, inv_inv]
       simpa [hu'] using step u false
 
-/-- An accepted transition check and a proved subgroup normal form certify double-coset
-coverage. Equalities must be checked in `G`, not merely in a homomorphic image of `G`. -/
+/-- An accepted transition check and a proved subgroup normal form certify double-coset coverage.
+Equalities must be checked in {lean}`G`, not merely in a homomorphic image of {lean}`G`. -/
 theorem exists_mem_doubleCoset_of_checkDoubleCosetTransitions
     [Fintype α] [Fintype ι] [Fintype κ] [DecidableEq G]
     (H : Subgroup G) (g : α → G) (w : ι → G) (a : κ → H) (root : ι)

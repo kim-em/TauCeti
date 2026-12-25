@@ -7,27 +7,31 @@ module
 
 public import Mathlib.GroupTheory.Coprod.Basic
 import Mathlib.Data.List.Chain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced words in a free product
 
-An element of the free product `M ∗ N` is the image under `Monoid.Coprod.mk` of a word in the
-letters `M ⊕ N`. A word is *reduced* when none of its letters is `1` and consecutive letters lie in
-different factors. Every element of `M ∗ N` is the image of a reduced word: merging adjacent letters
-of the same factor and deleting letters equal to `1` reduces any word. This is the existence part of
-the normal form theorem for free products. It holds for factors that are only `MulOneClass`es:
-adjacent letters are merged in the free monoid `FreeMonoid (M ⊕ N)`, which is associative.
+An element of the free product $`M * N` is the image under {name}`Monoid.Coprod.mk` of a word in the
+letters $`M \oplus N`. A word is _reduced_ when none of its letters is $`1` and consecutive letters
+lie in different factors. Every element of $`M * N` is the image of a reduced word: merging adjacent
+letters of the same factor and deleting letters equal to $`1` reduces any word. This is the
+existence part of the normal form theorem for free products. It holds for factors that are only
+{name}`MulOneClass`es: adjacent letters are merged in the free monoid
+{forward_lean}`FreeMonoid (M ⊕ N)`, which is associative.
 
 ## Main results
 
-* `Monoid.Coprod.inl_mul_inl_mul`, `Monoid.Coprod.inr_mul_inr_mul`: adjacent letters of the same
-  factor merge.
-* `Monoid.Coprod.exists_reduced_list_mk_eq`: every element of `M ∗ N` is the image of a reduced
-  word.
+* {forward}`Monoid.Coprod.inl_mul_inl_mul`, {forward}`Monoid.Coprod.inr_mul_inr_mul`: adjacent
+  letters of the same factor merge.
+* {forward}`Monoid.Coprod.exists_reduced_list_mk_eq`: every element of $`M * N` is the image of a
+  reduced word.
 
 ## References
 
-* R. C. Lyndon, P. E. Schupp, *Combinatorial group theory*, Springer, 1977, Chapter IV, §1
+* R. C. Lyndon, P. E. Schupp, _Combinatorial group theory_, Springer, 1977, Chapter IV, §1
   (the normal form theorem for free products).
 -/
 
@@ -37,22 +41,24 @@ namespace Monoid.Coprod
 
 variable {M N : Type*} [MulOneClass M] [MulOneClass N]
 
-/-- Two letters of `M` merge: `inl m * (inl m' * x) = inl (m * m') * x`. For `MulOneClass` factors
-this is not an instance of `mul_assoc`: Mathlib makes `M ∗ N` a monoid only when `M` and `N` are. -/
+/-- Two letters of {lean}`M` merge: {lean}`inl m * (inl m' * x) = inl (m * m') * x`. For
+{name}`MulOneClass` factors this is not an instance of {name}`mul_assoc`: Mathlib makes $`M * N` a
+monoid only when {lean}`M` and {lean}`N` are. -/
 theorem inl_mul_inl_mul (m m' : M) (x : M ∗ N) : inl m * (inl m' * x) = inl (m * m') * x := by
   -- Reassociate in the free monoid `FreeMonoid (M ⊕ N)`.
   obtain ⟨w, rfl⟩ := mk_surjective x
   rw [map_mul inl, ← mk_of_inl, ← mk_of_inl (N := N) m']
   simp only [← map_mul, mul_assoc]
 
-/-- Two letters of `N` merge: `inr n * (inr n' * x) = inr (n * n') * x`. For `MulOneClass` factors
-this is not an instance of `mul_assoc`: Mathlib makes `M ∗ N` a monoid only when `M` and `N` are. -/
+/-- Two letters of {lean}`N` merge: {lean}`inr n * (inr n' * x) = inr (n * n') * x`. For
+{name}`MulOneClass` factors this is not an instance of {name}`mul_assoc`: Mathlib makes $`M * N` a
+monoid only when {lean}`M` and {lean}`N` are. -/
 theorem inr_mul_inr_mul (n n' : N) (x : M ∗ N) : inr n * (inr n' * x) = inr (n * n') * x := by
   obtain ⟨w, rfl⟩ := mk_surjective x
   rw [map_mul inr, ← mk_of_inr, ← mk_of_inr (M := M) n']
   simp only [← map_mul, mul_assoc]
 
-/-- Left multiplication by a letter of `M` preserves the images of reduced words. -/
+/-- Left multiplication by a letter of {lean}`M` preserves the images of reduced words. -/
 private theorem exists_reduced_list_mk_eq_inl_mul (m : M) {L : List (M ⊕ N)}
     (hc : (L.map Sum.isRight).IsChain (· ≠ ·)) (h₁ : Sum.inl 1 ∉ L) (h₂ : Sum.inr 1 ∉ L) :
     ∃ L' : List (M ⊕ N), (L'.map Sum.isRight).IsChain (· ≠ ·) ∧ Sum.inl 1 ∉ L' ∧
@@ -75,7 +81,7 @@ private theorem exists_reduced_list_mk_eq_inl_mul (m : M) {L : List (M ⊕ N)}
     · exact ⟨.inl m :: .inr n :: L, by simpa using hc, by simp_all [Ne.symm hm],
         by simpa using h₂, by simp [FreeMonoid.ofList_cons]⟩
 
-/-- Left multiplication by a letter of `N` preserves the images of reduced words. -/
+/-- Left multiplication by a letter of {lean}`N` preserves the images of reduced words. -/
 private theorem exists_reduced_list_mk_eq_inr_mul (n : N) {L : List (M ⊕ N)}
     (hc : (L.map Sum.isRight).IsChain (· ≠ ·)) (h₁ : Sum.inl 1 ∉ L) (h₂ : Sum.inr 1 ∉ L) :
     ∃ L' : List (M ⊕ N), (L'.map Sum.isRight).IsChain (· ≠ ·) ∧ Sum.inl 1 ∉ L' ∧
@@ -98,8 +104,8 @@ private theorem exists_reduced_list_mk_eq_inr_mul (n : N) {L : List (M ⊕ N)}
     · exact ⟨.inr n :: .inl m :: L, by simpa using hc, by simpa using h₁,
         by simp_all [Ne.symm hn], by simp [FreeMonoid.ofList_cons]⟩
 
-/-- **Reduced words in a free product.** Every element of `M ∗ N` is the image of a word in the
-letters `M ⊕ N` none of whose letters is `1` and whose consecutive letters lie in different
+/-- *Reduced words in a free product.* Every element of $`M * N` is the image of a word in the
+letters $`M \oplus N` none of whose letters is $`1` and whose consecutive letters lie in different
 factors. -/
 theorem exists_reduced_list_mk_eq (x : M ∗ N) :
     ∃ L : List (M ⊕ N), (L.map Sum.isRight).IsChain (· ≠ ·) ∧ Sum.inl 1 ∉ L ∧ Sum.inr 1 ∉ L ∧

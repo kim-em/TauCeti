@@ -9,48 +9,57 @@ public import Mathlib.Data.Nat.Factorization.Basic
 public import TauCeti.GroupTheory.Cusp.ObstructionPair
 import TauCeti.Algebra.Group.Subgroup.ZPowers
 import TauCeti.GroupTheory.PGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Square subgroups from cusp automorphisms and the `ℓ`-adic bound on `m′_c`
+# Square subgroups from cusp automorphisms and the $`\mathcal{l}`-adic bound on $`m'_c`
 
-Let `G` be a finite group, `ℓ` a prime, and suppose that every proper normal subgroup of `G` has
-order prime to `ℓ` (for instance `G` nonabelian simple). Chen shows that a cusp automorphism of
-`ℓ`-power order forces a large abelian subgroup: if `(u, h)` is a generating pair with
-`⁅u, h⁆ ≠ 1` and `z ∈ A(G, u, h)` has order `ℓ ^ k`, then `G` contains a subgroup isomorphic to
-`ℤ/ℓ^k × ℤ/ℓ^k`. Applied to the marked cusp stabilizers defining the cusp vertical exponent
-`m′_c`, this bounds the `ℓ`-adic valuation of `m′_c` by half that of `|G|`. Together with the
-bound `v_ℓ(|c|) + v_ℓ(d′_c) ≤ v_ℓ(|G|)` on the centralizer quotient order `d′_c`, these are the
-group-theoretic bounds on the obstruction pair `(m′_c, d′_c)` of Chen's combinatorial congruence
-which, combined with bounds on abelian subgroups of simple groups, give congruences for the
-degrees of the components of moduli of elliptic `G`-level structures.
+Let $`G` be a finite group, $`\mathcal{l}` a prime, and suppose that every proper normal subgroup of
+$`G` has order prime to $`\mathcal{l}` (for instance $`G` nonabelian simple). Chen shows that a cusp
+automorphism of $`\mathcal{l}`-power order forces a large abelian subgroup: if $`(u, h)` is a
+generating pair with $`[u, h] \ne 1` and $`z \in A(G, u, h)` has order $`\mathcal{l}^k`, then $`G`
+contains a subgroup isomorphic to $`\mathbb{Z}/\mathcal{l}^k \times \mathbb{Z}/\mathcal{l}^k`.
+Applied to the marked cusp stabilizers defining the cusp vertical exponent $`m'_c`, this bounds the
+$`\mathcal{l}`-adic valuation of $`m'_c` by half that of $`|G|`. Together with the bound
+$`v_{\mathcal{l}}(|c|) + v_{\mathcal{l}}(d'_c) \le v_{\mathcal{l}}(|G|)` on the centralizer quotient
+order $`d'_c`, these are the group-theoretic bounds on the obstruction pair $`(m'_c, d'_c)` of
+Chen's combinatorial congruence which, combined with bounds on abelian subgroups of simple groups,
+give congruences for the degrees of the components of moduli of elliptic $`G`-level structures.
 
-The argument: `|A(G, u, h)|` divides `|Z(G)| * orderOf u`, and `Z(G)` is a proper normal subgroup,
-so `ℓ ^ k` divides `orderOf u`. The intersection `⟨u⟩ ∩ ⟨h⁻¹ u h⟩` is normal in `G`
-(`TauCeti.normal_zpowers_inf_zpowers_conj`) and proper, so it has order prime to `ℓ`. The
-subgroups of the cyclic `ℓ`-group `⟨z⟩` are totally ordered, so one of `⟨z⟩ ∩ ⟨u⟩` and
-`⟨z⟩ ∩ ⟨h⁻¹ u h⟩` lies in that intersection and has order prime to `ℓ`. The subgroup of order
-`ℓ ^ k` of the corresponding cyclic group commutes with `z` and meets `⟨z⟩` trivially, so together
-with `z` it generates `ℤ/ℓ^k × ℤ/ℓ^k`.
+The argument: $`|A(G, u, h)|` divides $`|Z(G)| \cdot \operatorname{orderOf}(u)`, and $`Z(G)` is a
+proper normal subgroup, so $`\mathcal{l}^k` divides $`\operatorname{orderOf}(u)`. The intersection
+$`\langle u\rangle \cap \langle h^{-1} u h\rangle` is normal in $`G`
+({forward}`TauCeti.normal_zpowers_inf_zpowers_conj`) and proper, so it has order prime to
+$`\mathcal{l}`. The subgroups of the cyclic $`\mathcal{l}`-group $`\langle z\rangle` are totally
+ordered, so one of $`\langle z\rangle \cap \langle u\rangle` and
+$`\langle z\rangle \cap \langle h^{-1} u h\rangle` lies in that intersection and has order prime to
+$`\mathcal{l}`. The subgroup of order $`\mathcal{l}^k` of the corresponding cyclic group commutes
+with $`z` and meets $`\langle z\rangle` trivially, so together with $`z` it generates
+$`\mathbb{Z}/\mathcal{l}^k \times \mathbb{Z}/\mathcal{l}^k`.
 
 ## Main results
 
-* `TauCeti.normal_zpowers_inf_zpowers_conj`: for a generating pair `(u, h)` with `u` of finite
-  order, `⟨u⟩ ∩ ⟨h⁻¹ * u * h⟩` is a normal subgroup.
-* `TauCeti.exists_mulEquiv_zmod_prod_of_mem_cuspAutomorphismGroup`: a cusp automorphism of order
-  `ℓ ^ k` of a noncommuting generating pair produces a subgroup isomorphic to
-  `ℤ/ℓ^k × ℤ/ℓ^k`.
-* `TauCeti.exists_mulEquiv_zmod_prod_of_pow_dvd_cuspVerticalExponent`: if `ℓ ^ k` divides `m′_c`,
-  then `G` contains a subgroup isomorphic to `ℤ/ℓ^k × ℤ/ℓ^k`;
-  `TauCeti.pow_two_mul_dvd_card_of_pow_dvd_cuspVerticalExponent`: hence `ℓ ^ (2 * k)` divides
-  `|G|`.
-* `TauCeti.two_mul_factorization_cuspVerticalExponent_le`: `2 * v_ℓ(m′_c) ≤ v_ℓ(|G|)`.
-* `TauCeti.factorization_orderOf_add_factorization_centralizerQuotientOrder_le`:
-  `v_ℓ(|c|) + v_ℓ(d′_c) ≤ v_ℓ(|G|)`.
+* {forward}`TauCeti.normal_zpowers_inf_zpowers_conj`: for a generating pair $`(u, h)` with $`u` of
+  finite order, $`\langle u\rangle \cap \langle h^{-1} \cdot u \cdot h\rangle` is a normal subgroup.
+* {forward}`TauCeti.exists_mulEquiv_zmod_prod_of_mem_cuspAutomorphismGroup`: a cusp automorphism of
+  order $`\mathcal{l}^k` of a noncommuting generating pair produces a subgroup isomorphic to
+  $`\mathbb{Z}/\mathcal{l}^k \times \mathbb{Z}/\mathcal{l}^k`.
+* {forward}`TauCeti.exists_mulEquiv_zmod_prod_of_pow_dvd_cuspVerticalExponent`: if $`\mathcal{l}^k`
+  divides $`m'_c`, then $`G` contains a subgroup isomorphic to
+  $`\mathbb{Z}/\mathcal{l}^k \times \mathbb{Z}/\mathcal{l}^k`;
+  {forward}`TauCeti.pow_two_mul_dvd_card_of_pow_dvd_cuspVerticalExponent`: hence
+  $`\mathcal{l}^{2 \cdot k}` divides $`|G|`.
+* {forward}`TauCeti.two_mul_factorization_cuspVerticalExponent_le`:
+  $`2 \cdot v_{\mathcal{l}}(m'_c) \le v_{\mathcal{l}}(|G|)`.
+* {forward}`TauCeti.factorization_orderOf_add_factorization_centralizerQuotientOrder_le`:
+  $`v_{\mathcal{l}}(|c|) + v_{\mathcal{l}}(d'_c) \le v_{\mathcal{l}}(|G|)`.
 
 ## References
 
-* W. Y. Chen, *Nonabelian level structures, Nielsen equivalence, and Markoff triples*,
-  Ann. of Math. (2) 199 (2024), 301–443; Lemmas 4.12.1 and 4.12.2 (in the case `j = 0`) and
+* W. Y. Chen, _Nonabelian level structures, Nielsen equivalence, and Markoff triples_,
+  Ann. of Math. (2) 199 (2024), 301–443; Lemmas 4.12.1 and 4.12.2 (in the case $`j = 0`) and
   Corollary 4.12.4(a).
 -/
 
@@ -64,9 +73,10 @@ open Subgroup
 
 variable {G : Type*} [Group G] {u h z : G}
 
-/-- **Chen's Lemma 4.12.1.** For a generating pair `(u, h)` with `u` of finite order, the
-intersection `⟨u⟩ ∩ ⟨h⁻¹ * u * h⟩` is normal in `G`. It is centralized by `u`, and conjugation by
-`h⁻¹` carries it to a subgroup of the finite cyclic group `⟨h⁻¹ * u * h⟩` of the same order. -/
+/-- *Chen's Lemma 4.12.1.* For a generating pair $`(u, h)` with {lean}`u` of finite order, the
+intersection $`\langle u\rangle \cap \langle h^{-1} \cdot u \cdot h\rangle` is normal in {lean}`G`.
+It is centralized by {lean}`u`, and conjugation by $`h^{-1}` carries it to a subgroup of the finite
+cyclic group $`\langle h^{-1} \cdot u \cdot h\rangle` of the same order. -/
 theorem normal_zpowers_inf_zpowers_conj (hu : IsOfFinOrder u) (hgen : closure {u, h} = ⊤) :
     (zpowers u ⊓ zpowers (h⁻¹ * u * h)).Normal := by
   have : Finite ↥(zpowers u ⊓ zpowers (h⁻¹ * u * h)) :=
@@ -85,9 +95,10 @@ theorem normal_zpowers_inf_zpowers_conj (hu : IsOfFinOrder u) (hgen : closure {u
     exact ((eq_iff_card_eq_of_le_zpowers inf_le_right (hmap ▸ map_mono inf_le_left)).mpr
       (card_map_of_injective (MulAut.conj h⁻¹).injective).symm).symm
 
-/-- The choice of cyclic factor: for a generating pair `(u, h)` with `⁅u, h⁆ ≠ 1` and a cusp
-automorphism `z` of `ℓ`-power order, one of `u` and `h⁻¹ * u * h` commutes with `z`, has the
-order of `u`, and generates a cyclic group meeting `⟨z⟩` in a subgroup of order prime to `ℓ`. -/
+/-- The choice of cyclic factor: for a generating pair $`(u, h)` with {lean}`⁅u, h⁆ ≠ 1` and a cusp
+automorphism {lean}`z` of {lean}`ℓ`-power order, one of {lean}`u` and $`h^{-1} \cdot u \cdot h`
+commutes with {lean}`z`, has the order of {lean}`u`, and generates a cyclic group meeting
+$`\langle z\rangle` in a subgroup of order prime to {lean}`ℓ`. -/
 private theorem exists_commute_not_dvd_card_zpowers_inf [Finite G] {ℓ k : ℕ} (hℓ : ℓ.Prime)
     (hN : ∀ N : Subgroup G, N.Normal → N ≠ ⊤ → ¬ ℓ ∣ Nat.card N)
     (hgen : closure {u, h} = ⊤) (hcomm : ¬ Commute u h) (hz : z ∈ cuspAutomorphismGroup u h)
@@ -120,10 +131,11 @@ private theorem exists_commute_not_dvd_card_zpowers_inf [Finite G] {ℓ k : ℕ}
     refine ⟨h⁻¹ * u * h, ?_, by simpa using (MulAut.conj h⁻¹).orderOf_eq u, key _ _ hle hNℓ⟩
     simpa [mul_assoc] using (commute_inv_mul_inv_mul_of_mem_cuspAutomorphismGroup hz).inv_right
 
-/-- **Chen's Lemma 4.12.2**, in the case `j = 0`. Let `ℓ` be a prime such that every proper normal
-subgroup of the finite group `G` has order prime to `ℓ`, and let `(u, h)` be a generating pair
-with `⁅u, h⁆ ≠ 1`. If a cusp automorphism `z ∈ A(G, u, h)` has order `ℓ ^ k`, then `G` contains a
-subgroup isomorphic to `ℤ/ℓ^k × ℤ/ℓ^k`. -/
+/-- *Chen's Lemma 4.12.2*, in the case $`j = 0`. Let {lean}`ℓ` be a prime such that every proper
+normal subgroup of the finite group {lean}`G` has order prime to {lean}`ℓ`, and let $`(u, h)` be a
+generating pair with {lean}`⁅u, h⁆ ≠ 1`. If a cusp automorphism $`z \in A(G, u, h)` has order
+$`\mathcal{l}^k`, then {lean}`G` contains a subgroup isomorphic to
+$`\mathbb{Z}/\mathcal{l}^k \times \mathbb{Z}/\mathcal{l}^k`. -/
 theorem exists_mulEquiv_zmod_prod_of_mem_cuspAutomorphismGroup [Finite G] {ℓ k : ℕ}
     (hℓ : ℓ.Prime) (hN : ∀ N : Subgroup G, N.Normal → N ≠ ⊤ → ¬ ℓ ∣ Nat.card N)
     (hgen : closure {u, h} = ⊤) (huh : ⁅u, h⁆ ≠ 1) (hz : z ∈ cuspAutomorphismGroup u h)
@@ -159,10 +171,10 @@ theorem exists_mulEquiv_zmod_prod_of_mem_cuspAutomorphismGroup [Finite G] {ℓ k
   rw [hzk, hw] at e
   exact ⟨_, ⟨e⟩⟩
 
-/-- **Square subgroups from cusp stabilizers** (Chen, Lemma 4.12.2 with `j = 0`). Let `ℓ` be a
-prime such that every proper normal subgroup of the finite group `G` has order prime to `ℓ`. If
-`ℓ ^ k` divides the cusp vertical exponent `m′_c`, then `G` contains a subgroup isomorphic to
-`ℤ/ℓ^k × ℤ/ℓ^k`. -/
+/-- *Square subgroups from cusp stabilizers* (Chen, Lemma 4.12.2 with $`j = 0`). Let {lean}`ℓ` be a
+prime such that every proper normal subgroup of the finite group {lean}`G` has order prime to
+{lean}`ℓ`. If $`\mathcal{l}^k` divides the cusp vertical exponent $`m'_c`, then {lean}`G` contains a
+subgroup isomorphic to $`\mathbb{Z}/\mathcal{l}^k \times \mathbb{Z}/\mathcal{l}^k`. -/
 theorem exists_mulEquiv_zmod_prod_of_pow_dvd_cuspVerticalExponent [Finite G] {ℓ k : ℕ}
     (hℓ : ℓ.Prime) (hN : ∀ N : Subgroup G, N.Normal → N ≠ ⊤ → ¬ ℓ ∣ Nat.card N) {c : G}
     (hk : ℓ ^ k ∣ cuspVerticalExponent c) :
@@ -197,8 +209,9 @@ theorem exists_mulEquiv_zmod_prod_of_pow_dvd_cuspVerticalExponent [Finite G] {�
   exact exists_mulEquiv_zmod_prod_of_mem_cuspAutomorphismGroup hℓ hN hgen huh
     (pow_mem (mem_cuspMarkedStabilizer.mp hx).1 q) hy
 
-/-- If `ℓ ^ k` divides the cusp vertical exponent `m′_c`, where `ℓ` is a prime and every proper
-normal subgroup of the finite group `G` has order prime to `ℓ`, then `ℓ ^ (2 * k)` divides `|G|`. -/
+/-- If $`\mathcal{l}^k` divides the cusp vertical exponent $`m'_c`, where {lean}`ℓ` is a prime and
+every proper normal subgroup of the finite group {lean}`G` has order prime to {lean}`ℓ`, then
+$`\mathcal{l}^{2 \cdot k}` divides $`|G|`. -/
 theorem pow_two_mul_dvd_card_of_pow_dvd_cuspVerticalExponent [Finite G] {ℓ k : ℕ}
     (hℓ : ℓ.Prime) (hN : ∀ N : Subgroup G, N.Normal → N ≠ ⊤ → ¬ ℓ ∣ Nat.card N) {c : G}
     (hk : ℓ ^ k ∣ cuspVerticalExponent c) : ℓ ^ (2 * k) ∣ Nat.card G := by
@@ -208,16 +221,18 @@ theorem pow_two_mul_dvd_card_of_pow_dvd_cuspVerticalExponent [Finite G] {ℓ k :
       Nat.card_zmod, two_mul, pow_add]
   exact hH ▸ card_subgroup_dvd_card H
 
-/-- **Chen's Corollary 4.12.4(a)**, for `m′_c`. If `ℓ` is a prime and every proper normal subgroup
-of the finite group `G` has order prime to `ℓ`, then `2 * v_ℓ(m′_c) ≤ v_ℓ(|G|)`. -/
+/-- *Chen's Corollary 4.12.4(a)*, for $`m'_c`. If {lean}`ℓ` is a prime and every proper normal
+subgroup of the finite group {lean}`G` has order prime to {lean}`ℓ`, then
+$`2 \cdot v_{\mathcal{l}}(m'_c) \le v_{\mathcal{l}}(|G|)`. -/
 theorem two_mul_factorization_cuspVerticalExponent_le [Finite G] {ℓ : ℕ} (hℓ : ℓ.Prime)
     (hN : ∀ N : Subgroup G, N.Normal → N ≠ ⊤ → ¬ ℓ ∣ Nat.card N) (c : G) :
     2 * (cuspVerticalExponent c).factorization ℓ ≤ (Nat.card G).factorization ℓ :=
   (hℓ.pow_dvd_iff_le_factorization Nat.card_pos.ne').mp
     (pow_two_mul_dvd_card_of_pow_dvd_cuspVerticalExponent hℓ hN (Nat.ordProj_dvd _ ℓ))
 
-/-- **Chen's Corollary 4.12.4(a)**, for `d′_c`: in a finite group,
-`v_ℓ(orderOf c) + v_ℓ(d′_c) ≤ v_ℓ(|G|)`, since `orderOf c * d′_c = |C_G(c)|` divides `|G|`. -/
+/-- *Chen's Corollary 4.12.4(a)*, for $`d'_c`: in a finite group,
+$`v_{\ell}(\operatorname{orderOf}(c)) + v_{\ell}(d'_c) \le v_{\ell}(|G|)`, since
+$`\operatorname{orderOf}(c) \cdot d'_c = |C_G(c)|` divides $`|G|`. -/
 theorem factorization_orderOf_add_factorization_centralizerQuotientOrder_le [Finite G] (c : G)
     (ℓ : ℕ) :
     (orderOf c).factorization ℓ + (centralizerQuotientOrder c).factorization ℓ ≤

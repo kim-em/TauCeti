@@ -11,47 +11,53 @@ public import TauCeti.GroupTheory.Coxeter.Geometric.Basic
 public import TauCeti.GroupTheory.Coxeter.Parabolic.Basic
 import TauCeti.GroupTheory.Coxeter.Dihedral
 import TauCeti.GroupTheory.Coxeter.Geometric.RankTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of geometric roots and faithfulness of the geometric representation
 
-Let `cs : CoxeterSystem M W` be a Coxeter system with arbitrary index set `I`, acting on the free
-real vector space `I →₀ ℝ` through its standard geometric representation `ρ`. A vector is called
-positive when it has nonnegative coefficients and is nonzero, which is exactly Mathlib's strict
-order `0 < v` on finitely supported functions; a vector is negative when `v < 0`.
+Let $`cs`, a term of {forward_lean}`CoxeterSystem M W`, be a Coxeter system with arbitrary index set
+$`I`, acting on the free real vector space {forward_lean}`I →₀ ℝ` through its standard geometric
+representation $`\rho`. A vector is called positive when it has nonnegative coefficients and is
+nonzero, which is exactly Mathlib's strict order $`0 < v` on finitely supported functions; a vector
+is negative when $`v < 0`.
 
-The **geometric sign criterion** says that the sign of the root `ρ(w) αᵢ` records the length
-function of `W`:
+The *geometric sign criterion* says that the sign of the root $`\rho(w) \alpha_i` records the length
+function of $`W`:
 
-* `0 < ρ(w) αᵢ` exactly when `i` is not a right descent of `w`, that is, `ℓ(w sᵢ) = ℓ(w) + 1`;
-* `ρ(w) αᵢ < 0` exactly when `i` is a right descent of `w`, that is, `ℓ(w sᵢ) + 1 = ℓ(w)`.
+* $`0 < \rho(w) \alpha_i` exactly when $`i` is not a right descent of $`w`, that is,
+  $`\mathcal{l}(w s_i) = \mathcal{l}(w) + 1`;
+* $`\rho(w) \alpha_i < 0` exactly when $`i` is a right descent of $`w`, that is,
+  $`\mathcal{l}(w s_i) + 1 = \mathcal{l}(w)`.
 
-**Tits' theorem**, that `ρ` is injective, follows at once: an element `w ≠ 1` has a right descent,
-so it makes a simple root negative and cannot act as the identity. Neither statement involves a
-finiteness hypothesis or the nondegeneracy of the canonical form: the proof inducts on a finite word
-and looks only at one two-generator standard parabolic subgroup at each step.
+*Tits' theorem*, that $`\rho` is injective, follows at once: an element $`w \ne 1` has a right
+descent, so it makes a simple root negative and cannot act as the identity. Neither statement
+involves a finiteness hypothesis or the nondegeneracy of the canonical form: the proof inducts on a
+finite word and looks only at one two-generator standard parabolic subgroup at each step.
 
 The file also records the elementary properties of the set of roots, the orbit of the simple roots:
-it is stable under `W` and under negation, its vectors are nonzero of norm one for the canonical
+it is stable under $`W` and under negation, its vectors are nonzero of norm one for the canonical
 form (which need not be positive definite), each of them is positive or negative, and a simple
 reflection permutes the positive roots other than its own simple root.
 
 ## Main definitions
 
-* `CoxeterSystem.geometricRoots`: the roots, the `W`-orbit of the simple roots.
+* {forward}`CoxeterSystem.geometricRoots`: the roots, the $`W`-orbit of the simple roots.
 
 ## Main results
 
-* `CoxeterSystem.geometricRepresentation_single_pos_iff` and
-  `CoxeterSystem.geometricRepresentation_single_neg_iff`: the geometric sign criterion.
-* `CoxeterSystem.geometricRepresentation_injective`: Tits' theorem.
-* `CoxeterSystem.pos_or_neg_of_mem_geometricRoots`: every root is positive or negative.
-* `CoxeterSystem.bijOn_geometricReflection_geometricRoots`: a simple reflection permutes the
-  positive roots other than its own simple root.
+* {forward}`CoxeterSystem.geometricRepresentation_single_pos_iff` and
+  {forward}`CoxeterSystem.geometricRepresentation_single_neg_iff`: the geometric sign criterion.
+* {forward}`CoxeterSystem.geometricRepresentation_injective`: Tits' theorem.
+* {forward}`CoxeterSystem.pos_or_neg_of_mem_geometricRoots`: every root is positive or negative.
+* {forward}`CoxeterSystem.bijOn_geometricReflection_geometricRoots`: a simple reflection permutes
+  the positive roots other than its own simple root.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 5.4.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 5.4.
 -/
 
 public section
@@ -62,9 +68,9 @@ variable {I W : Type*} [Group W] {M : CoxeterMatrix I} (cs : CoxeterSystem M W)
 
 /-! ### The sign criterion -/
 
-/-- **The rank-two case of the sign criterion.** An element `v` of the standard parabolic subgroup
-on `{i, j}` without right descent at `i` sends the simple root `αᵢ` to a nonnegative combination of
-`αᵢ` and `αⱼ`. -/
+/-- *The rank-two case of the sign criterion.* An element {lean}`v` of the standard parabolic
+subgroup on {lean}`({i, j} : Set I)` without right descent at {lean}`i` sends the simple root
+$`\alpha_i` to a nonnegative combination of $`\alpha_i` and $`\alpha_j`. -/
 theorem exists_nonneg_geometricRepresentation_of_mem_parabolic_pair {i j : I} {v : W}
     (hv : v ∈ cs.parabolic {i, j}) (hvi : ¬cs.IsRightDescent v i) :
     ∃ a b : ℝ, 0 ≤ a ∧ 0 ≤ b ∧
@@ -76,7 +82,8 @@ theorem exists_nonneg_geometricRepresentation_of_mem_parabolic_pair {i j : I} {v
   rw [← hword]
   exact cs.rankTwo_nonnegative i j hk
 
-/-- An element without right descent at `i` sends `αᵢ` to a vector with nonnegative coefficients. -/
+/-- An element without right descent at {lean}`i` sends $`\alpha_i` to a vector with nonnegative
+coefficients. -/
 private theorem geometricRepresentation_single_nonneg {w : W} {i : I}
     (h : ¬cs.IsRightDescent w i) : 0 ≤ cs.geometricRepresentation w (Finsupp.single i 1) := by
   refine cs.parabolic_pair_induction
@@ -99,21 +106,23 @@ private theorem geometricRepresentation_single_neg {w : W} {i : I}
     (cs.isRightDescent_iff_not_isRightDescent_mul.mp h)
   rwa [cs.geometricRepresentation_mul_simple_single, neg_pos] at hpos
 
-/-- **The geometric sign criterion, positive case.** The root `ρ(w) αᵢ` is positive exactly when `i`
-is not a right descent of `w`, that is, when `ℓ(w sᵢ) = ℓ(w) + 1`. -/
+/-- *The geometric sign criterion, positive case.* The root $`\rho(w) \alpha_i` is positive exactly
+when {lean}`i` is not a right descent of {lean}`w`, that is, when
+$`\mathcal{l}(w s_i) = \mathcal{l}(w) + 1`. -/
 theorem geometricRepresentation_single_pos_iff (w : W) (i : I) :
     0 < cs.geometricRepresentation w (Finsupp.single i 1) ↔ ¬cs.IsRightDescent w i :=
   ⟨fun hpos hd ↦ lt_asymm hpos (cs.geometricRepresentation_single_neg hd),
     cs.geometricRepresentation_single_pos⟩
 
-/-- **The geometric sign criterion, negative case.** The root `ρ(w) αᵢ` is negative exactly when `i`
-is a right descent of `w`, that is, when `ℓ(w sᵢ) + 1 = ℓ(w)`. -/
+/-- *The geometric sign criterion, negative case.* The root $`\rho(w) \alpha_i` is negative exactly
+when {lean}`i` is a right descent of {lean}`w`, that is, when
+$`\mathcal{l}(w s_i) + 1 = \mathcal{l}(w)`. -/
 theorem geometricRepresentation_single_neg_iff (w : W) (i : I) :
     cs.geometricRepresentation w (Finsupp.single i 1) < 0 ↔ cs.IsRightDescent w i :=
   ⟨fun hneg ↦ by_contra fun hd ↦ lt_asymm hneg (cs.geometricRepresentation_single_pos hd),
     cs.geometricRepresentation_single_neg⟩
 
-/-- **Tits' theorem**: the standard geometric representation of a Coxeter system is faithful. -/
+/-- *Tits' theorem*: the standard geometric representation of a Coxeter system is faithful. -/
 theorem geometricRepresentation_injective : Function.Injective cs.geometricRepresentation := by
   refine (injective_iff_map_eq_one _).mpr fun w hw ↦ by_contra fun hw₁ ↦ ?_
   obtain ⟨i, hi⟩ := cs.exists_rightDescent_of_ne_one hw₁
@@ -123,9 +132,9 @@ theorem geometricRepresentation_injective : Function.Injective cs.geometricRepre
 
 /-! ### The roots -/
 
-/-- The **roots** of a Coxeter system: the vectors `ρ(w) αᵢ` of the `W`-orbit of the simple roots in
-the geometric representation. The orbit condition is essential, since a positive vector need not be
-a root: every root has norm one for the canonical form. -/
+/-- The *roots* of a Coxeter system: the vectors $`\rho(w) \alpha_i` of the {lean}`W`-orbit of the
+simple roots in the geometric representation. The orbit condition is essential, since a positive
+vector need not be a root: every root has norm one for the canonical form. -/
 def geometricRoots : Set (I →₀ ℝ) :=
   {v | ∃ (w : W) (i : I), cs.geometricRepresentation w (Finsupp.single i 1) = v}
 
@@ -139,7 +148,7 @@ theorem mem_geometricRoots {v : I →₀ ℝ} :
 theorem single_mem_geometricRoots (i : I) : Finsupp.single i 1 ∈ cs.geometricRoots :=
   ⟨1, i, by simp⟩
 
-/-- The set of roots is stable under `W`. -/
+/-- The set of roots is stable under {lean}`W`. -/
 @[simp]
 theorem geometricRepresentation_apply_mem_geometricRoots_iff (w : W) {v : I →₀ ℝ} :
     cs.geometricRepresentation w v ∈ cs.geometricRoots ↔ v ∈ cs.geometricRoots := by
@@ -169,7 +178,7 @@ theorem geometricForm_self_of_mem_geometricRoots {v : I →₀ ℝ} (hv : v ∈ 
   obtain ⟨w, i, rfl⟩ := hv
   rw [cs.geometricForm_geometricRepresentation, M.geometricForm_single_self]
 
-/-- **Every root is positive or negative.** -/
+/-- *Every root is positive or negative.* -/
 theorem pos_or_neg_of_mem_geometricRoots {v : I →₀ ℝ} (hv : v ∈ cs.geometricRoots) :
     0 < v ∨ v < 0 := by
   obtain ⟨w, i, rfl⟩ := hv
@@ -181,7 +190,8 @@ theorem pos_or_neg_of_mem_geometricRoots {v : I →₀ ℝ} (hv : v ∈ cs.geome
 theorem ne_zero_of_mem_geometricRoots {v : I →₀ ℝ} (hv : v ∈ cs.geometricRoots) : v ≠ 0 :=
   (cs.pos_or_neg_of_mem_geometricRoots hv).elim ne_of_gt ne_of_lt
 
-/-- A root supported at the single index `i` is `αᵢ` or `-αᵢ`, because it has norm one. -/
+/-- A root supported at the single index {lean}`i` is $`\alpha_i` or $`-\alpha_i`, because it has
+norm one. -/
 theorem eq_single_or_eq_neg_single_of_mem_geometricRoots {v : I →₀ ℝ} {i : I}
     (hv : v ∈ cs.geometricRoots) (hsupp : ∀ j, j ≠ i → v j = 0) :
     v = Finsupp.single i 1 ∨ v = -Finsupp.single i 1 := by
@@ -215,7 +225,7 @@ theorem geometricReflection_pos_of_mem_geometricRoots {v : I →₀ ℝ} {i : I}
   · rw [h, neg_pos] at hpos
     exact (Finsupp.single_nonneg.mpr zero_le_one).not_gt hpos
 
-/-- **A simple reflection permutes the positive roots other than its own simple root.** -/
+/-- *A simple reflection permutes the positive roots other than its own simple root.* -/
 theorem bijOn_geometricReflection_geometricRoots (i : I) :
     Set.BijOn (M.geometricReflection i)
       {v | v ∈ cs.geometricRoots ∧ 0 < v ∧ v ≠ Finsupp.single i 1}

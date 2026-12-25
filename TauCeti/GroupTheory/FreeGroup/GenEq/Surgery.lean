@@ -8,46 +8,50 @@ module
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Data.Fintype.Prod
 public import TauCeti.GroupTheory.FreeGroup.GenEq.Solution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surgery on generalised equations: removing variable bases
 
 The elementary transformations of Makanin's process (Kharlampovich–Myasnikov, §5.1) delete and
-insert bases and boundaries of a generalised equation. The bases of a `TauCeti.GenEq` are indexed
-by `Fin`, so deleting bases renumbers the remaining ones. This file deletes a set `S` of variable
-bases closed under duality together with every boundary connection through a base of `S`
-(`TauCeti.GenEq.removeBases`); the remaining bases keep their order. The special case of a pair of
-dual bases `μ, Δ(μ)` (`TauCeti.GenEq.removePair`) is the deletion of bases performed by the
-removal of a pair of matched bases (ET3) and of a lonely base (ET4).
+insert bases and boundaries of a generalised equation. The bases of a {name}`TauCeti.GenEq` are
+indexed by {name}`Fin`, so deleting bases renumbers the remaining ones. This file deletes a set $`S`
+of variable bases closed under duality together with every boundary connection through a base of
+$`S` ({forward}`TauCeti.GenEq.removeBases`); the remaining bases keep their order. The special case
+of a pair of dual bases $`\mu, \Delta(\mu)` ({forward}`TauCeti.GenEq.removePair`) is the deletion of
+bases performed by the removal of a pair of matched bases (ET3) and of a lonely base (ET4).
 
-The items and the constant bases, hence the variables `h₁, …, h_ρ` of the equations, are
-unchanged. Every equation of the result is an equation of `Ω`, and every other equation of `Ω` is
-the basic equation of a base of `S` or the boundary equation of a connection through one.
-Consequently:
+The items and the constant bases, hence the variables $`h_1, \ldots, h_{\rho}` of the equations, are
+unchanged. Every equation of the result is an equation of $`\Omega`, and every other equation of
+$`\Omega` is the basic equation of a base of $`S` or the boundary equation of a connection through
+one. Consequently:
 
-* every solution of `Ω` is a solution of the result, with the same words
-  (`TauCeti.GenEq.Solution.removeBases`);
-* every group solution of `Ω*` is a group solution of the result, and conversely when every
-  removed equation has two identical sides (`TauCeti.GenEq.V_toSystem_removeBases_subset`); the
-  identity on the items then induces an isomorphism of coordinate groups
-  (`TauCeti.GroupAlgGeom.CoordGroup.homOfVSubset`);
+* every solution of $`\Omega` is a solution of the result, with the same words
+  ({forward}`TauCeti.GenEq.Solution.removeBases`);
+* every group solution of $`\Omega^*` is a group solution of the result, and conversely when every
+  removed equation has two identical sides ({forward}`TauCeti.GenEq.V_toSystem_removeBases_subset`);
+  the identity on the items then induces an isomorphism of coordinate groups
+  ({name}`TauCeti.GroupAlgGeom.CoordGroup.homOfVSubset`);
 * removing bases preserves formal consistency
-  (`TauCeti.GenEq.IsFormallyConsistent.removeBases`);
-* for a variable base `μ` through which no boundary connection passes, the system `Ω*` and the
-  system of `Ω.removePair μ` together with the basic equation of `μ` present the same group
-  (`TauCeti.GenEq.normalClosure_toSystem_eq_insert_removePair`).
+  ({forward}`TauCeti.GenEq.IsFormallyConsistent.removeBases`);
+* for a variable base $`\mu` through which no boundary connection passes, the system $`\Omega^*` and
+  the system of {forward_lean (ns := TauCeti.GenEq)}`fun (Ω : GenEq A) μ => Ω.removePair μ` together
+  with the basic equation of $`\mu` present the same group
+  ({forward}`TauCeti.GenEq.normalClosure_toSystem_eq_insert_removePair`).
 
 ## Main definitions
 
-* `TauCeti.GenEq.removeBases`: remove a set of variable bases closed under duality, with the
-  boundary connections through them.
-* `TauCeti.GenEq.removePair`: remove a pair of dual bases `μ, Δ(μ)`.
-* `TauCeti.GenEq.Solution.removeBases`, `TauCeti.GenEq.Solution.removePair`: a solution of `Ω` as
-  a solution of the result.
+* {forward}`TauCeti.GenEq.removeBases`: remove a set of variable bases closed under duality, with
+  the boundary connections through them.
+* {forward}`TauCeti.GenEq.removePair`: remove a pair of dual bases $`\mu, \Delta(\mu)`.
+* {forward}`TauCeti.GenEq.Solution.removeBases`, {forward}`TauCeti.GenEq.Solution.removePair`: a
+  solution of $`\Omega` as a solution of the result.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.1 (ET3 and ET4).
 -/
 
@@ -69,8 +73,8 @@ theorem dual_notMem {S : Finset (Fin Ω.numBases)} (hS : ∀ μ ∈ S, Ω.dual �
     (hμ : μ ∉ S) : Ω.dual μ ∉ S :=
   fun h => hμ (Ω.dual_involutive μ ▸ hS _ h)
 
-/-- The duality of the bases outside a set `S` of bases closed under duality, with these bases
-numbered in increasing order by `Sᶜ.orderEmbOfFin rfl`. -/
+/-- The duality of the bases outside a set {lean}`S` of bases closed under duality, with these bases
+numbered in increasing order by {lean}`Sᶜ.orderEmbOfFin rfl`. -/
 def dualCompl (S : Finset (Fin Ω.numBases)) (hS : ∀ μ ∈ S, Ω.dual μ ∈ S) (ν : Fin Sᶜ.card) :
     Fin Sᶜ.card :=
   (Sᶜ.orderIsoOfFin rfl).symm ⟨Ω.dual (Sᶜ.orderEmbOfFin rfl ν),
@@ -78,7 +82,7 @@ def dualCompl (S : Finset (Fin Ω.numBases)) (hS : ∀ μ ∈ S, Ω.dual μ ∈ 
 
 variable {Ω} {S : Finset (Fin Ω.numBases)} (hS : ∀ μ ∈ S, Ω.dual μ ∈ S)
 
-/-- The renumbered duality is the duality of `Ω`. -/
+/-- The renumbered duality is the duality of {lean}`Ω`. -/
 @[simp]
 theorem orderEmbOfFin_dualCompl (ν : Fin Sᶜ.card) :
     Sᶜ.orderEmbOfFin rfl (Ω.dualCompl S hS ν) = Ω.dual (Sᶜ.orderEmbOfFin rfl ν) :=
@@ -91,10 +95,10 @@ theorem dualCompl_involutive : Function.Involutive (Ω.dualCompl S hS) := fun ν
 -- Reducible, so that the items of the result are reducibly those of `Ω`: the statements comparing
 -- the equations, systems and solutions of `Ω` and of the result live over `Fin Ω.numItems`.
 variable (Ω) in
-/-- Remove a set `S` of variable bases closed under duality, together with all boundary
-connections through bases of `S`. The remaining bases are renumbered in increasing order: the
-base `ν` of the result is the base `Sᶜ.orderEmbOfFin rfl ν` of `Ω`. The items and the constant
-bases are unchanged. -/
+/-- Remove a set {lean}`S` of variable bases closed under duality, together with all boundary
+connections through bases of {lean}`S`. The remaining bases are renumbered in increasing order: the
+base $`\nu` of the result is the base {lean}`Sᶜ.orderEmbOfFin rfl` applied to ν of {lean}`Ω`. The
+items and the constant bases are unchanged. -/
 abbrev removeBases (S : Finset (Fin Ω.numBases)) (hS : ∀ μ ∈ S, Ω.dual μ ∈ S) : GenEq A where
   numItems := Ω.numItems
   numBases := Sᶜ.card
@@ -112,7 +116,7 @@ abbrev removeBases (S : Finset (Fin Ω.numBases)) (hS : ∀ μ ∈ S, Ω.dual μ
   dual_mem_connections c hc := by
     simpa using Ω.dual_mem_connections _ (Finset.mem_filter.1 hc).2
 
-/-- Removing the bases of `S` leaves `numBases - #S` bases. -/
+/-- Removing the bases of {lean}`S` leaves {lean}`Ω.numBases - S.card` bases. -/
 theorem numBases_removeBases : (Ω.removeBases S hS).numBases = Ω.numBases - S.card := by
   simp [Finset.card_compl]
 
@@ -121,7 +125,7 @@ theorem numBases_removeBases_lt (hne : S.Nonempty) :
     (Ω.removeBases S hS).numBases < Ω.numBases := by
   simpa using (Finset.card_compl_lt_iff_nonempty S).2 hne
 
-/-- The boundary connections of the result are those of `Ω` through the remaining bases. -/
+/-- The boundary connections of the result are those of {lean}`Ω` through the remaining bases. -/
 theorem mem_connections_removeBases
     {c : Fin (Ω.numItems + 1) × Fin (Ω.removeBases S hS).numBases × Fin (Ω.numItems + 1)} :
     c ∈ (Ω.removeBases S hS).connections ↔
@@ -130,13 +134,13 @@ theorem mem_connections_removeBases
 
 /-! ### The equations after removing bases -/
 
-/-- The segments `h[i, j] ^ ±1` only depend on the items, which removing bases keeps. -/
+/-- The segments $`h[i, j]^{\pm 1}` only depend on the items, which removing bases keeps. -/
 @[simp]
 theorem segment_removeBases (i j : ℕ) (s : Bool) :
     (Ω.removeBases S hS).segment i j s = Ω.segment i j s := by
   cases s <;> simp only [segment_false, segment_true]
 
-/-- The basic equation of a remaining base is its basic equation in `Ω`. -/
+/-- The basic equation of a remaining base is its basic equation in {lean}`Ω`. -/
 @[simp]
 theorem basicEquation_removeBases (ν : Fin (Ω.removeBases S hS).numBases) :
     (Ω.removeBases S hS).basicEquation ν = Ω.basicEquation (Sᶜ.orderEmbOfFin rfl ν) :=
@@ -148,7 +152,7 @@ theorem coeffEquation_removeBases (b : Fin Ω.numItems × (A × Bool)) :
     (Ω.removeBases S hS).coeffEquation b = Ω.coeffEquation b :=
   Prod.ext (by simp) (by simp)
 
-/-- The boundary equation of a remaining connection is its boundary equation in `Ω`. -/
+/-- The boundary equation of a remaining connection is its boundary equation in {lean}`Ω`. -/
 @[simp]
 theorem boundaryEquation_removeBases
     (c : Fin (Ω.numItems + 1) × Fin (Ω.removeBases S hS).numBases × Fin (Ω.numItems + 1)) :
@@ -159,7 +163,7 @@ theorem boundaryEquation_removeBases
       Ω.sign (Ω.dual (Sᶜ.orderEmbOfFin rfl c.2.1)) <;>
     simp [boundaryEquation_snd_of_sign_eq, boundaryEquation_snd_of_sign_ne, h]
 
-/-- The equations of the result are equations of `Ω`. -/
+/-- The equations of the result are equations of {lean}`Ω`. -/
 theorem equations_removeBases_subset : (Ω.removeBases S hS).equations ⊆ Ω.equations :=
   ((Ω.removeBases S hS).forall_mem_equations (P := (· ∈ Ω.equations))).2
     ⟨fun ν => basicEquation_removeBases hS ν ▸ Ω.basicEquation_mem_equations _,
@@ -167,8 +171,8 @@ theorem equations_removeBases_subset : (Ω.removeBases S hS).equations ⊆ Ω.eq
       fun c hc => boundaryEquation_removeBases hS c ▸
         Ω.boundaryEquation_mem_equations ((mem_connections_removeBases hS).1 hc)⟩
 
-/-- The equations of `Ω` are those of the result, the basic equations of the bases of `S`, and the
-boundary equations of the connections through bases of `S`. -/
+/-- The equations of {lean}`Ω` are those of the result, the basic equations of the bases of
+{lean}`S`, and the boundary equations of the connections through bases of {lean}`S`. -/
 theorem equations_subset_union_removeBases :
     Ω.equations ⊆ (Ω.removeBases S hS).equations ∪
       (Ω.basicEquation '' S ∪ Ω.boundaryEquation '' {c | c ∈ Ω.connections ∧ c.2.1 ∈ S}) := by
@@ -205,20 +209,20 @@ theorem IsFormallyConsistent.removeBases (hΩ : Ω.IsFormallyConsistent) :
     hΩ.connections_adjacent b hb _ ((mem_connections_removeBases hS).1 hc) _
       ((mem_connections_removeBases hS).1 hc') (by simp [h]) hp hp'
 
-/-- The system of the result is a subsystem of `Ω*`. -/
+/-- The system of the result is a subsystem of $`\Omega^*`. -/
 theorem toSystem_removeBases_subset : (Ω.removeBases S hS).toSystem ⊆ Ω.toSystem := by
   intro w hw
   obtain ⟨e, he, rfl⟩ := (mem_toSystem_iff _).1 hw
   exact (mem_toSystem_iff _).2 ⟨e, equations_removeBases_subset hS he, rfl⟩
 
-/-- Every group solution of `Ω*` is a group solution of the system of the result. -/
+/-- Every group solution of $`\Omega^*` is a group solution of the system of the result. -/
 theorem V_toSystem_subset_removeBases {H : Type*} [Group H] (ι : FreeGroup A →* H) :
     V ι Ω.toSystem ⊆ V ι (Ω.removeBases S hS).toSystem :=
   V_antitone ι (toSystem_removeBases_subset hS)
 
-/-- If the basic equations of the bases of `S` and the boundary equations of the connections
+/-- If the basic equations of the bases of {lean}`S` and the boundary equations of the connections
 through them have identical sides, every group solution of the system of the result is a group
-solution of `Ω*`. -/
+solution of $`\Omega^*`. -/
 theorem V_toSystem_removeBases_subset {H : Type*} [Group H] (ι : FreeGroup A →* H)
     (hb : ∀ μ ∈ S, (Ω.basicEquation μ).1 = (Ω.basicEquation μ).2)
     (hc : ∀ c ∈ Ω.connections, c.2.1 ∈ S → (Ω.boundaryEquation c).1 = (Ω.boundaryEquation c).2) :
@@ -237,7 +241,8 @@ namespace Solution
 
 variable (U : Ω.Solution)
 
-/-- A solution of `Ω` is a solution of `Ω` with the bases of `S` removed, with the same words. -/
+/-- A solution of {lean}`Ω` is a solution of {lean}`Ω` with the bases of {lean}`S` removed, with the
+same words. -/
 def removeBases : (Ω.removeBases S hS).Solution where
   word := U.word
   isReduced_word := U.isReduced_word
@@ -273,24 +278,26 @@ theorem dual_mem_pair (μ : Fin Ω.numBases) :
   simp [Ω.dual_involutive μ]
 
 variable (Ω) in
-/-- Remove a pair of dual variable bases `μ, Δ(μ)`, together with all boundary connections
+/-- Remove a pair of dual variable bases $`\mu, \Delta(\mu)`, together with all boundary connections
 through them. -/
 abbrev removePair (μ : Fin Ω.numBases) : GenEq A :=
   Ω.removeBases {μ, Ω.dual μ} (Ω.dual_mem_pair μ)
 
-/-- Removing a pair of distinct dual bases leaves `numBases - 2` bases. -/
+/-- Removing a pair of distinct dual bases leaves {lean}`numBases - 2` bases. -/
 theorem numBases_removePair {μ : Fin Ω.numBases} (h : μ ≠ Ω.dual μ) :
     (Ω.removePair μ).numBases = Ω.numBases - 2 := by
   rw [numBases_removeBases, Finset.card_pair h]
 
-/-- A base of `Ω` with `μ, Δ(μ)` removed is, as a base of `Ω`, different from `μ`. -/
+/-- A base of {lean}`Ω` with $`\mu, \Delta(\mu)` removed is, as a base of {lean}`Ω`, different from
+{lean}`μ`. -/
 theorem orderEmbOfFin_removePair_ne {μ : Fin Ω.numBases} (ν : Fin (Ω.removePair μ).numBases) :
     ({μ, Ω.dual μ}ᶜ : Finset (Fin Ω.numBases)).orderEmbOfFin rfl ν ≠ μ := by
   have hν := Finset.mem_compl.1 (Finset.orderEmbOfFin_mem ({μ, Ω.dual μ}ᶜ : Finset _) rfl ν)
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hν
   exact hν.1
 
-/-- A base of `Ω` with `μ, Δ(μ)` removed is, as a base of `Ω`, different from `Δ(μ)`. -/
+/-- A base of {lean}`Ω` with $`\mu, \Delta(\mu)` removed is, as a base of {lean}`Ω`, different from
+$`\Delta(\mu)`. -/
 theorem orderEmbOfFin_removePair_ne_dual {μ : Fin Ω.numBases}
     (ν : Fin (Ω.removePair μ).numBases) :
     ({μ, Ω.dual μ}ᶜ : Finset (Fin Ω.numBases)).orderEmbOfFin rfl ν ≠ Ω.dual μ := by
@@ -298,8 +305,9 @@ theorem orderEmbOfFin_removePair_ne_dual {μ : Fin Ω.numBases}
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hν
   exact hν.2
 
-/-- If no boundary connection passes through `μ`, then `Ω*` presents the same group as the system
-of `Ω` with `μ, Δ(μ)` removed together with the basic equation of `μ`, or with that of `Δ(μ)`. -/
+/-- If no boundary connection passes through {lean}`μ`, then $`\Omega^*` presents the same group as
+the system of {lean}`Ω` with $`\mu, \Delta(\mu)` removed together with the basic equation of
+{lean}`μ`, or with that of $`\Delta(\mu)`. -/
 theorem normalClosure_toSystem_eq_insert_removePair {μ : Fin Ω.numBases}
     (hc : ∀ c ∈ Ω.connections, c.2.1 ≠ μ) {ν : Fin Ω.numBases} (hν : ν = μ ∨ ν = Ω.dual μ) :
     Subgroup.normalClosure Ω.toSystem = Subgroup.normalClosure (insert
@@ -327,8 +335,8 @@ theorem normalClosure_toSystem_eq_insert_removePair {μ : Fin Ω.numBases}
     · exact absurd (by rw [Finset.mem_singleton.1 hcμ, Ω.dual_involutive])
         (hc _ (Ω.dual_mem_connections c hc'))
 
-/-- A solution of `Ω` as a solution of `Ω` with a pair of dual bases `μ, Δ(μ)` removed, with the
-same words. -/
+/-- A solution of {lean}`Ω` as a solution of {lean}`Ω` with a pair of dual bases $`\mu, \Delta(\mu)`
+removed, with the same words. -/
 abbrev Solution.removePair (U : Ω.Solution) (μ : Fin Ω.numBases) : (Ω.removePair μ).Solution :=
   U.removeBases (Ω.dual_mem_pair μ)
 

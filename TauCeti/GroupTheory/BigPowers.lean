@@ -10,61 +10,66 @@ public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.GroupTheory.CSA
 public import TauCeti.GroupTheory.GroupAlgGeom.Discrimination
 public import TauCeti.GroupTheory.OrderOfElement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The big powers property
 
-A group has the *big powers property* (is a *BP group*) when every finite nonempty tuple
-`(u₀, …, u_k)` of nonidentity elements, in which consecutive entries do not commute, has a bound
-`N` such that `u₀ ^ e₀ * ⋯ * u_k ^ e_k ≠ 1` whenever every exponent `eᵢ` is at least `N`.
+A group has the _big powers property_ (is a _BP group_) when every finite nonempty tuple
+$`(u_0, \ldots, u_k)` of nonidentity elements, in which consecutive entries do not commute, has a
+bound $`N` such that $`u_0^{e_0} \cdots u_k^{e_k} \ne 1` whenever every exponent $`e_i` is at least
+$`N`.
 
-The singleton tuples say that a BP group is torsion-free; for a commutative group, where every
-tuple of length at least two is excluded, this is the whole condition. Free groups are BP groups
-(`FreeGroup.isBP`), and the property passes from a group `H` to every group `G` whose finite
-families of nonidentity elements each survive under one homomorphism `G →* H`. In particular it
-passes to subgroups and to groups discriminated by a BP group, such as fully residually free
-groups. Big powers are the input to the discrimination of extensions of centralizers by the
-retractions `t ↦ u ^ k`.
+The singleton tuples say that a BP group is torsion-free; for a commutative group, where every tuple
+of length at least two is excluded, this is the whole condition. Free groups are BP groups
+({name (scope := "TauCeti.GroupTheory.FreeGroup.BigPowers")}`FreeGroup.isBP`), and the property
+passes from a group $`H` to every group $`G` whose finite families of nonidentity elements each
+survive under one homomorphism from $`G` to $`H`. In particular it passes to subgroups and to groups
+discriminated by a BP group, such as fully residually free groups. Big powers are the input to the
+discrimination of extensions of centralizers by the retractions $`t \mapsto u^k`.
 
 In a CSA group with the big powers property, the property extends to alternating products
-`g₀ * u ^ (k * e₁) * g₁ * ⋯ * u ^ (k * eₙ) * gₙ` of big powers of one element `u ≠ 1`, as long as
-no separator `gᵢ` commuting with `u` sits between exponents of opposite signs: such a product is
-nontrivial for all large `k`. This is the form in which big powers enter the normal forms of
-amalgamated products and HNN extensions along centralizers.
+$`g_0 \cdot u^{k \cdot e_1} \cdot g_1 \cdot \cdots \cdot u^{k \cdot e_n} \cdot g_n` of big powers of
+one element $`u \ne 1`, as long as no separator $`g_i` commuting with $`u` sits between exponents of
+opposite signs: such a product is nontrivial for all large $`k`. This is the form in which big
+powers enter the normal forms of amalgamated products and HNN extensions along centralizers.
 
 ## Main definitions
 
-* `Group.IsBP`: the big powers property.
+* {forward}`Group.IsBP`: the big powers property.
 
 ## Main results
 
-* `Group.IsBP.of_forall_finset_exists_monoidHom`: the big powers property passes along
+* {forward}`Group.IsBP.of_forall_finset_exists_monoidHom`: the big powers property passes along
   homomorphisms that keep any given finite family of nonidentity elements nontrivial.
-* `Group.IsBP.of_injective`, `Group.IsBP.of_isDiscriminatedBy`: subgroups of BP groups, and groups
-  discriminated by a BP group, are BP groups.
-* `Group.IsBP.isMulTorsionFree`: BP groups are torsion-free.
-* `Group.IsBP.exists_prod_map_pow_mul_ne_one`: in a CSA group with the big powers property, a
-  product of `k`-th powers of conjugates of nonzero powers of `u ≠ 1`, consecutive ones not
-  commuting, stays nontrivial after multiplying by a fixed element, for all large `k`.
-* `Group.isBP_iff_isMulTorsionFree`: a commutative group is a BP group exactly when it is
+* {forward}`Group.IsBP.of_injective`, {forward}`Group.IsBP.of_isDiscriminatedBy`: subgroups of BP
+  groups, and groups discriminated by a BP group, are BP groups.
+* {forward}`Group.IsBP.isMulTorsionFree`: BP groups are torsion-free.
+* {forward}`Group.IsBP.exists_prod_map_pow_mul_ne_one`: in a CSA group with the big powers property,
+  a product of $`k`-th powers of conjugates of nonzero powers of $`u \ne 1`, consecutive ones not
+  commuting, stays nontrivial after multiplying by a fixed element, for all large $`k`.
+* {forward}`Group.isBP_iff_isMulTorsionFree`: a commutative group is a BP group exactly when it is
   torsion-free.
-* `Group.not_isBP_of_finite`: a nontrivial finite group, such as `ℤ/2`, is not a BP group.
-* `Group.IsBP.exists_forall_mul_prod_ne_one`: in a CSA group with the big powers property,
-  alternating products of big powers of `u ≠ 1` are nontrivial.
+* {forward}`Group.not_isBP_of_finite`: a nontrivial finite group, such as $`\mathbb{Z}/2`, is not a
+  BP group.
+* {forward}`Group.IsBP.exists_forall_mul_prod_ne_one`: in a CSA group with the big powers property,
+  alternating products of big powers of $`u \ne 1` are nontrivial.
 
 ## Implementation notes
 
-An alternating product is rewritten as a product of conjugates `aᵢ * u ^ (k * eᵢ) * aᵢ⁻¹` followed
-by `a = g₀ * ⋯ * gₙ`. Factors whose conjugators lie in one coset of `C_G(u)` merge, and conjugates
-by elements of different cosets do not commute by the CSA property, so the big powers property
-applies when `a = 1`. A general `a` is removed by commuting the product with a further conjugate
-of a big power of `u`.
+An alternating product is rewritten as a product of conjugates
+$`a_i \cdot u^{k \cdot e_i} \cdot a_i^{-1}` followed by $`a = g_0 \cdot \cdots \cdot g_n`. Factors
+whose conjugators lie in one coset of $`C_G(u)` merge, and conjugates by elements of different
+cosets do not commute by the CSA property, so the big powers property applies when $`a = 1`. A
+general $`a` is removed by commuting the product with a further conjugate of a big power of $`u`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.5, Definition 1 and the paragraph following it.
-* G. Baumslag, *On generalised free products*, Math. Z. 78 (1962), 423–438.
+* G. Baumslag, _On generalised free products_, Math. Z. 78 (1962), 423–438.
 -/
 
 public section
@@ -75,9 +80,9 @@ namespace Group
 
 variable (G : Type*) [Group G]
 
-/-- A group has the *big powers property* when for every nonempty tuple `u` of nonidentity
-elements whose consecutive entries do not commute there is a bound `N` such that the product
-`u 0 ^ e 0 * ⋯ * u k ^ e k` is nontrivial whenever every exponent `e i` is at least `N`. -/
+/-- A group has the _big powers property_ when for every nonempty tuple $`u` of nonidentity
+elements whose consecutive entries do not commute there is a bound $`N` such that the product
+$`u(0)^{e(0)} \cdots u(k)^{e(k)}` is nontrivial whenever every exponent $`e(i)` is at least $`N`. -/
 def IsBP : Prop :=
   ∀ ⦃k : ℕ⦄ (u : Fin (k + 1) → G), (∀ i, u i ≠ 1) →
     (∀ i : Fin k, ¬Commute (u i.castSucc) (u i.succ)) →
@@ -95,8 +100,8 @@ variable {G}
 
 namespace IsBP
 
-/-- The big powers property passes from `H` to `G` when every finite family of nonidentity
-elements of `G` survives under one homomorphism `G →* H`. -/
+/-- The big powers property passes from {lean}`H` to {lean}`G` when every finite family of
+nonidentity elements of {lean}`G` survives under one homomorphism {lean}`G →* H`. -/
 theorem of_forall_finset_exists_monoidHom {H : Type*} [Group H] (hH : IsBP H)
     (h : ∀ s : Finset G, (∀ g ∈ s, g ≠ 1) → ∃ φ : G →* H, ∀ g ∈ s, φ g ≠ 1) : IsBP G := by
   classical
@@ -133,9 +138,9 @@ theorem of_isDiscriminatedBy {C K H : Type*} [Group C] [Group K] [Group H] (hH :
     let ⟨φ, hφ⟩ := (TauCeti.GroupAlgGeom.isDiscriminatedBy_def ιK ιH).1 h s hs
     ⟨φ, hφ⟩
 
-/-- The big powers property for a list with a common exponent: if `l` is a nonempty list of
-nonidentity elements in which consecutive entries do not commute, then the product of the `k`-th
-powers of its entries is nontrivial for all large `k`. -/
+/-- The big powers property for a list with a common exponent: if {lean}`l` is a nonempty list of
+nonidentity elements in which consecutive entries do not commute, then the product of the $`k`-th
+powers of its entries is nontrivial for all large $`k`. -/
 theorem exists_prod_map_pow_ne_one (hG : IsBP G) {l : List G} (hl : l ≠ [])
     (h1 : ∀ x ∈ l, x ≠ 1) (hc : l.IsChain fun x y => ¬Commute x y) :
     ∃ N : ℕ, ∀ k, N ≤ k → (l.map (· ^ k)).prod ≠ 1 := by
@@ -147,8 +152,8 @@ theorem exists_prod_map_pow_ne_one (hG : IsBP G) {l : List G} (hl : l ≠ [])
   rw [← List.ofFn_getElem_eq_map]
   exact hN (fun _ => k) (fun _ => hk)
 
-/-- A BP group is torsion-free: the condition for a singleton tuple `(g)` says that the powers
-`g ^ e` are nontrivial for all large `e`. -/
+/-- A BP group is torsion-free: the condition for a singleton tuple $`(g)` says that the powers
+$`g^e` are nontrivial for all large $`e`. -/
 theorem isMulTorsionFree (hG : IsBP G) : IsMulTorsionFree G := by
   rw [isMulTorsionFree_iff_not_isOfFinOrder]
   intro g hg hfin
@@ -158,9 +163,10 @@ theorem isMulTorsionFree (hG : IsBP G) : IsMulTorsionFree G := by
   · exact le_trans (Nat.le_succ N) (Nat.le_mul_of_pos_left _ hn)
   · simp [pow_mul, hgn]
 
-/-- Consecutive entries of `Hs ++ Y :: (Hs⁻¹ reversed ++ [Z])` do not commute, provided this
-holds within `Hs`, at the junction of the last entry of `Hs` with `Y`, and at the junction of the
-first entry of `Hs` with `Z`. -/
+/-- Consecutive entries of
+$`\mathit{Hs} \mathbin{+\!\!+} Y :: (\mathit{Hs}^{-1} \text{ reversed} \mathbin{+\!\!+} [Z])` do not
+commute, provided this holds within {lean}`Hs`, at the junction of the last entry of {lean}`Hs` with
+{lean}`Y`, and at the junction of the first entry of {lean}`Hs` with {lean}`Z`. -/
 private theorem isChain_append_cons_reverse {H₁ : G} {Hs : List G} {Y Z : G}
     (hc : (H₁ :: Hs).IsChain fun x y => ¬Commute x y)
     (hY : ¬Commute ((H₁ :: Hs).getLast (List.cons_ne_nil _ _)) Y) (hZ : ¬Commute H₁ Z) :
@@ -189,9 +195,9 @@ private theorem isChain_append_cons_reverse {H₁ : G} {Hs : List G} {Y Z : G}
     rw [← hx, ← hy]
     exact hY
 
-/-- In a CSA group with the big powers property, if `H₁, …, Hₘ` (`m ≥ 1`) are conjugates of
-nonzero powers of `u ≠ 1`, consecutive ones not commuting, then `H₁ ^ k ⋯ Hₘ ^ k * z ≠ 1` for all
-large `k`. -/
+/-- In a CSA group with the big powers property, if $`H_1, \ldots, H_m` ($`m \ge 1`) are conjugates
+of nonzero powers of $`u \ne 1`, consecutive ones not commuting, then
+$`H_1^k \cdots H_m^k \cdot z \ne 1` for all large $`k`. -/
 theorem exists_prod_map_pow_mul_ne_one (hBP : IsBP G) (hG : IsCSA G) {u : G} (hu : u ≠ 1)
     {Hs : List G} (hne : Hs ≠ [])
     (hconj : ∀ H ∈ Hs, ∃ y : G, ∃ e : ℤ, e ≠ 0 ∧ H = y * u ^ e * y⁻¹)
@@ -254,8 +260,8 @@ end IsBP
 theorem isBP_of_subsingleton [Subsingleton G] : IsBP G :=
   fun _ _ hu _ => ((hu 0) (Subsingleton.elim _ _)).elim
 
-/-- A nontrivial finite group, such as `ℤ/2`, is not a BP group: a nonidentity element has finite
-order, so its powers are trivial for arbitrarily large exponents. -/
+/-- A nontrivial finite group, such as $`\mathbb{Z}/2`, is not a BP group: a nonidentity element has
+finite order, so its powers are trivial for arbitrarily large exponents. -/
 theorem not_isBP_of_finite [Finite G] [Nontrivial G] : ¬IsBP G := fun h => by
   have := h.isMulTorsionFree
   obtain ⟨g, hg⟩ := exists_ne (1 : G)
@@ -278,13 +284,13 @@ namespace IsBP
 
 open Subgroup
 
-/-- The product `∏ᵢ aᵢ * u ^ (k * eᵢ) * aᵢ⁻¹` of conjugates of powers of `u` along a list of
-pairs `(aᵢ, eᵢ)`. -/
+/-- The product $`\prod_i a_i u^{k e_i} a_i^{-1}` of conjugates of powers of {lean}`u` along a list
+of pairs $`(a_i, e_i)`. -/
 private def conjProd (u : G) (k : ℕ) (L : List (G × ℤ)) : G :=
   (L.map fun p => p.1 * u ^ ((k : ℤ) * p.2) * p.1⁻¹).prod
 
-/-- The big powers property for products `∏ᵢ aᵢ * u ^ (k * eᵢ) * aᵢ⁻¹` in which consecutive
-conjugators lie in different cosets of `C_G(u)`. -/
+/-- The big powers property for products $`\prod_i a_i u^{k e_i} a_i^{-1}` in which consecutive
+conjugators lie in different cosets of $`C_G(u)`. -/
 private theorem exists_forall_conjProd_ne_one (hBP : IsBP G) (hG : IsCSA G) {u : G} (hu : u ≠ 1)
     {L : List (G × ℤ)} (hL : L ≠ []) (he : ∀ p ∈ L, p.2 ≠ 0)
     (hc : L.IsChain fun p q => p.1⁻¹ * q.1 ∉ centralizer {u}) :
@@ -326,7 +332,7 @@ private theorem conjProd_reverse_neg (u : G) (k : ℕ) (L : List (G × ℤ)) :
   ext p
   simp [mul_assoc, zpow_neg]
 
-/-- Consecutive factors whose conjugators lie in the same coset of `C_G(u)` and whose exponents
+/-- Consecutive factors whose conjugators lie in the same coset of $`C_G(u)` and whose exponents
 have the same sign merge into one factor. -/
 private theorem exists_conjProd_eq (u : G) {L : List (G × ℤ)} (he : ∀ p ∈ L, p.2 ≠ 0)
     (hc : L.IsChain fun p q => p.1⁻¹ * q.1 ∈ centralizer {u} → p.2.sign = q.2.sign) :
@@ -383,9 +389,10 @@ private theorem exists_conjProd_eq (u : G) {L : List (G × ℤ)} (he : ∀ p ∈
       · rw [conjProd_cons u k p (q' :: R'), conjProd_cons u k p (q :: R), hprod]
 
 /-- Doubling a product along its reverse with the signs flipped: if consecutive conjugators of
-`L` lie in different cosets of `C_G(u)`, and `c` is not in the coset of the last conjugator, then
-in `L ++ (c, e) :: (L⁻¹ ++ [(a * c, -e)])`, where `e` is the first exponent of `L` and `L⁻¹` is the
-reverse of `L` with negated exponents, only the last two factors may merge. -/
+{lean}`L` lie in different cosets of $`C_G(u)`, and {lean}`c` is not in the coset of the last
+conjugator, then in $`L ++ (c, e) :: (L^{-1} ++ [(a \cdot c, -e)])`, where $`e` is the first
+exponent of {lean}`L` and $`L^{-1}` is the reverse of {lean}`L` with negated exponents, only the
+last two factors may merge. -/
 private theorem isChain_append_reverse {u : G} {L : List (G × ℤ)}
     (hc : L.IsChain fun p q => p.1⁻¹ * q.1 ∉ centralizer {u}) {p ℓ : G × ℤ}
     (hp : L.head? = some p) (hℓ : L.getLast? = some ℓ) {c : G}
@@ -416,8 +423,8 @@ private theorem isChain_append_reverse {u : G} {L : List (G × ℤ)}
     simp only [List.head?_cons, Option.mem_def, Option.some.injEq] at hs
     rwa [← hr, ← hs]
 
-/-- A single conjugate `p.1 * u ^ (k * p.2) * p.1⁻¹` of a power of `u ≠ 1` in a torsion-free group
-takes each value for at most one `k`. -/
+/-- A single conjugate $`p_1 u^{k p_2} p_1^{-1}` of a power of $`u \ne 1` in a torsion-free
+group takes each value for at most one $`k`. -/
 private theorem exists_forall_conjProd_singleton_ne [IsMulTorsionFree G] {u : G} (hu : u ≠ 1)
     {p : G × ℤ} (hp : p.2 ≠ 0) (a : G) :
     ∃ N : ℕ, ∀ k : ℕ, N ≤ k → conjProd u k [p] ≠ a := by
@@ -431,8 +438,8 @@ private theorem exists_forall_conjProd_singleton_ne [IsMulTorsionFree G] {u : G}
     group
   rw [hk', h]
 
-/-- A product `∏ᵢ aᵢ * u ^ (k * eᵢ) * aᵢ⁻¹` in which factors with conjugators in one coset of
-`C_G(u)` have exponents of the same sign avoids any given element `a` for all large `k`. -/
+/-- A product $`\prod_i a_i u^{k e_i} a_i^{-1}` in which factors with conjugators in one coset of
+$`C_G(u)` have exponents of the same sign avoids any given element {lean}`a` for all large $`k`. -/
 private theorem exists_forall_conjProd_ne (hBP : IsBP G) (hG : IsCSA G) {u : G} (hu : u ≠ 1)
     {L : List (G × ℤ)} (hL : L ≠ []) (he : ∀ p ∈ L, p.2 ≠ 0)
     (hc : L.IsChain fun p q => p.1⁻¹ * q.1 ∈ centralizer {u} → p.2.sign = q.2.sign) (a : G) :
@@ -475,8 +482,8 @@ private theorem exists_forall_conjProd_ne (hBP : IsBP G) (hG : IsCSA G) {u : G} 
     zpow_neg]
   group
 
-/-- The conjugators `a`, `a * g₁`, `a * g₁ * g₂`, … of the factors `u ^ eᵢ` in an alternating
-product `a * u ^ e₁ * g₁ * u ^ e₂ * g₂ * ⋯`. -/
+/-- The conjugators $`a`, $`a \cdot g_1`, $`a \cdot g_1 \cdot g_2`, … of the factors $`u^e_i` in an
+alternating product $`a \cdot u^e_1 \cdot g_1 \cdot u^e_2 \cdot g_2 \cdot \cdots`. -/
 private def conjugators : G → List (ℤ × G) → List (G × ℤ)
   | _, [] => []
   | a, p :: l => (a, p.1) :: conjugators (a * p.2) l
@@ -491,8 +498,9 @@ private theorem head?_conjugators (a : G) (l : List (ℤ × G)) :
     (conjugators a l).head? = l.head?.map fun q => (a, q.1) := by
   cases l <;> rfl
 
-/-- An alternating product `a * u ^ (k * e₁) * g₁ * ⋯` is a product of conjugates of powers of `u`
-followed by the product `a * g₁ * ⋯` of the separators. -/
+/-- An alternating product $`a \cdot u^{k \cdot e_1} \cdot g_1 \cdot \cdots` is a product of
+conjugates of powers of {lean}`u` followed by the product $`a \cdot g_1 \cdot \cdots` of the
+separators. -/
 private theorem mul_prod_eq_conjProd (u : G) (k : ℕ) (a : G) (l : List (ℤ × G)) :
     a * (l.map fun p => u ^ ((k : ℤ) * p.1) * p.2).prod =
       conjProd u k (conjugators a l) * (a * (l.map Prod.snd).prod) := by
@@ -520,11 +528,12 @@ private theorem isChain_conjugators {u : G} (a : G) {l : List (ℤ × G)}
     obtain ⟨q, hq, rfl⟩ := hr
     simpa using hpc q hq
 
-/-- **Big powers for alternating products.** Let `G` be a CSA group with the big powers property
-and `u ≠ 1`. In an alternating product `g * u ^ (k * e₁) * g₁ * ⋯ * u ^ (k * eₙ) * gₙ` with
-`n ≥ 1` and nonzero `eᵢ`, suppose that whenever a separator `gᵢ` commutes with `u`, the exponents
-`eᵢ` and `eᵢ₊₁` on either side of it have the same sign. Then the product is nontrivial for all
-large `k`. -/
+/-- *Big powers for alternating products.* Let {lean}`G` be a CSA group with the big powers property
+and $`u \ne 1`. In an alternating product
+$`g \cdot u^{k \cdot e_1} \cdot g_1 \cdot \cdots \cdot u^{k \cdot e_n} \cdot g_n` with $`n \ge 1`
+and nonzero $`e_i`, suppose that whenever a separator $`g_i` commutes with {lean}`u`, the exponents
+$`e_i` and $`e_{i+1}` on either side of it have the same sign. Then the product is nontrivial for
+all large $`k`. -/
 theorem exists_forall_mul_prod_ne_one (hBP : IsBP G) (hG : IsCSA G) {u : G} (hu : u ≠ 1)
     (g : G) {l : List (ℤ × G)} (hl : l ≠ []) (he : ∀ p ∈ l, p.1 ≠ 0)
     (hc : l.IsChain fun p q => p.2 ∈ centralizer {u} → p.1.sign = q.1.sign) :

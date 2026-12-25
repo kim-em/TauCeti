@@ -7,29 +7,36 @@ module
 
 public import Mathlib.GroupTheory.Coprod.Basic
 public import Mathlib.GroupTheory.CoprodI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting off one factor of a free product
 
-For a family of monoids `M : ι → Type*` and an index `i`, the indexed free product `∗ⱼ Mⱼ` is the
-free product of `Mᵢ` and of the indexed free product of the other factors. Splitting off a chosen
-factor in this way reduces a question about an indexed free product, asked at that factor, to one
-about a free product of two monoids, where the results on `M ∗ N` apply.
+For a family of monoids $`M : \iota \to \operatorname{Type}` and an index $`i`, the indexed free
+product $`\ast_j M_j` is the free product of $`M_i` and of the indexed free product of the other
+factors. Splitting off a chosen factor in this way reduces a question about an indexed free product,
+asked at that factor, to one about a free product of two monoids, where the results on $`M * N`
+apply.
 
-The isomorphism `∗ⱼ Mⱼ ≃* Mᵢ ∗ (∗_{j ≠ i} Mⱼ)` sends each factor `Mⱼ` to the left or to the right
-according to whether `j = i`, so it is defined when equality on `ι` is decidable. Its inverse, and
-the fact that this inverse is bijective, need no such assumption.
+The isomorphism $`\ast_j M_j \simeq_{*} M_i \ast (\ast_{j \ne i} M_j)` sends each factor $`M_j` to
+the left or to the right according to whether $`j = i`, so it is defined when equality on $`\iota`
+is decidable. Its inverse, and the fact that this inverse is bijective, need no such assumption.
 
 ## Main definitions
 
-* `Monoid.CoprodI.ofCoprodNe`: the homomorphism `Mᵢ ∗ (∗_{j ≠ i} Mⱼ) →* ∗ⱼ Mⱼ` induced by the
-  inclusions of the factors, for any index type `ι`.
-* `Monoid.CoprodI.equivCoprodNe`: the isomorphism `∗ⱼ Mⱼ ≃* Mᵢ ∗ (∗_{j ≠ i} Mⱼ)`, whose inverse is
-  `ofCoprodNe`, for `ι` with decidable equality.
+* {forward}`Monoid.CoprodI.ofCoprodNe`: the homomorphism from $`M_i \ast (\ast_{j \ne i} M_j)` to
+  $`\ast_j M_j` induced by the inclusions of the factors, for any index type $`\iota`.
+* {forward}`Monoid.CoprodI.equivCoprodNe`: the isomorphism
+  $`\ast_j M_j \simeq_{*} M_i \ast (\ast_{j \ne i} M_j)`, whose inverse is
+  {forward (full := Monoid.CoprodI.ofCoprodNe)}`ofCoprodNe`, for $`\iota` with decidable equality.
 
 ## Main results
 
-* `Monoid.CoprodI.ofCoprodNe_bijective`: `ofCoprodNe` is bijective, for any index type `ι`.
+* {forward}`Monoid.CoprodI.ofCoprodNe_bijective`:
+  {forward (full := Monoid.CoprodI.ofCoprodNe)}`ofCoprodNe` is bijective, for any index type
+  $`\iota`.
 -/
 
 public section
@@ -41,8 +48,8 @@ namespace Monoid.CoprodI
 
 variable {ι : Type*} (M : ι → Type*) [∀ i, Monoid (M i)] (i : ι)
 
-/-- The homomorphism from the free product of `M i` and of the indexed free product of the other
-factors to the indexed free product of all the factors. -/
+/-- The homomorphism from the free product of {lean}`M i` and of the indexed free product of the
+other factors to the indexed free product of all the factors. -/
 def ofCoprodNe : M i ∗ (CoprodI fun j : {j // j ≠ i} ↦ M j) →* CoprodI M :=
   Coprod.lift of (lift fun j ↦ of (i := j.val))
 
@@ -71,7 +78,8 @@ section DecidableEq
 variable [DecidableEq ι]
 
 /-- An indexed free product is the free product of any one of its factors and of the indexed free
-product of the others: `M i` goes to the left factor and each `M j`, `j ≠ i`, to the right one. -/
+product of the others: {lean}`M i` goes to the left factor and each $`M(j)`, $`j \ne i`, to the
+right one. -/
 def equivCoprodNe : CoprodI M ≃* M i ∗ (CoprodI fun j : {j // j ≠ i} ↦ M j) :=
   MonoidHom.toMulEquiv
     (lift fun j ↦ if h : j = i then h ▸ Coprod.inl

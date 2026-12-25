@@ -8,43 +8,52 @@ module
 public import Mathlib.Algebra.Group.Commutator
 public import TauCeti.GroupTheory.FreeGroup.Abelianization.Representation
 import TauCeti.GroupTheory.FreeGroup.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The kernel `IA` in rank one and in rank at least three
+# The kernel {forward_lean (ns := TauCeti.FreeGroup)}`IA` in rank one and in rank at least three
 
-The kernel `IA_ι` of the abelianization representation `B : Aut(F_ι) →* GL_ι(ℤ)` contains the
-inner automorphisms (`FreeGroup.conj_mem_IA`). This file compares the two in the ranks where the
-answer needs no presentation of `Aut(F_ι)`.
+The kernel $`\operatorname{IA}_{\iota}` of the abelianization representation $`B`, a group
+homomorphism from $`\operatorname{Aut}(F_{\iota})` to $`\operatorname{GL}_{\iota}(\mathbb{Z})`,
+contains the inner automorphisms ({name}`FreeGroup.conj_mem_IA`). This file compares the two in the
+ranks where the answer needs no presentation of $`\operatorname{Aut}(F_{\iota})`.
 
 In rank at most one the free group is commutative, so its commutator subgroup is trivial and
-`IA_ι` is trivial; then `B` is an isomorphism `Aut(F_ι) ≅ GL_ι(ℤ)`.
+$`\operatorname{IA}_{\iota}` is trivial; then $`B` is an isomorphism
+$`\operatorname{Aut}(F_{\iota}) \cong \operatorname{GL}_{\iota}(\mathbb{Z})`.
 
-In rank at least three `IA_ι` is strictly larger than the group of inner automorphisms. For
-distinct generators `g_a`, `g_b`, `g_c`, the commutator of the transvections `g_a ↦ g_a g_b ^ m`
-and `g_a ↦ g_a g_c ^ n` sends `g_a` to `g_a ⁅g_b ^ m, g_c ^ n⁆` and fixes every other generator.
-It acts trivially on the abelianization, but for `m, n ≠ 0` it is not inner: an inner automorphism
-fixing `g_b` and `g_c` is conjugation by an element commuting with both, which is trivial. Hence
-the induced representation `Out(F_ι) →* GL_ι(ℤ)` is not injective. (In rank two `IA_ι` consists
-of the inner automorphisms, by a theorem of Nielsen that is not proved here.)
+In rank at least three $`\operatorname{IA}_{\iota}` is strictly larger than the group of inner
+automorphisms. For distinct generators $`g_a`, $`g_b`, $`g_c`, the commutator of the transvections
+$`g_a \mapsto g_a g_b^m` and $`g_a \mapsto g_a g_c^n` sends $`g_a` to $`g_a [g_b^m, g_c^n]` and
+fixes every other generator. It acts trivially on the abelianization, but for $`m, n \ne 0` it is
+not inner: an inner automorphism fixing $`g_b` and $`g_c` is conjugation by an element commuting
+with both, which is trivial. Hence the induced representation
+$`\operatorname{Out}(F_{\iota}) \to \operatorname{GL}_{\iota}(\mathbb{Z})` is not injective. (In
+rank two $`\operatorname{IA}_{\iota}` consists of the inner automorphisms, by a theorem of Nielsen
+that is not proved here.)
 
 ## Main results
 
-* `TauCeti.FreeGroup.commutatorElement_nielsenMul_of_left`,
-  `TauCeti.FreeGroup.commutatorElement_nielsenMul_of_ne`: the values of the commutator of two
-  transvections of the same generator on the generators.
-* `TauCeti.FreeGroup.commutatorElement_nielsenMul_mem_IA`: that commutator lies in `IA`.
-* `TauCeti.FreeGroup.mk_commutatorElement_nielsenMul_ne_one`: it is not inner when the two
+* {forward}`TauCeti.FreeGroup.commutatorElement_nielsenMul_of_left`,
+  {forward}`TauCeti.FreeGroup.commutatorElement_nielsenMul_of_ne`: the values of the commutator of
+  two transvections of the same generator on the generators.
+* {forward}`TauCeti.FreeGroup.commutatorElement_nielsenMul_mem_IA`: that commutator lies in
+  {forward_lean (ns := TauCeti.FreeGroup)}`IA`.
+* {forward}`TauCeti.FreeGroup.mk_commutatorElement_nielsenMul_ne_one`: it is not inner when the two
   multiplying generators are distinct and the exponents are nonzero.
-* `TauCeti.FreeGroup.not_injective_outerAutToGL`: in rank at least three, the representation
-  `Out(F_ι) →* GL_ι(ℤ)` is not injective.
-* `TauCeti.FreeGroup.IA_eq_bot_of_subsingleton`,
-  `TauCeti.FreeGroup.autToGL_bijective_of_subsingleton`: in rank at most one, `IA_ι` is trivial
-  and `B` is bijective.
+* {forward}`TauCeti.FreeGroup.not_injective_outerAutToGL`: in rank at least three, the
+  representation $`\operatorname{Out}(F_{\iota}) \to \operatorname{GL}_{\iota}(\mathbb{Z})` is not
+  injective.
+* {forward}`TauCeti.FreeGroup.IA_eq_bot_of_subsingleton`,
+  {forward}`TauCeti.FreeGroup.autToGL_bijective_of_subsingleton`: in rank at most one,
+  $`\operatorname{IA}_{\iota}` is trivial and $`B` is bijective.
 
 ## References
 
-* W. Magnus, *Über `n`-dimensionale Gittertransformationen*, Acta Math. 64 (1935), 353–367 (the
-  automorphisms `g_a ↦ g_a ⁅g_b, g_c⁆` among the generators of `IA_ι`).
+* W. Magnus, _Über $`n`-dimensionale Gittertransformationen_, Acta Math. 64 (1935), 353–367 (the
+  automorphisms $`g_a \mapsto g_a [g_b, g_c]` among the generators of $`\operatorname{IA}_{\iota}`).
 -/
 
 public section
@@ -60,15 +69,15 @@ section Commutator
 
 variable {α : Type*} {a b c : α} (hab : a ≠ b) (hac : a ≠ c) (m n : ℤ)
 
-/-- The commutator of the transvections `g_a ↦ g_a g_b ^ m` and `g_a ↦ g_a g_c ^ n` sends `g_a`
-to `g_a ⁅g_b ^ m, g_c ^ n⁆`. -/
+/-- The commutator of the transvections $`g_a \mapsto g_a g_b^m` and $`g_a \mapsto g_a g_c^n` sends
+$`g_a` to $`g_a [g_b^m, g_c^n]`. -/
 @[simp] theorem commutatorElement_nielsenMul_of_left :
     ⁅(nielsenMul a b hab m : MulAut (_root_.FreeGroup α)), nielsenMul a c hac n⁆ (of a) =
       of a * ⁅of b ^ m, of c ^ n⁆ := by
   simp [commutatorElement_def, MulAut.inv_apply, hab.symm, hac.symm, mul_assoc]
 
-/-- The commutator of the transvections `g_a ↦ g_a g_b ^ m` and `g_a ↦ g_a g_c ^ n` fixes every
-generator other than `g_a`. -/
+/-- The commutator of the transvections $`g_a \mapsto g_a g_b^m` and $`g_a \mapsto g_a g_c^n` fixes
+every generator other than $`g_a`. -/
 @[simp] theorem commutatorElement_nielsenMul_of_ne {x : α} (hx : x ≠ a) :
     ⁅(nielsenMul a b hab m : MulAut (_root_.FreeGroup α)), nielsenMul a c hac n⁆ (of x) = of x := by
   simp [commutatorElement_def, MulAut.inv_apply, hx]
@@ -86,9 +95,9 @@ theorem commutatorElement_nielsenMul_mem_IA [DecidableEq α] [Fintype α] :
   · rw [commutatorElement_nielsenMul_of_ne _ _ _ _ hx, inv_mul_cancel]
     exact Subgroup.one_mem _
 
-/-- **An automorphism in `IA` that is not inner.** For distinct generators `g_a`, `g_b`, `g_c` and
-nonzero `m`, `n`, the automorphism `g_a ↦ g_a ⁅g_b ^ m, g_c ^ n⁆` fixing the other generators is
-not inner. -/
+/-- *An automorphism in {name}`IA` that is not inner.* For distinct generators $`g_a`, $`g_b`,
+$`g_c` and nonzero {lean}`m`, {lean}`n`, the automorphism $`g_a \mapsto g_a [g_b^m, g_c^n]` fixing
+the other generators is not inner. -/
 theorem mk_commutatorElement_nielsenMul_ne_one (hbc : b ≠ c) (hm : m ≠ 0) (hn : n ≠ 0) :
     ((⁅nielsenMul a b hab m, nielsenMul a c hac n⁆ : MulAut (_root_.FreeGroup α)) :
       OuterAut (_root_.FreeGroup α)) ≠ 1 := by
@@ -113,8 +122,9 @@ section Fintype
 
 variable {ι : Type*} [DecidableEq ι] [Fintype ι]
 
-/-- **`Out(F_ι) →* GL_ι(ℤ)` is not injective in rank at least three**: the image of `IA_ι` in
-`Out(F_ι)` is nontrivial. -/
+/-- *$`\operatorname{Out}(F_{\iota}) \to \operatorname{GL}_{\iota}(\mathbb{Z})` is not injective in
+rank at least three*: the image of $`\operatorname{IA}_{\iota}` in $`\operatorname{Out}(F_{\iota})`
+is nontrivial. -/
 theorem not_injective_outerAutToGL (h : 2 < Fintype.card ι) :
     ¬Function.Injective (outerAutToGL (ι := ι)) := by
   obtain ⟨a, b, c, hab, hac, hbc⟩ := Fintype.two_lt_card_iff.1 h
@@ -124,8 +134,8 @@ theorem not_injective_outerAutToGL (h : 2 < Fintype.card ι) :
 
 /-! ### Rank at most one -/
 
-/-- In rank at most one `IA_ι` is trivial: the free group is commutative, so an automorphism
-acting trivially on the abelianization is the identity. -/
+/-- In rank at most one $`\operatorname{IA}_{\iota}` is trivial: the free group is commutative, so
+an automorphism acting trivially on the abelianization is the identity. -/
 theorem IA_eq_bot_of_subsingleton [Subsingleton ι] : IA ι = ⊥ := by
   have hcomm : commutator (_root_.FreeGroup ι) = ⊥ := by
     rw [commutator_eq_bot_iff_center_eq_top, center_eq_top_of_subsingleton]

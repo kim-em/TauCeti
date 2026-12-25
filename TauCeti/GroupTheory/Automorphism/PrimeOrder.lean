@@ -8,10 +8,12 @@ module
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import TauCeti.Algebra.Group.End
 
+set_option doc.verso true
+
 /-!
 # Prime-order automorphisms of small finite groups
 
-An automorphism of prime order `p` of a group with `p + 1` elements cycles through
+An automorphism of prime order $`p` of a group with $`p + 1` elements cycles through
 all nonidentity elements. These elements therefore have the same order. Cauchy's
 theorem excludes such an automorphism when two distinct primes divide the group order.
 
@@ -25,7 +27,7 @@ namespace MulAut
 
 variable {G : Type*} [Group G]
 
-/-- An automorphism of prime order `p` of a group with `p + 1` elements gives all nonidentity
+/-- An automorphism of prime order {lean}`p` of a group with $`p + 1` elements gives all nonidentity
 elements the same order. -/
 theorem orderOf_eq_of_card_eq_succ (f : MulAut G) {p : ℕ} (hp : p.Prime)
     (hcard : Nat.card G = p + 1) (hf : orderOf f = p)
@@ -56,7 +58,7 @@ theorem orderOf_eq_of_card_eq_succ (f : MulAut G) {p : ℕ} (hp : p.Prime)
   have hxy : (f ^ n) x = y := by rwa [← toPerm_apply, map_pow]
   exact ((f ^ n).orderOf_eq x).symm.trans (congrArg orderOf hxy)
 
-/-- Distinct prime divisors exclude a prime-order automorphism on `p + 1` elements. -/
+/-- Distinct prime divisors exclude a prime-order automorphism on $`p + 1` elements. -/
 theorem orderOf_ne_prime_of_card_eq_succ (f : MulAut G) {p q r : ℕ}
     (hp : p.Prime) (hcard : Nat.card G = p + 1)
     (hq : q.Prime) (hr : r.Prime) (hqr : q ≠ r)

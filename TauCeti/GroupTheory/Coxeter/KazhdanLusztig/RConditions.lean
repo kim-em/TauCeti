@@ -8,24 +8,27 @@ module
 public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 public import TauCeti.GroupTheory.Coxeter.Length
 public import Mathlib.Algebra.Polynomial.Eval.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the R-polynomial family
 
-The R-polynomials of a Coxeter system are characterized by Bruhat support, diagonal one,
-and the right-descent recursion. `TauCeti.RConditions` records these conditions using the
-native Bruhat relation and descents. `TauCeti.RConditions.eq` proves that at most one family
-satisfies them, by induction on the length of the upper endpoint. No choice of a preferred
-reduced expression or finiteness of the Coxeter system is needed.
+The R-polynomials of a Coxeter system are characterized by Bruhat support, diagonal one, and the
+right-descent recursion. {forward}`TauCeti.RConditions` records these conditions using the native
+Bruhat relation and descents. {forward}`TauCeti.RConditions.eq` proves that at most one family
+satisfies them, by induction on the length of the upper endpoint. No choice of a preferred reduced
+expression or finiteness of the Coxeter system is needed.
 
-The recursion also forces the constant coefficient on comparable pairs `u ≤ v` to be
-`(-1) ^ (ℓ(v) - ℓ(u))`, evaluation at one to be the Kronecker delta, and gives the initial
-value `R (1, s) = q - 1`. These results are conditional on the defining conditions; this file
-does not construct the family or establish consistency between different descent choices.
+The recursion also forces the constant coefficient on comparable pairs $`u \le v` to be
+$`(-1)^{\mathcal{l}(v) - \mathcal{l}(u)}`, evaluation at one to be the Kronecker delta, and gives
+the initial value $`R(1, s) = q - 1`. These results are conditional on the defining conditions; this
+file does not construct the family or establish consistency between different descent choices.
 
 ## References
 
-A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
 Theorem 5.1.1 and Proposition 5.1.3.
 -/
 
@@ -38,7 +41,7 @@ namespace TauCeti
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 
 /-- The defining support, normalization and right-descent recursion of the integer
-R-polynomials. The indeterminate `X` is the parameter customarily denoted by `q`. -/
+R-polynomials. The indeterminate {name}`X` is the parameter customarily denoted by $`q`. -/
 structure RConditions (R : W → W → ℤ[X]) : Prop where
   /-- The family vanishes outside Bruhat order. -/
   zero_of_not_bruhatLE : ∀ u v, ¬cs.BruhatLE u v → R u v = 0
@@ -82,7 +85,7 @@ This does not assert existence of such a family. -/
 instance subsingleton : Subsingleton {R : W → W → ℤ[X] // RConditions cs R} :=
   ⟨fun R S => Subtype.ext (R.property.eq S.property)⟩
 
-/-- Evaluation at `q = 1` of any R-family is the Kronecker delta. -/
+/-- Evaluation at $`q = 1` of any R-family is the Kronecker delta. -/
 theorem eval_one [DecidableEq W] (u v : W) : (R u v).eval 1 = if u = v then 1 else 0 := by
   induction v using cs.induction_on_rightDescent generalizing u with
   | one =>
@@ -98,7 +101,8 @@ theorem eval_one [DecidableEq W] (u v : W) : (R u v).eval 1 = if u = v then 1 el
       rw [hR.ascent u v i hi hu]
       simp [ih, huv, hus]
 
-/-- On comparable pairs `u ≤ v` the constant coefficient is `(-1) ^ (ℓ(v) - ℓ(u))`. -/
+/-- On comparable pairs $`u \le v` the constant coefficient is
+$`(-1)^{\mathcal{l}(v) - \mathcal{l}(u)}`. -/
 theorem coeff_zero {u v : W} (huv : cs.BruhatLE u v) :
     (R u v).coeff 0 = (-1 : ℤ) ^ (cs.length v - cs.length u) := by
   induction v using cs.induction_on_rightDescent generalizing u with
@@ -122,7 +126,7 @@ theorem coeff_zero {u v : W} (huv : cs.BruhatLE u v) :
       rw [hR.ascent u v i hi hu]
       simp [mul_coeff_zero, ih hsub, hd, pow_succ]
 
-/-- The R-polynomial from the identity to a simple reflection is `q - 1`. -/
+/-- The R-polynomial from the identity to a simple reflection is $`q - 1`. -/
 theorem one_simple (i : B) : R 1 (cs.simple i) = X - 1 := by
   classical
   have hi : cs.IsRightDescent (cs.simple i) i := by

@@ -8,11 +8,14 @@ module
 public import TauCeti.GroupTheory.Coset.RankedTable
 import TauCeti.GroupTheory.Coset.Card
 import TauCeti.GroupTheory.GroupAction.Orbit.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ranked coset enumerations
 
-A ranked coset table (`TauCeti.RankedCosetTable`) certifies an upper bound on the index of a
+A ranked coset table ({name}`TauCeti.RankedCosetTable`) certifies an upper bound on the index of a
 subgroup by deducing every edge of a complete coset table from a closed word in which it is the
 only edge not yet known. That is a certificate for a coset enumeration in which no two points
 ever turn out to name the same coset. Most enumerations are not of this kind: the
@@ -21,78 +24,99 @@ them coincide. The edges of the final table then cannot be deduced from one anot
 their proofs pass through the points that were merged.
 
 This file gives the certificate for such an enumeration. A table
-`T : TauCeti.RankedCosetEnumeration m k` extends a ranked coset table, with its action, its
-forest naming the points, and the rank and closed word of each edge, by
+{forward_lean}`(T : TauCeti.RankedCosetEnumeration m k)` extends a ranked coset table, with its
+action, its forest naming the points, and the rank and closed word of each edge, by
 
-* a flag `T.known t j` telling whether the edge `(t, j)` is recorded, so that the action is
-  partial;
-* a *pointer* `T.ptr j` for each point, with a rank `T.ptrRank j` and the position `T.ptrRel j`,
-  `T.ptrRot j` of a relator: a point with `T.ptr j ≠ j` has been found to name the same coset as
-  `T.ptr j`;
-* a flag `T.live j` marking the points of the final table.
+* a flag
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).known t j`
+  telling whether the edge $`(t, j)` is recorded, so that the action is partial;
+* a _pointer_
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).ptr j` for
+  each point, with a rank
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).ptrRank j`
+  and the position
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).ptrRel j`,
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).ptrRot j`
+  of a relator: a point with
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).ptr j ≠ j`
+  has been found to name the same coset as
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).ptr j`;
+* a flag
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).live j`
+  marking the points of the final table.
 
-The recorded edges and the pointers are the *facts* of the enumeration, and every fact has a
-rank. To read the table at rank `r` is to use only the facts of rank less than `r`:
-`TauCeti.RankedCosetEnumeration.rep` replaces a point by the end of its chain of pointers of
-rank less than `r`, and `TauCeti.RankedCosetEnumeration.scan` follows a word through recorded
-edges of rank less than `r`, taking this representative after each step. A fact passes its
+The recorded edges and the pointers are the _facts_ of the enumeration, and every fact has a rank.
+To read the table at rank $`r` is to use only the facts of rank less than $`r`:
+{forward}`TauCeti.RankedCosetEnumeration.rep` replaces a point by the end of its chain of pointers
+of rank less than $`r`, and {forward}`TauCeti.RankedCosetEnumeration.scan` follows a word through
+recorded edges of rank less than $`r`, taking this representative after each step. A fact passes its
 check as follows.
 
-* An edge `(t, j)` passes `TauCeti.RankedCosetEnumeration.checkEdge` if it is not recorded, or
-  is an edge of the forest, or if its closed word, a cyclic rotation of a relator or a subgroup
-  generator at a root, has the form `t :: u` where the scan of `u` at the rank of the edge leads
-  from `T.act t j` to `j`.
-* The pointer of `j` passes `TauCeti.RankedCosetEnumeration.checkPtr` if `T.ptr j = j`, or if the
-  scan of a cyclic rotation of a relator at the rank of the pointer leads from one of the points
-  `j`, `T.ptr j` to the other.
-* The point `j` passes `TauCeti.RankedCosetEnumeration.checkLive` for a bound `r` if it is not
-  live, or if every generator leads from `j`, in the scan at rank `r`, to a live point.
+* An edge $`(t, j)` passes {forward}`TauCeti.RankedCosetEnumeration.checkEdge` if it is not
+  recorded, or is an edge of the forest, or if its closed word, a cyclic rotation of a relator or a
+  subgroup generator at a root, has the form $`t :: u` where the scan of $`u` at the rank of the
+  edge leads from
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).act t j` to
+  $`j`.
+* The pointer of $`j` passes {forward}`TauCeti.RankedCosetEnumeration.checkPtr` if
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).ptr j = j`,
+  or if the scan of a cyclic rotation of a relator at the rank of the pointer leads from one of the
+  points $`j`,
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).ptr j` to
+  the other.
+* The point $`j` passes {forward}`TauCeti.RankedCosetEnumeration.checkLive` for a bound $`r` if it
+  is not live, or if every generator leads from $`j`, in the scan at rank $`r`, to a live point.
 
 No fact holds on its own, but induction on the rank shows that all of them do when all of them
 pass: every recorded edge describes the action of its generator on the named points, and the two
 ends of every pointer name the same point. The live points are then mapped to live points by
 every generator, so they contain the orbit of the base point under the subgroup generated by the
 generators. As for ranked coset tables, each check is a computation of its own, so the check of a
-large enumeration is split over as many `decide` calls as needed.
+large enumeration is split over as many {name}`decide` calls as needed.
 
 The generators need not generate the whole group: the conclusion bounds the relative index of the
-subgroup `H` in the subgroup they generate, which is what a tower of subgroups, each certified
+subgroup $`H` in the subgroup they generate, which is what a tower of subgroups, each certified
 inside the next, requires.
 
 ## Main definitions
 
-* `TauCeti.RankedCosetEnumeration`: a ranked coset table with partial action, pointers and live
-  points.
-* `TauCeti.RankedCosetEnumeration.checkPoint`: the Boolean check of the pointer, the edges and
-  the closure condition at one point.
-* `TauCeti.RankedCosetEnumeration.checkRange`: the check of an interval of points.
-* `TauCeti.RankedCosetEnumeration.liveCount`: the number of live points.
-* `TauCeti.RankedCosetEnumeration.ofRows`: the enumeration read off bit-packed rows.
-* `TauCeti.RankedCosetEnumeration.ofCompactRows`: the enumeration read off shorter rows, for
-  letters closed under inverses: an edge may be deduced from its reverse, and only the other
+* {forward}`TauCeti.RankedCosetEnumeration`: a ranked coset table with partial action, pointers and
+  live points.
+* {forward}`TauCeti.RankedCosetEnumeration.checkPoint`: the Boolean check of the pointer, the edges
+  and the closure condition at one point.
+* {forward}`TauCeti.RankedCosetEnumeration.checkRange`: the check of an interval of points.
+* {forward}`TauCeti.RankedCosetEnumeration.liveCount`: the number of live points.
+* {forward}`TauCeti.RankedCosetEnumeration.ofRows`: the enumeration read off bit-packed rows.
+* {forward}`TauCeti.RankedCosetEnumeration.ofCompactRows`: the enumeration read off shorter rows,
+  for letters closed under inverses: an edge may be deduced from its reverse, and only the other
   edges record a rank and a closed word.
 
 ## Main results
 
-* `TauCeti.RankedCosetEnumeration.checkPoint_of_forall_checkRange`: every point passes the check
-  if intervals of one length covering all the points do.
-* `TauCeti.RankedCosetEnumeration.smul_point` and `TauCeti.RankedCosetEnumeration.point_ptr`: if
-  every point passes the check, the recorded edges and the pointers hold on the named points.
-* `TauCeti.RankedCosetEnumeration.ncard_orbit_closure_le`: the orbit of the base point under the
-  subgroup generated by the generators then has at most `T.liveCount` points.
-* `TauCeti.RankedCosetEnumeration.relIndex_closure_le` and
-  `TauCeti.RankedCosetEnumeration.relIndex_closure_ne_zero`: for a subgroup `H` containing the
-  subgroup words, the relative index of `H` in the subgroup generated by the generators is not
-  zero and is at most `T.liveCount`.
-* `TauCeti.RankedCosetEnumeration.relIndex_closure_image_le` and
-  `TauCeti.RankedCosetEnumeration.relIndex_closure_image_ne_zero`: the same for the subgroups
-  generated by two subsets of one family of elements, the form used along a tower of subgroups.
+* {forward}`TauCeti.RankedCosetEnumeration.checkPoint_of_forall_checkRange`: every point passes the
+  check if intervals of one length covering all the points do.
+* {forward}`TauCeti.RankedCosetEnumeration.smul_point` and
+  {forward}`TauCeti.RankedCosetEnumeration.point_ptr`: if every point passes the check, the recorded
+  edges and the pointers hold on the named points.
+* {forward}`TauCeti.RankedCosetEnumeration.ncard_orbit_closure_le`: the orbit of the base point
+  under the subgroup generated by the generators then has at most
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).liveCount`
+  points.
+* {forward}`TauCeti.RankedCosetEnumeration.relIndex_closure_le` and
+  {forward}`TauCeti.RankedCosetEnumeration.relIndex_closure_ne_zero`: for a subgroup $`H` containing
+  the subgroup words, the relative index of $`H` in the subgroup generated by the generators is not
+  zero and is at most
+  {forward_lean (ns := TauCeti.RankedCosetEnumeration)}`(T : RankedCosetEnumeration m k).liveCount`.
+* {forward}`TauCeti.RankedCosetEnumeration.relIndex_closure_image_le` and
+  {forward}`TauCeti.RankedCosetEnumeration.relIndex_closure_image_ne_zero`: the same for the
+  subgroups generated by two subsets of one family of elements, the form used along a tower of
+  subgroups.
 
 ## References
 
 * J. A. Todd, H. S. M. Coxeter, *A practical method for enumerating cosets of a finite abstract
   group*, Proc. Edinburgh Math. Soc. 5 (1936), 26–34.
-* D. F. Holt, B. Eick, E. A. O'Brien, *Handbook of Computational Group Theory*, Chapman &
+* D. F. Holt, B. Eick, E. A. O'Brien, _Handbook of Computational Group Theory_, Chapman &
   Hall/CRC, 2005, Chapter 5, for coset enumeration and the treatment of coincidences.
 -/
 
@@ -100,20 +124,20 @@ public section
 
 namespace TauCeti
 
-/-- A ranked coset enumeration on `k` points for `m` generators: a ranked coset table whose
-action is partial, together with pointers joining points that name the same coset and the set of
-live points that remain when every pointer is followed. Each recorded edge and each pointer has
-a rank and the position of a closed word that proves it from facts of smaller rank. -/
+/-- A ranked coset enumeration on {lean}`k` points for {lean}`m` generators: a ranked coset table
+whose action is partial, together with pointers joining points that name the same coset and the set
+of live points that remain when every pointer is followed. Each recorded edge and each pointer has a
+rank and the position of a closed word that proves it from facts of smaller rank. -/
 structure RankedCosetEnumeration (m k : ℕ) extends RankedCosetTable m k where
-  /-- Whether the edge `(t, j)` is recorded. Only recorded edges are checked and used. -/
+  /-- Whether the edge $`(t, j)` is recorded. Only recorded edges are checked and used. -/
   known : Fin m → Fin k → Bool
   /-- The pointer of a point: a point named by the same coset, or the point itself. -/
   ptr : Fin k → Fin k
-  /-- The rank of the pointer of the point `j`. -/
+  /-- The rank of the pointer of the point $`j`. -/
   ptrRank : Fin k → ℕ
-  /-- The position in the list of relators of the closed word of the pointer of `j`. -/
+  /-- The position in the list of relators of the closed word of the pointer of $`j`. -/
   ptrRel : Fin k → ℕ
-  /-- The cyclic rotation applied to the relator of the pointer of `j`. -/
+  /-- The cyclic rotation applied to the relator of the pointer of $`j`. -/
   ptrRot : Fin k → ℕ
   /-- Whether the point belongs to the final table, whose points bound the index. -/
   live : Fin k → Bool
@@ -124,39 +148,39 @@ variable {m k : ℕ} (T : RankedCosetEnumeration m k)
 
 /-! ### The Boolean check
 
-The bodies below are exposed because a certificate is checked by `decide`, which has to evaluate
-them. -/
+The bodies below are exposed because a certificate is checked by {name}`decide`, which has to
+evaluate them. -/
 
-/-- The representative of the point `i` at rank `r`: the point reached from `i` by following its
-chain of pointers of rank less than `r`, for at most `n` steps. The chain stops at a point that
-is its own pointer or whose pointer has rank at least `r`. -/
+/-- The representative of the point $`i` at rank {lean}`r`: the point reached from $`i` by following
+its chain of pointers of rank less than {lean}`r`, for at most $`n` steps. The chain stops at a
+point that is its own pointer or whose pointer has rank at least {lean}`r`. -/
 @[expose]
 def rep (r : ℕ) : ℕ → Fin k → Fin k
   | 0, i => i
   | n + 1, i => if T.ptr i ≠ i ∧ T.ptrRank i < r then rep r n (T.ptr i) else i
 
-/-- The point reached from `i` along the word `u` in the table read at rank `r`: the letters of
-`u` are applied from right to left through recorded edges of rank less than `r`, and the point is
-replaced by its representative `rep r k` at the start and after each step. The scan fails at an
-edge that is not recorded or has rank at least `r`. -/
+/-- The point reached from {lean}`i` along the word $`u` in the table read at rank {lean}`r`: the
+letters of $`u` are applied from right to left through recorded edges of rank less than {lean}`r`,
+and the point is replaced by its representative {forward_lean}`rep r k` at the start and after each
+step. The scan fails at an edge that is not recorded or has rank at least {lean}`r`. -/
 @[expose]
 def scan (r : ℕ) (i : Fin k) : List (Fin m) → Option (Fin k)
   | [] => some (T.rep r k i)
   | t :: u => (scan r i u).bind fun j ↦
       if T.known t j = true ∧ T.rank t j < r then some (T.rep r k (T.act t j)) else none
 
-/-- The word `w` deduces the edge `(t, j)` when it has the form `t :: u`, where the scan of `u`
-at the rank `T.rank t j` leads from `T.act t j` to `j`. -/
+/-- The word $`w` deduces the edge $`(t, j)` when it has the form $`t :: u`, where the scan of $`u`
+at the rank {lean}`T.rank t j` leads from {lean}`T.act t j` to {lean}`j`. -/
 @[expose]
 def closes (t : Fin m) (j : Fin k) : List (Fin m) → Bool
   | [] => false
   | t' :: u => decide (t' = t) && decide (T.scan (T.rank t j) (T.act t j) u = some j)
 
-/-- The check of the edge `(t, j)` for the relators `rels` and the subgroup generators `stab`:
-it is not recorded, or it is an edge of the forest, or the rotation by `T.rot t j` of the relator
-at the position `T.rel t j` deduces it, or the position `T.rel t j` lies beyond the relators,
-`T.act t j` is a root and the subgroup generator at the position `T.rel t j - rels.length`
-deduces it. -/
+/-- The check of the edge $`(t, j)` for the relators {lean}`rels` and the subgroup generators
+{lean}`stab`: it is not recorded, or it is an edge of the forest, or the rotation by
+{lean}`T.rot t j` of the relator at the position {lean}`T.rel t j` deduces it, or the position
+{lean}`T.rel t j` lies beyond the relators, {lean}`T.act t j` is a root and the subgroup generator
+at the position {lean}`T.rel t j - rels.length` deduces it. -/
 @[expose]
 def checkEdge (rels stab : List (List (Fin m))) (t : Fin m) (j : Fin k) : Bool :=
   !T.known t j || T.isForestEdge t j ||
@@ -166,9 +190,10 @@ def checkEdge (rels stab : List (List (Fin m))) (t : Fin m) (j : Fin k) : Bool :
       !decide (T.parent (T.act t j) < T.act t j) &&
         (stab[T.rel t j - rels.length]?).any (T.closes t j)
 
-/-- The check of the pointer of the point `j` for the relators `rels`: the point is its own
-pointer, or the scan at the rank `T.ptrRank j` of the rotation by `T.ptrRot j` of the relator at
-the position `T.ptrRel j` leads from `j` to `T.ptr j` or from `T.ptr j` to `j`. -/
+/-- The check of the pointer of the point {lean}`j` for the relators {lean}`rels`: the point is its
+own pointer, or the scan at the rank {lean}`T.ptrRank j` of the rotation by {lean}`T.ptrRot j` of
+the relator at the position {lean}`T.ptrRel j` leads from {lean}`j` to {lean}`T.ptr j` or from
+{lean}`T.ptr j` to {lean}`j`. -/
 @[expose]
 def checkPtr (rels : List (List (Fin m))) (j : Fin k) : Bool :=
   decide (T.ptr j = j) ||
@@ -176,20 +201,20 @@ def checkPtr (rels : List (List (Fin m))) (j : Fin k) : Bool :=
       decide (T.scan (T.ptrRank j) j (w.rotate (T.ptrRot j)) = some (T.ptr j)) ||
         decide (T.scan (T.ptrRank j) (T.ptr j) (w.rotate (T.ptrRot j)) = some j)
 
-/-- The closure check at the point `j` for the rank bound `r`: if `j` is live, every generator
-leads from `j` to a live point in the table read at rank `r`. -/
+/-- The closure check at the point {lean}`j` for the rank bound {lean}`r`: if {lean}`j` is live,
+every generator leads from {lean}`j` to a live point in the table read at rank {lean}`r`. -/
 @[expose]
 def checkLive (r : ℕ) (j : Fin k) : Bool :=
   !T.live j || (List.finRange m).all fun t ↦ (T.scan r j [t]).any T.live
 
-/-- The check of the point `j`: its pointer, the closure condition at rank `r`, and every edge
-starting at `j`. -/
+/-- The check of the point {lean}`j`: its pointer, the closure condition at rank {lean}`r`, and
+every edge starting at {lean}`j`. -/
 @[expose]
 def checkPoint (rels stab : List (List (Fin m))) (r : ℕ) (j : Fin k) : Bool :=
   T.checkPtr rels j && T.checkLive r j && (List.finRange m).all fun t ↦ T.checkEdge rels stab t j
 
-/-- The check of the points `lo, …, lo + len - 1`. A large enumeration is checked by covering
-its points with several such intervals, each one a separate computation. -/
+/-- The check of the points {lean}`lo`, …, {lean}`lo + len - 1`. A large enumeration is checked by
+covering its points with several such intervals, each one a separate computation. -/
 @[expose]
 def checkRange (rels stab : List (List (Fin m))) (r lo len : ℕ) : Bool :=
   (List.range' lo len).all fun n ↦
@@ -202,8 +227,8 @@ def liveCount : ℕ := (List.finRange k).countP T.live
 @[simp]
 theorem rep_zero (r : ℕ) (i : Fin k) : T.rep r 0 i = i := (rfl)
 
-/-- One step of `rep`: a point that is not its own pointer and whose pointer has rank less than
-`r` is replaced by its pointer. -/
+/-- One step of {name}`rep`: a point that is not its own pointer and whose pointer has rank less
+than {lean}`r` is replaced by its pointer. -/
 theorem rep_succ (r n : ℕ) (i : Fin k) :
     T.rep r (n + 1) i = if T.ptr i ≠ i ∧ T.ptrRank i < r then T.rep r n (T.ptr i) else i :=
   (rfl)
@@ -225,18 +250,18 @@ theorem closes_cons (t : Fin m) (j : Fin k) (t' : Fin m) (u : List (Fin m)) :
     T.closes t j (t' :: u) =
       (decide (t' = t) && decide (T.scan (T.rank t j) (T.act t j) u = some j)) := (rfl)
 
-/-- A word deduces the edge `(t, j)` exactly when it has the form `t :: u`, where the scan of
-`u` at the rank of the edge leads from `T.act t j` to `j`. -/
+/-- A word deduces the edge $`(t, j)` exactly when it has the form $`t :: u`, where the scan of
+$`u` at the rank of the edge leads from {lean}`T.act t j` to {lean}`j`. -/
 theorem closes_eq_true_iff {t : Fin m} {j : Fin k} {w : List (Fin m)} :
     T.closes t j w = true ↔ ∃ u, w = t :: u ∧ T.scan (T.rank t j) (T.act t j) u = some j := by
   cases w with
   | nil => simp
   | cons t' u => simp
 
-/-- An edge `(t, j)` passes `checkEdge` exactly when it is not recorded, or is an edge of the
-forest, or the rotation by `T.rot t j` of the relator at the position `T.rel t j` deduces it, or
-the position `T.rel t j` lies beyond the relators, `T.act t j` is a root and the subgroup
-generator at the position `T.rel t j - rels.length` deduces it. -/
+/-- An edge $`(t, j)` passes {name}`checkEdge` exactly when it is not recorded, or is an edge of the
+forest, or the rotation by {lean}`T.rot t j` of the relator at the position {lean}`T.rel t j`
+deduces it, or the position {lean}`T.rel t j` lies beyond the relators, {lean}`T.act t j` is a root
+and the subgroup generator at the position {lean}`T.rel t j - rels.length` deduces it. -/
 theorem checkEdge_eq_true_iff {rels stab : List (List (Fin m))} {t : Fin m} {j : Fin k} :
     T.checkEdge rels stab t j = true ↔
       T.known t j = false ∨ T.isForestEdge t j = true ∨
@@ -249,8 +274,9 @@ theorem checkEdge_eq_true_iff {rels stab : List (List (Fin m))} {t : Fin m} {j :
   | none => simp [List.getElem?_eq_none_iff.1 h, Option.any_eq_true]
   | some w => simp [(List.getElem?_eq_some_iff.1 h).1]
 
-/-- The pointer of `j` passes `checkPtr` exactly when `j` is its own pointer, or the scan of the
-rotated relator at the rank of the pointer leads from one of `j`, `T.ptr j` to the other. -/
+/-- The pointer of {lean}`j` passes {name}`checkPtr` exactly when {lean}`j` is its own pointer, or
+the scan of the rotated relator at the rank of the pointer leads from one of {lean}`j`,
+{lean}`T.ptr j` to the other. -/
 theorem checkPtr_eq_true_iff {rels : List (List (Fin m))} {j : Fin k} :
     T.checkPtr rels j = true ↔
       T.ptr j = j ∨ ∃ w, rels[T.ptrRel j]? = some w ∧
@@ -258,23 +284,23 @@ theorem checkPtr_eq_true_iff {rels : List (List (Fin m))} {j : Fin k} :
           T.scan (T.ptrRank j) (T.ptr j) (w.rotate (T.ptrRot j)) = some j) := by
   simp [checkPtr, Option.any_eq_true]
 
-/-- A point `j` passes `checkLive` exactly when, if it is live, every generator leads from it to
-a live point in the table read at rank `r`. -/
+/-- A point {lean}`j` passes {name}`checkLive` exactly when, if it is live, every generator leads
+from it to a live point in the table read at rank {lean}`r`. -/
 theorem checkLive_eq_true_iff {r : ℕ} {j : Fin k} :
     T.checkLive r j = true ↔
       T.live j = true → ∀ t, ∃ q, T.scan r j [t] = some q ∧ T.live q = true := by
   simp [checkLive, Option.any_eq_true, imp_iff_not_or]
 
-/-- A point passes `checkPoint` exactly when its pointer, the closure condition and each of its
-edges pass their checks. -/
+/-- A point passes {name}`checkPoint` exactly when its pointer, the closure condition and each of
+its edges pass their checks. -/
 theorem checkPoint_eq_true_iff {rels stab : List (List (Fin m))} {r : ℕ} {j : Fin k} :
     T.checkPoint rels stab r j = true ↔
       T.checkPtr rels j = true ∧ T.checkLive r j = true ∧
         ∀ t, T.checkEdge rels stab t j = true := by
   simp [checkPoint, and_assoc]
 
-/-- An interval of points passes `checkRange` exactly when each of its points passes
-`checkPoint`. -/
+/-- An interval of points passes {name}`checkRange` exactly when each of its points passes
+{name}`checkPoint`. -/
 @[simp]
 theorem checkRange_eq_true_iff {rels stab : List (List (Fin m))} {r lo len : ℕ} :
     T.checkRange rels stab r lo len = true ↔
@@ -286,8 +312,9 @@ theorem checkRange_eq_true_iff {rels stab : List (List (Fin m))} {r lo len : ℕ
     · next hk => exact h ⟨n, hk⟩ hlo hn
     · rfl
 
-/-- If intervals of length `b` covering all the points pass `checkRange`, every point passes
-`checkPoint`. This assembles the separate computations that check a large enumeration. -/
+/-- If intervals of length {lean}`b` covering all the points pass {name}`checkRange`, every point
+passes {name}`checkPoint`. This assembles the separate computations that check a large enumeration.
+-/
 theorem checkPoint_of_forall_checkRange {rels stab : List (List (Fin m))} {r b n : ℕ}
     (hT : ∀ c < n, T.checkRange rels stab r (b * c) b = true) (hk : k ≤ b * n) (j : Fin k) :
     T.checkPoint rels stab r j = true := by
@@ -295,7 +322,7 @@ theorem checkPoint_of_forall_checkRange {rels stab : List (List (Fin m))} {r b n
   exact T.checkRange_eq_true_iff.1 (hT (j / b) (Nat.div_lt_of_lt_mul hj)) j
     (Nat.mul_div_le j b) (Nat.lt_mul_div_succ j (Nat.pos_of_lt_mul_right hj))
 
-/-- The number of live points counts the points `j` with `T.live j = true`. -/
+/-- The number of live points counts the points $`j` at which {lean}`T.live` is {lean}`true`. -/
 theorem liveCount_def : T.liveCount = (List.finRange k).countP T.live := (rfl)
 
 /-- The number of live points is the cardinality of the finite set of live points. -/
@@ -307,15 +334,20 @@ theorem liveCount_eq_card_filter :
 
 /-! ### Packed rows -/
 
-/-- The ranked coset enumeration whose fields are read off one natural number `row j` for each
-point `j`, with `w` bits for a point, `v` bits for a rank, `x` bits for a position in the list
-of closed words or for a letter, and `y` bits for a rotation.
+/-- The ranked coset enumeration whose fields are read off one natural number
+$`\operatorname{row}(j)` for each point $`j`, with {lean}`w` bits for a point, {lean}`v` bits for a
+rank, {lean}`x` bits for a position in the list of closed words or for a letter, and {lean}`y` bits
+for a rotation.
 
-Counting bits from the lowest, a row consists of a header followed by one record for each
-letter. The header holds `live j` (one bit), `parent j` and `ptr j` (`w` bits each), `ptrRank j`
-(`v` bits), `ptrRel j` (`x` bits), `ptrRot j` (`y` bits) and `letter j` (`x` bits). The record of
-the letter `t` holds `known t j` (one bit), `act t j` (`w` bits), `rank t j` (`v` bits),
-`rel t j` (`x` bits) and `rot t j` (`y` bits). Points and letters are reduced modulo `k` and `m`.
+Counting bits from the lowest, a row consists of a header followed by one record for each letter.
+The header holds {forward_lean}`live j` (one bit), $`\operatorname{parent}(j)` and
+{forward_lean}`ptr j` ({lean}`w` bits each), {forward_lean}`ptrRank j` ({lean}`v` bits),
+{forward_lean}`ptrRel j` ({lean}`x` bits), {forward_lean}`ptrRot j` ({lean}`y` bits) and
+$`\operatorname{letter}(j)` ({lean}`x` bits). The record of the letter $`t` holds
+{forward_lean}`known t j` (one bit), $`\operatorname{act}(t, j)` ({lean}`w` bits),
+$`\operatorname{rank}(t, j)` ({lean}`v` bits), $`\operatorname{rel}(t, j)` ({lean}`x` bits) and
+$`\operatorname{rot}(t, j)` ({lean}`y` bits). Points and letters are reduced modulo {lean}`k` and
+{lean}`m`.
 
 The definition is exposed, so each field unfolds to the formula given here. -/
 @[expose]
@@ -336,33 +368,39 @@ def ofRows (m k : ℕ) [NeZero m] [NeZero k] (w v x y : ℕ) (row : ℕ → ℕ)
   rot t j := row j / 2 ^ (2 + 3 * w + 2 * v + 3 * x + y + (1 + w + v + x + y) * t) % 2 ^ y
 
 /-- The ranked coset enumeration read off packed data that take less room than the rows of
-`ofRows`, for letters that are closed under inverses: the letter `inv t` denotes the inverse of
-the generator of the letter `t`. The data are one natural number `row j` for each point `j`, one
-natural number `record i` for each edge that carries a closed word of its own, and one natural
-number `pointer j` for each point that is not live. There are `w` bits for a point, `v` bits for
-a rank and `u` bits for the index of a record.
+{name}`ofRows`, for letters that are closed under inverses: the letter $`\operatorname{inv}(t)`
+denotes the inverse of the generator of the letter $`t`. The data are one natural number
+$`\operatorname{row}(j)` for each point $`j`, one natural number $`\operatorname{record}(i)` for
+each edge that carries a closed word of its own, and one natural number $`\operatorname{pointer}(j)`
+for each point that is not live. There are {lean}`w` bits for a point, {lean}`v` bits for a rank and
+{lean}`u` bits for the index of a record.
 
-The enumeration is meant for a list of relators that begins with the words `[t, inv t]`, in the
-order of the letters `t`. The word at the position `t` deduces an edge `(t, j)` from its reverse,
-the edge `(inv t, act t j)`, so that only one edge of such a pair has to record a closed word.
-Every rotation is zero: the list of relators has to contain the cyclic rotations that are used.
+The enumeration is meant for a list of relators that begins with the words
+$`[t, \operatorname{inv}(t)]`, in the order of the letters $`t`. The word at the position $`t`
+deduces an edge $`(t, j)` from its reverse, the edge
+$`(\operatorname{inv}(t), \operatorname{act}(t, j))`, so that only one edge of such a pair has to
+record a closed word. Every rotation is zero: the list of relators has to contain the cyclic
+rotations that are used.
 
-Counting bits from the lowest, the row of the point `j` holds `live j` (one bit), the index of
-the first record of the point (`u` bits), one cell for each letter and, above the cells,
-`letter j`. The cell of the letter `t` holds a kind (two bits) and `act t j` (`w` bits). The kind
-of the edge `(t, j)` is
+Counting bits from the lowest, the row of the point $`j` holds {forward_lean}`live j` (one bit), the
+index of the first record of the point ({lean}`u` bits), one cell for each letter and, above the
+cells, $`\operatorname{letter}(j)`. The cell of the letter $`t` holds a kind (two bits) and
+$`\operatorname{act}(t, j)` ({lean}`w` bits). The kind of the edge $`(t, j)` is
 
-* `0` if the edge is not recorded;
-* `1` if the edge has a record, which holds `rank t j` (`v` bits) and above it `rel t j`; the
-  records of the edges of kind `1` at the point `j` are consecutive, in the order of the letters;
-* `2` if the edge is deduced from its reverse: then `rel t j = t`, and `rank t j` is one more than
-  the rank of the reverse edge if the latter has kind `1`, and is `1` otherwise;
-* `3` if the edge has rank zero, as an edge of the forest, which needs no closed word.
+* $`0` if the edge is not recorded;
+* $`1` if the edge has a record, which holds $`\operatorname{rank}(t, j)` ({lean}`v` bits) and above
+  it $`\operatorname{rel}(t, j)`; the records of the edges of kind $`1` at the point $`j` are
+  consecutive, in the order of the letters;
+* $`2` if the edge is deduced from its reverse: then $`\operatorname{rel}(t, j) = t`, and
+  $`\operatorname{rank}(t, j)` is one more than the rank of the reverse edge if the latter has kind
+  $`1`, and is $`1` otherwise;
+* $`3` if the edge has rank zero, as an edge of the forest, which needs no closed word.
 
-The parent of `j` is `act (inv (letter j)) j`, so the reverse of the edge of the forest that leads
-to `j` has to be recorded. A live point is its own pointer. For a point that is not live,
-`pointer j` holds `ptr j` (`w` bits), `ptrRank j` (`v` bits) and above them `ptrRel j`. Points and
-letters are reduced modulo `k` and `m`.
+The parent of $`j` is $`\operatorname{act}(\operatorname{inv}(\operatorname{letter}(j)), j)`, so the
+reverse of the edge of the forest that leads to $`j` has to be recorded. A live point is its own
+pointer. For a point that is not live, $`\operatorname{pointer}(j)` holds {forward_lean}`ptr j`
+({lean}`w` bits), {forward_lean}`ptrRank j` ({lean}`v` bits) and above them
+{forward_lean}`ptrRel j`. Points and letters are reduced modulo {lean}`k` and {lean}`m`.
 
 The definition is exposed, so each field unfolds to the formula given here. -/
 @[expose]
@@ -394,14 +432,14 @@ section Soundness
 
 variable {T} {G α : Type*} [Group G] [MulAction G α] {g : Fin m → G} {a : α}
 
-/-- The facts of rank less than `r` hold: the recorded edges describe the action of the generators
-on the named points, and the pointers join equal points. -/
+/-- The facts of rank less than {lean}`r` hold: the recorded edges describe the action of the
+generators on the named points, and the pointers join equal points. -/
 private def Sound (T : RankedCosetEnumeration m k) (g : Fin m → G) (a : α) (r : ℕ) : Prop :=
   (∀ t j, T.known t j = true → T.rank t j < r →
     g t • T.toCosetTable.point g a j = T.toCosetTable.point g a (T.act t j)) ∧
   ∀ j, T.ptrRank j < r → T.toCosetTable.point g a (T.ptr j) = T.toCosetTable.point g a j
 
-/-- Following pointers of rank less than `r` does not change the named point. -/
+/-- Following pointers of rank less than {lean}`r` does not change the named point. -/
 private theorem point_rep {r : ℕ} (h : Sound T g a r) (n : ℕ) (i : Fin k) :
     T.toCosetTable.point g a (T.rep r n i) = T.toCosetTable.point g a i := by
   induction n generalizing i with
@@ -412,7 +450,7 @@ private theorem point_rep {r : ℕ} (h : Sound T g a r) (n : ℕ) (i : Fin k) :
     · next hc => rw [ih, h.2 i hc.2]
     · rfl
 
-/-- A successful scan at rank `r` computes the action of its word on the named points. -/
+/-- A successful scan at rank {lean}`r` computes the action of its word on the named points. -/
 private theorem prod_smul_point_of_scan {r : ℕ} (h : Sound T g a r) {i : Fin k} :
     ∀ {u : List (Fin m)} {j : Fin k}, T.scan r i u = some j →
       (u.map g).prod • T.toCosetTable.point g a i = T.toCosetTable.point g a j
@@ -469,9 +507,9 @@ private theorem sound {rels stab : List (List (Fin m))} {r₀ : ℕ}
 
 variable {rels stab : List (List (Fin m))} {r : ℕ}
 
-/-- **Soundness of the recorded edges.** If the relators `rels` hold for the generators `g`, the
-words `stab` fix the base point `a` and every point passes the check, each recorded edge
-describes the action of its generator on the points named by the forest. -/
+/-- *Soundness of the recorded edges.* If the relators {lean}`rels` hold for the generators
+{lean}`g`, the words {lean}`stab` fix the base point {lean}`a` and every point passes the check,
+each recorded edge describes the action of its generator on the points named by the forest. -/
 theorem smul_point (hrels : ∀ w ∈ rels, (w.map g).prod = 1)
     (hstab : ∀ w ∈ stab, (w.map g).prod • a = a)
     (hT : ∀ j, T.checkPoint rels stab r j = true) {t : Fin m} {j : Fin k}
@@ -479,18 +517,18 @@ theorem smul_point (hrels : ∀ w ∈ rels, (w.map g).prod = 1)
     g t • T.toCosetTable.point g a j = T.toCosetTable.point g a (T.act t j) :=
   (sound hrels hstab hT (T.rank t j + 1)).1 t j hk (Nat.lt_succ_self _)
 
-/-- **Soundness of the pointers.** If the relators `rels` hold for the generators `g`, the words
-`stab` fix the base point `a` and every point passes the check, each point names the same point
-of the `G`-set as its pointer. -/
+/-- *Soundness of the pointers.* If the relators {lean}`rels` hold for the generators {lean}`g`, the
+words {lean}`stab` fix the base point {lean}`a` and every point passes the check, each point names
+the same point of the {lean}`G`-set as its pointer. -/
 theorem point_ptr (hrels : ∀ w ∈ rels, (w.map g).prod = 1)
     (hstab : ∀ w ∈ stab, (w.map g).prod • a = a)
     (hT : ∀ j, T.checkPoint rels stab r j = true) (j : Fin k) :
     T.toCosetTable.point g a (T.ptr j) = T.toCosetTable.point g a j :=
   (sound hrels hstab hT (T.ptrRank j + 1)).2 j (Nat.lt_succ_self _)
 
-/-- **Soundness of a scan.** In a checked enumeration, a successful scan of the word `u` from
-`i` to `j`, at any rank, computes the action of `u`: its product moves the point named by `i` to
-the point named by `j`. -/
+/-- *Soundness of a scan.* In a checked enumeration, a successful scan of the word {lean}`u` from
+{lean}`i` to {lean}`j`, at any rank, computes the action of {lean}`u`: its product moves the point
+named by {lean}`i` to the point named by {lean}`j`. -/
 theorem prod_smul_point_of_scan_eq_some (hrels : ∀ w ∈ rels, (w.map g).prod = 1)
     (hstab : ∀ w ∈ stab, (w.map g).prod • a = a)
     (hT : ∀ j, T.checkPoint rels stab r j = true) {r' : ℕ} {i j : Fin k} {u : List (Fin m)}
@@ -499,7 +537,8 @@ theorem prod_smul_point_of_scan_eq_some (hrels : ∀ w ∈ rels, (w.map g).prod 
   prod_smul_point_of_scan (sound hrels hstab hT r') hs
 
 /-- The points named by the live points of a checked enumeration with at least one live point
-contain the orbit of the base point `a` under the subgroup generated by the generators `g`. -/
+contain the orbit of the base point {lean}`a` under the subgroup generated by the generators
+{lean}`g`. -/
 theorem orbit_closure_subset (hrels : ∀ w ∈ rels, (w.map g).prod = 1)
     (hstab : ∀ w ∈ stab, (w.map g).prod • a = a)
     (hT : ∀ j, T.checkPoint rels stab r j = true) {i : Fin k} (hi : T.live i = true) :
@@ -526,10 +565,10 @@ theorem finite_orbit_closure (hrels : ∀ w ∈ rels, (w.map g).prod = 1)
     (MulAction.orbit (Subgroup.closure (Set.range g)) a).Finite :=
   ((Set.toFinite _).image _).subset (orbit_closure_subset hrels hstab hT hi)
 
-/-- **A ranked coset enumeration bounds the orbit.** If the relators `rels` hold for the
-generators `g`, the words `stab` fix the base point `a`, every point passes the check and some
-point is live, the orbit of `a` under the subgroup generated by `g` has at most `T.liveCount`
-points. -/
+/-- *A ranked coset enumeration bounds the orbit.* If the relators {lean}`rels` hold for the
+generators {lean}`g`, the words {lean}`stab` fix the base point {lean}`a`, every point passes the
+check and some point is live, the orbit of {lean}`a` under the subgroup generated by {lean}`g` has
+at most {lean}`T.liveCount` points. -/
 theorem ncard_orbit_closure_le (hrels : ∀ w ∈ rels, (w.map g).prod = 1)
     (hstab : ∀ w ∈ stab, (w.map g).prod • a = a)
     (hT : ∀ j, T.checkPoint rels stab r j = true) {i : Fin k} (hi : T.live i = true) :
@@ -539,16 +578,16 @@ theorem ncard_orbit_closure_le (hrels : ∀ w ∈ rels, (w.map g).prod = 1)
   exact ((Set.ncard_le_ncard (orbit_closure_subset hrels hstab hT hi)
     ((Set.toFinite _).image _)).trans (Set.ncard_image_le (Set.toFinite _))).trans_eq hcount
 
-/-- Words whose products lie in `H` fix the coset `H`. -/
+/-- Words whose products lie in {lean}`H` fix the coset {lean}`H`. -/
 private theorem prod_smul_mk_one {H : Subgroup G} (hstab : ∀ w ∈ stab, (w.map g).prod ∈ H) :
     ∀ w ∈ stab, (w.map g).prod • ((1 : G) : G ⧸ H) = ((1 : G) : G ⧸ H) :=
   fun w hw ↦ by simpa [MulAction.Quotient.smul_mk, QuotientGroup.eq] using hstab w hw
 
-/-- **A ranked coset enumeration bounds the relative index.** If the relators `rels` hold for
-the generators `g`, the words `stab` lie in the subgroup `H`, every point passes the check and
-some point is live, then `H` has relative index at most `T.liveCount` in the subgroup generated
-by `g`. The bound is meaningful because the relative index is not zero, by
-`TauCeti.RankedCosetEnumeration.relIndex_closure_ne_zero`. -/
+/-- *A ranked coset enumeration bounds the relative index.* If the relators {lean}`rels` hold for
+the generators {lean}`g`, the words {lean}`stab` lie in the subgroup {lean}`H`, every point passes
+the check and some point is live, then {lean}`H` has relative index at most {lean}`T.liveCount` in
+the subgroup generated by {lean}`g`. The bound is meaningful because the relative index is not zero,
+by {forward}`TauCeti.RankedCosetEnumeration.relIndex_closure_ne_zero`. -/
 theorem relIndex_closure_le {H : Subgroup G} (hrels : ∀ w ∈ rels, (w.map g).prod = 1)
     (hstab : ∀ w ∈ stab, (w.map g).prod ∈ H)
     (hT : ∀ j, T.checkPoint rels stab r j = true) {i : Fin k} (hi : T.live i = true) :
@@ -556,9 +595,9 @@ theorem relIndex_closure_le {H : Subgroup G} (hrels : ∀ w ∈ rels, (w.map g).
   (H.relIndex_eq_ncard_orbit _).trans_le
     (ncard_orbit_closure_le hrels (prod_smul_mk_one hstab) hT hi)
 
-/-- Under the hypotheses of `TauCeti.RankedCosetEnumeration.relIndex_closure_le`, the subgroup
-`H` has nonzero relative index in the subgroup generated by `g`: only finitely many of its
-cosets meet that subgroup. -/
+/-- Under the hypotheses of {name}`TauCeti.RankedCosetEnumeration.relIndex_closure_le`, the subgroup
+{lean}`H` has nonzero relative index in the subgroup generated by {lean}`g`: only finitely many of
+its cosets meet that subgroup. -/
 theorem relIndex_closure_ne_zero {H : Subgroup G} (hrels : ∀ w ∈ rels, (w.map g).prod = 1)
     (hstab : ∀ w ∈ stab, (w.map g).prod ∈ H)
     (hT : ∀ j, T.checkPoint rels stab r j = true) {i : Fin k} (hi : T.live i = true) :
@@ -573,8 +612,8 @@ section Image
 
 variable {ι : Type*} {x : ι → G} {l : Fin m → ι} {s : Set ι}
 
-/-- Words in letters that denote members of the family `x` with indices in `s` lie in the
-subgroup generated by those members. -/
+/-- Words in letters that denote members of the family {lean}`x` with indices in {lean}`s` lie in
+the subgroup generated by those members. -/
 private theorem prod_map_comp_mem (hstab : ∀ w ∈ stab, ∀ t ∈ w, l t ∈ s) :
     ∀ w ∈ stab, (w.map (x ∘ l)).prod ∈ Subgroup.closure (x '' s) := by
   intro w hw
@@ -583,12 +622,12 @@ private theorem prod_map_comp_mem (hstab : ∀ w ∈ stab, ∀ t ∈ w, l t ∈ 
   obtain ⟨t, ht, rfl⟩ := List.mem_map.1 hy
   exact Subgroup.subset_closure ⟨l t, hstab w hw t ht, rfl⟩
 
-/-- **A ranked coset enumeration bounds the relative index of subgroups generated by subsets of
-a family.** Let the letters of `T` denote the members `x (l t)` of a family `x` of elements of
-`G`. If the relators `rels` hold for these elements, every subgroup word has its letters in `s`,
-every point passes the check and some point is live, the subgroup generated by the `x i` with
-`i ∈ s` has relative index at most `T.liveCount` in the subgroup generated by the `x i` with `i`
-in the range of `l`. -/
+/-- *A ranked coset enumeration bounds the relative index of subgroups generated by subsets of a
+family.* Let the letters of {lean}`T` denote the members $`x(l(t))` of a family {lean}`x` of
+elements of {lean}`G`. If the relators {lean}`rels` hold for these elements, every subgroup word has
+its letters in {lean}`s`, every point passes the check and some point is live, the subgroup
+generated by the $`x(i)` with $`i \in s` has relative index at most {lean}`T.liveCount` in the
+subgroup generated by the $`x(i)` with {lean}`i` in the range of {lean}`l`. -/
 theorem relIndex_closure_image_le (hrels : ∀ w ∈ rels, ((w.map l).map x).prod = 1)
     (hstab : ∀ w ∈ stab, ∀ t ∈ w, l t ∈ s) (hT : ∀ j, T.checkPoint rels stab r j = true)
     {i : Fin k} (hi : T.live i = true) :
@@ -597,7 +636,7 @@ theorem relIndex_closure_image_le (hrels : ∀ w ∈ rels, ((w.map l).map x).pro
   exact T.relIndex_closure_le (fun w hw ↦ by rw [← List.map_map]; exact hrels w hw)
     (prod_map_comp_mem hstab) hT hi
 
-/-- Under the hypotheses of `TauCeti.RankedCosetEnumeration.relIndex_closure_image_le`, the
+/-- Under the hypotheses of {name}`TauCeti.RankedCosetEnumeration.relIndex_closure_image_le`, the
 relative index is not zero. -/
 theorem relIndex_closure_image_ne_zero (hrels : ∀ w ∈ rels, ((w.map l).map x).prod = 1)
     (hstab : ∀ w ∈ stab, ∀ t ∈ w, l t ∈ s) (hT : ∀ j, T.checkPoint rels stab r j = true)

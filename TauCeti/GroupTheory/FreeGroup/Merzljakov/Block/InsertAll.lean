@@ -10,42 +10,47 @@ public import TauCeti.GroupTheory.FreeGroup.Merzljakov.Block.Insertion
 import Mathlib.Algebra.Order.BigOperators.Group.List
 import Mathlib.Tactic.Group
 import TauCeti.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inserting several variables into the blocks of a word
 
-For letters `a`, `b` of `A`, exponents `m : X → ℕ` and a list `l` of variables,
-`FreeGroup.blockInsertAll a b m l v` is the word over `X ⊕ A` obtained from `v` by inserting, for
-each `x ∈ l`, the variable `x` into the blocks `b a^{m x} b` of `v` and `x⁻¹` into their formal
-inverses (`FreeGroup.blockInsert`), one variable after the other. When two variables of `l` have
-the same exponent, only the one inserted first, the later in `l`, enters their common blocks; the
-proofs below use distinct exponents. This is the substitution of the proof of Merzljakov's theorem
-which turns a solution of an equation in `FreeGroup A`, whose values at the universally quantified
-variables are Merzljakov words, into a solution in `FreeGroup (X ⊕ A)`. This file proves the steps
-of that proof which do not depend on the order of the quantifiers, shared by its form for
-alternating blocks of quantifiers (`FreeGroup.exists_formalSolution_of_skolem`) and its form for
-one block (`FreeGroup.exists_formalSolution_lift_eq_of_skolem`).
+For letters $`a`, $`b` of $`A`, exponents $`m : X \to \mathbb{N}` and a list $`l` of variables,
+`FreeGroup.blockInsertAll a b m l v` is the word over $`X \oplus A` obtained from $`v` by inserting,
+for each $`x \in l`, the variable $`x` into the blocks $`b a^{m x} b` of $`v` and $`x^{-1}` into
+their formal inverses ({name}`FreeGroup.blockInsert`), one variable after the other. When two
+variables of $`l` have the same exponent, only the one inserted first, the later in $`l`, enters
+their common blocks; the proofs below use distinct exponents. This is the substitution of the proof
+of Merzljakov's theorem which turns a solution of an equation in {forward_lean}`FreeGroup A`, whose
+values at the universally quantified variables are Merzljakov words, into a solution in
+{forward_lean}`FreeGroup (X ⊕ A)`. This file proves the steps of that proof which do not depend on
+the order of the quantifiers, shared by its form for alternating blocks of quantifiers
+(`FreeGroup.exists_formalSolution_of_skolem`) and its form for one block
+(`FreeGroup.exists_formalSolution_lift_eq_of_skolem`).
 
 ## Main definitions
 
-* `FreeGroup.blockInsertAll`: the insertion of the variables of a list into their blocks.
+* {forward}`FreeGroup.blockInsertAll`: the insertion of the variables of a list into their blocks.
 
 ## Main results
 
-* `TauCeti.CancellationPieces.exists_mem_forall_isUnsplit_merzljakovBlock`: the choice of an
-  exponent whose block no factorisation into cancellation pieces splits.
-* `FreeGroup.exists_lift_mk_blockInsertAll_eq_one`: if substituting reduced words for the letters
-  of a word gives the identity, so does substituting them with the variables inserted, for
-  exponents chosen from given lists of more than `L²` exponents, `L` the length of the word.
-* `FreeGroup.exists_mk_blockInsertAll_merzljakovWord`: the inserted Merzljakov word `u v` of a
-  variable `x` is `u x v`.
-* `FreeGroup.lift_eq_one_of_translate`: the endomorphism `x ↦ u⁻¹ x v⁻¹` of `FreeGroup (X ⊕ A)`
-  turns a solution taking the values `u x v` at the variables into one taking the values `x`.
+* {forward}`TauCeti.CancellationPieces.exists_mem_forall_isUnsplit_merzljakovBlock`: the choice of
+  an exponent whose block no factorisation into cancellation pieces splits.
+* {forward}`FreeGroup.exists_lift_mk_blockInsertAll_eq_one`: if substituting reduced words for the
+  letters of a word gives the identity, so does substituting them with the variables inserted, for
+  exponents chosen from given lists of more than $`L^2` exponents, $`L` the length of the word.
+* {forward}`FreeGroup.exists_mk_blockInsertAll_merzljakovWord`: the inserted Merzljakov word `u v`
+  of a variable $`x` is `u x v`.
+* {forward}`FreeGroup.lift_eq_one_of_translate`: the endomorphism $`x \mapsto u^{-1} x v^{-1}` of
+  {forward_lean}`FreeGroup (X ⊕ A)` turns a solution taking the values `u x v` at the variables into
+  one taking the values $`x`.
 
 ## References
 
-* Yu. I. Merzljakov, *Positive formulae on free groups*, Algebra i Logika 5 (1966), 25–42.
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* Yu. I. Merzljakov, _Positive formulae on free groups_, Algebra i Logika 5 (1966), 25–42.
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §4.4, Merzljakov's Theorem.
 -/
 
@@ -55,9 +60,10 @@ namespace TauCeti.CancellationPieces
 
 open FreeGroup List
 
-/-- Over distinct letters `a ≠ b`, given cancellation pieces `P` of `L` words and more than `L²`
-distinct exponents, one of the exponents `m` gives a block `b a^m b` that, like its formal inverse
-`b⁻¹ a^{-m} b⁻¹`, is split by none of the factorisations of the words into the pieces. -/
+/-- Over distinct letters $`a \ne b`, given cancellation pieces {lean}`P` of $`L` words and more
+than $`L^2` distinct exponents, one of the exponents $`m` gives a block $`b a^m b` that, like its
+formal inverse $`b^{-1} a^{-m} b^{-1}`, is split by none of the factorisations of the words into the
+pieces. -/
 theorem exists_mem_forall_isUnsplit_merzljakovBlock {A Z : Type*} {a b : A} (hab : a ≠ b)
     {ws : List (List (A × Bool))} (P : CancellationPieces ws Z) {ms : List ℕ} (hnd : ms.Nodup)
     (hlen : ws.length * ws.length < ms.length) :
@@ -102,10 +108,10 @@ section BlockInsertAll
 
 variable {A X : Type*} [DecidableEq A] [DecidableEq X] (a b : A) (m : X → ℕ)
 
-/-- Insert, for each variable `x` of the list `l`, the letter `x` into the blocks `b a^{m x} b` of
-a word over `X ⊕ A` and the letter `x⁻¹` into their formal inverses, the last variable of `l`
-first. A block already broken by an earlier insertion, of a variable with the same exponent, is
-no longer a block. -/
+/-- Insert, for each variable $`x` of the list $`l`, the letter $`x` into the blocks $`b a^{m x} b`
+of a word over $`X \oplus A` and the letter $`x^{-1}` into their formal inverses, the last variable
+of $`l` first. A block already broken by an earlier insertion, of a variable with the same exponent,
+is no longer a block. -/
 def blockInsertAll : List X → List ((X ⊕ A) × Bool) → List ((X ⊕ A) × Bool)
   | [], v => v
   | x :: l, v => blockInsert (Sum.inr a) (Sum.inr b) (Sum.inl x) (m x) (blockInsertAll l v)
@@ -180,8 +186,8 @@ theorem isInfix_of_isInfix_blockInsertAll {l : List X} {u v : List ((X ⊕ A) ×
     exact ih (isInfix_of_isInfix_blockInsert h fun c hc ↦ hu c hc x mem_cons_self)
       fun c hc x' hx' ↦ hu c hc x' (mem_cons_of_mem _ hx')
 
-/-- In a word over the letters `A`, the variables whose blocks, and their formal inverses, do not
-occur can be left out of the insertion. -/
+/-- In a word over the letters {lean}`A`, the variables whose blocks, and their formal inverses, do
+not occur can be left out of the insertion. -/
 theorem blockInsertAll_filter_map (p : X → Bool) {l : List X} {w : List (A × Bool)}
     (h : ∀ x ∈ l, p x = false →
       ¬ merzljakovBlock a b (m x) <:+: w ∧ ¬ invRev (merzljakovBlock a b (m x)) <:+: w) :
@@ -290,9 +296,10 @@ private theorem map_flatMap_patterns_blockInsertAll {α ι : Type*} (W : List (�
       simp [List.map_map, Function.comp_def, blockInsertAll_substituteLetter,
         map_prodMap_substituteLetter]
 
-/-- If substituting reduced words `U z` for the letters `z` of a word `W` gives the identity, so
-does substituting the words with the variables of `l` inserted into the blocks `b a^{m x} b`, for
-some exponents `m x` taken from given lists `ms x` of more than `|W|²` distinct exponents. -/
+/-- If substituting reduced words `U z` for the letters $`z` of a word {lean}`W` gives the identity,
+so does substituting the words with the variables of {lean}`l` inserted into the blocks
+$`b a^{m x} b`, for some exponents `m x` taken from given lists $`\operatorname{ms}(x)` of more than
+`|W|²` distinct exponents. -/
 theorem exists_lift_mk_blockInsertAll_eq_one (hab : a ≠ b) {α : Type*} {W : List (α × Bool)}
     {U : α → List (A × Bool)} (hU : ∀ c ∈ W, IsReduced (U c.1))
     (hW : lift (fun z ↦ mk (U z)) (mk W) = 1)
@@ -324,8 +331,8 @@ section MerzljakovWord
 variable {A X : Type*} [DecidableEq A] [DecidableEq X] {a b : A} {m : X → ℕ}
 
 omit [DecidableEq A] [DecidableEq X] in
-/-- A word over `X ⊕ A` which becomes a Merzljakov word without the exponent `n` when every
-variable is sent to `a` contains neither the block `b a^n b` nor its formal inverse. -/
+/-- A word over $`X \oplus A` which becomes a Merzljakov word without the exponent {lean}`n` when
+every variable is sent to {lean}`a` contains neither the block $`b a^n b` nor its formal inverse. -/
 private theorem not_isInfix_of_map_eq_merzljakovWord (hab : a ≠ b) {ms : List ℕ} {n : ℕ}
     (hn : n ∉ ms) {R : List ((X ⊕ A) × Bool)}
     (hR : R.map (Prod.map (Sum.elim (fun _ ↦ a) id) id) = merzljakovWord a b ms) :
@@ -341,9 +348,9 @@ private theorem not_isInfix_of_map_eq_merzljakovWord (hab : a ≠ b) {ms : List 
     rw [map_prodMap_invRev, hblock, hR] at this
     exact not_invRev_merzljakovBlock_isInfix_merzljakovWord a b _ _ this
 
-/-- Inserting into a Merzljakov word whose exponent list contains the exponent `m x` of the
-inserted variable `x`, and no exponent of another inserted variable, inserts `x` into its block
-`b a^{m x} b` and changes nothing else. -/
+/-- Inserting into a Merzljakov word whose exponent list contains the exponent {lean}`m x` of the
+inserted variable {lean}`x`, and no exponent of another inserted variable, inserts {lean}`x` into
+its block $`b a^{m x} b` and changes nothing else. -/
 private theorem blockInsertAll_merzljakovWord (hab : a ≠ b) {l : List X} {x : X} (hx : x ∈ l)
     {ms₁ ms₂ : List ℕ} (hms : (ms₁ ++ m x :: ms₂).Nodup)
     (hdisj : ∀ x' ∈ l, x' ≠ x → m x' ∉ ms₁ ++ m x :: ms₂) :
@@ -375,9 +382,9 @@ private theorem blockInsertAll_merzljakovWord (hab : a ≠ b) {l : List X} {x : 
       not_isInfix_of_map_eq_merzljakovWord hab (n := m x) (by simp [hm₁, hm₂]) hR
     rw [replicate_succ, blockInsertAll_cons, ih, blockInsert_eq_self hnot hnot']
 
-/-- The Merzljakov word `u v` of a variable `x`, after the insertion of the variables of `l`,
-becomes `u x v` when `x ∈ l`, provided the exponent lists are nodup and contain the exponents of
-the insertion, and the lists of distinct variables of `l` are disjoint. -/
+/-- The Merzljakov word `u v` of a variable {lean}`x`, after the insertion of the variables of
+{lean}`l`, becomes `u x v` when $`x \in l`, provided the exponent lists are nodup and contain the
+exponents of the insertion, and the lists of distinct variables of {lean}`l` are disjoint. -/
 theorem exists_mk_blockInsertAll_merzljakovWord (hab : a ≠ b) {l : List X} {ms : X → List ℕ}
     (hms : ∀ x, (ms x).Nodup) (hm : ∀ x, m x ∈ ms x)
     (hdisj : ∀ x ∈ l, ∀ x' ∈ l, ∀ n ∈ ms x, n ∈ ms x' → x = x') (x : X) :
@@ -396,10 +403,10 @@ theorem exists_mk_blockInsertAll_merzljakovWord (hab : a ≠ b) {l : List X} {ms
 
 end MerzljakovWord
 
-/-- If `w = 1` has a solution in `FreeGroup (X ⊕ A)` whose value at each variable `x` is its
-two-sided translate `u x * x * v x` by constants `u x`, `v x` of `FreeGroup A`, then composing
-with the endomorphism `x ↦ (u x)⁻¹ * x * (v x)⁻¹`, which fixes the constants, gives a solution
-whose value at each variable `x` is `x`. -/
+/-- If $`w = 1` has a solution in {lean}`FreeGroup (X ⊕ A)` whose value at each variable $`x` is its
+two-sided translate $`u(x) \cdot x \cdot v(x)` by constants `u x`, `v x` of {lean}`FreeGroup A`,
+then composing with the endomorphism `x ↦ (u x)⁻¹ * x * (v x)⁻¹`, which fixes the constants, gives a
+solution whose value at each variable $`x` is $`x`. -/
 theorem lift_eq_one_of_translate {A X Y : Type*} (w : FreeGroup ((X ⊕ Y) ⊕ A))
     {u v : X → FreeGroup A} {y₀ : Y → FreeGroup (X ⊕ A)}
     (hw : lift (Sum.elim (Sum.elim (fun x ↦ map Sum.inr (u x) * of (Sum.inl x) * map Sum.inr (v x))

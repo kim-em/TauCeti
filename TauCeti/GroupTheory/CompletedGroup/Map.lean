@@ -6,6 +6,9 @@ Authors: Codex
 module
 
 public import TauCeti.GroupTheory.CompletedGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps of completed groups
@@ -19,19 +22,20 @@ Enlarging the source cutoffs and precomposing with the tower transitions leaves
 the completed map unchanged. In particular, maps inverse to one another up to
 such transitions give an equivalence of completed groups. This permits comparison
 of completions formed using different but cofinal filtrations.
-In particular, `TauCeti.CompletedGroup.congr` sends a compatible family of isomorphisms
+In particular, {forward}`TauCeti.CompletedGroup.congr` sends a compatible family of isomorphisms
 between two towers to an equivalence of their completions, computed by the isomorphism at
 each projection.
 
-The construction uses `CompletedGroup.lift`, the compatible-family universal
-property of the subgroup obtained from Mathlib's `GrpCat.sectionsSubgroup`.
-A tower map is given by its components and their compatibility with transitions,
-`TauCeti.CompletedGroup.IsCompatible`, rather than by a natural transformation of functors to
-`GrpCat`, so the two towers may take values in groups of different universes.
+The construction uses {name (full := TauCeti.CompletedGroup.lift)}`CompletedGroup.lift`, the
+compatible-family universal property of the subgroup obtained from Mathlib's
+{name}`GrpCat.sectionsSubgroup`. A tower map is given by its components and their compatibility with
+transitions, {forward}`TauCeti.CompletedGroup.IsCompatible`, rather than by a natural transformation
+of functors to {name}`GrpCat`, so the two towers may take values in groups of different universes.
 
-Adapted from `yuma-mizuno-lean/Mei`, commit
-`7f1e4c7714fb020473694755ad8748c8f15d0e7f`,
-`Mei/GroupTheory/CompletedGroup/Map.lean` (Apache 2.0).
+Adapted from [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+7f1e4c7714fb020473694755ad8748c8f15d0e7f,
+[Mei/GroupTheory/CompletedGroup/Map.lean](https://github.com/yuma-mizuno-lean/Mei/blob/7f1e4c7714fb020473694755ad8748c8f15d0e7f/Mei/GroupTheory/CompletedGroup/Map.lean)
+(Apache 2.0).
 -/
 
 public section
@@ -45,8 +49,8 @@ namespace TauCeti.CompletedGroup
 variable {F : ℕᵒᵖ ⥤ GrpCat.{u}} {G : ℕᵒᵖ ⥤ GrpCat.{v}} {H : ℕᵒᵖ ⥤ GrpCat.{w}}
 
 variable (F G) in
-/-- A family of homomorphisms from the tower `F` reindexed along `ρ` to the tower `G` is
-compatible if it commutes with the transitions of the two towers. -/
+/-- A family of homomorphisms from the tower {lean}`F` reindexed along {lean}`ρ` to the tower
+{lean}`G` is compatible if it commutes with the transitions of the two towers. -/
 def IsCompatible (ρ : ℕ →o ℕ) (f : ∀ k, F.obj (op (ρ k)) →* G.obj (op k)) : Prop :=
   ∀ (k l : ℕ) (h : k ≤ l) (x : F.obj (op (ρ l))),
     G.map (homOfLE h).op (f l x) = f k (F.map (homOfLE (ρ.monotone h)).op x)
@@ -62,7 +66,7 @@ variable (F) in
 theorem IsCompatible.id : IsCompatible F F OrderHom.id fun k => MonoidHom.id (F.obj (op k)) :=
   fun _ _ _ _ => rfl
 
-/-- Composing compatible families composes their reindexings in the order `ρ ∘ μ`. -/
+/-- Composing compatible families composes their reindexings in the order $`\rho \circ \mu`. -/
 theorem IsCompatible.comp {ρ μ : ℕ →o ℕ} {f : ∀ k, F.obj (op (ρ k)) →* G.obj (op k)}
     {g : ∀ k, G.obj (op (μ k)) →* H.obj (op k)} (hf : IsCompatible F G ρ f)
     (hg : IsCompatible G H μ g) :
@@ -89,7 +93,7 @@ def map : completedGroup F →* completedGroup G :=
     ext x
     exact (hf k l h _).trans (congrArg (f k) (map_projection _ _ (ρ.monotone h) x)))
 
-/-- The order-`k` component uses only the source component at order `ρ k`. -/
+/-- The order-{lean}`k` component uses only the source component at order {lean}`ρ k`. -/
 @[simp]
 theorem projection_map (k : ℕ) (x : completedGroup F) :
     projection k (map ρ f hf x) = f k (projection (ρ k) x) :=
@@ -121,7 +125,7 @@ theorem map_id : map (F := F) (OrderHom.id : ℕ →o ℕ) (fun k => MonoidHom.i
   ext x k
   exact projection_map (F := F) (G := F) OrderHom.id _ _ k x
 
-/-- Successive maps compose their source cutoffs in the order `ρ ∘ μ`. -/
+/-- Successive maps compose their source cutoffs in the order $`\rho \circ \mu`. -/
 theorem map_comp (ρ μ : ℕ →o ℕ) (f : ∀ k, F.obj (op (ρ k)) →* G.obj (op k))
     (hf : IsCompatible F G ρ f) (g : ∀ k, G.obj (op (μ k)) →* H.obj (op k))
     (hg : IsCompatible G H μ g) :

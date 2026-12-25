@@ -8,13 +8,15 @@ module
 public import TauCeti.GroupTheory.FixedSubgroup.Lang
 public import TauCeti.GroupTheory.FixedSubgroup
 
+set_option doc.verso true
+
 /-!
 # Fixed points through a finite kernel
 
 A surjective homomorphism intertwining two group endomorphisms induces an isomorphism of their
 fixed subgroups when its kernel is finite and has no nonidentity fixed point. Neither endomorphism
 needs to be invertible. The lifting argument corrects an arbitrary lift by an element of the kernel,
-using `MonoidHom.FixedPointFree.commutatorMap_surjective`.
+using {name}`MonoidHom.FixedPointFree.commutatorMap_surjective`.
 -/
 
 public section

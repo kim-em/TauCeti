@@ -8,102 +8,111 @@ module
 public import TauCeti.GroupTheory.FreeGroup.GenEq.PartitionTable
 public import Mathlib.SetTheory.Cardinal.NatCard
 import TauCeti.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cancellation schemes of a system of equations and inequations
 
-Let `S` be a finite system of equations `s = 1` and inequations `t ≠ 1` over the free group
-`F(A)`, in the variables of a finite type `X`. An inequation `t ≠ 1` holds exactly when `t = z`
-for some `z ≠ 1`, so `S` is equivalent to a system of equations in the variables `X` and one new
-*witness* `z_t` for each inequation, together with the conditions `z_t ≠ 1`. This file defines
-the *cancellation schemes* of `S`, over any alphabet `A`, and proves their soundness: solutions of
-the generalised equations of the schemes give solutions of `S`. When `A` is finite, the schemes
-over the auxiliary alphabet `Z = Fin (systemSize S.toWords)` form a finite family, the
-*cancellation family* of `S`; the entries of such a scheme are words over `Z ⊕ A`, which may
-contain constants of `A` and need not use every auxiliary letter. The cancellation schemes of `S`
-are the partition tables of the system of words
+Let $`S` be a finite system of equations $`s = 1` and inequations $`t \ne 1` over the free group
+$`F(A)`, in the variables of a finite type $`X`. An inequation $`t \ne 1` holds exactly when
+$`t = z` for some $`z \ne 1`, so $`S` is equivalent to a system of equations in the variables $`X`
+and one new _witness_ $`z_t` for each inequation, together with the conditions $`z_t \ne 1`. This
+file defines the _cancellation schemes_ of $`S`, over any alphabet $`A`, and proves their soundness:
+solutions of the generalised equations of the schemes give solutions of $`S`. When $`A` is finite,
+the schemes over the auxiliary alphabet
+$`Z = \operatorname{Fin}(\operatorname{systemSize}(\operatorname{toWords}(S)))` form a finite
+family, the _cancellation family_ of $`S`; the entries of such a scheme are words over
+$`Z \oplus A`, which may contain constants of $`A` and need not use every auxiliary letter. The
+cancellation schemes of $`S` are the partition tables of the system of words
 
-* `s`, for each equation `s = 1`;
-* `t z_t⁻¹` and `z_t z_t⁻¹`, for each inequation `t ≠ 1`;
-* `x x⁻¹`, for each variable `x` of `X`,
+* $`s`, for each equation $`s = 1`;
+* $`t z_t^{-1}` and $`z_t z_t^{-1}`, for each inequation $`t \ne 1`;
+* $`x x^{-1}`, for each variable $`x` of $`X`,
 
-in which the words of the occurrences of the witnesses are nonempty. A solution `U` of the
-generalised equation `Ω_T` of a scheme gives the solution `x ↦ P_x(U)` of `S`, inequations
-included; in a group `H` with a homomorphism `F(A) → H`, a solution of the system `Ω_T*` gives a
-solution of the equations of `S`, and of its inequations exactly when the witnesses stay
-nontrivial. The converse, that every solution of `S` comes from a scheme, is
-`TauCeti.GroupTheory.FreeGroup.GenEq.CancellationFamily.Completeness`.
+in which the words of the occurrences of the witnesses are nonempty. A solution $`U` of the
+generalised equation $`\Omega_T` of a scheme gives the solution $`x \mapsto P_x(U)` of $`S`,
+inequations included; in a group $`H` with a homomorphism $`F(A) \to H`, a solution of the system
+$`\Omega_T^*` gives a solution of the equations of $`S`, and of its inequations exactly when the
+witnesses stay nontrivial. The converse, that every solution of $`S` comes from a scheme, is
+{module -checked}`TauCeti.GroupTheory.FreeGroup.GenEq.CancellationFamily.Completeness`.
 
 ## Main definitions
 
-* `TauCeti.EqIneqSystem.toWords`: the words of the equations, of the witnessed inequations and of
-  the variables.
-* `TauCeti.EqIneqSystem.IsCancellationScheme`: partition tables of `toWords` with nonempty
-  witnesses.
-* `TauCeti.EqIneqSystem.genEq`, `TauCeti.EqIneqSystem.wordMap`,
-  `TauCeti.EqIneqSystem.witnessWord`: the generalised equation of a table, the word maps `P_x` of
-  the variables and of the witnesses.
-* `TauCeti.EqIneqSystem.cancellationFamily`: for a finite alphabet `A`, the finite set of
-  cancellation schemes over the auxiliary alphabet `Fin (systemSize S.toWords)`.
+* {forward}`TauCeti.EqIneqSystem.toWords`: the words of the equations, of the witnessed inequations
+  and of the variables.
+* {forward}`TauCeti.EqIneqSystem.IsCancellationScheme`: partition tables of
+  {forward (full := TauCeti.EqIneqSystem.toWords)}`toWords` with nonempty witnesses.
+* {forward}`TauCeti.EqIneqSystem.genEq`, {forward}`TauCeti.EqIneqSystem.wordMap`,
+  {forward}`TauCeti.EqIneqSystem.witnessWord`: the generalised equation of a table, the word maps
+  $`P_x` of the variables and of the witnesses.
+* {forward}`TauCeti.EqIneqSystem.cancellationFamily`: for a finite alphabet $`A`, the finite set of
+  cancellation schemes over the auxiliary alphabet
+  $`\operatorname{Fin}(\operatorname{systemSize}(\operatorname{toWords}(S)))`.
 
 ## Main results
 
-* `TauCeti.EqIneqSystem.isSolution_iff_exists_forall_mem_toWords`: the solutions of `S` are the
-  solutions of `toWords` with nontrivial witnesses.
-* `TauCeti.EqIneqSystem.length_wordMap_le`: the word maps of a partition table are no longer than
-  the total length `N` of the words of the system.
-* `TauCeti.EqIneqSystem.systemSize_toWords_le`, `TauCeti.EqIneqSystem.numItems_genEq_le`: the size
-  of the words of the system, and so the number of items of the generalised equation of a
-  partition table, are at most `N ^ 2`.
-* `TauCeti.EqIneqSystem.isCancellationScheme_iff_witnessWord_ne_nil`: the cancellation schemes are
-  the partition tables in which the word map of every witness is nonempty.
-* `TauCeti.EqIneqSystem.isReduced_substituteVars_wordMap`,
-  `TauCeti.EqIneqSystem.isReduced_substituteVars_witnessWord`: in a solution of the generalised
-  equation of a partition table, the word of every variable and of every witness is reduced as
-  written.
-* `TauCeti.EqIneqSystem.IsCancellationScheme.mk_substituteVars_witnessWord_ne_one`: in a solution
-  of the generalised equation of a scheme, every witness is nontrivial.
-* `TauCeti.EqIneqSystem.eval_eq_one_of_mem_V`, `TauCeti.EqIneqSystem.eval_getElem_ineqs_of_mem_V`:
-  in a group `H` with a homomorphism `F(A) → H`, a solution of `Ω_T*` gives a solution of the
-  equations of `S`, and gives each inequation the value of its witness.
-* `TauCeti.EqIneqSystem.isSolution_iff_of_mem_V`: in a group `H` with a homomorphism
-  `F(A) → H`, a solution of `Ω_T*` gives a solution of `S` exactly when the witnesses stay
-  nontrivial.
-* `TauCeti.EqIneqSystem.IsCancellationScheme.isSolution`: a solution of the generalised equation
-  of a scheme gives a solution of `S`, inequations included.
-* `TauCeti.EqIneqSystem.card_cancellationFamily_le`: for a finite alphabet `A`, the cancellation
-  family has at most `(2 (n + |A|) + 1) ^ n` members, for `n = systemSize S.toWords`.
-* `TauCeti.EqIneqSystem.cancellationFamily_empty`, `TauCeti.EqIneqSystem.genEq_empty`: every table
-  of the empty system in no variables has the empty generalised equation, and for a finite
-  alphabet its cancellation family has one member, the empty table.
+* {forward}`TauCeti.EqIneqSystem.isSolution_iff_exists_forall_mem_toWords`: the solutions of $`S`
+  are the solutions of {forward (full := TauCeti.EqIneqSystem.toWords)}`toWords` with nontrivial
+  witnesses.
+* {forward}`TauCeti.EqIneqSystem.length_wordMap_le`: the word maps of a partition table are no
+  longer than the total length $`N` of the words of the system.
+* {forward}`TauCeti.EqIneqSystem.systemSize_toWords_le`,
+  {forward}`TauCeti.EqIneqSystem.numItems_genEq_le`: the size of the words of the system, and so the
+  number of items of the generalised equation of a partition table, are at most $`N^2`.
+* {forward}`TauCeti.EqIneqSystem.isCancellationScheme_iff_witnessWord_ne_nil`: the cancellation
+  schemes are the partition tables in which the word map of every witness is nonempty.
+* {forward}`TauCeti.EqIneqSystem.isReduced_substituteVars_wordMap`,
+  {forward}`TauCeti.EqIneqSystem.isReduced_substituteVars_witnessWord`: in a solution of the
+  generalised equation of a partition table, the word of every variable and of every witness is
+  reduced as written.
+* {forward}`TauCeti.EqIneqSystem.IsCancellationScheme.mk_substituteVars_witnessWord_ne_one`: in a
+  solution of the generalised equation of a scheme, every witness is nontrivial.
+* {forward}`TauCeti.EqIneqSystem.eval_eq_one_of_mem_V`,
+  {forward}`TauCeti.EqIneqSystem.eval_getElem_ineqs_of_mem_V`: in a group $`H` with a homomorphism
+  $`F(A) \to H`, a solution of $`\Omega_T^*` gives a solution of the equations of $`S`, and gives
+  each inequation the value of its witness.
+* {forward}`TauCeti.EqIneqSystem.isSolution_iff_of_mem_V`: in a group $`H` with a homomorphism
+  $`F(A) \to H`, a solution of $`\Omega_T^*` gives a solution of $`S` exactly when the witnesses
+  stay nontrivial.
+* {forward}`TauCeti.EqIneqSystem.IsCancellationScheme.isSolution`: a solution of the generalised
+  equation of a scheme gives a solution of $`S`, inequations included.
+* {forward}`TauCeti.EqIneqSystem.card_cancellationFamily_le`: for a finite alphabet $`A`, the
+  cancellation family has at most $`(2 (n + |A|) + 1)^n` members, for
+  $`n = \operatorname{systemSize}(\operatorname{toWords}(S))`.
+* {forward}`TauCeti.EqIneqSystem.cancellationFamily_empty`,
+  {forward}`TauCeti.EqIneqSystem.genEq_empty`: every table of the empty system in no variables has
+  the empty generalised equation, and for a finite alphabet its cancellation family has one member,
+  the empty table.
 
 ## Implementation notes
 
-The second word `z_t z_t⁻¹` of an inequation is a trivial equation. It is there because a
+The second word $`z_t z_t^{-1}` of an inequation is a trivial equation. It is there because a
 generalised equation only forces the word of a base to be reduced as written, and a variable
-occurring once has no base: with the word `t z_t⁻¹` alone, the items in the word of `z_t` could
-be nonempty and still cancel each other (for `x y ≠ 1` the items `a`, `a⁻¹`, `a`, `a⁻¹` would
-solve the generalised equation of the table `(z₁, z₂, z₂⁻¹ z₁⁻¹)` with `x y = 1`). With the second
-occurrence, the word of `z_t` carries a base, hence is nonempty and reduced in every solution, so
-`z_t ≠ 1`.
+occurring once has no base: with the word $`t z_t^{-1}` alone, the items in the word of $`z_t` could
+be nonempty and still cancel each other (for $`x y \ne 1` the items $`a`, $`a^{-1}`, $`a`, $`a^{-1}`
+would solve the generalised equation of the table $`(z_1, z_2, z_2^{-1} z_1^{-1})` with $`x y = 1`).
+With the second occurrence, the word of $`z_t` carries a base, hence is nonempty and reduced in
+every solution, so $`z_t \ne 1`.
 
-The word `x x⁻¹` of a variable is a trivial equation as well, and is there for two reasons. A
-variable which occurs neither in an equation nor in an inequation may take any value in a
-solution of `S`; without a word of its own it would have the empty word map in every table, and
-the solutions of `S` would not all be of the form `x ↦ P_x(U)`. With it, the tables `(V, V⁻¹)` of
-`x x⁻¹` give the variable every value. Moreover every variable now has two occurrences, so its
-word carries a base whenever it is nonempty, and `P_x(U)` is reduced as written in every solution
-`U`. This is why the type `X` of variables is finite: the words are listed along
-`Finite.equivFin X`, and a system in infinitely many variables has to be restricted to finitely
-many of them first.
+The word $`x x^{-1}` of a variable is a trivial equation as well, and is there for two reasons. A
+variable which occurs neither in an equation nor in an inequation may take any value in a solution
+of $`S`; without a word of its own it would have the empty word map in every table, and the
+solutions of $`S` would not all be of the form $`x \mapsto P_x(U)`. With it, the tables
+$`(V, V^{-1})` of $`x x^{-1}` give the variable every value. Moreover every variable now has two
+occurrences, so its word carries a base whenever it is nonempty, and $`P_x(U)` is reduced as written
+in every solution $`U`. This is why the type $`X` of variables is finite: the words are listed along
+{name}`Finite.equivFin` of $`X`, and a system in infinitely many variables has to be restricted to
+finitely many of them first.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §4.2, Lemmas 13 and 14.
 * V. Diekert, A. Jez, W. Plandowski, *Finding all solutions of equations in free groups and
   monoids with involution*, Inform. and Comput. 251 (2016), §1.3 (an inequation as an equation
-  with a new variable different from `1`).
+  with a new variable different from $`1`).
 -/
 
 public section
@@ -118,9 +127,9 @@ open FreeGroup (substituteVars)
 variable {X Z A : Type*} [Finite X] [DecidableEq X] [DecidableEq A]
 
 /-- The words of a system of equations and inequations in finitely many variables, in these
-variables and one new *witness* variable `z_k` for each inequation: the reduced word of each
-equation, for the `k`-th inequation `t ≠ 1` the words `t z_k⁻¹` and `z_k z_k⁻¹`, and the word
-`x x⁻¹` for each variable `x`. -/
+variables and one new _witness_ variable $`z_k` for each inequation: the reduced word of each
+equation, for the $`k`-th inequation $`t \ne 1` the words $`t z_k^{-1}` and $`z_k z_k^{-1}`, and the
+word $`x x^{-1}` for each variable $`x`. -/
 noncomputable def toWords (S : EqIneqSystem X A) :
     List (List (((X ⊕ Fin S.ineqs.length) ⊕ A) × Bool)) :=
   S.eqs.map (fun e => e.toWord.map (Prod.map (Sum.map Sum.inl id) id)) ++
@@ -131,8 +140,8 @@ noncomputable def toWords (S : EqIneqSystem X A) :
       [(Sum.inl (Sum.inl ((Finite.equivFin X).symm i)), true),
         (Sum.inl (Sum.inl ((Finite.equivFin X).symm i)), false)]
 
-/-- The words of a system are, in order, the reduced words of its equations, for each
-inequation `t ≠ 1` in turn the words `t z_k⁻¹` and `z_k z_k⁻¹`, and the words `x x⁻¹` of the
+/-- The words of a system are, in order, the reduced words of its equations, for each inequation
+$`t \ne 1` in turn the words $`t z_k^{-1}` and $`z_k z_k^{-1}`, and the words $`x x^{-1}` of the
 variables. -/
 theorem toWords_def (S : EqIneqSystem X A) :
     S.toWords = S.eqs.map (fun e => e.toWord.map (Prod.map (Sum.map Sum.inl id) id)) ++
@@ -144,8 +153,9 @@ theorem toWords_def (S : EqIneqSystem X A) :
         [(Sum.inl (Sum.inl ((Finite.equivFin X).symm i)), true),
           (Sum.inl (Sum.inl ((Finite.equivFin X).symm i)), false)] := (rfl)
 
-/-- The words of a system are the reduced words of its equations, for the `k`-th inequation
-`t ≠ 1` the words `t z_k⁻¹` and `z_k z_k⁻¹`, and the word `x x⁻¹` for each variable `x`. -/
+/-- The words of a system are the reduced words of its equations, for the $`k`-th inequation
+$`t \ne 1` the words $`t z_k^{-1}` and $`z_k z_k^{-1}`, and the word $`x x^{-1}` for each variable
+$`x`. -/
 theorem mem_toWords {S : EqIneqSystem X A} {w : List (((X ⊕ Fin S.ineqs.length) ⊕ A) × Bool)} :
     w ∈ S.toWords ↔ (∃ e ∈ S.eqs, e.toWord.map (Prod.map (Sum.map Sum.inl id) id) = w) ∨
       (∃ k : Fin S.ineqs.length, S.ineqs[k].toWord.map (Prod.map (Sum.map Sum.inl id) id) ++
@@ -156,8 +166,8 @@ theorem mem_toWords {S : EqIneqSystem X A} {w : List (((X ⊕ Fin S.ineqs.length
     List.mem_cons, List.not_mem_nil, or_false, eq_comm (a := w), or_assoc,
     (Finite.equivFin X).exists_congr_left]
 
-/-- Every variable and every witness `y` of a system has the word `y y⁻¹` among the words of the
-system. -/
+/-- Every variable and every witness {lean}`y` of a system has the word $`y y^{-1}` among the words
+of the system. -/
 theorem pair_mem_toWords (S : EqIneqSystem X A) (y : X ⊕ Fin S.ineqs.length) :
     [(Sum.inl y, true), (Sum.inl y, false)] ∈ S.toWords :=
   mem_toWords.2 <| y.rec (fun x => .inr (.inr ⟨x, rfl⟩)) fun k => .inr (.inl ⟨k, .inr rfl⟩)
@@ -200,8 +210,8 @@ theorem sum_length_toWords (S : EqIneqSystem X A) :
     List.map_const', List.length_finRange, List.sum_replicate, smul_eq_mul]
   lia
 
-/-- The size of the words of a system: `(l - 1) l` for each equation of length `l`,
-`l (l + 1) + 2` for each inequation of length `l`, and `2` for each variable. -/
+/-- The size of the words of a system: $`(l - 1) l` for each equation of length $`l`,
+$`l(l + 1) + 2` for each inequation of length $`l`, and $`2` for each variable. -/
 theorem systemSize_toWords (S : EqIneqSystem X A) :
     systemSize S.toWords = (S.eqs.map fun e => (e.toWord.length - 1) * e.toWord.length).sum +
       (S.ineqs.map fun e => e.toWord.length * (e.toWord.length + 1)).sum + 2 * S.ineqs.length +
@@ -215,7 +225,7 @@ theorem systemSize_toWords (S : EqIneqSystem X A) :
     List.map_const', List.length_finRange, List.sum_replicate, smul_eq_mul]
   lia
 
-/-- The size of the words of a system is at most `N ^ 2`, for the total length `N` of these
+/-- The size of the words of a system is at most $`N^2`, for the total length $`N` of these
 words. -/
 theorem systemSize_toWords_le (S : EqIneqSystem X A) :
     systemSize S.toWords ≤ ((S.eqs.map fun e => e.toWord.length).sum +
@@ -272,7 +282,7 @@ theorem isSolution_iff_exists_forall_mem_toWords (S : EqIneqSystem X A) (v : X �
 
 end Eval
 
-/-- A *cancellation scheme* of a system of equations and inequations: a partition table of the
+/-- A _cancellation scheme_ of a system of equations and inequations: a partition table of the
 words of the system in which the word of every occurrence of a witness is nonempty. -/
 structure IsCancellationScheme (S : EqIneqSystem X A)
     (T : Occurrence S.toWords → List ((Z ⊕ A) × Bool)) : Prop where
@@ -291,18 +301,19 @@ theorem isCancellationScheme_iff {S : EqIneqSystem X A}
         S.toWords[o.1][o.2].1 = Sum.inl (Sum.inr k) → T o ≠ [] :=
   ⟨fun h => ⟨h.isPartitionTable, h.ne_nil⟩, fun h => ⟨h.1, h.2⟩⟩
 
-/-- The generalised equation `Ω_T` of a table of the words of a system. -/
+/-- The generalised equation $`\Omega_T` of a table of the words of a system. -/
 noncomputable abbrev genEq (S : EqIneqSystem X A)
     (T : Occurrence S.toWords → List ((Z ⊕ A) × Bool)) : GenEq A :=
   ofEntries (tableEntries S.toWords T)
 
-/-- The word map `P_x` of a variable of a system, for a table of its words. -/
+/-- The word map $`P_x` of a variable of a system, for a table of its words. -/
 noncomputable abbrev wordMap (S : EqIneqSystem X A)
     (T : Occurrence S.toWords → List ((Z ⊕ A) × Bool)) (x : X) :
     List ((Fin (S.genEq T).numItems ⊕ A) × Bool) :=
   GenEq.wordMap (tableEntries S.toWords T) (Sum.inl x)
 
-/-- The word map of the witness of the `k`-th inequation of a system, for a table of its words. -/
+/-- The word map of the witness of the {lean}`k`-th inequation of a system, for a table of its
+words. -/
 noncomputable abbrev witnessWord (S : EqIneqSystem X A)
     (T : Occurrence S.toWords → List ((Z ⊕ A) × Bool)) (k : Fin S.ineqs.length) :
     List ((Fin (S.genEq T).numItems ⊕ A) × Bool) :=
@@ -324,14 +335,14 @@ theorem length_witnessWord_le (hT : IsPartitionTable S.toWords T) (k : Fin S.ine
       (S.ineqs.map fun e => e.toWord.length).sum + 3 * S.ineqs.length + 2 * Nat.card X :=
   (hT.length_wordMap_le_sum (Sum.inr k)).trans (sum_length_toWords S).le
 
-/-- The generalised equation of a partition table of the words of a system has at most `N ^ 2`
-items, for the total length `N` of these words. -/
+/-- The generalised equation of a partition table of the words of a system has at most $`N^2`
+items, for the total length $`N` of these words. -/
 theorem numItems_genEq_le (hT : IsPartitionTable S.toWords T) :
     (S.genEq T).numItems ≤ ((S.eqs.map fun e => e.toWord.length).sum +
       (S.ineqs.map fun e => e.toWord.length).sum + 3 * S.ineqs.length + 2 * Nat.card X) ^ 2 :=
   hT.numItems_ofEntries_le.trans (systemSize_toWords_le S)
 
-/-! ### Solutions of `Ω_T` give solutions of the system -/
+/-! ### Solutions of $`\Omega_T` give solutions of the system -/
 
 /-- In a partition table of the words of a system, the word map of a variable is empty exactly
 when the word of an occurrence of the variable is empty. -/
@@ -384,7 +395,7 @@ theorem IsCancellationScheme.mk_substituteVars_witnessWord_ne_one (hT : S.IsCanc
   U.substituteVars_word_ne_nil (hT.witnessWord_ne_nil k)
     ((isReduced_substituteVars_witnessWord hT.isPartitionTable U k).eq_nil_of_mk_eq_one h)
 
-/-- At a solution of `Ω_T*`, the word maps solve the equations of a system and give each
+/-- At a solution of $`\Omega_T^*`, the word maps solve the equations of a system and give each
 inequation the value of its witness. -/
 private theorem forall_eval_wordMap (hT : IsPartitionTable S.toWords T) {H : Type*} [Group H]
     {ι : FreeGroup A →* H} {v : Fin (S.genEq T).numItems → H} (hv : v ∈ V ι (S.genEq T).toSystem) :
@@ -395,9 +406,10 @@ private theorem forall_eval_wordMap (hT : IsPartitionTable S.toWords T) {H : Typ
         eval v (ι ∘ FreeGroup.of) (FreeGroup.mk (S.witnessWord T k)) :=
   (forall_mem_toWords_eval_eq_one_iff S _ _).1 fun _ hw => hT.eval_eq_one_of_mem_V hv hw
 
-/-- **Kharlampovich–Myasnikov, Lemma 14(4).** If `v` is a solution of `Ω_T*` in a group `H` with a
-homomorphism `ι : F(A) → H`, for a partition table `T` of the words of a system, then the word
-maps give a solution `x ↦ P_x(v)` of the equations of the system in `H`. -/
+/-- *Kharlampovich–Myasnikov, Lemma 14(4).* If {lean}`v` is a solution of $`\Omega_T^*` in a group
+{lean}`H` with a homomorphism $`\iota : F(A) \to H`, for a partition table {lean}`T` of the words of
+a system, then the word maps give a solution $`x \mapsto P_x(v)` of the equations of the system in
+{lean}`H`. -/
 theorem eval_eq_one_of_mem_V (hT : IsPartitionTable S.toWords T) {H : Type*} [Group H]
     {ι : FreeGroup A →* H} {v : Fin (S.genEq T).numItems → H} (hv : v ∈ V ι (S.genEq T).toSystem)
     {e : FreeGroup (X ⊕ A)} (he : e ∈ S.eqs) :
@@ -405,9 +417,9 @@ theorem eval_eq_one_of_mem_V (hT : IsPartitionTable S.toWords T) {H : Type*} [Gr
       1 :=
   (forall_eval_wordMap hT hv).1 e he
 
-/-- If `v` is a solution of `Ω_T*` in a group `H` with a homomorphism `ι : F(A) → H`, for a
-partition table `T` of the words of a system, then the word maps give each inequation of the
-system the value at `v` of the word map of its witness. -/
+/-- If {lean}`v` is a solution of $`\Omega_T^*` in a group {lean}`H` with a homomorphism
+$`\iota : F(A) \to H`, for a partition table {lean}`T` of the words of a system, then the word maps
+give each inequation of the system the value at {lean}`v` of the word map of its witness. -/
 theorem eval_getElem_ineqs_of_mem_V (hT : IsPartitionTable S.toWords T) {H : Type*} [Group H]
     {ι : FreeGroup A →* H} {v : Fin (S.genEq T).numItems → H} (hv : v ∈ V ι (S.genEq T).toSystem)
     (k : Fin S.ineqs.length) :
@@ -415,10 +427,10 @@ theorem eval_getElem_ineqs_of_mem_V (hT : IsPartitionTable S.toWords T) {H : Typ
       S.ineqs[k] = eval v (ι ∘ FreeGroup.of) (FreeGroup.mk (S.witnessWord T k)) :=
   (forall_eval_wordMap hT hv).2 k
 
-/-- If `v` is a solution of `Ω_T*` in a group `H` with a homomorphism `ι : F(A) → H`, for a
-partition table `T` of the words of a system, then the word maps give a solution `x ↦ P_x(v)` of
-the system in `H`, inequations included, exactly when the witnesses have nontrivial values at
-`v`. -/
+/-- If {lean}`v` is a solution of $`\Omega_T^*` in a group {lean}`H` with a homomorphism
+$`\iota : F(A) \to H`, for a partition table {lean}`T` of the words of a system, then the word maps
+give a solution $`x \mapsto P_x(v)` of the system in {lean}`H`, inequations included, exactly when
+the witnesses have nontrivial values at {lean}`v`. -/
 theorem isSolution_iff_of_mem_V (hT : IsPartitionTable S.toWords T) {H : Type*} [Group H]
     {ι : FreeGroup A →* H} {v : Fin (S.genEq T).numItems → H} (hv : v ∈ V ι (S.genEq T).toSystem) :
     S.IsSolution (fun x => eval v (ι ∘ FreeGroup.of) (FreeGroup.mk (S.wordMap T x)))
@@ -430,8 +442,9 @@ theorem isSolution_iff_of_mem_V (hT : IsPartitionTable S.toWords T) {H : Type*} 
   obtain ⟨k, hk, rfl⟩ := List.getElem_of_mem hw
   exact (eval_getElem_ineqs_of_mem_V hT hv ⟨k, hk⟩).trans_ne (h ⟨k, hk⟩)
 
-/-- A solution `U` of the generalised equation of a cancellation scheme of a system gives, through
-the word maps, the solution `x ↦ P_x(U)` of the system in `F(A)`, inequations included. -/
+/-- A solution {lean}`U` of the generalised equation of a cancellation scheme of a system gives,
+through the word maps, the solution $`x \mapsto P_x(U)` of the system in $`F(A)`, inequations
+included. -/
 theorem IsCancellationScheme.isSolution (hT : S.IsCancellationScheme T) (U : (S.genEq T).Solution) :
     S.IsSolution (fun x => FreeGroup.mk (substituteVars U.word (S.wordMap T x))) FreeGroup.of := by
   have h := (isSolution_iff_of_mem_V hT.isPartitionTable U.point_mem_V).2 fun k => by
@@ -446,10 +459,12 @@ section Family
 variable [Finite A]
 
 open scoped Classical in
-/-- The cancellation family of a system of equations and inequations over a finite alphabet `A`:
-the finite set of its cancellation schemes over the auxiliary alphabet
-`Z = Fin (systemSize S.toWords)`, whose entries are words over `Z ⊕ A`. Each member `T` gives the
-generalised equation `S.genEq T` and the word maps `S.wordMap T`. -/
+/-- The cancellation family of a system of equations and inequations over a finite alphabet
+{lean}`A`: the finite set of its cancellation schemes over the auxiliary alphabet
+$`Z = \operatorname{Fin}(\operatorname{systemSize}(\operatorname{toWords}(S)))`, whose entries are
+words over $`Z \oplus A`. Each member $`T` gives the generalised equation
+{name}`TauCeti.EqIneqSystem.genEq` and the word maps {name}`TauCeti.EqIneqSystem.wordMap` of $`S`
+and $`T`. -/
 noncomputable def cancellationFamily (S : EqIneqSystem X A) :
     Finset (Occurrence S.toWords → List ((Fin (systemSize S.toWords) ⊕ A) × Bool)) :=
   (GenEq.cancellationFamily S.toWords).filter fun T =>
@@ -468,10 +483,10 @@ theorem cancellationFamily_subset (S : EqIneqSystem X A) :
     S.cancellationFamily ⊆ GenEq.cancellationFamily S.toWords :=
   Finset.filter_subset _ _
 
-/-- The cancellation family of a system over a finite alphabet `A` whose words have size
-`n = systemSize S.toWords` has at most `(2 (n + |A|) + 1) ^ n` members: there are at most that
-many cancellation schemes over the auxiliary alphabet `Z = Fin n`, with entries words over
-`Z ⊕ A`. -/
+/-- The cancellation family of a system over a finite alphabet {lean}`A` whose words have size
+$`n = \operatorname{systemSize}(\operatorname{toWords}(S))` has at most $`(2 (n + |A|) + 1)^n`
+members: there are at most that many cancellation schemes over the auxiliary alphabet
+{forward_lean}`Z = Fin n`, with entries words over $`Z \oplus A`. -/
 theorem card_cancellationFamily_le (S : EqIneqSystem X A) :
     S.cancellationFamily.card ≤
       (2 * (systemSize S.toWords + Nat.card A) + 1) ^ systemSize S.toWords :=
@@ -518,8 +533,8 @@ example {X A : Type*} [IsEmpty X] [DecidableEq X] [DecidableEq A] [Finite A] :
     ∃ T ∈ (empty X A).cancellationFamily, (empty X A).genEq T = GenEq.empty :=
   ⟨fun o => isEmptyElim o, by simp, genEq_empty _⟩
 
-/-- The words of the inequation `x ≠ 1` are `x z⁻¹`, `z z⁻¹` and `y y⁻¹` for the variables `y`:
-each is a variable or a witness followed by the inverse of one. -/
+/-- The words of the inequation $`x \ne 1` are $`x z^{-1}`, $`z z^{-1}` and $`y y^{-1}` for the
+variables $`y`: each is a variable or a witness followed by the inverse of one. -/
 private theorem exists_eq_of_mem_toWords_var_ne_one (x : X)
     {w : List (((X ⊕ Fin (⟨[], [FreeGroup.of (Sum.inl x)]⟩ : EqIneqSystem X A).ineqs.length) ⊕ A) ×
       Bool)} (hw : w ∈ (⟨[], [FreeGroup.of (Sum.inl x)]⟩ : EqIneqSystem X A).toWords) :
@@ -530,7 +545,7 @@ private theorem exists_eq_of_mem_toWords_var_ne_one (x : X)
   · exact ⟨_, _, rfl⟩
   · exact ⟨_, _, rfl⟩
 
-/-- The words of the inequation `x ≠ 1` have two letters. -/
+/-- The words of the inequation $`x \ne 1` have two letters. -/
 private theorem length_eq_two_of_mem_toWords_var_ne_one (x : X)
     {w : List (((X ⊕ Fin (⟨[], [FreeGroup.of (Sum.inl x)]⟩ : EqIneqSystem X A).ineqs.length) ⊕ A) ×
       Bool)} (hw : w ∈ (⟨[], [FreeGroup.of (Sum.inl x)]⟩ : EqIneqSystem X A).toWords) :
@@ -538,7 +553,7 @@ private theorem length_eq_two_of_mem_toWords_var_ne_one (x : X)
   obtain ⟨y, y', rfl⟩ := exists_eq_of_mem_toWords_var_ne_one x hw
   rfl
 
-/-- No letter of the words of the inequation `x ≠ 1` is a constant. -/
+/-- No letter of the words of the inequation $`x \ne 1` is a constant. -/
 private theorem ne_inr_of_mem_toWords_var_ne_one (x : X)
     {w : List (((X ⊕ Fin (⟨[], [FreeGroup.of (Sum.inl x)]⟩ : EqIneqSystem X A).ineqs.length) ⊕ A) ×
       Bool)} (hw : w ∈ (⟨[], [FreeGroup.of (Sum.inl x)]⟩ : EqIneqSystem X A).toWords)

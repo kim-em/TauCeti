@@ -9,41 +9,45 @@ public import TauCeti.GroupTheory.BigPowers
 public import TauCeti.GroupTheory.FreeGroup.Centralizer
 public import TauCeti.GroupTheory.FreeGroup.CyclicallyReduced
 public import TauCeti.GroupTheory.FreeGroup.Reduce
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free groups have the big powers property
 
-If `u₀, …, u_k` are nonidentity elements of a free group and consecutive entries do not commute,
-then `u₀ ^ e₀ * ⋯ * u_k ^ e_k ≠ 1` as soon as every exponent is large enough
-(`FreeGroup.isBP`, `IsFreeGroup.isBP`).
+If $`u_0, \ldots, u_k` are nonidentity elements of a free group and consecutive entries do not
+commute, then $`u_0^{e_0} \cdots u_k^{e_k} \ne 1` as soon as every exponent is large enough
+({forward}`FreeGroup.isBP`, {forward}`IsFreeGroup.isBP`).
 
 ## Main results
 
-* `FreeGroup.isBP`, `IsFreeGroup.isBP`: free groups have the big powers property.
+* {forward}`FreeGroup.isBP`, {forward}`IsFreeGroup.isBP`: free groups have the big powers property.
 
 ## Implementation notes
 
-The proof is a ping-pong argument on prefixes of reduced words. For a nonidentity element `u`,
-the first `L` letters of the reduced word of `u ^ e` are the same for every `e ≥ L`
-(`FreeGroup.take_toWord_pow_of_le`): they are the first `L` letters of the attracting ray of `u`.
-Two facts drive the argument:
+The proof is a ping-pong argument on prefixes of reduced words. For a nonidentity element $`u`, the
+first $`L` letters of the reduced word of $`u^e` are the same for every $`e \ge L`
+({name}`FreeGroup.take_toWord_pow_of_le`): they are the first $`L` letters of the attracting ray of
+$`u`. Two facts drive the argument:
 
-* if the reduced word of `g` does not begin with the first `L` letters of the reduced word of
-  `u⁻ᴸ`, then the reduced word of `u ^ e * g` begins with the first `L` letters of the reduced
-  word of `uᴸ`, for every `e ≥ 2L`: by `FreeGroup.prefix_toWord_mk_append_mul`, the cancellation
-  between `u ^ e` and `g` stops before reaching that prefix;
-* if the reduced words of `uᴸ` and `u'ᴸ` have the same first `L` letters for one
-  `L ≥ ‖u‖ ‖u'‖`, then `u` and `u'` commute (`FreeGroup.commute_of_take_toWord_pow_eq`).
+* if the reduced word of $`g` does not begin with the first $`L` letters of the reduced word of
+  $`u^{-L}`, then the reduced word of $`u^e \cdot g` begins with the first $`L` letters of the
+  reduced word of $`u^L`, for every $`e \ge 2L`: by {name}`FreeGroup.prefix_toWord_mk_append_mul`,
+  the cancellation between $`u^e` and $`g` stops before reaching that prefix;
+* if the reduced words of $`u^L` and $`u'^L` have the same first $`L` letters for one
+  $`L \ge \|u\| \|u'\|`, then $`u` and $`u'` commute
+  ({name}`FreeGroup.commute_of_take_toWord_pow_eq`).
 
-For consecutive non-commuting entries, the reduced words of `u_i⁻ᴸ` and `u_{i+1}ᴸ` therefore
-differ in their first `L` letters once `L` is large, and then the product of powers with exponents
-at least `2L` has reduced word beginning with the first `L` letters of the reduced word of `u₀ᴸ`,
-which is nonempty.
+For consecutive non-commuting entries, the reduced words of $`u_i^{-L}` and $`u_{i+1}^L` therefore
+differ in their first $`L` letters once $`L` is large, and then the product of powers with exponents
+at least $`2L` has reduced word beginning with the first $`L` letters of the reduced word of
+$`u_0^L`, which is nonempty.
 
 ## References
 
-* G. Baumslag, *On generalised free products*, Math. Z. 78 (1962), 423–438.
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* G. Baumslag, _On generalised free products_, Math. Z. 78 (1962), 423–438.
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §2.5.
 -/
 
@@ -57,9 +61,9 @@ variable {α : Type*} [DecidableEq α]
 
 section PingPong
 
-/-- The ping-pong step: if the reduced word of `g` does not begin with the first `L` letters of
-the reduced word of `u⁻ᴸ`, then the reduced word of `u ^ e * g` begins with the first `L` letters
-of the reduced word of `uᴸ`, for every `e ≥ 2L`. -/
+/-- The ping-pong step: if the reduced word of {lean}`g` does not begin with the first {lean}`L`
+letters of the reduced word of $`u^{-L}`, then the reduced word of $`u^e \cdot g` begins with the
+first {lean}`L` letters of the reduced word of $`u^L`, for every $`e \ge 2L`. -/
 private theorem take_toWord_pow_prefix_toWord_pow_mul {u g : FreeGroup α} (hu : u ≠ 1)
     {L e : ℕ} (he : 2 * L ≤ e) (hg : ¬(u⁻¹ ^ L).toWord.take L <+: g.toWord) :
     (u ^ L).toWord.take L <+: (u ^ e * g).toWord := by
@@ -76,9 +80,10 @@ private theorem take_toWord_pow_prefix_toWord_pow_mul {u g : FreeGroup α} (hu :
     (by rw [take_append_drop]; exact isReduced_toWord) (fun h' => hg (hpre.trans h'))
   rwa [take_append_drop, mk_toWord, take_toWord_pow_of_le u (by omega : L ≤ e)] at this
 
-/-- The ping-pong argument: if for consecutive entries the reduced words of `u_i⁻ᴸ` and
-`u_{i+1}ᴸ` differ in their first `L` letters, then the reduced word of a product of powers with
-exponents at least `2L` begins with the first `L` letters of the reduced word of `u₀ᴸ`. -/
+/-- The ping-pong argument: if for consecutive entries the reduced words of $`u_i^{-L}` and
+$`u_{i+1}^L` differ in their first {lean}`L` letters, then the reduced word of a product of powers
+with exponents at least $`2L` begins with the first {lean}`L` letters of the reduced word of
+$`u_0^L`. -/
 private theorem take_toWord_pow_prefix_toWord_prod {L : ℕ} :
     ∀ {k : ℕ} (u : Fin (k + 1) → FreeGroup α) (e : Fin (k + 1) → ℕ), (∀ i, u i ≠ 1) →
       (∀ i, 2 * L ≤ e i) →
@@ -102,9 +107,9 @@ private theorem take_toWord_pow_prefix_toWord_prod {L : ℕ} :
 end PingPong
 
 omit [DecidableEq α] in
-/-- Free groups have the big powers property: if `u₀, …, u_k` are nonidentity elements and
-consecutive entries do not commute, then `u₀ ^ e₀ * ⋯ * u_k ^ e_k ≠ 1` as soon as every exponent
-is large enough. -/
+/-- Free groups have the big powers property: if $`u_0, \ldots, u_k` are nonidentity elements and
+consecutive entries do not commute, then $`u_0^{e_0} \cdots u_k^{e_k} \ne 1` as soon as every
+exponent is large enough. -/
 theorem isBP : Group.IsBP (FreeGroup α) := by
   classical
   rw [Group.isBP_iff]

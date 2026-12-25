@@ -10,19 +10,22 @@ public import Mathlib.GroupTheory.Complement
 import TauCeti.Algebra.GroupAction.CosetRepresentation
 import TauCeti.GroupTheory.Complement.Basic
 import TauCeti.GroupTheory.Coset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products over a right transversal
 
-For a right transversal `S` of a subgroup `H` and a function `c` invariant under left translation
-by `H`, the product `∏ᶠ s : S, c s` is the product of `c` over the right cosets `H\G`
-(`Subgroup.IsComplement.finprod_eq_finprod_quotient`, additively
-`Subgroup.IsComplement.finsum_eq_finsum_quotient`), so it does not depend on `S`
-(`Subgroup.IsComplement.finprod_eq`, additively
-`Subgroup.IsComplement.finsum_eq`). Since right multiplication by `g` permutes the right cosets
-(`Subgroup.rightCosetPerm`), this product is invariant under right translation of the transversal
-(`Subgroup.IsComplement.finprod_comp_mul_right`, additively
-`Subgroup.IsComplement.finsum_comp_mul_right`).
+For a right transversal $`S` of a subgroup $`H` and a function $`c` invariant under left translation
+by $`H`, the product $`\prod_{s \in S} c(s)` is the product of $`c` over the right cosets
+$`H \backslash G` ({forward}`Subgroup.IsComplement.finprod_eq_finprod_quotient`, additively
+{forward}`Subgroup.IsComplement.finsum_eq_finsum_quotient`), so it does not depend on $`S`
+({forward}`Subgroup.IsComplement.finprod_eq`, additively
+{forward}`Subgroup.IsComplement.finsum_eq`). Since right multiplication by $`g` permutes the right
+cosets ({name}`Subgroup.rightCosetPerm`), this product is invariant under right translation of the
+transversal ({forward}`Subgroup.IsComplement.finprod_comp_mul_right`, additively
+{forward}`Subgroup.IsComplement.finsum_comp_mul_right`).
 -/
 
 public section
@@ -31,11 +34,13 @@ namespace Subgroup.IsComplement
 
 variable {G M : Type*} [Group G] [CommMonoid M] {H : Subgroup G} {S : Set G}
 
-/-- **A product over a right transversal is a product over the right cosets.** For `c : G → M`
-invariant under left translation by `H` and a right transversal `S` of `H`,
-`∏ᶠ s : S, c s` is the product over the right cosets `H\G` of `c` at a representative. -/
+/-- *A product over a right transversal is a product over the right cosets.* For $`c : G \to M`
+invariant under left translation by {lean}`H` and a right transversal {lean}`S` of {lean}`H`,
+{lean}`∏ᶠ s : S, c s` is the product over the right cosets $`H \backslash G` of {lean}`c` at a
+representative.
+-/
 @[to_additive (dont_translate := G) Subgroup.IsComplement.finsum_eq_finsum_quotient
-/-- **A sum over a right transversal is a sum over the right cosets.** For `c : G → M`
+/-- *A sum over a right transversal is a sum over the right cosets.* For `c : G → M`
 invariant under left translation by `H` and a right transversal `S` of `H`,
 `∑ᶠ s : S, c s` is the sum over the right cosets `H\G` of `c` at a representative. -/]
 theorem finprod_eq_finprod_quotient (hS : IsComplement (H : Set G) S) (c : G → M)
@@ -45,11 +50,12 @@ theorem finprod_eq_finprod_quotient (hS : IsComplement (H : Set G) S) (c : G →
     (finprod_comp_equiv hS.rightQuotientEquiv.symm (f := fun q ↦ c q.out))
   rw [hS.rightQuotientEquiv_symm_apply, QuotientGroup.apply_out_mk_rightRel hc]
 
-/-- **Products over a right transversal do not depend on the transversal.** For `c : G → M`
-invariant under left translation by `H` and right transversals `S`, `T` of `H`,
-`∏ᶠ s : S, c s = ∏ᶠ t : T, c t`: both are the product of `c` over the right cosets `H\G`. -/
+/-- *Products over a right transversal do not depend on the transversal.* For $`c : G \to M`
+invariant under left translation by {lean}`H` and right transversals {lean}`S`, {lean}`T` of
+{lean}`H`, {lean}`∏ᶠ s : S, c s = ∏ᶠ t : T, c t`: both are the product of {lean}`c` over the right
+cosets $`H \backslash G`. -/
 @[to_additive (dont_translate := G) Subgroup.IsComplement.finsum_eq
-/-- **Sums over a right transversal do not depend on the transversal.** For `c : G → M`
+/-- *Sums over a right transversal do not depend on the transversal.* For `c : G → M`
 invariant under left translation by `H` and right transversals `S`, `T` of `H`,
 `∑ᶠ s : S, c s = ∑ᶠ t : T, c t`: both are the sum of `c` over the right cosets `H\G`. -/]
 theorem finprod_eq (hS : IsComplement (H : Set G) S) {T : Set G}
@@ -57,11 +63,12 @@ theorem finprod_eq (hS : IsComplement (H : Set G) S) {T : Set G}
     ∏ᶠ s : S, c s = ∏ᶠ t : T, c t :=
   (hS.finprod_eq_finprod_quotient c hc).trans (hT.finprod_eq_finprod_quotient c hc).symm
 
-/-- **Products over a right transversal are invariant under right translation.** For `c : G → M`
-invariant under left translation by `H` and a right transversal `S` of `H`,
-`∏ᶠ s : S, c (s * g) = ∏ᶠ s : S, c s`: both are the product of `c` over the right cosets `H\G`. -/
+/-- *Products over a right transversal are invariant under right translation.* For $`c : G \to M`
+invariant under left translation by {lean}`H` and a right transversal {lean}`S` of {lean}`H`,
+{lean}`∏ᶠ s : S, c (s * g) = ∏ᶠ s : S, c s`: both are the product of {lean}`c` over the right cosets
+$`H \backslash G`. -/
 @[to_additive (dont_translate := G) Subgroup.IsComplement.finsum_comp_mul_right
-/-- **Sums over a right transversal are invariant under right translation.** For `c : G → M`
+/-- *Sums over a right transversal are invariant under right translation.* For `c : G → M`
 invariant under left translation by `H` and a right transversal `S` of `H`,
 `∑ᶠ s : S, c (s * g) = ∑ᶠ s : S, c s`: both are the sum of `c` over the right cosets `H\G`. -/]
 theorem finprod_comp_mul_right (hS : IsComplement (H : Set G) S) (c : G → M)

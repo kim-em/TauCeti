@@ -6,61 +6,68 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain property of the Bruhat order on a parabolic quotient
 
-Let `cs : CoxeterSystem M W` be a Coxeter system and `J` a set of simple indices. The Bruhat order
-of the parabolic quotient `W / W_J` is modelled on the minimal coset representatives, with
-covering relation `CoxeterSystem.MinimalCosetRepCovBy` and saturated chains
-`CoxeterSystem.MinimalCosetRepChain`. This file proves that this order is **graded by the Coxeter
-length**:
+Let $`cs` (a {name}`CoxeterSystem` for $`M` and $`W`) be a Coxeter system and $`J` a set of simple
+indices. The Bruhat order of the parabolic quotient $`W / W_J` is modelled on the minimal coset
+representatives, with covering relation {name}`CoxeterSystem.MinimalCosetRepCovBy` and saturated
+chains {name}`CoxeterSystem.MinimalCosetRepChain`. This file proves that this order is *graded by
+the Coxeter length*:
 
-* if `y < x` are minimal coset representatives, there is a minimal coset representative `z` with
-  `y ≤ z`, a Bruhat edge from `z` to `x`, and `ℓ z + 1 = ℓ x` (the **chain property**);
-* consequently `y` is covered by `x` in `W / W_J` exactly when `y ≤ x` and `ℓ y + 1 = ℓ x`;
-* every saturated chain from `x` down to `y` has length `ℓ x - ℓ y`, and such a chain exists
-  whenever `y ≤ x`.
+* if $`y < x` are minimal coset representatives, there is a minimal coset representative $`z` with
+  $`y \le z`, a Bruhat edge from $`z` to $`x`, and $`\mathcal{l} z + 1 = \mathcal{l} x` (the *chain
+  property*);
+* consequently $`y` is covered by $`x` in $`W / W_J` exactly when $`y \le x` and
+  $`\mathcal{l} y + 1 = \mathcal{l} x`;
+* every saturated chain from $`x` down to $`y` has length $`\mathcal{l} x - \mathcal{l} y`, and such
+  a chain exists whenever $`y \le x`.
 
-For `J = ∅` every element is a minimal coset representative, and the first statement is the chain
-property of the Bruhat order of `W` itself.
+For $`J = \emptyset` every element is a minimal coset representative, and the first statement is the
+chain property of the Bruhat order of $`W` itself.
 
-Saturated chains of `W / W_λ`, for the stabilizer `W_λ` of a dominant weight, carry the bonds and
-bond gcds of `TauCeti/LinearAlgebra/RootSystem/Weyl/ChainBond.lean`. The existence statement says
-that two comparable cosets are always joined by such a chain, and gradedness is the starting point
-for comparing different saturated chains between the same two cosets.
+Saturated chains of $`W / W_\lambda`, for the stabilizer $`W_\lambda` of a dominant weight, carry
+the bonds and bond gcds of {module -checked}`TauCeti.LinearAlgebra.RootSystem.Weyl.ChainBond`. The
+existence statement says that two comparable cosets are always joined by such a chain, and
+gradedness is the starting point for comparing different saturated chains between the same two
+cosets.
 
-The proof is by induction on the length of `x`, removing a left descent `s i` of `x`. Left
-multiplication by `s i` preserves minimal coset representatives when it shortens them
-(`CoxeterSystem.IsMinimalCosetRep.simple_mul_of_isLeftDescent`), and when it lengthens one it
+The proof is by induction on the length of $`x`, removing a left descent $`s(i)` of $`x`. Left
+multiplication by $`s(i)` preserves minimal coset representatives when it shortens them
+({name}`CoxeterSystem.IsMinimalCosetRep.simple_mul_of_isLeftDescent`), and when it lengthens one it
 either preserves minimality or stays in the same coset (Deodhar's lemma,
-`CoxeterSystem.IsMinimalCosetRep.simple_mul_or_exists_eq_mul_simple`). The comparisons are moved
-along by the left-multiplication forms of the lifting property.
+{name}`CoxeterSystem.IsMinimalCosetRep.simple_mul_or_exists_eq_mul_simple`). The comparisons are
+moved along by the left-multiplication forms of the lifting property.
 
 ## Main results
 
-* `CoxeterSystem.IsMinimalCosetRep.exists_bruhatStep_of_bruhatLE`: **the chain property of
-  `W / W_J`**.
-* `CoxeterSystem.BruhatLE.exists_bruhatStep_of_ne`: the chain property of the Bruhat order of `W`.
-* `CoxeterSystem.MinimalCosetRepCovBy.length_add_one_eq` and
-  `CoxeterSystem.minimalCosetRepCovBy_iff`: **a cover of `W / W_J` raises the length by exactly
-  one**, and this characterizes the covers.
-* `CoxeterSystem.minimalCosetRepCovBy_empty_iff`: the covers of the Bruhat order of `W` itself;
-  `CoxeterSystem.minimalCosetRepCovBy_empty_simple_mul_of_isLeftDescent` gives the covers
-  `s i * x ⋖ x` among them.
-* `CoxeterSystem.MinimalCosetRepChain.length_last_add_length`: every saturated chain from `x` down
-  to `y` has length `ℓ x - ℓ y`.
-* `CoxeterSystem.exists_minimalCosetRepChain`: two comparable minimal coset representatives are
-  joined by a saturated chain.
-* `CoxeterSystem.minimalCosetRepCovBy_simple_mul_of_isLeftDescent`,
-  `CoxeterSystem.MinimalCosetRepCovBy.isLeftDescent_of_ne` and
-  `CoxeterSystem.MinimalCosetRepCovBy.simple_mul_of_isLeftDescent`: for a left descent `s i` of
-  `x`, `s i * x ⋖ x`, and every other cover `z ⋖ x` has the left descent `s i` too, with
-  `s i * z ⋖ s i * x`.
+* {forward}`CoxeterSystem.IsMinimalCosetRep.exists_bruhatStep_of_bruhatLE`: *the chain property of
+  $`W / W_J`*.
+* {forward}`CoxeterSystem.BruhatLE.exists_bruhatStep_of_ne`: the chain property of the Bruhat order
+  of $`W`.
+* {forward}`CoxeterSystem.MinimalCosetRepCovBy.length_add_one_eq` and
+  {forward}`CoxeterSystem.minimalCosetRepCovBy_iff`: *a cover of $`W / W_J` raises the length by
+  exactly one*, and this characterizes the covers.
+* {forward}`CoxeterSystem.minimalCosetRepCovBy_empty_iff`: the covers of the Bruhat order of $`W`
+  itself; {forward}`CoxeterSystem.minimalCosetRepCovBy_empty_simple_mul_of_isLeftDescent` gives the
+  covers $`s(i) \cdot x \lessdot x` among them.
+* {forward}`CoxeterSystem.MinimalCosetRepChain.length_last_add_length`: every saturated chain from
+  $`x` down to $`y` has length $`\mathcal{l} x - \mathcal{l} y`.
+* {forward}`CoxeterSystem.exists_minimalCosetRepChain`: two comparable minimal coset representatives
+  are joined by a saturated chain.
+* {forward}`CoxeterSystem.minimalCosetRepCovBy_simple_mul_of_isLeftDescent`,
+  {forward}`CoxeterSystem.MinimalCosetRepCovBy.isLeftDescent_of_ne` and
+  {forward}`CoxeterSystem.MinimalCosetRepCovBy.simple_mul_of_isLeftDescent`: for a left descent
+  $`s(i)` of $`x`, $`s(i) \cdot x \lessdot x`, and every other cover $`z \lessdot x` has the left
+  descent $`s(i)` too, with $`s(i) \cdot z \lessdot s(i) \cdot x`.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Sections 2.2 (the chain property) and 2.5 (gradedness of the parabolic quotients).
 * V. V. Deodhar, *On some geometric aspects of Bruhat orderings II. The parabolic analogue of
   Kazhdan–Lusztig polynomials*, J. Algebra 111 (1987), 483–506.
@@ -75,9 +82,9 @@ variable {B W : Type*} [Group W] {M : CoxeterMatrix B} {cs : CoxeterSystem M W} 
 local prefix:100 "ℓ " => cs.length
 local prefix:100 "s " => cs.simple
 
-/-- **The chain property of the parabolic quotient `W / W_J`.** If `y < x` are minimal coset
-representatives for `cs.parabolic J`, then some minimal coset representative `z` with `y ≤ z` is
-joined to `x` by a Bruhat edge and is exactly one shorter than `x`. -/
+/-- *The chain property of the parabolic quotient $`W / W_J`.* If $`y < x` are minimal coset
+representatives for {lean}`cs.parabolic J`, then some minimal coset representative $`z` with
+$`y \le z` is joined to {lean}`x` by a Bruhat edge and is exactly one shorter than {lean}`x`. -/
 theorem IsMinimalCosetRep.exists_bruhatStep_of_bruhatLE {y x : W}
     (hy : cs.IsMinimalCosetRep J y) (hx : cs.IsMinimalCosetRep J x) (h : cs.BruhatLE y x)
     (hne : y ≠ x) :
@@ -126,8 +133,8 @@ theorem IsMinimalCosetRep.exists_bruhatStep_of_bruhatLE {y x : W}
       (hy.bruhatLE_of_bruhatLE_mul cs (cs.simple_mem_parabolic hj) hyz').trans hzx.bruhatLE,
       hstep, hxi⟩
 
-/-- **The chain property of the Bruhat order.** If `u < w`, then some `z` with `u ≤ z` is joined
-to `w` by a Bruhat edge and is exactly one shorter than `w`. -/
+/-- *The chain property of the Bruhat order.* If $`u < w`, then some $`z` with $`u \le z` is joined
+to {lean}`w` by a Bruhat edge and is exactly one shorter than {lean}`w`. -/
 theorem BruhatLE.exists_bruhatStep_of_ne {u w : W} (h : cs.BruhatLE u w) (hne : u ≠ w) :
     ∃ z, cs.BruhatLE u z ∧ cs.BruhatStep z w ∧ ℓ z + 1 = ℓ w := by
   -- Every element is a minimal coset representative for the trivial parabolic subgroup.
@@ -135,7 +142,7 @@ theorem BruhatLE.exists_bruhatStep_of_ne {u w : W} (h : cs.BruhatLE u w) (hne : 
   obtain ⟨z, -, hz⟩ := (hmin u).exists_bruhatStep_of_bruhatLE (hmin w) h hne
   exact ⟨z, hz⟩
 
-/-- **A cover of the parabolic quotient `W / W_J` raises the length by exactly one.** -/
+/-- *A cover of the parabolic quotient $`W / W_J` raises the length by exactly one.* -/
 theorem MinimalCosetRepCovBy.length_add_one_eq {y x : W} (h : cs.MinimalCosetRepCovBy J y x) :
     ℓ y + 1 = ℓ x := by
   obtain ⟨z, hz, hyz, hzx, hzlen⟩ := h.isMinimalCosetRep_left.exists_bruhatStep_of_bruhatLE
@@ -144,7 +151,7 @@ theorem MinimalCosetRepCovBy.length_add_one_eq {y x : W} (h : cs.MinimalCosetRep
   · exact hzlen
   · omega
 
-/-- **The covers of the parabolic quotient `W / W_J`** are the comparable pairs of minimal coset
+/-- *The covers of the parabolic quotient $`W / W_J`* are the comparable pairs of minimal coset
 representatives whose lengths differ by one. -/
 theorem minimalCosetRepCovBy_iff {y x : W} :
     cs.MinimalCosetRepCovBy J y x ↔
@@ -162,16 +169,17 @@ theorem minimalCosetRepCovBy_iff {y x : W} :
   have := hzx.length_lt_of_ne hzx'
   omega
 
-/-- **The covers of the Bruhat order of `W`**, the case `J = ∅` of the parabolic quotient, are the
-comparable pairs whose lengths differ by one. -/
+/-- *The covers of the Bruhat order of {lean}`W`*, the case $`J = \emptyset` of the parabolic
+quotient, are the comparable pairs whose lengths differ by one. -/
 @[simp]
 theorem minimalCosetRepCovBy_empty_iff {y x : W} :
     cs.MinimalCosetRepCovBy ∅ y x ↔ cs.BruhatLE y x ∧ ℓ y + 1 = ℓ x := by
   simp [minimalCosetRepCovBy_iff]
 
-/-- **The parabolic quotient `W / W_J` is graded by the length.** A saturated chain
-`x₀ ⋗ x₁ ⋗ ⋯ ⋗ x_l` of `W / W_J` has `ℓ x_l + l = ℓ x₀`; so all saturated chains between the same
-two elements have the same length. -/
+/-- *The parabolic quotient $`W / W_J` is graded by the length.* A saturated chain
+$`x_0 \gtrdot x_1 \gtrdot \cdots \gtrdot x_l` of $`W / W_J` has
+$`\mathcal{l} x_l + l = \mathcal{l} x_0`; so all saturated chains between the same two elements have
+the same length. -/
 theorem MinimalCosetRepChain.length_last_add_length (C : cs.MinimalCosetRepChain J) :
     ℓ C.last.val + C.length = ℓ C.head.val := by
   induction C using RelSeries.inductionOn with
@@ -181,10 +189,10 @@ theorem MinimalCosetRepChain.length_last_add_length (C : cs.MinimalCosetRepChain
     simp only [RelSeries.last_cons, RelSeries.cons_length, RelSeries.head_cons]
     omega
 
-/-- **Comparable elements of the parabolic quotient `W / W_J` are joined by a saturated chain.**
-If `y ≤ x` are minimal coset representatives for `cs.parabolic J`, there is a saturated chain of
-`W / W_J` from `x` down to `y`; its length is `ℓ x - ℓ y`, by
-`CoxeterSystem.MinimalCosetRepChain.length_last_add_length`. -/
+/-- *Comparable elements of the parabolic quotient $`W / W_J` are joined by a saturated chain.* If
+$`y \le x` are minimal coset representatives for {lean}`cs.parabolic J`, there is a saturated chain
+of $`W / W_J` from {lean}`x` down to {lean}`y`; its length is $`\mathcal{l} x - \mathcal{l} y`, by
+{name}`CoxeterSystem.MinimalCosetRepChain.length_last_add_length`. -/
 theorem exists_minimalCosetRepChain {y x : W} (hy : cs.IsMinimalCosetRep J y)
     (hx : cs.IsMinimalCosetRep J x) (h : cs.BruhatLE y x) :
     ∃ C : cs.MinimalCosetRepChain J, C.head = ⟨x, hx⟩ ∧ C.last = ⟨y, hy⟩ := by
@@ -202,8 +210,8 @@ theorem exists_minimalCosetRepChain {y x : W} (hy : cs.IsMinimalCosetRep J y)
 
 /-! ### Covers and left descents -/
 
-/-- **Removing a left descent gives a cover.** If `s i` is a left descent of a minimal coset
-representative `x`, then `s i * x` is covered by `x` in `W / W_J`. -/
+/-- *Removing a left descent gives a cover.* If $`s(i)` is a left descent of a minimal coset
+representative {lean}`x`, then $`s(i) \cdot x` is covered by {lean}`x` in $`W / W_J`. -/
 theorem minimalCosetRepCovBy_simple_mul_of_isLeftDescent {x : W} (hx : cs.IsMinimalCosetRep J x)
     {i : B} (hi : cs.IsLeftDescent x i) : cs.MinimalCosetRepCovBy J (s i * x) x := by
   have hlen := cs.isLeftDescent_iff.mp hi
@@ -212,17 +220,17 @@ theorem minimalCosetRepCovBy_simple_mul_of_isLeftDescent {x : W} (hx : cs.IsMini
     (cs.bruhatStep_simple_mul i (w := s i * x)
       (by rw [cs.simple_mul_simple_cancel_left]; omega)).bruhatLE
 
-/-- **Removing a left descent gives a cover of the Bruhat order of `W`**: if `s i` is a left descent
-of `x`, then `s i * x` is covered by `x`. This is the case `J = ∅` of
-`CoxeterSystem.minimalCosetRepCovBy_simple_mul_of_isLeftDescent`. -/
+/-- *Removing a left descent gives a cover of the Bruhat order of {lean}`W`*: if $`s(i)` is a left
+descent of {lean}`x`, then $`s(i) \cdot x` is covered by {lean}`x`. This is the case
+$`J = \emptyset` of {name}`CoxeterSystem.minimalCosetRepCovBy_simple_mul_of_isLeftDescent`. -/
 theorem minimalCosetRepCovBy_empty_simple_mul_of_isLeftDescent {x : W} {i : B}
     (hi : cs.IsLeftDescent x i) : cs.MinimalCosetRepCovBy ∅ (s i * x) x :=
   minimalCosetRepCovBy_simple_mul_of_isLeftDescent (cs.isMinimalCosetRep_empty x) hi
 
-/-- **A left descent of the top of a cover is a left descent of the bottom**, unless the cover is
-`s i * x ⋖ x`. If `z ⋖ x` in `W / W_J` and `s i` is a left descent of `x`, then either
-`z = s i * x` or `s i` is a left descent of `z`: otherwise the lifting property gives
-`z ≤ s i * x`, and the two have the same length. -/
+/-- *A left descent of the top of a cover is a left descent of the bottom*, unless the cover is
+$`s(i) \cdot x \lessdot x`. If $`z \lessdot x` in $`W / W_J` and $`s(i)` is a left descent of
+{lean}`x`, then either $`z = s(i) \cdot x` or $`s(i)` is a left descent of {lean}`z`: otherwise the
+lifting property gives $`z \le s(i) \cdot x`, and the two have the same length. -/
 theorem MinimalCosetRepCovBy.isLeftDescent_of_ne {z x : W} (h : cs.MinimalCosetRepCovBy J z x)
     {i : B} (hi : cs.IsLeftDescent x i) (hne : z ≠ s i * x) : cs.IsLeftDescent z i := by
   by_contra hz
@@ -231,8 +239,8 @@ theorem MinimalCosetRepCovBy.isLeftDescent_of_ne {z x : W} (h : cs.MinimalCosetR
   have := h.length_add_one_eq
   omega
 
-/-- **A common left descent moves a cover down.** If `z ⋖ x` in `W / W_J` and `s i` is a left
-descent of both, then `s i * z ⋖ s i * x`. -/
+/-- *A common left descent moves a cover down.* If $`z \lessdot x` in $`W / W_J` and $`s(i)` is a
+left descent of both, then $`s(i) \cdot z \lessdot s(i) \cdot x`. -/
 theorem MinimalCosetRepCovBy.simple_mul_of_isLeftDescent {z x : W}
     (h : cs.MinimalCosetRepCovBy J z x) {i : B} (hz : cs.IsLeftDescent z i)
     (hx : cs.IsLeftDescent x i) : cs.MinimalCosetRepCovBy J (s i * z) (s i * x) := by

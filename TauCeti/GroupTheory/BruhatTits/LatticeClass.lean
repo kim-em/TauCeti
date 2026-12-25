@@ -12,65 +12,76 @@ public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import TauCeti.Algebra.Module.Lattice
 public import TauCeti.Algebra.Module.Submodule.Pointwise
 import Mathlib.LinearAlgebra.Dimension.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homothety classes of lattices and their adjacency graph
 
-Let `K` be a field which is an algebra over a commutative ring `O`, and let `V` be a `K`-vector
-space. A *full lattice* in `V` is an `O`-submodule which is a lattice spanning `V` over `K`
-(`Submodule.IsFullLattice`). A nonzero scalar `a ∈ Kˣ` moves full lattices to full lattices, and
-two full lattices are *homothetic* when one is a scalar multiple of the other. The homothety
-classes of full lattices form the type `TauCeti.LatticeClass O K V`, the orbit space of `Kˣ`
-acting on the full lattices `TauCeti.fullLattices O K V`.
+Let $`K` be a field which is an algebra over a commutative ring $`O`, and let $`V` be a $`K`-vector
+space. A _full lattice_ in $`V` is an $`O`-submodule which is a lattice spanning $`V` over $`K`
+({name}`Submodule.IsFullLattice`). A nonzero scalar $`a \in K^x` moves full lattices to full
+lattices, and two full lattices are _homothetic_ when one is a scalar multiple of the other. The
+homothety classes of full lattices form the type {forward}`TauCeti.LatticeClass` of $`O`, $`K`,
+$`V`, the orbit space of $`K^x` acting on the full lattices {forward}`TauCeti.fullLattices` of $`O`,
+$`K`, $`V`.
 
-A `K`-linear automorphism `g` of `V` moves full lattices to full lattices and commutes with
-homotheties, so the group `V ≃ₗ[K] V` acts on lattice classes by `g [L] = [g L]`. A scalar
-automorphism fixes every class, so this action factors through the projective linear group. Over a
-principal ideal domain full lattices are free of rank `dim V`, so the action is transitive.
+A $`K`-linear automorphism $`g` of $`V` moves full lattices to full lattices and commutes with
+homotheties, so the group of $`K`-linear automorphisms of $`V` acts on lattice classes by
+$`g [L] = [g L]`. A scalar automorphism fixes every class, so this action factors through the
+projective linear group. Over a principal ideal domain full lattices are free of rank $`\dim V`, so
+the action is transitive.
 
-Now let `O` be a discrete valuation ring with fraction field `K` and maximal ideal `𝔪`. Two classes
-are *adjacent* when they have representatives `L` and `M` with `𝔪 L ⊊ M ⊊ L`; for a uniformizer
-`ϖ` the pair `M`, `ϖ L` then exhibits the reverse adjacency. No class is adjacent to itself,
-since every nonzero scalar of `K` is a unit of `O` times a power of `ϖ`. Adjacency is therefore a
-simple graph `TauCeti.LatticeClass.graph O K V` on the lattice classes, and linear automorphisms of
-`V` act on it by graph automorphisms (`TauCeti.LatticeClass.toGraphIso`). The neighbours of the
-class of `L` correspond to the submodules strictly between `𝔪 L` and `L`, each neighbour having
-exactly one representative between them (`TauCeti.LatticeClass.neighborEquiv`).
+Now let $`O` be a discrete valuation ring with fraction field $`K` and maximal ideal
+$`\mathfrak{m}`. Two classes are _adjacent_ when they have representatives $`L` and $`M` with
+$`\mathfrak{m} L \subsetneq M \subsetneq L`; for a uniformizer $`\varpi` the pair $`M`, $`\varpi L`
+then exhibits the reverse adjacency. No class is adjacent to itself, since every nonzero scalar of
+$`K` is a unit of $`O` times a power of $`\varpi`. Adjacency is therefore a simple graph
+{forward}`TauCeti.LatticeClass.graph` of $`O`, $`K`, $`V` on the lattice classes, and linear
+automorphisms of $`V` act on it by graph automorphisms ({forward}`TauCeti.LatticeClass.toGraphIso`).
+The neighbours of the class of $`L` correspond to the submodules strictly between $`\mathfrak{m} L`
+and $`L`, each neighbour having exactly one representative between them
+({forward}`TauCeti.LatticeClass.neighborEquiv`).
 
-For `V = K²` this is the graph on which Serre builds the tree of `SL₂(K)`; Serre proves that it is
-a tree, regular of degree `q + 1` when the residue field has `q` elements (*Trees*, Chapter II,
-§1.1). For a general finite-dimensional `V` it is the one-skeleton of the Bruhat–Tits building of
-`PGL(V)`.
+For $`V = K^2` this is the graph on which Serre builds the tree of $`\operatorname{SL}_2(K)`; Serre
+proves that it is a tree, regular of degree $`q + 1` when the residue field has $`q` elements
+(_Trees_, Chapter II, §1.1). For a general finite-dimensional $`V` it is the one-skeleton of the
+Bruhat–Tits building of $`\operatorname{PGL}(V)`.
 
 ## Main definitions
 
-* `TauCeti.fullLattices O K V`: the full `O`-lattices in `V`, a `Kˣ`-stable set of submodules.
-* `TauCeti.LatticeClass O K V`: the homothety classes of full lattices.
-* `TauCeti.LatticeClass.mk`: the class of a full lattice.
-* `TauCeti.LatticeClass.lift`: a function on full lattices invariant under homotheties, as a
-  function on lattice classes.
-* `TauCeti.LatticeClass.graph O K V`: the adjacency graph of lattice classes over a discrete
-  valuation ring.
-* `TauCeti.LatticeClass.toGraphIso`: the action of `V ≃ₗ[K] V` by graph automorphisms.
-* `TauCeti.LatticeClass.neighborEquiv`: the neighbours of the class of `L` are the submodules
-  strictly between `𝔪 L` and `L`.
+* {forward}`TauCeti.fullLattices` of $`O`, $`K`, $`V`: the full $`O`-lattices in $`V`, a
+  $`K^x`-stable set of submodules.
+* {forward}`TauCeti.LatticeClass` of $`O`, $`K`, $`V`: the homothety classes of full lattices.
+* {forward}`TauCeti.LatticeClass.mk`: the class of a full lattice.
+* {forward}`TauCeti.LatticeClass.lift`: a function on full lattices invariant under homotheties, as
+  a function on lattice classes.
+* {forward}`TauCeti.LatticeClass.graph` of $`O`, $`K`, $`V`: the adjacency graph of lattice classes
+  over a discrete valuation ring.
+* {forward}`TauCeti.LatticeClass.toGraphIso`: the action of the $`K`-linear automorphisms of $`V`
+  by graph automorphisms.
+* {forward}`TauCeti.LatticeClass.neighborEquiv`: the neighbours of the class of $`L` are the
+  submodules strictly between $`\mathfrak{m} L` and $`L`.
 
 ## Main results
 
-* `TauCeti.LatticeClass.mk_eq_mk_iff`: two full lattices have the same class exactly when they
-  are homothetic.
-* `TauCeti.LatticeClass.smul_mk`: a linear automorphism acts on classes through representatives.
-* `TauCeti.LatticeClass.smulOfUnit_smul`: scalar automorphisms act trivially.
-* `MulAction.IsPretransitive (V ≃ₗ[K] V) (LatticeClass O K V)`: over a principal ideal domain,
-  linear automorphisms act transitively on lattice classes.
-* `TauCeti.LatticeClass.graph_adj_mk_iff`: adjacency of two classes, read on a fixed
+* {forward}`TauCeti.LatticeClass.mk_eq_mk_iff`: two full lattices have the same class exactly when
+  they are homothetic.
+* {forward}`TauCeti.LatticeClass.smul_mk`: a linear automorphism acts on classes through
+  representatives.
+* {forward}`TauCeti.LatticeClass.smulOfUnit_smul`: scalar automorphisms act trivially.
+* {name}`MulAction.IsPretransitive` for the action of the $`K`-linear automorphisms of $`V` on
+  {forward}`TauCeti.LatticeClass`: over a principal ideal domain, linear automorphisms act
+  transitively on lattice classes.
+* {forward}`TauCeti.LatticeClass.graph_adj_mk_iff`: adjacency of two classes, read on a fixed
   representative of the first one.
-* `TauCeti.LatticeClass.graph_adj_smul_iff`: linear automorphisms preserve adjacency.
+* {forward}`TauCeti.LatticeClass.graph_adj_smul_iff`: linear automorphisms preserve adjacency.
 
 ## References
 
-* J.-P. Serre, *Trees*, Springer (1980), Chapter II, §1.1.
-* P. Garrett, *Buildings and Classical Groups*, Chapman & Hall (1997), §19.1.
+* J.-P. Serre, _Trees_, Springer (1980), Chapter II, §1.1.
+* P. Garrett, _Buildings and Classical Groups_, Chapman & Hall (1997), §19.1.
 -/
 
 public section
@@ -85,8 +96,9 @@ variable (O K V : Type*) [CommRing O] [Field K] [Algebra O K] [AddCommGroup V] [
 
 section FullLattices
 
-/-- The **full `O`-lattices** in a `K`-vector space `V`: the `O`-submodules that are lattices
-spanning `V` over `K`. They form a set of submodules stable under the nonzero scalars of `K`. -/
+/-- The *full {lean}`O`-lattices* in a {lean}`K`-vector space {lean}`V`: the {lean}`O`-submodules
+that are lattices spanning {lean}`V` over {lean}`K`. They form a set of submodules stable under the
+nonzero scalars of {lean}`K`. -/
 def fullLattices : SubMulAction Kˣ (Submodule O V) where
   carrier := {M | M.IsFullLattice K}
   smul_mem' a M hM := by
@@ -99,11 +111,11 @@ variable {O K V}
 theorem mem_fullLattices {M : Submodule O V} : M ∈ fullLattices O K V ↔ M.IsFullLattice K :=
   Iff.rfl
 
-/-- A member of `fullLattices O K V` is a full lattice. -/
+/-- A member of {lean}`fullLattices O K V` is a full lattice. -/
 instance (L : fullLattices O K V) : (L : Submodule O V).IsFullLattice K :=
   L.property
 
-/-- Linear automorphisms of `V` move full lattices to full lattices. -/
+/-- Linear automorphisms of {lean}`V` move full lattices to full lattices. -/
 instance : MulAction (V ≃ₗ[K] V) (fullLattices O K V) where
   smul g L := ⟨g • (L : Submodule O V), mem_fullLattices.2 inferInstance⟩
   one_smul L := Subtype.ext (one_smul _ (L : Submodule O V))
@@ -114,7 +126,8 @@ theorem fullLattices.val_linearEquiv_smul (g : V ≃ₗ[K] V) (L : fullLattices 
     ((g • L : fullLattices O K V) : Submodule O V) = g • (L : Submodule O V) :=
   (rfl)
 
-/-- The translate of a full lattice by a linear automorphism `g` is its image under `g`. -/
+/-- The translate of a full lattice by a linear automorphism {lean}`g` is its image under {lean}`g`.
+-/
 theorem fullLattices.val_linearEquiv_smul_eq_map (g : V ≃ₗ[K] V) (L : fullLattices O K V) :
     ((g • L : fullLattices O K V) : Submodule O V) =
       (L : Submodule O V).map ((g : V →ₗ[K] V).restrictScalars O) :=
@@ -128,8 +141,9 @@ instance : SMulCommClass Kˣ (V ≃ₗ[K] V) (fullLattices O K V) :=
 instance : SMulCommClass (V ≃ₗ[K] V) Kˣ (fullLattices O K V) :=
   SMulCommClass.symm _ _ _
 
-/-- Over a principal ideal domain, linear automorphisms act transitively on full lattices: two
-full lattices are free of the same rank `dim V`, and an isomorphism between them extends to `V`. -/
+/-- Over a principal ideal domain, linear automorphisms act transitively on full lattices: two full
+lattices are free of the same rank $`\dim V`, and an isomorphism between them extends to {lean}`V`.
+-/
 instance [IsDomain O] [IsPrincipalIdealRing O] [IsFractionRing O K] :
     MulAction.IsPretransitive (V ≃ₗ[K] V) (fullLattices O K V) where
   exists_smul_eq L M := by
@@ -145,8 +159,8 @@ instance [IsDomain O] [IsPrincipalIdealRing O] [IsFractionRing O K] :
 
 end FullLattices
 
-/-- The **homothety classes** of full `O`-lattices in `V`: full lattices up to multiplication by
-nonzero scalars of `K`. -/
+/-- The *homothety classes* of full {lean}`O`-lattices in {lean}`V`: full lattices up to
+multiplication by nonzero scalars of {lean}`K`. -/
 abbrev LatticeClass : Type _ :=
   MulAction.orbitRel.Quotient Kˣ (fullLattices O K V)
 
@@ -187,7 +201,7 @@ theorem lift_mk {β : Sort*} (f : fullLattices O K V → β) (hf : ∀ (a : Kˣ)
     (L : fullLattices O K V) : lift f hf (mk L) = f L :=
   (rfl)
 
-/-- Linear automorphisms of `V` act on lattice classes through representatives. -/
+/-- Linear automorphisms of {lean}`V` act on lattice classes through representatives. -/
 instance : SMul (V ≃ₗ[K] V) (LatticeClass O K V) where
   smul g := Quotient.map (g • ·) fun L M h => by
     obtain ⟨a, rfl⟩ := MulAction.mem_orbit_iff.1 h
@@ -210,8 +224,8 @@ instance [IsDomain O] [IsPrincipalIdealRing O] [IsFractionRing O K] :
     obtain ⟨g, rfl⟩ := MulAction.exists_smul_eq (V ≃ₗ[K] V) L M
     exact ⟨g, smul_mk g L⟩
 
-/-- A scalar automorphism fixes every lattice class: the action of `V ≃ₗ[K] V` factors through the
-projective linear group. -/
+/-- A scalar automorphism fixes every lattice class: the action of {lean}`V ≃ₗ[K] V` factors through
+the projective linear group. -/
 @[simp]
 theorem smulOfUnit_smul (a : Kˣ) (x : LatticeClass O K V) :
     (LinearEquiv.smulOfUnit a : V ≃ₗ[K] V) • x = x := by
@@ -232,10 +246,11 @@ private theorem not_maximalIdeal_smul_lt_and_lt (a : Kˣ) (N : Submodule O V) :
   h₂.ne (Submodule.smul_eq_self_of_maximalIdeal_smul_lt Submodule.smul_le_right le_rfl h₁ h₂)
 
 variable (O K V) in
-/-- The **adjacency graph of lattice classes** over a discrete valuation ring `O` with fraction
-field `K`: two classes are adjacent when they have representatives `L` and `M` with
-`𝔪 L ⊊ M ⊊ L`, where `𝔪` is the maximal ideal of `O`. For `V = K²` this is the graph of the
-Bruhat–Tits tree of `SL₂(K)`, which is a tree by Serre, *Trees*, Chapter II, §1.1, Theorem 1. -/
+/-- The *adjacency graph of lattice classes* over a discrete valuation ring {lean}`O` with fraction
+field {lean}`K`: two classes are adjacent when they have representatives $`L` and $`M` with
+$`\mathfrak{m} L \subsetneq M \subsetneq L`, where $`\mathfrak{m}` is the maximal ideal of
+{lean}`O`. For $`V = K^2` this is the graph of the Bruhat–Tits tree of $`\operatorname{SL}_2(K)`,
+which is a tree by Serre, _Trees_, Chapter II, §1.1, Theorem 1. -/
 def graph : SimpleGraph (LatticeClass O K V) where
   Adj x y := ∃ L M : fullLattices O K V, mk L = x ∧ mk M = y ∧
     maximalIdeal O • (L : Submodule O V) < M ∧ (M : Submodule O V) < L
@@ -256,14 +271,15 @@ theorem graph_adj_iff {x y : LatticeClass O K V} :
       maximalIdeal O • (L : Submodule O V) < M ∧ (M : Submodule O V) < L :=
   Iff.rfl
 
-/-- Full lattices `L` and `M` with `𝔪 L ⊊ M ⊊ L` have adjacent classes. -/
+/-- Full lattices {lean}`L` and {lean}`M` with $`\mathfrak{m} L \subsetneq M \subsetneq L` have
+adjacent classes. -/
 theorem graph_adj_mk_of_lt {L M : fullLattices O K V}
     (h₁ : maximalIdeal O • (L : Submodule O V) < M) (h₂ : (M : Submodule O V) < L) :
     (graph O K V).Adj (mk L) (mk M) :=
   ⟨L, M, rfl, rfl, h₁, h₂⟩
 
-/-- **Adjacency on a fixed representative.** The classes of `L` and `M` are adjacent exactly when
-some multiple `a M` lies strictly between `𝔪 L` and `L`. -/
+/-- *Adjacency on a fixed representative.* The classes of {lean}`L` and {lean}`M` are adjacent
+exactly when some multiple $`a M` lies strictly between $`\mathfrak{m} L` and {lean}`L`. -/
 theorem graph_adj_mk_iff {L M : fullLattices O K V} :
     (graph O K V).Adj (mk L) (mk M) ↔ ∃ a : Kˣ, maximalIdeal O • (L : Submodule O V) <
       a • (M : Submodule O V) ∧ a • (M : Submodule O V) < L := by
@@ -281,16 +297,16 @@ theorem graph_adj_mk_iff {L M : fullLattices O K V} :
   · rw [mul_smul, ← inv_smul_smul b (L : Submodule O V)]
     exact Submodule.pointwise_smul_lt_pointwise_smul_iff.2 h₂
 
-/-- The submodules strictly between `𝔪 L` and `L`, as full lattices: by
-`Submodule.IsFullLattice.of_maximalIdeal_smul_le` they are full lattices. -/
+/-- The submodules strictly between $`\mathfrak{m} L` and {lean}`L`, as full lattices: by
+{name}`Submodule.IsFullLattice.of_maximalIdeal_smul_le` they are full lattices. -/
 private def betweenToFullLattices (L : fullLattices O K V)
     (M : {M : Submodule O V // maximalIdeal O • (L : Submodule O V) < M ∧ M < L}) :
     fullLattices O K V :=
   ⟨M, mem_fullLattices.2
     (Submodule.IsFullLattice.of_maximalIdeal_smul_le K M.property.1.le M.property.2.le)⟩
 
-/-- The class of a submodule strictly between `𝔪 L` and `L`, as a neighbour of the class of
-`L`. -/
+/-- The class of a submodule strictly between $`\mathfrak{m} L` and {lean}`L`, as a neighbour of the
+class of {lean}`L`. -/
 private def toNeighbor (L : fullLattices O K V)
     (M : {M : Submodule O V // maximalIdeal O • (L : Submodule O V) < M ∧ M < L}) :
     (graph O K V).neighborSet (mk L) :=
@@ -314,16 +330,17 @@ private theorem toNeighbor_bijective (L : fullLattices O K V) :
     exact ⟨⟨a • (M : Submodule O V), h₁, h₂⟩, Subtype.ext ((congrArg mk
       (Subtype.ext (SubMulAction.val_smul a M).symm)).trans (mk_smul a M))⟩
 
-/-- **The neighbours of a lattice class.** The classes adjacent to the class of a full lattice `L`
-correspond to the submodules strictly between `𝔪 L` and `L`: each neighbour has exactly one
-representative between them. For `V = K²` these are the lines of `L / 𝔪 L`. -/
+/-- *The neighbours of a lattice class.* The classes adjacent to the class of a full lattice
+{lean}`L` correspond to the submodules strictly between $`\mathfrak{m} L` and {lean}`L`: each
+neighbour has exactly one representative between them. For $`V = K^2` these are the lines of
+$`L / \mathfrak{m} L`. -/
 noncomputable def neighborEquiv (L : fullLattices O K V) :
     (graph O K V).neighborSet (mk L) ≃
       {M : Submodule O V // maximalIdeal O • (L : Submodule O V) < M ∧ M < L} :=
   (Equiv.ofBijective _ (toNeighbor_bijective L)).symm
 
-/-- The inverse of `neighborEquiv L` sends a submodule strictly between `𝔪 L` and `L` to its
-class. -/
+/-- The inverse of {lean}`neighborEquiv L` sends a submodule strictly between $`\mathfrak{m} L` and
+{lean}`L` to its class. -/
 @[simp]
 theorem coe_neighborEquiv_symm_apply (L : fullLattices O K V)
     (M : {M : Submodule O V // maximalIdeal O • (L : Submodule O V) < M ∧ M < L}) :
@@ -332,7 +349,7 @@ theorem coe_neighborEquiv_symm_apply (L : fullLattices O K V)
         (Submodule.IsFullLattice.of_maximalIdeal_smul_le K M.property.1.le M.property.2.le)⟩ :=
   (rfl)
 
-/-- The submodule `neighborEquiv L y` is a representative of the neighbour `y`. -/
+/-- The submodule {lean}`neighborEquiv L y` is a representative of the neighbour {lean}`y`. -/
 @[simp]
 theorem mk_neighborEquiv_apply (L : fullLattices O K V) (y : (graph O K V).neighborSet (mk L)) :
     mk ⟨(neighborEquiv L y : Submodule O V), mem_fullLattices.2
@@ -340,7 +357,7 @@ theorem mk_neighborEquiv_apply (L : fullLattices O K V) (y : (graph O K V).neigh
         (neighborEquiv L y).property.2.le)⟩ = (y : LatticeClass O K V) :=
   congrArg Subtype.val ((neighborEquiv L).symm_apply_apply y)
 
-/-- Linear automorphisms of `V` preserve adjacency of lattice classes. -/
+/-- Linear automorphisms of {lean}`V` preserve adjacency of lattice classes. -/
 @[simp]
 theorem graph_adj_smul_iff (g : V ≃ₗ[K] V) {x y : LatticeClass O K V} :
     (graph O K V).Adj (g • x) (g • y) ↔ (graph O K V).Adj x y := by
@@ -356,8 +373,8 @@ theorem graph_adj_smul_iff (g : V ≃ₗ[K] V) {x y : LatticeClass O K V} :
       Submodule.pointwise_smul_lt_pointwise_smul_iff] using h₂
 
 variable (O K V) in
-/-- The action of the linear automorphisms of `V` on the adjacency graph of lattice classes, by
-graph automorphisms. -/
+/-- The action of the linear automorphisms of {lean}`V` on the adjacency graph of lattice classes,
+by graph automorphisms. -/
 def toGraphIso : (V ≃ₗ[K] V) →* (graph O K V ≃g graph O K V) where
   toFun g :=
     { toEquiv := MulAction.toPerm g

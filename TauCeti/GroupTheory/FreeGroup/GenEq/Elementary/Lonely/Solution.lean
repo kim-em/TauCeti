@@ -9,68 +9,81 @@ public import TauCeti.GroupTheory.FreeGroup.GenEq.Elementary.Lonely.Basic
 -- The examples reuse the private test equations `equalItems` and `tiedExample`.
 import all TauCeti.GroupTheory.FreeGroup.GenEq.Elementary.Lonely.Basic
 import all TauCeti.GroupTheory.FreeGroup.GenEq.Tied
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Removal of a lonely base: solutions
 
-Let `μ` be a lonely base of a generalised equation `Ω` and let `Ω′ = Ω.removeLonely μ h` be the
-generalised equation obtained from `Ω` by the elementary transformation ET4
-(Kharlampovich–Myasnikov, §5.1), which removes `μ` and `Δ(μ)` together with the section `σ(μ)`.
-The *matched word* of an item `hₖ` of `μ` (`TauCeti.GenEq.tiedSegment`) is, when `Ω` is formally
-consistent, `h[b(k), b(k + 1)]` when `ε(μ) = ε(Δμ)` and the formal inverse `h[b(k + 1), b(k)]⁻¹`
-otherwise, where `b(i)` is the boundary of `Δ(μ)` tied to `i`. The substitution `π` sends an item
-of `μ` to its matched word and induces, when `Ω` is formally consistent, an `F(A)`-isomorphism
-`F_{R(Ω)} → F_{R(Ω′)}` (`TauCeti.GenEq.removeLonelyHom`). This file transfers solutions along ET4
-in both directions.
+Let $`\mu` be a lonely base of a generalised equation $`\Omega` and let
+$`\Omega' = \operatorname{removeLonely}(\Omega, \mu, h)` be the generalised equation obtained from
+$`\Omega` by the elementary transformation ET4 (Kharlampovich–Myasnikov, §5.1), which removes $`\mu`
+and $`\Delta(\mu)` together with the section $`\sigma(\mu)`. The _matched word_ of an item $`h_k` of
+$`\mu` ({name}`TauCeti.GenEq.tiedSegment`) is, when $`\Omega` is formally consistent,
+$`h[b(k), b(k + 1)]` when $`\varepsilon(\mu) = \varepsilon(\Delta\mu)` and the formal inverse
+$`h[b(k + 1), b(k)]^{-1}` otherwise, where $`b(i)` is the boundary of $`\Delta(\mu)` tied to $`i`.
+The substitution $`\pi` sends an item of $`\mu` to its matched word and induces, when $`\Omega` is
+formally consistent, an $`F(A)`-isomorphism $`F_{R(\Omega)} \to F_{R(\Omega')}`
+({name}`TauCeti.GenEq.removeLonelyHom`). This file transfers solutions along ET4 in both directions.
 
-* A solution `U` of `Ω` restricts to a solution of `Ω′` (`TauCeti.GenEq.Solution.removeLonely`):
-  the words of the items outside `μ` are kept, and `π` recovers `U` from its restriction
-  (`TauCeti.GenEq.wordMap_point_removeLonely`, `TauCeti.GenEq.Solution.removeLonely_injective`).
-  The homomorphism `F_{R(Ω′)} → F(A)` of the restriction precomposed with `π` is the homomorphism
-  of `U` (`TauCeti.GenEq.toHom_comp_removeLonelyHom`): the triangle in the source's definition of
-  an elementary transformation commutes. No hypothesis is needed here: `Ω`, having a solution, is
-  formally consistent.
-* Conversely, if `Ω` is formally consistent, the solutions of `Ω` are exactly the solutions of
-  `Ω′` for which the word of the former place of `Δ(μ)` is reduced as written
-  (`TauCeti.GenEq.Solution.IsReducedOnDual`, `TauCeti.GenEq.solutionEquivRemoveLonely`,
-  `TauCeti.GenEq.Solution.mem_range_removeLonely_iff`). An item of `μ` then carries its matched
-  word evaluated at the solution of `Ω′`, and the homomorphism of the solution of `Ω` is that of
-  the solution of `Ω′` precomposed with `π`.
+* A solution $`U` of $`\Omega` restricts to a solution of $`\Omega'`
+  ({forward}`TauCeti.GenEq.Solution.removeLonely`): the words of the items outside $`\mu` are kept,
+  and $`\pi` recovers $`U` from its restriction
+  ({forward}`TauCeti.GenEq.wordMap_point_removeLonely`,
+  {forward}`TauCeti.GenEq.Solution.removeLonely_injective`). The homomorphism
+  $`F_{R(\Omega')} \to F(A)` of the restriction precomposed with $`\pi` is the homomorphism of $`U`
+  ({forward}`TauCeti.GenEq.toHom_comp_removeLonelyHom`): the triangle in the source's definition of
+  an elementary transformation commutes. No hypothesis is needed here: $`\Omega`, having a solution,
+  is formally consistent.
+* Conversely, if $`\Omega` is formally consistent, the solutions of $`\Omega` are exactly the
+  solutions of $`\Omega'` for which the word of the former place of $`\Delta(\mu)` is reduced as
+  written ({forward}`TauCeti.GenEq.Solution.IsReducedOnDual`,
+  {forward}`TauCeti.GenEq.solutionEquivRemoveLonely`,
+  {forward}`TauCeti.GenEq.Solution.mem_range_removeLonely_iff`). An item of $`\mu` then carries its
+  matched word evaluated at the solution of $`\Omega'`, and the homomorphism of the solution of
+  $`\Omega` is that of the solution of $`\Omega'` precomposed with $`\pi`.
 
-The source states only the forward transfer. The backward equivalence follows the treatment of
-ET3 in `TauCeti.GenEq.solutionEquivRemovePair`: the remark after ET3 in §5.1 asserts that ET1–ET3
-preserve the solutions themselves, which fails for ET3 unless a word is reduced as written, and
-the same reducedness condition appears here. What is new for ET4 is the lifting along `π`, which
-gives the items of `μ` their matched words. The condition on `Δ(μ)` is needed: after `π`, the
-words of the items of `μ` may cancel with each other, and the second example at the end of the
-file is a solution of `Ω′` which is not the restriction of a solution of `Ω`. The first example
-treats the equation `h₀ = h₁`: removing its lonely base keeps the remaining item unconstrained,
-and every solution of the result comes from a solution of `h₀ = h₁`.
+The source states only the forward transfer. The backward equivalence follows the treatment of ET3
+in
+{name (scope := "TauCeti.GroupTheory.FreeGroup.GenEq.Elementary.Matched")}`TauCeti.GenEq.solutionEquivRemovePair`:
+the remark after ET3 in §5.1 asserts that ET1–ET3 preserve the solutions themselves, which fails for
+ET3 unless a word is reduced as written, and the same reducedness condition appears here. What is
+new for ET4 is the lifting along $`\pi`, which gives the items of $`\mu` their matched words. The
+condition on $`\Delta(\mu)` is needed: after $`\pi`, the words of the items of $`\mu` may cancel
+with each other, and the second example at the end of the file is a solution of $`\Omega'` which is
+not the restriction of a solution of $`\Omega`. The first example treats the equation $`h_0 = h_1`:
+removing its lonely base keeps the remaining item unconstrained, and every solution of the result
+comes from a solution of $`h_0 = h_1`.
 
 ## Main definitions
 
-* `TauCeti.GenEq.Solution.removeLonely`: the restriction of a solution of `Ω` to `Ω′`.
-* `TauCeti.GenEq.Solution.IsReducedOnDual`: a solution of `Ω′` makes the word of the former place
-  of `Δ(μ)` reduced as written.
-* `TauCeti.GenEq.solutionEquivRemoveLonely`: for a formally consistent `Ω`, the solutions of `Ω`
-  as the solutions of `Ω′` that make the word of the former place of `Δ(μ)` reduced as written.
+* {forward}`TauCeti.GenEq.Solution.removeLonely`: the restriction of a solution of $`\Omega` to
+  $`\Omega'`.
+* {forward}`TauCeti.GenEq.Solution.IsReducedOnDual`: a solution of $`\Omega'` makes the word of the
+  former place of $`\Delta(\mu)` reduced as written.
+* {forward}`TauCeti.GenEq.solutionEquivRemoveLonely`: for a formally consistent $`\Omega`, the
+  solutions of $`\Omega` as the solutions of $`\Omega'` that make the word of the former place of
+  $`\Delta(\mu)` reduced as written.
 
 ## Main results
 
-* `TauCeti.GenEq.wordMap_point_removeLonely`, `TauCeti.GenEq.Solution.removeLonely_injective`: a
-  solution of `Ω` is recovered from its restriction through `π`.
-* `TauCeti.GenEq.toHom_comp_removeLonelyHom`,
-  `TauCeti.GenEq.solutionEquivRemoveLonely_symm_apply_toHom`: the solutions of `Ω` and `Ω′`
-  corresponding to each other are related by `π` at the level of coordinate groups.
-* `TauCeti.GenEq.Solution.mem_range_removeLonely_iff`: the restrictions of the solutions of a
-  formally consistent `Ω` are the solutions of `Ω′` that are reduced on the former place of
-  `Δ(μ)`.
+* {forward}`TauCeti.GenEq.wordMap_point_removeLonely`,
+  {forward}`TauCeti.GenEq.Solution.removeLonely_injective`: a solution of $`\Omega` is recovered
+  from its restriction through $`\pi`.
+* {forward}`TauCeti.GenEq.toHom_comp_removeLonelyHom`,
+  {forward}`TauCeti.GenEq.solutionEquivRemoveLonely_symm_apply_toHom`: the solutions of $`\Omega`
+  and $`\Omega'` corresponding to each other are related by $`\pi` at the level of coordinate
+  groups.
+* {forward}`TauCeti.GenEq.Solution.mem_range_removeLonely_iff`: the restrictions of the solutions of
+  a formally consistent $`\Omega` are the solutions of $`\Omega'` that are reduced on the former
+  place of $`\Delta(\mu)`.
 
 ## References
 
-* O. Kharlampovich, A. Myasnikov, *Implicit function theorem over free groups*, J. Algebra 290
+* O. Kharlampovich, A. Myasnikov, _Implicit function theorem over free groups_, J. Algebra 290
   (2005), §5.1, the definition of elementary transformations, the remark after ET3, and ET4.
-* O. Kharlampovich, A. Myasnikov, *Effective JSJ decompositions*, Contemp. Math. 378 (2005),
+* O. Kharlampovich, A. Myasnikov, _Effective JSJ decompositions_, Contemp. Math. 378 (2005),
   §5.1, ET4.
 -/
 
@@ -91,9 +104,9 @@ variable (h : Ω.IsLonely μ) (hΩ : Ω.IsFormallyConsistent)
 
 /-! ### The forward transfer -/
 
-/-- After substituting the words of a solution of `Ω`, both sides of every equation of `Ω` with the
-constant bases of `μ` moved are reduced as written: they are equations of `Ω`, or coefficient
-equations. -/
+/-- After substituting the words of a solution of {lean}`Ω`, both sides of every equation of
+{lean}`Ω` with the constant bases of {lean}`μ` moved are reduced as written: they are equations of
+{lean}`Ω`, or coefficient equations. -/
 private theorem isReduced_subst_moveConstBases (U : Ω.Solution) :
     ∀ e ∈ (Ω.moveConstBases μ).equations,
       FreeGroup.IsReduced (substituteVars U.word e.1) ∧
@@ -103,24 +116,24 @@ private theorem isReduced_subst_moveConstBases (U : Ω.Solution) :
 
 namespace Solution
 
-/-- A solution of `Ω` restricts to a solution of `Ω′ = Ω.removeLonely μ h`, the generalised
-equation obtained by removing a lonely base `μ` (ET4): it remains a solution when the constant
-bases of `μ` are moved and when `μ` and `Δ(μ)` are removed, and the items of `μ` are then
-deleted. The words of the items outside `μ` are kept. -/
+/-- A solution of {lean}`Ω` restricts to a solution of $`\Omega' =` {lean}`Ω.removeLonely μ h`, the
+generalised equation obtained by removing a lonely base {lean}`μ` (ET4): it remains a solution when
+the constant bases of {lean}`μ` are moved and when {lean}`μ` and $`\Delta(\mu)` are removed, and the
+items of {lean}`μ` are then deleted. The words of the items outside {lean}`μ` are kept. -/
 noncomputable def removeLonely (U : Ω.Solution) : (Ω.removeLonely μ h).Solution :=
   ((ofMemV (Ω := Ω.moveConstBases μ) U.word U.isReduced_word U.word_ne_nil
     (isReduced_subst_moveConstBases U)
     (funext U.point_apply ▸ mem_V_moveConstBases h U.isFormallyConsistent U.point_mem_V)).removePair
       μ).deleteItems h.disjoint_baseItems_removePair
 
-/-- The restricted solution keeps the words of the items outside `μ`. -/
+/-- The restricted solution keeps the words of the items outside {lean}`μ`. -/
 @[simp]
 theorem removeLonely_word (U : Ω.Solution) (k : Fin (Ω.baseItems μ)ᶜ.card) :
     (U.removeLonely h).word k = U.word ((Ω.baseItems μ)ᶜ.orderEmbOfFin rfl k) := by
   simp [removeLonely]
 
 /-- The point of the restricted solution is the restriction of the point to the items outside
-`μ`. -/
+{lean}`μ`. -/
 @[simp]
 theorem removeLonely_point (U : Ω.Solution) :
     (U.removeLonely h).point = U.point ∘ (Ω.baseItems μ)ᶜ.orderEmbOfFin rfl := by
@@ -129,25 +142,27 @@ theorem removeLonely_point (U : Ω.Solution) :
 
 end Solution
 
-/-- `π` maps the point of the restriction of a solution `U` of `Ω` to the point of `U`: the
-restriction determines `U`. No hypothesis is needed, since `Ω`, having a solution, is formally
-consistent. -/
+/-- $`\pi` maps the point of the restriction of a solution {lean}`U` of {lean}`Ω` to the point of
+{lean}`U`: the restriction determines {lean}`U`. No hypothesis is needed, since {lean}`Ω`, having a
+solution, is formally consistent. -/
 theorem wordMap_point_removeLonely (U : Ω.Solution) :
     wordMap (MonoidHom.id (FreeGroup A)) (Ω.removeLonelyWord μ h) (U.removeLonely h).point =
       U.point := by
   rw [Solution.removeLonely_point,
     wordMap_removeLonelyWord_comp h U.isFormallyConsistent U.point_mem_V]
 
-/-- A solution of `Ω` is determined by its restriction to `Ω′ = Ω.removeLonely μ h`. -/
+/-- A solution of {lean}`Ω` is determined by its restriction to $`\Omega' =`
+{lean}`Ω.removeLonely μ h`. -/
 theorem Solution.removeLonely_injective :
     Function.Injective (Solution.removeLonely (Ω := Ω) h) := fun U U' hU =>
   Solution.point_injective <| by
     rw [← wordMap_point_removeLonely h U, ← wordMap_point_removeLonely h U', hU]
 
-/-- **ET4 transfers solutions.** The homomorphism `F_{R(Ω′)} → F(A)` of the restriction of a
-solution `U` of `Ω` to `Ω′ = Ω.removeLonely μ h`, precomposed with the isomorphism
-`π : F_{R(Ω)} → F_{R(Ω′)}`, is the homomorphism of `U`. The isomorphism `π` requires `Ω` to be
-formally consistent, which holds since `Ω` has the solution `U`. -/
+/-- *ET4 transfers solutions.* The homomorphism $`F_{R(\Omega')} \to F(A)` of the restriction of a
+solution {lean}`U` of {lean}`Ω` to $`\Omega' =` {lean}`Ω.removeLonely μ h`, precomposed with the
+isomorphism $`\pi : F_{R(\Omega)} \to F_{R(\Omega')}`, is the homomorphism of {lean}`U`. The
+isomorphism $`\pi` requires {lean}`Ω` to be formally consistent, which holds since {lean}`Ω` has the
+solution {lean}`U`. -/
 @[simp]
 theorem toHom_comp_removeLonelyHom (U : Ω.Solution) :
     (U.removeLonely h).toHom.comp (removeLonelyHom h U.isFormallyConsistent) = U.toHom := by
@@ -157,12 +172,12 @@ theorem toHom_comp_removeLonelyHom (U : Ω.Solution) :
   rw [GHom.coe_comp, Function.comp_apply, removeLonelyHom_inr_of, Solution.toHom_mk,
     Solution.toHom_inr_of, this, Solution.point_apply]
 
-/-! ### Solutions reduced on the former place of `Δ(μ)` -/
+/-! ### Solutions reduced on the former place of $`\Delta(\mu)` -/
 
-/-- A solution `U` of `Ω′ = Ω.removeLonely μ h` is *reduced on the dual* when it makes the word of
-the segment of `Ω′` which replaces `Δ(μ)` reduced as written. For a formally consistent `Ω` these
-are exactly the restrictions of the solutions of `Ω`
-(`TauCeti.GenEq.Solution.mem_range_removeLonely_iff`). -/
+/-- A solution {lean}`U` of $`\Omega' =` {lean}`Ω.removeLonely μ h` is _reduced on the dual_ when it
+makes the word of the segment of $`\Omega'` which replaces $`\Delta(\mu)` reduced as written. For a
+formally consistent {lean}`Ω` these are exactly the restrictions of the solutions of {lean}`Ω`
+({forward}`TauCeti.GenEq.Solution.mem_range_removeLonely_iff`). -/
 def Solution.IsReducedOnDual (U : (Ω.removeLonely μ h).Solution) : Prop :=
   FreeGroup.IsReduced (substituteVars U.word ((Ω.removeLonely μ h).segment
     ((Ω.baseItems μ).collapse (Ω.left (Ω.dual μ)))
@@ -175,8 +190,8 @@ theorem Solution.isReducedOnDual_iff (U : (Ω.removeLonely μ h).Solution) :
       ((Ω.baseItems μ).collapse (Ω.right (Ω.dual μ))) true)) :=
   Iff.rfl
 
-/-- The restriction of a solution of `Ω` is reduced on the former place of `Δ(μ)`: there it carries
-the word of `Δ(μ)`. -/
+/-- The restriction of a solution of {lean}`Ω` is reduced on the former place of $`\Delta(\mu)`:
+there it carries the word of $`\Delta(\mu)`. -/
 @[simp]
 theorem Solution.isReducedOnDual_removeLonely (U : Ω.Solution) :
     (U.removeLonely h).IsReducedOnDual h := by
@@ -186,12 +201,13 @@ theorem Solution.isReducedOnDual_removeLonely (U : Ω.Solution) :
     restoreWord_segment_removeLonely h le_rfl le_rfl]
   exact U.isReduced_substituteVars_segment _
 
-/-! ### Telescoping along `μ` -/
+/-! ### Telescoping along $`\mu` -/
 
 include h hΩ in
-/-- If the word of every item of `μ` is its matched word, then for every boundary `p` of `μ` the
-word of `h[α(μ), p]` is the word of `h[α(Δμ), b(p)]` when `ε(μ) = ε(Δμ)`, and the formal inverse of
-the word of `h[b(p), β(Δμ)]` otherwise. -/
+/-- If the word of every item of {lean}`μ` is its matched word, then for every boundary {lean}`p` of
+{lean}`μ` the word of $`h[\alpha(\mu), p]` is the word of $`h[\alpha(\Delta\mu), b(p)]` when
+$`\varepsilon(\mu) = \varepsilon(\Delta\mu)`, and the formal inverse of the word of
+$`h[b(p), \beta(\Delta\mu)]` otherwise. -/
 private theorem substituteVars_segment_left_eq {W : Fin Ω.numItems → List (A × Bool)}
     (hW : ∀ k ∈ Ω.baseItems μ, W k = substituteVars W (Ω.tiedSegment μ k))
     (p : Fin (Ω.numItems + 1)) (h₁ : Ω.left μ ≤ p) (h₂ : p ≤ Ω.right μ) :
@@ -217,8 +233,9 @@ private theorem substituteVars_segment_left_eq {W : Fin Ω.numItems → List (A 
       Ω.segment_append (hΩ.tiedBoundary_succ_lt_castSucc_of_sign_ne hc hc' hσ).le hc.le_right_dual]
 
 include h hΩ in
-/-- If the word of every item of `μ` is its matched word and the word of `Δ(μ)` is reduced as
-written, then every factor of the words of `μ` and `Δ(μ)` is reduced as written. -/
+/-- If the word of every item of {lean}`μ` is its matched word and the word of $`\Delta(\mu)` is
+reduced as written, then every factor of the words of {lean}`μ` and $`\Delta(\mu)` is reduced as
+written. -/
 private theorem isReduced_substituteVars_segment_of_mem_pair {W : Fin Ω.numItems → List (A × Bool)}
     (hW : ∀ k ∈ Ω.baseItems μ, W k = substituteVars W (Ω.tiedSegment μ k))
     (hred : FreeGroup.IsReduced
@@ -237,9 +254,9 @@ private theorem isReduced_substituteVars_segment_of_mem_pair {W : Fin Ω.numItem
     exact Ω.isReduced_substituteVars_segment_of_le_of_le hred hi hj
 
 include hΩ in
-/-- Reduced words for the items of `Ω` that restrict to a solution of `Ω′`, give each item of `μ`
-its matched word, and make the word of `Δ(μ)` reduced as written, make both sides of every equation
-of `Ω` reduced as written. -/
+/-- Reduced words for the items of {lean}`Ω` that restrict to a solution of $`\Omega'`, give each
+item of {lean}`μ` its matched word, and make the word of $`\Delta(\mu)` reduced as written, make
+both sides of every equation of {lean}`Ω` reduced as written. -/
 private theorem isReduced_subst_lift {W : Fin Ω.numItems → List (A × Bool)}
     (hW : ∀ k ∈ Ω.baseItems μ, W k = substituteVars W (Ω.tiedSegment μ k))
     (hred : FreeGroup.IsReduced
@@ -262,8 +279,9 @@ private theorem isReduced_subst_lift {W : Fin Ω.numItems → List (A × Bool)}
 
 /-! ### The backward transfer -/
 
-/-- The words of the items of `Ω` obtained from a solution `U` of `Ω′` through `π`: an item of `μ`
-receives its matched word evaluated at `U`, another item its word in `U`. -/
+/-- The words of the items of {lean}`Ω` obtained from a solution {lean}`U` of $`\Omega'` through
+$`\pi`: an item of {lean}`μ` receives its matched word evaluated at {lean}`U`, another item its word
+in {lean}`U`. -/
 private noncomputable def liftWord (U : (Ω.removeLonely μ h).Solution) (k : Fin Ω.numItems) :
     List (A × Bool) :=
   substituteVars U.word (Ω.removeLonelyList μ h k)
@@ -272,31 +290,31 @@ section Backward
 
 variable (U : (Ω.removeLonely μ h).Solution)
 
-/-- The lifted word of an item outside `μ` is its word in `U`. -/
+/-- The lifted word of an item outside {lean}`μ` is its word in {lean}`U`. -/
 private theorem liftWord_orderEmbOfFin (j : Fin (Ω.baseItems μ)ᶜ.card) :
     liftWord h U ((Ω.baseItems μ)ᶜ.orderEmbOfFin rfl j) = U.word j := by
   rw [liftWord, removeLonelyList_of_notMem, FreeGroup.substituteVars_singleton_inl]
 
-/-- The lifted words restrict to the words of `U`. -/
+/-- The lifted words restrict to the words of {lean}`U`. -/
 private theorem liftWord_comp : liftWord h U ∘ (Ω.baseItems μ)ᶜ.orderEmbOfFin rfl = U.word :=
   funext (liftWord_orderEmbOfFin h U)
 
-/-- Substituting the words of `U` into a word of `Ω′` is substituting the lifted words into that
-word read in the items of `Ω`. -/
+/-- Substituting the words of {lean}`U` into a word of $`\Omega'` is substituting the lifted words
+into that word read in the items of {lean}`Ω`. -/
 private theorem substituteVars_eq_substituteVars_restoreWord
     (w : List ((Fin (Ω.removeLonely μ h).numItems ⊕ A) × Bool)) :
     substituteVars U.word w = substituteVars (liftWord h U) (restoreWord (Ω.baseItems μ) w) := by
   rw [substituteVars_restoreWord, liftWord_comp]
 
-/-- The lifted word of an item of `μ` is its matched word evaluated at the lifted words. -/
+/-- The lifted word of an item of {lean}`μ` is its matched word evaluated at the lifted words. -/
 private theorem liftWord_of_mem {k : Fin Ω.numItems} (hk : k ∈ Ω.baseItems μ) :
     liftWord h U k = substituteVars (liftWord h U) (Ω.tiedSegment μ k) := by
   rw [liftWord, substituteVars_eq_substituteVars_restoreWord,
     restoreWord_removeLonelyList_of_mem h hk]
 
 variable {U} in
-/-- If `U` is reduced on the former place of `Δ(μ)`, the lifted words make the word of `Δ(μ)`
-reduced as written. -/
+/-- If {lean}`U` is reduced on the former place of $`\Delta(\mu)`, the lifted words make the word of
+$`\Delta(\mu)` reduced as written. -/
 private theorem isReduced_substituteVars_liftWord_dual_segment (hU : U.IsReducedOnDual h) :
     FreeGroup.IsReduced (substituteVars (liftWord h U)
       (Ω.segment (Ω.left (Ω.dual μ)) (Ω.right (Ω.dual μ)) true)) := by
@@ -304,8 +322,8 @@ private theorem isReduced_substituteVars_liftWord_dual_segment (hU : U.IsReduced
     restoreWord_segment_removeLonely h le_rfl le_rfl] at hU
 
 variable {U} in
-/-- The lifted words are reduced: the word of an item of `μ` is a factor of the word of `Δ(μ)` or
-the formal inverse of one. -/
+/-- The lifted words are reduced: the word of an item of {lean}`μ` is a factor of the word of
+$`\Delta(\mu)` or the formal inverse of one. -/
 private theorem isReduced_liftWord (hU : U.IsReducedOnDual h) (k : Fin Ω.numItems) :
     FreeGroup.IsReduced (liftWord h U k) := by
   by_cases hk : k ∈ Ω.baseItems μ
@@ -318,7 +336,7 @@ private theorem isReduced_liftWord (hU : U.IsReducedOnDual h) (k : Fin Ω.numIte
     exact U.isReduced_word j
 
 include hΩ in
-/-- The lifted words are nonempty: the matched word of an item of `μ` is nonempty. -/
+/-- The lifted words are nonempty: the matched word of an item of {lean}`μ` is nonempty. -/
 private theorem liftWord_ne_nil (k : Fin Ω.numItems) : liftWord h U k ≠ [] := by
   by_cases hk : k ∈ Ω.baseItems μ
   · refine U.substituteVars_word_ne_nil fun hnil ↦
@@ -329,7 +347,7 @@ private theorem liftWord_ne_nil (k : Fin Ω.numItems) : liftWord h U k ≠ [] :=
     rw [liftWord_orderEmbOfFin]
     exact U.word_ne_nil j
 
-/-- `π` evaluated at the point of `U` is the tuple of the lifted words. -/
+/-- $`\pi` evaluated at the point of {lean}`U` is the tuple of the lifted words. -/
 private theorem wordMap_removeLonelyWord_point (k : Fin Ω.numItems) :
     wordMap (MonoidHom.id (FreeGroup A)) (Ω.removeLonelyWord μ h) U.point k =
       FreeGroup.mk (liftWord h U k) := by
@@ -337,7 +355,7 @@ private theorem wordMap_removeLonelyWord_point (k : Fin Ω.numItems) :
     ← EqIneqSystem.eval_eq_lift, Solution.eval_point_mk, liftWord]
 
 include hΩ in
-/-- The lifted words form the point `π(U)` of `Ω*`. -/
+/-- The lifted words form the point $`\pi(U)` of $`\Omega^*`. -/
 private theorem mem_V_liftWord :
     (fun k ↦ FreeGroup.mk (liftWord h U k)) ∈ V (MonoidHom.id (FreeGroup A)) Ω.toSystem := by
   rw [← funext (wordMap_removeLonelyWord_point h U)]
@@ -346,10 +364,10 @@ private theorem mem_V_liftWord :
 end Backward
 
 include hΩ in
-/-- **ET4 on solutions.** If `Ω` is formally consistent, its solutions are the solutions of
-`Ω′ = Ω.removeLonely μ h` that are reduced on the former place of `Δ(μ)`. A solution of `Ω` is sent
-to its restriction; conversely, an item of `μ` receives its matched word evaluated at the solution
-of `Ω′`. -/
+/-- *ET4 on solutions.* If {lean}`Ω` is formally consistent, its solutions are the solutions of
+$`\Omega' =` {lean}`Ω.removeLonely μ h` that are reduced on the former place of $`\Delta(\mu)`. A
+solution of {lean}`Ω` is sent to its restriction; conversely, an item of {lean}`μ` receives its
+matched word evaluated at the solution of $`\Omega'`. -/
 noncomputable def solutionEquivRemoveLonely :
     Ω.Solution ≃ {U : (Ω.removeLonely μ h).Solution // U.IsReducedOnDual h} where
   toFun U := ⟨U.removeLonely h, U.isReducedOnDual_removeLonely h⟩
@@ -365,7 +383,7 @@ noncomputable def solutionEquivRemoveLonely :
   right_inv U := Subtype.ext <| Solution.ext <| funext fun j ↦ by
     rw [Solution.removeLonely_word, Solution.ofMemV_word, liftWord_orderEmbOfFin]
 
-/-- ET4 sends a solution of `Ω` to its restriction. -/
+/-- ET4 sends a solution of {lean}`Ω` to its restriction. -/
 @[simp]
 theorem solutionEquivRemoveLonely_apply_coe (U : Ω.Solution) :
     (solutionEquivRemoveLonely h hΩ U).val = U.removeLonely h :=
@@ -375,16 +393,16 @@ section Symm
 
 variable (U : {U : (Ω.removeLonely μ h).Solution // U.IsReducedOnDual h})
 
-/-- The inverse of ET4 on solutions gives an item of `Ω` the word of its image under `π`: its
-matched word evaluated at `U` for an item of `μ`, its own word otherwise. -/
+/-- The inverse of ET4 on solutions gives an item of {lean}`Ω` the word of its image under $`\pi`:
+its matched word evaluated at {lean}`U` for an item of {lean}`μ`, its own word otherwise. -/
 @[simp]
 theorem solutionEquivRemoveLonely_symm_apply_word (k : Fin Ω.numItems) :
     ((solutionEquivRemoveLonely h hΩ).symm U).word k =
       substituteVars U.val.word (Ω.removeLonelyList μ h k) :=
   congrFun (Solution.ofMemV_word ..) k
 
-/-- The inverse of ET4 on solutions sends the point of a solution `U` of `Ω′` to its image under
-`π`. -/
+/-- The inverse of ET4 on solutions sends the point of a solution {lean}`U` of $`\Omega'` to its
+image under $`\pi`. -/
 @[simp]
 theorem solutionEquivRemoveLonely_symm_apply_point :
     ((solutionEquivRemoveLonely h hΩ).symm U).point =
@@ -393,9 +411,10 @@ theorem solutionEquivRemoveLonely_symm_apply_point :
     rw [Solution.point_apply, solutionEquivRemoveLonely_symm_apply_word,
       wordMap_removeLonelyWord_point, liftWord]
 
-/-- **ET4 on solutions, backward.** The solution of `Ω` corresponding to a solution `U` of `Ω′`
-that is reduced on the former place of `Δ(μ)` has as homomorphism the homomorphism
-`U.toHom : F_{R(Ω′)} → F(A)` precomposed with `π : F_{R(Ω)} → F_{R(Ω′)}`. -/
+/-- *ET4 on solutions, backward.* The solution of {lean}`Ω` corresponding to a solution {lean}`U` of
+$`\Omega'` that is reduced on the former place of $`\Delta(\mu)` has as homomorphism the
+homomorphism $`\operatorname{toHom}(U) : F_{R(\Omega')} \to F(A)` precomposed with
+$`\pi : F_{R(\Omega)} \to F_{R(\Omega')}`. -/
 @[simp]
 theorem solutionEquivRemoveLonely_symm_apply_toHom :
     ((solutionEquivRemoveLonely h hΩ).symm U).toHom = U.val.toHom.comp (removeLonelyHom h hΩ) := by
@@ -405,9 +424,9 @@ theorem solutionEquivRemoveLonely_symm_apply_toHom :
 end Symm
 
 include hΩ in
-/-- If `Ω` is formally consistent, the restrictions of the solutions of `Ω` to
-`Ω′ = Ω.removeLonely μ h` are exactly the solutions of `Ω′` that are reduced on the former place
-of `Δ(μ)`. -/
+/-- If {lean}`Ω` is formally consistent, the restrictions of the solutions of {lean}`Ω` to
+$`\Omega' =` {lean}`Ω.removeLonely μ h` are exactly the solutions of $`\Omega'` that are reduced on
+the former place of $`\Delta(\mu)`. -/
 theorem Solution.mem_range_removeLonely_iff (U : (Ω.removeLonely μ h).Solution) :
     U ∈ Set.range (Solution.removeLonely h) ↔ U.IsReducedOnDual h := by
   refine ⟨?_, fun hU ↦ ⟨(solutionEquivRemoveLonely h hΩ).symm ⟨U, hU⟩, ?_⟩⟩
@@ -439,7 +458,7 @@ example (U' : (equalItems.removeLonely 0 isLonely_equalItems).Solution) :
     FreeGroup.substituteVars_singleton_inl]
   exact U'.isReduced_word _
 
-/-- The base `μ = [0, 2]` of `h₀h₁ = h₂h₃`, `h₀ = h₂` is lonely. -/
+/-- The base $`\mu = [0, 2]` of $`h_0h_1 = h_2h_3`, $`h_0 = h_2` is lonely. -/
 private theorem isLonely_tiedExample : (tiedExample true).IsLonely 0 where
   dual_ne := by decide
   disjoint ν hν := Finset.disjoint_left.2 fun k hk hk' ↦ by
